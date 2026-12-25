@@ -66,6 +66,7 @@ export const COMPONENT_LABELS: Readonly<Record<string, readonly LabelRow[]>> = {
     ["year","Year","Năm","年"],
     ["withEvents","{date}, has events","{date}, có sự kiện","{date}、予定あり"],
     ["selected","{date}, selected","{date}, đang chọn","{date}、選択中"],
+    ["selectEnd","Select end date","Chọn ngày kết thúc","終了日を選択"],
   ],
   "carousel": [
     ["previous","Previous slide","Trang chiếu trước","前のスライド"],

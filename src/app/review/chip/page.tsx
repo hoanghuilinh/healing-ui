@@ -90,7 +90,7 @@ function Item({ v }: { v: V }) {
 
 export default function ChipReview() {
   return (
-    <main className="flex flex-col items-start gap-xl p-xl">
+    <div className="flex flex-col items-start gap-xl p-xl">
       {spec.rows.map((r) => (
         <div
           key={r.id}
@@ -103,6 +103,6 @@ export default function ChipReview() {
           ))}
         </div>
       ))}
-    </main>
+    </div>
   )
 }

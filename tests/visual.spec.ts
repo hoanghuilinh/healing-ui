@@ -355,7 +355,7 @@ test("visual: blur trang Shadows đúng token", async ({ page }) => {
     const root = getComputedStyle(document.documentElement)
     return [
       ...document.querySelectorAll<HTMLElement>(
-        'section[aria-labelledby="g-Backdrop blur"] li span[style]'
+        'section[aria-labelledby="backdrop-blur"] li span[style]'
       ),
     ].map((el) => {
       const token = el.style.backdropFilter.match(/var\((--[a-z0-9-]+)\)/)?.[1] ?? ""

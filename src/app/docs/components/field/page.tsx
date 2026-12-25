@@ -16,6 +16,7 @@ import {
 } from "@/registry/healing/ui/field"
 import { Checkbox } from "@/registry/healing/ui/checkbox"
 import { Input } from "@/registry/healing/ui/input"
+import { FieldFormDemo } from "@/components/FieldDemos"
 
 export const metadata: Metadata = { title: "Field" }
 
@@ -29,8 +30,23 @@ const PROPS = [
   ["orientation", "vertical · horizontal · responsive (ngang khi FieldGroup rộng từ 28rem)", "vertical"],
   ["size", "sm · md · lg · xl: cỡ chữ gợi ý, lỗi (Text xs, sm, md, lg)", "md"],
   ["invalid", "boolean: Field lỗi; viền ô, dấu *, FieldError đổi theo", "false"],
-  ["disabled", "boolean: khoá control và đổi màu nhãn", "false"],
-  ["name, validate, validationMode", "như Base UI Field: kiểm tra giá trị, hiện lỗi khi nào", "không có"],
+  ["disabled", "boolean: khoá mọi phần bên trong (kể cả nút phụ, Field con) và đổi màu nhãn; FieldSet khoá thì Field bên trong khoá theo", "false"],
+  ["name", "tên của giá trị khi gửi form; mỗi loại ô gửi gì xem bảng Form nhận gì", "không có"],
+  ["validate, validationMode", "như Base UI Field: kiểm tra giá trị, hiện lỗi khi nào", "không có"],
+] as const
+
+const SENT = [
+  ["Input, Textarea, Select, Radio group, Segmented control", "giá trị của ô", ""],
+  ["Input group, Tag input có Select bên trong", "giá trị của ô gõ; Select có name riêng", ""],
+  ["Number input, Slider", "số; Slider hai núm là hai số", ""],
+  ["Date input, Date picker, Calendar", '"2026-10-08", có giờ thì "2026-10-08T09:30", khoảng ngày "2026-10-08/2026-10-12"', ""],
+  ["Time picker, Time slot picker", '"09:30" · "2026-10-08T09:30"', ""],
+  ["Checkbox group, Combobox chọn nhiều", "mảng giá trị", ""],
+  ["Tag input, Toggle group, Chip group", "các giá trị cách nhau dấu phẩy", ""],
+  ["Color picker, Color input", "mã màu", ""],
+  ["Gradient picker, Image fill picker, Fill picker", "dữ liệu của value, dạng JSON", ""],
+  ["Rich text editor", "HTML", ""],
+  ["File upload, Image upload, Wheel picker", "không gửi: ứng dụng tự giữ tệp; Wheel picker đặt name trên từng cột", ""],
 ] as const
 
 const LEGEND_PROPS = [
@@ -87,6 +103,7 @@ export default function FieldPage() {
       accessibility={
         <>
           <li>FieldLabel nối với control bằng for, id tự sinh; FieldDescription, FieldError nối bằng aria-describedby.</li>
+          <li>Component nhiều phần (Rating, Date picker, Input group có Select) cũng tự nối: nhãn là tên của cả nhóm, của ô gõ hoặc của nút mở; phần phụ giữ tên riêng. Bấm nhãn chỉ đưa focus, không đổi giá trị.</li>
           <li>Field lỗi: control có aria-invalid, dòng lỗi được đọc kèm; icon chỉ để nhìn (aria-hidden).</li>
           <li>Khi dòng lỗi hiện, dòng gợi ý được gỡ khỏi trang (như Figma), nên trình đọc chỉ đọc lỗi; cần giữ cả hai thì đặt keepDescription.</li>
           <li>tone warning, success luôn có icon để không chỉ dựa vào màu (WCAG 1.4.1).</li>
@@ -228,6 +245,15 @@ export default function FieldPage() {
 
           <Section
             level={3}
+            id="in-form"
+            title="Trong form"
+            note="Field có name, đặt trong Form của Base UI: mỗi loại ô tự gửi đúng giá trị của nó, thiếu thì focus về ô lỗi đầu tiên."
+          >
+            <FieldFormDemo />
+          </Section>
+
+          <Section
+            level={3}
             id="disabled"
             title="Khoá"
             note="disabled trên Field: ô khoá, nhãn đổi màu; gợi ý giữ màu để vẫn đọc rõ (Figma .Hint text không có trạng thái khoá)."
@@ -245,10 +271,11 @@ export default function FieldPage() {
         { name: "FieldDescription", rows: DESC_PROPS },
         { name: "FieldError", rows: ERROR_PROPS },
         { name: "FieldLegend", rows: LEGEND_PROPS },
+        { name: "Form nhận gì", heads: ["Ô nhập", "Giá trị gửi"], rows: SENT },
       ]}
       shadcnDiff={
         <>
-          <li>Bọc Base UI Field: tự nối nhãn, gợi ý, lỗi với control (shadcn để người dùng tự đặt id).</li>
+          <li>Bọc Base UI Field: tự nối nhãn, gợi ý, lỗi, giá trị với control, kể cả component nhiều phần (shadcn để người dùng tự đặt id).</li>
           <li>Khoảng cách trong Field 6 px (spacing-sm) theo Figma thay cho 12.</li>
           <li>FieldDescription có tone warning, success, icon và nền on-brand; FieldError có icon, size theo Field.</li>
           <li>Khi Field có lỗi đang hiện, dòng gợi ý ẩn (như Figma); shadcn hiện cả hai.</li>

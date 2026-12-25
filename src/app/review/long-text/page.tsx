@@ -887,8 +887,10 @@ const CASES: Record<string, (t: string) => React.ReactNode> = {
 
 export default function LongTextReview() {
   return (
-    <main className="flex flex-col gap-6xl p-3xl">
-      <h1 className="text-display-xs font-semibold text-primary">Chữ dài hơn khung</h1>
+    <div className="flex flex-col gap-6xl p-3xl">
+      <h1 className="text-display-xs font-semibold text-primary">
+        Chữ dài hơn khung
+      </h1>
       {Object.entries(TEXTS).map(([kind, text]) => (
         <section
           key={kind}
@@ -921,6 +923,6 @@ export default function LongTextReview() {
           </div>
         </section>
       ))}
-    </main>
+    </div>
   )
 }

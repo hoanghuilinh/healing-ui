@@ -16,7 +16,7 @@ const INTENT: Record<string, NotificationIntent | undefined> = {
 
 export default function NotificationReview() {
   return (
-    <main className="flex flex-col items-start gap-xl p-xl">
+    <div className="flex flex-col items-start gap-xl p-xl">
       {spec.rows.map((r) => {
         const type = r.variants[0].type
         return (
@@ -44,6 +44,6 @@ export default function NotificationReview() {
           </div>
         )
       })}
-    </main>
+    </div>
   )
 }

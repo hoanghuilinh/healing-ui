@@ -8,7 +8,7 @@
 // - Radius, font: [data-radius], [data-font]. Breakpoint: media query, mobile trước.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { dirname, join } from "node:path"
-import { forcedColorsCss } from "./lib/forced-colors.ts"
+import { DISABLED, forcedColorsCss } from "./lib/forced-colors.ts"
 import {
   loadTokens,
   resolveColor,
@@ -596,7 +596,27 @@ files["theme.css"] =
   "\n}\n\n" +
   `@theme {\n  --breakpoint-*: initial;\n  --breakpoint-tablet: ${bp("--breakpoint-tablet")};\n  --breakpoint-desktop: ${bp("--breakpoint-desktop")};\n}\n\n` +
   hoverOff() +
-  scrollGutter()
+  scrollGutter() +
+  dimOnce()
+
+/**
+ * Khung bị khoá mờ 50%, nút, ô chọn bên trong cũng khoá nên tự mờ thêm lần nữa, còn 25%: nhạt hơn hẳn phần chung quanh, trong khi
+ * Figma làm mờ cả khung một lần. Khai báo @utility trùng tên class của Tailwind là cộng thêm luật cho class đó (như forced-colors.css),
+ * nên mọi component và code của nơi dùng đều đúng mà không phải viết gì. opacity-50 không phải vì bị khoá thì giữ nguyên.
+ */
+function dimOnce() {
+  return `
+/* Phần bị khoá nằm trong khung bị khoá đã mờ: không mờ thêm lần nữa. */
+@utility opacity-50 {
+  &:is(${DISABLED}, :has(> :disabled)) {
+    opacity: var(--dim, 50%);
+    & > * {
+      --dim: 100%;
+    }
+  }
+}
+`
+}
 
 /**
  * Class scroll-gutter: chừa rãnh cho thanh cuộn tự vẽ (Scroll area) ngay từ khung hình đầu. Có cần rãnh hay không thì JavaScript

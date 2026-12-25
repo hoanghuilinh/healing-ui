@@ -77,13 +77,13 @@ function Footer({ v }: { v: V }) {
 export default function DialogReview() {
   return (
     <Dialog>
-      <main className="flex flex-col items-start gap-xl p-xl">
+      <div className="flex flex-col items-start gap-xl p-xl">
         {spec.rows.map((r) => (
           <div key={r.id} id={r.id} data-review-row className="inline-flex w-fit items-start gap-md bg-primary p-xl">
             {(r.variants as V[]).map((v, i) => (v.kind === "header" ? <Header key={i} v={v} /> : <Footer key={i} v={v} />))}
           </div>
         ))}
-      </main>
+      </div>
     </Dialog>
   )
 }

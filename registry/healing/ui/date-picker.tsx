@@ -4,12 +4,14 @@ import * as React from "react"
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
 import { CalendarIcon, ClockIcon } from "@healing-icons/react"
 
+import { FieldOwner, type FieldLink } from "@/registry/healing/lib/field-scope"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
+import { isoDateText, isoRangeText } from "@/registry/healing/lib/time"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
 import { Calendar, type DateRange } from "@/registry/healing/ui/calendar"
 import { Chip, ChipGroup } from "@/registry/healing/ui/chip"
-import { DateInput, isoDateText } from "@/registry/healing/ui/date-input"
+import { DateInput } from "@/registry/healing/ui/date-input"
 import {
   Dialog,
   DialogOverlay,
@@ -47,7 +49,7 @@ import {
 // Figma: Date picker dropdown (1150:16803), .Date picker menu (1150:1925), .Date picker list item (1150:62).
 // Bảng ánh xạ: docs/mapping/date-picker.md. Ghép Popover + Calendar như shadcn (pattern), thêm ô gõ ngày, nút Today, Cancel, Apply.
 // Nút mở: Button secondary có icon lịch; chưa chọn: "Select date" (range: "Select dates"); đã chọn: "Oct 8, 2026" hoặc
-// "Oct 8, 2026 – Oct 14, 2026". Lịch nổi căn mép phải nút, bo 16, viền border-secondary_alt, shadow-xl.
+// "Oct 8, 2026 – Oct 14, 2026". Lịch nổi căn mép phải nút (trong Field: mép trái), bo 16, viền border-secondary_alt, shadow-xl.
 // single (328 rộng): lịch md, hàng ô gõ ngày (MM/DD/YYYY) và nút Today, chân Cancel, Apply chia đôi.
 // range desktop (808): cột preset 152 (Today, Yesterday, This week...; mục chọn nền bg-secondary), hai lịch, mỗi lịch một
 // cột 328 có vạch ngăn; chân: hai Date input nối bằng gạch ngắn, Cancel, Apply. Dưới 1024: một tháng, cột preset thay bằng Select dưới hai ô ngày.
@@ -55,6 +57,7 @@ import {
 // sheet (Figma Date picker sheet 19029:15585): single là một tháng, bấm tháng hoặc năm thì đổi sang bước Select month (Wheel
 // picker); range cao 720, các tháng xếp dọc cuộn được cả khoảng năm, chân ghi khoảng đang chọn và số ngày.
 // Chọn trong lịch chỉ là nháp; Apply mới đổi giá trị, Cancel hoặc Esc giữ giá trị cũ.
+// Trong Field nút mở rộng hết khung như ô nhập: icon và chữ nằm bên trái (như ví dụ của shadcn), lỗi thì viền border-error.
 
 /** Giờ chọn được, dạng 24 giờ "HH:mm"; disabled: đã kín, vẫn hiện nhưng không chọn được. */
 type TimeOption = string | { value: string; disabled?: boolean }
@@ -194,6 +197,8 @@ type DatePickerBaseProps = {
    * Figma Date picker modal) · sheet (Bottom sheet cho di động, Figma Date picker sheet).
    */
   presentation?: "dropdown" | "modal" | "sheet"
+  /** Lịch của dropdown canh theo mép nào của nút. Mặc định mép phải (Figma); trong Field là mép trái, như mọi ô nhập. */
+  align?: "start" | "center" | "end"
   /** Ngày không chọn được (truyền xuống Calendar). */
   isDateDisabled?: (date: Date) => boolean
   /** Ngày có sự kiện: chấm dưới số (truyền xuống Calendar). */
@@ -203,6 +208,8 @@ type DatePickerBaseProps = {
   toYear?: number
   /** Khoá cả nút mở. */
   disabled?: boolean
+  /** Bắt buộc chọn ngày. Dùng trong Field: chưa chọn thì Form báo lỗi và đưa focus về nút mở. */
+  required?: boolean
   today?: Date
   /** Ngôn ngữ của lịch, chữ trên nút và ô gõ ngày. Mặc định theo LabelsProvider, rồi en-US. */
   locale?: string
@@ -210,8 +217,11 @@ type DatePickerBaseProps = {
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
   className?: string
+  /** id của nút mở, để Label htmlFor trỏ tới. Trong Field thì không cần. */
+  id?: string
   /** Nút mở, để form đưa focus về khi báo lỗi. */
   ref?: React.Ref<HTMLButtonElement>
+  /** Tên khi không có nhãn; ngày đang chọn được đọc theo sau. */
   "aria-label"?: string
   "aria-labelledby"?: string
   "aria-describedby"?: string
@@ -227,7 +237,7 @@ type DatePickerSingleProps = DatePickerBaseProps & {
    * value khi đó gồm cả giờ; phải chọn đủ ngày và giờ mới bấm được Apply.
    */
   times?: TimeOption[] | ((date: Date) => TimeOption[])
-  /** Tên khi gửi form: "2026-10-08", có times thì "2026-10-08T10:30". */
+  /** Tên khi gửi form: "2026-10-08", có times thì "2026-10-08T10:30". Trong Field có name thì không cần. */
   name?: string
 }
 
@@ -243,7 +253,7 @@ type DatePickerRangeProps = DatePickerBaseProps & {
   presets?: boolean | Preset[]
   /** Giá trị trùng một khoảng định sẵn thì nút mở hiện tên khoảng ("Last 30 days") thay cho hai ngày. Mặc định false. */
   showPresetName?: boolean
-  /** Tên khi gửi form của ngày đầu, ngày cuối: "2026-10-08". */
+  /** Tên khi gửi form của ngày đầu, ngày cuối: "2026-10-08". Field có name thì gửi cả khoảng: "2026-10-08/2026-10-12". */
   startName?: string
   endName?: string
 }
@@ -496,32 +506,35 @@ function SingleSheet({
   )
 }
 
+/** Nút mở là con trực tiếp của Field thì bị kéo hết khung. Viết bằng CSS để nút lúc trang chưa chạy JavaScript cũng vậy. */
+const IN_FIELD = "[[data-slot=field]>&]:justify-start"
+const INVALID =
+  "before:border-(--color-border-error) hover:before:border-(--color-border-error-hover) focus-visible:shadow-focus-ring-error-shadow-xs-skeuomorphic"
+
 function DatePickerRoot(props: DatePickerProps) {
   const {
     mode = "single",
     size = "xs",
     placeholder,
     presentation = "dropdown",
+    align,
     isDateDisabled,
     hasEvent,
     fromYear,
     toYear,
     disabled,
+    required,
     today: todayProp,
     locale: localeProp,
     open: openProp,
     defaultOpen = false,
     onOpenChange,
     className,
+    id,
     ref,
   } = props
   const labels = useLabels("date-picker", LABELS)
   const locale = useLocale(localeProp)
-  const aria = {
-    "aria-label": props["aria-label"],
-    "aria-labelledby": props["aria-labelledby"],
-    "aria-describedby": props["aria-describedby"],
-  }
   const range = mode === "range"
   const today = React.useMemo(() => {
     const t = todayProp ?? new Date()
@@ -546,7 +559,9 @@ function DatePickerRoot(props: DatePickerProps) {
     )?.(v)
   }
 
+  const popup = React.useRef<HTMLDivElement>(null)
   const timesId = React.useId()
+  const textId = React.useId()
   const [openInner, setOpenInner] = React.useState(defaultOpen)
   const open = openProp ?? openInner
   const [draft, setDraft] = React.useState<Date | DateRange | undefined>(value)
@@ -681,19 +696,6 @@ function DatePickerRoot(props: DatePickerProps) {
     </>
   )
 
-  const triggerButton = (
-    <Button
-      ref={ref}
-      size={size}
-      hierarchy="secondary"
-      iconLeading={<CalendarIcon />}
-      aria-haspopup="dialog"
-      data-slot="date-picker-trigger"
-      data-placeholder={label ? undefined : ""}
-      className={className}
-      {...aria}
-    />
-  )
   const named =
     range && (props as DatePickerRangeProps).showPresetName
       ? presetOf(r)
@@ -702,19 +704,72 @@ function DatePickerRoot(props: DatePickerProps) {
   const triggerText =
     (named && presetLabel(named)) ?? label ?? placeholder ?? selectText
   const dialogLabel = range ? labels.chooseDates : labels.chooseDate
-  const hidden = (name: string | undefined, text: string) =>
-    name ? (
-      <input type="hidden" name={name} value={text} disabled={disabled} />
-    ) : null
-  const formInputs =
-    props.mode === "range" ? (
+
+  /** Nút mở, chung cho ba kiểu khung. */
+  const opener = ({ trigger, frame, ...link }: FieldLink) => {
+    const { id, ...names } = trigger(textId)
+    return {
+      ref,
+      id,
+      disabled: link.disabled,
+      children: <span id={textId}>{triggerText}</span>,
+      render: (
+        <Button
+          size={size}
+          hierarchy="secondary"
+          iconLeading={<CalendarIcon />}
+          aria-haspopup="dialog"
+          data-slot="date-picker-trigger"
+          data-placeholder={label ? undefined : ""}
+          className={cn(IN_FIELD, link.invalid && INVALID, className)}
+          {...names}
+        />
+      ),
+      ...frame,
+    }
+  }
+  const formInputs = ({ input, disabled }: FieldLink) => {
+    const hidden = (name: string | undefined, date?: Date) =>
+      name ? (
+        <input
+          type="hidden"
+          name={name}
+          value={isoDateText(date)}
+          disabled={disabled}
+        />
+      ) : null
+    return (
       <>
-        {hidden(props.startName, isoDateText(r.from))}
-        {hidden(props.endName, isoDateText(r.to))}
+        {input}
+        {props.mode === "range" ? (
+          <>
+            {hidden(props.startName, r.from)}
+            {hidden(props.endName, r.to)}
+          </>
+        ) : null}
       </>
-    ) : (
-      hidden(props.name, isoDateText(value as Date | undefined, !!times))
     )
+  }
+  const field = (draw: (link: FieldLink) => React.ReactElement) => (
+    <FieldOwner
+      id={id}
+      aria-label={props["aria-label"]}
+      aria-labelledby={props["aria-labelledby"]}
+      aria-describedby={props["aria-describedby"]}
+      name={props.mode === "range" ? undefined : props.name}
+      value={
+        range
+          ? isoRangeText(r)
+          : isoDateText(value as Date | undefined, !!times)
+      }
+      required={required}
+      disabled={disabled}
+      // Khoảng ngày bắt buộc mà mới có ngày đầu.
+      problem={required && r.from && !r.to ? labels.selectEnd : ""}
+    >
+      {draw}
+    </FieldOwner>
+  )
 
   const timeSelect = times ? (
     <Select
@@ -750,16 +805,16 @@ function DatePickerRoot(props: DatePickerProps) {
       day: "numeric",
       year: thisYear ? undefined : "numeric",
     })
-    return (
+    return field((link) => (
       <Drawer side="bottom" open={open} onOpenChange={setOpen}>
-        <DrawerTrigger disabled={disabled} render={triggerButton}>
-          {triggerText}
-        </DrawerTrigger>
-        {formInputs}
+        <DrawerTrigger {...opener(link)} />
+        {formInputs(link)}
         <DrawerContent
           type="sheet"
           data-slot="date-picker-content"
           className={range ? "h-180" : undefined}
+          onFocus={link.frame.onFocus}
+          onBlur={link.frame.onBlur}
         >
           {range ? (
             <>
@@ -840,7 +895,7 @@ function DatePickerRoot(props: DatePickerProps) {
           )}
         </DrawerContent>
       </Drawer>
-    )
+    ))
   }
 
   const dateField = (className: string) => (
@@ -1064,19 +1119,29 @@ function DatePickerRoot(props: DatePickerProps) {
     )
   const shell =
     "overflow-hidden rounded-2xl bg-primary text-sm text-primary shadow-xl inset-ring inset-ring-(--color-border-secondary-alt) outline-none"
+  // Mở ra là đứng ở ngày đang chọn (chưa chọn thì hôm nay), phím mũi tên đi được ngay: mẫu hộp chọn ngày của WAI-ARIA. Mở bằng chạm
+  // thì focus nằm ở khung, như mọi phần nổi của Base UI.
+  const firstFocus = (openedBy: string) =>
+    openedBy === "touch"
+      ? popup.current
+      : (popup.current?.querySelector<HTMLElement>(
+          '[data-day][tabindex="0"]'
+        ) ?? true)
 
   if (presentation === "modal") {
-    return (
+    return field((link) => (
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogTrigger disabled={disabled} render={triggerButton}>
-          {triggerText}
-        </DialogTrigger>
-        {formInputs}
+        <DialogTrigger {...opener(link)} />
+        {formInputs(link)}
         <DialogPortal>
           <DialogOverlay />
           <DialogPrimitive.Popup
+            ref={popup}
+            initialFocus={firstFocus}
             data-slot="date-picker-content"
             aria-label={dialogLabel}
+            onFocus={link.frame.onFocus}
+            onBlur={link.frame.onBlur}
             className={cn(
               shell,
               "fixed top-1/2 left-1/2 z-50 max-h-[calc(100dvh-2rem)] max-w-[calc(100vw-2rem)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto",
@@ -1087,19 +1152,21 @@ function DatePickerRoot(props: DatePickerProps) {
           </DialogPrimitive.Popup>
         </DialogPortal>
       </Dialog>
-    )
+    ))
   }
 
-  return (
+  return field((link) => (
     <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger disabled={disabled} render={triggerButton}>
-        {triggerText}
-      </PopoverTrigger>
-      {formInputs}
+      <PopoverTrigger {...opener(link)} />
+      {formInputs(link)}
       <PopoverContent
-        align="end"
+        ref={popup}
+        initialFocus={firstFocus}
+        align={align ?? (link.linked ? "start" : "end")}
         data-slot="date-picker-content"
         aria-label={dialogLabel}
+        onFocus={link.frame.onFocus}
+        onBlur={link.frame.onBlur}
         className={cn(
           shell,
           "w-auto max-w-[calc(100vw-2rem)] gap-0 border-0 p-0"
@@ -1108,7 +1175,7 @@ function DatePickerRoot(props: DatePickerProps) {
         {panel}
       </PopoverContent>
     </Popover>
-  )
+  ))
 }
 
 // "Hôm nay" đọc giờ máy, Next (Cache Components) không cho đọc khi dựng trang tĩnh nếu không có Suspense: bọc sẵn ở đây.
@@ -1122,7 +1189,7 @@ function DatePicker(props: DatePickerProps) {
           size={props.size ?? "xs"}
           iconLeading={<CalendarIcon />}
           disabled
-          className={props.className}
+          className={cn(IN_FIELD, props.className)}
         >
           {props.placeholder ??
             (props.mode === "range" ? labels.selectDates : labels.selectDate)}

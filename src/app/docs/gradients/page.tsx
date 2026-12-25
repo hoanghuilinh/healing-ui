@@ -3,6 +3,7 @@ import type { ReactNode } from "react"
 
 import { BookmarkIcon } from "@healing-icons/react"
 
+import { Section } from "@/components/DocSection"
 import { ThemeScope } from "@/components/ThemeScope"
 import gradientTokens from "@/lib/generated/gradient-tokens.json"
 import { cn } from "@/registry/healing/lib/utils"
@@ -12,15 +13,6 @@ export const metadata: Metadata = { title: "Gradients" }
 
 type GradientToken = (typeof gradientTokens)[number]
 
-const GROUPS = ["Brand", "Neutral", "Overlay", "Chung"]
-const GROUP_NOTE: Record<string, string> = {
-  Brand: "Màu gắn 1. Brand Scale: đổi theo data-brand.",
-  Neutral: "Màu gắn 2. Neutral Scale: đổi theo data-neutral.",
-  Overlay:
-    "Đặt trên ảnh, video. Không đổi theo giao diện sáng, tối vì ảnh không đổi.",
-  Chung:
-    "Viền nền đậm của nút (style nút): trắng 12% xuống 0%, chỉ thấy trên nền đậm nên ô mẫu đặt trên bg-brand-solid.",
-}
 // Gradient trên ảnh: vẽ ở đúng chỗ dùng (ảnh sáng, chữ trắng, thẻ kính), kèm cách dùng.
 const OVERLAY_USE: Record<string, { use: string; sample: ReactNode }> = {
   "--gradient-overlay-border": {
@@ -97,6 +89,29 @@ function Swatch({ token }: { token: GradientToken }) {
   )
 }
 
+/** title là tên nhóm trong gradient-tokens.json. */
+function Group({
+  id,
+  title,
+  note,
+}: {
+  id: string
+  title: string
+  note: string
+}) {
+  const tokens = gradientTokens.filter((t) => t.group === title)
+  const Item = title === "Overlay" ? OverlaySwatch : Swatch
+  return (
+    <Section id={id} title={title} count={tokens.length} note={note}>
+      <ul className="grid grid-cols-1 gap-xl tablet:grid-cols-2 desktop:grid-cols-3">
+        {tokens.map((t) => (
+          <Item key={t.cssVar} token={t} />
+        ))}
+      </ul>
+    </Section>
+  )
+}
+
 export default function GradientsPage() {
   return (
     <div className="flex flex-col gap-6xl py-7xl">
@@ -112,36 +127,26 @@ export default function GradientsPage() {
 
       <ThemeScope>
         <div className="flex flex-col gap-6xl">
-          {GROUPS.map((g) => {
-            const tokens = gradientTokens.filter((t) => t.group === g)
-            if (!tokens.length) return null
-            return (
-              <section
-                key={g}
-                className="flex flex-col gap-xl"
-                aria-labelledby={`g-${g}`}
-              >
-                <div className="flex flex-col gap-xs">
-                  <h2 id={`g-${g}`} className="text-lg font-semibold">
-                    {g}{" "}
-                    <span className="text-sm font-normal text-tertiary">
-                      ({tokens.length})
-                    </span>
-                  </h2>
-                  <p className="text-sm text-tertiary">{GROUP_NOTE[g]}</p>
-                </div>
-                <ul className="grid grid-cols-1 gap-xl tablet:grid-cols-2 desktop:grid-cols-3">
-                  {tokens.map((t) =>
-                    g === "Overlay" ? (
-                      <OverlaySwatch key={t.cssVar} token={t} />
-                    ) : (
-                      <Swatch key={t.cssVar} token={t} />
-                    )
-                  )}
-                </ul>
-              </section>
-            )
-          })}
+          <Group
+            id="brand"
+            title="Brand"
+            note="Màu gắn 1. Brand Scale: đổi theo data-brand."
+          />
+          <Group
+            id="neutral"
+            title="Neutral"
+            note="Màu gắn 2. Neutral Scale: đổi theo data-neutral."
+          />
+          <Group
+            id="overlay"
+            title="Overlay"
+            note="Đặt trên ảnh, video. Không đổi theo giao diện sáng, tối vì ảnh không đổi."
+          />
+          <Group
+            id="shared"
+            title="Chung"
+            note="Viền nền đậm của nút (style nút): trắng 12% xuống 0%, chỉ thấy trên nền đậm nên ô mẫu đặt trên bg-brand-solid."
+          />
         </div>
       </ThemeScope>
     </div>

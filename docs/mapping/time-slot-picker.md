@@ -19,3 +19,7 @@ So ảnh desktop, mobile: khớp. Vạch dọc ở mép phải đầu cột tron
 ## Bố cục theo khung (25/12/2026, Claude tự duyệt theo A13)
 
 Như [Event calendar](event-calendar.md): hai bố cục đều có trong HTML, CSS ẩn phần không dùng, nên trang vẽ đúng ngay từ máy chủ và picker đặt trong cột hẹp trên màn rộng dùng bản mobile.
+
+## Trong form (25/12/2026, Claude tự duyệt theo A13)
+
+- `name` gửi "2026-10-09T09:30"; `required`, `disabled` và tên nhóm (`aria-label`, nhãn của Field) như các ô khác.

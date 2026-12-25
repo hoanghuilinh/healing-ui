@@ -58,6 +58,13 @@ export const RULES: Rule[] = [
     pattern: /(?<![\w@-])(max-)?(sm|md|lg|xl|2xl):[a-z[*!_(-]/,
   },
   {
+    // layout.tsx đã bọc mọi trang trong <main id="main">: trang có hai main thì trình đọc màn hình nhảy nhầm chỗ, id trỏ sai.
+    name: "Thẻ main thứ hai (layout đã có main, dùng div)",
+    roots: ["src/app/review"],
+    ext: /\.tsx$/,
+    pattern: /<main\b/,
+  },
+  {
     name: "lucide-react (chỉ dùng @healing-icons/react)",
     roots: ["registry", "src", "package.json"],
     ext: /./,

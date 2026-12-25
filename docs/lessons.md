@@ -134,7 +134,7 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **Quên `PW_CHROMIUM_PATH` thì Playwright báo thiếu chrome-headless-shell.** Đừng `playwright install`; đặt `PW_CHROMIUM_PATH=/opt/pw-browsers/chromium` cho mọi lệnh Playwright trong phiên.
 
 - **Thêm mục trang docs mà quên sinh lại doc-sections (16/12/2026).** PR #77 thêm mục Dropdown, Help icon vào trang Input group, CI dừng ở `mapping:build` vì `src/lib/generated/doc-sections.ts` (dữ liệu search) lệch. Nguyên nhân: chạy lint, typecheck, test lẻ thay vì `pnpm check`. Cách tránh: thêm hay đổi `Section` ở trang docs thì chạy `pnpm mapping:build`, hoặc chạy `pnpm check` trước khi đẩy.
-- **Field gắn cùng id cho mọi ô bên trong (16/12/2026).** Bọc Field quanh InputGroup có Select trong addon: Base UI Field đặt cùng id và aria-labelledby cho cả ô Select và ô nhập (id trùng, nhãn đọc sai ô). Nhóm có hai điều khiển thì dùng Label htmlFor trỏ ô nhập, ô Select có aria-label riêng.
+- **Field gắn cùng id cho mọi ô bên trong (16/12/2026).** Bọc Field quanh InputGroup có Select trong addon: Base UI Field đặt cùng id và aria-labelledby cho cả ô Select và ô nhập (id trùng, nhãn đọc sai ô). Nhóm có hai điều khiển thì dùng Label htmlFor trỏ ô nhập, ô Select có aria-label riêng. **Đã hết từ 25/12/2026:** component tự tách phần phụ (`lib/field-scope.tsx`), bọc Field được.
 
 ## GitHub, quyền, phiên cloud
 
@@ -453,3 +453,27 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **Test đã đỏ sẵn thì phá code thấy đỏ không chứng minh được gì.** Chạy bản nguyên trước.
 - **Trước khi ghi "khác shadcn" thì đọc mã của shadcn.** Combobox của shadcn cho xuống dòng, chỉ Select giữ một dòng.
 - **Ảnh so của CI vẽ chữ có màu ở rìa (LCD)**: máy này làm được y hệt bằng `channel: "chromium"` và một tệp cấu hình font, nên biết trước ảnh nào sẽ đổi.
+
+## 25/12/2026: nhãn, giá trị và khoá của mọi ô nhập
+
+- **Một trang có đủ mọi loại ô nhập trong Field, đọc qua cây trợ năng**, tìm ra trong một lần chạy những lỗi mà 168 trang component không cho thấy: 60 loại ô, nhiều loại nhãn trỏ sai phần.
+- **In ra đúng những gì Form nhận.** Nhìn màn hình thì đúng, nhưng form nhận đơn vị tiền thay cho số tiền, năm trên lịch thay cho ngày, giờ mà mất ngày.
+- **Mọi ô Base UI trong một Field nhận chung một id.** Bấm nhãn là bấm lựa chọn đầu tiên. Để component ngoài cùng đánh dấu "mọi thứ bên trong là phần phụ" một lần, không bọc từng ô bằng tay.
+- **Khoá hoặc báo lỗi cả trang bằng một nút** là thấy ngay phần nào bị bỏ quên. Thử phần bị khoá bằng cả chuột: ô chỉ đọc prop `disabled` của mình thì vẫn chạy khi Field khoá.
+- **Hai lớp cùng mờ 50% thì chữ còn 25%.** Sửa một chỗ trong token (`opacity-50`), không sửa từng component. Figma mờ hai lần thì sửa cả Figma.
+- **`inert` trên cả khung làm nó biến mất với trình đọc màn hình.** Đặt ở phần bên trong, để nhóm và giá trị đọc được.
+- **`aria-label` có thể rơi vào một `div` không có vai trò**: không báo lỗi gì, cũng không ai nghe thấy. TypeScript bỏ qua thuộc tính có dấu gạch nối. Đọc cây trợ năng.
+- **Nhãn đặt lên nút thì thay mất chữ của nút.** Nút chọn ngày phải nối nhãn với ngày bằng `aria-labelledby`.
+- **`aria-label` mặc định âm thầm đè lên Label đang thấy.** Muốn có tên dự phòng thì để `placeholder` làm việc đó.
+- **Tên mà Base UI chỉ biết sau khi hydrate thì không được dùng để quyết định vẽ gì.** Quyết theo context.
+- **Kiểm id ngay khi trang vừa tải thì báo nhầm**: nhãn nối xong chậm hơn tới một giây. Đo lặp lại tới khi ổn.
+- **Ghép vài component thành một form thật** lộ thêm hai lỗi: lịch lệch mép với ô, mở bằng phím thì focus đứng ở nút lùi tháng và tooltip che mất nút mở.
+- **Đo cả trạng thái lỗi trong Figma.** Icon lỗi 20 px thay vì 16 nằm đó từ đầu, không test nào đo.
+- **So chỗ của từng phần trước và sau một thay đổi lớn, trên mọi trang**: tìm được bốn chỗ lệch ngoài ý muốn mà test không thấy.
+- **Thêm phần tử đầu tiên vào một cột flex là đổi đường chân chữ của cả control**: hàng canh theo chân chữ bị lệch 10 px.
+- **Test bấm phím ngay sau khi mở menu trượt một lần trong vài trăm lần.** Đo với nhiều độ trễ để biết lỗi ở component hay ở test, rồi chờ đúng trạng thái (focus đã vào menu), không thêm thời gian chờ.
+- **Sửa xong gốc thì tìm các chỗ né lỗi cũ** (`grep` câu "không bọc Field vì"): sáu block còn tự nối tay.
+- **Trước khi ghi giá trị mặc định vào docs thì đọc code.** Hai câu viết theo trí nhớ đều sai.
+- **Xem trang docs ở cỡ điện thoại.** Mẫu chữ ở trang Typography bị cắt còn "A…", khối mã dài chạy dưới nút chép.
+- **Tìm thử bằng đúng chữ người Việt sẽ gõ.** Trang Colors, Typography không ra với "màu", "phông chữ".
+- **Script khởi động lại server chỉ tắt server của chính nó.** Tắt theo tên làm mất cả server mà test khác đang dùng.

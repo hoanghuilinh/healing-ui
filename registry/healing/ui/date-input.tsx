@@ -3,9 +3,12 @@
 import * as React from "react"
 import { CalendarIcon } from "@healing-icons/react"
 
+import { FieldOwner, FieldSide } from "@/registry/healing/lib/field-scope"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import {
   formatTime,
+  isoDateText,
+  isoRangeText,
   parseTime,
   timeFormatOf,
   toTime,
@@ -135,12 +138,6 @@ function maskDateText(typed: string, prev: string, locale: string) {
 const sameDay = (a?: Date, b?: Date) =>
   a && b ? a.toDateString() === b.toDateString() : a === b
 const timeOf = (d: Date) => toTime(d.getHours(), d.getMinutes())
-
-/** "2026-10-08" hoặc "2026-10-08T10:30", như input type=date và datetime-local gửi đi. */
-const isoDateText = (d?: Date, withTime = false) =>
-  d
-    ? `${pad(d.getFullYear(), 4)}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}${withTime ? `T${timeOf(d)}` : ""}`
-    : ""
 
 type DateTextOptions = {
   value?: Date
@@ -333,6 +330,8 @@ function DateInput(props: DateInputProps) {
 
   const firstRef = React.useRef<HTMLInputElement>(null)
   const lastRef = React.useRef<HTMLInputElement>(null)
+  // Ô ẩn mang giá trị cho Field; null khi đứng ngoài Field.
+  const ownerRef = React.useRef<HTMLInputElement>(null)
   React.useImperativeHandle(ref, () => firstRef.current!, [])
 
   const { order, separator } = datePattern(locale)
@@ -341,9 +340,10 @@ function DateInput(props: DateInputProps) {
   const wrongTime = labels.invalidTime(
     formatTime("09:30", timeFormat, labels, locale)
   )
-  /** Câu lỗi của ô đầu và ô cuối. done: đã rời khung (hoặc Enter), nửa còn thiếu của ngày giờ thành lỗi. */
+  /** Câu lỗi của ô đầu và ô cuối. done: đã rời khung (hoặc Enter), nửa còn thiếu của một cặp phải có đủ thành lỗi. */
   const problems = (a: Entry, b: Entry, done: boolean) => {
-    const lone = showTime && done && !a.wrong && !b.wrong
+    const pair = showTime || (range && required)
+    const lone = pair && done && !a.wrong && !b.wrong
     const backwards = range && a.value && b.value && b.value < a.value
     return [
       a.wrong || (lone && !a.value && b.value) ? wrongDate : "",
@@ -360,8 +360,9 @@ function DateInput(props: DateInputProps) {
   const [firstProblem, lastProblem] = problems(first, last, done)
   const report = ([a, b]: string[]) => {
     firstRef.current?.setCustomValidity(a)
-    // Field chỉ xét ô cuối của khung, nên ô cuối mang cả lỗi của ô đầu.
-    lastRef.current?.setCustomValidity(b || a)
+    ownerRef.current?.setCustomValidity(a || b)
+    // Field.Root của Base UI (không có ô ẩn) chỉ xét ô cuối của khung, nên ô cuối mang cả lỗi của ô đầu.
+    lastRef.current?.setCustomValidity(b || (ownerRef.current ? "" : a))
   }
   React.useLayoutEffect(() => report([firstProblem, lastProblem]))
 
@@ -382,12 +383,10 @@ function DateInput(props: DateInputProps) {
   }
   const shared = {
     type: "text",
-    disabled,
     readOnly,
     required,
     autoComplete: "off",
     spellCheck: false,
-    "aria-describedby": props["aria-describedby"],
     onBlur: (e: Parameters<NonNullable<InputGroupInputProps["onBlur"]>>[0]) => {
       // Sang ô kia trong cùng khung mà chữ không sai: Field chưa xét vội, ô kia còn chưa kịp gõ.
       const frame = e.currentTarget.closest("[data-date-input]")
@@ -398,99 +397,143 @@ function DateInput(props: DateInputProps) {
         e.preventBaseUIHandler()
     },
   } as const
-  const hidden = (name: string | undefined, text: string) =>
+  const hidden = (name: string | undefined, text: string, disabled: boolean) =>
     name ? (
       <input type="hidden" name={name} value={text} disabled={disabled} />
     ) : null
 
   return (
-    <InputGroup
-      size={size}
+    <FieldOwner
+      id={single?.id}
+      aria-label={props["aria-label"]}
+      aria-labelledby={props["aria-labelledby"]}
+      aria-describedby={props["aria-describedby"]}
+      name={single?.name}
+      value={range ? isoRangeText(span) : isoDateText(date, showTime)}
+      draft={[first.text, range || showTime ? last.text : ""].join(" ").trim()}
+      required={required && !readOnly}
       disabled={disabled}
-      data-date-input=""
-      data-mode={range ? "range" : "single"}
-      aria-label={range?.["aria-label"]}
-      aria-labelledby={range?.["aria-labelledby"]}
-      className={cn(readOnly && "bg-secondary shadow-none", className)}
-      onChangeCapture={(e) => {
-        const input = e.target as HTMLInputElement
-        const { isComposing } = e.nativeEvent as InputEvent
-        edit(input, input.value, isComposing)
-      }}
-      onCompositionEndCapture={(e) =>
-        edit(e.target, (e.target as HTMLInputElement).value)
+      problem={firstProblem || lastProblem}
+      inputRef={ownerRef}
+      // Form còn lỗi: về đúng ô sai hoặc ô còn trống.
+      focus={() =>
+        [firstRef.current, lastRef.current].find(
+          (input) => input && !(input.value && input.validity.valid)
+        ) ?? firstRef.current
       }
-      onBlurCapture={(e) => {
-        const frame = e.currentTarget
-        // Đổi cửa sổ trình duyệt thì ô vẫn là phần tử đang focus: để yên cho gõ tiếp.
-        // Phần nằm ngoài khung (lịch mở từ nút trong children) cũng không tính.
-        if (document.activeElement === e.target || !frame.contains(e.target))
-          return
-        settle(e.target, !frame.contains(e.relatedTarget))
-      }}
-      onKeyDownCapture={(e) => {
-        const typing =
-          e.target === firstRef.current || e.target === lastRef.current
-        if (typing && e.key === "Enter" && !e.nativeEvent.isComposing)
-          settle(e.target, true)
-      }}
     >
-      {showIcon ? (
-        <InputGroupAddon>
-          <CalendarIcon aria-hidden />
-        </InputGroupAddon>
-      ) : null}
-      <InputGroupInput
-        {...shared}
-        ref={firstRef}
-        id={single?.id}
-        autoComplete={single?.autoComplete ?? "off"}
-        inputMode="numeric"
-        placeholder={pattern}
-        value={first.text}
-        aria-label={
-          range ? (range.startLabel ?? labels.start) : single?.["aria-label"]
-        }
-        aria-labelledby={single?.["aria-labelledby"]}
-        aria-invalid={
-          invalid ||
-          !!firstProblem ||
-          lastProblem === labels.endBeforeStart ||
-          undefined
-        }
-        // Có ô thứ hai: ô đầu rộng vừa chữ. htmlSize là bề rộng ở trình duyệt chưa có field-sizing.
-        htmlSize={range || showTime ? 11 : undefined}
-        className={
-          range || showTime
-            ? "field-sizing-content w-auto min-w-0 flex-none pr-0!"
-            : undefined
-        }
-      />
-      {range || showTime ? (
-        <>
-          <InputGroupText aria-hidden className="px-md text-quaternary">
-            –
-          </InputGroupText>
-          <InputGroupInput
-            {...shared}
-            ref={lastRef}
-            // 12 giờ cần gõ được AM, PM; còn lại bàn phím số là đủ.
-            inputMode={showTime && timeFormat === "12h" ? "text" : "numeric"}
-            placeholder={showTime ? "00:00" : pattern}
-            value={last.text}
-            aria-label={range ? (range.endLabel ?? labels.end) : labels.time}
-            // Trong Field: nhãn của Field là tên ô đầu, ô này giữ tên riêng.
-            aria-labelledby={undefined}
-            aria-invalid={invalid || !!lastProblem || undefined}
-            className="pl-0!"
-          />
-        </>
-      ) : null}
-      {children}
-      {hidden(single?.name, isoDateText(date, showTime))}
-      {hidden(range?.startName, isoDateText(span?.from))}
-      {hidden(range?.endName, isoDateText(span?.to))}
-    </InputGroup>
+      {({ disabled, attrs, typed, input, frame }) => (
+        <InputGroup
+          {...frame}
+          size={size}
+          disabled={disabled}
+          data-date-input=""
+          data-mode={range ? "range" : "single"}
+          aria-label={range ? attrs["aria-label"] : undefined}
+          aria-labelledby={range ? attrs["aria-labelledby"] : undefined}
+          className={cn(readOnly && "bg-secondary shadow-none", className)}
+          onChangeCapture={(e) => {
+            const input = e.target as HTMLInputElement
+            const { isComposing } = e.nativeEvent as InputEvent
+            edit(input, input.value, isComposing)
+          }}
+          onCompositionEndCapture={(e) =>
+            edit(e.target, (e.target as HTMLInputElement).value)
+          }
+          onBlurCapture={(e) => {
+            const frame = e.currentTarget
+            // Đổi cửa sổ trình duyệt thì ô vẫn là phần tử đang focus: để yên cho gõ tiếp.
+            // Phần nằm ngoài khung (lịch mở từ nút trong children) cũng không tính.
+            if (
+              document.activeElement === e.target ||
+              !frame.contains(e.target)
+            )
+              return
+            settle(e.target, !frame.contains(e.relatedTarget))
+          }}
+          onKeyDownCapture={(e) => {
+            const typing =
+              e.target === firstRef.current || e.target === lastRef.current
+            if (typing && e.key === "Enter" && !e.nativeEvent.isComposing)
+              settle(e.target, true)
+          }}
+        >
+          {showIcon ? (
+            <InputGroupAddon>
+              <CalendarIcon aria-hidden />
+            </InputGroupAddon>
+          ) : null}
+          <FieldSide>
+            <InputGroupInput
+              {...shared}
+              {...typed}
+              // Khoảng ngày: nhãn là tên của cả nhóm, từng ô có tên riêng.
+              {...(range && {
+                "aria-label": range.startLabel ?? labels.start,
+                "aria-labelledby": undefined,
+              })}
+              ref={firstRef}
+              disabled={disabled}
+              autoComplete={single?.autoComplete ?? "off"}
+              inputMode="numeric"
+              placeholder={pattern}
+              value={first.text}
+              aria-invalid={
+                invalid ||
+                !!firstProblem ||
+                lastProblem === labels.endBeforeStart ||
+                (!lastProblem && typed["aria-invalid"]) ||
+                undefined
+              }
+              // Có ô thứ hai: ô đầu rộng vừa chữ. htmlSize là bề rộng ở trình duyệt chưa có field-sizing.
+              htmlSize={range || showTime ? 11 : undefined}
+              className={
+                range || showTime
+                  ? "field-sizing-content w-auto min-w-0 flex-none pr-0!"
+                  : undefined
+              }
+            />
+          </FieldSide>
+          {range || showTime ? (
+            <>
+              <InputGroupText aria-hidden className="px-md text-quaternary">
+                –
+              </InputGroupText>
+              <FieldSide>
+                <InputGroupInput
+                  {...shared}
+                  ref={lastRef}
+                  disabled={disabled}
+                  // 12 giờ cần gõ được AM, PM; còn lại bàn phím số là đủ.
+                  inputMode={
+                    showTime && timeFormat === "12h" ? "text" : "numeric"
+                  }
+                  placeholder={showTime ? "00:00" : pattern}
+                  value={last.text}
+                  aria-label={
+                    range ? (range.endLabel ?? labels.end) : labels.time
+                  }
+                  // Trong Field: nhãn của Field là tên ô đầu, ô này giữ tên riêng.
+                  aria-labelledby={undefined}
+                  aria-describedby={typed["aria-describedby"]}
+                  aria-invalid={
+                    invalid ||
+                    !!lastProblem ||
+                    (!firstProblem && typed["aria-invalid"]) ||
+                    undefined
+                  }
+                  className="pl-0!"
+                />
+              </FieldSide>
+            </>
+          ) : null}
+          {children}
+          {input}
+          {hidden(range?.startName, isoDateText(span?.from), disabled)}
+          {hidden(range?.endName, isoDateText(span?.to), disabled)}
+        </InputGroup>
+      )}
+    </FieldOwner>
   )
 }
 

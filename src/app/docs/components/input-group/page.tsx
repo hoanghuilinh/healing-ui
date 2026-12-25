@@ -128,7 +128,7 @@ export default function InputGroupPage() {
       composition={COMPOSITION}
       accessibility={
         <>
-          <li>InputGroup có role group; ô bên trong vẫn cần nhãn (FieldLabel, Label với htmlFor, hoặc aria-label).</li>
+          <li>InputGroup có role group; ô bên trong vẫn cần nhãn (FieldLabel, Label với htmlFor, hoặc aria-label). Trong Field, nhãn thuộc về ô gõ; Select, nút đứng cạnh có tên riêng (aria-label).</li>
           <li>Icon chỉ để nhìn (aria-hidden sẵn). Chữ tiền tố, hậu tố quan trọng (đơn vị, tên miền) nên có trong nhãn hoặc chữ gợi ý.</li>
           <li>Nút chỉ có icon phải có accessibleLabel; nút bật tắt (hiện mật khẩu) dùng aria-pressed và giữ nguyên tên.</li>
           <li>Bấm vào chỗ trống của addon thì focus ô. Vòng focus của khung chỉ hiện khi ô được focus; nút có vòng focus riêng.</li>

@@ -23,3 +23,7 @@ Khung auto layout ngang, không padding, khe 4 (spacing-xs), không nền, khôn
 ## Lên Stable (17/12/2026)
 
 Trang so Figma và code 2 hàng (single, multiple; 4 size): https://claude.ai/artifact/4WPab2o2QD9PXFNkFwFgmd. Lần chụp đầu: icon nút bật trong Figma còn fg-quaternary (mất màu fg-secondary của Toggle pressed sau khi đổi icon), icon text-underline có lớp "color (Stroke)" đen chưa gắn biến. Figma CS-117 gắn lại màu theo trạng thái nút; sau đó khớp, code không đổi. Claude tự duyệt theo A13.
+
+## Trong form (25/12/2026, Claude tự duyệt theo A13)
+
+- `name`, `required`: gửi các giá trị đang bật, cách nhau dấu phẩy. Trong Field thì nhãn là tên của nhóm; bấm nhãn chỉ đưa focus.

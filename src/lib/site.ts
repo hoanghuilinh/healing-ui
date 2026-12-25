@@ -15,6 +15,8 @@ export type NavItem = {
   label: string
   /** Không có href: component chưa có trang, sidebar ghi "Coming soon". */
   href?: string
+  /** Từ khoá cho search, tiếng Việt và tiếng Anh. Component lấy ở mục 16 bảng mapping nên không khai báo ở đây. */
+  keywords?: readonly string[]
 }
 export type NavGroup = { title: string; items: readonly NavItem[] }
 
@@ -44,22 +46,118 @@ export const DOCS_NAV: readonly NavGroup[] = [
   {
     title: "Get Started",
     items: [
-      { href: "/docs", label: "Introduction" },
-      { href: "/docs/installation", label: "Installation" },
-      { href: "/docs/theming", label: "Theming" },
-      { href: "/docs/language", label: "Language" },
-      { href: "/docs/accessibility", label: "Accessibility" },
+      {
+        href: "/docs",
+        label: "Introduction",
+        keywords: ["giới thiệu", "bắt đầu", "tổng quan", "getting started"],
+      },
+      {
+        href: "/docs/installation",
+        label: "Installation",
+        keywords: [
+          "cài đặt",
+          "thêm vào dự án",
+          "shadcn cli",
+          "registry",
+          "npm",
+          "pnpm",
+          "yarn",
+          "bun",
+        ],
+      },
+      {
+        href: "/docs/theming",
+        label: "Theming",
+        keywords: [
+          "chủ đề",
+          "giao diện tối",
+          "dark mode",
+          "màu thương hiệu",
+          "brand color",
+          "token",
+          "biến css",
+        ],
+      },
+      {
+        href: "/docs/language",
+        label: "Language",
+        keywords: [
+          "ngôn ngữ",
+          "tiếng việt",
+          "tiếng nhật",
+          "bản dịch",
+          "i18n",
+          "locale",
+        ],
+      },
+      {
+        href: "/docs/accessibility",
+        label: "Accessibility",
+        keywords: [
+          "trợ năng",
+          "tiếp cận",
+          "a11y",
+          "wcag",
+          "trình đọc màn hình",
+          "screen reader",
+          "bàn phím",
+        ],
+      },
     ],
   },
   {
     title: "Foundations",
     items: [
-      { href: "/docs/colors", label: "Colors" },
-      { href: "/docs/gradients", label: "Gradients" },
-      { href: "/docs/typography", label: "Typography" },
-      { href: "/docs/spacing", label: "Spacing" },
-      { href: "/docs/radius", label: "Radius" },
-      { href: "/docs/shadows", label: "Shadows" },
+      {
+        href: "/docs/colors",
+        label: "Colors",
+        keywords: ["màu", "màu sắc", "bảng màu", "palette", "tương phản màu"],
+      },
+      {
+        href: "/docs/gradients",
+        label: "Gradients",
+        keywords: ["chuyển màu", "dải màu"],
+      },
+      {
+        href: "/docs/typography",
+        label: "Typography",
+        keywords: [
+          "kiểu chữ",
+          "cỡ chữ",
+          "phông chữ",
+          "font",
+          "text style",
+          "letter spacing",
+        ],
+      },
+      {
+        href: "/docs/spacing",
+        label: "Spacing",
+        keywords: [
+          "khoảng cách",
+          "padding",
+          "margin",
+          "gap",
+          "chiều cao ô nhập",
+        ],
+      },
+      {
+        href: "/docs/radius",
+        label: "Radius",
+        keywords: ["bo góc", "border radius", "rounded"],
+      },
+      {
+        href: "/docs/shadows",
+        label: "Shadows",
+        keywords: [
+          "đổ bóng",
+          "elevation",
+          "box shadow",
+          "vòng focus",
+          "làm mờ nền",
+          "blur",
+        ],
+      },
     ],
   },
   { title: "Components", items: fromMapping("components") },

@@ -3,6 +3,7 @@
 import * as React from "react"
 import { Slider as SliderPrimitive } from "@base-ui/react/slider"
 
+import { FieldSide, useFieldGroup } from "@/registry/healing/lib/field-scope"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
@@ -97,6 +98,7 @@ function Slider({
   className,
   "aria-label": ariaLabel,
   "aria-labelledby": ariaLabelledBy,
+  "aria-describedby": describedBy,
   ...props
 }: SliderProps) {
   // Không truyền thì theo LabelsProvider: để trống, server và trình duyệt viết số mỗi nơi một kiểu.
@@ -107,6 +109,9 @@ function Slider({
   const t = TONE[tone]
   const initial = value ?? defaultValue ?? 0
   const thumbCount = Array.isArray(initial) ? initial.length : 1
+  // Hai núm: nhãn của Field, hoặc tên tự đặt, gọi tên cả nhóm, không trỏ tới núm nào.
+  const range = thumbCount > 1
+  useFieldGroup(range)
   const tickCount = ticks === true ? 5 : typeof ticks === "number" ? ticks : 0
   const formatter = React.useMemo(() => new Intl.NumberFormat(locale, format), [locale, format])
   // Base UI tự thêm "start range", "end range" bằng tiếng Anh cho hai núm: có tên núm thì chỉ đọc số, không có thì theo labels.
@@ -114,104 +119,110 @@ function Slider({
     thumbLabels?.[index] ? text : index === 0 ? labels.rangeStart(text) : labels.rangeEnd(text)
 
   return (
-    <SliderPrimitive.Root
-      data-slot="slider"
-      value={value}
-      defaultValue={defaultValue}
-      format={format}
-      locale={locale}
-      className={cn(
-        // Tương phản cao: khoá thì rãnh, núm, đoạn tô đều GrayText.
-        "group/slider w-full forced-colors:data-disabled:[--forced-line:GrayText]",
-        valueLabel === "bottom" && "pb-8",
-        valueLabel === "top-floating" && "pt-10",
-        className,
-      )}
-      {...props}
-    >
-      <SliderPrimitive.Control
-        data-slot="slider-control"
-        // Trong Drawer: vuốt ở đây là kéo núm, không phải kéo ngăn. Thiếu dòng này thì núm dừng giữa chừng.
-        data-base-ui-swipe-ignore=""
+    <FieldSide auto="entry">
+      <SliderPrimitive.Root
+        data-slot="slider"
+        value={value}
+        defaultValue={defaultValue}
+        format={format}
+        locale={locale}
+        aria-label={range ? ariaLabel : undefined}
+        aria-labelledby={range ? ariaLabelledBy : undefined}
+        aria-describedby={describedBy}
         className={cn(
-          "relative flex w-full touch-none items-center select-none data-disabled:cursor-not-allowed",
-          s.control,
+          // Tương phản cao: khoá thì rãnh, núm, đoạn tô đều GrayText.
+          "group/slider w-full forced-colors:data-disabled:[--forced-line:GrayText]",
+          valueLabel === "bottom" && "pb-8",
+          valueLabel === "top-floating" && "pt-10",
+          className,
         )}
+        {...props}
       >
-        <SliderPrimitive.Track
-          data-slot="slider-track"
-          className={cn("relative w-full rounded-full", s.track, t.track)}
+        <SliderPrimitive.Control
+          data-slot="slider-control"
+          // Trong Drawer: vuốt ở đây là kéo núm, không phải kéo ngăn. Thiếu dòng này thì núm dừng giữa chừng.
+          data-base-ui-swipe-ignore=""
+          className={cn(
+            "relative flex w-full touch-none items-center select-none data-disabled:cursor-not-allowed",
+            s.control,
+          )}
         >
-          {tickCount > 1 ? (
-            <span aria-hidden className="absolute inset-0 flex items-center justify-between px-0.5">
-              {Array.from({ length: tickCount }, (_, i) => (
-                <span key={i} data-slot="slider-tick" className={cn("rounded-full", s.tick, t.tick)} />
-              ))}
-            </span>
-          ) : null}
-          <SliderPrimitive.Indicator
-            data-slot="slider-indicator"
-            className={cn("rounded-full group-data-disabled/slider:opacity-50 forced-colors:group-data-disabled/slider:bg-[GrayText]", t.indicator)}
-          />
-          {Array.from({ length: thumbCount }, (_, i) => (
-            <SliderPrimitive.Thumb
-              key={i}
-              index={i}
-              data-slot="slider-thumb"
-              aria-label={(thumbCount > 1 ? thumbLabels?.[i] : undefined) ?? ariaLabel}
-              aria-labelledby={thumbCount > 1 && thumbLabels?.[i] ? undefined : ariaLabelledBy}
-              getAriaValueText={getValueText ?? (thumbCount === 2 ? rangeText : undefined)}
-              className={cn(
-                "relative flex shrink-0 items-center justify-center rounded-full shadow-md outline-none",
-                "cursor-grab data-dragging:cursor-grabbing data-dragging:shadow-lg",
-                "has-focus-visible:shadow-focus-ring-shadow-sm",
-                // Figma isDisabled: chỉ đoạn tô mờ 50%, núm giữ nguyên màu.
-                "data-disabled:cursor-not-allowed forced-colors:data-disabled:border-[GrayText]",
-                // Vùng chạm tối thiểu 24 cho núm sm (WCAG 2.5.8).
-                "before:absolute before:-inset-1 before:rounded-full",
-                s.thumb,
-                thumbStyle === "ring" ? t.ring : t.dotThumb,
-                thumbStyle === "dot" && "hover:shadow-lg",
-              )}
-              render={(thumbProps, state) => {
-                const v = state.values[i] ?? 0
-                const formatted = formatter.format(v)
-                const text = formatValueLabel ? formatValueLabel(formatted, v, i) : formatted
-                return (
-                  <div {...thumbProps}>
-                    {thumbProps.children}
-                    {thumbStyle === "dot" ? (
-                      <span aria-hidden className={cn("rounded-full forced-colors:group-data-disabled/slider:bg-[GrayText]", s.dot, t.dot)} />
-                    ) : null}
-                    {valueLabel === "bottom" ? (
-                      <span
-                        aria-hidden
-                        data-slot="slider-value"
-                        className={cn(
-                          "pointer-events-none absolute left-1/2 -translate-x-1/2 text-md font-medium whitespace-nowrap text-primary",
-                          s.bottom,
-                        )}
-                      >
-                        {text}
-                      </span>
-                    ) : null}
-                    {valueLabel === "top-floating" ? (
-                      <span
-                        aria-hidden
-                        data-slot="slider-value"
-                        className="pointer-events-none absolute bottom-[calc(100%+10px)] left-1/2 -translate-x-1/2 rounded-md border border-(--color-border-secondary-alt) bg-(--color-bg-primary-alt) px-md py-sm text-xs font-semibold whitespace-nowrap text-secondary shadow-lg"
-                      >
-                        {text}
-                      </span>
-                    ) : null}
-                  </div>
-                )
-              }}
+          <SliderPrimitive.Track
+            data-slot="slider-track"
+            className={cn("relative w-full rounded-full", s.track, t.track)}
+          >
+            {tickCount > 1 ? (
+              <span aria-hidden className="absolute inset-0 flex items-center justify-between px-0.5">
+                {Array.from({ length: tickCount }, (_, i) => (
+                  <span key={i} data-slot="slider-tick" className={cn("rounded-full", s.tick, t.tick)} />
+                ))}
+              </span>
+            ) : null}
+            <SliderPrimitive.Indicator
+              data-slot="slider-indicator"
+              className={cn("rounded-full group-data-disabled/slider:opacity-50 forced-colors:group-data-disabled/slider:bg-[GrayText]", t.indicator)}
             />
-          ))}
-        </SliderPrimitive.Track>
-      </SliderPrimitive.Control>
-    </SliderPrimitive.Root>
+            {Array.from({ length: thumbCount }, (_, i) => (
+              <SliderPrimitive.Thumb
+                key={i}
+                index={i}
+                data-slot="slider-thumb"
+                aria-label={(range ? thumbLabels?.[i] : undefined) ?? ariaLabel}
+                aria-labelledby={range && thumbLabels?.[i] ? undefined : ariaLabelledBy}
+                aria-describedby={describedBy}
+                getAriaValueText={getValueText ?? (thumbCount === 2 ? rangeText : undefined)}
+                className={cn(
+                  "relative flex shrink-0 items-center justify-center rounded-full shadow-md outline-none",
+                  "cursor-grab data-dragging:cursor-grabbing data-dragging:shadow-lg",
+                  "has-focus-visible:shadow-focus-ring-shadow-sm",
+                  // Figma isDisabled: chỉ đoạn tô mờ 50%, núm giữ nguyên màu.
+                  "data-disabled:cursor-not-allowed forced-colors:data-disabled:border-[GrayText]",
+                  // Vùng chạm tối thiểu 24 cho núm sm (WCAG 2.5.8).
+                  "before:absolute before:-inset-1 before:rounded-full",
+                  s.thumb,
+                  thumbStyle === "ring" ? t.ring : t.dotThumb,
+                  thumbStyle === "dot" && "hover:shadow-lg",
+                )}
+                render={(thumbProps, state) => {
+                  const v = state.values[i] ?? 0
+                  const formatted = formatter.format(v)
+                  const text = formatValueLabel ? formatValueLabel(formatted, v, i) : formatted
+                  return (
+                    <div {...thumbProps}>
+                      {thumbProps.children}
+                      {thumbStyle === "dot" ? (
+                        <span aria-hidden className={cn("rounded-full forced-colors:group-data-disabled/slider:bg-[GrayText]", s.dot, t.dot)} />
+                      ) : null}
+                      {valueLabel === "bottom" ? (
+                        <span
+                          aria-hidden
+                          data-slot="slider-value"
+                          className={cn(
+                            "pointer-events-none absolute left-1/2 -translate-x-1/2 text-md font-medium whitespace-nowrap text-primary",
+                            s.bottom,
+                          )}
+                        >
+                          {text}
+                        </span>
+                      ) : null}
+                      {valueLabel === "top-floating" ? (
+                        <span
+                          aria-hidden
+                          data-slot="slider-value"
+                          className="pointer-events-none absolute bottom-[calc(100%+10px)] left-1/2 -translate-x-1/2 rounded-md border border-(--color-border-secondary-alt) bg-(--color-bg-primary-alt) px-md py-sm text-xs font-semibold whitespace-nowrap text-secondary shadow-lg"
+                        >
+                          {text}
+                        </span>
+                      ) : null}
+                    </div>
+                  )
+                }}
+              />
+            ))}
+          </SliderPrimitive.Track>
+        </SliderPrimitive.Control>
+      </SliderPrimitive.Root>
+    </FieldSide>
   )
 }
 

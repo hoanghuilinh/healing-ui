@@ -8,7 +8,7 @@ import spec from "../../../../scripts/review/time-picker.json"
 // Ô rộng 320 như Figma (showLabel tắt). open mở menu thật (hàng cuối, menu nằm ngoài khung chụp).
 export default function TimePickerReview() {
   return (
-    <main className="flex flex-col items-start gap-xl p-xl pb-[400px]">
+    <div className="flex flex-col items-start gap-xl p-xl pb-[400px]">
       {spec.rows.map((r) => (
         <div key={r.id} id={r.id} data-review-row className="inline-flex w-fit items-center gap-md bg-primary p-xl">
           {r.variants.map((v, i) => (
@@ -28,6 +28,6 @@ export default function TimePickerReview() {
           ))}
         </div>
       ))}
-    </main>
+    </div>
   )
 }

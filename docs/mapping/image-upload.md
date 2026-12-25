@@ -26,3 +26,7 @@
 | Avatar shape | `shape` | rounded cho logo |
 | Upload button, Remove button | `uploadLabel`, `removeLabel`, `uploadingLabel` | lỗi mạng: uploadLabel "Try again" |
 | (không có) | `onFileSelect`, `accept` | input file ẩn |
+
+## Trong Field (25/12/2026, Claude tự duyệt theo A13)
+
+- Nút Upload nhận nhãn, gợi ý, câu lỗi của Field. Đứng riêng thì `title` (hoặc `aria-label`) là tên của nhóm.

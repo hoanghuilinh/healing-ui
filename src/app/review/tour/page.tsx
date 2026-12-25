@@ -77,10 +77,10 @@ function Row({ row }: { row: RowSpec }) {
 
 export default function TourReview() {
   return (
-    <main className="flex max-w-[1100px] flex-wrap items-start gap-xl p-xl">
+    <div className="flex max-w-[1100px] flex-wrap items-start gap-xl p-xl">
       {(spec.rows as RowSpec[]).map((r) => (
         <Row key={r.id} row={r} />
       ))}
-    </main>
+    </div>
   )
 }

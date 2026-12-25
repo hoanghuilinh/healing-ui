@@ -35,3 +35,9 @@ Claude tự duyệt theo A13.
 - `fromYear`, `toYear` trước đây chỉ thu danh sách năm, nút tháng và phím vẫn đi ra ngoài: nay là giới hạn thật. Tháng đang hiện nằm ngoài khoảng (giá trị cũ) thì khoảng nới tới năm đó, lịch không trống.
 - Từ ba tháng tĩnh trở lên coi là danh sách cuộn: mỗi tháng giữ nguyên phần tử khi nơi dùng đổi `month` (focus không mất), không đọc tên tháng mỗi lần cuộn.
 - Giá trị kèm giờ không làm lệch dải khoảng ngày: mọi phép so chỉ theo ngày.
+
+## Trong form (25/12/2026, Claude tự duyệt theo A13)
+
+- `name`: gửi "2026-10-08"; chọn nhiều thì cách nhau dấu phẩy; khoảng là "2026-10-08/2026-10-12".
+- `required` (trong Field): báo lỗi khi chưa chọn; khoảng mới có ngày đầu thì nhắc "Select end date".
+- Field khoá thì khoá cả ngày, nút tháng và ô chọn tháng năm.

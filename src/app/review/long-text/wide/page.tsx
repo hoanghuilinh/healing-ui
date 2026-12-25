@@ -919,7 +919,7 @@ const CASES: Record<string, Case> = {
 
 export default function LongTextWideReview() {
   return (
-    <main className="flex flex-col gap-6xl p-3xl">
+    <div className="flex flex-col gap-6xl p-3xl">
       <h1 className="text-display-xs font-semibold text-primary">
         Chữ dài hơn khung: component rộng
       </h1>
@@ -949,6 +949,6 @@ export default function LongTextWideReview() {
           </div>
         </section>
       ))}
-    </main>
+    </div>
   )
 }

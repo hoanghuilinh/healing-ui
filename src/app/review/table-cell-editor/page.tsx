@@ -176,7 +176,7 @@ function PlainTable() {
 
 export default function TableCellEditorReview() {
   return (
-    <main className="flex flex-col items-start gap-3xl p-3xl">
+    <div className="flex flex-col items-start gap-3xl p-3xl">
       <Button hierarchy="secondary">Trước bảng</Button>
       <LongGrid />
       <Button hierarchy="secondary">Sau bảng</Button>
@@ -194,6 +194,6 @@ export default function TableCellEditorReview() {
         <SmallGrid label="Bảng phải sang trái" />
       </div>
       <PlainTable />
-    </main>
+    </div>
   )
 }

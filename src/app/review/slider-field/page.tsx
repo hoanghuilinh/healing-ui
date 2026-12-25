@@ -8,7 +8,7 @@ import spec from "../../../../scripts/review/slider-field.json"
 // Figma: rộng 320, giá trị 60%. dragging, typing là trạng thái thật, xem mục Hiệu ứng.
 export default function SliderFieldReview() {
   return (
-    <main className="flex flex-col items-start gap-xl p-xl">
+    <div className="flex flex-col items-start gap-xl p-xl">
       {spec.rows.map((r) => (
         <div key={r.id} id={r.id} data-review-row className="inline-flex w-fit items-center gap-md bg-primary p-xl">
           {r.variants.map((v, i) => (
@@ -25,6 +25,6 @@ export default function SliderFieldReview() {
           ))}
         </div>
       ))}
-    </main>
+    </div>
   )
 }

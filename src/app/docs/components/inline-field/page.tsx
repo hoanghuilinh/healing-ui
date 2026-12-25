@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Inline field" }
 const FIELD_PROPS = [
   ["label", "nhãn trong ô, là thẻ label thật nối với ô giá trị", ""],
   ["size", "xs (cao 32, Text sm) · sm (36, Text sm) · md (40, Text md)", "xs"],
-  ["disabled", "khoá cả ô: cả ô mờ 50%, chữ text-disabled, nút số khoá, ô màu mờ thêm 50%", "false"],
+  ["disabled", "khoá cả ô: cả ô mờ 50%, chữ text-disabled, nút số và ô màu khoá theo; Field, FieldSet khoá thì khoá theo", "false"],
   ["children", "một phần giá trị: InlineFieldInput, InlineFieldNumber, InlineFieldColor, hoặc Select có InlineFieldSelectTrigger", ""],
 ] as const
 const INPUT_PROPS = [["...props", "như thẻ input (value, defaultValue, onChange, placeholder)", ""]] as const
@@ -24,6 +24,7 @@ const NUMBER_PROPS = [
 const SELECT_PROPS = [["placeholder", "chữ khi chưa chọn; đặt trong Select (items, value, onValueChange) cùng SelectContent", ""]] as const
 const COLOR_PROPS = [
   ["value, defaultValue, onValueChange", "mã hex 6 số (8 số khi alpha), chữ hoa có dấu thăng", "DEFAULT_COLOR (brand)"],
+  ["name", "tên khi gửi form, giá trị là mã màu", ""],
   ["alpha, swatches, pickerLabels", "truyền xuống Color picker", ""],
   ["ref", "nút mở Color picker", ""],
 ] as const

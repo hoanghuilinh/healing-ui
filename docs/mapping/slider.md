@@ -7,7 +7,7 @@
 - sm: rãnh 4, núm 16, cao 16 (nhãn dưới: 48). md: rãnh 8, núm 24, cao 24 (nhãn dưới: 56). Rộng Fill.
 - Rãnh bg-tertiary (overlay: bg-overlay-track, trắng 30% ở cả hai giao diện; trước 23/12/2026 là alpha-white-30, đảo màu ở giao diện tối). Đoạn tô fg-brand-primary, neutral bg-inverse-solid, overlay fg-white.
 - Núm ring: nền slider-handle-bg, viền 2 slider-handle-border (neutral: bg-primary, viền fg-primary; overlay: trắng), shadow-md. Núm dot: viền 1 border-secondary (hover border-primary, shadow-lg), chấm giữa 6 (sm) hoặc 10 (md) bg-brand-control (neutral, overlay: bg-inverse-solid).
-- focused: focus-ring-shadow-sm. active: shadow-lg. disabled: núm mờ 50%, đoạn tô mờ.
+- focused: focus-ring-shadow-sm. active: shadow-lg. disabled: đoạn tô mờ 50%, núm giữ màu.
 - Nhãn bottom: Text md Medium text-primary, cách núm 8. top-floating: bong bóng bg-primary_alt viền border-secondary_alt bo 8, padding 6 8, Text xs Semibold text-secondary, shadow-lg, cách núm 10.
 - Vạch: 5 chấm 2 (sm) hoặc 4 (md) fg-quaternary (overlay fg-white), dàn đều, đệm 2 hai đầu, nằm dưới đoạn tô.
 
@@ -29,9 +29,11 @@
 - Núm sm 16 có lớp before đệm vùng chạm tới 24 (WCAG 2.5.8, theo ghi chú A11y trong Figma).
 - Slider field (18752:600), ô số kiêm thanh trượt cho panel thuộc tính: component riêng `SliderField` (docs/mapping/slider-field.md).
 
+- Hai núm: `aria-label` là tên của nhóm, mỗi núm lấy tên từ `thumbLabels`, không có thì dùng tên nhóm và đọc kèm "range start", "range end"; một núm: `aria-label` là tên của núm (25/12/2026; trước đó hai núm thì nhóm không có tên).
+
 ## Lên Stable (17/12/2026)
 
 Claude tự duyệt theo A13. Trang so Figma và code (5 hàng, 36 mẫu): https://claude.ai/artifact/AK7x7rYb3k3ZYfnZEE2jvt
 - Sửa: khoá (disabled) thì chỉ đoạn tô mờ 50%, núm giữ màu như Figma isDisabled; có test.
 - Giữ có lý do: valueLabel top-floating chừa chỗ phía trên (pt 40) để bong bóng không đè nội dung; Figma để bong bóng tràn ngoài khung.
-- Slider field (18752:600) vẫn Planned.
+- Slider field (18752:600): đã thành component riêng, xem trên.

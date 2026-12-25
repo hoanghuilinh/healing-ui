@@ -1,13 +1,20 @@
 import type { Metadata } from "next"
 
+import { Section } from "@/components/DocSection"
 import { TypeSample } from "@/components/TypeSample"
 
 export const metadata: Metadata = { title: "Typography" }
 
 const SAMPLE = "Healing UI giúp designer và dev dùng chung một nguồn"
-// Cỡ display từ 3xl trở lên quá rộng cho cả câu: dùng mẫu ngắn có dấu tiếng Việt.
-const SHORT = "Aa Ăă Ơơ"
-const BIG = /display-[3-8]xl/
+// Cỡ rất lớn: mẫu ngắn, vừa một dòng cả ở điện thoại. Cỡ còn lại viết cả câu và cho xuống dòng, thấy được cao dòng.
+const SHORT: Record<string, string> = {
+  "text-display-8xl": "Aa",
+  "text-display-7xl": "Aa",
+  "text-display-6xl": "Aa",
+  "text-display-5xl": "Aa Ăă",
+  "text-display-4xl": "Aa Ăă Ơơ",
+  "text-display-3xl": "Aa Ăă Ơơ",
+}
 
 // Viết đủ tên class để Tailwind quét được (không ghép chuỗi).
 const DISPLAY = [
@@ -52,24 +59,18 @@ function Group({
   rows: readonly (readonly [string, string])[]
 }) {
   return (
-    <section className="flex flex-col gap-xl" aria-labelledby={id}>
-      <div className="flex flex-col gap-xs">
-        <h2 id={id} className="text-lg font-semibold">
-          {title}
-        </h2>
-        <p className="text-sm text-tertiary">{note}</p>
-      </div>
+    <Section id={id} title={title} note={note}>
       <ul className="flex flex-col gap-xl">
         {rows.map(([label, cls]) => (
           <TypeSample
             key={label}
             label={label}
             className={cls}
-            text={BIG.test(label) ? SHORT : SAMPLE}
+            text={SHORT[label] ?? SAMPLE}
           />
         ))}
       </ul>
-    </section>
+    </Section>
   )
 }
 
@@ -85,27 +86,24 @@ export default function TypographyPage() {
         </p>
       </header>
       <Group
-        id="g-display"
+        id="display"
         title="Display"
         note="Tiêu đề lớn, trang marketing. Mẫu ở đậm semibold. Từ 36 px trở lên chữ khít lại (letter-spacing -2%, cỡ rất lớn tới -4%) như text style Figma; cỡ chữ và độ khít đổi theo breakpoint."
         rows={DISPLAY}
       />
       <Group
-        id="g-text"
+        id="text"
         title="Text"
         note="Chữ giao diện và đoạn văn."
         rows={TEXT}
       />
       <Group
-        id="g-weight"
+        id="weight"
         title="Độ đậm"
         note="Mẫu ở cỡ text-md."
         rows={WEIGHTS.map(([l, c]) => [l, `text-md ${c}`] as const)}
       />
-      <section className="flex flex-col gap-xl" aria-labelledby="g-mono">
-        <h2 id="g-mono" className="text-lg font-semibold">
-          Mã
-        </h2>
+      <Section id="mono" title="Mã">
         <ul className="flex flex-col gap-xl">
           <TypeSample
             label="font-mono text-sm"
@@ -113,7 +111,7 @@ export default function TypographyPage() {
             text="pnpm tokens:build --gradient-brand-600-500-90deg"
           />
         </ul>
-      </section>
+      </Section>
     </div>
   )
 }

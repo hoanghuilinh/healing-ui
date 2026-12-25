@@ -45,6 +45,12 @@ const CASES: Case[] = [
     expect: ["_selftest.tsx:1  [Breakpoint sm:, md:, lg:, xl: không tồn tại (dùng tablet:, desktop:)]"],
   },
   {
+    name: "grep-rules: thẻ main thứ hai trong trang review",
+    file: "src/app/review/_selftest.tsx",
+    content: "export default function Page() {\n  return <main />\n}\n",
+    expect: ["_selftest.tsx:2  [Thẻ main thứ hai (layout đã có main, dùng div)]"],
+  },
+  {
     name: "grep-rules: ghi chú nội bộ trong mã phát hành (tên người trong nội dung mẫu không tính)",
     file: "registry/healing/ui/dot.tsx",
     prepend: '// Viền đậm hơn (FB-12, Linh duyệt).\nexport const _selftest = "Hoàng Linh duyệt đơn"\n',

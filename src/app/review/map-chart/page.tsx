@@ -21,7 +21,7 @@ function Case({ name, children }: { name: string; children: React.ReactNode }) {
 
 export default function Page() {
   return (
-    <main className="flex flex-col gap-4xl p-4xl">
+    <div className="flex flex-col gap-4xl p-4xl">
       <Case name="mã">
         <VietnamProvinceMapChart
           label="Orders by province"
@@ -74,6 +74,6 @@ export default function Page() {
           showTooltip={false}
         />
       </Case>
-    </main>
+    </div>
   )
 }

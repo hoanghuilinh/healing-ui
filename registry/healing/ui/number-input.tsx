@@ -4,6 +4,7 @@ import * as React from "react"
 import { NumberField as NumberFieldPrimitive } from "@base-ui/react/number-field"
 import { ChevronDownIcon, ChevronUpIcon, MinusIcon, PlusIcon } from "@healing-icons/react"
 
+import { FieldSide } from "@/registry/healing/lib/field-scope"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
@@ -74,7 +75,7 @@ type NumberInputProps = Omit<NumberFieldPrimitive.Root.Props, "className" | "ren
   invalid?: boolean
   /** Chữ gợi ý khi ô trống. */
   placeholder?: string
-  /** Thuộc tính của thẻ input (aria-label, aria-describedby...). */
+  /** Thuộc tính khác của thẻ input (inputMode, autoComplete...). Tên, gợi ý (aria-*) thì đặt thẳng lên NumberInput. */
   inputProps?: NumberFieldPrimitive.Input.Props
   /** Tên nút giảm, tăng. Mặc định Decrease, Increase, hoặc theo LabelsProvider. */
   decrementLabel?: string
@@ -91,6 +92,9 @@ function NumberInput({
   decrementLabel,
   incrementLabel,
   locale,
+  "aria-label": label,
+  "aria-labelledby": labelledBy,
+  "aria-describedby": describedBy,
   ...props
 }: NumberInputProps) {
   const labels = useLabels("number-input", LABELS)
@@ -102,6 +106,10 @@ function NumberInput({
       placeholder={placeholder}
       aria-invalid={invalid || undefined}
       aria-roledescription={labels.field}
+      aria-label={label}
+      aria-describedby={describedBy}
+      // Truyền undefined là xoá mất nhãn của Field.
+      {...(labelledBy && { "aria-labelledby": labelledBy })}
       {...inputProps}
       className={cn(
         "w-full min-w-0 flex-1 bg-transparent outline-none placeholder:text-placeholder disabled:cursor-not-allowed",
@@ -112,60 +120,62 @@ function NumberInput({
     />
   )
   return (
-    <NumberFieldPrimitive.Root data-slot="number-input" data-size={size} data-controls={controls} locale={locale ?? sharedLocale} {...props}>
-      <NumberFieldPrimitive.Group
-        data-slot="number-input-group"
-        data-invalid={invalid || undefined}
-        className={cn(FRAME, HEIGHT[size], className)}
-      >
-        {horizontal ? (
-          <>
-            <NumberFieldPrimitive.Decrement
-              data-slot="number-input-decrement"
-              aria-label={decrementLabel ?? labels.decrease}
-              className={cn(BUTTON, SIDE_BUTTON[size], "rounded-s-md")}
-            >
-              <MinusIcon aria-hidden="true" />
-            </NumberFieldPrimitive.Decrement>
-            {input}
-            <NumberFieldPrimitive.Increment
-              data-slot="number-input-increment"
-              aria-label={incrementLabel ?? labels.increase}
-              className={cn(BUTTON, SIDE_BUTTON[size], "rounded-e-md")}
-            >
-              <PlusIcon aria-hidden="true" />
-            </NumberFieldPrimitive.Increment>
-          </>
-        ) : (
-          <>
-            {input}
-            <span
-              data-slot="number-input-stepper"
-              className={cn(
-                "flex shrink-0 flex-col border-s border-(--color-border-control) group-hover/number-input:border-(--color-border-control-hover)",
-                STACK[size]
-              )}
-            >
-              <NumberFieldPrimitive.Increment
-                data-slot="number-input-increment"
-                aria-label={incrementLabel ?? labels.increase}
-                className={cn(BUTTON, "flex-1 rounded-se-md")}
-              >
-                <ChevronUpIcon aria-hidden="true" />
-              </NumberFieldPrimitive.Increment>
-              <span aria-hidden="true" className="h-px bg-(--color-border-control) group-hover/number-input:bg-(--color-border-control-hover)" />
+    <FieldSide auto="entry">
+      <NumberFieldPrimitive.Root data-slot="number-input" data-size={size} data-controls={controls} locale={locale ?? sharedLocale} {...props}>
+        <NumberFieldPrimitive.Group
+          data-slot="number-input-group"
+          data-invalid={invalid || undefined}
+          className={cn(FRAME, HEIGHT[size], className)}
+        >
+          {horizontal ? (
+            <>
               <NumberFieldPrimitive.Decrement
                 data-slot="number-input-decrement"
                 aria-label={decrementLabel ?? labels.decrease}
-                className={cn(BUTTON, "flex-1 rounded-ee-md")}
+                className={cn(BUTTON, SIDE_BUTTON[size], "rounded-s-md")}
               >
-                <ChevronDownIcon aria-hidden="true" />
+                <MinusIcon aria-hidden="true" />
               </NumberFieldPrimitive.Decrement>
-            </span>
-          </>
-        )}
-      </NumberFieldPrimitive.Group>
-    </NumberFieldPrimitive.Root>
+              {input}
+              <NumberFieldPrimitive.Increment
+                data-slot="number-input-increment"
+                aria-label={incrementLabel ?? labels.increase}
+                className={cn(BUTTON, SIDE_BUTTON[size], "rounded-e-md")}
+              >
+                <PlusIcon aria-hidden="true" />
+              </NumberFieldPrimitive.Increment>
+            </>
+          ) : (
+            <>
+              {input}
+              <span
+                data-slot="number-input-stepper"
+                className={cn(
+                  "flex shrink-0 flex-col border-s border-(--color-border-control) group-hover/number-input:border-(--color-border-control-hover)",
+                  STACK[size]
+                )}
+              >
+                <NumberFieldPrimitive.Increment
+                  data-slot="number-input-increment"
+                  aria-label={incrementLabel ?? labels.increase}
+                  className={cn(BUTTON, "flex-1 rounded-se-md")}
+                >
+                  <ChevronUpIcon aria-hidden="true" />
+                </NumberFieldPrimitive.Increment>
+                <span aria-hidden="true" className="h-px bg-(--color-border-control) group-hover/number-input:bg-(--color-border-control-hover)" />
+                <NumberFieldPrimitive.Decrement
+                  data-slot="number-input-decrement"
+                  aria-label={decrementLabel ?? labels.decrease}
+                  className={cn(BUTTON, "flex-1 rounded-ee-md")}
+                >
+                  <ChevronDownIcon aria-hidden="true" />
+                </NumberFieldPrimitive.Decrement>
+              </span>
+            </>
+          )}
+        </NumberFieldPrimitive.Group>
+      </NumberFieldPrimitive.Root>
+    </FieldSide>
   )
 }
 

@@ -13,6 +13,7 @@ import {
 } from "@healing-icons/react"
 import { cva } from "class-variance-authority"
 
+import { FieldPart, FieldSide, useFieldDisabled, useFieldGroup } from "@/registry/healing/lib/field-scope"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { RIM, RIM_GRADIENT } from "@/registry/healing/ui/button-variants"
@@ -173,7 +174,7 @@ function RatingInput({
   max = 5,
   size = "md",
   invalid,
-  disabled,
+  disabled: disabledProp,
   readOnly,
   getItemLabel,
   className,
@@ -184,57 +185,64 @@ function RatingInput({
   const [inner, setInner] = React.useState(defaultValue)
   const current = value ?? inner
   const [hover, setHover] = React.useState<number | null>(null)
-  const shown = hover ?? current
+  const disabled = useFieldDisabled(disabledProp)
   const interactive = !disabled && !readOnly
+  // Khoá giữa lúc đang trỏ thì cũng thôi hiện thử.
+  const shown = (interactive && hover) || current
+  useFieldGroup()
 
   return (
-    <RadioGroupPrimitive
-      data-slot="rating-input"
-      value={current > 0 ? String(current) : null}
-      onValueChange={(v) => {
-        const n = Number(v)
-        if (value === undefined) setInner(n)
-        onValueChange?.(n)
-      }}
-      disabled={disabled}
-      readOnly={readOnly}
-      aria-invalid={invalid || undefined}
-      className={cn(ratingInputVariants({ size }), className)}
-      onMouseLeave={(e) => {
-        onMouseLeave?.(e)
-        setHover(null)
-      }}
-      {...props}
-    >
-      {Array.from({ length: max }, (_, i) => {
-        const n = i + 1
-        const filled = n <= shown
-        return (
-          <RadioPrimitive.Root
-            key={n}
-            value={String(n)}
-            aria-label={(getItemLabel ?? labels.star)(n)}
-            aria-invalid={invalid || undefined}
-            onMouseEnter={interactive ? () => setHover(n) : undefined}
-            className={cn(
-              "group/star relative inline-flex cursor-pointer items-center justify-center p-xxs outline-none",
-              "data-disabled:cursor-not-allowed data-readonly:cursor-default"
-            )}
-          >
-            <StarIcon
-              aria-hidden
-              className={cn(
-                STAR[size],
-                "transition-colors duration-100 motion-reduce:transition-none",
-                filled
-                  ? "text-fg-rating"
-                  : cn(EMPTY, invalid ? "stroke-(--color-border-error)" : "stroke-(--color-fg-quaternary)", "forced-colors:group-data-disabled/star:stroke-[GrayText]")
-              )}
-            />
-          </RadioPrimitive.Root>
-        )
-      })}
-    </RadioGroupPrimitive>
+    <FieldSide auto="entry">
+      <RadioGroupPrimitive
+        data-slot="rating-input"
+        value={current > 0 ? String(current) : null}
+        onValueChange={(v) => {
+          const n = Number(v)
+          if (value === undefined) setInner(n)
+          onValueChange?.(n)
+        }}
+        disabled={disabled}
+        readOnly={readOnly}
+        aria-invalid={invalid || undefined}
+        className={cn(ratingInputVariants({ size }), className)}
+        onMouseLeave={(e) => {
+          onMouseLeave?.(e)
+          setHover(null)
+        }}
+        {...props}
+      >
+        {Array.from({ length: max }, (_, i) => {
+          const n = i + 1
+          const filled = n <= shown
+          return (
+            <FieldPart key={n}>
+              <RadioPrimitive.Root
+                value={String(n)}
+                aria-label={(getItemLabel ?? labels.star)(n)}
+                aria-invalid={invalid || undefined}
+                onMouseEnter={interactive ? () => setHover(n) : undefined}
+                className={cn(
+                  "group/star relative inline-flex cursor-pointer items-center justify-center p-xxs outline-none",
+                  "data-disabled:cursor-not-allowed data-readonly:cursor-default"
+                )}
+              >
+                <StarIcon
+                  aria-hidden
+                  className={cn(
+                    STAR[size],
+                    "transition-colors duration-100 motion-reduce:transition-none",
+                    // Lỗi: prop invalid, hoặc Field bên ngoài đang lỗi (Base UI đặt aria-invalid cho từng sao).
+                    filled
+                      ? "text-fg-rating"
+                      : cn(EMPTY, "stroke-(--color-fg-quaternary) group-aria-invalid/star:stroke-(--color-border-error) forced-colors:group-data-disabled/star:stroke-[GrayText]")
+                  )}
+                />
+              </RadioPrimitive.Root>
+            </FieldPart>
+          )
+        })}
+      </RadioGroupPrimitive>
+    </FieldSide>
   )
 }
 
@@ -312,49 +320,54 @@ function RatingScale({
         ? optionsProp
         : numberOptions(optionsProp.from, optionsProp.to)
   const hasLabels = labelStart !== undefined || labelEnd !== undefined
+  useFieldGroup()
   return (
     <div data-slot="rating-scale" className={cn("inline-flex max-w-full flex-col", s.gap, className)}>
-      <RadioGroupPrimitive
-        aria-describedby={hasLabels ? `${id}-labels` : undefined}
-        aria-invalid={invalid || undefined}
-        className={cn("flex flex-wrap", faces ? "gap-md" : "gap-xs")}
-        {...props}
-      >
-        {options.map((o) => (
-          <span key={o.value} className="inline-flex flex-col items-center gap-xs">
-            <RadioPrimitive.Root
-              value={o.value}
-              aria-label={o.caption}
-              className={cn(
-                RIM,
-                "relative isolate inline-flex shrink-0 cursor-pointer items-center justify-center font-semibold outline-none",
-                "transition-[background-color,box-shadow] duration-100 motion-reduce:transition-none",
-                s.tile,
-                s.icon,
-                "bg-primary text-secondary inset-ring inset-ring-(--color-border-primary) hover:bg-primary-hover",
-                "focus-visible:shadow-focus-ring",
-                // Chọn: như Button primary (nền brand-solid, viền gradient 2 px, bóng skeuomorphic).
-                "data-checked:bg-brand-solid data-checked:text-on-brand-solid data-checked:inset-ring-0 data-checked:hover:bg-brand-solid-hover data-checked:forced-highlight",
-                "data-checked:shadow-xs-skeuomorphic data-checked:focus-visible:shadow-focus-ring-shadow-xs-skeuomorphic",
-                "data-checked:before:bg-(image:--gradient-skeuomorphic-border) data-checked:before:p-xxs",
-                RIM_GRADIENT,
-                "aria-invalid:inset-ring-(--color-border-error)",
-                // Khoá, chỉ đọc: trỏ vào không đổi nền.
-                "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:hover:bg-primary data-disabled:data-checked:hover:bg-brand-solid",
-                "data-readonly:cursor-default data-readonly:hover:bg-primary data-readonly:data-checked:hover:bg-brand-solid"
+      <FieldSide auto="entry">
+        <RadioGroupPrimitive
+          aria-describedby={hasLabels ? `${id}-labels` : undefined}
+          aria-invalid={invalid || undefined}
+          className={cn("flex flex-wrap", faces ? "gap-md" : "gap-xs")}
+          {...props}
+        >
+          {options.map((o) => (
+            <span key={o.value} className="inline-flex flex-col items-center gap-xs">
+              <FieldPart>
+                <RadioPrimitive.Root
+                  value={o.value}
+                  aria-label={o.caption}
+                  className={cn(
+                    RIM,
+                    "relative isolate inline-flex shrink-0 cursor-pointer items-center justify-center font-semibold outline-none",
+                    "transition-[background-color,box-shadow] duration-100 motion-reduce:transition-none",
+                    s.tile,
+                    s.icon,
+                    "bg-primary text-secondary inset-ring inset-ring-(--color-border-primary) hover:bg-primary-hover",
+                    "focus-visible:shadow-focus-ring",
+                    // Chọn: như Button primary (nền brand-solid, viền gradient 2 px, bóng skeuomorphic).
+                    "data-checked:bg-brand-solid data-checked:text-on-brand-solid data-checked:inset-ring-0 data-checked:hover:bg-brand-solid-hover data-checked:forced-highlight",
+                    "data-checked:shadow-xs-skeuomorphic data-checked:focus-visible:shadow-focus-ring-shadow-xs-skeuomorphic",
+                    "data-checked:before:bg-(image:--gradient-skeuomorphic-border) data-checked:before:p-xxs",
+                    RIM_GRADIENT,
+                    "aria-invalid:inset-ring-(--color-border-error)",
+                    // Khoá, chỉ đọc: trỏ vào không đổi nền.
+                    "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:hover:bg-primary data-disabled:data-checked:hover:bg-brand-solid",
+                    "data-readonly:cursor-default data-readonly:hover:bg-primary data-readonly:data-checked:hover:bg-brand-solid"
+                  )}
+                  aria-invalid={invalid || undefined}
+                >
+                  {o.label}
+                </RadioPrimitive.Root>
+              </FieldPart>
+              {showCaptions && o.caption && (
+                <span aria-hidden className="text-xs font-medium text-secondary">
+                  {o.caption}
+                </span>
               )}
-              aria-invalid={invalid || undefined}
-            >
-              {o.label}
-            </RadioPrimitive.Root>
-            {showCaptions && o.caption && (
-              <span aria-hidden className="text-xs font-medium text-secondary">
-                {o.caption}
-              </span>
-            )}
-          </span>
-        ))}
-      </RadioGroupPrimitive>
+            </span>
+          ))}
+        </RadioGroupPrimitive>
+      </FieldSide>
       {hasLabels && (
         <div id={`${id}-labels`} className={cn("flex justify-between gap-xl text-tertiary", s.labels)}>
           <span>{labelStart}</span>

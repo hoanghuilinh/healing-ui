@@ -11,6 +11,15 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
   - Menu, Tooltip, Popover, Tour không còn rộng hơn màn hình ở 320 px (cũng là khi phóng to 400%).
   - Biểu đồ: tên danh mục dài có hai dòng; chữ giữa vòng của Donut, Activity gauge nằm trọn trong vòng; nhãn của cột đang trỏ không còn đè lên nhãn bên cạnh hay bị cắt ở mép.
   - Hàng flex bạn tự ghép: dùng `InlineText` và `ONE_LINE` (mục registry `inline-text`, tự cài cùng). Cách dùng ở trang [Accessibility](https://healing-ui.vercel.app/docs/accessibility#long-text).
+- **Field** nối đúng với mọi loại ô nhập: nhãn, gợi ý, câu lỗi, giá trị gửi form và trạng thái khoá tới đúng phần, kể cả ô có nhiều phần như lịch, sao chấm điểm, bảng màu, khung giờ, thẻ, nhóm nút, ô soạn thảo, vùng tải tệp. Không phải tự đặt `id` hay `aria-describedby`. Phần dùng chung là mục registry `field-scope`, tự cài cùng.
+  - Bấm nhãn đưa focus tới ô, không mở gì và không đổi giá trị. Trước đây bấm nhãn của Rating là chọn sao đầu tiên.
+  - `Form` nhận đúng giá trị của từng ô, viết một kiểu ở mọi ngôn ngữ: ngày "2026-10-08", giờ "09:30", khoảng ngày "2026-10-08/2026-10-12", màu "#2563EB". Bảng đủ các loại ô ở trang [Field](https://healing-ui.vercel.app/docs/components/field).
+  - Thêm `name` và `required` cho Calendar, Time slot picker, Toggle group, Chip group, Image fill picker; `name` cho Color picker, Gradient picker, Fill picker, `InlineFieldColor`, từng cột của Wheel picker; `required` cho Date picker, Rich text editor.
+  - Khoá Field hoặc FieldSet thì mọi phần bên trong khoá theo, kể cả nút phụ và Field con, và cả khung chỉ mờ một lần. Cần cập nhật `@healing/tokens` cùng lúc.
+  - Khi cập nhật, cần để ý: Date input, Time picker nằm trong Field có `name` nay gửi ngày giờ như trên, trước đây gửi chữ đang hiện. `name` của Tag input gửi các thẻ, trước đây gửi chữ đang gõ dở. Ô chữ đặt cạnh một lựa chọn (ô "Khác" trong Radio group) cần Field riêng thì mới gửi giá trị. Color picker popover `trigger="select"` trong Field dùng nhãn của Field, không vẽ nhãn riêng.
+- **Tên đặt thẳng lên component**: `aria-label`, `aria-labelledby`, `aria-describedby` trên Number input, Slider hai núm, Image upload tới đúng phần người dùng chạm vào. Trước đây các tên này nằm ở khung ngoài, trình đọc màn hình không đọc. Search bar lấy tên từ nhãn; trước đây `placeholder` đè lên nhãn.
+- **Input group**: icon lỗi 16 px ở mọi cỡ như Figma (trước đây 20 ở `sm`, `md`, `lg`). **Combobox** chọn nhiều: kính lúp, phím tắt, icon lỗi đứng giữa hàng đầu khi thẻ xuống nhiều hàng.
+- **Blocks**: ô số điện thoại của `contact-02`, `contact-09` đến `contact-12`, `hero-15` nằm trong Field như các ô khác, nên thêm gợi ý hay câu lỗi không phải tự nối.
 - **Event calendar**, **Time slot picker**: chọn bố cục theo bề rộng của chính khung, không chỉ theo màn hình, nên đặt trong cột hẹp trên màn rộng thì tự dùng bản gọn. Trên điện thoại hiện đúng bản gọn ngay từ đầu; trước đây vẽ bản máy tính rồi mới đổi. Tên sự kiện dài xuống dòng, giờ hiện đủ hoặc ẩn hẳn.
 - **Tabs**: đi bằng phím mũi tên trong một hàng dài, tab đang focus luôn hiện trọn (trước đây có thể khuất sau mép). `scrollButtons`: nút nằm trong rãnh ở kiểu `track`, không làm hàng cao thêm, và lần bấm cuối đi tới hết hàng.
 - **Carousel**, **Field**, **Day planner**, **Scroll area**, **Color picker**: nội dung bên dưới không còn nhảy sau khi JavaScript chạy xong. Scroll area cần cập nhật `@healing/tokens` cùng lúc.
@@ -31,6 +40,9 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
   - `fromYear`, `toYear`: khoảng năm xem và chọn được.
   - Ngày bị khoá bằng `isDateDisabled` thì gõ tay hay bấm Today cũng không áp dụng được (trước đây được).
   - Đặt `value` về `undefined` thì nút trống theo (trước đây còn ngày cũ).
+  - Mở bằng phím hay chuột thì đứng ngay ở ngày đang chọn, chưa chọn thì hôm nay. Trước đây đứng ở nút lùi tháng.
+  - `align` chọn mép canh của lịch. Trong Field, nút rộng hết cột, chữ nằm bên trái và lịch canh mép trái như các ô khác; ngoài Field vẫn canh mép phải của nút.
+  - Tên đọc của nút gồm nhãn và ngày đang chọn ("Due date Oct 8, 2026"); trước đây nhãn thay mất ngày. `id` để `Label htmlFor` trỏ tới.
 - **Calendar**: thêm `mode="multiple"` (chọn nhiều ngày rời, `max` giới hạn số ngày), `numberOfMonths` nhận số bất kỳ, `onPeriodClick` để mở bộ chọn tháng năm của bạn. Khi cập nhật, cần để ý:
   - `fromYear`, `toYear` nay là giới hạn thật: tới hai đầu thì nút tháng khoá, phím không đi quá (trước đây chỉ rút gọn danh sách năm).
   - Tên đọc của ngày đang chọn thêm ", selected". Test tìm ngày bằng tên chính xác thì cần thêm phần này.

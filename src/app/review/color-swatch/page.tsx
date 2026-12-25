@@ -13,7 +13,7 @@ const SIZE: Record<string, string> = { sm: "size-4", md: "size-5", lg: "size-6",
 
 export default function ColorSwatchReview() {
   return (
-    <main className="flex flex-col items-start gap-xl p-xl">
+    <div className="flex flex-col items-start gap-xl p-xl">
       {spec.rows.map((r) => (
         <div key={r.id} id={r.id} data-review-row className="inline-flex w-fit items-center gap-md bg-primary p-xl">
           {r.id === "size"
@@ -27,6 +27,6 @@ export default function ColorSwatchReview() {
                 ))}
         </div>
       ))}
-    </main>
+    </div>
   )
 }

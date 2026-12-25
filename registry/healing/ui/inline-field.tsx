@@ -1,12 +1,14 @@
 "use client"
 
 import * as React from "react"
+import { Input as InputPrimitive } from "@base-ui/react/input"
 import { NumberField as NumberFieldPrimitive } from "@base-ui/react/number-field"
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
 import { Select as SelectPrimitive } from "@base-ui/react/select"
 import { ChevronDownIcon, MinusIcon, PlusIcon } from "@healing-icons/react"
 
 import { DEFAULT_COLOR, normalizeHex } from "@/registry/healing/lib/color"
+import { FieldOwner, FieldPart, useFieldDisabled, useFieldGroup } from "@/registry/healing/lib/field-scope"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonUtility } from "@/registry/healing/ui/button-utility"
@@ -47,7 +49,11 @@ type InlineFieldProps = Omit<React.ComponentProps<"div">, "children"> & {
   children: React.ReactNode
 }
 
-function InlineField({ label, size = "xs", disabled = false, className, onPointerDown, children, ...props }: InlineFieldProps) {
+/** Trong Field: giá trị, gợi ý, lỗi của ô là của Field; tên thì ô tự có. Nhiều ô chung một tiêu đề (X, Y, W, H) thì dùng FieldSet. */
+function InlineField({ label, size = "xs", disabled: disabledProp, className, onPointerDown, children, ...props }: InlineFieldProps) {
+  const disabled = useFieldDisabled(disabledProp)
+  // Nhãn của Field (nếu có) là tiêu đề đứng trên, không phải tên của ô.
+  useFieldGroup()
   const labelId = React.useId()
   const controlId = React.useId()
   return (
@@ -69,6 +75,9 @@ function InlineField({ label, size = "xs", disabled = false, className, onPointe
           "not-data-disabled:hover:inset-ring-(--color-border-control-hover)",
           "focus-within:inset-ring-2 focus-within:inset-ring-(--color-border-brand) focus-within:shadow-focus-ring-shadow-xs",
           "not-data-disabled:hover:focus-within:inset-ring-(--color-border-brand)",
+          // Field cha đang lỗi: như Input.
+          "in-data-invalid:inset-ring-(--color-border-error) in-data-invalid:not-data-disabled:hover:inset-ring-(--color-border-error-hover)",
+          "in-data-invalid:focus-within:inset-ring-(--color-border-error) in-data-invalid:focus-within:shadow-focus-ring-error-shadow-xs in-data-invalid:not-data-disabled:hover:focus-within:inset-ring-(--color-border-error)",
           "data-disabled:cursor-not-allowed data-disabled:opacity-50",
           FRAME[size],
           className,
@@ -88,7 +97,7 @@ function InlineField({ label, size = "xs", disabled = false, className, onPointe
           data-slot="inline-field-value"
           className={cn("flex min-w-2/5 flex-1 items-center justify-end has-data-[slot=inline-field-color]:min-w-max", GAP[size])}
         >
-          {children}
+          <FieldPart>{children}</FieldPart>
         </div>
       </div>
     </InlineFieldContext.Provider>
@@ -101,7 +110,7 @@ const VALUE_TEXT = "min-w-0 bg-transparent text-right text-primary outline-none 
 function InlineFieldInput({ className, ...props }: Omit<React.ComponentProps<"input">, "id" | "size">) {
   const { controlId, disabled } = useInlineField()
   return (
-    <input
+    <InputPrimitive
       id={controlId}
       data-slot="inline-field-input"
       disabled={disabled}
@@ -188,6 +197,8 @@ type InlineFieldColorProps = {
   defaultValue?: string
   /** Gọi với "#RRGGBB" (hoặc "#RRGGBBAA" khi alpha) khi chọn màu trong picker. */
   onValueChange?: (value: string) => void
+  /** Tên khi gửi form, giá trị là mã màu. Trong Field có name thì không cần. */
+  name?: string
   alpha?: boolean
   swatches?: ColorPickerProps["swatches"]
   pickerLabels?: ColorPickerProps["labels"]
@@ -197,57 +208,63 @@ type InlineFieldColorProps = {
 }
 
 /** type=color: ô màu 16 và mã hex; bấm mở Color picker. */
-function InlineFieldColor({ value: valueProp, defaultValue = DEFAULT_COLOR, onValueChange, alpha = false, swatches, pickerLabels, className, ref }: InlineFieldColorProps) {
+function InlineFieldColor({ value: valueProp, defaultValue = DEFAULT_COLOR, onValueChange, name, alpha = false, swatches, pickerLabels, className, ref }: InlineFieldColorProps) {
   const labels = useLabels("inline-field", LABELS)
-  const { controlId, labelId, disabled } = useInlineField()
+  const { controlId, labelId, disabled: disabledProp } = useInlineField()
   const hexId = React.useId()
   const [inner, setInner] = React.useState(() => normalizeHex(defaultValue) ?? defaultValue)
   const value = valueProp !== undefined ? (normalizeHex(valueProp) ?? valueProp) : inner
   return (
-    <PopoverPrimitive.Root>
-      <PopoverPrimitive.Trigger
-        ref={ref}
-        id={controlId}
-        data-slot="inline-field-color"
-        disabled={disabled}
-        aria-labelledby={`${labelId} ${hexId}`}
-        aria-haspopup="dialog"
-        className={cn(
-          "flex min-w-0 items-center gap-sm text-primary outline-none disabled:cursor-not-allowed disabled:text-disabled",
-          "disabled:[&_[data-slot=color-swatch]]:opacity-50",
-          className,
-        )}
-      >
-        <ColorSwatch color={normalizeHex(value) ?? "transparent"} className="size-4" />
-        <span id={hexId} className="uppercase tabular-nums">
-          {value}
-        </span>
-      </PopoverPrimitive.Trigger>
-      <PopoverPrimitive.Portal>
-        <PopoverPrimitive.Positioner side="bottom" align="end" sideOffset={8} collisionPadding={8} className="isolate z-50">
-          <PopoverPrimitive.Popup
-            data-slot="inline-field-color-content"
-            aria-label={pickerLabels?.area ?? labels.colorPicker}
+    <FieldOwner id={controlId} aria-labelledby={labelId} name={name} value={value} disabled={disabledProp}>
+      {({ disabled, trigger, input, frame }) => (
+        <PopoverPrimitive.Root>
+          <PopoverPrimitive.Trigger
+            ref={ref}
+            data-slot="inline-field-color"
+            disabled={disabled}
+            aria-haspopup="dialog"
             className={cn(
-              "origin-(--transform-origin) outline-none transition-[opacity,scale] duration-100 motion-reduce:transition-none",
-              "data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0",
+              "flex min-w-0 items-center gap-sm text-primary outline-none disabled:cursor-not-allowed disabled:text-disabled",
+              className,
             )}
+            {...trigger(hexId)}
+            {...frame}
           >
-            <ColorPicker
-              value={normalizeHex(value) ?? undefined}
-              onValueChange={(next) => {
-                if (valueProp === undefined) setInner(next)
-                onValueChange?.(next)
-              }}
-              alpha={alpha}
-              swatches={swatches}
-              labels={pickerLabels}
-              className={PICKER_FIT_SCREEN}
-            />
-          </PopoverPrimitive.Popup>
-        </PopoverPrimitive.Positioner>
-      </PopoverPrimitive.Portal>
-    </PopoverPrimitive.Root>
+            <ColorSwatch color={normalizeHex(value) ?? "transparent"} className="size-4" />
+            <span id={hexId} className="uppercase tabular-nums">
+              {value}
+            </span>
+          </PopoverPrimitive.Trigger>
+          {input}
+          <PopoverPrimitive.Portal>
+            <PopoverPrimitive.Positioner side="bottom" align="end" sideOffset={8} collisionPadding={8} className="isolate z-50">
+              <PopoverPrimitive.Popup
+                data-slot="inline-field-color-content"
+                aria-label={pickerLabels?.area ?? labels.colorPicker}
+                onFocus={frame.onFocus}
+                onBlur={frame.onBlur}
+                className={cn(
+                  "origin-(--transform-origin) outline-none transition-[opacity,scale] duration-100 motion-reduce:transition-none",
+                  "data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0",
+                )}
+              >
+                <ColorPicker
+                  value={normalizeHex(value) ?? undefined}
+                  onValueChange={(next) => {
+                    if (valueProp === undefined) setInner(next)
+                    onValueChange?.(next)
+                  }}
+                  alpha={alpha}
+                  swatches={swatches}
+                  labels={pickerLabels}
+                  className={PICKER_FIT_SCREEN}
+                />
+              </PopoverPrimitive.Popup>
+            </PopoverPrimitive.Positioner>
+          </PopoverPrimitive.Portal>
+        </PopoverPrimitive.Root>
+      )}
+    </FieldOwner>
   )
 }
 

@@ -145,7 +145,7 @@ const TICKS: readonly (TreeBranch & Node)[] = [
 
 export default function TreeViewMoveReview() {
   return (
-    <main className="flex flex-wrap items-start gap-5xl p-5xl">
+    <div className="flex flex-wrap items-start gap-5xl p-5xl">
       <h1 className="sr-only">Tree view: chuyển chỗ</h1>
       <Tree
         data={FILES}
@@ -219,6 +219,6 @@ export default function TreeViewMoveReview() {
           </DialogBody>
         </DialogContent>
       </Dialog>
-    </main>
+    </div>
   )
 }

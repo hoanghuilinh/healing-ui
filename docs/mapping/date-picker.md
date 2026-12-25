@@ -13,7 +13,7 @@ Claude tự duyệt theo A13 (21/12/2026). Nguồn: Figma Date picker dropdown 1
 | Button variant outline | Button secondary, icon calendar | Button secondary, `iconLeading` CalendarIcon | |
 | (không có) | size xs · sm · md | `size` mặc định xs như Figma | |
 | (không có) | Date input sm trong chân | Input sm, MM/DD/YYYY | Date input theo đoạn sau |
-| PopoverContent align start | menu căn mép phải nút | `align="end"` | |
+| PopoverContent align start | menu căn mép phải nút | `align` mặc định `end` | Trong Field mặc định `start`, thẳng với nhãn và các ô khác (25/12/2026) |
 | (không có) | modal 1547:269867 · sheet 19029:15585 | `presentation` dropdown · modal · sheet | Khung Popover, hộp thoại (nền mờ), Bottom sheet |
 | (không có) | sheet type single, month-year | `presentation="sheet"` | month-year là bước Select month của sheet single (bấm tháng hoặc năm trên đầu lịch), không phải mode riêng |
 | (không có) | sheet type range (cao 720, tháng xếp dọc, chân tóm tắt hai dòng) | `mode="range" presentation="sheet"` | Cuộn được cả khoảng năm; `presets` là hàng Chip trên lịch (Figma chưa vẽ), chỉ hiện khi truyền |
@@ -34,3 +34,10 @@ Claude tự duyệt theo A13. Đo trên Figma: single 506 + 34 vùng an toàn, m
 - Ngày bị khoá (`isDateDisabled`, ngoài khoảng năm) gõ tay hay bấm Today cũng không Apply được; ngày có sẵn trong giá trị thì giữ được.
 - Đặt `value` về `undefined` thì nút mở trống theo (trước đây còn ngày cũ).
 - Số ngày tính theo lịch, không theo giờ: khoảng có giờ, hay đi qua ngày đổi giờ mùa hè, vẫn đúng.
+
+## Tên đọc và Field (25/12/2026, Claude tự duyệt theo A13)
+
+- Tên của nút mở là nhãn rồi tới ngày ("Due date Oct 8, 2026"), dù nhãn đến từ Field, `Label htmlFor` hay `aria-label`. Trước đó nhãn thay mất ngày nên trình đọc màn hình không biết đang chọn ngày nào.
+- `id`, `required` (trong Field): thêm mới. Khoảng ngày mới có một đầu thì báo thiếu đầu còn lại.
+- Trong Field dọc nút rộng hết cột như Input, chữ nằm bên trái. Bấm nhãn đưa focus vào nút, không mở lịch.
+- Mở dropdown, modal bằng phím hay chuột thì focus vào ngay ngày đang chọn, chưa chọn thì hôm nay (mẫu hộp chọn ngày của WAI-ARIA). Trước đó focus vào nút lùi tháng, tooltip của nút che mất nút mở. Mở bằng chạm và sheet: focus ở khung, như mọi phần nổi của Base UI.

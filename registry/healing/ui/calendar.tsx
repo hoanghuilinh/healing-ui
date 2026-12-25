@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { mergeProps } from "@base-ui/react/merge-props"
 import { Select as SelectPrimitive } from "@base-ui/react/select"
 import {
   ChevronDownIcon,
@@ -8,7 +9,9 @@ import {
   ChevronRightIcon,
 } from "@healing-icons/react"
 
+import { FieldOwner } from "@/registry/healing/lib/field-scope"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
+import { isoDateText, isoRangeText } from "@/registry/healing/lib/time"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonUtility } from "@/registry/healing/ui/button-utility"
 import { Select, SelectContent, SelectItem } from "@/registry/healing/ui/select"
@@ -33,6 +36,8 @@ const LABELS = {
   withEvents: (date: string) => `${date}, has events`,
   /** Tên đọc của ngày đang chọn (focus nằm trên nút trong ô nên aria-selected của ô không phải lúc nào cũng được đọc). */
   selected: (date: string) => `${date}, selected`,
+  /** Câu lỗi khi khoảng ngày bắt buộc mà mới có ngày đầu. */
+  selectEnd: "Select end date",
 }
 
 type DateRange = { from?: Date; to?: Date }
@@ -72,6 +77,13 @@ type CalendarBaseProps = Omit<
   /** Khoảng năm xem và chọn được; mặc định hôm nay trừ 100 tới cộng 10. */
   fromYear?: number
   toYear?: number
+  /**
+   * Tên khi gửi form: "2026-10-08"; nhiều ngày thì cách nhau bằng dấu phẩy, khoảng ngày là "2026-10-08/2026-10-12". Trong Field có
+   * name thì không cần.
+   */
+  name?: string
+  /** Bắt buộc chọn ngày (khoảng ngày thì đủ hai đầu). Dùng trong Field: chưa chọn thì Form báo lỗi và đưa focus vào lưới ngày. */
+  required?: boolean
 }
 
 type CalendarSingleProps = CalendarBaseProps & {
@@ -176,6 +188,7 @@ function PeriodSelect({
   label,
   value,
   options,
+  disabled,
   onChange,
   onClick,
 }: {
@@ -184,6 +197,7 @@ function PeriodSelect({
   label: string
   value: number
   options: { value: number; label: string }[]
+  disabled: boolean
   onChange: (value: number) => void
   /** Có hàm: chỉ là nút, nơi dùng mở bộ chọn của mình. */
   onClick?: (period: "month" | "year") => void
@@ -197,7 +211,8 @@ function PeriodSelect({
       "group/period inline-flex h-8 min-w-0 cursor-pointer items-center gap-xs rounded-(--button-radius-sm) py-sm text-sm font-semibold text-secondary outline-none select-none",
       // Lịch 224 px: "September 2026" không vừa với đệm 8 của Figma, nên đệm 6.
       size === "md" ? "px-md" : "px-sm",
-      "transition-colors duration-100 hover:bg-primary-hover focus-visible:shadow-focus-ring data-popup-open:bg-primary-hover motion-reduce:transition-none"
+      "transition-colors duration-100 hover:bg-primary-hover focus-visible:shadow-focus-ring data-popup-open:bg-primary-hover motion-reduce:transition-none",
+      "disabled:cursor-not-allowed disabled:opacity-50 disabled:hover-off"
     ),
   }
   const chevron = (
@@ -208,7 +223,12 @@ function PeriodSelect({
   )
   if (onClick) {
     return (
-      <button type="button" onClick={() => onClick(period)} {...button}>
+      <button
+        type="button"
+        disabled={disabled}
+        onClick={() => onClick(period)}
+        {...button}
+      >
         <span className="truncate">{current}</span>
         {chevron}
       </button>
@@ -218,6 +238,7 @@ function PeriodSelect({
     <Select
       size="sm"
       items={options}
+      disabled={disabled}
       value={value}
       onValueChange={(v) => {
         if (v !== null && v !== undefined) onChange(Number(v))
@@ -261,6 +282,8 @@ function CalendarRoot(props: CalendarProps) {
     locale: localeProp,
     fromYear,
     toYear,
+    name,
+    required,
     className,
     ref,
     ...rest
@@ -441,259 +464,299 @@ function CalendarRoot(props: CalendarProps) {
   const list = header === "static" && numberOfMonths > 2
 
   return (
-    <div
-      data-slot="calendar"
-      data-size={size}
-      className={cn("flex w-fit gap-4xl", className)}
-      ref={gridRef}
-      {...rest}
+    <FieldOwner
+      group
+      aria-label={rest["aria-label"]}
+      aria-labelledby={rest["aria-labelledby"]}
+      aria-describedby={rest["aria-describedby"]}
+      name={name}
+      required={required}
+      problem={required && range.from && !range.to ? labels.selectEnd : ""}
+      value={
+        mode === "range"
+          ? isoRangeText(range)
+          : picked.map((d) => isoDateText(d)).join(",")
+      }
+      focus={() =>
+        gridRef.current?.querySelector<HTMLElement>("[data-day][tabindex='0']")
+      }
     >
-      {Array.from({ length: numberOfMonths }, (_, index) => {
-        const m = addMonths(month, index)
-        const key = list ? `${m.getFullYear()}-${m.getMonth() + 1}` : index
-        const titleId = `${id}-title-${key}`
-        const first = index === 0
-        const last = index === numberOfMonths - 1
-        const periods = [
-          <PeriodSelect
-            key="month"
-            period="month"
-            onClick={onPeriodClick}
-            size={size}
-            label={labels.month}
-            value={m.getMonth()}
-            options={monthOptions}
-            onChange={(v) =>
-              setMonth(addMonths(new Date(m.getFullYear(), v, 1), -index))
-            }
-          />,
-          <PeriodSelect
-            key="year"
-            period="year"
-            onClick={onPeriodClick}
-            size={size}
-            label={labels.year}
-            value={m.getFullYear()}
-            options={years}
-            onChange={(v) =>
-              setMonth(addMonths(new Date(v, m.getMonth(), 1), -index))
-            }
-          />,
-        ]
-        return (
-          <div
-            key={key}
-            data-slot="calendar-month"
-            className={cn(
-              "flex flex-col gap-md",
-              size === "md" ? "w-70" : "w-56"
-            )}
-          >
-            {header === "static" ? (
+      {({ disabled: locked, attrs, input, frame }) => (
+        <div
+          data-slot="calendar"
+          data-size={size}
+          className={cn("flex w-fit gap-4xl", className)}
+          ref={gridRef}
+          {...mergeProps<"div">(
+            {
+              // Có tên (nhãn của Field, aria-label) thì mới là một nhóm.
+              role:
+                attrs["aria-label"] || attrs["aria-labelledby"]
+                  ? "group"
+                  : undefined,
+              ...frame,
+            },
+            rest,
+            attrs
+          )}
+        >
+          {input}
+          {Array.from({ length: numberOfMonths }, (_, index) => {
+            const m = addMonths(month, index)
+            const key = list ? `${m.getFullYear()}-${m.getMonth() + 1}` : index
+            const titleId = `${id}-title-${key}`
+            const first = index === 0
+            const last = index === numberOfMonths - 1
+            const periods = [
+              <PeriodSelect
+                key="month"
+                period="month"
+                onClick={onPeriodClick}
+                size={size}
+                label={labels.month}
+                value={m.getMonth()}
+                options={monthOptions}
+                disabled={locked}
+                onChange={(v) =>
+                  setMonth(addMonths(new Date(m.getFullYear(), v, 1), -index))
+                }
+              />,
+              <PeriodSelect
+                key="year"
+                period="year"
+                onClick={onPeriodClick}
+                size={size}
+                label={labels.year}
+                value={m.getFullYear()}
+                options={years}
+                disabled={locked}
+                onChange={(v) =>
+                  setMonth(addMonths(new Date(v, m.getMonth(), 1), -index))
+                }
+              />,
+            ]
+            return (
               <div
-                aria-hidden="true"
-                className="flex h-8 items-center justify-center text-md font-semibold text-primary"
+                key={key}
+                data-slot="calendar-month"
+                className={cn(
+                  "flex flex-col gap-md",
+                  size === "md" ? "w-70" : "w-56"
+                )}
               >
-                {/* Nhiều ngôn ngữ viết tháng bằng chữ thường ("tháng 10 năm 2026"): làm tiêu đề thì viết hoa chữ đầu. */}
-                <span className="block first-letter:uppercase">
-                  {titleFormat.format(m)}
-                </span>
-              </div>
-            ) : (
-              <div className="flex items-center justify-between">
-                {/* Lịch thứ hai không có nút lùi, lịch đầu không có nút tới (Figma để opacity 0): giữ chỗ để tiêu đề căn giữa. */}
-                {first ? (
-                  <ButtonUtility
-                    size={size === "md" ? "xs" : "3xs"}
-                    hierarchy="tertiary"
-                    icon={<ChevronLeftIcon />}
-                    accessibleLabel={labels.previous}
-                    disabled={monthDiff(start, month) <= 0}
-                    focusableWhenDisabled
-                    onClick={() => setMonth(addMonths(month, -1))}
-                  />
+                {header === "static" ? (
+                  <div
+                    aria-hidden="true"
+                    className="flex h-8 items-center justify-center text-md font-semibold text-primary"
+                  >
+                    {/* Nhiều ngôn ngữ viết tháng bằng chữ thường ("tháng 10 năm 2026"): làm tiêu đề thì viết hoa chữ đầu. */}
+                    <span className="block first-letter:uppercase">
+                      {titleFormat.format(m)}
+                    </span>
+                  </div>
                 ) : (
-                  <span
-                    aria-hidden
-                    className={size === "md" ? "size-8" : "size-6"}
-                  />
-                )}
-                <div
-                  className={cn(
-                    "flex min-w-0 items-center",
-                    size === "md" ? "gap-md" : "gap-xxs"
-                  )}
-                >
-                  {yearFirst ? periods.reverse() : periods}
-                </div>
-                {last ? (
-                  <ButtonUtility
-                    size={size === "md" ? "xs" : "3xs"}
-                    hierarchy="tertiary"
-                    icon={<ChevronRightIcon />}
-                    accessibleLabel={labels.next}
-                    disabled={monthDiff(lastMonth, end) <= 0}
-                    focusableWhenDisabled
-                    onClick={() => setMonth(addMonths(month, 1))}
-                  />
-                ) : (
-                  <span
-                    aria-hidden
-                    className={size === "md" ? "size-8" : "size-6"}
-                  />
-                )}
-              </div>
-            )}
-            <div
-              id={titleId}
-              aria-live={list ? undefined : "polite"}
-              className="sr-only"
-            >
-              {titleFormat.format(m)}
-            </div>
-            <table
-              role="grid"
-              aria-labelledby={titleId}
-              aria-multiselectable={
-                mode === "multiple" || mode === "range" || undefined
-              }
-              className="-my-xs border-separate border-spacing-x-0 border-spacing-y-xs"
-            >
-              <thead>
-                <tr>
-                  {weekdays.map((w) => (
-                    <th
-                      key={w.long}
-                      scope="col"
-                      abbr={w.long}
+                  <div className="flex items-center justify-between">
+                    {/* Lịch thứ hai không có nút lùi, lịch đầu không có nút tới (Figma để opacity 0): giữ chỗ để tiêu đề căn giữa. */}
+                    {first ? (
+                      <ButtonUtility
+                        size={size === "md" ? "xs" : "3xs"}
+                        hierarchy="tertiary"
+                        icon={<ChevronLeftIcon />}
+                        accessibleLabel={labels.previous}
+                        disabled={locked || monthDiff(start, month) <= 0}
+                        focusableWhenDisabled={!locked}
+                        onClick={() => setMonth(addMonths(month, -1))}
+                      />
+                    ) : (
+                      <span
+                        aria-hidden
+                        className={size === "md" ? "size-8" : "size-6"}
+                      />
+                    )}
+                    <div
                       className={cn(
-                        CELL[size],
-                        "p-0 text-center font-medium text-secondary"
+                        "flex min-w-0 items-center",
+                        size === "md" ? "gap-md" : "gap-xxs"
                       )}
                     >
-                      {w.short}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {monthWeeks(m, weekStartsOn).map((week, w) => (
-                  <tr key={w}>
-                    {week.map((date, col) => {
-                      const outside = date.getMonth() !== m.getMonth()
-                      if (outside) {
-                        return (
-                          <td
-                            key={col}
-                            role="gridcell"
-                            aria-hidden
-                            className="p-0"
-                          >
-                            {/* Số vẽ bằng CSS content: chỉ để nhìn (aria-hidden), không phải chữ cần đủ tương phản. */}
-                            <span
-                              data-label={date.getDate()}
-                              className={cn(
-                                CELL[size],
-                                "flex items-center justify-center opacity-50 text-secondary before:content-[attr(data-label)] forced-colors:text-[GrayText] forced-colors:opacity-100"
-                              )}
-                            />
-                          </td>
-                        )
-                      }
-                      const isSelected = isPicked(date)
-                      const inRange =
-                        !!range.from &&
-                        !!range.to &&
-                        date > range.from &&
-                        date < range.to
-                      const isToday = sameDay(date, today)
-                      const off = isDisabled(date)
-                      const event = !!hasEvent?.(date)
-                      let name = fullDate.format(date)
-                      if (event) name = labels.withEvents(name)
-                      if (isSelected || inRange) name = labels.selected(name)
-                      const lastOfMonth =
-                        date.getDate() ===
-                        new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate()
-                      const rowStart = col === 0 || date.getDate() === 1
-                      const rowEnd = col === 6 || lastOfMonth
-                      const band = inRange
-                        ? cn(
-                            BAND_FULL,
-                            rowStart && "rounded-l-full",
-                            rowEnd && "rounded-r-full"
-                          )
-                        : rangeEnd && sameDay(date, range.from) && !rowEnd
-                          ? BAND_START
-                          : rangeEnd && sameDay(date, range.to) && !rowStart
-                            ? BAND_END
-                            : undefined
-                      return (
-                        <td
-                          key={col}
-                          role="gridcell"
-                          aria-selected={isSelected || inRange || undefined}
-                          className={cn("p-0", band)}
+                      {yearFirst ? periods.reverse() : periods}
+                    </div>
+                    {last ? (
+                      <ButtonUtility
+                        size={size === "md" ? "xs" : "3xs"}
+                        hierarchy="tertiary"
+                        icon={<ChevronRightIcon />}
+                        accessibleLabel={labels.next}
+                        disabled={locked || monthDiff(lastMonth, end) <= 0}
+                        focusableWhenDisabled={!locked}
+                        onClick={() => setMonth(addMonths(month, 1))}
+                      />
+                    ) : (
+                      <span
+                        aria-hidden
+                        className={size === "md" ? "size-8" : "size-6"}
+                      />
+                    )}
+                  </div>
+                )}
+                <div
+                  id={titleId}
+                  aria-live={list ? undefined : "polite"}
+                  className="sr-only"
+                >
+                  {titleFormat.format(m)}
+                </div>
+                <table
+                  role="grid"
+                  aria-labelledby={titleId}
+                  aria-multiselectable={
+                    mode === "multiple" || mode === "range" || undefined
+                  }
+                  className="-my-xs border-separate border-spacing-x-0 border-spacing-y-xs"
+                >
+                  <thead>
+                    <tr>
+                      {weekdays.map((w) => (
+                        <th
+                          key={w.long}
+                          scope="col"
+                          abbr={w.long}
+                          className={cn(
+                            CELL[size],
+                            "p-0 text-center font-medium text-secondary"
+                          )}
                         >
-                          <button
-                            type="button"
-                            data-day={date.toDateString()}
-                            data-today={isToday || undefined}
-                            data-selected={isSelected || undefined}
-                            data-range-middle={inRange || undefined}
-                            tabIndex={sameDay(date, tabDate) ? 0 : -1}
-                            aria-label={name}
-                            aria-current={isToday ? "date" : undefined}
-                            aria-disabled={off || undefined}
-                            onClick={() => {
-                              if (!off) choose(date)
-                            }}
-                            onKeyDown={(e) => onKeyDown(e, date)}
-                            onFocus={() => setFocusDate(date)}
-                            className={cn(
-                              CELL[size],
-                              "relative isolate flex items-center justify-center rounded-full text-secondary outline-none",
-                              "transition-colors duration-100 focus-visible:shadow-focus-ring motion-reduce:transition-none",
-                              // Ngày khoá đứng yên khi trỏ, kể cả ngày khoá đang được chọn.
-                              off
-                                ? "cursor-not-allowed opacity-50"
-                                : "cursor-pointer hover:bg-primary-hover hover:font-medium hover:text-secondary-hover",
-                              isToday &&
-                                !isSelected &&
-                                "bg-secondary font-medium inset-ring-1 inset-ring-(--color-border-brand)",
-                              inRange && "font-medium hover:bg-transparent",
-                              isSelected && SELECTED,
-                              isSelected &&
-                                !off &&
-                                "hover:bg-brand-solid-hover hover:text-on-brand-solid"
-                            )}
-                          >
-                            {date.getDate()}
-                            {event ? (
-                              <span
-                                aria-hidden="true"
-                                data-slot="calendar-event-dot"
+                          {w.short}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {monthWeeks(m, weekStartsOn).map((week, w) => (
+                      <tr key={w}>
+                        {week.map((date, col) => {
+                          const outside = date.getMonth() !== m.getMonth()
+                          if (outside) {
+                            return (
+                              <td
+                                key={col}
+                                role="gridcell"
+                                aria-hidden
+                                className="p-0"
+                              >
+                                {/* Số vẽ bằng CSS content: chỉ để nhìn (aria-hidden), không phải chữ cần đủ tương phản. */}
+                                <span
+                                  data-label={date.getDate()}
+                                  className={cn(
+                                    CELL[size],
+                                    "flex items-center justify-center opacity-50 text-secondary before:content-[attr(data-label)] forced-colors:text-[GrayText] forced-colors:opacity-100"
+                                  )}
+                                />
+                              </td>
+                            )
+                          }
+                          const isSelected = isPicked(date)
+                          const inRange =
+                            !!range.from &&
+                            !!range.to &&
+                            date > range.from &&
+                            date < range.to
+                          const isToday = sameDay(date, today)
+                          const off = locked || isDisabled(date)
+                          const event = !!hasEvent?.(date)
+                          let name = fullDate.format(date)
+                          if (event) name = labels.withEvents(name)
+                          if (isSelected || inRange)
+                            name = labels.selected(name)
+                          const lastOfMonth =
+                            date.getDate() ===
+                            new Date(
+                              m.getFullYear(),
+                              m.getMonth() + 1,
+                              0
+                            ).getDate()
+                          const rowStart = col === 0 || date.getDate() === 1
+                          const rowEnd = col === 6 || lastOfMonth
+                          const band = inRange
+                            ? cn(
+                                BAND_FULL,
+                                rowStart && "rounded-l-full",
+                                rowEnd && "rounded-r-full"
+                              )
+                            : rangeEnd && sameDay(date, range.from) && !rowEnd
+                              ? BAND_START
+                              : rangeEnd && sameDay(date, range.to) && !rowStart
+                                ? BAND_END
+                                : undefined
+                          return (
+                            <td
+                              key={col}
+                              role="gridcell"
+                              aria-selected={isSelected || inRange || undefined}
+                              className={cn("p-0", band)}
+                            >
+                              <button
+                                type="button"
+                                data-day={date.toDateString()}
+                                data-today={isToday || undefined}
+                                data-selected={isSelected || undefined}
+                                data-range-middle={inRange || undefined}
+                                tabIndex={sameDay(date, tabDate) ? 0 : -1}
+                                aria-label={name}
+                                aria-current={isToday ? "date" : undefined}
+                                disabled={locked}
+                                aria-disabled={off || undefined}
+                                onClick={() => {
+                                  if (!off) choose(date)
+                                }}
+                                onKeyDown={(e) => onKeyDown(e, date)}
+                                onFocus={() => setFocusDate(date)}
                                 className={cn(
-                                  "absolute left-1/2 size-1.25 -translate-x-1/2 rounded-full",
-                                  size === "md" ? "bottom-1" : "bottom-px",
-                                  isSelected
-                                    ? "bg-fg-on-brand-solid"
-                                    : "bg-fg-brand-primary"
+                                  CELL[size],
+                                  "relative isolate flex items-center justify-center rounded-full text-secondary outline-none",
+                                  "transition-colors duration-100 focus-visible:shadow-focus-ring motion-reduce:transition-none",
+                                  // Ngày khoá đứng yên khi trỏ, kể cả ngày khoá đang được chọn.
+                                  off
+                                    ? "cursor-not-allowed opacity-50"
+                                    : "cursor-pointer hover:bg-primary-hover hover:font-medium hover:text-secondary-hover",
+                                  isToday &&
+                                    !isSelected &&
+                                    "bg-secondary font-medium inset-ring-1 inset-ring-(--color-border-brand)",
+                                  inRange && "font-medium hover:bg-transparent",
+                                  isSelected && SELECTED,
+                                  isSelected &&
+                                    !off &&
+                                    "hover:bg-brand-solid-hover hover:text-on-brand-solid"
                                 )}
-                              />
-                            ) : null}
-                          </button>
-                        </td>
-                      )
-                    })}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )
-      })}
-    </div>
+                              >
+                                {date.getDate()}
+                                {event ? (
+                                  <span
+                                    aria-hidden="true"
+                                    data-slot="calendar-event-dot"
+                                    className={cn(
+                                      "absolute left-1/2 size-1.25 -translate-x-1/2 rounded-full",
+                                      size === "md" ? "bottom-1" : "bottom-px",
+                                      isSelected
+                                        ? "bg-fg-on-brand-solid"
+                                        : "bg-fg-brand-primary"
+                                    )}
+                                  />
+                                ) : null}
+                              </button>
+                            </td>
+                          )
+                        })}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )
+          })}
+        </div>
+      )}
+    </FieldOwner>
   )
 }
 

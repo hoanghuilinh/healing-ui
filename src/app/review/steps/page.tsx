@@ -28,7 +28,7 @@ const ITEMS = [
 
 export default function StepsReview() {
   return (
-    <main className="flex flex-col items-start gap-xl p-xl">
+    <div className="flex flex-col items-start gap-xl p-xl">
       {spec.rows.map((r) => (
         <div key={r.id} id={r.id} data-review-row className="inline-flex w-fit items-start gap-2xl bg-primary p-2xl">
           {r.variants.map((v, i) => {
@@ -58,6 +58,6 @@ export default function StepsReview() {
           })}
         </div>
       ))}
-    </main>
+    </div>
   )
 }

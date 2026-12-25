@@ -58,7 +58,7 @@ const expand = (
 
 export default function CodeBlockReview() {
   return (
-    <main className="flex flex-col items-start gap-xl p-xl">
+    <div className="flex flex-col items-start gap-xl p-xl">
       {spec.rows.map((r) => (
         <div
           key={r.id}
@@ -97,6 +97,6 @@ export default function CodeBlockReview() {
           </div>
         </div>
       ))}
-    </main>
+    </div>
   )
 }

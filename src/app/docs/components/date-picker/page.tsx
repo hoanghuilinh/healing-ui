@@ -33,6 +33,11 @@ const PROPS = [
     "dropdown",
   ],
   ["size", "cỡ nút mở: xs 32 · sm 36 · md 40", "xs"],
+  [
+    "align",
+    "dropdown: lịch canh theo mép nào của nút, start · center · end",
+    "end, trong Field là start",
+  ],
   ["placeholder", "chữ khi chưa chọn", '"Select date" · "Select dates"'],
   [
     "presets",
@@ -67,6 +72,12 @@ const PROPS = [
   ],
   ["startName, endName", "range: tên khi gửi form của ngày đầu, ngày cuối", ""],
   ["disabled", "khoá nút mở, form không gửi ngày", "false"],
+  ["required", "trong Field: chưa chọn thì báo lỗi", "false"],
+  [
+    "id, aria-label, aria-labelledby, aria-describedby",
+    "của nút mở, khi không nằm trong Field; ngày đang chọn được đọc sau tên",
+    "",
+  ],
   ["open, defaultOpen, onOpenChange", "điều khiển lịch nổi", ""],
   ["ref", "nút mở, để form đưa focus về khi báo lỗi", ""],
   [
@@ -86,7 +97,7 @@ const [date, setDate] = React.useState<Date | undefined>()
 
 const COMPOSITION = `DatePicker (mode, size)
 ├── nút mở: Button secondary + icon lịch + ngày đã chọn
-└── Popover (căn mép phải nút)
+└── Popover (căn mép phải nút, trong Field căn mép trái)
     ├── cột preset (range, desktop): Today · Yesterday · This week ...
     ├── Calendar (range desktop: 2 tháng)
     ├── cột giờ Available times (times): Time slot group; mobile là Select
@@ -126,9 +137,11 @@ export default function DatePickerPage() {
       accessibility={
         <>
           <li>
-            Nút mở có aria-haspopup=&quot;dialog&quot; và aria-expanded; lịch
-            nổi là dialog có tên (Choose date, Choose dates), mở thì focus vào
-            trong, Esc đóng và trả focus về nút.
+            Tên của nút mở gồm nhãn rồi tới ngày đang chọn (Due date Oct 8,
+            2026), nhãn từ Field, Label htmlFor hay aria-label đều vậy. Nút có
+            aria-haspopup=&quot;dialog&quot; và aria-expanded; lịch nổi là
+            dialog có tên (Choose date, Choose dates), mở thì đứng ngay ở ngày
+            đang chọn (chưa chọn thì hôm nay), Esc đóng và trả focus về nút.
           </li>
           <li>
             Lưới ngày dùng phím của Calendar (mũi tên, PageUp, PageDown, Home,
@@ -244,6 +257,10 @@ export default function DatePickerPage() {
           <li>
             Sheet range có thêm hàng chip khi truyền presets (Figma chưa vẽ), và
             chân nhắc Select end date khi mới có ngày đầu.
+          </li>
+          <li>
+            Lịch căn mép phải nút như Figma khi nút nằm trên thanh công cụ;
+            trong Field thì căn mép trái, thẳng với nhãn và các ô khác.
           </li>
           <li>
             Ô gõ ngày là Date input (16821:13235): gõ liền MM/DD/YYYY trong một

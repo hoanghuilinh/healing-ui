@@ -49,3 +49,8 @@ Claude tự duyệt theo A13. Trang so Figma và code: Rating https://claude.ai/
 ## Màu khi trỏ chuột (24/12/2026, Claude tự duyệt theo A13)
 
 - Mức đang chọn của Rating scale giữ nền đã chọn khi trỏ vào; thang bị khoá không đổi màu.
+
+## Trong form (25/12/2026, Claude tự duyệt theo A13)
+
+- Trong Field, nhãn là tên của nhóm sao. Bấm nhãn đưa focus tới sao đang chọn; trước đó bấm nhãn là chọn sao đầu tiên và mất điểm đã chấm.
+- Field khoá thì sao không đổi màu khi rê chuột. Field lỗi thì viền sao rỗng đổi sang border-error.

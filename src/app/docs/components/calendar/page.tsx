@@ -47,6 +47,16 @@ const PROPS = [
   ["disabled", "hàm (date) => boolean: ngày không chọn được", ""],
   ["hasEvent", "hàm (date) => boolean: ngày có chấm sự kiện", ""],
   [
+    "name",
+    'tên khi gửi form: "2026-10-08"; nhiều ngày cách nhau dấu phẩy; khoảng "2026-10-08/2026-10-12"',
+    "",
+  ],
+  [
+    "required",
+    "trong Field: chưa chọn, hoặc khoảng mới có ngày đầu, thì báo lỗi",
+    "false",
+  ],
+  [
     "header",
     "interactive: nút tháng và ô chọn tháng, năm · static: chỉ tên tháng",
     "interactive",

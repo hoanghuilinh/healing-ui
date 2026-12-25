@@ -24,6 +24,7 @@ const PROPS = [
   ["swatches", "hàng màu đã lưu: mã hex hoặc { color, name }; là radio group. Trùng mã thì chỉ hiện một ô", ""],
   ["swatchesTitle", "thay chữ Saved; có nhiều bộ màu thì đặt một Select ở đây", "\"Saved\""],
   ["swatchesAction", "nút cạnh tiêu đề Saved, ví dụ Link Add; ở variant preview nằm cuối hàng ô màu, thường là ColorSwatchAction", ""],
+  ["name, disabled", "trong form: gửi mã màu; khoá thì khung mờ, phím Tab bỏ qua, trình đọc màn hình vẫn đọc được màu", ""],
   ["bare", "bỏ khung (đặt trong popover có khung riêng)", "false"],
   ["formats", "định dạng trong ô chọn: hex · rgb · hsl; một định dạng thì không có ô chọn. Giá trị phát ra vẫn là mã hex", "[\"hex\", \"rgb\", \"hsl\"]"],
   ["defaultFormat", "định dạng hiện lúc đầu", "phần tử đầu của formats"],
@@ -35,13 +36,14 @@ const PROPS_FILL = [
   ["value, defaultValue, onValueChange", "Fill: { type: \"solid\", color } · { type: \"gradient\", gradient } · { type: \"image\", image }. Là dữ liệu thuần, lưu được thành JSON", "một màu"],
   ["types", "các tab, theo thứ tự hiện; giá trị thuộc kiểu không có trong danh sách thì mở tab đầu", "[\"solid\", \"gradient\", \"image\"]"],
   ["solidProps, gradientProps, imageProps", "chuyển cho ColorPicker, GradientPicker, ImageFillPicker bên trong, ví dụ { swatches } hoặc { upload }. Màu đã lưu của solidProps cũng hiện trong bảng chọn màu của từng điểm gradient", ""],
+  ["name, disabled", "trong form: gửi Fill dạng JSON; khoá như ColorPicker", ""],
   ["onClose", "có thì góc trên có nút X", ""],
   ["bare", "bỏ khung (đặt trong Drawer hoặc khung riêng)", "false"],
   ["labels", "tên hàng tab, chữ của ba tab, nhãn mặc định của nút mở", "theo LabelsProvider, rồi tiếng Anh"],
 ] as const
 
 const PROPS_FILL_POPOVER = [
-  ["trigger, open, defaultOpen, onOpenChange, disabled, align, ref", "như ColorPickerPopover", ""],
+  ["trigger, open, defaultOpen, onOpenChange, disabled, name, align, ref", "như ColorPickerPopover; name gửi Fill dạng JSON", ""],
   ["label", "chữ trên nút (button, link), nhãn trên ô (select), phần đầu tên đọc", "\"Fill\""],
   ["valueLabel", "hàm đổi Fill thành chữ hiện trong ô select và tên đọc", "mã màu, \"Gradient\" hoặc \"Image\""],
   ["value, types, solidProps, gradientProps, imageProps, labels", "như FillPicker; bảng luôn có nút X", ""],
@@ -53,6 +55,7 @@ const PROPS_GRADIENT = [
   ["swatches", "hàng gradient đã lưu: { gradient, name }", ""],
   ["swatchesAction", "nút cạnh tiêu đề Saved, ví dụ Link Add", ""],
   ["colorSwatches", "màu đã lưu trong bảng chọn màu của từng điểm", ""],
+  ["name, disabled", "trong form: gửi Gradient dạng JSON; khoá như ColorPicker", ""],
   ["bare", "bỏ khung", "false"],
   ["labels", "tên các kiểu, tay nắm, ô và nút", "theo LabelsProvider, rồi tiếng Anh"],
 ] as const
@@ -61,6 +64,7 @@ const PROPS_IMAGE = [
   ["value, defaultValue, onValueChange", "ImageFill: { src, fit: \"fill\" · \"fit\" · \"tile\", rotation: 0 · 90 · 180 · 270, adjustments: mỗi mức -100 đến 100 }; chưa có ảnh là null", "null"],
   ["upload", "(file) => Promise<địa chỉ ảnh>: đưa tệp lên máy chủ; báo lỗi thì hiện câu thử lại. Không truyền thì dùng địa chỉ tạm (blob:), mất khi đóng trang nên đừng lưu lại", ""],
   ["accept", "kiểu tệp nhận; tệp thả vào cũng được kiểm", "\"image/*\""],
+  ["name, required, disabled", "trong form: gửi ImageFill dạng JSON, chưa có ảnh là chuỗi rỗng; bắt buộc có ảnh; khoá như ColorPicker", ""],
   ["adjustments", "các mức chỉnh, theo thứ tự hiện: exposure · contrast · saturation · temperature · tint · highlights · shadows; mảng rỗng thì không có", "cả bảy"],
   ["bare", "bỏ khung", "false"],
   ["labels", "chữ trên nút, câu báo lỗi, tên các mức", "theo LabelsProvider, rồi tiếng Anh"],
@@ -92,12 +96,12 @@ const PROPS_LIB = [
 
 const PROPS_POPOVER = [
   ["trigger", "kiểu nút mở (Figma type): swatch-sm (ô 20) · swatch-md (ô 28) · button (nút 36 có chữ) · link (chữ dạng link) · select (ô 36 có nhãn trên). Kiểu hex-input là Color input", "swatch-sm"],
-  ["label", "chữ trên nút (button, link), nhãn trên ô (select), phần đầu tên đọc", "\"Color\""],
+  ["label", "chữ trên nút (button, link), nhãn trên ô (select; trong Field thì dùng nhãn của Field), phần đầu tên đọc", "\"Color\""],
   ["valueLabel", "hàm đổi mã hex thành chữ hiện trong ô select và tên đọc, ví dụ \"Blue\"", "mã hex"],
   ["value, defaultValue, onValueChange", "như ColorPicker", SAMPLE.brand],
   ["open, defaultOpen, onOpenChange", "điều khiển popover", ""],
   ["align", "cạnh canh popover với nút", "end (select: start)"],
-  ["disabled", "khoá nút mở", "false"],
+  ["name, disabled", "trong form: gửi mã màu; khoá nút mở", ""],
   ["alpha, swatches, swatchesAction, labels, formats, defaultFormat, variant", "chuyển cho ColorPicker bên trong", ""],
   ["ref", "nút mở", ""],
 ] as const

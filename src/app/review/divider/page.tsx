@@ -29,7 +29,7 @@ function Content({ type }: { type: string }) {
 
 export default function DividerReview() {
   return (
-    <main className="flex flex-col items-start gap-xl p-xl">
+    <div className="flex flex-col items-start gap-xl p-xl">
       {spec.rows.map((r) => {
         const { type, style } = r.variants[0]
         return (
@@ -46,6 +46,6 @@ export default function DividerReview() {
           </div>
         )
       })}
-    </main>
+    </div>
   )
 }

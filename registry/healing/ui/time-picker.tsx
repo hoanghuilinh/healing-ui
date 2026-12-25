@@ -5,6 +5,7 @@ import * as ReactDOM from "react-dom"
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
 import { ChevronDownIcon, ClockIcon } from "@healing-icons/react"
 
+import { FieldOwner, FieldSide } from "@/registry/healing/lib/field-scope"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import {
   formatTime,
@@ -227,7 +228,7 @@ const FRAME = [
   "cursor-pointer data-popup-open:after:inset-ring-2 data-popup-open:after:inset-ring-(--color-border-brand)",
   "data-popup-open:has-[[aria-invalid=true]]:after:inset-ring-(--color-border-error) data-disabled:cursor-not-allowed",
   "has-[[readonly]]:cursor-default",
-  "[&>[data-slot=input-group-addon]]:cursor-[inherit] [&>[data-slot=input-group-error-icon]_svg]:size-4",
+  "[&>[data-slot=input-group-addon]]:cursor-[inherit]",
 ]
 const END: Record<TimePickerSize, string> = {
   xs: "pr-md",
@@ -256,11 +257,10 @@ function TimePicker({
   defaultOpen = false,
   onOpenChange,
   labels: labelsProp,
-  id,
   name,
   className,
   ref,
-  ...aria
+  ...names
 }: TimePickerProps) {
   const labels = useLabels("time-picker", DEFAULT_LABELS, labelsProp)
   const locale = useLocale()
@@ -275,6 +275,8 @@ function TimePicker({
     onValueChange?.(next)
   }
   const inputRef = React.useRef<HTMLInputElement>(null)
+  // Ô ẩn mang giá trị cho Field; null khi đứng ngoài Field.
+  const ownerRef = React.useRef<HTMLInputElement>(null)
   React.useImperativeHandle(ref, () => inputRef.current!, [])
   const field = useTimeText({
     value,
@@ -285,10 +287,11 @@ function TimePicker({
   })
   // Chữ không đọc được: đặt câu lỗi cho ô bằng setCustomValidity, nên trình duyệt không cho gửi form và FieldError hiện được
   // câu đó. Đặt ngay trong sự kiện vì Field đọc nó ở cùng sự kiện.
+  const problem = (wrong: boolean) =>
+    wrong ? labels.invalid(formatTime("09:30", format, labels, locale)) : ""
   const report = ({ wrong }: { wrong: boolean }) => {
-    inputRef.current?.setCustomValidity(
-      wrong ? labels.invalid(formatTime("09:30", format, labels, locale)) : ""
-    )
+    inputRef.current?.setCustomValidity(problem(wrong))
+    ownerRef.current?.setCustomValidity(problem(wrong))
     return !wrong
   }
   React.useLayoutEffect(() => void report(field))
@@ -361,188 +364,212 @@ function TimePicker({
   const before = !!period && periodFirst(locale)
 
   return (
-    <PopoverPrimitive.Root
-      open={open}
-      onOpenChange={(next, { reason, event }) => {
-        // Bấm lại vào chính ô không phải bấm ra ngoài: ô tự lo mở, đóng.
-        if (
-          reason === "outside-press" &&
-          frameRef.current?.contains(event.target as Node)
-        )
-          return
-        setOpen(next)
-      }}
+    <FieldOwner
+      {...names}
+      name={name}
+      value={value ?? ""}
+      draft={field.text}
+      required={required && !readOnly}
+      disabled={disabled}
+      problem={problem(field.wrong)}
+      inputRef={ownerRef}
     >
-      <InputGroup
-        ref={frameRef}
-        size={size}
-        disabled={disabled}
-        data-slot="time-picker"
-        data-popup-open={open ? "" : undefined}
-        className={cn(FRAME, className)}
-        onMouseDown={(e) => {
-          // Bấm icon, mũi tên: giữ con trỏ gõ trong ô, không để ô mất focus rồi có lại.
-          // Bấm mở menu khi chữ đang được chọn hết: giữ nguyên phần chọn, gõ là thay luôn.
-          const input = inputRef.current!
-          const { selectionStart, selectionEnd, value } = input
-          const all =
-            document.activeElement === input &&
-            selectionStart === 0 &&
-            selectionEnd === value.length
-          if (e.target !== input || (all && !open)) e.preventDefault()
-        }}
-        onClick={(e) => {
-          if (disabled || readOnly) return
-          // Bấm nhãn: trình duyệt gửi click sang ô kèm toạ độ của nhãn. Khi đó chỉ focus, không mở menu.
-          const { clientX: x, clientY: y, detail } = e
-          const box = e.currentTarget.getBoundingClientRect()
-          const inside =
-            x >= box.left && x <= box.right && y >= box.top && y <= box.bottom
-          if (detail > 0 && !inside) return
-          const input = inputRef.current!
-          if (e.target !== input) input.focus()
-          if (open) {
-            if (e.target !== input) setOpen(false)
-            return
-          }
-          // Bấm mở menu thì chọn hết chữ, gõ là thay luôn; bấm lần nữa mới đặt con trỏ vào giữa chữ. Kéo chọn chữ thì giữ phần đã chọn.
-          if (input.selectionStart === input.selectionEnd) input.select()
-          show(!window.matchMedia("(pointer: coarse)").matches)
-        }}
-      >
-        <InputGroupAddon
-          data-slot="time-picker-icon"
-          className={
-            size === "md" ? undefined : "[&_svg:not([class*='size-'])]:size-4!"
-          }
+      {({ disabled, attrs, typed, input, frame }) => (
+        <PopoverPrimitive.Root
+          open={open}
+          onOpenChange={(next, { reason, event }) => {
+            // Bấm lại vào chính ô không phải bấm ra ngoài: ô tự lo mở, đóng.
+            if (
+              reason === "outside-press" &&
+              frameRef.current?.contains(event.target as Node)
+            )
+              return
+            setOpen(next)
+          }}
         >
-          {icon ?? <ClockIcon aria-hidden />}
-        </InputGroupAddon>
-        <PopoverPrimitive.Trigger
-          nativeButton={false}
-          id={id}
-          disabled={disabled}
-          render={
-            <InputGroupInput
-              ref={inputRef}
-              role="combobox"
-              type="text"
-              // Màn cảm ứng: chọn giờ trong menu, không bật bàn phím ảo. Bàn phím thật vẫn gõ được.
-              inputMode="none"
-              autoComplete="off"
-              spellCheck={false}
-              value={field.text}
-              placeholder={placeholder ?? labels.placeholder}
-              readOnly={readOnly}
-              required={required}
-              aria-invalid={invalid || field.wrong || undefined}
-              className="cursor-[inherit] text-ellipsis tabular-nums"
-              onChange={(e) => edit(e.target.value)}
-              onBlur={(e) => {
-                // Đổi cửa sổ trình duyệt: ô vẫn là phần tử đang focus, để yên cho gõ tiếp.
-                if (document.activeElement !== e.currentTarget) settle()
-              }}
-              // Mở, đóng do khung lo: bỏ phần bấm của nút (Enter, Space, click) mà Popover gắn vào ô.
-              onClick={(e) => e.preventBaseUIHandler()}
-              onKeyUp={(e) => e.preventBaseUIHandler()}
-              onKeyDown={(e) => {
-                e.preventBaseUIHandler()
-                if (e.nativeEvent.isComposing || e.keyCode === 229 || readOnly)
-                  return
-                if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-                  e.preventDefault()
-                  settle()
-                  if (open) firstColumn()?.focus()
-                  else show(false)
-                } else if (e.key === "Enter") {
-                  // Menu đang mở thì Enter là xác nhận, chưa gửi form. Chữ chưa thành giờ thì form tự chặn và nêu câu lỗi.
-                  if (settle() && open) e.preventDefault()
-                  setOpen(false)
-                } else if (e.key === "Tab") {
-                  // Gõ xong rồi Tab là sang ô kế: đóng menu trước khi trình duyệt chuyển focus.
-                  if (field.editing && open)
-                    ReactDOM.flushSync(() => setOpen(false))
-                } else if (e.key === "Escape" && field.editing) {
-                  // Đang gõ: Esc chỉ bỏ chữ đang gõ, không đóng Dialog bên ngoài.
-                  e.stopPropagation()
-                  e.nativeEvent.stopImmediatePropagation()
-                  edit(null)
-                  setOpen(false)
-                }
-              }}
-              {...aria}
-            />
-          }
-        />
-        <InputGroupAddon
-          align="inline-end"
-          aria-hidden="true"
-          className={END[size]}
-        >
-          <ChevronDownIcon className="size-4" />
-        </InputGroupAddon>
-      </InputGroup>
-      {name ? (
-        <input
-          type="hidden"
-          name={name}
-          value={value ?? ""}
-          disabled={disabled}
-        />
-      ) : null}
-      <PopoverPrimitive.Portal>
-        <PopoverPrimitive.Positioner
-          anchor={frameRef}
-          side="bottom"
-          align="start"
-          sideOffset={4}
-          collisionPadding={8}
-          className="isolate z-50"
-        >
-          <PopoverPrimitive.Popup
-            data-slot="time-picker-content"
-            aria-label={labels.dialog}
-            ref={popupRef}
-            initialFocus={() =>
-              stay.current ? false : (firstColumn() ?? true)
-            }
-            finalFocus={() =>
-              popupRef.current?.contains(document.activeElement)
-                ? inputRef.current
-                : false
-            }
-            className={cn(
-              "flex origin-(--transform-origin) rounded-lg bg-primary text-primary shadow-lg inset-ring inset-ring-(--color-border-secondary-alt) outline-none",
-              "transition-[opacity,scale] duration-100 motion-reduce:transition-none",
-              "data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0",
-              "*:data-[slot=time-picker-divider]:w-px *:data-[slot=time-picker-divider]:self-stretch *:data-[slot=time-picker-divider]:bg-(--color-border-secondary)"
-            )}
+          <InputGroup
+            {...frame}
+            ref={frameRef}
+            size={size}
+            disabled={disabled}
+            data-slot="time-picker"
+            data-popup-open={open ? "" : undefined}
+            className={cn(FRAME, className)}
+            onMouseDown={(e) => {
+              // Bấm icon, mũi tên: giữ con trỏ gõ trong ô, không để ô mất focus rồi có lại.
+              // Bấm mở menu khi chữ đang được chọn hết: giữ nguyên phần chọn, gõ là thay luôn.
+              const input = inputRef.current!
+              const { selectionStart, selectionEnd, value } = input
+              const all =
+                document.activeElement === input &&
+                selectionStart === 0 &&
+                selectionEnd === value.length
+              if (e.target !== input || (all && !open)) e.preventDefault()
+            }}
+            onClick={(e) => {
+              if (disabled || readOnly) return
+              // Bấm nhãn: trình duyệt gửi click sang ô kèm toạ độ của nhãn. Khi đó chỉ focus, không mở menu.
+              const { clientX: x, clientY: y, detail } = e
+              const box = e.currentTarget.getBoundingClientRect()
+              const inside =
+                x >= box.left &&
+                x <= box.right &&
+                y >= box.top &&
+                y <= box.bottom
+              if (detail > 0 && !inside) return
+              const input = inputRef.current!
+              if (e.target !== input) input.focus()
+              if (open) {
+                if (e.target !== input) setOpen(false)
+                return
+              }
+              // Bấm mở menu thì chọn hết chữ, gõ là thay luôn; bấm lần nữa mới đặt con trỏ vào giữa chữ. Kéo chọn chữ thì giữ phần đã chọn.
+              if (input.selectionStart === input.selectionEnd) input.select()
+              show(!window.matchMedia("(pointer: coarse)").matches)
+            }}
           >
-            {before ? period : null}
-            {before ? divider : null}
-            <TimeColumn
-              id={`${baseId}-h`}
-              label={labels.hours}
-              options={hours}
-              selected={hourSelected}
-              onSelect={setHour}
-              onConfirm={() => setOpen(false)}
-            />
-            {divider}
-            <TimeColumn
-              id={`${baseId}-m`}
-              label={labels.minutes}
-              options={minutes}
-              selected={t ? t.min : null}
-              onSelect={setMinute}
-              onConfirm={() => setOpen(false)}
-            />
-            {period && !before ? divider : null}
-            {before ? null : period}
-          </PopoverPrimitive.Popup>
-        </PopoverPrimitive.Positioner>
-      </PopoverPrimitive.Portal>
-    </PopoverPrimitive.Root>
+            <InputGroupAddon
+              data-slot="time-picker-icon"
+              className={
+                size === "md"
+                  ? undefined
+                  : "[&_svg:not([class*='size-'])]:size-4!"
+              }
+            >
+              {icon ?? <ClockIcon aria-hidden />}
+            </InputGroupAddon>
+            <FieldSide>
+              <PopoverPrimitive.Trigger
+                nativeButton={false}
+                id={attrs.id}
+                disabled={disabled}
+                render={
+                  <InputGroupInput
+                    {...typed}
+                    ref={inputRef}
+                    role="combobox"
+                    type="text"
+                    // Màn cảm ứng: chọn giờ trong menu, không bật bàn phím ảo. Bàn phím thật vẫn gõ được.
+                    inputMode="none"
+                    autoComplete="off"
+                    spellCheck={false}
+                    value={field.text}
+                    placeholder={placeholder ?? labels.placeholder}
+                    readOnly={readOnly}
+                    required={required}
+                    aria-invalid={
+                      invalid ||
+                      field.wrong ||
+                      typed["aria-invalid"] ||
+                      undefined
+                    }
+                    className="cursor-[inherit] text-ellipsis tabular-nums"
+                    onChange={(e) => edit(e.target.value)}
+                    onBlur={(e) => {
+                      // Đổi cửa sổ trình duyệt: ô vẫn là phần tử đang focus, để yên cho gõ tiếp.
+                      if (document.activeElement !== e.currentTarget) settle()
+                    }}
+                    // Mở, đóng do khung lo: bỏ phần bấm của nút (Enter, Space, click) mà Popover gắn vào ô.
+                    onClick={(e) => e.preventBaseUIHandler()}
+                    onKeyUp={(e) => e.preventBaseUIHandler()}
+                    onKeyDown={(e) => {
+                      e.preventBaseUIHandler()
+                      if (
+                        e.nativeEvent.isComposing ||
+                        e.keyCode === 229 ||
+                        readOnly
+                      )
+                        return
+                      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+                        e.preventDefault()
+                        settle()
+                        if (open) firstColumn()?.focus()
+                        else show(false)
+                      } else if (e.key === "Enter") {
+                        // Menu đang mở thì Enter là xác nhận, chưa gửi form. Chữ chưa thành giờ thì form tự chặn và nêu câu lỗi.
+                        if (settle() && open) e.preventDefault()
+                        setOpen(false)
+                      } else if (e.key === "Tab") {
+                        // Gõ xong rồi Tab là sang ô kế: đóng menu trước khi trình duyệt chuyển focus.
+                        if (field.editing && open)
+                          ReactDOM.flushSync(() => setOpen(false))
+                      } else if (e.key === "Escape" && field.editing) {
+                        // Đang gõ: Esc chỉ bỏ chữ đang gõ, không đóng Dialog bên ngoài.
+                        e.stopPropagation()
+                        e.nativeEvent.stopImmediatePropagation()
+                        edit(null)
+                        setOpen(false)
+                      }
+                    }}
+                  />
+                }
+              />
+            </FieldSide>
+            <InputGroupAddon
+              align="inline-end"
+              aria-hidden="true"
+              className={END[size]}
+            >
+              <ChevronDownIcon className="size-4" />
+            </InputGroupAddon>
+            {input}
+          </InputGroup>
+          <PopoverPrimitive.Portal>
+            <PopoverPrimitive.Positioner
+              anchor={frameRef}
+              side="bottom"
+              align="start"
+              sideOffset={4}
+              collisionPadding={8}
+              className="isolate z-50"
+            >
+              <PopoverPrimitive.Popup
+                {...frame}
+                data-slot="time-picker-content"
+                aria-label={labels.dialog}
+                ref={popupRef}
+                initialFocus={() =>
+                  stay.current ? false : (firstColumn() ?? true)
+                }
+                finalFocus={() =>
+                  popupRef.current?.contains(document.activeElement)
+                    ? inputRef.current
+                    : false
+                }
+                className={cn(
+                  "flex origin-(--transform-origin) rounded-lg bg-primary text-primary shadow-lg inset-ring inset-ring-(--color-border-secondary-alt) outline-none",
+                  "transition-[opacity,scale] duration-100 motion-reduce:transition-none",
+                  "data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0",
+                  "*:data-[slot=time-picker-divider]:w-px *:data-[slot=time-picker-divider]:self-stretch *:data-[slot=time-picker-divider]:bg-(--color-border-secondary)"
+                )}
+              >
+                {before ? period : null}
+                {before ? divider : null}
+                <TimeColumn
+                  id={`${baseId}-h`}
+                  label={labels.hours}
+                  options={hours}
+                  selected={hourSelected}
+                  onSelect={setHour}
+                  onConfirm={() => setOpen(false)}
+                />
+                {divider}
+                <TimeColumn
+                  id={`${baseId}-m`}
+                  label={labels.minutes}
+                  options={minutes}
+                  selected={t ? t.min : null}
+                  onSelect={setMinute}
+                  onConfirm={() => setOpen(false)}
+                />
+                {period && !before ? divider : null}
+                {before ? null : period}
+              </PopoverPrimitive.Popup>
+            </PopoverPrimitive.Positioner>
+          </PopoverPrimitive.Portal>
+        </PopoverPrimitive.Root>
+      )}
+    </FieldOwner>
   )
 }
 

@@ -8,7 +8,7 @@
 
 - Khung Field: rộng 320 (Fill), bo radius-md 8, nền bg-primary, viền border-control 1 phía trong, shadow-xs; nhãn cách giá trị 8.
 - xs cao 32, đệm 8 ngang 6 dọc, Text sm · sm cao 36, đệm 12 ngang 8 dọc, Text sm · md cao 40, đệm 12, Text md; giá trị cách nhau 6 (md 8).
-- Nhãn text-tertiary, giá trị text-primary căn phải. hover viền border-control_hover; focused viền border-brand 2, focus-ring-shadow-xs; disabled chữ text-disabled, nút số khoá, ô màu mờ 50%.
+- Nhãn text-tertiary, giá trị text-primary căn phải. hover viền border-control_hover; focused viền border-brand 2, focus-ring-shadow-xs; disabled: cả ô mờ 50% một lần, chữ text-disabled, nút số khoá (ô màu không mờ thêm, từ CS-346).
 - select: chevron-down 16 fg-quaternary. color: Color swatch 16 trước mã hex. number: số rồi Button utility 4xs tertiary Decrease, Increase.
 
 ## Ánh xạ
@@ -24,3 +24,9 @@
 | `type` number, text number | `InlineFieldNumber` | Base UI NumberField; nút Button utility |
 | `type` select, text value | `Select` + `InlineFieldSelectTrigger` | mở SelectContent |
 | `type` color, text hex | `InlineFieldColor` | mở Color picker trong Popover |
+
+## Trong Field và trong form (25/12/2026, Claude tự duyệt theo A13)
+
+- Inline field có nhãn riêng bên trong ("Width"), nên khi bọc Field thì giữ tên đó; Field cho gợi ý, câu lỗi, giá trị và trạng thái khoá. Một Field một ô; nhiều ô chung tiêu đề (X, Y, W, H) thì dùng FieldSet.
+- Viền border-error khi ô lỗi hoặc Field lỗi (Figma không vẽ trạng thái lỗi: lấy theo Input).
+- `InlineFieldColor` có `name`: gửi mã màu.

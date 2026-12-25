@@ -25,6 +25,8 @@
 - Nút − và + mặc định tên Decrease, Increase; đổi bằng `decrementLabel`, `incrementLabel` hoặc LabelsProvider (nhóm `number-input`, cả câu tả vai trò của ô). `locale` theo LabelsProvider, rồi en-US.
 - Mũi tên dùng chevron-up, chevron-down thường cỡ 12 (14 ở lg) vì gói icon chưa có bản small (FB-62).
 
+- `aria-label`, `aria-labelledby`, `aria-describedby` đặt thẳng lên `NumberInput` tới ô gõ (25/12/2026; trước đó nằm ở khung ngoài nên ô không có tên). `inputProps` vẫn dùng cho thuộc tính khác của ô.
+
 ## Lên Stable (17/12/2026)
 
 Claude tự duyệt theo A13. Trang so Figma và code (16 hàng, 64 mẫu): https://claude.ai/artifact/AL4Lj5nb5reL5UnVeLLD4r

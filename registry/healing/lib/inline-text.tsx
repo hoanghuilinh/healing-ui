@@ -21,7 +21,9 @@ function toParts(children: React.ReactNode): React.ReactNode[] {
     node.type === React.Fragment
       ? toParts(node.props.children).map((child, i) =>
           React.isValidElement(child)
-            ? React.cloneElement(child, { key: `${node.key}/${child.key ?? i}` })
+            ? React.cloneElement(child, {
+                key: `${node.key}/${child.key ?? i}`,
+              })
             : child
         )
       : [node]

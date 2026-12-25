@@ -258,7 +258,8 @@ console.log(
 )
 
 // Tiêu đề mục trong trang docs, cho search (gõ "accessibility" ra mục Accessibility của từng trang component).
-// Mục cố định lấy từ TEMPLATE_SECTIONS; mục demo lấy từ <Section id="…" title="…">.
+// Mục cố định lấy từ TEMPLATE_SECTIONS; mục demo lấy từ <Section id="…" title="…"> và <Group id="…" title="…"> (nhóm token ở
+// trang Colors, Gradients, Shadows, Typography).
 const TEMPLATE = Object.entries(TEMPLATE_SECTIONS).map(([id, title]) => ({ id, title }))
 const OPTIONAL: Record<string, string> = {
   composition: "composition",
@@ -268,9 +269,9 @@ const OPTIONAL: Record<string, string> = {
 }
 type DocSection = { page: string; href: string; id: string; title: string }
 const sections: DocSection[] = []
-/** Thêm các mục viết bằng <Section id="…" title="…"> của một trang. */
+/** Thêm các mục viết bằng <Section id="…" title="…">, <Group id="…" title="…"> của một trang. */
 const addSections = (src: string, page: string, href: string) => {
-  for (const m of src.matchAll(/<Section\b([^>]*?)>/gs)) {
+  for (const m of src.matchAll(/<(?:Section|Group)\b([^>]*?)>/gs)) {
     const id = m[1].match(/\bid="([^"]+)"/)?.[1]
     const title = m[1].match(/\btitle="([^"]+)"/)?.[1]
     if (id && title) sections.push({ page, href, id, title })

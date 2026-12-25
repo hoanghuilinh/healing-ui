@@ -8,7 +8,7 @@ type Variant = { style: string; size: string }
 
 export default function SpinnerReview() {
   return (
-    <main className="flex flex-col items-start gap-xl p-xl [&_svg]:animate-none!">
+    <div className="flex flex-col items-start gap-xl p-xl [&_svg]:animate-none!">
       {spec.rows.map((r) => (
         <div key={r.id} id={r.id} data-review-row className="inline-flex w-fit items-center gap-md bg-primary p-xl">
           {(r.variants as Variant[]).map((v, i) => (
@@ -22,6 +22,6 @@ export default function SpinnerReview() {
           ))}
         </div>
       ))}
-    </main>
+    </div>
   )
 }

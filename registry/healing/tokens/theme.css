@@ -568,3 +568,13 @@
     animation-timeline: scroll(self x), scroll(self y);
   }
 }
+
+/* Phần bị khoá nằm trong khung bị khoá đã mờ: không mờ thêm lần nữa. */
+@utility opacity-50 {
+  &:is(:disabled, [data-disabled], [aria-disabled="true"], :has(> :disabled)) {
+    opacity: var(--dim, 50%);
+    & > * {
+      --dim: 100%;
+    }
+  }
+}

@@ -5,6 +5,7 @@ import { Input as InputPrimitive } from "@base-ui/react/input"
 import { CircleWarningIcon } from "@healing-icons/react"
 import { cva } from "class-variance-authority"
 
+import { FieldSide, FieldZone, useFieldDisabled } from "@/registry/healing/lib/field-scope"
 import { InlineText, ONE_LINE } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button, type ButtonProps, type ButtonSize } from "@/registry/healing/ui/button"
@@ -73,9 +74,10 @@ type InputGroupProps = Omit<React.ComponentProps<"div">, "children"> & {
 
 /**
  * Khung ô nhập có icon, chữ, nút đi kèm. Đặt InputGroupInput (hoặc InputGroupTextarea) và các InputGroupAddon bên trong.
- * Lỗi: icon circle-warning tự hiện cuối ô (trừ ô mật khẩu, chừa chỗ nút mắt). Khoá cả nhóm: prop disabled.
+ * Lỗi: icon circle-warning tự hiện cuối ô (trừ ô mật khẩu, chừa chỗ nút mắt). Khoá cả nhóm: prop disabled, hoặc Field đang khoá.
  */
-function InputGroup({ className, size = "md", disabled, children, ...props }: InputGroupProps) {
+function InputGroup({ className, size = "md", disabled: disabledProp, children, ...props }: InputGroupProps) {
+  const disabled = useFieldDisabled(disabledProp)
   const ctx = React.useMemo(() => ({ size, disabled }), [size, disabled])
   return (
     <InputGroupContext.Provider value={ctx}>
@@ -93,14 +95,14 @@ function InputGroup({ className, size = "md", disabled, children, ...props }: In
           data-slot="input-group-error-icon"
           aria-hidden="true"
           className={cn(
-            "order-1 hidden shrink-0 items-center pr-xl text-fg-error-secondary",
+            "order-1 hidden shrink-0 items-center pr-xl text-fg-error-secondary group-data-[size=xs]/input-group:pr-md",
             "group-has-[[data-slot=input-group-control][aria-invalid=true]]/input-group:flex in-data-invalid:flex",
             "group-has-[>[data-align=inline-end]]/input-group:pr-md",
             "group-has-[input[type=password]]/input-group:hidden!",
             "group-has-[>[data-align=block-start]]/input-group:hidden! group-has-[>[data-align=block-end]]/input-group:hidden!"
           )}
         >
-          <CircleWarningIcon />
+          <CircleWarningIcon className="size-4" />
         </span>
       </div>
     </InputGroupContext.Provider>
@@ -132,15 +134,17 @@ type InputGroupInputProps = Omit<InputPrimitive.Props, "className" | "size"> & {
 function InputGroupInput({ className, htmlSize, disabled, ...props }: InputGroupInputProps) {
   const { size, disabled: groupDisabled } = React.useContext(InputGroupContext)
   return (
-    <InputPrimitive
-      data-slot="input-group-control"
-      size={htmlSize}
-      disabled={disabled ?? groupDisabled}
-      // w-full đi cùng flex-1: không đổi bề rộng, chỉ để ô co được dưới bề rộng mặc định của thẻ input (khoảng 20 chữ),
-      // nhờ vậy cột chứa nhóm vừa khung hẹp (WCAG 1.4.10, 320 px). Có htmlSize thì giữ bề rộng theo số ký tự.
-      className={cn(CONTROL_BASE, htmlSize === undefined && "w-full", CONTROL_SIZE[size], className)}
-      {...props}
-    />
+    <FieldSide auto="entry">
+      <InputPrimitive
+        data-slot="input-group-control"
+        size={htmlSize}
+        disabled={disabled ?? groupDisabled}
+        // w-full đi cùng flex-1: không đổi bề rộng, chỉ để ô co được dưới bề rộng mặc định của thẻ input (khoảng 20 chữ),
+        // nhờ vậy cột chứa nhóm vừa khung hẹp (WCAG 1.4.10, 320 px). Có htmlSize thì giữ bề rộng theo số ký tự.
+        className={cn(CONTROL_BASE, htmlSize === undefined && "w-full", CONTROL_SIZE[size], className)}
+        {...props}
+      />
+    </FieldSide>
   )
 }
 
@@ -153,14 +157,16 @@ type InputGroupTextareaProps = Omit<TextareaProps, "size">
 function InputGroupTextarea({ className, disabled, onValueChange, ...props }: InputGroupTextareaProps) {
   const { size, disabled: groupDisabled } = React.useContext(InputGroupContext)
   return (
-    <InputPrimitive
-      data-slot="input-group-control"
-      render={<textarea />}
-      disabled={disabled ?? groupDisabled}
-      onValueChange={onValueChange ? (v) => onValueChange(v) : undefined}
-      className={cn(CONTROL_BASE, "w-full", textareaVariants({ size: TEXTAREA_SIZE[size], bare: true }), "resize-none", className)}
-      {...(props as Omit<InputPrimitive.Props, "className">)}
-    />
+    <FieldSide auto="entry">
+      <InputPrimitive
+        data-slot="input-group-control"
+        render={<textarea />}
+        disabled={disabled ?? groupDisabled}
+        onValueChange={onValueChange ? (v) => onValueChange(v) : undefined}
+        className={cn(CONTROL_BASE, "w-full", textareaVariants({ size: TEXTAREA_SIZE[size], bare: true }), "resize-none", className)}
+        {...(props as Omit<InputPrimitive.Props, "className">)}
+      />
+    </FieldSide>
   )
 }
 
@@ -213,6 +219,7 @@ function InputGroupAddon({
   align = "inline-start",
   variant = "default",
   onClick,
+  children,
   ...props
 }: InputGroupAddonProps) {
   return (
@@ -228,7 +235,10 @@ function InputGroupAddon({
         e.currentTarget.parentElement?.querySelector<HTMLElement>(CONTROL)?.focus()
       }}
       {...props}
-    />
+    >
+      {/* Ô của Field là ô nhập: Select, Checkbox đặt ở đây tự đứng ngoài Field. */}
+      <FieldZone kind="nested">{children}</FieldZone>
+    </div>
   )
 }
 

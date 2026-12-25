@@ -5,6 +5,7 @@ import { Select as SelectPrimitive } from "@base-ui/react/select"
 import { CheckIcon, ChevronDownIcon, CircleWarningIcon } from "@healing-icons/react"
 import { cva } from "class-variance-authority"
 
+import { FieldSide } from "@/registry/healing/lib/field-scope"
 import { InlineText, ONE_LINE, splitLeading } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 
@@ -27,7 +28,10 @@ function Select<Value, Multiple extends boolean | undefined = false>({
 }: SelectProps<Value, Multiple>) {
   return (
     <SelectSizeContext.Provider value={size}>
-      <SelectPrimitive.Root {...props} />
+      {/* Trong InputGroupAddon (đơn vị cạnh số tiền): giữ tên, giá trị riêng, không lấy của ô nhập. */}
+      <FieldSide auto="entry">
+        <SelectPrimitive.Root {...props} />
+      </FieldSide>
     </SelectSizeContext.Provider>
   )
 }

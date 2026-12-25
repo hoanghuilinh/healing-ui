@@ -50,10 +50,14 @@ const PROPS = [
   ["disabled, readOnly, required", "như Input; readOnly nền bg-secondary", ""],
   [
     "name",
-    'single: gửi form dạng "2026-10-08", có showTime thì "2026-10-08T10:30". Đặt ở đây, không đặt ở Field (Field gửi chữ đang hiện)',
+    'single: gửi form dạng "2026-10-08", có showTime thì "2026-10-08T10:30"; đặt ở đây hay ở Field đều được',
     "",
   ],
-  ["startName, endName", "range: tên của ngày đầu, ngày cuối khi gửi form", ""],
+  [
+    "startName, endName",
+    'range: tên của ngày đầu, ngày cuối khi gửi form. name ở Field thì gửi cả khoảng "2026-10-08/2026-10-12"',
+    "",
+  ],
   [
     "autoComplete",
     'single: "bday" khi hỏi ngày sinh của chính người điền (WCAG 1.3.5)',

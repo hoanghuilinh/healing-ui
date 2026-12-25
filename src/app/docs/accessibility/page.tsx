@@ -24,6 +24,14 @@ const BUILT_IN = [
     "Tên, vai trò, trạng thái của từng phần. Câu đọc đổi theo ngôn ngữ của ứng dụng.",
   ],
   [
+    "Ô nhập trong form",
+    "Đặt trong Field là nhãn, gợi ý, lỗi tự nối, kể cả ô nhiều phần như Rating, Date picker, Color picker. Bấm nhãn chỉ đưa focus, không đổi giá trị.",
+  ],
+  [
+    "Phần bị khoá",
+    "Khoá Field hoặc FieldSet thì mọi phần bên trong khoá theo, phím Tab bỏ qua, giá trị vẫn đọc được. Khung bị khoá chỉ mờ một lần.",
+  ],
+  [
     "Tương phản",
     "Chữ từ 4,5:1, icon mang nghĩa từ 3:1, ở giao diện sáng, tối, mọi màu brand và neutral.",
   ],

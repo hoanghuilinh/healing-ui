@@ -40,3 +40,8 @@ Claude tự duyệt theo A13. Trang so Figma và code: vùng thả https://claud
 - Sửa: icon cách chữ 8px (Figma Content gap 8), nút xoá cách 12px; thanh tiến độ size md; dòng lỗi icon tệp đỏ fg-error-secondary, khe 6px, nút thử lại icon Refresh; thêm prop retryLabel.
 - Sửa ở Progress: ô nhãn % bên phải cao đúng 20 (trước đó cao 24 theo line-height của cha).
 - Khớp: vùng thả sm, md, lỗi; dòng complete, fill.
+
+## Trong Field (25/12/2026, Claude tự duyệt theo A13)
+
+- Vùng thả nhận nhãn, gợi ý, câu lỗi và viền lỗi của Field, không phải tự nối id. Tên đọc là nhãn rồi tới dòng chữ trong vùng thả. Bấm nhãn mở hộp chọn tệp như ô `file` của trình duyệt.
+- Không gửi giá trị theo Form: tệp do nơi dùng giữ (tải lên, xếp hàng, thử lại).

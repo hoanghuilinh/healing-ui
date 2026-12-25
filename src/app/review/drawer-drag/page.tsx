@@ -77,7 +77,7 @@ function Draggables() {
 
 export default function DrawerDragReview() {
   return (
-    <main className="flex flex-wrap gap-xl p-xl">
+    <div className="flex flex-wrap gap-xl p-xl">
       <Drawer side="bottom">
         <DrawerTrigger render={<Button hierarchy="secondary" />}>
           Từ dưới
@@ -100,6 +100,6 @@ export default function DrawerDragReview() {
           <Draggables />
         </DrawerContent>
       </Drawer>
-    </main>
+    </div>
   )
 }

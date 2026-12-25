@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 
+import { Section } from "@/components/DocSection"
 import { ThemeScope } from "@/components/ThemeScope"
 import effectTokens from "@/lib/generated/effect-tokens.json"
 import { cn } from "@/registry/healing/lib/utils"
@@ -7,16 +8,6 @@ import { cn } from "@/registry/healing/lib/utils"
 export const metadata: Metadata = { title: "Shadows" }
 
 type EffectToken = (typeof effectTokens)[number]
-
-const GROUPS = ["Shadow", "Focus ring", "Backdrop blur"]
-const GROUP_NOTE: Record<string, string> = {
-  Shadow:
-    "Effect style Shadows/Base. Màu bóng gắn biến 3. Color nên đổi theo chủ đề. Ở chế độ tối bóng gần như không thấy (bóng tối trên nền tối, giống Figma): lớp nổi ở chế độ tối phân tách bằng viền border-secondary và nền sáng hơn, không dựa vào bóng.",
-  "Focus ring":
-    "Effect style Focus rings: khe 2 px lấy bg-primary của khung chứa, vòng 2 px màu focus-ring. Dùng với focus-visible:.",
-  "Backdrop blur":
-    "Effect style Backdrop blurs: làm mờ nội dung phía sau lớp nền trong suốt (overlay, glass).",
-}
 
 function Label({ token }: { token: EffectToken }) {
   return (
@@ -112,19 +103,14 @@ function FocusDemo() {
     </div>
   )
   return (
-    <section className="flex flex-col gap-xl" aria-labelledby="g-demo">
-      <div className="flex flex-col gap-xs">
-        <h2 id="g-demo" className="text-lg font-semibold">
-          Focus trên phần tử thật
-        </h2>
-        <p className="text-sm text-tertiary">
-          Hàng trên: bấm Tab để focus. Hàng dưới: luôn hiện vòng focus. Chỉ minh
-          hoạ effect style, chưa phải component Button, Input.
-        </p>
-      </div>
+    <Section
+      id="demo"
+      title="Focus trên phần tử thật"
+      note="Hàng trên: bấm Tab để focus. Hàng dưới: luôn hiện vòng focus. Chỉ minh hoạ effect style, chưa phải component Button, Input."
+    >
       {row(true)}
       {row(false)}
-    </section>
+    </Section>
   )
 }
 
@@ -148,6 +134,29 @@ function BlurSwatch({ token }: { token: EffectToken }) {
   )
 }
 
+/** title là tên nhóm trong effect-tokens.json. */
+function Group({
+  id,
+  title,
+  note,
+}: {
+  id: string
+  title: string
+  note: string
+}) {
+  const tokens = effectTokens.filter((t) => t.group === title)
+  const Swatch = title === "Backdrop blur" ? BlurSwatch : ShadowSwatch
+  return (
+    <Section id={id} title={title} count={tokens.length} note={note}>
+      <ul className="grid grid-cols-1 gap-3xl tablet:grid-cols-2 desktop:grid-cols-4">
+        {tokens.map((t) => (
+          <Swatch key={t.cssVar} token={t} />
+        ))}
+      </ul>
+    </Section>
+  )
+}
+
 export default function ShadowsPage() {
   return (
     <div className="flex flex-col gap-6xl py-7xl">
@@ -163,33 +172,21 @@ export default function ShadowsPage() {
       <ThemeScope>
         <div className="flex flex-col gap-6xl rounded-xl bg-secondary p-3xl">
           <FocusDemo />
-          {GROUPS.map((g) => {
-            const tokens = effectTokens.filter((t) => t.group === g)
-            if (!tokens.length) return null
-            const Swatch = g === "Backdrop blur" ? BlurSwatch : ShadowSwatch
-            return (
-              <section
-                key={g}
-                className="flex flex-col gap-xl"
-                aria-labelledby={`g-${g}`}
-              >
-                <div className="flex flex-col gap-xs">
-                  <h2 id={`g-${g}`} className="text-lg font-semibold">
-                    {g}{" "}
-                    <span className="text-sm font-normal text-tertiary">
-                      ({tokens.length})
-                    </span>
-                  </h2>
-                  <p className="text-sm text-tertiary">{GROUP_NOTE[g]}</p>
-                </div>
-                <ul className="grid grid-cols-1 gap-3xl tablet:grid-cols-2 desktop:grid-cols-4">
-                  {tokens.map((t) => (
-                    <Swatch key={t.cssVar} token={t} />
-                  ))}
-                </ul>
-              </section>
-            )
-          })}
+          <Group
+            id="shadow"
+            title="Shadow"
+            note="Effect style Shadows/Base. Màu bóng gắn biến 3. Color nên đổi theo chủ đề. Ở chế độ tối bóng gần như không thấy (bóng tối trên nền tối, giống Figma): lớp nổi ở chế độ tối phân tách bằng viền border-secondary và nền sáng hơn, không dựa vào bóng."
+          />
+          <Group
+            id="focus-ring"
+            title="Focus ring"
+            note="Effect style Focus rings: khe 2 px lấy bg-primary của khung chứa, vòng 2 px màu focus-ring. Dùng với focus-visible:."
+          />
+          <Group
+            id="backdrop-blur"
+            title="Backdrop blur"
+            note="Effect style Backdrop blurs: làm mờ nội dung phía sau lớp nền trong suốt (overlay, glass)."
+          />
         </div>
       </ThemeScope>
     </div>

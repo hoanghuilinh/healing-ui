@@ -49,7 +49,8 @@ const PROPS_GROUP = [
   ["multiple", "chọn nhiều; false chỉ một chip bật", "false"],
   ["layout", "wrap (xuống dòng) · scroll (một hàng cuộn ngang, điện thoại; chip đang chọn tự cuộn vào khung)", "wrap"],
   ["size, type", "cho mọi Chip trong nhóm", ""],
-  ["aria-label", "tên nhóm (bắt buộc)", ""],
+  ["name, required, disabled", "trong form: gửi các giá trị đang chọn, cách nhau dấu phẩy; cần chọn ít nhất một; khoá cả nhóm", ""],
+  ["aria-label", "tên nhóm, cần có khi không nằm trong Field", ""],
 ] as const
 
 const CODE = `import { Chip, ChipGroup } from "@/components/ui/chip"
@@ -103,7 +104,7 @@ export default function ChipPage() {
       accessibility={
         <>
           <li>Chip là button có aria-pressed (Base UI Toggle): trình đọc màn hình đọc &quot;đã nhấn&quot; khi chọn.</li>
-          <li>ChipGroup là role group, cần aria-label; mũi tên trái phải đi giữa các chip, Tab vào và ra nhóm một lần.</li>
+          <li>ChipGroup là role group, tên từ nhãn của Field hoặc aria-label; mũi tên trái phải đi giữa các chip, Tab vào và ra nhóm một lần.</li>
           <li>Chọn không chỉ bằng màu: dấu check và chữ 600 (WCAG 1.4.1).</li>
           <li>Cỡ 3xs cao 24, đạt vùng chạm tối thiểu 24 (2.5.8) nhờ khe 8 giữa các chip.</li>
           <li>overlay, overlay-light: chỉ đặt trên ảnh đã có lớp tối hoặc sáng đủ đậm; kiểm chữ trên vùng sáng nhất (4.5:1).</li>

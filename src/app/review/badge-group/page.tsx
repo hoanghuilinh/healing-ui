@@ -22,7 +22,7 @@ type Variant = {
 
 export default function BadgeGroupReview() {
   return (
-    <main className="flex flex-col items-start gap-xl p-xl">
+    <div className="flex flex-col items-start gap-xl p-xl">
       {spec.rows.map((r) => (
         <div
           key={r.id}
@@ -44,6 +44,6 @@ export default function BadgeGroupReview() {
           ))}
         </div>
       ))}
-    </main>
+    </div>
   )
 }

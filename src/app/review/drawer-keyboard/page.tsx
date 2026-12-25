@@ -90,7 +90,7 @@ function FormDrawer({
 export default function DrawerKeyboardPage() {
   const [sent, setSent] = React.useState("")
   return (
-    <main className="flex min-h-[200vh] flex-col items-start gap-md p-xl">
+    <div className="flex min-h-[200vh] flex-col items-start gap-md p-xl">
       <FormDrawer label="Right" />
       <FormDrawer label="Left" side="left" />
       <FormDrawer label="Floating" type="floating" />
@@ -172,6 +172,6 @@ export default function DrawerKeyboardPage() {
           </DrawerBody>
         </DrawerContent>
       </Drawer>
-    </main>
+    </div>
   )
 }

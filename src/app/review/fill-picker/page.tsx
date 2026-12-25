@@ -83,7 +83,7 @@ function Outside() {
 
 export default function FillPickerReview() {
   return (
-    <main className="flex flex-wrap items-start gap-6xl p-3xl">
+    <div className="flex flex-wrap items-start gap-6xl p-3xl">
       <SlowUpload />
       <Outside />
       <section id="two-tabs">
@@ -113,6 +113,6 @@ export default function FillPickerReview() {
           <FillView fill={{ type: "gradient", gradient: REVIEW_GRADIENT }} />
         </span>
       </section>
-    </main>
+    </div>
   )
 }

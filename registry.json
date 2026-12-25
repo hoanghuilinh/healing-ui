@@ -169,6 +169,19 @@
       ]
     },
     {
+      "name": "field-scope",
+      "type": "registry:lib",
+      "title": "Field scope",
+      "description": "Nối ô nhập với Field: ô nào nhận nhãn, gợi ý, lỗi và giá trị khi một component có nhiều phần, và ô nào đứng riêng.",
+      "dependencies": ["@base-ui/react"],
+      "files": [
+        {
+          "path": "registry/healing/lib/field-scope.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "inline-text",
       "type": "registry:lib",
       "title": "Inline text",
@@ -503,7 +516,8 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/inline-text"
+        "@healing/inline-text",
+        "@healing/field-scope"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/select",
       "files": [
@@ -522,7 +536,8 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/inline-text"
+        "@healing/inline-text",
+        "@healing/field-scope"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/segmented-control",
       "files": [
@@ -541,7 +556,8 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/field"
+        "@healing/field",
+        "@healing/field-scope"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/radio-group",
       "files": [
@@ -582,7 +598,8 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/label"
+        "@healing/label",
+        "@healing/field-scope"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/field",
       "files": [
@@ -598,7 +615,11 @@
       "title": "Input",
       "description": "Ô nhập một dòng: 4 size, viền và vòng focus theo Figma, lỗi qua aria-invalid hoặc Field, chỉ đọc, khoá.",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
-      "registryDependencies": ["@healing/utils", "@healing/tokens"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/field-scope"
+      ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/input",
       "files": [
         {
@@ -613,7 +634,11 @@
       "title": "Switch",
       "description": "Công tắc bật tắt có hiệu lực ngay: size sm, md, lg (rãnh 36, 44, 52 px), variant default, ultra (ký hiệu I/O), glossy, icon trong núm; lỗi qua aria-invalid hoặc Field; nhãn đặt bằng Field ngang.",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
-      "registryDependencies": ["@healing/utils", "@healing/tokens"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/field-scope"
+      ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/switch",
       "files": [
         {
@@ -725,7 +750,8 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/labels"
+        "@healing/labels",
+        "@healing/field-scope"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/number-input",
       "files": [
@@ -759,7 +785,8 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/labels"
+        "@healing/labels",
+        "@healing/field-scope"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/input-otp",
       "files": [
@@ -779,7 +806,11 @@
         "@healing-icons/react",
         "class-variance-authority"
       ],
-      "registryDependencies": ["@healing/utils", "@healing/tokens"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/field-scope"
+      ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/native-select",
       "files": [
         {
@@ -905,7 +936,8 @@
         "@healing/inline-text",
         "@healing/labels",
         "@healing/badge",
-        "@healing/close-button"
+        "@healing/close-button",
+        "@healing/field-scope"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/chip",
       "files": [
@@ -940,14 +972,15 @@
       "type": "registry:ui",
       "title": "File upload",
       "description": "Tải tệp lên: FileUploadDropzone (nút mở hộp chọn tệp, kéo thả; size sm, md; hint, invalid), FileUploadList, FileUploadItem (status uploading, complete, error; progress; type bar, fill; huỷ, xoá, thử lại), hàm formatFileSize.",
-      "dependencies": ["@healing-icons/react"],
+      "dependencies": ["@healing-icons/react", "@base-ui/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
         "@healing/labels",
         "@healing/button",
         "@healing/icon-button",
-        "@healing/progress"
+        "@healing/progress",
+        "@healing/field-scope"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/file-upload",
       "files": [
@@ -1086,7 +1119,8 @@
         "@healing/menu",
         "@healing/popover",
         "@healing/select",
-        "@healing/toolbar"
+        "@healing/toolbar",
+        "@healing/field-scope"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/rich-text-editor",
       "files": [
@@ -1166,7 +1200,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/labels",
-        "@healing/button"
+        "@healing/button",
+        "@healing/field-scope"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/rating",
       "files": [
@@ -1246,7 +1281,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/labels",
-        "@healing/tag"
+        "@healing/tag",
+        "@healing/field-scope"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/tag-input",
       "files": [
@@ -1329,7 +1365,8 @@
         "@healing/tokens",
         "@healing/labels",
         "@healing/time",
-        "@healing/input-group"
+        "@healing/input-group",
+        "@healing/field-scope"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/time-picker",
       "files": [
@@ -1349,7 +1386,9 @@
         "@healing/tokens",
         "@healing/labels",
         "@healing/button-utility",
-        "@healing/select"
+        "@healing/select",
+        "@healing/field-scope",
+        "@healing/time"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/calendar",
       "files": [
@@ -1507,7 +1546,9 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/labels",
-        "@healing/time-slot"
+        "@healing/time-slot",
+        "@healing/field-scope",
+        "@healing/time"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/time-slot-picker",
       "files": [
@@ -2205,7 +2246,8 @@
         "@healing/labels",
         "@healing/time",
         "@healing/calendar",
-        "@healing/input-group"
+        "@healing/input-group",
+        "@healing/field-scope"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/date-input",
       "files": [
@@ -2235,7 +2277,9 @@
         "@healing/scroll-area",
         "@healing/select",
         "@healing/time-slot",
-        "@healing/wheel-picker"
+        "@healing/wheel-picker",
+        "@healing/field-scope",
+        "@healing/time"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/date-picker",
       "files": [
@@ -2256,7 +2300,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/labels",
-        "@healing/color"
+        "@healing/color",
+        "@healing/field-scope"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/color-picker",
       "files": [
@@ -2278,7 +2323,8 @@
         "@healing/labels",
         "@healing/color",
         "@healing/color-picker",
-        "@healing/input-group"
+        "@healing/input-group",
+        "@healing/field-scope"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/input-group#color-input",
       "files": [
@@ -2315,7 +2361,11 @@
       "title": "Toggle group",
       "description": "Nhóm Toggle sát nhau (khe 4 px): size xs, sm, md, lg cho cả nhóm; multiple để bật nhiều nút; mũi tên di chuyển giữa các nút.",
       "dependencies": ["@base-ui/react"],
-      "registryDependencies": ["@healing/utils", "@healing/toggle"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/toggle",
+        "@healing/field-scope"
+      ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/toggle-group",
       "files": [
         {
@@ -2334,7 +2384,11 @@
         "@healing-icons/react",
         "class-variance-authority"
       ],
-      "registryDependencies": ["@healing/utils", "@healing/tokens"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/field-scope"
+      ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/checkbox",
       "files": [
         {
@@ -2379,7 +2433,8 @@
         "@healing/inline-text",
         "@healing/button",
         "@healing/icon-button",
-        "@healing/textarea"
+        "@healing/textarea",
+        "@healing/field-scope"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/input-group",
       "files": [
@@ -2395,7 +2450,11 @@
       "title": "Textarea",
       "description": "Ô nhập nhiều dòng: 3 size, cao dần theo chữ, kéo dọc; viền, focus, lỗi, chỉ đọc, khoá như Input; tự nối với Field.",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
-      "registryDependencies": ["@healing/utils", "@healing/tokens"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/field-scope"
+      ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/textarea",
       "files": [
         {
@@ -2504,7 +2563,8 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/labels"
+        "@healing/labels",
+        "@healing/field-scope"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/slider",
       "files": [
@@ -2524,7 +2584,8 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/labels"
+        "@healing/labels",
+        "@healing/field-scope"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/slider-field",
       "files": [
@@ -5710,7 +5771,8 @@
         "@healing/inline-text",
         "@healing/labels",
         "@healing/color",
-        "@healing/color-picker"
+        "@healing/color-picker",
+        "@healing/field-scope"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/color-picker#dropdown",
       "files": [
@@ -5779,7 +5841,8 @@
         "@healing/color-picker",
         "@healing/fill-view",
         "@healing/link",
-        "@healing/select"
+        "@healing/select",
+        "@healing/field-scope"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/color-picker#image",
       "files": [
@@ -5963,7 +6026,8 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/inline-text"
+        "@healing/inline-text",
+        "@healing/field-scope"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/wheel-picker",
       "files": [
@@ -5971,7 +6035,8 @@
           "path": "registry/healing/ui/wheel-picker.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "dependencies": ["@base-ui/react"]
     },
     {
       "name": "assistant-message",
@@ -6019,11 +6084,12 @@
       "type": "registry:ui",
       "title": "Search bar",
       "description": "Thanh tìm kiếm mobile: SearchBar (platform ios, android; Cancel, mũi tên quay lại, mic, nút xoá).",
-      "dependencies": ["@healing-icons/react"],
+      "dependencies": ["@healing-icons/react", "@base-ui/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/labels"
+        "@healing/labels",
+        "@healing/field-scope"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/search-bar",
       "files": [
@@ -6089,7 +6155,8 @@
         "@healing/tokens",
         "@healing/labels",
         "@healing/avatar",
-        "@healing/button"
+        "@healing/button",
+        "@healing/field-scope"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/image-upload",
       "files": [
@@ -6127,7 +6194,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/color-picker",
-        "@healing/label"
+        "@healing/label",
+        "@healing/field-scope"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/color-swatch-group",
       "files": [
@@ -6147,7 +6215,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/labels",
-        "@healing/button"
+        "@healing/button",
+        "@healing/field-scope"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/time-slot",
       "files": [
@@ -6190,7 +6259,8 @@
         "@healing/color",
         "@healing/button-utility",
         "@healing/color-picker",
-        "@healing/select"
+        "@healing/select",
+        "@healing/field-scope"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/inline-field",
       "files": [
@@ -6431,7 +6501,8 @@
         "@healing/checkbox",
         "@healing/input-group",
         "@healing/kbd",
-        "@healing/select"
+        "@healing/select",
+        "@healing/field-scope"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/combobox",
       "files": [
@@ -7620,7 +7691,6 @@
         "@healing/field",
         "@healing/input",
         "@healing/input-group",
-        "@healing/label",
         "@healing/select",
         "@healing/textarea"
       ],
@@ -7794,7 +7864,6 @@
         "@healing/field",
         "@healing/input",
         "@healing/input-group",
-        "@healing/label",
         "@healing/select",
         "@healing/textarea"
       ],
@@ -7824,7 +7893,6 @@
         "@healing/field",
         "@healing/input",
         "@healing/input-group",
-        "@healing/label",
         "@healing/select",
         "@healing/textarea",
         "@healing/link"
@@ -7856,7 +7924,6 @@
         "@healing/field",
         "@healing/input",
         "@healing/input-group",
-        "@healing/label",
         "@healing/select",
         "@healing/textarea",
         "@healing/link",
@@ -7889,7 +7956,6 @@
         "@healing/field",
         "@healing/input",
         "@healing/input-group",
-        "@healing/label",
         "@healing/select",
         "@healing/textarea",
         "@healing/link",
@@ -8109,7 +8175,6 @@
         "@healing/field",
         "@healing/input",
         "@healing/input-group",
-        "@healing/label",
         "@healing/select",
         "@healing/textarea",
         "@healing/featured-icon",
@@ -8173,7 +8238,6 @@
         "@healing/field",
         "@healing/input",
         "@healing/input-group",
-        "@healing/label",
         "@healing/select",
         "@healing/textarea",
         "@healing/featured-icon",
@@ -8237,7 +8301,6 @@
         "@healing/field",
         "@healing/input",
         "@healing/input-group",
-        "@healing/label",
         "@healing/select",
         "@healing/textarea",
         "@healing/featured-icon",
@@ -8301,7 +8364,6 @@
         "@healing/field",
         "@healing/input",
         "@healing/input-group",
-        "@healing/label",
         "@healing/select",
         "@healing/textarea",
         "@healing/featured-icon",
@@ -8365,7 +8427,6 @@
         "@healing/field",
         "@healing/input",
         "@healing/input-group",
-        "@healing/label",
         "@healing/select",
         "@healing/textarea",
         "@healing/featured-icon",
@@ -8429,7 +8490,6 @@
         "@healing/field",
         "@healing/input",
         "@healing/input-group",
-        "@healing/label",
         "@healing/select",
         "@healing/textarea",
         "@healing/featured-icon",
@@ -8493,7 +8553,6 @@
         "@healing/field",
         "@healing/input",
         "@healing/input-group",
-        "@healing/label",
         "@healing/select",
         "@healing/textarea",
         "@healing/featured-icon",
@@ -8557,7 +8616,6 @@
         "@healing/field",
         "@healing/input",
         "@healing/input-group",
-        "@healing/label",
         "@healing/select",
         "@healing/textarea",
         "@healing/featured-icon",
@@ -11902,9 +11960,9 @@
         "@healing/badge-group",
         "@healing/button",
         "@healing/input-group",
-        "@healing/label",
         "@healing/rating",
-        "@healing/select"
+        "@healing/select",
+        "@healing/field"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-15",
       "files": [
@@ -11961,10 +12019,10 @@
         "@healing/badge-group",
         "@healing/button",
         "@healing/input-group",
-        "@healing/label",
         "@healing/rating",
         "@healing/select",
-        "@healing/social-button"
+        "@healing/social-button",
+        "@healing/field"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-16",
       "files": [
@@ -12021,10 +12079,10 @@
         "@healing/badge-group",
         "@healing/button",
         "@healing/input-group",
-        "@healing/label",
         "@healing/rating",
         "@healing/select",
-        "@healing/social-button"
+        "@healing/social-button",
+        "@healing/field"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-17",
       "files": [
@@ -12081,10 +12139,10 @@
         "@healing/badge-group",
         "@healing/button",
         "@healing/input-group",
-        "@healing/label",
         "@healing/rating",
         "@healing/select",
-        "@healing/social-button"
+        "@healing/social-button",
+        "@healing/field"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-18",
       "files": [

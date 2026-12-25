@@ -7,7 +7,7 @@ import spec from "../../../../scripts/review/image-upload.json"
 // Hàng mẫu cùng thứ tự với khung tạm trong Figma: cả hai đọc scripts/review/image-upload.json. Rộng 584 như Figma.
 export default function ImageUploadReview() {
   return (
-    <main className="flex flex-col items-start gap-xl p-xl">
+    <div className="flex flex-col items-start gap-xl p-xl">
       {spec.rows.map((r) => (
         <div key={r.id} id={r.id} data-review-row className="inline-flex w-fit items-start gap-md bg-primary p-xl">
           {r.variants.map((v) => (
@@ -25,6 +25,6 @@ export default function ImageUploadReview() {
           ))}
         </div>
       ))}
-    </main>
+    </div>
   )
 }

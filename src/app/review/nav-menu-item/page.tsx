@@ -18,7 +18,7 @@ import spec from "../../../../scripts/review/nav-menu-item.json"
 // hàng (data-review-row) nằm trong panel; các menu cách nhau 200 để panel không chồng lên nhau.
 export default function NavMenuItemReview() {
   return (
-    <main className="flex flex-col items-start p-xl">
+    <div className="flex flex-col items-start p-xl">
       {spec.rows.map((r) => (
         <div key={r.id} className="h-[200px]">
           <NavigationMenu defaultValue="x" variant="website">
@@ -39,6 +39,6 @@ export default function NavMenuItemReview() {
           </NavigationMenu>
         </div>
       ))}
-    </main>
+    </div>
   )
 }

@@ -13,10 +13,11 @@ const COLUMN_PROPS = [
   ["value, defaultValue, onValueChange", "giá trị đang chọn", "giá trị đầu"],
   ["align", "left · center · right (cột trái right, giữa center, phải left)", "left"],
   ["aria-label", "tên đọc của cột (bắt buộc): Hour, Minute, Month…", ""],
+  ["name", "tên khi gửi form; mỗi cột một giá trị", ""],
   ["disabled", "khoá cột", "false"],
 ] as const
 const OTHER_PROPS = [
-  ["WheelPicker", "khung role group (đặt aria-label), dải chọn ở giữa, cột cách 10", ""],
+  ["WheelPicker", "khung role group (tên từ nhãn của Field hoặc aria-label), dải chọn ở giữa, cột cách 10", ""],
   ["WheelPickerLabel", "cột nhãn tĩnh (hours, minutes), chữ chỉ ở hàng chọn", ""],
 ] as const
 

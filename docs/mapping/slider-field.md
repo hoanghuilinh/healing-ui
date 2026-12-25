@@ -35,3 +35,7 @@
 Slider field Stable, Claude tự duyệt theo A13. Trang so 10 hàng (4 size × 2 tone, default và disabled; hover hai tone): https://claude.ai/artifact/GggVKt2MM8VfL53M7o6nSV
 - Sửa khi so: Base UI gắn style lên Track (position:relative) và Indicator (height:inherit) nên thanh tô không hiện, nhãn lệch 9 px; code đè bằng absolute!, h-full!, test giữ.
 - dragging, typing: trạng thái thật, kiểm bằng test hành vi.
+
+## Trong form (25/12/2026, Claude tự duyệt theo A13)
+
+- Trong Field: nhóm mang nhãn, ô số và thanh trượt giữ tên riêng, form nhận số. Field khoá thì bấm vào số không mở ô gõ.

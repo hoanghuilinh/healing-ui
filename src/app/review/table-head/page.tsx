@@ -15,7 +15,7 @@ import spec from "../../../../scripts/review/table-head.json"
 // Biến thể gốc trong Figma nền bg-primary: dựng bằng rowStyle striped (kiểu divider tô tiêu đề bg-secondary).
 export default function TableHeadReview() {
   return (
-    <main className="flex flex-col items-start gap-xl p-xl">
+    <div className="flex flex-col items-start gap-xl p-xl">
       {spec.rows.map((r) => (
         <div
           key={r.id}
@@ -50,6 +50,6 @@ export default function TableHeadReview() {
           ))}
         </div>
       ))}
-    </main>
+    </div>
   )
 }

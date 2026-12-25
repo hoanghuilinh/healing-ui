@@ -41,7 +41,7 @@ function Player({
 
 export default function VideoPlayerReview() {
   return (
-    <main className="flex flex-col items-start gap-4xl p-4xl">
+    <div className="flex flex-col items-start gap-4xl p-4xl">
       <h1 className="text-lg font-semibold">Video player</h1>
       <Player label="Lớn" size="lg" thumbnails={tile} />
       <Player
@@ -60,6 +60,6 @@ export default function VideoPlayerReview() {
       </div>
       <Player label="Nhỏ" size="sm" />
       <Player label="Không thanh" showActionsBar={false} />
-    </main>
+    </div>
   )
 }

@@ -8,7 +8,7 @@ export type SearchItem = {
   href?: string
   group: string
   aliases: readonly string[]
-  /** Từ khoá theo việc (mục 16 bảng mapping), ví dụ "xác nhận xoá". */
+  /** Từ khoá theo việc (mục 16 bảng mapping, hoặc DOCS_NAV với trang không phải component), ví dụ "xác nhận xoá". */
   keywords: readonly string[]
   /** Mục trong trang: tên trang chứa mục (hiện cạnh tiêu đề mục). */
   page?: string
@@ -23,14 +23,14 @@ export type SearchHit = SearchItem & {
 
 const BY_NAME = new Map(COMPONENTS.map((c) => [c.name, c]))
 
-/** Mọi mục tìm được: lấy đúng mục lục sidebar, component kèm alias từ bảng mapping. */
+/** Mọi mục tìm được: lấy đúng mục lục sidebar, component kèm alias và từ khoá từ bảng mapping. */
 export const SEARCH_ITEMS: readonly SearchItem[] = DOCS_NAV.flatMap((g) =>
   g.items.map((i) => ({
     label: i.label,
     href: i.href,
     group: g.title,
     aliases: BY_NAME.get(i.label)?.aliases ?? [],
-    keywords: BY_NAME.get(i.label)?.keywords ?? [],
+    keywords: i.keywords ?? BY_NAME.get(i.label)?.keywords ?? [],
   }))
 )
 
@@ -46,23 +46,24 @@ export const SECTION_ITEMS: readonly SearchItem[] = DOC_SECTIONS.map((d) => ({
   page: d.page,
 }))
 
-/** Chữ thường, bỏ dấu tiếng Việt, gộp khoảng trắng và gạch nối: "Hộp thoại" khớp "hop thoai". */
+/** Chữ thường, gộp khoảng trắng và gạch nối, giữ nguyên dấu. */
+const lower = (s: string) =>
+  s.normalize("NFC").toLowerCase().replace(/[\s_-]+/g, " ").trim()
+
+/** Như trên nhưng bỏ dấu tiếng Việt: "Hộp thoại" khớp "hop thoai". */
 export function normalize(s: string): string {
-  return s
-    .normalize("NFD")
-    .replace(/\p{M}/gu, "")
-    .replace(/đ/g, "d")
-    .replace(/Đ/g, "D")
-    .toLowerCase()
-    .replace(/[\s_-]+/g, " ")
-    .trim()
+  return lower(s).normalize("NFD").replace(/\p{M}/gu, "").replace(/đ/g, "d")
 }
+
+/** Cộng thêm vào hạng của chỗ chỉ khớp khi bỏ dấu, dù người tìm gõ có dấu. */
+const LOOSE = 100
 
 /**
  * Lọc và xếp hạng (số nhỏ đứng trước): khớp nguyên tên 0, nguyên alias 1, tên bắt đầu bằng từ khoá 2,
  * tên chứa từ khoá 3, nguyên từ khoá theo việc 4, alias bắt đầu 5, alias chứa 6, từ khoá theo việc bắt đầu 7, chứa 8.
- * Sau đó mục trong trang: tiêu đề khớp nguyên 10, bắt đầu 11, chứa 12; mọi chữ gõ đều có trong "trang + tiêu đề" 13
- * (gõ "button access" ra Accessibility của Button). Cùng hạng thì giữ thứ tự mục lục.
+ * Mục trong trang luôn xếp sau các trang: tiêu đề khớp nguyên 10, bắt đầu 11, chứa 12; mỗi chữ gõ là đầu một chữ trong
+ * "trang + tiêu đề" 13 (gõ "button access" ra Accessibility của Button). Cùng hạng thì giữ thứ tự mục lục.
+ * Gõ có dấu thì chỗ khớp cả dấu đứng trước: "chữ" ra "kiểu chữ", rồi mới tới "chủ đề".
  * Từ khoá rỗng: trả về toàn bộ mục lục, không kèm mục trong trang.
  */
 export function searchDocs(
@@ -72,13 +73,18 @@ export function searchDocs(
 ): SearchHit[] {
   const q = normalize(query)
   if (!q) return [...items]
-  const words = q.split(" ")
+  const typed = lower(query)
+  const loose = (text: string, match: (text: string, query: string) => boolean) =>
+    typed !== q && !match(lower(text), typed) ? LOOSE : 0
   const rankOf = (text: string, exact: number, starts: number, contains: number) => {
     const t = normalize(text)
-    if (t === q) return exact
-    if (t.startsWith(q)) return starts
-    if (t.includes(q)) return contains
-    return Infinity
+    if (!t.includes(q)) return Infinity
+    const rank = t === q ? exact : t.startsWith(q) ? starts : contains
+    return rank + loose(text, (all, part) => all.includes(part))
+  }
+  const everyWord = (text: string, query: string) => {
+    const words = text.split(" ")
+    return query.split(" ").every((w) => words.some((word) => word.startsWith(w)))
   }
   const scored: { hit: SearchHit; rank: number; index: number }[] = []
   items.forEach((item, index) => {
@@ -99,12 +105,15 @@ export function searchDocs(
   sections.forEach((item, i) => {
     let rank = rankOf(item.label, 10, 11, 12)
     if (rank === Infinity) {
-      const hay = normalize(`${item.page} ${item.label}`)
-      if (words.every((w) => hay.includes(w))) rank = 13
+      const hay = `${item.page} ${item.label}`
+      if (everyWord(normalize(hay), q)) rank = 13 + loose(hay, everyWord)
     }
     if (rank !== Infinity) scored.push({ hit: item, rank, index: items.length + i })
   })
   return scored
-    .sort((a, b) => a.rank - b.rank || a.index - b.index)
+    .sort(
+      (a, b) =>
+        Number(!!a.hit.page) - Number(!!b.hit.page) || a.rank - b.rank || a.index - b.index
+    )
     .map((s) => s.hit)
 }

@@ -296,7 +296,7 @@ function Blocked() {
 
 export default function ResizablePanelsReview() {
   return (
-    <main className="flex flex-col gap-4xl p-3xl">
+    <div className="flex flex-col gap-4xl p-3xl">
       <h1 className="text-lg font-semibold text-primary">Resizable</h1>
       <Workspace />
       <Remember />
@@ -395,6 +395,6 @@ export default function ResizablePanelsReview() {
           </ResizablePanel>
         </ResizablePanelGroup>
       </Case>
-    </main>
+    </div>
   )
 }

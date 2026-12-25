@@ -98,6 +98,31 @@ test("field ngang: nhãn dài xuống dòng thì Checkbox, Radio, Switch vẫn n
   }
 })
 
+test("field trong form: thiếu ngày thì báo lỗi và focus về nút chọn ngày; đủ thì form nhận đúng giá trị từng loại ô", async ({ page }) => {
+  const demo = page.locator(sec("in-form"))
+  const submit = demo.getByRole("button", { name: "Đặt bàn" })
+  const date = demo.getByRole("button", { name: "Ngày đến" })
+  const sent = demo.locator("pre")
+  await submit.click()
+  await expect(demo.getByText("Chọn ngày đến.")).toBeVisible()
+  await expect(date).toBeFocused()
+  await expect(date).toHaveAccessibleDescription("Chọn ngày đến.")
+  await expect(sent).toHaveText("")
+
+  await date.press("Enter")
+  await expect(page.getByRole("button", { name: "Tuesday, October 6, 2026" })).toBeFocused()
+  await page.keyboard.press("ArrowRight")
+  await page.keyboard.press("Enter")
+  await page.getByRole("button", { name: "Apply" }).click()
+  await expect(date).toHaveAccessibleName("Ngày đến Oct 7, 2026")
+  await expect(demo.getByText("Chọn ngày đến.")).toHaveCount(0)
+  await demo.getByRole("button", { name: "Increase" }).click()
+  await demo.getByRole("radio", { name: "Sân vườn" }).click()
+  await submit.click()
+  await expect(sent).not.toHaveText("")
+  expect(JSON.parse(await sent.innerText())).toEqual({ date: "2026-10-07", time: "18:30", guests: 3, area: "garden" })
+})
+
 test("field: gõ sai rồi bấm ngay nút bên dưới, câu lỗi vừa hiện không làm trượt cú bấm", async ({ page }) => {
   await page.goto("/review/date-time")
   await page.waitForLoadState("networkidle")

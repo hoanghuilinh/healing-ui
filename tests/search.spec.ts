@@ -1,7 +1,9 @@
 import AxeBuilder from "@axe-core/playwright"
 import { expect, test } from "@playwright/test"
 
+import { DOC_SECTIONS } from "../src/lib/generated/doc-sections"
 import { normalize, searchDocs } from "../src/lib/search"
+import { DOCS_NAV } from "../src/lib/site"
 import { THEMES } from "./pages"
 
 // Search Cmd+K (giai đoạn 3b): tìm theo tên và alias của bảng mapping.
@@ -34,6 +36,44 @@ test("searchDocs: alias, bỏ dấu, thứ tự", () => {
     href: "/docs/components/button#accessibility",
   })
   expect(searchDocs("").some((h) => h.page)).toBe(false)
+})
+
+test("searchDocs: trang mở đầu và nền tảng tìm được bằng tiếng Việt, tiếng Anh, tới từng mục", () => {
+  const first = (query: string) => searchDocs(query)[0]?.href
+  expect(first("cài đặt")).toBe("/docs/installation")
+  expect(first("dark mode")).toBe("/docs/theming")
+  expect(first("giao dien toi")).toBe("/docs/theming")
+  expect(first("trợ năng")).toBe("/docs/accessibility")
+  expect(first("màu")).toBe("/docs/colors")
+  expect(first("font")).toBe("/docs/typography")
+  expect(first("khoang cach")).toBe("/docs/spacing")
+  expect(first("bo góc")).toBe("/docs/radius")
+  expect(first("đổ bóng")).toBe("/docs/shadows")
+  const sections = searchDocs("focus ring").map((h) => h.href)
+  expect(sections).toContain("/docs/colors#focus-ring")
+  expect(sections).toContain("/docs/shadows#focus-ring")
+  // Trang mới cũng phải có từ khoá và viết mục bằng Section, không thì search không thấy.
+  const pages = DOCS_NAV.slice(0, 2).flatMap((group) => group.items)
+  expect(pages.length).toBeGreaterThan(10)
+  for (const { href, keywords } of pages) {
+    expect(keywords, href).toBeTruthy()
+    if (href !== "/docs")
+      expect(DOC_SECTIONS.filter((s) => s.href === href).length, href).toBeGreaterThan(0)
+  }
+})
+
+test("searchDocs: gõ có dấu thì chỗ khớp cả dấu đứng trước, gõ không dấu vẫn đủ", () => {
+  const marked = searchDocs("chữ").filter((h) => !h.page)
+  expect(marked[0].label).toBe("Typography")
+  const theming = marked.findIndex((h) => h.label === "Theming")
+  expect(theming, "chủ đề vẫn có, đứng sau").toBeGreaterThan(0)
+  expect(marked.slice(0, theming).every((h) => /chữ/i.test(h.matchedKeyword ?? h.matchedAlias ?? h.label))).toBe(true)
+  expect(searchDocs("chu").length).toBe(searchDocs("chữ").length)
+  // Mục trong trang luôn sau các trang, kể cả trang chỉ khớp khi bỏ dấu.
+  const all = searchDocs("chữ")
+  expect(all.findIndex((h) => h.page)).toBe(all.filter((h) => !h.page).length)
+  // Từng chữ khớp từ đầu chữ: "đề" không khớp phần giữa của "Code".
+  expect(searchDocs("chủ đề").some((h) => h.page === "Code block")).toBe(false)
 })
 
 test("Ctrl+K mở hộp tìm, mũi tên và Enter mở trang", async ({ page }) => {

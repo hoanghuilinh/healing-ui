@@ -28,6 +28,7 @@ const INPUT_PROPS = [
   ["size", "sm · md · lg: sao 16, 20, 24 px; vùng bấm mỗi sao 20, 24, 28 px", "md"],
   ["invalid", "sao rỗng viền border-error, aria-invalid", "false"],
   ["disabled, readOnly", "như Base UI RadioGroup; disabled mờ 50%", "false"],
+  ["name, required", "trong form: gửi số sao; bắt buộc chấm", ""],
   ["getItemLabel", "tên từng sao", "n => `${n} sao`"],
   ["aria-label", "tên nhóm khi không dùng Field + FieldLabel", ""],
 ] as const

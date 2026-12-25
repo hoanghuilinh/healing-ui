@@ -11,7 +11,7 @@ import spec from "../../../../scripts/review/segmented-control.json"
 // Figma rộng 250, 3 mục "Label", mục đầu chọn; code chia đều bằng w-[250px].
 export default function SegmentedControlReview() {
   return (
-    <main className="flex flex-col items-start gap-xl p-xl">
+    <div className="flex flex-col items-start gap-xl p-xl">
       {spec.rows.map((r) => (
         <div key={r.id} id={r.id} data-review-row className="inline-flex w-fit items-center gap-md bg-primary p-xl">
           {r.variants.map((v, i) => (
@@ -30,6 +30,6 @@ export default function SegmentedControlReview() {
           ))}
         </div>
       ))}
-    </main>
+    </div>
   )
 }

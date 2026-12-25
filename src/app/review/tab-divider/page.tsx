@@ -6,7 +6,7 @@ import spec from "../../../../scripts/review/tab-divider.json"
 // Danh sách chỉ có vạch ngăn, bỏ nền, viền đáy (thuộc set Tabs).
 export default function TabDividerReview() {
   return (
-    <main className="flex flex-col items-start gap-xl p-xl">
+    <div className="flex flex-col items-start gap-xl p-xl">
       {spec.rows.map((r) => (
         <div key={r.id} id={r.id} data-review-row className="inline-flex w-fit items-center gap-md bg-primary p-xl">
           <Tabs defaultValue={null}>
@@ -16,6 +16,6 @@ export default function TabDividerReview() {
           </Tabs>
         </div>
       ))}
-    </main>
+    </div>
   )
 }

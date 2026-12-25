@@ -10,7 +10,7 @@ import spec from "../../../../scripts/review/menu-header.json"
 // subheading là MenuLabel, đã so cùng Menu (Stable).
 export default function MenuHeaderReview() {
   return (
-    <main className="flex flex-col items-start gap-xl p-xl">
+    <div className="flex flex-col items-start gap-xl p-xl">
       {spec.rows.map((r) => (
         <div key={r.id} id={r.id} data-review-row className="inline-flex w-fit items-center gap-md bg-primary p-xl">
           <div className="w-60">
@@ -31,7 +31,7 @@ export default function MenuHeaderReview() {
           </div>
         </div>
       ))}
-    </main>
+    </div>
   )
 }
 

@@ -6,7 +6,7 @@ import spec from "../../../../scripts/review/kbd.json"
 // Chữ phím lấy từ props.key của hàng (Figma: property key).
 export default function KbdReview() {
   return (
-    <main className="flex flex-col items-start gap-xl p-xl">
+    <div className="flex flex-col items-start gap-xl p-xl">
       {spec.rows.map((r) => (
         <div key={r.id} id={r.id} data-review-row className="inline-flex w-fit items-center gap-md bg-primary p-xl">
           {r.variants.map((v, i) => (
@@ -16,6 +16,6 @@ export default function KbdReview() {
           ))}
         </div>
       ))}
-    </main>
+    </div>
   )
 }

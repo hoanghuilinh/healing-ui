@@ -41,7 +41,11 @@ test("input-group: Field lỗi thì viền border-error, icon lỗi hiện; ô t
   await page.waitForLoadState("networkidle")
   const err = await cssColor(page, "--color-border-error")
   expect(await afterShadow(page, "st-invalid")).toContain(`${err} 0px 0px 0px 1px inset`)
-  await expect(group(page, "st-invalid").locator("[data-slot=input-group-error-icon]")).toBeVisible()
+  const icon = group(page, "st-invalid").locator("[data-slot=input-group-error-icon]")
+  await expect(icon).toBeVisible()
+  // Icon lỗi 16 ở mọi cỡ (icon đi kèm ở cỡ md là 20), cách mép phải 12 (Figma).
+  await expect(icon.locator("svg")).toHaveCSS("width", "16px")
+  await expect(icon).toHaveCSS("padding-right", "12px")
   await expect(group(page, "st-empty").locator("[data-slot=input-group-error-icon]")).toBeHidden()
   await expect(page.locator("#st-invalid")).toHaveAccessibleName("Lỗi")
   await expect(page.locator("#st-invalid")).toHaveAccessibleDescription("Email chưa đúng định dạng.")

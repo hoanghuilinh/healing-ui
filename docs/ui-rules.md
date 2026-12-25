@@ -35,6 +35,7 @@ Sửa file này trước, rồi mới code. Tách từ `docs/archive/healing-ui-
 - Chép component ra bản thứ hai để có biến thể mới. Thêm variant vào `cva` trong file gốc.
 - Mọi ngoại lệ phải ghi vào file này kèm lý do.
 - Ngoại lệ (11/12/2026, Button): `data-disabled:opacity-50` cho cả nút disabled (WCAG không đòi tương phản cho phần tử disabled; theo Figma). Icon trên nút nền đậm `opacity-60` (hover, active 70) theo Figma: icon đi kèm chữ nên chỉ trang trí, chữ vẫn đạt 4.5:1.
+- Khoá thì mờ một lần (25/12/2026): khung khoá đã `opacity-50` thì phần khoá bên trong (nút, ô màu, Select) không mờ thêm. Quy tắc nằm trong tokens (`dimOnce` ở `scripts/tokens-build.ts`), viết `disabled:opacity-50` như thường ở cả khung lẫn phần con. `opacity-*` dùng cho việc khác (hiện dần, icon 60% trên nút đậm) không bị đụng tới.
 - Viền nút vẽ bằng lớp `::before` nằm trong nút (như stroke INSIDE của Figma), không dùng `border` (làm nút rộng thêm).
 
 ## B3. Ánh xạ Figma sang API component (đổi ở v03: theo Figma)
@@ -62,6 +63,9 @@ Figma là chuẩn cho tên component, property, giá trị (AI Guide spec 6 mụ
 - Vùng chạm tối thiểu 24x24px (khuyến nghị 44x44px trên cảm ứng).
 - Tiêu đề trong docs không nhảy cấp. Khung code, bảng cuộn được thì có `tabIndex={0}`.
 - Tôn trọng `prefers-reduced-motion`.
+- Component nhập liệu nhiều phần dùng `lib/field-scope` (25/12/2026): `FieldOwner` cho component giữ giá trị (nút mở lịch, bảng màu), `FieldSide` cho ô gõ, `FieldPart` cho phần có tên riêng, `useFieldDisabled` để khoá theo Field và FieldSet. Component mới thêm một ô vào `src/app/review/field-controls/cases.tsx` và một dòng vào `tests/field-controls.spec.ts`: test tự kiểm tên, gợi ý, bấm nhãn, giá trị gửi, khoá, lỗi, bắt buộc.
+- `aria-label`, `aria-describedby` đặt lên component phải tới phần người dùng chạm vào, không nằm ở `div` bọc ngoài (TypeScript không báo).
+- Nút mà chữ trên nút là giá trị (ngày, màu): tên đọc gồm cả nhãn và giá trị. Thẻ label hoặc `aria-label` trên nút thay mất chữ của nút.
 - Câu hướng dẫn theo loại màn hình: `pointer-fine:` ("Hover…") và cảm ứng ("Tap…").
 - Bài học từ Healing Icons viết cho Radix; với Base UI phải kiểm lại bằng axe, không chép nguyên cách sửa:
   - Tabs: mọi tab phải có panel tương ứng để `aria-controls` đúng (Radix cần `forceMount`; Base UI kiểm tra prop tương đương).

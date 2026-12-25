@@ -61,3 +61,7 @@ Claude tự duyệt theo A13. Trang so Figma và code (11 hàng: Chip 5 type, tr
 ## Hàng cuộn ngang (24/12/2026)
 
 `ChipGroup layout="scroll"`: mở ra thì chip đang chọn đã nằm trong khung; bấm chip nằm khuất một phần hay sát mép thì hàng cuộn cho nó vào giữa (giảm chuyển động: cuộn ngay). Lề cuộn 16 như Figma. Claude tự duyệt theo A13.
+
+## Trong form (25/12/2026, Claude tự duyệt theo A13)
+
+- `ChipGroup` có `name`, `required`: gửi các giá trị đang chọn, cách nhau dấu phẩy. Trong Field thì nhãn là tên của nhóm; bấm nhãn đưa focus tới chip đầu, không chọn hay bỏ chip nào.

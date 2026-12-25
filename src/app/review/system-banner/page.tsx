@@ -12,7 +12,7 @@ function noop() {}
 
 export default function SystemBannerReview() {
   return (
-    <main className="flex flex-col items-start gap-xl p-xl">
+    <div className="flex flex-col items-start gap-xl p-xl">
       {spec.rows.map((r) => {
         const v = r.variants[0]
         const onDark = v.style === "filled" || v.style === "dark"
@@ -39,6 +39,6 @@ export default function SystemBannerReview() {
           </div>
         )
       })}
-    </main>
+    </div>
   )
 }

@@ -9,7 +9,7 @@ const WIDTH: Record<ScrollAreaSize, string> = { sm: "w-3", md: "w-4", lg: "w-5" 
 
 export default function ScrollAreaReview() {
   return (
-    <main className="flex flex-col items-start gap-xl p-xl">
+    <div className="flex flex-col items-start gap-xl p-xl">
       {spec.rows.map((r) => (
         <div key={r.id} id={r.id} data-review-row className="inline-flex w-fit items-start gap-md bg-primary p-xl">
           {r.variants.map((v, i) => (
@@ -25,6 +25,6 @@ export default function ScrollAreaReview() {
           ))}
         </div>
       ))}
-    </main>
+    </div>
   )
 }

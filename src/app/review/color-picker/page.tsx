@@ -11,7 +11,7 @@ import spec from "../../../../scripts/review/color-picker.json"
 // Hàng mẫu cùng thứ tự với khung tạm trong Figma: cả hai đọc scripts/review/color-picker.json.
 export default function ColorPickerReview() {
   return (
-    <main className="flex flex-col items-start gap-xl p-xl">
+    <div className="flex flex-col items-start gap-xl p-xl">
       {spec.rows.map((r) => (
         <div key={r.id} id={r.id} data-review-row className="inline-flex w-fit items-center gap-md bg-primary p-xl">
           {r.id === "minimal" ? (
@@ -26,6 +26,6 @@ export default function ColorPickerReview() {
           )}
         </div>
       ))}
-    </main>
+    </div>
   )
 }

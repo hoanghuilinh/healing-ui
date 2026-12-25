@@ -5,6 +5,7 @@ import { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox"
 import { CheckIcon, MinusIcon } from "@healing-icons/react"
 import { cva } from "class-variance-authority"
 
+import { FieldPart, FieldScopeContext, FieldSide } from "@/registry/healing/lib/field-scope"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Checkbox theo Figma Checkbox 1097:63652 và .Checkbox base 1097:63886 (docs/mapping/checkbox.md).
@@ -68,7 +69,8 @@ type CheckboxProps = Omit<CheckboxPrimitive.Root.Props, "className"> & {
 function Checkbox({ className, size: sizeProp, ...props }: CheckboxProps) {
   const groupSize = React.useContext(CheckboxSizeContext)
   const size = sizeProp ?? groupSize ?? "sm"
-  return (
+  const bare = React.useContext(FieldScopeContext)?.kind === "choices"
+  const box = (
     <CheckboxPrimitive.Root
       data-slot="checkbox"
       data-size={size}
@@ -84,6 +86,8 @@ function Checkbox({ className, size: sizeProp, ...props }: CheckboxProps) {
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>
   )
+  // Đặt thẳng trong nhóm, không có FieldItem bao: vẫn phải có id và tên riêng.
+  return bare ? <FieldPart>{box}</FieldPart> : <FieldSide auto="box">{box}</FieldSide>
 }
 
 export { Checkbox, CheckboxSizeContext, checkboxVariants }

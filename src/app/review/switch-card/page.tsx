@@ -11,7 +11,7 @@ const DESC = "Description text goes here. It can wrap onto more lines when it ne
 
 export default function SwitchCardReview() {
   return (
-    <main className="flex flex-col items-start gap-xl p-xl">
+    <div className="flex flex-col items-start gap-xl p-xl">
       {spec.rows.map((r) => (
         <div key={r.id} id={r.id} data-review-row className="inline-flex w-fit items-center gap-md bg-primary p-xl">
           {r.variants.map((v, i) => (
@@ -28,6 +28,6 @@ export default function SwitchCardReview() {
           ))}
         </div>
       ))}
-    </main>
+    </div>
   )
 }

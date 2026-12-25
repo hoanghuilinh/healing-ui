@@ -4,6 +4,7 @@ import * as React from "react"
 import { Input as InputPrimitive } from "@base-ui/react/input"
 import { CircleWarningIcon } from "@healing-icons/react"
 
+import { FieldOwner, FieldSide, FieldZone, type FieldLink } from "@/registry/healing/lib/field-scope"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { Tag, type TagSize } from "@/registry/healing/ui/tag"
@@ -66,6 +67,8 @@ type TagInputProps = Omit<InputPrimitive.Props, "className" | "size" | "value" |
   max?: number
   /** Lỗi cả ô (viền đỏ, aria-invalid); thẻ sai thì tự lỗi theo validate. */
   invalid?: boolean
+  /** Tên khi gửi form: các thẻ nối bằng dấu phẩy ("an@x.vn,binh@x.vn"). Trong Field thì đặt name ở Field. */
+  name?: string
   /** Phần cuối ô (Figma trailing): Inline select quyền, Button utility. */
   trailing?: React.ReactNode
   /** Câu báo cho trình đọc. Mặc định "X added", "X removed". */
@@ -85,6 +88,13 @@ function TagInput({
   max,
   invalid,
   disabled,
+  required,
+  name,
+  id,
+  "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledBy,
+  "aria-describedby": ariaDescribedBy,
+  "aria-invalid": ariaInvalid,
   trailing,
   placeholder,
   announce: announceProp,
@@ -174,12 +184,14 @@ function TagInput({
     else inputRef.current?.focus()
   }
 
-  const list = tags.length > 0 && (
+  const list = ({ disabled, frame }: FieldLink) => tags.length > 0 && (
     <ul
       ref={listRef}
       data-slot="tag-input-list"
       aria-label={labels.list}
       className={cn("contents", variant === "outer" && cn("flex flex-wrap", multi ? "gap-sm" : b.outerGap))}
+      onFocus={frame.onFocus}
+      onBlur={frame.onBlur}
       onKeyDown={handleListKeyDown}
     >
       {tags.map((t, i) => (
@@ -201,46 +213,56 @@ function TagInput({
     </ul>
   )
 
-  const control = (
-    <InputPrimitive
-      ref={inputRef}
-      data-slot="tag-input-control"
-      value={text}
-      onValueChange={(v) => setText(v)}
-      onKeyDown={handleKeyDown}
-      onPaste={(e) => {
-        onPaste?.(e)
-        const pasted = e.clipboardData.getData("text")
-        if (!e.defaultPrevented && SPLIT.test(pasted)) {
-          e.preventDefault()
-          add(text + pasted)
-        }
-      }}
-      onBlur={(e) => {
-        onBlur?.(e)
-        if (text.trim()) add(text)
-      }}
-      disabled={disabled}
-      aria-invalid={invalid || undefined}
-      placeholder={variant === "inner" && tags.length > 0 ? undefined : placeholder}
-      className={cn(
-        "w-full min-w-20 flex-1 bg-transparent text-primary outline-none placeholder:text-placeholder disabled:cursor-not-allowed",
-        b.text,
-        b.control
-      )}
-      {...props}
-    />
+  // Ô của Field là cả danh sách thẻ (link.input), ô gõ chỉ để thêm thẻ nên đứng ngoài Field.
+  const control = ({ linked, disabled, typed }: FieldLink) => (
+    <FieldSide>
+      <InputPrimitive
+        {...typed}
+        ref={inputRef}
+        data-slot="tag-input-control"
+        value={text}
+        onValueChange={(v) => setText(v)}
+        onKeyDown={handleKeyDown}
+        onPaste={(e) => {
+          onPaste?.(e)
+          const pasted = e.clipboardData.getData("text")
+          if (!e.defaultPrevented && SPLIT.test(pasted)) {
+            e.preventDefault()
+            add(text + pasted)
+          }
+        }}
+        onBlur={(e) => {
+          onBlur?.(e)
+          if (text.trim()) add(text)
+        }}
+        disabled={disabled}
+        // Bắt buộc là phải có thẻ, không phải ô gõ phải có chữ.
+        required={required && !linked && tags.length === 0}
+        aria-required={required || undefined}
+        {...(invalid && { "aria-invalid": true })}
+        placeholder={variant === "inner" && tags.length > 0 ? undefined : placeholder}
+        className={cn(
+          "w-full min-w-20 flex-1 bg-transparent text-primary outline-none placeholder:text-placeholder disabled:cursor-not-allowed",
+          b.text,
+          b.control
+        )}
+        {...props}
+      />
+    </FieldSide>
   )
 
   const trailingNode = trailing && (
-    <div className={cn("ml-auto flex shrink-0 items-center gap-xs", multi && "self-start")}>{trailing}</div>
+    <div className={cn("ml-auto flex shrink-0 items-center gap-xs", multi && "self-start")}>
+      <FieldZone kind="nested">{trailing}</FieldZone>
+    </div>
   )
 
-  const box = (
+  const box = (link: FieldLink) => (
     <div
+      {...link.frame}
       data-slot="tag-input"
       data-layout={layout}
-      data-disabled={disabled || undefined}
+      data-disabled={link.disabled || undefined}
       onMouseDown={(e) => {
         // Bấm vào khoảng trống của ô thì focus ô nhập (không cướp focus của nút xoá, trailing).
         if (e.target === e.currentTarget) {
@@ -274,13 +296,13 @@ function TagInput({
             }
           }}
         >
-          {variant === "inner" && list}
-          {control}
+          {variant === "inner" && list(link)}
+          {control(link)}
         </div>
       ) : (
         <>
-          {variant === "inner" && list}
-          {control}
+          {variant === "inner" && list(link)}
+          {control(link)}
         </>
       )}
       <CircleWarningIcon
@@ -293,13 +315,29 @@ function TagInput({
   )
 
   return (
-    <>
-      {box}
-      {variant === "outer" && list}
-      <span aria-live="polite" className="sr-only">
-        {message}
-      </span>
-    </>
+    <FieldOwner
+      id={id}
+      aria-label={ariaLabel}
+      aria-labelledby={ariaLabelledBy}
+      aria-describedby={ariaDescribedBy}
+      aria-invalid={ariaInvalid}
+      name={name}
+      value={tags.join(",")}
+      draft={text}
+      required={required}
+      disabled={disabled}
+    >
+      {(link) => (
+        <>
+          {box(link)}
+          {variant === "outer" && list(link)}
+          {link.input}
+          <span aria-live="polite" className="sr-only">
+            {message}
+          </span>
+        </>
+      )}
+    </FieldOwner>
   )
 }
 

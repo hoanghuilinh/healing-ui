@@ -20,6 +20,7 @@ const PROPS = [
   ["accept", "kiểu tệp nhận", '"image/*"'],
   ["uploadLabel, removeLabel, uploadingLabel", "chữ trên nút; lỗi mạng đổi uploadLabel thành Try again", '"Upload", "Remove", "Uploading..."'],
   ["disabled", "khoá hai nút", "false"],
+  ["aria-label", "tên của cả nhóm khi không có title", ""],
 ] as const
 
 const CODE = `import { ImageUpload } from "@/components/ui/image-upload"
@@ -59,7 +60,7 @@ export default function ImageUploadPage() {
       composition={COMPOSITION}
       accessibility={
         <>
-          <li>Nút Upload mở hộp chọn tệp (input file ẩn); Tab đi qua Upload rồi Remove.</li>
+          <li>Cả khối là role group, tên từ title. Nút Upload mở hộp chọn tệp (input file ẩn); Tab đi qua Upload rồi Remove. Trong Field, nút Upload nhận nhãn, gợi ý và lỗi.</li>
           <li>Ảnh có alt; ảnh chỉ để trang trí cạnh tiêu đề thì để alt rỗng.</li>
           <li>Đang tải: aria-busy trên ảnh, vùng aria-live đọc Uploading....</li>
           <li>Lỗi: icon kèm chữ, role alert, nối aria-describedby với nút Upload. Chữ lỗi nêu nguyên nhân và cách sửa.</li>

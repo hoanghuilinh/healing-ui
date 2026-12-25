@@ -98,6 +98,7 @@ export default function RadioGroupPage() {
           <li>Tab vào nhóm tới mục đang chọn (chưa chọn thì mục đầu); mũi tên lên, xuống, trái, phải đổi lựa chọn; Space chọn mục đang focus.</li>
           <li>Lỗi: invalid ở nhóm đặt lỗi cho mọi mục và hiện FieldError; màu chỉ để nhìn, chữ lỗi mới là thông tin.</li>
           <li>Khoá một mục thì ghi lý do ngay gần đó (FieldDescription của mục).</li>
+          <li>Lựa chọn &quot;Khác&quot; có ô gõ kèm: bọc ô gõ trong Field riêng để có tên và giá trị riêng khi gửi form.</li>
           <li>Xếp ngang chỉ khi nhãn ngắn và tối đa 4 lựa chọn; màn hình hẹp dùng dọc (orientation responsive).</li>
         </>
       }

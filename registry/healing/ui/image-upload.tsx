@@ -4,6 +4,7 @@ import * as React from "react"
 import { CircleWarningIcon } from "@healing-icons/react"
 import { Upload4Icon } from "@healing-icons/react/fill"
 
+import { FieldOwner } from "@/registry/healing/lib/field-scope"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { Avatar, AvatarFallback, AvatarImage, type AvatarShape } from "@/registry/healing/ui/avatar"
@@ -57,7 +58,7 @@ function ImageUpload({
   uploadLabel,
   removeLabel,
   uploadingLabel,
-  disabled,
+  disabled: disabledProp,
   className,
   ...props
 }: ImageUploadProps) {
@@ -66,8 +67,13 @@ function ImageUpload({
   const id = React.useId()
   const titleId = `${id}-title`
   const errorId = `${id}-error`
+  const uploadId = `${id}-upload`
+  const named = title != null || props["aria-label"] || props["aria-labelledby"]
   return (
     <div
+      // Tiêu đề (hoặc tên tự đặt) là tên của nhóm: nút chỉ ghi Upload, Remove, phải biết là của ảnh nào.
+      role={named ? "group" : undefined}
+      aria-labelledby={title != null ? titleId : undefined}
       data-slot="image-upload"
       data-alignment={alignment}
       className={cn("flex w-full gap-3xl", alignment === "horizontal" ? "items-center" : "items-start", className)}
@@ -92,25 +98,32 @@ function ImageUpload({
             <span>{error}</span>
           </p>
         )}
-        <div className="flex flex-wrap items-center gap-md">
-          <Button
-            size="sm"
-            hierarchy="secondary"
-            iconLeading={<Upload4Icon />}
-            loading={uploading}
-            loadingLabel={uploadingLabel ?? labels.uploading}
-            disabled={disabled}
-            aria-describedby={error != null ? errorId : undefined}
-            onClick={() => inputRef.current?.click()}
-          >
-            {uploadLabel ?? labels.upload}
-          </Button>
-          {src && onRemove && !uploading && (
-            <Button size="sm" hierarchy="tertiary" tone="danger" disabled={disabled} onClick={onRemove}>
-              {removeLabel ?? labels.remove}
-            </Button>
+        {/* Trong Field, nhãn và gợi ý của Field là của nút Upload. */}
+        <FieldOwner disabled={disabledProp} aria-describedby={error != null ? errorId : undefined}>
+          {({ disabled, trigger, input, frame }) => (
+            <div className="flex flex-wrap items-center gap-md">
+              <Button
+                size="sm"
+                hierarchy="secondary"
+                iconLeading={<Upload4Icon />}
+                loading={uploading}
+                loadingLabel={uploadingLabel ?? labels.uploading}
+                disabled={disabled}
+                onClick={() => inputRef.current?.click()}
+                {...frame}
+                {...trigger(uploadId)}
+              >
+                <span id={uploadId}>{uploadLabel ?? labels.upload}</span>
+              </Button>
+              {src && onRemove && !uploading && (
+                <Button size="sm" hierarchy="tertiary" tone="danger" disabled={disabled} onClick={onRemove}>
+                  {removeLabel ?? labels.remove}
+                </Button>
+              )}
+              {input}
+            </div>
           )}
-        </div>
+        </FieldOwner>
         <span aria-live="polite" className="sr-only">
           {uploading ? (uploadingLabel ?? labels.uploading) : ""}
         </span>

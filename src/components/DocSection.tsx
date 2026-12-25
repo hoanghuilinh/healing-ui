@@ -5,13 +5,16 @@ import { CopyButton } from "@/components/CopyButton"
 export function Section({
   id,
   title,
+  count,
   note,
   level = 2,
   children,
 }: {
   id: string
   title: string
-  note?: string
+  /** Số mục bên trong, hiện nhỏ sau tiêu đề. */
+  count?: number
+  note?: React.ReactNode
   /** 3: mục con trong Examples của trang component (ComponentDoc). */
   level?: 2 | 3
   children: React.ReactNode
@@ -31,6 +34,9 @@ export function Section({
           }
         >
           {title}
+          {count !== undefined && (
+            <span className="text-sm font-normal text-tertiary"> ({count})</span>
+          )}
         </H>
         {note ? <p className="text-sm text-tertiary">{note}</p> : null}
       </div>
@@ -48,10 +54,10 @@ export function CodeBlock({ code }: { code: string }) {
       >
         <code>{code}</code>
       </pre>
-      <CopyButton
-        text={code}
-        className="absolute top-md right-md bg-secondary"
-      />
+      {/* Nền phủ kín góc, đúng hai dòng chữ: dòng dài chạy qua dưới nút không ló ra bên cạnh, không bị cắt nửa chữ. */}
+      <div className="absolute top-0 right-0 h-13 max-h-full rounded-r-lg bg-secondary p-md forced-colors:top-px forced-colors:right-px forced-colors:max-h-[calc(100%-2px)]">
+        <CopyButton text={code} />
+      </div>
     </div>
   )
 }

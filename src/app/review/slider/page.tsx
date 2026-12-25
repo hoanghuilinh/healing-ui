@@ -18,7 +18,7 @@ const PERCENT = { style: "unit", unit: "percent" } as const
 
 export default function SliderReview() {
   return (
-    <main className="flex flex-col items-start gap-xl p-xl">
+    <div className="flex flex-col items-start gap-xl p-xl">
       {spec.rows.map((r) => (
         <div
           key={r.id}
@@ -44,6 +44,6 @@ export default function SliderReview() {
           ))}
         </div>
       ))}
-    </main>
+    </div>
   )
 }

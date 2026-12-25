@@ -9,7 +9,7 @@ const ITEMS = { a: "Tiếng Việt" }
 
 export default function NativeSelectReview() {
   return (
-    <main className="flex flex-col items-start gap-xl p-xl">
+    <div className="flex flex-col items-start gap-xl p-xl">
       {SIZES.map((size) => (
         <div key={size} id={`row-${size}`} data-review-row className="inline-flex w-fit items-center gap-xl bg-primary p-xl">
           <div className="w-60">
@@ -26,6 +26,6 @@ export default function NativeSelectReview() {
           </div>
         </div>
       ))}
-    </main>
+    </div>
   )
 }

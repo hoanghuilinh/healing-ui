@@ -4,6 +4,7 @@ import * as React from "react"
 import { Radio as RadioPrimitive } from "@base-ui/react/radio"
 import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group"
 
+import { FieldPart, FieldSide, useFieldGroup } from "@/registry/healing/lib/field-scope"
 import { InlineText, ONE_LINE } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 
@@ -69,22 +70,25 @@ type SegmentedControlProps = Omit<RadioGroupPrimitive.Props, "className"> & {
  */
 function SegmentedControl({ className, size = "xs", type = "default", ...props }: SegmentedControlProps) {
   const value = React.useMemo(() => ({ size, type }), [size, type])
+  useFieldGroup()
   return (
     <Ctx.Provider value={value}>
-      <RadioGroupPrimitive
-        data-slot="segmented-control"
-        data-size={size}
-        data-type={type}
-        className={cn(
-          // Lưới 1fr: mọi mục rộng bằng mục dài nhất, chữ dài không lấn vào padding (flex-1 chia đều theo tổng nên lấn).
-          // minmax(0, 1fr) và max-w-full: khung hẹp thì các mục cùng hẹp lại, chữ có dấu ba chấm.
-          "inline-grid w-fit max-w-full auto-cols-[minmax(0,1fr)] grid-flow-col items-center gap-xxs rounded-(--segmented-control-radius) border p-xxs",
-          "has-data-icon-only:auto-cols-auto has-data-icon-only:justify-start",
-          TRACK[type],
-          className
-        )}
-        {...props}
-      />
+      <FieldSide auto="entry">
+        <RadioGroupPrimitive
+          data-slot="segmented-control"
+          data-size={size}
+          data-type={type}
+          className={cn(
+            // Lưới 1fr: mọi mục rộng bằng mục dài nhất, chữ dài không lấn vào padding (flex-1 chia đều theo tổng nên lấn).
+            // minmax(0, 1fr) và max-w-full: khung hẹp thì các mục cùng hẹp lại, chữ có dấu ba chấm.
+            "inline-grid w-fit max-w-full auto-cols-[minmax(0,1fr)] grid-flow-col items-center gap-xxs rounded-(--segmented-control-radius) border p-xxs",
+            "has-data-icon-only:auto-cols-auto has-data-icon-only:justify-start",
+            TRACK[type],
+            className
+          )}
+          {...props}
+        />
+      </FieldSide>
     </Ctx.Provider>
   )
 }
@@ -99,29 +103,31 @@ type SegmentedControlItemProps = Omit<RadioPrimitive.Root.Props, "className"> & 
 function SegmentedControlItem({ className, iconOnly, children, ...props }: SegmentedControlItemProps) {
   const { size, type } = React.useContext(Ctx)
   return (
-    <RadioPrimitive.Root
-      data-slot="segmented-control-item"
-      data-icon-only={iconOnly ? "" : undefined}
-      className={cn(
-        "relative inline-flex min-w-0 cursor-pointer flex-col items-center justify-center rounded-(--segmented-control-radius-item) font-medium whitespace-nowrap outline-none transition-colors select-none",
-        // Rộng tối thiểu 80, kể cả đệm, bằng một thanh cao 0 (before:w ở ITEM_SIZE) chứ không phải min-width: khung hẹp thì
-        // thanh co theo, mục không tràn ra ngoài. Thanh xếp sau chữ: đường chân của mục vẫn là đường chân chữ.
-        "before:order-last before:h-0 before:max-w-full before:content-[''] data-[icon-only]:px-0 data-[icon-only]:before:hidden",
-        "data-checked:font-semibold data-checked:forced-highlight data-disabled:cursor-not-allowed data-disabled:hover:bg-transparent",
-        "[&_svg]:shrink-0",
-        ITEM_SIZE[size],
-        ITEM_TYPE[type],
-        className
-      )}
-      {...props}
-    >
-      <span
-        data-slot="segmented-control-item-content"
-        className="inline-flex max-w-full items-center gap-xs"
+    <FieldPart>
+      <RadioPrimitive.Root
+        data-slot="segmented-control-item"
+        data-icon-only={iconOnly ? "" : undefined}
+        className={cn(
+          "relative inline-flex min-w-0 cursor-pointer flex-col items-center justify-center rounded-(--segmented-control-radius-item) font-medium whitespace-nowrap outline-none transition-colors select-none",
+          // Rộng tối thiểu 80, kể cả đệm, bằng một thanh cao 0 (before:w ở ITEM_SIZE) chứ không phải min-width: khung hẹp thì
+          // thanh co theo, mục không tràn ra ngoài. Thanh xếp sau chữ: đường chân của mục vẫn là đường chân chữ.
+          "before:order-last before:h-0 before:max-w-full before:content-[''] data-[icon-only]:px-0 data-[icon-only]:before:hidden",
+          "data-checked:font-semibold data-checked:forced-highlight data-disabled:cursor-not-allowed data-disabled:hover:bg-transparent",
+          "[&_svg]:shrink-0",
+          ITEM_SIZE[size],
+          ITEM_TYPE[type],
+          className
+        )}
+        {...props}
       >
-        <InlineText className={ONE_LINE}>{children}</InlineText>
-      </span>
-    </RadioPrimitive.Root>
+        <span
+          data-slot="segmented-control-item-content"
+          className="inline-flex max-w-full items-center gap-xs"
+        >
+          <InlineText className={ONE_LINE}>{children}</InlineText>
+        </span>
+      </RadioPrimitive.Root>
+    </FieldPart>
   )
 }
 

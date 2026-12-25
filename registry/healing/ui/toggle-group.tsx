@@ -1,8 +1,10 @@
 "use client"
 
 import * as React from "react"
+import { mergeProps } from "@base-ui/react/merge-props"
 import { ToggleGroup as ToggleGroupPrimitive } from "@base-ui/react/toggle-group"
 
+import { FieldOwner } from "@/registry/healing/lib/field-scope"
 import { cn } from "@/registry/healing/lib/utils"
 import { Toggle, ToggleSizeContext, type ToggleProps, type ToggleSize } from "@/registry/healing/ui/toggle"
 
@@ -13,27 +15,68 @@ type ToggleGroupProps = Omit<ToggleGroupPrimitive.Props, "className"> & {
   className?: string
   /** xs · sm · md · lg cho mọi Toggle trong nhóm (mặc định xs như Figma). */
   size?: ToggleSize
+  /** Tên khi gửi form: các giá trị đang bật nối bằng dấu phẩy. Trong Field có name thì không cần. */
+  name?: string
+  /** Bắt buộc bật ít nhất một nút. Dùng trong Field: chưa bật thì Form báo lỗi và đưa focus về nhóm. */
+  required?: boolean
 }
 
 /**
  * Nhóm Toggle liên quan (căn lề, B I U). multiple=false (mặc định): chỉ một nút bật; true: bật nhiều nút.
- * A11y: role group, cần aria-label; mũi tên di chuyển giữa các nút, Tab vào và ra khỏi nhóm một lần.
+ * A11y: role group, cần aria-label (trong Field thì lấy nhãn của Field); mũi tên di chuyển giữa các nút, Tab vào và ra khỏi nhóm
+ * một lần.
  */
-function ToggleGroup({ className, size = "xs", orientation = "horizontal", ...props }: ToggleGroupProps) {
+function ToggleGroup({
+  className,
+  size = "xs",
+  orientation = "horizontal",
+  value: valueProp,
+  defaultValue,
+  onValueChange,
+  name,
+  required,
+  disabled: disabledProp,
+  children,
+  ...props
+}: ToggleGroupProps) {
+  const [inner, setInner] = React.useState(defaultValue ?? [])
+  const value = valueProp ?? inner
   return (
     <ToggleSizeContext.Provider value={size}>
-      <ToggleGroupPrimitive
-        data-slot="toggle-group"
-        data-size={size}
-        orientation={orientation}
-        // Khung hẹp hơn các nút thì xuống dòng, không tràn.
-        className={cn(
-          "inline-flex max-w-full gap-xs",
-          orientation === "vertical" ? "flex-col items-stretch" : "flex-wrap items-center",
-          className
+      <FieldOwner
+        group
+        aria-label={props["aria-label"]}
+        aria-labelledby={props["aria-labelledby"]}
+        aria-describedby={props["aria-describedby"]}
+        name={name}
+        value={value.join(",")}
+        required={required}
+        disabled={disabledProp}
+      >
+        {({ disabled, attrs, input, frame }) => (
+          <ToggleGroupPrimitive
+            data-slot="toggle-group"
+            data-size={size}
+            orientation={orientation}
+            // Khung hẹp hơn các nút thì xuống dòng, không tràn.
+            className={cn(
+              "inline-flex max-w-full gap-xs",
+              orientation === "vertical" ? "flex-col items-stretch" : "flex-wrap items-center",
+              className
+            )}
+            {...mergeProps<typeof ToggleGroupPrimitive>(frame, props, attrs)}
+            disabled={disabled}
+            value={value}
+            onValueChange={(next, details) => {
+              onValueChange?.(next, details)
+              if (!details.isCanceled) setInner(next)
+            }}
+          >
+            {children}
+            {input}
+          </ToggleGroupPrimitive>
         )}
-        {...props}
-      />
+      </FieldOwner>
     </ToggleSizeContext.Provider>
   )
 }
