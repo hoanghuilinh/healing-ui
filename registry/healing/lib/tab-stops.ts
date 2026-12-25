@@ -25,13 +25,13 @@ const OWN_ARROWS =
 export function toolbarKeys(event: React.KeyboardEvent<HTMLElement>) {
   const bar = event.currentTarget
   const target = event.target as HTMLElement
-  // Phím bấm trong menu, khung nổi mở từ một nút cũng tới đây theo cây React: không phải của hàng nút.
-  if (event.defaultPrevented || !bar.contains(target)) return
+  if (event.defaultPrevented) return
   if (event.altKey || event.ctrlKey || event.metaKey) return
   // Mũi tên là của phần tử đó, còn Tab đi từng bước như thường: nút đứng sau nó không có đường nào khác để tới.
   if (target.matches(OWN_ARROWS)) return
   const stops = tabStops(bar)
   const at = stops.indexOf(target)
+  // Phím bấm trong menu, khung nổi mở từ một nút cũng tới đây theo cây React: không phải của hàng nút.
   if (at < 0) return
 
   if (event.key === "Tab") {

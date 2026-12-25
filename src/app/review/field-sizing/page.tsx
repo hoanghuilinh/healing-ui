@@ -59,7 +59,7 @@ export default function FieldSizingReview() {
           </Button>
         ))}
       </div>
-      <div className={wide ? "w-90" : "w-60"}>
+      <div data-frame className={wide ? "w-90" : "w-60"}>
         <div className="grid gap-2xl">
           <EditableHeading
             ref={heading}
@@ -75,6 +75,12 @@ export default function FieldSizingReview() {
             aria-label="Fixed note"
             defaultValue={LINES(20)}
             style={{ height: 200 }}
+          />
+          <Textarea
+            aria-label="Bordered note"
+            rows={2}
+            defaultValue={LINES(9)}
+            style={{ borderWidth: 4 }}
           />
           <Textarea aria-label="Eight rows" rows={8} />
           <Textarea aria-label="One row" rows={1} />

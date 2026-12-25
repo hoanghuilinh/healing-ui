@@ -6,6 +6,12 @@ import { expect, test, type Page } from "@playwright/test"
 const PAGE = "/review/field-sizing"
 
 async function open(page: Page, old: boolean) {
+  // "ResizeObserver loop…" không phải exception nên Playwright không báo; nơi dùng thì nhận nó ở window.onerror.
+  await page.addInitScript(() => {
+    addEventListener("error", (event) => {
+      document.documentElement.dataset.error = event.message
+    })
+  })
   if (old)
     await page.addInitScript(() => {
       const supports = CSS.supports.bind(CSS) as (...args: string[]) => boolean
@@ -67,6 +73,19 @@ async function walk(page: Page) {
   await page.getByRole("button", { name: "Show hidden note" }).click()
   await expect(box(page, "Hidden note")).toBeVisible()
   await record("hiện ô đang ẩn")
+
+  // Đổi thẳng trên DOM: khung co lại vì trang, vì xoay máy, không có lần vẽ nào của React.
+  const frame = page.locator("[data-frame]")
+  await frame.evaluate((el) => (el.style.width = "10rem"))
+  await record("khung hẹp lại, React không vẽ lại")
+
+  // Chiều cao tối thiểu theo breakpoint: tăng rồi giảm thì ô cũng phải thấp lại.
+  const tall = await page.addStyleTag({
+    content: "textarea { min-height: 300px }",
+  })
+  await record("chiều cao tối thiểu tăng")
+  await tall.evaluate((el) => el.remove())
+  await record("chiều cao tối thiểu về như cũ")
   return seen
 }
 
@@ -81,6 +100,7 @@ test("ô nhiều dòng cao như nhau ở trình duyệt có và chưa có field-
   const other = await context.newPage()
   await open(other, true)
   expect(await walk(other)).toEqual(now)
+  await expect(other.locator("html")).not.toHaveAttribute("data-error")
   await context.close()
 
   // Số đo có thật sự đổi theo chữ hay không: tiêu đề nhiều dòng, ô trống thấp lại, ô bị chặn chiều cao thì dừng ở mức chặn.
@@ -88,9 +108,15 @@ test("ô nhiều dòng cao như nhau ở trình duyệt có và chưa có field-
   expect(start["Heading"]).toBeGreaterThan(100)
   expect(start["Inline question"]).toBe(240)
   expect(start["Fixed note"]).toBe(200)
+  // 9 dòng, đệm trên dưới, viền 4 px nơi dùng đặt.
+  expect(start["Bordered note"]).toBe(9 * 20 + 24 + 8)
   expect(start["Hidden note"]).toBe(0)
   expect(now["nơi dùng xoá chữ"]!["Reply"]).toBeLessThan(start["Reply"]!)
   expect(now["hiện ô đang ẩn"]!["Hidden note"]).toBeGreaterThan(200)
+  const narrow = now["khung hẹp lại, React không vẽ lại"]!
+  expect(narrow["Empty note"]).toBeGreaterThan(start["Empty note"]!)
+  expect(now["chiều cao tối thiểu tăng"]!["Reply"]).toBe(300)
+  expect(now["chiều cao tối thiểu về như cũ"]).toEqual(narrow)
 })
 
 test("rows là số dòng tối thiểu, không thấp hơn mức của size", async ({

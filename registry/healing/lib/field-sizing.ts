@@ -25,6 +25,8 @@ export function useFieldSizing(
     if (!box || CSS.supports("field-sizing", "content")) return
     /** Chiều cao đã đặt. */
     let height = ""
+    let width = 0
+    let frame = 0
     const measure = () => {
       // Đang ẩn thì chưa đo được. Chiều cao khác đi là nơi dùng đặt sẵn, hoặc người dùng vừa kéo góc ô: để nguyên.
       if (!box.clientWidth || box.style.height !== height) return
@@ -47,11 +49,19 @@ export function useFieldSizing(
     fit.current = measure
     box.addEventListener("input", measure)
     // Khung đổi bề rộng, hoặc vừa hiện ra: chữ xuống dòng khác đi. Font tải xong cũng vậy.
-    const watch = new ResizeObserver(measure)
+    const watch = new ResizeObserver(() => {
+      if (box.clientWidth === width) return
+      width = box.clientWidth
+      // Đổi chiều cao ngay trong lúc quan sát thì trình duyệt báo lỗi "ResizeObserver loop": ngừng quan sát một khung hình.
+      watch.unobserve(box)
+      measure()
+      frame = requestAnimationFrame(() => watch.observe(box))
+    })
     watch.observe(box)
     void document.fonts.ready.then(measure)
     return () => {
       box.removeEventListener("input", measure)
+      cancelAnimationFrame(frame)
       watch.disconnect()
       if (box.style.height === height) box.style.height = ""
     }

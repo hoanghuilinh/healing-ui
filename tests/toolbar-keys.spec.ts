@@ -35,7 +35,7 @@ test("mỗi hàng nút là một điểm dừng của Tab, đi tới và đi lui
   ])
   expect(
     await press(page, "Shift+Tab", "Shift+Tab", "Shift+Tab", "Shift+Tab")
-  ).toEqual(["Share right to left", "More", "Delete", "Before"])
+  ).toEqual(["Refresh right to left", "More", "Delete", "Before"])
 })
 
 test("mũi tên đi qua nút, Toggle, nút mở menu, bỏ qua nút khoá, nút ẩn, hết hàng thì quay vòng", async ({
@@ -105,9 +105,10 @@ test("trang viết từ phải sang trái: mũi tên trái là nút kế", async
 }) => {
   await open(page)
   await page.getByRole("button", { name: "Copy right to left" }).focus()
-  expect(await press(page, "ArrowLeft", "ArrowRight")).toEqual([
+  expect(await press(page, "ArrowLeft", "ArrowLeft", "ArrowRight")).toEqual([
     "Share right to left",
-    "Copy right to left",
+    "Refresh right to left",
+    "Share right to left",
   ])
 })
 

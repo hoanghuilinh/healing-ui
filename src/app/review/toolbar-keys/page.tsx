@@ -135,6 +135,10 @@ export default function ToolbarKeysReview() {
             icon={<ShareRightIcon />}
             accessibleLabel="Share right to left"
           />
+          <AssistantMessageAction
+            icon={<RefreshIcon />}
+            accessibleLabel="Refresh right to left"
+          />
         </AssistantMessageActions>
       </div>
       <AssistantMessageActions
