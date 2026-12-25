@@ -100,6 +100,26 @@ export const D = () => <i className="shadow-[inset_0_1px_0_var(--color-border-se
     expect: ['bảng API thiếu prop "_selftest" (_SelftestProps', "bảng API thiếu giá trị của _selftest: _mot, _hai"],
   },
   {
+    name: "hover-only: nội dung chỉ hiện khi rê chuột (có cách hiện trên màn cảm ứng, hoặc chỉ là hiệu ứng, thì không tính)",
+    file: "registry/healing/ui/_selftest.tsx",
+    content: `import { cn } from "@/registry/healing/lib/utils"
+export const A = () => <i className="opacity-0 group-hover/row:opacity-100 focus-visible:opacity-100" />
+export const B = ({ on }: { on?: boolean }) => <i className={cn("flex hidden", on && "group-focus-within:block group-hover:block")} />
+export const C = () => <i className="grid-rows-[0fr] pointer-coarse:p-md peer-hover:grid-rows-[1fr]" />
+export const D = () => <i className="hidden group-hover:block [@media(hover:none)]:block" />
+export const E = () => <i className="opacity-0 group-hover:opacity-100 pointer-coarse:opacity-100" />
+export const F = () => <i className={cn("opacity-0 group-hover:opacity-100", "group-data-tapped:opacity-100")} />
+export const G = () => <i className="opacity-70 hover:opacity-100" />
+export const H = () => <i className="before:opacity-0 hover:before:opacity-100" />
+`,
+    expect: [
+      "_selftest.tsx:2  [hover-only]  chỉ hiện khi rê chuột, điện thoại không thấy: group-hover/row:opacity-100",
+      "_selftest.tsx:3  [hover-only]  chỉ hiện khi rê chuột, điện thoại không thấy: group-hover:block",
+      "_selftest.tsx:4  [hover-only]  chỉ hiện khi rê chuột, điện thoại không thấy: peer-hover:grid-rows-[1fr]",
+    ],
+    reject: ["_selftest.tsx:5  [hover-only]", "_selftest.tsx:6  [hover-only]", "_selftest.tsx:7  [hover-only]", "_selftest.tsx:8  [hover-only]", "_selftest.tsx:9  [hover-only]"],
+  },
+  {
     name: "registry-files: file phát hành chưa có trong registry.json",
     file: "registry/healing/lib/_selftest.ts",
     content: "export {}\n",
@@ -141,13 +161,26 @@ export function A({ size, ...props }: A) {
 export function B({ onBlur, ...props }: A) {
   return <div onBlur={onBlur} {...props} onFocus={() => {}} />
 }
+declare const pick: (props: A) => A
+export function C(props: A) {
+  const { size, ...rest } = pick(props)
+  return <div title={size} {...rest} onFocus={() => {}} />
+}
+declare const names: (id: string) => { id: string; title: string }
+export function D() {
+  const own = React.useRef<HTMLDivElement>(null)
+  const { id, ...rest } = names("a")
+  return <div title={id} {...rest} ref={own} />
+}
 `,
     expect: [
       "_selftest.tsx:5  [own-props]  ref trên <div>: nơi dùng truyền ref thì ref của component bị mất",
       "_selftest.tsx:5  [own-props]  onBlur trên <div>: nơi dùng truyền onBlur thì onBlur của component bị mất",
       "_selftest.tsx:8  [own-props]  onFocus trên <div>: nơi dùng truyền onFocus thì onFocus của nơi dùng bị mất",
+      "_selftest.tsx:13  [own-props]  onFocus trên <div>",
     ],
-    reject: ["[own-props]  id trên", "_selftest.tsx:8  [own-props]  onBlur"],
+    // C đưa props qua một hàm rồi mới tách: vẫn là của nơi dùng. D tách từ kết quả của hàm riêng: không phải.
+    reject: ["[own-props]  id trên", "_selftest.tsx:8  [own-props]  onBlur", "_selftest.tsx:19  [own-props]"],
   },
   {
     name: "registry-names: hai block có file trùng tên khác nội dung",

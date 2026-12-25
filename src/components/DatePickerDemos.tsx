@@ -155,6 +155,24 @@ export function DatePickerModalDemo() {
   )
 }
 
+export function DatePickerAutoDemo() {
+  return (
+    <div className="flex flex-wrap items-start gap-xl">
+      <DatePicker
+        presentation="auto"
+        today={TODAY}
+        placeholder="Auto: one date"
+      />
+      <DatePicker
+        presentation="auto"
+        mode="range"
+        today={TODAY}
+        placeholder="Auto: date range"
+      />
+    </div>
+  )
+}
+
 export function DatePickerSheetDemo() {
   return (
     <div className="flex flex-wrap items-start gap-xl">

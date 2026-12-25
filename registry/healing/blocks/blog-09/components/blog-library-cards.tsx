@@ -25,7 +25,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/healing/ui/
 // Đầu trang như blog-06 (space-between, ô đăng ký email) nhưng nền bg-secondary. Phần bài: đệm trên dưới 96 (mobile 64).
 // Hàng lọc: Tabs pill-gray lg; mobile thay bằng Select lg rộng đầy (Figma Tabs breakpoint mobile là ô chọn). Khối cách 48.
 // Thẻ bài (Figma Blog post card simple-04, như blog-04): ảnh tỉ lệ 3:2 (mobile cao 240) có dải kính tối ở đáy, tiêu đề,
-// tóm tắt, Link "Read post". Lưới 2 cột cách 32 từ tablet, hàng cách 48; mobile 6 bài như Figma.
+// tóm tắt, Link "Read post". Lưới 2 cột cách 32 từ tablet, hàng cách 48; mobile đủ bài như blog-02.
 // Ảnh là ô nền bg-overlay tối để chữ trắng đủ tương phản khi chưa có ảnh thật. Phân trang minimal-center như blog-04.
 
 type BlogPost = {
@@ -125,8 +125,6 @@ const POSTS: BlogPost[] = [
 const ALL = "all"
 const CATEGORIES = ["Design", "Product", "Software Development", "Customer Success"]
 const PAGES = 10
-// Figma mobile: 6 bài mỗi trang (desktop 8).
-const MOBILE_POSTS = 6
 
 function BlogPostCard({ post }: { post: BlogPost }) {
   return (
@@ -254,8 +252,8 @@ export function BlogLibraryCards({
                 <ul className="grid grid-cols-1 gap-y-7xl tablet:grid-cols-2 tablet:gap-x-5xl">
                   {posts
                     .filter((p) => o.value === ALL || p.category === o.value)
-                    .map((p, i) => (
-                      <li key={p.href} className={cn("flex", i >= MOBILE_POSTS && "hidden tablet:flex")}>
+                    .map((p) => (
+                      <li key={p.href} className="flex">
                         <BlogPostCard post={p} />
                       </li>
                     ))}

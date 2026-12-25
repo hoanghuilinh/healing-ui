@@ -57,14 +57,14 @@ const COMPOSITION = `TooltipProvider (delay)          ← tuỳ chọn, bọc nh
     └── TooltipContent (variant, arrow, side, align, description, shortcut)`
 
 const COMPARE: readonly ComparisonItem[] = [
-  ["tooltip", "chú thích ngắn khi rê chuột hoặc focus; không có nút, link bên trong."],
-  ["popover", "bấm để mở; chứa thao tác (ô nhập, nút) hoặc nội dung dài."],
-  ["button-utility", "Help icon (dấu hỏi cạnh nhãn) là ButtonUtility 4xs + Tooltip (giải thích ngắn) hoặc + Popover (Toggletip: dài, có link); không phải component riêng."],
+  ["tooltip", "tên nút, phím tắt khi rê chuột hoặc focus; không có nút, link bên trong. Màn cảm ứng không hiện."],
+  ["popover", "bấm hoặc chạm để mở; chứa lời giải thích, thao tác (ô nhập, nút). Thêm openOnHover thì rê chuột cũng mở."],
+  ["button-utility", "Help icon (dấu hỏi cạnh nhãn) là ButtonUtility 4xs + Popover; không phải component riêng."],
   ["field", "thông tin bắt buộc phải đọc đặt thành hint dưới ô nhập, không giấu trong tooltip."],
 ]
 
-// Help icon (Figma 1054:13): ButtonUtility 4xs (20, icon 16) cạnh nhãn; vùng bấm mở rộng ra 24 bằng lớp after.
-const HELP_HIT = "after:absolute after:-inset-xxs after:content-['']"
+// Help icon (Figma 1054:13): ButtonUtility 4xs (20, icon 16) cạnh nhãn; lớp after mở rộng vùng bấm ra 24, màn cảm ứng 40.
+const HELP_HIT = "after:absolute after:-inset-xxs after:content-[''] pointer-coarse:after:-inset-lg"
 
 const SIDES = ["top", "right", "bottom", "left"] as const
 
@@ -77,7 +77,8 @@ export default function TooltipPage() {
       description={
         <p>
           Chú thích ngắn hiện khi rê chuột (sau 500 ms) hoặc focus bằng bàn phím (ngay), ẩn khi rời trigger hoặc nhấn Esc.
-          Dùng cho tên thao tác của icon button, chữ bị cắt, phím tắt. Không chứa thao tác.
+          Dùng cho tên thao tác của icon button, phím tắt. Không chứa thao tác. Màn cảm ứng không rê chuột được nên tooltip không
+          hiện: lời giải thích người dùng cần đọc thì dùng Popover có openOnHover (mục Help icon).
         </p>
       }
       usage={CODE}
@@ -86,7 +87,8 @@ export default function TooltipPage() {
         <>
           <li>Khung có role=&quot;tooltip&quot;. Base UI không nối aria-describedby (khung chỉ có trong DOM khi hiện), nên tooltip là phần nhắc cho người nhìn: icon button đã có aria-label từ accessibleLabel; thông tin thêm mà trình đọc cũng cần thì đặt vào aria-label hoặc aria-description của trigger.</li>
           <li>Hiện khi rê chuột và khi focus; Esc ẩn; rê chuột từ trigger lên tooltip không mất (WCAG 1.4.13).</li>
-          <li>Không đặt link, nút trong tooltip; thông tin bắt buộc đặt thành hint (người dùng cảm ứng không rê chuột được).</li>
+          <li>Không đặt link, nút trong tooltip.</li>
+          <li>Tooltip không mở được bằng chạm. Lời giải thích thì dùng Popover có openOnHover (rê chuột, bấm, Enter, chạm đều mở); thông tin bắt buộc phải đọc thì đặt thành hint dưới ô nhập.</li>
           <li>Phím tắt: khai báo trên trigger bằng aria-keyshortcuts (ví dụ &quot;Control+B&quot;); chip phím tắt có tên đọc của ký hiệu (⌘ là Command).</li>
           <li>Giảm chuyển động: không có hiệu ứng hiện, ẩn.</li>
         </>
@@ -111,32 +113,35 @@ export default function TooltipPage() {
             </TooltipProvider>
           </Section>
 
-          <Section level={3} id="help-icon" title="Help icon" note="Icon dấu hỏi 16 cạnh nhãn (Figma Help icon): ButtonUtility 4xs tertiary + Tooltip. Rê chuột hoặc focus thì hiện; tên nút là &quot;Trợ giúp: &quot; + nhãn. Vùng bấm 20 được mở rộng ra 24.">
+          <Section level={3} id="help-icon" title="Help icon" note="Icon dấu hỏi 16 cạnh nhãn (Figma Help icon): ButtonUtility 4xs tertiary + Popover có openOnHover. Rê chuột, bấm, Enter hay chạm đều mở; tên nút là &quot;Trợ giúp: &quot; + nhãn. Vùng bấm 20 được mở rộng ra 24, trên màn cảm ứng là 40.">
             <div className="flex w-full max-w-96 flex-col gap-sm">
               <div className="flex items-center gap-xs">
                 <Label htmlFor="help-tax">Mã số thuế</Label>
-                <Tooltip>
-                  <TooltipTrigger
+                <Popover>
+                  <PopoverTrigger
+                    openOnHover
                     render={
                       <ButtonUtility
                         size="4xs"
                         hierarchy="tertiary"
                         icon={<CircleQuestionIcon />}
                         accessibleLabel="Trợ giúp: Mã số thuế"
-                        aria-description="10 hoặc 13 chữ số, in trên giấy phép kinh doanh."
                         tooltip={false}
                         className={HELP_HIT}
                       />
                     }
                   />
-                  <TooltipContent description="10 hoặc 13 chữ số, in trên giấy phép kinh doanh.">Mã số thuế</TooltipContent>
-                </Tooltip>
+                  <PopoverContent side="top" className="w-70 gap-xxs">
+                    <PopoverTitle>Mã số thuế</PopoverTitle>
+                    <PopoverDescription>10 hoặc 13 chữ số, in trên giấy phép kinh doanh.</PopoverDescription>
+                  </PopoverContent>
+                </Popover>
               </div>
               <Input id="help-tax" placeholder="0312345678" />
             </div>
           </Section>
 
-          <Section level={3} id="toggletip" title="Toggletip" note="Nội dung dài hoặc có link: bấm Help icon để mở Popover (Carbon gọi là Toggletip). Hoạt động trên cảm ứng; Esc hoặc bấm ra ngoài thì đóng.">
+          <Section level={3} id="toggletip" title="Toggletip" note="Nội dung dài hoặc có link: bỏ openOnHover, chỉ mở khi bấm (Carbon gọi là Toggletip), để khung không tự đóng lúc người dùng đang đọc hay đưa chuột tới link. Esc hoặc bấm ra ngoài thì đóng.">
             <div className="flex items-center gap-xs">
               <span className="text-sm font-medium text-secondary">Hạn mức chuyển khoản</span>
               <Popover>
@@ -247,7 +252,7 @@ export default function TooltipPage() {
         <>
           <li>arrow 9 giá trị thành arrow (boolean) + side + align: Figma arrow bottom-center là side top; bottom-left là side top, align start.</li>
           <li>Mũi tên góc chỉ vào giữa trigger (Base UI tự tính), không cố định cách mép 20 px; với icon button 36 px hai cách gần như trùng.</li>
-          <li>Help icon (1054:13) không thành component riêng: ghép ButtonUtility 4xs + Tooltip (mục Help icon), hoặc + Popover khi nội dung dài, có link (mục Toggletip). state focused là focus-visible của nút.</li>
+          <li>Help icon (1054:13) không thành component riêng: ghép ButtonUtility 4xs + Popover, có openOnHover khi giải thích ngắn (mục Help icon), không có khi nội dung dài, có link (mục Toggletip). Figma vẽ Tooltip; code dùng Popover để chạm cũng mở được. state focused là focus-visible của nút.</li>
           <li>showShortcut là có hay không đặt shortcut; supportingText là có hay không đặt description.</li>
         </>
       }

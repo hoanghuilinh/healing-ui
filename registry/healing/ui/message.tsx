@@ -41,6 +41,43 @@ const STATUS: Record<MessageStatus, { icon: React.ReactNode; color: string }> =
     failed: { icon: <CircleWarningIcon />, color: "text-fg-error-primary" },
   }
 
+/**
+ * Màn cảm ứng không rê chuột được: chạm vào tin thì cụm thao tác hiện; chạm lại, chạm chỗ khác hoặc focus rời tin thì ẩn.
+ * Chạm vào link, nút trong tin thì chỉ link, nút đó chạy.
+ */
+function useTapped() {
+  const [tapped, setTapped] = React.useState<Element | null>(null)
+  const byTouch = React.useRef(false)
+  React.useEffect(() => {
+    if (!tapped) return
+    const leave = (e: Event) => {
+      if (!tapped.contains(e.target as Node)) setTapped(null)
+    }
+    document.addEventListener("pointerdown", leave, true)
+    document.addEventListener("focusin", leave, true)
+    return () => {
+      document.removeEventListener("pointerdown", leave, true)
+      document.removeEventListener("focusin", leave, true)
+    }
+  }, [tapped])
+  return {
+    tapped: tapped !== null,
+    onPointerDown: (e: React.PointerEvent) => {
+      byTouch.current = e.pointerType !== "mouse"
+    },
+    onClick: (e: React.MouseEvent) => {
+      const message = e.currentTarget
+      const target = e.target as Element
+      if (!byTouch.current || e.defaultPrevented) return
+      // Cú bấm trong khung nổi mở từ tin (Menu, Popover) cũng nổi lên tới đây.
+      if (!message.contains(target)) return
+      if (target.closest("a, button, input, select, textarea, summary, video"))
+        return
+      setTapped((now) => (now ? null : message))
+    },
+  }
+}
+
 type MessageProps = Omit<React.ComponentProps<"article">, "children"> & {
   /** Tin mình gửi: không avatar, khung nền bg-primary, góc trên phải vuông. */
   sent?: boolean
@@ -63,13 +100,13 @@ type MessageProps = Omit<React.ComponentProps<"article">, "children"> & {
   typing?: boolean
   /** Hàng cảm xúc dưới khung (Figma showReactions), ví dụ BubbleReactions. */
   reactions?: React.ReactNode
-  /** Cụm thao tác hiện khi rê chuột hoặc focus vào tin (Figma actionsPanel): MessageActions. */
+  /** Cụm thao tác hiện khi rê chuột, focus hoặc chạm vào tin (Figma actionsPanel): MessageActions. */
   actions?: React.ReactNode
   /** Nội dung trong khung: chữ, MessageReply, tệp, ảnh. */
   children?: React.ReactNode
 }
 
-/** Một tin dạng dòng: avatar, tên và giờ, khung viền bo 8 (góc phía người gửi vuông), cảm xúc, thao tác khi rê chuột. */
+/** Một tin dạng dòng: avatar, tên và giờ, khung viền bo 8 (góc phía người gửi vuông), cảm xúc, thao tác khi rê chuột hoặc chạm. */
 function Message({
   sent = false,
   name,
@@ -83,18 +120,31 @@ function Message({
   actions,
   className,
   children,
+  onPointerDown,
+  onClick,
   ...props
 }: MessageProps) {
   const labels = useLabels("message", LABELS)
   const nameId = React.useId()
+  const tap = useTapped()
+  const hasActions = actions != null && !typing
   const st = sent && status ? STATUS[status] : null
   return (
     <article
       data-slot="message"
       data-sent={sent || undefined}
       data-type={type}
+      data-tapped={(hasActions && tap.tapped) || undefined}
       aria-labelledby={nameId}
       className={cn("group/message flex w-full items-start gap-xl", className)}
+      onPointerDown={(e) => {
+        onPointerDown?.(e)
+        tap.onPointerDown(e)
+      }}
+      onClick={(e) => {
+        onClick?.(e)
+        if (hasActions) tap.onClick(e)
+      }}
       {...props}
     >
       {!sent && avatar != null ? (
@@ -174,10 +224,19 @@ function Message({
               {children}
             </div>
           )}
-          {actions != null && !typing ? (
+          {hasActions ? (
             <div
               data-slot="message-actions-anchor"
-              className="absolute right-md -bottom-3xl z-10 opacity-0 transition-opacity duration-100 group-focus-within/message:opacity-100 group-hover/message:opacity-100 motion-reduce:transition-none"
+              className={cn(
+                "absolute right-md -bottom-3xl z-10 transition-opacity duration-100 motion-reduce:transition-none",
+                // Đang ẩn thì không bắt cú bấm, cú chạm dành cho tin ngay dưới.
+                "pointer-events-none opacity-0",
+                "group-hover/message:pointer-events-auto group-hover/message:opacity-100",
+                "group-focus-within/message:pointer-events-auto group-focus-within/message:opacity-100",
+                "group-data-tapped/message:pointer-events-auto group-data-tapped/message:opacity-100",
+                // Menu mở từ một nút trong cụm: cụm ở lại tới khi menu đóng.
+                "has-aria-expanded:pointer-events-auto has-aria-expanded:opacity-100"
+              )}
             >
               {actions}
             </div>
@@ -222,7 +281,7 @@ function MessageActions({ className, ...props }: React.ComponentProps<"div">) {
       data-theme="dark"
       role="toolbar"
       className={cn(
-        "flex items-center gap-sm rounded-md bg-primary-alt px-md py-sm shadow-xl forced-edge",
+        "flex items-center gap-sm rounded-md bg-primary-alt px-md py-sm shadow-xl forced-edge pointer-coarse:gap-xl",
         className
       )}
       {...props}
@@ -240,7 +299,7 @@ type MessageActionProps = Omit<
   accessibleLabel: string
 }
 
-/** Một nút trong MessageActions (Figma .Message action button): ô 20, icon 16 fg-quaternary, hover fg-quaternary-hover. */
+/** Một nút trong MessageActions (Figma .Message action button): ô 20, icon 16 fg-quaternary, hover fg-quaternary-hover. Màn cảm ứng: vùng chạm 32. */
 function MessageAction({
   icon,
   accessibleLabel,
@@ -254,7 +313,8 @@ function MessageAction({
       aria-label={accessibleLabel}
       title={accessibleLabel}
       className={cn(
-        "inline-flex size-5 items-center justify-center rounded-xs p-xxs text-fg-quaternary outline-none [&_svg]:size-4",
+        "relative inline-flex size-5 items-center justify-center rounded-xs p-xxs text-fg-quaternary outline-none [&_svg]:size-4",
+        "pointer-coarse:after:absolute pointer-coarse:after:-inset-sm",
         "transition-colors duration-100 hover:text-fg-quaternary-hover focus-visible:shadow-focus-ring motion-reduce:transition-none",
         className
       )}

@@ -24,6 +24,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Accessibility",
     "href": "/docs/accessibility",
+    "id": "touch",
+    "title": "Màn cảm ứng"
+  },
+  {
+    "page": "Accessibility",
+    "href": "/docs/accessibility",
     "id": "high-contrast",
     "title": "Tương phản cao (Windows high contrast)"
   },
@@ -4404,6 +4410,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Date picker",
     "href": "/docs/components/date-picker",
+    "id": "auto",
+    "title": "Theo cỡ màn hình"
+  },
+  {
+    "page": "Date picker",
+    "href": "/docs/components/date-picker",
     "id": "sizes",
     "title": "Cỡ"
   },
@@ -8534,6 +8546,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/popover",
     "id": "info",
     "title": "Chỉ có thông tin"
+  },
+  {
+    "page": "Popover",
+    "href": "/docs/components/popover",
+    "id": "hover",
+    "title": "Rê chuột cũng mở"
   },
   {
     "page": "Progress",

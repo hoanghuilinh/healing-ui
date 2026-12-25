@@ -270,3 +270,20 @@
     overflow-wrap: break-word;
   }
 }
+
+/* Máy cảm ứng: chữ trong ô gõ được không nhỏ hơn 16 px, nếu không iPhone phóng to cả trang khi chạm vào ô. */
+@layer base {
+  @media (pointer: coarse) {
+    input:where(:not([type="button"], [type="submit"], [type="reset"])),
+    textarea,
+    select,
+    [contenteditable]:not([contenteditable="false"]) {
+      --font-size-text-xs: max(16px, var(--font-size-text-md));
+      --font-size-text-sm: max(16px, var(--font-size-text-md));
+      --line-height-text-xs: var(--line-height-text-md);
+      --line-height-text-sm: var(--line-height-text-md);
+      font-size: max(16px, 1em);
+      line-height: max(var(--line-height-text-md), 1lh);
+    }
+  }
+}

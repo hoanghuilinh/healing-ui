@@ -547,6 +547,31 @@ test("toàn màn hình: thấy trọn hình, tooltip hiện được, F để th
   await expect(video).toHaveCSS("object-fit", "cover")
 })
 
+test("size sm: toàn màn hình thì có đủ thanh tua, phụ đề, tốc độ; nút đang focus không bị dựng lại", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1000, height: 800 })
+  const own = await open(page, CASES, "Nhỏ")
+  const more = [
+    part(own, "progress"),
+    button(own, "Turn on captions"),
+    button(own, "Playback speed 1×"),
+    own.getByRole("slider", { name: "Volume" }),
+  ]
+  for (const control of more) await expect(control).toHaveCount(0)
+  await button(own, "Mute").focus()
+  await page.keyboard.press("f")
+  for (const control of more) await expect(control).toBeVisible()
+  await expect(button(own, "Mute")).toBeFocused()
+  const { x, y } = await track(own)
+  await page.mouse.click(x(6), y)
+  await expect.poll(() => now(own)).toBeCloseTo(6, 0)
+  await button(own, "Mute").focus()
+  await page.keyboard.press("f")
+  for (const control of more) await expect(control).toHaveCount(0)
+  await expect(button(own, "Mute")).toBeFocused()
+})
+
 test("iPhone: mở toàn màn hình bằng trình phát của máy; máy không cho chỉnh âm lượng thì không có thanh âm lượng", async ({
   page,
 }) => {

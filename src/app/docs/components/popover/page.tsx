@@ -26,7 +26,7 @@ const ROOT_PROPS = [
 ] as const
 const TRIGGER_PROPS = [
   ["render", "nút mở, ví dụ render={<Button hierarchy=\"secondary\" />}", "button"],
-  ["openOnHover, delay", "mở khi rê chuột (ít dùng; chú thích ngắn dùng Tooltip)", "false"],
+  ["openOnHover, delay", "rê chuột cũng mở, sau delay ms; bấm, Enter, chạm vẫn mở. Dùng cho icon trợ giúp, vì Tooltip không mở được bằng chạm", "false, 300"],
 ] as const
 const CONTENT_PROPS = [
   ["side", "top · right · bottom · left: cạnh mở ra so với nút; tự lật khi thiếu chỗ", "bottom"],
@@ -78,7 +78,7 @@ const COMPOSITION = `Popover (open, onOpenChange)
 
 const COMPARE: readonly ComparisonItem[] = [
   ["popover", "nội dung phụ có tương tác (ô nhập, nút) nổi cạnh nút mở; bấm ra ngoài là đóng."],
-  ["tooltip", "chú thích ngắn khi rê chuột hoặc focus; không có nút bên trong."],
+  ["tooltip", "tên nút, phím tắt khi rê chuột hoặc focus; không có nút bên trong, màn cảm ứng không hiện."],
   ["dialog", "việc cần người dùng tập trung hoàn toàn; chặn phần còn lại của trang."],
   ["menu", "danh sách hành động hoặc lựa chọn, đi bằng mũi tên."],
 ]
@@ -119,7 +119,7 @@ export default function PopoverPage() {
       accessibility={
         <>
           <li>Base UI Popover: nút mở có aria-expanded, aria-controls; khung là dialog không modal, tên từ PopoverTitle, mô tả từ PopoverDescription.</li>
-          <li>Mở thì focus vào phần tử đầu tiên trong khung; Esc hoặc bấm ra ngoài thì đóng và trả focus về nút mở.</li>
+          <li>Mở thì focus vào phần tử đầu tiên trong khung; Esc hoặc bấm ra ngoài thì đóng và trả focus về nút mở. Mở bằng chạm thì focus vào chính khung, để bàn phím ảo không tự bật lên; mở bằng rê chuột (openOnHover) thì focus đứng yên.</li>
           <li>Nút X có tên &quot;Close&quot; (đổi bằng accessibleLabel), icon ẩn với trình đọc.</li>
           <li>Tab đi qua các phần tử trong khung; ra khỏi khung thì khung vẫn mở (không modal). Cần chặn: modal.</li>
           <li>Khung cao (biểu mẫu, bảng chọn) mở trên điện thoại: thêm sticky để nút ở chân khung không nằm dưới mép màn hình.</li>
@@ -171,6 +171,16 @@ export default function PopoverPage() {
                   <PopoverClose />
                 </PopoverHeader>
                 <PopoverDescription>Một người khác đang chỉnh tệp này. Bạn sửa được khi họ đóng tệp.</PopoverDescription>
+              </PopoverContent>
+            </Popover>
+          </Section>
+
+          <Section level={3} id="hover" title="Rê chuột cũng mở" note="openOnHover: rê chuột, bấm, Enter hay chạm đều mở. Dùng cho lời giải thích ngắn; Tooltip không mở được bằng chạm. Icon trợ giúp cạnh nhãn: trang Tooltip, mục Help icon.">
+            <Popover>
+              <PopoverTrigger openOnHover render={<Button hierarchy="tertiary" size="sm" />}>Phí được tính thế nào?</PopoverTrigger>
+              <PopoverContent side="top" className="w-70 gap-xxs">
+                <PopoverTitle>Phí giao dịch</PopoverTitle>
+                <PopoverDescription>1,1% giá trị đơn, tối thiểu 2.000 đồng.</PopoverDescription>
               </PopoverContent>
             </Popover>
           </Section>

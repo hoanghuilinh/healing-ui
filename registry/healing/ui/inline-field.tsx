@@ -32,9 +32,10 @@ function useInlineField() {
 }
 
 // Cao 32, 36, 40; đệm như Input xs, sm, md; giá trị cách nhau 6 (md 8).
+// Máy cảm ứng: chữ gõ là 16 px (typography.css) nên nhãn và giá trị cũng 16.
 const FRAME: Record<InlineFieldSize, string> = {
-  xs: "h-8 px-md text-sm",
-  sm: "h-9 px-xl text-sm",
+  xs: "h-8 px-md text-sm pointer-coarse:text-md",
+  sm: "h-9 px-xl text-sm pointer-coarse:text-md",
   md: "h-10 px-xl text-md",
 }
 const GAP: Record<InlineFieldSize, string> = { xs: "gap-sm", sm: "gap-sm", md: "gap-md" }

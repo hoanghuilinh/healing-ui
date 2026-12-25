@@ -34,7 +34,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/healing/ui/
 // Semibold, mô tả Text md, ô email lg kèm gợi ý và nút lg rộng đầy.
 // Khác Figma: hàng 2 của Figma có thẻ đăng ký rộng 436 và hai thẻ bài 370; code giữ lưới 3 cột đều để tab lọc và tìm kiếm không
 // làm vỡ hàng (ghi ở docs/figma-map.md).
-// Mobile mỗi trang 5 bài (bài thứ 6 trở đi ẩn dưới tablet) như Figma.
+// Khác Figma: mobile của Figma chỉ vẽ 5 bài. Code hiện đủ, vì số trang dùng chung cho mọi máy: bài bị ẩn thì điện thoại không đọc được.
 // Phân trang: Pagination md hình tròn (ô sm); mobile chỉ còn nút icon và "Page 1 of 10". Số trang ở đây là ví dụ (một trang dữ liệu).
 
 type BlogPost = {
@@ -138,8 +138,6 @@ const SORTS = [
   { value: "oldest", label: "Oldest first" },
 ]
 const PAGES = 10
-// Figma mobile: 5 bài và thẻ đăng ký mỗi trang (desktop 8 bài).
-const MOBILE_POSTS = 5
 
 function BlogPostCard({ post }: { post: BlogPost }) {
   return (
@@ -319,7 +317,7 @@ export function BlogList({
                           <SubscribeCard />
                         </li>
                       ) : null}
-                      <li className={cn("flex", i >= MOBILE_POSTS && "hidden tablet:flex")}>
+                      <li className="flex">
                         <BlogPostCard post={p} />
                       </li>
                     </React.Fragment>

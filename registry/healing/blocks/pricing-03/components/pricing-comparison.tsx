@@ -7,17 +7,17 @@ import { CircleCheckIcon as CircleCheckFillIcon } from "@healing-icons/react/fil
 import { cn } from "@/registry/healing/lib/utils"
 import { Badge } from "@/registry/healing/ui/badge"
 import { Button } from "@/registry/healing/ui/button"
+import { Popover, PopoverContent, PopoverDescription, PopoverTitle, PopoverTrigger } from "@/registry/healing/ui/popover"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/healing/ui/tabs"
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/healing/ui/tooltip"
 
 // Block pricing-03 (Figma Pricing page header 1356:194746, type large-table-01): đầu như pricing-02 (canh giữa, Tabs track lg
 // đổi giá Monthly/Annual). Desktop là bảng 4 cột 310 (khung 1280 lề 20): hàng tên gói (Text xl Semibold, Badge outline-pill md
 // brand, cao 46, kẻ dưới), hàng giá (Display lg 48/60 + "per month" Text md Medium, mô tả Text sm, hai nút xl Get started và
 // Chat to sales cách 12; đệm 32 24 48). Mỗi nhóm tính năng (Pricing table cell header column-header: tích đặc 16 trong ô 24
 // bo 4 nền utility-brand-100, Text sm Semibold) cách nhau 40, kẻ dưới nhóm; dòng cao 64, xen kẽ nền bg-secondary, tên Text sm
-// Medium kèm nút help (tooltip), ô giá trị canh giữa: tích đặc fg-success-primary 24, gạch fg-quaternary 20 hoặc Text sm
+// Medium kèm nút help (Popover), ô giá trị canh giữa: tích đặc fg-success-primary 24, gạch fg-quaternary 20 hoặc Text sm
 // text-tertiary. Chân bảng: hai nút (đệm 40 24 32). Dưới desktop: từng gói xếp dọc (đầu gói lề 16, một nút Get started; bảng
-// tràn rộng dòng cao 56, nhóm cách 32; chân gói hai nút), mỗi gói cách 64.
+// tràn rộng dòng cao 56, nhóm cách 32; chân gói hai nút), mỗi gói cách 64. Nút help có ở mọi cỡ màn: chạm cũng mở.
 
 type Billing = "monthly" | "annual"
 type Value = boolean | string
@@ -133,6 +133,31 @@ export function GroupTitle({ children }: { children: React.ReactNode }) {
   )
 }
 
+/**
+ * Tên tính năng kèm nút giải thích: rê chuột, bấm, Enter hay chạm đều mở (Tooltip không mở được bằng chạm). Vùng bấm rộng 32, trên
+ * màn cảm ứng 48, hình vẫn 16.
+ */
+export function FeatureName({ feature }: { feature: Feature }) {
+  return (
+    <span className="flex items-center gap-xs">
+      {feature.label}
+      <Popover>
+        <PopoverTrigger
+          openOnHover
+          aria-label={`About ${feature.label}`}
+          className="relative inline-flex size-4 shrink-0 cursor-help items-center justify-center rounded-full text-fg-quaternary outline-none after:absolute after:-inset-md hover:text-fg-quaternary-hover focus-visible:shadow-focus-ring pointer-coarse:after:-inset-2xl"
+        >
+          <CircleQuestionIcon aria-hidden className="size-4" />
+        </PopoverTrigger>
+        <PopoverContent side="top" className="w-70 gap-xxs">
+          <PopoverTitle>{feature.label}</PopoverTitle>
+          <PopoverDescription>{feature.hint}</PopoverDescription>
+        </PopoverContent>
+      </Popover>
+    </span>
+  )
+}
+
 function Price({ plan, billing, className }: { plan: Plan; billing: Billing; className?: string }) {
   return (
     <div className="flex flex-col gap-2xl">
@@ -206,23 +231,7 @@ function DesktopTable({ plans, groups, billing }: { plans: Plan[]; groups: Featu
           {group.features.map((f, i) => (
             <tr key={f.label} className={cn(i % 2 === 0 && "bg-secondary")}>
               <th scope="row" className="h-16 px-4xl text-start text-sm font-medium text-primary">
-                <span className="flex items-center gap-xs">
-                  {f.label}
-                  <Tooltip>
-                    <TooltipTrigger
-                      render={
-                        <button
-                          type="button"
-                          aria-label={`About ${f.label}`}
-                          className="inline-flex size-4 shrink-0 cursor-help items-center justify-center rounded-full text-fg-quaternary outline-none hover:text-fg-quaternary-hover focus-visible:shadow-focus-ring"
-                        />
-                      }
-                    >
-                      <CircleQuestionIcon aria-hidden className="size-4" />
-                    </TooltipTrigger>
-                    <TooltipContent>{f.hint}</TooltipContent>
-                  </Tooltip>
-                </span>
+                <FeatureName feature={f} />
               </th>
               {plans.map((plan, pi) => (
                 <td key={plan.id} className="h-16 px-4xl text-center">
@@ -278,7 +287,7 @@ function MobilePlans({ plans, groups, billing }: { plans: Plan[]; groups: Featur
                 {group.features.map((f, i) => (
                   <tr key={f.label} className={cn(i % 2 === 0 && "bg-secondary")}>
                     <th scope="row" className="h-14 ps-2xl text-start text-sm font-medium text-primary tablet:ps-3xl">
-                      {f.label}
+                      <FeatureName feature={f} />
                     </th>
                     <td className="h-14 pe-2xl text-end tablet:pe-3xl">
                       <Cell value={f.values[pi]} />

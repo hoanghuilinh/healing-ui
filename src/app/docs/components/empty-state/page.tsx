@@ -343,7 +343,7 @@ export default function EmptyStatePage() {
           <li>illustration, spot-illustration, folder-icon, users-radius là tranh vẽ riêng cho từng màn: xuất SVG từ Figma rồi đặt vào EmptyStateMedia (block not-found-12 có sẵn hình đám mây). integrations là logo của các hãng nên thư viện không kèm.</li>
           <li>pattern: nét đứt khép kín vòng, không có chỗ nối như bản vẽ.</li>
           <li>showMedia, showActions: có hay không có phần con tương ứng.</li>
-          <li>size xs lấy từ Multi-select state=no-results và Filter dropdown menu state=empty; set Empty state trong Figma chưa có cỡ này.</li>
+          <li>size xs dùng được với mọi nội dung đầu khối; Figma vẽ cỡ này với Featured icon.</li>
         </>
       }
     />

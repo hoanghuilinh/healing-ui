@@ -18,7 +18,7 @@ import { SocialLogo } from "@/registry/healing/ui/social-button"
 // brand md (chủ đề, thời gian đọc; liên kết tới chủ đề) cách tiêu đề 16, h1 Display lg Semibold, mô tả Text xl (mobile lg) cách 24
 // (mobile 16), chữ trái tối đa 768. Ảnh bìa rộng đầy khung cao 653 (mobile 253); dưới ảnh cách 32 hàng "Written by" và
 // "Published on" (nhãn Text sm Semibold brand, giá trị Text lg Semibold, cách 12; hai cột cách 48) và nút Copy link, chia sẻ ở bên
-// phải (mobile ẩn như Figma).
+// phải (mobile xuống dưới, cách 32).
 // Thân (đệm dưới 96, mobile 64): desktop hai cột cách 96 giữa khung: Rich text 672 và cột 384 có thẻ "Weekly newsletter" (nền
 // bg-secondary, bo 16, đệm 32, mobile 24: Featured icon xl gray modern, tiêu đề Text xl Semibold, mô tả Text md cách 4, ô email
 // Input lg và nút Subscribe rộng đầy cách 16). Dưới desktop thẻ xuống sau bài, cách 48.
@@ -510,14 +510,14 @@ export function BlogPostSidebar({
             aria-hidden="true"
             className="h-[253px] w-full bg-tertiary tablet:h-[653px]"
           />
-          <div className="flex items-start justify-between gap-4xl">
+          <div className="flex flex-wrap items-start justify-between gap-x-4xl gap-y-5xl">
             <div className="flex gap-7xl">
               <Meta label="Written by">{authorName}</Meta>
               <Meta label="Published on">
                 <time dateTime={dateTime}>{date}</time>
               </Meta>
             </div>
-            <ShareLinks className="hidden tablet:flex" />
+            <ShareLinks />
           </div>
         </div>
       </header>

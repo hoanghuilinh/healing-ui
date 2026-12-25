@@ -16,9 +16,10 @@ type SliderFieldSize = "xs" | "sm" | "md" | "lg"
 type SliderFieldTone = "neutral" | "brand"
 
 /** Cao 32, 36, 40, 44; đệm ngang 8 (xs), 12; chữ Text sm (xs, sm), Text md (md, lg). */
+// Máy cảm ứng: số đang gõ là 16 px (typography.css) nên nhãn và số cũng 16.
 const SIZE: Record<SliderFieldSize, string> = {
-  xs: "h-8 px-md text-sm",
-  sm: "h-9 px-xl text-sm",
+  xs: "h-8 px-md text-sm pointer-coarse:text-md",
+  sm: "h-9 px-xl text-sm pointer-coarse:text-md",
   md: "h-10 px-xl text-md",
   lg: "h-11 px-xl text-md",
 }
@@ -55,6 +56,14 @@ function clampStep(v: number, min: number, max: number, step: number) {
   const stepped = Math.round((v - min) / step) * step + min
   const decimals = (String(step).split(".")[1] ?? "").length
   return Math.min(max, Math.max(min, Number(stepped.toFixed(decimals))))
+}
+
+// Base UI nghe touchstart thẳng trên khung trượt, không qua React: phải chặn ngay tại phần tử, nếu không chạm vào số để gõ, hay
+// chạm lại vào ô đang gõ, thì giá trị nhảy theo ngón tay (Esc cũng không trả lại số cũ).
+function keepTouch(el: HTMLElement | null) {
+  const stop = (e: TouchEvent) => e.stopPropagation()
+  el?.addEventListener("touchstart", stop, { passive: true })
+  return () => el?.removeEventListener("touchstart", stop)
 }
 
 function SliderField({
@@ -165,6 +174,7 @@ function SliderField({
           </span>
           {editing ? (
             <input
+              ref={keepTouch}
               data-slot="slider-field-input"
               autoFocus
               aria-labelledby={labelId}
@@ -186,11 +196,12 @@ function SliderField({
                 thumbRef.current?.focus()
               }}
               onPointerDown={(e) => e.stopPropagation()}
-              className="w-16 min-w-0 bg-transparent text-right font-medium text-primary tabular-nums outline-none"
+              className="w-16 min-w-0 bg-transparent text-right font-medium text-primary tabular-nums outline-none pointer-coarse:w-18"
             />
           ) : (
             // Bấm vào số để gõ (Figma: bấm để gõ số chính xác); chặn pointerdown để giá trị không nhảy theo chỗ bấm.
             <span
+              ref={keepTouch}
               data-slot="slider-field-value"
               onPointerDown={(e) => e.stopPropagation()}
               onClick={startEditing}

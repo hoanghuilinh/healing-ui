@@ -493,8 +493,8 @@ function ColorNumberInput({
         }
       }}
       className={cn(
-        // Đệm phải nhỏ để "100%" không bị cắt trong ô rộng 56.
-        "w-full min-w-0 bg-transparent pr-xs pl-lg text-sm text-primary outline-none",
+        // Đệm phải nhỏ để "100%" không bị cắt trong ô rộng 56; máy cảm ứng chữ 16 px nên bớt cả đệm trái.
+        "w-full min-w-0 bg-transparent pr-xs pl-lg text-sm text-primary outline-none pointer-coarse:pl-md",
         className
       )}
     />
@@ -534,8 +534,6 @@ function HexInput({
       }}
       className={cn(
         "w-full min-w-0 flex-1 bg-transparent pr-lg pl-md text-sm text-primary uppercase tabular-nums outline-none",
-        // Danh sách điểm màu của Gradient picker ở màn 320: bớt đệm để đủ chỗ cho sáu số.
-        "@max-[17rem]/stops:px-xs",
         className
       )}
     />
@@ -553,13 +551,14 @@ function AlphaInput({
   onCommit: (alpha: number) => void
 }) {
   return (
-    <span className="flex w-14 shrink-0 items-center border-l border-(--color-border-control)">
+    <span className="flex w-14 shrink-0 items-center border-l border-(--color-border-control) pointer-coarse:@max-[11rem]/code:w-13">
       <ColorNumberInput
         label={label}
         value={Math.round(value * 100)}
         max={100}
         suffix="%"
         onCommit={(n) => onCommit(n / 100)}
+        className="pointer-coarse:@max-[11rem]/code:pl-xs"
       />
     </span>
   )
@@ -589,7 +588,11 @@ function ColorCodeInput({
   return (
     <div
       data-slot="color-code-input"
-      className={cn("flex h-9 w-full min-w-0 rounded-md", CONTROL, className)}
+      className={cn(
+        "@container/code flex h-9 w-full min-w-0 rounded-md",
+        CONTROL,
+        className
+      )}
     >
       {swatch ?? (
         <span className="flex items-center pl-lg">
@@ -599,6 +602,10 @@ function ColorCodeInput({
       <HexInput
         value={value}
         label={hexLabel}
+        // Màn 320 đến 344: mã rộng nhất (CCCCCC) vẫn hiện trọn cạnh ô phần trăm, cả khi chữ là 16 px trên máy cảm ứng.
+        className={cn(
+          alpha && "@max-[11rem]/code:pr-xxs @max-[11rem]/code:pl-xs"
+        )}
         onCommit={(next) =>
           onValueChange(
             // Mã 6 số: giữ độ trong đang có; mã 8 số thì theo mã.

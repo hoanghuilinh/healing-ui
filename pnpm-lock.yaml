@@ -15,8 +15,8 @@ importers:
         specifier: ^1.8.1
         version: 1.8.1
       '@healing-icons/react':
-        specifier: ^1.0.4
-        version: 1.0.4(react@19.3.1)
+        specifier: ^1.0.13
+        version: 1.0.13(react@19.3.1)
       '@tiptap/extension-image':
         specifier: ^3.35.3
         version: 3.35.3(@tiptap/core@3.35.3(@tiptap/pm@3.35.3))
@@ -343,8 +343,8 @@ packages:
   '@floating-ui/utils@0.2.13':
     resolution: {integrity: sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg==}
 
-  '@healing-icons/react@1.0.4':
-    resolution: {integrity: sha512-tRtuVaI62nctzqLOSLYDFvnRbjS4T+P/FYL72c/W/vXR6l6iBXFOKWzLeLgYW9SjQzws7xThUBPP49XjaGXtrw==}
+  '@healing-icons/react@1.0.13':
+    resolution: {integrity: sha512-KJOyKnjvKCLdaTDdvSmzdXc4tQTLJShWtoejuPH4Jr1QZ8iCk+5yr2JhMYXcPh7gf72Vfw+a6/r4XoTSe6O2Fw==}
     peerDependencies:
       react: '>=18'
 
@@ -3422,7 +3422,7 @@ snapshots:
 
   '@floating-ui/utils@0.2.13': {}
 
-  '@healing-icons/react@1.0.4(react@19.3.1)':
+  '@healing-icons/react@1.0.13(react@19.3.1)':
     dependencies:
       react: 19.3.1
 

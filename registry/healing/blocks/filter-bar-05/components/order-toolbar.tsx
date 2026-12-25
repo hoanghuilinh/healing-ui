@@ -121,6 +121,7 @@ export function OrderToolbar() {
         <div className="flex w-full flex-wrap items-center gap-xl @6xl:ml-auto @6xl:w-auto">
           <DatePicker
             mode="range"
+            presentation="auto"
             size="sm"
             today={TODAY}
             presets={RANGES}

@@ -26,7 +26,7 @@ import {
 // Thẻ bài (Figma Blog post card simple-03): ảnh tỉ lệ 3:2 bo 16 (mobile cao 240) cách nội dung 16; "Tác giả • ngày" Text sm
 // Semibold brand cách tiêu đề 8; tiêu đề Text lg Semibold và mũi tên, tóm tắt Text md (cách 4); hàng tag Badge md outline-pill
 // nhiều màu cách 24 (tag là chữ tĩnh, thẻ bấm được qua link ở tiêu đề).
-// Lưới 3 cột cách 32, hàng cách 48 (tablet 2, mobile 1 cột, 6 bài). Ảnh là ô nền bg-tertiary. Phân trang như blog-02.
+// Lưới 3 cột cách 32, hàng cách 48 (tablet 2, mobile 1 cột, đủ bài như blog-02). Ảnh là ô nền bg-tertiary. Phân trang như blog-02.
 // Khác Figma: mobile Figma đệm trên đầu trang 128 (các type khác 64); code dùng 64.
 
 type Tag = { label: string; color: BadgeColor }
@@ -126,8 +126,6 @@ const POSTS: BlogPost[] = [
 ]
 
 const PAGES = 10
-// Figma mobile: 6 bài mỗi trang (desktop 9).
-const MOBILE_POSTS = 6
 
 function BlogPostCard({ post }: { post: BlogPost }) {
   return (
@@ -234,8 +232,8 @@ export function BlogBrand({
       <section aria-label="Posts" className="relative -mt-8xl pb-8xl tablet:-mt-10xl tablet:pb-10xl">
         <div className="mx-auto flex max-w-[1280px] flex-col gap-7xl px-2xl tablet:gap-8xl tablet:px-3xl">
           <ul className="grid grid-cols-1 gap-y-7xl tablet:grid-cols-2 tablet:gap-x-5xl desktop:grid-cols-3">
-            {posts.map((p, i) => (
-              <li key={p.href} className={cn("flex", i >= MOBILE_POSTS && "hidden tablet:flex")}>
+            {posts.map((p) => (
+              <li key={p.href} className="flex">
                 <BlogPostCard post={p} />
               </li>
             ))}

@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test"
 
-import { brokenWords, cutControls, cutText } from "./cut-text"
+import { brokenWords, cutControls, cutText, touchScreen, typedText } from "./cut-text"
 import { eachPopup, POPUP_PAGES } from "./open-popups"
 import { PAGES } from "./pages"
 
@@ -10,6 +10,8 @@ import { PAGES } from "./pages"
 // Section có overflow-hidden thì trang không cuộn nhưng chữ bị cắt mất: kiểm thêm chữ nào lòi khỏi khung cắt.
 // Từ 375 px thì không từ nào bị bẻ đôi; ở 320 px bẻ địa chỉ email, tên tệp dài là đúng ý.
 const WIDTHS = [320, 375, 768, 1024, 1280]
+// Cuối cùng đổi sang máy cảm ứng, dọc và ngang: chữ trong ô nhập lớn lên thành 16 px mà vẫn phải vừa ô, vừa trang.
+const TOUCH_WIDTHS = [320, 390, 844]
 
 for (const path of PAGES) {
   test(`không cuộn ngang, không cắt chữ: ${path}`, async ({ page }) => {
@@ -26,6 +28,14 @@ for (const path of PAGES) {
       if (extra > 0) errors.push(`${width} px: tràn ${extra} px`)
       errors.push(...cut.map((c) => `${width} px: ${c}`))
       if (width > 320) errors.push(...(await brokenWords(page)).map((w) => `${width} px: ${w}`))
+    }
+    await touchScreen(page)
+    for (const width of TOUCH_WIDTHS) {
+      await page.setViewportSize({ width, height: 900 })
+      const cut = [...(await cutText(page)), ...(await typedText(page))]
+      const extra = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
+      if (extra > 0) errors.push(`cảm ứng ${width} px: tràn ${extra} px`)
+      errors.push(...cut.map((c) => `cảm ứng ${width} px: ${c}`))
     }
     expect(errors).toEqual([])
   })

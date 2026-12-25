@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs"
-import { expect, test, type Page } from "@playwright/test"
+import { expect, test, type Locator, type Page } from "@playwright/test"
 
 import { BLOCK_GROUPS, BLOCK_VIEW_PAGES, BLOCKS } from "../src/lib/blocks"
 import { openPanel } from "./open-panel"
@@ -1325,7 +1325,7 @@ test("block pricing-02: số đo Figma, thẻ gói 604 x 572, nút chuyển Annu
   ).toBe(361)
 })
 
-test("block pricing-03: số đo Figma, bảng so sánh 3 gói, tooltip help, mobile xếp từng gói", async ({
+test("block pricing-03: số đo Figma, bảng so sánh 3 gói, nút giải thích, mobile xếp từng gói", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
@@ -1343,8 +1343,8 @@ test("block pricing-03: số đo Figma, bảng so sánh 3 gói, tooltip help, mo
     .filter({ has: page.getByRole("rowheader", { name: /^Audit log/ }) })
   await expect(row).toContainText("Not includedNot includedIncluded")
   expect(Math.round((await row.boundingBox())!.height)).toBe(64)
-  await sec.getByRole("button", { name: "About Users" }).focus()
-  await expect(page.getByRole("tooltip")).toContainText(
+  await sec.getByRole("button", { name: "About Users" }).click()
+  await expect(page.getByRole("dialog", { name: "Users" })).toContainText(
     "People who can sign in"
   )
   await sec.getByRole("tab", { name: "Annual billing" }).click()
@@ -1515,7 +1515,33 @@ test("block pricing-08: số đo Figma, thẻ nền xám 352 x 514, icon nổi l
   ).toBe(1362)
 })
 
-test("block blog-02: số đo Figma, tab lọc, tìm kiếm, sắp xếp, mobile 5 bài", async ({
+/**
+ * Figma mobile chỉ vẽ mấy bài đầu; code hiện đủ, vì số trang dùng chung cho mọi máy: bài bị ẩn thì điện thoại không đọc được.
+ * Kiểm có đủ `all` bài, rồi trả về chiều cao của block khi chỉ để `drawn` bài như Figma vẽ.
+ */
+async function phoneHeight(
+  root: Locator,
+  posts: Locator,
+  drawn: number,
+  all: number
+) {
+  await expect(posts.filter({ visible: true })).toHaveCount(all)
+  return posts.evaluateAll(
+    (own, { block, drawn }) => {
+      const extra = own
+        .filter((post) => post.checkVisibility())
+        .slice(drawn)
+        .map((post) => post.closest("li")!)
+      for (const item of extra) item.style.display = "none"
+      const height = Math.round(block!.getBoundingClientRect().height)
+      for (const item of extra) item.style.display = ""
+      return height
+    },
+    { block: await root.elementHandle(), drawn }
+  )
+}
+
+test("block blog-02: số đo Figma, tab lọc, tìm kiếm, sắp xếp, mobile đủ bài", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
@@ -1566,10 +1592,7 @@ test("block blog-02: số đo Figma, tab lọc, tìm kiếm, sắp xếp, mobile
   )
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/blog-02")
-  expect(Math.round((await root.boundingBox())!.height)).toBe(3472)
-  await expect(root.getByRole("article").filter({ visible: true })).toHaveCount(
-    5
-  )
+  expect(await phoneHeight(root, root.getByRole("article"), 5, 8)).toBe(3472)
   await expect(root.getByText("Page 1 of 10")).toBeVisible()
 })
 
@@ -1598,10 +1621,7 @@ test("block blog-03: số đo Figma, bài nổi bật chữ phủ desktop, mobil
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/blog-03")
   // Figma mobile 3456: Tabs line lg mobile cao 36 trong Figma, code 40 (lệch 4).
-  expect(Math.round((await root.boundingBox())!.height)).toBe(3460)
-  await expect(root.getByRole("article").filter({ visible: true })).toHaveCount(
-    6
-  )
+  expect(await phoneHeight(root, root.getByRole("article"), 6, 10)).toBe(3460)
   expect(
     Math.round(
       (await root
@@ -1613,7 +1633,7 @@ test("block blog-03: số đo Figma, bài nổi bật chữ phủ desktop, mobil
   ).toBe(452)
 })
 
-test("block blog-04: số đo Figma, thanh bên Tabs dọc lọc chủ đề, tìm kiếm, mobile 6 bài", async ({
+test("block blog-04: số đo Figma, thanh bên Tabs dọc lọc chủ đề, tìm kiếm, mobile đủ bài", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
@@ -1643,14 +1663,11 @@ test("block blog-04: số đo Figma, thanh bên Tabs dọc lọc chủ đề, t�
   await expect(openPanel(root).getByRole("article")).toHaveCount(1)
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/blog-04")
-  expect(Math.round((await root.boundingBox())!.height)).toBe(3546)
-  await expect(root.getByRole("article").filter({ visible: true })).toHaveCount(
-    6
-  )
+  expect(await phoneHeight(root, root.getByRole("article"), 6, 8)).toBe(3546)
   expect(Math.round((await tabs.boundingBox())!.width)).toBe(361)
 })
 
-test("block blog-05: số đo Figma, lưới đè nền xám, Badge group tĩnh, mobile 6 bài", async ({
+test("block blog-05: số đo Figma, lưới đè nền xám, Badge group tĩnh, mobile đủ bài", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
@@ -1676,10 +1693,7 @@ test("block blog-05: số đo Figma, lưới đè nền xám, Badge group tĩnh,
   await expect(root.getByRole("status")).toHaveText(/Thanks/)
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/blog-05")
-  expect(Math.round((await root.boundingBox())!.height)).toBe(3494)
-  await expect(root.getByRole("article").filter({ visible: true })).toHaveCount(
-    6
-  )
+  expect(await phoneHeight(root, root.getByRole("article"), 6, 9)).toBe(3494)
 })
 
 test("block blog-06: số đo Figma, thẻ ngang hai cột, mobile Select thay Tabs", async ({
@@ -1704,10 +1718,7 @@ test("block blog-06: số đo Figma, thẻ ngang hai cột, mobile Select thay T
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/blog-06")
   // Figma mobile 3142: mô tả mobile của Figma là đoạn khác dài 5 dòng; code giữ một mô tả (3 dòng), lệch 56.
-  expect(Math.round((await root.boundingBox())!.height)).toBe(3086)
-  await expect(root.getByRole("article").filter({ visible: true })).toHaveCount(
-    5
-  )
+  expect(await phoneHeight(root, root.getByRole("article"), 5, 8)).toBe(3086)
   await root.getByRole("combobox", { name: "Categories" }).click()
   await page.getByRole("option", { name: "Design" }).click()
   await expect(
@@ -1715,7 +1726,7 @@ test("block blog-06: số đo Figma, thẻ ngang hai cột, mobile Select thay T
   ).toHaveCount(3)
 })
 
-test("block blog-07: số đo Figma, đầu trang brand, hàng tag, mobile 6 bài", async ({
+test("block blog-07: số đo Figma, đầu trang brand, hàng tag, mobile đủ bài", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
@@ -1732,10 +1743,7 @@ test("block blog-07: số đo Figma, đầu trang brand, hàng tag, mobile 6 bà
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/blog-07")
   // Figma mobile 3486: đầu trang mobile Figma đệm trên 128 (type khác 64); code 64 (FIGMA_FEEDBACK #92).
-  expect(Math.round((await root.boundingBox())!.height)).toBe(3422)
-  await expect(root.getByRole("article").filter({ visible: true })).toHaveCount(
-    6
-  )
+  expect(await phoneHeight(root, root.getByRole("article"), 6, 9)).toBe(3422)
 })
 
 test("block blog-08: số đo Figma, đầu trang brand, Load more hiện thêm bài", async ({
@@ -1788,10 +1796,7 @@ test("block blog-09: số đo Figma, thẻ lớn hai cột, Tabs pill-gray, mobi
   await expect(openPanel(root).getByRole("article")).toHaveCount(3)
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/blog-09")
-  expect(Math.round((await root.boundingBox())!.height)).toBe(3314)
-  await expect(root.getByRole("article").filter({ visible: true })).toHaveCount(
-    6
-  )
+  expect(await phoneHeight(root, root.getByRole("article"), 6, 8)).toBe(3314)
   await root.getByRole("combobox", { name: "Categories" }).click()
   await page.getByRole("option", { name: "Product" }).click()
   await expect(
@@ -1818,10 +1823,7 @@ test("block blog-10, blog-11: số đo Figma, bài nổi bật lớn, theme bran
   expect(Math.round(header.y + header.height - first.y)).toBe(96)
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/blog-10")
-  expect(Math.round((await root.boundingBox())!.height)).toBe(3366)
-  await expect(root.getByRole("article").filter({ visible: true })).toHaveCount(
-    6
-  )
+  expect(await phoneHeight(root, root.getByRole("article"), 6, 7)).toBe(3366)
 })
 
 test("block blog-12: số đo Figma, bài nổi bật, tìm kiếm và Tabs dọc lọc bài", async ({
@@ -1849,11 +1851,8 @@ test("block blog-12: số đo Figma, bài nổi bật, tìm kiếm và Tabs dọ
   await expect(openPanel(root)).toContainText("No posts match your search.")
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/blog-12")
-  await expect(
-    openPanel(root).getByRole("article").filter({ visible: true })
-  ).toHaveCount(5)
   // Figma mobile 3768: instance Tabs dọc ghi đè khe 4, component gốc 8 (FIGMA_FEEDBACK #93).
-  expect(Math.round((await root.boundingBox())!.height)).toBe(3792)
+  expect(await phoneHeight(root, openPanel(root).getByRole("article"), 5, 8)).toBe(3792)
 })
 
 test("block blog-13: số đo Figma, bài đầu nổi bật, Tabs dọc và Select mobile cùng lọc", async ({
@@ -1876,8 +1875,7 @@ test("block blog-13: số đo Figma, bài đầu nổi bật, Tabs dọc và Sel
   await expect(visible).toHaveCount(3)
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/blog-13")
-  expect(Math.round((await root.boundingBox())!.height)).toBe(3432)
-  await expect(visible).toHaveCount(6)
+  expect(await phoneHeight(root, visible, 6, 9)).toBe(3432)
   await root.getByRole("combobox", { name: "Blog categories" }).click()
   await page.getByRole("option", { name: "Leadership" }).click()
   await expect(visible).toHaveCount(1)
@@ -1901,8 +1899,7 @@ test("block blog-14: số đo Figma, bài đầu nổi bật, lưới hai cột,
   await expect(root.getByRole("status")).toContainText("Thanks for subscribing")
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/blog-14")
-  expect(Math.round((await root.boundingBox())!.height)).toBe(3558)
-  await expect(visible).toHaveCount(6)
+  expect(await phoneHeight(root, visible, 6, 9)).toBe(3558)
 })
 
 test("block blog-15: số đo Figma, phần Recent có hai thẻ ngang, phần All lưới ba cột", async ({
@@ -1923,13 +1920,10 @@ test("block blog-15: số đo Figma, phần Recent có hai thẻ ngang, phần A
   ).toHaveCount(6)
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/blog-15")
-  expect(Math.round((await root.boundingBox())!.height)).toBe(3518)
-  await expect(
-    root
-      .getByRole("region", { name: "All blog posts" })
-      .getByRole("article")
-      .filter({ visible: true })
-  ).toHaveCount(3)
+  const every = root
+    .getByRole("region", { name: "All blog posts" })
+    .getByRole("article")
+  expect(await phoneHeight(root, every, 3, 6)).toBe(3518)
 })
 
 test("block blog-16: số đo Figma, tab lọc theo tag, tìm kiếm, Load more chuyển focus", async ({
@@ -1983,8 +1977,7 @@ test("block blog-17: số đo Figma, cột bài 768 giữa trang, thẻ ngang", 
   ]).toEqual([336, 768, 251])
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/blog-17")
-  expect(Math.round((await root.boundingBox())!.height)).toBe(3394)
-  await expect(cards).toHaveCount(6)
+  expect(await phoneHeight(root, cards, 6, 9)).toBe(3394)
 })
 
 // Dải kính trên ảnh có hai cột; tên chuyên mục dài ("Software Development") từng ép tên tác giả và ngày gãy đôi ở điện thoại hẹp.
@@ -2231,7 +2224,8 @@ const BLOG_POSTS: {
     desk: 4411,
     header: 1189,
     blocks: [58, 224, 580, 112, 320, 364, 80, 224, 80, 252, 580, 252],
-    mob: 4499,
+    // Mobile: hàng nút chia sẻ xuống dưới hàng tác giả, cách 32 như Figma.
+    mob: 4571,
   },
   {
     name: "blog-post-06",
@@ -2269,7 +2263,7 @@ const BLOG_POSTS: {
     blocks: [
       120, 32, 98, 224, 580, 112, 358, 364, 80, 224, 80, 252, 1028, 252, 538, 0,
     ],
-    mob: 5466,
+    mob: 5642,
   },
   {
     name: "blog-post-10",
@@ -2356,6 +2350,9 @@ test("block blog-post-05: thẻ bản tin gửi được, cột phụ nằm bên
   await expect(aside.getByRole("status")).toContainText(
     "Thanks for subscribing"
   )
+  await page.setViewportSize({ width: 393, height: 900 })
+  for (const name of ["Copy link", "Share on X", "Share on Facebook", "Share on LinkedIn"])
+    await expect(page.locator("header").getByRole("button", { name })).toBeVisible()
 })
 
 test("block blog-post-09: mục lục trỏ tới từng h2, thanh bên chỉ hiện từ desktop", async ({
@@ -2382,6 +2379,12 @@ test("block blog-post-09: mục lục trỏ tới từng h2, thanh bên chỉ hi
   await expect(toc).toBeHidden()
   await expect(
     page.getByRole("heading", { name: "Contributors" })
+  ).toBeVisible()
+  const email = page.getByRole("textbox", { name: "Email" })
+  await email.fill("a@b.co")
+  await page.getByRole("button", { name: "Subscribe" }).click()
+  await expect(
+    page.getByRole("status").filter({ hasText: "Thanks for subscribing" })
   ).toBeVisible()
 })
 
@@ -3591,7 +3594,7 @@ for (const [name, label, desk, mob] of [
   })
 }
 
-test("block contact-19, contact-20: cao khớp Figma; ghim văn phòng hiện tooltip địa chỉ", async ({
+test("block contact-19, contact-20: cao khớp Figma; ghim văn phòng mở địa chỉ", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
@@ -3613,14 +3616,20 @@ test("block contact-19, contact-20: cao khớp Figma; ghim văn phòng hiện to
     .getByRole("group", { name: "Office locations" })
     .getByRole("button")
   await expect(pins).toHaveCount(9)
-  await pins.first().focus()
-  await expect(page.getByRole("tooltip")).toContainText("100 Smith Street")
+  await pins.first().click()
+  await expect(
+    page.getByRole("dialog", { name: (await pins.first().getAttribute("aria-label"))! })
+  ).toContainText("100 Smith Street")
   await page.setViewportSize({ width: 393, height: 900 })
   await page.reload()
   await expect(
     world.getByRole("group", { name: "Office locations" })
   ).toBeHidden()
-  expect(Math.round((await world.boundingBox())!.height)).toBe(698)
+  // Điện thoại: bản đồ nhường chỗ cho danh sách văn phòng.
+  const offices = world.getByRole("list", { name: "Office locations" })
+  await expect(offices.getByRole("listitem")).toHaveCount(9)
+  await expect(offices).toContainText("100 Smith Street")
+  expect(Math.round((await world.boundingBox())!.height)).toBe(1380)
   await page.goto("/view/contact-19")
   expect(Math.round((await center.boundingBox())!.height)).toBe(1206)
 })
@@ -4054,22 +4063,52 @@ test("block features-11: laptop rộng 768 desktop, 407 mobile; mũi tên chỉ 
   }
 })
 
-test("block features-13: mỗi cỡ màn hình chỉ hiện một trình phát video", async ({
+// Figma mobile dùng Video player sm (không có thanh tua). Code dùng một trình phát cho mọi cỡ: điện thoại cũng tua được, trang chỉ
+// tải video một lần.
+test("block features-13, hero-41: một trình phát video ở mọi cỡ màn hình, điện thoại cũng có thanh tua", async ({
   page,
 }) => {
-  for (const [w, width] of [
-    [1440, 960],
-    [393, 361],
-  ]) {
-    await page.setViewportSize({ width: w, height: 900 })
-    await page.goto("/view/features-13")
-    const players = page.getByRole("group", {
-      name: "Introducing team inboxes, video",
-    })
-    await expect(players.filter({ visible: true })).toHaveCount(1)
-    const box = await players.filter({ visible: true }).boundingBox()
-    expect(Math.round(box!.width)).toBe(width)
-  }
+  for (const [block, name] of [
+    ["features-13", "Introducing team inboxes, video"],
+    ["hero-41", "Team engagement dashboard overview, video"],
+  ])
+    for (const [w, width] of [
+      [1440, 960],
+      [393, 361],
+    ]) {
+      await page.setViewportSize({ width: w, height: 900 })
+      await page.goto(`/view/${block}`)
+      await expect(page.locator("video")).toHaveCount(1)
+      const player = page.getByRole("group", { name })
+      expect(Math.round((await player.boundingBox())!.width)).toBe(width)
+      await expect(player.getByRole("slider", { name: "Seek" })).toBeVisible()
+    }
+})
+
+test("bảng bớt cột trên điện thoại thì phần thiếu nằm dưới tên hàng", async ({
+  page,
+}) => {
+  for (const [block, row, phone, tablet] of [
+    [
+      "filter-bar-01",
+      "Phoenix Baker",
+      ["#8412 · Jan 6", "Online store · Australia"],
+      ["Australia"],
+    ],
+    ["bulk-action-bar-01", "Brand guidelines.pdf", ["Updated Dec 18, 2026"], []],
+  ] as const)
+    for (const [width, lines] of [
+      [390, phone],
+      [768, tablet],
+      [1280, []],
+    ] as const) {
+      await page.setViewportSize({ width, height: 900 })
+      await page.goto(`/view/${block}`)
+      const head = page.getByRole("rowheader").filter({ hasText: row })
+      await expect
+        .poll(async () => (await head.innerText()).split("\n"))
+        .toEqual([row, ...lines])
+    }
 })
 
 test("block features-15 đến 17: chiều cao Figma desktop và mobile", async ({
@@ -4534,7 +4573,7 @@ test("block log-in-05 đến 08: cột 360 cao đúng Figma, thanh trên log-in-
   const cases: [string, number, number, number, number][] = [
     ["log-in-05", 96, 604, 48, 566],
     ["log-in-06", 96, 439, 48, 449],
-    ["log-in-07", 168, 608, 48, 658],
+    ["log-in-07", 168, 608, 48, 710],
     ["log-in-08", 96, 690, 48, 662],
   ]
   for (const [name, top, h, mTop, mH] of cases) {
@@ -4566,12 +4605,12 @@ test("block log-in-05 đến 08: cột 360 cao đúng Figma, thanh trên log-in-
   // log-in-07: thanh trên ẩn ở mobile, hiện từ tablet; Tabs vẫn đổi form.
   await expect(page.locator("header")).toHaveCount(0)
   await page.goto("/view/log-in-07")
+  const sso = page.getByRole("link", { name: "Continue with SAML SSO" })
   await expect(page.locator("header")).toBeHidden()
+  await expect(sso).toBeVisible()
   await page.setViewportSize({ width: 1440, height: 960 })
   await expect(page.locator("header")).toBeVisible()
-  await expect(
-    page.getByRole("link", { name: "Continue with SAML SSO" })
-  ).toBeVisible()
+  await expect(sso).toBeVisible()
   await page.getByRole("tab", { name: "Sign up" }).click()
   await expect(page.getByRole("button", { name: "Get started" })).toBeVisible()
 })
@@ -4693,6 +4732,11 @@ test("block sign-up-02 đến 06: chiều cao đúng Figma, điều kiện mật
       await page.evaluate(() => document.documentElement.scrollWidth)
     ).toBe(393)
   }
+  // sign-up-04: điện thoại cũng đăng nhập được bằng SSO của công ty.
+  await page.goto("/view/sign-up-04")
+  await expect(
+    page.getByRole("link", { name: "Continue with SAML SSO" })
+  ).toBeVisible()
   // sign-up-02: gõ mật khẩu đủ 8 ký tự thì điều kiện chuyển sang met.
   await page.goto("/view/sign-up-02")
   await expect(page.getByText("not met")).toHaveCount(1)
@@ -5639,7 +5683,7 @@ test("block contact-27, 28: đầu trang Liên hệ có bản đồ đúng Figma
   // [tên, desktop: [header, phần dưới], [x, đỉnh, rộng, cao] bản đồ; mobile: [header, phần dưới]] theo Figma.
   const cases: [string, number[], number[], number[]][] = [
     ["contact-27", [342, 696], [100, 342, 1240, 400], [276, 896]],
-    ["contact-28", [342, 748], [208, 342, 1024, 488], [320, 432]],
+    ["contact-28", [342, 748], [208, 342, 1024, 488], [320, 1114]],
   ]
   const measure = () =>
     page.evaluate(() => {

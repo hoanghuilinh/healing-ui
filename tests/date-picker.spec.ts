@@ -402,6 +402,93 @@ test("date picker sheet: Bottom sheet, chân tóm tắt khoảng", async ({
   ).toHaveCount(2)
 })
 
+test("date picker auto: điện thoại là sheet có đủ khoảng định sẵn, máy tính là khung thả xuống; đang mở mà xoay máy thì giữ nguyên", async ({
+  page,
+}) => {
+  const phone = { width: 390, height: 844 }
+  const turned = { width: 844, height: 390 }
+  await page.setViewportSize(phone)
+  const root = await lab(page, "Date picker auto")
+  const content = page.locator('[data-slot="date-picker-content"]')
+  const trigger = root.getByRole("button", { name: "Select dates" })
+
+  await trigger.click()
+  await expect(content).toHaveAttribute("data-type", "sheet")
+  await expect(content).toHaveAccessibleName("Select dates")
+  // Trang bên dưới đang ẩn với trình đọc màn hình, getByRole không tìm thấy.
+  await expect(
+    page
+      .locator('section[aria-label="Date picker auto"] button')
+      .filter({ hasText: "Select dates" })
+  ).toHaveAttribute("aria-expanded", "true")
+  await expect(
+    content.getByRole("group", { name: "Date ranges" }).getByRole("button")
+  ).toHaveCount(8)
+  await settled(content)
+  await content.evaluate((el) => el.setAttribute("data-same", ""))
+
+  // Xoay ngang: vẫn khung đó, không dựng lại.
+  await page.setViewportSize(turned)
+  await settled(content)
+  await expect(content).toHaveAttribute("data-same")
+  await page.keyboard.press("Escape")
+  await expect(content).toHaveCount(0)
+  await expect(trigger).toBeFocused()
+  await expect(trigger).toHaveAttribute("aria-expanded", "false")
+
+  // Lần mở sau theo cỡ màn hình lúc đó, đóng lại thì focus vẫn về nút mở.
+  await page.keyboard.press("Enter")
+  await expect(content).toBeVisible()
+  await expect(content).toHaveAccessibleName("Choose dates")
+  await expect(content).not.toHaveAttribute("data-type")
+  await settled(content)
+  await content.evaluate((el) => el.setAttribute("data-same", ""))
+  await page.setViewportSize(phone)
+  await settled(content)
+  await expect(content).toHaveAttribute("data-same")
+  await page.keyboard.press("Escape")
+  await expect(content).toHaveCount(0)
+  await expect(trigger).toBeFocused()
+
+  await root.getByRole("button", { name: "Day" }).click()
+  await expect(content).toHaveAttribute("data-type", "sheet")
+  await expect(content).toHaveAccessibleName("Select date")
+})
+
+test("date picker auto: trang nối xong JavaScript hay đổi cỡ màn hình thì nút mở vẫn là phần tử cũ, không rơi mất cú chạm sớm hay focus", async ({
+  page,
+}) => {
+  const slot = 'section[aria-label="Date picker auto"] button'
+  await page.setViewportSize({ width: 390, height: 844 })
+  // Giữ lại nút thật có sẵn trong HTML của máy chủ. Lúc này nó có thể còn nằm ở phần React gửi sau, chưa thế chỗ nút tạm.
+  await page.addInitScript(() => {
+    document.addEventListener("DOMContentLoaded", () => {
+      const triggers = document.querySelectorAll(
+        '[data-slot="date-picker-trigger"]'
+      )
+      const first = [...triggers].find((el) => el.textContent === "Day")
+      Object.assign(window, { first })
+    })
+  })
+  const root = await lab(page, "Date picker auto")
+  const same = () =>
+    page.evaluate((slot) => {
+      const { first } = window as unknown as { first: Element | null }
+      const now = document.querySelector(slot)!
+      const ready = Object.keys(now).some((k) => k.startsWith("__reactFiber"))
+      return ready && !!first && first === now
+    }, slot)
+  await expect.poll(same, { timeout: 15_000 }).toBe(true)
+  const trigger = root.getByRole("button", { name: "Day" })
+  await trigger.focus()
+  for (const width of [1024, 390]) {
+    await page.setViewportSize({ width, height: 844 })
+    await page.evaluate(() => new Promise(requestAnimationFrame))
+    await expect(trigger).toBeFocused()
+    expect(await same()).toBe(true)
+  }
+})
+
 test("date picker times: cột giờ, đủ ngày và giờ mới Apply được", async ({
   page,
 }) => {

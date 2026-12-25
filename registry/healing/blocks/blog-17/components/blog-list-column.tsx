@@ -23,7 +23,7 @@ import {
 // kèm gợi ý, nút xl "Get started") rộng 448 cách chữ 48 (mobile 32, xếp dọc). Phần bài không đệm trên, đệm dưới 96 (mobile 64).
 // Cột bài rộng 768 giữa trang, các thẻ cách 48; thẻ simple-01 ngang (tablet+): ảnh 3:2 rộng nửa thẻ bo 16 cách nội dung 16;
 // nội dung: chủ đề Text sm Semibold brand cách tiêu đề 8, tiêu đề Text lg Semibold, tóm tắt Text md (cách 4), tác giả
-// Avatar lg 40 (tên Semibold và ngày Text sm) cách 20. Mobile thẻ dọc (ảnh cao 240), 6 bài như Figma.
+// Avatar lg 40 (tên Semibold và ngày Text sm) cách 20. Mobile thẻ dọc (ảnh cao 240), đủ bài như blog-02.
 // Phân trang page-default rộng cả container, cách cột bài 64 (mobile 48).
 // Ảnh là ô nền bg-tertiary (ảnh mẫu của Figma không đưa vào registry). Sửa chính tả mẫu Figma "Tool and strategies".
 // Khác Figma: phân trang mobile Figma shape circle (desktop square); code dùng square cho cả hai.
@@ -133,8 +133,6 @@ const POSTS: BlogPost[] = [
 ]
 
 const PAGES = 10
-// Figma mobile: 6 bài mỗi trang (desktop 9).
-const MOBILE_POSTS = 6
 
 function BlogPostCard({ post }: { post: BlogPost }) {
   return (
@@ -240,8 +238,8 @@ export function BlogListColumn({
       <section aria-label="Posts" className="pb-8xl tablet:pb-10xl">
         <div className="mx-auto flex max-w-[1280px] flex-col gap-7xl px-2xl tablet:gap-8xl tablet:px-3xl">
           <ul className="mx-auto flex w-full max-w-[768px] flex-col gap-7xl">
-            {posts.map((p, i) => (
-              <li key={p.href} className={cn("flex", i >= MOBILE_POSTS && "hidden tablet:flex")}>
+            {posts.map((p) => (
+              <li key={p.href} className="flex">
                 <BlogPostCard post={p} />
               </li>
             ))}

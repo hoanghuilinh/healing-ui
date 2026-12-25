@@ -27,6 +27,7 @@ import {
   InputGroupTextarea,
 } from "@/registry/healing/ui/input-group"
 import { Label } from "@/registry/healing/ui/label"
+import { Popover, PopoverContent, PopoverDescription, PopoverTitle, PopoverTrigger } from "@/registry/healing/ui/popover"
 
 export const metadata: Metadata = { title: "Input group" }
 
@@ -232,18 +233,29 @@ export default function InputGroupPage() {
             </div>
           </Section>
 
-          <Section level={3} id="help" title="Help icon" note="Figma showInputHelpIcon: InputGroupButton có icon circle-question 16 cuối ô; Icon button tự hiện Tooltip (chuỗi tooltip là lời giải thích, accessibleLabel là tên nút).">
+          <Section level={3} id="help" title="Help icon" note="Figma showInputHelpIcon: InputGroupButton có icon circle-question 16 cuối ô, mở Popover có openOnHover. Rê chuột, bấm, Enter hay chạm đều mở; đọc xong bấm ra ngoài thì đóng.">
             <Row>
               <Label htmlFor="help-code">Mã giới thiệu</Label>
               <InputGroup>
                 <InputGroupInput id="help-code" placeholder="HEAL24" />
                 <InputGroupAddon align="inline-end">
-                  <InputGroupButton
-                    icon={<CircleQuestionIcon />}
-                    accessibleLabel="Mã giới thiệu là gì?"
-                    tooltip="Mã 6 ký tự bạn bè gửi cho bạn, nhập để cả hai cùng nhận ưu đãi."
-                    className="[&_svg]:size-4"
-                  />
+                  <Popover>
+                    <PopoverTrigger
+                      openOnHover
+                      render={
+                        <InputGroupButton
+                          icon={<CircleQuestionIcon />}
+                          accessibleLabel="Mã giới thiệu là gì?"
+                          tooltip={false}
+                          className="[&_svg]:size-4"
+                        />
+                      }
+                    />
+                    <PopoverContent side="top" className="w-70 gap-xxs">
+                      <PopoverTitle>Mã giới thiệu</PopoverTitle>
+                      <PopoverDescription>Mã 6 ký tự bạn bè gửi cho bạn, nhập để cả hai cùng nhận ưu đãi.</PopoverDescription>
+                    </PopoverContent>
+                  </Popover>
                 </InputGroupAddon>
               </InputGroup>
             </Row>

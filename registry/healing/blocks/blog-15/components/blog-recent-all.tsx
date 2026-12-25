@@ -26,7 +26,7 @@ import {
 // Mỗi phần không đệm trên, đệm dưới 96 (mobile 64); tiêu đề phần Display xs Semibold (mobile Text xl) cách nội dung 32.
 // Recent (desktop): thẻ simple-03 dọc lớn bên trái, cột phải hai thẻ simple-03 ngang (ảnh 320 x 213 cách nội dung 16, không
 // mũi tên) cách nhau 32; dưới desktop là 3 thẻ dọc cách 48. All: lưới 3 cột cách 32, hàng cách 48 (tablet 2, mobile 1 cột,
-// 3 bài), phân trang page-default cách 64 (mobile 32).
+// đủ bài như blog-02), phân trang page-default cách 64 (mobile 32).
 // Thẻ simple-03: ảnh 3:2 bo 16 (mobile cao 240) cách nội dung 16; "Tác giả • ngày" Text sm Semibold brand cách tiêu đề 8;
 // tiêu đề Text lg Semibold và mũi tên, tóm tắt Text md (cách 4); hàng tag Badge md outline-pill nhiều màu cách 24.
 // Ảnh là ô nền bg-tertiary (ảnh mẫu của Figma không đưa vào registry).
@@ -129,8 +129,6 @@ const POSTS: BlogPost[] = [
 
 const PAGES = 10
 const RECENT = 3
-// Figma mobile: phần All chỉ 3 bài (desktop 6).
-const MOBILE_POSTS = 3
 
 function BlogPostCard({ post, horizontal }: { post: BlogPost; horizontal?: boolean }) {
   return (
@@ -270,8 +268,8 @@ export function BlogRecentAll({
               All blog posts
             </h2>
             <ul className="grid grid-cols-1 gap-y-7xl tablet:grid-cols-2 tablet:gap-x-5xl desktop:grid-cols-3">
-              {all.map((p, i) => (
-                <li key={p.href} className={cn("flex", i >= MOBILE_POSTS && "hidden tablet:flex")}>
+              {all.map((p) => (
+                <li key={p.href} className="flex">
                   <BlogPostCard post={p} />
                 </li>
               ))}

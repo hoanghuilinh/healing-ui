@@ -24,7 +24,8 @@ import {
   TableRow,
 } from "@/registry/healing/ui/table"
 
-// Kết quả của thanh lọc: số đơn (đọc lại sau mỗi lần lọc) và bảng gọn. Màn hẹp chỉ giữ khách hàng, trạng thái, tổng tiền.
+// Kết quả của thanh lọc: số đơn (đọc lại sau mỗi lần lọc) và bảng gọn. Màn hẹp chỉ giữ cột khách hàng, trạng thái, tổng tiền;
+// mã đơn, ngày, kênh bán, quốc gia viết thành dòng nhỏ dưới tên khách.
 
 const STATUS_COLOR: Record<
   OrderStatus,
@@ -145,6 +146,14 @@ export function OrdersTable({ orders, onClear }: OrdersTableProps) {
               className="font-medium max-tablet:whitespace-normal"
             >
               {order.customer}
+              {/* Màn hẹp bớt cột: phần thiếu viết dưới tên khách. */}
+              <span className="block text-xs font-normal text-tertiary tablet:hidden">
+                #{order.id} · {day.format(order.date)}
+              </span>
+              <span className="block text-xs font-normal text-tertiary desktop:hidden">
+                <span className="tablet:hidden">{order.channel} · </span>
+                {order.country}
+              </span>
             </TableCell>
             <TableCell>
               <Badge size="sm" color={STATUS_COLOR[order.status]}>

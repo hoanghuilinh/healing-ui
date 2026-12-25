@@ -655,12 +655,13 @@ function GradientPicker({
                 data-row={s.id}
                 className="flex items-center gap-xl @max-[17rem]/stops:gap-md"
               >
-                <span className="flex h-9 w-14 shrink-0 rounded-md bg-primary shadow-xs inset-ring inset-ring-(--color-border-control) has-focus-visible:inset-ring-2 has-focus-visible:inset-ring-(--color-border-brand)">
+                <span className="flex h-9 w-14 shrink-0 rounded-md bg-primary shadow-xs inset-ring inset-ring-(--color-border-control) has-focus-visible:inset-ring-2 has-focus-visible:inset-ring-(--color-border-brand) pointer-coarse:@max-[17rem]/stops:w-13">
                   <ColorNumberInput
                     label={labels.position(n)}
                     value={s.position}
                     max={100}
                     suffix="%"
+                    className="pointer-coarse:@max-[17rem]/stops:pl-xs"
                     onCommit={(position) => editStop(s.id, { position })}
                   />
                 </span>

@@ -24,8 +24,8 @@ import {
 // theme default (featured-post-03): đầu trang nền bg-primary chữ giữa, ô đăng ký email, đệm trên dưới 96 (mobile 64).
 // theme brand (featured-post-04): đầu trang bg-brand-section chữ on-brand, đệm dưới 160 (mobile 128), phần bài đè lên 96 (64).
 // Bài nổi bật từ tablet: thẻ Blog post card simple-03 rộng đầy, ảnh tỉ lệ 1240:827 bo 16, tiêu đề Display xs Semibold, cách lưới
-// 64. Lưới 3 cột thẻ simple-03 như blog-07 (tablet 2 cột). Mobile bài nổi bật là thẻ thường đứng đầu, lưới còn 5 bài (6 thẻ
-// như Figma featured-post-03). Phân trang Pagination vuông (shape square).
+// 64. Lưới 3 cột thẻ simple-03 như blog-07 (tablet 2 cột). Mobile bài nổi bật là thẻ thường đứng đầu, lưới đủ bài
+// như blog-02. Phân trang Pagination vuông (shape square).
 // Ảnh là ô nền bg-tertiary (ảnh mẫu của Figma không đưa vào registry).
 
 type Tag = { label: string; color: BadgeColor }
@@ -107,8 +107,6 @@ const POSTS: BlogPost[] = [
 ]
 
 const PAGES = 10
-// Figma mobile featured-post-03: bài nổi bật và 5 bài (desktop bài nổi bật và 6 bài).
-const MOBILE_POSTS = 5
 
 function BlogPostCard({ post, featured = false }: { post: BlogPost; featured?: boolean }) {
   return (
@@ -228,8 +226,8 @@ export function BlogFeaturedGrid({
         <div className="mx-auto flex max-w-[1280px] flex-col gap-7xl px-2xl tablet:gap-8xl tablet:px-3xl">
           <BlogPostCard post={featured} featured />
           <ul className="grid grid-cols-1 gap-y-7xl tablet:grid-cols-2 tablet:gap-x-5xl desktop:grid-cols-3">
-            {rest.map((p, i) => (
-              <li key={p.href} className={cn("flex", i >= MOBILE_POSTS && "hidden tablet:flex")}>
+            {rest.map((p) => (
+              <li key={p.href} className="flex">
                 <BlogPostCard post={p} />
               </li>
             ))}

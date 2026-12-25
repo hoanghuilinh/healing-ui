@@ -54,7 +54,7 @@ Các nhóm trong Figma: Foundations, Actions, Forms, Navigation, Data display, F
 | Toast, Notification, Snackbar | `Toast`, `Notification`, `Snackbar` | Sonner, Toast | Snackbar cho Android (spec 1 mục 6) |
 | Resizable handle | `ResizableHandle` | Resizable | |
 | Menubar, Context menu | `Menubar`, `ContextMenu` | Menubar, Context Menu | Trùng tên shadcn |
-| Help icon | `HelpIcon` | | Icon kèm Tooltip |
+| Help icon | không có component riêng | | Icon button nhỏ mở Popover, xem trang Tooltip |
 | Kbd | `Kbd` | Kbd | Trùng tên shadcn |
 
 Bảng lập theo tên trang Figma, đã đối chiếu tên set thật ngày 11/12/2026 (trang 📘 Components, indexEngine 05/12/2026). Claude Code tiếp tục đối chiếu khi đọc từng component và bổ sung.

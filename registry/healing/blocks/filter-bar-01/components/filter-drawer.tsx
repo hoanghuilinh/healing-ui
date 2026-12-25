@@ -20,10 +20,10 @@ import {
   DrawerDescription,
   DrawerFooter,
   DrawerHeader,
+  DrawerHeaderIcon,
   DrawerTitle,
   DrawerTrigger,
 } from "@/registry/healing/ui/drawer"
-import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"
 
 // Filter drawer (Figma 12232:375462): ngăn trượt từ cạnh phải, rộng 400, cho nhiều điều kiện hoặc màn hẹp; mỗi điều kiện một khối, ngăn
 // bằng kẻ đứt. Cancel, Esc, bấm nền đều bỏ thay đổi.
@@ -78,9 +78,9 @@ export function FilterDrawer({
         <DrawerHeader
           divider={false}
           icon={
-            <FeaturedIcon type="modern" color="gray">
+            <DrawerHeaderIcon>
               <BarsFilterIcon />
-            </FeaturedIcon>
+            </DrawerHeaderIcon>
           }
         >
           <DrawerTitle>Filters</DrawerTitle>

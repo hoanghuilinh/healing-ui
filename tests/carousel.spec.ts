@@ -89,7 +89,7 @@ test("carousel Stable: chấm cách ảnh 16, hàng chấm cao bằng chấm, n�
   expect(btn.width).toBeGreaterThanOrEqual(24)
 })
 
-test("carousel image Stable: mũi tên md 36 · lg 44 cách mép 16, khung chấm cách đáy 16 (Figma Carousel image 1253:237)", async ({ page }) => {
+test("carousel image Stable: mũi tên md 36 · lg 44 cách mép 16, khung chấm cách đáy 16 (Figma Carousel, Pagination dot group framed)", async ({ page }) => {
   await page.goto("/review/carousel-image")
   await page.waitForLoadState("networkidle")
   for (const [id, arrow] of [

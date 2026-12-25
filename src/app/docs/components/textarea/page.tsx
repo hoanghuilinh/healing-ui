@@ -143,6 +143,7 @@ export default function TextareaPage() {
           <li>Dựng trên Base UI Input (Field.Control): trong Field tự nối nhãn, gợi ý, lỗi, không cần htmlFor.</li>
           <li>Viền inset-ring 1px, focus 2px border-brand kèm bóng focus-ring, hiện cả khi bấm chuột (như Input).</li>
           <li>Chỉ đọc có nền bg-secondary; khoá và chỉ đọc không kéo đổi cỡ.</li>
+          <li>Chữ 16 px trên máy cảm ứng để iPhone không phóng to trang, kể cả khi xoay ngang; shadcn đổi theo bề rộng màn.</li>
         </>
       }
       shadcnMap={TEXTAREA_SHADCN_MAP}

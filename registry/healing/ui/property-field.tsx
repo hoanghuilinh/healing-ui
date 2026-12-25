@@ -54,8 +54,9 @@ function PropertyField({ label, icon, action, className, children, ...props }: P
 }
 
 // Không viền khi nghỉ, nền bg-primary_hover khi rê, nền bg-primary viền brand 2 và vòng focus khi đang sửa (picker mở).
+// Máy cảm ứng: ô gõ là 16 px (typography.css) nên mọi giá trị trong cột cũng 16.
 const VALUE_CLASS = [
-  "group/property-value flex min-h-10 min-w-0 flex-1 items-center gap-sm rounded-md px-xl py-xs text-left text-sm text-primary outline-none",
+  "group/property-value flex min-h-10 min-w-0 flex-1 items-center gap-sm rounded-md px-xl py-xs text-left text-sm text-primary outline-none pointer-coarse:text-md",
   "transition-colors duration-100 motion-reduce:transition-none",
   "hover:bg-primary-hover",
   "focus-visible:bg-primary focus-visible:inset-ring-2 focus-visible:inset-ring-(--color-border-brand) focus-visible:shadow-focus-ring-shadow-xs",
@@ -64,7 +65,7 @@ const VALUE_CLASS = [
 ]
 
 type PropertyFieldValueProps = Omit<React.ComponentProps<"button">, "type"> & {
-  /** select: hiện chevron 16 khi rê, focus, mở. Mặc định text (chữ, ngày, status, người, tag). */
+  /** select: hiện chevron 16 khi rê, focus, mở; màn cảm ứng thì luôn hiện. Mặc định text (chữ, ngày, status, người, tag). */
   type?: "text" | "select"
   /** Chữ khi trống. Mặc định Empty. */
   placeholder?: string
@@ -95,7 +96,7 @@ function PropertyFieldValue({ type = "text", placeholder, className, children, .
       {type === "select" && (
         <ChevronDownIcon
           aria-hidden="true"
-          className="hidden size-4 shrink-0 text-fg-quaternary group-hover/property-value:block group-focus-visible/property-value:block group-aria-expanded/property-value:block"
+          className="hidden size-4 shrink-0 text-fg-quaternary group-hover/property-value:block group-focus-visible/property-value:block group-aria-expanded/property-value:block [@media(hover:none)]:block"
         />
       )}
     </button>

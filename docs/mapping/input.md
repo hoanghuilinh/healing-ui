@@ -45,3 +45,12 @@ shadcn Input là thẻ `input` cao 36, ring 3px mờ khi focus-visible. Healing 
 ## Lên Stable (17/12/2026)
 
 Trang so Figma và code 7 hàng (4 size; có giá trị; hover; focus; lỗi; khoá; chỉ đọc), type default, tắt nhãn: https://claude.ai/artifact/Cd8AsHMMP61Y3TTMUoiq3s. Khớp. Hàng lỗi: Figma có icon circle-warning cuối ô, Input trơn không có (đã chốt ở bảng trên; icon lỗi ở Input group). Claude tự duyệt theo A13.
+
+## Chữ trong ô trên máy cảm ứng (26/12/2026, Claude tự duyệt theo A13)
+
+- iPhone phóng to cả trang khi người dùng chạm vào ô có chữ nhỏ hơn 16 px và để nguyên như vậy. Mã WebKit tính tỉ lệ phóng là 16 chia cỡ chữ và chỉ bỏ qua khi chênh dưới 10%, nên chữ 14 px (cỡ xs, sm) bị phóng: [WKWebViewIOS.mm](https://github.com/WebKit/WebKit/blob/main/Source/WebKit/UIProcess/API/ios/WKWebViewIOS.mm), [WKContentViewInteraction.mm](https://github.com/WebKit/WebKit/blob/main/Source/WebKit/UIProcess/ios/WKContentViewInteraction.mm). Chưa thử trên iPhone thật.
+- Cách làm: một quy tắc trong tokens (`scripts/tokens-build.ts`, hàm `touchText`), áp dụng cho `input`, `textarea`, `select`, `contenteditable` khi `(pointer: coarse)`: chữ tối thiểu 16 px, dòng tối thiểu 24 px. Component và thẻ người dùng tự viết đều được. Muốn cỡ khác thì đặt số đo thẳng (`text-[14px]`).
+- Khác shadcn: shadcn viết `text-base md:text-sm`, đổi theo bề rộng màn. iPhone xoay ngang rộng hơn 768 px mà vẫn phóng, còn cửa sổ hẹp trên máy tính thì không cần chữ to: Healing đổi theo loại con trỏ.
+- Khác Figma: cỡ xs, sm vẽ chữ 14 px. Trên máy cảm ứng chỉ chữ người dùng gõ (và chữ đứng cùng khung với nó: tiền tố, đơn vị, Select trong ô) lên 16 px; nút, chip, Select đứng riêng giữ cỡ. Chiều cao mọi component không đổi. Mô tả set Input trong Figma đã ghi (CS-347).
+- Dòng phải cao 24 px: trình duyệt xén chữ ở mép dòng, dòng 20 px làm mất dấu của Ẩ, Ỗ.
+- Áp dụng cho: Input, Textarea, Native select, Input group, Number input, Search bar, Password input, Combobox, Tag input, Date input, Time picker, Color picker, Color input, Inline field, Property field, Slider field, Input OTP, Prompt input, Editable heading, Table cell editor, Rich text editor. Kiểm bằng `tests/typed-fields.spec.ts` và `tests/reflow.spec.ts`.

@@ -198,6 +198,8 @@ function Questionnaire({
           if (event.nativeEvent.isComposing || event.keyCode === 229) return
           if (event.ctrlKey || event.metaKey || event.altKey) return
           const target = event.target as HTMLElement
+          // Phím bấm trong khung nổi mở từ câu hỏi (Select, Popover) cũng tới đây.
+          if (!event.currentTarget.contains(target)) return
           const typing = target.matches("input, textarea, [contenteditable]")
           if (
             event.key === "Enter" &&

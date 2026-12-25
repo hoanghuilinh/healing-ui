@@ -29,7 +29,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/healing/ui/
 // giá trị. Khối cách 48.
 // Thẻ bài (Figma Blog post card simple-01 horizontal) từ tablet: ảnh 320x213 bo 16 cách nội dung 16; chủ đề Text sm Semibold
 // brand, tiêu đề Text lg Semibold, tóm tắt Text md hai dòng, tác giả (Avatar lg) cách 20. Lưới 2 cột từ desktop cách 32, hàng
-// cách 48 (tablet 1 cột). Mobile là thẻ dọc như blog-02 (ảnh cao 240), 5 bài mỗi trang như Figma.
+// cách 48 (tablet 1 cột). Mobile là thẻ dọc như blog-02 (ảnh cao 240), đủ bài.
 // Ảnh là ô nền bg-tertiary. Phân trang page-minimal-center-aligned như blog-04.
 
 type BlogPost = {
@@ -129,8 +129,6 @@ const POSTS: BlogPost[] = [
 const ALL = "all"
 const CATEGORIES = ["Design", "Product", "Software Development", "Customer Success"]
 const PAGES = 10
-// Figma mobile: 5 bài mỗi trang (desktop 8).
-const MOBILE_POSTS = 5
 
 function BlogPostCard({ post }: { post: BlogPost }) {
   return (
@@ -267,8 +265,8 @@ export function BlogStories({
                 <ul className="grid grid-cols-1 gap-y-7xl desktop:grid-cols-2 desktop:gap-x-5xl">
                   {posts
                     .filter((p) => o.value === ALL || p.category === o.value)
-                    .map((p, i) => (
-                      <li key={p.href} className={cn("flex", i >= MOBILE_POSTS && "hidden tablet:flex")}>
+                    .map((p) => (
+                      <li key={p.href} className="flex">
                         <BlogPostCard post={p} />
                       </li>
                     ))}

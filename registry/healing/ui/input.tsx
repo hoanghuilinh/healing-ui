@@ -33,8 +33,9 @@ const inputVariants = cva(
   {
     variants: {
       size: {
-        xs: "px-md py-sm text-sm",
-        sm: "px-xl py-md text-sm",
+        // Cao đúng 32, 36 dù dòng chữ cao 20 hay 24: máy cảm ứng đổi chữ của ô thành 16/24 (typography.css).
+        xs: "px-md py-[calc((var(--control-height-xs)-1lh)/2)] text-sm",
+        sm: "px-xl py-[calc((var(--control-height-sm)-1lh)/2)] text-sm",
         md: "px-xl py-md text-md",
         lg: "px-xl py-lg text-md",
       },

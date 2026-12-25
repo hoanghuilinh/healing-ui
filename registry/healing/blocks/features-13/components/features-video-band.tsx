@@ -9,7 +9,8 @@ import { VideoPlayer } from "@/registry/healing/ui/video-player"
 // (mobile 112). Desktop hai cột 572 cách 96: trái là dòng phụ brand, tiêu đề và mô tả; phải là 2 tính năng cách 48 (mobile 40),
 // mỗi tính năng Featured icon lg (mobile md) gray modern bên trái cách 16, chữ lùi xuống 10 (mobile 6). Mobile xếp dọc cách 48.
 // Video (VideoPlayer, mặc định video mẫu /examples của site docs; truyền videoSrc, poster của bạn) đè lên mép dưới dải 96 (mobile 64):
-// desktop 960 x 540 căn giữa (VideoPlayer lg), mobile full width (sm).
+// desktop 960 x 540 căn giữa (VideoPlayer lg), mobile full width bo 8. Khác Figma mobile (Video player sm, không có thanh tua): một trình
+// phát lg cho mọi cỡ, tự gọn lại theo khung, để điện thoại cũng tua được và trang chỉ tải video một lần.
 // Figma chỉ có theme default.
 
 type Feature = { icon: React.ReactNode; title: string; description: string }
@@ -102,20 +103,12 @@ export function FeaturesVideoBand({
       </div>
       <div className="mx-auto -mt-8xl w-full max-w-[1280px] px-2xl tablet:-mt-10xl tablet:px-3xl">
         <VideoPlayer
-          size="sm"
-          label={videoLabel}
-          src={videoSrc}
-          poster={poster}
-          preload="metadata"
-          className="max-w-[none] rounded-md tablet:hidden"
-        />
-        <VideoPlayer
           size="lg"
           label={videoLabel}
           src={videoSrc}
           poster={poster}
           preload="metadata"
-          className="mx-auto hidden max-w-[960px] tablet:block"
+          className="mx-auto max-w-[960px] max-tablet:rounded-md"
         />
       </div>
     </section>

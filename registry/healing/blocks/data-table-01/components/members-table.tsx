@@ -53,12 +53,12 @@ import { Badge, type BadgeColor } from "@/registry/healing/ui/badge"
 import { Button } from "@/registry/healing/ui/button"
 import { ButtonUtility } from "@/registry/healing/ui/button-utility"
 import { DatePicker } from "@/registry/healing/ui/date-picker"
-import { toast } from "@/registry/healing/ui/toast"
 import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/registry/healing/ui/tooltip"
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/registry/healing/ui/popover"
+import { toast } from "@/registry/healing/ui/toast"
 
 // Bảng thành viên (Figma Table example=team-members, rowStyle=divider): tìm và lọc, sắp theo cột, chọn nhiều hàng, mời, sửa, xoá có hoàn
 // tác, xuất CSV. Màn hẹp: các cột sau cuộn ngang trong thẻ, chọn hàng thì thanh thao tác ở đáy màn hình.
@@ -262,6 +262,7 @@ export function MembersTable() {
           ) : null}
           <DatePicker
             mode="range"
+            presentation="auto"
             size="sm"
             today={TODAY}
             placeholder="Date added"
@@ -379,26 +380,36 @@ function exportMembers(members: readonly Member[]) {
 
 const TEAMS_SHOWN = 3
 
-/** Ba nhóm đầu; còn lại gom vào "+2", rê chuột hoặc focus để xem tên. */
+/** Ba nhóm đầu; còn lại gom vào "+2": rê chuột, bấm hay chạm đều mở. */
 function TeamBadges({ teams }: { teams: readonly string[] }) {
-  const more = teams.slice(TEAMS_SHOWN).join(", ")
+  const badge = (team: string) => (
+    <Badge key={team} size="sm" color={TEAM_COLOR[team]}>
+      {team}
+    </Badge>
+  )
+  const more = teams.slice(TEAMS_SHOWN)
   return (
     <span className="flex gap-xs">
-      {teams.slice(0, TEAMS_SHOWN).map((team) => (
-        <Badge key={team} size="sm" color={TEAM_COLOR[team]}>
-          {team}
-        </Badge>
-      ))}
-      {more ? (
-        <Tooltip>
-          <TooltipTrigger className="rounded-full outline-none focus-visible:shadow-focus-ring">
+      {teams.slice(0, TEAMS_SHOWN).map(badge)}
+      {more.length > 0 ? (
+        <Popover>
+          <PopoverTrigger
+            openOnHover
+            className="relative rounded-full outline-none after:absolute after:-inset-sm focus-visible:shadow-focus-ring"
+          >
             <Badge size="sm">
-              +{teams.length - TEAMS_SHOWN}
-              <span className="sr-only"> more: {more}</span>
+              +{more.length}
+              <span className="sr-only"> more: {more.join(", ")}</span>
             </Badge>
-          </TooltipTrigger>
-          <TooltipContent>{more}</TooltipContent>
-        </Tooltip>
+          </PopoverTrigger>
+          <PopoverContent
+            side="top"
+            aria-label="More teams"
+            className="w-max max-w-70 flex-row flex-wrap gap-xs p-md"
+          >
+            {more.map(badge)}
+          </PopoverContent>
+        </Popover>
       ) : null}
     </span>
   )

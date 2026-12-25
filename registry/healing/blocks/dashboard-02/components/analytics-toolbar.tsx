@@ -118,6 +118,7 @@ export function AnalyticsToolbar({
         <div className="flex w-full flex-wrap items-center gap-xl @[1100px]:w-auto @[1100px]:min-w-0 @[1100px]:flex-1 @[1100px]:flex-nowrap @[1100px]:justify-end">
           <DatePicker
             mode="range"
+            presentation="auto"
             size="sm"
             today={TODAY}
             presets={RANGES}

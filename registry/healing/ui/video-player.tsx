@@ -336,7 +336,7 @@ type VideoPlayerProps = Omit<React.ComponentProps<"video">, "controls" | "childr
   className?: string
   /** Tên của trình phát (nhóm điều khiển), ví dụ tiêu đề video. */
   label: string
-  /** sm 320 · md 560 · lg 720 (16:9, co theo khung cha). Mặc định md. sm chỉ có phát và âm lượng; lg thêm thanh âm lượng (khung từ 512 px), tốc độ. */
+  /** sm 320 · md 560 · lg 720 (16:9, co theo khung cha). Mặc định md. sm chỉ có phát và âm lượng; lg thêm thanh âm lượng (khung từ 512 px), tốc độ. Toàn màn hình thì cỡ nào cũng đủ nút như lg. */
   size?: VideoPlayerSize
   /** Nút phát giữa khung khi đang dừng (Figma showOverlayAction). Mặc định true. */
   showOverlayAction?: boolean
@@ -472,6 +472,8 @@ function VideoPlayer({
   // Phát trực tiếp thì độ dài là vô hạn: không có gì để tua.
   const length = Number.isFinite(duration) ? duration : 0
   const fullscreen = screen !== null
+  // Toàn màn hình thì cỡ nào cũng rộng như nhau: dùng đủ thanh điều khiển của lg, để size sm vẫn tua được.
+  const bar: VideoPlayerSize = fullscreen ? "lg" : size
   const idle = playing && !awake
 
   function toggle() {
@@ -598,7 +600,7 @@ function VideoPlayer({
           !cueClear && [
             "[&::-webkit-media-text-track-container]:-translate-y-[3%]",
             showActionsBar && [
-              LIFT[size],
+              LIFT[bar],
               idle
                 ? "group-has-focus-visible/video:[&::-webkit-media-text-track-container]:-translate-y-(--video-lift)"
                 : "[&::-webkit-media-text-track-container]:-translate-y-(--video-lift)",
@@ -688,46 +690,41 @@ function VideoPlayer({
               // thanh luôn hiện (Figma A11y: điều khiển hiện khi focus).
               idle &&
                 "pointer-events-none opacity-0 group-has-focus-visible/video:pointer-events-auto group-has-focus-visible/video:opacity-100",
-              BAR[size]
+              BAR[bar]
             )}
           >
             <VideoActionButton ref={playRef} label={playing ? labels.pause : labels.play} shortcut="Space" onClick={toggle}>
               {playing ? <MediaPauseIcon aria-hidden /> : <MediaPlayIcon aria-hidden />}
             </VideoActionButton>
-            {size === "lg" ? (
-              <div data-slot="video-volume" className={cn("flex shrink-0 items-center rounded-sm pr-md @max-lg:pr-0", REACH)}>
-                <VideoActionButton label={muted ? labels.unmute : labels.mute} shortcut="M" onClick={toggleMute}>
-                  <VolumeIcon aria-hidden />
-                </VideoActionButton>
-                {can.volume ? (
-                  <Slider
-                    tone="overlay"
-                    thumbAlignment="edge-client-only"
-                    aria-label={labels.volume}
-                    className="w-11 @max-lg:hidden"
-                    min={0}
-                    max={1}
-                    step={0.05}
-                    value={muted ? 0 : volume}
-                    getValueText={(_, v) => `${Math.round(v * 100)}%`}
-                    onValueChange={(v) => {
-                      const el = videoRef.current
-                      if (!el) return
-                      el.volume = v as number
-                      el.muted = (v as number) === 0
-                    }}
-                  />
-                ) : null}
-              </div>
-            ) : (
+            {/* Khung bọc có ở mọi cỡ: vào, ra toàn màn hình mà focus đang ở nút tắt tiếng thì nút không bị dựng lại, focus còn nguyên. */}
+            <div data-slot="video-volume" className={cn("flex shrink-0 items-center rounded-sm", bar === "lg" && ["pr-md @max-lg:pr-0", REACH])}>
               <VideoActionButton label={muted ? labels.unmute : labels.mute} shortcut="M" onClick={toggleMute}>
                 <VolumeIcon aria-hidden />
               </VideoActionButton>
-            )}
-            {size === "sm" ? (
+              {bar === "lg" && can.volume ? (
+                <Slider
+                  tone="overlay"
+                  thumbAlignment="edge-client-only"
+                  aria-label={labels.volume}
+                  className="w-11 @max-lg:hidden"
+                  min={0}
+                  max={1}
+                  step={0.05}
+                  value={muted ? 0 : volume}
+                  getValueText={(_, v) => `${Math.round(v * 100)}%`}
+                  onValueChange={(v) => {
+                    const el = videoRef.current
+                    if (!el) return
+                    el.volume = v as number
+                    el.muted = (v as number) === 0
+                  }}
+                />
+              ) : null}
+            </div>
+            {bar === "sm" ? (
               <span className="flex-1" />
             ) : (
-              <div data-slot="video-progress" className={cn("flex min-w-0 flex-1 items-center gap-md", size === "lg" ? "px-md @max-lg:px-xs" : "px-xs")}>
+              <div data-slot="video-progress" className={cn("flex min-w-0 flex-1 items-center gap-md", bar === "lg" ? "px-md @max-lg:px-xs" : "px-xs")}>
                 <span data-slot="video-time" className="shrink-0 text-xs font-semibold tabular-nums">
                   {formatTime(time)}
                 </span>
@@ -735,7 +732,7 @@ function VideoPlayer({
                   videoRef={videoRef}
                   sheetRef={sheetRef}
                   heldRef={heldRef}
-                  size={size}
+                  size={bar}
                   label={labels.seek}
                   time={time}
                   duration={length}
@@ -752,17 +749,17 @@ function VideoPlayer({
                 </span>
               </div>
             )}
-            {size === "lg" ? (
+            {bar === "lg" ? (
               <VideoActionButton label={`${labels.speed} ${speed}×`} onClick={cycleSpeed}>
                 <span aria-hidden>{speed}×</span>
               </VideoActionButton>
             ) : null}
-            {hasCaptions && size !== "sm" ? (
+            {hasCaptions && bar !== "sm" ? (
               <VideoActionButton label={captions ? labels.captionsOff : labels.captionsOn} shortcut="C" aria-pressed={captions} onClick={toggleCaptions}>
                 {captions ? <ClosedCaptionsIcon aria-hidden /> : <ClosedCaptionsOutlineIcon aria-hidden />}
               </VideoActionButton>
             ) : null}
-            {can.airplay && size === "lg" ? (
+            {can.airplay && bar === "lg" ? (
               <VideoActionButton
                 label={labels.airplay}
                 onClick={() => (videoRef.current as SafariVideo | null)?.webkitShowPlaybackTargetPicker?.()}

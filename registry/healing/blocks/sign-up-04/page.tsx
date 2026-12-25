@@ -37,11 +37,7 @@ export default function Page() {
           tabsType="track"
           switchClassName="tablet:hidden"
         >
-          <Link
-            href="#sso"
-            size="sm"
-            className="hidden self-center tablet:inline-flex"
-          >
+          <Link href="#sso" size="sm" className="self-center">
             Continue with SAML SSO
           </Link>
         </AuthForm>

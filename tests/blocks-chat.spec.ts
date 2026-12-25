@@ -1,6 +1,8 @@
 import AxeBuilder from "@axe-core/playwright"
 import { expect, test, type Page } from "@playwright/test"
 
+import { settled } from "./settled"
+
 // Block trò chuyện dựng từ các set Message call (18388:4079), Message media grid (18388:4099), Message action (9206:602532),
 // Conversation item (18390:4738), Assistant welcome (18369:1971).
 
@@ -288,12 +290,14 @@ test("chat-03: trích tin, chèn câu trả lời mẫu, đổi người gửi, 
   await open(page, "chat-03")
   const composer = page.getByRole("textbox", { name: "Reply to Phoenix" })
   const question = page.getByRole("article", { name: "Phoenix Baker" }).last()
+  await question.hover()
   await question.getByRole("button", { name: "Reply", exact: true }).click()
   await expect(composer).toBeFocused()
   await expect(page.getByText("Replying to Phoenix Baker")).toBeVisible()
 
   await composer.pressSequentially("Done!")
   await page.getByRole("button", { name: "Shortcuts" }).click()
+  await settled(page.getByRole("menu"))
   await expectNoViolations(page)
   await page.getByRole("menuitem", { name: /^Invoice corrected/ }).click()
   await expect(composer).toBeFocused()
@@ -326,6 +330,7 @@ test("chat-03: thả tim, sao chép, đánh dấu đã xong", async ({
   const actions = message.getByRole("toolbar")
   const like = actions.getByRole("button", { name: "Thumbs up" })
   await expect(like).toHaveAttribute("aria-pressed", "false")
+  await message.hover()
   await like.click()
   await expect(like).toHaveAttribute("aria-pressed", "true")
   await expect(

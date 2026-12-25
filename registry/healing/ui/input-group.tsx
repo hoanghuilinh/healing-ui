@@ -54,8 +54,9 @@ const inputGroupVariants = cva(
     variants: {
       size: {
         // Cỡ icon mặc định. Icon có cỡ riêng, hoặc nằm trong component tự đặt cỡ (Attachment, Button utility), thì giữ nguyên.
-        xs: "text-sm [&_:where(svg:not([class*=size-]))]:size-4",
-        sm: "text-sm [&_:where(svg:not([class*=size-]))]:size-5",
+        // Máy cảm ứng: chữ gõ là 16 px (typography.css) nên chữ đi kèm cũng 16.
+        xs: "text-sm pointer-coarse:text-md [&_:where(svg:not([class*=size-]))]:size-4",
+        sm: "text-sm pointer-coarse:text-md [&_:where(svg:not([class*=size-]))]:size-5",
         md: "text-md [&_:where(svg:not([class*=size-]))]:size-5",
         lg: "text-md [&_:where(svg:not([class*=size-]))]:size-5",
       },
@@ -111,8 +112,8 @@ function InputGroup({ className, size = "md", disabled: disabledProp, children, 
 
 // Padding ô theo size: giống inputVariants (input.tsx), không có viền, bóng, vòng focus (nhóm vẽ).
 const CONTROL_SIZE: Record<InputGroupSize, string> = {
-  xs: "px-md py-sm text-sm",
-  sm: "px-xl py-md text-sm",
+  xs: "px-md py-[calc((var(--control-height-xs)-1lh)/2)] text-sm",
+  sm: "px-xl py-[calc((var(--control-height-sm)-1lh)/2)] text-sm",
   md: "px-xl py-md text-md",
   lg: "px-xl py-lg text-md",
 }
@@ -171,10 +172,10 @@ function InputGroupTextarea({ className, disabled, onValueChange, ...props }: In
 }
 
 // Select đặt trong addon (Figma leading-dropdown "US", trailing-dropdown "USD"): bỏ viền, nền, bóng, padding của ô Select;
-// chữ Regular text-tertiary, cách mũi tên 2; mũi tên 12 (xs, sm) hoặc 16 (md, lg); icon lỗi để nhóm hiện.
+// chữ Regular text-tertiary, cỡ theo nhóm, cách mũi tên 2; mũi tên 12 (xs, sm) hoặc 16 (md, lg); icon lỗi để nhóm hiện.
 const ADDON_SELECT = [
   "[&>[data-slot=select-trigger]]:h-auto [&>[data-slot=select-trigger]]:w-auto [&>[data-slot=select-trigger]]:gap-xxs [&>[data-slot=select-trigger]]:rounded-sm [&>[data-slot=select-trigger]]:p-0",
-  "[&>[data-slot=select-trigger]]:bg-transparent! [&>[data-slot=select-trigger]]:text-tertiary [&>[data-slot=select-trigger]]:shadow-none! [&>[data-slot=select-trigger]]:inset-ring-0!",
+  "[&>[data-slot=select-trigger]]:bg-transparent! [&>[data-slot=select-trigger]]:text-[length:inherit] [&>[data-slot=select-trigger]]:leading-[inherit] [&>[data-slot=select-trigger]]:text-tertiary [&>[data-slot=select-trigger]]:shadow-none! [&>[data-slot=select-trigger]]:inset-ring-0!",
   "[&>[data-slot=select-trigger]_[data-slot=select-error-icon]]:hidden!",
   "[&>[data-slot=select-trigger]_[data-slot=select-icon]_svg]:size-4! group-data-[size=xs]/input-group:[&>[data-slot=select-trigger]_[data-slot=select-icon]_svg]:size-3! group-data-[size=sm]/input-group:[&>[data-slot=select-trigger]_[data-slot=select-icon]_svg]:size-3!",
 ]
@@ -231,7 +232,9 @@ function InputGroupAddon({
       className={cn(inputGroupAddonVariants({ align, variant }), className)}
       onClick={(e) => {
         onClick?.(e)
-        if ((e.target as HTMLElement).closest("button")) return
+        // Bấm vào nút, Checkbox trong addon thì focus ở lại đó. Khung nổi mở từ addon (Popover, Menu) cũng gửi cú bấm tới đây: bỏ qua.
+        const target = e.target as HTMLElement
+        if (!e.currentTarget.contains(target) || target.closest("a, button, input, select, textarea, [tabindex]")) return
         e.currentTarget.parentElement?.querySelector<HTMLElement>(CONTROL)?.focus()
       }}
       {...props}

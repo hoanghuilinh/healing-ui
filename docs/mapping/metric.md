@@ -24,7 +24,7 @@ Claude tự duyệt theo A13 (17/12/2026). Nguồn: Figma Metric 19005:2682, Met
 |---|---|---|
 | type arrow · trend · outline · soft | `type` | Giống |
 | trend positive · negative · neutral | `trend` | Giống: màu nói tốt, xấu; chữ ẩn "Up", "Down", "No change" theo `direction` |
-| (không có) | `direction` up · down · flat (mặc định theo trend) | Khác có lý do: tỉ lệ thoát giảm là tốt, Figma chỉ có trend nên trang mẫu Dashboard đang tô đỏ (FB-149) |
+| direction auto · down · up | `direction` up · down · flat (mặc định theo trend) | Giống: tỉ lệ thoát giảm là tốt nên hướng mũi tên tách khỏi màu. auto là không truyền prop; Figma chỉ vẽ bốn cặp khác mặc định (positive + down, negative + up, neutral + up, neutral + down) (CS-347, 26/12/2026) |
 | value, comparison (+ showComparison) | `value`, `comparison` | Có comparison thì hiện |
 | surface | `surface` | Giống |
 

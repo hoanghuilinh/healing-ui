@@ -75,6 +75,46 @@ const LONG_TEXT = [
   ],
 ] as const
 
+const TOUCH: [string, React.ReactNode][] = [
+  [
+    "Chữ trong ô nhập",
+    <>
+      Thẻ input, textarea, select tự lên 16 px, kể cả thẻ bạn tự viết: chữ nhỏ
+      hơn thì iPhone phóng to cả trang khi chạm vào ô. Chiều cao component không
+      đổi. Muốn giữ cỡ nhỏ thì đặt thẳng số đo, ví dụ <C>text-[14px]</C>.
+    </>,
+  ],
+  [
+    "Cỡ của ô, nút",
+    "Form cho điện thoại dùng size md hoặc lg, cao 40 và 44 px.",
+  ],
+  [
+    "Nội dung chờ rê chuột",
+    <>
+      Điện thoại không rê chuột được. Thêm <C>[@media(hover:none)]:</C> trước
+      class làm nó hiện, như ví dụ dưới.
+    </>,
+  ],
+  [
+    "Lời giải thích",
+    <>
+      Tooltip không mở bằng chạm, chỉ dùng cho tên nút và phím tắt. Lời giải
+      thích dùng Popover có <C>openOnHover</C>: rê chuột, bấm, chạm đều mở.
+    </>,
+  ],
+  [
+    "Chọn ngày",
+    <>
+      <C>DatePicker</C> có <C>{'presentation="auto"'}</C>: ngăn kéo từ dưới lên
+      trên điện thoại, khung cạnh nút trên máy tính.
+    </>,
+  ],
+  [
+    "Thứ bị bỏ bớt trên màn hẹp",
+    "Đổi cách bày thì được, bỏ địa chỉ, giá, link hay nút thì không: nhiều người chỉ dùng điện thoại.",
+  ],
+]
+
 const CLASSES: [string, React.ReactNode][] = [
   [
     "forced-edge",
@@ -133,6 +173,16 @@ const OPTION = `<button
   {name}
   {selected && <CheckIcon className="size-5 text-fg-brand-primary" />}
 </button>`
+
+const REVEAL = `<li className="group flex items-center justify-between">
+  {file.name}
+  <ButtonUtility
+    icon={<TrashIcon />}
+    accessibleLabel={\`Xoá \${file.name}\`}
+    className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100
+      [@media(hover:none)]:opacity-100"
+  />
+</li>`
 
 const ROW = `import { InlineText, ONE_LINE } from "@/lib/inline-text"
 
@@ -222,10 +272,30 @@ export default function AccessibilityPage() {
         <CodeBlock code={ROW} />
         <p className="text-sm text-secondary">
           Chữ bị cắt phải đọc được đủ ở chỗ khác, ví dụ trang chi tiết hoặc{" "}
-          <Link href="/docs/components/tooltip" className={LINK}>
-            Tooltip
+          <Link href="/docs/components/popover" className={LINK}>
+            Popover
           </Link>
           . Thử giao diện với tên dài nhất có trong dữ liệu thật.
+        </p>
+      </Section>
+
+      <Section
+        id="touch"
+        title="Màn cảm ứng"
+        note="Mọi component đã thử lại bằng chạm. Phần bạn tự ghép thì theo bảng dưới."
+      >
+        <PropsTable
+          caption="Việc cần nhớ trên màn cảm ứng"
+          rows={TOUCH.map(([name, what]) => [name, what, ""] as const)}
+          heads={["Phần", "Cách làm"]}
+          prose
+        />
+        <CodeBlock code={REVEAL} />
+        <p className="text-sm text-secondary">
+          Cách thử: mở DevTools của Chrome, bật thanh thiết bị rồi chọn một điện
+          thoại. Với Playwright, tạo trang bằng{" "}
+          <C>{"hasTouch: true, isMobile: true"}</C> và dùng <C>tap()</C> thay{" "}
+          <C>click()</C>. Lần cuối nên cầm điện thoại thật.
         </p>
       </Section>
 
@@ -265,11 +335,12 @@ export default function AccessibilityPage() {
       <Section
         id="before-release"
         title="Kiểm tra trước khi phát hành"
-        note="Máy chỉ tìm được một phần lỗi. Năm việc sau làm bằng tay, ở từng luồng chính."
+        note="Máy chỉ tìm được một phần lỗi. Sáu việc sau làm bằng tay, ở từng luồng chính."
       >
         <ol className={`${LIST} list-decimal`}>
           <li>Cất chuột, đi hết trang bằng Tab, Enter, Esc và phím mũi tên.</li>
           <li>Phóng to trình duyệt 400%.</li>
+          <li>Đi lại các bước đó trên điện thoại, bằng ngón tay.</li>
           <li>Bật giảm chuyển động, xem lại các bước vừa đi.</li>
           <li>Bật tương phản cao, xem lại lần nữa.</li>
           <li>Nghe trang bằng VoiceOver (macOS, iOS), NVDA hoặc TalkBack.</li>

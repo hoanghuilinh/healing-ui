@@ -1855,6 +1855,11 @@ export const DATE_PICKER_SHADCN_MAP: readonly ShadcnMapRow[] = [
     'presentation="sheet"',
     "Bottom sheet: bước Select month, range cuộn nhiều tháng",
   ],
+  [
+    "useMediaQuery chọn giữa Popover và Drawer",
+    'presentation="auto"',
+    "Khung cạnh nút từ 768 px, bottom sheet ở màn hẹp hơn; chỉ một nút mở",
+  ],
   ["(không có)", "name · startName · endName", "Gửi form ngày dạng ISO"],
 ]
 

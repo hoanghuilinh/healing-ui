@@ -15,6 +15,7 @@ Claude tự duyệt theo A13 (21/12/2026). Nguồn: Figma Date picker dropdown 1
 | (không có) | Date input sm trong chân | Input sm, MM/DD/YYYY | Date input theo đoạn sau |
 | PopoverContent align start | menu căn mép phải nút | `align` mặc định `end` | Trong Field mặc định `start`, thẳng với nhãn và các ô khác (25/12/2026) |
 | (không có) | modal 1547:269867 · sheet 19029:15585 | `presentation` dropdown · modal · sheet | Khung Popover, hộp thoại (nền mờ), Bottom sheet |
+| Ví dụ "Responsive" của Drawer, Combobox: tự viết `useMediaQuery("(min-width: 768px)")` chọn Popover, Dialog hay Drawer | dropdown trên desktop, sheet trên mobile | `presentation="auto"` | Từ 768 là dropdown, hẹp hơn là sheet; mặc định vẫn là dropdown |
 | (không có) | sheet type single, month-year | `presentation="sheet"` | month-year là bước Select month của sheet single (bấm tháng hoặc năm trên đầu lịch), không phải mode riêng |
 | (không có) | sheet type range (cao 720, tháng xếp dọc, chân tóm tắt hai dòng) | `mode="range" presentation="sheet"` | Cuộn được cả khoảng năm; `presets` là hàng Chip trên lịch (Figma chưa vẽ), chỉ hiện khi truyền |
 | `startMonth` · `endMonth` | | `fromYear` · `toYear` | Cũng là khoảng cuộn của sheet |
@@ -48,3 +49,10 @@ Claude tự duyệt theo A13. Đo trên Figma: single 506 + 34 vùng an toàn, m
 - Điện thoại dọc, nút nằm giữa màn: trên dưới đều không đủ 504 px. Trước đó khung thò xuống dưới mép màn 200 px, phải cuộn trang mới thấy Apply; nay `sticky` đẩy khung vào trong màn, đè lên nút. Đủ chỗ ở một phía thì vẫn thả xuống hoặc lật lên như cũ.
 - Màn thấp hơn khung (điện thoại xoay ngang, hộp thoại lúc bàn phím ảo mở): lịch cuộn, chân có Cancel, Apply đứng yên. `scroll-padding` bằng chiều cao chân để đi bằng phím không tới một ngày đang nằm dưới chân. Ngoài chân mà không còn 10rem cho lịch (phóng to 400%) thì chân cuộn cùng lịch.
 - Viền của khung vẽ bằng lớp `after:` phía trên nội dung, vì chân đứng yên cần nền riêng.
+
+## Tự chọn khung theo màn hình (26/12/2026, Claude tự duyệt theo A13)
+
+- `presentation="auto"`: màn từ 768 thả xuống dưới nút, điện thoại mở sheet. Hai khung cùng nội dung, nên khoảng định sẵn có sẵn trong sheet (hàng Chip) mà không cần truyền `presets`.
+- Nút mở luôn là trigger của Popover, sheet là một Drawer không có trigger riêng. Bản thử đầu tiên đổi cả cụm theo cỡ màn hình: nút bị dựng lại lúc trang nối xong JavaScript, cú chạm sớm trên điện thoại rơi mất, và đang focus nút mà kéo cửa sổ qua mốc 768 thì mất focus.
+- Khung chọn lúc mở rồi giữ tới lần mở sau: xoay máy khi đang chọn ngày thì khung đứng yên, ngày nháp còn nguyên.
+- Tám block có Date picker (data-table-01 đến 03, filter-bar-01, 05, 06, 08, dashboard-02) dùng `auto`.

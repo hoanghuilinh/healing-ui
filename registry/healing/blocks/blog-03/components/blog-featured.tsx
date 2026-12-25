@@ -26,7 +26,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/healing/ui/
 // các tag viền trắng (Badge sm outline-pill, chữ fg-white). Mobile bài nổi bật là thẻ bài thường (Blog post card simple-01).
 // Ảnh là ô nền bg-overlay (tối, để chữ trắng đủ tương phản khi chưa có ảnh thật); ảnh thật nên giữ dải phủ tối ở dưới.
 // Hàng lọc: Tabs line lg rộng đầy (gạch dưới chạy hết hàng, mobile cuộn ngang) và Select lg rộng 168; mobile xếp dọc cách 32.
-// Lưới 3 cột cách 32, hàng cách 48 (tablet 2, mobile 1 cột, mobile 5 bài mỗi trang như Figma). Phân trang như blog-02.
+// Lưới 3 cột cách 32, hàng cách 48 (tablet 2, mobile 1 cột, đủ bài như blog-02). Phân trang như blog-02.
 
 type BlogPost = {
   category: string
@@ -139,8 +139,6 @@ const SORTS = [
   { value: "oldest", label: "Oldest first" },
 ]
 const PAGES = 10
-// Figma mobile: 5 bài mỗi trang (desktop 9 bài).
-const MOBILE_POSTS = 5
 
 function BlogPostCard({ post }: { post: BlogPost }) {
   return (
@@ -331,8 +329,8 @@ export function BlogFeatured({
             {[ALL, ...categories].map((category) => (
               <TabsContent key={category} value={category} className="flex-none">
                 <ul className="grid grid-cols-1 gap-y-7xl tablet:grid-cols-2 tablet:gap-x-5xl desktop:grid-cols-3">
-                  {visible(category).map((p, i) => (
-                    <li key={p.href} className={cn("flex", i >= MOBILE_POSTS && "hidden tablet:flex")}>
+                  {visible(category).map((p) => (
+                    <li key={p.href} className="flex">
                       <BlogPostCard post={p} />
                     </li>
                   ))}

@@ -9,6 +9,7 @@ import { ButtonUtility } from "@/registry/healing/ui/button-utility"
 import { CountBadge } from "@/registry/healing/ui/count-badge"
 import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"
 import { Metric, MetricTrend } from "@/registry/healing/ui/metric"
+import { Popover, PopoverContent, PopoverDescription, PopoverTitle, PopoverTrigger } from "@/registry/healing/ui/popover"
 
 export const metadata: Metadata = { title: "Metric" }
 
@@ -163,7 +164,18 @@ export default function MetricPage() {
                 value="3,8"
                 unit="%"
                 labelIcon={<ChartBarIcon />}
-                labelAside={<ButtonUtility size="3xs" hierarchy="tertiary" icon={<CircleQuestionIcon />} accessibleLabel="Trợ giúp: Tỷ lệ chuyển đổi" />}
+                labelAside={
+                  <Popover>
+                    <PopoverTrigger
+                      openOnHover
+                      render={<ButtonUtility size="3xs" hierarchy="tertiary" icon={<CircleQuestionIcon />} accessibleLabel="Trợ giúp: Tỷ lệ chuyển đổi" tooltip={false} />}
+                    />
+                    <PopoverContent side="top" className="w-70 gap-xxs">
+                      <PopoverTitle>Tỷ lệ chuyển đổi</PopoverTitle>
+                      <PopoverDescription>Số phiên có đơn hàng chia cho tổng số phiên.</PopoverDescription>
+                    </PopoverContent>
+                  </Popover>
+                }
                 trend={<MetricTrend value="0,4%" type="outline" trend="negative" comparison="so với tháng trước" />}
               />
             </div>
