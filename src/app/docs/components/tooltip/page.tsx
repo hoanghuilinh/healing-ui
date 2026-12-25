@@ -152,7 +152,7 @@ export default function TooltipPage() {
                     />
                   }
                 />
-                <PopoverContent side="top" arrow className="max-w-80">
+                <PopoverContent side="top" arrow>
                   <PopoverHeader>
                     <PopoverTitle>Hạn mức chuyển khoản</PopoverTitle>
                     <PopoverDescription>

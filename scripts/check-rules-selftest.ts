@@ -51,6 +51,13 @@ const CASES: Case[] = [
     expect: ["_selftest.tsx:2  [Thẻ main thứ hai (layout đã có main, dùng div)]"],
   },
   {
+    name: "grep-rules: cuộn êm và giảm chuyển động tự viết",
+    file: "registry/healing/blocks/_selftest.tsx",
+    content:
+      'export const a = () => scrollBy({ top: 9, behavior: "smooth" })\nexport const b = () => matchMedia("(prefers-reduced-motion: reduce)").matches\n',
+    expect: ["_selftest.tsx:1  [Cuộn êm, giảm chuyển động tự viết", "_selftest.tsx:2  [Cuộn êm, giảm chuyển động tự viết"],
+  },
+  {
     name: "grep-rules: ghi chú nội bộ trong mã phát hành (tên người trong nội dung mẫu không tính)",
     file: "registry/healing/ui/dot.tsx",
     prepend: '// Viền đậm hơn (FB-12, Linh duyệt).\nexport const _selftest = "Hoàng Linh duyệt đơn"\n',

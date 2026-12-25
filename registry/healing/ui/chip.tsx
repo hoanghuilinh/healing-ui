@@ -11,6 +11,7 @@ import { cva } from "class-variance-authority"
 import { FieldOwner } from "@/registry/healing/lib/field-scope"
 import { SHARE_ROW } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
+import { smoothScroll } from "@/registry/healing/lib/media-query"
 import { cn } from "@/registry/healing/lib/utils"
 import { Badge } from "@/registry/healing/ui/badge"
 import { CloseButton } from "@/registry/healing/ui/close-button"
@@ -235,9 +236,8 @@ function ChipGroup({
               onClick?.(e)
               const chip = (e.target as Element).closest("[data-slot=chip]")
               if (!scroll || !chip) return
-              const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches
               // Chờ vẽ xong: chip vừa chọn có thêm dấu check nên rộng hơn.
-              requestAnimationFrame(() => own.current && reveal(own.current, chip, still ? "instant" : "smooth"))
+              requestAnimationFrame(() => own.current && reveal(own.current, chip, smoothScroll()))
             }}
             className={cn(
               "flex gap-md",

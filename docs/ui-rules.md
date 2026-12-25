@@ -62,7 +62,7 @@ Figma là chuẩn cho tên component, property, giá trị (AI Guide spec 6 mụ
 - Mọi phần tử tương tác có focus ring nhìn thấy được, dùng token `focus-ring` (`--color-focus-ring`, alias shadcn `--ring`); trên nền đậm dùng `focus-ring-inverse`, lỗi dùng `focus-ring-error` (theo effect style `Focus rings/*` của Figma).
 - Vùng chạm tối thiểu 24x24px (khuyến nghị 44x44px trên cảm ứng).
 - Tiêu đề trong docs không nhảy cấp. Khung code, bảng cuộn được thì có `tabIndex={0}`.
-- Tôn trọng `prefers-reduced-motion`.
+- Tôn trọng `prefers-reduced-motion`. Trong JavaScript dùng `smoothScroll()`, `reducedMotion()`, `useReducedMotion()` của `lib/media-query`, không tự gọi `matchMedia` hay viết `behavior: "smooth"` (check:rules chặn).
 - Component nhập liệu nhiều phần dùng `lib/field-scope` (25/12/2026): `FieldOwner` cho component giữ giá trị (nút mở lịch, bảng màu), `FieldSide` cho ô gõ, `FieldPart` cho phần có tên riêng, `useFieldDisabled` để khoá theo Field và FieldSet. Component mới thêm một ô vào `src/app/review/field-controls/cases.tsx` và một dòng vào `tests/field-controls.spec.ts`: test tự kiểm tên, gợi ý, bấm nhãn, giá trị gửi, khoá, lỗi, bắt buộc.
 - `aria-label`, `aria-describedby` đặt lên component phải tới phần người dùng chạm vào, không nằm ở `div` bọc ngoài (TypeScript không báo).
 - Nút mà chữ trên nút là giá trị (ngày, màu): tên đọc gồm cả nhãn và giá trị. Thẻ label hoặc `aria-label` trên nút thay mất chữ của nút.
@@ -112,3 +112,13 @@ Hai bố cục (rộng, hẹp) của component lớn:
 - Đặt cả hai vào HTML, CSS ẩn phần không dùng. Chọn bằng JavaScript thì HTML từ máy chủ luôn là bản desktop, điện thoại vẽ sai rồi nhảy. `tests/first-paint.spec.ts` kiểm việc này.
 - Điều kiện là bề rộng khung của component (container query), không chỉ bề rộng màn.
 - Thứ chỉ biết sau khi JavaScript chạy (số slide, số lỗi, chiều cao thẻ, nút chỉ có ở vài trình duyệt) phải có chỗ chừa sẵn hoặc cách tính bằng CSS. Vùng cuộn có thanh tự vẽ: class `scroll-gutter`.
+
+## B9. Khung nổi trên màn nhỏ, bàn phím ảo (25/12/2026, Claude tự duyệt theo A13)
+
+- Khung nổi phải nằm trọn trong màn 320 px (cũng là khi phóng to 400%), phần nào dài hơn thì cuộn được. `tests/reflow.spec.ts` mở mọi khung nổi của trang docs ở 320 px; trang mới có khung nổi thì thêm tên vào `POPUP_PAGES` (`tests/open-popups.ts`).
+- Khung thả xuống cao trên 400 px: `sticky` cùng `max-h-(--available-height)` và vùng cuộn bên trong. Có nút xác nhận thì chân đứng yên (`sticky bottom-0`), vùng cuộn khai `scroll-padding` bằng chiều cao chân.
+- Khung neo bằng `left-1/2` phải có bề rộng rõ ràng (`w-max` hoặc một số đo): để tự tính thì trình duyệt chỉ cho nó nửa bề ngang màn.
+- Bàn phím ảo không làm đổi `100dvh`, `100vh` hay `position: fixed`. Khung `fixed` có ô nhập phải nằm trong khoảng còn thấy: dùng `DialogViewport` (hoặc `useVisibleArea` ở `lib/visible-area`) với `VISIBLE_CENTER`, `VISIBLE_MAX_HEIGHT`; Drawer dùng phần có sẵn của Base UI.
+- Biến của bàn phím luôn có giá trị mặc định: `var(--visible-height, 100dvh)`. Không đặt transition lên `top`, `max-height`, `padding` tính theo bàn phím: ô đang gõ được đo ngay sau khi đổi.
+- Đầu và chân đứng yên chỉ khi còn đủ chỗ cho phần giữa. Khoảng thấy dưới 24rem, màn ngang dưới 20rem (`in-data-short:`) thì cả khối cuộn chung.
+- Khung mới có ô nhập: thêm một ca vào `/review/dialog-keyboard` và `tests/dialog-keyboard.spec.ts`. `tests/virtual-keyboard.ts` giả bàn phím ảo vì Chromium không có.

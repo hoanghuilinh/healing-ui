@@ -274,7 +274,7 @@ export default function TabsPage() {
             </div>
           </Section>
 
-          <Section level={3} id="disabled" title="Disabled" note="disabled ở TabsTrigger: chữ text-disabled, mũi tên bỏ qua.">
+          <Section level={3} id="disabled" title="Disabled" note="disabled ở TabsTrigger: cả tab mờ 50%, mũi tên bỏ qua.">
             <Tabs defaultValue="overview">
               <TabsList type="line" size="md" aria-label="Có tab tắt">
                 <TabsTrigger value="overview">Tổng quan</TabsTrigger>

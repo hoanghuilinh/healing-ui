@@ -201,8 +201,7 @@ function useNativeLabel(id: string) {
 
 /** Tên của nút mở: tên đặt từ ngoài rồi tới chữ trên nút. Không có tên nào thì trình duyệt tự lấy chữ trên nút. */
 function triggerNames(id: string, names: FieldAttributes, label?: string) {
-  const from =
-    names["aria-labelledby"] ?? label ?? (names["aria-label"] && id)
+  const from = names["aria-labelledby"] ?? label ?? (names["aria-label"] && id)
   return (textId = id): TriggerAttributes => ({
     ...names,
     ...(from && { "aria-labelledby": `${from} ${textId}` }),

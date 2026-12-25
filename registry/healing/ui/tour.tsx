@@ -4,6 +4,7 @@ import * as React from "react"
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
 
 import { useLabels } from "@/registry/healing/lib/labels"
+import { smoothScroll } from "@/registry/healing/lib/media-query"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
 import { CloseButton } from "@/registry/healing/ui/close-button"
@@ -168,8 +169,7 @@ function Tour({
     const el = getTarget(current.target)
     targetRef.current = el
     if (!el) return
-    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
-    el.scrollIntoView?.({ block: "nearest", inline: "nearest", behavior: reduce ? "auto" : "smooth" })
+    el.scrollIntoView?.({ block: "nearest", inline: "nearest", behavior: smoothScroll() })
   }, [open, current])
 
   if (!current) return null

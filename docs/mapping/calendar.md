@@ -41,3 +41,9 @@ Claude tự duyệt theo A13.
 - `name`: gửi "2026-10-08"; chọn nhiều thì cách nhau dấu phẩy; khoảng là "2026-10-08/2026-10-12".
 - `required` (trong Field): báo lỗi khi chưa chọn; khoảng mới có ngày đầu thì nhắc "Select end date".
 - Field khoá thì khoá cả ngày, nút tháng và ô chọn tháng năm.
+
+## Khung hẹp (25/12/2026, Claude tự duyệt theo A13)
+
+- Ô ngày rộng một phần bảy tháng (40 và 32 như Figma khi đủ chỗ), khung hẹp hơn thì co lại mà vẫn tròn. Trước đó ô cứng 40: Date picker trên màn 320 px bị cắt mất cột Chủ nhật và nút tháng sau, không cuộn tới được.
+- Nhiều tháng cạnh nhau không đủ chỗ thì xếp dọc, như shadcn.
+- `tests/reflow.spec.ts` mở mọi khung nổi của trang docs ở 320 px, báo khung ra ngoài màn và chữ bị cắt.

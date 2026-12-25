@@ -47,6 +47,17 @@ export function measureLongText(frame: Element): string[] {
     Math.min(a.b, b.b) - Math.max(a.t, b.t),
   ]
 
+  /** Chữ nằm trong khung có dấu ba chấm: phần dài hơn khung đã được cắt gọn. Chính khung đó vẫn bị đo. */
+  const shortened = (el: Element) => {
+    let box = el
+    while (getComputedStyle(box).display === "inline" && box.parentElement)
+      box = box.parentElement
+    const s = getComputedStyle(box)
+    return (
+      box !== el && s.textOverflow === "ellipsis" && s.overflowX !== "visible"
+    )
+  }
+
   // Phần tử lòi khỏi khung. Điểm, ô của biểu đồ ([data-mark]) nằm trên mép vùng vẽ: nửa hình ở ngoài là đúng.
   let out = 1
   let who = ""
@@ -63,7 +74,8 @@ export function measureLongText(frame: Element): string[] {
       r.width < 2 ||
       r.height < 2 ||
       !shown(el) ||
-      scroller(el)
+      scroller(el) ||
+      shortened(el)
     )
       continue
     out = past

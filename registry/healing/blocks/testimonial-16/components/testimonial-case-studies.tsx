@@ -4,6 +4,7 @@ import * as React from "react"
 import { ArrowLeftIcon, ArrowRightIcon } from "@healing-icons/react"
 
 import { COMPANY_LOGOS } from "@/registry/healing/blocks/testimonial-16/components/company-logos-testimonial-16"
+import { smoothScroll } from "@/registry/healing/lib/media-query"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
 import { Link } from "@/registry/healing/ui/link"
@@ -77,7 +78,10 @@ export function TestimonialCaseStudies({
     const card = track?.querySelector("li")
     if (!track || !card) return
     const gap = parseFloat(getComputedStyle(track).columnGap) || 0
-    track.scrollBy({ left: dir * (card.offsetWidth + gap), behavior: "smooth" })
+    track.scrollBy({
+      left: dir * (card.offsetWidth + gap),
+      behavior: smoothScroll(),
+    })
   }
   return (
     <section

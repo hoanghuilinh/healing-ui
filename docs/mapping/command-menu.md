@@ -37,3 +37,8 @@
 Claude tự duyệt theo A13. Trang so Figma và code (actions, command-only, empty-state): https://claude.ai/artifact/KN6a3UyjAyeDjxUegouKDs
 - Sửa: ô tìm và kẻ giữa nhóm vẽ phía trong (ô tìm 56 như Figma); mục cách nhau 4 (trước lề dọc gộp còn 2); danh sách cao tối đa 424 như Figma type users; CommandMenuEmpty đệm 24, dưới 40.
 - Giữ có chủ đích: mọi dòng cao 36 (Figma sửa theo ở CS-332); phím tắt dùng Kbd md.
+
+## Bàn phím ảo (25/12/2026, Claude tự duyệt theo A13)
+
+- `CommandMenuDialog` nằm trong khoảng màn hình còn thấy phía trên bàn phím ảo (`useVisibleArea`, xem [Dialog](dialog.md)). Trước đó danh sách cao 60% màn hình nên các kết quả cuối nằm sau bàn phím, cuộn hết vẫn không thấy.
+- Cách đỉnh 15% khoảng còn thấy; thấp hơn 24rem, màn ngang thấp hơn 20rem thì cách 12 để danh sách còn vài dòng.

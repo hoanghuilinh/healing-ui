@@ -34,6 +34,7 @@ const CONTENT_PROPS = [
   ["sideOffset, alignOffset", "khoảng cách tới nút (px)", "8 (có arrow: 12), 0"],
   ["positionMethod", "absolute · fixed: đặt fixed khi nút mở đứng yên theo màn hình (nút nổi), khung không rung lúc cuộn trang", "absolute"],
   ["arrow", "mũi tên chỉ về nút (Figma arrow); cạnh theo side", "false"],
+  ["sticky", "true: trên dưới nút đều không đủ chỗ thì khung nằm đè lên nút để luôn trọn trong màn. Khung cao có thể hơn cả màn thì thêm className max-h-(--available-height) overflow-y-auto", "false"],
   ["initialFocus, finalFocus", "phần tử nhận focus khi mở, khi đóng (Base UI)", "phần tử đầu tiên, nút mở"],
 ] as const
 const CLOSE_PROPS = [
@@ -121,6 +122,7 @@ export default function PopoverPage() {
           <li>Mở thì focus vào phần tử đầu tiên trong khung; Esc hoặc bấm ra ngoài thì đóng và trả focus về nút mở.</li>
           <li>Nút X có tên &quot;Close&quot; (đổi bằng accessibleLabel), icon ẩn với trình đọc.</li>
           <li>Tab đi qua các phần tử trong khung; ra khỏi khung thì khung vẫn mở (không modal). Cần chặn: modal.</li>
+          <li>Khung cao (biểu mẫu, bảng chọn) mở trên điện thoại: thêm sticky để nút ở chân khung không nằm dưới mép màn hình.</li>
           <li>Giảm chuyển động: không có hiệu ứng mở, đóng.</li>
         </>
       }

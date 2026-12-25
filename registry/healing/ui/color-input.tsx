@@ -118,7 +118,7 @@ function ColorInput({
             <ColorSwatch color={normalizeHex(value) ?? "transparent"} className={SWATCH[size]} />
           </PopoverPrimitive.Trigger>
           <PopoverPrimitive.Portal>
-            <PopoverPrimitive.Positioner side="bottom" align="start" sideOffset={8} alignOffset={size === "xs" ? -6 : -10} collisionPadding={8} className="isolate z-50">
+            <PopoverPrimitive.Positioner side="bottom" align="start" sideOffset={8} alignOffset={size === "xs" ? -6 : -10} collisionPadding={8} sticky className="isolate z-50">
               <PopoverPrimitive.Popup
                 data-slot="color-input-content"
                 // Sự kiện trong portal vẫn nổi lên cây React: chặn để InputGroupAddon không đẩy focus về ô nhập.

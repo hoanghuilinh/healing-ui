@@ -65,6 +65,13 @@ export const RULES: Rule[] = [
     pattern: /<main\b/,
   },
   {
+    // Người dùng tắt chuyển động thì cuộn phải nhảy thẳng tới nơi. Mỗi tệp tự hỏi trình duyệt thì có nơi quên (4 block, 25/12/2026).
+    name: "Cuộn êm, giảm chuyển động tự viết (dùng smoothScroll, reducedMotion của lib/media-query)",
+    roots: ["registry/healing/ui", "registry/healing/blocks", "src"],
+    ext: /\.tsx?$/,
+    pattern: /\bbehavior: *"smooth"|matchMedia(\?\.)?\(["'`]\(prefers-reduced-motion/,
+  },
+  {
     name: "lucide-react (chỉ dùng @healing-icons/react)",
     roots: ["registry", "src", "package.json"],
     ext: /./,

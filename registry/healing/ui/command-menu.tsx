@@ -7,6 +7,7 @@ import { MagnifierIcon } from "@healing-icons/react"
 
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
+import { useVisibleArea } from "@/registry/healing/lib/visible-area"
 
 // Bảng lệnh (Cmd+K) dựng trên Base UI Autocomplete ở chế độ inline (danh sách luôn hiện, không popup riêng):
 // ô nhập là combobox điều khiển listbox, mục đang trỏ qua aria-activedescendant. Không dùng thư viện cmdk.
@@ -64,7 +65,7 @@ function CommandMenuInput({ className, shortcut, ...props }: CommandMenuInputPro
   )
 }
 
-/** Vùng danh sách cuộn được (cao tối đa 424 như Figma type users, hoặc 60% màn hình). Children là hàm (nhóm hoặc mục) => phần tử. */
+/** Vùng danh sách cuộn được (cao tối đa 424 như Figma type users, hoặc 60% khoảng màn hình còn thấy). Children là hàm (nhóm hoặc mục) => phần tử. */
 function CommandMenuList({ className, ...props }: AutocompletePrimitive.List.Props) {
   const labels = useLabels("command-menu", LABELS)
   return (
@@ -73,7 +74,7 @@ function CommandMenuList({ className, ...props }: AutocompletePrimitive.List.Pro
       // Danh sách cuộn được nhưng mục không nhận focus (focus ở ô tìm): tabIndex -1 để cuộn bằng chuột vẫn hợp lệ với axe.
       tabIndex={-1}
       aria-label={labels.results}
-      className={cn("flex max-h-[min(60dvh,26.5rem)] flex-col overflow-y-auto overscroll-contain scroll-py-md empty:hidden", className)}
+      className={cn("flex max-h-[min(var(--visible-height,100dvh)*0.6,26.5rem)] in-data-short:max-h-[26.5rem] flex-col overflow-y-auto overscroll-contain scroll-py-md empty:hidden", className)}
       {...props}
     />
   )
@@ -177,6 +178,21 @@ function CommandMenuFooter({ className, ...props }: React.ComponentProps<"div">)
   )
 }
 
+/** Khoảng màn hình còn thấy, trừ phần bàn phím ảo đang che: bảng cách đỉnh 15% (màn thấp thì 12), danh sách co theo chỗ còn lại. */
+function CommandMenuStage({ children }: { children: React.ReactNode }) {
+  const ref = React.useRef<HTMLDivElement>(null)
+  useVisibleArea(ref)
+  return (
+    <DialogPrimitive.Viewport
+      ref={ref}
+      data-slot="command-menu-viewport"
+      className="fixed inset-x-0 top-(--visible-top,0px) z-50 flex h-(--visible-height,100%) items-start justify-center px-xl pt-[calc(var(--visible-height,100dvh)*0.15)] pb-xl data-short:pt-xl"
+    >
+      {children}
+    </DialogPrimitive.Viewport>
+  )
+}
+
 type CommandMenuDialogProps = Omit<DialogPrimitive.Root.Props, "children"> & {
   children?: React.ReactNode
   /** Tên hộp thoại cho trình đọc màn hình (Figma: Commands). Mặc định "Commands". */
@@ -200,19 +216,19 @@ function CommandMenuDialog({ label, trigger, className, children, ...props }: Co
           data-slot="command-menu-overlay"
           className="fixed inset-0 z-50 bg-overlay/70 backdrop-blur-md transition-opacity duration-150 motion-reduce:transition-none data-starting-style:opacity-0 data-ending-style:opacity-0"
         />
-        <DialogPrimitive.Viewport className="fixed inset-0 z-50 flex items-start justify-center px-xl pt-[15dvh]">
+        <CommandMenuStage>
           <DialogPrimitive.Popup
             data-slot="command-menu-dialog"
             aria-label={label ?? labels.dialog}
             className={cn(
-              "w-full max-w-160 rounded-xl shadow-xl outline-none forced-colors:border",
+              "flex max-h-full w-full max-w-160 flex-col rounded-xl shadow-xl outline-none forced-colors:border",
               "transition-[opacity,scale] duration-150 motion-reduce:transition-none data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0",
               className
             )}
           >
             {children}
           </DialogPrimitive.Popup>
-        </DialogPrimitive.Viewport>
+        </CommandMenuStage>
       </DialogPrimitive.Portal>
     </DialogPrimitive.Root>
   )

@@ -129,3 +129,61 @@ test("event calendar: day, aside và mobile 3 ngày", async ({ page }) => {
     day.getByRole("heading", { name: "October 10, 2026" })
   ).toBeVisible()
 })
+
+test("event calendar: đặt trong cột hẹp trên màn rộng thì dùng bản gọn", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1360, height: 900 })
+  await page.goto("/review/narrow-calendar")
+  await page.waitForLoadState("networkidle")
+  const column = (name: string) =>
+    page.getByRole("region", { name, exact: true })
+
+  // Tháng: ô có chấm màu, bấm ngày thì danh sách bên dưới đổi theo.
+  const month = column("month")
+  await expect(month.locator('[data-slot="event-calendar-event"]')).toHaveCount(
+    4
+  )
+  for (const chip of await month
+    .locator('[data-slot="event-calendar-event"]')
+    .all())
+    await expect(chip).toBeHidden()
+  await month.getByRole("button", { name: /^Friday, October 9\b/ }).click()
+  await expect(month.getByText("Release notes").last()).toBeVisible()
+
+  // Tuần: ba ngày một lần, nút tới đi ba ngày.
+  const week = column("week")
+  await expect(week.getByText("Oct 8, 2026 – Oct 10, 2026")).toBeVisible()
+  await week.getByRole("button", { name: "Next" }).click()
+  await expect(week.getByText("Oct 11, 2026 – Oct 13, 2026")).toBeVisible()
+
+  // Ngày: dải bảy ngày trên đầu.
+  const day = column("day")
+  await day.getByRole("button", { name: "Saturday, October 10" }).click()
+  await expect(
+    day.getByRole("heading", { name: "October 10, 2026" })
+  ).toBeVisible()
+
+  // Cùng màn đó, lịch rộng hết trang vẫn đủ bảy ngày.
+  await expect(
+    column("wide week").getByText("Oct 5, 2026 – Oct 11, 2026")
+  ).toBeVisible()
+})
+
+test("event calendar: nhãn giờ tròn nhường chỗ cho giờ hiện tại", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1360, height: 900 })
+  await page.goto("/review/narrow-calendar")
+  await page.waitForLoadState("networkidle")
+  for (const name of ["week", "day", "wide week"]) {
+    const grid = page
+      .getByRole("region", { name, exact: true })
+      .locator('[data-slot="event-calendar-time-grid"]')
+    await expect(
+      grid.locator('[data-slot="event-calendar-now"]').getByText("2:05 PM")
+    ).toBeVisible()
+    await expect(grid.getByText("2 PM", { exact: true })).toBeHidden()
+    await expect(grid.getByText("3 PM", { exact: true })).toBeVisible()
+  }
+})

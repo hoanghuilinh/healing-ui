@@ -477,3 +477,21 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **Xem trang docs ở cỡ điện thoại.** Mẫu chữ ở trang Typography bị cắt còn "A…", khối mã dài chạy dưới nút chép.
 - **Tìm thử bằng đúng chữ người Việt sẽ gõ.** Trang Colors, Typography không ra với "màu", "phông chữ".
 - **Script khởi động lại server chỉ tắt server của chính nó.** Tắt theo tên làm mất cả server mà test khác đang dùng.
+
+## 25/12/2026: khung nổi trên màn nhỏ, bàn phím ảo
+
+- **Bàn phím ảo không làm đổi `100dvh`, `100vh` hay `position: fixed`**, chỉ thu `visualViewport`. Khung giữa màn vì vậy bị che nửa dưới. Đặt khung theo khoảng còn thấy.
+- **Khoảng còn thấy quá thấp thì cho cả hộp thoại cuộn**, không cố giữ đầu và chân đứng yên: phần giữa chỉ còn một khe.
+- **Chỉ đặt lại chỗ khi kích thước khoảng còn thấy đổi hoặc focus chuyển.** Bám theo mọi lần người dùng kéo màn thì khung giật.
+- **Test 320 px đã có từ lâu nhưng chưa từng mở khung nổi nào**: Date picker mất cả cột Chủ nhật mà mọi test vẫn xanh. Quét trang thì quét cả thứ phải bấm mới hiện.
+- **Quét khung nổi theo cả hai chiều**: màn hẹp (320) và màn thấp (điện thoại xoay ngang, cao 390). Màn thấp lộ ra nút Apply nằm dưới mép màn.
+- **Kích thước cứng che lỗi của khung bên ngoài.** `left: 50%` không kèm bề rộng thì khung chỉ được nửa màn; lịch cứng 280 px làm không ai thấy. Cho một phần co được thì đo lại mọi khung chứa nó.
+- **Chân đứng yên kéo theo hai lỗi mới**: che phần tử đang focus (cần `scroll-padding`) và che viền vẽ bằng `inset` của khung (vẽ viền lên trên nội dung).
+- **Chân đứng yên cũng phải biết nhường chỗ**: chân ba hàng cao 164 px trên màn 256 px (phóng to 400%) che gần hết lịch. Đặt ngưỡng theo chỗ còn lại cho nội dung, không theo tên thiết bị.
+- **Test vẫn xanh vì trình duyệt tự làm hộ**: `focus()` tự cuộn ô vào giữa, `overflow: hidden` vẫn cuộn được bằng lệnh. Đặt ô ở sát mép và hỏi: ngón tay có làm được không.
+- **Phá code mà test vẫn xanh cũng có nghĩa là đoạn code đó thừa.** Một class của Dialog bị xoá vì lý do này.
+- **Phép đo báo đỏ chưa phải là lỗi, cho tới khi xem ảnh.** Image upload bị báo nhầm vì tên tệp mẫu vốn dài hơn ô.
+- **Thuộc tính `data-…` mới có thể trùng với thứ component khác đang đọc qua `in-data-…`** (Combobox đã dùng `data-keyboard`). `grep` trước khi đặt tên.
+- **Bốn block quên chế độ giảm chuyển động vì mỗi tệp tự hỏi trình duyệt.** Một hàm dùng chung, kèm luật kiểm để không ai tự viết lại.
+- **Quét nhiều trang thì dùng bản production**: server phát triển giữ mọi trang đã dựng trong bộ nhớ rồi bị tắt giữa chừng.
+- **Đường cắt (`clip-path`) trong ảnh vector xuất từ Figma có thể không cắt gì**: so từng điểm ảnh rồi bỏ.

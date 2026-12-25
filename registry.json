@@ -169,6 +169,30 @@
       ]
     },
     {
+      "name": "visible-area",
+      "type": "registry:lib",
+      "title": "Visible area",
+      "description": "Khoảng màn hình còn thấy khi bàn phím ảo của điện thoại mở, để hộp thoại tự co lại và đứng phía trên bàn phím. Dialog, Alert dialog, Command menu, Date picker và Color picker modal dùng.",
+      "files": [
+        {
+          "path": "registry/healing/lib/visible-area.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "media-query",
+      "type": "registry:lib",
+      "title": "Media query",
+      "description": "Hook useMediaQuery biết màn hình có khớp một điều kiện CSS, cùng smoothScroll và reducedMotion để tôn trọng cài đặt giảm chuyển động. Sidebar, Date picker, Tabs, Carousel, Chip group, Tour dùng.",
+      "files": [
+        {
+          "path": "registry/healing/lib/media-query.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "field-scope",
       "type": "registry:lib",
       "title": "Field scope",
@@ -406,7 +430,8 @@
         "@healing/labels",
         "@healing/scroll-focus",
         "@healing/close-button",
-        "@healing/button-utility"
+        "@healing/button-utility",
+        "@healing/visible-area"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/dialog",
       "files": [
@@ -659,7 +684,8 @@
         "@healing/inline-text",
         "@healing/labels",
         "@healing/button-utility",
-        "@healing/select"
+        "@healing/select",
+        "@healing/media-query"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/tabs",
       "files": [
@@ -910,7 +936,8 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/labels"
+        "@healing/labels",
+        "@healing/visible-area"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/command-menu",
       "files": [
@@ -937,7 +964,8 @@
         "@healing/labels",
         "@healing/badge",
         "@healing/close-button",
-        "@healing/field-scope"
+        "@healing/field-scope",
+        "@healing/media-query"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/chip",
       "files": [
@@ -1063,7 +1091,8 @@
         "@healing/labels",
         "@healing/button-utility",
         "@healing/drawer",
-        "@healing/tooltip"
+        "@healing/tooltip",
+        "@healing/media-query"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/sidebar",
       "files": [
@@ -1325,7 +1354,8 @@
         "@healing/tokens",
         "@healing/labels",
         "@healing/button",
-        "@healing/close-button"
+        "@healing/close-button",
+        "@healing/media-query"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/tour",
       "files": [
@@ -1344,7 +1374,8 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/labels"
+        "@healing/labels",
+        "@healing/media-query"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/carousel",
       "files": [
@@ -1500,7 +1531,8 @@
         "@healing/tokens",
         "@healing/labels",
         "@healing/button",
-        "@healing/icon-button"
+        "@healing/icon-button",
+        "@healing/media-query"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/message-scroller",
       "files": [
@@ -2279,7 +2311,9 @@
         "@healing/time-slot",
         "@healing/wheel-picker",
         "@healing/field-scope",
-        "@healing/time"
+        "@healing/time",
+        "@healing/visible-area",
+        "@healing/media-query"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/date-picker",
       "files": [
@@ -5749,7 +5783,8 @@
         "@healing/tokens",
         "@healing/labels",
         "@healing/color-picker",
-        "@healing/dialog"
+        "@healing/dialog",
+        "@healing/visible-area"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/color-picker#modal",
       "files": [
@@ -5815,7 +5850,8 @@
         "@healing/button-utility",
         "@healing/color-picker",
         "@healing/link",
-        "@healing/select"
+        "@healing/select",
+        "@healing/media-query"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/color-picker#gradient",
       "files": [
@@ -6027,7 +6063,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/inline-text",
-        "@healing/field-scope"
+        "@healing/field-scope",
+        "@healing/media-query"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/wheel-picker",
       "files": [
@@ -10910,7 +10947,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/button",
-        "@healing/rating"
+        "@healing/rating",
+        "@healing/media-query"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/testimonial#testimonial-14",
       "files": [
@@ -10959,7 +10997,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/button",
-        "@healing/link"
+        "@healing/link",
+        "@healing/media-query"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/testimonial#testimonial-16",
       "files": [
@@ -11153,7 +11192,8 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/button"
+        "@healing/button",
+        "@healing/media-query"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/team#team-08",
       "files": [
@@ -11253,7 +11293,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/button",
-        "@healing/social-button"
+        "@healing/social-button",
+        "@healing/media-query"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/team#team-12",
       "files": [
@@ -16569,7 +16610,8 @@
         "@healing/message-scroller",
         "@healing/prompt-input",
         "@healing/toggle",
-        "@healing/typeset"
+        "@healing/typeset",
+        "@healing/media-query"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/assistant#assistant-02",
       "files": [

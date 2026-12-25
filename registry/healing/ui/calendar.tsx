@@ -156,10 +156,12 @@ function monthWeeks(month: Date, weekStartsOn: number) {
   )
 }
 
+// Ô ngày rộng một phần bảy tháng: 40 và 32 như Figma, khung hẹp hơn thì co lại mà vẫn tròn.
 const CELL = {
-  md: "size-10 text-sm",
-  sm: "size-8 text-xs",
+  md: "aspect-square w-full text-sm",
+  sm: "aspect-square w-full text-xs",
 }
+const WEEKDAY = { md: "h-10 text-sm", sm: "h-8 text-xs" }
 
 // Nền nối khoảng (Figma connector): ô giữa khoảng phủ đầy; đầu khoảng phủ nửa phải, cuối khoảng nửa trái.
 // Tương phản cao: không còn nền nhạt nên dải là hai nét Highlight chạy trên và dưới từ ngày đầu đến ngày cuối.
@@ -485,7 +487,7 @@ function CalendarRoot(props: CalendarProps) {
         <div
           data-slot="calendar"
           data-size={size}
-          className={cn("flex w-fit gap-4xl", className)}
+          className={cn("flex w-fit max-w-full flex-wrap gap-4xl", className)}
           ref={gridRef}
           {...mergeProps<"div">(
             {
@@ -540,7 +542,7 @@ function CalendarRoot(props: CalendarProps) {
                 key={key}
                 data-slot="calendar-month"
                 className={cn(
-                  "flex flex-col gap-md",
+                  "flex max-w-full min-w-0 flex-col gap-md",
                   size === "md" ? "w-70" : "w-56"
                 )}
               >
@@ -612,7 +614,7 @@ function CalendarRoot(props: CalendarProps) {
                   aria-multiselectable={
                     mode === "multiple" || mode === "range" || undefined
                   }
-                  className="-my-xs border-separate border-spacing-x-0 border-spacing-y-xs"
+                  className="-my-xs w-full table-fixed border-separate border-spacing-x-0 border-spacing-y-xs"
                 >
                   <thead>
                     <tr>
@@ -622,7 +624,7 @@ function CalendarRoot(props: CalendarProps) {
                           scope="col"
                           abbr={w.long}
                           className={cn(
-                            CELL[size],
+                            WEEKDAY[size],
                             "p-0 text-center font-medium text-secondary"
                           )}
                         >
@@ -767,7 +769,10 @@ function Calendar(props: CalendarProps) {
       fallback={
         <div
           aria-hidden="true"
-          className={props.size === "sm" ? "min-h-72 w-56" : "min-h-86 w-70"}
+          className={cn(
+            "max-w-full",
+            props.size === "sm" ? "min-h-72 w-56" : "min-h-86 w-70"
+          )}
         />
       }
     >

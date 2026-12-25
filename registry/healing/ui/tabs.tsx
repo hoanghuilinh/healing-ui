@@ -6,6 +6,7 @@ import { ChevronLeftIcon, ChevronRightIcon } from "@healing-icons/react"
 
 import { InlineText, ONE_LINE } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
+import { smoothScroll } from "@/registry/healing/lib/media-query"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonUtility } from "@/registry/healing/ui/button-utility"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/registry/healing/ui/select"
@@ -111,9 +112,6 @@ const rail = (type: TabsType, size: TabsSize) =>
 
 const LABELS = { tabs: "Tabs", scrollLeft: "Scroll left", scrollRight: "Scroll right" }
 
-/** Cuộn êm; người dùng tắt chuyển động thì nhảy thẳng tới nơi. */
-const smooth = (): ScrollBehavior => (window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth")
-
 type TabsListProps = Omit<TabsPrimitive.List.Props, "className"> & {
   className?: string
   /**
@@ -188,7 +186,7 @@ function TabsList({
   React.useEffect(() => {
     const el = own.current
     const tab = el?.querySelector<HTMLElement>("[data-slot=tabs-trigger][data-active]")
-    const behavior = seen.current === selected ? "instant" : smooth()
+    const behavior = seen.current === selected ? "instant" : smoothScroll()
     seen.current = selected
     if (!horizontal || !el || !tab || el.scrollWidth <= el.clientWidth) return
     const start = tab.offsetLeft - 4
@@ -203,7 +201,7 @@ function TabsList({
     const step = el.clientWidth * 0.8
     const rest = dir < 0 ? el.scrollLeft : el.scrollWidth - el.clientWidth - el.scrollLeft
     // Phần còn lại quá ngắn thì cuộn hết, khỏi phải bấm thêm một lần chỉ để thấy vài px.
-    el.scrollBy({ left: dir * (rest < el.clientWidth ? rest : step), behavior: smooth() })
+    el.scrollBy({ left: dir * (rest < el.clientWidth ? rest : step), behavior: smoothScroll() })
   }
   const lineFamily = isLine(type) || isFilled(type)
   const list = (

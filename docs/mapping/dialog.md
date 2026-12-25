@@ -69,3 +69,14 @@ Claude tự duyệt theo A13. Figma Base dialog 18924:12587 `showAside`: cột 2
 ## Nút dài (25/12/2026, Claude tự duyệt theo A13)
 
 - Hàng nút không đủ chỗ thì xếp hai hàng, nút chính nằm trên như bản xếp dọc của Figma. Có phần chữ ở đầu chân hộp thoại thì phần đó xuống dòng trước, còn dưới 160 px mới lên hàng riêng.
+
+## Bàn phím ảo của điện thoại (25/12/2026, Claude tự duyệt theo A13)
+
+- Bàn phím ảo chỉ làm thấp `visualViewport`: `100dvh` và `position: fixed` không đổi. Hộp thoại đứng giữa màn hình (như shadcn) nên mất phần chân, có khi mất cả ô đang gõ.
+- `DialogViewport` bọc quanh khung (có sẵn trong `DialogContent`), dùng `useVisibleArea` ở `registry/healing/lib/visible-area.ts` (mục registry `visible-area`). Hook ghi `--visible-top`, `--visible-height`, `data-keyboard-open`, `data-short` lên phần tử bọc; khung bên trong đọc bằng CSS. Lúc không có bàn phím thì không có biến nào, hộp thoại y như cũ.
+- Khoảng còn thấy tính cả độ lệch `offsetTop`: iPhone đẩy màn hình lên để lộ ô đang gõ. Người dùng phóng to bằng hai ngón (trên 1,2 lần) thì khung đứng yên; iPhone tự phóng nhẹ khi ô có chữ 14 px thì vẫn tính.
+- Ô đang gõ (kèm nhãn nếu đủ chỗ) được cuộn vào chỗ thấy khi bàn phím mở, đổi cỡ, đóng và khi chuyển sang ô khác. Trang chỉ trôi thì không cuộn hộ.
+- Khoảng còn thấy dưới 24rem, màn ngang dưới 20rem (máy nhỏ mở bàn phím, phóng to 400%): cả hộp thoại cuộn chung. Có cột phụ xếp trên nội dung thì chỉ cần bàn phím mở là cuộn chung.
+- `DialogBody` không bắt buộc: thiếu nó mà nội dung dài hơn màn hình thì khung tự cuộn, trước đó phần dưới bị cắt.
+- Không dùng `Drawer.VirtualKeyboardProvider` của Base UI: tài liệu chỉ ghi cho Drawer, phần xử lý chạm phụ thuộc `Drawer.Viewport`. Drawer vẫn dùng phần này.
+- Chưa thử trên máy thật. Trang thử: `/review/dialog-keyboard`.

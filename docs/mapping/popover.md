@@ -21,7 +21,7 @@ Rộng 320, padding spacing-xl 12, các phần cách spacing-lg 10, bo radius-xl
 | 5 | Nội dung | children tự do | slot content (showContent) | children tự do giữa mô tả và chân. |
 | 6 | Mũi tên | không có | arrow none · top · bottom · left · right | `arrow` boolean; cạnh theo `side` (Base UI Arrow). Figma arrow=top tương ứng side bottom. |
 | 7 | Kích thước, style | w-72, style của shadcn | 320, p 12, gap 10, radius-xl, shadow-lg | Theo Figma; `max-w` vừa màn nhỏ. |
-| 8 | Vị trí, hành vi | side bottom, offset 4 | | side bottom, align center, cách 8 (có arrow 12); tự lật; Esc, bấm ngoài đóng; focus vào khung khi mở, trả về nút khi đóng (Base UI). Hiệu ứng mờ, thu 95% 150 ms; tắt khi giảm chuyển động. `positionMethod="fixed"` của Base UI: cho nút mở đứng yên theo màn hình (nút nổi). |
+| 8 | Vị trí, hành vi | side bottom, offset 4 | | side bottom, align center, cách 8 (có arrow 12); tự lật; Esc, bấm ngoài đóng; focus vào khung khi mở, trả về nút khi đóng (Base UI). Hiệu ứng mờ, thu 95% 150 ms; tắt khi giảm chuyển động. `positionMethod="fixed"` của Base UI: cho nút mở đứng yên theo màn hình (nút nổi). `sticky` của Base UI (25/12/2026): trên dưới nút đều thiếu chỗ thì khung đè lên nút để hiện trọn; mặc định tắt như shadcn vì khung bật `sticky` không trôi theo nút khi cuộn trang. Date picker và các bảng màu bật sẵn. |
 
 ## Prop
 

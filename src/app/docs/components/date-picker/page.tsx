@@ -199,7 +199,7 @@ export default function DatePickerPage() {
             level={3}
             id="modal"
             title="Modal"
-            note="presentation modal (Figma Date picker modal): cùng nội dung, hộp thoại giữa màn hình có nền mờ; dùng khi không đủ chỗ thả xuống."
+            note="presentation modal (Figma Date picker modal): cùng nội dung, hộp thoại giữa màn hình có nền mờ; dùng khi không đủ chỗ thả xuống. Gõ ngày trên điện thoại thì hộp thoại đứng phía trên bàn phím ảo."
           >
             <DatePickerModalDemo />
           </Section>

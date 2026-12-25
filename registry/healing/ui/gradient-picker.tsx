@@ -22,6 +22,7 @@ import {
   wrapAngle,
 } from "@/registry/healing/lib/fill"
 import { useLabels } from "@/registry/healing/lib/labels"
+import { useMediaQuery } from "@/registry/healing/lib/media-query"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonUtility } from "@/registry/healing/ui/button-utility"
 import {
@@ -727,13 +728,9 @@ function StopSwatch({
   onValueChange: (color: string) => void
 }) {
   // Điện thoại: hai bên không đủ chỗ, bảng màu nằm đè lên và hiện trọn; màn rộng: nằm bên cạnh để vẫn thấy gradient.
-  const [narrow, setNarrow] = React.useState(false)
+  const narrow = useMediaQuery("(max-width: 767px)")
   return (
-    <PopoverPrimitive.Root
-      onOpenChange={(open) => {
-        if (open) setNarrow(!window.matchMedia("(min-width: 768px)").matches)
-      }}
-    >
+    <PopoverPrimitive.Root>
       <PopoverPrimitive.Trigger
         data-slot="gradient-picker-stop-trigger"
         aria-label={label}

@@ -112,6 +112,7 @@ export default function CommandMenuPage() {
           <li>Nhóm có role group, tên theo tiêu đề. Hết kết quả: CommandMenuEmpty là role status nên trình đọc màn hình báo.</li>
           <li>Hộp thoại có tên (mặc định &quot;Commands&quot;). Phím tắt mở do trang tự bắt; tránh trùng phím của trình duyệt.</li>
           <li>Icon và phím tắt trong mục chỉ trang trí; tên lệnh là chữ của mục.</li>
+          <li>Điện thoại mở bàn phím ảo: hộp thoại nằm trọn phía trên bàn phím, danh sách co lại và cuộn tới được kết quả cuối.</li>
         </>
       }
       comparison={<ComparisonList current="command-menu" items={COMPARE} />}

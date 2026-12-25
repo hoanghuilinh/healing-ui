@@ -19,6 +19,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
   - Khi cập nhật, cần để ý: Date input, Time picker nằm trong Field có `name` nay gửi ngày giờ như trên, trước đây gửi chữ đang hiện. `name` của Tag input gửi các thẻ, trước đây gửi chữ đang gõ dở. Ô chữ đặt cạnh một lựa chọn (ô "Khác" trong Radio group) cần Field riêng thì mới gửi giá trị. Color picker popover `trigger="select"` trong Field dùng nhãn của Field, không vẽ nhãn riêng.
 - **Tên đặt thẳng lên component**: `aria-label`, `aria-labelledby`, `aria-describedby` trên Number input, Slider hai núm, Image upload tới đúng phần người dùng chạm vào. Trước đây các tên này nằm ở khung ngoài, trình đọc màn hình không đọc. Search bar lấy tên từ nhãn; trước đây `placeholder` đè lên nhãn.
 - **Input group**: icon lỗi 16 px ở mọi cỡ như Figma (trước đây 20 ở `sm`, `md`, `lg`). **Combobox** chọn nhiều: kính lúp, phím tắt, icon lỗi đứng giữa hàng đầu khi thẻ xuống nhiều hàng.
+- **Blocks**: nút lùi, tới của `testimonial-14`, `testimonial-16`, `team-08`, `team-12` nhảy thẳng tới thẻ khi người dùng bật giảm chuyển động (trước đây vẫn trượt).
 - **Blocks**: ô số điện thoại của `contact-02`, `contact-09` đến `contact-12`, `hero-15` nằm trong Field như các ô khác, nên thêm gợi ý hay câu lỗi không phải tự nối.
 - **Event calendar**, **Time slot picker**: chọn bố cục theo bề rộng của chính khung, không chỉ theo màn hình, nên đặt trong cột hẹp trên màn rộng thì tự dùng bản gọn. Trên điện thoại hiện đúng bản gọn ngay từ đầu; trước đây vẽ bản máy tính rồi mới đổi. Tên sự kiện dài xuống dòng, giờ hiện đủ hoặc ẩn hẳn.
 - **Tabs**: đi bằng phím mũi tên trong một hàng dài, tab đang focus luôn hiện trọn (trước đây có thể khuất sau mép). `scrollButtons`: nút nằm trong rãnh ở kiểu `track`, không làm hàng cao thêm, và lần bấm cuối đi tới hết hàng.
@@ -43,6 +44,10 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
   - Mở bằng phím hay chuột thì đứng ngay ở ngày đang chọn, chưa chọn thì hôm nay. Trước đây đứng ở nút lùi tháng.
   - `align` chọn mép canh của lịch. Trong Field, nút rộng hết cột, chữ nằm bên trái và lịch canh mép trái như các ô khác; ngoài Field vẫn canh mép phải của nút.
   - Tên đọc của nút gồm nhãn và ngày đang chọn ("Due date Oct 8, 2026"); trước đây nhãn thay mất ngày. `id` để `Label htmlFor` trỏ tới.
+- **Calendar**, **Date picker**: ô ngày co theo khung. Trước đây trên màn 320 px (cũng là khi phóng to 400%), Date picker mất cột Chủ nhật và nút tháng sau. Hai tháng cạnh nhau mà không đủ chỗ thì xếp dọc.
+- **Date picker**, **Color picker**, Color input, `InlineFieldColor`: nút mở nằm giữa màn điện thoại, trên dưới đều không đủ chỗ thì khung nằm đè lên nút để hiện trọn. Trước đây lịch thò xuống dưới mép màn, phải cuộn trang mới thấy nút Apply; bảng màu thì bị ép còn hơn một nửa.
+  - Màn thấp (điện thoại xoay ngang): lịch cuộn bên trong, Cancel và Apply luôn thấy.
+  - **Popover**: `PopoverContent` nhận `sticky` để khung cao của bạn cũng làm được như vậy.
 - **Calendar**: thêm `mode="multiple"` (chọn nhiều ngày rời, `max` giới hạn số ngày), `numberOfMonths` nhận số bất kỳ, `onPeriodClick` để mở bộ chọn tháng năm của bạn. Khi cập nhật, cần để ý:
   - `fromYear`, `toYear` nay là giới hạn thật: tới hai đầu thì nút tháng khoá, phím không đi quá (trước đây chỉ rút gọn danh sách năm).
   - Tên đọc của ngày đang chọn thêm ", selected". Test tìm ngày bằng tên chính xác thì cần thêm phần này.
@@ -50,6 +55,10 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 - **Drawer**: tấm trượt trên điện thoại có đủ kiểu phần đầu. `DrawerHeader type`: `default`, `centered`, `featured` (icon lớn), `large-title`, `media` (ảnh phủ tới đỉnh tấm trượt, tay nắm nằm trên ảnh), kèm `icon`, `onBack`, `leading`, `actions`. Danh sách chọn trong tấm trượt: `DrawerActionItem` thêm `description`, `selected`, `chevron`; `DrawerActionGroup variant="plain"`. Mở ra thì focus vào dòng đang chọn.
 - **Drawer**: kéo bằng ngón tay thì ngăn đi đúng bằng ngón tay (trước đây nhanh gấp đôi). Ô nhập, nút nằm thẳng trong `DrawerBody` không còn bị ép lùn trên màn thấp. Nếu bạn tự thêm class `translate-*` cho `DrawerContent`, đổi sang `[transform:…]`.
 - **Chip group** `layout="scroll"`: chip đang chọn luôn được cuộn vào khung.
+- **Dialog**, **Alert dialog**, **Command menu**, Date picker và Color picker dạng hộp thoại: trên điện thoại, khung nằm trọn phía trên bàn phím ảo và ô đang gõ luôn thấy. Trước đây bàn phím che phần dưới, có khi che cả ô đang gõ. Phần đo là mục registry `visible-area`, tự cài cùng.
+  - Màn quá thấp (máy nhỏ đang mở bàn phím, phóng to 400%) thì tiêu đề và nút cuộn cùng nội dung, phần giữa không còn bị ép thành một khe.
+  - Hộp thoại không dùng `DialogBody` mà dài hơn màn hình thì tự cuộn; trước đây phần dưới bị cắt.
+  - Tự dựng khung bằng `Dialog.Popup` của Base UI: bọc trong `DialogViewport`.
 - **Dialog**: `aside` cùng `DialogAside` đặt ảnh hoặc danh sách bước bên cạnh nội dung. Hộp thoại hẹp thì phần này tự lên trên.
 - **Context menu** trên điện thoại: `preview` hiện thẻ xem trước nội dung khi nhấn giữ, nền sau mờ đi; `material="glass"` cho menu kính. Menu trên điện thoại nay có viền ở giao diện tối (trước đây chìm vào nền).
 - **Menu**: `MenuCheckboxItem indicator="switch"` cho dòng bật, tắt một thiết lập có hiệu lực ngay.

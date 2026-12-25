@@ -11,6 +11,7 @@ import {
 } from "@healing-icons/react"
 
 import { useLabels } from "@/registry/healing/lib/labels"
+import { smoothScroll, useReducedMotion } from "@/registry/healing/lib/media-query"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Carousel theo Figma Carousel 17010:24574, Carousel image 1253:237, Pagination dot group 1111:38
@@ -77,17 +78,6 @@ function useCarousel() {
   const ctx = React.useContext(CarouselContext)
   if (!ctx) throw new Error("useCarousel must be used inside <Carousel>.")
   return ctx
-}
-
-function prefersReducedMotion() {
-  return typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
-}
-
-const REDUCED_QUERY = "(prefers-reduced-motion: reduce)"
-function subscribeReduced(onChange: () => void) {
-  const mq = window.matchMedia?.(REDUCED_QUERY)
-  mq?.addEventListener("change", onChange)
-  return () => mq?.removeEventListener("change", onChange)
 }
 
 type CarouselProps = Omit<React.ComponentProps<"section">, "onSelect"> & {
@@ -214,7 +204,7 @@ function Carousel({
       const stops = getStops()
       if (!vp || !stops.length) return
       const i = Math.min(Math.max(index, 0), stops.length - 1)
-      const behavior = prefersReducedMotion() ? "auto" : "smooth"
+      const behavior = smoothScroll()
       vp.scrollTo(vertical ? { top: stops[i], behavior } : { left: stops[i], behavior })
       if (speak) setAnnounce(labels.slide(i + 1, stops.length))
     },
@@ -222,7 +212,7 @@ function Carousel({
   )
 
   // Tự chạy: playing là ý người dùng (nút); hover, focus chỉ tạm dừng. Giảm chuyển động thì mặc định không chạy.
-  const reducedMotion = React.useSyncExternalStore(subscribeReduced, prefersReducedMotion, () => false)
+  const reducedMotion = useReducedMotion()
   const [userPlaying, setUserPlaying] = React.useState<boolean | null>(null)
   const playing = Boolean(autoPlay) && (userPlaying ?? !reducedMotion)
   const [hovered, setHovered] = React.useState(false)

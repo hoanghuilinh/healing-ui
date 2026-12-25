@@ -4,6 +4,7 @@ import * as React from "react"
 import { ArrowDownIcon } from "@healing-icons/react"
 
 import { useLabels } from "@/registry/healing/lib/labels"
+import { smoothScroll } from "@/registry/healing/lib/media-query"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
 import { IconButton } from "@/registry/healing/ui/icon-button"
@@ -27,12 +28,6 @@ const LABELS = {
 
 // Cách mép chừng này vẫn tính là ở mép: vị trí cuộn bị làm tròn khi phóng to trang.
 const EDGE = 2
-
-/** Cuộn êm; người dùng tắt chuyển động thì nhảy thẳng tới nơi. */
-const smooth = (): ScrollBehavior =>
-  window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ? "instant"
-    : "smooth"
 
 type ScrollEdges = {
   atEnd: boolean
@@ -292,7 +287,7 @@ function createScroller(settings: Settings) {
     to: Goal["to"],
     options: { align?: Goal["align"]; behavior?: ScrollBehavior } = {}
   ) {
-    const { align = "start", behavior = smooth() } = options
+    const { align = "start", behavior = smoothScroll() } = options
     following = to === "end"
     goal = { to, align, behavior, state: "moving" }
     expire()
@@ -401,7 +396,7 @@ function createScroller(settings: Settings) {
     const next: Goal = {
       to: row,
       align: "turn",
-      behavior: smooth(),
+      behavior: smoothScroll(),
       state: "waiting",
     }
     goal = next

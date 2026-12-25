@@ -7,6 +7,7 @@ import { LayoutSidebarIcon } from "@healing-icons/react"
 
 import { InlineText, ONE_LINE } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
+import { useMediaQuery } from "@/registry/healing/lib/media-query"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonUtility, type ButtonUtilityProps } from "@/registry/healing/ui/button-utility"
 import { Drawer, DrawerContent, DrawerTitle } from "@/registry/healing/ui/drawer"
@@ -54,18 +55,6 @@ function useSidebar() {
   return ctx
 }
 
-function useIsMobile(query: string) {
-  const [mobile, setMobile] = React.useState(false)
-  React.useEffect(() => {
-    const mq = window.matchMedia(query)
-    const update = () => setMobile(mq.matches)
-    update()
-    mq.addEventListener("change", update)
-    return () => mq.removeEventListener("change", update)
-  }, [query])
-  return mobile
-}
-
 type SidebarProviderProps = React.ComponentProps<"div"> & {
   /** Mở rộng lúc đầu (không điều khiển). Mặc định true. */
   defaultOpen?: boolean
@@ -94,7 +83,7 @@ function SidebarProvider({
   children,
   ...props
 }: SidebarProviderProps) {
-  const isMobile = useIsMobile(DRAWER_QUERY[drawerBelow])
+  const isMobile = useMediaQuery(DRAWER_QUERY[drawerBelow])
   const [openMobile, setOpenMobile] = React.useState(false)
   const [openState, setOpenState] = React.useState(defaultOpen)
   const open = openProp ?? openState

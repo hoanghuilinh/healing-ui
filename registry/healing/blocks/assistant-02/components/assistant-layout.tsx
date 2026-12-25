@@ -10,6 +10,7 @@ import { AssistantPanel } from "@/registry/healing/blocks/assistant-02/component
 import { LAUNCH } from "@/registry/healing/blocks/assistant-02/components/launch"
 import { answerAboutPage } from "@/registry/healing/blocks/assistant-02/components/page-answers"
 import { EMPTY_DRAFT } from "@/registry/healing/blocks/chat-01/components/picked-files"
+import { useMediaQuery } from "@/registry/healing/lib/media-query"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -28,20 +29,6 @@ import {
 // Trợ lý AI cạnh trang: từ 1024 px là bảng bên phải, trang vẫn dùng được; hẹp hơn là ngăn kéo phủ lên trang.
 // Hội thoại và chữ đang gõ còn nguyên khi đóng, mở lại hay đổi cỡ màn hình.
 
-const WIDE = "(min-width: 1024px)"
-
-function useWide() {
-  return React.useSyncExternalStore(
-    (onChange) => {
-      const query = window.matchMedia(WIDE)
-      query.addEventListener("change", onChange)
-      return () => query.removeEventListener("change", onChange)
-    },
-    () => window.matchMedia(WIDE).matches,
-    () => true
-  )
-}
-
 type AssistantLayoutProps = {
   /** Bảng bên phải mở sẵn khi vào trang; ngăn kéo thì luôn đợi bấm. */
   defaultOpen?: boolean
@@ -52,7 +39,7 @@ export function AssistantLayout({
   defaultOpen = true,
   children,
 }: AssistantLayoutProps) {
-  const wide = useWide()
+  const wide = useMediaQuery("(min-width: 1024px)", true)
   const assistant = useAssistant(answerAboutPage)
   const [draft, setDraft] = React.useState(EMPTY_DRAFT)
   const [panelOpen, setPanelOpen] = React.useState(defaultOpen)

@@ -8,6 +8,7 @@ import {
   useFieldDisabled,
 } from "@/registry/healing/lib/field-scope"
 import { SHARE_ROW } from "@/registry/healing/lib/inline-text"
+import { reducedMotion } from "@/registry/healing/lib/media-query"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Figma Wheel picker (14619:3196), Wheel picker column (14619:3135). Bảng ánh xạ: docs/mapping/wheel-picker.md.
@@ -25,9 +26,6 @@ const COAST = 750
 const NOTCH = 32
 /** Nhích dưới chừng này px vẫn tính là bấm. */
 const TAP = 4
-
-const reducedMotion = () =>
-  window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
 type Drag = {
   /** Chỗ bắt đầu kéo, mép trên của cột, chiều cao một hàng (px). */

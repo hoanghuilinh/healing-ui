@@ -208,6 +208,7 @@ function PickerPopoverParts({
           align={align ?? (isSelect ? "start" : "end")}
           sideOffset={8}
           collisionPadding={8}
+          sticky
           className="isolate z-50"
         >
           <PopoverPrimitive.Popup

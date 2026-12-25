@@ -213,7 +213,10 @@ const alongBar = (at: number) =>
 /** Đặt lên mọi vùng kéo: trong Drawer dạng sheet, vuốt ở đây là kéo màu chứ không kéo ngăn xuống. */
 const DRAG_AREA = { "data-base-ui-swipe-ignore": "" }
 
-/** Bảng nằm trong popover: màn hẹp hoặc thấp hơn bảng thì bảng co lại và cuộn bên trong, không tràn ra ngoài. */
+/**
+ * Bảng nằm trong popover, đi cùng `sticky` của Positioner: trên dưới nút đều thiếu chỗ thì khung nằm đè lên nút để bảng vẫn hiện
+ * trọn; màn hẹp hoặc thấp hơn cả bảng thì bảng co lại và cuộn bên trong, không tràn ra ngoài.
+ */
 const PICKER_FIT_SCREEN =
   "max-h-(--available-height) max-w-(--available-width) overflow-y-auto *:shrink-0"
 

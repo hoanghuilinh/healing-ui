@@ -6,8 +6,16 @@ import { CalendarIcon, ClockIcon } from "@healing-icons/react"
 
 import { FieldOwner, type FieldLink } from "@/registry/healing/lib/field-scope"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
+import {
+  reducedMotion,
+  useMediaQuery,
+} from "@/registry/healing/lib/media-query"
 import { isoDateText, isoRangeText } from "@/registry/healing/lib/time"
 import { cn } from "@/registry/healing/lib/utils"
+import {
+  VISIBLE_CENTER,
+  VISIBLE_MAX_HEIGHT,
+} from "@/registry/healing/lib/visible-area"
 import { Button } from "@/registry/healing/ui/button"
 import { Calendar, type DateRange } from "@/registry/healing/ui/calendar"
 import { Chip, ChipGroup } from "@/registry/healing/ui/chip"
@@ -17,6 +25,7 @@ import {
   DialogOverlay,
   DialogPortal,
   DialogTrigger,
+  DialogViewport,
 } from "@/registry/healing/ui/dialog"
 import {
   Drawer,
@@ -173,19 +182,6 @@ const sameDay = (a?: Date, b?: Date) =>
 const daysBetween = (from: Date, to: Date) => {
   const day = (d: Date) => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())
   return (day(to) - day(from)) / 86400000 + 1
-}
-
-/** true khi màn hình khớp query, mặc định từ desktop (1024) trở lên; lần vẽ đầu (server) coi là desktop. Range hai tháng rộng 808 nên tablet dùng một tháng (Figma modal: tablet dùng bản mobile). */
-function useWide(query = "(min-width: 1024px)") {
-  return React.useSyncExternalStore(
-    (cb) => {
-      const mq = window.matchMedia(query)
-      mq.addEventListener("change", cb)
-      return () => mq.removeEventListener("change", cb)
-    },
-    () => window.matchMedia(query).matches,
-    () => true
-  )
 }
 
 type DatePickerBaseProps = {
@@ -440,7 +436,7 @@ function SingleSheet({
     if (height === undefined) return
     turn.current.height = undefined
     el.querySelector<HTMLElement>(`[data-period=${period}]`)?.focus()
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    if (reducedMotion()) return
     el.animate(
       [{ flexBasis: `${height}px` }, { flexBasis: `${el.offsetHeight}px` }],
       { duration: 300, easing: "cubic-bezier(0.32, 0.72, 0, 1)" }
@@ -584,8 +580,9 @@ function DatePickerRoot(props: DatePickerProps) {
     onOpenChange?.(next)
   }
 
-  const wide = useWide()
-  const tablet = useWide("(min-width: 768px)")
+  // Range hai tháng rộng 808 nên tablet dùng một tháng (Figma modal: tablet dùng bản mobile).
+  const wide = useMediaQuery("(min-width: 1024px)", true)
+  const tablet = useMediaQuery("(min-width: 768px)", true)
   const fmt = React.useMemo(
     () =>
       new Intl.DateTimeFormat(locale, {
@@ -781,7 +778,7 @@ function DatePickerRoot(props: DatePickerProps) {
       value={time ?? null}
       onValueChange={(v) => setTime(v as string)}
     >
-      <SelectTrigger aria-label={labels.time} className="w-70">
+      <SelectTrigger aria-label={labels.time} className="w-70 max-w-full">
         <ClockIcon aria-hidden="true" className="size-4 text-fg-quaternary" />
         <SelectValue placeholder={labels.selectTime} />
       </SelectTrigger>
@@ -979,7 +976,7 @@ function DatePickerRoot(props: DatePickerProps) {
             </div>
           </div>
         </div>
-        <div className="flex items-center justify-between gap-xl p-2xl shadow-[inset_0_1px_0_var(--color-border-secondary)] forced-colors:border-t">
+        <div className="sticky bottom-[min(0px,var(--stick))] z-1 flex items-center justify-between gap-xl bg-primary p-2xl shadow-[inset_0_1px_0_var(--color-border-secondary)] forced-colors:border-t">
           <div className="flex items-center gap-xl">{dateField("w-32")}</div>
           <div className="flex items-center gap-xl">{footerButtons}</div>
         </div>
@@ -1012,7 +1009,7 @@ function DatePickerRoot(props: DatePickerProps) {
             })}
           </ul>
         ) : null}
-        <div className="flex flex-col">
+        <div className="flex min-w-0 flex-col">
           {range ? (
             <Calendar
               {...calendar}
@@ -1022,7 +1019,7 @@ function DatePickerRoot(props: DatePickerProps) {
               onSelect={setDraft}
               month={month}
               onMonthChange={setMonth}
-              className="gap-0 *:data-[slot=calendar-month]:box-content *:data-[slot=calendar-month]:px-4xl *:data-[slot=calendar-month]:py-3xl [&>[data-slot=calendar-month]+[data-slot=calendar-month]]:shadow-[inset_1px_0_0_var(--color-border-secondary)] forced-colors:[&>[data-slot=calendar-month]+[data-slot=calendar-month]]:border-l"
+              className="gap-0 *:data-[slot=calendar-month]:w-82 *:data-[slot=calendar-month]:px-4xl *:data-[slot=calendar-month]:py-3xl [&>[data-slot=calendar-month]+[data-slot=calendar-month]]:shadow-[inset_1px_0_0_var(--color-border-secondary)] forced-colors:[&>[data-slot=calendar-month]+[data-slot=calendar-month]]:border-l"
             />
           ) : (
             <div className="flex flex-col gap-2xl px-4xl py-3xl">
@@ -1033,7 +1030,7 @@ function DatePickerRoot(props: DatePickerProps) {
                 month={month}
                 onMonthChange={setMonth}
               />
-              <div className="flex w-70 flex-col gap-xl">
+              <div className="flex w-70 max-w-full flex-col gap-xl">
                 <div className="flex items-center gap-xl">
                   {dateField("flex-1")}
                 </div>
@@ -1043,7 +1040,8 @@ function DatePickerRoot(props: DatePickerProps) {
           )}
           <div
             className={cn(
-              "flex w-0 min-w-full items-center gap-xl p-2xl shadow-[inset_0_1px_0_var(--color-border-secondary)] forced-colors:border-t",
+              // Màn thấp (điện thoại xoay ngang): lịch cuộn, chân có nút Apply luôn thấy.
+              "sticky bottom-[min(0px,var(--stick))] z-1 flex w-0 min-w-full items-center gap-xl bg-primary p-2xl shadow-[inset_0_1px_0_var(--color-border-secondary)] forced-colors:border-t",
               range &&
                 "flex-col items-stretch desktop:flex-row desktop:items-center desktop:justify-between"
             )}
@@ -1117,8 +1115,26 @@ function DatePickerRoot(props: DatePickerProps) {
         </div>
       </div>
     )
+  // Viền vẽ trên nội dung: chân bảng có nền riêng nên không che mất nó.
   const shell =
-    "overflow-hidden rounded-2xl bg-primary text-sm text-primary shadow-xl inset-ring inset-ring-(--color-border-secondary-alt) outline-none"
+    "flex flex-col overflow-hidden rounded-2xl bg-primary text-sm text-primary shadow-xl outline-none after:pointer-events-none after:absolute after:inset-0 after:z-2 after:rounded-[inherit] after:inset-ring after:inset-ring-(--color-border-secondary-alt)"
+  const body = (
+    <div
+      className={cn(
+        // Chân bảng cao --foot (một, hai, ba hàng). Ngoài chân còn từ 10rem cho lịch thì --stick dương: chân đứng yên, vùng cuộn
+        // chừa chỗ cho nó để phần tử đang focus không nằm bên dưới. Thấp hơn nữa (phóng to 400%, bàn phím ảo trên máy nằm
+        // ngang) thì --stick âm: chân cuộn cùng lịch.
+        "min-h-0 scroll-pb-[clamp(0px,var(--stick),var(--foot))] overflow-x-hidden overflow-y-auto [--stick:calc((var(--room)-var(--foot)-10rem)*99)]",
+        !range || wide
+          ? "[--foot:--spacing(17)]"
+          : presets
+            ? "[--foot:--spacing(41)]"
+            : "[--foot:--spacing(29)]"
+      )}
+    >
+      {panel}
+    </div>
+  )
   // Mở ra là đứng ở ngày đang chọn (chưa chọn thì hôm nay), phím mũi tên đi được ngay: mẫu hộp chọn ngày của WAI-ARIA. Mở bằng chạm
   // thì focus nằm ở khung, như mọi phần nổi của Base UI.
   const firstFocus = (openedBy: string) =>
@@ -1135,21 +1151,27 @@ function DatePickerRoot(props: DatePickerProps) {
         {formInputs(link)}
         <DialogPortal>
           <DialogOverlay />
-          <DialogPrimitive.Popup
-            ref={popup}
-            initialFocus={firstFocus}
-            data-slot="date-picker-content"
-            aria-label={dialogLabel}
-            onFocus={link.frame.onFocus}
-            onBlur={link.frame.onBlur}
-            className={cn(
-              shell,
-              "fixed top-1/2 left-1/2 z-50 max-h-[calc(100dvh-2rem)] max-w-[calc(100vw-2rem)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto",
-              "transition-[opacity,scale] duration-150 data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none"
-            )}
-          >
-            {panel}
-          </DialogPrimitive.Popup>
+          <DialogViewport>
+            <DialogPrimitive.Popup
+              ref={popup}
+              initialFocus={firstFocus}
+              data-slot="date-picker-content"
+              aria-label={dialogLabel}
+              onFocus={link.frame.onFocus}
+              onBlur={link.frame.onBlur}
+              className={cn(
+                shell,
+                // w-max: khung neo ở giữa màn nên trình duyệt chỉ tính nửa bề ngang màn cho nó.
+                "fixed left-1/2 z-50 w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 -translate-y-1/2",
+                VISIBLE_CENTER,
+                VISIBLE_MAX_HEIGHT,
+                "[--room:calc(var(--visible-height,100dvh)-2rem)]",
+                "transition-[opacity,scale] duration-150 data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none"
+              )}
+            >
+              {body}
+            </DialogPrimitive.Popup>
+          </DialogViewport>
         </DialogPortal>
       </Dialog>
     ))
@@ -1163,16 +1185,17 @@ function DatePickerRoot(props: DatePickerProps) {
         ref={popup}
         initialFocus={firstFocus}
         align={align ?? (link.linked ? "start" : "end")}
+        sticky
         data-slot="date-picker-content"
         aria-label={dialogLabel}
         onFocus={link.frame.onFocus}
         onBlur={link.frame.onBlur}
         className={cn(
           shell,
-          "w-auto max-w-[calc(100vw-2rem)] gap-0 border-0 p-0"
+          "max-h-(--available-height) w-auto max-w-[calc(100vw-2rem)] gap-0 border-0 p-0 [--room:var(--available-height)]"
         )}
       >
-        {panel}
+        {body}
       </PopoverContent>
     </Popover>
   ))

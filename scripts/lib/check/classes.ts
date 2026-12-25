@@ -79,11 +79,11 @@ export const check: Check = {
     for (const dir of DIRS) walk(join(root, dir), files)
     const code = files.filter((f) => /\.tsx?$/.test(f) && !f.includes("/generated/"))
 
-    // Biến khai báo trong CSS của hệ thống và biến component tự đặt ("--x": …, [--x:…]).
+    // Biến khai báo trong CSS của hệ thống và biến component tự đặt ("--x": …, [--x:…], setProperty("--x", …)).
     const vars = new Set<string>()
     for (const f of files.filter((f) => f.endsWith(".css")))
       for (const m of readFileSync(f, "utf8").matchAll(/(--[\w-]+)\s*:/g)) vars.add(m[1])
-    for (const f of code) for (const m of readFileSync(f, "utf8").matchAll(/["'`[](--[\w-]+)["'`]?\]?\s*:/g)) vars.add(m[1])
+    for (const f of code) for (const m of readFileSync(f, "utf8").matchAll(/["'`[](--[\w-]+)["'`]?\]?\s*:|\bset(?:Property)?\(\s*["'`](--[\w-]+)/g)) vars.add(m[1] ?? m[2])
 
     for (const file of code) {
       const text = readFileSync(file, "utf8")

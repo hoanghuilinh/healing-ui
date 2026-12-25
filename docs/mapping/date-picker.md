@@ -41,3 +41,10 @@ Claude tự duyệt theo A13. Đo trên Figma: single 506 + 34 vùng an toàn, m
 - `id`, `required` (trong Field): thêm mới. Khoảng ngày mới có một đầu thì báo thiếu đầu còn lại.
 - Trong Field dọc nút rộng hết cột như Input, chữ nằm bên trái. Bấm nhãn đưa focus vào nút, không mở lịch.
 - Mở dropdown, modal bằng phím hay chuột thì focus vào ngay ngày đang chọn, chưa chọn thì hôm nay (mẫu hộp chọn ngày của WAI-ARIA). Trước đó focus vào nút lùi tháng, tooltip của nút che mất nút mở. Mở bằng chạm và sheet: focus ở khung, như mọi phần nổi của Base UI.
+
+## Vừa mọi màn hình (25/12/2026, Claude tự duyệt theo A13)
+
+- Màn 320 px: lịch co theo khung (xem calendar.md), ô chọn giờ co theo cột.
+- Điện thoại dọc, nút nằm giữa màn: trên dưới đều không đủ 504 px. Trước đó khung thò xuống dưới mép màn 200 px, phải cuộn trang mới thấy Apply; nay `sticky` đẩy khung vào trong màn, đè lên nút. Đủ chỗ ở một phía thì vẫn thả xuống hoặc lật lên như cũ.
+- Màn thấp hơn khung (điện thoại xoay ngang, hộp thoại lúc bàn phím ảo mở): lịch cuộn, chân có Cancel, Apply đứng yên. `scroll-padding` bằng chiều cao chân để đi bằng phím không tới một ngày đang nằm dưới chân. Ngoài chân mà không còn 10rem cho lịch (phóng to 400%) thì chân cuộn cùng lịch.
+- Viền của khung vẽ bằng lớp `after:` phía trên nội dung, vì chân đứng yên cần nền riêng.
