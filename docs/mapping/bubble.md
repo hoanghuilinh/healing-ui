@@ -1,6 +1,6 @@
 # Bubble: bảng ánh xạ Figma, code
 
-Đọc [Bubble 18388:4346](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18388-4346) (type 3 × sent 2 × position 4) và [Reaction button 1244:298](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1244-298). shadcn không có (AI Elements có Message). Không dựa trên Base UI: chỉ là khung trình bày, nút cảm xúc là button thường có aria-pressed.
+Đọc [Bubble 18388:4346](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=18388-4346) (type 3 × sent 2 × position 4) và [Reaction button 1244:298](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1244-298). Không dựa trên Base UI: chỉ là khung trình bày, nút cảm xúc là button thường có aria-pressed.
 
 **Trạng thái: Stable** (Claude tự duyệt theo A13, 17/12/2026). Figma CS-131. Trang so Figma và code: https://claude.ai/artifact/W6GDLi5ycAswBoWb3jHk3Y (sửa giờ canh phải; ba chấm, chữ, góc khớp).
 
@@ -32,3 +32,11 @@
 - Bảng mapping cũ ghi `BubbleContent`; bỏ vì nội dung là children, thêm phần con không giúp gì.
 - Reaction button không tách file riêng: chỉ dùng trong Bubble, đặt tên `BubbleReaction` cho dễ tìm.
 - Reaction picker (18387:3930) là `BubbleReactionPicker` (Base UI Toolbar): đo cao 48, đệm 4, khe 2, ô 40, icon 24, rộng 300 với 6 ô và nút +. Vị trí nổi do nơi dùng quyết (Popover, Mobile context menu). Stable, trang so https://claude.ai/artifact/1PjZMJzW3S9GFVKrxUcQZ6.
+
+## So lại với shadcn (26/12/2026, Claude tự duyệt theo A13)
+
+Nguồn: `apps/v4/registry/bases/base/ui` của shadcn (không đổi từ 25/11/2026). shadcn có Bubble từ tháng 6/2026, bản ghi trước đây nói không có là sai.
+
+- Màu theo người gửi (`sent`), không có 7 variant như shadcn: Figma chỉ vẽ hai màu.
+- `BubbleGroup` lo tên, avatar, trạng thái, góc bo theo vị trí; shadcn để tên và avatar cho Message.
+- Thêm so với shadcn: `BubbleReaction` có số đếm và `aria-pressed`, `BubbleReactionPicker`, `type="typing"`, `type="media"`.

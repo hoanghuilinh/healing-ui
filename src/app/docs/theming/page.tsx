@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 
 import { CodeBlock, Section } from "@/components/DocSection"
+import { PageActions } from "@/components/PageActions"
 import { ThemeScope } from "@/components/ThemeScope"
 import { Badge } from "@/registry/healing/ui/badge"
 import { Button } from "@/registry/healing/ui/button"
@@ -92,6 +93,7 @@ export default function ThemingPage() {
           </Link>
           .
         </p>
+        <PageActions />
       </header>
 
       <Section id="axes" title="Các trục chủ đề">

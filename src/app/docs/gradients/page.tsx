@@ -4,6 +4,7 @@ import type { ReactNode } from "react"
 import { BookmarkIcon } from "@healing-icons/react"
 
 import { Section } from "@/components/DocSection"
+import { PageActions } from "@/components/PageActions"
 import { ThemeScope } from "@/components/ThemeScope"
 import gradientTokens from "@/lib/generated/gradient-tokens.json"
 import { cn } from "@/registry/healing/lib/utils"
@@ -123,6 +124,7 @@ export default function GradientsPage() {
           <code>--gradient-&lt;tên&gt;</code>). Dùng trong class:{" "}
           <code>bg-(image:--gradient-brand-600-500-90deg)</code>.
         </p>
+        <PageActions />
       </header>
 
       <ThemeScope>

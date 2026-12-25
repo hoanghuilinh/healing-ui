@@ -95,7 +95,13 @@ export default function AttachmentPage() {
         { name: "Attachments", rows: PROPS_LIST },
       ]}
       shadcnMap={ATTACHMENT_SHADCN_MAP}
-      shadcnDiff={<li>shadcn AI Elements không có Attachment riêng (tệp nằm trong PromptInput). Healing tách Attachment để dùng cả trong bong bóng đã gửi.</li>}
+      shadcnDiff={
+        <>
+          <li>shadcn ghép Attachment từ 8 phần con; Healing nhận tên, dung lượng, ảnh qua prop, vì Figma chỉ có hai kiểu thẻ (tệp, ảnh).</li>
+          <li>Tệp đang tải lên hoặc tải lỗi: shadcn đặt state trên Attachment, Healing dùng FileUploadItem (tiến độ, huỷ, thử lại).</li>
+          <li>Nhiều tệp thì xuống dòng, không cuộn ngang như AttachmentGroup: tệp nào cũng thấy ngay, không phải vuốt.</li>
+        </>
+      }
       figmaDiff={
         <>
           <li>Figma Prompt attachment và File upload item trùng vai trò; code giữ FileUploadItem (đã Stable, có tiến độ) và thêm Attachment cho tệp đã chọn, không tiến độ.</li>

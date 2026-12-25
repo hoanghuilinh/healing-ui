@@ -706,6 +706,47 @@ function hoverOff() {
   )
 }
 
+/**
+ * Biến thể trạng thái, cùng tên cùng nghĩa với shadcn/tailwind.css: :where() không thêm độ nặng, nên hover:, disabled: và className
+ * của nơi dùng vẫn thắng được. Để ở đây chứ không dựa vào file của shadcn: dự án chỉ có tokens.css thì Tailwind tự hiểu data-open:
+ * thành [data-open], nặng hơn một bậc, và component ra kết quả khác.
+ */
+function variants() {
+  const on = (name: string) => `[data-${name}]:not([data-${name}="false"])`
+  const states: [string, string[]][] = [
+    ...["open", "closed", "checked", "unchecked"].map((s): [string, string[]] => [s, [`[data-state="${s}"]`, on(s)]]),
+    ["selected", ['[data-selected="true"]']],
+    ["disabled", ['[data-disabled="true"]', on("disabled")]],
+    ["active", ['[data-state="active"]', on("active")]],
+    ...["horizontal", "vertical"].map((s): [string, string[]] => [s, [`[data-orientation="${s}"]`]]),
+  ]
+  return (
+    states
+      .map(([name, where]) => `@custom-variant data-${name} {\n${where.map((s) => `  &:where(${s})`).join(",\n")} {\n    @slot;\n  }\n}\n`)
+      .join("\n") +
+    `\n/* Tối: class .dark (next-themes) hoặc data-theme="dark" trên một khung con. */\n@custom-variant dark (&:is(.dark *, [data-theme="dark"] *));\n\n`
+  )
+}
+
+/**
+ * Kiểu nền của trang. Nằm trong @layer base nên luật cùng lớp trong globals.css (nạp sau) đổi được. Trỏ thẳng vào token, không qua
+ * class alias (bg-background, border-border): globals.css của dự án có thể đang gán lại các tên đó.
+ */
+function baseLayer() {
+  return `@layer base {
+  * {
+    border-color: var(--color-border-secondary);
+    outline-color: --alpha(var(--color-focus-ring) / 50%);
+  }
+  body {
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    font-family: var(--font-family-body);
+  }
+}
+`
+}
+
 // Lớp alias shadcn mỏng (tokens-plan mục 6): chỉ để khung shadcn, Base UI chạy; component Healing UI không dùng.
 // inline: class trỏ thẳng vào token Healing nên đổi chủ đề ở khung con vẫn đúng.
 const SHADCN: [string, string][] = [
@@ -745,7 +786,11 @@ files["aliases.css"] =
   ) +
   `@theme inline {\n` +
   SHADCN.map(([s, h]) => `  --color-${s}: var(--color-${h});`).join("\n") +
-  `\n  --radius: var(--radius-lg);\n}\n`
+  `\n  --radius: var(--radius-lg);\n}\n\n` +
+  `/* globals.css của create-next-app và shadcn có sẵn --color-background: var(--background): cho hai biến đó trỏ về token Healing. */\n` +
+  `:root, [data-theme], [data-brand], [data-neutral] {\n  --background: var(--color-bg-primary);\n  --foreground: var(--color-text-primary);\n}\n`
+
+files["base.css"] = header("Biến thể data-*, dark và kiểu nền mà component dựa vào") + variants() + baseLayer()
 
 // Chế độ tương phản cao: nạp cuối cùng để đè lên giá trị sáng, tối của color.css.
 files["forced-colors.css"] =
@@ -772,6 +817,7 @@ files["tokens.css"] =
     ...(gradients.length ? ["gradients"] : []),
     "theme",
     "aliases",
+    "base",
     "forced-colors",
   ]
     .map((f) => `@import "./${f}.css";`)

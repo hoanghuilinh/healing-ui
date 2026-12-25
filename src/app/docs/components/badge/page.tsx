@@ -11,6 +11,7 @@ import { BadgeRemoveDemo } from "@/components/BadgeRemoveDemo"
 import { BadgeFamilyComparison } from "@/components/BadgeFamilyComparison"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { BADGE_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Badge } from "@/registry/healing/ui/badge"
 import {
   BADGE_COLORS,
@@ -201,6 +202,14 @@ export default function BadgePage() {
         </>
       }
       api={[{ name: "Badge", rows: PROPS }]}
+      shadcnMap={BADGE_SHADCN_MAP}
+      shadcnDiff={
+        <>
+          <li>shadcn gộp kiểu khung và màu vào variant (6 giá trị), một cỡ; Healing tách type (6), color (12), size (3) theo Figma.</li>
+          <li>Badge không bấm được; shadcn cho render thành link. Cần bấm thì dùng Tag, Chip hoặc Link để có vùng chạm và trạng thái focus đúng.</li>
+          <li>Chấm, icon, cờ, avatar, nút xoá là prop, mỗi lần một thứ (TypeScript chặn truyền hai); shadcn đặt làm children.</li>
+        </>
+      }
       figmaDiff={
         <>
           <li>

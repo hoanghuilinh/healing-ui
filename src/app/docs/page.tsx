@@ -2,6 +2,8 @@ import type { Metadata } from "next"
 
 import Link from "next/link"
 
+import { PageActions } from "@/components/PageActions"
+import { BLOCKS } from "@/lib/blocks"
 import { COMPONENTS } from "@/lib/generated/components"
 
 export const metadata: Metadata = { title: "Introduction" }
@@ -19,6 +21,7 @@ export default function IntroductionPage() {
           &quot;[HL] Design System&quot;, để dev và designer dùng chung một
           nguồn.
         </p>
+        <PageActions />
       </header>
       <section className="flex flex-col gap-md" aria-labelledby="h-what">
         <h2 id="h-what" className="text-xl font-semibold">
@@ -45,7 +48,7 @@ export default function IntroductionPage() {
             <Link href="/docs/installation" className={LINK}>
               Installation
             </Link>
-            : cài token và component vào dự án Next.js.
+            : một lệnh cho dự án Next.js hoặc Vite, rồi thêm component khi cần.
           </li>
           <li>
             <Link href="/docs/colors" className={LINK}>
@@ -57,14 +60,25 @@ export default function IntroductionPage() {
             <Link href="/docs/components" className={LINK}>
               Components
             </Link>
-            : {ready} trên {COMPONENTS.length} component đã có trang; phần còn
-            lại ghi &quot;Coming soon&quot;.
+            : {ready} trang, mỗi trang có ví dụ, mã chép được và bảng props.
+          </li>
+          <li>
+            <Link href="/blocks" className={LINK}>
+              Blocks
+            </Link>
+            : {BLOCKS.length} khối và trang dựng sẵn từ component.
           </li>
           <li>
             <Link href="/docs/accessibility" className={LINK}>
               Accessibility
             </Link>
             : phần component đã lo sẵn, phần bạn cần làm.
+          </li>
+          <li>
+            <Link href="/docs/ai-assistants" className={LINK}>
+              AI assistants
+            </Link>
+            : để trợ lý AI đọc docs và cài component giúp bạn.
           </li>
         </ul>
       </section>

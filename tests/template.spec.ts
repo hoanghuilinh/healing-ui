@@ -93,3 +93,28 @@ test("Button: focusableWhenDisabled, bảng Khác shadcn", async ({ page }) => {
   await expect(map.getByRole("row")).toHaveCount(12)
   await expect(page.locator('section[aria-labelledby="comparison"]').getByRole("link", { name: "Icon button" })).toBeVisible()
 })
+
+// Màn hẹp: bảng của docs xếp dọc nên đọc được hết cột mà không cuộn ngang; trình đọc màn hình vẫn nhận ra đây là bảng có đầu cột.
+for (const [path, name, columns] of [
+  ["/docs/components/toast", /^Đổi cách viết shadcn/, ["shadcn", "Healing UI", "Ghi chú"]],
+  ["/docs/components/toast", "Props của Toaster", ["Prop", "Giá trị", "Mặc định"]],
+  ["/docs/components/toast", "Chữ có sẵn của toast", ["Khoá", "Tiếng Anh (mặc định)", "Tiếng Việt", "Tiếng Nhật"]],
+  ["/docs/spacing", "Token width", ["Token", "Class", "Giá trị", "Mẫu"]],
+] as const) {
+  test(`Bảng ${name} (${path}) đọc được hết cột ở 390 px`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto(path)
+    const table = page.getByRole("table", { name })
+    await expect(table.getByRole("columnheader")).toHaveText([...columns])
+    await expect(table.getByRole("rowheader").first()).toBeVisible()
+    const hidden = await page.locator("main table").evaluateAll((els) =>
+      els.filter((el) => el.parentElement!.scrollWidth > el.parentElement!.clientWidth).map((el) => el.querySelector("caption")?.textContent),
+    )
+    expect(hidden).toEqual([])
+    // Màn rộng: đầu cột hiện ra và mỗi hàng nằm ngang.
+    await page.setViewportSize({ width: 1280, height: 844 })
+    await expect.poll(() => table.getByRole("columnheader").first().evaluate((el) => el.getBoundingClientRect().height)).toBeGreaterThan(20)
+    const tops = await table.getByRole("row").nth(1).locator("> *").evaluateAll((els) => new Set(els.map((el) => Math.round(el.getBoundingClientRect().top))).size)
+    expect(tops).toBe(1)
+  })
+}

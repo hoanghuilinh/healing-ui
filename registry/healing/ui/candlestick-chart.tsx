@@ -1,6 +1,5 @@
 "use client"
 
-import * as React from "react"
 import { Bar, BarChart as RechartsBarChart, Rectangle } from "recharts"
 
 import {

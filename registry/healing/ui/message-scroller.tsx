@@ -178,6 +178,7 @@ function createScroller(settings: Settings) {
   function turnAt(y: number) {
     for (let i = rowAt(y); i >= 0; i--)
       if (isTurn(rows[i]) && rows[i].dataset.messageId) return rows[i]
+    return undefined
   }
 
   function visible() {
@@ -654,7 +655,7 @@ function MessageScrollerViewport({
         "data-[opening=end]:flex data-[opening=end]:flex-col-reverse",
         // Mở ở một tin giữa chừng thì phải chờ trang chạy mới biết chỗ: ẩn tới lúc đó, chờ lâu quá 3 giây thì vẫn hiện.
         // transition-none: bỏ data-opening đi là hiện ngay, trình duyệt không chạy nốt 3 giây.
-        "transition-none data-[opening=row]:transition-[visibility] data-[opening=row]:delay-[3s] data-[opening=row]:duration-0 [@media(scripting:enabled)]:data-[opening=row]:starting:invisible",
+        "transition-none data-[opening=row]:transition-[visibility] data-[opening=row]:[transition-delay:3s] data-[opening=row]:duration-0 [@media(scripting:enabled)]:data-[opening=row]:starting:invisible",
         className
       )}
       onScroll={(e) => {

@@ -15,7 +15,7 @@
 
 | Figma | shadcn | Code | Ghi chú |
 |---|---|---|---|
-| Drawer | `Sheet` + `SheetContent side` / `Drawer` (vaul) | `Drawer side` + `DrawerContent` | Gộp; Base UI Drawer (vuốt để đóng). |
+| Drawer | `Sheet` + `SheetContent side` / `Drawer` (Base UI Drawer) | `Drawer side` + `DrawerContent` | Gộp; Base UI Drawer (vuốt để đóng). |
 | type default · floating | (không) | `type` default · floating | |
 | type inline | (không) | `DrawerPanel` | aside trong trang (khác vai trò ARIA với dialog); dùng chung header, body, footer. |
 | size | (không) | `size` sm · md · lg | |
@@ -105,3 +105,11 @@ Claude tự duyệt theo A13. Figma Bottom sheet 18103:549 (header 18103:404) v�
 ## Nút dài (25/12/2026, Claude tự duyệt theo A13)
 
 - Chân ngăn kéo như [Dialog](dialog.md): không đủ chỗ thì xếp hai hàng, nút chính nằm trên. Mô tả cùng dòng của `DrawerActionItem` rộng nhất nửa dòng.
+
+## So lại với shadcn (26/12/2026, Claude tự duyệt theo A13)
+
+Nguồn: `apps/v4/registry/bases/base/ui` của shadcn (không đổi từ 25/11/2026). Drawer của shadcn nay dựng trên Base UI Drawer, không còn vaul.
+
+- `side` tương ứng `swipeDirection`; mặc định của Healing là `right` (Figma), của shadcn là `down`.
+- `grabber` (có sẵn ở `type="sheet"`) tương ứng `showSwipeHandle`, `DrawerSwipeHandle`; Portal, Overlay nằm trong `DrawerContent`.
+- Còn thiếu so với shadcn: nấc dừng khi kéo (`snapPoints`), ngăn kéo không khoá trang (`modal={false}`).

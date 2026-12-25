@@ -34,7 +34,7 @@ export const FONTS = {
   "bricolage-grotesque": "Bricolage Grotesque",
 }
 // Google Fonts chưa có tập chữ tiếng Việt cho các bộ này.
-const NO_VIETNAMESE = ["tasa-orbiter", "onest", "geist-mono"]
+export const NO_VIETNAMESE = ["tasa-orbiter", "onest", "geist-mono"]
 
 export const AXES = {
   brand: BRANDS,

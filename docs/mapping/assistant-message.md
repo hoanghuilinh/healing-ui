@@ -31,3 +31,7 @@
 - Tên: AI Elements gọi Message; Healing đã có Message (chat người với người) nên giữ Assistant message.
 - Icon Thích, Không thích là 20 như Button utility xs cùng hàng (Figma 16, vì Toggle xs dùng icon 16): hai cỡ icon cạnh nhau trông lệch.
 - Branch chỉ là thanh chuyển (current, count), không ôm nội dung các phiên bản như AI Elements: đơn giản, nơi dùng tự giữ danh sách.
+
+## So lại với shadcn (26/12/2026, Claude tự duyệt theo A13)
+
+Từ tháng 10/2026 shadcn không còn Conversation, MessageBranch, MessageAction: mẫu Message, Chat của AI Elements ghép từ Message, Bubble, Button, Message scroller. Các tên cũ là của AI SDK Elements (sắp ngừng). Healing giữ component có sẵn theo Figma; bảng trong trang docs đã đổi cột shadcn sang tên hiện tại.

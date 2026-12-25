@@ -165,7 +165,7 @@ export default function FileUploadPage() {
       ]}
       shadcnDiff={
         <>
-          <li>shadcn không có File upload; gần nhất là Attachment của AI Elements. Healing dựng theo Figma, không thêm thư viện (react-dropzone).</li>
+          <li>shadcn không có File upload; gần nhất là Attachment với state uploading, error (không có vùng thả tệp). Healing dựng theo Figma, không thêm thư viện (react-dropzone).</li>
         </>
       }
       shadcnMap={FILE_UPLOAD_SHADCN_MAP}

@@ -103,6 +103,20 @@ export const DOCS_NAV: readonly NavGroup[] = [
           "bàn phím",
         ],
       },
+      {
+        href: "/docs/ai-assistants",
+        label: "AI assistants",
+        keywords: [
+          "trợ lý ai",
+          "mcp",
+          "llms.txt",
+          "markdown",
+          "claude",
+          "cursor",
+          "copilot",
+          "codex",
+        ],
+      },
     ],
   },
   {

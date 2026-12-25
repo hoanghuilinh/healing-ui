@@ -227,8 +227,8 @@ export default function ToastPage() {
       ]}
       shadcnDiff={
         <>
-          <li>shadcn Sonner dùng giao diện mặc định của sonner; Healing vẽ toast theo Figma qua toast.custom: 5 intent, 4 variant, 3 size.</li>
-          <li>Tên component là Toast (file toast.tsx, export Toaster và toast) thay vì Sonner: tên chức năng, không theo tên thư viện.</li>
+          <li>shadcn có hai bản: Toast (Base UI Toast, gọi toast.add) và Sonner (giao diện mặc định của sonner). Healing dùng hàng đợi của sonner và tự vẽ toast theo Figma: 5 intent, 4 variant, 3 size.</li>
+          <li>Tên component là Toast (tệp toast.tsx, export Toaster và toast): tên chức năng, không theo tên thư viện. Cách gọi toast(…) giữ như sonner.</li>
           <li>Có hành động thì mặc định không tự ẩn (WCAG 2.2.1); sonner mặc định 4 giây.</li>
         </>
       }

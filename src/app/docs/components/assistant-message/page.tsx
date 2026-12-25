@@ -102,8 +102,9 @@ export default function AssistantMessagePage() {
       shadcnMap={ASSISTANT_MESSAGE_SHADCN_MAP}
       shadcnDiff={
         <>
-          <li>AI Elements gọi là Message; Healing đã có Message (chat người với người) nên giữ tên Assistant message. Prop from giống AI Elements.</li>
-          <li>Branch của AI Elements ôm mọi phiên bản; Healing chỉ là thanh chuyển (current, count), nơi dùng tự chọn nội dung.</li>
+          <li>shadcn ghép lượt trò chuyện với trợ lý từ Message, Bubble, Button (mẫu Message của AI Elements). Healing làm sẵn thành một component theo Figma: from, status (đang chờ, đang viết, lỗi), nút thử lại.</li>
+          <li>Tên là Assistant message vì Message của Healing dành cho chat người với người.</li>
+          <li>Chuyển phiên bản trả lời: mẫu của shadcn không có. AssistantMessageBranch chỉ là thanh chuyển (current, count), nơi dùng tự chọn nội dung.</li>
         </>
       }
       figmaDiff={

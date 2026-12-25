@@ -6,6 +6,7 @@ import { ArrowRotateAnticlockwiseIcon } from "@healing-icons/react"
 import { CodeBlock } from "@/components/DocSection"
 import { PackageCommand } from "@/components/PackageCommand"
 import { ThemePreview } from "@/components/ThemePreview"
+import { INIT_COMMAND } from "@/lib/install"
 import {
   AXES,
   BRANDS,
@@ -15,6 +16,7 @@ import {
   layoutCode,
   NAMES,
   NEUTRALS,
+  NO_VIETNAMESE,
   RADII,
   THEMES,
   type Axis,
@@ -203,10 +205,10 @@ export function ThemeCreator() {
             Mã
           </h2>
           <p className="max-w-(--paragraph-max-width) text-sm text-tertiary">
-            Cài token một lần, rồi đặt thuộc tính lên thẻ html trong
+            Cài Healing UI một lần, rồi đặt thuộc tính lên thẻ html trong
             app/layout.tsx.
           </p>
-          <PackageCommand command="shadcn@latest add @healing/tokens" />
+          <PackageCommand command={INIT_COMMAND} />
           <CodeBlock code={layoutCode(choice)} />
         </section>
       </div>

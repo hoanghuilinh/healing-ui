@@ -20,6 +20,8 @@ jobs:
       - uses: ./.github/actions/setup
       - run: pnpm check:rules
       - run: pnpm check:rules:selftest
+      - name: registry:validate (registry.json đúng định dạng của shadcn)
+        run: pnpm registry:validate
       - name: docs:samples (đoạn code mẫu trong docs phải biên dịch được)
         run: pnpm docs:samples
       - run: pnpm figma:links

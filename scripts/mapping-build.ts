@@ -40,6 +40,10 @@ type Entry = {
   figmaIds: string[]
 }
 
+/** So tên sau khi bỏ dấu, viết thường (giống normalize của src/lib/search.ts). */
+const norm = (s: string) =>
+  s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "d").toLowerCase().replace(/[\s_-]+/g, " ").trim()
+
 const slugify = (s: string) =>
   s
     .toLowerCase()
@@ -98,16 +102,21 @@ for (const line of md.split("\n")) {
       seenMerged.add(name)
       continue
     }
-    const aliases = clean(alias)
-      .split(",")
-      .map((a) => a.trim())
-      .filter((a) => a && a !== name)
-    if (sc && !/^\(|^AI Elements/.test(sc) && clean(sc) !== name)
-      aliases.push(clean(sc))
+    // Tên của shadcn cũng là tên khác. Chỉ khác chữ hoa (Button Group) hoặc đã ghi rồi thì bỏ.
+    const others = [
+      ...clean(alias).split(","),
+      ...(sc && !/^\(|^AI Elements/.test(sc) ? clean(sc).split(",") : []),
+    ].map((a) => a.trim())
+    const aliases = others.filter(
+      (a, i) =>
+        a &&
+        norm(a) !== norm(name) &&
+        others.findIndex((b) => norm(b) === norm(a)) === i
+    )
     entries.push({
       name,
       slug: slugify(name),
-      aliases: [...new Set(aliases)],
+      aliases,
       keywords: [],
       category,
       group,
@@ -153,9 +162,6 @@ if (noKeywords.length) {
   process.exit(1)
 }
 // Từ khoá của một component không được trùng tên hoặc tên khác của component khác: search sẽ dẫn sai.
-// So sau khi bỏ dấu, viết thường (giống normalize của src/lib/search.ts).
-const norm = (s: string) =>
-  s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/gi, "d").toLowerCase().replace(/[\s_-]+/g, " ").trim()
 // Một tên khác có thể thuộc nhiều component (Stepper: Number input và Steps), nên giữ tập chủ sở hữu.
 const owners = new Map<string, Set<string>>()
 for (const e of entries)

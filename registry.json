@@ -4,6 +4,82 @@
   "homepage": "https://healing-ui.vercel.app",
   "items": [
     {
+      "name": "base",
+      "extends": "none",
+      "type": "registry:base",
+      "title": "Healing UI",
+      "description": "Bộ nền của Healing UI cho dự án Next.js: token, hàm cn, font Inter, dòng import trong globals.css và registry @healing trong components.json.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/font-inter"
+      ],
+      "cssVars": {
+        "theme": {
+          "font-sans": "var(--font-family-body)",
+          "font-mono": "var(--font-family-mono)",
+          "radius-sm": "var(--radius-sm)",
+          "radius-md": "var(--radius-md)",
+          "radius-lg": "var(--radius-lg)",
+          "radius-xl": "var(--radius-xl)",
+          "radius-2xl": "var(--radius-2xl)",
+          "radius-3xl": "var(--radius-3xl)",
+          "radius-4xl": "var(--radius-4xl)"
+        }
+      },
+      "css": {
+        "@import \"../styles/healing/tokens.css\"": {},
+        "@custom-variant dark (&:is(.dark *, [data-theme=\"dark\"] *))": {},
+        "@layer base": {
+          "body": {
+            "@apply bg-primary font-body text-primary": {}
+          }
+        }
+      },
+      "config": {
+        "style": "base-nova",
+        "iconLibrary": "lucide",
+        "tailwind": {
+          "baseColor": "neutral"
+        },
+        "registries": {
+          "@healing": "https://healing-ui.vercel.app/r/{name}.json"
+        }
+      },
+      "docs": "Docs: https://healing-ui.vercel.app/docs/installation"
+    },
+    {
+      "name": "font-inter",
+      "type": "registry:font",
+      "title": "Inter",
+      "description": "Font Inter đủ dấu tiếng Việt, đặt ở biến --font-inter mà token chữ đang đọc.",
+      "font": {
+        "family": "'Inter Variable', sans-serif",
+        "provider": "google",
+        "import": "Inter",
+        "variable": "--font-inter",
+        "subsets": ["latin", "vietnamese"],
+        "dependency": "@fontsource-variable/inter"
+      },
+      "docs": "Docs: https://healing-ui.vercel.app/docs/typography"
+    },
+    {
+      "name": "font-geist-mono",
+      "type": "registry:font",
+      "title": "Geist Mono",
+      "description": "Font Geist Mono cho mã và khối mã, đặt ở biến --font-geist-mono mà token chữ đang đọc. Dự án tạo bằng create-next-app có sẵn font này.",
+      "font": {
+        "family": "'Geist Mono Variable', monospace",
+        "provider": "google",
+        "import": "Geist_Mono",
+        "variable": "--font-geist-mono",
+        "subsets": ["latin"],
+        "dependency": "@fontsource-variable/geist-mono"
+      },
+      "docs": "Docs: https://healing-ui.vercel.app/docs/typography"
+    },
+    {
       "name": "tokens",
       "type": "registry:file",
       "title": "Healing tokens",
@@ -13,6 +89,11 @@
           "path": "registry/healing/tokens/aliases.css",
           "type": "registry:file",
           "target": "styles/healing/aliases.css"
+        },
+        {
+          "path": "registry/healing/tokens/base.css",
+          "type": "registry:file",
+          "target": "styles/healing/base.css"
         },
         {
           "path": "registry/healing/tokens/brand.css",

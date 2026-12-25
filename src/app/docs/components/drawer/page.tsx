@@ -250,7 +250,8 @@ export default function DrawerPage() {
       ]}
       shadcnDiff={
         <>
-          <li>shadcn có hai component: Sheet (Dialog đặt ở cạnh) và Drawer (vaul, ngăn đáy vuốt được). Healing gộp thành Drawer trên Base UI Drawer: mọi cạnh, vuốt để đóng.</li>
+          <li>shadcn có hai component: Sheet (Dialog đặt ở cạnh) và Drawer (Base UI Drawer, vuốt để đóng). Healing gộp thành một Drawer trên Base UI Drawer: mọi cạnh đều vuốt được.</li>
+          <li>Chưa có như shadcn: nấc dừng khi kéo (snapPoints) và ngăn kéo không khoá trang phía sau (modal bằng false).</li>
           <li>Thêm size, type floating theo Figma; DrawerBody cuộn riêng giữa header, footer.</li>
         </>
       }

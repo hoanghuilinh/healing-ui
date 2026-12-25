@@ -1,6 +1,6 @@
 # File upload: ánh xạ Figma, shadcn và code
 
-Đọc [File upload 1175:101149](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1175-101149) (`size` sm · md, `type` progress-bar · progress-fill, `breakpoint`, `invalid`; showLabel, showHint, showDropzone, showFileQueue), [.File upload base 1175:100312](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1175-100312) (`state` default · hover · focused · dragover · disabled) và [File upload item 1175:100366](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1175-100366) (`type`, `iconType`, `status`, showReplace) ngày 17/12/2026. shadcn không có; tham khảo Attachment (AI Elements), Ant Upload. Claude tự duyệt theo A13.
+Đọc [File upload 1175:101149](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1175-101149) (`size` sm · md, `type` progress-bar · progress-fill, `breakpoint`, `invalid`; showLabel, showHint, showDropzone, showFileQueue), [.File upload base 1175:100312](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1175-100312) (`state` default · hover · focused · dragover · disabled) và [File upload item 1175:100366](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1175-100366) (`type`, `iconType`, `status`, showReplace) ngày 17/12/2026. shadcn không có; tham khảo Attachment của shadcn, Ant Upload. Claude tự duyệt theo A13.
 
 ## Đo từ Figma
 

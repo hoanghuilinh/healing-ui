@@ -3,6 +3,7 @@ import Link from "next/link"
 
 import { CodeBlock, PropsTable, Section } from "@/components/DocSection"
 import { HighContrastDemo } from "@/components/HighContrastDemo"
+import { PageActions } from "@/components/PageActions"
 
 export const metadata: Metadata = { title: "Accessibility" }
 
@@ -213,6 +214,7 @@ export default function AccessibilityPage() {
           phần nào bạn cần làm, và cách giữ giao diện rõ ở chế độ tương phản cao
           của Windows.
         </p>
+        <PageActions />
       </header>
 
       <Section

@@ -126,7 +126,7 @@ export default function PromptInputPage() {
       shadcnMap={PROMPT_INPUT_SHADCN_MAP}
       shadcnDiff={
         <>
-          <li>Theo AI Elements PromptInput (ghép form, textarea, toolbar, tools, submit); gộp Toolbar thành Footer theo Figma.</li>
+          <li>shadcn ghép ô nhập lời nhắc từ Input group, Attachment, Dropdown menu (mẫu Prompt Input của AI Elements). Healing làm sẵn thành component theo Figma: form, ô tự cao theo chữ, chân, nút gửi và dừng, nút đọc.</li>
           <li>Tệp đính kèm (Figma Prompt attachment) là component Attachment, đặt trước ô nhập (xem trang Attachment, mục Trong Prompt input).</li>
         </>
       }

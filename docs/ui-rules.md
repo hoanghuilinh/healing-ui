@@ -20,6 +20,7 @@ Sửa file này trước, rồi mới code. Tách từ `docs/archive/healing-ui-
   - Ngôn ngữ (7. Content) bằng `:lang(vi)`, `:lang(ja)`; breakpoint (5. Breakpoint) bằng media query mobile trước: Tablet từ `--breakpoint-tablet` (768), Desktop từ `--breakpoint-desktop` (1024), hai biến trong 4.3 Width (thêm 11/12/2026). Biến BOOLEAN `show-on-desktop`, `show-on-compact` không sang CSS: dùng class `desktop:hidden`, `max-desktop:hidden`.
   - Effect style, text style không có Code syntax: tên code theo quy luật ở AI Guide spec 1 mục 8 (dòng `Code: …` cuối description; `--shadow-xs`, `--shadow-focus-ring`, `--blur-sm`; text style thành class `text-sm font-medium`).
 - **Lớp alias shadcn mỏng** (chỉ để khung shadcn, Base UI chạy được; component Healing UI không dùng): `--background: var(--color-bg-primary)`, `--foreground: var(--color-text-primary)`, `--primary: var(--color-bg-brand-solid)`, `--border: var(--color-border-secondary)`, `--ring: var(--color-focus-ring)`... Bảng alias đầy đủ do Claude đề xuất ở Giai đoạn 1, Linh duyệt.
+- **Token tự đủ (26/12/2026, Claude tự duyệt theo A13):** nạp `tokens.css` là có mọi thứ component cần ngoài Tailwind: biến thể `data-open:`, `data-checked:`… và `dark:`, kiểu nền của trang (nền, màu chữ, font, viền mặc định) nằm ở `base.css`; `--background`, `--foreground` đặt trong `aliases.css` vì create-next-app và shadcn đọc hai tên này. `src/app/globals.css` của website chỉ nạp Tailwind và token như một dự án cài về. Component cần thêm biến thể hay giá trị theme thì thêm vào `scripts/tokens-build.ts`, không thêm vào `globals.css`: người cài sẽ không có. `check:rules` so CSS của từng class ở hai bên, `registry:smoke` so lại trên một dự án vừa cài.
 - **Token cấp component (chốt 11/12/2026):** `4.6 Tactile` (`--tactile-*`, 4 mode brand, gray, green, red) là token nội bộ của Tactile button, không phải token công khai:
   - Nằm ở file riêng `registry/healing/tokens/components/tactile.css`; không đưa vào `@theme` nên không sinh class Tailwind.
   - Mode của 4.6 Tactile thành thuộc tính `data-tactile-tone` trên chính component (không phải trục chủ đề toàn trang).
@@ -91,12 +92,18 @@ Figma là chuẩn cho tên component, property, giá trị (AI Guide spec 6 mụ
 - Ngôn ngữ: tiếng Anh mặc định, có bản tiếng Việt (đã chốt 11/12/2026). Tên component, prop, token luôn tiếng Anh ở cả hai bản.
 - Mỗi trang component có nhãn trạng thái: Planned / Aligned / Stable (xem F3) và mục "Tên khác".
 - Khung trang dùng chung hằng `CONTAINER` trong `src/lib/site.ts`.
-- Kiểm tra ở 375px: nhiều tab tràn ngang thì gộp bằng SegmentedControl; bảng props dùng `table-fixed` + `[overflow-wrap:anywhere]` thay vì cuộn ngang.
+- Kiểm tra ở 375px: nhiều tab tràn ngang thì gộp bằng SegmentedControl; bảng dùng `StackedTable` (`PropsTable`, `ShadcnMap`, `LabelsTable` đã dùng sẵn), màn hẹp thì mỗi hàng xếp dọc. Không để bảng cuộn ngang: cột cuối nằm khuất mà không có dấu hiệu gì.
+- Cách cài viết ở một nơi: trang Installation, lệnh lấy từ `INIT_COMMAND` (`src/lib/install.ts`). Đổi cách cài thì tự làm theo trang đó trên một dự án mới trước, và `scripts/registry-smoke.ts` đi đúng các bước ấy.
 - Đoạn code mẫu (`usage`, `<CodeBlock code>`) chép vào dự án là chạy được. `pnpm docs:samples` biên dịch từng đoạn với component trong registry (CI chạy mỗi PR); `--write` định dạng lại theo Prettier. Cách viết (26/12/2026, Claude tự duyệt theo A13):
   - Đủ import: gói ngoài trước (`react`, `next`, `@healing-icons/react`), rồi tới `@/…`. Tên nào có trong đoạn cũng được import hoặc khai báo trong đoạn, kể cả dữ liệu mẫu.
   - Có state hay ref thì viết trọn component, mở đầu bằng `"use client"`. Việc của riêng ứng dụng (gửi, xoá) viết `console.log("…")`.
   - Nhiều tệp trong một đoạn: `// handbook.tsx` ở đầu mỗi tệp.
   - `usage` là cách dùng ngắn nhất; cách dùng nâng cao đặt cạnh ví dụ của nó trong phần Examples.
+- Mã của từng ví dụ (nút "Xem mã"), bản Markdown của mỗi trang (`/docs/….md`), `/blocks.md`, `/llms.txt` sinh từ chính trang docs lúc build (`pnpm docs:build`), không viết tay. Để đọc được trang (26/12/2026, Claude tự duyệt theo A13):
+  - Mỗi ví dụ là một `<Section level={3} id="…" title="…">` viết thẳng trong trang, `id` là chữ cố định, không sinh bằng `.map()`. Hằng số dùng trong ví dụ không đổi tên khi import.
+  - Ghi chú trong mã mẫu viết cho người dùng thư viện. Ghi chú cho người làm trong repo (có chữ "trang duyệt", "ảnh so", mã FB-, CS-, eslint) tự bị bỏ khi hiện ra.
+  - Ví dụ nào thiếu mã trong bản Markdown thì build dừng.
+  - Quy ước khác shadcn nằm ở `src/lib/shadcn-habits.ts`: trang AI assistants và `llms.txt` cùng đọc.
 
 ## B8. Chữ dài, khung hẹp (25/12/2026, Claude tự duyệt theo A13)
 

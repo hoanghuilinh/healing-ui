@@ -1,6 +1,6 @@
 # Message: bảng ánh xạ Figma, code
 
-Đọc [Message 1242:996](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1242-996) (type 9 × sent 2 × actionsPanel 2), .Message action panel, .Message action button, .Message status icon. shadcn không có (AI Elements Message là hội thoại với trợ lý, ở Healing là Assistant message).
+Đọc [Message 1242:996](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1242-996) (type 9 × sent 2 × actionsPanel 2), .Message action panel, .Message action button, .Message status icon.
 
 **Trạng thái: Stable** (Claude tự duyệt theo A13, 17/12/2026). Figma CS-134. Đợt này: type message, message-reply, writing và actionsPanel; các type tệp, media, liên kết làm đợt sau. Trang so 3 type: https://claude.ai/artifact/KVYt2Nfc6nf15pkHtisJpv (đã sửa cảm xúc canh phải, trích dẫn nền ngược, cụm thao tác ghim tối, ba chấm so le). Đợt 2 (tệp, thoại, ảnh, video, liên kết): trang so https://claude.ai/artifact/D82qqgyshta6YNP1ubZuaH. Đủ 9 type, lên Stable.
 
@@ -45,3 +45,10 @@
 ## Khác bảng mapping
 
 - Bảng mapping cũ ghi `MessageGroup`, `MessageAvatar`, `MessageContent`, `MessageHeader`, `MessageFooter`. Message group thuộc chat kiểu bong bóng nên là `BubbleGroup`; các phần còn lại chỉ có một chỗ đặt nên thành prop cho gọn.
+
+## So lại với shadcn (26/12/2026, Claude tự duyệt theo A13)
+
+Nguồn: `apps/v4/registry/bases/base/ui` của shadcn (không đổi từ 25/11/2026). shadcn có Message từ tháng 6/2026, bản ghi trước đây nói không có là sai.
+
+- Hai bên trùng tên nhưng khác vai: shadcn Message là hàng sắp chỗ (avatar, đầu, chân) bọc quanh Bubble; Healing Message là tin dạng dòng có khung riêng theo Figma.
+- Ghép tương ứng: chat bong bóng là `BubbleGroup` cộng `Bubble`; trò chuyện với trợ lý là Assistant message.

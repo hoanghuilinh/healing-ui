@@ -22,8 +22,8 @@ function runCheck(): { code: number; out: string } {
   }
 }
 
-/** content: tạo file mới rồi xoá; prepend: chèn vào đầu một file có sẵn rồi hoàn lại. reject: dòng không được báo (báo nhầm). */
-type Case = { name: string; file: string; content?: string; prepend?: string; expect: string[]; reject?: string[] }
+/** content: tạo file mới rồi xoá; prepend, append: chèn vào đầu, cuối một file có sẵn rồi hoàn lại. reject: dòng không được báo (báo nhầm). */
+type Case = { name: string; file: string; content?: string; prepend?: string; append?: string; expect: string[]; reject?: string[] }
 
 const CASES: Case[] = [
   {
@@ -92,6 +92,13 @@ export const D = () => <i className="shadow-[inset_0_1px_0_var(--color-border-se
       "_selftest.tsx:8  [classes]  thêm forced-colors:border-… cạnh shadow-[inset_0_-1px_0_",
     ],
     reject: ["_selftest.tsx:9", "class không sinh CSS: md", "class không sinh CSS: sm"],
+  },
+  {
+    name: "classes: website có biến thể mà dự án cài về không có",
+    file: "src/app/globals.css",
+    append: "\n@custom-variant data-open (&[data-open]);\n",
+    expect: ["[classes]  data-open:", "ra CSS khác ở dự án cài về"],
+    reject: ["[classes]  data-closed:"],
   },
   {
     name: "docs-props: prop và giá trị mới chưa có trong bảng API",
@@ -219,8 +226,8 @@ if (base.code !== 0) {
 
 for (const c of CASES) {
   const path = join(ROOT, c.file)
-  const before = c.prepend ? readFileSync(path, "utf8") : null
-  writeFileSync(path, c.prepend ? `${c.prepend}${before}` : (c.content ?? ""))
+  const before = c.prepend || c.append ? readFileSync(path, "utf8") : null
+  writeFileSync(path, before === null ? (c.content ?? "") : `${c.prepend ?? ""}${before}${c.append ?? ""}`)
   try {
     const r = runCheck()
     console.log(`${c.name}: exit ${r.code}`)

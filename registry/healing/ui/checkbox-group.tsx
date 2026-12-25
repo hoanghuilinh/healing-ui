@@ -1,6 +1,5 @@
 "use client"
 
-import * as React from "react"
 import { CheckboxGroup as CheckboxGroupPrimitive } from "@base-ui/react/checkbox-group"
 
 import { CheckboxSizeContext } from "@/registry/healing/ui/checkbox"

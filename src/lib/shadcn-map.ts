@@ -306,6 +306,56 @@ export const DIALOG_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ],
 ]
 
+/** Badge: shadcn có 6 variant, một cỡ; Healing tách type, color, size theo Figma. */
+export const BADGE_SHADCN_MAP: readonly ShadcnMapRow[] = [
+  [
+    '<Badge variant="default">',
+    '<Badge type="solid" color="brand">',
+    "Nền đậm; type là kiểu khung, color là 12 màu theo Figma",
+  ],
+  [
+    '<Badge variant="secondary">',
+    '<Badge type="soft">',
+    "Nền nhạt, màu gray mặc định",
+  ],
+  [
+    '<Badge variant="destructive">',
+    '<Badge type="soft" color="error">',
+    "Đỏ nhạt; đỏ đậm là type solid",
+  ],
+  [
+    '<Badge variant="outline">',
+    "<Badge>",
+    "Mặc định của Healing: outline-pill, viền và nền rất nhạt; type modern là nền trang, có bóng",
+  ],
+  [
+    'variant="ghost", variant="link"',
+    "(không có)",
+    "Badge không bấm được; cần bấm thì dùng Tag, Chip hoặc Link",
+  ],
+  ['<Badge render={<a href="…" />}>', "<Link>", "Badge luôn là span"],
+  [
+    '<BadgeCheckIcon data-icon="inline-start" />',
+    "iconLeading={<BadgeCheckIcon />}",
+    "iconTrailing cho icon cuối; icon 12 tự có",
+  ],
+  [
+    "<Spinner /> trong Badge",
+    'iconLeading={<SpinnerGraphic size="inline" />}',
+    "Đang chạy: vòng quay ở chỗ icon, tên đọc là chữ của Badge",
+  ],
+  [
+    "(không có)",
+    "dot, flag, avatar, onRemove",
+    "Chấm trạng thái, cờ, ảnh, nút xoá theo Figma",
+  ],
+  [
+    "badgeVariants",
+    "BADGE_TONE, BADGE_SIZE (badge-variants)",
+    "Lớp có sẵn khi cần tô phần tử khác",
+  ],
+]
+
 export const BUTTON_GROUP_SHADCN_MAP: readonly ShadcnMapRow[] = [
   [
     '<ButtonGroup><Button variant="outline" /></ButtonGroup>',
@@ -331,6 +381,11 @@ export const BUTTON_GROUP_SHADCN_MAP: readonly ShadcnMapRow[] = [
     "(không có)",
     "<ButtonGroupItem pressed>",
     "Nút bật tắt công cụ: aria-pressed (Figma current)",
+  ],
+  [
+    "buttonGroupVariants",
+    "(không có)",
+    "Viền, bo góc nằm ở khung nhóm; kiểu khác thì dùng className",
   ],
 ]
 
@@ -379,6 +434,11 @@ export const ALERT_DIALOG_SHADCN_MAP: readonly ShadcnMapRow[] = [
     "Theo API Button của Healing",
   ],
   ["<AlertDialogCancel>", "<AlertDialogCancel>", "Giống; Button secondary"],
+  [
+    "<AlertDialogPortal>, <AlertDialogOverlay>",
+    "(có sẵn trong AlertDialogContent)",
+    "Không cần tự đặt",
+  ],
 ]
 
 export const AVATAR_SHADCN_MAP: readonly ShadcnMapRow[] = [
@@ -546,29 +606,59 @@ export const NATIVE_SELECT_SHADCN_MAP: readonly ShadcnMapRow[] = [
 
 export const CODE_BLOCK_SHADCN_MAP: readonly ShadcnMapRow[] = [
   [
-    '<CodeBlock code={code} language="tsx" showLineNumbers>',
-    '<CodeBlock code={code} language="tsx">',
-    "Giống AI Elements; số dòng mặc định bật ở horizontal",
+    "<CodeBlock><CodeBlockContent>{code}</CodeBlockContent></CodeBlock>",
+    '<CodeBlock code={code} language="tsx" />',
+    "Mã truyền qua prop code; không cần ghép phần con",
   ],
   [
-    "<CodeBlockCopyButton />",
-    "<CodeBlockCopyButton /> (tự có, tắt bằng copyButton={false})",
-    "Figma showActions mặc định bật",
+    "<CodeBlockContent lineNumbers wrap>",
+    "<CodeBlock showLineNumbers wrap>",
+    "Số dòng mặc định bật ở khung ngang",
   ],
   [
-    "(shiki)",
-    "tô cú pháp nhẹ cho js, ts, tsx, json",
-    "Không thêm thư viện; ngôn ngữ khác chữ trơn",
+    "<CodeBlockHeader><CodeBlockTitle>",
+    "(không có)",
+    "Chưa có đầu khung ghi tên tệp; nhiều tệp thì dùng CodeBlockTabs",
   ],
   [
     "(không có)",
-    '<CodeBlock variant="vertical" collapsible>',
-    "Khung dọc và Xem thêm theo Figma",
+    '<CodeBlock variant="vertical">',
+    "Khung nền nhạt bọc thẻ mã theo Figma",
   ],
   [
+    "<CodeBlockActions><CodeBlockCopyButton value />",
+    "copyButton, actions",
+    "Nút chép có sẵn (tắt bằng copyButton={false}); actions thêm nút cạnh nó",
+  ],
+  [
+    '<CodeBlock variant="destructive">',
+    '<CodeBlock tone="error">',
+    "Chữ đỏ cho lệnh hỏng",
+  ],
+  [
+    '<CodeBlock size="sm">',
+    '<CodeBlock size="sm">',
+    "Giống: khung gọn cho kết quả công cụ trong Trace",
+  ],
+  [
+    "useHighlightedCode, highlightCode (shiki)",
+    "(tự có cho js, ts, tsx, json)",
+    "Tô cú pháp nhẹ, không thêm thư viện; ngôn ngữ khác hiện chữ trơn",
+  ],
+  [
+    '<CodeBlockLine variant="added">, startLine',
     "(không có)",
-    "<CodeBlockTabs items={[...]} />",
-    "Tab npm, pnpm hoặc từng tệp (vertical-with-tabs)",
+    "Chưa có dòng thêm, bớt, dòng tô nổi và số dòng bắt đầu",
+  ],
+  [
+    "<CodeBlockFooter> (mẫu Show more)",
+    "collapsible, collapsedHeight",
+    "Nút Xem thêm có sẵn, chữ đổi bằng expandLabel, collapseLabel",
+  ],
+  [
+    "<Tabs> bọc CodeBlock (mẫu Tabs)",
+    "<CodeBlockTabs items={[…]} />",
+    "Tab npm, pnpm hoặc từng tệp (Figma vertical-with-tabs)",
   ],
 ]
 
@@ -697,9 +787,14 @@ export const FILE_UPLOAD_SHADCN_MAP: readonly ShadcnMapRow[] = [
     "Vùng thả là button mở hộp chọn tệp; không thêm react-dropzone",
   ],
   [
-    "<Attachment> (AI Elements)",
+    '<Attachment state="uploading">',
     '<FileUploadItem status="uploading" progress={40} />',
-    "Dòng tệp có tiến độ, lỗi, nút huỷ, xoá, thử lại",
+    "Dòng tệp có thanh tiến độ, nút huỷ, xoá",
+  ],
+  [
+    '<Attachment state="error">',
+    '<FileUploadItem status="error" onRetry={…} />',
+    "Báo lỗi bằng role alert, có nút thử lại",
   ],
 ]
 
@@ -745,6 +840,11 @@ export const NAVIGATION_MENU_SHADCN_MAP: readonly ShadcnMapRow[] = [
     "<NavigationMenuIndicator />",
     "(không có)",
     "Figma không có mũi tên chỉ mục",
+  ],
+  [
+    "<NavigationMenuPositioner>",
+    "align, sideOffset, anchor trên <NavigationMenu>",
+    "Khung mở nằm sẵn trong Navigation menu",
   ],
 ]
 
@@ -817,6 +917,7 @@ export const MENUBAR_SHADCN_MAP: readonly ShadcnMapRow[] = [
     "<MenubarItem>",
     "Mục là MenuItem của Healing (tone, description); không có inset",
   ],
+  ["<MenubarPortal>", "(có sẵn trong MenubarContent)", "Không cần tự đặt"],
 ]
 
 export const HOVER_CARD_SHADCN_MAP: readonly ShadcnMapRow[] = [
@@ -968,6 +1069,11 @@ export const TOGGLE_SHADCN_MAP: readonly ShadcnMapRow[] = [
     "<Toggle iconLeading={<PinIcon />}>Ghim</Toggle>",
     "iconLeading, iconTrailing như Button",
   ],
+  [
+    "toggleVariants",
+    "(không có)",
+    "Nút trạng thái khác dùng Toggle hoặc Button với aria-pressed",
+  ],
 ]
 
 export const SEGMENTED_CONTROL_SHADCN_MAP: readonly ShadcnMapRow[] = [
@@ -1003,6 +1109,11 @@ export const PROGRESS_SHADCN_MAP: readonly ShadcnMapRow[] = [
     "(không có)",
     '<Progress shape="circle" size="xs" />',
     "Vòng và nửa vòng (Figma Progress circle)",
+  ],
+  [
+    "<ProgressTrack>, <ProgressIndicator>",
+    "(có sẵn trong Progress)",
+    "Màu, cỡ đổi bằng tone, size",
   ],
 ]
 
@@ -1139,9 +1250,24 @@ export const DRAWER_SHADCN_MAP: readonly ShadcnMapRow[] = [
     "Gộp Sheet và Drawer; side đặt ở Drawer (hướng vuốt)",
   ],
   [
-    "<Drawer> (vaul, đáy)",
+    '<Drawer swipeDirection="down">',
     '<Drawer side="bottom">',
-    "Base UI Drawer thay vaul",
+    "Cùng là Base UI Drawer; side vừa là cạnh, vừa là hướng vuốt. Healing mặc định right, shadcn mặc định down",
+  ],
+  [
+    "<DrawerSwipeHandle>, showSwipeHandle",
+    '<DrawerContent type="sheet" grabber>',
+    "Thanh kéo có sẵn ở type sheet, tắt bằng grabber={false}",
+  ],
+  [
+    "<DrawerPortal>, <DrawerOverlay>",
+    "(có sẵn trong DrawerContent)",
+    "Không cần tự đặt",
+  ],
+  [
+    "<SheetTrigger>, <SheetClose>",
+    "<DrawerTrigger>, <DrawerClose>",
+    "Giống; gắn nút bằng render",
   ],
   [
     "<SheetHeader>, <SheetTitle>, <SheetDescription>",
@@ -1164,33 +1290,59 @@ export const DRAWER_SHADCN_MAP: readonly ShadcnMapRow[] = [
     '<DrawerContent type="sheet"><DrawerHeader type="centered" />',
     "Tấm trượt trên điện thoại, 5 kiểu phần đầu theo Figma",
   ],
+  [
+    "snapPoints, modal={false}",
+    "(không có)",
+    "Chưa có nấc dừng và ngăn kéo không khoá trang",
+  ],
 ]
 
 export const TOAST_SHADCN_MAP: readonly ShadcnMapRow[] = [
   [
-    'import { Toaster } from "@/components/ui/sonner"',
-    'import { Toaster, toast } from "@/components/ui/toast"',
-    "Tên chức năng Toast; toast() gói lại để vẽ theo Figma",
+    "<ToastProvider><Toaster /></ToastProvider>",
+    "<Toaster />",
+    "Đặt một lần ở layout; Healing vẽ trên sonner",
   ],
   [
-    'toast.success("…")',
-    'toast.success("…", { variant: "stroke" })',
-    "Giống; thêm variant, size theo Figma",
+    'import { toast } from "@/components/ui/toast"',
+    'import { toast } from "@/components/ui/toast"',
+    "Cùng tên tệp với Toast của shadcn; bản Sonner của shadcn ở ui/sonner",
   ],
   [
-    'toast("…", { action: { label, onClick } })',
-    'toast("…", { action: { label, onClick } })',
-    "Giống; có hành động thì không tự ẩn",
+    'toast.add({ title: "…", description: "…" })',
+    'toast("…", { size: "lg", description: "…" })',
+    "Tiêu đề là tham số đầu, như sonner",
   ],
   [
-    'toast("…", { description })',
-    'toast("…", { size: "lg", description, secondaryAction })',
-    "Mô tả và hành động phụ ở size lg",
+    'toast.add({ type: "success" })',
+    "toast.success(…)",
+    "info, success, warning, error; thêm variant, size theo Figma",
   ],
   [
-    "toast.custom(…)",
+    "toast.add({ actionProps: { children, onClick } })",
+    "toast(…, { action: { label, onClick } })",
+    "Có hành động thì không tự ẩn; secondaryAction ở size lg",
+  ],
+  ["toast.close(id)", "toast.dismiss(id)", "Không truyền id thì đóng hết"],
+  [
+    "toast.promise, type loading",
+    "(không có)",
+    "Chưa có toast đổi trạng thái theo một việc đang chạy",
+  ],
+  [
+    "ToastContent, ToastTitle, ToastDescription, ToastAction, ToastClose",
+    "<ToastView>",
+    "Một component vẽ đủ các phần theo Figma Toast",
+  ],
+  [
+    "createToastManager, useToastManager, ToastPortal, ToastViewport",
+    "(có sẵn trong Toaster)",
+    "Hàng đợi, vị trí, vuốt để đóng do sonner lo",
+  ],
+  [
+    "toast.custom(…) của Sonner",
     'toast.notification("…", { image, description, action })',
-    "Thẻ thông báo dựng sẵn: icon, avatar, ảnh, tiến độ",
+    "Thẻ thông báo dựng sẵn: icon, avatar, ảnh, tiến độ; toast.snackbar cho Snackbar",
   ],
 ]
 
@@ -1216,6 +1368,16 @@ export const LIST_SHADCN_MAP: readonly ShadcnMapRow[] = [
     "<Card><List /></Card>",
     "Khung là Card như Figma",
   ],
+  [
+    "<ItemSeparator>",
+    "(theo size)",
+    'size="cell" tự có đường kẻ giữa các dòng; chỗ khác đặt Separator',
+  ],
+  [
+    "<ItemHeader>, <ItemFooter>",
+    "<ListGroup title footer>",
+    "Tiêu đề, chú thích của cả nhóm; shadcn là hàng rộng hết trong một mục",
+  ],
 ]
 
 export const SLIDER_SHADCN_MAP: readonly ShadcnMapRow[] = [
@@ -1238,6 +1400,16 @@ export const SLIDER_SHADCN_MAP: readonly ShadcnMapRow[] = [
     "(không có)",
     '<Slider valueLabel="top-floating" ticks />',
     "Nhãn giá trị theo núm và vạch chia theo Figma",
+  ],
+  [
+    "(luôn giữ núm trong rãnh)",
+    '<Slider thumbAlignment="edge" />',
+    "Mặc định tâm núm nằm đúng giá trị như Figma, hai đầu núm nhô ra nửa núm",
+  ],
+  [
+    '<Slider orientation="vertical" />',
+    "(không có)",
+    "Chưa có thanh dọc",
   ],
 ]
 
@@ -1263,6 +1435,7 @@ export const TABS_SHADCN_MAP: readonly ShadcnMapRow[] = [
     '<Tabs orientation="vertical">',
     "Giống; Figma tách set Tabs (vertical)",
   ],
+  ["tabsListVariants", "(không có)", "Kiểu chọn bằng type, size của TabsList"],
 ]
 
 export const TOGGLE_GROUP_SHADCN_MAP: readonly ShadcnMapRow[] = [
@@ -1458,6 +1631,11 @@ export const SELECT_SHADCN_MAP: readonly ShadcnMapRow[] = [
     "<SelectTrigger> (rộng 100%)",
     "Như Input; đặt rộng ở khung cha",
   ],
+  [
+    "<SelectScrollUpButton>, <SelectScrollDownButton>",
+    "(không có)",
+    "Danh sách dài cuộn trong khung, có thanh cuộn",
+  ],
 ]
 
 export const CONTEXT_MENU_SHADCN_MAP: readonly ShadcnMapRow[] = [
@@ -1481,6 +1659,11 @@ export const CONTEXT_MENU_SHADCN_MAP: readonly ShadcnMapRow[] = [
     "(không có)",
     "<ContextMenuContent preview={<ContextMenuPreview>…</ContextMenuPreview>}>",
     "Thẻ xem trước khi nhấn giữ trên điện thoại",
+  ],
+  [
+    "<ContextMenuPortal>",
+    "(có sẵn trong ContextMenuContent)",
+    "Không cần tự đặt",
   ],
 ]
 
@@ -1507,14 +1690,29 @@ export const MENU_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ],
   ["(tự viết chữ phụ)", '<MenuItem description="…">', "Figma showDescription"],
   [
-    "<DropdownMenuSub>, SubTrigger, SubContent",
-    "<MenuSub>, MenuSubTrigger, MenuSubContent",
+    "<DropdownMenuSub>, <DropdownMenuSubTrigger>, <DropdownMenuSubContent>",
+    "<MenuSub>, <MenuSubTrigger>, <MenuSubContent>",
     "Như shadcn, bỏ chữ Dropdown",
   ],
   [
     "<DropdownMenuCheckboxItem>",
     '<MenuCheckboxItem indicator="switch">',
     "Dấu check (mặc định) hoặc công tắc cho thiết lập có hiệu lực ngay",
+  ],
+  [
+    "<DropdownMenuContent>",
+    "<MenuContent>",
+    "Giống; Portal đã nằm trong (DropdownMenuPortal không cần)",
+  ],
+  [
+    "<DropdownMenuGroup>, <DropdownMenuLabel>, <DropdownMenuSeparator>, <DropdownMenuShortcut>",
+    "<MenuGroup>, <MenuLabel>, <MenuSeparator>, <MenuShortcut>",
+    "Giống, bỏ chữ Dropdown",
+  ],
+  [
+    "<DropdownMenuRadioGroup>, <DropdownMenuRadioItem>",
+    "<MenuRadioGroup>, <MenuRadioItem>",
+    "Giống, bỏ chữ Dropdown",
   ],
 ]
 
@@ -1590,17 +1788,77 @@ export const CARD_SHADCN_MAP: readonly ShadcnMapRow[] = [
 
 export const BUBBLE_SHADCN_MAP: readonly ShadcnMapRow[] = [
   [
-    '<div className="rounded-2xl bg-muted px-3 py-2">…</div> (tự dựng)',
-    "<BubbleGroup><Bubble>…</Bubble></BubbleGroup>",
-    "shadcn không có; bong bóng, vị trí trong chuỗi, cảm xúc theo Figma Bubble",
+    "<Bubble><BubbleContent>…</BubbleContent></Bubble>",
+    "<Bubble>…</Bubble>",
+    "Một thẻ; nền, bo góc, giờ (time) có sẵn theo Figma Bubble",
+  ],
+  [
+    '<Bubble align="end">',
+    "<Bubble sent>",
+    "Tin mình gửi: canh phải, nền brand",
+  ],
+  [
+    '<Bubble variant="muted">',
+    "(theo sent)",
+    "Hai màu theo người gửi như Figma; shadcn có 7 variant",
+  ],
+  [
+    "<BubbleGroup>",
+    "<BubbleGroup name avatar status>",
+    "Thêm tên, avatar, trạng thái đã xem; tự tính góc bo theo vị trí trong chuỗi",
+  ],
+  [
+    '<BubbleReactions side="bottom" align="end">',
+    "<Bubble reactions={<BubbleReactions />}>",
+    "Đè lên mép dưới bong bóng",
+  ],
+  [
+    "(chữ hoặc nút tự viết trong BubbleReactions)",
+    "<BubbleReaction count selected>",
+    "Nút cảm xúc có aria-pressed và số đếm",
+  ],
+  [
+    "(không có)",
+    "<BubbleReactionPicker>",
+    "Thanh chọn cảm xúc, đi bằng phím mũi tên",
+  ],
+  [
+    "(không có)",
+    '<Bubble type="typing">',
+    "Ba chấm đang soạn; type media cho ảnh, video",
   ],
 ]
 
 export const MESSAGE_SHADCN_MAP: readonly ShadcnMapRow[] = [
   [
-    '<div className="flex gap-3"><Avatar />…</div> (tự dựng)',
+    "<Message><MessageAvatar /><MessageContent /></Message>",
     "<Message name time avatar>…</Message>",
-    "shadcn không có; tin dạng dòng theo Figma Message",
+    "Tin dạng dòng có khung theo Figma Message; tên và giờ là prop",
+  ],
+  [
+    '<Message align="end">',
+    "<Message sent>",
+    "Tin mình gửi, kèm status đã gửi, đã xem, lỗi",
+  ],
+  [
+    "<MessageHeader>",
+    "name, time, dateTime",
+    "Dòng trên khung, giờ là thẻ time",
+  ],
+  [
+    "<MessageFooter>",
+    "actions, reactions",
+    "Thao tác hiện khi rê chuột, focus hoặc chạm vào tin; cảm xúc dưới khung",
+  ],
+  [
+    "<MessageGroup><Message><Bubble /></Message></MessageGroup>",
+    "<BubbleGroup name avatar><Bubble /></BubbleGroup>",
+    "Chuỗi bong bóng là BubbleGroup của Bubble",
+  ],
+  [
+    "(tự ghép)",
+    "<MessageFile>, <MessageImage>, <MessageAudio>, <MessageVideo>, <MessageLink>, <MessageReply>",
+    "Nội dung có sẵn theo Figma: tệp, ảnh, ghi âm, video, link, trả lời",
   ],
 ]
 
@@ -1694,49 +1952,63 @@ export const SEARCH_BAR_SHADCN_MAP: readonly ShadcnMapRow[] = [
 
 export const PROMPT_INPUT_SHADCN_MAP: readonly ShadcnMapRow[] = [
   [
-    "<PromptInput onSubmit>",
+    "<InputGroup> (mẫu Prompt Input)",
     "<PromptInput onSubmit layout variant size>",
-    "layout, 4 style, 2 cỡ theo Figma",
+    "Là một form; layout, 4 kiểu, 2 cỡ theo Figma",
   ],
   [
+    "<InputGroupTextarea />",
     "<PromptInputTextarea />",
-    "<PromptInputTextarea />",
-    "Enter gửi, Shift+Enter xuống dòng",
+    "Tự cao theo chữ; Enter gửi, Shift+Enter xuống dòng",
   ],
   [
-    "<PromptInputToolbar><PromptInputTools>",
+    '<InputGroupAddon align="block-end">',
     "<PromptInputFooter><PromptInputTools>",
-    "Footer theo Figma",
+    "Hàng nút dưới ô nhập, theo Figma Footer",
   ],
   [
-    "<PromptInputSubmit status>",
+    '<InputGroupAddon align="block-start"><Attachment>',
+    "<Attachments><Attachment> trước <PromptInputTextarea>",
+    "Tệp đính kèm nằm trên ô nhập",
+  ],
+  [
+    "<InputGroupButton> (nút gửi)",
     '<PromptInputSubmit status="ready | streaming" onStop>',
     "Send, Stop theo Figma",
   ],
   [
-    "<PromptInputButton>",
+    "<InputGroupButton>",
     "<PromptInputButton icon accessibleLabel>",
-    "Icon button tertiary; thêm AttachButton, Dictation",
+    "Icon button tertiary; có sẵn AttachButton, Dictation",
   ],
 ]
 
 export const ASSISTANT_MESSAGE_SHADCN_MAP: readonly ShadcnMapRow[] = [
   [
-    '<Message from="user"><MessageContent>',
+    '<Message align="end"><Bubble>…</Bubble></Message>',
     '<AssistantMessage from="user">',
-    "tên khác vì Healing đã có Message (chat người)",
+    "Lượt của người dùng; Healing giữ tên Message cho chat người với người",
   ],
   [
-    "<MessageActions><MessageAction>",
+    "<Message><MessageContent><Markdown>",
+    '<AssistantMessage from="assistant">',
+    "Lượt của trợ lý, không khung; có sẵn trạng thái đang chờ, đang viết, lỗi",
+  ],
+  [
+    "<MessageFooter><Button />…",
     "<AssistantMessageActions><AssistantMessageAction>",
-    "toolbar, Button utility xs",
+    "Nhóm nút có tên; thích, không thích dùng Toggle",
   ],
   [
-    "<MessageBranch><MessageBranchSelector>",
+    "(không có)",
     "<AssistantMessageBranch current count>",
-    "chỉ thanh chuyển ‹ 1/3 ›",
+    "Thanh chuyển phiên bản ‹ 1/3 › theo Figma; AI SDK Elements có MessageBranch",
   ],
-  ["<Conversation>", "<AssistantConversation>", "role log"],
+  [
+    "<MessageScroller> (mẫu Chat)",
+    "<AssistantConversation>",
+    "role log cho đoạn ngắn; đoạn dài dùng Message scroller",
+  ],
 ]
 
 export const WHEEL_PICKER_SHADCN_MAP: readonly ShadcnMapRow[] = [
@@ -1749,9 +2021,44 @@ export const WHEEL_PICKER_SHADCN_MAP: readonly ShadcnMapRow[] = [
 
 export const ATTACHMENT_SHADCN_MAP: readonly ShadcnMapRow[] = [
   [
-    "(trong PromptInput của AI Elements)",
-    "<Attachments><Attachment name size type src onRemove /></Attachments>",
-    "tệp đính kèm theo Figma Prompt attachment",
+    "<AttachmentGroup>",
+    "<Attachments>",
+    "Danh sách ul, hết chỗ thì xuống dòng; shadcn là một hàng cuộn ngang",
+  ],
+  [
+    "<Attachment><AttachmentMedia /><AttachmentContent>…</AttachmentContent></Attachment>",
+    '<Attachment name="bao-cao.pdf" size="2,4 MB" />',
+    "Ghép sẵn theo Figma Prompt attachment; icon chọn theo đuôi tệp",
+  ],
+  [
+    '<AttachmentMedia variant="image">',
+    '<Attachment type="image" name="…" src="…" />',
+    "Ảnh thu nhỏ 56, tên là alt",
+  ],
+  [
+    "<AttachmentTitle>, <AttachmentDescription>",
+    "name, size",
+    "Tên và dung lượng",
+  ],
+  [
+    "<AttachmentActions><AttachmentAction>",
+    "onRemove, removeLabel",
+    "Có onRemove thì hiện nút gỡ",
+  ],
+  [
+    "<AttachmentTrigger render={<a />}>",
+    "href, target, download",
+    "Cả thẻ là link mở tệp",
+  ],
+  [
+    '<Attachment state="uploading">',
+    '<FileUploadItem status="uploading" progress={40} />',
+    "Tiến độ, lỗi, thử lại nằm ở File upload",
+  ],
+  [
+    'size="sm", orientation="vertical"',
+    "(không có)",
+    "Figma vẽ một cỡ, xếp ngang",
   ],
 ]
 
@@ -1830,6 +2137,12 @@ export const CALENDAR_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ],
   ["(không có)", 'size="sm"', "Ô 32 cho lịch nhỏ trong panel (Figma size sm)"],
   ["(không có)", "hasEvent · header", "Chấm sự kiện, header tĩnh"],
+  [
+    "components={{ DayButton }}, <CalendarDayButton>",
+    "hasEvent={(d) => …}",
+    "Chưa có nội dung riêng trong ô ngày, chỉ có chấm sự kiện",
+  ],
+  ["showWeekNumber", "(không có)", "Chưa có cột số tuần"],
 ]
 
 export const DATE_PICKER_SHADCN_MAP: readonly ShadcnMapRow[] = [
@@ -2028,4 +2341,9 @@ export const QUESTIONNAIRE_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["<QuestionnaireInput>", "<QuestionnaireInput label>", "label bắt buộc, luôn hiện"],
   ["<QuestionnaireActions>, Previous, Skip, Next, Submit", "Giống", "Giống; tự ẩn theo câu"],
   ["phím tắt chữ hoặc số", "shortcuts", "Chỉ số 1 đến 9"],
+  [
+    "<QuestionnaireChoiceDescription>",
+    "<QuestionnaireChoice description>",
+    "Dòng phụ là prop của đáp án",
+  ],
 ]

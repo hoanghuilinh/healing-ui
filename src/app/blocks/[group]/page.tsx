@@ -4,6 +4,7 @@ import { notFound } from "next/navigation"
 import { ArrowLeftIcon, ArrowRightIcon } from "@healing-icons/react"
 
 import { BlockDisplay } from "@/components/BlockDisplay"
+import { InstallFirst } from "@/components/DocSection"
 import { BLOCK_GROUPS } from "@/lib/blocks"
 import { CONTAINER } from "@/lib/site"
 import { cn } from "@/registry/healing/lib/utils"
@@ -45,6 +46,7 @@ export default async function BlockGroupPage({ params }: Props) {
           {blocks.length} block. Mỗi block xem được ở ba cỡ màn hình, có mã và
           lệnh cài.
         </p>
+        <InstallFirst />
       </header>
       {blocks.map((block) => (
         <BlockDisplay key={block.name} block={block} />

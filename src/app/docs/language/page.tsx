@@ -5,6 +5,7 @@ import { CodeBlock, PropsTable, Section } from "@/components/DocSection"
 import { LabelsExplorer } from "@/components/LabelsExplorer"
 import { LanguageDemo } from "@/components/LanguageDemo"
 import { PackageCommand } from "@/components/PackageCommand"
+import { PageActions } from "@/components/PageActions"
 import { LabelsProvider } from "@/registry/healing/lib/labels"
 import { LABELS_VI } from "@/registry/healing/lib/labels-vi"
 import { FileUploadDropzone } from "@/registry/healing/ui/file-upload"
@@ -157,6 +158,7 @@ export default function LanguagePage() {
         <p className="text-md text-tertiary">
           Chữ có sẵn trong component (tên nút chỉ có icon, câu cho trình đọc màn hình, trạng thái trống, thông báo lỗi) mặc định là tiếng Anh. Đổi cả ứng dụng sang tiếng Việt, tiếng Nhật hoặc ngôn ngữ khác ở một nơi, kèm cách viết số, ngày, giờ.
         </p>
+        <PageActions />
       </header>
 
       <Section

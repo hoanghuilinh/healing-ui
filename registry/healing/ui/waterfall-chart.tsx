@@ -1,6 +1,5 @@
 "use client"
 
-import * as React from "react"
 import { Bar, BarChart as RechartsBarChart } from "recharts"
 
 import { cn } from "@/registry/healing/lib/utils"

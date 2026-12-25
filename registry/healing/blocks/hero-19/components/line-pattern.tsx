@@ -1,5 +1,3 @@
-import * as React from "react"
-
 import { cn } from "@/registry/healing/lib/utils"
 
 // Họa tiết đường kẻ ngắn xoay dần (Figma Line pattern, style line-pattern), 188 x 408, nét 2 màu brand

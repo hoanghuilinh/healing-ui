@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 
 import { Section } from "@/components/DocSection"
+import { PageActions } from "@/components/PageActions"
 import { readCssTokens } from "@/lib/css-tokens"
 
 export const metadata: Metadata = { title: "Radius" }
@@ -93,6 +94,7 @@ export default function RadiusPage() {
           tính <code className="font-mono">data-radius</code> trên khung chứa.
           Trang đọc thẳng từ tokens.css lúc build.
         </p>
+        <PageActions />
       </header>
 
       <Section

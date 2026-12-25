@@ -40,6 +40,24 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Kiểm tra trước khi phát hành"
   },
   {
+    "page": "AI assistants",
+    "href": "/docs/ai-assistants",
+    "id": "mcp",
+    "title": "Nối với registry (MCP)"
+  },
+  {
+    "page": "AI assistants",
+    "href": "/docs/ai-assistants",
+    "id": "markdown",
+    "title": "Docs dạng Markdown"
+  },
+  {
+    "page": "AI assistants",
+    "href": "/docs/ai-assistants",
+    "id": "habits",
+    "title": "Quy ước khác shadcn"
+  },
+  {
     "page": "Colors",
     "href": "/docs/colors",
     "id": "on-photo",
@@ -132,32 +150,68 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Installation",
     "href": "/docs/installation",
+    "id": "new",
+    "title": "Dự án mới"
+  },
+  {
+    "page": "Installation",
+    "href": "/docs/installation",
+    "id": "create",
+    "title": "1. Tạo dự án Next.js"
+  },
+  {
+    "page": "Installation",
+    "href": "/docs/installation",
     "id": "init",
-    "title": "1. Khởi tạo shadcn (Base UI)"
-  },
-  {
-    "page": "Installation",
-    "href": "/docs/installation",
-    "id": "registry",
-    "title": "2. Khai báo registry @healing"
-  },
-  {
-    "page": "Installation",
-    "href": "/docs/installation",
-    "id": "tokens",
-    "title": "3. Cài token và nạp vào CSS"
-  },
-  {
-    "page": "Installation",
-    "href": "/docs/installation",
-    "id": "icons",
-    "title": "4. Cài bộ icon"
+    "title": "2. Cài Healing UI"
   },
   {
     "page": "Installation",
     "href": "/docs/installation",
     "id": "add",
-    "title": "5. Thêm component"
+    "title": "3. Thêm component"
+  },
+  {
+    "page": "Installation",
+    "href": "/docs/installation",
+    "id": "first-page",
+    "title": "4. Thay trang mẫu"
+  },
+  {
+    "page": "Installation",
+    "href": "/docs/installation",
+    "id": "existing",
+    "title": "Dự án đã dùng shadcn"
+  },
+  {
+    "page": "Installation",
+    "href": "/docs/installation",
+    "id": "files",
+    "title": "Lệnh init ghi những gì"
+  },
+  {
+    "page": "Installation",
+    "href": "/docs/installation",
+    "id": "vite",
+    "title": "Vite"
+  },
+  {
+    "page": "Installation",
+    "href": "/docs/installation",
+    "id": "manual",
+    "title": "Cài tay"
+  },
+  {
+    "page": "Installation",
+    "href": "/docs/installation",
+    "id": "update",
+    "title": "Lấy bản mới"
+  },
+  {
+    "page": "Installation",
+    "href": "/docs/installation",
+    "id": "next",
+    "title": "Tiếp theo"
   },
   {
     "page": "Language",
@@ -1314,6 +1368,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Badge",
     "href": "/docs/components/badge",
+    "id": "shadcn-diff",
+    "title": "Khác shadcn"
+  },
+  {
+    "page": "Badge",
+    "href": "/docs/components/badge",
     "id": "figma-diff",
     "title": "Khác Figma"
   },
@@ -1436,6 +1496,18 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/badge-group",
     "id": "figma-diff",
     "title": "Khác Figma"
+  },
+  {
+    "page": "Badge group",
+    "href": "/docs/components/badge-group",
+    "id": "pill-color",
+    "title": "Pill color"
+  },
+  {
+    "page": "Badge group",
+    "href": "/docs/components/badge-group",
+    "id": "badge-modern",
+    "title": "Badge modern"
   },
   {
     "page": "Badge group",

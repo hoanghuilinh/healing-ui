@@ -1,6 +1,6 @@
 # Attachment: bảng ánh xạ prop
 
-Figma Prompt attachment 18365:906. Code `registry/healing/ui/attachment.tsx` (Attachments, Attachment). Claude tự duyệt theo A13 (18/12/2026). shadcn AI Elements để tệp trong PromptInput, không có component riêng.
+Figma Prompt attachment 18365:906. Code `registry/healing/ui/attachment.tsx` (Attachments, Attachment). Claude tự duyệt theo A13 (18/12/2026).
 
 | Figma | Code | Ghi chú |
 |---|---|---|
@@ -15,3 +15,12 @@ Figma Prompt attachment 18365:906. Code `registry/healing/ui/attachment.tsx` (At
 | (danh sách) | `Attachments` | ul có tên (mặc định Attachments), khe 8, xuống dòng |
 
 Trùng với File upload item (1175:100366): giữ FileUploadItem trong FileUpload (đã Stable, có tiến độ, lỗi, thử lại); Attachment cho tệp đã chọn, không tiến độ.
+
+## So lại với shadcn (26/12/2026, Claude tự duyệt theo A13)
+
+Nguồn: `apps/v4/registry/bases/base/ui` của shadcn (không đổi từ 25/11/2026). shadcn có Attachment riêng từ tháng 6/2026, bản ghi trước đây nói không có là sai.
+
+- Giữ một component nhận prop (`name`, `size`, `src`): Figma chỉ có hai kiểu thẻ, ghép từ 8 phần con không cho thêm gì.
+- Trạng thái đang tải lên, lỗi: ở Healing là FileUploadItem (tiến độ, huỷ, thử lại).
+- Nhiều tệp thì xuống dòng thay vì cuộn ngang: tệp nào cũng thấy ngay.
+- Còn thiếu so với shadcn: nút phủ cả thẻ để mở bản xem trước (`AttachmentTrigger` không phải link); Healing chỉ có `href`.

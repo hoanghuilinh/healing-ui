@@ -13,6 +13,7 @@ import ts from "typescript"
 
 import { demoSource } from "../src/lib/demo-source.ts"
 import { DEFAULTS, FONTS, layoutCode } from "../src/lib/theme-code.ts"
+import { docsExamples } from "./lib/docs/examples.ts"
 
 const ROOT = process.cwd()
 const write = process.argv.includes("--write")
@@ -80,6 +81,9 @@ const created = Object.keys(FONTS).flatMap((font) =>
   })
 )
 
+/** Mã của từng ví dụ, rút từ trang docs và các tệp demo: phần người đọc mở ra bằng nút "Xem mã". */
+const examples = (await docsExamples(only)).map(({ slug, id, code }): Sample => ({ page: `src/app/docs/components/${slug}/page.tsx`, name: `ví dụ ${id}`, line: 1, code }))
+
 // Đoạn sai cố ý, lần nào cũng kiểm kèm: công cụ không báo đúng lỗi thì chính công cụ hỏng.
 const BUTTON = 'import { Button } from "@/components/ui/button"\n\n'
 const REACT = 'import * as React from "react"\n\n'
@@ -97,7 +101,7 @@ const WRONG: { name: string; code: string; says: RegExp }[] = [
   { name: "ghi chú HTML", code: "<!-- cả trang -->\n<html />", says: /TS\d+/ },
 ]
 const wrong = WRONG.map((w): Sample => ({ page: "scripts/docs-samples.ts", name: w.name, line: 1, code: w.code }))
-const all = [...shown, ...(only.length ? [] : [...demos, ...created]), ...wrong]
+const all = [...shown, ...examples, ...(only.length ? [] : [...demos, ...created]), ...wrong]
 
 /** Tách đoạn theo dòng "// handbook.tsx", "// app/layout.tsx: cả trang": mỗi tệp một phần, chỗ ngoài các tệp là "sample.tsx". */
 function split(sample: Sample) {
@@ -207,7 +211,8 @@ const real = all.filter((sample) => !wrong.includes(sample))
 const edits = new Map<string, { start: number; end: number; text: string }[]>()
 for (const sample of real) {
   // Mẫu là tệp thật, đã định dạng theo đường dẫn trong kho; đổi sang đường dẫn ngắn hơn thì chỗ xuống dòng có thể khác.
-  if (errorsOf.get(sample)!.length || demos.includes(sample)) continue
+  // Ví dụ thì vừa định dạng xong lúc rút ra.
+  if (errorsOf.get(sample)!.length || demos.includes(sample) || examples.includes(sample)) continue
   const next = await formatted(sample)
   if (next === sample.code.trim()) continue
   const { node } = sample

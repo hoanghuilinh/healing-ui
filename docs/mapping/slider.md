@@ -28,7 +28,7 @@
 
 - Núm sm 16 có lớp before đệm vùng chạm tới 24 (WCAG 2.5.8, theo ghi chú A11y trong Figma).
 - Slider field (18752:600), ô số kiêm thanh trượt cho panel thuộc tính: component riêng `SliderField` (docs/mapping/slider-field.md).
-
+- Tâm núm ở đúng vị trí giá trị (Figma: Handle start ở 0 lùi ra trái nửa núm), shadcn đặt `thumbAlignment="edge"` để núm nằm trong rãnh. Giữ theo Figma; nơi dùng đổi được bằng chính prop đó (26/12/2026, đo ở 0, 50, 100: núm chạm đúng mép rãnh).
 - Hai núm: `aria-label` là tên của nhóm, mỗi núm lấy tên từ `thumbLabels`, không có thì dùng tên nhóm và đọc kèm "range start", "range end"; một núm: `aria-label` là tên của núm (25/12/2026; trước đó hai núm thì nhóm không có tên).
 
 ## Lên Stable (17/12/2026)

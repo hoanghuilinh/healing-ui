@@ -229,7 +229,9 @@ export default function MessagePage() {
       shadcnMap={MESSAGE_SHADCN_MAP}
       shadcnDiff={
         <>
-          <li>shadcn không có Message cho chat người với người (AI Elements Message là hội thoại với trợ lý, ở Healing là Assistant message).</li>
+          <li>shadcn Message là hàng sắp chỗ (avatar, đầu, chân) bọc quanh Bubble. Healing Message là tin dạng dòng có khung riêng theo Figma; tên, giờ, trạng thái gửi là prop.</li>
+          <li>Chat dạng bong bóng dùng BubbleGroup của Bubble; trò chuyện với trợ lý dùng Assistant message.</li>
+          <li>Thao tác (actions) hiện khi rê chuột, focus hoặc chạm vào tin để danh sách tin đỡ rối; shadcn đặt nút vào MessageFooter, luôn hiện.</li>
         </>
       }
       figmaDiff={

@@ -15,7 +15,7 @@
 
 | Figma | shadcn | Code | Ghi chú |
 |---|---|---|---|
-| Toast (set) | `Toaster` từ ui/sonner | `Toaster`, `toast()`, `ToastView` từ ui/toast | Tên chức năng, không theo tên thư viện. |
+| Toast (set) | `Toaster` từ ui/sonner, hoặc ui/toast (Base UI Toast) | `Toaster`, `toast()`, `ToastView` từ ui/toast | Tên chức năng, không theo tên thư viện. |
 | intent | `toast.success` … | `intent` hoặc `toast.info`, `toast.success`, `toast.warning`, `toast.error` | |
 | style | (không) | `variant` | style là prop của React. |
 | size | (không) | `size` sm · md · lg | Code mặc định md (Figma ghi "thường dùng md"). |
@@ -63,3 +63,10 @@ Claude tự duyệt theo A13.
 - Viền border-image trên ảnh có ở cả hai bố cục: ảnh nền trắng trên thẻ trắng thì mất mép.
 - Chồng đang thu gọn: thẻ nằm sau cao bằng toast trên cùng, nội dung phủ bằng màu nền của thẻ. sonner chỉ ẩn nội dung của toast mặc định của nó; toast tự vẽ cao hơn thì lòi chữ ra dưới toast trên cùng.
 - Tab vào một toast thì chồng mở ra và ngừng đếm giờ, như khi rê chuột: sonner chỉ làm vậy với chuột và Alt+T. Trước đó nút của toast nằm sau bị che (WCAG 2.4.11) và toast tự ẩn ngay lúc đang focus (WCAG 2.2.1). Esc thu chồng lại, trả focus về chỗ cũ.
+
+## So lại với shadcn (26/12/2026, Claude tự duyệt theo A13)
+
+Nguồn: `apps/v4/registry/bases/base/ui` của shadcn (không đổi từ 25/11/2026). shadcn có thêm Toast trên Base UI Toast (`toast.add`, `createToastManager`) cạnh Sonner.
+
+- Giữ sonner: API `toast(…)` đang Stable, cách gọi giống Sonner của shadcn; hành vi đã sửa ở gốc (trả focus, Tab vào chồng, id hiện lại) đều có test. Đổi sang Base UI Toast là đổi API phá vỡ.
+- Còn thiếu so với shadcn: `toast.promise` và kiểu đang chạy (loading).

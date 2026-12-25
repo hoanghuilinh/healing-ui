@@ -200,7 +200,9 @@ export default function BubblePage() {
       shadcnMap={BUBBLE_SHADCN_MAP}
       shadcnDiff={
         <>
-          <li>shadcn không có Bubble. Tên theo Figma (đổi từ Message bubble) và các thư viện chat phổ biến.</li>
+          <li>shadcn Bubble là khung chữ có 7 variant; Healing chỉ có hai màu theo người gửi (sent) như Figma, nên tin của một người luôn cùng màu.</li>
+          <li>BubbleGroup lo cả tên, avatar, trạng thái đã xem và góc bo theo vị trí trong chuỗi; shadcn để tên và avatar cho Message.</li>
+          <li>Thêm nút cảm xúc có số đếm (BubbleReaction) và thanh chọn cảm xúc (BubbleReactionPicker).</li>
         </>
       }
       figmaDiff={
