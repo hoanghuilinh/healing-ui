@@ -78,7 +78,7 @@ function Bubble({ type = "text", sent: sentProp, position = "single", time, reac
           data-slot="bubble-body"
           className={cn(
             "flex min-w-0 flex-col gap-xs overflow-hidden rounded-3xl",
-            type === "text" && "px-xl py-md text-md wrap-break-word",
+            type === "text" && "px-xl py-md text-md wrap-anywhere",
             type === "text" && (sent ? "bg-brand-solid text-on-brand-solid" : "bg-secondary text-primary forced-edge"),
             CORNER[side][position]
           )}

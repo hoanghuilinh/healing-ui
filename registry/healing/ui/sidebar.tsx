@@ -5,6 +5,7 @@ import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 import { LayoutSidebarIcon } from "@healing-icons/react"
 
+import { InlineText, ONE_LINE } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonUtility, type ButtonUtilityProps } from "@/registry/healing/ui/button-utility"
@@ -390,7 +391,10 @@ const MENU_BUTTON = cn(
   "disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50",
   "data-active:font-semibold data-active:text-primary data-active:hover:text-primary data-active:forced-highlight",
   "[&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-fg-quaternary hover:[&>svg]:text-fg-quaternary-hover data-active:[&>svg]:text-fg-secondary data-active:hover:[&>svg]:text-fg-secondary",
-  "[&>span:last-child]:truncate",
+  // Nhãn (span của người dùng hoặc chữ trần) co lại có dấu ba chấm, kể cả khi còn huy hiệu, mũi tên đứng sau.
+  "[&>span:not([data-slot])]:truncate",
+  // Huy hiệu đặt cạnh nút như shadcn (thay vì trong nút): chừa chỗ bên phải.
+  "group-has-[>[data-slot=sidebar-menu-badge]]/menu-item:pr-12",
   "group-data-collapsed/sidebar:mx-auto group-data-collapsed/sidebar:size-9 group-data-collapsed/sidebar:justify-center group-data-collapsed/sidebar:p-0",
   "group-data-collapsed/sidebar:[&>:not(svg)]:sr-only group-data-collapsed/sidebar:[&>svg:not(:first-child)]:hidden"
 )
@@ -423,7 +427,7 @@ function SidebarMenuButton({ className, isActive = false, size = "md", tooltip, 
         ...(isActive ? ({ "data-active": "", ...(isLink ? { "aria-current": "page" } : {}) } as object) : {}),
         ...(!render ? { type: "button" as const } : {}),
         className: cn(MENU_BUTTON, MENU_SURFACE[surface], size === "md" ? "h-9" : "h-8", className),
-        children,
+        children: <InlineText className={ONE_LINE}>{children}</InlineText>,
       },
       props
     ),
@@ -526,6 +530,8 @@ function SidebarMenuBadge({ className, ...props }: React.ComponentProps<"span">)
       data-slot="sidebar-menu-badge"
       className={cn(
         "ml-auto inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full border border-secondary bg-secondary px-sm text-xs font-medium text-secondary tabular-nums",
+        // Đặt cạnh nút như shadcn: nổi ở cuối hàng.
+        "[li>&]:pointer-events-none [li>&]:absolute [li>&]:top-md [li>&]:right-md [[data-size=sm]~&]:top-sm group-data-collapsed/sidebar:[li>&]:hidden",
         className
       )}
       {...props}
@@ -607,10 +613,10 @@ function SidebarMenuSubButton({ className, isActive = false, size = "md", render
               "flex size-full min-w-0 items-center gap-xl rounded-md px-md transition-colors",
               SUB_SURFACE[surface],
               "group-hover/sub:text-secondary-hover group-data-active/sub:text-primary group-data-active/sub:forced-highlight",
-              "group-focus-visible/sub:shadow-focus-ring [&>span:first-child]:truncate"
+              "group-focus-visible/sub:shadow-focus-ring [&>span:not([data-slot])]:truncate"
             )}
           >
-            {children}
+            <InlineText className={ONE_LINE}>{children}</InlineText>
           </span>
         ),
       },

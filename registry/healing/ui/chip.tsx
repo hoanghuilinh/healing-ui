@@ -7,6 +7,7 @@ import { ToggleGroup as ToggleGroupPrimitive } from "@base-ui/react/toggle-group
 import { CheckIcon, ChevronDownIcon } from "@healing-icons/react"
 import { cva } from "class-variance-authority"
 
+import { SHARE_ROW } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { Badge } from "@/registry/healing/ui/badge"
@@ -339,9 +340,9 @@ function DropdownChip({
             {icon}
           </span>
         )}
-        <span className="min-w-0 truncate font-medium text-secondary group-data-disabled/chip:text-disabled">{label}</span>
+        <span className={cn(SHARE_ROW, "truncate font-medium text-secondary group-data-disabled/chip:text-disabled")}>{label}</span>
         {value != null && (
-          <span className="min-w-0 truncate font-semibold text-brand-secondary group-data-disabled/chip:text-disabled">
+          <span className={cn(SHARE_ROW, "truncate font-semibold text-brand-secondary group-data-disabled/chip:text-disabled")}>
             {value}
           </span>
         )}

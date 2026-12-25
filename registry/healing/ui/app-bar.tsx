@@ -60,7 +60,7 @@ const MATERIAL: Record<AppBarMaterial, string> = {
 
 /**
  * Thanh đầu màn hình di động: nút trái, tiêu đề, nút phải; tuỳ chọn tiêu đề lớn, phụ đề, phần dưới (accessory).
- * iOS: tiêu đề luôn căn giữa màn (mỗi cột nút tối thiểu 96); tiêu đề dài cắt một dòng, vẫn đọc đủ tên.
+ * iOS: tiêu đề căn giữa màn; tiêu đề dài dùng hết khoảng giữa hai bên nút rồi mới cắt một dòng, vẫn đọc đủ tên.
  * A11y: header (modal: div); tiêu đề là h1 của màn; nút chỉ có icon cần accessibleLabel.
  */
 function AppBar({
@@ -86,13 +86,13 @@ function AppBar({
   const overlay = m === "overlay"
 
   const titleText = (cls: string) => (
-    <Title data-slot="app-bar-title" className={cn("min-w-0 truncate", !overlay && "text-primary", cls)}>
+    <Title data-slot="app-bar-title" className={cn("max-w-full min-w-0 truncate", !overlay && "text-primary", cls)}>
       {title}
     </Title>
   )
   const sub = (cls: string) =>
     subtitle != null ? (
-      <p data-slot="app-bar-subtitle" className={cn("min-w-0 truncate", cls)}>
+      <p data-slot="app-bar-subtitle" className={cn("max-w-full min-w-0 truncate", cls)}>
         {subtitle}
       </p>
     ) : null
@@ -123,15 +123,15 @@ function AppBar({
       </div>
     )
   } else if (ios) {
-    // default, title-2-line: hai cột nút tối thiểu 96 để tiêu đề nằm giữa màn.
+    // default, title-2-line: hai bên nút chia đều phần còn lại nên tiêu đề nằm giữa màn; tiêu đề dài thì lấn hết chỗ trống tới sát nút.
     body = (
       <div className={cn("flex min-h-14 items-center gap-md px-2xl py-sm", modal && "py-xl")}>
-        <div className="flex min-w-24 items-center gap-md">{leading}</div>
-        <div className="flex min-w-0 flex-1 flex-col items-center text-center">
+        <div className="flex min-w-max flex-1 items-center gap-md">{leading}</div>
+        <div className="flex min-w-0 flex-col items-center text-center">
           {titleText(subtitle != null ? "text-sm font-semibold" : "text-md font-semibold")}
           {sub("text-xs font-medium text-secondary")}
         </div>
-        <div className="flex min-w-24 items-center justify-end gap-md">{trailing}</div>
+        <div className="flex min-w-max flex-1 items-center justify-end gap-md">{trailing}</div>
       </div>
     )
   } else {

@@ -5,6 +5,7 @@ import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
 import { ChevronDownIcon } from "@healing-icons/react"
 
 import { DEFAULT_COLOR, normalizeHex } from "@/registry/healing/lib/color"
+import { ONE_LINE } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { ColorPicker, ColorSwatch, PICKER_FIT_SCREEN, type ColorPickerProps } from "@/registry/healing/ui/color-picker"
@@ -119,7 +120,7 @@ function PickerPopover({
       aria-label={isSelect ? undefined : `${label}, ${shown}`}
       aria-labelledby={isSelect ? `${labelId} ${valueId}` : undefined}
       className={cn(
-        "inline-flex shrink-0 cursor-pointer items-center outline-none select-none focus-visible:shadow-focus-ring",
+        "inline-flex max-w-full shrink-0 cursor-pointer items-center outline-none select-none focus-visible:shadow-focus-ring [&_svg]:shrink-0",
         "disabled:cursor-not-allowed disabled:opacity-50",
         TRIGGER[trigger],
         !isSelect && className
@@ -132,10 +133,10 @@ function PickerPopover({
           {/* Figma select: chỉ có mã màu, không chấm màu. */}
           {isSelect ? null : <ColorSwatch color={swatch} className="size-4" />}
           {trigger === "button" ? (
-            <span className="px-xxs">{label}</span>
+            <span className={cn(ONE_LINE, "px-xxs")}>{label}</span>
           ) : trigger === "link" ? (
-            <span className="flex items-center gap-xs">
-              {label}
+            <span className="flex min-w-0 items-center gap-xs">
+              <span className={ONE_LINE}>{label}</span>
               <ChevronDownIcon aria-hidden className="size-3 text-fg-quaternary" />
             </span>
           ) : (

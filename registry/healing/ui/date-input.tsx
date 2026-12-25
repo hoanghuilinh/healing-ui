@@ -462,7 +462,7 @@ function DateInput(props: DateInputProps) {
         htmlSize={range || showTime ? 11 : undefined}
         className={
           range || showTime
-            ? "field-sizing-content w-auto flex-none pr-0!"
+            ? "field-sizing-content w-auto min-w-0 flex-none pr-0!"
             : undefined
         }
       />

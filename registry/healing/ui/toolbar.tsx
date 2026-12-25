@@ -4,6 +4,7 @@ import * as React from "react"
 import { Toggle as TogglePrimitive } from "@base-ui/react/toggle"
 import { Toolbar as ToolbarPrimitive } from "@base-ui/react/toolbar"
 
+import { InlineText, ONE_LINE } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 import { buttonVariants } from "@/registry/healing/ui/button-variants"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/healing/ui/tooltip"
@@ -43,7 +44,7 @@ function ToolbarGroup({ className, ...props }: ToolbarPrimitive.Group.Props) {
   return (
     <ToolbarPrimitive.Group
       data-slot="toolbar-group"
-      className={cn("flex items-center gap-xxs in-data-[orientation=vertical]:flex-col", className)}
+      className={cn("flex max-w-full flex-wrap items-center gap-xxs in-data-[orientation=vertical]:flex-col", className)}
       {...props}
     />
   )
@@ -111,7 +112,7 @@ function ToolbarButton({
       className={cn(
         buttonVariants({ size: "xs", hierarchy: "tertiary" }),
         PRESSED,
-        iconOnly && "w-(--control-height-xs) rounded-(--button-radius-sm) p-sm [&_svg]:size-5",
+        iconOnly ? "w-(--control-height-xs) rounded-(--button-radius-sm) p-sm [&_svg]:size-5" : "max-w-full",
         className
       )}
       {...props}
@@ -121,7 +122,7 @@ function ToolbarButton({
           {icon}
         </span>
       ) : null}
-      {children !== undefined ? <span className="px-xxs">{children}</span> : null}
+      {children !== undefined ? <span className={cn(ONE_LINE, "px-xxs")}>{children}</span> : null}
     </ToolbarPrimitive.Button>
   )
   if (!iconOnly || tooltip === false) return button
@@ -134,13 +135,15 @@ function ToolbarButton({
 }
 
 /** Liên kết trong Toolbar (cùng điểm Tab, phím mũi tên). */
-function ToolbarLink({ className, ...props }: ToolbarPrimitive.Link.Props) {
+function ToolbarLink({ className, children, ...props }: ToolbarPrimitive.Link.Props) {
   return (
     <ToolbarPrimitive.Link
       data-slot="toolbar-link"
-      className={cn(buttonVariants({ size: "xs", hierarchy: "tertiary" }), className)}
+      className={cn(buttonVariants({ size: "xs", hierarchy: "tertiary" }), "max-w-full", className)}
       {...props}
-    />
+    >
+      <InlineText className={ONE_LINE}>{children}</InlineText>
+    </ToolbarPrimitive.Link>
   )
 }
 

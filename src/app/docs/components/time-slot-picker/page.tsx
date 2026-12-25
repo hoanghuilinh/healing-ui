@@ -65,10 +65,11 @@ export default function TimeSlotPickerPage() {
       figmaNodeId="19064:1979"
       description={
         <p>
-          Chọn khung giờ đặt hẹn. Desktop: mỗi ngày một cột ô giờ. Dưới 1024:
-          dải 7 ngày (chấm báo còn giờ trống) và các buổi Morning, Afternoon,
-          Evening. Chỉ một giờ được chọn trên cả picker; giờ đã kín vẫn hiện
-          nhưng không chọn được. Ghi rõ múi giờ bên cạnh.
+          Chọn khung giờ đặt hẹn. Desktop: mỗi ngày một cột ô giờ. Màn dưới 1024
+          hoặc khung hẹp hơn 640: dải 7 ngày (chấm báo còn giờ trống) và các
+          buổi Morning, Afternoon, Evening. Chỉ một giờ được chọn trên cả
+          picker; giờ đã kín vẫn hiện nhưng không chọn được. Ghi rõ múi giờ bên
+          cạnh.
         </p>
       }
       usage={CODE}
@@ -96,7 +97,7 @@ export default function TimeSlotPickerPage() {
             level={3}
             id="default"
             title="Mặc định"
-            note="Giờ buổi sáng của 5 ngày; thu hẹp dưới 1024 để xem bố cục mobile."
+            note="Giờ buổi sáng của 5 ngày; thu hẹp màn dưới 1024 để xem bố cục mobile."
           >
             <TimeSlotPickerDemo />
           </Section>

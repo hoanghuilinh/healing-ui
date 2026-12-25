@@ -159,7 +159,7 @@ export default function ListPage() {
               <List size="md">
                 {[
                   ["Hoàng Linh", "linh@healing.vn", "HL"],
-                  ["Minh Anh", "minhanh@healing.vn", "MA"],
+                  ["Minh Anh", "anh@healing.vn", "MA"],
                 ].map(([name, mail, initials]) => (
                   <ListItem key={name}>
                     <ListItemMedia>

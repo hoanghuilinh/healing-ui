@@ -235,7 +235,7 @@ function DialogTitle({ className, ...props }: DialogPrimitive.Title.Props) {
   return (
     <DialogPrimitive.Title
       data-slot="dialog-title"
-      className={cn("text-md font-semibold text-primary", className)}
+      className={cn("max-w-full text-md font-semibold text-primary", className)}
       {...props}
     />
   )
@@ -245,7 +245,7 @@ function DialogDescription({ className, ...props }: DialogPrimitive.Description.
   return (
     <DialogPrimitive.Description
       data-slot="dialog-description"
-      className={cn("text-sm text-tertiary", className)}
+      className={cn("max-w-full text-sm text-tertiary", className)}
       {...props}
     />
   )
@@ -285,6 +285,10 @@ type DialogFooterProps = React.ComponentProps<"div"> & {
   material?: "solid" | "glass"
 }
 
+// Chữ nút dài, không đủ chỗ cho một hàng: xếp thành hai hàng, nút chính (đặt cuối) nằm trên như bản xếp dọc. Có phần trái thì
+// phần trái xuống dòng trước, còn dưới 160 mới lên hàng riêng phía trên các nút.
+const WRAP = "flex-wrap-reverse has-data-[slot=dialog-footer-leading]:flex-wrap"
+
 /**
  * Chân: 1 đến 3 Button md, nút chính đặt cuối; padding 16 × 20, nút cách 12. Dưới 768 px (tablet) tự xếp dọc rộng hết.
  * Phần trái (Figma type checkbox, information, toggle, stepper, link-button, summary, legal): đặt DialogFooterLeading đầu tiên.
@@ -312,14 +316,22 @@ function DialogFooter({
               material === "glass" ? "bg-alpha-white-80 shadow-lg backdrop-blur-lg" : "bg-primary",
               // Phần trái (DialogFooterLeading) luôn bên trái hàng nút, hoặc nằm trên rộng hết (stretch).
               "*:data-[slot=dialog-footer-leading]:order-none",
-              orientation === "horizontal" && "flex-row items-center justify-end *:data-[slot=dialog-footer-leading]:mr-auto",
+              orientation === "horizontal" && [
+                WRAP,
+                "flex-row items-center justify-end *:data-[slot=dialog-footer-leading]:mr-auto",
+                "*:data-[slot=dialog-footer-leading]:max-w-max *:data-[slot=dialog-footer-leading]:min-w-0 *:data-[slot=dialog-footer-leading]:flex-[1_1_10rem]",
+              ],
               orientation === "vertical" && "flex-col-reverse *:w-full *:data-[slot=dialog-footer-leading]:order-last",
               orientation === "stretch" &&
                 "flex-row flex-wrap *:flex-1 *:data-[slot=dialog-footer-leading]:mr-0 *:data-[slot=dialog-footer-leading]:basis-full",
             ]
           : [
               "flex-col-reverse px-3xl py-2xl *:w-full",
-              orientation === "horizontal" && "tablet:flex-row tablet:justify-end tablet:*:w-auto",
+              orientation === "horizontal" && [
+                WRAP,
+                "tablet:flex-row tablet:justify-end tablet:*:w-auto",
+                "tablet:*:data-[slot=dialog-footer-leading]:max-w-max tablet:*:data-[slot=dialog-footer-leading]:min-w-0 tablet:*:data-[slot=dialog-footer-leading]:flex-[1_1_10rem]",
+              ],
             ],
         divider && "border-t border-secondary",
         className

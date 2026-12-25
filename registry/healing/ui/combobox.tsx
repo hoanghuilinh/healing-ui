@@ -4,6 +4,7 @@ import * as React from "react"
 import { Combobox as ComboboxPrimitive } from "@base-ui/react/combobox"
 import { CheckIcon, ChevronDownIcon, CircleWarningIcon, MagnifierIcon, XmarkIcon } from "@healing-icons/react"
 
+import { InlineText, splitLeading } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { checkboxVariants } from "@/registry/healing/ui/checkbox"
@@ -556,6 +557,7 @@ type ComboboxItemProps = ComboboxPrimitive.Item.Props & {
 function ComboboxItem({ className, children, description, indicator = "check", ...props }: ComboboxItemProps) {
   const size = React.useContext(ComboboxSizeContext)
   const checkbox = indicator === "checkbox"
+  const { leading, text } = splitLeading(children)
   return (
     <ComboboxPrimitive.Item
       data-slot="combobox-item"
@@ -586,12 +588,14 @@ function ComboboxItem({ className, children, description, indicator = "check", .
           className={checkboxVariants({ size: size === "lg" ? "md" : "sm" })}
         />
       ) : null}
-      <span className={cn("flex min-w-0 flex-1 items-center", checkbox ? "gap-sm" : "gap-md")}>
-        <span data-slot="combobox-item-text" className={cn("flex min-w-0 items-center gap-md truncate", checkbox && "font-medium")}>
-          {children}
+      {leading}
+      {/* Như SelectItem: nhãn dài xuống dòng, chữ phụ không vừa cùng hàng thì xuống dưới nhãn. */}
+      <span className={cn("flex min-w-0 flex-1 flex-wrap items-center", checkbox ? "gap-x-sm" : "gap-x-md")}>
+        <span data-slot="combobox-item-text" className={cn("flex max-w-full min-w-0 items-center gap-md", checkbox && "font-medium")}>
+          <InlineText>{text}</InlineText>
         </span>
         {description != null ? (
-          <span data-slot="combobox-item-description" className="truncate text-tertiary">
+          <span data-slot="combobox-item-description" className="max-w-full min-w-0 text-tertiary">
             {description}
           </span>
         ) : null}

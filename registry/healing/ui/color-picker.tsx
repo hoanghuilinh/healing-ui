@@ -1104,7 +1104,8 @@ function ColorPicker({
         ) : (
           <>
             {variant === "default" ? area : null}
-            <div className="flex items-center gap-xl">
+            {/* Cao sẵn 36 bằng nút hút màu: chỉ biết trình duyệt có nút này sau khi JavaScript chạy, bảng màu không được cao thêm. */}
+            <div className="flex min-h-9 items-center gap-xl">
               {eyedropper}
               <div className="flex min-w-0 flex-1 flex-col gap-xl">
                 <div className="flex">{hueBar}</div>

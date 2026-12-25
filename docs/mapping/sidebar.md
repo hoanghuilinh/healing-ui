@@ -92,3 +92,8 @@ Claude tự duyệt theo A13. Figma đặt `surface` ở từng Nav item; code �
 - Mục đang chọn giữ màu chữ và nền của nó khi trỏ (white: bg-secondary-hover như Figma). Trước đó rail mất nền đang chọn.
 - Thu gọn: mục 36 nằm giữa thanh 68 (từ 16 đến 52) và logo 24 từ 22 đến 46 như Figma; trước đó mục lệch trái 4 px. Đầu thanh, phần cuộn, chân thanh có bề ngang của thanh đã thu gọn (`--sidebar-collapsed`) ngay từ khung hình đầu, nên icon đứng yên suốt lúc thanh trượt; trước đó logo nhảy ra giữa thanh rồi trượt về.
 - floating thu gọn: thẻ 64 trong khung 68 như Figma (trước đó 60).
+
+## Nhãn dài, huy hiệu cạnh nút (25/12/2026, Claude tự duyệt theo A13)
+
+- Nhãn dài có dấu ba chấm kể cả khi sau nó còn huy hiệu, mũi tên. Trước đó chỉ phần tử cuối được cắt nên nhãn đẩy huy hiệu ra ngoài.
+- `SidebarMenuBadge` đặt cạnh `SidebarMenuButton` như shadcn cũng đúng chỗ (nổi ở cuối dòng); đặt trong nút vẫn là cách chính.

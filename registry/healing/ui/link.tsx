@@ -5,6 +5,7 @@ import { useRender } from "@base-ui/react/use-render"
 import { mergeProps } from "@base-ui/react/merge-props"
 import { cva, type VariantProps } from "class-variance-authority"
 
+import { InlineText } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
@@ -17,7 +18,8 @@ const LABELS = { newTab: "(opens in a new tab)" }
 const linkVariants = cva(
   [
     "group/link inline-flex w-fit max-w-full cursor-pointer items-center rounded-xs font-semibold",
-    "underline [text-decoration-skip-ink:none] outline-none",
+    // Thẻ button tự canh giữa chữ: chữ xuống dòng thì canh theo đoạn chứa link như thẻ a.
+    "[text-align:inherit] underline [text-decoration-skip-ink:none] outline-none",
     "transition-[color,box-shadow] duration-100 motion-reduce:transition-none",
     "[&_svg]:shrink-0",
     // Khoá: không bấm được (a không có href, button disabled).
@@ -96,7 +98,7 @@ function Link({
             {iconLeading}
           </span>
         ) : null}
-        {children}
+        <InlineText>{children}</InlineText>
         {newTab && newTabLabel ? <span className="sr-only"> {newTabLabel}</span> : null}
         {iconTrailing ? (
           <span data-slot="link-icon" className="inline-flex" aria-hidden="true">

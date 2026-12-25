@@ -4,6 +4,19 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 25/12/2026
 
+- **Chữ dài, bản dịch dài**, ở mọi component: nhãn dài hơn khung không còn tràn ra ngoài, đè lên phần bên cạnh hay bị cắt giữa chữ. Mỗi component đã thử với một câu dài và một từ không ngắt được, trong khung 240 px và trên màn 320 px. Cập nhật `@healing/tokens` rồi cập nhật component đang dùng.
+  - Nút, tab, nhãn, huy hiệu giữ một dòng và có dấu ba chấm. Nhiều mục chung một hàng thì chỉ mục dài hẹp lại, mục ngắn vẫn đọc đủ.
+  - Lựa chọn dài trong Select, Combobox, Menu xuống dòng: hai lựa chọn giống nhau ở đầu câu mà bị cắt thì không phân biệt được. Chữ phụ không vừa cùng hàng thì xuống dưới nhãn.
+  - Hàng nút ở chân Dialog, Drawer, Popover không đủ chỗ thì xếp hai hàng, nút chính nằm trên.
+  - Menu, Tooltip, Popover, Tour không còn rộng hơn màn hình ở 320 px (cũng là khi phóng to 400%).
+  - Biểu đồ: tên danh mục dài có hai dòng; chữ giữa vòng của Donut, Activity gauge nằm trọn trong vòng; nhãn của cột đang trỏ không còn đè lên nhãn bên cạnh hay bị cắt ở mép.
+  - Hàng flex bạn tự ghép: dùng `InlineText` và `ONE_LINE` (mục registry `inline-text`, tự cài cùng). Cách dùng ở trang [Accessibility](https://healing-ui.vercel.app/docs/accessibility#long-text).
+- **Event calendar**, **Time slot picker**: chọn bố cục theo bề rộng của chính khung, không chỉ theo màn hình, nên đặt trong cột hẹp trên màn rộng thì tự dùng bản gọn. Trên điện thoại hiện đúng bản gọn ngay từ đầu; trước đây vẽ bản máy tính rồi mới đổi. Tên sự kiện dài xuống dòng, giờ hiện đủ hoặc ẩn hẳn.
+- **Tabs**: đi bằng phím mũi tên trong một hàng dài, tab đang focus luôn hiện trọn (trước đây có thể khuất sau mép). `scrollButtons`: nút nằm trong rãnh ở kiểu `track`, không làm hàng cao thêm, và lần bấm cuối đi tới hết hàng.
+- **Carousel**, **Field**, **Day planner**, **Scroll area**, **Color picker**: nội dung bên dưới không còn nhảy sau khi JavaScript chạy xong. Scroll area cần cập nhật `@healing/tokens` cùng lúc.
+- **Table**: bảng rộng hơn khung thì `TableCaption` nằm giữa phần đang thấy và đứng yên khi cuộn ngang; `className="text-left"` thì đứng ở mép trái.
+- **Code block**: dòng đầu dài không còn chạy dưới nút chép.
+- **Sidebar**: `SidebarMenuBadge` đặt cạnh `SidebarMenuButton` như shadcn cũng nằm đúng chỗ.
 - **Time picker**: gõ giờ thẳng vào ô (930, 9h30, 9:30 pm, 21:30), không bắt buộc mở menu. Menu vẫn mở khi bấm ô, và đi theo chữ đang gõ. Gõ không ra giờ thì có câu lỗi trong `FieldError` và form không gửi. Khi cập nhật, cần để ý:
   - `onValueChange` có thể nhận `null` (xoá trắng ô, hoặc chữ không phải giờ).
   - `ref` nay trỏ tới ô gõ (`HTMLInputElement`), trước đây là nút. Test tìm ô bằng vai trò `combobox` thay cho `button`.

@@ -116,9 +116,12 @@ function AssistantMessage({
       )}
       {user && status === "pending" ? <p className="text-xs text-tertiary">{sendingText ?? labels.sending}</p> : null}
       {status === "error" ? (
-        <div role="alert" className={cn("flex items-center", user ? "gap-xs" : "gap-md")}>
-          <CircleWarningIcon aria-hidden className={cn("shrink-0 text-fg-error-secondary", user ? "size-4" : "size-5")} />
-          <span className={cn("text-error-primary", user ? "text-xs" : "text-sm")}>{errorText ?? labels.error}</span>
+        // Lời báo dài: chữ xuống dòng cạnh nút, hẹp quá thì nút xuống hàng dưới; icon luôn ở dòng chữ đầu.
+        <div role="alert" className={cn("flex max-w-full flex-wrap items-center gap-y-xs", user ? "gap-x-xs text-xs" : "gap-x-md text-sm")}>
+          <span className={cn("flex max-w-max min-w-0 flex-[1_1_10rem] text-error-primary", user ? "gap-xs" : "gap-md")}>
+            <CircleWarningIcon aria-hidden className={cn("h-lh shrink-0 text-fg-error-secondary", user ? "w-4" : "w-5")} />
+            <span className="min-w-0">{errorText ?? labels.error}</span>
+          </span>
           {onRetry ? (
             <Button size="2xs" hierarchy="secondary" onClick={onRetry}>
               {retryLabel ?? labels.retry}

@@ -303,6 +303,7 @@ export default function TabsPage() {
         <>
           <li>Tabs và Tabs (vertical) là một component: orientation ở Tabs. type line-vertical, line-filled-vertical của Tab là line, line-filled-brand khi dọc.</li>
           <li>breakpoint mobile (đổi thành Select) là TabsSelect, showScrollButtons là scrollButtons. Hàng tab dài hơn khung luôn cuộn ngang trong hàng, tab đang chọn tự cuộn vào khung; khi đó vòng focus vẽ phía trong tab để không bị khung cuộn cắt.</li>
+          <li>Nút cuộn ở phía đã hết thì mờ đi và không bấm được; Figma ẩn hẳn nút. Ẩn thì cả hàng tab xê dịch ngay dưới con trỏ đang bấm.</li>
           <li>selected là value của Tabs; showIcon, showBadge là icon, TabsBadge làm con.</li>
         </>
       }

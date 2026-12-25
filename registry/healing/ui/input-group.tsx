@@ -5,6 +5,7 @@ import { Input as InputPrimitive } from "@base-ui/react/input"
 import { CircleWarningIcon } from "@healing-icons/react"
 import { cva } from "class-variance-authority"
 
+import { InlineText, ONE_LINE } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button, type ButtonProps, type ButtonSize } from "@/registry/healing/ui/button"
 import { IconButton, type IconButtonProps } from "@/registry/healing/ui/icon-button"
@@ -117,8 +118,9 @@ const CONTROL_SIZE: Record<InputGroupSize, string> = {
 // Textarea theo cỡ nhóm: xs, sm chữ Text sm; md, lg chữ Text md.
 const TEXTAREA_SIZE = { xs: "sm", sm: "sm", md: "md", lg: "md" } as const
 
+// Ô giữ ít nhất một phần ba khung: chữ đi kèm, nhãn nút dài hơn phần còn lại thì có dấu ba chấm, không đẩy ô ra ngoài.
 const CONTROL_BASE =
-  "min-w-0 flex-1 rounded-[inherit] bg-transparent text-primary outline-none placeholder:text-placeholder disabled:cursor-not-allowed"
+  "min-w-1/3 flex-1 rounded-[inherit] bg-transparent text-primary outline-none placeholder:text-placeholder disabled:cursor-not-allowed"
 
 type InputGroupInputProps = Omit<InputPrimitive.Props, "className" | "size"> & {
   className?: string
@@ -172,14 +174,14 @@ const ADDON_SELECT = [
 ]
 
 const inputGroupAddonVariants = cva(
-  ["flex shrink-0 cursor-text items-center gap-md text-tertiary select-none [&_svg]:text-fg-quaternary", ...ADDON_SELECT],
+  ["flex min-w-0 cursor-text items-center gap-md text-tertiary select-none [&_svg]:shrink-0 [&_svg]:text-fg-quaternary", ...ADDON_SELECT],
   {
     variants: {
       align: {
         "inline-start": "order-first pl-xl group-data-[size=xs]/input-group:pl-md",
         "inline-end": "order-last pr-xl group-data-[size=xs]/input-group:pr-md",
-        "block-start": "order-first w-full justify-start px-xl pt-md",
-        "block-end": "order-last w-full justify-start px-xl pb-md",
+        "block-start": "order-first w-full shrink-0 justify-start px-xl pt-md",
+        "block-end": "order-last w-full shrink-0 justify-start px-xl pb-md",
       },
       variant: {
         default: "",
@@ -230,24 +232,25 @@ function InputGroupAddon({
   )
 }
 
-/** Chữ trong addon (tiền tố, hậu tố, đơn vị, phím tắt tạm). Màu text-tertiary. */
-function InputGroupText({ className, ...props }: React.ComponentProps<"span">) {
+/** Chữ trong addon (tiền tố, hậu tố, đơn vị, phím tắt tạm). Màu text-tertiary, một dòng, dài quá thì có dấu ba chấm. */
+function InputGroupText({ className, children, ...props }: React.ComponentProps<"span">) {
   return (
     <span
       data-slot="input-group-text"
-      className={cn("flex items-center gap-md whitespace-nowrap text-tertiary", className)}
+      className={cn("flex min-w-0 items-center gap-md whitespace-nowrap text-tertiary", className)}
       {...props}
-    />
+    >
+      <InlineText className={ONE_LINE}>{children}</InlineText>
+    </span>
   )
 }
 
 // Nút nằm trong ô nhỏ hơn ô một bậc (cân giữa, cách mép 2 đến 4 px); nút dính cạnh bằng ô.
 const INLINE_SIZE: Record<InputGroupSize, ButtonSize> = { xs: "2xs", sm: "2xs", md: "xs", lg: "sm" }
 
-// Dính cạnh phải (Figma trailing-button): bỏ bóng, bo theo nhóm, chỉ còn vạch ngăn bên trái. Nút này không bị ép hẹp nên
-// bỏ vùng cắt của nhãn: có vùng cắt thì trình duyệt vẽ chữ bằng khử răng cưa xám, mờ hơn chữ trong ô.
+// Dính cạnh phải (Figma trailing-button): bỏ bóng, bo theo nhóm, chỉ còn vạch ngăn bên trái.
 const SEGMENT =
-  "order-last h-auto self-stretch rounded-l-none rounded-r-[inherit] shadow-none before:border-y-0 before:border-r-0 before:border-l before:border-(--color-border-control) focus-visible:z-20 [&>span]:overflow-visible"
+  "order-last h-auto self-stretch rounded-l-none rounded-r-[inherit] shadow-none before:border-y-0 before:border-r-0 before:border-l before:border-(--color-border-control) focus-visible:z-20"
 
 type InputGroupButtonVariant = {
   /** inline (mặc định): nút nằm trong ô, đặt trong InputGroupAddon. segment: dính cạnh phải, con trực tiếp của InputGroup. */
@@ -273,7 +276,8 @@ function InputGroupButton(props: InputGroupButtonProps) {
   if ("icon" in rest && rest.icon !== undefined) {
     return <IconButton {...({ ...rest, ...shared } as IconButtonProps)} />
   }
-  return <Button {...({ ...rest, ...shared } as ButtonProps)} />
+  // Nhãn dài: nút co lại, chữ có dấu ba chấm, ô vẫn giữ một phần ba khung.
+  return <Button {...({ ...rest, ...shared, className: cn("min-w-0 shrink", cls) } as ButtonProps)} />
 }
 
 export {

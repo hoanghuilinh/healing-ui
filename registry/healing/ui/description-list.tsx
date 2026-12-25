@@ -52,8 +52,9 @@ function DescriptionList({
   )
 }
 
-const LABEL_WIDTH: Record<DescriptionListSize, string> = { sm: "w-40", md: "w-50" }
-const LABEL_MAX: Record<DescriptionListSize, string> = { sm: "max-w-50", md: "max-w-60" }
+// Bề rộng nhãn theo Figma; danh sách hẹp thì nhãn chiếm nhiều nhất nửa hàng, chừa chỗ cho giá trị.
+const LABEL_WIDTH: Record<DescriptionListSize, string> = { sm: "w-[min(10rem,50%)]", md: "w-[min(12.5rem,50%)]" }
+const LABEL_MAX: Record<DescriptionListSize, string> = { sm: "max-w-[min(12.5rem,50%)]", md: "max-w-[min(15rem,50%)]" }
 
 type DescriptionListItemProps = Omit<React.ComponentProps<"div">, "children"> & {
   /** Nhãn (dt). */

@@ -2,6 +2,7 @@
 
 import * as React from "react"
 
+import { SHARE_ROW } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Figma Wheel picker (14619:3196), Wheel picker column (14619:3135). Bảng ánh xạ: docs/mapping/wheel-picker.md.
@@ -87,7 +88,7 @@ function WheelPicker({
         aria-hidden
         className="pointer-events-none absolute inset-x-0 top-1/2 h-8 -translate-y-1/2 rounded-md bg-tertiary forced-edge"
       />
-      <div className="relative flex gap-lg">{children}</div>
+      <div className="relative flex min-w-0 gap-lg">{children}</div>
     </div>
   )
 }
@@ -258,6 +259,8 @@ function WheelPickerColumn({
       className={cn(
         // -mx, px: viền focus cách chữ 4 px, bề ngang cột trên hàng vẫn đúng bằng chữ.
         "relative -mx-xs flex cursor-ns-resize touch-none flex-col rounded-md px-xs outline-none focus-visible:shadow-focus-ring",
+        // Giá trị dài hơn khung: chỉ cột dài co lại (có dấu ba chấm), cột ngắn giữ nguyên.
+        SHARE_ROW,
         disabled && "pointer-events-none opacity-50",
         className
       )}
@@ -341,14 +344,16 @@ function WheelPickerColumn({
                 { "--fade": fade(Math.abs(i - at)) } as React.CSSProperties
               }
               className={cn(
-                "flex h-8 w-full flex-col justify-center whitespace-nowrap text-primary opacity-(--fade) forced-colors:opacity-100",
+                "flex h-8 w-full min-w-0 flex-col justify-center whitespace-nowrap text-primary opacity-(--fade) forced-colors:opacity-100",
                 ALIGN[align],
                 i === near
                   ? "text-lg font-medium"
-                  : "text-md before:content-[attr(data-label)]"
+                  : "text-md before:max-w-full before:truncate before:content-[attr(data-label)]"
               )}
             >
-              {i === near ? options[i]?.label : null}
+              {i === near ? (
+                <span className="max-w-full truncate">{options[i]?.label}</span>
+              ) : null}
             </div>
           ))}
         </div>

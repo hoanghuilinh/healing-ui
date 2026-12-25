@@ -154,6 +154,7 @@ export default function SelectPage() {
           <li>size đặt ở Select (ô và menu cùng cỡ), 4 cỡ như Input; shadcn đặt size sm · default ở SelectTrigger.</li>
           <li>Menu mở dưới ô, cách 4 px, rộng bằng ô (alignItemWithTrigger false); shadcn mặc định đè lên ô. Lý do: Figma state open.</li>
           <li>Thêm description ở SelectItem; dấu check bên phải màu brand; dòng đã chọn có nền hover. Ô rộng 100% khung cha (shadcn w-fit) như Input.</li>
+          <li>Lựa chọn dài xuống dòng trong menu, shadcn cắt ở một dòng: hai lựa chọn giống nhau ở đầu câu mà bị cắt thì không phân biệt được. Ô chọn vẫn một dòng có dấu ba chấm.</li>
         </>
       }
       shadcnMap={SELECT_SHADCN_MAP}

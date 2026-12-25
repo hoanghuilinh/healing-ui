@@ -101,3 +101,7 @@ Claude tự duyệt theo A13. Figma Bottom sheet 18103:549 (header 18103:404) v�
 
 - `DrawerBody` chỉ có chữ mà đang phải cuộn thì tự nhận focus để cuộn bằng phím, như Dialog (`useScrollFocus`).
 - `DrawerTitle` được đặt `id` riêng thì khung `DrawerPanel` và danh sách hành động trong sheet lấy tên theo id đó (trước đây mất tên).
+
+## Nút dài (25/12/2026, Claude tự duyệt theo A13)
+
+- Chân ngăn kéo như [Dialog](dialog.md): không đủ chỗ thì xếp hai hàng, nút chính nằm trên. Mô tả cùng dòng của `DrawerActionItem` rộng nhất nửa dòng.

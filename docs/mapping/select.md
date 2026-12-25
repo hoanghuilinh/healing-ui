@@ -78,3 +78,8 @@ Select menu 14500:40322 là khung menu đang mở (slot content, thanh cuộn) d
 
 - Dòng đang chọn luôn có nền bg-primary_hover như Figma `.Select menu item` (selected=true ở mọi state). Trước đó class viết `data-selected:`, dạng ngắn của shadcn chỉ khớp giá trị `true` còn Base UI ghi giá trị rỗng, nên nền này chưa từng hiện; nay viết `data-[selected]:`.
 - Ô bị khoá, chỉ đọc không đổi màu khi trỏ (`hover-off`); ô lỗi giữ viền đỏ; ô chỉ đọc đang focus giữ viền brand.
+
+## Lựa chọn dài (25/12/2026, Claude tự duyệt theo A13)
+
+- Lựa chọn dài xuống dòng (shadcn giữ một dòng và cắt): hai lựa chọn giống nhau ở đầu câu mà bị cắt thì không phân biệt được. Chữ phụ không vừa cùng hàng thì xuống dưới nhãn. Ô chọn vẫn một dòng có dấu ba chấm.
+- Bảng chọn vẫn rộng bằng ô như Figma và shadcn.

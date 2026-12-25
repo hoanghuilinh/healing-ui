@@ -83,7 +83,7 @@ const fieldVariants = cva("group/field flex w-full gap-sm data-disabled:cursor-n
       vertical: "flex-col",
       // Checkbox, Switch có nhãn bên cạnh: nhãn (hoặc FieldContent) giãn hết phần còn lại.
       horizontal: [
-        "flex-row items-center gap-md [&>[data-slot=field-label]]:flex-auto has-[>[data-slot=field-content]]:items-start",
+        "flex-row items-center gap-md [&>[data-slot=field-label]]:min-w-0 [&>[data-slot=field-label]]:flex-auto has-[>[data-slot=field-content]]:items-start",
         // Checkbox, Radio md, lg: ô cách chữ 12 px (Figma text=true, spacing-xl); sm giữ 8 px.
         "has-[>[data-slot=checkbox][data-size=md]]:gap-xl has-[>[data-slot=checkbox][data-size=lg]]:gap-xl",
         "has-[>[data-slot=radio-group-item][data-size=md]]:gap-xl has-[>[data-slot=radio-group-item][data-size=lg]]:gap-xl",
@@ -158,7 +158,7 @@ function FieldItem({ className, size, ...props }: FieldItemProps) {
     <FieldContext.Provider value={itemCtx}>
       <FieldPrimitive.Item
         data-slot="field-item"
-        className={cn(fieldVariants({ orientation: "horizontal" }), "w-auto", className)}
+        className={cn(fieldVariants({ orientation: "horizontal" }), "w-auto max-w-full", className)}
         {...props}
       />
     </FieldContext.Provider>
@@ -239,12 +239,14 @@ function FieldDescription({
       className={cn(
         hintVariants({ size: size ?? ctx.size }),
         onBrand ? "text-tertiary-on-brand" : t.text,
+        // HTML từ máy chủ có cả hai dòng (errorCount chỉ có sau khi JavaScript chạy): ẩn sẵn bằng CSS để trang không nhảy.
+        !keepDescription && "has-[~[data-slot=field-error]]:hidden [[data-slot=field-error]~&]:hidden",
         className
       )}
       {...props}
     >
       {showIcon && <HintIcon icon={t.Icon} className={onBrand ? "text-tertiary-on-brand" : t.icon} />}
-      <span>{children}</span>
+      <span className="min-w-0">{children}</span>
       {aside != null && (
         <HintAside className={ctx.invalid ? "text-error-primary" : undefined}>{aside}</HintAside>
       )}
@@ -314,7 +316,7 @@ function ErrorLine({ render, icon, aside, children, ...props }: ErrorLineProps) 
       children: (
         <>
           {icon && <HintIcon icon={CircleWarningIcon} className="text-fg-error-secondary" />}
-          <span>{children}</span>
+          <span className="min-w-0">{children}</span>
           {aside != null && <HintAside>{aside}</HintAside>}
         </>
       ),
@@ -324,7 +326,7 @@ function ErrorLine({ render, icon, aside, children, ...props }: ErrorLineProps) 
 
 /** Khối nhãn và gợi ý đặt cạnh Checkbox, Switch trong Field horizontal. */
 function FieldContent({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="field-content" className={cn("flex flex-1 flex-col gap-xxs", className)} {...props} />
+  return <div data-slot="field-content" className={cn("flex min-w-0 flex-1 flex-col gap-xxs", className)} {...props} />
 }
 
 /** Xếp nhiều Field (cách nhau spacing-3xl, 20 px); là khung container cho orientation responsive. */

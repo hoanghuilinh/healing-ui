@@ -26,7 +26,12 @@ function ToggleGroup({ className, size = "xs", orientation = "horizontal", ...pr
         data-slot="toggle-group"
         data-size={size}
         orientation={orientation}
-        className={cn("inline-flex items-center gap-xs", orientation === "vertical" && "flex-col items-stretch", className)}
+        // Khung hẹp hơn các nút thì xuống dòng, không tràn.
+        className={cn(
+          "inline-flex max-w-full gap-xs",
+          orientation === "vertical" ? "flex-col items-stretch" : "flex-wrap items-center",
+          className
+        )}
         {...props}
       />
     </ToggleSizeContext.Provider>

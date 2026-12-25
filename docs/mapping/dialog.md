@@ -65,3 +65,7 @@ Claude tự duyệt theo A13. Figma Base dialog 18924:12587 `showAside`: cột 2
 
 - Thân hộp thoại (và cột phụ) đang cuộn được mà bên trong chỉ có chữ thì tự nhận focus (`tabIndex` 0), nên mở "Điều khoản" bằng phím là cuộn được ngay bằng mũi tên, Space, Page Down. Có ô nhập, nút, link bên trong thì không thêm điểm Tab nào. Trước đây trên Safari chỉ cuộn được bằng chuột (Chrome, Firefox tự làm việc này).
 - Phần đo nằm ở `registry/healing/lib/scroll-focus.ts` (`useScrollFocus`, mục registry `scroll-focus`), Drawer, Resizable, Gantt chart, Resource schedule dùng chung.
+
+## Nút dài (25/12/2026, Claude tự duyệt theo A13)
+
+- Hàng nút không đủ chỗ thì xếp hai hàng, nút chính nằm trên như bản xếp dọc của Figma. Có phần chữ ở đầu chân hộp thoại thì phần đó xuống dòng trước, còn dưới 160 px mới lên hàng riêng.

@@ -141,7 +141,7 @@ function FileUploadDropzone({
         >
           {icon ?? <CloudUploadIcon />}
         </span>
-        <span className={cn("flex min-w-0 flex-col gap-xs", size === "md" && "items-center")}>
+        <span className={cn("flex max-w-full min-w-0 flex-col gap-xs *:max-w-full", size === "md" && "items-center")}>
           <span className="text-sm text-tertiary group-disabled/dropzone:text-disabled">
             <span className="font-semibold text-brand-secondary group-hover/dropzone:text-brand-secondary-hover group-disabled/dropzone:text-disabled">
               {action ?? labels.action}
@@ -254,18 +254,19 @@ function FileUploadItem({
       <span className={cn("flex min-w-0 flex-1 flex-col", status === "error" ? "gap-sm" : "gap-xs")}>
         <span className="flex flex-col gap-xxs">
           <span className="truncate text-sm font-medium text-secondary">{name}</span>
-          <span className="flex flex-wrap items-center gap-md text-sm text-tertiary">
-            {size && <span>{size}</span>}
-            {size && <span aria-hidden="true" className="h-3 w-px bg-(--color-border-primary)" />}
+          {/* Vạch ngăn nằm bên trái trạng thái, ngoài mép khung khi trạng thái đứng đầu dòng: xuống dòng thì vạch tự mất. */}
+          <span className="flex flex-wrap items-center gap-x-[17px] overflow-x-clip text-sm text-tertiary">
+            {size && <span className="min-w-0">{size}</span>}
             <span
               role={status === "error" ? "alert" : undefined}
               className={cn(
-                "flex items-center gap-xs [&_svg]:size-4",
+                "relative flex min-w-0 items-start gap-xs [&_svg]:h-lh [&_svg]:w-4 [&_svg]:shrink-0",
+                "before:absolute before:-start-[9px] before:top-1 before:h-3 before:w-px before:bg-(--color-border-primary)",
                 status === "error" ? "font-medium text-error-primary" : status === "complete" ? "font-medium text-success-primary" : "text-tertiary"
               )}
             >
               <StatusIcon aria-hidden="true" />
-              {type === "fill" && status === "uploading" ? `${Math.round(value)}%` : text}
+              <span className="min-w-0">{type === "fill" && status === "uploading" ? `${Math.round(value)}%` : text}</span>
             </span>
           </span>
         </span>

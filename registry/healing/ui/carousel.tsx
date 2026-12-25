@@ -478,13 +478,17 @@ const MARK = {
  */
 function CarouselIndicators({ variant = "dot", framed = false, surface = "default", className, ...props }: CarouselIndicatorsProps) {
   const { count, selected, scrollTo, labels, size } = useCarousel()
-  if (count < 2) return null
+  // count 0 là chưa đo (HTML từ máy chủ): giữ sẵn chỗ của hàng chấm, trang không nhảy khi JavaScript chạy xong.
+  const measuring = count === 0
+  if (count === 1) return null
   return (
     <div
       data-slot="carousel-indicators"
       data-variant={variant}
+      aria-hidden={measuring || undefined}
       className={cn(
         "flex items-center justify-self-center",
+        measuring && "invisible",
         framed
           ? "z-10 col-start-1 row-start-1 mb-2xl self-end rounded-full bg-alpha-white-90 forced-edge backdrop-blur-md"
           : "row-start-2",
@@ -495,6 +499,7 @@ function CarouselIndicators({ variant = "dot", framed = false, surface = "defaul
       )}
       {...props}
     >
+      {measuring ? <span className="h-6" /> : null}
       {Array.from({ length: count }, (_, i) => {
         const current = i === selected
         return (

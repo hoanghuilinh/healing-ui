@@ -98,3 +98,19 @@ for (const theme of ["light", "dark"] as const)
       expect(await textColor(chosen), `${type}, đang trỏ`).toBe(text)
     }
   })
+
+// Thanh là inline-grid nên khối chứa nó canh theo đường chân chữ. Phần tử phụ trong mục mà đổi đường chân thì khối cao thêm,
+// thanh bị đẩy xuống khỏi tiêu đề bên cạnh (Chart card, phần dưới của App bar).
+test("segmented control: đặt trong một khối thì khối cao đúng bằng thanh", async ({ page }) => {
+  for (const path of ["/docs/components/chart-card", "/docs/components/app-bar"]) {
+    await page.goto(path)
+    const control = page.locator("section[aria-labelledby=examples] [data-slot=segmented-control]").first()
+    await expect(control).toBeVisible()
+    const space = await control.evaluate((el) => {
+      const box = el.parentElement!
+      const s = getComputedStyle(box)
+      return [box.clientHeight - parseFloat(s.paddingTop) - parseFloat(s.paddingBottom) - (el as HTMLElement).offsetHeight, el.getBoundingClientRect().top - box.getBoundingClientRect().top - parseFloat(s.paddingTop)]
+    })
+    expect(space, path).toEqual([0, 0])
+  }
+})

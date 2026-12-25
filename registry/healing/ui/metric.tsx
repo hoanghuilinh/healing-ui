@@ -140,10 +140,15 @@ function MetricTrend({
           </LabelText>{" "}
         </span>
         {/* Chữ số thường như Figma (100% rộng 37); tabular làm ô rộng hơn. */}
-        <span>{value}</span>
+        <span className="min-w-0">{value}</span>
       </span>
       {comparison && (
-        <span className={onBrand ? "text-tertiary-on-brand" : "text-tertiary"}>
+        <span
+          className={cn(
+            "min-w-0",
+            onBrand ? "text-tertiary-on-brand" : "text-tertiary"
+          )}
+        >
           {comparison}
         </span>
       )}
@@ -290,7 +295,7 @@ function Metric({
           <span
             data-slot="metric-value"
             className={cn(
-              "font-semibold tabular-nums",
+              "min-w-0 font-semibold tabular-nums",
               VALUE[size],
               onBrand ? "text-primary-on-brand" : "text-primary"
             )}

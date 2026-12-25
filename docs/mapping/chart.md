@@ -96,3 +96,11 @@ Thang chart-seq đảo chiều ở chế độ tối (số lớn sáng hơn), n�
 
 - 22/12/2026: so ảnh Area, Donut, Chart card (5 trạng thái) với trang docs, khớp màu, chú thích, trục. Nhãn đường mục tiêu chuyển sang đầu trục để không đè điểm cuối.
 - 23/12/2026: 17 set còn lại so ảnh Figma và trang docs ở chế độ sáng, tối, khung rộng và hẹp. Mười chỗ Figma sai hoặc thiếu đã sửa ở CS-333 (FB-139 đến FB-148).
+
+## Chữ dài trên biểu đồ (25/12/2026, Claude tự duyệt theo A13)
+
+- Tên danh mục dài hơn ô: ô từ 72 px thì hai dòng rồi dấu ba chấm; hẹp hơn thì bớt nhãn, khung dưới 480 px chỉ giữ nhãn đầu và cuối, mỗi nhãn nhiều nhất nửa vùng vẽ. Ngày tháng chỉ là quá nhiều thì vẫn bớt nhãn như cũ.
+- Nhãn của điểm đang trỏ ẩn các nhãn trục nó che lên, và dời vào trong khi ở sát mép.
+- Chữ giữa vòng Donut, Activity gauge nằm trong lòng vòng, dài thì xuống dòng rồi có dấu ba chấm. Tiêu đề trục dọc dài hơn vùng vẽ thì có dấu ba chấm.
+- Tên đầy đủ luôn có trong tooltip và bảng dữ liệu ẩn. Treemap, Funnel, Sankey: ô quá nhỏ thì không vẽ tên.
+- Recharts đo chữ ở ngoài biểu đồ nên class không tới: cỡ chữ và màu phải đặt bằng `style`, `fill`.

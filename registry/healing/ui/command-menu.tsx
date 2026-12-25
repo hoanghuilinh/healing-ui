@@ -169,7 +169,7 @@ function CommandMenuFooter({ className, ...props }: React.ComponentProps<"div">)
     <div
       data-slot="command-menu-footer"
       className={cn(
-        "flex flex-wrap items-center gap-x-xl gap-y-xs border-t border-secondary px-2xl py-md text-xs text-tertiary",
+        "flex flex-wrap items-center gap-x-xl gap-y-xs border-t border-secondary px-2xl py-md text-xs wrap-anywhere text-tertiary",
         className
       )}
       {...props}

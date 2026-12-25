@@ -126,7 +126,7 @@ export default function AppBarPage() {
       comparison={<ComparisonList current="app-bar" items={COMPARE} />}
       examples={
         <>
-          <Section level={3} id="ios" title="iOS" note="default: tiêu đề giữa màn (mỗi cột nút tối thiểu 96); có subtitle thành hai dòng. large-title: tiêu đề 24 đậm dưới hàng nút. inline-large: tiêu đề lớn cùng hàng nút.">
+          <Section level={3} id="ios" title="iOS" note="default: tiêu đề giữa màn, dài thì dùng hết chỗ giữa hai bên nút rồi mới cắt; có subtitle thành hai dòng. large-title: tiêu đề 24 đậm dưới hàng nút. inline-large: tiêu đề lớn cùng hàng nút.">
             <div className="flex w-full flex-wrap gap-4xl">
               <Bar title="Hộp thư" material="solid" divider {...ios("default")} />
               <Bar title="Nhóm thiết kế" subtitle="12 thành viên" material="solid" divider {...ios("hai dòng")} />

@@ -12,6 +12,7 @@ import { CircleCheckIcon, CircleInfoIcon, CircleWarningIcon, CloudUploadIcon, Cu
 import { Toaster as Sonner, toast as sonnerToast, type ExternalToast, type ToasterProps as SonnerProps } from "sonner"
 
 import { useLabels } from "@/registry/healing/lib/labels"
+import { SHARE_ROW } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 import { CloseButton } from "@/registry/healing/ui/close-button"
 import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"
@@ -119,7 +120,8 @@ type ToastViewProps = Omit<React.ComponentProps<"div">, "title"> & {
   closeLabel?: string
 }
 
-function ActionLink({ action, size, onDark, soft }: { action: ToastAction; size: "xs" | "sm"; onDark: boolean; soft: boolean }) {
+/** Nhãn dài thì xuống dòng trong phần của nút: cùng hàng với nội dung thì nhiều nhất nửa toast, hai nút một hàng thì chia nhau. */
+function ActionLink({ action, size, onDark, soft, shared }: { action: ToastAction; size: "xs" | "sm"; onDark: boolean; soft: boolean; shared?: boolean }) {
   return (
     <Link
       size={size}
@@ -127,7 +129,7 @@ function ActionLink({ action, size, onDark, soft }: { action: ToastAction; size:
       href={action.href}
       onClick={action.onClick}
       // Nền nhạt (light): Link gray đổi sang text-secondary để đạt 4,5:1 ở chế độ tối (khác Figma có lý do).
-      className={cn("shrink-0", soft && "text-secondary hover:text-primary")}
+      className={cn(shared ? SHARE_ROW : "max-w-1/2 shrink-0", soft && "text-secondary hover:text-primary")}
     >
       {action.label}
     </Link>
@@ -195,14 +197,14 @@ function ToastView({
             ) : null}
           </div>
           {action || secondaryAction ? (
-            <div className="flex items-center gap-md">
-              {action ? <ActionLink action={action} size="sm" onDark={l.onDark} soft={variant === "light"} /> : null}
+            <div className="flex items-baseline gap-md">
+              {action ? <ActionLink action={action} size="sm" onDark={l.onDark} soft={variant === "light"} shared /> : null}
               {action && secondaryAction ? (
                 <span aria-hidden className={cn("text-sm font-medium", l.text)}>
                   ∙
                 </span>
               ) : null}
-              {secondaryAction ? <ActionLink action={secondaryAction} size="sm" onDark={l.onDark} soft={variant === "light"} /> : null}
+              {secondaryAction ? <ActionLink action={secondaryAction} size="sm" onDark={l.onDark} soft={variant === "light"} shared /> : null}
             </div>
           ) : null}
         </div>
@@ -387,8 +389,8 @@ function NotificationView({
   const text = (
     <div className="flex flex-col gap-xs pr-5xl text-sm">
       <p data-slot="notification-title" className="flex flex-wrap items-baseline gap-x-md">
-        <span className="line-clamp-2 font-semibold text-primary">{title}</span>
-        {time != null ? <span className="text-quaternary">{time}</span> : null}
+        <span className="line-clamp-2 min-w-0 font-semibold text-primary">{title}</span>
+        {time != null ? <span className="min-w-0 text-quaternary">{time}</span> : null}
       </p>
       {description != null ? (
         <p data-slot="notification-description" className="text-secondary">
@@ -407,14 +409,14 @@ function NotificationView({
   ) : null
   const actions =
     action || secondaryAction ? (
-      <div className="flex items-center gap-xl">
+      <div className="flex items-baseline gap-xl">
         {secondaryAction ? (
-          <Link size="sm" hierarchy="gray" href={secondaryAction.href} onClick={secondaryAction.onClick}>
+          <Link size="sm" hierarchy="gray" href={secondaryAction.href} onClick={secondaryAction.onClick} className={SHARE_ROW}>
             {secondaryAction.label}
           </Link>
         ) : null}
         {action ? (
-          <Link size="sm" hierarchy="color" href={action.href} onClick={action.onClick}>
+          <Link size="sm" hierarchy="color" href={action.href} onClick={action.onClick} className={SHARE_ROW}>
             {action.label}
           </Link>
         ) : null}
@@ -539,9 +541,12 @@ function SnackbarView({ message, action, onClose, closeLabel, className, ...prop
       )}
       {...props}
     >
-      <p data-slot="snackbar-message" className="line-clamp-2 min-w-0 flex-1 py-[14px] text-sm text-primary-on-inverse">
-        {message}
-      </p>
+      {/* Đệm ở thẻ bọc: đặt cùng chỗ với line-clamp thì dòng thứ ba ló ra trong phần đệm dưới. */}
+      <div className="min-w-0 flex-1 py-[14px]">
+        <p data-slot="snackbar-message" className="line-clamp-2 text-sm text-primary-on-inverse">
+          {message}
+        </p>
+      </div>
       {action ? (
         action.href ? (
           <a href={action.href} onClick={action.onClick} className={cn(SNACKBAR_BUTTON, "px-xl")}>

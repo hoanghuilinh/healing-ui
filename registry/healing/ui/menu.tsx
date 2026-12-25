@@ -4,6 +4,7 @@ import * as React from "react"
 import { Menu as MenuPrimitive } from "@base-ui/react/menu"
 import { CheckIcon, ChevronRightIcon } from "@healing-icons/react"
 
+import { InlineText, SHARE_ROW } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Menu theo Figma Menu 18279:2654, Menu item 11546:537565, Menu header 3281:382878 (docs/mapping/menu.md).
@@ -46,7 +47,8 @@ type MenuContentProps = MenuPrimitive.Popup.Props &
 // Khung menu (Figma Menu slot): bo radius-xl 12, viền border-secondary_alt, shadow-lg, padding dọc 6 (dòng tự lùi ngang 6);
 // rộng 216 tới 320, cao tối đa 320 rồi cuộn.
 const POPUP = [
-  "relative w-max min-w-54 max-w-80 max-h-[min(20rem,var(--available-height))] origin-(--transform-origin)",
+  // Màn hẹp (320, hoặc phóng to 400%): chừa hai bên 16, chữ dài xuống dòng thay vì lòi ra ngoài màn.
+  "relative w-max min-w-54 max-w-[min(20rem,calc(100vw-2rem))] max-h-[min(20rem,var(--available-height))] origin-(--transform-origin)",
   "overflow-x-hidden overflow-y-auto overscroll-contain rounded-xl bg-primary py-sm text-secondary shadow-lg",
   "inset-ring inset-ring-(--color-border-secondary-alt) outline-none [scrollbar-width:thin]",
   "transition-[opacity,scale] duration-100 motion-reduce:transition-none",
@@ -105,7 +107,9 @@ const ITEM_SIZE: Record<MenuSize, string> = {
 }
 
 const itemBase = [
-  "group/menu-item relative mx-sm flex cursor-pointer flex-wrap items-center gap-x-md rounded-sm pr-sm pl-lg",
+  "group/menu-item relative mx-sm flex cursor-pointer items-center gap-x-md rounded-sm pr-sm pl-lg",
+  // Có mô tả thì mô tả xuống dòng dưới; không có thì mọi thứ ở một hàng, nhãn dài tự xuống dòng cạnh icon.
+  "has-[>[data-slot=menu-item-description]]:flex-wrap",
   "text-sm font-semibold text-secondary outline-none select-none",
   // hover, mũi tên tới: nền bg-primary_hover, chữ text-secondary_hover; đang nhấn: bg-primary_pressed.
   "data-highlighted:bg-primary-hover data-highlighted:text-secondary-hover active:bg-primary-pressed",
@@ -129,7 +133,7 @@ function ItemDescription({ children }: { children: React.ReactNode }) {
     <span
       data-slot="menu-item-description"
       className={cn(
-        "order-last basis-full text-xs font-normal text-tertiary group-has-[>svg]/menu-item:pl-6",
+        "order-last min-w-0 basis-full text-xs font-normal text-tertiary group-has-[>svg]/menu-item:pl-6",
         // Figma Mobile dropdown menu item layout stacked: Text xs Medium text-quaternary, cách nhãn 2; lùi theo icon 20.
         size === "mobile" && "mt-xxs font-medium text-quaternary group-has-[>svg]/menu-item:pl-7"
       )}
@@ -155,7 +159,7 @@ function MenuItem({ tone = "default", description, className, children, ...props
       )}
       {...props}
     >
-      {children}
+      <InlineText className={SHARE_ROW}>{children}</InlineText>
       {description != null ? <ItemDescription>{description}</ItemDescription> : null}
     </MenuPrimitive.Item>
   )
@@ -201,7 +205,7 @@ function MenuCheckboxItem({ description, indicator = "check", className, childre
       className={cn(itemBase, ITEM_SIZE[size], indicator === "switch" && (size === "mobile" ? "pr-15" : "pr-12.5"), className)}
       {...props}
     >
-      {children}
+      <InlineText className={SHARE_ROW}>{children}</InlineText>
       {indicator === "switch" ? (
         <SwitchMark size={size} />
       ) : (
@@ -233,10 +237,10 @@ function MenuRadioItem({ description, className, children, ...props }: MenuRadio
       className={cn(itemBase, ITEM_SIZE[size], className)}
       {...props}
     >
-      {children}
+      <InlineText className={SHARE_ROW}>{children}</InlineText>
       <MenuPrimitive.RadioItemIndicator
         data-slot="menu-radio-item-indicator"
-        className="ml-auto flex size-4 items-center justify-center"
+        className="ml-auto flex size-4 shrink-0 items-center justify-center"
       >
         <span aria-hidden="true" className="size-2 rounded-full bg-fg-brand-primary" />
       </MenuPrimitive.RadioItemIndicator>
@@ -350,7 +354,7 @@ function MenuShortcut({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span
       data-slot="menu-shortcut"
-      className={cn("ml-auto pr-xs pl-md text-xs font-medium tracking-wide text-quaternary", className)}
+      className={cn("ml-auto shrink-0 pr-xs pl-md text-xs font-medium tracking-wide text-quaternary", className)}
       {...props}
     />
   )
@@ -370,7 +374,7 @@ function MenuSubTrigger({ className, children, ...props }: MenuPrimitive.Submenu
       className={cn(itemBase, ITEM_SIZE[size], "data-popup-open:bg-primary-hover", className)}
       {...props}
     >
-      {children}
+      <InlineText className={SHARE_ROW}>{children}</InlineText>
       <ChevronRightIcon aria-hidden="true" className="ml-auto size-4 text-fg-quaternary" />
     </MenuPrimitive.SubmenuTrigger>
   )

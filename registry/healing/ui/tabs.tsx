@@ -4,6 +4,7 @@ import * as React from "react"
 import { Tabs as TabsPrimitive } from "@base-ui/react/tabs"
 import { ChevronLeftIcon, ChevronRightIcon } from "@healing-icons/react"
 
+import { InlineText, ONE_LINE } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonUtility } from "@/registry/healing/ui/button-utility"
@@ -82,7 +83,7 @@ const isLine = (t: TabsType) => t === "line"
 const isFilled = (t: TabsType) => t === "line-filled-brand" || t === "line-filled-gray" || t === "line-outline"
 
 // Danh sách ngang rộng hết khung như Figma (đường kẻ, rãnh kéo dài); tab ôm chữ. line và họ line-filled có
-// đường kẻ 1 px dưới; dọc thì chỉ tab chọn có gạch trái. track có rãnh.
+// đường kẻ 1 px dưới; dọc thì chỉ tab chọn có gạch trái. track có rãnh (hàm rail).
 // Đường kẻ 1 px dưới hàng tab: vẽ bằng bóng trong (không chiếm chỗ) để gạch 2 px của tab chọn phủ lên,
 // và không bị cắt khi hàng tab cuộn ngang.
 const LINE_RULE = "shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b"
@@ -93,18 +94,25 @@ const LIST: Record<TabsType, Record<TabsOrientation, string>> = {
   "line-filled-brand": { horizontal: cn("gap-xl", LINE_RULE), vertical: "gap-md" },
   "line-filled-gray": { horizontal: cn("gap-xl", LINE_RULE), vertical: "gap-md" },
   "line-outline": { horizontal: cn("gap-xl", LINE_RULE), vertical: "gap-md" },
-  // Rãnh: viền vẽ phía trong như Figma (inset-ring, không cộng thêm chiều cao); track-compact tab chọn đè lên viền.
-  track: {
-    horizontal: "gap-xs rounded-lg inset-ring inset-ring-(--color-border-secondary) bg-secondary-alt p-xs",
-    vertical: "gap-xs rounded-lg inset-ring inset-ring-(--color-border-secondary) bg-secondary-alt p-xs",
-  },
-  "track-compact": {
-    horizontal: "gap-xxs rounded-md inset-ring inset-ring-(--color-border-secondary) bg-secondary-alt",
-    vertical: "gap-xxs rounded-md inset-ring inset-ring-(--color-border-secondary) bg-secondary-alt",
-  },
+  track: { horizontal: "gap-xs", vertical: "gap-xs" },
+  "track-compact": { horizontal: "gap-xxs", vertical: "gap-xxs" },
 }
+/**
+ * Rãnh của track, track-compact: viền vẽ phía trong như Figma (inset-ring, không cộng thêm chiều cao); track-compact
+ * tab chọn đè lên viền. Có nút cuộn thì rãnh vẽ ở khung ngoài để nút nằm trong rãnh.
+ */
+const rail = (type: TabsType, size: TabsSize) =>
+  (type === "track" || type === "track-compact") &&
+  cn(
+    "bg-secondary-alt inset-ring inset-ring-(--color-border-secondary)",
+    // lg: đệm 6, bo 12; sm, md: đệm 4, bo 10.
+    type === "track-compact" ? "rounded-md" : size === "lg" ? "rounded-xl p-sm" : "rounded-lg p-xs"
+  )
 
 const LABELS = { tabs: "Tabs", scrollLeft: "Scroll left", scrollRight: "Scroll right" }
+
+/** Cuộn êm; người dùng tắt chuyển động thì nhảy thẳng tới nơi. */
+const smooth = (): ScrollBehavior => (window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth")
 
 type TabsListProps = Omit<TabsPrimitive.List.Props, "className"> & {
   className?: string
@@ -175,16 +183,28 @@ function TabsList({
     }
   }, [horizontal, children])
   // Tab đang chọn khuất ngoài khung (mở trang ở tab cuối trên điện thoại, thu hẹp cửa sổ): cuộn hàng tới đó, không cuộn trang.
+  // Chỉ cuộn êm khi người dùng vừa đổi tab.
+  const seen = React.useRef(selected)
   React.useEffect(() => {
     const el = own.current
     const tab = el?.querySelector<HTMLElement>("[data-slot=tabs-trigger][data-active]")
+    const behavior = seen.current === selected ? "instant" : smooth()
+    seen.current = selected
     if (!horizontal || !el || !tab || el.scrollWidth <= el.clientWidth) return
     const start = tab.offsetLeft - 4
     const end = tab.offsetLeft + tab.offsetWidth + 4 - el.clientWidth
-    if (el.scrollLeft > start) el.scrollLeft = start
-    else if (el.scrollLeft < end) el.scrollLeft = end
+    if (el.scrollLeft > start) el.scrollTo({ left: start, behavior })
+    else if (el.scrollLeft < end) el.scrollTo({ left: end, behavior })
   }, [horizontal, selected, scrolls])
-  const by = (dir: -1 | 1) => own.current?.scrollBy({ left: dir * own.current.clientWidth * 0.8 })
+  // Không đặt scroll-behavior: smooth cho cả khung: đi bằng phím mũi tên, Base UI cuộn tab vào khung rồi mới focus, và
+  // trình duyệt huỷ chuyển động đang chạy khi tab đã lộ một phần, nên tab đang focus vẫn khuất.
+  const by = (dir: -1 | 1) => {
+    const el = own.current!
+    const step = el.clientWidth * 0.8
+    const rest = dir < 0 ? el.scrollLeft : el.scrollWidth - el.clientWidth - el.scrollLeft
+    // Phần còn lại quá ngắn thì cuộn hết, khỏi phải bấm thêm một lần chỉ để thấy vài px.
+    el.scrollBy({ left: dir * (rest < el.clientWidth ? rest : step), behavior: smooth() })
+  }
   const lineFamily = isLine(type) || isFilled(type)
   const list = (
     <TabsPrimitive.List
@@ -193,15 +213,17 @@ function TabsList({
       data-type={type}
       data-size={size}
       className={cn(
-        "relative flex w-full shrink-0 items-stretch data-[orientation=vertical]:w-fit data-[orientation=vertical]:flex-col data-[orientation=vertical]:self-start",
+        // Dọc: rộng theo tab dài nhất; khung hẹp thì nhường chỗ cho nội dung (TabsContent), chữ tab có dấu ba chấm.
+        "relative flex w-full items-stretch data-[orientation=horizontal]:shrink-0 data-[orientation=vertical]:w-fit data-[orientation=vertical]:max-w-full data-[orientation=vertical]:min-w-0 data-[orientation=vertical]:flex-col data-[orientation=vertical]:self-start",
         LIST[type][orientation],
-        // Figma track lg: rãnh đệm 6, bo 12 (sm, md đệm 4, bo 10).
-        type === "track" && size === "lg" && "rounded-xl p-sm",
+        !scroll && rail(type, size),
         fullWidth && "*:data-[slot=tabs-trigger]:flex-1",
         horizontal && "max-w-full",
         scrolls &&
-          "overflow-x-auto overscroll-x-contain scroll-px-xs [scrollbar-width:none] motion-safe:scroll-smooth [&::-webkit-scrollbar]:hidden",
+          "overflow-x-auto overscroll-x-contain scroll-px-xs [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
         scroll && "min-w-0 flex-1",
+        // Rãnh ở khung ngoài: hàng tab vẫn cần 4 px quanh tab, vì khung cuộn cắt bóng và vòng focus của tab.
+        scroll && type === "track" && "-m-xs p-xs",
         // Hàng cuộn: đường kẻ nằm ở khung ngoài để chạy dưới cả nút cuộn như Figma.
         scroll && lineFamily && "shadow-none",
         className
@@ -212,14 +234,21 @@ function TabsList({
     </TabsPrimitive.List>
   )
   if (!scroll) return <ListCtx.Provider value={value}>{list}</ListCtx.Provider>
-  // Figma: nút Button utility xs tertiary, cách hàng tab 4, nâng lên 8 so với đáy (họ line).
+  // Figma: nút Button utility xs tertiary, cách hàng tab 4; họ line thì canh giữa theo chữ, không theo cả hàng.
+  // Lề âm: nút 32 không làm hàng cao thêm, gạch của tab chọn luôn nằm trên đường kẻ và hàng không nhảy khi nút hiện ra.
   const btn = (dir: -1 | 1) =>
     edge.overflow ? (
-      <span className={cn("flex shrink-0 items-center", lineFamily && "self-stretch pb-md")}>
+      <span
+        className={cn(
+          "flex shrink-0 items-center",
+          lineFamily && cn("self-stretch", isLine(type) && size === "sm" ? "pb-xs" : "pb-md")
+        )}
+      >
         <ButtonUtility
           size="xs"
           hierarchy="tertiary"
           tabIndex={-1}
+          className="-my-xs"
           icon={dir < 0 ? <ChevronLeftIcon /> : <ChevronRightIcon />}
           accessibleLabel={dir < 0 ? (scrollLabels?.[0] ?? labels.scrollLeft) : (scrollLabels?.[1] ?? labels.scrollRight)}
           disabled={dir < 0 ? edge.start : edge.end}
@@ -229,7 +258,10 @@ function TabsList({
     ) : null
   return (
     <ListCtx.Provider value={value}>
-      <div data-slot="tabs-scroll" className={cn("flex w-full min-w-0 items-stretch gap-xs", lineFamily && LINE_RULE)}>
+      <div
+        data-slot="tabs-scroll"
+        className={cn("flex w-full min-w-0 items-stretch gap-xs", lineFamily && LINE_RULE, rail(type, size))}
+      >
         {btn(-1)}
         {list}
         {btn(1)}
@@ -429,6 +461,8 @@ function TabsTrigger({ className, iconOnly, children, ...props }: TabsTriggerPro
     iconOnly && line && !vertical && "px-lg"
   )
   if (props.disabled) cls = cn(withoutHover(cls), (line || filled) && NO_LINE_DISABLED)
+  // Tab ngang không bao giờ hẹp lại (hàng dài thì cuộn), nên chỉ tab dọc cần dấu ba chấm.
+  const content = vertical ? <InlineText className={ONE_LINE}>{children}</InlineText> : children
 
   return (
     <TabsPrimitive.Tab
@@ -442,16 +476,16 @@ function TabsTrigger({ className, iconOnly, children, ...props }: TabsTriggerPro
         <span
           data-slot="tabs-trigger-content"
           className={cn(
-            "inline-flex w-full items-center gap-sm rounded-sm transition-colors",
+            "inline-flex w-full min-w-0 items-center gap-sm rounded-sm transition-colors",
             !vertical && "justify-center",
             vertical ? FILLED_V_BOX[size] : BOX[size],
             iconOnly && "aspect-square justify-center px-0"
           )}
         >
-          {children}
+          {content}
         </span>
       ) : (
-        children
+        content
       )}
     </TabsPrimitive.Tab>
   )
@@ -475,7 +509,7 @@ function TabsBadge({ className, ...props }: React.ComponentProps<"span">) {
     <span
       data-slot="tabs-badge"
       className={cn(
-        "inline-flex h-5 items-center text-xs font-medium tabular-nums",
+        "inline-flex h-5 shrink-0 items-center text-xs font-medium tabular-nums",
         BADGE[box ? "box" : "pill"],
         !box && !gray && BADGE_ACTIVE_BRAND,
         className
@@ -510,7 +544,10 @@ function TabsContent({ className, ...props }: Omit<TabsPrimitive.Panel.Props, "c
   return (
     <TabsPrimitive.Panel
       data-slot="tabs-content"
-      className={cn("min-w-0 flex-1 rounded-md outline-none focus-visible:shadow-focus-ring", className)}
+      className={cn(
+        "min-w-0 flex-1 rounded-md outline-none data-[orientation=vertical]:min-w-1/3 focus-visible:shadow-focus-ring",
+        className
+      )}
       {...props}
     />
   )

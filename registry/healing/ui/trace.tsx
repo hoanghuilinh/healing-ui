@@ -78,7 +78,7 @@ function TraceTitle({ className, ...props }: React.ComponentProps<"span">) {
   )
 }
 
-/** Chữ phụ sau tiêu đề (thời gian, số lượng, số dòng đổi). Không cắt. */
+/** Chữ phụ sau tiêu đề (thời gian, số lượng, số dòng đổi): giữ nguyên khi tiêu đề dài, rộng nhất nửa dòng. */
 function TraceDescription({
   className,
   ...props
@@ -86,7 +86,10 @@ function TraceDescription({
   return (
     <span
       data-slot="trace-description"
-      className={cn("shrink-0 text-quaternary tabular-nums", className)}
+      className={cn(
+        "max-w-1/2 shrink-0 truncate text-quaternary tabular-nums",
+        className
+      )}
       {...props}
     />
   )

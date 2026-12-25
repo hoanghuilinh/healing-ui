@@ -91,3 +91,28 @@ test("gantt chart, resource schedule: bên trong không có nút thì khung nh�
     await expect(frame).not.toHaveAttribute("tabindex")
   }
 })
+
+test("gantt chart: mốc ở nửa sau có tên dài thì tên nằm bên trái hình thoi, không ra ngoài lưới", async ({
+  page,
+}) => {
+  await page.goto("/review/long-text/wide")
+  await page.waitForLoadState("networkidle")
+  for (const kind of ["sentence", "word"]) {
+    const bar = page.locator(
+      `[data-case="${kind}/gantt"] [data-type=milestone]`
+    )
+    await expect(bar).toHaveCount(1)
+    const at = await bar.evaluate((el) => {
+      const lane = el.parentElement!.getBoundingClientRect()
+      const [mark, name] = [...el.children].map((e) =>
+        e.getBoundingClientRect()
+      )
+      return {
+        gap: Math.round(mark.left - name.right),
+        inside: name.left >= lane.left && mark.right <= lane.right,
+        whole: el.children[1].scrollWidth <= el.children[1].clientWidth,
+      }
+    })
+    expect(at).toEqual({ gap: 8, inside: true, whole: true })
+  }
+})

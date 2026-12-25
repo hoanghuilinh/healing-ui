@@ -3,6 +3,7 @@
 import * as React from "react"
 
 import { useLabels } from "@/registry/healing/lib/labels"
+import { ONE_LINE } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonRoot, type ButtonRootProps } from "@/registry/healing/ui/button-root"
 import { SpinnerGraphic } from "@/registry/healing/ui/spinner"
@@ -15,8 +16,8 @@ import {
 
 const LABELS = { loading: "Loading..." }
 
-/** Chữ của nút: đệm 2 px mỗi bên (Figma: labelWrapper). Nút bị ép hẹp hơn chữ thì chữ có dấu ba chấm, icon vẫn đủ. */
-const LABEL = "min-w-0 overflow-x-clip px-xxs text-ellipsis"
+/** Chữ của nút: đệm 2 px mỗi bên (Figma: labelWrapper). */
+const LABEL = cn(ONE_LINE, "px-xxs")
 
 type ButtonSize = NonNullable<ButtonVariantProps["size"]>
 type ButtonHierarchy = NonNullable<ButtonVariantProps["hierarchy"]>
@@ -76,7 +77,8 @@ function Button({
       aria-busy={loading || undefined}
       aria-labelledby={loading ? labelId : ariaLabelledBy}
       data-tactile-tone={hierarchy === "tactile" ? TACTILE_TONE[tone ?? "default"] : undefined}
-      className={cn(buttonVariants({ size, hierarchy, tone }), className)}
+      // Nhãn dài hơn khung thì nút dừng ở mép khung và chữ có dấu ba chấm.
+      className={cn(buttonVariants({ size, hierarchy, tone }), "max-w-full", className)}
       {...props}
     >
       {loading ? (

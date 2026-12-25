@@ -2,6 +2,7 @@
 
 import * as React from "react"
 
+import { InlineText, ONE_LINE } from "@/registry/healing/lib/inline-text"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { useScrollFocus } from "@/registry/healing/lib/scroll-focus"
 import { cn } from "@/registry/healing/lib/utils"
@@ -231,9 +232,11 @@ function ResourceSchedule({
         <div role="row" className="contents">
           <div
             role="columnheader"
-            className="sticky left-0 z-20 flex h-10 items-center truncate bg-secondary px-xl text-xs font-medium text-tertiary shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b"
+            className="sticky left-0 z-20 flex h-10 min-w-0 items-center bg-secondary px-xl text-xs font-medium text-tertiary shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b"
           >
-            {resourceLabel ?? labels.resources}
+            <InlineText className={ONE_LINE}>
+              {resourceLabel ?? labels.resources}
+            </InlineText>
           </div>
           {columns.map((c) => (
             <div
@@ -271,7 +274,7 @@ function ResourceSchedule({
                 )}
               >
                 {r.avatar ? <span className="shrink-0">{r.avatar}</span> : null}
-                <span className="flex min-w-0 flex-col max-desktop:items-center">
+                <span className="flex min-w-0 flex-col max-desktop:max-w-full max-desktop:items-center">
                   <span className="truncate text-sm font-medium text-primary max-desktop:hidden">
                     {r.name}
                   </span>
@@ -324,7 +327,7 @@ function ResourceSchedule({
                         width: `calc(${(b - a) * 100}% - 7px)`,
                       }}
                       className={cn(
-                        "absolute inset-y-1.5 flex min-w-0 cursor-pointer flex-col items-start justify-center gap-xxs overflow-hidden rounded-sm px-md text-left text-xs inset-ring outline-none",
+                        "@container absolute inset-y-1.5 flex min-w-0 cursor-pointer flex-col items-start justify-center gap-xxs overflow-hidden rounded-sm px-md text-left text-xs inset-ring outline-none",
                         "transition-colors duration-100 hover:forced-hover focus-visible:z-10 focus-visible:shadow-focus-ring aria-pressed:forced-highlight motion-reduce:transition-none",
                         CHIP[e.color ?? "brand"]
                       )}
@@ -333,7 +336,8 @@ function ResourceSchedule({
                         {e.title}
                         <span className="sr-only">{r.name},</span>
                       </span>
-                      <span className="max-w-full truncate">
+                      {/* Ô quá hẹp thì để trống dòng giờ: "9:…" không cho biết gì. */}
+                      <span className="max-w-full truncate opacity-0 @[56px]:opacity-100">
                         {eventText(e)}
                       </span>
                     </button>

@@ -4,6 +4,7 @@ import * as React from "react"
 import { Radio as RadioPrimitive } from "@base-ui/react/radio"
 import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group"
 
+import { InlineText, ONE_LINE } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Figma: Segmented control (18271:273), Segmented control item (15671:161). Bảng ánh xạ: docs/mapping/segmented-control.md.
@@ -26,10 +27,10 @@ const TRACK: Record<SegmentedControlType, string> = {
 
 // Cao mục 26, 30, 34, 38 (thanh 32 đến 44 như Button, Input cùng size). Chữ sm (lg: md); icon 16 (xs, sm), 20 (md, lg).
 const ITEM_SIZE: Record<SegmentedControlSize, string> = {
-  xs: "h-6.5 px-sm text-sm data-[icon-only]:w-6.5 [&_svg]:size-4",
-  sm: "h-7.5 px-md text-sm data-[icon-only]:w-7.5 [&_svg]:size-4",
-  md: "h-8.5 px-lg text-sm data-[icon-only]:w-8.5 [&_svg]:size-5",
-  lg: "h-9.5 px-lg text-md data-[icon-only]:w-9.5 [&_svg]:size-5",
+  xs: "h-6.5 px-sm text-sm before:w-17 data-[icon-only]:w-6.5 [&_svg]:size-4",
+  sm: "h-7.5 px-md text-sm before:w-16 data-[icon-only]:w-7.5 [&_svg]:size-4",
+  md: "h-8.5 px-lg text-sm before:w-15 data-[icon-only]:w-8.5 [&_svg]:size-5",
+  lg: "h-9.5 px-lg text-md before:w-15 data-[icon-only]:w-9.5 [&_svg]:size-5",
 }
 
 const ITEM_TYPE: Record<SegmentedControlType, string> = {
@@ -76,7 +77,8 @@ function SegmentedControl({ className, size = "xs", type = "default", ...props }
         data-type={type}
         className={cn(
           // Lưới 1fr: mọi mục rộng bằng mục dài nhất, chữ dài không lấn vào padding (flex-1 chia đều theo tổng nên lấn).
-          "inline-grid w-fit auto-cols-[1fr] grid-flow-col items-center gap-xxs rounded-(--segmented-control-radius) border p-xxs",
+          // minmax(0, 1fr) và max-w-full: khung hẹp thì các mục cùng hẹp lại, chữ có dấu ba chấm.
+          "inline-grid w-fit max-w-full auto-cols-[minmax(0,1fr)] grid-flow-col items-center gap-xxs rounded-(--segmented-control-radius) border p-xxs",
           "has-data-icon-only:auto-cols-auto has-data-icon-only:justify-start",
           TRACK[type],
           className
@@ -101,16 +103,24 @@ function SegmentedControlItem({ className, iconOnly, children, ...props }: Segme
       data-slot="segmented-control-item"
       data-icon-only={iconOnly ? "" : undefined}
       className={cn(
-        "relative inline-flex min-w-20 cursor-pointer items-center justify-center gap-xs rounded-(--segmented-control-radius-item) font-medium whitespace-nowrap outline-none transition-colors select-none",
+        "relative inline-flex min-w-0 cursor-pointer flex-col items-center justify-center rounded-(--segmented-control-radius-item) font-medium whitespace-nowrap outline-none transition-colors select-none",
+        // Rộng tối thiểu 80, kể cả đệm, bằng một thanh cao 0 (before:w ở ITEM_SIZE) chứ không phải min-width: khung hẹp thì
+        // thanh co theo, mục không tràn ra ngoài. Thanh xếp sau chữ: đường chân của mục vẫn là đường chân chữ.
+        "before:order-last before:h-0 before:max-w-full before:content-[''] data-[icon-only]:px-0 data-[icon-only]:before:hidden",
         "data-checked:font-semibold data-checked:forced-highlight data-disabled:cursor-not-allowed data-disabled:hover:bg-transparent",
-        "data-[icon-only]:min-w-0 data-[icon-only]:px-0 [&_svg]:shrink-0",
+        "[&_svg]:shrink-0",
         ITEM_SIZE[size],
         ITEM_TYPE[type],
         className
       )}
       {...props}
     >
-      {children}
+      <span
+        data-slot="segmented-control-item-content"
+        className="inline-flex max-w-full items-center gap-xs"
+      >
+        <InlineText className={ONE_LINE}>{children}</InlineText>
+      </span>
     </RadioPrimitive.Root>
   )
 }

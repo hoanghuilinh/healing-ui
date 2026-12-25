@@ -129,7 +129,7 @@ function EmptyStateTitle({ as: Tag = "h3", className, ...props }: EmptyStateTitl
   return (
     <Tag
       data-slot="empty-state-title"
-      className={cn("font-semibold text-balance text-primary", TITLE[size], className)}
+      className={cn("max-w-full font-semibold text-balance text-primary", TITLE[size], className)}
       {...props}
     />
   )
@@ -142,7 +142,7 @@ function EmptyStateDescription({ className, ...props }: React.ComponentProps<"p"
     <p
       data-slot="empty-state-description"
       className={cn(
-        "text-pretty text-tertiary [&_a]:rounded-xs [&_a]:box-decoration-clone [&_a]:underline [&_a]:underline-offset-4 [&_a]:outline-none [&_a:focus-visible]:shadow-focus-ring [&_a:hover]:text-secondary",
+        "max-w-full text-pretty text-tertiary [&_a]:rounded-xs [&_a]:box-decoration-clone [&_a]:underline [&_a]:underline-offset-4 [&_a]:outline-none [&_a:focus-visible]:shadow-focus-ring [&_a:hover]:text-secondary",
         size === "lg" ? "text-md" : "text-sm",
         className
       )}
@@ -162,10 +162,10 @@ function EmptyStateContent({ className, ...props }: React.ComponentProps<"div">)
     <div
       data-slot="empty-state-content"
       className={cn(
-        "flex gap-xl",
+        "flex max-w-full gap-xl",
         size === "xs"
           ? "flex-row flex-wrap items-center"
-          : "w-full flex-col-reverse tablet:w-auto tablet:flex-row tablet:items-center [&>[data-slot=link]]:self-center",
+          : "w-full flex-col-reverse tablet:w-auto tablet:flex-row tablet:flex-wrap tablet:items-center [&>[data-slot=link]]:self-center",
         align === "center" ? (size === "xs" ? "justify-center" : "tablet:justify-center") : "[&>[data-slot=link]]:self-start",
         className
       )}

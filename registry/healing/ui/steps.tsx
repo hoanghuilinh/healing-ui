@@ -352,7 +352,7 @@ function Step({
   if (layout === "line") {
     return li(
       cn(
-        "flex-1 border-t-4", size === "md" ? "pt-xl" : "pt-md",
+        "min-w-0 flex-1 border-t-4", size === "md" ? "pt-xl" : "pt-md",
         // Tương phản cao: vạch rỗng (hai nét mảnh) cho bước chưa tới, vạch đặc cho bước đã qua.
         status === "incomplete" && "border-t-(--color-bg-quaternary) forced-colors:border-double forced-colors:border-t-[CanvasText]",
         reached && "border-t-(--color-fg-brand-primary-alt)",
@@ -413,7 +413,7 @@ function Step({
     cn(
       size === "md" ? "flex gap-2xl" : "flex gap-xl",
       horizontal &&
-        "tablet:flex-1 tablet:flex-col tablet:items-center tablet:text-center"
+        "tablet:min-w-0 tablet:flex-1 tablet:flex-col tablet:items-center tablet:text-center"
     ),
     <>
       <div
@@ -449,10 +449,11 @@ function Step({
       </div>
       <div
         className={cn(
+          "min-w-0",
           // Figma icons-with-text: chữ cách đỉnh 2 (md 4), featured icon 0; đáy 24 (md, featured icon 32).
           indicator === "icon" ? "pt-0" : size === "md" ? "pt-xs" : "pt-xxs",
           !last && (size === "md" || indicator === "icon" ? "pb-5xl" : "pb-4xl"),
-          horizontal && "tablet:w-full tablet:pt-0 tablet:pb-0",
+          horizontal && "tablet:w-full tablet:px-xs tablet:pt-0 tablet:pb-0",
           horizontal && size === "md" && "tablet:[&_[data-slot=step-text]]:gap-xxs"
         )}
       >

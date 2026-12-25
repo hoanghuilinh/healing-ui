@@ -6,6 +6,10 @@ import { cn } from "@/registry/healing/lib/utils"
 // Cùng khung (tiêu đề, mô tả, hành động, kẻ dưới), khác cỡ chữ và cấp heading: Page header là h1, Section header là h2.
 // Banner (ảnh bìa) để Blocks. Dưới 768 px (tablet) phần hành động xuống dưới chữ như breakpoint=mobile của Figma.
 
+// Từ tablet, tiêu đề và nút chung một hàng; tiêu đề giữ ít nhất 256 px (Section header 160), nút không vừa phần còn lại thì xuống
+// dòng dưới như màn hẹp (nhãn nút dài, khung hẹp trong màn rộng).
+const TEXT_ROOM = "tablet:basis-64"
+
 type HeaderBaseProps = Omit<React.ComponentProps<"div">, "title"> & {
   title: React.ReactNode
   /** Mô tả dưới tiêu đề (Figma showDescription; style avatar là email). */
@@ -41,7 +45,7 @@ function PageHeader({
   ...props
 }: PageHeaderProps) {
   const text = (
-    <div data-slot="page-header-text" className="flex min-w-0 flex-1 flex-col gap-xxs">
+    <div data-slot="page-header-text" className={cn("flex min-w-0 flex-1 flex-col gap-xxs", avatar == null && TEXT_ROOM)}>
       <Title data-slot="page-header-title" className="text-xl font-semibold text-primary">
         {title}
       </Title>
@@ -59,9 +63,9 @@ function PageHeader({
       {...props}
     >
       {breadcrumb}
-      <div className="flex flex-col gap-2xl tablet:flex-row tablet:items-start">
+      <div className="flex flex-col gap-2xl tablet:flex-row tablet:flex-wrap tablet:items-start">
         {avatar != null ? (
-          <div className="flex min-w-0 flex-1 items-center gap-xl">
+          <div className={cn("flex min-w-0 flex-1 items-center gap-xl", TEXT_ROOM)}>
             <span className="shrink-0">{avatar}</span>
             {text}
           </div>
@@ -69,7 +73,7 @@ function PageHeader({
           text
         )}
         {actions != null ? (
-          <div data-slot="page-header-actions" className="flex flex-wrap items-center gap-xl">
+          <div data-slot="page-header-actions" className="flex min-w-0 flex-wrap items-center gap-xl">
             {actions}
           </div>
         ) : null}
@@ -110,8 +114,8 @@ function SectionHeader({
       {...props}
     >
       <div className="flex items-start gap-2xl">
-        <div className="flex min-w-0 flex-1 flex-col gap-2xl tablet:flex-row tablet:items-start">
-          <div data-slot="section-header-text" className="flex min-w-0 flex-1 flex-col gap-xxs">
+        <div className="flex min-w-0 flex-1 flex-col gap-2xl tablet:flex-row tablet:flex-wrap tablet:items-start">
+          <div data-slot="section-header-text" className="flex min-w-0 flex-1 flex-col gap-xxs tablet:basis-40">
             <Title
               data-slot="section-header-title"
               className={cn("font-semibold text-primary", size === "md" ? "text-lg tablet:text-xl" : "text-md")}
@@ -125,7 +129,7 @@ function SectionHeader({
             ) : null}
           </div>
           {actions != null ? (
-            <div data-slot="section-header-actions" className="flex flex-wrap items-center gap-xl">
+            <div data-slot="section-header-actions" className="flex min-w-0 flex-wrap items-center gap-xl">
               {actions}
             </div>
           ) : null}

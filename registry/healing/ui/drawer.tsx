@@ -5,6 +5,7 @@ import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { Drawer as DrawerPrimitive } from "@base-ui/react/drawer"
 import { CheckIcon, ChevronLeftIcon, ChevronRightIcon } from "@healing-icons/react"
 
+import { InlineText } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { useScrollFocus } from "@/registry/healing/lib/scroll-focus"
 import { cn } from "@/registry/healing/lib/utils"
@@ -580,6 +581,8 @@ function DrawerFooter({ className, layout = "stretch", ...props }: DrawerFooterP
       className={cn(
         // Kẻ trên vẽ phía trong: cao 80 như Figma.
         "flex shrink-0 gap-2xl p-3xl shadow-[inset_0_1px_0_var(--color-border-secondary)] forced-colors:border-t",
+        // Chữ nút dài không vừa một hàng: xếp hai hàng, nút chính (đặt cuối) nằm trên; có phần trái thì phần trái ở hàng trên.
+        "flex-wrap-reverse has-data-[slot=drawer-footer-leading]:flex-wrap",
         layout === "stretch" ? "*:flex-1" : "justify-end",
         // Sheet (Figma Mobile footer): kẻ 1 rồi lề 16, nút cách 12; cao 77 với nút lg.
         sheet && "gap-xl p-2xl pt-[calc(var(--spacing-2xl)+1px)]",
@@ -599,7 +602,7 @@ function DrawerFooterLeading({ className, ...props }: React.ComponentProps<"div"
     <div
       data-slot="drawer-footer-leading"
       className={cn(
-        "mr-auto flex min-w-0 items-center gap-sm self-center text-sm text-primary [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-fg-quaternary",
+        "mr-auto flex max-w-max min-w-0 flex-[1_1_10rem] items-center gap-sm self-center text-sm text-primary [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-fg-quaternary",
         className
       )}
       {...props}
@@ -676,12 +679,12 @@ function DrawerActionGroup({
       {title != null || description != null ? (
         <div className="flex flex-col items-center gap-xxs px-2xl py-xl text-center shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b">
           {title != null ? (
-            <DrawerPrimitive.Title data-slot="drawer-action-title" id={titleId} className="text-sm font-medium text-tertiary">
+            <DrawerPrimitive.Title data-slot="drawer-action-title" id={titleId} className="max-w-full text-sm font-medium text-tertiary">
               {title}
             </DrawerPrimitive.Title>
           ) : null}
           {description != null ? (
-            <DrawerPrimitive.Description data-slot="drawer-action-description" className="text-xs text-tertiary">
+            <DrawerPrimitive.Description data-slot="drawer-action-description" className="max-w-full text-xs text-tertiary">
               {description}
             </DrawerPrimitive.Description>
           ) : null}
@@ -746,7 +749,7 @@ function DrawerActionItem({
       className={cn(
         // Đang chạm, rê chuột: nền đậm hơn nên chữ phụ cũng đậm hơn một bậc (Figma state=active).
         "text-xs font-medium text-quaternary group-hover/item:text-tertiary group-active/item:text-tertiary",
-        layout === "stacked" ? "group-has-[>span>svg]/label:pl-7" : "shrink-0 pr-xs"
+        layout === "stacked" ? "group-has-[>span>svg]/label:pl-7" : "max-w-1/2 shrink-0 pr-xs text-end"
       )}
     >
       {description}
@@ -775,7 +778,7 @@ function DrawerActionItem({
             tone === "danger" ? "[&>svg]:text-fg-error-primary" : "[&>svg]:text-fg-quaternary"
           )}
         >
-          {children}
+          <InlineText>{children}</InlineText>
         </span>
         {layout === "stacked" ? secondary : null}
       </span>

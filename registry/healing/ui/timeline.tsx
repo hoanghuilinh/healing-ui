@@ -201,7 +201,7 @@ function TimelineItem({
         )}
       >
         <div className="flex flex-wrap items-baseline gap-x-md gap-y-xxs">
-          <span className={cn("font-semibold text-primary", t.title)}>{title}</span>
+          <span className={cn("min-w-0 font-semibold text-primary", t.title)}>{title}</span>
           {statusText && !badge && <span className="sr-only">({statusText})</span>}
           {badge}
           {time !== undefined && (

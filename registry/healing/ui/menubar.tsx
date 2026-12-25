@@ -4,6 +4,7 @@ import * as React from "react"
 import { Menu as MenuPrimitive } from "@base-ui/react/menu"
 import { Menubar as MenubarPrimitive } from "@base-ui/react/menubar"
 
+import { InlineText, ONE_LINE, SHARE_ROW } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 import {
   Menu,
@@ -44,7 +45,7 @@ function Menubar({ size = "sm", className, ...props }: MenubarProps) {
         data-slot="menubar"
         data-size={size}
         className={cn(
-          "flex w-fit items-center gap-xxs rounded-md border border-secondary bg-primary p-xs",
+          "flex w-fit max-w-full items-center gap-xxs rounded-md border border-secondary bg-primary p-xs",
           size === "md" ? "h-12" : "h-10",
           className
         )}
@@ -60,12 +61,13 @@ function MenubarMenu(props: MenuProps) {
 }
 
 /** Nhãn mục trên thanh (Figma Menubar item): mở menu bằng bấm, Enter, Space, ↓. */
-function MenubarTrigger({ className, ...props }: MenuPrimitive.Trigger.Props) {
+function MenubarTrigger({ className, children, ...props }: MenuPrimitive.Trigger.Props) {
   const size = React.useContext(MenubarSizeCtx)
   return (
     <MenuPrimitive.Trigger
       data-slot="menubar-trigger"
       className={cn(
+        SHARE_ROW,
         "inline-flex items-center rounded-sm font-medium text-secondary outline-none select-none transition-colors",
         "hover:bg-primary-hover focus-visible:shadow-focus-ring data-popup-open:bg-active data-popup-open:text-primary",
         "disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50",
@@ -73,7 +75,9 @@ function MenubarTrigger({ className, ...props }: MenuPrimitive.Trigger.Props) {
         className
       )}
       {...props}
-    />
+    >
+      <InlineText className={ONE_LINE}>{children}</InlineText>
+    </MenuPrimitive.Trigger>
   )
 }
 

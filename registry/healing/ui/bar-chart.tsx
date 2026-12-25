@@ -292,7 +292,16 @@ function BarChart(props: BarChartProps) {
                 axisLine={false}
                 tickLine={false}
                 interval={0}
-                tick={showYAxis ? <SideTick format={rowText} /> : false}
+                tick={
+                  showYAxis ? (
+                    <SideTick
+                      format={rowText}
+                      wrap={{ width: yAxisWidth - 8, count: data.length }}
+                    />
+                  ) : (
+                    false
+                  )
+                }
               />,
               <XAxis
                 key="x"

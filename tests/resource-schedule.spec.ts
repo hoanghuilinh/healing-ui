@@ -52,3 +52,42 @@ test("resource schedule: theo ngày và mobile", async ({ page }) => {
     rs.getByRole("button", { name: /Release week Noah Kim,/ })
   ).toBeVisible()
 })
+
+test("resource schedule: tên dài nằm trọn trong cột tên, ô hẹp không cắt nửa giờ", async ({
+  page,
+}) => {
+  for (const width of [1360, 390]) {
+    await page.setViewportSize({ width, height: 800 })
+    await page.goto("/review/long-text/wide")
+    await page.waitForLoadState("networkidle")
+    for (const kind of ["sentence", "word"]) {
+      const rs = page.locator(`[data-case="${kind}/resource-schedule"]`)
+      const out = await rs.getByRole("rowheader").evaluateAll((cells) =>
+        cells.flatMap((cell) => {
+          const frame = cell.getBoundingClientRect()
+          return (
+            [...cell.querySelectorAll("*")]
+              .map((el) => el.getBoundingClientRect())
+              // Rộng 1 px là chữ chỉ dành cho trình đọc màn hình.
+              .filter((r) => r.width > 1)
+              .filter((r) => r.left < frame.left || r.right > frame.right + 0.5)
+              .map((r) => Math.round(r.right - frame.right))
+          )
+        })
+      )
+      expect(out).toEqual([])
+      // Giờ của sự kiện: ẩn hẳn, vừa đủ, hoặc còn ít nhất 40 px (đọc được giờ bắt đầu); không cắt thành "9:…".
+      const times = rs.getByText(/^\d+:\d+ /)
+      await expect(times).not.toHaveCount(0)
+      for (const time of await times.all())
+        expect(
+          await time.evaluate(
+            (el) =>
+              getComputedStyle(el).opacity === "0" ||
+              el.scrollWidth <= el.clientWidth ||
+              el.clientWidth >= 40
+          )
+        ).toBe(true)
+    }
+  }
+})

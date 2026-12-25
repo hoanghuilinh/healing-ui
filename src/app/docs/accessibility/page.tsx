@@ -33,12 +33,37 @@ const BUILT_IN = [
     "Dùng được ở bề rộng 320 px (tương đương phóng to 400% trên màn hình 1280 px), không phải cuộn ngang cả trang.",
   ],
   [
+    "Chữ dài",
+    "Tên dài, bản dịch dài, từ không ngắt được vẫn nằm trong khung và không đè lên chữ bên cạnh.",
+  ],
+  [
     "Giảm chuyển động",
     "Người dùng bật giảm chuyển động thì component đổi trạng thái ngay, không trượt, không phóng.",
   ],
   [
     "Tương phản cao",
     "Khung, mục đang chọn, vòng focus vẫn đủ khi Windows thay hết màu của trang.",
+  ],
+] as const
+
+const LONG_TEXT = [
+  [
+    "Nút, tab, nhãn, huy hiệu",
+    "Một dòng, hết chỗ thì có dấu ba chấm. Nhiều nút chung một hàng thì chỉ nút dài hẹp lại, nút ngắn vẫn đọc đủ.",
+  ],
+  [
+    "Lựa chọn trong Select, Combobox, Menu",
+    "Xuống dòng. Hai lựa chọn giống nhau ở đầu câu mà bị cắt thì không phân biệt được.",
+  ],
+  [
+    "Hàng nút của Card, Dialog, Drawer",
+    "Không đủ chỗ thì xếp thành hai hàng, nút chính nằm trên.",
+  ],
+  ["Tiêu đề, mô tả, thông báo", "Xuống dòng, từ quá dài thì ngắt."],
+  ["Khung nổi", "Không bao giờ rộng hơn màn hình, kể cả ở 320 px."],
+  [
+    "Nhãn trục của biểu đồ",
+    "Hai dòng rồi mới có dấu ba chấm. Tên đầy đủ nằm trong tooltip và bảng dữ liệu cho trình đọc màn hình.",
   ],
 ] as const
 
@@ -101,6 +126,14 @@ const OPTION = `<button
   {selected && <CheckIcon className="size-5 text-fg-brand-primary" />}
 </button>`
 
+const ROW = `import { InlineText, ONE_LINE } from "@/lib/inline-text"
+
+<a href={folder.href} className="flex items-center gap-md">
+  <FolderIcon className="size-5 shrink-0" />
+  <InlineText className={ONE_LINE}>{folder.name}</InlineText>
+  <Badge>{folder.count}</Badge>
+</a>`
+
 const LINK = "text-brand-secondary underline underline-offset-2"
 const LIST = "flex flex-col gap-xs pl-xl text-sm text-secondary"
 
@@ -160,6 +193,32 @@ export default function AccessibilityPage() {
             để người dùng bàn phím rơi về đầu trang.
           </li>
         </ul>
+      </Section>
+
+      <Section
+        id="long-text"
+        title="Chữ dài, bản dịch"
+        note="Tên người, địa chỉ email, bản dịch tiếng Việt thường dài hơn chữ mẫu. Mọi component đã thử với một câu dài và một từ dài không ngắt được, trong khung 240 px và màn hình 320 px."
+      >
+        <PropsTable
+          caption="Component làm gì khi hết chỗ"
+          rows={LONG_TEXT.map(([name, what]) => [name, what, ""] as const)}
+          heads={["Phần", "Khi hết chỗ"]}
+          prose
+        />
+        <p className="text-sm text-secondary">
+          Hàng flex bạn tự ghép: chữ đặt thẳng trong hàng thì không hẹp lại được
+          và không có dấu ba chấm. Bọc bằng <C>InlineText</C>: thêm{" "}
+          <C>ONE_LINE</C> thì một dòng có dấu ba chấm, bỏ đi thì chữ xuống dòng.
+        </p>
+        <CodeBlock code={ROW} />
+        <p className="text-sm text-secondary">
+          Chữ bị cắt phải đọc được đủ ở chỗ khác, ví dụ trang chi tiết hoặc{" "}
+          <Link href="/docs/components/tooltip" className={LINK}>
+            Tooltip
+          </Link>
+          . Thử giao diện với tên dài nhất có trong dữ liệu thật.
+        </p>
       </Section>
 
       <Section

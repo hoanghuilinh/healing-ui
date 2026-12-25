@@ -125,3 +125,38 @@ test("table: lead action radio md 20 (chọn một hàng), Switch sm 36 × 20", 
   await expect(page.getByRole("radio", { name: "Chọn gói Doanh nghiệp" })).toBeChecked()
   await expect(page.getByRole("radio", { name: "Chọn gói Nhóm" })).not.toBeChecked()
 })
+
+test("table: chú thích của bảng rộng nằm giữa phần đang thấy, đứng yên khi cuộn ngang, dài thì xuống dòng", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 900 })
+  await page.goto("/review/long-text/wide")
+  await page.waitForLoadState("networkidle")
+  for (const kind of ["sentence", "word"]) {
+    const scroller = page.locator(`[data-case="${kind}/table"] [data-slot=table-scroll]`)
+    await expect.poll(() => scroller.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeGreaterThan(200)
+    /** Khoảng trống hai bên chữ, tính từ mép khung cuộn. */
+    const gaps = () =>
+      scroller.evaluate((el) => {
+        const frame = el.getBoundingClientRect()
+        const range = document.createRange()
+        range.selectNodeContents(el.querySelector("caption")!)
+        const text = range.getBoundingClientRect()
+        return { left: text.left - frame.left, right: frame.right - text.right, height: text.height }
+      })
+    const wide = await scroller.evaluate((el) => el.scrollWidth)
+    for (const x of [0, 120, wide]) {
+      await scroller.evaluate((el, x) => el.scrollTo({ left: x, behavior: "instant" }), x)
+      const { left, right, height } = await gaps()
+      expect(left).toBeGreaterThan(8)
+      expect(Math.abs(left - right)).toBeLessThan(1)
+      if (kind === "word") expect(height).toBeGreaterThan(24)
+    }
+    // Chú thích không làm vùng cuộn dài thêm.
+    expect(await scroller.evaluate((el) => el.scrollWidth - el.querySelector("table")!.offsetWidth)).toBeLessThanOrEqual(0)
+    // Canh trái: đứng yên ở mép trái của phần đang thấy.
+    await scroller.locator("caption").evaluate((el) => el.classList.replace("text-center", "text-left"))
+    for (const x of [0, wide]) {
+      await scroller.evaluate((el, x) => el.scrollTo({ left: x, behavior: "instant" }), x)
+      expect((await gaps()).left).toBeCloseTo(8, 0)
+    }
+  }
+})

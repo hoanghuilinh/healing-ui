@@ -79,11 +79,15 @@ function InlineField({ label, size = "xs", disabled = false, className, onPointe
           id={labelId}
           htmlFor={controlId}
           data-slot="inline-field-label"
-          className="shrink-0 text-tertiary group-data-disabled/inline-field:text-disabled"
+          className="min-w-0 truncate text-tertiary group-data-disabled/inline-field:text-disabled"
         >
           {label}
         </label>
-        <div data-slot="inline-field-value" className={cn("flex min-w-0 flex-1 items-center justify-end", GAP[size])}>
+        {/* Nhãn dài thì nhãn có dấu ba chấm: giá trị giữ ít nhất 2/5 ô, mã màu luôn đủ. */}
+        <div
+          data-slot="inline-field-value"
+          className={cn("flex min-w-2/5 flex-1 items-center justify-end has-data-[slot=inline-field-color]:min-w-max", GAP[size])}
+        >
           {children}
         </div>
       </div>

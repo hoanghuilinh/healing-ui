@@ -1,5 +1,6 @@
 import * as React from "react"
 
+import { ONE_LINE } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 import {
   CHART_DIVERGING,
@@ -124,14 +125,17 @@ function Heatmap({
         }
         className="grid w-full gap-xxs"
         style={{
-          gridTemplateColumns: `${showLabels ? "minmax(40px, auto) " : ""}repeat(${columns.length}, minmax(0, 1fr))`,
+          // Tên hàng dài chiếm tối đa 40% bề ngang, phần còn lại có dấu ba chấm: ô số liệu luôn đủ rộng.
+          gridTemplateColumns: `${showLabels ? "fit-content(40%) " : ""}repeat(${columns.length}, minmax(0, 1fr))`,
         }}
       >
         {rows.map((row, r) => (
           <React.Fragment key={r}>
             {showLabels && (
-              <span className={cn(LABEL, "flex h-7 items-center pe-md")}>
-                {row}
+              <span
+                className={cn(LABEL, "flex h-7 min-w-10 items-center pe-md")}
+              >
+                <span className={ONE_LINE}>{row}</span>
               </span>
             )}
             {cells
@@ -161,7 +165,15 @@ function Heatmap({
               className={cn(LABEL, "relative flex h-5.5 justify-center pt-sm")}
             >
               {c % columnLabelStep === 0 && (
-                <span className="absolute whitespace-nowrap">{column}</span>
+                <span
+                  className={cn(ONE_LINE, "absolute")}
+                  // Rộng tối đa bằng số cột đến nhãn kế tiếp; nhãn cuối không vượt mép phải.
+                  style={{
+                    maxWidth: `calc(${Math.min(columnLabelStep, 2 * (columns.length - c) - 1)} * (100% + 2px))`,
+                  }}
+                >
+                  {column}
+                </span>
               )}
             </span>
           ))}

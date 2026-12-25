@@ -4,8 +4,8 @@ Claude tự duyệt theo A13 (21/12/2026). Figma: Time slot picker 19064:1979 (b
 
 | Figma | Code | Ghi chú |
 |---|---|---|
-| breakpoint desktop | Tự theo bề ngang (từ 1024) | Mỗi ngày một cột `.Time slot group type=column`, khe 12; số cột `columns` (mặc định 5) |
-| breakpoint mobile | Dưới 1024 | Dải 7 ngày (`.Calendar column header`): hôm nay nền bg-secondary, ngày chọn nền brand, chấm 4 fg-brand-primary khi còn giờ |
+| breakpoint desktop | Màn từ 1024 và khung từ 640 | Mỗi ngày một cột `.Time slot group type=column`, khe 12; số cột `columns` (mặc định 5) |
+| breakpoint mobile | Màn dưới 1024 hoặc khung hẹp hơn 640 | Dải 7 ngày (`.Calendar column header`): hôm nay nền bg-secondary, ngày chọn nền brand, chấm 4 fg-brand-primary khi còn giờ |
 | slot times (Time slot) | `slots` (`start`, `disabled`) | Giờ kín vẫn hiện, đọc "unavailable" |
 | Morning, Afternoon | Morning, Afternoon, Evening | Code thêm Evening (từ 17 giờ) |
 | một ô selected | `value`, `onValueChange` | Mỗi nhóm là radiogroup, nhóm khác để trống |
@@ -15,3 +15,7 @@ Claude tự duyệt theo A13 (21/12/2026). Figma: Time slot picker 19064:1979 (b
 ## Lên Stable (22/12/2026)
 
 So ảnh desktop, mobile: khớp. Vạch dọc ở mép phải đầu cột trong Figma là phần thừa của .Calendar column header, code không vẽ.
+
+## Bố cục theo khung (25/12/2026, Claude tự duyệt theo A13)
+
+Như [Event calendar](event-calendar.md): hai bố cục đều có trong HTML, CSS ẩn phần không dùng, nên trang vẽ đúng ngay từ máy chủ và picker đặt trong cột hẹp trên màn rộng dùng bản mobile.

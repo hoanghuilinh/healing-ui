@@ -247,7 +247,7 @@ function Tour({
               {showClose ? (
                 <PopoverPrimitive.Close
                   data-slot="tour-close"
-                  render={<CloseButton size="3xs" accessibleLabel={labels.close} className="shrink-0" />}
+                  render={<CloseButton size="3xs" accessibleLabel={labels.close} className="shrink-0 self-start" />}
                 />
               ) : null}
             </div>

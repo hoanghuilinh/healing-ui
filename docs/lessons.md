@@ -431,3 +431,25 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **Figma: script leo lên cha để tìm "ô màu gần nhất" sẽ dừng ở khung chung và tô nhầm hàng.** Dùng id của từng hàng rồi nhìn ảnh.
 - **Figma: lệnh quá giờ có thể đã chạy xong**: đọc lại rồi mới chạy lần nữa.
 - **Quy tắc chữ áp dụng cả cho chữ mẫu trong Figma**, không chỉ mô tả và code.
+
+## 25/12/2026: chữ dài và khung hình đầu tiên
+
+- **Thử mỗi component với chữ dài hơn khung**, cả một câu lẫn một từ không ngắt được. Trang ví dụ chỉ có nhãn đẹp nên không bao giờ thấy lỗi; đo rồi nhìn ảnh.
+- **Thử cả thứ phải mở ra và thứ rộng.** Menu, hộp thoại hỏng 18 trên 44 mẫu, thêm 14 mẫu ở màn 320 px; biểu đồ, lịch, bảng hỏng 27 trên 78. Tên tháng tiếng Việt dài hơn tiếng Anh, lộ ra ở điện thoại.
+- **`overflow-wrap: break-word` không đổi bề rộng tối thiểu, `anywhere` thì đổi.** Đặt `anywhere` cho cả trang làm cột và nút co lại một chữ cái.
+- **Chữ trần trong hàng flex không co được và không có dấu ba chấm**: bọc lại bằng `InlineText`.
+- **Flex rút theo tỉ lệ kích thước nên nhãn ngắn cũng bị cắt.** Muốn chỉ mục dài hẹp lại thì chia phần như đổ nước (`SHARE_ROW`).
+- **Bề rộng tối thiểu mà vẫn phải nhường được** thì dùng một thanh cao 0 bên trong thay cho `min-width`.
+- **Dồn đệm vào phần tử con thì `className` của nơi dùng hết tác dụng.** Đệm nằm ở phần tử ngoài cùng.
+- **Breakpoint theo màn hình trong component thì sai khi đặt vào cột hẹp**: dùng container query. Phần tử thành `@container` phải có thêm `w-full`.
+- **Chọn bố cục bằng JavaScript thì HTML của máy chủ luôn sai với một nửa người dùng.** Chọn bằng CSS. Kiểm bằng cách chặn tệp script rồi so khung từng phần.
+- **Phần chỉ biết sau khi đo thì chừa chỗ sẵn**, và khi hiện ra không được làm đổi chiều cao của hàng (nút hút màu làm bảng màu cao thêm 24 px).
+- **CSS tự biết nội dung có tràn không**: hoạt ảnh theo vị trí cuộn chỉ chạy khi có chỗ để cuộn.
+- **Đo HTML của máy chủ phải chờ React ghép xong các phần gửi sau** (thẻ `template` có id `B:`), không thì tưởng cả khối hiện trễ.
+- **`scroll-smooth` trên hàng đi bằng phím mũi tên bị `focus()` cắt ngang**, mục đang focus nằm khuất. Đi hết hàng bằng phím rồi đo từng mục.
+- **Chữ giữa vùng đang thấy của khung cuộn ngang**: `sticky` ở 50% chỉ đúng khi hộp không chạm mép phải của khung cha, cần lề phải âm.
+- **`expect.poll(…).toEqual([])` xanh ngay lần đo đầu, khi trang chưa vẽ gì.** Chờ nội dung có mặt trước.
+- **Bộ đo bỏ qua vùng cuộn thì sót lỗi bên trong; không tính cuộn dọc thì báo nhầm chữ chưa cuộn tới.** Chữ vẽ bằng `::before` thì bộ đọc chữ không thấy.
+- **Test đã đỏ sẵn thì phá code thấy đỏ không chứng minh được gì.** Chạy bản nguyên trước.
+- **Trước khi ghi "khác shadcn" thì đọc mã của shadcn.** Combobox của shadcn cho xuống dòng, chỉ Select giữ một dòng.
+- **Ảnh so của CI vẽ chữ có màu ở rìa (LCD)**: máy này làm được y hệt bằng `channel: "chromium"` và một tệp cấu hình font, nên biết trước ảnh nào sẽ đổi.

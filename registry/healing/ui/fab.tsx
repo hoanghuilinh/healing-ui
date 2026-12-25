@@ -3,6 +3,7 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 
+import { ONE_LINE } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonRoot, type ButtonRootProps } from "@/registry/healing/ui/button-root"
 import { RIM, RIM_GRADIENT } from "@/registry/healing/ui/button-variants"
@@ -36,7 +37,7 @@ const fabVariants = cva(
       },
       extended: {
         false: "",
-        true: "",
+        true: "max-w-full",
       },
     },
     compoundVariants: [
@@ -76,7 +77,7 @@ function Fab({ icon, size, kind, children, className, ...props }: FabProps) {
       {...props}
     >
       {React.cloneElement(icon as React.ReactElement<{ "aria-hidden"?: boolean }>, { "aria-hidden": true })}
-      {extended && children}
+      {extended && <span className={ONE_LINE}>{children}</span>}
     </ButtonRoot>
   )
 }

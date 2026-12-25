@@ -32,7 +32,9 @@ import {
 // .Calendar header, .Calendar date icon, .Calendar cell/Month view, .Calendar event/Month view 7991:78181,
 // .Calendar agenda item. Bảng ánh xạ: docs/mapping/event-calendar.md.
 // Đủ bốn view: month, week, day, agenda; nút trong Segmented control lấy theo prop `views`.
-// Bố cục mobile (Figma: tablet dùng mobile) tới 1024: ô tháng chỉ còn chấm màu, chọn ngày thì danh sách sự kiện hiện dưới lưới.
+// Bố cục mobile (Figma: tablet dùng mobile): màn dưới 1024, hoặc khung lịch hẹp hơn 640 trên màn rộng (lịch trong cột phụ).
+// Ô tháng chỉ còn chấm màu, chọn ngày thì danh sách sự kiện hiện dưới lưới.
+// Hai bố cục đều có trong HTML, CSS ẩn phần không dùng: trang vẽ đúng ngay từ máy chủ, không nhảy khi JavaScript chạy xong.
 
 type EventColor =
   | "gray"
@@ -114,17 +116,11 @@ const HOUR = 96
 const EVENT_INSET = 6
 const HOURS = Array.from({ length: 24 }, (_, h) => h)
 
-function useWide() {
-  return React.useSyncExternalStore(
-    (cb) => {
-      const mq = window.matchMedia("(min-width: 1024px)")
-      mq.addEventListener("change", cb)
-      return () => mq.removeEventListener("change", cb)
-    },
-    () => window.matchMedia("(min-width: 1024px)").matches,
-    () => true
-  )
-}
+const WIDE_HIDDEN = "desktop:@[640px]/calendar:hidden"
+const NARROW_HIDDEN = "max-desktop:hidden @max-[640px]/calendar:hidden"
+/** Phần tử chỉ hiện ở bố cục có dùng tới nó. */
+const shownIn = (wide: boolean, narrow: boolean) =>
+  cn(!wide && WIDE_HIDDEN, !narrow && NARROW_HIDDEN)
 
 /** Phút hiện tại, cập nhật mỗi phút; null khi vẽ trên server (vạch giờ chỉ hiện ở trình duyệt). */
 function useMinute() {
@@ -287,10 +283,10 @@ function EventCalendarRoot({
 }: EventCalendarProps) {
   const labels = useLabels("event-calendar", LABELS)
   const locale = useLocale(localeProp)
-  const wide = useWide()
   const minute = useMinute()
   const now =
     nowProp ?? (minute === null ? undefined : new Date(minute * 60_000))
+  const gridRef = React.useRef<HTMLDivElement>(null)
   const scrollRef = React.useRef<HTMLDivElement>(null)
   const today = React.useMemo(
     () => startOfDay(todayProp ?? new Date()),
@@ -389,23 +385,32 @@ function EventCalendarRoot({
   )
 
   // Week: desktop 7 ngày của tuần chứa ngày đang xem; mobile 3 ngày từ ngày đang xem (Figma week-view mobile).
-  const weekStart = addDays(date, -((date.getDay() - weekStartsOn + 7) % 7))
+  // Lưới có đủ ngày của cả hai, mỗi ngày ghi rõ nó thuộc bố cục nào.
+  const fromWeekStart = (date.getDay() - weekStartsOn + 7) % 7
+  const weekStart = addDays(date, -fromWeekStart)
   const weekDays = Array.from({ length: 7 }, (_, i) => addDays(weekStart, i))
   const gridDays =
     view === "day"
-      ? [date]
-      : wide
-        ? weekDays
-        : [date, addDays(date, 1), addDays(date, 2)]
+      ? [{ day: date, wide: true, narrow: true }]
+      : Array.from({ length: Math.max(7, fromWeekStart + 3) }, (_, i) => ({
+          day: addDays(weekStart, i),
+          wide: i < 7,
+          narrow: i >= fromWeekStart && i < fromWeekStart + 3,
+        }))
 
+  // Bấm mũi tên thì đi đúng số ngày đang thấy trên lưới.
+  const shownDays = () =>
+    gridRef.current
+      ? Number(getComputedStyle(gridRef.current).getPropertyValue("--ec-days"))
+      : 7
   const step = (dir: -1 | 1) =>
     setDate(
       view === "month"
         ? new Date(date.getFullYear(), date.getMonth() + dir, 1)
         : view === "day"
           ? addDays(date, dir)
-          : view === "week" && !wide
-            ? addDays(date, dir * 3)
+          : view === "week"
+            ? addDays(date, dir * shownDays())
             : addDays(date, dir * 7)
     )
   const [previousLabel, nextLabel] =
@@ -420,7 +425,14 @@ function EventCalendarRoot({
     view === "month"
       ? `${fmt.date.format(first)} – ${fmt.date.format(last)}`
       : view === "week"
-        ? `${fmt.date.format(gridDays[0])} – ${fmt.date.format(gridDays[gridDays.length - 1])}`
+        ? [
+            { from: weekStart, to: addDays(weekStart, 6), wide: true },
+            { from: date, to: addDays(date, 2), wide: false },
+          ].map(({ from, to, wide }) => (
+            <span key={String(wide)} className={shownIn(wide, !wide)}>
+              {`${fmt.date.format(from)} – ${fmt.date.format(to)}`}
+            </span>
+          ))
         : view === "day"
           ? fmt.weekday.format(date)
           : labels.from(fmt.date.format(date))
@@ -508,7 +520,7 @@ function EventCalendarRoot({
           </span>
           {srDate(e)}
           {e.attendees ? (
-            <span aria-hidden className="hidden shrink-0 desktop:flex">
+            <span aria-hidden className="hidden shrink-0 @[640px]:flex">
               {e.attendees}
             </span>
           ) : null}
@@ -522,6 +534,8 @@ function EventCalendarRoot({
     const { e, start, end, lane, lanes } = it
     const color = e.color ?? "gray"
     const height = ((end - start) * HOUR) / 60 - EVENT_INSET * 2
+    // Cao thêm thì tên được thêm dòng (mỗi dòng 18), chừa padding 12, khoảng cách 2 và dòng giờ.
+    const lines = Math.max(1, Math.floor((height - 32) / 18))
     return (
       <button
         key={e.id}
@@ -536,27 +550,39 @@ function EventCalendarRoot({
           width: `calc(${100 / lanes}% - ${EVENT_INSET * 2}px)`,
         }}
         className={cn(
-          "group/event absolute flex min-w-0 cursor-pointer flex-col items-stretch gap-xxs overflow-hidden rounded-sm px-md py-sm text-left text-xs inset-ring outline-none",
+          "group/event @container absolute flex min-w-0 cursor-pointer flex-col items-stretch gap-xxs overflow-hidden rounded-sm px-md py-sm text-left text-xs inset-ring outline-none",
           "transition-colors duration-100 hover:forced-hover focus-visible:z-10 focus-visible:shadow-focus-ring aria-pressed:forced-highlight motion-reduce:transition-none",
           CHIP[color]
         )}
       >
-        <span className="flex min-w-0 items-center gap-xxs">
-          <span className="min-w-0 flex-1 truncate font-semibold">
+        <span className="flex min-w-0 items-start gap-xxs">
+          {/* Nhiều sự kiện cùng giờ, ô còn quá hẹp: một dòng có dấu ba chấm, không bẻ tên thành từng mẩu vài chữ cái. */}
+          <span
+            className={cn(
+              "min-w-0 flex-1 truncate font-semibold",
+              lines > 1 &&
+                "@[48px]:line-clamp-(--ec-lines) @[48px]:whitespace-normal"
+            )}
+            style={{ "--ec-lines": lines } as React.CSSProperties}
+          >
             {e.title}
           </span>
           {e.dot ? (
-            <span
-              aria-hidden
-              className={cn(
-                "size-1.5 shrink-0 rounded-full forced-color-adjust-none group-aria-pressed/event:bg-current",
-                DOT[color]
-              )}
-            />
+            <span aria-hidden className="flex h-lh shrink-0 items-center">
+              <span
+                className={cn(
+                  "size-1.5 rounded-full forced-color-adjust-none group-aria-pressed/event:bg-current",
+                  DOT[color]
+                )}
+              />
+            </span>
           ) : null}
         </span>
         {height >= 46 ? (
-          <span className="truncate">{fmt.time.format(e.start)}</span>
+          // Giờ hiện đủ hoặc không hiện: "9:…" không cho biết gì.
+          <span className="truncate opacity-0 @[56px]:opacity-100">
+            {fmt.time.format(e.start)}
+          </span>
         ) : (
           <span className="sr-only">{fmt.time.format(e.start)}</span>
         )}
@@ -566,106 +592,140 @@ function EventCalendarRoot({
   }
 
   const timeGrid = () => {
-    const cols = gridDays.length
-    const columns = `var(--ec-label) repeat(${cols}, minmax(0, 1fr))`
-    const nowMin = now ? minutesOf(now) : null
-    const nowCol = now ? gridDays.findIndex((d) => sameDay(d, now)) : -1
-    const showNow = nowMin !== null && nowCol !== -1
-    const allDay = gridDays.map((d) =>
-      (byDay.get(dayKey(d)) ?? []).filter((e) => e.allDay)
-    )
-    const hasAllDay = allDay.some((l) => l.length)
+    const columns = "var(--ec-label) repeat(var(--ec-days), minmax(0, 1fr))"
+    // Cột cuối của mỗi bố cục không có viền phải.
+    const lastWide = gridDays.findLastIndex((g) => g.wide)
+    const lastNarrow = gridDays.findLastIndex((g) => g.narrow)
+    const columnEdge = (i: number) =>
+      cn(
+        "border-r border-secondary",
+        i === lastWide && "desktop:@[640px]/calendar:border-r-0",
+        i === lastNarrow &&
+          "max-desktop:border-r-0 @max-[640px]/calendar:border-r-0"
+      )
+    const nowMin = now ? minutesOf(now) : 0
+    const nowDay = now ? gridDays.find((g) => sameDay(g.day, now)) : undefined
+    // Nhãn giờ hiện tại nằm cùng cột với nhãn giờ tròn: cách nhau dưới 10 phút (16 px) thì đè lên nhau, nên ẩn nhãn giờ tròn.
+    const underNow = (h: number) =>
+      nowDay && Math.abs(nowMin - h * 60) < 10
+        ? shownIn(!nowDay.wide, !nowDay.narrow)
+        : undefined
+    const allDay = gridDays.map((g) => ({
+      ...g,
+      list: (byDay.get(dayKey(g.day)) ?? []).filter((e) => e.allDay),
+    }))
+    const hasAllDay = allDay.some((g) => g.list.length)
     // Mobile day view: dải 7 ngày của tuần để đổi ngày (Figma day-view mobile).
-    const headerDays = view === "day" && !wide ? weekDays : gridDays
+    const headerDays =
+      view === "day"
+        ? weekDays.map((day) => ({ day, wide: true, narrow: true }))
+        : gridDays
     return (
       <div
+        ref={gridRef}
         data-slot="event-calendar-time-grid"
-        className="flex min-h-0 flex-1 flex-col [--ec-label:--spacing(14)] desktop:[--ec-label:--spacing(18)]"
+        className={cn(
+          "flex min-h-0 flex-1 flex-col [--ec-label:--spacing(14)] desktop:@[640px]/calendar:[--ec-label:--spacing(18)]",
+          view === "day"
+            ? "[--ec-days:1]"
+            : "[--ec-days:3] desktop:@[640px]/calendar:[--ec-days:7]"
+        )}
       >
         <div className="flex min-h-0 flex-1">
           <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-            {view === "day" && wide ? null : (
+            <div
+              className={cn(
+                "grid shrink-0 [scrollbar-gutter:stable] overflow-y-hidden shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b",
+                view === "day" && WIDE_HIDDEN
+              )}
+              style={{
+                gridTemplateColumns:
+                  view === "day" ? "repeat(7, minmax(0, 1fr))" : columns,
+              }}
+            >
               <div
-                className="grid shrink-0 [scrollbar-gutter:stable] overflow-y-hidden shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b"
-                style={{
-                  gridTemplateColumns:
-                    view === "day" ? "repeat(7, minmax(0, 1fr))" : columns,
-                }}
-              >
-                <div
-                  aria-hidden
-                  className={cn(
-                    "border-r border-secondary",
-                    view === "day" && "hidden"
-                  )}
-                />
-                {headerDays.map((d, i) => {
-                  const isToday = sameDay(d, today)
-                  const selected = view === "day" && sameDay(d, date)
-                  const label = (
-                    <>
-                      <span className="text-xs font-medium text-quaternary">
-                        {fmt.weekdayShort.format(d)}
-                      </span>
-                      <span
-                        className={cn(
-                          "flex size-6 items-center justify-center rounded-full text-xs font-semibold text-secondary",
-                          (selected || (view !== "day" && isToday)) &&
-                            "forced-highlight bg-brand-solid text-on-brand-solid"
-                        )}
-                      >
-                        {d.getDate()}
-                      </span>
-                    </>
-                  )
-                  const cls = cn(
-                    "flex min-w-0 flex-col items-center justify-center gap-xs border-secondary p-md desktop:h-10 desktop:flex-row desktop:gap-md",
-                    i < headerDays.length - 1 && "border-r"
-                  )
-                  return view === "day" ? (
-                    <button
-                      key={dayKey(d)}
-                      type="button"
-                      aria-pressed={selected}
-                      aria-current={isToday ? "date" : undefined}
-                      aria-label={fmt.full.format(d)}
-                      onClick={() => setDate(d)}
+                aria-hidden
+                className={cn(
+                  "border-r border-secondary",
+                  view === "day" && "hidden"
+                )}
+              />
+              {headerDays.map(({ day: d, ...at }, i) => {
+                const isToday = sameDay(d, today)
+                const selected = view === "day" && sameDay(d, date)
+                const label = (
+                  <>
+                    <span className="text-xs font-medium whitespace-nowrap text-quaternary">
+                      {fmt.weekdayShort.format(d)}
+                    </span>
+                    <span
                       className={cn(
-                        cls,
-                        "cursor-pointer outline-none hover:bg-primary-hover focus-visible:shadow-focus-ring"
+                        "flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold text-secondary",
+                        (selected || (view !== "day" && isToday)) &&
+                          "forced-highlight bg-brand-solid text-on-brand-solid"
                       )}
                     >
-                      {label}
-                    </button>
-                  ) : (
-                    <div
-                      key={dayKey(d)}
-                      aria-current={isToday ? "date" : undefined}
-                      className={cls}
-                    >
-                      {label}
-                    </div>
-                  )
-                })}
-              </div>
-            )}
+                      {d.getDate()}
+                    </span>
+                  </>
+                )
+                const cls = cn(
+                  "flex min-w-0 flex-col items-center justify-center gap-xs p-md desktop:@[640px]/calendar:h-10 desktop:@[640px]/calendar:flex-row desktop:@[640px]/calendar:gap-md",
+                  view === "day"
+                    ? i < 6 && "border-r border-secondary"
+                    : columnEdge(i),
+                  shownIn(at.wide, at.narrow)
+                )
+                return view === "day" ? (
+                  <button
+                    key={dayKey(d)}
+                    type="button"
+                    aria-pressed={selected}
+                    aria-current={isToday ? "date" : undefined}
+                    aria-label={fmt.full.format(d)}
+                    onClick={() => setDate(d)}
+                    className={cn(
+                      cls,
+                      "cursor-pointer outline-none hover:bg-primary-hover focus-visible:shadow-focus-ring"
+                    )}
+                  >
+                    {label}
+                  </button>
+                ) : (
+                  <div
+                    key={dayKey(d)}
+                    aria-current={isToday ? "date" : undefined}
+                    className={cls}
+                  >
+                    {label}
+                  </div>
+                )
+              })}
+            </div>
             {hasAllDay ? (
               <div
-                className="grid shrink-0 [scrollbar-gutter:stable] overflow-y-hidden shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b"
+                className={cn(
+                  "grid shrink-0 [scrollbar-gutter:stable] overflow-y-hidden shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b",
+                  shownIn(
+                    allDay.some((g) => g.wide && g.list.length),
+                    allDay.some((g) => g.narrow && g.list.length)
+                  )
+                )}
                 style={{ gridTemplateColumns: columns }}
               >
                 <div className="flex items-start justify-center border-r border-secondary bg-secondary py-md text-xs font-medium text-quaternary">
                   {labels.allDay}
                 </div>
-                {allDay.map((list, i) => (
+                {allDay.map((g, i) => (
                   <div
-                    key={i}
+                    key={dayKey(g.day)}
                     className={cn(
                       "@container flex min-w-0 flex-col gap-xxs p-xs",
-                      i < cols - 1 && "border-r border-secondary"
+                      columnEdge(i),
+                      shownIn(g.wide, g.narrow)
                     )}
                   >
-                    {list.map((e) => chip(e))}
+                    {g.list.map((e) => chip(e))}
                   </div>
                 ))}
               </div>
@@ -694,34 +754,45 @@ function EventCalendarRoot({
                         style={{ height: HOUR }}
                       >
                         {h > 0 ? (
-                          <span className="absolute -top-2 right-md text-xs font-medium whitespace-nowrap text-quaternary">
+                          <span
+                            className={cn(
+                              "absolute -top-2 right-md text-xs font-medium whitespace-nowrap text-quaternary",
+                              underNow(h)
+                            )}
+                          >
                             {fmt.hour.format(new Date(2000, 0, 1, h))}
                           </span>
                         ) : null}
                       </div>
                     ))}
                   </div>
-                  {gridDays.map((d, i) => (
+                  {gridDays.map((g, i) => (
                     <div
-                      key={dayKey(d)}
+                      key={dayKey(g.day)}
                       className={cn(
                         "relative bg-[repeating-linear-gradient(to_bottom,transparent_0,transparent_47px,var(--color-border-secondary)_47px,var(--color-border-secondary)_48px)]",
                         // Tương phản cao bỏ gradient: giữ lại đường giờ, còn sự kiện bên trong vẫn đổi màu như thường.
                         "forced-color-adjust-none *:forced-color-adjust-auto",
-                        i < cols - 1 && "border-r border-secondary"
+                        columnEdge(i),
+                        shownIn(g.wide, g.narrow)
                       )}
                       style={{ height: HOUR * 24 }}
                     >
                       {layoutDay(
-                        (byDay.get(dayKey(d)) ?? []).filter((e) => !e.allDay)
+                        (byDay.get(dayKey(g.day)) ?? []).filter(
+                          (e) => !e.allDay
+                        )
                       ).map(timedEvent)}
                     </div>
                   ))}
-                  {showNow ? (
+                  {nowDay ? (
                     <div
                       data-slot="event-calendar-now"
                       aria-hidden
-                      className="pointer-events-none absolute inset-x-0 z-10 grid items-center"
+                      className={cn(
+                        "pointer-events-none absolute inset-x-0 z-10 grid items-center",
+                        shownIn(nowDay.wide, nowDay.narrow)
+                      )}
                       style={{
                         top: (nowMin * HOUR) / 60 + 8 - 8,
                         height: 16,
@@ -731,13 +802,16 @@ function EventCalendarRoot({
                       <span className="pr-md text-right text-xs font-medium text-brand-tertiary-alt">
                         {fmt.time.format(now!)}
                       </span>
+                      {/* Desktop: vạch chạy hết các cột. Mobile: chỉ ở cột hôm nay (Figma). */}
                       <span
-                        className="relative h-2"
-                        style={{
-                          gridColumn: wide
-                            ? `2 / span ${cols}`
-                            : `${nowCol + 2} / span 1`,
-                        }}
+                        className="relative col-start-(--ec-now) h-2 desktop:@[640px]/calendar:col-[2/-1]"
+                        style={
+                          {
+                            "--ec-now":
+                              gridDays.filter((g) => g.narrow).indexOf(nowDay) +
+                              2,
+                          } as React.CSSProperties
+                        }
                       >
                         <span className="absolute top-0 left-0 size-2 -translate-x-1/2 rounded-full bg-fg-brand-primary-alt" />
                         <span className="absolute inset-x-0 top-[3.5px] h-px bg-fg-brand-primary-alt" />
@@ -748,10 +822,13 @@ function EventCalendarRoot({
               </div>
             </div>
           </div>
-          {view === "day" && wide ? (
+          {view === "day" ? (
             <aside
               aria-label={labels.details}
-              className="flex w-82 shrink-0 flex-col gap-2xl overflow-y-auto px-2xl py-xl shadow-[inset_1px_0_0_var(--color-border-secondary)] forced-colors:border-l"
+              className={cn(
+                "flex w-82 shrink-0 flex-col gap-2xl overflow-y-auto px-2xl py-xl shadow-[inset_1px_0_0_var(--color-border-secondary)] forced-colors:border-l",
+                NARROW_HIDDEN
+              )}
             >
               <Calendar
                 key={date.getFullYear() * 12 + date.getMonth()}
@@ -814,14 +891,15 @@ function EventCalendarRoot({
       data-view={view}
       aria-labelledby={titleId}
       className={cn(
-        "flex h-full min-h-0 flex-col overflow-hidden rounded-xl bg-primary inset-ring inset-ring-(--color-border-secondary) forced-colors:border",
+        "@container/calendar flex h-full min-h-0 w-full flex-col overflow-hidden rounded-xl bg-primary inset-ring inset-ring-(--color-border-secondary) forced-colors:border",
         className
       )}
     >
       {/* Header (Figma .Calendar header): desktop cao 96, đệm 20 24; mobile xếp ba hàng. */}
-      <header className="flex shrink-0 flex-wrap items-center gap-xl p-2xl shadow-[inset_0_-1px_0_var(--color-border-secondary)] desktop:gap-2xl desktop:px-4xl desktop:py-3xl forced-colors:border-b">
-        <div className="flex min-w-0 flex-1 items-center gap-xl desktop:min-w-75">
-          {dateIcon(today, "hidden desktop:flex")}
+      <header className="flex shrink-0 flex-wrap items-center gap-xl p-2xl shadow-[inset_0_-1px_0_var(--color-border-secondary)] desktop:@[640px]/calendar:gap-2xl desktop:@[640px]/calendar:px-4xl desktop:@[640px]/calendar:py-3xl forced-colors:border-b">
+        {/* flex-auto: tên tháng và khoảng ngày không đứng trọn trên một dòng cạnh cụm nút thì cụm nút xuống hàng riêng. */}
+        <div className="flex min-w-0 flex-auto items-center gap-xl desktop:@[640px]/calendar:basis-75">
+          {dateIcon(today, NARROW_HIDDEN)}
           <div className="flex min-w-0 flex-col gap-xxs">
             <div className="flex min-w-0 flex-wrap items-center gap-x-md gap-y-xxs">
               <h2
@@ -841,12 +919,12 @@ function EventCalendarRoot({
                 </Badge>
               ) : null}
             </div>
-            <p className="truncate text-sm text-tertiary first-letter:uppercase">
+            <p className="text-sm text-balance text-tertiary first-letter:uppercase">
               {supporting}
             </p>
           </div>
         </div>
-        <div className="flex items-center gap-xl desktop:order-none">
+        <div className="flex items-center gap-xl desktop:@[640px]/calendar:order-none">
           {onSearch ? (
             <IconButton
               size="sm"
@@ -854,7 +932,12 @@ function EventCalendarRoot({
               icon={<MagnifierIcon />}
               accessibleLabel={labels.search}
               onClick={onSearch}
-              className="hidden desktop:inline-flex"
+              // Bố cục hẹp: có nút thêm thì đứng cạnh nút thêm (hàng dưới), không có thì đứng sau cụm nút này.
+              className={
+                onAddEvent
+                  ? NARROW_HIDDEN
+                  : "order-last desktop:@[640px]/calendar:order-none"
+              }
             />
           ) : null}
           <ButtonGroup aria-label={labels.navigate}>
@@ -882,25 +965,24 @@ function EventCalendarRoot({
           aria-label={labels.view}
           value={view}
           onValueChange={(v) => setView(v as EventCalendarView)}
-          className="order-last w-full desktop:order-none desktop:w-fit"
+          // Đủ chỗ thì các mục rộng bằng nhau; khung hẹp thì mỗi mục rộng bằng chữ của mình để không tên nào bị cắt.
+          className="order-last w-full auto-cols-[minmax(min-content,1fr)] desktop:@[640px]/calendar:order-none desktop:@[640px]/calendar:w-fit"
         >
           {views.map((v) => (
             <SegmentedControlItem
               key={v}
               value={v}
-              className="max-desktop:min-w-min"
+              className="@max-[480px]/calendar:before:w-0"
             >
               {labels[v]}
             </SegmentedControlItem>
           ))}
         </SegmentedControl>
-        {onAddEvent || onSearch ? (
-          <div className="order-last flex w-full items-center gap-xl desktop:order-none desktop:ms-auto desktop:w-auto">
-            {onAddEvent ? (
-              <Button size="sm" iconLeading={<PlusIcon />} onClick={onAddEvent}>
-                {labels.add}
-              </Button>
-            ) : null}
+        {onAddEvent ? (
+          <div className="order-last flex w-full items-center gap-xl desktop:@[640px]/calendar:order-none desktop:@[640px]/calendar:ms-auto desktop:@[640px]/calendar:w-auto">
+            <Button size="sm" iconLeading={<PlusIcon />} onClick={onAddEvent}>
+              {labels.add}
+            </Button>
             {onSearch ? (
               <IconButton
                 size="sm"
@@ -908,7 +990,7 @@ function EventCalendarRoot({
                 icon={<MagnifierIcon />}
                 accessibleLabel={labels.search}
                 onClick={onSearch}
-                className="desktop:hidden"
+                className={WIDE_HIDDEN}
               />
             ) : null}
           </div>
@@ -919,7 +1001,7 @@ function EventCalendarRoot({
         <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
           <table
             aria-labelledby={titleId}
-            className="grid min-h-0 flex-1 grid-cols-7 desktop:auto-rows-[minmax(--spacing(39),1fr)] desktop:grid-rows-[auto]"
+            className="grid min-h-0 flex-1 grid-cols-7 desktop:@[640px]/calendar:auto-rows-[minmax(--spacing(39),1fr)] desktop:@[640px]/calendar:grid-rows-[auto]"
           >
             <thead className="contents">
               <tr className="contents">
@@ -930,10 +1012,10 @@ function EventCalendarRoot({
                     abbr={fmt.weekday.format(d)}
                     className="border-r border-b border-secondary px-md py-md text-xs font-medium text-quaternary last:border-r-0"
                   >
-                    <span className="desktop:hidden">
+                    <span className={WIDE_HIDDEN}>
                       {fmt.weekdayNarrow.format(d)}
                     </span>
-                    <span className="hidden desktop:inline">
+                    <span className={NARROW_HIDDEN}>
                       {fmt.weekdayShort.format(d)}
                     </span>
                   </th>
@@ -955,7 +1037,7 @@ function EventCalendarRoot({
                         data-outside={outside || undefined}
                         data-today={isToday || undefined}
                         className={cn(
-                          "@container flex min-h-19 min-w-0 flex-col gap-xs border-b border-secondary p-md desktop:min-h-39",
+                          "@container flex min-h-19 min-w-0 flex-col gap-xs border-b border-secondary p-md desktop:@[640px]/calendar:min-h-39",
                           i < 6 && "border-r",
                           w === weeks - 1 && "border-b-0",
                           outside && "bg-secondary-alt"
@@ -980,23 +1062,30 @@ function EventCalendarRoot({
                             outside ? "text-quaternary" : "text-secondary",
                             isToday && "font-semibold text-brand-secondary",
                             // Mobile: ngày đang chọn tô nền brand (Figma type selected). Desktop: chỉ hôm nay tô nền.
-                            selected &&
+                            selected && [
                               "max-desktop:forced-highlight max-desktop:bg-brand-solid max-desktop:text-on-brand-solid max-desktop:hover:bg-brand-solid-hover",
+                              "@max-[640px]/calendar:forced-highlight @max-[640px]/calendar:bg-brand-solid @max-[640px]/calendar:text-on-brand-solid @max-[640px]/calendar:hover:bg-brand-solid-hover",
+                            ],
                             isToday &&
-                              "desktop:forced-highlight desktop:bg-brand-solid desktop:text-on-brand-solid desktop:hover:bg-brand-solid-hover"
+                              "desktop:@[640px]/calendar:forced-highlight desktop:@[640px]/calendar:bg-brand-solid desktop:@[640px]/calendar:text-on-brand-solid desktop:@[640px]/calendar:hover:bg-brand-solid-hover"
                           )}
                         >
                           {d.getDate()}
                         </button>
                         {/* Desktop: tối đa 3 chip, còn lại "+N more" mở danh sách cả ngày. */}
                         {list.length ? (
-                          <div className="hidden min-w-0 flex-col gap-xs desktop:flex">
+                          <div
+                            className={cn(
+                              "flex min-w-0 flex-col gap-xs",
+                              NARROW_HIDDEN
+                            )}
+                          >
                             {list
                               .slice(0, MAX_CHIPS)
                               .map((e) => chip(e, outside))}
                             {hidden > 0 ? (
                               <Popover>
-                                <PopoverTrigger className="flex h-6 cursor-pointer items-center self-start rounded-xs px-md text-xs font-medium text-quaternary outline-none hover:text-tertiary focus-visible:shadow-focus-ring">
+                                <PopoverTrigger className="flex h-6 cursor-pointer items-center self-start rounded-xs px-md text-xs font-medium whitespace-nowrap text-quaternary outline-none hover:text-tertiary focus-visible:shadow-focus-ring">
                                   <span aria-hidden>{labels.more(hidden)}</span>
                                   <span className="sr-only">
                                     {labels.moreOn(hidden, fmt.full.format(d))}
@@ -1020,7 +1109,8 @@ function EventCalendarRoot({
                           <div
                             aria-hidden
                             className={cn(
-                              "flex flex-wrap items-center gap-xs desktop:hidden",
+                              "flex flex-wrap items-center gap-xs",
+                              WIDE_HIDDEN,
                               outside && "opacity-50 forced-colors:opacity-100"
                             )}
                           >
@@ -1048,7 +1138,12 @@ function EventCalendarRoot({
             </tbody>
           </table>
           {/* Mobile: sự kiện của ngày đang chọn (Figma slot Events, .Calendar agenda item mobile). */}
-          <div className="flex flex-col gap-md px-2xl py-3xl shadow-[inset_0_1px_0_var(--color-border-secondary)] desktop:hidden forced-colors:border-t">
+          <div
+            className={cn(
+              "flex flex-col gap-md px-2xl py-3xl shadow-[inset_0_1px_0_var(--color-border-secondary)] forced-colors:border-t",
+              WIDE_HIDDEN
+            )}
+          >
             <h3 className="text-sm font-semibold text-primary">
               {fmt.dayHeading.format(date)}
             </h3>
@@ -1062,7 +1157,8 @@ function EventCalendarRoot({
           </div>
         </div>
       ) : view === "agenda" ? (
-        <div className="min-h-0 flex-1 overflow-y-auto px-2xl py-md desktop:px-4xl desktop:py-xl">
+        // Danh sách xếp theo bề rộng của chính khung lịch: lịch đặt trong cột hẹp trên màn rộng vẫn đủ chỗ cho tên sự kiện.
+        <div className="@container min-h-0 flex-1 overflow-y-auto px-2xl py-md desktop:@[640px]/calendar:px-4xl desktop:@[640px]/calendar:py-xl">
           {agendaDays.length ? (
             agendaDays.map((d) => (
               <section
@@ -1072,9 +1168,9 @@ function EventCalendarRoot({
                     ? fmt.full.format(d)
                     : `${dayLabel(d)}, ${fmt.full.format(d)}`
                 }
-                className="flex flex-col gap-md border-b border-secondary py-xl desktop:flex-row desktop:gap-4xl"
+                className="flex flex-col gap-md border-b border-secondary py-xl @[640px]:flex-row @[640px]:gap-4xl"
               >
-                <div className="flex w-40 shrink-0 items-center gap-xl desktop:self-start">
+                <div className="flex w-40 shrink-0 items-center gap-xl @[640px]:self-start">
                   {dateIcon(d)}
                   <h3 className="text-sm font-medium text-secondary">
                     {dayLabel(d)}

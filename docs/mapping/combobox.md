@@ -61,3 +61,7 @@ Thanh lọc (Figma Filter bar) dùng Multi-select: ô bấm như Select, bảng 
 
 - Dòng đang chọn luôn có nền bg-primary_hover (Figma `.Select menu item` selected=true), viết `data-[selected]:`: cùng nguyên nhân với Select.
 - Ô bị khoá, chỉ đọc không đổi màu khi trỏ (`hover-off`).
+
+## Lựa chọn dài (25/12/2026, Claude tự duyệt theo A13)
+
+- Như [Select](select.md): lựa chọn dài xuống dòng, chữ phụ không vừa thì xuống dưới nhãn.

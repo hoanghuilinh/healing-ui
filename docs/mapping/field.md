@@ -55,3 +55,7 @@ Trang so Figma và code 2 hàng (không gợi ý, có gợi ý; mỗi hàng inva
 ## Cú bấm không trượt khỏi nút (24/12/2026)
 
 Claude tự duyệt theo A13. Kiểm tra lúc rời ô (`validationMode="onBlur"`): nhấn chuột vào nút Gửi là ô mất focus, dòng lỗi hiện ra trước lúc nhả chuột và đẩy nút xuống, trình duyệt không tính là đã bấm nút. Field giữ nguyên chiều cao (`data-held`) từ lúc nhấn tới lúc nhả chuột, chỉ khi cú bấm nằm ngoài trường đang focus. Nơi dùng không phải làm gì.
+
+## Vẽ đúng ngay từ máy chủ (25/12/2026, Claude tự duyệt theo A13)
+
+- Field có cả gợi ý và lỗi: CSS ẩn gợi ý ngay trong HTML từ máy chủ. Trước đó hai dòng cùng hiện rồi một dòng biến mất.

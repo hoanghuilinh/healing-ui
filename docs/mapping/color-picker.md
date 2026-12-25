@@ -71,3 +71,7 @@ Claude tự duyệt theo A13. Một trang tài liệu cho cả set Figma 12423:5
 - Nền ô caro là trắng và đen 10% ở mọi giao diện như Figma: màu trong suốt nhìn như nhau dù trang sáng hay tối. Lớp phủ dưới chữ "or drag and drop" dùng `bg-overlay-control` (không đổi theo giao diện). Figma trước đây dùng alpha-black-40, ở giao diện tối thành trắng 40% nên chữ trắng mất hẳn; đã sửa ở CS-343, cùng viền tay nắm fg-quaternary.
 - Trong popover: màn hẹp hoặc thấp hơn bảng thì bảng co lại và cuộn bên trong. Bảng màu của một điểm nằm bên cạnh bảng gradient ở màn rộng, nằm đè lên ở điện thoại để hiện trọn.
 - Trong Drawer: mọi vùng kéo có `data-base-ui-swipe-ignore`, không thì vuốt là kéo cả ngăn.
+
+## Vẽ đúng ngay từ máy chủ (25/12/2026, Claude tự duyệt theo A13)
+
+- Nút hút màu chỉ có ở trình duyệt hỗ trợ (`EyeDropper`), nên chỉ hiện sau khi JavaScript chạy. Hàng chứa nút cao sẵn 36: bảng màu không cao thêm 24 px (kiểu `alpha={false}`), phần bên dưới không bị đẩy. Trình duyệt không có nút thì thanh màu nằm giữa hàng 36.

@@ -18,6 +18,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Accessibility",
     "href": "/docs/accessibility",
+    "id": "long-text",
+    "title": "Chữ dài, bản dịch"
+  },
+  {
+    "page": "Accessibility",
+    "href": "/docs/accessibility",
     "id": "high-contrast",
     "title": "Tương phản cao (Windows high contrast)"
   },

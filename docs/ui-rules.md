@@ -87,3 +87,24 @@ Figma là chuẩn cho tên component, property, giá trị (AI Guide spec 6 mụ
 - Mỗi trang component có nhãn trạng thái: Planned / Aligned / Stable (xem F3) và mục "Tên khác".
 - Khung trang dùng chung hằng `CONTAINER` trong `src/lib/site.ts`.
 - Kiểm tra ở 375px: nhiều tab tràn ngang thì gộp bằng SegmentedControl; bảng props dùng `table-fixed` + `[overflow-wrap:anywhere]` thay vì cuộn ngang.
+
+## B8. Chữ dài, khung hẹp (25/12/2026, Claude tự duyệt theo A13)
+
+Mọi component có chữ phải chịu được một câu dài và một từ dài không ngắt được (địa chỉ email) trong khung 240 px. Component mới thì thêm một ô vào `/review/long-text` (component gọn), `/review/long-text/wide` (cần khung rộng) hoặc `/review/long-text/popups` (khung nổi); `tests/long-text.spec.ts` tự đo ở 1360 và 320 px.
+
+- Từ dài: `body` có `overflow-wrap: break-word` trong tokens. Nó không đổi bề rộng tối thiểu của ô flex, nên chữ trong hàng flex vẫn cần `min-w-0`.
+- Chữ trần đặt thẳng trong hàng flex không co được và không có dấu ba chấm: bọc bằng `InlineText` (`lib/inline-text`). Một dòng thì thêm `ONE_LINE`.
+- Nút, tab, nhãn, huy hiệu: một dòng, có dấu ba chấm, bản thân component có `max-w-full`. Nhiều mục chung một hàng dùng `SHARE_ROW`: chỉ mục dài hẹp lại.
+- Lựa chọn trong Select, Combobox, Menu: xuống dòng, không cắt; chữ phụ không vừa thì xuống dưới nhãn. Icon đứng ngoài khối chữ (`splitLeading`).
+- Hàng nút ở chân Card, Dialog, Drawer, Popover: `flex-wrap-reverse`, nút chính đặt cuối nên khi xếp hai hàng thì nằm trên. Có phần chữ đứng đầu thì `flex-wrap`.
+- Icon, chấm màu cạnh chữ xuống dòng: `items-start` và khung `h-lh` để nằm ở dòng đầu.
+- Khung nổi không rộng hơn màn hình: `max-w-[min(20rem,calc(100vw-2rem))]`.
+- Nút nổi trên vùng chữ cuộn có nền cùng màu vùng đó.
+- `line-clamp`: không đặt chung phần tử với padding dưới; canh giữa thì chừa padding hai bên cho dấu ba chấm.
+- Chữ ngắn mang giá trị (giờ, số): hiện đủ hoặc ẩn hẳn, không cắt nửa chừng.
+
+Hai bố cục (rộng, hẹp) của component lớn:
+
+- Đặt cả hai vào HTML, CSS ẩn phần không dùng. Chọn bằng JavaScript thì HTML từ máy chủ luôn là bản desktop, điện thoại vẽ sai rồi nhảy. `tests/first-paint.spec.ts` kiểm việc này.
+- Điều kiện là bề rộng khung của component (container query), không chỉ bề rộng màn.
+- Thứ chỉ biết sau khi JavaScript chạy (số slide, số lỗi, chiều cao thẻ, nút chỉ có ở vài trình duyệt) phải có chỗ chừa sẵn hoặc cách tính bằng CSS. Vùng cuộn có thanh tự vẽ: class `scroll-gutter`.
