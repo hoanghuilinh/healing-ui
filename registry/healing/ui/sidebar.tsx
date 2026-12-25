@@ -423,9 +423,9 @@ function SidebarMenuButton({ className, isActive = false, size = "md", tooltip, 
     ),
   })
   const label = tooltip ?? collectText(children)
-  if (state !== "collapsed" || isMobile || !label) return element
   return (
-    <Tooltip>
+    // Luôn bọc Tooltip, chỉ tắt khi không cần: bớt lớp bọc thì nút bị dựng lại, đang đứng ở mục mà bấm Ctrl+B là mất focus.
+    <Tooltip disabled={state !== "collapsed" || isMobile || !label}>
       <TooltipTrigger render={element as React.ReactElement<Record<string, unknown>>} />
       <TooltipContent side="right" arrow>
         {label}

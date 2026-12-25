@@ -38,14 +38,18 @@ const PROPS_SECTION = [
   ["titleAs", "h2 · h3 · h4 · div", "h2"],
 ] as const
 
-const CODE = `import { PageHeader, SectionHeader } from "@/components/ui/page-header"
+const CODE = `import { Button } from "@/components/ui/button"
+import { PageHeader, SectionHeader } from "@/components/ui/page-header"
 
 <PageHeader
   title="Thành viên"
   description="Quản lý người trong nhóm và quyền của họ."
   actions={<Button size="sm">Mời thành viên</Button>}
 />
-<SectionHeader title="Lời mời đang chờ" description="Gửi lại hoặc huỷ lời mời." />`
+<SectionHeader
+  title="Lời mời đang chờ"
+  description="Gửi lại hoặc huỷ lời mời."
+/>`
 
 const COMPOSITION = `PageHeader
 ├── breadcrumb

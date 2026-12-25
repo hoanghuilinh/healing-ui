@@ -21,16 +21,22 @@ const PROPS = [
   ["ring", "true: viền tách 2 px màu nền (Figma: showRing)", "false"],
 ] as const
 
-const CODE = `import { CountBadge } from "@/components/ui/count-badge"
+const CODE = `import { BellIcon } from "@healing-icons/react"
+import { CountBadge } from "@/components/ui/count-badge"
 
 <CountBadge count={3} />
-<CountBadge count={128} />            // 99+
+<CountBadge count={128} /> // 99+
 <CountBadge count={12} color="gray" type="soft" size="md" />
 
 // Trên icon: badge trang trí, nghĩa nằm ở aria-label của nút
 <button aria-label="Thông báo, 3 chưa đọc" className="relative">
   <BellIcon aria-hidden="true" />
-  <CountBadge count={3} ring aria-hidden="true" className="absolute -top-1 -right-1" />
+  <CountBadge
+    count={3}
+    ring
+    aria-hidden="true"
+    className="absolute -top-1 -right-1"
+  />
 </button>`
 
 export default function CountBadgePage() {

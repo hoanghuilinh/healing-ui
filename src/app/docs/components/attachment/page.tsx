@@ -20,12 +20,30 @@ const PROPS = [
 ] as const
 const PROPS_LIST = [["aria-label", "tên danh sách", "Attachments"]] as const
 
-const CODE = `import { Attachment, Attachments } from "@/components/ui/attachment"
+const CODE = `"use client"
 
-<Attachments>
-  <Attachment name="Bao-cao.pdf" size="1,2 MB" onRemove={() => remove("a")} />
-  <Attachment type="image" name="Ảnh chụp màn hình" src={url} onRemove={() => remove("b")} />
-</Attachments>`
+import * as React from "react"
+import { Attachment, Attachments } from "@/components/ui/attachment"
+
+export function SelectedFiles() {
+  const [files, setFiles] = React.useState(["Bao-cao.pdf", "Hop-dong.pdf"])
+
+  return (
+    <Attachments>
+      {files.map((name) => (
+        <Attachment
+          key={name}
+          name={name}
+          size="1,2 MB"
+          onRemove={() =>
+            setFiles((now) => now.filter((file) => file !== name))
+          }
+        />
+      ))}
+      <Attachment type="image" name="Ảnh chụp màn hình" src="/anh-chup.png" />
+    </Attachments>
+  )
+}`
 
 const COMPOSITION = `Attachments (ul, aria-label)
 └── Attachment (li; type file, image)

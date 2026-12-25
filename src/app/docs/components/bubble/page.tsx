@@ -41,7 +41,13 @@ const PICKER_PROPS = [
   ["BubbleReactionPickerItem: selected", "mình đã thả: nền bg-brand-primary; aria-pressed", "false"],
 ] as const
 
-const CODE = `import { Bubble, BubbleGroup, BubbleReaction, BubbleReactions } from "@/components/ui/bubble"
+const CODE = `import { ThumbsUpIcon } from "@healing-icons/react"
+import {
+  Bubble,
+  BubbleGroup,
+  BubbleReaction,
+  BubbleReactions,
+} from "@/components/ui/bubble"
 
 <BubbleGroup>
   <Bubble>Chào Linh</Bubble>
@@ -51,7 +57,9 @@ const CODE = `import { Bubble, BubbleGroup, BubbleReaction, BubbleReactions } fr
   <Bubble
     reactions={
       <BubbleReactions>
-        <BubbleReaction accessibleLabel="Thích" count={2} selected><ThumbsUpIcon /></BubbleReaction>
+        <BubbleReaction accessibleLabel="Thích" count={2} selected>
+          <ThumbsUpIcon />
+        </BubbleReaction>
       </BubbleReactions>
     }
   >

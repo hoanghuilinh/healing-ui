@@ -36,20 +36,43 @@ const PROPS_ITEM = [
 
 const PROPS_HELPERS = [["formatFileSize(bytes, locale?)", "đổi byte thành chữ gọn: 200 KB, 1.2 MB (vi-VN: 1,2 MB)", "en-US"]] as const
 
-const CODE = `import {
-  FileUploadDropzone, FileUploadItem, FileUploadList, formatFileSize,
+const CODE = `"use client"
+
+import * as React from "react"
+import {
+  FileUploadDropzone,
+  FileUploadItem,
+  FileUploadList,
+  formatFileSize,
 } from "@/components/ui/file-upload"
 
-<FileUploadDropzone multiple hint="PDF or PNG, up to 5 MB" onFilesChange={(files) => upload(files)} />
-<FileUploadList aria-label="Selected files">
-  <FileUploadItem
-    name="report.pdf"
-    size={formatFileSize(204800)}
-    status="uploading"
-    progress={40}
-    onRemove={() => cancel(id)}
-  />
-</FileUploadList>`
+export function Reports() {
+  const [files, setFiles] = React.useState<File[]>([])
+
+  return (
+    <div className="flex flex-col gap-xl">
+      <FileUploadDropzone
+        multiple
+        hint="PDF or PNG, up to 5 MB"
+        onFilesChange={setFiles}
+      />
+      <FileUploadList aria-label="Selected files">
+        {files.map((file) => (
+          <FileUploadItem
+            key={file.name}
+            name={file.name}
+            size={formatFileSize(file.size)}
+            status="uploading"
+            progress={40}
+            onRemove={() =>
+              setFiles((now) => now.filter((other) => other !== file))
+            }
+          />
+        ))}
+      </FileUploadList>
+    </div>
+  )
+}`
 
 const COMPOSITION = `FileUploadDropzone (nút mở hộp chọn tệp, nhận kéo thả; size, hint, invalid)
 FileUploadList (ul)

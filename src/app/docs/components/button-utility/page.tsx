@@ -33,11 +33,20 @@ const PROPS = [
   ["disabled", "boolean: khoá, mờ 50%", "false"],
 ] as const
 
-const CODE = `import { ButtonUtility } from "@/components/ui/button-utility"
-import { CopyIcon } from "@healing-icons/react"
+const CODE = `import { CopyIcon, TrashIcon } from "@healing-icons/react"
+import { ButtonUtility } from "@/components/ui/button-utility"
 
-<ButtonUtility icon={<CopyIcon />} accessibleLabel="Sao chép" onClick={copy} />
-<ButtonUtility size="3xs" hierarchy="tertiary" icon={<TrashIcon />} accessibleLabel="Xoá dòng" />`
+<ButtonUtility
+  icon={<CopyIcon />}
+  accessibleLabel="Sao chép"
+  onClick={() => navigator.clipboard.writeText("healing-ui.vercel.app")}
+/>
+<ButtonUtility
+  size="3xs"
+  hierarchy="tertiary"
+  icon={<TrashIcon />}
+  accessibleLabel="Xoá dòng"
+/>`
 
 const COMPOSITION = `ButtonUtility (size, hierarchy)
 ├── icon

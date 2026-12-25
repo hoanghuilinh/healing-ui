@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
-import { Section } from "@/components/DocSection"
+import { CodeBlock, Section } from "@/components/DocSection"
 import { HandbookPanels } from "@/components/ResizableDemos"
 import { RESIZABLE_SHADCN_MAP } from "@/lib/shadcn-map"
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/registry/healing/ui/resizable"
@@ -38,44 +38,92 @@ const LIB = [
   ["parseLayout(text)", "đọc bố cục đã lưu thành chữ, dùng được trong Server Component. Thiếu hoặc hỏng thì trả về undefined, các vùng dùng cỡ đặt sẵn", ""],
 ] as const
 
-const CODE = `import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable"
+const CODE = `import {
+  ResizableHandle,
+  ResizablePanel,
+  ResizablePanelGroup,
+} from "@/components/ui/resizable"
 
 <ResizablePanelGroup direction="horizontal">
-  <ResizablePanel defaultSize={35} minSize={20}>Danh sách</ResizablePanel>
+  <ResizablePanel defaultSize={35} minSize={20}>
+    Danh sách
+  </ResizablePanel>
   <ResizableHandle aria-label="Đổi rộng danh sách" />
   <ResizablePanel>Chi tiết</ResizablePanel>
-</ResizablePanelGroup>
+</ResizablePanelGroup>`
 
-// Thanh bên giữ đúng 240 px, ẩn hiện được bằng nút trên trang; trình duyệt nhớ bố cục.
-const [collapsed, setCollapsed] = React.useState(false)
+const SIDEBAR = `"use client"
 
-<Button onClick={() => setCollapsed(!collapsed)}>Mục lục</Button>
-<ResizablePanelGroup autoSaveId="handbook">
-  <ResizablePanel
-    id="contents"
-    defaultSize="240px" minSize="180px" maxSize="320px"
-    collapsible collapsed={collapsed} onCollapsedChange={setCollapsed}
-  >
-    …
-  </ResizablePanel>
-  <ResizableHandle aria-label="Đổi rộng mục lục" />
-  <ResizablePanel id="page">…</ResizablePanel>
-</ResizablePanelGroup>
+import * as React from "react"
+import { Button } from "@/components/ui/button"
+import {
+  ResizableHandle,
+  ResizablePanel,
+  ResizablePanelGroup,
+} from "@/components/ui/resizable"
 
-// Muốn đúng cỡ ngay từ lần hiện đầu tiên thì lưu vào cookie, vì máy chủ không đọc được localStorage.
-// page.tsx (Next.js)
+export function Handbook() {
+  const [collapsed, setCollapsed] = React.useState(false)
+
+  return (
+    <>
+      <Button onClick={() => setCollapsed(!collapsed)}>Mục lục</Button>
+      <ResizablePanelGroup autoSaveId="handbook">
+        <ResizablePanel
+          id="contents"
+          defaultSize="240px"
+          minSize="180px"
+          maxSize="320px"
+          collapsible
+          collapsed={collapsed}
+          onCollapsedChange={setCollapsed}
+        >
+          …
+        </ResizablePanel>
+        <ResizableHandle aria-label="Đổi rộng mục lục" />
+        <ResizablePanel id="page">…</ResizablePanel>
+      </ResizablePanelGroup>
+    </>
+  )
+}`
+
+const SAVED = `// page.tsx
+import { cookies } from "next/headers"
 import { parseLayout } from "@/lib/resizable-layout"
+import { Handbook } from "./handbook"
 
-<Handbook layout={parseLayout((await cookies()).get("handbook")?.value)} />
+export default async function Page() {
+  const saved = (await cookies()).get("handbook")?.value
+  return <Handbook layout={parseLayout(saved)} />
+}
 
-// handbook.tsx ("use client")
-<ResizablePanelGroup
-  defaultLayout={layout}
-  onLayoutCommitted={(layout) => {
-    const value = encodeURIComponent(JSON.stringify(layout))
-    document.cookie = \`handbook=\${value}; path=/; max-age=31536000\`
-  }}
->`
+// handbook.tsx
+"use client"
+
+import type { ResizableLayout } from "@/lib/resizable-layout"
+import {
+  ResizableHandle,
+  ResizablePanel,
+  ResizablePanelGroup,
+} from "@/components/ui/resizable"
+
+export function Handbook({ layout }: { layout?: ResizableLayout }) {
+  return (
+    <ResizablePanelGroup
+      defaultLayout={layout}
+      onLayoutCommitted={(next) => {
+        const value = encodeURIComponent(JSON.stringify(next))
+        document.cookie = \`handbook=\${value}; path=/; max-age=31536000\`
+      }}
+    >
+      <ResizablePanel id="contents" defaultSize="240px">
+        …
+      </ResizablePanel>
+      <ResizableHandle aria-label="Đổi rộng mục lục" />
+      <ResizablePanel id="page">…</ResizablePanel>
+    </ResizablePanelGroup>
+  )
+}`
 
 const COMPOSITION = `ResizablePanelGroup (flex)
 ├── ResizablePanel (id; cỡ theo phần trăm hoặc px)
@@ -164,9 +212,10 @@ export default function ResizablePage() {
 
           <Section level={3} id="sidebar" title="Thanh bên theo px, có nút ẩn hiện" note="defaultSize 240px, minSize 180px, maxSize 320px: cửa sổ rộng ra thì chỉ phần nội dung rộng thêm. collapsed và onCollapsedChange để nút trên trang và tay nắm cùng đóng mở một vùng.">
             <HandbookPanels />
+            <CodeBlock code={SIDEBAR} />
           </Section>
 
-          <Section level={3} id="saved" title="Nhớ bố cục, nhóm lồng nhau" note="autoSaveId: đổi cỡ thử rồi tải lại trang, các vùng vẫn như vừa để. Mỗi nhóm một tên riêng; phần tệp và Terminal thu gọn được.">
+          <Section level={3} id="saved" title="Nhớ bố cục, nhóm lồng nhau" note="autoSaveId: đổi cỡ thử rồi tải lại trang, các vùng vẫn như vừa để. Mỗi nhóm một tên riêng; phần tệp và Terminal thu gọn được. Muốn đúng cỡ ngay từ lần hiện đầu tiên thì lưu vào cookie như đoạn dưới, vì máy chủ không đọc được localStorage.">
             <ResizablePanelGroup autoSaveId="docs-editor" className="h-80 rounded-xl border border-secondary">
               <ResizablePanel id="files" defaultSize={25} minSize={15} collapsible>
                 <div className={PANE}>Tệp</div>
@@ -184,6 +233,7 @@ export default function ResizablePage() {
                 </ResizablePanelGroup>
               </ResizablePanel>
             </ResizablePanelGroup>
+            <CodeBlock code={SAVED} />
           </Section>
         </>
       }

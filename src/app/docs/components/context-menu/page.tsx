@@ -36,17 +36,31 @@ const PART_PROPS = [
   ["ContextMenuSub, ContextMenuSubTrigger, ContextMenuSubContent", "menu con, như MenuSub", "không có"],
 ] as const
 
-const CODE = `import {
-  ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuTrigger,
+const CODE = `import { CopyIcon, PencilIcon, TrashIcon } from "@healing-icons/react"
+import {
+  ContextMenu,
+  ContextMenuContent,
+  ContextMenuItem,
+  ContextMenuSeparator,
+  ContextMenuTrigger,
 } from "@/components/ui/context-menu"
 
 <ContextMenu size="md">
   <ContextMenuTrigger tabIndex={0}>Bấm chuột phải vào đây</ContextMenuTrigger>
   <ContextMenuContent>
-    <ContextMenuItem><PencilIcon />Đổi tên</ContextMenuItem>
-    <ContextMenuItem><CopyIcon />Nhân bản</ContextMenuItem>
+    <ContextMenuItem>
+      <PencilIcon />
+      Đổi tên
+    </ContextMenuItem>
+    <ContextMenuItem>
+      <CopyIcon />
+      Nhân bản
+    </ContextMenuItem>
     <ContextMenuSeparator />
-    <ContextMenuItem tone="danger"><TrashIcon />Xoá</ContextMenuItem>
+    <ContextMenuItem tone="danger">
+      <TrashIcon />
+      Xoá
+    </ContextMenuItem>
   </ContextMenuContent>
 </ContextMenu>`
 

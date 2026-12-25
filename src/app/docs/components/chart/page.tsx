@@ -62,7 +62,9 @@ const TABLE = [
   ],
 ] as const
 
-const CODE = `import { Bar, BarChart, CartesianGrid, XAxis } from "recharts"
+const CODE = `"use client"
+
+import { Bar, BarChart, CartesianGrid, XAxis } from "recharts"
 
 import {
   ChartContainer,
@@ -70,20 +72,30 @@ import {
   ChartTooltipContent,
 } from "@/components/ui/chart"
 
-<ChartContainer
-  config={{
-    in: { label: "Money in", color: "var(--color-chart-positive)" },
-    out: { label: "Money out", color: "var(--color-chart-negative)" },
-  }}
->
-  <BarChart data={data} stackOffset="sign" accessibilityLayer>
-    <CartesianGrid vertical={false} />
-    <XAxis dataKey="month" axisLine={false} tickLine={false} />
-    <ChartTooltip content={<ChartTooltipContent />} />
-    <Bar dataKey="in" stackId="money" fill="var(--color-in)" />
-    <Bar dataKey="out" stackId="money" fill="var(--color-out)" />
-  </BarChart>
-</ChartContainer>`
+const data = [
+  { month: "Jan", in: 4200, out: -2400 },
+  { month: "Feb", in: 3900, out: -2800 },
+  { month: "Mar", in: 5100, out: -3100 },
+]
+
+export function MoneyFlow() {
+  return (
+    <ChartContainer
+      config={{
+        in: { label: "Money in", color: "var(--color-chart-positive)" },
+        out: { label: "Money out", color: "var(--color-chart-negative)" },
+      }}
+    >
+      <BarChart data={data} stackOffset="sign" accessibilityLayer>
+        <CartesianGrid vertical={false} />
+        <XAxis dataKey="month" axisLine={false} tickLine={false} />
+        <ChartTooltip content={<ChartTooltipContent />} />
+        <Bar dataKey="in" stackId="money" fill="var(--color-in)" />
+        <Bar dataKey="out" stackId="money" fill="var(--color-out)" />
+      </BarChart>
+    </ChartContainer>
+  )
+}`
 
 const COMPOSITION = `ChartContainer config
 └── BarChart, LineChart, PieChart… của recharts

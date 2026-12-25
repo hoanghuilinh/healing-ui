@@ -43,14 +43,28 @@ const PROPS_PARTS = [
 ] as const
 
 const CODE = `import { ChevronRightIcon, GlobeIcon } from "@healing-icons/react"
-import { List, ListItem, ListItemActions, ListItemContent, ListItemMedia, ListItemTitle, ListItemValue } from "@/components/ui/list"
+import {
+  List,
+  ListItem,
+  ListItemActions,
+  ListItemContent,
+  ListItemMedia,
+  ListItemTitle,
+  ListItemValue,
+} from "@/components/ui/list"
 
 <List>
   <ListItem render={<a href="/settings/language" />}>
-    <ListItemMedia><GlobeIcon /></ListItemMedia>
-    <ListItemContent><ListItemTitle>Ngôn ngữ</ListItemTitle></ListItemContent>
+    <ListItemMedia>
+      <GlobeIcon />
+    </ListItemMedia>
+    <ListItemContent>
+      <ListItemTitle>Ngôn ngữ</ListItemTitle>
+    </ListItemContent>
     <ListItemValue>Tiếng Việt</ListItemValue>
-    <ListItemActions><ChevronRightIcon aria-hidden /></ListItemActions>
+    <ListItemActions>
+      <ChevronRightIcon aria-hidden />
+    </ListItemActions>
   </ListItem>
 </List>`
 

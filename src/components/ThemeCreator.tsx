@@ -6,6 +6,20 @@ import { ArrowRotateAnticlockwiseIcon } from "@healing-icons/react"
 import { CodeBlock } from "@/components/DocSection"
 import { PackageCommand } from "@/components/PackageCommand"
 import { ThemePreview } from "@/components/ThemePreview"
+import {
+  AXES,
+  BRANDS,
+  changed,
+  DEFAULTS,
+  FONTS,
+  layoutCode,
+  NAMES,
+  NEUTRALS,
+  RADII,
+  THEMES,
+  type Axis,
+  type Choice,
+} from "@/lib/theme-code"
 import { Button } from "@/registry/healing/ui/button"
 import {
   ColorSwatchGroup,
@@ -29,18 +43,6 @@ import {
 } from "@/registry/healing/ui/select"
 
 // Màu ô là màu nền nút chính của từng brand (--color-brand-solid) và bậc 500 của từng neutral.
-const BRANDS = {
-  blue: "Blue",
-  orange: "Orange",
-  amber: "Amber",
-  yellow: "Yellow",
-  lime: "Lime",
-  green: "Green",
-  emerald: "Emerald",
-  cyan: "Cyan",
-  violet: "Violet",
-  rose: "Rose",
-}
 const SOLID: Record<string, string> = {
   blue: "var(--color-blue-600)",
   orange: "var(--color-orange-700)",
@@ -53,45 +55,6 @@ const SOLID: Record<string, string> = {
   violet: "var(--color-violet-600)",
   rose: "var(--color-rose-600)",
 }
-const NEUTRALS = {
-  neutral: "Neutral",
-  stone: "Stone",
-  taupe: "Taupe",
-  mist: "Mist",
-  olive: "Olive",
-}
-const RADII = { default: "Default", "ultra-rounded": "Ultra rounded" }
-const THEMES = { auto: "Theo máy", light: "Sáng", dark: "Tối" }
-const FONTS = {
-  inter: "Inter",
-  "m-plus-2": "M PLUS 2",
-  "geist-mono": "Geist Mono",
-  "tasa-orbiter": "TASA Orbiter",
-  "mona-sans": "Mona Sans",
-  archivo: "Archivo",
-  fraunces: "Fraunces",
-  onest: "Onest",
-  "bricolage-grotesque": "Bricolage Grotesque",
-}
-const NO_VIETNAMESE = ["tasa-orbiter", "onest"]
-
-const AXES = {
-  brand: BRANDS,
-  neutral: NEUTRALS,
-  radius: RADII,
-  font: FONTS,
-  theme: THEMES,
-}
-type Axis = keyof typeof AXES
-type Choice = Record<Axis, string>
-const DEFAULTS: Choice = {
-  brand: "blue",
-  neutral: "neutral",
-  radius: "default",
-  font: "inter",
-  theme: "auto",
-}
-const NAMES = Object.keys(AXES) as Axis[]
 
 // Lựa chọn nằm trong đường link (?brand=violet&radius=ultra-rounded): tải lại hay gửi link vẫn giữ.
 const EVENT = "hui:create-change"
@@ -114,9 +77,6 @@ function read(search: string): Choice {
   return choice
 }
 
-const changed = (choice: Choice) =>
-  NAMES.filter((axis) => choice[axis] !== DEFAULTS[axis])
-
 function write(choice: Choice) {
   const query = changed(choice).map((axis) => `${axis}=${choice[axis]}`)
   window.history.replaceState(
@@ -125,55 +85,6 @@ function write(choice: Choice) {
     query.length ? `?${query.join("&")}` : window.location.pathname
   )
   window.dispatchEvent(new Event(EVENT))
-}
-
-/** Mã app/layout.tsx cho lựa chọn: chỉ ghi trục khác mặc định; font khác Inter kèm phần nạp next/font. */
-function layoutCode(choice: Choice) {
-  const attrs = changed(choice).map((axis) => ` data-${axis}="${choice[axis]}"`)
-  if (choice.font === "geist-mono" || choice.font === "inter") {
-    const loader = choice.font === "inter" ? "Inter" : "Geist_Mono"
-    return fontLayout([[loader, choice.font]], attrs, choice)
-  }
-  const fonts: [string, string][] = [
-    [
-      FONTS[choice.font as keyof typeof FONTS].replaceAll(" ", "_"),
-      choice.font,
-    ],
-  ]
-  // Hai bộ này chỉ đổi font tiêu đề, thân bài vẫn là Inter.
-  if (choice.font === "fraunces" || choice.font === "bricolage-grotesque")
-    fonts.push(["Inter", "inter"])
-  return fontLayout(fonts, attrs, choice)
-}
-
-function fontLayout(
-  fonts: [string, string][],
-  attrs: string[],
-  choice: Choice
-) {
-  const name = (slug: string) =>
-    slug.replace(/-(\w)/g, (_, c: string) => c.toUpperCase())
-  const subsets = NO_VIETNAMESE.includes(choice.font)
-    ? '"latin", "latin-ext"'
-    : '"latin", "vietnamese"'
-  const variables = fonts.map(([, slug]) => `${name(slug)}.variable`)
-  const className =
-    variables.length > 1
-      ? `{\`${variables.map((v) => `\${${v}}`).join(" ")}\`}`
-      : `{${variables[0]}}`
-  return `import { ${fonts.map(([loader]) => loader).join(", ")} } from "next/font/google"
-
-import "./globals.css"
-
-${fonts.map(([loader, slug]) => `const ${name(slug)} = ${loader}({ subsets: [${slug === "geist-mono" ? '"latin", "latin-ext"' : slug === "inter" ? '"latin", "vietnamese"' : subsets}], variable: "--font-${slug}" })`).join("\n")}
-
-export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <html lang="vi" className=${className}${attrs.join("")}>
-      <body>{children}</body>
-    </html>
-  )
-}`
 }
 
 export function ThemeCreator() {

@@ -50,8 +50,14 @@ test("sidebar: rộng 280, mục 36, active, thu gọn 68 có tooltip, nhóm con
   await page.keyboard.press("Tab")
   await expect(page.getByRole("tooltip", { name: "Hộp thư" })).toBeVisible()
 
+  // Mở rồi thu bằng phím tắt: vẫn đứng ở mục đó, mở rộng thì tooltip tắt.
   await page.keyboard.press("ControlOrMeta+b")
   await expect.poll(async () => (await nav.boundingBox())?.width).toBe(280)
+  await expect(inbox).toBeFocused()
+  await expect(page.getByRole("tooltip")).toHaveCount(0)
+  await page.keyboard.press("ControlOrMeta+b")
+  await expect.poll(async () => (await nav.boundingBox())?.width).toBe(68)
+  await expect(inbox).toBeFocused()
 })
 
 test("sidebar: thu gọn thì mục nằm giữa thanh, icon đứng yên suốt lúc thanh trượt", async ({ page }) => {

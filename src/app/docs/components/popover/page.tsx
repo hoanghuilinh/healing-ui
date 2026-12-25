@@ -45,20 +45,32 @@ const SLOT_PROPS = [["children, className", "PopoverHeader: hàng tiêu đề v�
 
 const CODE = `import { Button } from "@/components/ui/button"
 import {
-  Popover, PopoverClose, PopoverContent, PopoverDescription,
-  PopoverFooter, PopoverHeader, PopoverTitle, PopoverTrigger,
+  Popover,
+  PopoverClose,
+  PopoverContent,
+  PopoverDescription,
+  PopoverFooter,
+  PopoverHeader,
+  PopoverTitle,
+  PopoverTrigger,
 } from "@/components/ui/popover"
 
 <Popover>
-  <PopoverTrigger render={<Button hierarchy="secondary" />}>Chia sẻ</PopoverTrigger>
+  <PopoverTrigger render={<Button hierarchy="secondary" />}>
+    Chia sẻ
+  </PopoverTrigger>
   <PopoverContent>
     <PopoverHeader>
       <PopoverTitle>Chia sẻ bản thiết kế</PopoverTitle>
       <PopoverClose />
     </PopoverHeader>
-    <PopoverDescription>Người có link xem được, không sửa được.</PopoverDescription>
+    <PopoverDescription>
+      Người có link xem được, không sửa được.
+    </PopoverDescription>
     <PopoverFooter>
-      <PopoverClose render={<Button hierarchy="secondary" size="sm" />}>Huỷ</PopoverClose>
+      <PopoverClose render={<Button hierarchy="secondary" size="sm" />}>
+        Huỷ
+      </PopoverClose>
       <Button size="sm">Chia sẻ</Button>
     </PopoverFooter>
   </PopoverContent>

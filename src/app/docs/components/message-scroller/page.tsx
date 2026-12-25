@@ -82,7 +82,8 @@ const VISIBILITY = [
   ],
 ] as const
 
-const CODE = `import {
+const CODE = `import { Message } from "@/components/ui/message"
+import {
   MessageScroller,
   MessageScrollerButton,
   MessageScrollerContent,
@@ -91,14 +92,35 @@ const CODE = `import {
   MessageScrollerViewport,
 } from "@/components/ui/message-scroller"
 
+const messages = [
+  {
+    id: "1",
+    role: "user",
+    name: "Bạn",
+    text: "Tóm tắt giúp mình báo cáo tháng 12.",
+  },
+  {
+    id: "2",
+    role: "assistant",
+    name: "Trợ lý",
+    text: "Doanh thu tăng 12%, chủ yếu từ khách cũ.",
+  },
+]
+
 <div className="h-[600px]">
   <MessageScrollerProvider>
     <MessageScroller>
       <MessageScrollerViewport>
         <MessageScrollerContent>
           {messages.map((m) => (
-            <MessageScrollerItem key={m.id} messageId={m.id} scrollAnchor={m.role === "user"}>
-              <Message sent={m.role === "user"} name={m.name}>{m.text}</Message>
+            <MessageScrollerItem
+              key={m.id}
+              messageId={m.id}
+              scrollAnchor={m.role === "user"}
+            >
+              <Message sent={m.role === "user"} name={m.name}>
+                {m.text}
+              </Message>
             </MessageScrollerItem>
           ))}
         </MessageScrollerContent>

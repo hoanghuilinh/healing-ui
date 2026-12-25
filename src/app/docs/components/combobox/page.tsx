@@ -70,7 +70,12 @@ const PART_PROPS = [
 
 const CODE = `import { Field, FieldLabel } from "@/components/ui/field"
 import {
-  Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxList,
+  Combobox,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
 } from "@/components/ui/combobox"
 
 const cities = ["Hà Nội", "Huế", "Đà Nẵng", "TP Hồ Chí Minh"]
@@ -82,7 +87,11 @@ const cities = ["Hà Nội", "Huế", "Đà Nẵng", "TP Hồ Chí Minh"]
     <ComboboxContent>
       <ComboboxEmpty>Không có thành phố khớp.</ComboboxEmpty>
       <ComboboxList>
-        {(city) => <ComboboxItem key={city} value={city}>{city}</ComboboxItem>}
+        {(city) => (
+          <ComboboxItem key={city} value={city}>
+            {city}
+          </ComboboxItem>
+        )}
       </ComboboxList>
     </ComboboxContent>
   </Combobox>

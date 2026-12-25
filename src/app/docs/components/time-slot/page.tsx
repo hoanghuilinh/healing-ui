@@ -23,12 +23,23 @@ const SLOT_PROPS = [
   ["children", "giờ hiển thị (9:00 AM)", ""],
 ] as const
 
-const CODE = `import { TimeSlot, TimeSlotGroup } from "@/components/ui/time-slot"
+const CODE = `"use client"
 
-<TimeSlotGroup label="Morning" value={time} onValueChange={setTime}>
-  <TimeSlot value="09:00">9:00 AM</TimeSlot>
-  <TimeSlot value="09:30" disabled>9:30 AM</TimeSlot>
-</TimeSlotGroup>`
+import * as React from "react"
+import { TimeSlot, TimeSlotGroup } from "@/components/ui/time-slot"
+
+export function MorningSlots() {
+  const [time, setTime] = React.useState("09:00")
+
+  return (
+    <TimeSlotGroup label="Morning" value={time} onValueChange={setTime}>
+      <TimeSlot value="09:00">9:00 AM</TimeSlot>
+      <TimeSlot value="09:30" disabled>
+        9:30 AM
+      </TimeSlot>
+    </TimeSlotGroup>
+  )
+}`
 
 const COMPOSITION = `TimeSlotGroup (radiogroup: type, size, label, value)
 ├── tiêu đề (label)

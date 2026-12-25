@@ -40,7 +40,12 @@ const CHECKBOX_PROPS = [
 
 const CODE = `import { Checkbox } from "@/components/ui/checkbox"
 import { CheckboxGroup } from "@/components/ui/checkbox-group"
-import { FieldDescription, FieldItem, FieldLabel, FieldLegend } from "@/components/ui/field"
+import {
+  FieldDescription,
+  FieldItem,
+  FieldLabel,
+  FieldLegend,
+} from "@/components/ui/field"
 
 <CheckboxGroup defaultValue={["calendar"]}>
   <FieldLegend variant="label">Hiện trên màn hình chính</FieldLegend>

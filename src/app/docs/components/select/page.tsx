@@ -50,7 +50,11 @@ const GROUP_PROPS = [["children, className", "SelectGroup: nhóm có tên · Sel
 
 const CODE = `import { Field, FieldLabel } from "@/components/ui/field"
 import {
-  Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
 } from "@/components/ui/select"
 
 const fruits = { apple: "Táo", banana: "Chuối", mango: "Xoài" }

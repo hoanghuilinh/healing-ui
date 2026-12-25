@@ -36,15 +36,28 @@ const PART_PROPS = [
 ] as const
 
 const CODE = `import {
-  Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious,
+  Pagination,
+  PaginationContent,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
 } from "@/components/ui/pagination"
 
 <Pagination className="justify-between">
   <PaginationPrevious href="?page=1" />
   <PaginationContent>
-    <PaginationItem><PaginationLink href="?page=1">1</PaginationLink></PaginationItem>
-    <PaginationItem><PaginationLink href="?page=2" isActive>2</PaginationLink></PaginationItem>
-    <PaginationItem><PaginationLink href="?page=3">3</PaginationLink></PaginationItem>
+    <PaginationItem>
+      <PaginationLink href="?page=1">1</PaginationLink>
+    </PaginationItem>
+    <PaginationItem>
+      <PaginationLink href="?page=2" isActive>
+        2
+      </PaginationLink>
+    </PaginationItem>
+    <PaginationItem>
+      <PaginationLink href="?page=3">3</PaginationLink>
+    </PaginationItem>
   </PaginationContent>
   <PaginationNext href="?page=3" />
 </Pagination>`

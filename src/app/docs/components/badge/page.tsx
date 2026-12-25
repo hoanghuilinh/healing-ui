@@ -41,12 +41,18 @@ const PROPS = [
   ["accessibleLabel", "string: bắt buộc khi chỉ có icon", "không có"],
 ] as const
 
-const CODE = `import { Badge } from "@/components/ui/badge"
-import { ArrowUpIcon } from "@healing-icons/react"
+const CODE = `import { ArrowUpIcon, StarIcon } from "@healing-icons/react"
+import { Badge } from "@/components/ui/badge"
 
-<Badge color="success" dot>Active</Badge>
-<Badge type="soft" color="brand" iconLeading={<ArrowUpIcon />}>12%</Badge>
-<Badge color="blue" onRemove={() => remove("design")}>Design</Badge>
+<Badge color="success" dot>
+  Active
+</Badge>
+<Badge type="soft" color="brand" iconLeading={<ArrowUpIcon />}>
+  12%
+</Badge>
+<Badge color="blue" onRemove={() => console.log("Bỏ Design")}>
+  Design
+</Badge>
 <Badge iconLeading={<StarIcon />} accessibleLabel="Featured" />`
 
 const avatar = (

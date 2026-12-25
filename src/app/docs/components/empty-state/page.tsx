@@ -37,22 +37,34 @@ const PART_PROPS = [
   ["EmptyStateContent", "hàng nút: nút phụ trước, nút chính sau, khe 12; dưới 768 px xếp dọc, nút chính trên", "không có"],
 ] as const
 
-const CODE = `import { Button } from "@/components/ui/button"
+const CODE = `import { FolderIcon } from "@healing-icons/react"
+import { Button } from "@/components/ui/button"
 import {
-  EmptyState, EmptyStateContent, EmptyStateDescription, EmptyStateHeader, EmptyStateMedia, EmptyStateTitle,
+  EmptyState,
+  EmptyStateContent,
+  EmptyStateDescription,
+  EmptyStateHeader,
+  EmptyStateMedia,
+  EmptyStateTitle,
 } from "@/components/ui/empty-state"
 import { FeaturedIcon } from "@/components/ui/featured-icon"
 
 <EmptyState>
   <EmptyStateHeader>
     <EmptyStateMedia>
-      <FeaturedIcon size="lg" color="gray" type="modern"><FolderIcon /></FeaturedIcon>
+      <FeaturedIcon size="lg" color="gray" type="modern">
+        <FolderIcon />
+      </FeaturedIcon>
     </EmptyStateMedia>
     <EmptyStateTitle>Chưa có dự án</EmptyStateTitle>
-    <EmptyStateDescription>Tạo dự án đầu tiên để bắt đầu theo dõi công việc.</EmptyStateDescription>
+    <EmptyStateDescription>
+      Tạo dự án đầu tiên để bắt đầu theo dõi công việc.
+    </EmptyStateDescription>
   </EmptyStateHeader>
   <EmptyStateContent>
-    <Button size="sm" hierarchy="secondary">Tìm hiểu thêm</Button>
+    <Button size="sm" hierarchy="secondary">
+      Tìm hiểu thêm
+    </Button>
     <Button size="sm">Tạo dự án</Button>
   </EmptyStateContent>
 </EmptyState>`

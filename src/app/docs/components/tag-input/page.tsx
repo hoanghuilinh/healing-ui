@@ -25,7 +25,8 @@ const PROPS = [
   ["announce", "{ added, removed }: câu báo cho trình đọc", "X added, X removed"],
 ] as const
 
-const CODE = `import { TagInput } from "@/components/ui/tag-input"
+const CODE = `import { Field, FieldLabel } from "@/components/ui/field"
+import { TagInput } from "@/components/ui/tag-input"
 
 <Field>
   <FieldLabel>Nhãn</FieldLabel>

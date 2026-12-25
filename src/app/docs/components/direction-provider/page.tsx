@@ -25,13 +25,22 @@ const HOOK = [
   ["useDirection()", 'đọc hướng hiện tại: "ltr" hoặc "rtl"', ""],
 ] as const
 
-const CODE = `import { DirectionProvider } from "@/components/ui/direction"
+const CODE = `// app/layout.tsx
+import { DirectionProvider } from "@/components/ui/direction"
 
-<html dir="rtl">
-  <body>
-    <DirectionProvider direction="rtl">{children}</DirectionProvider>
-  </body>
-</html>`
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
+  return (
+    <html lang="ar" dir="rtl">
+      <body>
+        <DirectionProvider direction="rtl">{children}</DirectionProvider>
+      </body>
+    </html>
+  )
+}`
 
 const COMPOSITION = `DirectionProvider (direction)
 └── component Base UI bên trong (Slider, Tabs, Menu, Popover...)

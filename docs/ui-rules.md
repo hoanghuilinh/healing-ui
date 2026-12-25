@@ -92,6 +92,11 @@ Figma là chuẩn cho tên component, property, giá trị (AI Guide spec 6 mụ
 - Mỗi trang component có nhãn trạng thái: Planned / Aligned / Stable (xem F3) và mục "Tên khác".
 - Khung trang dùng chung hằng `CONTAINER` trong `src/lib/site.ts`.
 - Kiểm tra ở 375px: nhiều tab tràn ngang thì gộp bằng SegmentedControl; bảng props dùng `table-fixed` + `[overflow-wrap:anywhere]` thay vì cuộn ngang.
+- Đoạn code mẫu (`usage`, `<CodeBlock code>`) chép vào dự án là chạy được. `pnpm docs:samples` biên dịch từng đoạn với component trong registry (CI chạy mỗi PR); `--write` định dạng lại theo Prettier. Cách viết (26/12/2026, Claude tự duyệt theo A13):
+  - Đủ import: gói ngoài trước (`react`, `next`, `@healing-icons/react`), rồi tới `@/…`. Tên nào có trong đoạn cũng được import hoặc khai báo trong đoạn, kể cả dữ liệu mẫu.
+  - Có state hay ref thì viết trọn component, mở đầu bằng `"use client"`. Việc của riêng ứng dụng (gửi, xoá) viết `console.log("…")`.
+  - Nhiều tệp trong một đoạn: `// handbook.tsx` ở đầu mỗi tệp.
+  - `usage` là cách dùng ngắn nhất; cách dùng nâng cao đặt cạnh ví dụ của nó trong phần Examples.
 
 ## B8. Chữ dài, khung hẹp (25/12/2026, Claude tự duyệt theo A13)
 

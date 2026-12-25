@@ -74,10 +74,15 @@ const CODE = `import { EventCalendar } from "@/components/ui/event-calendar"
 
 <EventCalendar
   events={[
-    { id: "1", title: "Team standup", start: new Date(2026, 9, 8, 9), color: "brand" },
+    {
+      id: "1",
+      title: "Team standup",
+      start: new Date(2026, 9, 8, 9),
+      color: "brand",
+    },
   ]}
-  onEventSelect={(event) => openDetails(event)}
-  onAddEvent={() => openCreate()}
+  onEventSelect={(event) => console.log("Mở", event.title)}
+  onAddEvent={() => console.log("Tạo lịch mới")}
 />`
 
 const COMPOSITION = `EventCalendar

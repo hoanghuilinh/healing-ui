@@ -10,13 +10,16 @@ export const metadata: Metadata = { title: "Typeset" }
 
 const USAGE = `import { Typeset } from "@/components/ui/typeset"
 
-// HTML từ Markdown hoặc CMS (đã lọc mã độc)
+// Bài viết: thẻ HTML thường, hoặc component Markdown bạn đang dùng, đặt vào trong
 <Typeset render={<article />}>
-  <Markdown>{post.body}</Markdown>
+  <h1>Thiết kế cho người thật</h1>
+  <p>Đoạn mở đầu…</p>
 </Typeset>
 
-// Giá trị HTML của Rich text editor
-<Typeset size="sm" dangerouslySetInnerHTML={{ __html: sanitize(html) }} />`
+// HTML từ CMS hay Rich text editor: lọc mã độc trước khi hiện (ví dụ gói sanitize-html)
+export function Terms({ html }: { html: string }) {
+  return <Typeset size="sm" dangerouslySetInnerHTML={{ __html: html }} />
+}`
 
 const PROPS = [
   ["size", "md: bài viết · sm: tài liệu, điều khoản", "md"],

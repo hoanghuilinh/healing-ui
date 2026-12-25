@@ -22,7 +22,11 @@ const PROPS = [
 
 const CODE = `import { SliderField } from "@/components/ui/slider-field"
 
-<SliderField label="Độ mờ" defaultValue={60} format={{ style: "unit", unit: "percent" }} />
+<SliderField
+  label="Độ mờ"
+  defaultValue={60}
+  format={{ style: "unit", unit: "percent" }}
+/>
 <SliderField label="Bo góc" defaultValue={8} max={32} tone="brand" size="sm" />`
 
 const COMPOSITION = `SliderField (Base UI Slider)

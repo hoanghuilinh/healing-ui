@@ -35,20 +35,39 @@ const BUTTON_PROPS = [
   ["PromptInputDictation", "nút mic \"Voice input\"; listening thì thành nút dừng secondary \"Stop voice input\"", ""],
 ] as const
 
-const CODE = `import {
-  PromptInput, PromptInputAttachButton, PromptInputFooter,
-  PromptInputSubmit, PromptInputTextarea, PromptInputTools,
+const CODE = `"use client"
+
+import * as React from "react"
+import {
+  PromptInput,
+  PromptInputAttachButton,
+  PromptInputFooter,
+  PromptInputSubmit,
+  PromptInputTextarea,
+  PromptInputTools,
 } from "@/components/ui/prompt-input"
 
-<PromptInput onSubmit={(text) => send(text)} hint="AI can make mistakes.">
-  <PromptInputTextarea />
-  <PromptInputFooter>
-    <PromptInputTools>
-      <PromptInputAttachButton onClick={pickFile} />
-    </PromptInputTools>
-    <PromptInputSubmit status={status} onStop={stop} />
-  </PromptInputFooter>
-</PromptInput>`
+export function Composer() {
+  const [status, setStatus] = React.useState<"ready" | "streaming">("ready")
+
+  return (
+    <PromptInput
+      hint="AI can make mistakes."
+      onSubmit={(text) => {
+        console.log("Gửi", text)
+        setStatus("streaming")
+      }}
+    >
+      <PromptInputTextarea />
+      <PromptInputFooter>
+        <PromptInputTools>
+          <PromptInputAttachButton onClick={() => console.log("Chọn tệp")} />
+        </PromptInputTools>
+        <PromptInputSubmit status={status} onStop={() => setStatus("ready")} />
+      </PromptInputFooter>
+    </PromptInput>
+  )
+}`
 
 const COMPOSITION = `PromptInput (form: layout, variant, size, listening, hint)
 ├── PromptInputTextarea (Enter gửi, Shift+Enter xuống dòng)

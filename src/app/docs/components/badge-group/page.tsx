@@ -34,7 +34,12 @@ import { BadgeGroup } from "@/components/ui/badge-group"
 <BadgeGroup render={<Link href="/changelog" />} label="v2.4" badge="trailing">
   See what's new
 </BadgeGroup>
-<BadgeGroup type="badge-modern" color="success" label="Live" onClick={openDemo}>
+<BadgeGroup
+  type="badge-modern"
+  color="success"
+  label="Live"
+  onClick={() => console.log("Mở demo")}
+>
   Watch the demo
 </BadgeGroup>`
 

@@ -51,7 +51,13 @@ const PROPS_CELL = [["rowHeader", "ô tên của hàng: thẻ th scope=row, hìn
 const PROPS_ROW = [["selected", "hàng đang chọn: nền bg-selected, aria-selected", "false"]] as const
 
 const CODE = `import {
-  Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow,
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
 } from "@/components/ui/table"
 
 <Table>
@@ -64,7 +70,9 @@ const CODE = `import {
   </TableHeader>
   <TableBody>
     <TableRow>
-      <TableCell rowHeader className="font-medium">HD-001</TableCell>
+      <TableCell rowHeader className="font-medium">
+        HD-001
+      </TableCell>
       <TableCell className="text-right tabular-nums">2.500.000</TableCell>
     </TableRow>
   </TableBody>

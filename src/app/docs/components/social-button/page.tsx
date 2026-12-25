@@ -29,8 +29,16 @@ const LOGO_PROPS = [
 const CODE = `import { SocialButton, SocialButtonGroup } from "@/components/ui/social-button"
 
 <SocialButtonGroup>
-  <SocialButton social="google" theme="color" onClick={signInWithGoogle} />
-  <SocialButton social="apple" theme="color" onClick={signInWithApple} />
+  <SocialButton
+    social="google"
+    theme="color"
+    onClick={() => console.log("Đăng nhập bằng Google")}
+  />
+  <SocialButton
+    social="apple"
+    theme="color"
+    onClick={() => console.log("Đăng nhập bằng Apple")}
+  />
 </SocialButtonGroup>`
 
 const COMPOSITION = `SocialButtonGroup (role group: layout, size)

@@ -20,6 +20,8 @@ jobs:
       - uses: ./.github/actions/setup
       - run: pnpm check:rules
       - run: pnpm check:rules:selftest
+      - name: docs:samples (đoạn code mẫu trong docs phải biên dịch được)
+        run: pnpm docs:samples
       - run: pnpm figma:links
       - name: tokens:build, tokens:contrast, mapping:build (file sinh ra phải khớp tokens/*.json và bảng mapping)
         run: |

@@ -26,7 +26,7 @@ const CODE = `import { StatusBadge } from "@/components/ui/status-badge"
 
 <StatusBadge status="in-progress" />
 <StatusBadge status="done" size="md" />
-<StatusBadge status="in-progress">Đang làm</StatusBadge>   // dịch tên trạng thái`
+<StatusBadge status="in-progress">Đang làm</StatusBadge> // dịch tên trạng thái`
 
 export default function StatusBadgePage() {
   return (

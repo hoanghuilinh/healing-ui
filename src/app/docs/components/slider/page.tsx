@@ -29,7 +29,10 @@ const PROPS = [
 const CODE = `import { Slider } from "@/components/ui/slider"
 
 <Slider defaultValue={50} aria-label="Âm lượng" />
-<Slider defaultValue={[25, 75]} thumbLabels={["Giá thấp nhất", "Giá cao nhất"]} />`
+<Slider
+  defaultValue={[25, 75]}
+  thumbLabels={["Giá thấp nhất", "Giá cao nhất"]}
+/>`
 
 const COMPOSITION = `Slider (Base UI Slider.Root)
 └── control (vùng bấm, kéo)

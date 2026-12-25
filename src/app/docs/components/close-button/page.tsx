@@ -20,7 +20,7 @@ const PROPS = [
 
 const CODE = `import { CloseButton } from "@/components/ui/close-button"
 
-<CloseButton size="sm" onClick={dismiss} />
+<CloseButton size="sm" onClick={() => console.log("Đã đóng")} />
 <CloseButton variant="overlay" accessibleLabel="Đóng ảnh" />`
 
 const COMPOSITION = `CloseButton (size, variant)

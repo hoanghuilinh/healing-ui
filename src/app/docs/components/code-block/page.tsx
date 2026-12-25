@@ -56,6 +56,11 @@ const PROPS_TABS = [
 
 const CODE = `import { CodeBlock } from "@/components/ui/code-block"
 
+const code = \`export const brand = {
+  label: "Healing UI",
+  radius: 12,
+}\`
+
 <CodeBlock code={code} language="tsx" />`
 
 const COMPOSITION = `CodeBlock (div; variant, collapsible)

@@ -37,10 +37,11 @@ const PROPS_WAVE = [
 
 const CODE = `import { AudioPlayer } from "@/components/ui/audio-player"
 
+// peaks: đỉnh sóng từ 0 đến 1, tính sẵn ở máy chủ. Không truyền thì hiện thanh trượt.
 <AudioPlayer
   label="Weekly update"
   src="/audio/weekly-update.mp3"
-  peaks={peaks}
+  peaks={[0.2, 0.5, 0.9, 0.6, 0.3, 0.7, 1, 0.8, 0.4, 0.6, 0.3, 0.1]}
   duration={84}
 />`
 

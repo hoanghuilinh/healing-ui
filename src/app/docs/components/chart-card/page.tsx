@@ -32,19 +32,42 @@ const PROPS = [
   ],
 ] as const
 
-const CODE = `import { AreaChart } from "@/components/ui/area-chart"
+const CODE = `"use client"
+
+import * as React from "react"
+import { AreaChart } from "@/components/ui/area-chart"
 import { ChartCard } from "@/components/ui/chart-card"
 
-<ChartCard
-  title="Website visits"
-  value="28,640"
-  delta={{ value: "+12%", direction: "up" }}
-  note="vs last period"
-  state={query.isPending ? "loading" : query.isError ? "error" : "default"}
-  onRetry={query.refetch}
->
-  <AreaChart label="Website visits by channel" data={data} index="month" config={config} />
-</ChartCard>`
+const data = [
+  { month: "Oct", direct: 8200, search: 6100 },
+  { month: "Nov", direct: 9400, search: 7300 },
+  { month: "Dec", direct: 10100, search: 9200 },
+]
+
+export function WebsiteVisits() {
+  // loading, error, empty: thẻ giữ nguyên chiều cao, chỉ thay phần biểu đồ.
+  const [state, setState] = React.useState<"default" | "loading" | "error">(
+    "default"
+  )
+
+  return (
+    <ChartCard
+      title="Website visits"
+      value="28,640"
+      delta={{ value: "+12%", direction: "up" }}
+      note="vs last period"
+      state={state}
+      onRetry={() => setState("loading")}
+    >
+      <AreaChart
+        label="Website visits by channel"
+        data={data}
+        index="month"
+        config={{ direct: { label: "Direct" }, search: { label: "Search" } }}
+      />
+    </ChartCard>
+  )
+}`
 
 const COMPOSITION = `section (tên là tiêu đề)
 ├── icon, title, description

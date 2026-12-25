@@ -59,10 +59,23 @@ const PROPS_PARTS = [
   ["DrawerCancel", "nút Huỷ tách rời: Button xl secondary rộng hết", "Cancel"],
 ] as const
 
-const CODE = `import { Drawer, DrawerBody, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerTitle, DrawerTrigger } from "@/components/ui/drawer"
+const CODE = `import { Button } from "@/components/ui/button"
+import {
+  Drawer,
+  DrawerBody,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from "@/components/ui/drawer"
 
 <Drawer>
-  <DrawerTrigger render={<Button hierarchy="secondary" />}>Sửa hồ sơ</DrawerTrigger>
+  <DrawerTrigger render={<Button hierarchy="secondary" />}>
+    Sửa hồ sơ
+  </DrawerTrigger>
   <DrawerContent>
     <DrawerHeader>
       <DrawerTitle>Sửa hồ sơ</DrawerTitle>

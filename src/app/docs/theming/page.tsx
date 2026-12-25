@@ -25,13 +25,50 @@ const AXES = [
   ],
 ] as const
 
-const WHOLE_PAGE = `<!-- app/layout.tsx: cả trang -->
-<html lang="vi" data-brand="violet" data-neutral="stone" data-radius="default">`
+const WHOLE_PAGE = `// app/layout.tsx: cả trang
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
+  return (
+    <html
+      lang="vi"
+      data-brand="violet"
+      data-neutral="stone"
+      data-radius="default"
+    >
+      <body>{children}</body>
+    </html>
+  )
+}`
 
-const NESTED = `<!-- Một vùng riêng: chỉ phần bên trong đổi -->
+const NESTED = `import { Button } from "@/components/ui/button"
+
+// Một vùng riêng: chỉ phần bên trong đổi
 <section data-brand="rose" data-theme="dark">
   <Button>Đăng ký</Button>
 </section>`
+
+const DARK_MODE = `// app/layout.tsx
+import { ThemeProvider } from "next-themes"
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
+  return (
+    // suppressHydrationWarning: next-themes gắn lớp lên thẻ html trước khi React chạy
+    <html lang="vi" suppressHydrationWarning>
+      <body>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+          {children}
+        </ThemeProvider>
+      </body>
+    </html>
+  )
+}`
 
 const OVERRIDE = `/* app/globals.css, sau dòng @import tokens.css */
 :root {
@@ -119,11 +156,7 @@ export default function ThemingPage() {
         title="Sáng tối"
         note='Dùng next-themes với attribute="class" (lớp .dark), hoặc đặt data-theme="dark". Token tự đổi, không viết dark: cho màu.'
       >
-        <CodeBlock
-          code={`<ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-  {children}
-</ThemeProvider>`}
-        />
+        <CodeBlock code={DARK_MODE} />
       </Section>
 
       <Section

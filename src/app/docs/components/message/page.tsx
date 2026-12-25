@@ -48,13 +48,32 @@ const PART_PROPS = [
   ["MessageLink", "đường dẫn Text md text-brand-secondary", ""],
 ] as const
 
-const CODE = `import { Message, MessageAction, MessageActions, MessageReply } from "@/components/ui/message"
+const CODE = `import { ArrowTurnLeftIcon } from "@healing-icons/react"
+import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+import {
+  Message,
+  MessageAction,
+  MessageActions,
+  MessageReply,
+} from "@/components/ui/message"
 
 <div role="log" aria-label="Kênh thiết kế">
-  <Message name="Minh Tú" time="09:41" avatar={<Avatar size="md">…</Avatar>}>
+  <Message
+    name="Minh Tú"
+    time="09:41"
+    avatar={
+      <Avatar size="md">
+        <AvatarFallback>MT</AvatarFallback>
+      </Avatar>
+    }
+  >
     Màn hình thanh toán xong chưa?
   </Message>
-  <Message sent name="Bạn" time="09:42" status="read"
+  <Message
+    sent
+    name="Bạn"
+    time="09:42"
+    status="read"
     actions={
       <MessageActions aria-label="Thao tác với tin">
         <MessageAction icon={<ArrowTurnLeftIcon />} accessibleLabel="Trả lời" />

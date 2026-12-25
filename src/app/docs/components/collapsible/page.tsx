@@ -27,10 +27,17 @@ const CONTENT_PROPS = [
   ["className", "khoảng cách, nền của phần nội dung", "không có"],
 ] as const
 
-const CODE = `import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
+const CODE = `import { Button } from "@/components/ui/button"
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible"
 
 <Collapsible>
-  <CollapsibleTrigger render={<Button hierarchy="tertiary" />}>Chi tiết</CollapsibleTrigger>
+  <CollapsibleTrigger render={<Button hierarchy="tertiary" />}>
+    Chi tiết
+  </CollapsibleTrigger>
   <CollapsibleContent>Nội dung ẩn hiện.</CollapsibleContent>
 </Collapsible>`
 

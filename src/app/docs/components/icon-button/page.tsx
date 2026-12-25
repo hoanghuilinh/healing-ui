@@ -56,7 +56,11 @@ const PROPS = [
 const CODE = `import { IconButton } from "@/components/ui/icon-button"
 import { BellIcon, TrashIcon } from "@healing-icons/react"
 
-<IconButton icon={<TrashIcon />} accessibleLabel="Delete" hierarchy="tertiary" />
+<IconButton
+  icon={<TrashIcon />}
+  accessibleLabel="Delete"
+  hierarchy="tertiary"
+/>
 <IconButton
   icon={<BellIcon />}
   accessibleLabel="Notifications, 3 unread"

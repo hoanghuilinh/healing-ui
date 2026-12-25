@@ -25,7 +25,12 @@ const PARTS = [
 
 const CODE = `import { VideoPlayer } from "@/components/ui/video-player"
 
-<VideoPlayer label="Giới thiệu sản phẩm" src="/intro.webm" poster="/intro.jpg" thumbnails="/intro-thumbnails.vtt">
+<VideoPlayer
+  label="Giới thiệu sản phẩm"
+  src="/intro.webm"
+  poster="/intro.jpg"
+  thumbnails="/intro-thumbnails.vtt"
+>
   <track kind="captions" src="/intro.vtt" srcLang="vi" label="Tiếng Việt" />
 </VideoPlayer>
 

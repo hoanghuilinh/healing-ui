@@ -22,15 +22,16 @@ const LINK_PROPS = [
   ["render", "phần tử thay thẻ a, ví dụ Next Link: render={<NextLink href=\"/docs\" />}", "không có"],
 ] as const
 
-const CODE = `import { Link } from "@/components/ui/link"
+const CODE = `import NextLink from "next/link"
+import { Link } from "@/components/ui/link"
 
 <Link href="/pricing">Xem bảng giá</Link>
 
-{/* Dùng với Next Link */}
+// Dùng với Next Link
 <Link render={<NextLink href="/docs" />}>Tài liệu</Link>
 
-{/* Không có href: nút có hình Link */}
-<Link onClick={edit}>Edit</Link>`
+// Không có href: nút có hình Link
+<Link onClick={() => console.log("Sửa")}>Edit</Link>`
 
 const COMPARE: readonly ComparisonItem[] = [
   ["link", "điều hướng: sang trang, vị trí khác hoặc tải tệp. Luôn gạch chân."],

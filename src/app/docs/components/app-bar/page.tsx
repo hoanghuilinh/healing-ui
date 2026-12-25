@@ -32,14 +32,30 @@ const PROPS = [
   ["titleAs", "h1 · h2 · div, hoặc component nhận className: trong Drawer truyền DrawerTitle", "h1"],
 ] as const
 
-const CODE = `import { AppBar } from "@/components/ui/app-bar"
+const CODE = `import { ChevronLeftIcon, PlusIcon } from "@healing-icons/react"
+import { AppBar } from "@/components/ui/app-bar"
+import { IconButton } from "@/components/ui/icon-button"
 
 <AppBar
   title="Hộp thư"
   material="glass"
   divider
-  leading={<IconButton size="lg" hierarchy="glass" icon={<ChevronLeftIcon />} accessibleLabel="Quay lại" />}
-  trailing={<IconButton size="lg" hierarchy="glass" icon={<PlusIcon />} accessibleLabel="Thư mới" />}
+  leading={
+    <IconButton
+      size="lg"
+      hierarchy="glass"
+      icon={<ChevronLeftIcon />}
+      accessibleLabel="Quay lại"
+    />
+  }
+  trailing={
+    <IconButton
+      size="lg"
+      hierarchy="glass"
+      icon={<PlusIcon />}
+      accessibleLabel="Thư mới"
+    />
+  }
 />`
 
 const COMPOSITION = `AppBar (header)

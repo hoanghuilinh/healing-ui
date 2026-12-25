@@ -13,13 +13,24 @@ const PROPS = [
   ["className, onClick…", "thuộc tính khác của thẻ a", "không có"],
 ] as const
 
-const CODE = `import { SkipLink } from "@/components/ui/skip-link"
+const CODE = `// app/layout.tsx
+import { SkipLink } from "@/components/ui/skip-link"
 
-<body>
-  <SkipLink>Bỏ qua tới nội dung chính</SkipLink>
-  <SiteHeader />
-  <main id="main">…</main>
-</body>`
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
+  return (
+    <html lang="vi">
+      <body>
+        <SkipLink>Bỏ qua tới nội dung chính</SkipLink>
+        <header>…</header>
+        <main id="main">{children}</main>
+      </body>
+    </html>
+  )
+}`
 
 const COMPARE: readonly ComparisonItem[] = [
   ["skip-link", "đầu mọi trang, cho người dùng bàn phím bỏ qua menu dài; chỉ hiện khi nhận focus."],

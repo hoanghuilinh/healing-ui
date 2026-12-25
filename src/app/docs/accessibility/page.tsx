@@ -163,33 +163,41 @@ const CLASSES: [string, React.ReactNode][] = [
   ],
 ]
 
-const OPTION = `<button
-  type="button"
-  aria-pressed={selected}
-  className="rounded-lg bg-secondary p-xl outline-none forced-edge
-    hover:bg-secondary-hover focus-visible:shadow-focus-ring
-    aria-pressed:bg-brand-primary aria-pressed:forced-highlight"
->
-  {name}
-  {selected && <CheckIcon className="size-5 text-fg-brand-primary" />}
-</button>`
+const OPTION = `import { CheckIcon } from "@healing-icons/react"
 
-const REVEAL = `<li className="group flex items-center justify-between">
-  {file.name}
+function PlanOption({ name, selected }: { name: string; selected: boolean }) {
+  return (
+    <button
+      type="button"
+      aria-pressed={selected}
+      className="rounded-lg bg-secondary p-xl forced-edge outline-none hover:bg-secondary-hover focus-visible:shadow-focus-ring aria-pressed:forced-highlight aria-pressed:bg-brand-primary"
+    >
+      {name}
+      {selected && <CheckIcon className="size-5 text-fg-brand-primary" />}
+    </button>
+  )
+}`
+
+const REVEAL = `import { TrashIcon } from "@healing-icons/react"
+import { ButtonUtility } from "@/components/ui/button-utility"
+
+<li className="group flex items-center justify-between">
+  Bao-cao.pdf
   <ButtonUtility
     icon={<TrashIcon />}
-    accessibleLabel={\`Xoá \${file.name}\`}
-    className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100
-      [@media(hover:none)]:opacity-100"
+    accessibleLabel="Xoá Bao-cao.pdf"
+    className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100"
   />
 </li>`
 
-const ROW = `import { InlineText, ONE_LINE } from "@/lib/inline-text"
+const ROW = `import { FolderIcon } from "@healing-icons/react"
+import { Badge } from "@/components/ui/badge"
+import { InlineText, ONE_LINE } from "@/lib/inline-text"
 
-<a href={folder.href} className="flex items-center gap-md">
+<a href="/projects/marketing" className="flex items-center gap-md">
   <FolderIcon className="size-5 shrink-0" />
-  <InlineText className={ONE_LINE}>{folder.name}</InlineText>
-  <Badge>{folder.count}</Badge>
+  <InlineText className={ONE_LINE}>Website marketing 2026</InlineText>
+  <Badge>12</Badge>
 </a>`
 
 const LINK = "text-brand-secondary underline underline-offset-2"

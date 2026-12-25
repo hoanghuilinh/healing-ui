@@ -53,14 +53,18 @@ const PROPS_TOASTER = [
   ["offset, mobileOffset", "cách mép màn hình như sonner; mặc định tính từ mép trên của vùng an toàn trên iPhone hoặc của thanh ở đáy (--toast-inset-bottom)", "24, 16"],
 ] as const
 
-const CODE = `import { toast, Toaster } from "@/components/ui/toast"
+const CODE = `// app/layout.tsx: đặt một lần, cuối thẻ body
+import { Toaster } from "@/components/ui/toast"
 
-// app/layout.tsx: đặt một lần
 <Toaster />
 
-// bất kỳ đâu
+// save-button.tsx: gọi toast ở bất kỳ đâu
+import { toast } from "@/components/ui/toast"
+
 toast.success("Đã lưu thay đổi")
-toast.error("Không gửi được tệp", { action: { label: "Thử lại", onClick: retry } })`
+toast.error("Không gửi được tệp", {
+  action: { label: "Thử lại", onClick: () => console.log("Gửi lại") },
+})`
 
 const COMPOSITION = `Toaster (sonner: hàng đợi, vị trí, vuốt, Alt+T; vùng aria-live)
 └── toast() → ToastView

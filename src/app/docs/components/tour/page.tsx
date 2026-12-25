@@ -27,14 +27,28 @@ const STEP_PROPS = [
   ["side", "top · right · bottom · left; thiếu chỗ thì tự lật (Figma placement)", "bottom"],
 ] as const
 
-const CODE = `import { Tour } from "@/components/ui/tour"
+const CODE = `"use client"
 
-const steps = [
+import * as React from "react"
+import { Tour, type TourStep } from "@/components/ui/tour"
+
+const steps: TourStep[] = [
   { target: "#search", title: "Tìm nhanh", description: "Gõ tên đơn để lọc." },
   { target: "#export", title: "Xuất dữ liệu", side: "left" },
 ]
 
-<Tour steps={steps} open={open} onOpenChange={setOpen} onFinish={markSeen} />`
+export function OrdersTour() {
+  const [open, setOpen] = React.useState(true)
+
+  return (
+    <Tour
+      steps={steps}
+      open={open}
+      onOpenChange={setOpen}
+      onFinish={() => localStorage.setItem("orders-tour", "seen")}
+    />
+  )
+}`
 
 const COMPOSITION = `Tour (steps, open, step)
 └── khung bước: ảnh · "1 of 4" · tiêu đề + nút đóng · mô tả · Skip … Back Next/Done · mũi tên`

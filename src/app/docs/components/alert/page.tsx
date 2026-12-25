@@ -29,13 +29,21 @@ const PARTS = [
   ["AlertActions", "hàng Link sm cách 12: Link gray cho phụ (Dismiss), Link color cho chính (View details); full-width nằm bên phải", ""],
 ] as const
 
-const CODE = `import { Alert, AlertText, AlertTitle, AlertDescription, AlertActions } from "@/components/ui/alert"
+const CODE = `import {
+  Alert,
+  AlertText,
+  AlertTitle,
+  AlertDescription,
+  AlertActions,
+} from "@/components/ui/alert"
 import { Link } from "@/components/ui/link"
 
 <Alert intent="error">
   <AlertText>
     <AlertTitle>Không lưu được thay đổi</AlertTitle>
-    <AlertDescription>Mất kết nối máy chủ. Thử lại sau vài giây.</AlertDescription>
+    <AlertDescription>
+      Mất kết nối máy chủ. Thử lại sau vài giây.
+    </AlertDescription>
   </AlertText>
   <AlertActions>
     <Link href="/status">Xem trạng thái hệ thống</Link>

@@ -30,7 +30,10 @@ import { InputOTP } from "@/components/ui/input-otp"
 
 <Field>
   <FieldLabel>Mã xác thực</FieldLabel>
-  <InputOTP length={6} onValueComplete={verify} />
+  <InputOTP
+    length={6}
+    onValueComplete={(code) => console.log("Kiểm mã", code)}
+  />
 </Field>`
 
 const COMPOSITION = `InputOTP (Base UI OTPField.Root, role group; length, size, invalid)

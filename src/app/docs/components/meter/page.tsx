@@ -36,14 +36,24 @@ const CODE = `import { Meter } from "@/components/ui/meter"
 
 <Meter label="System health" value={82} />
 <Meter
-  label="Credit score" value={720} min={300} max={850} valueText="720"
+  label="Credit score"
+  value={720}
+  min={300}
+  max={850}
+  valueText="720"
   zones={[
     { to: 580, tone: "error", label: "Poor" },
     { to: 670, tone: "warning", label: "Fair" },
     { to: 850, tone: "success", label: "Good" },
   ]}
 />
-<Meter shape="bar" label="Storage" value={8} max={10} valueText="8 GB of 10 GB" />`
+<Meter
+  shape="bar"
+  label="Storage"
+  value={8}
+  max={10}
+  valueText="8 GB of 10 GB"
+/>`
 
 const COMPOSITION = `Meter (role="meter")
 ├── cung SVG: các vùng (zones) hoặc rãnh + giá trị (single)

@@ -42,7 +42,16 @@ const TITLE_PROPS = [["level", "2 đến 6: cấp heading", "3"]] as const
 const ACTION_PROPS = [["wrap", "boolean: dưới tablet (768 px) nhóm nút xuống dòng riêng dưới tiêu đề", "false"]] as const
 const PART_PROPS = [["children, className", "nội dung, class thêm", "không có"]] as const
 
-const CODE = `import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardHeading, CardTitle } from "@/components/ui/card"
+const CODE = `import { Button } from "@/components/ui/button"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardHeading,
+  CardTitle,
+} from "@/components/ui/card"
 
 <Card size="md">
   <CardHeader>
@@ -53,7 +62,9 @@ const CODE = `import { Card, CardContent, CardDescription, CardFooter, CardHeade
   </CardHeader>
   <CardContent>…</CardContent>
   <CardFooter>
-    <Button hierarchy="secondary" size="sm">Huỷ</Button>
+    <Button hierarchy="secondary" size="sm">
+      Huỷ
+    </Button>
     <Button size="sm">Lưu</Button>
   </CardFooter>
 </Card>`
