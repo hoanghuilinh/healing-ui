@@ -66,6 +66,13 @@ const CASES: Case[] = [
     expect: ["_selftest.tsx:1  [Cuộn êm, giảm chuyển động tự viết", "_selftest.tsx:2  [Cuộn êm, giảm chuyển động tự viết"],
   },
   {
+    name: "grep-rules: đọc giờ máy lúc vẽ",
+    file: "registry/healing/ui/_selftest.tsx",
+    content: "export const a = () => new Date()\nexport const b = () => Date.now()\nexport const c = () => new Date(2026, 0, 1)\n",
+    expect: ["_selftest.tsx:1  [Đọc giờ máy", "_selftest.tsx:2  [Đọc giờ máy"],
+    reject: ["_selftest.tsx:3  [Đọc giờ máy"],
+  },
+  {
     name: "grep-rules: ghi chú nội bộ trong mã phát hành (tên người trong nội dung mẫu không tính)",
     file: "registry/healing/ui/dot.tsx",
     prepend: '// Viền đậm hơn (FB-12, Linh duyệt).\nexport const _selftest = "Hoàng Linh duyệt đơn"\n',

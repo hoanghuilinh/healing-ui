@@ -238,6 +238,18 @@
       ]
     },
     {
+      "name": "today",
+      "type": "registry:lib",
+      "title": "Today",
+      "description": "Hook useToday, useNow: hôm nay và giờ hiện tại theo máy của người xem, qua nửa đêm thì đổi. Trong HTML từ máy chủ là null, nên trang tĩnh dựng từ hôm trước không hiện sai ngày. Calendar, Date picker, Time slot picker, Event calendar, Day planner, Resource schedule, Gantt chart dùng.",
+      "files": [
+        {
+          "path": "registry/healing/lib/today.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "scroll-focus",
       "type": "registry:lib",
       "title": "Scroll focus",
@@ -1514,7 +1526,8 @@
         "@healing/button-utility",
         "@healing/select",
         "@healing/field-scope",
-        "@healing/time"
+        "@healing/time",
+        "@healing/today"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/calendar",
       "files": [
@@ -1654,7 +1667,8 @@
         "@healing/button-group",
         "@healing/icon-button",
         "@healing/popover",
-        "@healing/segmented-control"
+        "@healing/segmented-control",
+        "@healing/today"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/event-calendar",
       "files": [
@@ -1676,7 +1690,8 @@
         "@healing/labels",
         "@healing/time-slot",
         "@healing/field-scope",
-        "@healing/time"
+        "@healing/time",
+        "@healing/today"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/time-slot-picker",
       "files": [
@@ -1695,7 +1710,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/inline-text",
-        "@healing/labels"
+        "@healing/labels",
+        "@healing/today"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/day-planner",
       "files": [
@@ -1716,7 +1732,8 @@
         "@healing/tokens",
         "@healing/inline-text",
         "@healing/labels",
-        "@healing/scroll-focus"
+        "@healing/scroll-focus",
+        "@healing/today"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/resource-schedule",
       "files": [
@@ -2352,7 +2369,8 @@
         "@healing/tokens",
         "@healing/inline-text",
         "@healing/labels",
-        "@healing/scroll-focus"
+        "@healing/scroll-focus",
+        "@healing/today"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/gantt-chart",
       "files": [
@@ -2409,7 +2427,8 @@
         "@healing/field-scope",
         "@healing/time",
         "@healing/visible-area",
-        "@healing/media-query"
+        "@healing/media-query",
+        "@healing/today"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/date-picker",
       "files": [

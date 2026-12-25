@@ -20,7 +20,11 @@ const ROOT = [
     "PlannerEvent[]: id, title, start, end, color, description, note, attendees",
     "",
   ],
-  ["date · defaultDate · onDateChange", "ngày đang xem", "today"],
+  [
+    "date · defaultDate · onDateChange",
+    "ngày đang xem; truyền sẵn thì thẻ sự kiện có ngay trong HTML từ máy chủ",
+    "hôm nay",
+  ],
   [
     "eventActions",
     "(event) => nút góc phải thẻ, thường Icon button mở Menu",
@@ -32,7 +36,7 @@ const ROOT = [
   [
     "today · locale · weekStartsOn",
     "như Event calendar",
-    "new Date() · theo LabelsProvider, rồi en-US · 1",
+    "ngày trên máy người xem · theo LabelsProvider, rồi en-US · 1",
   ],
 ] as const
 

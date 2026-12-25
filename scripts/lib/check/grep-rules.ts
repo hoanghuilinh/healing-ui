@@ -79,6 +79,14 @@ export const RULES: Rule[] = [
     pattern: /\bbehavior: *"smooth"|matchMedia(\?\.)?\(["'`]\(prefers-reduced-motion/,
   },
   {
+    // Trang tĩnh có khi dựng từ hôm trước, máy chủ có khi ở múi giờ khác: đọc giờ lúc vẽ thì sai ngày của người xem, và Next (Cache
+    // Components) chừa một chỗ trống trong HTML. Date picker từng hiện mờ rồi mới hiện thật mỗi lần mở trang (26/12/2026).
+    name: "Đọc giờ máy (dùng useToday, useNow của lib/today; trong hàm xử lý sự kiện thì readToday)",
+    roots: ["registry/healing/ui", "src"],
+    ext: /\.tsx?$/,
+    pattern: /\bnew Date\(\)|\bDate\.now\(\)/,
+  },
+  {
     // Phần tử do Server Component tạo ra có lúc tới component client trong vỏ "lazy" (React tự bọc khi gói dữ liệu lớn): hỏi thẳng
     // prop thì sai. Children.map, forEach, toArray đã mở vỏ nên chỉ hỏi trên biến child của chúng (25/12/2026: Button, FAB, Sidebar,
     // Combobox, Choice card sai tuỳ lần build).

@@ -12,6 +12,7 @@ import {
   useMediaQuery,
 } from "@/registry/healing/lib/media-query"
 import { isoDateText, isoRangeText } from "@/registry/healing/lib/time"
+import { ANY_DAY, useToday } from "@/registry/healing/lib/today"
 import { cn } from "@/registry/healing/lib/utils"
 import {
   VISIBLE_CENTER,
@@ -211,6 +212,7 @@ type DatePickerBaseProps = {
   disabled?: boolean
   /** Bắt buộc chọn ngày. Dùng trong Field: chưa chọn thì Form báo lỗi và đưa focus về nút mở. */
   required?: boolean
+  /** Hôm nay (để demo, test). Mặc định ngày trên máy người xem, qua nửa đêm thì đổi. */
   today?: Date
   /** Ngôn ngữ của lịch, chữ trên nút và ô gõ ngày. Mặc định theo LabelsProvider, rồi en-US. */
   locale?: string
@@ -512,7 +514,8 @@ const IN_FIELD = "[[data-slot=field]>&]:justify-start"
 const INVALID =
   "before:border-(--color-border-error) hover:before:border-(--color-border-error-hover) focus-visible:shadow-focus-ring-error-shadow-xs-skeuomorphic"
 
-function DatePickerRoot(props: DatePickerProps) {
+/** Nút mở lịch chọn một ngày hoặc một khoảng ngày; chọn xong bấm Apply mới đổi giá trị. */
+function DatePicker(props: DatePickerProps) {
   const {
     mode = "single",
     size = "xs",
@@ -537,10 +540,9 @@ function DatePickerRoot(props: DatePickerProps) {
   const labels = useLabels("date-picker", LABELS)
   const locale = useLocale(localeProp)
   const range = mode === "range"
-  const today = React.useMemo(() => {
-    const t = todayProp ?? new Date()
-    return new Date(t.getFullYear(), t.getMonth(), t.getDate())
-  }, [todayProp])
+  const knownToday = useToday(todayProp)
+  // Khung lịch chỉ có sau khi bấm, lúc đó đã biết hôm nay. Chữ trên nút thì có ngay trong HTML từ máy chủ: xét knownToday.
+  const today = knownToday ?? ANY_DAY
 
   const [inner, setInner] = React.useState<Date | DateRange | undefined>(
     props.defaultValue
@@ -574,8 +576,10 @@ function DatePickerRoot(props: DatePickerProps) {
   const anchor =
     (range
       ? (value as DateRange | undefined)?.from
-      : (value as Date | undefined)) ?? today
-  const [month, setMonth] = React.useState(anchor)
+      : (value as Date | undefined)) ?? knownToday
+  const [monthState, setMonth] = React.useState(anchor)
+  if (!monthState && anchor) setMonth(anchor)
+  const month = monthState ?? ANY_DAY
 
   // Range hai tháng rộng 808 nên tablet dùng một tháng (Figma modal: tablet dùng bản mobile).
   const wide = useMediaQuery("(min-width: 1024px)", true)
@@ -612,12 +616,13 @@ function DatePickerRoot(props: DatePickerProps) {
       new Intl.DateTimeFormat(locale, { hour: "numeric", minute: "2-digit" }),
     [locale]
   )
-  const timeLabel = (t: string) => timeFmt.format(withTime(today, t))
+  const timeLabel = (t: string) => timeFmt.format(withTime(ANY_DAY, t))
   const timesFor = (d: Date) =>
     ((typeof times === "function" ? times(d) : times) ?? []).map((t) =>
       typeof t === "string" ? { value: t, disabled: false } : t
     )
-  const timeOptions = timesFor((draft as Date | undefined) ?? today)
+  const timesDay = (draft as Date | undefined) ?? knownToday
+  const timeOptions = timesDay ? timesFor(timesDay) : []
   // Đổi ngày mà giờ đang chọn không còn trong ngày mới thì bỏ giờ.
   const pickDate = (d: Date | undefined) => {
     setDraft(d)
@@ -627,7 +632,7 @@ function DatePickerRoot(props: DatePickerProps) {
   const calendar = {
     disabled: isDateDisabled,
     hasEvent,
-    today,
+    today: todayProp,
     locale,
     fromYear,
     toYear,
@@ -672,7 +677,7 @@ function DatePickerRoot(props: DatePickerProps) {
       : null
   const presetOf = (v: DateRange) =>
     presets?.find((p) => {
-      const pr = p.range(today)
+      const pr = knownToday ? p.range(knownToday) : {}
       return sameDay(pr.from, v.from) && sameDay(pr.to, v.to)
     })
   const activePreset = presetOf(dr)
@@ -926,7 +931,7 @@ function DatePickerRoot(props: DatePickerProps) {
       <Button
         size="sm"
         hierarchy="secondary"
-        disabled={blocked(today)}
+        disabled={!knownToday || blocked(today)}
         onClick={() => {
           pickDate(today)
           setMonth(today)
@@ -1235,29 +1240,6 @@ function DatePickerRoot(props: DatePickerProps) {
       ) : null}
     </>
   ))
-}
-
-// "Hôm nay" đọc giờ máy, Next (Cache Components) không cho đọc khi dựng trang tĩnh nếu không có Suspense: bọc sẵn ở đây.
-function DatePicker(props: DatePickerProps) {
-  const labels = useLabels("date-picker", LABELS)
-  return (
-    <React.Suspense
-      fallback={
-        <Button
-          hierarchy="secondary"
-          size={props.size ?? "xs"}
-          iconLeading={<CalendarIcon />}
-          disabled
-          className={cn(IN_FIELD, props.className)}
-        >
-          {props.placeholder ??
-            (props.mode === "range" ? labels.selectDates : labels.selectDate)}
-        </Button>
-      }
-    >
-      <DatePickerRoot {...props} />
-    </React.Suspense>
-  )
 }
 
 export { DatePicker, DEFAULT_PRESETS as DATE_PICKER_PRESETS }

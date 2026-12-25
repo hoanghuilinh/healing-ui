@@ -228,7 +228,7 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - Thanh công cụ dựng ngoài trang rồi mới gắn vào (Tiptap BubbleMenu) làm Base UI Toolbar không biết thứ tự nút: dựng lại một lần khi thanh hiện. Ô chọn đặt trong Field bao ngoài sẽ nhận nhãn của Field đó: bọc Field riêng.
 - Trang gom nhiều nội dung cao dần theo thời gian: `/blocks` (hơn 200 block) cao khoảng 430.000 px, Chromium báo `Unable to capture screenshot`. `tests/shots.spec.ts` chụp trang cao hơn 16.000 px thành nhiều phần. Gộp nhiều nhánh thì chạy cả `test:shots` ở máy trước khi đẩy, vì từng nhánh riêng lẻ vẫn xanh.
 - Một file có hơn 1.000 test (`a11y.spec.ts`) mặc định chỉ chạy trên một worker, bước test trên CI mất 30 phút. Từ 23/12/2026 project `behavior` đặt `fullyParallel: true` trong `playwright.config.ts`: mọi test tự mở trang riêng nên chạy song song được, không phải khai báo từng file. Không viết test dựa vào test đứng trước trong cùng file. Đọc màu ngay sau khi bấm sẽ gặp lúc transition chưa chạy: dùng `expect(...).toHaveCSS` hoặc `not.toHaveCSS` để chờ, không đọc `getComputedStyle` một lần.
-- **Import được chưa phải là dùng được (22/12/2026).** Smoke chỉ import 41 component chưa có mẫu, build vẫn xanh trong khi `RichTextEditor`, `Calendar`, `DatePicker`, biểu đồ làm hỏng `next build` ở dự án Next mới (Cache Components bật sẵn, cấm `Math.random()`, `new Date()` lúc dựng trang tĩnh). Component mới phải có mẫu render trong `SAMPLES` cùng PR. Tìm thủ phạm bằng `next build --debug-prerender`.
+- **Import được chưa phải là dùng được (22/12/2026).** Smoke chỉ import 41 component chưa có mẫu, build vẫn xanh trong khi `RichTextEditor`, `Calendar`, `DatePicker`, biểu đồ làm hỏng `next build` ở dự án Next mới (Cache Components bật sẵn, cấm `Math.random()`, `new Date()` lúc dựng trang tĩnh). Component mới phải có mẫu render trong `SAMPLES` cùng PR. Tìm thủ phạm bằng `next build --debug-prerender`. Cách chữa hồi đó là bọc `Suspense`; từ 26/12 đọc ngày qua `lib/today`, không bọc nữa (`docs/ui-rules.md` mục B11).
 - **Test tooltip khi vừa đổi nút (22/12/2026).** Tooltip cũ còn mờ dần nên có hai `role=tooltip` cùng lúc, máy CI chậm mới lộ: tìm bằng `[role="tooltip"][data-open]`.
 
 ## 23/12/2026: một ngôn ngữ mặc định, đọc mã như người dùng
@@ -291,7 +291,7 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **`padding` dành cho bàn phím ảo không được có transition**: Base UI đo ngay sau khi đặt biến, đệm còn đang trượt thì cuộn sai chỗ.
 - **`locator.screenshot()` trên phần tử cao hơn màn hình làm mất `forced-colors`**: đặt viewport cao rồi chụp `page.screenshot({ clip })`.
 - **Đặt mã cũ vào để chứng minh test thì chạy hai lần**: lần đầu ngay sau khi đổi tệp, `next dev` có thể còn trả CSS cũ.
-- **Component nằm trong `React.Suspense` gắn vào trang muộn hơn phần còn lại** (Date picker, Calendar, biểu đồ, Day planner, Event calendar, Time slot picker). Test đọc ref hoặc bấm ngay sau `networkidle` có lúc trượt: dùng `expect.poll`, hoặc chờ một dấu hiệu cho thấy effect đã chạy.
+- **Component nằm trong `React.Suspense` gắn vào trang muộn hơn phần còn lại** (biểu đồ; trước 26/12 có cả Date picker và các loại lịch). Test đọc ref hoặc bấm ngay sau `networkidle` có lúc trượt: dùng `expect.poll`, hoặc chờ một dấu hiệu cho thấy effect đã chạy.
 - **Sửa xong một chỗ trong Figma thì mở đúng chỗ đó ở code mà so.** Sửa bảng giá trong Figma mới thấy icon nhóm ở pricing-03, pricing-20 sai hình; sửa nút quay lại của Breadcrumb mới thấy khe trong code là 6, Figma là 4.
 - **Biến thể nhân bản trong Figma mất liên kết tới thuộc tính** (`componentPropertyReferences`): gắn lại rồi thử bằng một instance tạm. Set cao thêm thì kéo cả section chứa nó, nếu không phần mới nằm ngoài khung.
 - **Viền focus trong khung bo góc phải bo theo khung** (`rounded-[inherit]` cho ô sát góc), nếu không góc bo cắt mất một mẩu viền; phép đo điểm ảnh vẫn qua vì chỉ thiếu ít.
@@ -545,3 +545,11 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **Quét file Figma lớn thì canh giờ ở vòng lặp trong cùng.** Một trang nặng (Badge) đủ làm cả lượt quá 60 giây.
 - **Sửa mô tả thì so ngôn ngữ của mọi mô tả cùng loại.** 88 block còn mô tả tiếng Anh trong registry trong khi trang docs đã tiếng Việt.
 
+## 26/12/2026: hôm nay là của người xem
+
+- **Test chỉ đỏ trên CI là lời nhắn, không phải nhiễu.** Nút Date picker "lúc bấm được lúc không" trên máy chậm là vì nó thật sự mờ và khoá một nhịp ở mỗi lần mở trang. Trên máy nhanh không ai thấy.
+- **Bọc `Suspense` để build qua là giấu triệu chứng.** Câu hỏi đúng là "máy chủ có biết điều này không". Không biết thì vẽ phần đã biết, để trống phần chưa biết, không giữ cả component lại.
+- **Khung chờ viết tay sẽ lệch.** Trước đây mỗi loại lịch có một ô trống tự đoán chiều cao. Vẽ chính component với một ngày bất kỳ rồi ẩn phần theo ngày thì cỡ luôn đúng.
+- **Ẩn bằng mắt chưa đủ, còn tên đọc.** `aria-label` ghi "Thursday, January 1, 2026" trong lúc chưa biết hôm nay là một ngày giả đối với trình đọc màn hình. Đọc cây trợ năng (`ariaSnapshot`) của trang tắt JavaScript mới thấy.
+- **Bỏ một ngoại lệ trong test thì thấy thêm lỗi.** Test khung hình đầu từng chờ các chỗ trống được lấp rồi mới đo, nên không bao giờ thấy chúng.
+- **Dữ liệu tới sau là một trạng thái phải thử.** Time slot picker chỉ tính ngày mở đầu tiên một lần lúc chưa có giờ nào, nên đứng mãi ở hôm nay.

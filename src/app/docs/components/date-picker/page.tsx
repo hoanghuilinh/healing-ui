@@ -47,7 +47,7 @@ const PROPS = [
   ],
   [
     "showPresetName",
-    'range: giá trị trùng một khoảng định sẵn thì nút mở hiện tên khoảng ("Last 30 days") thay hai ngày',
+    'range: giá trị trùng một khoảng định sẵn thì nút mở hiện tên khoảng ("Last 30 days") thay hai ngày; truyền kèm today thì tên khoảng có ngay trong HTML từ máy chủ',
     "false",
   ],
   [
@@ -86,7 +86,11 @@ const PROPS = [
     "chuỗi Intl cho chữ trên nút và lịch",
     "theo LabelsProvider, rồi en-US",
   ],
-  ["today", "ngày coi là hôm nay (demo, test)", "ngày máy"],
+  [
+    "today",
+    "ngày coi là hôm nay (demo, test)",
+    "ngày trên máy người xem, qua nửa đêm thì đổi",
+  ],
 ] as const
 
 const CODE = `"use client"

@@ -42,8 +42,8 @@ type Box = {
 }
 
 /**
- * React gắn từng phần của trang vào lúc khác nhau, phần nằm trong Suspense gắn sau cùng, có khi sau cả "networkidle". Phần chưa
- * gắn vẫn là HTML của máy chủ: đo lúc đó thì hai lần luôn giống nhau. Chờ mọi phần được gắn rồi thêm một nhịp cho effect chạy.
+ * React gắn từng phần của trang vào lúc khác nhau, có khi sau cả "networkidle". Phần chưa gắn vẫn là HTML của máy chủ: đo lúc đó thì
+ * hai lần luôn giống nhau. Chờ mọi phần được gắn rồi thêm một nhịp cho effect chạy.
  */
 async function hydrated(page: Page) {
   await page.waitForFunction(() => {
@@ -74,10 +74,6 @@ async function boxes(page: Page, path: string, scripts: boolean) {
     await page.waitForLoadState("networkidle")
     await hydrated(page)
   }
-  // React ghép các phần gửi sau vào trang bằng script nằm ngay trong HTML: chờ ghép xong mới đo.
-  await page.waitForFunction(
-    () => !document.querySelector("template[id^='B:']")
-  )
   await page.evaluate(() => document.fonts.ready)
   return page.evaluate((late) => {
     const root = document.querySelector("section[aria-labelledby=examples]")!

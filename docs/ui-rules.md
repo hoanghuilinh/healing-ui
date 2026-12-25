@@ -150,3 +150,14 @@ Hai bố cục (rộng, hẹp) của component lớn:
 - Khung đổi theo màn (khung nổi trên máy tính, ngăn kéo trên điện thoại): giữ một nút mở duy nhất, chỉ đổi khung, chọn khung lúc bấm bằng `matchesMedia` (`lib/media-query`). Đổi cả cây theo `useMediaQuery` thì nút bị dựng lại sau khi JavaScript chạy: mất lần bấm sớm, mất focus (mẫu: Date picker `presentation="auto"`).
 - Sự kiện React đi qua portal: vùng nghe bấm, phím hoặc kéo của nội dung bên trong (nhãn, ô có addon, Carousel, hàng vuốt) phải bỏ qua sự kiện từ khung nổi mở ra ở trong đó, bằng `event.currentTarget.contains(event.target)`. Phím mũi tên thuộc về component bên trong trước: nghe ở pha nổi lên và bỏ qua khi `event.defaultPrevented`. `tests/nested-events.spec.ts` giữ việc này.
 - Component mới có hover, kéo hoặc khung nổi thì thêm một ca vào `tests/touch.spec.ts`.
+
+## B11. Hôm nay, giờ hiện tại (26/12/2026, Claude tự duyệt theo A13)
+
+Máy chủ không biết hôm nay của người xem: trang tĩnh có khi dựng từ hôm trước, máy chủ có khi ở múi giờ khác. HTML từ máy chủ không được đoán.
+
+- Hỏi ngày, giờ chỉ qua `lib/today` (item `today`): `useToday(todayProp)`, `useNow(nowProp)` trả null trong HTML từ máy chủ rồi theo máy người xem, tự đổi qua nửa đêm; `readToday()` cho hàm xử lý sự kiện. `new Date()`, `Date.now()` trong component là lỗi của `check:rules`: Next (Cache Components) để một chỗ trống trong HTML ở đúng chỗ đó, bọc `Suspense` chỉ giấu lỗi.
+- Phần không phụ thuộc hôm nay (nút mở, giá trị đang chọn, tên thứ, trục giờ, lưới, tháng được truyền vào) có đủ trong HTML và dùng được ngay. Không vẽ khung chờ, không khoá nút.
+- Phần theo hôm nay để trống nhưng đúng cỡ: vẽ bằng `ANY_DAY` rồi ẩn bằng `invisible`. Tên đọc (`aria-label`, chữ `sr-only`, `aria-labelledby`) bỏ hẳn, không để trình đọc màn hình đọc một ngày giả.
+- Ngày đang xem nhận hôm nay một lần rồi đứng yên: qua nửa đêm chỉ dấu hôm nay sang ngày mới, tháng đang xem không tự nhảy.
+- Nơi dùng truyền `today`, `now`, `date` thì có đủ lịch ngay từ máy chủ và component không xem đồng hồ nữa.
+- Component mới có hôm nay thì thêm một ca vào `/review/today`. `tests/today.spec.ts` kiểm không trang nào còn chỗ trống, hai múi giờ, nửa đêm, và phần đã hiện không nhích đi đâu khi trang chạy.

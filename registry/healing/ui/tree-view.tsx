@@ -470,10 +470,9 @@ function TreeView({
       default:
         // Gõ chữ: tới mục kế tiếp có nhãn bắt đầu bằng chuỗi vừa gõ (ghép trong 500 ms).
         if (e.key.length === 1 && e.key !== "*") {
-          const now = Date.now()
           const t = typeahead.current
-          t.text = now - t.at < 500 ? t.text + e.key.toLowerCase() : e.key.toLowerCase()
-          t.at = now
+          t.text = e.timeStamp - t.at < 500 ? t.text + e.key.toLowerCase() : e.key.toLowerCase()
+          t.at = e.timeStamp
           const order = [...list.slice(i + (t.text.length > 1 ? 0 : 1)), ...list.slice(0, i + 1)]
           focusItem(order.find((el) => labelOf(el).toLowerCase().startsWith(t.text)))
         } else handled = false

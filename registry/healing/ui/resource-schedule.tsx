@@ -5,6 +5,7 @@ import * as React from "react"
 import { InlineText, ONE_LINE } from "@/registry/healing/lib/inline-text"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { useScrollFocus } from "@/registry/healing/lib/scroll-focus"
+import { useNow, useToday } from "@/registry/healing/lib/today"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Figma Resource schedule 19062:2215 (scale hours, days; breakpoint desktop 1320, mobile 361), .Schedule resource,
@@ -62,6 +63,7 @@ type ResourceScheduleProps = {
   onEventSelect?: (event: ScheduleEvent) => void
   /** Giờ hiện tại cho vạch dọc (demo, test); mặc định giờ máy. */
   now?: Date
+  /** Hôm nay (để demo, test). Mặc định ngày của now, rồi ngày trên máy người xem. */
   today?: Date
   locale?: string
   weekStartsOn?: 0 | 1
@@ -99,17 +101,6 @@ const addDays = (d: Date, n: number) =>
   new Date(d.getFullYear(), d.getMonth(), d.getDate() + n)
 const sameDay = (a: Date, b: Date) => a.toDateString() === b.toDateString()
 
-function useMinute() {
-  return React.useSyncExternalStore(
-    (cb) => {
-      const id = window.setInterval(cb, 30_000)
-      return () => window.clearInterval(id)
-    },
-    () => Math.floor(Date.now() / 60_000),
-    () => null
-  )
-}
-
 /** Lịch theo tài nguyên: mỗi hàng một người hoặc phòng, cột là giờ hoặc ngày, sự kiện đặt theo thời gian. */
 function ResourceSchedule({
   resources,
@@ -131,10 +122,8 @@ function ResourceSchedule({
   const frame = React.useRef<HTMLDivElement>(null)
   const tabIndex = useScrollFocus(frame)
   const locale = useLocale(localeProp)
-  const minute = useMinute()
-  const now =
-    nowProp ?? (minute === null ? undefined : new Date(minute * 60_000))
-  const today = startOfDay(todayProp ?? now ?? date)
+  const now = useNow(nowProp)
+  const today = useToday(todayProp ?? nowProp)
 
   const fmt = React.useMemo(
     () => ({
@@ -211,7 +200,8 @@ function ResourceSchedule({
 
   const n = columns.length
   const template = `var(--rs-label) repeat(${n}, minmax(var(--rs-col), 1fr))`
-  const isTodayCol = (c: Date) => scale === "days" && sameDay(c, today)
+  const isTodayCol = (c: Date) =>
+    scale === "days" && !!today && sameDay(c, today)
 
   return (
     <div

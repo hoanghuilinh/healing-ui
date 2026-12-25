@@ -9,6 +9,11 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
   - `@healing/tokens` nay tự đủ: nền trang, màu chữ, các biến thể `data-open:`, `data-checked:`… và `dark:` nằm trong token, không cần `shadcn/tailwind.css`.
   - Mục registry mới: `base`, `font-inter`, `font-geist-mono` (font cho khối mã; create-next-app có sẵn).
   - Mã cài về biên dịch được ở dự án bật TypeScript chặt như mẫu của Vite, create-t3-app, React Router (`noUnusedLocals`, `noUncheckedIndexedAccess`, thư viện ES2022). Trước đây các dự án này báo lỗi ở 15 đến khoảng 100 tệp.
+- **Date picker, Calendar, Event calendar, Day planner, Time slot picker, Resource schedule, Gantt chart** hiện đủ ngay từ khung hình đầu. Trước đây mỗi lần mở trang, nút của Date picker mờ một nhịp rồi mới bấm được, các loại lịch là một khung trống rồi mới hiện.
+  - Hôm nay là ngày trên máy người xem, kể cả khi trang được dựng từ hôm trước hay máy chủ ở múi giờ khác. Qua nửa đêm thì dấu hôm nay tự sang ngày mới, tháng đang xem đứng yên. Phần dùng chung là mục registry `today` (`useToday`, `useNow`), tự cài cùng.
+  - Truyền `date`, `defaultDate`, `defaultMonth` hoặc `today` thì số ngày và sự kiện có sẵn trong HTML từ máy chủ.
+  - **Time slot picker**: giờ trống tải xong sau khi trang mở thì chuyển tới ngày đầu còn giờ (trước đây đứng ở hôm nay). `slots` trống thì trên máy tính cũng hiện "No times available".
+  - **Gantt chart** chưa có việc nào thì trục bắt đầu từ tuần này.
 - **Questionnaire**: `items` còn trống (câu hỏi đang tải) thì chưa hiện nút và số câu; trước đây cả trang báo lỗi.
 - **Sidebar**: thu gọn, mở rộng bằng Ctrl+B (⌘ B) thì focus đứng yên ở mục đang chọn. Trước đây focus rơi về đầu trang.
 - **Docs**:

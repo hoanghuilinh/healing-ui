@@ -1,6 +1,9 @@
 import type { DateRange } from "@/registry/healing/ui/calendar"
 
-/** Ngày "hôm nay" của dữ liệu mẫu. Dữ liệu thật thì dùng new Date(). */
+/**
+ * Ngày "hôm nay" của dữ liệu mẫu. Dữ liệu thật thì lấy bằng useToday() của lib/today: ngày trên máy người xem, không phải ngày của máy
+ * chủ.
+ */
 export const TODAY = new Date(2026, 0, 6)
 
 /** n ngày gần nhất, tính cả hôm nay. */

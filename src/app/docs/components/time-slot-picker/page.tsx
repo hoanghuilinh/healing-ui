@@ -24,14 +24,18 @@ const ROOT = [
   [
     "day · defaultDay · onDayChange",
     "ngày đang xem ở mobile",
-    "ngày của value hoặc ngày đầu còn giờ",
+    "ngày của value, rồi ngày đầu còn giờ, rồi hôm nay",
   ],
   ["name", 'tên khi gửi form, giá trị "2026-10-09T09:30"', ""],
   ["disabled, required", "khoá mọi giờ; bắt buộc chọn (trong Field)", "false"],
   ["aria-label", "tên của cả bộ chọn khi không nằm trong Field", ""],
   ["columns", "số cột ngày ở desktop", "5"],
   ["size", "xs 32 · 2xs 28, như Time slot", "xs"],
-  ["today", "ngày coi là hôm nay (demo, test)", "new Date()"],
+  [
+    "today",
+    "ngày coi là hôm nay (demo, test)",
+    "ngày trên máy người xem, qua nửa đêm thì đổi",
+  ],
   ["locale", "định dạng thứ, giờ (Intl)", "theo LabelsProvider, rồi en-US"],
   ["weekStartsOn", "1 Thứ hai · 0 Chủ nhật, cho dải tuần mobile", "1"],
 ] as const

@@ -6,6 +6,7 @@ import { ChevronDownIcon } from "@healing-icons/react"
 import { InlineText, ONE_LINE } from "@/registry/healing/lib/inline-text"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { useScrollFocus } from "@/registry/healing/lib/scroll-focus"
+import { ANY_DAY, useToday } from "@/registry/healing/lib/today"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Figma Gantt chart 19085:3999 (breakpoint desktop 1120, mobile 358), .Gantt row label 19084:3463, .Gantt bar 19084:3450,
@@ -48,7 +49,7 @@ type GanttTask = {
 
 type GanttChartProps = {
   tasks: readonly GanttTask[]
-  /** Ngày đầu trục; làm tròn về đầu tuần. Mặc định tuần của việc sớm nhất. */
+  /** Ngày đầu trục; làm tròn về đầu tuần. Mặc định tuần của việc sớm nhất, chưa có việc nào thì tuần này. */
   start?: Date
   /** Số tuần hiện. Mặc định đủ tới việc muộn nhất. */
   weeks?: number
@@ -58,7 +59,7 @@ type GanttChartProps = {
   onExpandedChange?: (expanded: string[]) => void
   /** Tiêu đề cột tên (Figma "Tasks"). */
   label?: React.ReactNode
-  /** Ngày của đường hôm nay; mặc định ngày máy. */
+  /** Ngày của đường hôm nay (để demo, test). Mặc định ngày trên máy người xem, qua nửa đêm thì đổi. */
   today?: Date
   locale?: string
   weekStartsOn?: 0 | 1
@@ -116,17 +117,6 @@ const addDays = (d: Date, n: number) =>
 const daysBetween = (a: Date, b: Date) =>
   Math.round((startOfDay(b).getTime() - startOfDay(a).getTime()) / DAY)
 
-function useToday() {
-  return React.useSyncExternalStore(
-    (cb) => {
-      const id = window.setInterval(cb, 60_000)
-      return () => window.clearInterval(id)
-    },
-    () => startOfDay(new Date()).getTime(),
-    () => null
-  )
-}
-
 type Span = { start: Date; end: Date }
 
 function spanOf(t: GanttTask): Span | null {
@@ -161,9 +151,7 @@ function GanttChart({
   const tabIndex = useScrollFocus(frame)
   const locale = useLocale(localeProp)
   const id = React.useId()
-  const todayTime = useToday()
-  const today =
-    todayProp ?? (todayTime === null ? undefined : new Date(todayTime))
+  const today = useToday(todayProp)
 
   const groups = React.useMemo(
     () => tasks.filter((t) => t.children?.length).map((t) => t.id),
@@ -188,14 +176,18 @@ function GanttChart({
     [locale]
   )
 
-  // Trục: từ đầu tuần của start (hoặc việc sớm nhất) đủ số tuần.
+  // Trục: từ đầu tuần của start (hoặc việc sớm nhất; chưa có việc nào thì hôm nay) đủ số tuần.
   const spans = tasks.map(spanOf).filter((s): s is Span => !!s)
-  const first = startProp
-    ? startOfDay(startProp)
-    : spans.length
+  const first =
+    startProp ??
+    (spans.length
       ? new Date(Math.min(...spans.map((s) => s.start.getTime())))
-      : startOfDay(today ?? new Date(0))
-  const axisStart = addDays(first, -((first.getDay() - weekStartsOn + 7) % 7))
+      : today)
+  const axisDay = startOfDay(first ?? ANY_DAY)
+  const axisStart = addDays(
+    axisDay,
+    -((axisDay.getDay() - weekStartsOn + 7) % 7)
+  )
   const lastEnd = spans.length
     ? new Date(Math.max(...spans.map((s) => s.end.getTime())))
     : axisStart
@@ -270,7 +262,7 @@ function GanttChart({
               role="columnheader"
               className="flex h-10 items-center border-l border-secondary bg-secondary px-md text-xs font-medium whitespace-nowrap text-tertiary shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b"
             >
-              {fmt.week.format(c)}
+              {first && fmt.week.format(c)}
             </div>
           ))}
         </div>

@@ -31,8 +31,8 @@ const ROOT = [
   ],
   [
     "date · defaultDate · onDateChange",
-    "ngày đang xem: tháng của lưới, ngày bắt đầu agenda, ngày chọn ở mobile",
-    "today",
+    "ngày đang xem: tháng của lưới, ngày bắt đầu agenda, ngày chọn ở mobile; truyền sẵn thì sự kiện có ngay trong HTML từ máy chủ",
+    "hôm nay",
   ],
   [
     "selectedEventId · onEventSelect",
@@ -41,7 +41,11 @@ const ROOT = [
   ],
   ["onAddEvent", "có thì hiện nút Add event", ""],
   ["onSearch", "có thì hiện nút tìm", ""],
-  ["today", "ngày coi là hôm nay (demo, test)", "new Date()"],
+  [
+    "today",
+    "ngày coi là hôm nay (demo, test)",
+    "ngày trên máy người xem, qua nửa đêm thì đổi",
+  ],
   [
     "locale",
     "định dạng tên tháng, thứ, giờ (Intl)",
