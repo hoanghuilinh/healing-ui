@@ -20,7 +20,7 @@
 | showIcon, icon | `icon` | có hay không |
 | showAction | `action` | truyền ButtonUtility 3xs tertiary có tên |
 | .Property value | `PropertyFieldValue` | nút; đặt làm render của MenuTrigger, PopoverTrigger |
-| `type` select | `type="select"` | chevron khi rê, focus-visible, aria-expanded |
+| `type` select | `type="select"` | chevron khi rê, focus-visible, aria-expanded; máy không rê chuột được thì luôn hiện (26/12/2026) |
 | `type` text, date, status, person, tags | children | chữ, Badge, Tag |
 | `state` placeholder | children trống, `placeholder` | mặc định Empty |
 | `state` hover, focused | trạng thái trình duyệt | focused: focus-visible hoặc aria-expanded (picker mở) |

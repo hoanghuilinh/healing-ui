@@ -98,6 +98,7 @@ export default function PropertyFieldPage() {
         <>
           <li>.Property value là PropertyFieldValue (nút) hoặc PropertyFieldInput (gõ chữ); type status, date, person, tags là nội dung con (Badge, chữ, Tag), chỉ select có chevron nên còn prop type.</li>
           <li>showIcon, showAction là có hay không có icon, action.</li>
+          <li>Mũi tên của type select: Figma chỉ hiện khi rê chuột, focus; trên điện thoại code luôn hiện, vì ở đó không rê chuột được.</li>
         </>
       }
     />

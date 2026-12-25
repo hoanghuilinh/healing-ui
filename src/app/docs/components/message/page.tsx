@@ -33,12 +33,12 @@ const PROPS = [
   ["type", "message · file · audio · video · image · link-minimal · link-preview: kiểu khung theo Figma (file, audio nền bg-primary đệm 12; video, image không khung; link đệm 12)", "message"],
   ["typing", "đang soạn (Figma type writing): khung ba chấm, ẩn giờ và nội dung", "false"],
   ["reactions", "hàng cảm xúc dưới khung (BubbleReactions)", ""],
-  ["actions", "MessageActions hiện khi rê chuột hoặc focus vào tin, đè mép dưới phải khung", ""],
+  ["actions", "MessageActions hiện khi rê chuột, focus hoặc chạm vào tin, đè mép dưới phải khung", ""],
 ] as const
 const PART_PROPS = [
   ["MessageReply", "blockquote trích tin được trả lời: viền trái 3 px border-brand, Text sm text-tertiary", ""],
   ["MessageActions", "cụm thao tác role toolbar (cần aria-label): nền bg-primary-alt, bo 8, shadow-xl", ""],
-  ["MessageAction: icon, accessibleLabel", "nút 20, icon 16 fg-quaternary; tên đọc bắt buộc", ""],
+  ["MessageAction: icon, accessibleLabel", "nút 20, icon 16 fg-quaternary; tên đọc bắt buộc. Màn cảm ứng: vùng bấm 32, các nút cách nhau 12", ""],
   ["MessageFile: icon, fileName, fileSize", "tệp đính kèm: icon 40 cách 12, tên Text sm Medium, dung lượng", ""],
   ["MessageAudio: duration, playing, onPlayingChange, playLabel", "tin thoại: nút phát 32 (aria-pressed), sóng âm trang trí, thời lượng", ""],
   ["MessageImage: children, fileName, fileSize", "ảnh 4:3 bo 6 (figure), tên và dung lượng dưới ảnh", ""],
@@ -121,14 +121,14 @@ export default function MessagePage() {
         <>
           <li>Đặt các tin trong vùng role=&quot;log&quot; (aria-live polite). Mỗi tin là article có tên lấy từ name; giờ nằm trong thẻ time.</li>
           <li>Trạng thái gửi là icon có tên (Sent, Read, Not delivered), không chỉ bằng màu.</li>
-          <li>MessageActions hiện cả khi focus vào bên trong tin (Tab), không chỉ khi rê chuột; mỗi nút có tên.</li>
+          <li>MessageActions hiện khi rê chuột, khi Tab vào trong tin, và khi chạm vào tin; chạm lần nữa hoặc chạm chỗ khác thì ẩn. Link, nút, ô nhập trong tin vẫn làm việc của nó. Mỗi nút có tên.</li>
           <li>Đang soạn (typing) là role=&quot;status&quot; tên &quot;Typing&quot;; ba chấm ngừng nháy khi bật giảm chuyển động.</li>
         </>
       }
       comparison={<ComparisonList current="message" items={COMPARE} />}
       examples={
         <>
-          <Section level={3} id="thread" title="Luồng tin" note="Tin nhận: avatar 32 cách 12, khung bg-secondary góc trên trái vuông. Tin gửi: khung bg-primary góc trên phải vuông, trạng thái cạnh giờ. Rê chuột hoặc Tab vào tin để thấy cụm thao tác.">
+          <Section level={3} id="thread" title="Luồng tin" note="Tin nhận: avatar 32 cách 12, khung bg-secondary góc trên trái vuông. Tin gửi: khung bg-primary góc trên phải vuông, trạng thái cạnh giờ. Rê chuột, Tab hoặc chạm vào tin để thấy cụm thao tác.">
             <div role="log" aria-label="Kênh thiết kế" className="flex w-full max-w-120 flex-col gap-3xl pb-2xl">
               <Message
                 name="Minh Tú"

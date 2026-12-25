@@ -17,8 +17,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/healing/ui/
 // bo 4 nền utility-brand-100, Text sm Semibold) cách nhau 40, kẻ dưới nhóm; dòng cao 64, xen kẽ nền bg-secondary, tên Text sm
 // Medium kèm nút help (Popover), ô giá trị canh giữa: tích đặc fg-success-primary 24, gạch fg-quaternary 20 hoặc Text sm
 // text-tertiary. Chân bảng: hai nút (đệm 40 24 32). Dưới desktop: từng gói xếp dọc (đầu gói lề 16, một nút Get started; bảng
-// tràn rộng dòng cao 56, nhóm cách 32; chân gói hai nút), mỗi gói cách 64.
-// Khác Figma mobile: Figma bỏ nút help vì điện thoại không rê chuột được; ở đây chạm là mở nên giữ, ai cũng đọc được lời giải thích.
+// tràn rộng dòng cao 56, nhóm cách 32; chân gói hai nút), mỗi gói cách 64. Nút help có ở mọi cỡ màn: chạm cũng mở.
 
 type Billing = "monthly" | "annual"
 type Value = boolean | string

@@ -1,6 +1,6 @@
 # Carousel: bảng ánh xạ
 
-Claude tự duyệt theo A13 (17/12/2026). Nguồn: Figma Carousel 17010:24574, Carousel image 1253:237 (set cũ), .Carousel arrow 1253:164, Pagination dot group 1111:38, Pagination dot indicator 1111:1; shadcn Carousel (Embla); W3C APG Carousel.
+Claude tự duyệt theo A13 (17/12/2026). Nguồn: Figma Carousel 17010:24574, Carousel image 1253:237 (set cũ, ở trang Archive từ 26/12/2026), .Carousel arrow 1253:164, Pagination dot group 1111:38, Pagination dot indicator 1111:1; shadcn Carousel (Embla); W3C APG Carousel.
 
 | shadcn | Figma | Code | Ghi chú |
 |---|---|---|---|
@@ -12,7 +12,7 @@ Claude tự duyệt theo A13 (17/12/2026). Nguồn: Figma Carousel 17010:24574, 
 | (không có) | Pagination dot group: style dot · line, framed, size; gap 12 | `CarouselIndicators` `variant`, `framed` | Chấm đang xem fg-brand-primary-alt, dài gấp đôi; còn lại bg-quaternary |
 | (không có) | Pagination dot group đặt trên section brand: chấm đang xem Colors/Base/white, còn lại bg-overlay-control-light | `CarouselIndicators surface="on-brand"` | Thêm 23/12/2026: chấm brand trên bg-brand-section chỉ đạt 1,68:1 (WCAG 1.4.11 cần 3:1). Hai màu này không đổi theo giao diện |
 | (không có) | Carousel image | `CarouselIndicators framed` | Không làm component riêng |
-| [A11y] | region carousel, slide "1 of 5", nút có tên, không tự chạy, vuốt có nút | Giống; chấm là nút có aria-current (APG slide picker), ← → trong vùng, aria-live khi bấm | |
+| [A11y] | region carousel, slide "1 of 5", nút có tên, không tự chạy, vuốt có nút | Giống; chấm là nút có aria-current (APG slide picker), ← → trong vùng, aria-live khi bấm | Khác shadcn (26/12/2026): shadcn bắt phím mũi tên ở pha capture nên Tabs, Radio, Menu đặt trong slide không dùng được mũi tên. Healing nghe ở pha nổi lên, component bên trong dùng trước; phím trong khung nổi mở từ slide cũng không làm đổi slide |
 
 ## Bổ sung 17/12/2026 (Claude tự duyệt theo A13)
 
@@ -31,7 +31,7 @@ Claude tự duyệt theo A13. Trang so Figma và code (6 biến thể size × co
 ## Lên Stable (17/12/2026)
 
 Carousel image (Carousel với CarouselIndicators framed) Stable, Claude tự duyệt theo A13. Trang so 2 hàng: https://claude.ai/artifact/CJLYXAkoydQZ7drV3yquDF
-- Không sửa code. Giữ theo set Carousel mới: mũi tên lg cách mép 16 (set cũ 20, FB-85 chờ Linh); chấm là nút 24 × 24.
+- Không sửa code. Giữ theo set Carousel mới: mũi tên lg cách mép 16 (set cũ 20, đã chuyển sang trang Archive); chấm là nút 24 × 24.
 
 ## Vẽ đúng ngay từ máy chủ (25/12/2026, Claude tự duyệt theo A13)
 

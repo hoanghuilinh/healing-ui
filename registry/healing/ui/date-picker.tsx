@@ -7,6 +7,7 @@ import { CalendarIcon, ClockIcon } from "@healing-icons/react"
 import { FieldOwner, type FieldLink } from "@/registry/healing/lib/field-scope"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import {
+  matchesMedia,
   reducedMotion,
   useMediaQuery,
 } from "@/registry/healing/lib/media-query"
@@ -67,6 +68,9 @@ import {
 // picker); range cao 720, các tháng xếp dọc cuộn được cả khoảng năm, chân ghi khoảng đang chọn và số ngày.
 // Chọn trong lịch chỉ là nháp; Apply mới đổi giá trị, Cancel hoặc Esc giữ giá trị cũ.
 // Trong Field nút mở rộng hết khung như ô nhập: icon và chữ nằm bên trái (như ví dụ của shadcn), lỗi thì viền border-error.
+
+/** Đủ chỗ cho khung thả xuống có cột giờ cạnh lịch; màn hẹp hơn thì presentation auto mở sheet. */
+const TABLET = "(min-width: 768px)"
 
 /** Giờ chọn được, dạng 24 giờ "HH:mm"; disabled: đã kín, vẫn hiện nhưng không chọn được. */
 type TimeOption = string | { value: string; disabled?: boolean }
@@ -190,9 +194,10 @@ type DatePickerBaseProps = {
   placeholder?: string
   /**
    * Khung lịch: dropdown (Popover dưới nút, mặc định; Figma Date picker dropdown) · modal (hộp thoại giữa màn hình,
-   * Figma Date picker modal) · sheet (Bottom sheet cho di động, Figma Date picker sheet).
+   * Figma Date picker modal) · sheet (Bottom sheet cho di động, Figma Date picker sheet) · auto (màn từ 768 là dropdown,
+   * hẹp hơn là sheet, nội dung như nhau).
    */
-  presentation?: "dropdown" | "modal" | "sheet"
+  presentation?: "dropdown" | "modal" | "sheet" | "auto"
   /** Lịch của dropdown canh theo mép nào của nút. Mặc định mép phải (Figma); trong Field là mép trái, như mọi ô nhập. */
   align?: "start" | "center" | "end"
   /** Ngày không chọn được (truyền xuống Calendar). */
@@ -244,7 +249,7 @@ type DatePickerRangeProps = DatePickerBaseProps & {
   onValueChange?: (value: DateRange) => void
   /**
    * Khoảng ngày định sẵn: desktop là cột bên trái, dưới 1024 là Select dưới hai ô ngày. false: ẩn; mảng: thay danh sách mặc
-   * định. Sheet không có sẵn (như Figma), truyền vào thì là hàng chip trên lịch.
+   * định. Sheet không có sẵn (như Figma), truyền vào thì là hàng chip trên lịch; presentation auto thì luôn có, như dropdown.
    */
   presets?: boolean | Preset[]
   /** Giá trị trùng một khoảng định sẵn thì nút mở hiện tên khoảng ("Last 30 days") thay cho hai ngày. Mặc định false. */
@@ -555,6 +560,7 @@ function DatePickerRoot(props: DatePickerProps) {
     )?.(v)
   }
 
+  const button = React.useRef<HTMLButtonElement>(null)
   const popup = React.useRef<HTMLDivElement>(null)
   const timesId = React.useId()
   const textId = React.useId()
@@ -570,19 +576,28 @@ function DatePickerRoot(props: DatePickerProps) {
       ? (value as DateRange | undefined)?.from
       : (value as Date | undefined)) ?? today
   const [month, setMonth] = React.useState(anchor)
+
+  // Range hai tháng rộng 808 nên tablet dùng một tháng (Figma modal: tablet dùng bản mobile).
+  const wide = useMediaQuery("(min-width: 1024px)", true)
+  const tablet = useMediaQuery(TABLET, true)
+  // auto chọn khung lúc mở rồi giữ tới lần mở sau: xoay máy giữa chừng thì khung đang mở đứng yên.
+  const [opened, setOpened] = React.useState<"dropdown" | "sheet">()
+  const frame =
+    presentation === "auto"
+      ? (opened ?? (tablet ? "dropdown" : "sheet"))
+      : presentation
+
   const setOpen = (next: boolean) => {
     if (next) {
       setDraft(value)
       setTime(times && value ? timeOf(value as Date) : undefined)
       setMonth(anchor)
+      setOpened(matchesMedia(TABLET) ? "dropdown" : "sheet")
     }
     if (openProp === undefined) setOpenInner(next)
     onOpenChange?.(next)
   }
 
-  // Range hai tháng rộng 808 nên tablet dùng một tháng (Figma modal: tablet dùng bản mobile).
-  const wide = useMediaQuery("(min-width: 1024px)", true)
-  const tablet = useMediaQuery("(min-width: 768px)", true)
   const fmt = React.useMemo(
     () =>
       new Intl.DateTimeFormat(locale, {
@@ -720,6 +735,7 @@ function DatePickerRoot(props: DatePickerProps) {
           data-placeholder={label ? undefined : ""}
           className={cn(IN_FIELD, link.invalid && INVALID, className)}
           {...names}
+          ref={button}
         />
       ),
       ...frame,
@@ -792,108 +808,106 @@ function DatePickerRoot(props: DatePickerProps) {
     </Select>
   ) : null
 
-  if (presentation === "sheet") {
-    // Chỉ ghi năm khi khoảng đang chọn không nằm trong năm nay.
-    const thisYear = [dr.from, dr.to].every(
-      (d) => !d || d.getFullYear() === today.getFullYear()
-    )
-    const short = new Intl.DateTimeFormat(locale, {
-      month: "short",
-      day: "numeric",
-      year: thisYear ? undefined : "numeric",
-    })
-    return field((link) => (
-      <Drawer side="bottom" open={open} onOpenChange={setOpen}>
-        <DrawerTrigger {...opener(link)} />
-        {formInputs(link)}
-        <DrawerContent
-          type="sheet"
-          data-slot="date-picker-content"
-          className={range ? "h-180" : undefined}
-          onFocus={link.frame.onFocus}
-          onBlur={link.frame.onBlur}
-        >
-          {range ? (
-            <>
-              <DrawerHeader divider={false}>
-                <DrawerTitle>{selectText}</DrawerTitle>
-              </DrawerHeader>
-              {presets && props.mode === "range" && props.presets ? (
-                <div className="shrink-0 px-2xl pb-md">
-                  <ChipGroup
-                    layout="scroll"
-                    aria-label={labels.ranges}
-                    value={activePreset ? [activePreset.label] : []}
-                    onValueChange={([name]) =>
-                      applyPreset(
-                        presets.find((p) => p.label === name) ?? activePreset!
-                      )
-                    }
-                  >
-                    {presets.map((p) => (
-                      <Chip key={p.label} value={p.label}>
-                        {presetLabel(p)}
-                      </Chip>
-                    ))}
-                  </ChipGroup>
-                </div>
-              ) : null}
-              <MonthScroll
-                {...calendar}
-                {...sheetYears}
-                at={month}
-                selected={dr}
-                onSelect={setDraft}
-              />
-              <DrawerFooter layout="end" className="items-center">
-                {/* Hai dòng cao 48 (Figma) trong chân 77: lấn 2 px vào lề trên, dưới. */}
-                <div
-                  aria-live="polite"
-                  className="-my-xxs mr-auto flex min-h-12 min-w-0 flex-col justify-center text-sm text-tertiary"
-                >
-                  {dr.from ? (
-                    <>
-                      <span>
-                        {short.format(dr.from)}
-                        {dr.to ? ` – ${short.format(dr.to)}` : null}
-                      </span>
-                      <span className="text-lg font-semibold text-primary">
-                        {dr.to
-                          ? labels.days(daysBetween(dr.from, dr.to))
-                          : labels.selectEnd}
-                      </span>
-                    </>
-                  ) : (
-                    labels.noDates
-                  )}
-                </div>
-                <Button size="lg" disabled={!dr.from || !ready} onClick={apply}>
-                  {labels.apply}
-                </Button>
-              </DrawerFooter>
-            </>
-          ) : (
-            <SingleSheet
-              labels={labels}
-              calendar={{
-                ...calendar,
-                selected: draft as Date | undefined,
-                onSelect: pickDate,
-              }}
-              month={month}
-              onMonthChange={setMonth}
-              {...sheetYears}
-              locale={locale}
-              onApply={ready ? apply : undefined}
-              onCancel={() => setOpen(false)}
+  // Chỉ ghi năm khi khoảng đang chọn không nằm trong năm nay.
+  const thisYear = [dr.from, dr.to].every(
+    (d) => !d || d.getFullYear() === today.getFullYear()
+  )
+  const short = new Intl.DateTimeFormat(locale, {
+    month: "short",
+    day: "numeric",
+    year: thisYear ? undefined : "numeric",
+  })
+
+  const sheet = (link: FieldLink) => (
+    <DrawerContent
+      type="sheet"
+      data-slot="date-picker-content"
+      className={range ? "h-180" : undefined}
+      onFocus={link.frame.onFocus}
+      onBlur={link.frame.onBlur}
+      finalFocus={button}
+    >
+      {range ? (
+        <>
+          <DrawerHeader divider={false}>
+            <DrawerTitle>{selectText}</DrawerTitle>
+          </DrawerHeader>
+          {presets &&
+          props.mode === "range" &&
+          (props.presets || presentation === "auto") ? (
+            <div className="shrink-0 px-2xl pb-md">
+              <ChipGroup
+                layout="scroll"
+                aria-label={labels.ranges}
+                value={activePreset ? [activePreset.label] : []}
+                onValueChange={([name]) =>
+                  applyPreset(
+                    presets.find((p) => p.label === name) ?? activePreset!
+                  )
+                }
+              >
+                {presets.map((p) => (
+                  <Chip key={p.label} value={p.label}>
+                    {presetLabel(p)}
+                  </Chip>
+                ))}
+              </ChipGroup>
+            </div>
+          ) : null}
+          <MonthScroll
+            {...calendar}
+            {...sheetYears}
+            at={month}
+            selected={dr}
+            onSelect={setDraft}
+          />
+          <DrawerFooter layout="end" className="items-center">
+            {/* Hai dòng cao 48 (Figma) trong chân 77: lấn 2 px vào lề trên, dưới. */}
+            <div
+              aria-live="polite"
+              className="-my-xxs mr-auto flex min-h-12 min-w-0 flex-col justify-center text-sm text-tertiary"
             >
-              {timeSelect}
-            </SingleSheet>
-          )}
-        </DrawerContent>
-      </Drawer>
-    ))
-  }
+              {dr.from ? (
+                <>
+                  <span>
+                    {short.format(dr.from)}
+                    {dr.to ? ` – ${short.format(dr.to)}` : null}
+                  </span>
+                  <span className="text-lg font-semibold text-primary">
+                    {dr.to
+                      ? labels.days(daysBetween(dr.from, dr.to))
+                      : labels.selectEnd}
+                  </span>
+                </>
+              ) : (
+                labels.noDates
+              )}
+            </div>
+            <Button size="lg" disabled={!dr.from || !ready} onClick={apply}>
+              {labels.apply}
+            </Button>
+          </DrawerFooter>
+        </>
+      ) : (
+        <SingleSheet
+          labels={labels}
+          calendar={{
+            ...calendar,
+            selected: draft as Date | undefined,
+            onSelect: pickDate,
+          }}
+          month={month}
+          onMonthChange={setMonth}
+          {...sheetYears}
+          locale={locale}
+          onApply={ready ? apply : undefined}
+          onCancel={() => setOpen(false)}
+        >
+          {timeSelect}
+        </SingleSheet>
+      )}
+    </DrawerContent>
+  )
 
   const dateField = (className: string) => (
     <>
@@ -1144,6 +1158,16 @@ function DatePickerRoot(props: DatePickerProps) {
           '[data-day][tabindex="0"]'
         ) ?? true)
 
+  if (presentation === "sheet") {
+    return field((link) => (
+      <Drawer side="bottom" open={open} onOpenChange={setOpen}>
+        <DrawerTrigger {...opener(link)} />
+        {formInputs(link)}
+        {sheet(link)}
+      </Drawer>
+    ))
+  }
+
   if (presentation === "modal") {
     return field((link) => (
       <Dialog open={open} onOpenChange={setOpen}>
@@ -1178,26 +1202,38 @@ function DatePickerRoot(props: DatePickerProps) {
   }
 
   return field((link) => (
-    <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger {...opener(link)} />
-      {formInputs(link)}
-      <PopoverContent
-        ref={popup}
-        initialFocus={firstFocus}
-        align={align ?? (link.linked ? "start" : "end")}
-        sticky
-        data-slot="date-picker-content"
-        aria-label={dialogLabel}
-        onFocus={link.frame.onFocus}
-        onBlur={link.frame.onBlur}
-        className={cn(
-          shell,
-          "max-h-(--available-height) w-auto max-w-[calc(100vw-2rem)] gap-0 border-0 p-0 [--room:var(--available-height)]"
-        )}
-      >
-        {body}
-      </PopoverContent>
-    </Popover>
+    <>
+      <Popover open={open && frame === "dropdown"} onOpenChange={setOpen}>
+        <PopoverTrigger {...opener(link)} aria-expanded={open} />
+        {formInputs(link)}
+        <PopoverContent
+          ref={popup}
+          initialFocus={firstFocus}
+          align={align ?? (link.linked ? "start" : "end")}
+          sticky
+          data-slot="date-picker-content"
+          aria-label={dialogLabel}
+          onFocus={link.frame.onFocus}
+          onBlur={link.frame.onBlur}
+          className={cn(
+            shell,
+            "max-h-(--available-height) w-auto max-w-[calc(100vw-2rem)] gap-0 border-0 p-0 [--room:var(--available-height)]"
+          )}
+        >
+          {body}
+        </PopoverContent>
+      </Popover>
+      {/* Nút mở là của Popover ở cả hai khung: khung đổi theo cỡ màn hình mà nút không bị dựng lại. */}
+      {presentation === "auto" ? (
+        <Drawer
+          side="bottom"
+          open={open && frame === "sheet"}
+          onOpenChange={setOpen}
+        >
+          {sheet(link)}
+        </Drawer>
+      ) : null}
+    </>
   ))
 }
 

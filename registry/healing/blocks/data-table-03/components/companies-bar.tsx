@@ -88,6 +88,7 @@ export function CompaniesBar({
       </Select>
       <DatePicker
         mode="range"
+        presentation="auto"
         size="sm"
         today={TODAY}
         presets={PRESETS}

@@ -79,6 +79,18 @@ test("questionnaire: gõ số trong khung giải thích thì không chọn đáp
   await expect(page.getByRole("radio", { name: "A blog" })).toBeChecked()
 })
 
+test("message: bấm chuột vào tin không giữ cụm thao tác lại, rời chuột là ẩn", async ({
+  page,
+}) => {
+  await open(page)
+  const lan = page.getByRole("article", { name: "Lan" })
+  const panel = lan.locator("[data-slot=message-actions-anchor]")
+  await lan.getByText("Is the checkout ready?").click()
+  await expect(panel).toHaveCSS("opacity", "1")
+  await page.mouse.move(0, 0)
+  await expect(panel).toHaveCSS("opacity", "0")
+})
+
 test("list: kéo chuột trong menu mở từ dòng thì dòng không trượt", async ({
   page,
 }) => {

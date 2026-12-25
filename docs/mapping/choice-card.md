@@ -45,9 +45,9 @@ Claude tự duyệt theo A13 (thêm không phá API Stable). Đo Figma Radio car
 
 ## Thẻ có hình minh hoạ (24/12/2026)
 
-Claude tự duyệt theo A13 (thêm prop, không phá API Stable). Figma Radio card type=media: đệm 16, hình bo 4 nền bg-secondary cao 160 (sm 120), cách hàng chữ 12; chữ và control cách 4, control cuối hàng ngang dòng tiêu đề.
+Claude tự duyệt theo A13 (thêm prop, không phá API Stable). Figma Radio card và Checkbox card type=media: đệm 16, hình bo 4 nền bg-secondary cao 160 (sm 120), cách hàng chữ 12; chữ và control cách 4, control cuối hàng ngang dòng tiêu đề.
 
-- Figma chỉ có type media ở Radio card; code cho cả Checkbox và Switch vì cùng một khung thẻ.
+- Checkbox card có type media từ 26/12/2026 (CS-347). Switch card không vẽ kiểu này (bật tắt một thiết lập ít khi có ảnh); code vẫn nhận vì cùng một khung thẻ.
 - `media` nhận `img`, `video` (phủ kín khung) hoặc hình vẽ bằng phần tử (canh giữa). Bấm vào hình cũng chọn thẻ vì nhãn phủ cả thẻ.
 - Hình là phần nhìn: tiêu đề và mô tả phải nói đủ lựa chọn, `alt` để trống khi hình chỉ lặp lại chữ. Hình minh hoạ màu (chọn giao diện sáng, tối) thêm `forced-color-adjust-none` để còn phân biệt được ở chế độ tương phản cao.
 - Không dùng cùng layout stacked: Figma không có, và đầu thẻ của stacked đã có icon.

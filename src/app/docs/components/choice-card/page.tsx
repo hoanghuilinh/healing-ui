@@ -244,7 +244,7 @@ export default function ChoiceCardPage() {
       figmaDiff={
         <>
           <li>Checkbox card, Radio card, Switch card là một ChoiceCard, khác prop control.</li>
-          <li>type icon-simple, avatar, payment-icon là prop icon (hàng link Default, Edit của payment-icon là children); icon-card là layout=&quot;stacked&quot;; media là prop media, dùng được với cả Checkbox và Switch (Figma chỉ có ở Radio card).</li>
+          <li>type icon-simple, avatar, payment-icon là prop icon (hàng link Default, Edit của payment-icon là children); icon-card là layout=&quot;stacked&quot;; media là prop media, dùng được với cả ba loại thẻ (Figma vẽ ở Radio card và Checkbox card).</li>
           <li>Checkbox card group, Radio card group là CheckboxGroup, RadioGroup có sẵn.</li>
           <li>breakpoint desktop, mobile: thẻ rộng theo khung chứa.</li>
         </>

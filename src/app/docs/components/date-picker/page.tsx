@@ -6,6 +6,7 @@ import {
 } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import {
+  DatePickerAutoDemo,
   DatePickerDisabledDaysDemo,
   DatePickerModalDemo,
   DatePickerPresetsDemo,
@@ -29,7 +30,7 @@ const PROPS = [
   ],
   [
     "presentation",
-    "dropdown (Popover dưới nút) · modal (hộp thoại giữa màn hình) · sheet (Bottom sheet cho di động)",
+    "dropdown (Popover dưới nút) · modal (hộp thoại giữa màn hình) · sheet (Bottom sheet cho di động) · auto (màn từ 768 là dropdown, hẹp hơn là sheet)",
     "dropdown",
   ],
   ["size", "cỡ nút mở: xs 32 · sm 36 · md 40", "xs"],
@@ -41,8 +42,8 @@ const PROPS = [
   ["placeholder", "chữ khi chưa chọn", '"Select date" · "Select dates"'],
   [
     "presets",
-    "range: cột khoảng định sẵn, dưới 1024 là Select; false ẩn, mảng { label, range(today) } thay danh sách. Sheet: truyền vào thì là hàng chip",
-    "true, sheet không có",
+    "range: cột khoảng định sẵn, dưới 1024 là Select, trong sheet là hàng chip; false ẩn, mảng { label, range(today) } thay danh sách",
+    "true; presentation sheet: false",
   ],
   [
     "showPresetName",
@@ -103,7 +104,7 @@ const COMPOSITION = `DatePicker (mode, size)
     ├── cột giờ Available times (times): Time slot group; mobile là Select
     ├── single: ô gõ ngày MM/DD/YYYY + nút Today
     └── chân: [ô từ – ô đến] · Cancel · Apply
-presentation="sheet": Drawer type sheet
+presentation="sheet" (auto: trên màn dưới 768): Drawer type sheet
 ├── single: Calendar ⇄ bước Select month (Wheel picker) · Cancel · Apply
 └── range: hàng Chip (presets) · các tháng xếp dọc, cuộn được · khoảng đang chọn, số ngày · Apply`
 
@@ -210,6 +211,14 @@ export default function DatePickerPage() {
             note="presentation sheet (Figma Date picker sheet): Bottom sheet cho di động. Một ngày: bấm tháng hoặc năm để cuộn chọn. Range: các tháng cuộn liền nhau, chân ghi khoảng và số ngày; presets là hàng chip."
           >
             <DatePickerSheetDemo />
+          </Section>
+          <Section
+            level={3}
+            id="auto"
+            title="Theo cỡ màn hình"
+            note="presentation auto: từ 768 là khung thả xuống, điện thoại là sheet, cùng nội dung (cột khoảng định sẵn thành hàng chip). Hợp với trang có người xem trên cả hai loại máy. Đang mở mà xoay máy thì khung giữ nguyên, lần mở sau mới đổi."
+          >
+            <DatePickerAutoDemo />
           </Section>
           <Section
             level={3}

@@ -50,6 +50,24 @@ function accepts(type: ts.Node | undefined, name: string, types: Types, seen = n
   return next(types.get(ref))
 }
 
+/** Mọi tên mà một tham số khai ra, kể cả khi tách ngay trong ngoặc. */
+function declared(name: ts.BindingName): string[] {
+  if (ts.isIdentifier(name)) return [name.text]
+  return name.elements.flatMap((e) => (ts.isOmittedExpression(e) ? [] : declared(e.name)))
+}
+
+/** Kết quả của một hàm không nhận gì từ tham số (vd tên đọc mà Field trả về) thì không phải props của nơi dùng. */
+function ownResult(from: ts.Expression | undefined, params: readonly ts.ParameterDeclaration[]): boolean {
+  if (!from || !ts.isCallExpression(from)) return false
+  const given = new Set(params.flatMap((p) => declared(p.name)))
+  let used = false
+  for (const argument of from.arguments)
+    each(argument, (n) => {
+      if (ts.isIdentifier(n) && given.has(n.text)) used = true
+    })
+  return !used
+}
+
 /** Nơi biến rest được tách ra khỏi props: những tên đã lấy ra và kiểu của props. */
 function origin(node: ts.Node, rest: string): { taken: Set<string>; type?: ts.TypeNode } | null {
   const split = (pattern: ts.ObjectBindingPattern) =>
@@ -68,6 +86,7 @@ function origin(node: ts.Node, rest: string): { taken: Set<string>; type?: ts.Ty
       if (!ts.isVariableStatement(statement)) continue
       for (const d of statement.declarationList.declarations) {
         const taken = ts.isObjectBindingPattern(d.name) ? split(d.name) : null
+        if (taken && ownResult(d.initializer, fn.parameters)) return null
         if (taken) return { taken, type: fn.parameters.find((p) => p.name.getText() === d.initializer?.getText())?.type }
       }
     }

@@ -362,15 +362,43 @@ test("block filter-bar-06, 08: Today, số ngày và khoảng ngày cùng một 
   await expect(count(page)).toHaveText("7 orders")
 
   await openView(page, "filter-bar-08", 393)
+  // Trên điện thoại Date picker mở thành sheet, khoảng định sẵn là hàng chip.
   await page.getByRole("button", { name: "Select dates" }).click()
-  await page.getByRole("combobox", { name: "Date ranges" }).click()
-  await page.getByRole("option", { name: "Last year" }).click()
-  await page
-    .getByRole("dialog", { name: "Choose dates" })
-    .getByRole("button", { name: "Apply" })
+  const sheet = page.getByRole("dialog", { name: "Select dates" })
+  await expect(sheet).toHaveAttribute("data-type", "sheet")
+  await sheet
+    .getByRole("group", { name: "Date ranges" })
+    .getByRole("button", { name: "Last year" })
     .click()
+  await sheet.getByRole("button", { name: "Apply" }).click()
   await expect(count(page)).toHaveText("4 orders")
 })
+
+// Lịch thả xuống cạnh nút không vừa màn hình điện thoại: ở đó nó là ngăn kéo từ dưới lên.
+for (const name of [
+  "dashboard-02",
+  "data-table-01",
+  "data-table-02",
+  "data-table-03",
+  "filter-bar-01",
+  "filter-bar-05",
+  "filter-bar-06",
+  "filter-bar-08",
+])
+  test(`block ${name}: lịch là ngăn kéo trên điện thoại, là khung cạnh nút trên máy tính`, async ({
+    page,
+  }) => {
+    const content = page.locator("[data-slot=date-picker-content]")
+    for (const [width, type] of [
+      [390, "sheet"],
+      [1280, null],
+    ] as const) {
+      await openView(page, name, width)
+      await page.locator("[data-slot=date-picker-trigger]").click()
+      await expect(content).toBeVisible()
+      expect(await content.getAttribute("data-type"), `${width} px`).toBe(type)
+    }
+  })
 
 test("block filter-bar-07: đổi tab giữ chữ đang tìm và bộ lọc", async ({
   page,

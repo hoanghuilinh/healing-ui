@@ -2,6 +2,30 @@
 
 Thay đổi của component phát hành qua registry `@healing` (cài bằng `npx shadcn add @healing/<tên>`). Component Stable: mọi thay đổi sau đều ghi ở đây (docs/components-plan.md F3).
 
+## 26/12/2026
+
+- **Điện thoại, màn cảm ứng**: mọi component đã thử lại bằng chạm, sửa những chỗ chỉ dùng được bằng chuột. Cập nhật `@healing/tokens` rồi cập nhật component đang dùng. Phần bạn tự ghép thì xem trang [Accessibility](https://healing-ui.vercel.app/docs/accessibility#touch).
+  - Chạm vào ô nhập không còn làm iPhone phóng to trang: chữ trong `input`, `textarea`, `select`, `contenteditable` là 16 px trên máy cảm ứng, kể cả thẻ bạn tự viết. Chiều cao component giữ nguyên; thẻ tự viết có chữ 14 px mà không đặt chiều cao thì cao thêm khoảng 4 đến 8 px. Muốn giữ cỡ nhỏ thì đặt thẳng số đo, ví dụ `text-[14px]`.
+  - Nội dung chờ rê chuột nay hiện được trên điện thoại: chạm vào tin để thấy nút của **Message** (nút cũng dễ chạm hơn), mũi tên của **Property field**, lời trích ở `testimonial-14`, `testimonial-15`.
+  - Tooltip không mở được bằng chạm, nên lời giải thích chuyển sang Popover có `openOnHover`: rê chuột, bấm, chạm đều mở. Đã đổi ở `data-table-01`, `contact-20`, `contact-28`, `pricing-03`, `pricing-20` và ví dụ của Tooltip, Input group, Metric, Date input.
+  - **Slider field**: chạm vào con số để gõ không còn làm giá trị nhảy theo chỗ chạm.
+- **Date picker** thêm `presentation="auto"`: khung cạnh nút trên máy tính, ngăn kéo từ dưới lên trên điện thoại. Mặc định vẫn là `dropdown`. Các block `dashboard-02`, `data-table-01` đến `03`, `filter-bar-01`, `05`, `06`, `08` đã dùng.
+- **Blocks trên điện thoại** có đủ nội dung như trên máy tính:
+  - `contact-20`, `contact-28`: địa chỉ văn phòng thành danh sách khi bản đồ không đủ chỗ.
+  - `log-in-07`, `sign-up-04`: link đăng nhập SAML SSO.
+  - Mười bốn block danh sách bài viết (`blog-02` đến `07`, `09` đến `15`, `17`): đủ bài, trước đây chỉ có 3 đến 6.
+  - `blog-post-05`: hàng nút chia sẻ. `blog-post-09`: ô đăng ký bản tin.
+  - `pricing-03`, `pricing-20`: lời giải thích từng tính năng.
+  - `filter-bar-01` đến `08`, `bulk-action-bar-01`: phần của cột bị bớt nằm dưới tên hàng.
+  - `features-13`, `hero-41`, `hero-42`: trình phát có thanh tua.
+- **Video player**: bật toàn màn hình thì cỡ nào cũng đủ nút như `size="lg"`, vì trên điện thoại đó là lúc cần tua và chỉnh tốc độ.
+- **Khung nổi mở từ bên trong một vùng khác**: bấm hay gõ phím trong Popover, Menu mở từ Input group, nhãn của Field, Message, Carousel, Questionnaire, dòng vuốt của List không còn tác động tới vùng đó.
+  - **Carousel**: Tabs, Radio, Menu đặt trong slide dùng phím mũi tên trước, sau đó mới tới đổi slide.
+  - **Input group**: Checkbox đặt trong addon giữ focus sau khi bấm. Select trong addon lấy cỡ chữ của nhóm.
+- Mới trong `lib/media-query`: `matchesMedia(query)` đọc bề rộng màn đúng lúc người dùng bấm.
+- `@healing-icons/react` 1.0.13: `FaceSadIcon` vẽ lại đúng mặt buồn (bản cũ là mặt đang hát). Trong các icon component đang dùng, 11 icon khác chỉnh nét rất nhẹ. Cập nhật bằng `npm install @healing-icons/react@latest`.
+- `filter-bar-01`, `03` đến `08`: icon ở đầu ngăn lọc dùng phần có sẵn của Drawer nên không cần Featured icon nữa. Mô tả của mọi block trong registry nay là tiếng Việt.
+
 ## 25/12/2026
 
 - **Chữ dài, bản dịch dài**, ở mọi component: nhãn dài hơn khung không còn tràn ra ngoài, đè lên phần bên cạnh hay bị cắt giữa chữ. Mỗi component đã thử với một câu dài và một từ không ngắt được, trong khung 240 px và trên màn 320 px. Cập nhật `@healing/tokens` rồi cập nhật component đang dùng.

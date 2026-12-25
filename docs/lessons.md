@@ -509,3 +509,24 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **"Không còn animation nào chạy" chưa phải là đã đứng yên.** Ngăn kéo có một nhịp trước khi bắt đầu trượt (`data-starting-style`): máy CI chậm đo đúng nhịp đó. `settled()` nay chờ hết nhịp này và đòi hai lần đo liền nhau giống nhau.
 - **"networkidle" không có nghĩa là React đã gắn xong.** Phần nằm trong `Suspense` gắn sau cùng. Test so "trước và sau khi JavaScript chạy" đo lúc đó thì so HTML của máy chủ với chính nó, luôn xanh. Chờ tới khi mọi phần có `__reactFiber` rồi mới đo.
 - **Đếm chỗ phá thử từ dữ liệu, không cộng dồn các đợt.** Cộng dồn ra 164, đếm lại chỉ có 152 chỗ khác nhau.
+
+## 26/12/2026: thử bằng ngón tay
+
+- **Test chỉ dùng chuột thì không thấy lỗi của điện thoại.** Chạy lại cả bộ test với `tap()` thay `click()` lộ ra con số của Slider field nhảy khi chạm, lời trích không mở được, nút của Message bắt nhầm cú chạm. Bộ chuyển đổi chỉ là một tệp thay `@playwright/test`.
+- **Nội dung chờ rê chuột là nội dung không có trên điện thoại.** Tailwind v4 đặt `hover:` trong `@media (hover: hover)`, Tooltip của Base UI không mở bằng chạm. Quét class ẩn cho tới khi rê, và hỏi từng Tooltip: đây là tên của nút hay là thông tin?
+- **So cái nhìn thấy được ở máy tính và điện thoại cho mọi block.** 31 trong 437 block thiếu nội dung trên điện thoại vì code theo đúng bản vẽ mobile. Bản vẽ là hình tĩnh, vẽ ít mục cho gọn; code thì không được giấu.
+- **So các biến thể trong Figma với nhau trước khi ghi "khác Figma".** Bản mobile thiếu link SSO hay ô đăng ký là Figma vẽ thiếu, thì vẽ thêm.
+- **Property có trong Figma chưa chắc làm gì.** 113 lớp mất liên kết với property của set, bật tắt không thấy gì. `scan-variants.js` tìm được; sau khi nhân bản hay chuyển biến thể sang set khác thì chạy lại.
+- **Vẽ thêm biến thể thì xem đủ mọi trạng thái, kể cả focus.** Vòng focus của 64 thẻ có ảnh bị khung cắt mất.
+- **Sự kiện của React nổi lên theo cây component, xuyên qua portal.** Khung nghe bấm hay phím phải hỏi `event.currentTarget.contains(event.target)`; phím thì nghe ở pha nổi lên và bỏ qua khi `defaultPrevented`.
+- **Phần tử `opacity-0` vẫn nhận chạm.** Đang ẩn thì thêm `pointer-events-none`.
+- **Đổi cả cây theo media query là gỡ nút ra rồi vẽ lại.** Cú bấm sớm, focus đều mất. Giữ một nút, chỉ đổi phần nổi, và đọc bề rộng lúc bấm (`matchesMedia`). Nhánh điều kiện đổi thẻ bọc cũng gây đúng lỗi này.
+- **Trình duyệt thử có chuột ảo ở góc 0,0.** Sau một cú chạm nó gửi `mouseout`, điện thoại thật không gửi. Xem trình duyệt có tự gửi sự kiện không rồi hãy gọi là lỗi.
+- **Ảnh chụp cả trang của Playwright tắt chế độ cảm ứng.** Muốn ảnh cảm ứng thì đặt khung nhìn cao bằng trang, hoặc dùng `clip`. Nhìn ảnh phải thấy đúng chế độ đang cần.
+- **Context mới trong một test nhận cả `test.use`.** Cần máy không cảm ứng thì ghi rõ `hasTouch: false, isMobile: false`.
+- **Luật kiểm mới phải thử trên chỗ có lỗi thật.** Bản đầu của `hover-only` bỏ sót Tree view và báo nhầm lớp bóng của Button.
+- **Thử phá code ở thư mục khác thì cài đúng phiên bản thư viện của nhánh, và chạy test một lần trên mã chưa sửa.** Đợt trước một thư mục thử còn Base UI 1.9, phải chạy lại mới biết chỗ đỏ là do test bắt được.
+- **Công cụ ghi cứng thư mục thì chạy ở nơi khác vẫn báo "đạt".** Kết quả phải nói đã xét bao nhiêu tệp; 0 tệp là hỏng.
+- **Quét file Figma lớn thì canh giờ ở vòng lặp trong cùng.** Một trang nặng (Badge) đủ làm cả lượt quá 60 giây.
+- **Sửa mô tả thì so ngôn ngữ của mọi mô tả cùng loại.** 88 block còn mô tả tiếng Anh trong registry trong khi trang docs đã tiếng Việt.
+

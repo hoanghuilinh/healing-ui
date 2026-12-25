@@ -22,8 +22,6 @@ import {
 // (đệm 24 24 40, khe 32). Nhóm tính năng cách 40, nhóm đầu không tiêu đề; tiêu đề nhóm trải cả hàng.
 // Dòng cao 64 xen kẽ nền bg-secondary. Cột gói nổi bật (Business) có viền brand 2, bo 16, bao cả chân (đệm 32 24).
 // Dưới desktop: từng gói xếp dọc canh trái (giá Display lg, mobile 36/44), bảng tràn rộng dòng cao 56, nhóm cách 32, mỗi gói cách 64.
-// Khác Figma mobile: Figma bỏ Tabs ở Header section và nút help ở tên tính năng; code giữ cả hai để đổi giá, đọc giải thích được trên
-// điện thoại (chạm là mở).
 
 type Billing = "monthly" | "annual"
 

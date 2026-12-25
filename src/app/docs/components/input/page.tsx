@@ -153,7 +153,8 @@ export default function InputPage() {
           <li>Viền vẽ bằng inset-ring 1px, focus lên 2px border-brand kèm bóng focus-ring; shadcn dùng ring 3px mờ.</li>
           <li>Focus hiện cả khi bấm chuột (focus thay cho focus-visible) như Figma state=focused.</li>
           <li>Chỉ đọc có nền bg-secondary; shadcn để nguyên như ô thường.</li>
-          <li>Không style ô chọn file (file:); chọn file sẽ là component riêng.</li>
+          <li>Không style ô chọn file (file:); chọn file dùng File upload.</li>
+          <li>Chữ trong ô 16 px trên máy cảm ứng (dòng 24 px, chiều cao ô không đổi) để iPhone không phóng to trang. shadcn chỉ dùng chữ 16 px khi màn hẹp hơn 768 px, nên iPhone xoay ngang vẫn bị phóng to; Healing đổi theo loại màn hình.</li>
         </>
       }
       shadcnMap={INPUT_SHADCN_MAP}
@@ -163,6 +164,7 @@ export default function InputPage() {
           <li>Không có prop state: hover, focus, khoá, chỉ đọc theo trạng thái thật của thẻ input.</li>
           <li>Không có prop destructive: lỗi qua aria-invalid hoặc Field đang lỗi; không có icon lỗi trong ô.</li>
           <li>Nhãn, chữ gợi ý không nằm trong Input (Figma bật showLabel, showHint): dùng Label và Field.</li>
+          <li>Trên máy cảm ứng, chữ người dùng gõ là 16 px ở mọi cỡ; Figma vẽ xs, sm 14 px như trên máy tính.</li>
         </>
       }
     />

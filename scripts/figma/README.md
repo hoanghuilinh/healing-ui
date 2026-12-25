@@ -41,6 +41,14 @@ Chạy qua MCP `use_figma` trên file [HL] Design System (`RCHSdihNFoRAU45jXRv6J
 2. Có mục nào thì gắn lại: `figma.variables.setBoundVariableForPaint({ ...paint, color: <giá trị của biến> }, "color", biến)` rồi gán lại cả mảng `fills`, `strokes`. Sửa ở component gốc, instance tự theo.
 3. Lý do: lớp gắn biến bằng script có thể giữ màu lúc gắn (trắng, đen), Figma vẽ theo màu đó dù bảng thuộc tính vẫn ghi đúng tên biến (CS-341: nút Secondary viền đen, Card mất khung). Chạy sau mỗi đợt gắn biến bằng script.
 
+## Quét biến thể
+
+1. Chạy `scan-variants.js` theo từng nhóm trang (đổi `FROM`, `TO`; chỉ đọc). Nhóm vừa một lượt, đo ngày 26/12/2026: 9 đến 26, 28 đến 50, 51 đến 72, 73 đến 95, 96 đến 143; trang Badge (27) chạy riêng.
+2. `unused`: property không nối với lớp nào, đổi không thấy gì. Nối lại; nếu thừa thì ghi FIGMA_FEEDBACK (xoá property là việc của Linh).
+3. `partial`: property ăn ở biến thể này mà không ăn ở biến thể khác có cùng lớp. Xem từng mục: hoặc nối lại, hoặc là chủ ý (nút chỉ có icon thì không cần hiện icon, trạng thái không tải thì không cần chữ khi tải).
+4. `overflow`: chữ, instance tràn khỏi khung của biến thể, kèm số px. Chủ ý khi là khung nổi (Tooltip, menu đang mở), chữ dưới tay kéo của Slider.
+5. Lý do: 34 instance của Cell đã tắt `showDivider` mà kẻ vẫn hiện, vì property không nối với lớp nào (CS-347).
+
 ## Quét description bị mã hoá lặp
 
 1. Chạy nguyên `scan-descriptions.js` (chỉ đọc; quét mọi component, variant và style).

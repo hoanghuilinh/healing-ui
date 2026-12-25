@@ -31,7 +31,7 @@ Trang so Figma và code (icon=featured-icon: center, left × default, error × s
 
 ## Thêm cỡ xs (23/12/2026)
 
-Dùng trong menu, popover: Figma Multi-select state=no-results (Featured icon sm, tiêu đề Text sm Semibold, mô tả Text sm, khe 12, 2, 12) và Filter dropdown menu state=empty (canh trái, không icon, Button xs). Set Empty state trong Figma chưa có size xs.
+Dùng trong menu, popover: Figma Multi-select state=no-results (Featured icon sm, tiêu đề Text sm Semibold, mô tả Text sm, khe 12, 2, 12) và Filter dropdown menu state=empty (canh trái, không icon, Button xs). Set Empty state có size xs từ 26/12/2026 (CS-347), chỉ ở icon=featured-icon, hàng nút nằm ngang.
 Ở xs hàng nút luôn nằm ngang, không trải hết khung (menu và popover hẹp như nhau ở mọi màn hình). Các cỡ khác: Button trải ngang trên điện thoại, Link đứng giữa theo `align`.
 
 ## Nền hoa văn và các hình đầu khác (24/12/2026)
@@ -40,7 +40,7 @@ Claude tự duyệt theo A13. Đo `.Empty state pattern` 18134:5174 và Empty st
 
 | Figma (sm · md · lg) | Code | Ghi chú |
 |---|---|---|
-| khung vuông 160 · 176 · 208 | `EmptyStatePattern` trong `EmptyStateMedia` | cỡ theo `size` của EmptyState; xs không có trong Figma, dùng số đo sm |
+| khung vuông 160 · 176 · 208 | `EmptyStatePattern` trong `EmptyStateMedia` | cỡ theo `size` của EmptyState; xs của Figma chỉ có icon=featured-icon, code dùng số đo sm |
 | 4 đường kẻ ở 1/4 và 3/4, border-secondary 60% | một `path` | |
 | vòng ngoài nét đứt 4 · 4, cách mép 4 | `circle` có `pathLength` bội của 8 | nét đứt khép kín, bản vẽ có một chỗ nối lệch |
 | vòng giữa 109 · 120 · 141; đĩa bg-primary 70 · 77 · 92 | hai `circle` | |

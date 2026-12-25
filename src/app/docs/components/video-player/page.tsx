@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Video player" }
 
 const PROPS = [
   ["label", "tên nhóm điều khiển (bắt buộc), ví dụ tiêu đề video", ""],
-  ["size", "sm 320 (phát, âm lượng, toàn màn hình) · md 560 (thêm thời gian, thanh tiến độ) · lg 720 (thêm thanh âm lượng, tốc độ, AirPlay); 16:9, co theo khung cha; khung hẹp thì ẩn thanh âm lượng, rồi giờ còn lại", "md"],
+  ["size", "sm 320 (phát, âm lượng, toàn màn hình) · md 560 (thêm thời gian, thanh tiến độ) · lg 720 (thêm thanh âm lượng, tốc độ, AirPlay); 16:9, co theo khung cha; khung hẹp thì ẩn thanh âm lượng, rồi giờ còn lại. Toàn màn hình thì mọi cỡ đều đủ nút như lg", "md"],
   ["showOverlayAction", "nút phát 64 giữa khung khi đang dừng", "true"],
   ["showActionsBar", "thanh điều khiển dưới; đang phát mà 3 giây không động tới thì ẩn", "true"],
   ["thumbnails", "ảnh xem trước khi trỏ hoặc kéo trên thanh tiến độ: địa chỉ tệp WebVTT (ảnh riêng hoặc ô của ảnh ghép #xywh=x,y,rộng,cao), hoặc hàm (seconds) => địa chỉ ảnh. Không có thì chỉ hiện giờ", ""],
@@ -78,7 +78,7 @@ export default function VideoPlayerPage() {
       comparison={<ComparisonList current="video-player" items={COMPARE} />}
       examples={
         <>
-          <Section level={3} id="size" title="Size" note="sm chỉ có phát, âm lượng, toàn màn hình; md thêm thời gian và thanh tiến độ; lg thêm thanh âm lượng, tốc độ (và AirPlay trên Safari).">
+          <Section level={3} id="size" title="Size" note="sm chỉ có phát, âm lượng, toàn màn hình; md thêm thời gian và thanh tiến độ; lg thêm thanh âm lượng, tốc độ (và AirPlay trên Safari). Bật toàn màn hình thì cỡ nào cũng đủ nút như lg.">
             <div className="flex w-full flex-col items-start gap-4xl">
               <VideoDemo size="sm" captions={false} />
               <VideoDemo size="md" />

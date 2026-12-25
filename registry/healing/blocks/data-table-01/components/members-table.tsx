@@ -262,6 +262,7 @@ export function MembersTable() {
           ) : null}
           <DatePicker
             mode="range"
+            presentation="auto"
             size="sm"
             today={TODAY}
             placeholder="Date added"

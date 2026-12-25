@@ -17,9 +17,9 @@ import {
 // ghim văn phòng, ba kênh liên hệ chữ giữa.
 // Đệm trên dưới 96 (mobile 64), khung 1280 lề 20 (mobile 16). Badge lg outline-pill brand cách tiêu đề 16, tiêu đề Display md,
 // mô tả Text xl (mobile lg) cách 20 (mobile 16); các khối cách 64 (mobile 48).
-// Bản đồ (.Vector map) 1024x488 giữa khung, chỉ hiện từ desktop. Khác Figma: tablet và mobile của Figma bỏ bản đồ nên không còn địa chỉ
-// nào, dù mô tả mời khách ghé; code viết địa chỉ thành danh sách. Lưới chấm 184 x 87, bước 5,578 x
-// 5,572, chấm bán kính 1,86 màu border-primary; dữ liệu nén theo hàng (mỗi đoạn 4 ký tự base36: cột đầu, số chấm) từ SVG 1,47MB của Figma.
+// Bản đồ (.Vector map) 1024x488 giữa khung, chỉ hiện từ desktop; hẹp hơn thì thay bằng danh sách văn phòng: tên Text md Semibold, địa chỉ
+// Text md cách 2, chữ giữa, các mục cách 20 (tablet 3 cột, cách 32). Lưới chấm 184 x 87, bước 5,578 x 5,572, chấm bán kính 1,86 màu
+// border-primary; dữ liệu nén theo hàng (mỗi đoạn 4 ký tự base36: cột đầu, số chấm) từ SVG 1,47MB của Figma.
 // Ghim (.Map location marker) 40x40: ba vòng fg-brand-secondary (ngoài 48 mờ 10%, giữa 28 mờ 20%, tâm 8); là nút có nhãn, mở Popover
 // tên văn phòng và địa chỉ khi rê chuột, bấm hoặc chạm (Figma vẽ Tooltip stroke có cờ quốc gia: Tooltip không mở được bằng chạm, code bỏ cờ).
 // Kênh (.Contact text text-only-center-aligned): tên Text lg Semibold, mô tả Text md cách 4, link md cách 20 (mobile 16); 3 cột

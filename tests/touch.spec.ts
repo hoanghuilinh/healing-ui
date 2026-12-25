@@ -94,6 +94,31 @@ test.describe("điện thoại", () => {
     await expect(panel).toHaveCSS("opacity", "0")
   })
 
+  test("message: focus sang ô khác thì cụm thao tác ẩn; cú chạm mà nơi dùng đã xử lý thì tin để yên", async ({
+    page,
+  }) => {
+    await open(page, "/review/nested-events")
+    const lan = page.getByRole("article", { name: "Lan" })
+    const text = lan.getByText("Is the checkout ready?")
+    const tap = () => text.tap({ position: { x: 20, y: 18 } })
+    await tap()
+    await expect(lan).toHaveAttribute("data-tapped")
+    // Nút Trả lời thường đưa focus xuống ô soạn tin.
+    await page
+      .getByRole("textbox")
+      .first()
+      .evaluate((el) => (el as HTMLElement).focus())
+    await expect(lan).not.toHaveAttribute("data-tapped")
+
+    await text.evaluate((el) =>
+      el.addEventListener("click", (e) => e.preventDefault(), { once: true })
+    )
+    await tap()
+    // Cú chạm đầu bị bỏ qua thì cú thứ hai mới mở cụm.
+    await tap()
+    await expect(lan).toHaveAttribute("data-tapped")
+  })
+
   test("property field: ô chọn luôn có mũi tên", async ({ page }) => {
     await open(page, "/docs/components/property-field")
     const panel = page.getByRole("region", { name: "Thuộc tính task" })

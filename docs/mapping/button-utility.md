@@ -29,4 +29,4 @@
 
 Claude tự duyệt theo A13. Trang so Figma và code (3 hierarchy × 4 cỡ, hover, focused, disabled): https://claude.ai/artifact/BZ1jjucKPWbbm3Pk5SaAsZ
 - Khớp từng pixel, không đổi code.
-- Help icon (Figma 1054:13, icon 16 không khung): giữ ghép ButtonUtility 4xs tertiary + Tooltip để có vòng focus và vùng bấm 24.
+- Help icon (Figma 1054:13, icon 16 không khung): giữ ghép ButtonUtility 4xs tertiary + Popover có `openOnHover` (trước 26/12/2026 là Tooltip) để có vòng focus và vùng bấm 24.

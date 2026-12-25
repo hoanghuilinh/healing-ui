@@ -2224,8 +2224,8 @@ const BLOG_POSTS: {
     desk: 4411,
     header: 1189,
     blocks: [58, 224, 580, 112, 320, 364, 80, 224, 80, 252, 580, 252],
-    // Khác Figma mobile (4499): điện thoại cũng có hàng nút chia sẻ, cao 40, cách 24.
-    mob: 4499 + 64,
+    // Mobile: hàng nút chia sẻ xuống dưới hàng tác giả, cách 32 như Figma.
+    mob: 4571,
   },
   {
     name: "blog-post-06",
@@ -2263,8 +2263,7 @@ const BLOG_POSTS: {
     blocks: [
       120, 32, 98, 224, 580, 112, 358, 364, 80, 224, 80, 252, 1028, 252, 538, 0,
     ],
-    // Khác Figma mobile (5466): điện thoại cũng có ô đăng ký bản tin.
-    mob: 5466 + 176,
+    mob: 5642,
   },
   {
     name: "blog-post-10",
@@ -3626,15 +3625,11 @@ test("block contact-19, contact-20: cao khớp Figma; ghim văn phòng mở đ�
   await expect(
     world.getByRole("group", { name: "Office locations" })
   ).toBeHidden()
-  // Khác Figma mobile (698, không có địa chỉ nào): bản đồ nhường chỗ cho danh sách văn phòng.
+  // Điện thoại: bản đồ nhường chỗ cho danh sách văn phòng.
   const offices = world.getByRole("list", { name: "Office locations" })
   await expect(offices.getByRole("listitem")).toHaveCount(9)
   await expect(offices).toContainText("100 Smith Street")
-  expect(
-    Math.round(
-      (await world.boundingBox())!.height - (await offices.boundingBox())!.height
-    )
-  ).toBe(698 + 48)
+  expect(Math.round((await world.boundingBox())!.height)).toBe(1380)
   await page.goto("/view/contact-19")
   expect(Math.round((await center.boundingBox())!.height)).toBe(1206)
 })
@@ -4578,8 +4573,7 @@ test("block log-in-05 đến 08: cột 360 cao đúng Figma, thanh trên log-in-
   const cases: [string, number, number, number, number][] = [
     ["log-in-05", 96, 604, 48, 566],
     ["log-in-06", 96, 439, 48, 449],
-    // Khác Figma mobile (658): điện thoại cũng có link SAML SSO, cao 20, cách 32.
-    ["log-in-07", 168, 608, 48, 658 + 52],
+    ["log-in-07", 168, 608, 48, 710],
     ["log-in-08", 96, 690, 48, 662],
   ]
   for (const [name, top, h, mTop, mH] of cases) {
@@ -5689,8 +5683,7 @@ test("block contact-27, 28: đầu trang Liên hệ có bản đồ đúng Figma
   // [tên, desktop: [header, phần dưới], [x, đỉnh, rộng, cao] bản đồ; mobile: [header, phần dưới]] theo Figma.
   const cases: [string, number[], number[], number[]][] = [
     ["contact-27", [342, 696], [100, 342, 1240, 400], [276, 896]],
-    // Khác Figma mobile (432): bản đồ nhường chỗ cho danh sách 9 văn phòng.
-    ["contact-28", [342, 748], [208, 342, 1024, 488], [320, 432 + 682]],
+    ["contact-28", [342, 748], [208, 342, 1024, 488], [320, 1114]],
   ]
   const measure = () =>
     page.evaluate(() => {

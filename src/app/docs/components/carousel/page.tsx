@@ -229,6 +229,7 @@ export default function CarouselPage() {
           <li>shadcn dùng Embla; Healing cuộn bằng CSS scroll-snap, không thêm thư viện. <code>orientation</code> giữ như shadcn; tự chạy là prop <code>autoPlay</code> kèm nút CarouselPlayPause thay cho plugin Embla Autoplay.</li>
           <li><code>opts</code> thay bằng prop <code>loop</code>; <code>setApi</code> trả API gọn (selected, count, scrollTo, scrollPrevious, scrollNext).</li>
           <li>Nút Trước, Sau nằm trong vùng hiển thị (Figma), không ra ngoài như shadcn; thêm CarouselIndicators và size.</li>
+          <li>Tabs, Radio, Menu đặt trong slide được dùng phím mũi tên trước; shadcn luôn đổi slide.</li>
         </>
       }
       figmaDiff={

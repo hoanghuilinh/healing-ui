@@ -66,6 +66,7 @@ export function TableToolbar({
       <div className="flex w-full flex-wrap items-center gap-xl @6xl:w-auto @6xl:min-w-0 @6xl:flex-1 @6xl:flex-nowrap @6xl:justify-end">
         <DatePicker
           mode="range"
+          presentation="auto"
           size="sm"
           today={TODAY}
           placeholder={dateLabel}

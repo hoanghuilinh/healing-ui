@@ -40,18 +40,18 @@ Một dòng: padding spacing-xl 12 / spacing-md 8, cao 32, rộng theo chữ, ch
 
 ## Help icon (Figma 1054:13)
 
-Claude tự duyệt theo A13 (17/12/2026). Help icon không thành component riêng (bảng mapping ghi "gộp"): ghép từ component có sẵn.
+Claude tự duyệt theo A13 (17/12/2026; đổi từ Tooltip sang Popover ngày 26/12/2026). Help icon không thành component riêng (bảng mapping ghi "gộp"): ghép từ component có sẵn. Figma vẽ Tooltip; code dùng Popover có `openOnHover`, vì Tooltip của Base UI không mở bằng chạm nên người dùng điện thoại không đọc được lời giải thích ([docs Base UI](https://base-ui.com/react/components/tooltip) cũng khuyên vậy). Mô tả của set Help icon trong Figma đã ghi theo (CS-347).
 
 | Figma Help icon | Code |
 |---|---|
 | icon circle-question 16 | `ButtonUtility size="4xs" hierarchy="tertiary" icon={<CircleQuestionIcon />}` |
-| `open` | Tooltip tự mở khi rê chuột, focus |
-| `description` | `TooltipContent description` |
-| `tooltip` (top-no-arrow, top-arrow, top-right, top-left, bottom, right, left) | `TooltipContent arrow` + `side` + `align` |
+| `open` | `PopoverTrigger openOnHover`: rê chuột, bấm, chạm, Enter đều mở |
+| `description` | `PopoverDescription` (nhãn là `PopoverTitle`) |
+| `tooltip` (top-no-arrow, top-arrow, top-right, top-left, bottom, right, left) | `PopoverContent side` + `align`; Popover không có mũi tên |
 | `state` focused | focus-visible của nút |
-| Nội dung dài, có link | `Popover` (Toggletip), mục Toggletip trang Tooltip |
+| Nội dung dài, có link | Bỏ `openOnHover` (Toggletip): khung chỉ mở khi bấm, không tự đóng lúc đang đọc. Mục Toggletip trang Tooltip |
 
-A11y: `accessibleLabel` = "Trợ giúp: " + nhãn; lời giải thích đặt thêm ở `aria-description` (Tooltip của Base UI không nối aria-describedby). Vùng bấm 20 mở rộng ra 24 bằng lớp `after` (WCAG 2.5.8).
+A11y: `accessibleLabel` = "Trợ giúp: " + nhãn; khung có tiêu đề và mô tả nên trình đọc đọc được khi mở. Vùng bấm 20 mở rộng bằng lớp `after`: 24 với chuột (WCAG 2.5.8), 40 trên màn cảm ứng.
 
 ## Màn hẹp (25/12/2026, Claude tự duyệt theo A13)
 

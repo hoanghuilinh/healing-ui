@@ -153,6 +153,7 @@ export default function NativeSelectPage() {
         <>
           <li>Có size xs, sm, md, lg như Select (shadcn sm, default) để đứng cạnh Input, Select cùng hàng.</li>
           <li>Thẻ select bọc Base UI Field.Control: FieldLabel tự gắn nhãn, Field invalid tự tô lỗi.</li>
+          <li>Chữ 16 px trên máy cảm ứng: iPhone phóng to trang cả khi chạm vào thẻ select có chữ nhỏ hơn.</li>
         </>
       }
       shadcnMap={NATIVE_SELECT_SHADCN_MAP}

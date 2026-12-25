@@ -14,7 +14,7 @@ import { useLabels } from "@/registry/healing/lib/labels"
 import { smoothScroll, useReducedMotion } from "@/registry/healing/lib/media-query"
 import { cn } from "@/registry/healing/lib/utils"
 
-// Carousel theo Figma Carousel 17010:24574, Carousel image 1253:237, Pagination dot group 1111:38
+// Carousel theo Figma Carousel 17010:24574, Pagination dot group 1111:38
 // (docs/mapping/carousel.md).
 // Khung shadcn (Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext) nhưng không dùng Embla:
 // cuộn ngang bằng CSS scroll-snap (vuốt, cuộn bằng bàn di có sẵn), không thêm thư viện.

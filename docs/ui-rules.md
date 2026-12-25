@@ -60,7 +60,7 @@ Figma là chuẩn cho tên component, property, giá trị (AI Guide spec 6 mụ
 ## B4. Trợ năng (mục tiêu: axe 0 lỗi, WCAG 2.2 AA)
 
 - Mọi phần tử tương tác có focus ring nhìn thấy được, dùng token `focus-ring` (`--color-focus-ring`, alias shadcn `--ring`); trên nền đậm dùng `focus-ring-inverse`, lỗi dùng `focus-ring-error` (theo effect style `Focus rings/*` của Figma).
-- Vùng chạm tối thiểu 24x24px (khuyến nghị 44x44px trên cảm ứng).
+- Vùng chạm tối thiểu 24x24px (khuyến nghị 44x44px trên cảm ứng). Hình nhỏ hơn thì mở rộng vùng bấm bằng lớp `after`, riêng màn cảm ứng rộng thêm bằng `pointer-coarse:after:` (mẫu: Message action, Help icon); hai vùng cạnh nhau không đè lên nhau.
 - Tiêu đề trong docs không nhảy cấp. Khung code, bảng cuộn được thì có `tabIndex={0}`.
 - Tôn trọng `prefers-reduced-motion`. Trong JavaScript dùng `smoothScroll()`, `reducedMotion()`, `useReducedMotion()` của `lib/media-query`, không tự gọi `matchMedia` hay viết `behavior: "smooth"` (check:rules chặn).
 - Component nhập liệu nhiều phần dùng `lib/field-scope` (25/12/2026): `FieldOwner` cho component giữ giá trị (nút mở lịch, bảng màu), `FieldSide` cho ô gõ, `FieldPart` cho phần có tên riêng, `useFieldDisabled` để khoá theo Field và FieldSet. Component mới thêm một ô vào `src/app/review/field-controls/cases.tsx` và một dòng vào `tests/field-controls.spec.ts`: test tự kiểm tên, gợi ý, bấm nhãn, giá trị gửi, khoá, lỗi, bắt buộc.
@@ -124,3 +124,17 @@ Hai bố cục (rộng, hẹp) của component lớn:
 - Biến của bàn phím luôn có giá trị mặc định: `var(--visible-height, 100dvh)`. Không đặt transition lên `top`, `max-height`, `padding` tính theo bàn phím: ô đang gõ được đo ngay sau khi đổi.
 - Đầu và chân đứng yên chỉ khi còn đủ chỗ cho phần giữa. Khoảng thấy dưới 24rem, màn ngang dưới 20rem (`in-data-short:`) thì cả khối cuộn chung.
 - Khung mới có ô nhập: thêm một ca vào `/review/dialog-keyboard` và `tests/dialog-keyboard.spec.ts`. `tests/virtual-keyboard.ts` giả bàn phím ảo vì Chromium không có.
+
+## B10. Rê chuột và chạm (26/12/2026, Claude tự duyệt theo A13)
+
+Điện thoại không có rê chuột. Mọi thứ chỉ thấy khi rê chuột thì người dùng điện thoại không bao giờ thấy, và test chạy bằng chuột không báo.
+
+- Nội dung ẩn chờ rê chuột phải có cách hiện khác trong cùng danh sách class: `[@media(hover:none)]:<class hiện>` (luôn hiện khi máy không rê chuột được), hoặc chạm để bật bằng `data-tapped` (mẫu: Message). `focus` thôi chưa đủ. `check:rules` (module hover-only) chặn chỗ thiếu.
+- Dùng `[@media(hover:none)]:` cho việc hiện nội dung, vì Tailwind đặt `hover:` trong `@media (hover: hover)`. `pointer-coarse:` để đổi kích thước: chữ trong ô, vùng bấm.
+- Phần đang ẩn bằng `opacity-0` vẫn nhận chạm: thêm `pointer-events-none` cho tới khi hiện.
+- Tooltip chỉ mang tên và phím tắt của nút, vì Base UI không mở Tooltip bằng chạm. Lời giải thích, dữ liệu dùng Popover có `openOnHover` (rê chuột, bấm, chạm, Enter đều mở); nội dung dài hoặc có link thì bỏ `openOnHover`; điều bắt buộc phải đọc thì viết thẳng ra.
+- Chữ người dùng gõ tối thiểu 16 px trên máy cảm ứng, nếu không iPhone phóng to cả trang khi chạm vào ô. Quy tắc nằm trong tokens (`typography.css`), component không tự làm. Chữ đứng cùng khung với ô (tiền tố, đơn vị, Select trong ô) thêm `pointer-coarse:text-md` cho bằng chữ trong ô. Chiều cao component không đổi. `tests/typed-fields.spec.ts` kiểm từng component, `tests/reflow.spec.ts` kiểm mọi trang ở 320, 390 và 844 px.
+- Điện thoại có đủ nội dung và thao tác như máy tính. Được đổi cách bày (bảng thành danh sách, menu gom vào ngăn kéo) và bỏ hình trang trí; không được bỏ địa chỉ, giá, link, nút. Bản mobile trong Figma là hình tĩnh: vẽ ít mục hơn không có nghĩa là phần còn lại không cần, và thiếu thứ cần thì sửa cả Figma.
+- Khung đổi theo màn (khung nổi trên máy tính, ngăn kéo trên điện thoại): giữ một nút mở duy nhất, chỉ đổi khung, chọn khung lúc bấm bằng `matchesMedia` (`lib/media-query`). Đổi cả cây theo `useMediaQuery` thì nút bị dựng lại sau khi JavaScript chạy: mất lần bấm sớm, mất focus (mẫu: Date picker `presentation="auto"`).
+- Sự kiện React đi qua portal: vùng nghe bấm, phím hoặc kéo của nội dung bên trong (nhãn, ô có addon, Carousel, hàng vuốt) phải bỏ qua sự kiện từ khung nổi mở ra ở trong đó, bằng `event.currentTarget.contains(event.target)`. Phím mũi tên thuộc về component bên trong trước: nghe ở pha nổi lên và bỏ qua khi `event.defaultPrevented`. `tests/nested-events.spec.ts` giữ việc này.
+- Component mới có hover, kéo hoặc khung nổi thì thêm một ca vào `tests/touch.spec.ts`.

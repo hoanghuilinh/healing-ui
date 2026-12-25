@@ -327,6 +327,12 @@ export default function Page() {
           />
         </div>
       </Case>
+      <Case name="Date picker auto">
+        <div className="flex flex-wrap gap-xl">
+          <DatePicker presentation="auto" today={TODAY} placeholder="Day" />
+          <DatePicker presentation="auto" mode="range" today={TODAY} />
+        </div>
+      </Case>
       <Case name="Vietnamese">
         <LabelsProvider locale="vi-VN" labels={LABELS_VI}>
           <TimePicker aria-label="Giờ hẹn" />

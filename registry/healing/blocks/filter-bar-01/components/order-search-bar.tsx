@@ -57,6 +57,7 @@ export function OrderSearchBar() {
         >
           <DatePicker
             mode="range"
+            presentation="auto"
             size="sm"
             today={TODAY}
             value={dates}
