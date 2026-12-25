@@ -35,6 +35,15 @@ test("bấm vào chữ của tooltip mở từ phần cuối ô nhập: ô khôn
   await expect(page.getByRole("textbox", { name: "Email" })).not.toBeFocused()
 })
 
+test("bấm trong khung tự dựng bằng createPortal từ phần cuối ô nhập: ô không nhận focus", async ({
+  page,
+}) => {
+  await open(page)
+  await page.getByRole("button", { name: "Email rules" }).click()
+  await page.getByText("Work email only").click()
+  await expect(page.getByRole("textbox", { name: "Email" })).not.toBeFocused()
+})
+
 test("Checkbox trong phần đầu ô nhập: bấm hay Space đều giữ focus ở Checkbox", async ({
   page,
 }) => {
@@ -48,7 +57,7 @@ test("Checkbox trong phần đầu ô nhập: bấm hay Space đều giữ focus
   await expect(box).toBeFocused()
 })
 
-test("carousel: Tabs, Menu trong slide dùng phím mũi tên thì slide đứng yên", async ({
+test("carousel: Tabs, Menu, Tree view trong slide dùng phím mũi tên thì slide đứng yên", async ({
   page,
 }) => {
   await open(page)
@@ -64,6 +73,14 @@ test("carousel: Tabs, Menu trong slide dùng phím mũi tên thì slide đứng 
   await slides.getByRole("tab", { name: "Monthly" }).focus()
   await page.keyboard.press("ArrowRight")
   await expect(slides.getByRole("tab", { name: "Annual" })).toBeFocused()
+
+  // Tree view mở nhánh mà focus ở nguyên chỗ: không có gì kéo slide về, nhận phím sai thứ tự là slide trượt đi thật.
+  const docs = slides.getByRole("treeitem", { name: "Docs" })
+  await docs.focus()
+  await page.keyboard.press("ArrowRight")
+  await expect(docs).toHaveAttribute("aria-expanded", "true")
+  await page.waitForTimeout(500)
+  expect(await moves.evaluate((seen) => seen.times)).toBe(0)
 
   const options = slides.getByRole("button", { name: "Options" })
   await options.click()

@@ -460,12 +460,16 @@ test("date picker auto: trang nối xong JavaScript hay đổi cỡ màn hình t
 }) => {
   const slot = 'section[aria-label="Date picker auto"] button'
   await page.setViewportSize({ width: 390, height: 844 })
-  // Giữ lại nút có sẵn trong HTML của máy chủ.
-  await page.addInitScript((slot) => {
+  // Giữ lại nút thật có sẵn trong HTML của máy chủ. Lúc này nó có thể còn nằm ở phần React gửi sau, chưa thế chỗ nút tạm.
+  await page.addInitScript(() => {
     document.addEventListener("DOMContentLoaded", () => {
-      Object.assign(window, { first: document.querySelector(slot) })
+      const triggers = document.querySelectorAll(
+        '[data-slot="date-picker-trigger"]'
+      )
+      const first = [...triggers].find((el) => el.textContent === "Day")
+      Object.assign(window, { first })
     })
-  }, slot)
+  })
   const root = await lab(page, "Date picker auto")
   const same = () =>
     page.evaluate((slot) => {

@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { createPortal } from "react-dom"
 import { CircleQuestionIcon, DotsIcon, TrashIcon } from "@healing-icons/react"
 
 import { Button } from "@/registry/healing/ui/button"
@@ -61,6 +62,7 @@ import {
   SelectValue,
 } from "@/registry/healing/ui/select"
 import { Tabs, TabsList, TabsTrigger } from "@/registry/healing/ui/tabs"
+import { TreeView, TreeViewItem } from "@/registry/healing/ui/tree-view"
 
 const COUNTRIES = [
   { value: "vn", label: "Vietnam" },
@@ -93,6 +95,27 @@ function Help({ title }: { title: string }) {
   )
 }
 
+/** Khung nổi bạn tự dựng bằng createPortal: không có tabindex như khung của Base UI. */
+function OwnPopup() {
+  const [open, setOpen] = React.useState(false)
+  return (
+    <>
+      <InputGroupButton
+        icon={<CircleQuestionIcon />}
+        accessibleLabel="Email rules"
+        onClick={() => setOpen(true)}
+      />
+      {open &&
+        createPortal(
+          <p className="fixed top-4 left-4 z-50 bg-secondary p-xl text-sm">
+            Work email only
+          </p>,
+          document.body
+        )}
+    </>
+  )
+}
+
 function Options() {
   return (
     <Menu>
@@ -120,6 +143,11 @@ function Slides() {
               </TabsList>
             </Tabs>
             <Options />
+            <TreeView aria-label="Files">
+              <TreeViewItem value="docs" label="Docs">
+                <TreeViewItem value="intro" label="Intro" />
+              </TreeViewItem>
+            </TreeView>
           </div>
         </CarouselItem>
         <CarouselItem>
@@ -244,6 +272,7 @@ export default function NestedEventsReview() {
             icon={<TrashIcon />}
             accessibleLabel="Clear email"
           />
+          <OwnPopup />
         </InputGroupAddon>
       </InputGroup>
       <Slides />
