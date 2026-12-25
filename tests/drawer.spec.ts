@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test"
 
+import { background, token } from "./colors"
 import { settled } from "./settled"
 
 // Drawer (docs/mapping/drawer.md): rộng theo size, dính cạnh phải, header cao 92; dialog có tên; Esc đóng, focus về nút mở.
@@ -174,11 +175,14 @@ test("sheet: các kiểu phần đầu đo theo Figma, nút X theo từng kiểu
   await large.close.click()
   await expect(large.dlg).toHaveCount(0)
 
-  // media: ảnh rộng hết, cao 160, sát dưới tay nắm; nút X 28 nằm trên ảnh, cách mép 12.
+  // media: ảnh rộng hết, cao 160, phủ tới đỉnh sheet; tay nắm trắng và nút X 28 nằm trên ảnh, nút X cách mép 12.
   const media = await open("Có ảnh", "Đà Lạt tháng 12")
   expect(media.header.h).toBe(240)
   const picture = await media.box("drawer-header-media")
-  expect(picture).toEqual({ x: 0, y: media.header.y, w: 393, h: 160 })
+  expect(picture).toEqual({ x: 0, y: Math.round((await media.dlg.boundingBox())!.y), w: 393, h: 160 })
+  const grabber = media.dlg.locator("[data-slot=drawer-grabber] span")
+  expect(Math.round((await grabber.boundingBox())!.y) - picture.y).toBe(8)
+  expect(await background(grabber)).toBe(await token(page, "--color-fg-white"))
   const x = (await media.close.boundingBox())!
   expect([Math.round(x.x), Math.round(x.y) - picture.y, Math.round(x.width)]).toEqual([393 - 12 - 28, 12, 28])
   await media.close.click()
@@ -283,7 +287,7 @@ test.describe("drawer: kéo bằng ngón tay", () => {
 })
 
 test("drawer: thân chỉ có chữ thì nhận focus để cuộn bằng phím khi thiếu chỗ, đủ chỗ thì thôi", async ({ page }) => {
-  await page.setViewportSize({ width: 393, height: 400 })
+  await page.setViewportSize({ width: 393, height: 320 })
   await page.goto(PAGE)
   await page.waitForLoadState("networkidle")
   await page.getByRole("button", { name: "Có ảnh", exact: true }).click()

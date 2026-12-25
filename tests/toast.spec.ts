@@ -59,6 +59,20 @@ test("toast: hiện, đọc, đóng", async ({ page }) => {
   await expect(err).toHaveCount(0)
 })
 
+test("Toaster đặt trong khung có khe (gap) không chiếm chỗ, không nhốt toast dưới lớp nổi khác", async ({ page }) => {
+  await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
+  const toaster = page.locator("[data-slot=toaster]")
+  await expect(toaster.getByRole("region")).toHaveCount(1)
+  // Hàng nút của ví dụ có khe 8 và Toaster đứng đầu hàng: nút đầu vẫn sát mép trái.
+  const row = toaster.locator("..")
+  expect(await row.evaluate((el) => parseFloat(getComputedStyle(el).columnGap))).toBeGreaterThan(0)
+  const button = row.getByRole("button").first()
+  expect((await button.boundingBox())!.x).toBe((await row.boundingBox())!.x)
+  // Có z-index là cả vùng thành một tầng riêng, toast nằm dưới hộp thoại.
+  await expect(toaster).toHaveCSS("z-index", "auto")
+})
+
 test("toast: đóng một toast khi còn toast khác thì focus về nút đã bấm; trang có thanh ở đáy thì toast nằm phía trên thanh", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto(PAGE)

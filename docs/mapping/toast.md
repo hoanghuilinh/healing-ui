@@ -28,6 +28,7 @@
 ## Khác (có lý do)
 
 - Có hành động thì mặc định không tự ẩn (WCAG 2.2.1, theo ghi chú A11y của Figma); sonner mặc định 4 giây, Healing 5 giây.
+- Vùng Toaster nằm ngoài bố cục (khung `absolute`, không z-index): đặt trong hàng, cột có gap cũng không ăn mất một khe, toast vẫn nằm trên mọi lớp nổi.
 - Vùng Toaster là aria-live polite; chỉ error thêm role alert (tránh đọc hai lần với status).
 - Đóng toast khi focus đang ở trong đó thì trả focus về chỗ cũ (24/12/2026). sonner chỉ trả khi cả danh sách biến mất; còn toast khác là focus rơi về đầu trang.
 - `id` của nơi dùng không đưa thẳng cho sonner (24/12/2026): sonner gỡ toast theo id 200 ms sau khi đóng, nên hiện lại đúng id trong lúc đó thì toast mới mất theo (mất cả nút Undo). Giờ mỗi lần hiện sau khi đóng là một toast mới.

@@ -46,7 +46,7 @@ const PROPS_CONTENT = [
 ] as const
 const PROPS_PARTS = [
   ["DrawerHeader", "divider (kẻ dưới: ngăn kéo có sẵn, sheet thì không); icon (svg 24 hoặc DrawerHeaderIcon); onBack, backLabel (nút quay lại); actions (Link bên phải); chứa DrawerTitle (h2), DrawerDescription", "backLabel Back"],
-  ["DrawerHeader type", "default · centered (leading bên trái, actions bên phải; có hai nút này thì ẩn nút X) · featured (icon, chữ căn giữa) · large-title (tiêu đề Display xs dưới hàng nút) · media (media: ảnh hoặc video cao 160 trên cùng)", "default"],
+  ["DrawerHeader type", "default · centered (leading bên trái, actions bên phải; có hai nút này thì ẩn nút X) · featured (icon, chữ căn giữa) · large-title (tiêu đề Display xs dưới hàng nút) · media (media: ảnh hoặc video cao 160, phủ tới đỉnh sheet, tay nắm nằm trên ảnh)", "default"],
   ["DrawerHeaderIcon", "khung tròn 48 viền border-secondary, icon 24 (Figma left-icon có mô tả)", ""],
   ["DrawerTitle", "badge: huy hiệu cuối dòng tiêu đề (Figma showNumber)", ""],
   ["DrawerBody", "lề 24 (16 dưới 768 px), khối cách 24, cuộn khi dài", ""],

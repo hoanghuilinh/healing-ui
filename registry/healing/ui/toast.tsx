@@ -654,24 +654,28 @@ function Toaster({
   React.useImperativeHandle(ref, () => region.current!, [])
   React.useEffect(() => openWhileFocused(region.current), [])
   return (
-    <Sonner
-      ref={region}
-      position={position}
-      gap={gap}
-      visibleToasts={visibleToasts}
-      offset={offset}
-      mobileOffset={mobileOffset}
-      // Thanh ở đáy hiện ra lúc toast đang mở thì toast trượt lên, không nhảy. CSS của sonner không nằm trong layer nên cần !important.
-      className={cn(
-        "transition-[bottom]! duration-(--duration-normal)! ease-standard! motion-reduce:transition-none!",
-        "[--toast-front-width:var(--width)] has-[[data-front=true]_[data-image]]:[--toast-front-width:31rem]",
-        className
-      )}
-      containerAriaLabel={labels.region}
-      toastOptions={{ unstyled: true, className: "w-full", classNames: { content: "h-full", title: "h-full" } }}
-      style={{ "--width": "390px", "--toast-cut": CUT[position.split("-")[1] as keyof typeof CUT], ...style } as React.CSSProperties}
-      {...props}
-    />
+    // Vùng thông báo là một thẻ rỗng trong trang: tách khỏi bố cục, không thì nó ăn mất một khe (gap) của khung nơi đặt Toaster.
+    // Không z-index ở đây: có là toast bị nhốt dưới các lớp nổi khác.
+    <div data-slot="toaster" className="absolute">
+      <Sonner
+        ref={region}
+        position={position}
+        gap={gap}
+        visibleToasts={visibleToasts}
+        offset={offset}
+        mobileOffset={mobileOffset}
+        // Thanh ở đáy hiện ra lúc toast đang mở thì toast trượt lên, không nhảy. CSS của sonner không nằm trong layer nên cần !important.
+        className={cn(
+          "transition-[bottom]! duration-(--duration-normal)! ease-standard! motion-reduce:transition-none!",
+          "[--toast-front-width:var(--width)] has-[[data-front=true]_[data-image]]:[--toast-front-width:31rem]",
+          className
+        )}
+        containerAriaLabel={labels.region}
+        toastOptions={{ unstyled: true, className: "w-full", classNames: { content: "h-full", title: "h-full" } }}
+        style={{ "--width": "390px", "--toast-cut": CUT[position.split("-")[1] as keyof typeof CUT], ...style } as React.CSSProperties}
+        {...props}
+      />
+    </div>
   )
 }
 

@@ -90,6 +90,7 @@ Claude tự duyệt theo A13. Figma Bottom sheet 18103:549 (header 18103:404) v�
 |---|---|---|
 | header type default, centered, featured, large-title, media | `DrawerHeader type` | `icon` cho featured, `media` cho media, `leading`, `actions` cho hai đầu |
 | Close button của từng type | khung tự vẽ | khung giữ nút X (đứng cuối thứ tự Tab), phần đầu chỉ báo cho khung biết X trông thế nào: thường, lớp phủ trên ảnh, hay không có |
+| media, showGrabber của header | tay nắm của `DrawerContent` | ảnh phủ tới đỉnh sheet; tay nắm trắng có quầng tối nằm trên ảnh, rõ trên ảnh trắng, xám, đen. Trong Figma thì tắt showGrabber của Bottom sheet, dùng tay nắm có sẵn ở header |
 | large-title | cao bằng nhau khi có và không có Back | đổi bước trong cùng một sheet thì tiêu đề không nhảy |
 | type list | `DrawerActionGroup variant="plain"` + `DrawerActionItem description layout selected chevron` | mở sheet thì focus vào mục đang chọn; mục có chevron sang bước khác nên không đóng sheet |
 

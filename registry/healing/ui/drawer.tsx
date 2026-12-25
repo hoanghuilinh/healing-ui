@@ -188,6 +188,7 @@ function DrawerContent({
 }: DrawerContentProps) {
   const side = React.useContext(SideContext)
   const [closeLook, closeContext] = useCloseLook(showCloseButton)
+  const onPhoto = closeLook === "overlay"
   const p = PLACE[side]
   const horizontal = side === "left" || side === "right"
   const sheet = type === "sheet"
@@ -253,8 +254,18 @@ function DrawerContent({
               <TitleIdContext.Provider value={titleId}>
                 <CloseLookContext.Provider value={closeContext}>
                   {sheet && grabber ? (
-                    <div data-slot="drawer-grabber" aria-hidden className="flex shrink-0 justify-center pt-md">
-                      <span className="h-[5px] w-9 rounded-full bg-fg-quaternary" />
+                    // Header có ảnh (Figma type=media): ảnh phủ tới đỉnh sheet, tay nắm trắng nằm trên ảnh, quầng tối để thấy trên ảnh sáng.
+                    <div
+                      data-slot="drawer-grabber"
+                      aria-hidden
+                      className={cn("flex shrink-0 justify-center pt-md", onPhoto && "pointer-events-none absolute inset-x-0 top-0 z-10")}
+                    >
+                      <span
+                        className={cn(
+                          "h-[5px] w-9 rounded-full",
+                          onPhoto ? "bg-fg-white shadow-[0_0_4px_var(--color-bg-overlay-control)]" : "bg-fg-quaternary"
+                        )}
+                      />
                     </div>
                   ) : null}
                   {children}
@@ -269,7 +280,7 @@ function DrawerContent({
                     size="2xs"
                     variant="overlay"
                     accessibleLabel={closeLabel}
-                    className={cn("absolute right-xl", sheet && grabber ? "top-[calc(var(--spacing-md)+5px+var(--spacing-xl))]" : "top-xl")}
+                    className="absolute top-xl right-xl"
                   />
                 }
               />
