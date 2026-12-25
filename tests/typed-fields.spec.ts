@@ -89,6 +89,15 @@ test.describe("máy cảm ứng", () => {
     await mouse.close()
   })
 
+  test("slider field: số dài đang gõ hiện trọn trong ô", async ({ page }) => {
+    await open(page)
+    for (const field of await page.locator("[data-slot=slider-field]").all()) {
+      await field.locator("[data-slot=slider-field-value]").tap()
+      await field.getByRole("textbox").fill("1234,56")
+      expect(await typedText(page)).toEqual([])
+    }
+  })
+
   test("ô trong bảng: đọc 14 px, sửa thì 16 px", async ({ page }) => {
     await open(page)
     const cell = page.getByRole("rowheader", { name: /Thiết kế trang chủ/ })

@@ -9,6 +9,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
   - Nội dung chờ rê chuột nay hiện được trên điện thoại: chạm vào tin để thấy nút của **Message** (nút cũng dễ chạm hơn), mũi tên của **Property field**, lời trích ở `testimonial-14`, `testimonial-15`.
   - Tooltip không mở được bằng chạm, nên lời giải thích chuyển sang Popover có `openOnHover`: rê chuột, bấm, chạm đều mở. Đã đổi ở `data-table-01`, `contact-20`, `contact-28`, `pricing-03`, `pricing-20` và ví dụ của Tooltip, Input group, Metric, Date input.
   - **Slider field**: chạm vào con số để gõ không còn làm giá trị nhảy theo chỗ chạm.
+  - **Color picker**: ở màn 320 và 344 px, mã rộng nhất (như CCCCCC) và số 100% hiện trọn trong ô.
 - **Date picker** thêm `presentation="auto"`: khung cạnh nút trên máy tính, ngăn kéo từ dưới lên trên điện thoại. Mặc định vẫn là `dropdown`. Các block `dashboard-02`, `data-table-01` đến `03`, `filter-bar-01`, `05`, `06`, `08` đã dùng.
 - **Blocks trên điện thoại** có đủ nội dung như trên máy tính:
   - `contact-20`, `contact-28`: địa chỉ văn phòng thành danh sách khi bản đồ không đủ chỗ.

@@ -139,7 +139,10 @@ export const typedText = (page: Page) =>
   page.evaluate(() => {
     const untyped =
       "[type=checkbox], [type=radio], [type=range], [type=file], [type=color], [type=hidden], [type=button], [type=submit], [type=reset], [type=image]"
-    const pen = document.createElement("canvas").getContext("2d")!
+    // Đo bằng phần tử thật: canvas không biết tabular-nums, chữ số ở đó hẹp hơn trong ô.
+    const ruler = document.body.appendChild(document.createElement("span"))
+    ruler.style.cssText =
+      "position: fixed; visibility: hidden; white-space: pre"
     const errors: string[] = []
     for (const el of document.querySelectorAll<HTMLElement>(
       "input, textarea, select, [contenteditable]:not([contenteditable=false])"
@@ -164,10 +167,14 @@ export const typedText = (page: Page) =>
           : el instanceof HTMLInputElement
             ? el.value || el.placeholder
             : ""
-      pen.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`
-      const width = pen.measureText(
-        style.textTransform === "uppercase" ? text.toUpperCase() : text
-      ).width
+      Object.assign(ruler.style, {
+        font: `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`,
+        fontVariantNumeric: style.fontVariantNumeric,
+        letterSpacing: style.letterSpacing,
+        textTransform: style.textTransform,
+      })
+      ruler.textContent = text
+      const { width } = ruler.getBoundingClientRect()
       const room =
         box.width -
         px(style.paddingLeft) -
@@ -178,6 +185,18 @@ export const typedText = (page: Page) =>
         errors.push(
           `${name}: chữ "${text.slice(0, 30)}" dài hơn ô ${Math.ceil(width - room)} px`
         )
+      // Ô thấp hơn dòng chữ thì trình duyệt cắt dấu của Ẩ, Ỗ.
+      const height =
+        box.height -
+        px(style.paddingTop) -
+        px(style.paddingBottom) -
+        px(style.borderTopWidth) -
+        px(style.borderBottomWidth)
+      if (el instanceof HTMLInputElement && height < px(style.lineHeight) - 0.5)
+        errors.push(
+          `${name}: dòng chữ cao ${style.lineHeight} trong ô cao ${height} px`
+        )
     }
+    ruler.remove()
     return errors
   })

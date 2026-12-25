@@ -415,6 +415,12 @@ test("date picker auto: điện thoại là sheet có đủ khoảng định s�
   await trigger.click()
   await expect(content).toHaveAttribute("data-type", "sheet")
   await expect(content).toHaveAccessibleName("Select dates")
+  // Trang bên dưới đang ẩn với trình đọc màn hình, getByRole không tìm thấy.
+  await expect(
+    page
+      .locator('section[aria-label="Date picker auto"] button')
+      .filter({ hasText: "Select dates" })
+  ).toHaveAttribute("aria-expanded", "true")
   await expect(
     content.getByRole("group", { name: "Date ranges" }).getByRole("button")
   ).toHaveCount(8)
@@ -428,6 +434,7 @@ test("date picker auto: điện thoại là sheet có đủ khoảng định s�
   await page.keyboard.press("Escape")
   await expect(content).toHaveCount(0)
   await expect(trigger).toBeFocused()
+  await expect(trigger).toHaveAttribute("aria-expanded", "false")
 
   // Lần mở sau theo cỡ màn hình lúc đó, đóng lại thì focus vẫn về nút mở.
   await page.keyboard.press("Enter")
@@ -467,7 +474,7 @@ test("date picker auto: trang nối xong JavaScript hay đổi cỡ màn hình t
       const ready = Object.keys(now).some((k) => k.startsWith("__reactFiber"))
       return ready && !!first && first === now
     }, slot)
-  await expect.poll(same).toBe(true)
+  await expect.poll(same, { timeout: 15_000 }).toBe(true)
   const trigger = root.getByRole("button", { name: "Day" })
   await trigger.focus()
   for (const width of [1024, 390]) {

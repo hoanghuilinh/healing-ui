@@ -239,6 +239,12 @@ export default function NestedEventsReview() {
           <Checkbox aria-label="Notify me" />
         </InputGroupAddon>
         <InputGroupInput aria-label="Email" />
+        <InputGroupAddon align="inline-end">
+          <InputGroupButton
+            icon={<TrashIcon />}
+            accessibleLabel="Clear email"
+          />
+        </InputGroupAddon>
       </InputGroup>
       <Slides />
       <Questions />

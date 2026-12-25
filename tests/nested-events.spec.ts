@@ -22,6 +22,19 @@ for (const title of ["Referral code", "Tax number", "Country"]) {
   })
 }
 
+test("bấm vào chữ của tooltip mở từ phần cuối ô nhập: ô không nhận focus", async ({
+  page,
+}) => {
+  await open(page)
+  await page.getByRole("button", { name: "Clear email" }).hover()
+  const tip = page.locator("[data-slot=tooltip-content]", {
+    hasText: "Clear email",
+  })
+  await expect(tip).toBeVisible()
+  await tip.click()
+  await expect(page.getByRole("textbox", { name: "Email" })).not.toBeFocused()
+})
+
 test("Checkbox trong phần đầu ô nhập: bấm hay Space đều giữ focus ở Checkbox", async ({
   page,
 }) => {
@@ -40,10 +53,14 @@ test("carousel: Tabs, Menu trong slide dùng phím mũi tên thì slide đứng 
 }) => {
   await open(page)
   const slides = page.getByRole("region", { name: "Plans" })
-  const scrolled = () =>
-    slides
-      .locator("[data-slot=carousel-content]")
-      .evaluate((el) => Math.round(el.scrollLeft))
+  const content = slides.locator("[data-slot=carousel-content]")
+  const scrolled = () => content.evaluate((el) => Math.round(el.scrollLeft))
+  // Slide trượt đi rồi bị focus kéo về vẫn là lỗi: đếm mọi lần cuộn, không chỉ nhìn vị trí cuối.
+  const moves = await content.evaluateHandle((el) => {
+    const seen = { times: 0 }
+    el.addEventListener("scroll", () => seen.times++)
+    return seen
+  })
   await slides.getByRole("tab", { name: "Monthly" }).focus()
   await page.keyboard.press("ArrowRight")
   await expect(slides.getByRole("tab", { name: "Annual" })).toBeFocused()
@@ -55,7 +72,7 @@ test("carousel: Tabs, Menu trong slide dùng phím mũi tên thì slide đứng 
   await expect(page.getByRole("menuitem", { name: "Edit" })).toBeFocused()
   await page.keyboard.press("ArrowRight")
   await page.waitForTimeout(500)
-  expect(await scrolled()).toBe(0)
+  expect(await moves.evaluate((seen) => seen.times)).toBe(0)
 
   // Nút thường không dùng mũi tên: slide vẫn chuyển như trước.
   await page.keyboard.press("Escape")

@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test"
 
+import { typedText } from "./cut-text"
 import { settled } from "./settled"
 
 // Màn cảm ứng không rê chuột được: thứ gì chỉ hiện khi rê chuột thì phải có cách khác để thấy (docs/ui-rules.md, mục "Rê chuột và chạm").
@@ -14,6 +15,23 @@ async function open(page: Page, path: string) {
   await page.goto(path)
   await page.waitForLoadState("networkidle")
 }
+
+// Lời giải thích sau một nút nhỏ: trang docs, tên nút, tên khung, chữ trong khung.
+const HELP = [
+  ["tooltip", "Trợ giúp: Mã số thuế", "Mã số thuế", "10 hoặc 13 chữ số"],
+  ["input-group", "Mã giới thiệu là gì?", "Mã giới thiệu", "Mã 6 ký tự"],
+  ["date-input", "Which time zone?", "Time zone", "your own time zone"],
+  ["metric", "Trợ giúp: Tỷ lệ chuyển đổi", "Tỷ lệ chuyển đổi", "Số phiên"],
+] as const
+
+// Cùng kiểu, trong block. Bảng giá có hai bố cục: bảng ngang trên máy tính bảng, từng gói xếp dọc trên điện thoại.
+// Bản đồ văn phòng chỉ có từ 1024 px; điện thoại viết thẳng địa chỉ (tests/blocks.spec.ts).
+const BLOCK_HELP = [
+  ["pricing-03", /^About Users$/, "Users", "People who can sign in", "cả hai"],
+  ["pricing-20", /^About Users$/, "Users", "People who can sign in", "cả hai"],
+  ["contact-20", /^Melbourne/, /^Melbourne/, "100 Smith", "máy tính bảng"],
+  ["data-table-01", /more:/, "More teams", "Finance", "máy tính bảng"],
+] as const
 
 test.describe("điện thoại", () => {
   test.use(PHONE)
@@ -90,6 +108,7 @@ test.describe("điện thoại", () => {
     await edit.tap()
     await expect(page.getByRole("menu")).toHaveCount(0)
     // Chọn trong menu không phải là chạm vào tin.
+    await expect(lan).not.toHaveAttribute("data-tapped")
     await page.getByRole("heading", { name: "Nested events" }).tap()
     await expect(panel).toHaveCSS("opacity", "0")
   })
@@ -119,6 +138,22 @@ test.describe("điện thoại", () => {
     await expect(lan).toHaveAttribute("data-tapped")
   })
 
+  for (const width of [320, 344])
+    test(`color picker: ở màn ${width} mã rộng nhất và 100% vẫn hiện trọn trong ô`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 844 })
+      await open(page, "/docs/components/color-picker")
+      const codes = page.getByRole("textbox", { name: /hex color$/i })
+      await expect(codes.first()).toBeVisible()
+      for (const code of await codes.all()) {
+        await code.fill("CCCCCC")
+        await code.press("Enter")
+        await expect(code).toHaveValue("CCCCCC")
+      }
+      expect(await typedText(page)).toEqual([])
+    })
+
   test("property field: ô chọn luôn có mũi tên", async ({ page }) => {
     await open(page, "/docs/components/property-field")
     const panel = page.getByRole("region", { name: "Thuộc tính task" })
@@ -127,13 +162,7 @@ test.describe("điện thoại", () => {
     ).toBeVisible()
   })
 
-  // Lời giải thích sau icon dấu hỏi: chạm thì mở, chạm ra ngoài thì đóng.
-  for (const [path, button, title, text] of [
-    ["tooltip", "Trợ giúp: Mã số thuế", "Mã số thuế", "10 hoặc 13 chữ số"],
-    ["input-group", "Mã giới thiệu là gì?", "Mã giới thiệu", "Mã 6 ký tự"],
-    ["date-input", "Which time zone?", "Time zone", "your own time zone"],
-    ["metric", "Trợ giúp: Tỷ lệ chuyển đổi", "Tỷ lệ chuyển đổi", "Số phiên"],
-  ]) {
+  for (const [path, button, title, text] of HELP) {
     test(`${path}: chạm vào icon trợ giúp thì mở lời giải thích`, async ({
       page,
     }) => {
@@ -192,14 +221,7 @@ for (const [device, use] of [
   })
 }
 
-// Thông tin giấu sau một nút nhỏ trong block. Bảng giá có hai bố cục: bảng ngang trên máy tính bảng, từng gói xếp dọc trên điện thoại.
-// Bản đồ văn phòng chỉ có từ 1024 px; điện thoại viết thẳng địa chỉ (tests/blocks.spec.ts).
-for (const [name, button, title, text, devices] of [
-  ["pricing-03", /^About Users$/, "Users", "People who can sign in", "cả hai"],
-  ["pricing-20", /^About Users$/, "Users", "People who can sign in", "cả hai"],
-  ["contact-20", /^Melbourne/, /^Melbourne/, "100 Smith", "máy tính bảng"],
-  ["data-table-01", /more:/, "More teams", "Finance", "máy tính bảng"],
-] as const) {
+for (const [name, button, title, text, devices] of BLOCK_HELP) {
   for (const [device, use] of [
     ["điện thoại", PHONE],
     ["máy tính bảng", TABLET],
@@ -223,3 +245,27 @@ for (const [name, button, title, text, devices] of [
     })
   }
 }
+
+test.describe("máy tính", () => {
+  for (const [path, button, title, text] of [
+    ...HELP.map(([p, ...rest]) => [`/docs/components/${p}`, ...rest] as const),
+    ...BLOCK_HELP.map(([p, ...rest]) => [`/view/${p}`, ...rest] as const),
+  ]) {
+    test(`${path}: rê chuột thì lời giải thích hiện, rê ra thì ẩn`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 1280, height: 900 })
+      await open(page, path)
+      const help = page.getByRole("button", { name: button }).first()
+      // Trang cuộn mượt: để hover() tự cuộn thì chuột tới nơi trước nút.
+      await help.evaluate((el) =>
+        el.scrollIntoView({ block: "center", behavior: "instant" })
+      )
+      await help.hover()
+      const popup = page.getByRole("dialog", { name: title })
+      await expect(popup).toContainText(text)
+      await page.mouse.move(2, 2, { steps: 5 })
+      await expect(popup).toHaveCount(0)
+    })
+  }
+})

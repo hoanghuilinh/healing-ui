@@ -61,7 +61,9 @@ import { TimePicker } from "@/registry/healing/ui/time-picker"
 // Trang thử của tests/typed-fields.spec.ts: mọi loại ô gõ được ở hai cỡ nhỏ (chữ 14 px trên máy tính). Trên máy cảm ứng chữ
 // trong ô phải từ 16 px, chữ đứng cạnh trong cùng khung phải bằng chữ đang gõ, và không ô nào đổi chiều cao.
 
-const CITIES = ["Hà Nội", "Huế", "Đà Nẵng"]
+const CITIES = ["Hà Nội", "Huế", "Đà Nẵng", "Cần Thơ"]
+// Đủ nhiều để ô gõ xuống hàng thứ hai.
+const TAGS = ["Thiết kế", "Nghiên cứu", "Phỏng vấn", "Thử nghiệm"]
 const SIZES = ["xs", "sm"] as const
 
 function Currency({ size }: { size: (typeof SIZES)[number] }) {
@@ -170,7 +172,7 @@ export default function TypedFieldsPage() {
           <TagInput
             size={size}
             aria-label="Thẻ"
-            defaultValue={["Thiết kế", "Nghiên cứu"]}
+            defaultValue={TAGS}
             placeholder="Thêm thẻ"
           />
           <Combobox items={CITIES} size={size} defaultValue="Hà Nội">
@@ -185,12 +187,7 @@ export default function TypedFieldsPage() {
               </ComboboxList>
             </ComboboxContent>
           </Combobox>
-          <Combobox
-            items={CITIES}
-            size={size}
-            multiple
-            defaultValue={["Hà Nội", "Huế"]}
-          >
+          <Combobox items={CITIES} size={size} multiple defaultValue={CITIES}>
             <ComboboxChips>
               <ComboboxValue>
                 {(value: string[]) =>
