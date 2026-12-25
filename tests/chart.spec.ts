@@ -586,7 +586,12 @@ for (const theme of ["light", "dark"] as const)
     await page.emulateMedia({ colorScheme: theme })
     for (const slug of ["chart", "area-chart", "line-chart", "bar-chart"]) {
       await open(page, slug)
-      const texts = await page.locator("main svg text").evaluateAll((nodes) => {
+      const marks = page.locator("main svg text")
+      // Biểu đồ vẽ sau khi đo khung: máy bận thì chữ tới muộn hơn trang.
+      await expect
+        .poll(() => marks.count(), { message: slug })
+        .toBeGreaterThan(10)
+      const texts = await marks.evaluateAll((nodes) => {
         const canvas = new OffscreenCanvas(1, 1).getContext("2d", {
           willReadFrequently: true,
         })!
