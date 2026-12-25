@@ -299,6 +299,11 @@ export const DIALOG_SHADCN_MAP: readonly ShadcnMapRow[] = [
     '<DialogHeader alignment="center" icon={<Avatar />}>',
     "Header căn giữa, icon như Figma",
   ],
+  [
+    "(không có)",
+    "<DialogContent aside={<DialogAside>…</DialogAside>}>",
+    "Phần bên cạnh nội dung; hộp hẹp thì lên trên",
+  ],
 ]
 
 export const BUTTON_GROUP_SHADCN_MAP: readonly ShadcnMapRow[] = [
@@ -393,14 +398,14 @@ export const AVATAR_SHADCN_MAP: readonly ShadcnMapRow[] = [
     "Trạng thái có sẵn màu, hình và tên đọc",
   ],
   [
-    "<AvatarBadge><CheckIcon /></AvatarBadge>",
-    '<AvatarBadge position="top" label="Đã xác minh"><BadgeCheckIcon /></AvatarBadge>',
-    "Badge icon góc trên như Figma status top",
+    "<AvatarBadge><PinIcon /></AvatarBadge>",
+    '<AvatarBadge position="top" color="violet" label="Đã ghim"><PinTack2Icon /></AvatarBadge>',
+    "Badge icon góc trên như Figma status top; đã xác minh dùng status verified, logo công ty dùng image",
   ],
   [
     "<AvatarFallback>CN</AvatarFallback>",
     "<AvatarFallback>CN</AvatarFallback>",
-    "Giống; bỏ trống chữ thì hiện hình người",
+    "Giống; bỏ trống chữ thì hiện hình giữ chỗ (placeholder person, company, image)",
   ],
 ]
 
@@ -769,6 +774,11 @@ export const SIDEBAR_SHADCN_MAP: readonly ShadcnMapRow[] = [
     "(không có)",
     "Figma không có",
   ],
+  [
+    "--sidebar, --sidebar-accent (biến màu)",
+    '<Sidebar surface="gray">',
+    "Ba nền theo Figma; mục bên trong tự đổi màu theo",
+  ],
 ]
 
 export const SLIDER_FIELD_SHADCN_MAP: readonly ShadcnMapRow[] = [
@@ -784,6 +794,11 @@ export const METER_SHADCN_MAP: readonly ShadcnMapRow[] = [
     "<Progress value={82} /> (dùng tạm cho giá trị đo)",
     '<Meter label="Sức khoẻ" value={82} />',
     "shadcn không có Meter; role meter khác progressbar",
+  ],
+  [
+    "<Progress value={80} /> (dung lượng, hạn mức)",
+    '<Meter shape="bar" label="Dung lượng" value={8} max={10} valueText="8 GB of 10 GB" />',
+    "Cùng hình với thanh Progress, đọc đúng là số đo; có vùng ngưỡng và vạch mục tiêu",
   ],
 ]
 
@@ -854,19 +869,29 @@ export const TAG_INPUT_SHADCN_MAP: readonly ShadcnMapRow[] = [
 
 export const RESIZABLE_SHADCN_MAP: readonly ShadcnMapRow[] = [
   [
-    "<ResizablePanelGroup direction>",
-    "Giống",
-    "Tự dựng (không dùng react-resizable-panels); onLayout giữ tên",
+    "<ResizablePanelGroup orientation>",
+    "Khác có lý do",
+    "direction (Figma dùng orientation cho hướng của đường chia); tự dựng, không dùng react-resizable-panels",
+  ],
+  [
+    "<ResizablePanelGroup defaultLayout onLayoutChanged>",
+    "Khác có lý do",
+    "defaultLayout, onLayoutCommitted giữ cả đơn vị và trạng thái đóng mở; autoSaveId tự nhớ trong trình duyệt",
   ],
   [
     "<ResizablePanel defaultSize minSize maxSize collapsible>",
-    "Giống",
-    "Phần trăm; chưa có đơn vị px",
+    "Khác có lý do",
+    'Số là phần trăm (shadcn hiện tại: px); px viết "240px"',
+  ],
+  [
+    "panelRef.current.collapse()",
+    "Khác có lý do",
+    "Prop collapsed, onCollapsedChange",
   ],
   [
     "<ResizableHandle withHandle />",
     "Khác có lý do",
-    "withHandle mặc định true theo Figma showGrip (đường mảnh chưa đạt 3:1)",
+    "withHandle mặc định true theo Figma showGrip (đường mảnh chưa đạt 3:1); bấm vào tay nắm mở menu đổi cỡ",
   ],
 ]
 
@@ -910,7 +935,7 @@ export const TIME_PICKER_SHADCN_MAP: readonly ShadcnMapRow[] = [
   [
     "(không có)",
     "Thêm",
-    'TimePicker: ô như Select, menu cột giờ, phút, AM/PM (Base UI Popover); giá trị "HH:mm"',
+    'TimePicker: ô gõ được, cùng hình Select, menu cột giờ, phút, AM/PM (Base UI Popover); giá trị "HH:mm"',
   ],
 ]
 
@@ -1048,6 +1073,11 @@ export const EMPTY_STATE_SHADCN_MAP: readonly ShadcnMapRow[] = [
     "<EmptyStateContent>",
     "Hàng nút; xếp dọc trên mobile, nút chính trên",
   ],
+  [
+    "(không có)",
+    "<EmptyStateMedia><EmptyStatePattern /><FeaturedIcon /></EmptyStateMedia>",
+    "Nền hoa văn sau icon theo Figma",
+  ],
 ]
 
 export const COMBOBOX_SHADCN_MAP: readonly ShadcnMapRow[] = [
@@ -1129,6 +1159,11 @@ export const DRAWER_SHADCN_MAP: readonly ShadcnMapRow[] = [
     '<DrawerContent size="lg" type="floating">',
     "size, type theo Figma",
   ],
+  [
+    "(không có)",
+    '<DrawerContent type="sheet"><DrawerHeader type="centered" />',
+    "Tấm trượt trên điện thoại, 5 kiểu phần đầu theo Figma",
+  ],
 ]
 
 export const TOAST_SHADCN_MAP: readonly ShadcnMapRow[] = [
@@ -1151,6 +1186,11 @@ export const TOAST_SHADCN_MAP: readonly ShadcnMapRow[] = [
     'toast("…", { description })',
     'toast("…", { size: "lg", description, secondaryAction })',
     "Mô tả và hành động phụ ở size lg",
+  ],
+  [
+    "toast.custom(…)",
+    'toast.notification("…", { image, description, action })',
+    "Thẻ thông báo dựng sẵn: icon, avatar, ảnh, tiến độ",
   ],
 ]
 
@@ -1437,6 +1477,11 @@ export const CONTEXT_MENU_SHADCN_MAP: readonly ShadcnMapRow[] = [
     "bí danh của MenuItem, MenuCheckboxItem…",
     "Base UI dùng chung phần con; style một chỗ",
   ],
+  [
+    "(không có)",
+    "<ContextMenuContent preview={<ContextMenuPreview>…</ContextMenuPreview>}>",
+    "Thẻ xem trước khi nhấn giữ trên điện thoại",
+  ],
 ]
 
 export const MENU_SHADCN_MAP: readonly ShadcnMapRow[] = [
@@ -1465,6 +1510,11 @@ export const MENU_SHADCN_MAP: readonly ShadcnMapRow[] = [
     "<DropdownMenuSub>, SubTrigger, SubContent",
     "<MenuSub>, MenuSubTrigger, MenuSubContent",
     "Như shadcn, bỏ chữ Dropdown",
+  ],
+  [
+    "<DropdownMenuCheckboxItem>",
+    '<MenuCheckboxItem indicator="switch">',
+    "Dấu check (mặc định) hoặc công tắc cho thiết lập có hiệu lực ngay",
   ],
 ]
 
@@ -1724,6 +1774,11 @@ export const APP_BAR_SHADCN_MAP: readonly ShadcnMapRow[] = [
     "<AppBar platform variant material title subtitle leading trailing accessory divider />",
     "thanh đầu màn hình di động theo Figma Navigation bar, Top app bar",
   ],
+  [
+    "<DrawerHeader><DrawerTitle>…</DrawerTitle></DrawerHeader> (tự dựng)",
+    '<AppBar modal titleAs={DrawerTitle} title="…" leading trailing />',
+    "Màn mở đè kiểu iOS trong Drawer type sheet; tiêu đề của thanh là tên của hộp thoại",
+  ],
 ]
 
 export const TAB_BAR_SHADCN_MAP: readonly ShadcnMapRow[] = [
@@ -1763,7 +1818,16 @@ export const CALENDAR_SHADCN_MAP: readonly ShadcnMapRow[] = [
     "disabled={(d) => d < today}",
     "Hàm thay matcher của react-day-picker",
   ],
-  ['mode="multiple"', "(chưa có)", "Figma chưa có hình chọn nhiều ngày rời"],
+  [
+    '<Calendar mode="multiple" max={5} />',
+    '<Calendar mode="multiple" max={5} />',
+    "Đủ max thì khoá các ngày khác, không bỏ ngày đã chọn",
+  ],
+  [
+    "startMonth · endMonth",
+    "fromYear · toYear",
+    "Khoảng năm xem và chọn được",
+  ],
   ["(không có)", 'size="sm"', "Ô 32 cho lịch nhỏ trong panel (Figma size sm)"],
   ["(không có)", "hasEvent · header", "Chấm sự kiện, header tĩnh"],
 ]
@@ -1777,7 +1841,7 @@ export const DATE_PICKER_SHADCN_MAP: readonly ShadcnMapRow[] = [
   [
     '<Calendar mode="range" numberOfMonths={2} />',
     '<DatePicker mode="range" />',
-    "Hai tháng trên desktop, một tháng dưới 768",
+    "Hai tháng trên desktop, một tháng dưới 1024",
   ],
   [
     "onSelect (đổi ngay)",
@@ -1786,6 +1850,12 @@ export const DATE_PICKER_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ],
   ["(không có)", "presets", "Cột khoảng định sẵn như Figma"],
   ["(không có)", "times", "Chọn thêm giờ còn trống (Figma available-times)"],
+  [
+    "Drawer + Calendar tự ghép",
+    'presentation="sheet"',
+    "Bottom sheet: bước Select month, range cuộn nhiều tháng",
+  ],
+  ["(không có)", "name · startName · endName", "Gửi form ngày dạng ISO"],
 ]
 
 export const DATE_INPUT_SHADCN_MAP: readonly ShadcnMapRow[] = [
@@ -1795,6 +1865,11 @@ export const DATE_INPUT_SHADCN_MAP: readonly ShadcnMapRow[] = [
     "Ô chữ MM/DD/YYYY thay ô ngày của trình duyệt: giao diện như Figma",
   ],
   ["(không có)", '<DateInput mode="range" />', "Hai ô từ, đến trong một khung"],
+  [
+    '<Input type="time" /> đặt cạnh ô ngày',
+    "<DateInput showTime />",
+    "Ngày và giờ trong một khung, giá trị là một Date",
+  ],
 ]
 
 export const DIRECTION_SHADCN_MAP: readonly ShadcnMapRow[] = [
@@ -1817,21 +1892,38 @@ export const MESSAGE_SCROLLER_SHADCN_MAP: readonly ShadcnMapRow[] = [
   [
     "<MessageScrollerProvider autoScroll>",
     "<MessageScrollerProvider autoScroll>",
-    "Giống; autoScroll mặc định true",
+    "Giống; mặc định bật, shadcn mặc định tắt",
+  ],
+  [
+    'defaultScrollPosition="end | start | last-anchor"',
+    "initialScroll",
+    "Cùng ba giá trị, thêm { messageId }",
   ],
   ["scrollPreviousItemPeek", "scrollPreviousItemPeek", "Giống, mặc định 64"],
+  ["preserveScrollOnPrepend", "(luôn bật)", "Không cần messageId"],
+  ["scrollEdgeThreshold · scrollMargin", "(không có)", "Mép tính trong 2 px"],
   ["<MessageScrollerItem scrollAnchor messageId>", "Giống", "Giống"],
   [
     '<MessageScrollerButton direction="end">',
     "Giống",
-    "Icon button secondary tròn",
+    "Icon button secondary tròn; children là chữ trên nút",
   ],
   [
-    "useMessageScroller()",
-    "useMessageScroller()",
-    "scrollToEnd, scrollToStart, scrollToItem, atEnd, atStart",
+    "scrollToMessage(id, { align })",
+    "scrollToItem(id, { align })",
+    "align start, center; trả về có tìm thấy hay không",
   ],
-  ["useMessageScrollerVisibility", "(chưa có)", "Chưa làm theo dõi tin đã xem"],
+  ["scrollToEnd, scrollToStart", "Giống", "Giống"],
+  [
+    "useMessageScrollerScrollable()",
+    "atStart, atEnd của useMessageScroller()",
+    "Cùng thông tin",
+  ],
+  [
+    "useMessageScrollerVisibility()",
+    "Giống",
+    "currentAnchorId, visibleMessageIds",
+  ],
 ]
 
 export const EVENT_CALENDAR_SHADCN_MAP: readonly ShadcnMapRow[] = [

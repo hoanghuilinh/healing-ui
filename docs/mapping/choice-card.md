@@ -18,7 +18,8 @@
 | size sm · md | (không) | `size` | Control nhận size theo thẻ nếu chưa đặt. |
 | checked, state | data-checked | trạng thái của control | Viền brand qua `has-data-checked`. |
 | type (icon-simple, avatar, payment-icon) | (không) | `icon` | Hàng link Default, Edit của payment-icon là `children`. |
-| type icon-card | (không) | `layout="stacked"` | Đầu thẻ (icon, tiêu đề Text lg, control, kẻ dưới vẽ phía trong), thân đệm 16 (mô tả, children), `badge` góc phải thân. media chưa làm. |
+| type icon-card | (không) | `layout="stacked"` | Đầu thẻ (icon, tiêu đề Text lg, control, kẻ dưới vẽ phía trong), thân đệm 16 (mô tả, children), `badge` góc phải thân. |
+| type media | (không) | `media` | Hình trên cùng, rộng hết thẻ, cao 160 (sm 120), bo 4 (24/12/2026). |
 | supporting text | FieldDescription | `description` | Nối aria-describedby. |
 | Checkbox card group · Radio card group | CheckboxGroup, RadioGroup | dùng nhóm có sẵn | Không thêm component nhóm. |
 
@@ -31,7 +32,7 @@
 
 Claude tự duyệt theo A13. Trang so Figma và code: Radio card https://claude.ai/artifact/TSDbzsX6HKSp2hUq2dKZAt; Checkbox card https://claude.ai/artifact/V1EzLPmAuU2g9j64xs7Kws
 - Sửa: rê chuột lên thẻ thì control (radio, checkbox) cũng hiện hover như Figma state=hover.
-- Khớp: đệm, cỡ control, viền chọn, focus, disabled. Kiểu icon-card, media chưa làm (ghi ở figma-map).
+- Khớp: đệm, cỡ control, viền chọn, focus, disabled. Kiểu icon-card làm ngày 18/12, media ngày 24/12.
 
 ## Lên Stable (17/12/2026)
 
@@ -41,3 +42,12 @@ Switch card (ChoiceCard control Switch) Stable, Claude tự duyệt theo A13. Tr
 ## Thêm layout stacked và children (18/12/2026)
 
 Claude tự duyệt theo A13 (thêm không phá API Stable). Đo Figma Radio card type icon-card: đầu thẻ đệm 12, phải 20, cao 64 (Featured icon md 40, tiêu đề 18/28), kẻ dưới stroke 1 phía trong (2 brand khi chọn); thân đệm 16, giá Display md Semibold, kỳ hạn Text md, mô tả, Badge góc phải cách mép 16 (Figma đặt tuyệt đối; code đặt trong hàng với mô tả để thẻ hẹp không đè chữ). type payment-icon: hàng link (Default, Edit) dưới mô tả cách 12, là `children` nằm trên lớp nhãn phủ nên bấm link không chọn thẻ.
+
+## Thẻ có hình minh hoạ (24/12/2026)
+
+Claude tự duyệt theo A13 (thêm prop, không phá API Stable). Figma Radio card type=media: đệm 16, hình bo 4 nền bg-secondary cao 160 (sm 120), cách hàng chữ 12; chữ và control cách 4, control cuối hàng ngang dòng tiêu đề.
+
+- Figma chỉ có type media ở Radio card; code cho cả Checkbox và Switch vì cùng một khung thẻ.
+- `media` nhận `img`, `video` (phủ kín khung) hoặc hình vẽ bằng phần tử (canh giữa). Bấm vào hình cũng chọn thẻ vì nhãn phủ cả thẻ.
+- Hình là phần nhìn: tiêu đề và mô tả phải nói đủ lựa chọn, `alt` để trống khi hình chỉ lặp lại chữ. Hình minh hoạ màu (chọn giao diện sáng, tối) thêm `forced-color-adjust-none` để còn phân biệt được ở chế độ tương phản cao.
+- Không dùng cùng layout stacked: Figma không có, và đầu thẻ của stacked đã có icon.

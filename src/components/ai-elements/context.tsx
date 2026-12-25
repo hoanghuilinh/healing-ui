@@ -5,6 +5,7 @@ import {
   DescriptionList,
   DescriptionListItem,
 } from "@/registry/healing/ui/description-list"
+import { Meter, type MeterZone } from "@/registry/healing/ui/meter"
 import {
   Popover,
   PopoverContent,
@@ -17,12 +18,17 @@ const LIMIT = 128_000
 const USAGE = { Input: 78_420, Output: 11_260, Reasoning: 9_800 }
 const format = (tokens: number) =>
   `${(tokens / 1000).toFixed(1).replace(/\.0$/, "")}k`
+const ZONES = [
+  { to: 74, tone: "brand", label: "Plenty left" },
+  { to: 94, tone: "warning", label: "Running low" },
+  { to: 100, tone: "error", label: "Almost full" },
+] as const satisfies readonly MeterZone[]
 
 /** Phần ngữ cảnh đã dùng: nút hiện phần trăm, bấm để xem chi tiết. Từ 75% đổi sang màu cảnh báo. */
 export function ContextDemo() {
   const used = Object.values(USAGE).reduce((sum, tokens) => sum + tokens, 0)
   const percent = Math.round((used / LIMIT) * 100)
-  const tone = percent >= 95 ? "error" : percent >= 75 ? "warning" : "brand"
+  const { tone } = ZONES.find((zone) => percent <= zone.to) ?? ZONES[2]
   return (
     <Popover>
       <PopoverTrigger
@@ -46,11 +52,13 @@ export function ContextDemo() {
             {format(used)} of {format(LIMIT)}
           </span>
         </div>
-        <Progress
-          aria-label="Context used"
+        <Meter
+          shape="bar"
           size="sm"
-          tone={tone}
+          label="Context used"
+          labelPosition="none"
           value={percent}
+          zones={ZONES}
         />
         <DescriptionList layout="justified" divider={false}>
           {Object.entries(USAGE).map(([label, tokens]) => (

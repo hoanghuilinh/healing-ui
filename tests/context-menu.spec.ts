@@ -1,4 +1,6 @@
-import { expect, test } from "@playwright/test"
+import { expect, test, type Page } from "@playwright/test"
+
+import { settled } from "./settled"
 
 // Hành vi Context menu (docs/mapping/context-menu.md): chuột phải mở tại con trỏ, khung như Menu, Shift+F10 mở bằng phím,
 // Esc đóng; dòng md cao 36.
@@ -45,7 +47,7 @@ test("context-menu: focus vùng rồi Shift+F10 mở; ↓ đi dòng; checkbox đ
 test("context menu mobile: rộng 250, lề ngang 16, dòng 44, icon 20, chữ Text sm", async ({ page }) => {
   await page.goto("/docs/components/context-menu")
   await page.waitForLoadState("networkidle")
-  await page.getByText("Nhấn giữ (hoặc chuột phải) vào ảnh").click({ button: "right" })
+  await page.getByText("Nhấn giữ (hoặc chuột phải) vào ảnh", { exact: true }).click({ button: "right" })
   const menu = page.getByRole("menu")
   await expect(menu).toBeVisible()
   await expect.poll(() => menu.evaluate((e) => Math.round(e.getBoundingClientRect().width))).toBe(250)
@@ -57,4 +59,148 @@ test("context menu mobile: rộng 250, lề ngang 16, dòng 44, icon 20, chữ T
   // Icon ở cuối dòng (iOS): mép phải icon cách mép khung 16.
   const [m, ic] = await Promise.all([menu.boundingBox(), item.locator("svg").boundingBox()])
   expect(Math.round(m!.x + m!.width - (ic!.x + ic!.width))).toBe(16)
+})
+
+const preview = (page: Page, nth: number) =>
+  page.locator('section[aria-labelledby="preview"] [data-slot=context-menu-trigger]').nth(nth)
+
+/** Khung thẻ và khung menu, làm tròn px. */
+async function frames(page: Page) {
+  const menu = page.getByRole("menu")
+  await settled(menu)
+  const box = async (css: string) => {
+    const b = (await page.locator(css).boundingBox())!
+    return { x: Math.round(b.x), y: Math.round(b.y), w: Math.round(b.width), h: Math.round(b.height) }
+  }
+  return { card: await box("[data-slot=context-menu-preview]"), menu: await box("[data-slot=context-menu-content]") }
+}
+
+test("context menu có thẻ xem trước: thẻ 250 × 160 trên menu cách 8, trang phía sau có lớp phủ; Esc trả focus", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 })
+  await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
+  await preview(page, 0).click({ button: "right" })
+  const { card, menu } = await frames(page)
+  // Figma Mobile context menu 18266:338.
+  expect([card.w, card.h]).toEqual([250, 160])
+  expect([menu.x, menu.w, menu.y - card.y - card.h]).toEqual([card.x, 250, 8])
+  const overlay = page.locator("[data-slot=context-menu-overlay]")
+  await expect(overlay).toHaveCSS("opacity", "1")
+  expect(await overlay.evaluate((e) => [e.clientWidth, e.clientHeight])).toEqual([1280, 720])
+  // Thẻ chỉ để nhìn: không nằm trong menu, trình đọc màn hình bỏ qua.
+  await expect(page.locator("[data-slot=context-menu-preview]")).toHaveAttribute("aria-hidden", "true")
+  await expect(page.getByRole("menuitem")).toHaveCount(4)
+
+  // Mở bằng chuột: rê qua các dòng chỉ đổi nền, không hiện viền focus của bàn phím.
+  for (const name of ["Chia sẻ", "Tải về"]) {
+    const item = page.getByRole("menuitem", { name })
+    await item.hover()
+    await expect(item).toHaveAttribute("data-highlighted", "")
+    expect(await item.evaluate((e) => e.matches(":focus-visible"))).toBe(false)
+  }
+
+  await page.keyboard.press("Escape")
+  await expect(page.getByRole("menu")).toHaveCount(0)
+  await expect(overlay).toHaveCount(0)
+  await expect(preview(page, 0)).toBeFocused()
+
+  // Màn thấp (điện thoại nằm ngang): thẻ co lại nhường chỗ, cả thẻ và menu nằm trọn trong màn.
+  await page.setViewportSize({ width: 568, height: 320 })
+  await preview(page, 0).click({ button: "right" })
+  const low = await frames(page)
+  expect(low.card.y).toBeGreaterThanOrEqual(8)
+  expect(low.menu.y + low.menu.h).toBeLessThanOrEqual(312)
+  expect(low.card.h).toBeGreaterThanOrEqual(80)
+  expect(low.card.h).toBeLessThan(160)
+  expect(low.menu.h).toBe(menu.h)
+})
+
+test("context menu nền kính: chữ vẫn đủ 4,5:1 khi phía sau là ảnh đen hoặc trắng", async ({ page }) => {
+  await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
+  for (const theme of ["light", "dark"] as const) {
+    await page.emulateMedia({ colorScheme: theme })
+    await preview(page, 1).click({ button: "right" })
+    const menu = page.getByRole("menu")
+    await settled(menu)
+    await expect(menu).toHaveCSS("backdrop-filter", "blur(12px)")
+    const worst = await menu.evaluate((root) => {
+      const ctx = document.createElement("canvas").getContext("2d", { willReadFrequently: true })!
+      /** Màu CSS đặt lên một nền đặc, đọc lại bằng canvas nên dùng được cho mọi cách viết màu. */
+      const over = (color: string, back: string) => {
+        ctx.fillStyle = back
+        ctx.fillRect(0, 0, 1, 1)
+        ctx.fillStyle = color
+        ctx.fillRect(0, 0, 1, 1)
+        const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data
+        return `rgb(${r}, ${g}, ${b})`
+      }
+      const lum = (rgb: string) => {
+        const [r, g, b] = rgb.match(/\d+/g)!.map((v) => {
+          const c = Number(v) / 255
+          return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
+        })
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b
+      }
+      const glass = getComputedStyle(root).backgroundColor
+      return [...root.querySelectorAll("[role=menuitem]")].flatMap((item) =>
+        ["black", "white"].map((photo) => {
+          const back = over(glass, photo)
+          const [a, b] = [lum(back), lum(over(getComputedStyle(item).color, back))].sort((x, y) => y - x)
+          return { item: item.textContent, photo, ratio: (a + 0.05) / (b + 0.05) }
+        })
+      )
+    })
+    expect(worst).toHaveLength(8)
+    expect(worst.filter((w) => w.ratio < 4.5), theme).toEqual([])
+    await page.keyboard.press("Escape")
+    await expect(menu).toHaveCount(0)
+  }
+})
+
+test("menu cỡ mobile có viền mảnh quanh khung, cả ở chế độ tương phản cao", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark" })
+  await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
+  await page.getByRole("button", { name: "Lệnh của ảnh solid" }).click()
+  const menu = page.getByRole("menu")
+  await settled(menu)
+  // Giao diện tối: nền menu trùng nền trang, chỉ còn viền cho biết mép.
+  expect(await menu.evaluate((e) => getComputedStyle(e).boxShadow)).toMatch(/0px 0px 0px 1px/)
+  await page.emulateMedia({ forcedColors: "active" })
+  await expect(menu).toHaveCSS("border-top-width", "1px")
+})
+
+test.describe("màn cảm ứng", () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 393, height: 740 } })
+
+  test("context menu: nhấn giữ nửa giây mở thẻ và menu trong màn hình; chạm ra ngoài thì đóng", async ({ page }) => {
+    await page.goto(PAGE)
+    await page.waitForLoadState("networkidle")
+    const photo = preview(page, 1)
+    await photo.evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" }))
+    const b = (await photo.boundingBox())!
+    const point = { x: b.x + b.width / 2, y: b.y + b.height / 2 }
+    const cdp = await page.context().newCDPSession(page)
+    // Chạm nhanh không mở menu.
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [point] })
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] })
+    await page.waitForTimeout(650)
+    await expect(page.getByRole("menu")).toHaveCount(0)
+
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [point] })
+    await expect(page.getByRole("menu")).toBeVisible()
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] })
+    const { card, menu } = await frames(page)
+    expect([card.w, card.h, menu.y - card.y - card.h]).toEqual([250, 160, 8])
+    expect(card.x).toBeGreaterThanOrEqual(8)
+    expect(card.x + card.w).toBeLessThanOrEqual(385)
+    expect(card.y).toBeGreaterThanOrEqual(8)
+    expect(menu.y + menu.h).toBeLessThanOrEqual(732)
+    // Nhả tay sau khi nhấn giữ: menu còn mở.
+    await page.waitForTimeout(400)
+    await expect(page.getByRole("menu")).toBeVisible()
+    await page.touchscreen.tap(370, card.y > 60 ? 30 : 725)
+    await expect(page.getByRole("menu")).toHaveCount(0)
+  })
 })

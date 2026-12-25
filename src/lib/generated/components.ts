@@ -1378,6 +1378,7 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     "aliases": [
       "World map chart",
       "Vietnam map chart",
+      "Vietnam province map chart",
       "Choropleth map",
       "Bubble map"
     ],
@@ -2481,7 +2482,8 @@ export const COMPONENTS: readonly ComponentEntry[] = [
     ],
     "keywords": [
       "cây thư mục",
-      "danh sách lồng nhau"
+      "danh sách lồng nhau",
+      "kéo thả sắp xếp"
     ],
     "category": "Navigation",
     "group": "components",

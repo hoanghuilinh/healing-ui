@@ -28,12 +28,13 @@
 ## Khác (có lý do)
 
 - Có hành động thì mặc định không tự ẩn (WCAG 2.2.1, theo ghi chú A11y của Figma); sonner mặc định 4 giây, Healing 5 giây.
+- Vùng Toaster nằm ngoài bố cục (khung `absolute`, không z-index): đặt trong hàng, cột có gap cũng không ăn mất một khe, toast vẫn nằm trên mọi lớp nổi.
 - Vùng Toaster là aria-live polite; chỉ error thêm role alert (tránh đọc hai lần với status).
 - Đóng toast khi focus đang ở trong đó thì trả focus về chỗ cũ (24/12/2026). sonner chỉ trả khi cả danh sách biến mất; còn toast khác là focus rơi về đầu trang.
 - `id` của nơi dùng không đưa thẳng cho sonner (24/12/2026): sonner gỡ toast theo id 200 ms sau khi đóng, nên hiện lại đúng id trong lúc đó thì toast mới mất theo (mất cả nút Undo). Giờ mỗi lần hiện sau khi đóng là một toast mới.
 - Khoảng cách tới đáy tính từ mép trên của vùng an toàn iPhone hoặc của thanh cố định (`--toast-inset-bottom`, trang tự đặt): toast không che Tab bar, thanh chọn nhiều hàng.
 - light: Link gray đổi sang text-secondary vì text-tertiary trên nền success-secondary ở chế độ tối chỉ đạt 3,5:1 (axe). Đề xuất Figma: FB ghi ở FIGMA_FEEDBACK.
-- Notification (1135:618): `toast.notification()` và `NotificationView` (17/12/2026). Chưa làm: Notification type image.
+- Notification (1135:618): `toast.notification()` và `NotificationView` (17/12/2026); type image làm ngày 24/12/2026.
 - Snackbar (17018:7843, 18/12/2026, Claude tự duyệt theo A13): `toast.snackbar(message, { action, closable, duration })` và `SnackbarView`. Hình theo Figma: rộng 361, cao 48 (hai dòng 68), nền bg-inverse-solid, bo 4, đệm trái 16 phải 4, nút cao 48. Hành vi: có hành động giữ 10 giây (WCAG 2.2.1), không thì 5 giây; bấm hành động là đóng. Figma `lines` không thành prop: chữ dài tự xuống dòng (tối đa hai dòng). Trang duyệt `review-out/snackbar`: ba hàng lệch dưới 170 px (khử răng cưa).
 
 ## Lên Stable (17/12/2026)
@@ -49,6 +50,16 @@ Gộp vào Toast (bảng mapping): `toast.notification(title, options)` hiện q
 - Khung: rộng 400, bg-primary_alt, viền trong border-secondary_alt, bo xl, shadow-lg, đệm 16; nút X sm cách góc 8; chữ chừa 32 bên phải.
 - intent brand, success, warning, error: Featured icon outline md, cách chữ 8, chữ lùi 2. gray: modern, cách 16. avatar (Avatar 40) kèm time text-quaternary. progress: thanh md, chữ dưới canh phải (progressText), glyph cloud-upload.
 - Tiêu đề tối đa hai dòng; hành động phụ (Link gray) trước hành động chính (Link color), cách 12.
-- breakpoint mobile: cùng bố cục co theo bề rộng (Figma 377 chỉ cao hơn vì chữ xuống dòng). type image chưa làm.
+- breakpoint mobile: cùng bố cục co theo bề rộng (Figma 377 chỉ cao hơn vì chữ xuống dòng).
 - Có hành động hoặc tiến độ thì không tự ẩn (WCAG 2.2.1). error là role alert.
 - Stable, Claude tự duyệt theo A13: trang so 8 type khớp (lệch chỉ khử răng cưa chữ) https://claude.ai/artifact/HA6aJ3zmYdxThDfm3zDbAE. Figma CS-128.
+
+## Notification có ảnh, chồng toast, phím Tab (24/12/2026)
+
+Claude tự duyệt theo A13.
+
+- `image` thay icon và avatar. Figma có hai bố cục theo breakpoint; code đổi theo bề rộng của chính thẻ: từ 448 thì ảnh 160 cao hết thẻ ở bên trái (thẻ rộng tới 496, cao ít nhất 128), hẹp hơn thì chữ, ảnh cao 160 bo 6, hành động từ trên xuống. Nhờ vậy dùng được trong cột thông báo hẹp trên máy tính.
+- Trong Toaster (danh sách rộng 390) riêng thông báo có ảnh rộng 496, bám cùng mép với các toast khác.
+- Viền border-image trên ảnh có ở cả hai bố cục (Figma chỉ vẽ ở desktop): ảnh nền trắng trên thẻ trắng thì mất mép.
+- Chồng đang thu gọn: thẻ nằm sau cao bằng toast trên cùng, nội dung phủ bằng màu nền của thẻ. sonner chỉ ẩn nội dung của toast mặc định của nó; toast tự vẽ cao hơn thì lòi chữ ra dưới toast trên cùng.
+- Tab vào một toast thì chồng mở ra và ngừng đếm giờ, như khi rê chuột: sonner chỉ làm vậy với chuột và Alt+T. Trước đó nút của toast nằm sau bị che (WCAG 2.4.11) và toast tự ẩn ngay lúc đang focus (WCAG 2.2.1). Esc thu chồng lại, trả focus về chỗ cũ.

@@ -20,7 +20,7 @@
 |---|---|---|
 | size (mặc định xs) | `size` (mặc định md) | Figma ghi thường dùng md; xs là do kéo từ Assets ra. |
 | color | `color` | Giống. |
-| type | `type` | Giống Badge (`type`). emoji chưa làm. |
+| type | `type` | Giống Badge (`type`). emoji không sang code (CLAUDE.md A3: không dùng emoji làm icon). |
 | icon (slot) | `children` | Icon từ @healing-icons/react. |
 | showGradientMask | `gradientMask` | Chỉ tác dụng ở gradient. |
 | emoji, showBackground | (chưa) | Chờ Linh: CLAUDE.md A3 cấm emoji làm icon. |

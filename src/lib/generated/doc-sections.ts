@@ -544,6 +544,18 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Android"
   },
   {
+    "page": "App bar",
+    "href": "/docs/components/app-bar",
+    "id": "accessory",
+    "title": "Phần dưới tiêu đề"
+  },
+  {
+    "page": "App bar",
+    "href": "/docs/components/app-bar",
+    "id": "modal",
+    "title": "Trong thẻ modal"
+  },
+  {
     "page": "Area chart",
     "href": "/docs/components/area-chart",
     "id": "installation",
@@ -961,7 +973,7 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "page": "Avatar",
     "href": "/docs/components/avatar",
     "id": "content",
-    "title": "Ảnh, chữ viết tắt, hình người"
+    "title": "Ảnh, chữ viết tắt, hình giữ chỗ"
   },
   {
     "page": "Avatar",
@@ -2028,6 +2040,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Calendar",
     "href": "/docs/components/calendar",
+    "id": "multiple",
+    "title": "Nhiều ngày"
+  },
+  {
+    "page": "Calendar",
+    "href": "/docs/components/calendar",
     "id": "range",
     "title": "Khoảng ngày, hai tháng"
   },
@@ -2096,6 +2114,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/candlestick-chart",
     "id": "basic",
     "title": "Cơ bản"
+  },
+  {
+    "page": "Candlestick chart",
+    "href": "/docs/components/candlestick-chart",
+    "id": "volume",
+    "title": "Khối lượng giao dịch"
   },
   {
     "page": "Candlestick chart",
@@ -3030,6 +3054,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Choice card",
     "href": "/docs/components/choice-card",
+    "id": "media",
+    "title": "Có hình minh hoạ"
+  },
+  {
+    "page": "Choice card",
+    "href": "/docs/components/choice-card",
     "id": "stacked",
     "title": "Thẻ gói giá (stacked)"
   },
@@ -3350,6 +3380,42 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/color-picker",
     "id": "minimal",
     "title": "Minimal"
+  },
+  {
+    "page": "Color picker",
+    "href": "/docs/components/color-picker",
+    "id": "fill",
+    "title": "Màu, gradient hoặc ảnh"
+  },
+  {
+    "page": "Color picker",
+    "href": "/docs/components/color-picker",
+    "id": "fill-dropdown",
+    "title": "Dropdown có tab"
+  },
+  {
+    "page": "Color picker",
+    "href": "/docs/components/color-picker",
+    "id": "gradient",
+    "title": "Gradient"
+  },
+  {
+    "page": "Color picker",
+    "href": "/docs/components/color-picker",
+    "id": "image",
+    "title": "Ảnh"
+  },
+  {
+    "page": "Color picker",
+    "href": "/docs/components/color-picker",
+    "id": "compact",
+    "title": "Kiểu nhỏ"
+  },
+  {
+    "page": "Color picker",
+    "href": "/docs/components/color-picker",
+    "id": "swatch-sets",
+    "title": "Bộ màu chủ đề"
   },
   {
     "page": "Color swatch group",
@@ -3922,6 +3988,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Mobile (iOS)"
   },
   {
+    "page": "Context menu",
+    "href": "/docs/components/context-menu",
+    "id": "preview",
+    "title": "Thẻ xem trước"
+  },
+  {
     "page": "Count badge",
     "href": "/docs/components/count-badge",
     "id": "installation",
@@ -4046,6 +4118,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/date-input",
     "id": "range",
     "title": "Khoảng ngày"
+  },
+  {
+    "page": "Date input",
+    "href": "/docs/components/date-input",
+    "id": "time",
+    "title": "Kèm giờ, nút trợ giúp"
   },
   {
     "page": "Date input",
@@ -4464,6 +4542,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Dialog",
     "href": "/docs/components/dialog",
+    "id": "aside",
+    "title": "Cột phụ"
+  },
+  {
+    "page": "Dialog",
+    "href": "/docs/components/dialog",
     "id": "footer-leading",
     "title": "Footer có phần trái"
   },
@@ -4770,6 +4854,18 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Drawer",
     "href": "/docs/components/drawer",
+    "id": "sheet-header",
+    "title": "Kiểu phần đầu của sheet"
+  },
+  {
+    "page": "Drawer",
+    "href": "/docs/components/drawer",
+    "id": "sheet-list",
+    "title": "Sheet danh sách"
+  },
+  {
+    "page": "Drawer",
+    "href": "/docs/components/drawer",
     "id": "action-sheet",
     "title": "Action sheet"
   },
@@ -4916,6 +5012,18 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/empty-state",
     "id": "size",
     "title": "Cỡ"
+  },
+  {
+    "page": "Empty state",
+    "href": "/docs/components/empty-state",
+    "id": "pattern",
+    "title": "Nền hoa văn"
+  },
+  {
+    "page": "Empty state",
+    "href": "/docs/components/empty-state",
+    "id": "media",
+    "title": "Hình đầu khác"
   },
   {
     "page": "Empty state",
@@ -6936,8 +7044,14 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Map chart",
     "href": "/docs/components/map-chart",
+    "id": "provinces",
+    "title": "Việt Nam, 34 tỉnh, thành"
+  },
+  {
+    "page": "Map chart",
+    "href": "/docs/components/map-chart",
     "id": "vietnam",
-    "title": "Việt Nam"
+    "title": "Việt Nam, theo địa điểm"
   },
   {
     "page": "Marker",
@@ -7094,6 +7208,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/menu",
     "id": "checkbox-radio",
     "title": "Bật tắt, chọn một"
+  },
+  {
+    "page": "Menu",
+    "href": "/docs/components/menu",
+    "id": "switch",
+    "title": "Dòng có công tắc"
   },
   {
     "page": "Menu",
@@ -7306,6 +7426,18 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Stream câu trả lời"
   },
   {
+    "page": "Message scroller",
+    "href": "/docs/components/message-scroller",
+    "id": "questions",
+    "title": "Nhảy giữa các câu hỏi"
+  },
+  {
+    "page": "Message scroller",
+    "href": "/docs/components/message-scroller",
+    "id": "unread",
+    "title": "Tin chưa đọc và tin cũ hơn"
+  },
+  {
     "page": "Meter",
     "href": "/docs/components/meter",
     "id": "installation",
@@ -7376,6 +7508,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/meter",
     "id": "single",
     "title": "Single và mục tiêu"
+  },
+  {
+    "page": "Meter",
+    "href": "/docs/components/meter",
+    "id": "bar",
+    "title": "Thanh ngang"
   },
   {
     "page": "Meter",
@@ -9004,6 +9142,18 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Ba vùng, không núm"
   },
   {
+    "page": "Resizable",
+    "href": "/docs/components/resizable",
+    "id": "sidebar",
+    "title": "Thanh bên theo px, có nút ẩn hiện"
+  },
+  {
+    "page": "Resizable",
+    "href": "/docs/components/resizable",
+    "id": "saved",
+    "title": "Nhớ bố cục, nhóm lồng nhau"
+  },
+  {
     "page": "Resource schedule",
     "href": "/docs/components/resource-schedule",
     "id": "installation",
@@ -9776,6 +9926,18 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/sidebar",
     "id": "slim",
     "title": "Thu gọn"
+  },
+  {
+    "page": "Sidebar",
+    "href": "/docs/components/sidebar",
+    "id": "surface",
+    "title": "Nền xám"
+  },
+  {
+    "page": "Sidebar",
+    "href": "/docs/components/sidebar",
+    "id": "dot",
+    "title": "Chấm trạng thái"
   },
   {
     "page": "Sidebar",
@@ -11892,6 +12054,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Toast",
     "href": "/docs/components/toast",
+    "id": "notification-image",
+    "title": "Notification có ảnh"
+  },
+  {
+    "page": "Toast",
+    "href": "/docs/components/toast",
     "id": "snackbar",
     "title": "Snackbar"
   },
@@ -12574,6 +12742,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Chọn nhiều"
   },
   {
+    "page": "Tree view",
+    "href": "/docs/components/tree-view",
+    "id": "reorder",
+    "title": "Chuyển chỗ"
+  },
+  {
     "page": "Treemap",
     "href": "/docs/components/treemap",
     "id": "installation",
@@ -12692,6 +12866,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/video-player",
     "id": "size",
     "title": "Size"
+  },
+  {
+    "page": "Video player",
+    "href": "/docs/components/video-player",
+    "id": "thumbnails",
+    "title": "Ảnh xem trước khi tua"
   },
   {
     "page": "Waterfall chart",

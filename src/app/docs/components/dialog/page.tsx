@@ -4,7 +4,7 @@ import { CircleCheckIcon, CircleInfoIcon } from "@healing-icons/react/fill"
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
-import { DialogFooterLeadingDemo, DialogStepsDemo } from "@/components/DialogDemos"
+import { DialogAsideDemo, DialogFooterLeadingDemo, DialogStepsDemo } from "@/components/DialogDemos"
 import { DIALOG_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Avatar, AvatarFallback } from "@/registry/healing/ui/avatar"
 import { Button } from "@/registry/healing/ui/button"
@@ -38,6 +38,7 @@ const CONTENT_PROPS = [
   ["size", "sm · md · lg · xl: rộng 384, 448, 576, 768 px (màn hẹp cách mép 16)", "md"],
   ["showCloseButton", "nút X góc trên phải (Close button 3xs)", "true"],
   ["closeLabel", "tên đọc của nút X", "\"Close\""],
+  ["aside", "cột bên trái: DialogAside; dùng với size lg, xl; hộp thoại hẹp hơn 512 px thì nằm trên nội dung", "không có"],
   ["initialFocus, finalFocus", "phần tử nhận focus khi mở, khi đóng (Base UI)", "ô đầu tiên; nút mở"],
 ] as const
 
@@ -90,7 +91,8 @@ const CODE = `import {
 
 const COMPOSITION = `Dialog
 ├── DialogTrigger
-└── DialogContent (size, showCloseButton)
+└── DialogContent (size, showCloseButton, aside)
+    ├── DialogAside (trong prop aside)
     ├── DialogHeader (alignment, icon)
     │   ├── DialogTitle
     │   └── DialogDescription
@@ -150,6 +152,7 @@ export default function DialogPage() {
           <li>Mở: focus vào phần tử bấm được đầu tiên (đổi bằng initialFocus); Tab, Shift Tab chỉ đi trong hộp thoại. Đóng: focus trả về nút mở.</li>
           <li>Esc, nút X, bấm lớp phủ đều đóng; form đang nhập dở thì đặt disablePointerDismissal để bấm ra ngoài không mất dữ liệu.</li>
           <li>Cuộn trang phía sau bị khoá khi mở; nội dung dài cuộn trong DialogBody, header và footer đứng yên.</li>
+          <li>DialogBody chỉ có chữ (điều khoản, bài viết) mà phải cuộn thì tự nhận focus: mũi tên, Space, Page Down cuộn được ngay. Có ô nhập, nút hoặc link bên trong thì không thêm điểm dừng Tab nào.</li>
           <li>Nút phá huỷ ghi rõ hành động (Xoá dự án), không ghi &quot;Xác nhận&quot;; hỏi xác nhận xoá dùng Alert dialog.</li>
         </>
       }
@@ -217,6 +220,14 @@ export default function DialogPage() {
             <DialogStepsDemo />
           </Section>
 
+          <Section
+            level={3}
+            id="aside"
+            title="Cột phụ"
+            note="aside (Figma showAside) đi với size lg, xl: DialogAside rộng 256 bên trái, cho các bước, tóm tắt hoặc ảnh giới thiệu. Ảnh hoặc video là phần tử duy nhất thì phủ kín cột. Hộp thoại hẹp hơn 512 px (điện thoại) thì cột nằm trên nội dung: phần dài nên rút gọn, ví dụ các bước còn một dòng số bước; không cần thì ẩn bằng @max-lg:hidden."
+          >
+            <DialogAsideDemo />
+          </Section>
           <Section level={3} id="footer-leading" title="Footer có phần trái" note="DialogFooterLeading (Figma footer type checkbox, information, toggle, stepper, link-button): từ tablet đẩy nút sang phải, màn hẹp nằm trên các nút.">
             <DialogFooterLeadingDemo />
           </Section>
@@ -316,6 +327,7 @@ export default function DialogPage() {
       api={[
         { name: "Dialog", rows: ROOT_PROPS },
         { name: "DialogContent", rows: CONTENT_PROPS },
+        { name: "DialogAside", rows: [["children, className", "ảnh, tóm tắt, các bước; chỉ để trang trí thì đặt aria-hidden (ảnh thì alt rỗng)", "không có"]] },
         { name: "DialogHeader", rows: HEADER_PROPS },
         { name: "DialogFooter", rows: FOOTER_PROPS },
         { name: "DialogFooterLeading", rows: [["children, className", "Checkbox, Switch, chữ gợi ý kèm icon, số bước, Link bên trái nút", "không có"]] },
@@ -337,7 +349,7 @@ export default function DialogPage() {
           <li>Slot content là DialogBody; showHeader, showFooter là có hay không phần con.</li>
           <li>Footer type checkbox, information, toggle, stepper, link-button là DialogFooterLeading chứa component tương ứng; type stretch là orientation=&quot;vertical&quot;.</li>
           <li>Mobile footer (14411:16140) là DialogFooter variant=&quot;mobile&quot;: basic, danger (Button tone danger), checkbox, toggle, information, stepper, link-button, summary dùng DialogFooterLeading; stretch, information-vertical, legal là orientation=&quot;stretch&quot;; vertical là orientation=&quot;vertical&quot;.</li>
-          <li>Chưa làm: cột aside (showAside, ít dùng).</li>
+          <li>showAside là prop aside. Figma chỉ vẽ cột phụ ở màn rộng; code đặt cột lên trên nội dung khi hộp thoại hẹp hơn 512 px để không mất thông tin.</li>
           <li>Header chừa phải 56 px cho nút X ở mọi alignment (Figma left để chữ chạy dưới nút X).</li>
         </>
       }

@@ -1,0 +1,940 @@
+import { expect, test, type Locator, type Page } from "@playwright/test"
+
+// Message scroller, những tình huống khó, trên trang /review/message-scroller: khung cao 400 px, hàng rN chẵn là câu hỏi.
+
+const URL = "/review/message-scroller"
+
+const at = (page: Page, name: string) => page.locator(`[data-case="${name}"]`)
+const view = (frame: Locator) => frame.getByRole("region")
+const press = (frame: Locator, name: string) =>
+  frame.getByRole("button", { name, exact: true }).click()
+/** Bấm mà không dời chuột, không đổi focus, không cuộn trang. */
+const hit = (frame: Locator, name: string) =>
+  frame
+    .getByRole("button", { name, exact: true })
+    .evaluate((el) => (el as HTMLElement).click())
+
+/** Đưa khung vào màn. Hàng vừa lộ ra mới có chiều cao thật nên chờ chiều cao đứng yên. */
+const show = (frame: Locator) =>
+  frame.evaluate(async (el) => {
+    el.scrollIntoView({ behavior: "instant" })
+    const view = el.querySelector("[role=region]")!
+    for (let height = 0, same = 0; same < 6;) {
+      await new Promise(requestAnimationFrame)
+      same = view.scrollHeight === height ? same + 1 : 0
+      height = view.scrollHeight
+    }
+  })
+
+async function open(page: Page, name = "mặc định") {
+  await page.goto(URL)
+  await page.waitForLoadState("networkidle")
+  await show(at(page, name))
+  return at(page, name)
+}
+
+/** Vị trí cuộn và còn cách đáy bao nhiêu, đo khi khung hình vừa vẽ xong. */
+const place = (frame: Locator) =>
+  view(frame).evaluate(
+    (el) =>
+      new Promise<{ top: number; left: number }>((resolve) =>
+        requestAnimationFrame(() => {
+          const after = new MessageChannel()
+          after.port1.onmessage = () =>
+            resolve({
+              top: Math.round(el.scrollTop),
+              left: Math.round(
+                el.scrollHeight - el.clientHeight - el.scrollTop
+              ),
+            })
+          after.port2.postMessage(0)
+        })
+      )
+  )
+const left = async (frame: Locator) => (await place(frame)).left
+
+/** Chữ đang chạy: giữa hai khung hình có lúc dòng mới đã vào mà chưa vẽ, nên lấy chỗ sát đáy nhất trong vài khung hình. */
+const closest = async (frame: Locator) => {
+  const gaps: number[] = []
+  for (let i = 0; i < 6; i++) gaps.push(await left(frame))
+  return Math.min(...gaps)
+}
+
+/** Mép trên của một hàng so với đỉnh khung. */
+const rowTop = (frame: Locator, id: string) =>
+  frame.evaluate((el, id) => {
+    const view = el.querySelector("[role=region]")!
+    const row = el.querySelector(`[data-row="${id}"]`)!
+    return Math.round(
+      row.getBoundingClientRect().top - view.getBoundingClientRect().top
+    )
+  }, id)
+
+const scrollTo = (frame: Locator, top: number) =>
+  view(frame).evaluate(async (el, top) => {
+    el.scrollTo({ top, behavior: "instant" })
+    // Sự kiện scroll tới ở khung hình sau.
+    for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame)
+  }, top)
+
+/** Safari 26 trở về trước: không tự giữ chỗ khi hàng phía trên đổi chiều cao, nên component cũng vẽ đủ mọi hàng. */
+const oldSafari = (page: Page) =>
+  page.addStyleTag({
+    content:
+      "[role=region]{overflow-anchor:none!important}[data-row]{content-visibility:visible!important}",
+  })
+
+/** Hàng đầu tiên có mặt trong khung. */
+const firstSeen = (frame: Locator) =>
+  frame.evaluate((el) => {
+    const edge = el.querySelector("[role=region]")!.getBoundingClientRect().top
+    return [...el.querySelectorAll<HTMLElement>("[data-row]")].find(
+      (row) => row.getBoundingClientRect().bottom > edge + 1
+    )!.dataset.row!
+  })
+
+/** Bấm một nút rồi đo mép trên của một hàng sau khi vẽ xong từng khung hình. Đứng yên thì chỉ có một giá trị. */
+const film = (frame: Locator, id: string, button: string, frames = 15) =>
+  frame.evaluate(
+    async (el, { id, button, frames }) => {
+      const view = el.querySelector("[role=region]")!
+      const row = el.querySelector(`[data-row="${id}"]`)!
+      const top = () =>
+        Math.round(
+          row.getBoundingClientRect().top - view.getBoundingClientRect().top
+        )
+      const seen = [top()]
+      ;[...el.querySelectorAll("button")]
+        .find((b) => b.textContent === button)!
+        .click()
+      for (let i = 0; i < frames; i++) {
+        await new Promise((resolve) =>
+          requestAnimationFrame(() => {
+            const after = new MessageChannel()
+            after.port1.onmessage = resolve
+            after.port2.postMessage(0)
+          })
+        )
+        seen.push(top())
+      }
+      return [...new Set(seen)]
+    },
+    { id, button, frames }
+  )
+
+/** Bấm lần lượt các nút làm nội dung dài thêm; đo khoảng còn cách đáy sau khi vẽ xong từng khung hình. */
+const gaps = (frame: Locator, names: string[]) =>
+  frame.evaluate(async (el, names) => {
+    const view = el.querySelector("[role=region]")!
+    const seen: number[] = []
+    for (const name of names) {
+      const height = view.scrollHeight
+      ;[...el.querySelectorAll("button")]
+        .find((b) => b.textContent === name)!
+        .click()
+      for (let i = 0; i < 6; i++) {
+        await new Promise((resolve) =>
+          requestAnimationFrame(() => {
+            const after = new MessageChannel()
+            after.port1.onmessage = resolve
+            after.port2.postMessage(0)
+          })
+        )
+        seen.push(view.scrollHeight - view.clientHeight - view.scrollTop)
+      }
+      if (view.scrollHeight <= height) seen.push(999)
+    }
+    return seen.map(Math.round)
+  }, names)
+
+test.describe("máy chủ gửi sẵn", () => {
+  test.use({ javaScriptEnabled: false })
+
+  test("chưa có JavaScript: hội thoại mở sẵn ở tin cuối, kiểu nào cũng đọc được", async ({
+    page,
+  }) => {
+    await page.goto(URL)
+    const gap = (name: string, id: string) =>
+      at(page, name).evaluate((el, id) => {
+        const view = el.querySelector("[role=region]")!
+        const row = el.querySelector(`[data-row="${id}"]`)!
+        return Math.round(
+          view.getBoundingClientRect().bottom -
+            row.getBoundingClientRect().bottom
+        )
+      }, id)
+    expect(await gap("mặc định", "r119")).toBe(0)
+    expect(await rowTop(at(page, "từ đầu"), "r100")).toBe(0)
+    // Ít tin thì vẫn xếp từ trên xuống.
+    expect(await rowTop(at(page, "một lượt"), "r100")).toBe(0)
+    for (const name of ["lượt cuối dài", "một tin"])
+      await expect(view(at(page, name))).toHaveCSS("visibility", "visible")
+    // Danh sách canh giữa bằng mx-auto rộng như lúc trang đã chạy, không co theo chữ.
+    await expect(at(page, "canh giữa").getByRole("log")).toHaveCSS(
+      "width",
+      "320px"
+    )
+  })
+})
+
+test("trang tải chậm: mở ở một tin giữa chừng thì ẩn tới khi biết chỗ, quá 3 giây thì vẫn hiện", async ({
+  page,
+}) => {
+  await page.route(/\.js(\?|$)/, (route) => route.abort())
+  await page.goto(URL, { waitUntil: "commit" })
+  // getByRole bỏ qua phần tử đang ẩn.
+  const waiting = at(page, "một tin").locator("[role=region]")
+  await expect(waiting).toHaveCSS("visibility", "hidden")
+  await expect(view(at(page, "mặc định"))).toHaveCSS("visibility", "visible")
+  expect(
+    await waiting.evaluate((el) =>
+      el.getAnimations().map((item) => item.effect!.getComputedTiming().delay)
+    )
+  ).toEqual([3000])
+  await expect(waiting).toHaveCSS("visibility", "visible")
+})
+
+test("người đọc cuộn trước khi trang chạy xong thì không bị kéo về", async ({
+  page,
+}) => {
+  let release = () => {}
+  const gate = new Promise<void>((resolve) => (release = resolve))
+  await page.route(/\.js(\?|$)/, async (route) => {
+    await gate
+    await route.continue()
+  })
+  await page.goto(URL, { waitUntil: "commit" })
+  const end = at(page, "mặc định")
+  const start = at(page, "từ đầu")
+  await expect(start.locator("[data-row=r119]")).toBeAttached()
+  // Khung còn xếp ngược: số âm là cách đáy.
+  await view(end).evaluate((el) => (el.scrollTop = -300))
+  await view(start).evaluate((el) => (el.scrollTop = 250))
+  const seen = await firstSeen(end)
+  const top = await rowTop(end, seen)
+  release()
+  await expect(end.locator("[data-edges]")).toHaveText("false false")
+  await expect(start.locator("[data-edges]")).toHaveText("false false")
+  expect(await rowTop(end, seen)).toBe(top)
+  expect((await place(start)).top).toBe(250)
+})
+
+test("mỗi kiểu mở đứng đúng chỗ", async ({ page }) => {
+  await page.goto(URL)
+  await page.waitForLoadState("networkidle")
+  const edges = (name: string) => at(page, name).locator("[data-edges]")
+  const current = (name: string) => at(page, name).locator("[data-current]")
+  await expect(edges("mặc định")).toHaveText("false true")
+  await expect(current("mặc định")).toHaveText("r118")
+  await expect(edges("từ đầu")).toHaveText("true false")
+  await expect(current("từ đầu")).toHaveText("r100")
+  // Câu trả lời cuối dài: đọc từ câu hỏi, chừa 64 px của tin trước.
+  // Khung nằm dưới màn hình lúc tải trang: tới khi lộ ra, hàng có chiều cao thật thì vẫn đúng chỗ.
+  await page.waitForTimeout(1600)
+  await show(at(page, "lượt cuối dài"))
+  await expect(current("lượt cuối dài")).toHaveText("r106")
+  expect(await rowTop(at(page, "lượt cuối dài"), "r106")).toBe(64)
+  // Lượt cuối ngắn thì cả lượt nằm gọn ở đáy, không chừa khoảng trống.
+  await expect(edges("lượt cuối ngắn")).toHaveText("false true")
+  await expect(current("lượt cuối ngắn")).toHaveText("r106")
+  expect(
+    await at(page, "lượt cuối ngắn")
+      .locator("[data-slot=message-scroller-slack]")
+      .evaluate((el) => el.clientHeight)
+  ).toBe(0)
+  await show(at(page, "một tin"))
+  await expect(view(at(page, "một tin"))).toHaveCSS(
+    "transition-property",
+    "none"
+  )
+  await expect(current("một tin")).toHaveText("r104")
+  expect(await rowTop(at(page, "một tin"), "r104")).toBe(64)
+  // Hội thoại trống: không có nút nào, không có tin nào.
+  await expect(edges("trống")).toHaveText("true true")
+  await expect(current("trống")).toHaveText("null")
+  await expect(
+    at(page, "trống").getByRole("button", { name: /^Scroll to/ })
+  ).toHaveCount(0)
+})
+
+for (const native of [true, false])
+  test(`tải tin cũ: hàng đang đọc đứng yên, ${native ? "trình duyệt có" : "trình duyệt không có"} overflow-anchor`, async ({
+    page,
+  }) => {
+    await page.goto(URL)
+    await page.waitForLoadState("networkidle")
+    if (!native) await oldSafari(page)
+    for (const name of ["mặc định", "nút tải", "không id"]) {
+      const frame = at(page, name)
+      await show(frame)
+      for (const top of [0, 300, 1e6]) {
+        await scrollTo(frame, top)
+        // Nút tải nằm trên cùng thì tin đầu tiên mới là thứ đang đọc.
+        const id = await firstSeen(frame)
+        const height = await view(frame).evaluate((el) => el.scrollHeight)
+        const seen = await film(frame, id, "Tải tin cũ")
+        expect(seen, `${name}, cuộn tới ${top}`).toHaveLength(1)
+        expect(
+          await view(frame).evaluate((el) => el.scrollHeight)
+        ).toBeGreaterThan(height + 100)
+      }
+      // Một lượt cũ có câu hỏi: không nhầm là câu vừa gửi.
+      await scrollTo(frame, 0)
+      const id = await firstSeen(frame)
+      expect(await film(frame, id, "Tải một lượt cũ", 40)).toHaveLength(1)
+      // Bớt hàng ở trên cũng vậy.
+      await scrollTo(frame, 1000)
+      const kept = await firstSeen(frame)
+      expect(await film(frame, kept, "Xoá bốn tin đầu")).toHaveLength(1)
+    }
+  })
+
+test("tải tin cũ lúc khung nằm ngoài màn hình: cuộn trang tới thì hàng đang đọc vẫn ở chỗ cũ", async ({
+  page,
+}) => {
+  const frame = await open(page, "nút tải")
+  // Nút tải còn thấy trên cùng, nên tin vừa tải lộ ra một phần ngay trên hàng đang đọc.
+  await scrollTo(frame, 0)
+  const id = await firstSeen(frame)
+  const top = await rowTop(frame, id)
+  expect(top).toBeGreaterThan(20)
+  await page.evaluate(() =>
+    window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" })
+  )
+  await hit(frame, "Tải tin cũ")
+  await page.waitForTimeout(200)
+  // Hàng chưa vẽ chỉ có chiều cao tạm; lộ ra mới có chiều cao thật.
+  await show(frame)
+  expect(await rowTop(frame, id)).toBe(top)
+})
+
+test("ảnh trong tin cũ vừa tải hiện ra sau, tin đó còn thấy một phần: hàng đang đọc vẫn đứng yên", async ({
+  page,
+}) => {
+  const frame = await open(page, "nút tải")
+  await oldSafari(page)
+  await scrollTo(frame, 0)
+  const top = await rowTop(frame, "r100")
+  expect(top).toBeGreaterThan(20)
+  expect(await film(frame, "r100", "Tải tin cũ")).toEqual([top])
+  const before = await place(frame)
+  await frame
+    .locator("[data-row=r99]")
+    .evaluate((el) => (el.style.paddingBottom = "120px"))
+  await expect.poll(async () => (await place(frame)).top).toBe(before.top + 120)
+  expect(await rowTop(frame, "r100")).toBe(top)
+})
+
+test("ảnh ở tin phía trên hiện ra: trình duyệt không tự giữ thì khung giữ", async ({
+  page,
+}) => {
+  const frame = await open(page)
+  await oldSafari(page)
+  await scrollTo(frame, 600)
+  const id = await firstSeen(frame)
+  const before = await rowTop(frame, id)
+  const { top } = await place(frame)
+  await frame
+    .locator("[data-row=r100]")
+    .evaluate((el) => (el.style.paddingTop = "120px"))
+  await expect.poll(async () => (await place(frame)).top).toBe(top + 120)
+  expect(await rowTop(frame, id)).toBe(before)
+})
+
+test("đang ở cuối thì đi theo chữ mới và tin mới, không hở một khung hình nào", async ({
+  page,
+}) => {
+  const frame = await open(page)
+  expect(await left(frame)).toBeLessThanOrEqual(1)
+  const seen = await gaps(frame, [
+    "Thêm dòng",
+    "Thêm đoạn",
+    "Nhận tin",
+    "Thêm dòng",
+  ])
+  expect(seen).toHaveLength(24)
+  expect(Math.max(...seen)).toBeLessThanOrEqual(1)
+})
+
+test("nơi dùng đặt đệm và scroll-behavior: smooth lên vùng cuộn: vẫn đúng chỗ, vẫn tới ngay", async ({
+  page,
+}) => {
+  const frame = await open(page, "có đệm")
+  expect(await left(frame)).toBeLessThanOrEqual(1)
+  const seen = await gaps(frame, ["Thêm dòng", "Nhận tin"])
+  expect(seen).toHaveLength(12)
+  expect(Math.max(...seen)).toBeLessThanOrEqual(1)
+  // Đệm không để dư chỗ cuộn bên dưới lượt vừa gửi, nên không có nút về cuối.
+  await press(frame, "Gửi")
+  await expect.poll(() => rowTop(frame, "r122")).toBe(64)
+  await page.waitForTimeout(300)
+  expect(await left(frame)).toBeLessThanOrEqual(1)
+  await expect(frame.locator("[data-edges]")).toHaveText("false true")
+  await scrollTo(frame, 0)
+  const id = await firstSeen(frame)
+  expect(await film(frame, id, "Tải tin cũ")).toHaveLength(1)
+})
+
+const LEAVE: Record<string, (page: Page, frame: Locator) => Promise<unknown>> =
+  {
+    "lăn chuột": async (page, frame) => {
+      const box = (await view(frame).boundingBox())!
+      await page.mouse.move(box.x + 50, box.y + 100)
+      await page.mouse.wheel(0, -200)
+    },
+    "phím PageUp": async (page, frame) => {
+      await view(frame).focus()
+      await page.keyboard.press("PageUp")
+    },
+    // Kéo thanh cuộn, tìm trong trang, chuyển focus tới một liên kết ở trên: chỉ có sự kiện scroll.
+    "chỉ có sự kiện scroll": (page, frame) =>
+      view(frame).evaluate((el) => (el.scrollTop -= 200)),
+  }
+for (const [name, leave] of Object.entries(LEAVE))
+  test(`chữ đang chạy mà cuộn lên (${name}) thì đứng yên, về cuối thì đi theo lại`, async ({
+    page,
+  }) => {
+    const frame = await open(page)
+    await press(frame, "Chạy chữ")
+    await page.waitForTimeout(300)
+    expect(await closest(frame)).toBeLessThanOrEqual(1)
+    await leave(page, frame)
+    await expect(frame.locator("[data-edges]")).toHaveText("false false")
+    // Cú cuộn êm của trình duyệt chạy xong rồi mới đo.
+    await page.waitForTimeout(600)
+    const before = await place(frame)
+    await page.waitForTimeout(400)
+    const after = await place(frame)
+    expect(after.top).toBe(before.top)
+    expect(after.left).toBeGreaterThan(before.left + 40)
+    // Tự cuộn về đáy.
+    await scrollTo(frame, 1e6)
+    await page.waitForTimeout(400)
+    expect(await closest(frame)).toBeLessThanOrEqual(1)
+    await press(frame, "Dừng")
+  })
+
+test("đang giữ chuột thì chữ không chạy khỏi con trỏ, thả ra thì đi theo tiếp", async ({
+  page,
+}) => {
+  const frame = await open(page)
+  const add = () => hit(frame, "Thêm dòng")
+  const line = (await frame.getByText("r118 dòng 1").boundingBox())!
+  await page.mouse.move(line.x + 5, line.y + 8)
+  await page.mouse.down()
+  const { top } = await place(frame)
+  await add()
+  await add()
+  await expect.poll(() => left(frame)).toBeGreaterThan(30)
+  expect((await place(frame)).top).toBe(top)
+  // Thả ra là về cuối ngay, nên nút về cuối không nháy lên.
+  await expect(frame.locator("[data-edges]")).toHaveText("false true")
+  await page.mouse.up()
+  await expect.poll(() => left(frame)).toBeLessThanOrEqual(1)
+})
+
+test("bôi đen chữ thì thôi đi theo; bấm về cuối thì đi theo lại dù chữ còn đang bôi", async ({
+  page,
+}) => {
+  const frame = await open(page)
+  const add = () => hit(frame, "Thêm dòng")
+  const chosen = () => page.evaluate(() => String(document.getSelection()))
+  // Bôi đen chữ ngoài khung thì không liên quan.
+  await frame
+    .getByRole("heading")
+    .evaluate((el) => document.getSelection()!.selectAllChildren(el))
+  expect(await chosen()).toBe("mặc định")
+  await add()
+  await add()
+  await page.waitForTimeout(200)
+  expect(await left(frame)).toBeLessThanOrEqual(1)
+  const line = (await frame.getByText("r118 dòng 1").boundingBox())!
+  await page.mouse.move(line.x + 1, line.y + 8)
+  await page.mouse.down()
+  await page.mouse.move(line.x + 60, line.y + 8, { steps: 4 })
+  await page.mouse.up()
+  expect(await chosen()).toContain("r118")
+  const { top } = await place(frame)
+  await add()
+  await add()
+  await expect.poll(() => left(frame)).toBeGreaterThan(30)
+  await page.waitForTimeout(200)
+  expect((await place(frame)).top).toBe(top)
+  await hit(frame, "Về cuối")
+  await expect(frame.locator("[data-edges]")).toHaveText("false true")
+  await page.waitForTimeout(300)
+  expect(await chosen()).toContain("r118")
+  await add()
+  await add()
+  await page.waitForTimeout(200)
+  expect(await left(frame)).toBeLessThanOrEqual(1)
+})
+
+test("gửi câu hỏi: lên gần đỉnh rồi đứng yên, kể cả khi câu trả lời dài quá khung hay được trả lời lại", async ({
+  page,
+}) => {
+  const frame = await open(page)
+  await scrollTo(frame, 200)
+  await press(frame, "Gửi")
+  await expect.poll(() => rowTop(frame, "r120")).toBe(64)
+  await expect(frame.locator("[data-current]")).toHaveText("r120")
+  await expect(frame.locator("[data-edges]")).toHaveText("false true")
+  await page.waitForTimeout(300)
+  expect(await film(frame, "r120", "Thêm đoạn")).toEqual([64])
+  expect(await film(frame, "r120", "Thêm đoạn")).toEqual([64])
+  // Câu trả lời đã dài quá khung: có nút về cuối.
+  await expect(frame.locator("[data-edges]")).toHaveText("false false")
+  expect(await film(frame, "r120", "Trả lời lại")).toEqual([64])
+  expect(await film(frame, "r120", "Thêm đoạn")).toEqual([64])
+})
+
+for (const native of [true, false])
+  test(`gửi lúc đang ở cuối rồi tự cuộn một đoạn: không bị kéo tới cuối, trả lời lại thì chỗ đang đọc đứng yên, ${native ? "trình duyệt có" : "trình duyệt không có"} overflow-anchor`, async ({
+    page,
+  }) => {
+    const frame = await open(page)
+    if (!native) await oldSafari(page)
+    await press(frame, "Gửi")
+    await expect.poll(() => rowTop(frame, "r120")).toBe(64)
+    await page.waitForTimeout(300)
+    await press(frame, "Thêm đoạn")
+    await press(frame, "Thêm đoạn")
+    const { top } = await place(frame)
+    // Đọc tiếp xuống một đoạn, chưa tới cuối: chữ mới không kéo đi.
+    await scrollTo(frame, top + 40)
+    expect(await rowTop(frame, "r120")).toBe(24)
+    expect(await film(frame, "r120", "Thêm đoạn")).toEqual([24])
+    // Câu trả lời ngắn lại thì trang hụt chiều cao: khoảng đệm bù vào, chỗ đang đọc không trôi.
+    await scrollTo(frame, top - 30)
+    expect(await rowTop(frame, "r120")).toBe(94)
+    expect(await film(frame, "r120", "Trả lời lại")).toEqual([94])
+  })
+
+test("câu hỏi dài hơn khung chỉ chiếm nửa trên, thấy ngay câu trả lời", async ({
+  page,
+}) => {
+  const frame = await open(page)
+  await press(frame, "Gửi câu dài")
+  // Khung cao 398 (400 trừ viền), khoảng cách hai hàng 12.
+  await expect.poll(() => rowTop(frame, "r121")).toBe(199 + 12)
+  await page.waitForTimeout(300)
+  expect(await film(frame, "r121", "Thêm đoạn")).toEqual([211])
+})
+
+test("nhiều lượt cùng tới (tải trang tin mới) thì không nhảy tới lượt nào", async ({
+  page,
+}) => {
+  const frame = await open(page)
+  await scrollTo(frame, 300)
+  const id = await firstSeen(frame)
+  expect(await film(frame, id, "Tải trang tin mới", 40)).toHaveLength(1)
+  await expect(frame.locator("[data-row=r123]")).toBeAttached()
+})
+
+test("câu hỏi đầu tiên của hội thoại trống đứng yên khi câu trả lời dài ra", async ({
+  page,
+}) => {
+  for (const name of ["trống", "một lượt"]) {
+    const frame = await open(page, name)
+    if (name === "trống") await press(frame, "Gửi")
+    await expect(frame.locator("[data-row=r100]")).toBeVisible()
+    await expect(frame.locator("[data-edges]")).toHaveText("true true")
+    expect(await film(frame, "r100", "Thêm đoạn")).toEqual([0])
+    expect(await film(frame, "r100", "Thêm đoạn")).toEqual([0])
+    await expect(frame.locator("[data-edges]")).toHaveText("true false")
+  }
+})
+
+test("tin tới sau khi khung đã mở, và đổi hội thoại không có key: mở lại ở cuối", async ({
+  page,
+}) => {
+  const frame = await open(page, "trống")
+  await press(frame, "Tải xong")
+  await expect(frame.locator("[data-edges]")).toHaveText("false true")
+  expect(await left(frame)).toBeLessThanOrEqual(1)
+  await scrollTo(frame, 100)
+  await press(frame, "Đổi hội thoại")
+  await expect(frame.locator("[data-current]")).toHaveText("s118")
+  await expect.poll(() => left(frame)).toBeLessThanOrEqual(1)
+})
+
+test("scrollToItem: tới gần đỉnh hoặc giữa khung, trả về có tìm thấy hay không", async ({
+  page,
+}) => {
+  const frame = await open(page)
+  await press(frame, "Tới r104")
+  await expect.poll(() => rowTop(frame, "r104")).toBe(64)
+  await expect(frame.locator("[data-answer]")).toHaveText("true")
+  await expect(frame.locator("[data-current]")).toHaveText("r104")
+  await press(frame, "r107 vào giữa")
+  await expect
+    .poll(() =>
+      frame.evaluate((el) => {
+        const a = el.querySelector("[role=region]")!.getBoundingClientRect()
+        const b = el.querySelector("[data-row=r107]")!.getBoundingClientRect()
+        return Math.abs(a.top + a.height / 2 - (b.top + b.height / 2))
+      })
+    )
+    .toBeLessThanOrEqual(1)
+  // Nhảy tới một câu trả lời: lượt đang đọc là câu hỏi của nó.
+  await expect(frame.locator("[data-current]")).toHaveText("r106")
+  const before = await place(frame)
+  await press(frame, "Tới tin không có")
+  await expect(frame.locator("[data-answer]")).toHaveText("false")
+  await page.waitForTimeout(300)
+  expect(await place(frame)).toEqual(before)
+  // Đứng ở đó, không đi theo tin mới.
+  await press(frame, "Thêm đoạn")
+  await page.waitForTimeout(200)
+  expect((await place(frame)).top).toBe(before.top)
+  // Người đọc cuộn đi thì không bị kéo về.
+  await scrollTo(frame, before.top + 90)
+  await press(frame, "Thêm đoạn")
+  await page.waitForTimeout(200)
+  expect((await place(frame)).top).toBe(before.top + 90)
+})
+
+test("đang đọc tới đâu: đúng các tin đang thấy, và đi qua đủ mọi lượt từ đầu tới cuối", async ({
+  page,
+}) => {
+  const frame = await open(page)
+  const turns: string[] = []
+  const end = (await place(frame)).top
+  for (let top = 0; top < end + 30; top += 30) {
+    await scrollTo(frame, top)
+    const truth = await frame.evaluate((el) => {
+      const a = el.querySelector("[role=region]")!.getBoundingClientRect()
+      return [...el.querySelectorAll<HTMLElement>("[data-row]")]
+        .filter((row) => {
+          const b = row.getBoundingClientRect()
+          return b.bottom > a.top + 1 && b.top < a.bottom - 1
+        })
+        .map((row) => row.dataset.row)
+        .join(" ")
+    })
+    expect(truth.split(" ").length).toBeGreaterThan(2)
+    await expect(frame.locator("[data-visible]")).toHaveText(truth)
+    const now = (await frame.locator("[data-current]").textContent())!
+    if (turns.at(-1) !== now) turns.push(now)
+  }
+  expect(turns).toEqual(Array.from({ length: 10 }, (_, i) => `r${100 + i * 2}`))
+})
+
+test("ô soạn cao lên: đang thấy đoạn cuối thì vẫn thấy, đang đọc ở giữa thì đứng yên", async ({
+  page,
+}) => {
+  const frame = await open(page)
+  // Vừa gửi, câu trả lời ngắn: hai hàng ở gần đỉnh, không đi theo nhưng đang ở cuối.
+  await press(frame, "Gửi")
+  await expect.poll(() => rowTop(frame, "r120")).toBe(64)
+  await page.waitForTimeout(300)
+  for (let i = 0; i < 9; i++) await press(frame, "Thêm dòng")
+  await expect(frame.locator("[data-edges]")).toHaveText("false true")
+  await press(frame, "Đổi chiều cao")
+  await expect
+    .poll(() => view(frame).evaluate((el) => el.clientHeight))
+    .toBe(238)
+  await expect(frame.locator("[data-edges]")).toHaveText("false true")
+  await expect(frame.getByText("r121 dòng 10")).toBeInViewport({ ratio: 1 })
+  await scrollTo(frame, 300)
+  const id = await firstSeen(frame)
+  expect(await film(frame, id, "Đổi chiều cao")).toHaveLength(1)
+})
+
+test("khung bị ẩn rồi hiện lại (tab, trang giữ sẵn): đúng chỗ cũ, tin tới lúc ẩn thì đi theo tiếp", async ({
+  page,
+}) => {
+  const frame = await open(page)
+  await press(frame, "Ẩn hiện")
+  await press(frame, "Nhận tin")
+  await expect(frame.locator("[data-row=r120]")).toBeAttached()
+  await press(frame, "Ẩn hiện")
+  await expect.poll(() => left(frame)).toBeLessThanOrEqual(1)
+  await expect(frame.getByText("r120 dòng 3")).toBeInViewport({ ratio: 1 })
+  await scrollTo(frame, 300)
+  const id = await firstSeen(frame)
+  const top = await rowTop(frame, id)
+  await press(frame, "Ẩn hiện")
+  await press(frame, "Tải tin cũ")
+  await press(frame, "Ẩn hiện")
+  await expect(view(frame)).toBeVisible()
+  await expect.poll(() => rowTop(frame, id)).toBe(top)
+})
+
+test("autoScroll tắt: đang ở cuối cũng không đi theo, nút về cuối hiện ra", async ({
+  page,
+}) => {
+  const frame = await open(page, "không đi theo")
+  await scrollTo(frame, 1e6)
+  const { top } = await place(frame)
+  await press(frame, "Thêm đoạn")
+  const jump = frame.getByRole("button", { name: "Scroll to end" })
+  await expect(jump).toBeVisible()
+  expect((await place(frame)).top).toBe(top)
+  await jump.click()
+  await expect.poll(() => left(frame)).toBeLessThanOrEqual(1)
+  // Bật lại lúc đang mở thì đi theo ngay.
+  await press(frame, "Bật tắt đi theo")
+  await press(frame, "Thêm đoạn")
+  await expect.poll(() => left(frame)).toBeLessThanOrEqual(1)
+})
+
+test("nút có chữ: chữ là tên đọc; bấm bằng phím xong thì nút ẩn, focus về vùng cuộn", async ({
+  page,
+}) => {
+  const frame = await open(page, "có chữ")
+  const jump = frame.getByRole("button", { name: "3 tin mới" })
+  await expect(jump).toHaveCount(0)
+  await scrollTo(frame, 200)
+  await expect(jump).toBeVisible()
+  await jump.press("Enter")
+  await expect(jump).toHaveCount(0)
+  await expect(view(frame)).toBeFocused()
+  expect(await left(frame)).toBeLessThanOrEqual(1)
+  // Đọc hết thì nơi dùng bỏ chữ đi: chữ vẫn còn cho tới khi nút mờ hẳn, nút không co lại giữa chừng.
+  const button = frame.locator("[data-direction=end]")
+  await expect(button).toHaveCSS("opacity", "0")
+  await expect(button).toHaveText("3 tin mới")
+})
+
+test("nút đếm tin: đang cuộn về cuối thì chữ giữ nguyên tới khi mờ hẳn, bấm dừng giữa chừng thì đếm lại", async ({
+  page,
+}) => {
+  const frame = await open(page, "đếm tin")
+  const button = frame.locator("[data-direction=end]")
+  const box = (await view(frame).boundingBox())!
+  await page.mouse.move(box.x + 50, box.y + 100)
+  await scrollTo(frame, 0)
+  const text = (await button.textContent())!
+  expect(text).toMatch(/^Còn \d+ tin$/)
+  // Chữ và độ rộng của nút trong lúc cuộn, từng khung hình.
+  const look = await button.evaluate(async (el: HTMLElement) => {
+    const seen = new Set<string>()
+    el.click()
+    do {
+      await new Promise(requestAnimationFrame)
+      seen.add(`${el.isConnected} ${el.textContent} ${el.offsetWidth}`)
+    } while (el.isConnected && getComputedStyle(el).opacity !== "0")
+    return [...seen]
+  })
+  expect(look).toHaveLength(1)
+  expect(look[0]).toContain(`true ${text}`)
+  expect(await left(frame)).toBeLessThanOrEqual(1)
+
+  await scrollTo(frame, 0)
+  await expect(button).toHaveText(text)
+  await button.evaluate(async (el: HTMLElement) => {
+    const viewport = el.parentElement!.querySelector("[role=region]")!
+    el.click()
+    while (viewport.scrollTop < 300) await new Promise(requestAnimationFrame)
+  })
+  // Còn đang giữ chuột: không có sự kiện cuộn nào nữa mà số vẫn phải đúng.
+  await page.mouse.down()
+  await page.waitForTimeout(300)
+  const now = (await button.textContent())!
+  await page.mouse.up()
+  expect(now).toMatch(/^Còn \d+ tin$/)
+  expect(parseInt(now.slice(4))).toBeLessThan(parseInt(text.slice(4)))
+})
+
+test("nút đang có focus mà chữ mất đi hay trở lại thì focus vẫn ở nút", async ({
+  page,
+}) => {
+  const frame = await open(page, "đếm tin")
+  const button = frame.locator("[data-direction=end]")
+  const { top } = await place(frame)
+  await scrollTo(frame, 0)
+  await button.focus()
+  for (const [to, name] of [
+    [top - 20, "Scroll to end"],
+    [0, /^Còn \d+ tin$/],
+  ] as const) {
+    await scrollTo(frame, to)
+    await expect(button).toHaveAccessibleName(name)
+    await expect(button).toBeFocused()
+  }
+  await scrollTo(frame, top)
+  await expect(view(frame)).toBeFocused()
+  // Đã rời nút sang chỗ khác thì nút đổi hay ẩn đi cũng không kéo focus về.
+  await scrollTo(frame, 0)
+  await button.focus()
+  const other = frame.getByRole("button", { name: "Thêm dòng" })
+  await other.focus()
+  for (const to of [top - 20, top]) {
+    await scrollTo(frame, to)
+    await page.waitForTimeout(50)
+    await expect(other).toBeFocused()
+  }
+})
+
+test("tin cũ tải thêm không đọc lên như tin mới", async ({ page }) => {
+  const frame = await open(page)
+  const live = () =>
+    frame.evaluate(async (el) => {
+      const log = el.querySelector("[role=log]")!
+      await new Promise(requestAnimationFrame)
+      return log.getAttribute("aria-live")
+    })
+  expect(await live()).toBe("polite")
+  await hit(frame, "Tải tin cũ")
+  expect(await live()).toBe("off")
+  await expect(frame.getByRole("log")).toHaveAttribute("aria-live", "polite")
+  await hit(frame, "Nhận tin")
+  expect(await live()).toBe("polite")
+})
+
+/** Cho cuộn về đầu lúc chữ đang chạy, chờ rời đáy một đoạn: đang ở đáy mà cuộn xuống thì không có gì xảy ra. */
+async function headForStart(frame: Locator) {
+  await hit(frame, "Chạy chữ")
+  await hit(frame, "Về đầu")
+  await view(frame).evaluate(async (el) => {
+    while (el.scrollHeight - el.clientHeight - el.scrollTop < 60)
+      await new Promise(requestAnimationFrame)
+  })
+}
+
+const CUT_IN: Record<string, (page: Page) => Promise<unknown>> = {
+  "lăn chuột": (page) => page.mouse.wheel(0, 400),
+  "bấm phím": (page) => page.keyboard.press("PageDown"),
+}
+for (const [name, cutIn] of Object.entries(CUT_IN))
+  test(`đang cuộn tới đầu mà ${name} thì thôi, chữ đang chạy cũng không kéo đi tiếp`, async ({
+    page,
+  }) => {
+    const frame = await open(page)
+    const box = (await view(frame).boundingBox())!
+    await page.mouse.move(box.x + 50, box.y + 100)
+    await view(frame).focus()
+    await headForStart(frame)
+    await cutIn(page)
+    await page.waitForTimeout(800)
+    expect((await place(frame)).top).toBeGreaterThan(100)
+  })
+
+test("đang cuộn về cuối mà bấm vào khung thì dừng tại đó, thả ra cũng không nhảy tới cuối", async ({
+  page,
+}) => {
+  const frame = await open(page)
+  await scrollTo(frame, 0)
+  const box = (await view(frame).boundingBox())!
+  await page.mouse.move(box.x + 50, box.y + 100)
+  await hit(frame, "Chạy chữ")
+  await hit(frame, "Về cuối")
+  await view(frame).evaluate(async (el) => {
+    while (el.scrollTop < 60) await new Promise(requestAnimationFrame)
+  })
+  await page.mouse.down()
+  await page.mouse.up()
+  const { top } = await place(frame)
+  await page.waitForTimeout(800)
+  const after = await place(frame)
+  expect(after.top).toBe(top)
+  expect(after.left).toBeGreaterThan(100)
+})
+
+test.describe("chạm", () => {
+  test.use({ hasTouch: true, isMobile: true })
+
+  test("đang cuộn tới đầu mà vuốt thì thôi, chữ đang chạy cũng không kéo đi tiếp", async ({
+    page,
+  }) => {
+    const frame = await open(page)
+    const box = (await view(frame).boundingBox())!
+    const cdp = await page.context().newCDPSession(page)
+    const touch = (type: "touchStart" | "touchMove" | "touchEnd", y = 0) =>
+      cdp.send("Input.dispatchTouchEvent", {
+        type,
+        touchPoints:
+          type === "touchEnd" ? [] : [{ x: box.x + 80, y: box.y + y }],
+      })
+    await headForStart(frame)
+    await touch("touchStart", 340)
+    for (let y = 320; y >= 60; y -= 20) await touch("touchMove", y)
+    await touch("touchEnd")
+    await page.waitForTimeout(800)
+    expect((await place(frame)).top).toBeGreaterThan(100)
+  })
+})
+
+test("đang cuộn tới một nơi mà bị chen ngang (tìm trong trang, chuyển focus) thì một lúc sau là thôi", async ({
+  page,
+}) => {
+  const frame = await open(page)
+  await hit(frame, "Về đầu")
+  await view(frame).evaluate((el) =>
+    el.scrollTo({ top: 500, behavior: "instant" })
+  )
+  await page.waitForTimeout(1700)
+  await hit(frame, "Thêm dòng")
+  await page.waitForTimeout(700)
+  expect((await place(frame)).top).toBe(500)
+})
+
+test("gửi rồi gọi scrollToEnd trong cùng một lệnh: lệnh sau cùng thắng, đi theo câu trả lời", async ({
+  page,
+}) => {
+  const frame = await open(page)
+  await press(frame, "Gửi rồi về cuối")
+  await expect(frame.locator("[data-row=r121]")).toBeAttached()
+  await page.waitForTimeout(700)
+  for (let i = 0; i < 3; i++) await press(frame, "Thêm đoạn")
+  await page.waitForTimeout(200)
+  expect(await left(frame)).toBeLessThanOrEqual(1)
+  expect(await rowTop(frame, "r120")).toBeLessThan(-100)
+})
+
+test("người dùng tắt chuyển động thì tới nơi ngay", async ({ page }) => {
+  const film = async (reducedMotion: "reduce" | "no-preference") => {
+    await page.emulateMedia({ reducedMotion })
+    const frame = await open(page)
+    return frame.evaluate(async (el) => {
+      const view = el.querySelector("[role=region]")!
+      ;[...el.querySelectorAll("button")]
+        .find((b) => b.textContent === "Về đầu")!
+        .click()
+      const seen = new Set<number>()
+      for (let i = 0; i < 40; i++) {
+        await new Promise(requestAnimationFrame)
+        seen.add(Math.round(view.scrollTop))
+      }
+      return [...seen]
+    })
+  }
+  expect((await film("no-preference")).length).toBeGreaterThan(5)
+  expect(await film("reduce")).toEqual([0])
+})
+
+test("gửi câu hỏi lúc đang ở cuối: nút về cuối không nháy lên trong lúc cuộn", async ({
+  page,
+}) => {
+  const frame = await open(page)
+  const seen = await frame.evaluate(async (el) => {
+    const edges = el.querySelector("[data-edges]")!
+    const seen: string[] = []
+    new MutationObserver(() => seen.push(edges.textContent!)).observe(edges, {
+      childList: true,
+      characterData: true,
+      subtree: true,
+    })
+    ;[...el.querySelectorAll("button")]
+      .find((b) => b.textContent === "Gửi")!
+      .click()
+    for (let i = 0; i < 60; i++) await new Promise(requestAnimationFrame)
+    return seen
+  })
+  expect(await rowTop(frame, "r120")).toBe(64)
+  expect(seen).toEqual([])
+  // Cuộn lên thì phép đo trên thấy được.
+  await scrollTo(frame, 200)
+  await expect(frame.locator("[data-edges]")).toHaveText("false false")
+})
+
+test("cuộn lên một chút cũng là thôi đi theo", async ({ page }) => {
+  const frame = await open(page)
+  const { top } = await place(frame)
+  await scrollTo(frame, top - 12)
+  await hit(frame, "Thêm dòng")
+  await hit(frame, "Thêm dòng")
+  await page.waitForTimeout(200)
+  expect((await place(frame)).top).toBe(top - 12)
+})

@@ -375,7 +375,7 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
   "waterfall-chart": { name: "WaterfallChart", jsx: '<WaterfallChart label="Dòng tiền" data={[{ label: "Đầu kỳ", value: 5, total: true }, { label: "Bán", value: 2 }, { label: "Cuối kỳ", total: true }]} />' },
   histogram: { name: "Histogram", jsx: '<Histogram label="Thời gian tải" data={[1, 2, 2, 3, 3, 3, 4]} />' },
   "box-plot": { name: "BoxPlot", jsx: '<BoxPlot label="Điểm" index="g" data={[{ g: "A", a: [1, 2, 3, 4, 5, 6] }]} config={{ a: { label: "Điểm" } }} />' },
-  "candlestick-chart": { name: "CandlestickChart", jsx: '<CandlestickChart label="Giá" data={[{ date: "1/12", open: 1, high: 4, low: 1, close: 3 }]} />' },
+  "candlestick-chart": { name: "CandlestickChart", jsx: '<CandlestickChart label="Giá" data={[{ date: "1/12", open: 1, high: 4, low: 1, close: 3, volume: 5 }]} showVolume />' },
   "scatter-chart": { name: "ScatterChart", jsx: '<ScatterChart label="Giá và số bán" data={[{ price: 1, sales: 2 }]} x="price" y="sales" xAxisLabel="Giá" yAxisLabel="Số bán" />' },
   "radar-chart": { name: "RadarChart", jsx: '<RadarChart label="Kỹ năng" index="n" data={[{ n: "A", a: 3 }, { n: "B", a: 4 }, { n: "C", a: 5 }]} config={{ a: { label: "Điểm" } }} max={5} />' },
   "activity-gauge": { name: "ActivityGauge", jsx: '<ActivityGauge label="Mục tiêu ngày" data={[{ key: "a", value: 60 }]} config={{ a: { label: "Bước chân" } }} />' },
@@ -384,6 +384,7 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
   "funnel-chart": { name: "FunnelChart", jsx: '<FunnelChart label="Phễu" data={[{ label: "Xem", value: 10 }, { label: "Mua", value: 4 }]} />' },
   "sankey-chart": { name: "SankeyChart", jsx: '<SankeyChart label="Luồng" nodes={[{ id: "a", label: "A" }, { id: "b", label: "B" }]} links={[{ source: "a", target: "b", value: 3 }]} />' },
   "world-map-chart": { name: "WorldMapChart", jsx: '<WorldMapChart label="Khách theo nước" valueLabel="Khách" data={[{ code: "VN", value: 4 }, { code: "JP", value: 2 }]} />' },
+  "vietnam-province-map-chart": { name: "VietnamProvinceMapChart", jsx: '<VietnamProvinceMapChart label="Đơn theo tỉnh" valueLabel="Đơn hàng" data={[{ code: "01", value: 4 }, { code: 79, value: 6 }]} />' },
   "vietnam-map-chart": { name: "VietnamMapChart", jsx: '<VietnamMapChart label="Đơn hàng" valueLabel="Đơn hàng" data={[{ name: "Hà Nội", lng: 105.85, lat: 21.03, value: 4 }]} />' },
   "bar-list": { name: "BarList", jsx: '<BarList label="Nguồn" data={[{ name: "Google", value: 5 }, { name: "Trực tiếp", value: 3 }]} />' },
   "category-bar": { name: "CategoryBar", jsx: '<CategoryBar label="Dung lượng" config={{ a: { label: "Ảnh" } }} data={[{ key: "a", value: 60 }]} />' },
@@ -407,7 +408,7 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
   "payment-method-icon": { name: "PaymentMethodIcon", jsx: '<PaymentMethodIcon />' },
   "audio-player": { name: "AudioPlayer", jsx: '<AudioPlayer src="/a.mp3" label="Bài" />' },
   direction: { name: "DirectionProvider", jsx: '<DirectionProvider direction="ltr">Chữ</DirectionProvider>' },
-  "message-scroller": { name: "MessageScrollerProvider, MessageScroller, MessageScrollerViewport, MessageScrollerContent, MessageScrollerItem", jsx: "<MessageScrollerProvider><MessageScroller><MessageScrollerViewport><MessageScrollerContent><MessageScrollerItem>Chào</MessageScrollerItem></MessageScrollerContent></MessageScrollerViewport></MessageScroller></MessageScrollerProvider>" },
+  "message-scroller": { name: "MessageScrollerProvider, MessageScroller, MessageScrollerViewport, MessageScrollerContent, MessageScrollerItem, MessageScrollerButton", jsx: '<MessageScrollerProvider initialScroll={{ messageId: "a" }}><MessageScroller><MessageScrollerViewport><MessageScrollerContent><MessageScrollerItem messageId="a" scrollAnchor>Chào</MessageScrollerItem></MessageScrollerContent></MessageScrollerViewport><MessageScrollerButton>3 tin mới</MessageScrollerButton></MessageScroller></MessageScrollerProvider>' },
   "event-calendar": { name: "EventCalendar", jsx: '<EventCalendar events={[{ id: "a", title: "Họp", start: new Date(2026, 0, 5, 9) }]} />' },
   "time-slot-picker": { name: "TimeSlotPicker", jsx: "<TimeSlotPicker slots={[{ start: new Date(2026, 0, 5, 9) }]} />" },
   "day-planner": { name: "DayPlanner", jsx: '<DayPlanner events={[{ id: "a", title: "Họp", start: new Date(2026, 0, 5, 9) }]} />' },
@@ -415,6 +416,10 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
   chart: { name: "ChartLegendList", jsx: '<ChartLegendList items={[{ key: "a", label: "A", color: "var(--color-chart-1)" }]} />' },
   "gantt-chart": { name: "GanttChart", jsx: '<GanttChart tasks={[{ id: "a", name: "Thiết kế", start: new Date(2026, 0, 5, 9), end: new Date(2026, 0, 12) }]} />' },
   "color-picker-modal": { name: "ColorPickerModal", jsx: "<ColorPickerModal />" },
+  "fill-view": { name: "FillView", jsx: '<FillView fill={{ type: "solid", color: "#2970FF" }} />' },
+  "gradient-picker": { name: "GradientPicker", jsx: "<GradientPicker />" },
+  "image-fill-picker": { name: "ImageFillPicker", jsx: "<ImageFillPicker />" },
+  "fill-picker": { name: "FillPicker, FillPickerPopover", jsx: '<><FillPicker /><FillPickerPopover trigger="button" label="Nền" /></>' },
 }
 
 // Tên biến cho import namespace: camelCase + "Module" để không trùng từ khoá JS (switch, default...).
@@ -566,8 +571,8 @@ export default function Layout({ children }: { children: ReactNode }) {
     const html = readFileSync(join(app, ".next", "server", "app", file), "utf8")
     if (!html.includes(text)) throw new Error(`${file} không có chữ "${text}": LabelsProvider không tới được component ở server`)
   }
-  // Khung trục của area, line, bar…: chỉ dùng bên trong các biểu đồ đó, đã dựng cùng chúng.
-  const remind = missing.filter((name) => name !== "cartesian-frame")
+  // Phần nền (khung trục của area, line, bar…; khung của hai bản đồ Việt Nam): chỉ dùng bên trong biểu đồ, đã dựng cùng chúng.
+  const remind = missing.filter((name) => !["cartesian-frame", "vietnam-map-base"].includes(name))
   if (remind.length)
     console.warn(
       `registry-smoke: chưa có mẫu render cho ${remind.join(", ")} (thêm vào SAMPLES)`

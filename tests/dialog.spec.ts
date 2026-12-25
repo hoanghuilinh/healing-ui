@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test"
 
+import { settled } from "./settled"
+
 // Hành vi Dialog (docs/mapping/dialog.md): role dialog có tên, focus vào ô đầu, Tab giữ trong hộp thoại, Esc đóng và trả focus;
 // rộng theo size; khung kính padding 4, bo 20, bên trong bo 16; nút X Close button 24 px cách góc 16.
 
@@ -149,4 +151,94 @@ test("dialog: footer mobile (Figma Mobile footer) đo theo Figma", async ({ page
   // stretch: hai nút chia đều.
   const s = footers.nth(4).getByRole("button")
   expect(Math.round((await s.nth(0).boundingBox())!.width)).toBe(Math.round((await s.nth(1).boundingBox())!.width))
+})
+
+test("dialog: cột phụ rộng 256 bên trái, cách phần chính 4; hộp thoại hẹp thì nằm trên nội dung, không mất nút", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 })
+  await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
+  const section = page.locator('section[aria-labelledby="aside"]')
+  const boxes = async (dialog: import("@playwright/test").Locator) => {
+    await settled(dialog)
+    const box = async (slot: string) => {
+      const b = (await dialog.locator(`[data-slot=${slot}]`).boundingBox())!
+      return { x: Math.round(b.x), y: Math.round(b.y), w: Math.round(b.width), h: Math.round(b.height) }
+    }
+    return { aside: await box("dialog-aside"), main: await box("dialog-container") }
+  }
+  // Figma Base dialog showAside: cột 256, phần chính còn 308 (lg) và 500 (xl), cao bằng nhau.
+  for (const [button, title, main] of [
+    ["Có gì mới", "Album chung", 308],
+    ["Tạo dự án", "Thông tin", 500],
+  ] as const) {
+    await section.getByRole("button", { name: button }).click()
+    const dialog = page.getByRole("dialog", { name: title })
+    const b = await boxes(dialog)
+    expect([b.aside.w, b.main.w, b.main.x - b.aside.x - b.aside.w]).toEqual([256, main, 4])
+    expect([b.main.y, b.main.h]).toEqual([b.aside.y, b.aside.h])
+    if (title === "Album chung") {
+      // Ảnh là phần tử duy nhất: phủ kín cột, không làm hộp thoại cao thêm.
+      const img = (await dialog.locator("[data-slot=dialog-aside] img").boundingBox())!
+      expect([Math.round(img.width), Math.round(img.height)]).toEqual([b.aside.w, b.aside.h])
+    }
+    await page.keyboard.press("Escape")
+    await expect(dialog).toHaveCount(0)
+  }
+
+  // Điện thoại dọc: cột phụ nằm trên, rộng bằng phần chính; điện thoại ngang: vẫn một hàng vì đủ rộng. Nút ở chân luôn thấy.
+  for (const [width, height, stacked] of [
+    [375, 667, true],
+    [320, 568, true],
+    [667, 375, false],
+  ] as const) {
+    await page.setViewportSize({ width, height })
+    await section.getByRole("button", { name: "Tạo dự án" }).click()
+    const dialog = page.getByRole("dialog", { name: "Thông tin" })
+    const b = await boxes(dialog)
+    if (stacked) {
+      expect([b.aside.x, b.aside.w, b.main.y - b.aside.y - b.aside.h]).toEqual([b.main.x, b.main.w, 4])
+      await expect(dialog.getByText("Bước 1 trên 3")).toBeVisible()
+    } else {
+      expect(b.main.x - b.aside.x - b.aside.w).toBe(4)
+      await expect(dialog.getByRole("list", { name: "Các bước tạo dự án" })).toBeVisible()
+    }
+    for (const name of ["Tiếp", "Quay lại", "Close"]) await expect(dialog.getByRole("button", { name })).toBeInViewport({ ratio: 1 })
+    await page.keyboard.press("Escape")
+    await expect(dialog).toHaveCount(0)
+  }
+
+  // Màn thấp, không đủ chỗ cho cả ảnh và nội dung: phần chính co lại, thân cuộn, nút vẫn thấy.
+  await page.setViewportSize({ width: 375, height: 480 })
+  await section.getByRole("button", { name: "Có gì mới" }).click()
+  const dialog = page.getByRole("dialog", { name: "Album chung" })
+  await settled(dialog)
+  for (const name of ["Tạo album", "Để sau", "Close"]) await expect(dialog.getByRole("button", { name })).toBeInViewport({ ratio: 1 })
+  expect(await dialog.locator("[data-slot=dialog-body]").evaluate((e) => e.scrollHeight - e.clientHeight)).toBeGreaterThan(20)
+})
+
+test("dialog: nội dung dài toàn chữ tự nhận focus để cuộn bằng phím; có ô nhập bên trong thì không thêm điểm Tab", async ({ page }) => {
+  await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
+  await page.locator('section[aria-labelledby="scroll"]').getByRole("button", { name: "Điều khoản" }).press("Enter")
+  const terms = page.getByRole("dialog", { name: "Điều khoản sử dụng" })
+  const text = terms.locator("[data-slot=dialog-body]")
+  await settled(terms)
+  await expect(text).toHaveAttribute("tabindex", "0")
+  await expect(text).toBeFocused()
+  await expect(text).toHaveCSS("outline-style", "solid")
+  await page.keyboard.press("End")
+  await expect.poll(() => text.evaluate((el) => Math.round(el.scrollHeight - el.clientHeight - el.scrollTop))).toBeLessThanOrEqual(1)
+  await page.keyboard.press("Tab")
+  await expect(terms.getByRole("button", { name: "Đã hiểu" })).toBeFocused()
+  await page.keyboard.press("Escape")
+  await expect(terms).toBeHidden()
+
+  await page.setViewportSize({ width: 1280, height: 260 })
+  await page.locator('section[aria-labelledby="basic"]').getByRole("button", { name: "Đổi tên" }).press("Enter")
+  const rename = page.getByRole("dialog", { name: "Đổi tên dự án" })
+  const form = rename.locator("[data-slot=dialog-body]")
+  await settled(rename)
+  expect(await form.evaluate((el) => el.scrollHeight - el.clientHeight)).toBeGreaterThan(1)
+  await expect(form).not.toHaveAttribute("tabindex")
+  await expect(rename.getByRole("textbox", { name: "Tên dự án" })).toBeFocused()
 })

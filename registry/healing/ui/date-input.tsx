@@ -4,6 +4,14 @@ import * as React from "react"
 import { CalendarIcon } from "@healing-icons/react"
 
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
+import {
+  formatTime,
+  parseTime,
+  timeFormatOf,
+  toTime,
+  useTimeText,
+  type TimeFormat,
+} from "@/registry/healing/lib/time"
 import { cn } from "@/registry/healing/lib/utils"
 import type { DateRange } from "@/registry/healing/ui/calendar"
 import {
@@ -11,28 +19,36 @@ import {
   InputGroupAddon,
   InputGroupInput,
   InputGroupText,
+  type InputGroupInputProps,
 } from "@/registry/healing/ui/input-group"
 
 // Figma: Date input 16821:13235 (mode single, range; size xs, sm, md, lg; invalid; state). Bảng ánh xạ: docs/mapping/date-input.md.
 // Figma vẽ MM / DD / YYYY như ba đoạn, nhưng dòng A11y của set chốt một textbox (input type=text inputmode=numeric)
 // có định dạng gợi ý: code là ô gõ một dòng, tự chèn dấu "/" khi gõ số; đủ 10 ký tự và đúng ngày thì báo giá trị,
 // sai thì aria-invalid. range: hai ô (Start date, End date) trong một khung, nối bằng gạch ngắn như Figma.
+// showTime (Figma showTimeSelector): ô giờ đứng sau ngày trong cùng khung; đủ ngày và giờ mới có giá trị.
 // Thứ tự ngày, tháng, năm theo locale: en-US MM/DD/YYYY (Figma), vi-VN DD/MM/YYYY, ja-JP YYYY/MM/DD.
+// Gõ sai thì câu lỗi đặt bằng setCustomValidity: trình duyệt không cho gửi form, FieldError trong Field hiện được câu đó.
 
 const LABELS = {
   start: "Start date",
   end: "End date",
+  time: "Time",
+  am: "AM",
+  pm: "PM",
   /** Chữ gợi ý của từng phần, ghép theo thứ tự của ngôn ngữ. */
   day: "DD",
   month: "MM",
   year: "YYYY",
+  /** Câu lỗi, kèm cách gõ đúng ("MM/DD/YYYY", "09:30 AM"). */
+  invalidDate: (format: string) => `Enter a date as ${format}`,
+  invalidTime: (example: string) => `Enter a time like ${example}`,
+  endBeforeStart: "End date can't be before the start date",
 }
 
 type DateInputSize = "xs" | "sm" | "md" | "lg"
 
-function pad(n: number) {
-  return String(n).padStart(2, "0")
-}
+const pad = (n: number, size = 2) => String(n).padStart(size, "0")
 
 type DatePart = "day" | "month" | "year"
 
@@ -59,29 +75,47 @@ function formatDateText(d?: Date, locale = "en-US") {
   const text = {
     day: pad(d.getDate()),
     month: pad(d.getMonth() + 1),
-    year: String(d.getFullYear()),
+    year: pad(d.getFullYear(), 4),
   }
   return order.map((p) => text[p]).join(separator)
 }
 
-/** Chữ theo locale thành Date; sai định dạng hoặc ngày không có (30 tháng 2) thì null. */
+/**
+ * Chữ thành Date: đủ ngày, tháng và năm 4 số, theo thứ tự của locale; năm đứng đầu ("2026-03-05") thì đọc là năm, tháng, ngày.
+ * Sai định dạng hoặc ngày không có (30 tháng 2) thì null.
+ */
 function parseDateText(s: string, locale = "en-US"): Date | null {
   const found = s.trim().split(/\D+/)
   if (found.length !== 3) return null
-  const part = Object.fromEntries(
-    datePattern(locale).order.map((p, i) => [p, found[i]])
-  ) as Record<DatePart, string>
+  const order: DatePart[] =
+    found[0].length === 4 ? ["year", "month", "day"] : datePattern(locale).order
+  const part = Object.fromEntries(order.map((p, i) => [p, found[i]])) as Record<
+    DatePart,
+    string
+  >
   if (part.year.length !== 4 || part.month.length > 2 || part.day.length > 2)
     return null
-  const month = Number(part.month) - 1
-  const d = new Date(Number(part.year), month, Number(part.day))
-  return d.getMonth() === month && d.getDate() === Number(part.day) ? d : null
+  const [year, month, day] = [part.year, part.month, part.day].map(Number)
+  const d = new Date(year, month - 1, day)
+  return d.getFullYear() === year &&
+    d.getMonth() === month - 1 &&
+    d.getDate() === day
+    ? d
+    : null
 }
 
 /** Giữ số, tự chèn dấu ngăn khi đủ một phần (gõ 10082026 thành 10/08/2026); gõ 1/ thì thành 01/. */
-function maskDateText(raw: string, prev: string, locale: string) {
-  // Đang xoá dấu ngăn thì để nguyên cho người dùng xoá tiếp.
-  if (raw.length < prev.length) return raw
+function maskDateText(typed: string, prev: string, locale: string) {
+  // Đang xoá thì để nguyên cho người dùng xoá tiếp.
+  if (typed.length < prev.length) return typed
+  // NFKC: chữ số toàn khổ của bộ gõ tiếng Nhật thành chữ số thường.
+  const raw = typed.normalize("NFKC")
+  // Dán hoặc trình duyệt điền cả ngày một lúc: "3/5/2026", "2026-03-05T09:30".
+  const whole = parseDateText(
+    (raw.match(/\d+/g) ?? []).slice(0, 3).join("/"),
+    locale
+  )
+  if (whole) return formatDateText(whole, locale)
   const { order, separator } = datePattern(locale)
   const typedSeparator = raw.length === prev.length + 1 && /\D$/.test(raw)
   let rest = raw.replace(/\D/g, "").slice(0, 8)
@@ -100,85 +134,61 @@ function maskDateText(raw: string, prev: string, locale: string) {
 
 const sameDay = (a?: Date, b?: Date) =>
   a && b ? a.toDateString() === b.toDateString() : a === b
+const timeOf = (d: Date) => toTime(d.getHours(), d.getMinutes())
 
-type DateTextFieldProps = {
+/** "2026-10-08" hoặc "2026-10-08T10:30", như input type=date và datetime-local gửi đi. */
+const isoDateText = (d?: Date, withTime = false) =>
+  d
+    ? `${pad(d.getFullYear(), 4)}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}${withTime ? `T${timeOf(d)}` : ""}`
+    : ""
+
+type DateTextOptions = {
   value?: Date
-  onCommit: (d: Date | undefined) => void
-  onInvalidChange: (invalid: boolean) => void
-  invalid: boolean
   locale: string
-  className?: string
-} & Omit<
-  React.ComponentProps<typeof InputGroupInput>,
-  "value" | "defaultValue" | "onChange"
->
+  onChange: (d: Date | undefined) => void
+}
 
-/** Một ô gõ ngày: giữ chữ đang gõ, chỉ báo giá trị khi đủ ngày hợp lệ hoặc xoá trắng. */
-function DateTextField({
-  value,
-  onCommit,
-  onInvalidChange,
-  invalid,
-  locale,
-  className,
-  onBlur,
-  onKeyDown,
-  ...props
-}: DateTextFieldProps) {
-  const labels = useLabels("date-input", LABELS)
+/** Chữ trong một ô gõ ngày: giữ chữ đang gõ, chỉ báo giá trị khi đủ ngày hợp lệ, xoá trắng, hoặc chữ hết là ngày. */
+function useDateText({ value, locale, onChange }: DateTextOptions) {
   const [text, setText] = React.useState(formatDateText(value, locale))
-  const [prev, setPrev] = React.useState({ value, locale })
-  if (!sameDay(prev.value, value) || prev.locale !== locale) {
-    setPrev({ value, locale })
+  const [wrong, setWrong] = React.useState(false)
+  const [seen, setSeen] = React.useState({ value, locale })
+  if (!sameDay(seen.value, value) || seen.locale !== locale) {
+    setSeen({ value, locale })
+    // Nơi dùng đổi ngày hoặc ngôn ngữ thì viết lại chữ; ngày vừa gõ ra thì để nguyên chữ.
     if (
-      prev.locale !== locale ||
+      seen.locale !== locale ||
       !sameDay(parseDateText(text, locale) ?? undefined, value)
-    )
+    ) {
       setText(formatDateText(value, locale))
+      setWrong(false)
+    }
   }
-  const { order, separator } = datePattern(locale)
-  /** Gõ xong (rời ô, Enter): "2026/3/5" viết đủ thành "2026/03/05"; chữ chưa thành ngày thì báo lỗi định dạng. */
-  const settle = () => {
-    if (text === "" || text.length === 10) return
-    const d = parseDateText(text, locale)
-    onInvalidChange(!d)
-    if (!d) return
-    setText(formatDateText(d, locale))
-    onCommit(d)
+  const take = (typed: string, done: boolean) => {
+    // Gõ xong mà chữ chỉ có số liền nhau ("10082026") thì chèn dấu ngăn rồi mới đọc.
+    const next =
+      done && !/\D/.test(typed) ? maskDateText(typed, "", locale) : typed
+    const full = done || next === "" || next.length === 10
+    const date = full ? (parseDateText(next, locale) ?? undefined) : value
+    const bad = full && next !== "" && !date
+    setText(full && date ? formatDateText(date, locale) : next)
+    setWrong(bad)
+    if (!sameDay(date, value)) onChange(date)
+    return { value: date, wrong: bad }
   }
-  return (
-    <InputGroupInput
-      type="text"
-      inputMode="numeric"
-      autoComplete="off"
-      placeholder={order.map((p) => labels[p]).join(separator)}
-      maxLength={10}
-      value={text}
-      aria-invalid={invalid || undefined}
-      onChange={(e) => {
-        const next = maskDateText(e.target.value, text, locale)
-        setText(next)
-        if (next === "") {
-          onInvalidChange(false)
-          onCommit(undefined)
-        } else if (next.length === 10) {
-          const d = parseDateText(next, locale)
-          onInvalidChange(!d)
-          if (d) onCommit(d)
-        } else onInvalidChange(false)
-      }}
-      onBlur={(e) => {
-        settle()
-        onBlur?.(e)
-      }}
-      onKeyDown={(e) => {
-        if (e.key === "Enter") settle()
-        onKeyDown?.(e)
-      }}
-      className={className}
-      {...props}
-    />
-  )
+  return {
+    value,
+    wrong,
+    text,
+    /** Đổi chữ. Bộ gõ (tiếng Nhật) đang ghép chữ thì giữ nguyên, ghép xong mới đọc. */
+    edit: (typed: string, composing = false) => {
+      if (!composing) return take(maskDateText(typed, text, locale), false)
+      setText(typed)
+      return { value, wrong: false }
+    },
+    /** Gõ xong (rời ô, Enter): "2026/3/5" viết đủ thành "2026/03/05"; chữ chưa thành ngày thì báo lỗi. */
+    settle: () => take(text, true),
+  }
 }
 
 type DateInputBaseProps = {
@@ -186,13 +196,15 @@ type DateInputBaseProps = {
   size?: DateInputSize
   /** Icon lịch đầu ô (Figma showIconLeading). */
   showIcon?: boolean
-  /** Ép trạng thái lỗi (lỗi từ form); lỗi định dạng ô tự bật. */
+  /** Lỗi từ form; chữ gõ sai, ngày cuối trước ngày đầu thì ô tự báo lỗi. */
   invalid?: boolean
   disabled?: boolean
   readOnly?: boolean
   required?: boolean
   /** Thứ tự ngày, tháng, năm và dấu ngăn: "vi-VN" là DD/MM/YYYY. Mặc định theo LabelsProvider, rồi en-US. */
   locale?: string
+  /** Phần đi kèm cuối khung: InputGroupAddon có nút trợ giúp (Figma showInputHelpIcon), nút mở lịch… */
+  children?: React.ReactNode
   className?: string
   /** Ô gõ ngày (khoảng ngày: ô đầu), để form đưa focus về khi báo lỗi. */
   ref?: React.Ref<HTMLInputElement>
@@ -204,8 +216,15 @@ type DateInputSingleProps = DateInputBaseProps & {
   value?: Date
   defaultValue?: Date
   onValueChange?: (value: Date | undefined) => void
+  /** Thêm ô giờ sau ngày (Figma showTimeSelector). Value gồm cả giờ, và chỉ có khi đã đủ ngày và giờ. */
+  showTime?: boolean
+  /** Kiểu giờ. Mặc định theo ngôn ngữ: en-US là 12h, vi-VN và ja-JP là 24h. */
+  timeFormat?: TimeFormat
   id?: string
+  /** Tên khi gửi form: "2026-10-08", có showTime thì "2026-10-08T10:30". */
   name?: string
+  /** Mặc định off. Ngày sinh của chính người điền: "bday". */
+  autoComplete?: string
   "aria-label"?: string
   "aria-labelledby"?: string
 }
@@ -218,6 +237,9 @@ type DateInputRangeProps = DateInputBaseProps & {
   /** Tên đọc của hai ô (mặc định Start date, End date). */
   startLabel?: string
   endLabel?: string
+  /** Tên khi gửi form của ngày đầu, ngày cuối: "2026-10-08". */
+  startName?: string
+  endName?: string
   /** Tên nhóm hai ô (Figma: fieldset + legend); hoặc aria-labelledby trỏ tới nhãn. */
   "aria-label"?: string
   "aria-labelledby"?: string
@@ -225,45 +247,161 @@ type DateInputRangeProps = DateInputBaseProps & {
 
 type DateInputProps = DateInputSingleProps | DateInputRangeProps
 
-/** Ô gõ ngày (MM/DD/YYYY, hoặc theo locale), một ngày hoặc khoảng ngày. */
+/** Ngày hoặc giờ của một ô, và chữ trong ô có sai không. */
+type Entry = { value?: Date | string | null; wrong: boolean }
+
+/** Ô gõ ngày (MM/DD/YYYY, hoặc theo locale): một ngày, một ngày kèm giờ, hoặc khoảng ngày. */
 function DateInput(props: DateInputProps) {
   const {
     size = "xs",
     showIcon = false,
-    invalid: invalidProp,
+    invalid = false,
     disabled,
     readOnly,
     required,
+    children,
     className,
     ref,
   } = props
   const labels = useLabels("date-input", LABELS)
   const locale = useLocale(props.locale)
-  const range = props.mode === "range"
+  const range = props.mode === "range" ? props : null
+  const single = props.mode === "range" ? null : props
+  const showTime = !!single?.showTime
+  const timeFormat = single?.timeFormat ?? timeFormatOf(locale)
+
   const [inner, setInner] = React.useState<Date | DateRange | undefined>(
     props.defaultValue
   )
-  const value = (props.value !== undefined ? props.value : inner) as
-    Date | DateRange | undefined
-  const commit = (v: Date | DateRange | undefined) => {
-    if (props.value === undefined) setInner(v)
+  const [seen, setSeen] = React.useState(props.value)
+  // Nơi dùng đổi value, kể cả xoá về undefined: ô đổi theo.
+  if (seen !== props.value) {
+    setSeen(props.value)
+    setInner(props.value)
+  }
+  const value = props.value ?? inner
+  const commit = (next: Date | DateRange | undefined) => {
+    setInner(next)
     ;(
       props.onValueChange as
-        ((v: Date | DateRange | undefined) => void) | undefined
-    )?.(v)
+        ((next: Date | DateRange | undefined) => void) | undefined
+    )?.(next)
   }
-  const [badStart, setBadStart] = React.useState(false)
-  const [badEnd, setBadEnd] = React.useState(false)
-  const r = (range ? value : undefined) as DateRange | undefined
-  // range: ngày cuối trước ngày đầu cũng là lỗi.
-  const order = !!(r?.from && r?.to && r.to < r.from)
-  const shared = {
+
+  const date = single ? (value as Date | undefined) : undefined
+  const span = range ? (value as DateRange | undefined) : undefined
+  // showTime: mới có ngày hoặc mới có giờ thì chưa thành giá trị, phần đã có giữ ở đây.
+  const [half, setHalf] = React.useState<{ day?: Date; time?: string | null }>(
+    {}
+  )
+  if (date && (half.day || half.time)) setHalf({})
+  const from = range ? span?.from : (date ?? half.day)
+  const time = showTime && date ? timeOf(date) : (half.time ?? null)
+  const commitBoth = (day: Date | undefined, clock: string | null) => {
+    const t = parseTime(clock)
+    if (day && t) {
+      const [y, m, d] = [day.getFullYear(), day.getMonth(), day.getDate()]
+      commit(new Date(y, m, d, t.h, t.min))
+      return
+    }
+    setHalf({ day, time: clock })
+    if (date) commit(undefined)
+  }
+
+  const first = useDateText({
+    value: from,
     locale,
+    onChange: (d) => {
+      if (range) commit({ from: d, to: span?.to })
+      else if (showTime) commitBoth(d, time)
+      else commit(d)
+    },
+  })
+  const second = useDateText({
+    value: span?.to,
+    locale,
+    onChange: (d) => commit({ from, to: d }),
+  })
+  const clock = useTimeText({
+    value: time,
+    format: timeFormat,
+    labels,
+    locale,
+    onChange: (t) => commitBoth(from, t),
+  })
+  const last = showTime ? clock : second
+
+  const firstRef = React.useRef<HTMLInputElement>(null)
+  const lastRef = React.useRef<HTMLInputElement>(null)
+  React.useImperativeHandle(ref, () => firstRef.current!, [])
+
+  const { order, separator } = datePattern(locale)
+  const pattern = order.map((p) => labels[p]).join(separator)
+  const wrongDate = labels.invalidDate(pattern)
+  const wrongTime = labels.invalidTime(
+    formatTime("09:30", timeFormat, labels, locale)
+  )
+  /** Câu lỗi của ô đầu và ô cuối. done: đã rời khung (hoặc Enter), nửa còn thiếu của ngày giờ thành lỗi. */
+  const problems = (a: Entry, b: Entry, done: boolean) => {
+    const lone = showTime && done && !a.wrong && !b.wrong
+    const backwards = range && a.value && b.value && b.value < a.value
+    return [
+      a.wrong || (lone && !a.value && b.value) ? wrongDate : "",
+      b.wrong || (lone && a.value && !b.value)
+        ? showTime
+          ? wrongTime
+          : wrongDate
+        : backwards
+          ? labels.endBeforeStart
+          : "",
+    ]
+  }
+  const [done, setDone] = React.useState(false)
+  const [firstProblem, lastProblem] = problems(first, last, done)
+  const report = ([a, b]: string[]) => {
+    firstRef.current?.setCustomValidity(a)
+    // Field chỉ xét ô cuối của khung, nên ô cuối mang cả lỗi của ô đầu.
+    lastRef.current?.setCustomValidity(b || a)
+  }
+  React.useLayoutEffect(() => report([firstProblem, lastProblem]))
+
+  // Sự kiện của hai ô bắt ở khung, ở pha capture: câu lỗi có trước khi Field đọc nó trong cùng sự kiện.
+  const edit = (input: EventTarget, text: string, composing = false) => {
+    if (input === firstRef.current)
+      report(problems(first.edit(text, composing), last, false))
+    else if (input === lastRef.current)
+      report(problems(first, last.edit(text, composing), false))
+    else return
+    setDone(false)
+  }
+  const settle = (from: EventTarget, gone: boolean) => {
+    if (from === firstRef.current) report(problems(first.settle(), last, gone))
+    else if (from === lastRef.current)
+      report(problems(first, last.settle(), gone))
+    setDone(gone)
+  }
+  const shared = {
+    type: "text",
     disabled,
     readOnly,
     required,
+    autoComplete: "off",
+    spellCheck: false,
     "aria-describedby": props["aria-describedby"],
-  }
+    onBlur: (e: Parameters<NonNullable<InputGroupInputProps["onBlur"]>>[0]) => {
+      // Sang ô kia trong cùng khung mà chữ không sai: Field chưa xét vội, ô kia còn chưa kịp gõ.
+      const frame = e.currentTarget.closest("[data-date-input]")
+      if (
+        frame?.contains(e.relatedTarget) &&
+        !e.currentTarget.validity.customError
+      )
+        e.preventBaseUIHandler()
+    },
+  } as const
+  const hidden = (name: string | undefined, text: string) =>
+    name ? (
+      <input type="hidden" name={name} value={text} disabled={disabled} />
+    ) : null
 
   return (
     <InputGroup
@@ -271,59 +409,90 @@ function DateInput(props: DateInputProps) {
       disabled={disabled}
       data-date-input=""
       data-mode={range ? "range" : "single"}
-      aria-label={range ? props["aria-label"] : undefined}
-      aria-labelledby={range ? props["aria-labelledby"] : undefined}
+      aria-label={range?.["aria-label"]}
+      aria-labelledby={range?.["aria-labelledby"]}
       className={cn(readOnly && "bg-secondary shadow-none", className)}
+      onChangeCapture={(e) => {
+        const input = e.target as HTMLInputElement
+        const { isComposing } = e.nativeEvent as InputEvent
+        edit(input, input.value, isComposing)
+      }}
+      onCompositionEndCapture={(e) =>
+        edit(e.target, (e.target as HTMLInputElement).value)
+      }
+      onBlurCapture={(e) => {
+        const frame = e.currentTarget
+        // Đổi cửa sổ trình duyệt thì ô vẫn là phần tử đang focus: để yên cho gõ tiếp.
+        // Phần nằm ngoài khung (lịch mở từ nút trong children) cũng không tính.
+        if (document.activeElement === e.target || !frame.contains(e.target))
+          return
+        settle(e.target, !frame.contains(e.relatedTarget))
+      }}
+      onKeyDownCapture={(e) => {
+        const typing =
+          e.target === firstRef.current || e.target === lastRef.current
+        if (typing && e.key === "Enter" && !e.nativeEvent.isComposing)
+          settle(e.target, true)
+      }}
     >
       {showIcon ? (
         <InputGroupAddon>
           <CalendarIcon aria-hidden />
         </InputGroupAddon>
       ) : null}
-      {range ? (
+      <InputGroupInput
+        {...shared}
+        ref={firstRef}
+        id={single?.id}
+        autoComplete={single?.autoComplete ?? "off"}
+        inputMode="numeric"
+        placeholder={pattern}
+        value={first.text}
+        aria-label={
+          range ? (range.startLabel ?? labels.start) : single?.["aria-label"]
+        }
+        aria-labelledby={single?.["aria-labelledby"]}
+        aria-invalid={
+          invalid ||
+          !!firstProblem ||
+          lastProblem === labels.endBeforeStart ||
+          undefined
+        }
+        // Có ô thứ hai: ô đầu rộng vừa chữ. htmlSize là bề rộng ở trình duyệt chưa có field-sizing.
+        htmlSize={range || showTime ? 11 : undefined}
+        className={
+          range || showTime
+            ? "field-sizing-content w-auto flex-none pr-0!"
+            : undefined
+        }
+      />
+      {range || showTime ? (
         <>
-          <DateTextField
-            {...shared}
-            ref={ref}
-            aria-label={
-              (props as DateInputRangeProps).startLabel ?? labels.start
-            }
-            value={r?.from}
-            invalid={!!invalidProp || badStart || order}
-            onInvalidChange={setBadStart}
-            onCommit={(d) => commit({ from: d, to: r?.to })}
-            className="field-sizing-content w-auto flex-none pr-0"
-          />
           <InputGroupText aria-hidden className="px-md text-quaternary">
             –
           </InputGroupText>
-          <DateTextField
+          <InputGroupInput
             {...shared}
-            aria-label={(props as DateInputRangeProps).endLabel ?? labels.end}
-            value={r?.to}
-            invalid={!!invalidProp || badEnd || order}
-            onInvalidChange={setBadEnd}
-            onCommit={(d) => commit({ from: r?.from, to: d })}
+            ref={lastRef}
+            // 12 giờ cần gõ được AM, PM; còn lại bàn phím số là đủ.
+            inputMode={showTime && timeFormat === "12h" ? "text" : "numeric"}
+            placeholder={showTime ? "00:00" : pattern}
+            value={last.text}
+            aria-label={range ? (range.endLabel ?? labels.end) : labels.time}
+            // Trong Field: nhãn của Field là tên ô đầu, ô này giữ tên riêng.
+            aria-labelledby={undefined}
+            aria-invalid={invalid || !!lastProblem || undefined}
             className="pl-0!"
           />
         </>
-      ) : (
-        <DateTextField
-          {...shared}
-          ref={ref}
-          id={(props as DateInputSingleProps).id}
-          name={(props as DateInputSingleProps).name}
-          aria-label={props["aria-label"]}
-          aria-labelledby={props["aria-labelledby"]}
-          value={value as Date | undefined}
-          invalid={!!invalidProp || badStart}
-          onInvalidChange={setBadStart}
-          onCommit={(d) => commit(d)}
-        />
-      )}
+      ) : null}
+      {children}
+      {hidden(single?.name, isoDateText(date, showTime))}
+      {hidden(range?.startName, isoDateText(span?.from))}
+      {hidden(range?.endName, isoDateText(span?.to))}
     </InputGroup>
   )
 }
 
-export { DateInput, formatDateText, parseDateText }
+export { DateInput, formatDateText, isoDateText, parseDateText }
 export type { DateInputProps }

@@ -20,7 +20,7 @@ Khung menu: bo radius-xl 12, bg-primary, viền 1 px border-secondary_alt, shado
 | 4 | Nguy hiểm | variant destructive | tone danger | `tone="danger"` (cùng tên với Button, Badge). Chữ text-error-primary, icon fg-error-primary. |
 | 5 | Nút mở | Trigger render | type 12 kiểu | MenuTrigger `render` gắn Button, IconButton, Link; các kiểu account-card, integrations là Blocks (bảng mapping). |
 | 6 | Dòng | nền accent khi trỏ | hover, focused (viền 2 px), active, open | highlighted: nền bg-primary_hover, chữ text-secondary_hover; dùng phím thêm viền trong 2 px focus-ring; đang nhấn bg-primary_pressed; SubTrigger mở giữ nền hover. |
-| 7 | Bật tắt, chọn một | dấu đầu dòng, `inset` cho dòng thường | phần cuối Switch, Checkbox, Radio | MenuCheckboxItem: dấu check 16 fg-brand-primary cuối dòng; MenuRadioItem: chấm brand cuối dòng. Bỏ `inset`. Switch ở phần cuối chờ component Switch (FIGMA_FEEDBACK 63). |
+| 7 | Bật tắt, chọn một | dấu đầu dòng, `inset` cho dòng thường | phần cuối Switch, Checkbox, Radio | MenuCheckboxItem: dấu check 16 fg-brand-primary cuối dòng; MenuRadioItem: chấm brand cuối dòng. Bỏ `inset`. Switch ở phần cuối là `indicator="switch"` (24/12/2026, xem cuối trang). |
 | 8 | Chữ phụ | không có | showDescription | `description` ở MenuItem, MenuCheckboxItem, MenuRadioItem: dòng dưới nhãn, thẳng chữ (lùi 24 khi có icon). |
 | 9 | Phím tắt | MenuShortcut (span) | shortcut Text xs Medium text-quaternary | Giữ `MenuShortcut` là span chữ (không dùng Kbd) như Figma; chỉ để nhìn. |
 | 10 | Rộng, vị trí | rộng bằng nút, mở dưới, cách 4 | rộng 216 đến 240, mở dưới | Mở dưới, canh trái, cách 8 (theo Figma: mọi type trong set đều cách nút 8; đo lại khi lên Stable 16/12/2026); rộng theo nội dung 216 đến 320 (không theo nút: menu mở từ nút ba chấm vẫn đủ rộng). |
@@ -45,7 +45,7 @@ Claude tự duyệt theo A13. Figma Mobile dropdown menu item 15575:83749 (trùn
 
 | Figma | Code | Ghi chú |
 |---|---|---|
-| cao 44, đệm dọc 12, không lề ngang | MenuItem size mobile | khung lề ngang 16, không lề dọc, rộng tối thiểu 250, không viền |
+| cao 44, đệm dọc 12, không lề ngang | MenuItem size mobile | khung lề ngang 16, không lề dọc, rộng tối thiểu 250; viền mảnh vẽ ngoài khung (24/12/2026, Figma không viền: nền tối và chế độ tương phản cao thì mất mép menu) |
 | icon 20 fg-quaternary, cách chữ 8 | icon size-5 | |
 | state active nền bg-tertiary | data-highlighted, active: bg-tertiary | nền trải hết bề ngang khung (Figma chỉ trong mục) để vùng sáng không sát chữ |
 | layout stacked: mô tả Text xs Medium text-quaternary dưới nhãn | `description` | layout inline: dùng MenuShortcut |
@@ -53,3 +53,11 @@ Claude tự duyệt theo A13. Figma Mobile dropdown menu item 15575:83749 (trùn
 | divider | MenuSeparator | |
 
 - Sửa test kèm: đo MenuAccountItem sau khi hiệu ứng mở xong (trước đo giữa hiệu ứng nên lệch 0,6 px).
+
+## Dòng có công tắc (24/12/2026)
+
+Claude tự duyệt theo A13. Figma Menu item 11546:537565 `showTrailing` có Switch sm ở cuối dòng.
+
+- `MenuCheckboxItem indicator="check" | "switch"` (Context menu dùng chung). check là lựa chọn hiển thị (Lưới, Thước), chỉ thấy dấu khi bật; switch là thiết lập có hiệu lực ngay (Thông báo, Chế độ tối), luôn thấy công tắc.
+- Cả dòng là một `menuitemcheckbox`: công tắc chỉ để nhìn (`aria-hidden`), không đặt component Switch vào trong vì hai điều khiển lồng nhau thì trình đọc màn hình đọc hai lần và phím Tab, Space tranh nhau. Vì vậy menu.tsx vẽ lại hình công tắc 36 × 20 bằng cùng token với Switch, test so từng thuộc tính với Switch thật để hai bên không lệch.
+- Công tắc canh giữa cả dòng như Figma (dòng có mô tả cao 48, công tắc cách trên 14); nhãn và mô tả dài xuống dòng trước công tắc, cách ít nhất 8.

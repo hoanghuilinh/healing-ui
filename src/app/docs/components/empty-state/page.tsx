@@ -1,10 +1,11 @@
 import type { Metadata } from "next"
-import { CloudSlashIcon, FolderIcon, LockIcon, MagnifierIcon, PlusIcon } from "@healing-icons/react"
+import { CloudSlashIcon, FolderIcon, LockIcon, MagnifierIcon, PlusIcon, UserPlusIcon } from "@healing-icons/react"
 
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { EMPTY_STATE_SHADCN_MAP } from "@/lib/shadcn-map"
+import { Avatar, AvatarFallback } from "@/registry/healing/ui/avatar"
 import { Button } from "@/registry/healing/ui/button"
 import { Card } from "@/registry/healing/ui/card"
 import {
@@ -13,10 +14,12 @@ import {
   EmptyStateDescription,
   EmptyStateHeader,
   EmptyStateMedia,
+  EmptyStatePattern,
   EmptyStateTitle,
   type EmptyStateSize,
 } from "@/registry/healing/ui/empty-state"
 import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"
+import { FileTypeIcon } from "@/registry/healing/ui/file-type-icon"
 import { Link } from "@/registry/healing/ui/link"
 
 export const metadata: Metadata = { title: "Empty state" }
@@ -28,6 +31,7 @@ const ROOT_PROPS = [
 const PART_PROPS = [
   ["EmptyStateHeader", "phần đầu: media, tiêu đề, mô tả; chữ rộng tối đa 352", "không có"],
   ["EmptyStateMedia", "hình đầu (Featured icon sm ở size xs, lg ở sm và md, xl ở lg); aria-hidden", "không có"],
+  ["EmptyStatePattern", "đặt trong EmptyStateMedia, bọc Featured icon: bốn đường kẻ và ba vòng tròn, vuông 160 (sm), 176 (md), 208 (lg)", "không có"],
   ["EmptyStateTitle", "tiêu đề Semibold; as h2 · h3 · h4 · p đổi thẻ theo cấp trang", "h3"],
   ["EmptyStateDescription", "mô tả text-tertiary; link bên trong gạch chân", "không có"],
   ["EmptyStateContent", "hàng nút: nút phụ trước, nút chính sau, khe 12; dưới 768 px xếp dọc, nút chính trên", "không có"],
@@ -56,6 +60,7 @@ import { FeaturedIcon } from "@/components/ui/featured-icon"
 const COMPOSITION = `EmptyState (size, align)
 ├── EmptyStateHeader
 │   ├── EmptyStateMedia
+│   │   └── EmptyStatePattern (tuỳ chọn, bọc Featured icon)
 │   ├── EmptyStateTitle
 │   └── EmptyStateDescription
 └── EmptyStateContent
@@ -73,6 +78,8 @@ function Example({
   align = "center",
   icon = <FolderIcon />,
   error = false,
+  pattern = false,
+  media,
   title = "Chưa có dự án",
   description = "Tạo dự án đầu tiên để bắt đầu theo dõi công việc của nhóm.",
   actions,
@@ -81,18 +88,21 @@ function Example({
   align?: "center" | "left"
   icon?: React.ReactNode
   error?: boolean
+  pattern?: boolean
+  media?: React.ReactNode
   title?: string
   description?: string
   actions?: React.ReactNode
 }) {
+  const featured = (
+    <FeaturedIcon size={size === "lg" ? "xl" : "lg"} color={error ? "error" : "gray"} type={error ? "soft" : "modern"}>
+      {icon}
+    </FeaturedIcon>
+  )
   return (
     <EmptyState size={size} align={align}>
       <EmptyStateHeader>
-        <EmptyStateMedia>
-          <FeaturedIcon size={size === "lg" ? "xl" : "lg"} color={error ? "error" : "gray"} type={error ? "soft" : "modern"}>
-            {icon}
-          </FeaturedIcon>
-        </EmptyStateMedia>
+        <EmptyStateMedia>{media ?? (pattern ? <EmptyStatePattern>{featured}</EmptyStatePattern> : featured)}</EmptyStateMedia>
         <EmptyStateTitle>{title}</EmptyStateTitle>
         <EmptyStateDescription>{description}</EmptyStateDescription>
       </EmptyStateHeader>
@@ -109,6 +119,33 @@ function Example({
         actions
       )}
     </EmptyState>
+  )
+}
+
+/** Hàng avatar nhỏ và mờ dần về hai phía của Featured icon (Figma icon=users-row). */
+const PEOPLE = [
+  { initials: "MK", color: "orange", size: "md" },
+  { initials: "TN", color: "purple", size: "lg" },
+  { initials: "BV", color: "pink", size: "xl" },
+  { initials: "QD", color: "indigo", size: "xl" },
+  { initials: "LP", color: "blue", size: "lg" },
+  { initials: "YC", color: "brand", size: "md" },
+] as const
+
+function PeopleRow() {
+  const people = PEOPLE.map((p) => (
+    <Avatar key={p.initials} size={p.size} shape="rounded" color={p.color}>
+      <AvatarFallback>{p.initials}</AvatarFallback>
+    </Avatar>
+  ))
+  return (
+    <div className="flex w-full items-center justify-center gap-xl overflow-hidden mask-x-from-60% *:shrink-0 forced-colors:mask-none">
+      {people.slice(0, 3)}
+      <FeaturedIcon size="lg" color="gray" type="modern-neue">
+        <UserPlusIcon />
+      </FeaturedIcon>
+      {people.slice(3)}
+    </div>
   )
 }
 
@@ -144,6 +181,65 @@ export default function EmptyStatePage() {
             <div className="flex flex-col gap-6xl">
               <Example size="md" />
               <Example size="lg" />
+            </div>
+          </Section>
+          <Section level={3} id="pattern" title="Nền hoa văn" note="EmptyStatePattern bọc Featured icon trong EmptyStateMedia: đường kẻ và vòng tròn làm hình đầu nổi hơn khi cả trang còn trống. Trong thẻ, bảng, menu thì chỉ dùng Featured icon.">
+            <div className="grid gap-6xl desktop:grid-cols-2">
+              <Example
+                pattern
+                size="md"
+                icon={<MagnifierIcon />}
+                title="Chưa có báo cáo"
+                description="Báo cáo được tạo mỗi sáng thứ Hai, hoặc bất cứ lúc nào bạn cần."
+                actions={
+                  <EmptyStateContent>
+                    <Button size="md">Tạo báo cáo</Button>
+                  </EmptyStateContent>
+                }
+              />
+              <Example
+                pattern
+                error
+                size="md"
+                icon={<CloudSlashIcon />}
+                title="Không kết nối được máy chủ"
+                description="Dữ liệu của bạn vẫn an toàn. Thử lại sau ít phút."
+                actions={
+                  <EmptyStateContent>
+                    <Button size="md" hierarchy="secondary">
+                      Thử lại
+                    </Button>
+                  </EmptyStateContent>
+                }
+              />
+            </div>
+          </Section>
+          <Section level={3} id="media" title="Hình đầu khác" note="EmptyStateMedia nhận mọi hình: File type icon trong vòng tròn 104 cho nơi chứa tệp, hàng avatar mờ dần cho màn mời thành viên, hoặc một SVG minh hoạ.">
+            <div className="grid gap-6xl desktop:grid-cols-2">
+              <Example
+                media={
+                  <span className="flex size-26 items-center justify-center rounded-full bg-linear-to-b from-(--color-bg-secondary) to-(--color-bg-quaternary) forced-edge">
+                    <FileTypeIcon variant="solid" glyph="folder" />
+                  </span>
+                }
+                title="Thư mục trống"
+                description="Kéo tệp vào đây hoặc chọn tệp từ máy, mỗi tệp tối đa 50 MB."
+                actions={
+                  <EmptyStateContent>
+                    <Button size="sm">Chọn tệp</Button>
+                  </EmptyStateContent>
+                }
+              />
+              <Example
+                media={<PeopleRow />}
+                title="Chưa có ai trong nhóm"
+                description="Mời đồng nghiệp để cùng xem và sửa dự án."
+                actions={
+                  <EmptyStateContent>
+                    <Button size="sm">Mời thành viên</Button>
+                  </EmptyStateContent>
+                }
+              />
             </div>
           </Section>
           <Section level={3} id="xs" title="Trong menu, popover" note="size xs: tiêu đề 14, Featured icon sm, khoảng cách 12. Trái: danh sách tìm không ra (Combobox); phải: bộ lọc còn trống, canh trái, không có hình.">
@@ -243,8 +339,9 @@ export default function EmptyStatePage() {
       shadcnMap={EMPTY_STATE_SHADCN_MAP}
       figmaDiff={
         <>
-          <li>icon (featured-icon, users-row, folder-icon, illustration…) là nội dung đặt vào EmptyStateMedia; tone=error là Featured icon color error.</li>
-          <li>file-type-icon là FileTypeIcon đặt vào EmptyStateMedia. Chưa làm: pattern (lưới, vòng đồng tâm), spot-illustration, folder-icon (chờ bộ ảnh minh hoạ trong code).</li>
+          <li>icon là nội dung đặt vào EmptyStateMedia: featured-icon là Featured icon, pattern là EmptyStatePattern, file-type-icon là FileTypeIcon, users-row là hàng Avatar; tone=error là Featured icon color error.</li>
+          <li>illustration, spot-illustration, folder-icon, users-radius là tranh vẽ riêng cho từng màn: xuất SVG từ Figma rồi đặt vào EmptyStateMedia (block not-found-12 có sẵn hình đám mây). integrations là logo của các hãng nên thư viện không kèm.</li>
+          <li>pattern: nét đứt khép kín vòng, không có chỗ nối như bản vẽ.</li>
           <li>showMedia, showActions: có hay không có phần con tương ứng.</li>
           <li>size xs lấy từ Multi-select state=no-results và Filter dropdown menu state=empty; set Empty state trong Figma chưa có cỡ này.</li>
         </>

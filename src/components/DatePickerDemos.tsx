@@ -169,6 +169,13 @@ export function DatePickerSheetDemo() {
         today={TODAY}
         placeholder="Sheet: date range"
       />
+      <DatePicker
+        presentation="sheet"
+        mode="range"
+        presets
+        today={TODAY}
+        placeholder="Sheet: with ranges"
+      />
     </div>
   )
 }

@@ -510,6 +510,7 @@ export const BLOCKS: readonly Block[] = [
     files: [
       "registry/healing/blocks/sign-up-17/page.tsx",
       "registry/healing/blocks/sign-up-17/components/signup-progress.tsx",
+      "registry/healing/blocks/sign-up-17/components/progress-sidebar.tsx",
     ],
   },
   {
@@ -522,6 +523,7 @@ export const BLOCKS: readonly Block[] = [
     files: [
       "registry/healing/blocks/sign-up-18/page.tsx",
       "registry/healing/blocks/sign-up-17/components/signup-progress.tsx",
+      "registry/healing/blocks/sign-up-17/components/progress-sidebar.tsx",
     ],
   },
   {
@@ -534,6 +536,7 @@ export const BLOCKS: readonly Block[] = [
     files: [
       "registry/healing/blocks/sign-up-19/page.tsx",
       "registry/healing/blocks/sign-up-17/components/signup-progress.tsx",
+      "registry/healing/blocks/sign-up-17/components/progress-sidebar.tsx",
     ],
   },
   {
@@ -546,6 +549,7 @@ export const BLOCKS: readonly Block[] = [
     files: [
       "registry/healing/blocks/sign-up-20/page.tsx",
       "registry/healing/blocks/sign-up-17/components/signup-progress.tsx",
+      "registry/healing/blocks/sign-up-17/components/progress-sidebar.tsx",
     ],
   },
   {
@@ -558,6 +562,7 @@ export const BLOCKS: readonly Block[] = [
     files: [
       "registry/healing/blocks/sign-up-21/page.tsx",
       "registry/healing/blocks/sign-up-17/components/signup-progress.tsx",
+      "registry/healing/blocks/sign-up-17/components/progress-sidebar.tsx",
     ],
   },
   {
@@ -570,6 +575,20 @@ export const BLOCKS: readonly Block[] = [
     files: [
       "registry/healing/blocks/forgot-password-01/page.tsx",
       "registry/healing/blocks/forgot-password-01/components/forgot-password-flow.tsx",
+    ],
+  },
+  {
+    name: "forgot-password-02",
+    title: "Forgot password 02",
+    description:
+      "Luồng quên mật khẩu 4 bước có cột tiến trình bên trái (từ 1024 px) và chấm phân trang dưới form. Bước mở từ link email: ?step=3.",
+    category: "authentication",
+    figma: "1269:1186",
+    files: [
+      "registry/healing/blocks/forgot-password-02/page.tsx",
+      "registry/healing/blocks/forgot-password-02/components/forgot-password-progress.tsx",
+      "registry/healing/blocks/forgot-password-01/components/forgot-password-flow.tsx",
+      "registry/healing/blocks/sign-up-17/components/progress-sidebar.tsx",
     ],
   },
   {

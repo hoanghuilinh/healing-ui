@@ -20,3 +20,7 @@ Claude tự duyệt theo A13 (21/12/2026). Figma: Gantt chart 19085:3999 (breakp
 ## Lên Stable (22/12/2026)
 
 So ảnh desktop, mobile: khớp. Ví dụ dùng Avatar `color="blue"` cho giống.
+
+## Cuộn ngang bằng phím (24/12/2026, Claude tự duyệt theo A13)
+
+- Bảng rộng hơn khung mà không có nhóm thu gọn nào (không có nút bên trong) thì khung tự nhận focus để cuộn bằng ← → (`useScrollFocus`, chung với Dialog, Drawer, Resizable). Safari không tự làm việc này.

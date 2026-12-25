@@ -1,7 +1,6 @@
 "use client"
 
 import * as React from "react"
-import { useSearchParams } from "next/navigation"
 import { ArrowLeftIcon, EnvelopeIcon, FlagCheckeredIcon } from "@healing-icons/react"
 
 import { cn } from "@/registry/healing/lib/utils"
@@ -15,13 +14,22 @@ import { Link } from "@/registry/healing/ui/link"
 // đầu trang Featured icon lg gray modern; bước 2 Input OTP md 4 ô và nút lg cách 32; link gray "Back to log in".
 // Khác Figma: bước 3 (đã xác minh) bỏ dòng "Didn’t receive the email?" vì không còn gì để gửi lại.
 
-type Step = 1 | 2 | 3
+const STEPS = [1, 2, 3] as const
+type Step = (typeof STEPS)[number]
 const CODE_LENGTH = 4
 
+const stepInUrl = () => {
+  const step = new URLSearchParams(window.location.search).get("step")
+  return STEPS.find((item) => String(item) === step) ?? 1
+}
+
+const noSubscribe = () => () => {}
+
 export function EmailVerificationFlow({ email = "you@example.com", className, ...props }: React.ComponentProps<"div"> & { email?: string }) {
-  const params = useSearchParams()
-  const initial = Number(params.get("step"))
-  const [step, setStep] = React.useState<Step>(initial >= 1 && initial <= 3 ? (initial as Step) : 1)
+  // HTML của máy chủ luôn là bước 1, nên trang có nội dung trước khi JavaScript chạy; ?step= đọc ngay sau đó.
+  const initial = React.useSyncExternalStore(noSubscribe, stepInUrl, () => 1 as const)
+  const [chosen, setStep] = React.useState<Step>()
+  const step = chosen ?? initial
   const [code, setCode] = React.useState("")
   const [invalid, setInvalid] = React.useState(false)
   const [resent, setResent] = React.useState(false)

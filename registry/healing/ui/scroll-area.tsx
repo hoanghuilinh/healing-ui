@@ -91,6 +91,8 @@ function ScrollBar({ className, orientation = "vertical", ...props }: ScrollArea
   return (
     <ScrollAreaPrimitive.Scrollbar
       data-slot="scroll-area-scrollbar"
+      // Trong Drawer: kéo thanh cuộn là cuộn, không phải kéo ngăn.
+      data-base-ui-swipe-ignore=""
       data-size={size}
       orientation={orientation}
       className={cn(

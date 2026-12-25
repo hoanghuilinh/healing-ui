@@ -16,6 +16,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/healing/ui/t
 // Khung shadcn Sidebar (bản Base UI), rút gọn. Bảng ánh xạ: docs/mapping/sidebar.md.
 
 const DRAWER_QUERY = { tablet: "(max-width: 767px)", desktop: "(max-width: 1023px)" }
+const WIDTH = { "--sidebar-width": "280px", "--sidebar-width-icon": "68px", "--sidebar-width-mobile": "296px" }
 const SHORTCUT = "b"
 
 const LABELS = {
@@ -39,6 +40,8 @@ type SidebarContextValue = {
   toggleSidebar: () => void
   sidebarId: string
   shortcut: boolean
+  /** Bề rộng ngăn kéo. Đi qua context vì ngăn kéo nằm ở cuối body, không thừa hưởng biến CSS của SidebarProvider. */
+  mobileWidth: string
 }
 
 const SidebarContext = React.createContext<SidebarContextValue | null>(null)
@@ -76,7 +79,8 @@ type SidebarProviderProps = React.ComponentProps<"div"> & {
 
 /**
  * Bọc thanh bên và phần nội dung (SidebarInset). Ctrl hoặc ⌘ + B thu gọn, mở rộng.
- * Rộng theo Figma: --sidebar-width 280, --sidebar-width-icon 68 (slim).
+ * Rộng theo Figma, đổi được bằng style: --sidebar-width 280, --sidebar-width-icon 68 (slim), --sidebar-width-mobile 296
+ * (ngăn kéo, không quá 85% màn hình).
  */
 function SidebarProvider({
   defaultOpen = true,
@@ -94,6 +98,8 @@ function SidebarProvider({
   const [openState, setOpenState] = React.useState(defaultOpen)
   const open = openProp ?? openState
   const sidebarId = React.useId()
+  const vars = { ...WIDTH, ...style }
+  const mobileWidth = vars["--sidebar-width-mobile"]
 
   const setOpen = React.useCallback(
     (value: boolean) => {
@@ -132,15 +138,16 @@ function SidebarProvider({
       toggleSidebar,
       sidebarId,
       shortcut: keyboardShortcut,
+      mobileWidth,
     }),
-    [open, setOpen, openMobile, isMobile, drawerBelow, toggleSidebar, sidebarId, keyboardShortcut]
+    [open, setOpen, openMobile, isMobile, drawerBelow, toggleSidebar, sidebarId, keyboardShortcut, mobileWidth]
   )
 
   return (
     <SidebarContext.Provider value={value}>
       <div
         data-slot="sidebar-wrapper"
-        style={{ "--sidebar-width": "280px", "--sidebar-width-icon": "68px", ...style } as React.CSSProperties}
+        style={vars as React.CSSProperties}
         className={cn("group/sidebar-wrapper flex min-h-svh w-full", className)}
         {...props}
       >
@@ -152,12 +159,39 @@ function SidebarProvider({
 
 type SidebarVariant = "flush" | "floating"
 type SidebarCollapsible = "icon" | "none"
+type SidebarSurface = "white" | "gray" | "gray-lighter"
+
+const SURFACE_BG: Record<SidebarSurface, string> = {
+  white: "bg-primary",
+  gray: "bg-secondary",
+  "gray-lighter": "bg-secondary-alt",
+}
+
+/** Nền của thanh đang chứa mục, để mục đổi màu trỏ, màu trang hiện tại cho hợp. Mục đứng ngoài Sidebar (menu mobile) là white. */
+const SurfaceContext = React.createContext<SidebarSurface>("white")
+
+/** Nút phẳng trong thanh nền xám: màu trỏ có sẵn (bg-primary-hover) trùng đúng màu thanh nên lấy bậc kế. */
+const FLAT_BUTTON: Record<SidebarSurface, string> = {
+  white: "",
+  gray: "hover:bg-secondary-hover active:bg-tertiary-hover",
+  "gray-lighter": "hover:bg-secondary-hover active:bg-tertiary-hover",
+}
+
+// Thẻ nổi của trang hiện tại trên nền xám nhạt (Figma surface gray-lighter): gờ tối dưới, bốn lớp bóng mờ 1 đến 3%, viền 1 px
+// border-secondary để thấy được ở cả hai giao diện.
+const RAISED =
+  "[--sidebar-raised:inset_0_-1px_0_color-mix(in_srgb,var(--color-black)_3%,transparent),0_1px_2px_-0.5px_color-mix(in_srgb,var(--color-black)_3%,transparent),0_3px_3px_-1px_color-mix(in_srgb,var(--color-black)_3%,transparent),0_8px_5px_-2px_color-mix(in_srgb,var(--color-black)_2%,transparent),0_14px_5px_-3px_color-mix(in_srgb,var(--color-black)_1%,transparent),0_0_0_1px_var(--color-border-secondary)]"
 
 type SidebarProps = React.ComponentProps<"div"> & {
-  /** flush: dính cạnh, viền phải (mặc định) · floating: thẻ lùi 4, bo 12, viền, bóng xs (nền trang bg-secondary). */
+  /** flush: dính cạnh, viền phải (mặc định) · floating: thẻ lùi 4 ở trái, trên, dưới, bo 12, viền, bóng xs (nền trang bg-secondary). */
   variant?: SidebarVariant
   /** icon: thu gọn còn rail 68 chỉ có icon (Figma slim) · none: luôn mở rộng. Mặc định icon. */
   collapsible?: SidebarCollapsible
+  /**
+   * Nền của thanh (Figma Nav item surface); mục bên trong tự đổi màu theo. white: bg-primary (mặc định) · gray: bg-secondary,
+   * trang hiện tại sẫm hơn nền · gray-lighter: bg-secondary-alt, trang hiện tại là thẻ nổi.
+   */
+  surface?: SidebarSurface
   /** Tên vùng điều hướng (thẻ nav). Mặc định "Main". */
   "aria-label"?: string
 }
@@ -168,6 +202,7 @@ type SidebarProps = React.ComponentProps<"div"> & {
 function Sidebar({
   variant = "flush",
   collapsible = "icon",
+  surface = "white",
   className,
   children,
   "aria-label": ariaLabelProp,
@@ -175,22 +210,28 @@ function Sidebar({
 }: SidebarProps) {
   const labels = useLabels("sidebar", LABELS)
   const ariaLabel = ariaLabelProp ?? labels.nav
-  const { state, isMobile, drawerBelow, openMobile, setOpenMobile, sidebarId } = useSidebar()
+  const { state, isMobile, drawerBelow, openMobile, setOpenMobile, sidebarId, mobileWidth } = useSidebar()
   const collapsed = collapsible === "icon" && state === "collapsed"
 
   if (isMobile) {
     return (
       <Drawer side="left" open={openMobile} onOpenChange={setOpenMobile}>
-        <DrawerContent size="sm" showCloseButton={false} className="w-(--sidebar-width) max-w-[85vw]">
+        <DrawerContent
+          size="sm"
+          showCloseButton={false}
+          style={{ "--sidebar-width": mobileWidth } as React.CSSProperties}
+          className={cn("w-(--sidebar-width) max-w-[85vw]", SURFACE_BG[surface])}
+        >
           <DrawerTitle className="sr-only">{ariaLabel}</DrawerTitle>
           <nav
             id={sidebarId}
             aria-label={ariaLabel}
             data-slot="sidebar"
+            data-surface={surface}
             data-mobile=""
             className="group/sidebar flex h-full min-h-0 flex-col"
           >
-            {children}
+            <SurfaceContext.Provider value={surface}>{children}</SurfaceContext.Provider>
           </nav>
         </DrawerContent>
       </Drawer>
@@ -207,7 +248,7 @@ function Sidebar({
         drawerBelow === "desktop" ? "desktop:flex" : "tablet:flex",
         "w-(--sidebar-width) transition-[width] duration-200 ease-out motion-reduce:transition-none",
         collapsed && "w-(--sidebar-width-icon)",
-        variant === "floating" && "p-xs",
+        variant === "floating" && "py-xs pl-xs",
         className
       )}
       {...props}
@@ -216,13 +257,20 @@ function Sidebar({
         id={sidebarId}
         aria-label={ariaLabel}
         data-slot="sidebar"
+        data-surface={surface}
         data-collapsed={collapsed ? "" : undefined}
         className={cn(
-          "group/sidebar flex min-h-0 w-full flex-col overflow-hidden bg-primary",
-          variant === "flush" ? "border-r border-secondary" : "rounded-xl border border-secondary shadow-xs"
+          "group/sidebar flex min-h-0 w-full flex-col overflow-hidden",
+          SURFACE_BG[surface],
+          variant === "flush" ? "border-r border-secondary" : "rounded-xl border border-secondary shadow-xs",
+          // Bề ngang bên trong khi đã thu gọn. Các phần đặt đúng cỡ này ngay từ đầu, nên lúc thanh trượt hẹp lại logo, icon
+          // đứng yên ở chỗ của chúng thay vì nhảy ra giữa thanh rồi trượt về.
+          variant === "flush"
+            ? "[--sidebar-collapsed:var(--sidebar-width-icon)]"
+            : "[--sidebar-collapsed:calc(var(--sidebar-width-icon)-var(--spacing-xs)-2px)]"
         )}
       >
-        {children}
+        <SurfaceContext.Provider value={surface}>{children}</SurfaceContext.Provider>
       </nav>
     </div>
   )
@@ -234,7 +282,7 @@ function SidebarHeader({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="sidebar-header"
       className={cn(
-        "flex flex-col gap-3xl p-3xl group-data-collapsed/sidebar:items-center group-data-collapsed/sidebar:px-xl",
+        "flex flex-col gap-3xl p-3xl group-data-collapsed/sidebar:w-(--sidebar-collapsed) group-data-collapsed/sidebar:items-center group-data-collapsed/sidebar:px-xl",
         className
       )}
       {...props}
@@ -251,7 +299,7 @@ function SidebarContent({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="sidebar-content"
       className={cn(
-        "-mt-xs flex min-h-0 flex-1 flex-col gap-xl overflow-x-hidden overflow-y-auto px-2xl py-xs group-data-collapsed/sidebar:items-center group-data-collapsed/sidebar:px-xl",
+        "-mt-xs flex min-h-0 flex-1 flex-col gap-xl overflow-x-hidden overflow-y-auto px-2xl py-xs group-data-collapsed/sidebar:w-(--sidebar-collapsed) group-data-collapsed/sidebar:items-center group-data-collapsed/sidebar:px-xl",
         className
       )}
       {...props}
@@ -265,7 +313,7 @@ function SidebarFooter({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="sidebar-footer"
       className={cn(
-        "flex flex-col gap-xl px-2xl pb-3xl group-data-collapsed/sidebar:items-center group-data-collapsed/sidebar:px-xl group-data-collapsed/sidebar:pb-2xl",
+        "flex flex-col gap-xl px-2xl pb-3xl group-data-collapsed/sidebar:w-(--sidebar-collapsed) group-data-collapsed/sidebar:items-center group-data-collapsed/sidebar:px-xl group-data-collapsed/sidebar:pb-2xl",
         className
       )}
       {...props}
@@ -327,7 +375,7 @@ function SidebarMenuItem({ className, ...props }: React.ComponentProps<"li">) {
 }
 
 type SidebarMenuButtonProps = useRender.ComponentProps<"button"> & {
-  /** Trang hiện tại (Figma current): nền bg-secondary, chữ Semibold. Liên kết thì ra aria-current="page". */
+  /** Trang hiện tại (Figma current): nền đậm hơn hoặc nổi lên theo surface của thanh, chữ Semibold. Liên kết thì ra aria-current="page". */
   isActive?: boolean
   /** sm 32 · md 36 (mặc định, Figma thường dùng md). */
   size?: "sm" | "md"
@@ -338,14 +386,25 @@ type SidebarMenuButtonProps = useRender.ComponentProps<"button"> & {
 const MENU_BUTTON = cn(
   "group/menu-button flex w-full min-w-0 items-center gap-md overflow-hidden rounded-md px-md text-left text-sm font-medium text-secondary outline-none transition-colors",
   // Nổi lên khi focus: nền của mục kế dưới (trang hiện tại, hover) không che cạnh dưới của viền.
-  "hover:bg-primary-hover hover:text-secondary-hover focus-visible:relative focus-visible:z-10 focus-visible:shadow-focus-ring",
+  "hover:text-secondary-hover focus-visible:relative focus-visible:z-10 focus-visible:shadow-focus-ring",
   "disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50",
-  "data-active:bg-secondary data-active:font-semibold data-active:text-primary data-active:hover:bg-secondary-hover data-active:forced-highlight",
+  "data-active:font-semibold data-active:text-primary data-active:hover:text-primary data-active:forced-highlight",
   "[&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-fg-quaternary hover:[&>svg]:text-fg-quaternary-hover data-active:[&>svg]:text-fg-secondary data-active:hover:[&>svg]:text-fg-secondary",
   "[&>span:last-child]:truncate",
-  "group-data-collapsed/sidebar:size-9 group-data-collapsed/sidebar:justify-center group-data-collapsed/sidebar:p-0",
+  "group-data-collapsed/sidebar:mx-auto group-data-collapsed/sidebar:size-9 group-data-collapsed/sidebar:justify-center group-data-collapsed/sidebar:p-0",
   "group-data-collapsed/sidebar:[&>:not(svg)]:sr-only group-data-collapsed/sidebar:[&>svg:not(:first-child)]:hidden"
 )
+
+// Nền của mục theo nền thanh (Figma Nav item surface). gray: trỏ và trang hiện tại cùng một màu như Figma, phân biệt bằng
+// chữ Semibold. gray-lighter: trang hiện tại nổi lên như thẻ, trỏ vào không đổi.
+const MENU_SURFACE: Record<SidebarSurface, string> = {
+  white: "hover:bg-primary-hover data-active:bg-secondary data-active:hover:bg-secondary-hover",
+  gray: "hover:bg-secondary-hover data-active:bg-tertiary",
+  "gray-lighter": cn(
+    RAISED,
+    "hover:bg-secondary-hover data-active:bg-primary-alt data-active:hover:bg-primary-alt data-active:shadow-(--sidebar-raised)"
+  ),
+}
 
 /**
  * Mục điều hướng (Figma Nav item): icon 20, nhãn, badge, mũi tên nhóm con. Liên kết: render={<a href="…" />}.
@@ -353,6 +412,7 @@ const MENU_BUTTON = cn(
  */
 function SidebarMenuButton({ className, isActive = false, size = "md", tooltip, render, children, ...props }: SidebarMenuButtonProps) {
   const { state, isMobile } = useSidebar()
+  const surface = React.useContext(SurfaceContext)
   const isLink = React.isValidElement(render) && (render.type === "a" || "href" in (render.props as object))
   const element = useRender({
     defaultTagName: "button",
@@ -362,7 +422,7 @@ function SidebarMenuButton({ className, isActive = false, size = "md", tooltip, 
         ...({ "data-slot": "sidebar-menu-button", "data-size": size } as object),
         ...(isActive ? ({ "data-active": "", ...(isLink ? { "aria-current": "page" } : {}) } as object) : {}),
         ...(!render ? { type: "button" as const } : {}),
-        className: cn(MENU_BUTTON, size === "md" ? "h-9" : "h-8", className),
+        className: cn(MENU_BUTTON, MENU_SURFACE[surface], size === "md" ? "h-9" : "h-8", className),
         children,
       },
       props
@@ -394,14 +454,10 @@ const RAIL_BUTTON = cn(
 )
 const RAIL_VARIANT = {
   /** Figma style full-active: cả ô đổi nền, icon 20. */
-  full: "w-full rounded-md p-md hover:bg-primary-hover focus-visible:shadow-focus-ring data-active:bg-tertiary data-active:forced-highlight [&_svg]:size-5",
-  /** Figma style icon-active: chỉ khung icon 40 đổi nền (bg-primary nổi), icon 24; hợp thanh nền xám. */
+  full: "w-full rounded-md p-md hover:bg-primary-hover focus-visible:shadow-focus-ring data-active:bg-tertiary data-active:hover:bg-tertiary data-active:forced-highlight [&_svg]:size-5",
+  /** Figma style icon-active: chỉ khung icon 40 nổi lên (RAISED), icon 24; hợp thanh nền xám. */
   icon: "w-full [&_svg]:size-6",
 } as const
-
-// Figma Nav item (vertical) icon-active current: viền 1 px đen 8%, bốn lớp bóng mờ 1 đến 3%, gờ sáng trên, gờ tối dưới.
-const RAIL_ICON_ACTIVE_SHADOW =
-  "group-data-active/rail-button:shadow-[inset_0_1px_0_var(--color-white),inset_0_-1px_0_color-mix(in_srgb,var(--color-black)_3%,transparent),0_1px_2px_-0.5px_color-mix(in_srgb,var(--color-black)_3%,transparent),0_3px_3px_-1px_color-mix(in_srgb,var(--color-black)_3%,transparent),0_8px_5px_-2px_color-mix(in_srgb,var(--color-black)_2%,transparent),0_14px_5px_-3px_color-mix(in_srgb,var(--color-black)_1%,transparent),0_0_0_1px_color-mix(in_srgb,var(--color-black)_8%,transparent)]"
 
 type SidebarRailButtonProps = useRender.ComponentProps<"button"> & {
   /** Trang hiện tại (Figma current). Liên kết thì ra aria-current="page". */
@@ -444,9 +500,9 @@ function SidebarRailButton({
               <span
                 data-slot="sidebar-rail-icon"
                 className={cn(
-                  "flex size-10 items-center justify-center rounded-md transition-colors group-hover/rail-button:bg-primary-hover group-data-active/rail-button:bg-primary group-data-active/rail-button:forced-highlight",
-                  RAIL_ICON_ACTIVE_SHADOW,
-                  "group-focus-visible/rail-button:shadow-focus-ring"
+                  RAISED,
+                  "flex size-10 items-center justify-center rounded-md transition-colors group-hover/rail-button:bg-secondary-hover group-data-active/rail-button:bg-primary-alt group-data-active/rail-button:group-hover/rail-button:bg-primary-alt group-data-active/rail-button:forced-highlight",
+                  "group-data-active/rail-button:shadow-(--sidebar-raised) group-focus-visible/rail-button:shadow-focus-ring"
                 )}
               >
                 {icon}
@@ -482,12 +538,13 @@ function SidebarMenuBadge({ className, ...props }: React.ComponentProps<"span">)
  * SidebarMenuItem (không đè lên mục: vùng bấm 24, không chồng nhau, WCAG 2.5.8). Figma 4xs 20.
  */
 function SidebarMenuAction({ className, ...props }: Omit<ButtonUtilityProps, "size" | "hierarchy">) {
+  const surface = React.useContext(SurfaceContext)
   return (
     <ButtonUtility
       data-slot="sidebar-menu-action"
       size="3xs"
       hierarchy="tertiary"
-      className={cn("shrink-0 group-data-collapsed/sidebar:hidden", className)}
+      className={cn("shrink-0 group-data-collapsed/sidebar:hidden", FLAT_BUTTON[surface], className)}
       {...props}
     />
   )
@@ -513,11 +570,21 @@ type SidebarMenuSubButtonProps = useRender.ComponentProps<"a"> & {
   size?: "sm" | "md"
 }
 
+const SUB_SURFACE: Record<SidebarSurface, string> = {
+  white: "group-hover/sub:bg-primary-hover group-data-active/sub:bg-secondary group-data-active/sub:group-hover/sub:bg-secondary-hover",
+  gray: "group-hover/sub:bg-secondary-hover group-data-active/sub:bg-tertiary",
+  "gray-lighter": cn(
+    RAISED,
+    "group-hover/sub:bg-secondary-hover group-data-active/sub:bg-primary-alt group-data-active/sub:group-hover/sub:bg-primary-alt group-data-active/sub:shadow-(--sidebar-raised)"
+  ),
+}
+
 /**
  * Mục con (Figma Nav sub item): chữ thẳng cột với nhãn mục cha, đường dẫn dọc 1 px; mục hiện tại đường brand 2 px,
- * nền bg-secondary, Semibold.
+ * Semibold, nền như mục cha đang chọn.
  */
 function SidebarMenuSubButton({ className, isActive = false, size = "md", render, children, ...props }: SidebarMenuSubButtonProps) {
+  const surface = React.useContext(SurfaceContext)
   return useRender({
     defaultTagName: "a",
     render,
@@ -538,7 +605,8 @@ function SidebarMenuSubButton({ className, isActive = false, size = "md", render
             data-slot="sidebar-menu-sub-button-content"
             className={cn(
               "flex size-full min-w-0 items-center gap-xl rounded-md px-md transition-colors",
-              "group-hover/sub:bg-primary-hover group-hover/sub:text-secondary-hover group-data-active/sub:bg-secondary group-data-active/sub:text-primary group-data-active/sub:forced-highlight",
+              SUB_SURFACE[surface],
+              "group-hover/sub:text-secondary-hover group-data-active/sub:text-primary group-data-active/sub:forced-highlight",
               "group-focus-visible/sub:shadow-focus-ring [&>span:first-child]:truncate"
             )}
           >
@@ -558,8 +626,9 @@ type SidebarTriggerProps = Omit<ButtonUtilityProps, "icon" | "accessibleLabel"> 
 }
 
 /** Nút thu gọn, mở rộng (Figma Collapse button 28): aria-expanded, aria-controls trỏ tới nav. Mobile: mở ngăn kéo. */
-function SidebarTrigger({ icon, accessibleLabel, onClick, ...props }: SidebarTriggerProps) {
+function SidebarTrigger({ className, icon, accessibleLabel, onClick, ...props }: SidebarTriggerProps) {
   const labels = useLabels("sidebar", LABELS)
+  const surface = React.useContext(SurfaceContext)
   const { toggleSidebar, open, openMobile, isMobile, sidebarId, shortcut } = useSidebar()
   const expanded = isMobile ? openMobile : open
   const label = accessibleLabel ?? (isMobile ? labels.open : open ? labels.collapse : labels.expand)
@@ -567,6 +636,7 @@ function SidebarTrigger({ icon, accessibleLabel, onClick, ...props }: SidebarTri
     <ButtonUtility
       data-slot="sidebar-trigger"
       hierarchy="tertiary"
+      className={cn(FLAT_BUTTON[surface], className)}
       icon={icon ?? <LayoutSidebarIcon />}
       accessibleLabel={label}
       aria-expanded={expanded}
@@ -616,6 +686,7 @@ export type {
   SidebarProps,
   SidebarProviderProps,
   SidebarRailButtonProps,
+  SidebarSurface,
   SidebarTriggerProps,
   SidebarVariant,
 }

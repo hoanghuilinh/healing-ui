@@ -39,7 +39,7 @@ type ProgressProps = Omit<ProgressPrimitive.Root.Props, "className" | "children"
   shape?: ProgressShape
   /** bar: sm (rãnh 4) · md (rãnh 8). circle: 3xs (20, cùng hàng chữ) · 2xs (64) · xs · sm · md · lg (160 đến 280). */
   size?: ProgressBarSize | ProgressCircleSize
-  /** brand (tiến độ tác vụ) · neutral · success · warning · error (hạn mức, ngân sách). Mặc định brand. */
+  /** brand (tiến độ tác vụ) · neutral · success (đúng kế hoạch) · warning (chậm) · error (bị dừng). Mặc định brand. */
   tone?: ProgressTone
   /** Chữ nhãn: hiện ở bar top và ở circle; cũng là tên đọc. Không có thì đặt aria-label. */
   label?: React.ReactNode
@@ -48,7 +48,8 @@ type ProgressProps = Omit<ProgressPrimitive.Root.Props, "className" | "children"
 }
 
 /**
- * Tiến độ xác định, chỉ hiển thị: thanh (mặc định) hoặc vòng. Báo xong hoặc lỗi qua vùng aria-live riêng.
+ * Tiến độ xác định của một việc, chỉ hiển thị: thanh (mặc định) hoặc vòng. Báo xong hoặc lỗi qua vùng aria-live riêng.
+ * Số đo lên xuống được (dung lượng, hạn mức) dùng Meter; vẽ bằng vòng tròn thì đặt role="meter".
  * Màu không là tín hiệu duy nhất: tone warning, error kèm chữ.
  */
 function Progress({

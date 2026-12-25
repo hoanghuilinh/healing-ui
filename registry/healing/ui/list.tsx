@@ -203,6 +203,8 @@ function ListItem({
         ...(swipeable
           ? {
               ...swipe.handlers,
+              // Trong Drawer: vuốt ngang là của dòng, vuốt dọc vẫn cuộn danh sách hoặc kéo ngăn.
+              "data-base-ui-swipe-ignore": "x",
               // Liên kết mặc định kéo thả được: trình duyệt huỷ pointer giữa chừng, nên tắt kéo gốc.
               draggable: false,
               onDragStart: (e: React.DragEvent) => e.preventDefault(),

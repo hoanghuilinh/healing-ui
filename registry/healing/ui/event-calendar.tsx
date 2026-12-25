@@ -31,7 +31,7 @@ import {
 // Figma: Event calendar 8022:24550 (type month-view, week-view, day-view, agenda-view; breakpoint desktop, mobile),
 // .Calendar header, .Calendar date icon, .Calendar cell/Month view, .Calendar event/Month view 7991:78181,
 // .Calendar agenda item. Bảng ánh xạ: docs/mapping/event-calendar.md.
-// Đợt này: month và agenda (desktop, mobile). week, day làm sau (nút trong Segmented control chỉ hiện view có code).
+// Đủ bốn view: month, week, day, agenda; nút trong Segmented control lấy theo prop `views`.
 // Bố cục mobile (Figma: tablet dùng mobile) tới 1024: ô tháng chỉ còn chấm màu, chọn ngày thì danh sách sự kiện hiện dưới lưới.
 
 type EventColor =

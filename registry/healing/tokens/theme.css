@@ -535,3 +535,18 @@
   --breakpoint-tablet: 768px;
   --breakpoint-desktop: 1024px;
 }
+
+/* Ô bị khoá hoặc chỉ đọc: trỏ vào không đổi màu. Dùng: data-disabled:hover-off. */
+@utility hover-off {
+  --color-fg-quaternary-hover: var(--color-fg-quaternary);
+  --color-border-control-hover: var(--color-border-control);
+  --color-border-primary-hover: var(--color-border-primary);
+  --color-border-error-hover: var(--color-border-error);
+  --color-bg-tertiary-hover: var(--color-bg-tertiary);
+  --color-bg-brand-control-hover: var(--color-bg-brand-control);
+  --color-bg-error-solid-hover: var(--color-bg-error-solid);
+  --color-bg-overlay-control-hover: var(--color-bg-overlay-control);
+  --color-bg-overlay-control-pressed: var(--color-bg-overlay-control);
+  --color-bg-overlay-control-light-hover: var(--color-bg-overlay-control-light);
+  --color-bg-overlay-control-light-pressed: var(--color-bg-overlay-control-light);
+}

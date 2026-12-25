@@ -6,26 +6,87 @@ import { cn } from "@/registry/healing/lib/utils"
 
 // Figma Wheel picker (14619:3196), Wheel picker column (14619:3135). Bảng ánh xạ: docs/mapping/wheel-picker.md.
 // Bộ chọn kiểu bánh xe iOS: 5 hàng cao 32, dải chọn ở giữa. Mỗi cột là spinbutton (APG): mũi tên đổi giá trị,
-// PageUp, PageDown nhảy 5, Home, End; cuộn chuột, vuốt dọc, bấm hàng lân cận để chọn. Hàng lân cận chỉ minh hoạ (aria-hidden).
+// PageUp, PageDown nhảy 5, Home, End; cuộn chuột, bấm hàng lân cận; kéo thì cột đi theo tay, buông tay thì trôi theo đà rồi
+// dừng đúng hàng. Hàng lân cận chỉ minh hoạ (aria-hidden).
 
-const ROW = 32
+/** Số hàng thấy được ở mỗi phía của hàng chọn. */
 const VISIBLE = 2
+/** Trượt tới hàng mới khi bấm phím, lăn chuột, bấm hàng lân cận (ms). */
+const SLIDE = 180
+/** Trôi theo đà sau khi buông tay (ms). */
+const COAST = 750
+/** Lăn chuột chừng này px là một nấc. */
+const NOTCH = 32
+/** Nhích dưới chừng này px vẫn tính là bấm. */
+const TAP = 4
+
+const reducedMotion = () =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches
+
+type Drag = {
+  /** Chỗ bắt đầu kéo, mép trên của cột, chiều cao một hàng (px). */
+  y: number
+  top: number
+  row: number
+  /** Hàng lúc bắt đầu và hàng đang vẽ. */
+  from: number
+  at: number
+  /** Cột đang trôi thì bị giữ lại. */
+  caught: boolean
+  moved: boolean
+  /** Các điểm vừa đi qua: [thời điểm, y], để tính đà. */
+  trail: [number, number][]
+}
 
 type WheelPickerOption = string | { value: string; label: string }
 type WheelPickerAlign = "left" | "center" | "right"
 
-const norm = (o: WheelPickerOption) => (typeof o === "string" ? { value: o, label: o } : o)
+const norm = (o: WheelPickerOption) =>
+  typeof o === "string" ? { value: o, label: o } : o
 
-/** Khung: dải chọn bg-tertiary ở giữa, các cột cách 10, căn giữa. Đặt aria-label cho nhóm (ví dụ "Time"). */
-function WheelPicker({ className, children, ...props }: React.ComponentProps<"div">) {
+/**
+ * Khung: dải chọn bg-tertiary ở giữa, các cột cách 10, căn giữa. Đặt aria-label cho nhóm (ví dụ "Time").
+ * Bấm hay kéo ở khoảng trống hai bên thì tính cho cột gần nhất: ngón tay không cần chạm đúng chữ.
+ */
+function WheelPicker({
+  className,
+  children,
+  onPointerDown,
+  ...props
+}: React.ComponentProps<"div">) {
   return (
     <div
       role="group"
       data-slot="wheel-picker"
-      className={cn("relative flex w-full justify-center px-xl py-md select-none", className)}
+      // Trong Drawer: kéo bánh xe không kéo theo cả ngăn.
+      data-base-ui-swipe-ignore=""
+      className={cn(
+        "relative flex w-full touch-none justify-center px-xl py-md select-none",
+        className
+      )}
+      onPointerDown={(e) => {
+        onPointerDown?.(e)
+        const inColumn = (e.target as Element).closest(
+          "[data-slot=wheel-picker-column]"
+        )
+        if (e.defaultPrevented || inColumn) return
+        const away = (el: Element) => {
+          const { left, right } = el.getBoundingClientRect()
+          return Math.max(left - e.clientX, e.clientX - right)
+        }
+        const [nearest] = [
+          ...e.currentTarget.querySelectorAll(
+            "[data-slot=wheel-picker-column]:not([aria-disabled])"
+          ),
+        ].sort((a, b) => away(a) - away(b))
+        nearest?.dispatchEvent(new PointerEvent("pointerdown", e.nativeEvent))
+      }}
       {...props}
     >
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-1/2 h-8 -translate-y-1/2 rounded-md bg-tertiary forced-edge" />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-1/2 h-8 -translate-y-1/2 rounded-md bg-tertiary forced-edge"
+      />
       <div className="relative flex gap-lg">{children}</div>
     </div>
   )
@@ -37,28 +98,16 @@ const ALIGN: Record<WheelPickerAlign, string> = {
   right: "items-end text-right",
 }
 
-function Rows({ align, labels, selected }: { align: WheelPickerAlign; labels: (string | null)[]; selected: number }) {
-  return labels.map((label, i) => {
-    const d = Math.abs(i - selected)
-    return (
-      <div
-        key={i}
-        aria-hidden={d > 0 || undefined}
-        // Hàng lân cận là trang trí (Figma A11y): chữ vẽ bằng ::before nên không thành nội dung, không bị đo tương phản.
-        data-label={d > 0 ? (label ?? "") : undefined}
-        className={cn(
-          "flex h-8 w-full flex-col justify-center whitespace-nowrap text-primary",
-          ALIGN[align],
-          d === 0 ? "text-lg font-medium" : cn("text-md before:content-[attr(data-label)] forced-colors:opacity-100", d === 1 ? "opacity-60" : "opacity-30")
-        )}
-      >
-        {d === 0 ? label : null}
-      </div>
-    )
-  })
-}
+/** Hàng chọn rõ 100%, hàng kề 60%, hàng xa 30% (Figma); đang trôi thì đổi dần theo khoảng cách. */
+const fade = (distance: number) =>
+  Math.max(0, distance < 1 ? 1 - 0.4 * distance : 0.9 - 0.3 * distance).toFixed(
+    2
+  )
 
-type WheelPickerColumnProps = Omit<React.ComponentProps<"div">, "defaultValue" | "onChange" | "children"> & {
+type WheelPickerColumnProps = Omit<
+  React.ComponentProps<"div">,
+  "defaultValue" | "onChange" | "children"
+> & {
   /** Danh sách giá trị, chuỗi hoặc { value, label }. */
   options: readonly WheelPickerOption[]
   value?: string
@@ -91,21 +140,60 @@ function WheelPickerColumn({
   const options = React.useMemo(() => rawOptions.map(norm), [rawOptions])
   const [inner, setInner] = React.useState(defaultValue ?? options[0]?.value)
   const value = valueProp ?? inner
-  const index = Math.max(0, options.findIndex((o) => o.value === value))
-  const drag = React.useRef<{ y: number; start: number } | null>(null)
+  const index = Math.max(
+    0,
+    options.findIndex((o) => o.value === value)
+  )
+  const last = options.length - 1
   const own = React.useRef<HTMLDivElement>(null)
   React.useImperativeHandle(ref, () => own.current!, [])
 
+  // Chỗ đang vẽ, tính bằng hàng: số lẻ khi đang kéo hoặc đang trôi, null khi đứng yên đúng hàng của value.
+  const [moving, setMoving] = React.useState<number | null>(null)
+  const at = moving ?? index
+  const drag = React.useRef<Drag | null>(null)
+  const frame = React.useRef(0)
+  React.useEffect(() => () => cancelAnimationFrame(frame.current), [])
+
+  const clamp = (i: number) => Math.min(last, Math.max(0, i))
   const select = (i: number) => {
-    const next = options[Math.min(options.length - 1, Math.max(0, i))]
+    const next = options[clamp(i)]
     if (!next || next.value === value) return
     if (valueProp === undefined) setInner(next.value)
     onValueChange?.(next.value)
   }
+  /** Trượt chậm dần từ `from` tới hàng `to`. Có speed (hàng/ms, đà lúc buông tay) thì đi qua hàng nào chọn hàng đó. */
+  const glide = (from: number, to: number, speed?: number) => {
+    cancelAnimationFrame(frame.current)
+    const gap = to - from
+    // Vận tốc đầu của đường cong này là 3 × gap / time: chọn time để nối liền với tốc độ của tay.
+    const time = speed
+      ? Math.min(COAST, Math.max(SLIDE, (3 * gap) / speed))
+      : SLIDE
+    const start = performance.now()
+    const tick = (now: number) => {
+      const left =
+        gap * (1 - Math.min(1, Math.max(0, (now - start) / time))) ** 3
+      setMoving(left === 0 ? null : to - left)
+      if (speed !== undefined) latest.current?.select(Math.round(to - left))
+      if (left !== 0) frame.current = requestAnimationFrame(tick)
+    }
+    if (reducedMotion()) return tick(start + time)
+    setMoving(from)
+    frame.current = requestAnimationFrame(tick)
+  }
+  const step = (by: number) => {
+    const to = clamp(index + by)
+    select(to)
+    glide(at, to)
+  }
 
-  const step = React.useRef<(by: number) => void>(null)
+  // Khung hình và sự kiện cuộn chạy ngoài lần vẽ của React: luôn gọi bản mới nhất.
+  const latest = React.useRef<{ select: typeof select; step: typeof step }>(
+    null
+  )
   React.useEffect(() => {
-    step.current = (by) => select(index + by)
+    latest.current = { select, step }
   })
   // Nghe cuộn bằng sự kiện gốc: React nghe kiểu passive nên không giữ được trang đứng yên, bánh xe trôi khỏi con trỏ.
   React.useEffect(() => {
@@ -116,18 +204,44 @@ function WheelPickerColumn({
       if (e.ctrlKey || !e.deltaY) return
       e.preventDefault()
       rest += e.deltaY
-      if (Math.abs(rest) < ROW) return
+      if (Math.abs(rest) < NOTCH) return
       // Mỗi lần nhiều nhất một hàng: một nấc chuột là một giá trị, trackpad vẫn trôi liền mạch.
-      step.current?.(Math.sign(rest))
-      rest %= ROW
+      latest.current?.step(Math.sign(rest))
+      rest %= NOTCH
     }
     el.addEventListener("wheel", onWheel, { passive: false })
     return () => el.removeEventListener("wheel", onWheel)
   }, [])
 
-  const labels: (string | null)[] = []
-  for (let k = -VISIBLE; k <= VISIBLE; k++) labels.push(options[index + k]?.label ?? null)
-  const longest = options.reduce((a, o) => (o.label.length > a.length ? o.label : a), "")
+  const release = (e: React.PointerEvent) => {
+    const d = drag.current
+    drag.current = null
+    if (!d) return
+    if (!d.moved) {
+      // Chạm vào cột đang trôi là giữ nó lại; chạm lúc đứng yên là chọn hàng ở chỗ chạm.
+      if (d.caught) glide(d.at, clamp(Math.round(d.at)), 0)
+      else step(Math.floor((e.clientY - d.top) / d.row) - VISIBLE)
+      return
+    }
+    // Đà: tốc độ trong 100 ms cuối. Giữ yên tay rồi mới buông thì không có đà.
+    const [from] = d.trail.filter(([time]) => e.timeStamp - time < 100)
+    const speed =
+      from && e.timeStamp > from[0] && !reducedMotion()
+        ? (from[1] - e.clientY) / d.row / (e.timeStamp - from[0])
+        : 0
+    glide(d.at, clamp(Math.round(d.at + (speed * COAST) / 3)), speed)
+  }
+
+  const near = Math.round(at)
+  const extra = moving === null ? 0 : 1
+  const rows = Array.from(
+    { length: 2 * (VISIBLE + extra) + 1 },
+    (_, k) => near - VISIBLE - extra + k
+  )
+  const longest = options.reduce(
+    (a, o) => (o.label.length > a.length ? o.label : a),
+    ""
+  )
 
   return (
     <div
@@ -136,56 +250,114 @@ function WheelPickerColumn({
       tabIndex={disabled ? -1 : 0}
       aria-valuenow={index}
       aria-valuemin={0}
-      aria-valuemax={options.length - 1}
+      aria-valuemax={last}
       aria-valuetext={options[index]?.label}
       aria-disabled={disabled || undefined}
       data-slot="wheel-picker-column"
       data-align={align}
       className={cn(
-        "relative flex cursor-ns-resize touch-none flex-col rounded-md outline-none focus-visible:shadow-focus-ring",
+        // -mx, px: viền focus cách chữ 4 px, bề ngang cột trên hàng vẫn đúng bằng chữ.
+        "relative -mx-xs flex cursor-ns-resize touch-none flex-col rounded-md px-xs outline-none focus-visible:shadow-focus-ring",
         disabled && "pointer-events-none opacity-50",
         className
       )}
       onKeyDown={(e) => {
         onKeyDown?.(e)
         if (e.defaultPrevented) return
-        const by: Record<string, number> = { ArrowUp: -1, ArrowDown: 1, PageUp: -5, PageDown: 5 }
-        if (e.key in by) select(index + by[e.key])
-        else if (e.key === "Home") select(0)
-        else if (e.key === "End") select(options.length - 1)
-        else return
+        const by: Record<string, number> = {
+          ArrowUp: -1,
+          ArrowDown: 1,
+          PageUp: -5,
+          PageDown: 5,
+          Home: -last,
+          End: last,
+        }
+        if (!(e.key in by)) return
+        step(by[e.key])
         e.preventDefault()
       }}
       onPointerDown={(e) => {
         onPointerDown?.(e)
         if (e.defaultPrevented || e.button !== 0) return
-        drag.current = { y: e.clientY, start: index }
+        cancelAnimationFrame(frame.current)
+        const { top, height } = e.currentTarget.getBoundingClientRect()
+        drag.current = {
+          y: e.clientY,
+          top,
+          row: height / (2 * VISIBLE + 1),
+          from: at,
+          at,
+          caught: moving !== null,
+          moved: false,
+          trail: [],
+        }
         e.currentTarget.setPointerCapture(e.pointerId)
       }}
       onPointerMove={(e) => {
         onPointerMove?.(e)
-        if (!drag.current) return
-        select(drag.current.start + Math.round((drag.current.y - e.clientY) / ROW))
+        const d = drag.current
+        if (!d) return
+        if (!d.moved) {
+          const by = e.clientY - d.y
+          if (Math.abs(by) < TAP) return
+          d.moved = true
+          d.y += Math.sign(by) * TAP
+        }
+        d.trail = [...d.trail.slice(-19), [e.timeStamp, e.clientY]]
+        const to = d.from + (d.y - e.clientY) / d.row
+        // Kéo quá đầu hoặc cuối danh sách: đi chậm lại, nhiều nhất một hàng.
+        const over = to - clamp(to)
+        d.at = clamp(to) + Math.sign(over) * Math.min(1, Math.abs(over) / 3)
+        setMoving(d.at)
+        select(Math.round(to))
       }}
       onPointerCancel={(e) => {
         onPointerCancel?.(e)
+        const d = drag.current
         drag.current = null
+        if (d) glide(d.at, clamp(Math.round(d.at)), 0)
       }}
       onPointerUp={(e) => {
         onPointerUp?.(e)
-        const d = drag.current
-        drag.current = null
-        // Bấm (không kéo) vào hàng lân cận: chọn hàng đó.
-        if (d && Math.abs(d.y - e.clientY) < 4) {
-          const rect = e.currentTarget.getBoundingClientRect()
-          select(index + Math.floor((e.clientY - rect.top) / ROW) - VISIBLE)
-        }
+        release(e)
       }}
       {...props}
     >
-      <Rows align={align} labels={labels} selected={VISIBLE} />
+      <div className={cn("h-40", moving !== null && "overflow-hidden")}>
+        <div
+          style={
+            moving === null
+              ? undefined
+              : { transform: `translateY(${(near - at - extra) * 2}rem)` }
+          }
+        >
+          {rows.map((i) => (
+            <div
+              key={i}
+              aria-hidden={i !== near || undefined}
+              // Hàng lân cận là trang trí (Figma A11y): chữ vẽ bằng ::before nên không thành nội dung, không bị đo tương phản.
+              data-label={i === near ? undefined : (options[i]?.label ?? "")}
+              style={
+                { "--fade": fade(Math.abs(i - at)) } as React.CSSProperties
+              }
+              className={cn(
+                "flex h-8 w-full flex-col justify-center whitespace-nowrap text-primary opacity-(--fade) forced-colors:opacity-100",
+                ALIGN[align],
+                i === near
+                  ? "text-lg font-medium"
+                  : "text-md before:content-[attr(data-label)]"
+              )}
+            >
+              {i === near ? options[i]?.label : null}
+            </div>
+          ))}
+        </div>
+      </div>
       {/* Giữ bề ngang theo giá trị dài nhất để cột không nhảy khi đổi giá trị. */}
-      <span aria-hidden className="invisible h-0 overflow-hidden text-lg font-medium whitespace-nowrap">
+      <span
+        aria-hidden
+        className="invisible h-0 overflow-hidden text-lg font-medium whitespace-nowrap"
+      >
         {longest}
       </span>
     </div>
@@ -193,11 +365,22 @@ function WheelPickerColumn({
 }
 
 /** Cột nhãn tĩnh (hours, minutes): chữ chỉ ở hàng chọn. */
-function WheelPickerLabel({ className, children, ...props }: React.ComponentProps<"div">) {
+function WheelPickerLabel({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<"div">) {
   return (
-    <div aria-hidden data-slot="wheel-picker-label" className={cn("flex flex-col", className)} {...props}>
+    <div
+      aria-hidden
+      data-slot="wheel-picker-label"
+      className={cn("flex flex-col", className)}
+      {...props}
+    >
       <div className="h-16" />
-      <div className="flex h-8 items-center text-lg font-medium whitespace-nowrap text-primary">{children}</div>
+      <div className="flex h-8 items-center text-lg font-medium whitespace-nowrap text-primary">
+        {children}
+      </div>
       <div className="h-16" />
     </div>
   )

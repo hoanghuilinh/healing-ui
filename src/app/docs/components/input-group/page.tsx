@@ -73,7 +73,7 @@ const COLOR_INPUT_PROPS = [
   ["size", "xs · sm · md · lg như InputGroup", "md"],
   ["alpha, swatches", "độ trong và màu đã lưu trong Color picker", "false"],
   ["invalid, onValidityChange", "lỗi từ ngoài; báo khi mã gõ sai hoặc đúng lại (rời ô, Enter)", ""],
-  ["disabled, readOnly", "tắt; chỉ đọc (không mở picker)", "false"],
+  ["disabled, readOnly", "tắt; chỉ đọc (ô màu không còn là nút bấm được, chữ vẫn chọn và chép được)", "false"],
   ["pickerLabel, pickerLabels", "tên nút ô màu (\"Open color picker\"), tên các phần trong picker", ""],
   ["ref", "ô gõ mã màu, để form đưa focus về khi báo lỗi", ""],
 ] as const

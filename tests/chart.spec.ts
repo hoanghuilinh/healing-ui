@@ -303,10 +303,140 @@ test("candlestick chart: nến tăng rỗng, nến giảm đặc, đổi màu th
       .locator('[data-slot="chart-legend"] li', { hasText: name })
       .locator("[aria-hidden]")
   await expect(legend(0, "Up")).toHaveAttribute("style", /chart-positive/)
-  await expect(legend(2, "Up")).toHaveAttribute("style", /chart-negative/)
+  await expect(legend(3, "Up")).toHaveAttribute("style", /chart-negative/)
   const tip = await hover(page, price, 0.5)
   for (const text of ["Open", "High", "Low", "Close"])
     await expect(tip).toContainText(text)
+})
+
+/** Khung của từng hình trong hàng khối lượng, tính từ mép trên của vùng vẽ. */
+const volumeBars = (root: Locator) =>
+  root
+    .locator('path.recharts-rectangle[fill="var(--color-chart-neutral)"]')
+    .evaluateAll((bars) =>
+      bars.map((bar) => {
+        const { x, width, top, bottom, height } = bar.getBoundingClientRect()
+        return { middle: x + width / 2, top, bottom, height }
+      })
+    )
+
+test("candlestick chart: hàng khối lượng riêng, cùng trục X và tooltip với nến", async ({
+  page,
+}) => {
+  await open(page, "candlestick-chart")
+  const price = page
+    .locator("section[aria-labelledby=volume]")
+    .locator('[data-slot="candlestick-chart"]')
+  await price.scrollIntoViewIfNeeded()
+  // Vùng giá vẫn cao như biểu đồ không có khối lượng, hàng khối lượng là phần thêm 72.
+  await expect(frame(price)).toHaveCSS("height", "334px")
+  await expect(frame(chart(page, "candlestick-chart"))).toHaveCSS(
+    "height",
+    "262px"
+  )
+  await expect(ticks(price, "y")).toHaveText([
+    "160",
+    "170",
+    "180",
+    "190",
+    "200",
+  ])
+  for (const text of ["Volume", "75M"])
+    await expect(price.locator("svg").getByText(text)).toBeVisible()
+
+  const bars = await volumeBars(price)
+  expect(bars).toHaveLength(20)
+  const wicks = await price
+    .locator('svg g[stroke^="var(--color-chart-"] > line')
+    .evaluateAll((lines) =>
+      lines.map((line) => {
+        const { x, width, bottom } = line.getBoundingClientRect()
+        return { middle: x + width / 2, bottom }
+      })
+    )
+  expect(wicks).toHaveLength(20)
+  const lowest = Math.max(...wicks.map((wick) => wick.bottom))
+  bars.forEach((bar, index) => {
+    // Mỗi cột thẳng dưới cây nến của nó và không chạm vùng giá.
+    expect(Math.abs(bar.middle - wicks[index]!.middle)).toBeLessThan(1)
+    expect(bar.top).toBeGreaterThan(lowest + 20)
+    expect(Math.abs(bar.bottom - bars[0]!.bottom)).toBeLessThan(0.1)
+  })
+  // 72,4 trên thang 75 cao 44 px; 24,8 là phiên ít nhất.
+  const heights = bars.map((bar) => bar.height)
+  expect(Math.max(...heights)).toBeCloseTo((72.4 / 75) * 44, 1)
+  expect(heights.indexOf(Math.max(...heights))).toBe(13)
+  expect(Math.min(...heights)).toBeCloseTo((24.8 / 75) * 44, 1)
+
+  await expect(price.getByRole("row", { name: /^Nov 10/ })).toHaveText(
+    "Nov 10167.5173.8164.6171.9Up +2.63%68.3M"
+  )
+  await expect(
+    price.getByRole("columnheader", { name: "Volume" })
+  ).toBeAttached()
+  // Trỏ vào hàng khối lượng cũng ra tooltip của phiên đó.
+  const tip = await hover(page, price, 0.99, 0.85)
+  await expect(tip).toContainText("Nov 27")
+  await expect(tip).toContainText("Volume49.8M")
+})
+
+test("candlestick chart: khối lượng thiếu, trống, tắt trục, cách viết riêng", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1024, height: 900 })
+  await page.goto("/review/candlestick-chart")
+  await page.waitForLoadState("networkidle")
+  const at = (name: string) =>
+    page.getByRole("region", { name, exact: true }).getByRole("figure")
+
+  // Phiên không có số liệu: không vẽ cột, tooltip và bảng nói rõ; phiên bằng 0 vẫn ghi 0.
+  const partial = at("thiếu một phiên")
+  await expect(frame(partial)).toHaveCSS("height", "334px")
+  await expect(partial.getByRole("row", { name: /^Tue/ })).toHaveText(/%0$/)
+  await expect(partial.getByRole("row", { name: /^Wed/ })).toHaveText(
+    /%No data$/
+  )
+  expect(await volumeBars(partial)).toHaveLength(2)
+  const tip = await hover(page, partial, 0.65)
+  await expect(tip).toContainText("Wed")
+  await expect(tip).toContainText("VolumeNo data")
+
+  for (const name of ["không có số liệu", "không bật"]) {
+    const plain = at(name)
+    await expect(frame(plain)).toHaveCSS("height", "262px")
+    await expect(plain.getByRole("columnheader")).toHaveCount(6)
+    await expect(plain.locator("svg").getByText("Volume")).toHaveCount(0)
+    expect(await volumeBars(plain)).toHaveLength(0)
+  }
+
+  const bare = at("bỏ trục và lưới")
+  await expect(bare.locator("svg").getByText("Volume")).toBeVisible()
+  await expect(bare.locator("svg").getByText("3M")).toHaveCount(0)
+  await expect(bare.locator(".recharts-cartesian-grid")).toHaveCount(0)
+  await expect(
+    bare.locator('svg line[stroke="var(--color-border-secondary)"]')
+  ).toHaveCount(0)
+
+  // Chiều cao tự đặt thắng chiều cao có sẵn; vùng giá co lại, hàng khối lượng giữ nguyên.
+  const own = at("cách viết riêng")
+  await expect(frame(own)).toHaveCSS("height", "320px")
+  await expect(own.locator("svg").getByText("3000k lots")).toBeVisible()
+  await expect(own.getByRole("row", { name: /^Mon/ })).toHaveText(/1200k lots$/)
+  expect((await volumeBars(own)).at(-1)!.height).toBeCloseTo((2.9 / 3) * 44, 1)
+
+  const viet = at("tiếng Việt")
+  await expect(viet.locator("svg").getByText("Khối lượng")).toBeVisible()
+  await expect(viet.locator("svg").getByText("3 Tr")).toBeVisible()
+  await expect(viet.getByRole("row", { name: /^Mon/ })).toHaveText(/1,2\sTr$/)
+
+  // Khung hẹp: chiều cao có sẵn thấp hơn, chiều cao tự đặt giữ nguyên ở mọi bề rộng, cả ở biểu đồ không dùng Recharts.
+  const scatter = at("điểm rời").locator('[class*="--chart-height"]')
+  await expect(scatter).toHaveCSS("height", "320px")
+  await page.setViewportSize({ width: 375, height: 900 })
+  await expect(frame(partial)).toHaveCSS("height", "294px")
+  await expect(frame(at("không bật"))).toHaveCSS("height", "222px")
+  await expect(frame(own)).toHaveCSS("height", "320px")
+  await expect(scatter).toHaveCSS("height", "320px")
 })
 
 test("chart: tự ghép với Recharts, chữ và số theo ngôn ngữ", async ({

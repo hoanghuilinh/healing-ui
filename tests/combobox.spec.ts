@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test"
 
+import { background, token } from "./colors"
+
 // Combobox (docs/mapping/combobox.md): cỡ ô theo Figma, gõ để lọc, chọn bằng phím, menu cách 6 px rộng bằng ô,
 // chọn nhiều có chip xoá bằng nút X và Backspace.
 
@@ -257,4 +259,42 @@ test("combobox chọn một: Escape giữ giá trị và đóng được Dialog;
   await city.press("Escape")
   await city.blur()
   await expect(city).toHaveValue("")
+})
+
+test("combobox: gợi ý đang chọn giữ nền khi phím mũi tên đã sang gợi ý khác", async ({ page }) => {
+  await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
+  const input = section(page, "basic").getByRole("combobox", { name: "Thành phố" })
+  await input.fill("Đà")
+  await input.press("ArrowDown")
+  await input.press("Enter")
+  await expect(input).toHaveValue("Đà Nẵng")
+  await expect(page.getByRole("listbox")).toHaveCount(0)
+  await input.press("ArrowDown")
+  const list = page.getByRole("listbox")
+  const chosen = list.getByRole("option", { name: "Đà Nẵng" })
+  await expect(chosen).toHaveAttribute("aria-selected", "true")
+  await expect(chosen).toHaveAttribute("data-highlighted", "")
+  await input.press("ArrowDown")
+  await expect(chosen).not.toHaveAttribute("data-highlighted", "")
+  const fill = await token(page, "--color-bg-primary-hover")
+  expect(await background(list.locator("[data-highlighted]"))).toBe(fill)
+  expect(await background(chosen)).toBe(fill)
+  const rest = list.locator("[role=option][aria-selected=false]:not([data-highlighted])").first()
+  expect(await background(rest)).toBe("rgba(0, 0, 0, 0)")
+})
+
+test("combobox: danh sách đang mở mà bấm Tab, Shift Tab thì đóng, focus không rơi vào phần trang đang bị ẩn", async ({ page }) => {
+  await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
+  const input = section(page, "basic").getByRole("combobox", { name: "Thành phố" })
+  for (const key of ["Tab", "Shift+Tab"]) {
+    await input.focus()
+    await page.keyboard.press("ArrowDown")
+    await expect(page.getByRole("listbox")).toBeVisible()
+    await expect(page.locator("[aria-hidden=true][data-base-ui-inert]").first()).toBeAttached()
+    await page.keyboard.press(key)
+    expect(await page.evaluate(() => document.activeElement!.closest("[aria-hidden=true]") === null)).toBe(true)
+    await expect(page.getByRole("listbox")).toHaveCount(0)
+  }
 })

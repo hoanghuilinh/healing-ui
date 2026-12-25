@@ -36,6 +36,7 @@ const CONTENT_PROPS = [
   ["sideOffset, alignOffset", "khoảng cách tới trigger (px)", "4 (có arrow: 10), 0"],
   ["description", "dòng mô tả dưới nhãn (Figma supportingText): khung rộng 320, padding 12", "không có"],
   ["shortcut", "chip phím tắt sau nhãn (Figma showShortcut, shortcut). Trigger thêm aria-keyshortcuts", "không có"],
+  ["container", "nơi gắn tooltip vào trang; cần khi trigger nằm trong phần tử đang ở toàn màn hình", "body"],
 ] as const
 
 const CODE = `import { IconButton } from "@/components/ui/icon-button"

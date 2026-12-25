@@ -3,6 +3,31 @@ import { expect, test } from "@playwright/test"
 
 import { PAGES, THEMES } from "./pages"
 
+type Violations = Awaited<ReturnType<AxeBuilder["analyze"]>>["violations"]
+
+/**
+ * Nhánh đang mở của Tree view có tay kéo: tên của nhánh là chữ trong hàng của nó, nhưng axe (luật còn thử nghiệm) tính cả chữ của
+ * các mục con nằm trong cùng thẻ li nên báo tên không khớp chữ nhìn thấy. Mỗi mục con là một treeitem có tên riêng, và tên của
+ * mục có tay kéo được kiểm ở tests/tree-move.spec.ts.
+ */
+function real(violations: Violations) {
+  return violations
+    .map((rule) =>
+      rule.id === "label-content-name-mismatch"
+        ? {
+            ...rule,
+            nodes: rule.nodes.filter(
+              (node) =>
+                !/^<li role="treeitem"[^>]* aria-expanded="true"/.test(
+                  node.html
+                )
+            ),
+          }
+        : rule
+    )
+    .filter((rule) => rule.nodes.length > 0)
+}
+
 // Hơn 1.000 test độc lập, mỗi trang hai mode sáng, tối: chạy song song (fullyParallel ở playwright.config.ts).
 for (const path of PAGES) {
   for (const theme of THEMES) {
@@ -20,7 +45,7 @@ for (const path of PAGES) {
         .options(blocks ? { iframes: false } : {})
         .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
         .analyze()
-      expect(results.violations).toEqual([])
+      expect(real(results.violations)).toEqual([])
     })
   }
 }

@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test"
+import { expect, test, type Locator, type Page } from "@playwright/test"
 
 test("Wheel picker: spinbutton, phím, bấm hàng lân cận", async ({ page }) => {
   await page.goto("/docs/components/wheel-picker")
@@ -54,6 +54,109 @@ test("Wheel picker: lăn chuột đổi từng nấc, trang không cuộn theo; 
   await page.mouse.move(x, y)
   await page.mouse.down()
   await page.mouse.move(x, y - 64, { steps: 4 })
+  // Giữ yên rồi mới buông: dừng đúng hàng ở chỗ kéo tới.
+  await page.waitForTimeout(200)
   await page.mouse.up()
   await expect(hour).toHaveAttribute("aria-valuetext", "3")
+})
+
+/** Cột Minute (00 đến 59, đang 30) của mẫu Time, nằm giữa màn hình; tâm cột để kéo. */
+async function minuteColumn(page: Page) {
+  await page.goto("/docs/components/wheel-picker")
+  await page.waitForLoadState("networkidle")
+  const wheel = page.getByRole("group", { name: "Time" })
+  const minute = wheel.getByRole("spinbutton", { name: "Minute" })
+  await minute.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }))
+  const box = (await minute.boundingBox())!
+  return { wheel, minute, x: box.x + box.width / 2, y: box.y + box.height / 2 }
+}
+/** Đứng yên: không còn lớp đang dời, và chữ ở hàng giữa đúng là giá trị. */
+async function still(column: Locator) {
+  await expect(column.locator("[style*=transform]")).toHaveCount(0)
+  await expect(column.locator("div:not([aria-hidden]):not(:has(div))")).toHaveText((await column.getAttribute("aria-valuetext"))!)
+}
+
+test("Wheel picker: cột đi theo tay từng px, hất tay thì trôi tiếp rồi dừng đúng hàng", async ({ page }) => {
+  const { minute, x, y } = await minuteColumn(page)
+  await page.mouse.move(x, y)
+  await page.mouse.down()
+  // 4 px đầu để phân biệt bấm và kéo; từ đó cột đi đúng bằng tay. Hàng cao 32 px: chưa quá nửa hàng thì 30 vẫn là giá trị.
+  const row = minute.getByText("30", { exact: true })
+  const up = async () => {
+    const box = (await row.boundingBox())!
+    return Math.round(y - (box.y + box.height / 2))
+  }
+  await page.mouse.move(x, y - 4)
+  await page.mouse.move(x, y - 16)
+  await expect.poll(up).toBe(12)
+  await page.mouse.move(x, y - 10)
+  await expect.poll(up).toBe(6)
+  await expect(minute).toHaveAttribute("aria-valuetext", "30")
+
+  await page.mouse.move(x, y - 80, { steps: 4 })
+  await page.mouse.up()
+  await expect.poll(async () => Number(await minute.getAttribute("aria-valuetext"))).toBeGreaterThan(36)
+  await still(minute)
+})
+
+test("Wheel picker: chạm vào cột đang trôi là giữ nó lại", async ({ page }) => {
+  const { minute, x, y } = await minuteColumn(page)
+  await page.mouse.move(x, y)
+  await page.mouse.down()
+  await page.mouse.move(x, y - 40, { steps: 2 })
+  await page.mouse.up()
+  await page.mouse.down()
+  const caught = await minute.getAttribute("aria-valuetext")
+  await page.waitForTimeout(400)
+  await expect(minute).toHaveAttribute("aria-valuetext", caught!)
+  await page.mouse.up()
+  await still(minute)
+  await expect(minute).toHaveAttribute("aria-valuetext", caught!)
+})
+
+test("Wheel picker: kéo quá đầu, quá cuối vẫn dừng ở giá trị đầu, cuối", async ({ page }) => {
+  const { minute, x, y } = await minuteColumn(page)
+  await minute.focus()
+  for (const [key, dy, value] of [["Home", 90, "00"], ["End", -90, "59"]] as const) {
+    await page.keyboard.press(key)
+    await still(minute)
+    await page.mouse.move(x, y)
+    await page.mouse.down()
+    await page.mouse.move(x, y + dy, { steps: 3 })
+    await expect(minute).toHaveAttribute("aria-valuetext", value)
+    // Cột nhích theo tay cho biết đã hết, nhiều nhất một hàng (32 px).
+    const row = (await minute.locator(`[data-label="${value}"]`).boundingBox())!
+    const pulled = Math.abs(row.y + row.height / 2 - y)
+    expect(pulled).toBeGreaterThan(8)
+    expect(pulled).toBeLessThanOrEqual(32)
+    await page.mouse.up()
+    await still(minute)
+    await expect(minute).toHaveAttribute("aria-valuetext", value)
+  }
+})
+
+test("Wheel picker: bấm khoảng trống bên cạnh cột tính cho cột gần nhất", async ({ page }) => {
+  const { wheel, y } = await minuteColumn(page)
+  const box = (await wheel.boundingBox())!
+  await page.mouse.click(box.x + 6, y + 32)
+  await expect(wheel.getByRole("spinbutton", { name: "Hour" })).toHaveAttribute("aria-valuetext", "11")
+  await page.mouse.click(box.x + box.width - 6, y + 32)
+  await expect(wheel.getByRole("spinbutton", { name: "Period" })).toHaveAttribute("aria-valuetext", "PM")
+  await expect(wheel.getByRole("spinbutton", { name: "Minute" })).toHaveAttribute("aria-valuetext", "30")
+})
+
+test("Wheel picker: giảm chuyển động thì không trượt, không trôi", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  const { minute, x, y } = await minuteColumn(page)
+  await minute.focus()
+  await page.keyboard.press("ArrowDown")
+  expect(await minute.locator("[style*=transform]").count()).toBe(0)
+  await page.mouse.move(x, y)
+  await page.mouse.down()
+  await page.mouse.move(x, y - 68, { steps: 3 })
+  await page.mouse.up()
+  await expect(minute).toHaveAttribute("aria-valuetext", "33")
+  await page.waitForTimeout(300)
+  await expect(minute).toHaveAttribute("aria-valuetext", "33")
+  await still(minute)
 })

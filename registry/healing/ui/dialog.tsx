@@ -6,6 +6,7 @@ import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
 import { ChevronLeftIcon } from "@healing-icons/react"
 
 import { useLabels } from "@/registry/healing/lib/labels"
+import { useScrollFocus } from "@/registry/healing/lib/scroll-focus"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonUtility } from "@/registry/healing/ui/button-utility"
 import { CloseButton } from "@/registry/healing/ui/close-button"
@@ -79,6 +80,11 @@ type DialogContentProps = DialogPrimitive.Popup.Props & {
   showCloseButton?: boolean
   /** Tên đọc của nút X. Mặc định "Close". */
   closeLabel?: string
+  /**
+   * Cột bên trái (Figma showAside): DialogAside chứa ảnh, tóm tắt hoặc các bước. Dùng với size lg, xl (phần chính còn 308, 500);
+   * hộp thoại hẹp hơn 512 px (điện thoại) thì cột nằm trên nội dung.
+   */
+  aside?: React.ReactNode
 }
 
 function DialogContent({
@@ -87,8 +93,21 @@ function DialogContent({
   size = "md",
   showCloseButton = true,
   closeLabel,
+  aside,
   ...props
 }: DialogContentProps) {
+  const container = (
+    <div
+      data-slot="dialog-container"
+      className={cn(
+        "relative flex flex-col overflow-hidden rounded-2xl bg-primary text-sm text-primary forced-colors:border",
+        aside != null ? "min-h-0 min-w-0 flex-1" : "max-h-[calc(100dvh-2rem)]"
+      )}
+    >
+      {children}
+      {showCloseButton ? <DialogClose accessibleLabel={closeLabel} className="absolute top-2xl right-2xl" /> : null}
+    </div>
+  )
   return (
     <DialogPortal>
       <DialogOverlay />
@@ -100,19 +119,53 @@ function DialogContent({
           "rounded-3xl bg-alpha-white-50 p-xs backdrop-blur-xl",
           "transition-[opacity,scale] duration-150 motion-reduce:transition-none data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0",
           WIDTH[size],
+          aside != null && "@container",
           className
         )}
         {...props}
       >
-        <div
-          data-slot="dialog-container"
-          className="relative flex max-h-[calc(100dvh-2rem)] flex-col overflow-hidden rounded-2xl bg-primary text-sm text-primary forced-colors:border"
-        >
-          {children}
-          {showCloseButton ? <DialogClose accessibleLabel={closeLabel} className="absolute top-2xl right-2xl" /> : null}
-        </div>
+        {aside != null ? (
+          // Khung kính thành một hàng: cột phụ và phần chính cách nhau 4, cao bằng nhau.
+          <div data-slot="dialog-layout" className="flex max-h-[calc(100dvh-2rem)] gap-xs @max-lg:flex-col">
+            {aside}
+            {container}
+          </div>
+        ) : (
+          container
+        )}
       </DialogPrimitive.Popup>
     </DialogPortal>
+  )
+}
+
+// Vùng cuộn chỉ có chữ nhận focus để cuộn bằng phím: viền vẽ trong vì khung cắt phần ngoài.
+const SCROLL_RING =
+  "outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--color-focus-ring) focus-visible:outline-solid"
+
+/**
+ * Cột phụ của hộp thoại (Figma slot aside), đặt vào prop `aside` của DialogContent: rộng 256, nền bg-secondary, bo 16, đệm 20,
+ * các khối cách 12. Ảnh hoặc video là phần tử duy nhất thì phủ kín cột. Hộp thoại hẹp hơn 512 px thì nằm trên nội dung, cao tối
+ * đa 40% màn hình (ảnh cao 160). Chỉ để trang trí thì đặt aria-hidden, hoặc alt rỗng cho ảnh.
+ */
+function DialogAside({ className, ref, ...props }: React.ComponentProps<"div">) {
+  const own = React.useRef<HTMLDivElement>(null)
+  React.useImperativeHandle(ref, () => own.current!, [])
+  const tabIndex = useScrollFocus(own)
+  return (
+    <div
+      ref={own}
+      data-slot="dialog-aside"
+      tabIndex={tabIndex}
+      className={cn(
+        SCROLL_RING,
+        "relative flex w-64 shrink-0 flex-col gap-xl overflow-y-auto rounded-2xl bg-secondary p-3xl text-sm text-primary forced-colors:border",
+        "@max-lg:max-h-[40dvh] @max-lg:w-full @max-lg:has-[>img:only-child]:h-40 @max-lg:has-[>video:only-child]:h-40",
+        "[&>img:only-child]:absolute [&>img:only-child]:inset-0 [&>img:only-child]:size-full [&>img:only-child]:object-cover",
+        "[&>video:only-child]:absolute [&>video:only-child]:inset-0 [&>video:only-child]:size-full [&>video:only-child]:object-cover",
+        className
+      )}
+      {...props}
+    />
   )
 }
 
@@ -199,11 +252,16 @@ function DialogDescription({ className, ...props }: DialogPrimitive.Description.
 }
 
 /** Nội dung giữa: padding 20 ngang như header, cuộn khi dài (header, footer đứng yên). */
-function DialogBody({ className, ...props }: React.ComponentProps<"div">) {
+function DialogBody({ className, ref, ...props }: React.ComponentProps<"div">) {
+  const own = React.useRef<HTMLDivElement>(null)
+  React.useImperativeHandle(ref, () => own.current!, [])
+  const tabIndex = useScrollFocus(own)
   return (
     <div
+      ref={own}
       data-slot="dialog-body"
-      className={cn("min-h-0 flex-1 overflow-y-auto px-3xl py-2xl", className)}
+      tabIndex={tabIndex}
+      className={cn(SCROLL_RING, "min-h-0 flex-1 overflow-y-auto px-3xl py-2xl", className)}
       {...props}
     />
   )
@@ -291,6 +349,7 @@ export {
   DialogPortal,
   DialogOverlay,
   DialogContent,
+  DialogAside,
   DialogHeader,
   DialogTitle,
   DialogDescription,

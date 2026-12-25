@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test"
 
+import { background } from "./colors"
+
 // Accordion (docs/mapping/accordion.md): heading chứa button, mở đóng bằng chuột và Enter, đo padding theo Figma.
 
 const PAGE = "/docs/components/accordion"
@@ -106,3 +108,20 @@ for (const [path, scope] of [
     await expect(panel).toBeHidden()
   })
 }
+
+test("accordion: thẻ của mục bị khoá không đổi nền khi trỏ, thẻ mở được thì có đổi", async ({ page }) => {
+  await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
+  const type = section(page, "type")
+  for (const kind of ["card", "filled"]) {
+    const item = type.locator(`[data-type=${kind}] [data-slot=accordion-item]`).last()
+    const trigger = item.locator("[data-slot=accordion-trigger]")
+    await trigger.scrollIntoViewIfNeeded()
+    const rest = await background(item)
+    await trigger.hover()
+    expect(await background(item), kind).not.toBe(rest)
+    // Base UI gắn data-disabled lên nút của mục bị khoá.
+    await trigger.evaluate((el) => el.setAttribute("data-disabled", ""))
+    expect(await background(item), `${kind}, khoá`).toBe(rest)
+  }
+})

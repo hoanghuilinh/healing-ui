@@ -81,6 +81,7 @@ function TooltipArrow({ variant }: { variant: TooltipVariant }) {
 }
 
 type TooltipContentProps = Omit<TooltipPrimitive.Popup.Props, "className"> &
+  Pick<TooltipPrimitive.Portal.Props, "container"> &
   Pick<TooltipPrimitive.Positioner.Props, "align" | "alignOffset" | "side" | "sideOffset"> & {
     className?: string
     /** neutral (mặc định): nền đảo theo mode · stroke: nền sáng có viền · overlay: trên ảnh, video (Figma style). */
@@ -104,6 +105,7 @@ function TooltipContent({
   sideOffset,
   align = "center",
   alignOffset = 0,
+  container,
   children,
   ...props
 }: TooltipContentProps) {
@@ -123,7 +125,7 @@ function TooltipContent({
       children
     )
   return (
-    <TooltipPrimitive.Portal>
+    <TooltipPrimitive.Portal container={container}>
       <TooltipPrimitive.Positioner
         align={align}
         alignOffset={alignOffset}

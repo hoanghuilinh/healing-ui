@@ -37,9 +37,10 @@ const inputGroupVariants = cva(
     "has-[[data-slot=input-group-control][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus]:after:inset-ring-(--color-border-error) has-[[data-slot=input-group-control][aria-invalid=true]]:has-[[data-slot=input-group-control]:focus]:shadow-focus-ring-error-shadow-xs",
     "in-data-invalid:after:inset-ring-(--color-border-error) in-data-invalid:hover:after:inset-ring-(--color-border-error-hover)",
     "in-data-invalid:has-[[data-slot=input-group-control]:focus]:after:inset-ring-(--color-border-error) in-data-invalid:has-[[data-slot=input-group-control]:focus]:shadow-focus-ring-error-shadow-xs",
-    // Khoá, chỉ đọc theo ô bên trong.
-    "has-[[data-slot=input-group-control]:disabled]:cursor-not-allowed has-[[data-slot=input-group-control]:disabled]:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50",
-    "has-[[data-slot=input-group-control][readonly]]:bg-secondary has-[[data-slot=input-group-control][readonly]]:shadow-none has-[[data-slot=input-group-control][readonly]]:has-[[data-slot=input-group-control]:focus]:shadow-focus-ring",
+    // Khoá, chỉ đọc theo ô bên trong; trỏ vào không đổi viền (hover-off).
+    "has-[[data-slot=input-group-control]:disabled]:cursor-not-allowed has-[[data-slot=input-group-control]:disabled]:opacity-50 has-[[data-slot=input-group-control]:disabled]:hover-off",
+    "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:hover-off",
+    "has-[[data-slot=input-group-control][readonly]]:bg-secondary has-[[data-slot=input-group-control][readonly]]:shadow-none has-[[data-slot=input-group-control][readonly]]:hover-off has-[[data-slot=input-group-control][readonly]]:has-[[data-slot=input-group-control]:focus]:shadow-focus-ring",
     // Addon trên, dưới ô: xếp dọc. Có textarea: cao theo nội dung.
     "has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-end]]:flex-col",
     "has-[>[data-align=block-start]]:items-stretch has-[>[data-align=block-end]]:items-stretch",

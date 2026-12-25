@@ -1,5 +1,5 @@
 {
-  "scannedAt": "2026-12-24T07:07:34.178Z",
+  "scannedAt": "2026-12-24T23:51:14.803Z",
   "note": "Bản chụp link healing-ui.vercel.app/docs/... trong description Figma. Cập nhật từ kết quả `links` của pnpm figma:scan (A9 bước 1). CI kiểm bằng pnpm figma:links.",
   "links": [
     { "id": "43:2412", "name": "Tab", "path": "/docs/components/tabs" },
@@ -11,6 +11,7 @@
     { "id": "1052:489", "name": "Tooltip", "path": "/docs/components/tooltip" },
     { "id": "1084:2717", "name": "Progress (circle)", "path": "/docs/components/progress" },
     { "id": "1085:57382", "name": "Progress", "path": "/docs/components/progress" },
+    { "id": "1085:57382", "name": "Progress", "path": "/docs/components/meter#bar" },
     { "id": "1086:534", "name": "Slider", "path": "/docs/components/slider" },
     { "id": "1086:534", "name": "Slider", "path": "/docs/components/slider-field" },
     { "id": "18752:600", "name": "Slider field", "path": "/docs/components/slider-field" },
@@ -37,6 +38,7 @@
     { "id": "18367:1781", "name": ".Message branch", "path": "/docs/components/assistant-message" },
     { "id": "18266:338", "name": "Mobile context menu", "path": "/docs/components/context-menu" },
     { "id": "15575:83749", "name": "Mobile dropdown menu item", "path": "/docs/components/menu" },
+    { "id": "15575:83749", "name": "Mobile dropdown menu item", "path": "/docs/components/drawer#sheet-list" },
     { "id": "18924:12955", "name": "Mobile dialog", "path": "/docs/components/alert-dialog" },
     { "id": "18365:906", "name": "Prompt attachment", "path": "/docs/components/attachment" },
     { "id": "1239:122640", "name": "Page header", "path": "/docs/components/page-header" },
@@ -108,6 +110,7 @@
     { "id": "1267:132397", "name": "Log in page", "path": "/blocks/log-in#log-in-01" },
     { "id": "1277:1029", "name": "Sign up page", "path": "/blocks/sign-up#sign-up-01" },
     { "id": "1269:1186", "name": "Forgot password page", "path": "/blocks/forgot-password#forgot-password-01" },
+    { "id": "1269:1186", "name": "Forgot password page", "path": "/blocks/forgot-password#forgot-password-02" },
     { "id": "1269:2058", "name": "Email verification page", "path": "/blocks/email-verification#email-verification-01" },
     { "id": "1365:198734", "name": "CTA section", "path": "/blocks/cta#cta-01" },
     { "id": "1365:198734", "name": "CTA section", "path": "/blocks/cta#cta-03" },
@@ -463,6 +466,20 @@
     { "id": "1560:266217", "name": "Metric item", "path": "/blocks/metric-card#metric-card-01" },
     { "id": "1130:89371", "name": "Promo banner", "path": "/blocks/promo-banner#promo-banner-01" },
     { "id": "3275:372571", "name": "Section footer", "path": "/blocks/form-section#form-section-01" },
-    { "id": "5013:376534", "name": "Section label", "path": "/blocks/form-section#form-section-01" }
+    { "id": "5013:376534", "name": "Section label", "path": "/blocks/form-section#form-section-01" },
+    { "id": "18134:5174", "name": ".Empty state pattern", "path": "/docs/components/empty-state#pattern" },
+    { "id": "1135:618", "name": "Notification", "path": "/docs/components/toast#notification" },
+    { "id": "9264:578567", "name": ".Video timestamp indicator", "path": "/docs/components/video-player#thumbnails" },
+    { "id": "19625:11094", "name": "Desktop page", "path": "/blocks/app-shell#app-shell-01" },
+    { "id": "19623:9375", "name": "Layout sidebar", "path": "/docs/components/sidebar" },
+    { "id": "19623:6487", "name": "Shell header", "path": "/blocks/app-shell#app-shell-01" },
+    { "id": "19623:5845", "name": "Dashboard header", "path": "/docs/components/page-header" },
+    { "id": "19623:5844", "name": "Header row", "path": "/docs/components/page-header" },
+    { "id": "19623:5844", "name": "Header row", "path": "/blocks/filter-bar" },
+    { "id": "19622:11224", "name": "Action bar", "path": "/docs/components/dialog#mobile-footer" },
+    { "id": "19622:11149", "name": "Leading actions", "path": "/docs/components/app-bar" },
+    { "id": "19622:11147", "name": "Scroll bar", "path": "/docs/components/scroll-area" },
+    { "id": "19622:11311", "name": ".Header action", "path": "/docs/components/icon-button#indicator" },
+    { "id": "18103:404", "name": ".Bottom sheet header", "path": "/docs/components/drawer#sheet-header" }
   ]
 }

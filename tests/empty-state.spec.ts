@@ -8,9 +8,8 @@ const section = (page: import("@playwright/test").Page, id: string) => page.loca
 test("empty state: cỡ chữ, khoảng cách theo size", async ({ page }) => {
   await page.goto(PAGE)
   await page.waitForLoadState("networkidle")
-  const roots = page.locator("[data-slot=empty-state]")
-  const measure = (i: number) =>
-    roots.nth(i).evaluate((root) => {
+  const measure = (id: string, i = 0) =>
+    section(page, id).locator("[data-slot=empty-state]").nth(i).evaluate((root) => {
       const media = root.querySelector("[data-slot=empty-state-media]")!.getBoundingClientRect()
       const title = root.querySelector("[data-slot=empty-state-title]")!
       const desc = root.querySelector("[data-slot=empty-state-description]")!
@@ -26,11 +25,11 @@ test("empty state: cỡ chữ, khoảng cách theo size", async ({ page }) => {
         textWidth: Math.round(header.width),
       }
     })
-  // Thứ tự trên trang: basic (sm), size md, size lg, xs (Figma Multi-select no-results: khe 12, 2, 12).
-  expect(await measure(0)).toEqual({ title: "16px", desc: "14px", mediaToTitle: 16, titleToDesc: 4, headerToActions: 24, textWidth: 352 })
-  expect(await measure(1)).toEqual({ title: "18px", desc: "14px", mediaToTitle: 20, titleToDesc: 8, headerToActions: 32, textWidth: 352 })
-  expect(await measure(2)).toEqual({ title: "20px", desc: "16px", mediaToTitle: 20, titleToDesc: 8, headerToActions: 32, textWidth: 352 })
-  expect(await measure(3)).toEqual({ title: "14px", desc: "14px", mediaToTitle: 12, titleToDesc: 2, headerToActions: 12, textWidth: 286 })
+  // xs: Figma Multi-select no-results, khe 12, 2, 12.
+  expect(await measure("basic")).toEqual({ title: "16px", desc: "14px", mediaToTitle: 16, titleToDesc: 4, headerToActions: 24, textWidth: 352 })
+  expect(await measure("size", 0)).toEqual({ title: "18px", desc: "14px", mediaToTitle: 20, titleToDesc: 8, headerToActions: 32, textWidth: 352 })
+  expect(await measure("size", 1)).toEqual({ title: "20px", desc: "16px", mediaToTitle: 20, titleToDesc: 8, headerToActions: 32, textWidth: 352 })
+  expect(await measure("xs")).toEqual({ title: "14px", desc: "14px", mediaToTitle: 12, titleToDesc: 2, headerToActions: 12, textWidth: 286 })
   await expect(section(page, "basic").getByRole("heading", { level: 3, name: "Chưa có dự án" })).toBeVisible()
 })
 
@@ -43,4 +42,49 @@ test("empty state: mobile xếp dọc, nút chính trên", async ({ page }) => {
   const secondary = await sec.getByRole("button", { name: "Tìm hiểu thêm" }).boundingBox()
   expect(primary!.y).toBeLessThan(secondary!.y)
   expect(Math.round(primary!.width)).toBe(Math.round(secondary!.width))
+})
+
+test("empty state: nền hoa văn đúng số đo Figma ở ba cỡ, icon đúng tâm, nét đứt khép kín", async ({ page }) => {
+  await page.setViewportSize({ width: 1700, height: 900 })
+  await page.goto("/review/empty-state")
+  await page.waitForLoadState("networkidle")
+  const roots = page.locator("#pattern [data-slot=empty-state]")
+  await expect(roots).toHaveCount(3)
+  const read = await roots.evaluateAll((els) =>
+    els.map((root) => {
+      const box = root.querySelector("[data-slot=empty-state-pattern]")!.getBoundingClientRect()
+      const icon = root.querySelector("[data-slot=featured-icon]")!.getBoundingClientRect()
+      const title = root.querySelector("[data-slot=empty-state-title]")!.getBoundingClientRect()
+      // Đường kính gồm cả nét 1 px, như số đo của Figma (nét nằm trong hình).
+      const circles = [...root.querySelectorAll("[data-slot=empty-state-pattern] circle")].map((c) => c.getBoundingClientRect())
+      const lines = root.querySelector("[data-slot=empty-state-pattern] path")!.getAttribute("d")
+      const outer = root.querySelector("[data-slot=empty-state-pattern] circle")!
+      return {
+        box: [box.width, box.height],
+        rings: circles.map((c) => Math.round(c.width) + 1),
+        centered: [...circles, icon].every((c) => Math.abs(c.x + c.width / 2 - (box.x + box.width / 2)) < 0.6 && Math.abs(c.y + c.height / 2 - (box.y + box.height / 2)) < 0.6),
+        toTitle: Math.round(title.top - box.bottom),
+        lines,
+        wholeDashes: Number(outer.getAttribute("pathLength")) % 8,
+      }
+    })
+  )
+  expect(read).toEqual([
+    { box: [160, 160], rings: [152, 109, 70], centered: true, toTitle: 16, lines: "M40.5 0V160M120.5 0V160M0 40.5H160M0 120.5H160", wholeDashes: 0 },
+    { box: [176, 176], rings: [168, 120, 77], centered: true, toTitle: 20, lines: "M44.5 0V176M132.5 0V176M0 44.5H176M0 132.5H176", wholeDashes: 0 },
+    { box: [208, 208], rings: [200, 141, 92], centered: true, toTitle: 20, lines: "M52.5 0V208M156.5 0V208M0 52.5H208M0 156.5H208", wholeDashes: 0 },
+  ])
+})
+
+test("empty state: hình đầu rộng hơn khung thì thu lại trong khung, trang không cuộn ngang", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 })
+  await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
+  const root = section(page, "media").locator("[data-slot=empty-state]").nth(1)
+  const [media, header] = await root.evaluate((el) =>
+    ["empty-state-media", "empty-state-header"].map((s) => el.querySelector(`[data-slot=${s}]`)!.getBoundingClientRect().width)
+  )
+  // Hàng avatar cần 360, khung chỉ 288.
+  expect(media).toBe(header)
+  expect(media).toBeLessThan(300)
 })

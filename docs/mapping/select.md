@@ -73,3 +73,8 @@ Select menu 14500:40322 là khung menu đang mở (slot content, thanh cuộn) d
 ## Sửa sau Stable (23/12/2026)
 
 - `SelectValue` là khối chữ khi chỉ có chữ nên chữ dài hiện "…"; có icon, ảnh thì vẫn là hàng khe 8. Trước đây luôn là hàng flex nên `text-overflow` không có tác dụng, chữ bị cắt ngang.
+
+## Màu khi trỏ chuột (24/12/2026, Claude tự duyệt theo A13)
+
+- Dòng đang chọn luôn có nền bg-primary_hover như Figma `.Select menu item` (selected=true ở mọi state). Trước đó class viết `data-selected:`, dạng ngắn của shadcn chỉ khớp giá trị `true` còn Base UI ghi giá trị rỗng, nên nền này chưa từng hiện; nay viết `data-[selected]:`.
+- Ô bị khoá, chỉ đọc không đổi màu khi trỏ (`hover-off`); ô lỗi giữ viền đỏ; ô chỉ đọc đang focus giữ viền brand.

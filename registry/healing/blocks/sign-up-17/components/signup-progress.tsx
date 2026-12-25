@@ -2,8 +2,6 @@
 
 import * as React from "react"
 import {
-  AsteriskIcon,
-  EnvelopeIcon,
   FlagIcon,
   KeyIcon,
   SparkleIcon,
@@ -11,6 +9,11 @@ import {
   UsersPlusIcon,
 } from "@healing-icons/react"
 
+import {
+  Logomark,
+  PageDots,
+  ProgressSidebar,
+} from "@/registry/healing/blocks/sign-up-17/components/progress-sidebar"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
 import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"
@@ -30,17 +33,6 @@ import { Step, Steps } from "@/registry/healing/ui/steps"
 
 export type SignUpProgressVariant =
   "sidebar-01" | "sidebar-02" | "simple-01" | "simple-02" | "simple-03"
-
-function Logomark() {
-  return (
-    <span
-      aria-hidden
-      className="flex size-8 shrink-0 items-center justify-center rounded-md bg-brand-solid text-fg-white"
-    >
-      <AsteriskIcon className="size-5" />
-    </span>
-  )
-}
 
 const onSubmit = (event: React.FormEvent<HTMLFormElement>) => {
   // Nối API đăng ký của sản phẩm ở đây.
@@ -146,129 +138,38 @@ function PasswordStep({
   )
 }
 
-/** Phân trang 6 mục, mục 3 đang mở: chấm 8 cách 16 (mục mở dài 16) hoặc thanh 40 x 8 cách 12. */
-function PageDots({ style }: { style: "dot" | "line" }) {
-  return (
-    <div>
-      <p className="sr-only">Step 3 of 6</p>
-      <div
-        aria-hidden
-        className={cn(
-          "flex items-center",
-          style === "dot" ? "gap-2xl" : "gap-xl"
-        )}
-      >
-        {Array.from({ length: 6 }, (_, i) => (
-          <span
-            key={i}
-            className={cn(
-              "h-2 rounded-full",
-              style === "dot" ? (i === 2 ? "w-4" : "w-2") : "w-10",
-              i === 2
-                ? "forced-highlight bg-brand-solid"
-                : "bg-quaternary forced-edge"
-            )}
-          />
-        ))}
-      </div>
-    </div>
-  )
-}
-
-function SidebarFooter({ onBrand }: { onBrand: boolean }) {
-  return (
-    <div
-      className={cn(
-        "absolute inset-x-5xl bottom-5xl flex items-center justify-between text-sm",
-        onBrand ? "text-tertiary-on-brand" : "text-tertiary"
-      )}
+function SidebarSteps({ onBrand }: { onBrand: boolean }) {
+  return onBrand ? (
+    <Steps
+      layout="vertical"
+      indicator="number"
+      current={1}
+      aria-label="Sign up steps"
     >
-      <p>© Healing UI 2077</p>
-      <a
-        href="mailto:help@company.com"
-        className={cn(
-          "flex items-center gap-md rounded-xs outline-none focus-visible:shadow-focus-ring",
-          onBrand ? "hover:text-primary-on-brand" : "hover:text-secondary"
-        )}
-      >
-        <EnvelopeIcon aria-hidden className="size-4" />
-        help@company.com
-      </a>
-    </div>
-  )
-}
-
-// Nền brand: chữ trắng, mô tả tertiary-on-brand, đường nối chấm trắng mờ.
-const ON_BRAND_STEPS = cn(
-  "[&_[data-slot=step-title]]:text-primary-on-brand",
-  "[&_[data-slot=step-description]]:text-tertiary-on-brand",
-  "[&_[data-slot=step-connector]]:border-l-2 [&_[data-slot=step-connector]]:border-dotted",
-  "[&_[data-slot=step-connector]]:border-(--color-white)/50 [&_[data-slot=step-connector]]:bg-transparent"
-)
-
-function Sidebar({ onBrand }: { onBrand: boolean }) {
-  return (
-    <aside
-      aria-label="Sign up progress"
-      className={cn(
-        "relative hidden w-[384px] shrink-0 flex-col px-5xl pt-5xl desktop:flex",
-        onBrand ? "bg-brand-section" : "bg-secondary"
-      )}
+      <Step title="Title" description="Description" />
+      <Step title="Choose a password" description="password" />
+      <Step
+        title="Invite your team"
+        description="Start collaborating with your team"
+      />
+      <Step title="Title" description="Description" />
+    </Steps>
+  ) : (
+    <Steps
+      layout="vertical"
+      indicator="icon"
+      current={2}
+      aria-label="Sign up steps"
     >
-      <a
-        href="#home"
-        className="flex items-center gap-md self-start rounded-xs outline-none focus-visible:shadow-focus-ring"
-      >
-        <Logomark />
-        <span
-          className={cn(
-            "text-lg font-semibold",
-            onBrand ? "text-primary-on-brand" : "text-primary"
-          )}
-        >
-          Healing UI
-        </span>
-      </a>
-      {onBrand ? (
-        <Steps
-          layout="vertical"
-          indicator="number"
-          current={1}
-          aria-label="Sign up steps"
-          className={cn("mt-8xl", ON_BRAND_STEPS)}
-        >
-          <Step title="Title" description="Description" />
-          <Step title="Choose a password" description="password" />
-          <Step
-            title="Invite your team"
-            description="Start collaborating with your team"
-          />
-          <Step title="Title" description="Description" />
-        </Steps>
-      ) : (
-        <Steps
-          layout="vertical"
-          indicator="icon"
-          current={2}
-          aria-label="Sign up steps"
-          className="mt-8xl"
-        >
-          <Step title="Title" description="Description" icon={<UserIcon />} />
-          <Step title="Title" description="Description" icon={<FlagIcon />} />
-          <Step
-            title="Choose a password"
-            description="Choose a secure password"
-            icon={<UserIcon />}
-          />
-          <Step
-            title="Title"
-            description="Description"
-            icon={<SparkleIcon />}
-          />
-        </Steps>
-      )}
-      <SidebarFooter onBrand={onBrand} />
-    </aside>
+      <Step title="Title" description="Description" icon={<UserIcon />} />
+      <Step title="Title" description="Description" icon={<FlagIcon />} />
+      <Step
+        title="Choose a password"
+        description="Choose a secure password"
+        icon={<UserIcon />}
+      />
+      <Step title="Title" description="Description" icon={<SparkleIcon />} />
+    </Steps>
   )
 }
 
@@ -334,7 +235,9 @@ export function SignUpProgress({
     const brand = variant === "sidebar-02"
     return (
       <div className="flex min-h-svh bg-primary">
-        <Sidebar onBrand={brand} />
+        <ProgressSidebar label="Sign up progress" onBrand={brand}>
+          <SidebarSteps onBrand={brand} />
+        </ProgressSidebar>
         <main className="flex min-w-0 flex-1 flex-col items-center px-2xl pt-7xl pb-7xl desktop:pt-[160px] desktop:pb-8xl">
           <PasswordStep featured={!brand} rules wide />
           <div
@@ -343,7 +246,7 @@ export function SignUpProgress({
               !brand && "desktop:mt-9xl desktop:pt-0"
             )}
           >
-            <PageDots style={brand ? "line" : "dot"} />
+            <PageDots count={6} current={3} style={brand ? "line" : "dot"} />
           </div>
         </main>
       </div>

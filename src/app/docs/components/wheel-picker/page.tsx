@@ -44,7 +44,7 @@ export default function WheelPickerPage() {
       slug="wheel-picker"
       status="Stable"
       figmaNodeId="14619-3196"
-      description={<p>Bộ chọn kiểu bánh xe (iOS): mỗi cột hiện 5 hàng, giá trị chọn nằm ở dải giữa; cuộn, vuốt, bấm hàng lân cận hoặc dùng phím mũi tên để đổi.</p>}
+      description={<p>Bộ chọn kiểu bánh xe (iOS): mỗi cột hiện 5 hàng, giá trị chọn nằm ở dải giữa; cuộn, vuốt (hất tay thì trôi tiếp rồi dừng đúng hàng), bấm hàng lân cận hoặc dùng phím mũi tên để đổi.</p>}
       usage={CODE}
       composition={COMPOSITION}
       accessibility={
@@ -53,6 +53,7 @@ export default function WheelPickerPage() {
           <li>Mỗi cột là spinbutton có tên, aria-valuetext là chữ đang chọn (October). Mũi tên lên, xuống đổi một; PageUp, PageDown nhảy 5; Home, End về đầu, cuối.</li>
           <li>Hàng lân cận chỉ minh hoạ, ẩn với trình đọc màn hình (mờ 60%, 30%); giá trị đang chọn đạt AA.</li>
           <li>Nhãn tĩnh (hours) ẩn với trình đọc màn hình: đặt tên cột là Hours, Minutes.</li>
+          <li>Bấm hoặc vuốt ở khoảng trống hai bên cột tính cho cột gần nhất. Giảm chuyển động (prefers-reduced-motion) thì đổi giá trị ngay, không trượt, không trôi.</li>
         </>
       }
       comparison={<ComparisonList current="wheel-picker" items={COMPARE} />}

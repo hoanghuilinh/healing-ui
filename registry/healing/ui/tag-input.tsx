@@ -255,8 +255,9 @@ function TagInput({
         "hover:inset-ring-(--color-border-control-hover)",
         "has-[input:focus]:inset-ring-2 has-[input:focus]:inset-ring-(--color-border-brand) has-[input:focus]:shadow-focus-ring-shadow-xs",
         "has-[input[aria-invalid=true]]:inset-ring-(--color-border-error) has-[input[data-invalid]]:inset-ring-(--color-border-error)",
+        "has-[input[aria-invalid=true]:not(:focus)]:hover:inset-ring-(--color-border-error-hover) has-[input[data-invalid]:not(:focus)]:hover:inset-ring-(--color-border-error-hover)",
         "has-[input[aria-invalid=true]:focus]:shadow-focus-ring-error-shadow-xs has-[input[data-invalid]:focus]:shadow-focus-ring-error-shadow-xs",
-        "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+        "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:hover-off",
         // Icon cảnh báo cuối ô khi lỗi (Figma invalid=true), kể cả lỗi do Field đặt data-invalid.
         "has-[input[aria-invalid=true]]:[&>[data-slot=tag-input-error]]:block has-[input[data-invalid]]:[&>[data-slot=tag-input-error]]:block",
         multi ? MULTI[size] : b.box,

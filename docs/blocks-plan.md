@@ -29,3 +29,4 @@ Bắt đầu 18/12/2026, Claude tự duyệt theo CLAUDE.md A13. Cấu trúc nh�
 4. Xong 23/12/2026: Bulk action bar, Metric card, Activity feed, Filter bar, Section label và Section footer (form-section).
 5. Xong 23/12/2026: chat-01 đến 03 (hộp thư, khung hỗ trợ, trả lời yêu cầu), assistant-01, 02 (trợ lý AI cả trang, cạnh trang).
 6. Xong 24/12/2026: data-table-01 đến 04 (thành viên, hoá đơn, công ty, tệp), data-table-05 (bảng sửa tại ô, dựng từ Table cell editor).
+7. Xong 25/12/2026: forgot-password-02 (Figma Forgot password page, sidebar-version). Block nhiều bước đọc `?step=` bằng `useSyncExternalStore` để bước đầu có ngay trong HTML của máy chủ.

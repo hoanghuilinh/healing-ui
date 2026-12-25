@@ -493,104 +493,125 @@
 }
 
 /* Nền đổi khi rê chuột, khi bảng nổi đang mở: viền Highlight. Phần tử đang tô Highlight thì viền lùi vào trong 2 px.
-   Màu nền khi rê chuột không có đuôi -hover thì thêm hover:forced-hover. */
+   Màu nền khi rê chuột không có đuôi -hover thì thêm hover:forced-hover. Phần tử bị khoá, chỉ đọc thì không có viền này
+   (:where để không tăng độ ưu tiên của class). */
 @utility forced-hover {
   @media (forced-colors: active) {
-    --forced-edge: 1px;
-    --forced-edge-color: Highlight;
-    --forced-hover: 1;
-    outline: var(--forced-width) solid var(--forced-color) !important;
-    outline-offset: var(--forced-offset) !important;
+    &:where(:not(:disabled, [data-disabled], [aria-disabled="true"], [data-readonly])) {
+      --forced-edge: 1px;
+      --forced-edge-color: Highlight;
+      --forced-hover: 1;
+      outline: var(--forced-width) solid var(--forced-color) !important;
+      outline-offset: var(--forced-offset) !important;
+    }
   }
 }
 
 @utility bg-primary-hover {
   @media (forced-colors: active) {
-    --forced-edge: 1px;
-    --forced-edge-color: Highlight;
-    --forced-hover: 1;
-    outline: var(--forced-width) solid var(--forced-color) !important;
-    outline-offset: var(--forced-offset) !important;
+    &:where(:not(:disabled, [data-disabled], [aria-disabled="true"], [data-readonly])) {
+      --forced-edge: 1px;
+      --forced-edge-color: Highlight;
+      --forced-hover: 1;
+      outline: var(--forced-width) solid var(--forced-color) !important;
+      outline-offset: var(--forced-offset) !important;
+    }
   }
 }
 
 @utility bg-secondary-hover {
   @media (forced-colors: active) {
-    --forced-edge: 1px;
-    --forced-edge-color: Highlight;
-    --forced-hover: 1;
-    outline: var(--forced-width) solid var(--forced-color) !important;
-    outline-offset: var(--forced-offset) !important;
+    &:where(:not(:disabled, [data-disabled], [aria-disabled="true"], [data-readonly])) {
+      --forced-edge: 1px;
+      --forced-edge-color: Highlight;
+      --forced-hover: 1;
+      outline: var(--forced-width) solid var(--forced-color) !important;
+      outline-offset: var(--forced-offset) !important;
+    }
   }
 }
 
 @utility bg-tertiary-hover {
   @media (forced-colors: active) {
-    --forced-edge: 1px;
-    --forced-edge-color: Highlight;
-    --forced-hover: 1;
-    outline: var(--forced-width) solid var(--forced-color) !important;
-    outline-offset: var(--forced-offset) !important;
+    &:where(:not(:disabled, [data-disabled], [aria-disabled="true"], [data-readonly])) {
+      --forced-edge: 1px;
+      --forced-edge-color: Highlight;
+      --forced-hover: 1;
+      outline: var(--forced-width) solid var(--forced-color) !important;
+      outline-offset: var(--forced-offset) !important;
+    }
   }
 }
 
 @utility bg-brand-solid-hover {
   @media (forced-colors: active) {
-    --forced-edge: 1px;
-    --forced-edge-color: Highlight;
-    --forced-hover: 1;
-    outline: var(--forced-width) solid var(--forced-color) !important;
-    outline-offset: var(--forced-offset) !important;
+    &:where(:not(:disabled, [data-disabled], [aria-disabled="true"], [data-readonly])) {
+      --forced-edge: 1px;
+      --forced-edge-color: Highlight;
+      --forced-hover: 1;
+      outline: var(--forced-width) solid var(--forced-color) !important;
+      outline-offset: var(--forced-offset) !important;
+    }
   }
 }
 
 @utility bg-error-solid-hover {
   @media (forced-colors: active) {
-    --forced-edge: 1px;
-    --forced-edge-color: Highlight;
-    --forced-hover: 1;
-    outline: var(--forced-width) solid var(--forced-color) !important;
-    outline-offset: var(--forced-offset) !important;
+    &:where(:not(:disabled, [data-disabled], [aria-disabled="true"], [data-readonly])) {
+      --forced-edge: 1px;
+      --forced-edge-color: Highlight;
+      --forced-hover: 1;
+      outline: var(--forced-width) solid var(--forced-color) !important;
+      outline-offset: var(--forced-offset) !important;
+    }
   }
 }
 
 @utility bg-inverse-solid-hover {
   @media (forced-colors: active) {
-    --forced-edge: 1px;
-    --forced-edge-color: Highlight;
-    --forced-hover: 1;
-    outline: var(--forced-width) solid var(--forced-color) !important;
-    outline-offset: var(--forced-offset) !important;
+    &:where(:not(:disabled, [data-disabled], [aria-disabled="true"], [data-readonly])) {
+      --forced-edge: 1px;
+      --forced-edge-color: Highlight;
+      --forced-hover: 1;
+      outline: var(--forced-width) solid var(--forced-color) !important;
+      outline-offset: var(--forced-offset) !important;
+    }
   }
 }
 
 @utility bg-overlay-control-hover {
   @media (forced-colors: active) {
-    --forced-edge: 1px;
-    --forced-edge-color: Highlight;
-    --forced-hover: 1;
-    outline: var(--forced-width) solid var(--forced-color) !important;
-    outline-offset: var(--forced-offset) !important;
+    &:where(:not(:disabled, [data-disabled], [aria-disabled="true"], [data-readonly])) {
+      --forced-edge: 1px;
+      --forced-edge-color: Highlight;
+      --forced-hover: 1;
+      outline: var(--forced-width) solid var(--forced-color) !important;
+      outline-offset: var(--forced-offset) !important;
+    }
   }
 }
 
 @utility bg-overlay-control-light-hover {
   @media (forced-colors: active) {
-    --forced-edge: 1px;
-    --forced-edge-color: Highlight;
-    --forced-hover: 1;
-    outline: var(--forced-width) solid var(--forced-color) !important;
-    outline-offset: var(--forced-offset) !important;
+    &:where(:not(:disabled, [data-disabled], [aria-disabled="true"], [data-readonly])) {
+      --forced-edge: 1px;
+      --forced-edge-color: Highlight;
+      --forced-hover: 1;
+      outline: var(--forced-width) solid var(--forced-color) !important;
+      outline-offset: var(--forced-offset) !important;
+    }
   }
 }
 
 @utility bg-overlay-ghost-hover {
   @media (forced-colors: active) {
-    --forced-edge: 1px;
-    --forced-edge-color: Highlight;
-    --forced-hover: 1;
-    outline: var(--forced-width) solid var(--forced-color) !important;
-    outline-offset: var(--forced-offset) !important;
+    &:where(:not(:disabled, [data-disabled], [aria-disabled="true"], [data-readonly])) {
+      --forced-edge: 1px;
+      --forced-edge-color: Highlight;
+      --forced-hover: 1;
+      outline: var(--forced-width) solid var(--forced-color) !important;
+      outline-offset: var(--forced-offset) !important;
+    }
   }
 }
 

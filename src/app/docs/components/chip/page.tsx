@@ -47,7 +47,7 @@ const PROPS_DROPDOWN = [
 const PROPS_GROUP = [
   ["value, defaultValue, onValueChange", "mảng giá trị đang chọn", "[]"],
   ["multiple", "chọn nhiều; false chỉ một chip bật", "false"],
-  ["layout", "wrap (xuống dòng) · scroll (một hàng cuộn ngang, điện thoại)", "wrap"],
+  ["layout", "wrap (xuống dòng) · scroll (một hàng cuộn ngang, điện thoại; chip đang chọn tự cuộn vào khung)", "wrap"],
   ["size, type", "cho mọi Chip trong nhóm", ""],
   ["aria-label", "tên nhóm (bắt buộc)", ""],
 ] as const

@@ -5,11 +5,19 @@ import { settled } from "./settled"
 // chọn là nháp (Apply mới đổi, Cancel giữ nguyên), ô gõ ngày, preset.
 
 const URL = "/docs/components/date-picker"
+const LAB = "/review/date-time"
 
 /** Mở trang, chờ React gắn xong sự kiện rồi mới bấm. */
 async function openPage(page: Page) {
   await page.goto(URL)
   await page.waitForLoadState("networkidle")
+}
+
+/** Khu thử trong trang review, theo tên. */
+async function lab(page: Page, name: string) {
+  await page.goto(LAB)
+  await page.waitForLoadState("networkidle")
+  return page.getByRole("region", { name, exact: true })
 }
 
 test("date picker: cỡ lịch nổi như Figma", async ({ page }) => {
@@ -202,11 +210,15 @@ test("date picker sheet: Bottom sheet, chân tóm tắt khoảng", async ({
   await expect(sheet).toBeVisible()
   await expect(sheet.getByText("No dates selected")).toBeVisible()
   await settled(sheet)
+  await expect(sheet.getByRole("button", { name: "Apply" })).toBeDisabled()
   await sheet.getByRole("button", { name: "Thursday, October 8, 2026" }).click()
+  await expect(sheet.getByText("Oct 8", { exact: true })).toBeVisible()
+  await expect(sheet.getByText("Select end date")).toBeVisible()
   await sheet
     .getByRole("button", { name: "Wednesday, October 14, 2026" })
     .click()
-  await expect(sheet.getByText("Oct 8 – Oct 14, 7 days")).toBeVisible()
+  await expect(sheet.getByText("Oct 8 – Oct 14", { exact: true })).toBeVisible()
+  await expect(sheet.getByText("7 days", { exact: true })).toBeVisible()
   await sheet.getByRole("button", { name: "Apply" }).click()
   await expect(sheet).toBeHidden()
   await expect(
@@ -268,4 +280,299 @@ test("date picker times: mobile, giờ là Select", async ({ page }) => {
   await expect(
     page.getByRole("button", { name: "Oct 8, 2026 12:00 PM" })
   ).toBeVisible()
+})
+
+test("date picker: nơi dùng xoá value về undefined thì nút mở trống theo", async ({
+  page,
+}) => {
+  const root = await lab(page, "Date picker controlled")
+  const triggers = root.locator('[data-slot="date-picker-trigger"]')
+  await triggers.nth(0).click()
+  const one = page.getByRole("dialog", { name: "Choose date" })
+  await settled(one)
+  await one.getByRole("button", { name: "Today" }).click()
+  await one.getByRole("button", { name: "Apply" }).click()
+  await expect(one).toHaveCount(0)
+  await triggers.nth(1).click()
+  const range = page.getByRole("dialog", { name: "Choose dates" })
+  await settled(range)
+  await range.getByRole("button", { name: "This week" }).click()
+  await range.getByRole("button", { name: "Apply" }).click()
+  await expect(range).toHaveCount(0)
+  await expect(triggers).toHaveText([
+    "Oct 30, 2026",
+    "Oct 26, 2026 – Nov 1, 2026",
+  ])
+  await root.getByRole("button", { name: "Clear dates" }).click()
+  await expect(triggers).toHaveText(["Select date", "Select dates"])
+})
+
+test("date picker: gửi form ngày dạng ISO, có times thì kèm giờ; picker khoá không gửi", async ({
+  page,
+}) => {
+  const root = await lab(page, "Date picker form")
+  const sent = root.locator("output")
+  await root.getByRole("button", { name: "Send" }).click()
+  await expect(sent).toHaveText(
+    "due=2026-10-08 call=2026-10-08T10:30 check-in=2026-10-03 check-out=2026-10-14"
+  )
+  // Nháp chưa Apply thì form chưa đổi.
+  await root.getByRole("button", { name: "Oct 8, 2026", exact: true }).click()
+  const dialog = page.getByRole("dialog", { name: "Choose date" })
+  await settled(dialog)
+  await dialog.getByRole("button", { name: /October 14, 2026/ }).click()
+  await dialog.getByRole("button", { name: "Cancel" }).click()
+  await expect(dialog).toHaveCount(0)
+  await root.getByRole("button", { name: "Send" }).click()
+  await expect(sent).toHaveText(/^due=2026-10-08 /)
+  await root.getByRole("button", { name: "Oct 8, 2026", exact: true }).click()
+  await settled(dialog)
+  await dialog.getByRole("button", { name: /October 14, 2026/ }).click()
+  await dialog.getByRole("button", { name: "Apply" }).click()
+  await expect(dialog).toHaveCount(0)
+  await root.getByRole("button", { name: "Send" }).click()
+  await expect(sent).toHaveText(/^due=2026-10-14 /)
+})
+
+test("date picker: ngày khoá trên lịch thì gõ tay cũng không Apply được; ngày có sẵn trong value vẫn giữ được", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 1000 })
+  const root = await lab(page, "Date picker form")
+  await root.getByRole("button", { name: "Oct 8, 2026", exact: true }).click()
+  const dialog = page.getByRole("dialog", { name: "Choose date" })
+  await settled(dialog)
+  const input = dialog.getByRole("textbox", { name: "Date" })
+  const apply = dialog.getByRole("button", { name: "Apply" })
+  await expect(apply).toBeEnabled()
+  // Thứ bảy, rồi ngày ngoài khoảng năm 2026 đến 2027.
+  for (const text of ["10/10/2026", "10/08/2025", "01/03/2028"]) {
+    await input.fill(text)
+    await expect(input).toHaveAttribute("aria-invalid", "true")
+    await expect(apply).toBeDisabled()
+  }
+  await input.fill("10/09/2026")
+  await expect(input).not.toHaveAttribute("aria-invalid", "true")
+  await expect(apply).toBeEnabled()
+  await page.keyboard.press("Escape")
+  await expect(dialog).toHaveCount(0)
+
+  // Khoảng đang có bắt đầu vào thứ bảy: để nguyên thì Apply được, đổi sang chủ nhật khác thì không.
+  await root.getByRole("button", { name: /^Oct 3, 2026/ }).click()
+  const range = page.getByRole("dialog", { name: "Choose dates" })
+  await settled(range)
+  const end = range.getByRole("textbox", { name: "End date" })
+  await expect(range.getByRole("button", { name: "Apply" })).toBeEnabled()
+  await end.fill("10/18/2026")
+  await expect(end).toHaveAttribute("aria-invalid", "true")
+  await expect(range.getByRole("button", { name: "Apply" })).toBeDisabled()
+  await end.fill("10/16/2026")
+  await range.getByRole("button", { name: "Apply" }).click()
+  await expect(
+    root.getByRole("button", { name: "Oct 3, 2026 – Oct 16, 2026" })
+  ).toBeVisible()
+})
+
+test.describe("date picker sheet trên điện thoại", () => {
+  test.use({ viewport: { width: 393, height: 852 } })
+
+  test("range: các tháng cuộn liền nhau từ tháng đầu tới tháng cuối của khoảng năm", async ({
+    page,
+  }) => {
+    const root = await lab(page, "Date picker sheet")
+    await root.getByRole("button", { name: "One year" }).click()
+    const sheet = page.getByRole("dialog", { name: "Select dates" })
+    await settled(sheet)
+    // Figma: cao 720; không có khoảng định sẵn thì không có hàng chip.
+    expect((await sheet.boundingBox())!.height).toBe(720)
+    await expect(sheet.getByRole("group", { name: "Date ranges" })).toHaveCount(
+      0
+    )
+    const grid = (name: string) => sheet.getByRole("grid", { name })
+    await expect(grid("October 2026")).toBeInViewport({ ratio: 0.9 })
+    await expect(grid("December 2026")).not.toBeInViewport()
+    await expect(sheet.getByRole("button", { name: "Next month" })).toHaveCount(
+      0
+    )
+
+    const body = sheet.locator("[data-slot=drawer-body]")
+    const scrollTo = (to: "top" | "bottom") =>
+      body.evaluate((el, to) => {
+        el.scrollTop = to === "top" ? 0 : el.scrollHeight
+      }, to)
+    await scrollTo("top")
+    await expect(grid("January 2026")).toBeInViewport({ ratio: 0.9 })
+    await expect(sheet.getByRole("grid").first()).toHaveAccessibleName(
+      "January 2026"
+    )
+    await scrollTo("bottom")
+    await expect(grid("December 2026")).toBeInViewport({ ratio: 0.9 })
+    await expect(sheet.getByRole("grid").last()).toHaveAccessibleName(
+      "December 2026"
+    )
+    // Tháng cuối nằm sát đáy vùng cuộn, không có khoảng trống phía sau.
+    const [bottom, end] = await Promise.all([
+      grid("December 2026").evaluate((el) => el.getBoundingClientRect().bottom),
+      body.evaluate((el) => el.getBoundingClientRect().bottom),
+    ])
+    expect(end - bottom).toBeLessThan(16)
+  })
+
+  test("range: đi bằng phím qua nhiều tháng, ngày đang focus luôn nằm trong khung", async ({
+    page,
+  }) => {
+    const root = await lab(page, "Date picker sheet")
+    await root.getByRole("button", { name: "One year" }).click()
+    const sheet = page.getByRole("dialog", { name: "Select dates" })
+    await settled(sheet)
+    await sheet
+      .getByRole("button", { name: "Friday, October 30, 2026" })
+      .focus()
+    for (const name of [
+      "Wednesday, September 30, 2026",
+      "Sunday, August 30, 2026",
+      "Thursday, July 30, 2026",
+      "Tuesday, June 30, 2026",
+      "Saturday, May 30, 2026",
+      "Thursday, April 30, 2026",
+      "Monday, March 30, 2026",
+      "Saturday, February 28, 2026",
+      "Wednesday, January 28, 2026",
+    ]) {
+      await page.keyboard.press("PageUp")
+      const day = sheet.getByRole("button", { name })
+      await expect(day).toBeFocused()
+      await expect(day).toBeInViewport({ ratio: 1 })
+    }
+    // Hết khoảng năm thì đứng lại.
+    await page.keyboard.press("PageUp")
+    await expect(
+      sheet.getByRole("button", { name: "Wednesday, January 28, 2026" })
+    ).toBeFocused()
+  })
+
+  test("range có presets: chip của khoảng đang chọn nằm trong khung, bấm chip thì cuộn tới tháng đó", async ({
+    page,
+  }) => {
+    const root = await lab(page, "Date picker sheet")
+    await root
+      .getByRole("button", { name: "Jan 1, 2025 – Dec 31, 2025" })
+      .click()
+    const sheet = page.getByRole("dialog", { name: "Select dates" })
+    await settled(sheet)
+    // Tiêu điểm vào chính sheet: vào chip đầu thì hàng chip cuộn về đầu, chip đang chọn khuất mất.
+    await expect(sheet).toBeFocused()
+    const chips = sheet.getByRole("group", { name: "Date ranges" })
+    const lastYear = chips.getByRole("button", { name: "Last year" })
+    await expect(lastYear).toHaveAttribute("aria-pressed", "true")
+    await expect(lastYear).toBeInViewport({ ratio: 1 })
+    const footer = sheet.locator("[data-slot=drawer-footer]")
+    // Khoảng của năm khác thì có ghi năm. Giờ trong giá trị (23:00) không làm lệch số ngày.
+    await expect(footer).toContainText("Jan 1, 2025 – Dec 31, 2025")
+    await expect(footer).toContainText("365 days")
+    await expect(
+      sheet.getByRole("grid", { name: "January 2025" })
+    ).toBeInViewport({ ratio: 0.9 })
+
+    const week = chips.getByRole("button", { name: "This week" })
+    await week.click()
+    await expect(week).toHaveAttribute("aria-pressed", "true")
+    await expect(lastYear).toHaveAttribute("aria-pressed", "false")
+    await expect(week).toBeInViewport({ ratio: 1 })
+    const october = sheet.getByRole("grid", { name: "October 2026" })
+    await expect(october).toBeInViewport({ ratio: 0.9 })
+    await expect(footer).toContainText("Oct 26 – Nov 1")
+    await expect(footer).toContainText("7 days")
+
+    // Cuộn đi chỗ khác rồi bấm lại chip đang chọn: vẫn chọn, và quay về tháng đó.
+    await sheet
+      .locator("[data-slot=drawer-body]")
+      .evaluate((el) => (el.scrollTop = 0))
+    await expect(october).toHaveCount(0)
+    await week.click()
+    await expect(week).toHaveAttribute("aria-pressed", "true")
+    await expect(october).toBeInViewport({ ratio: 0.9 })
+  })
+
+  test("single: bấm tháng hoặc năm thì sang bước Select month; Apply đổi tháng của lịch, Cancel giữ", async ({
+    page,
+  }) => {
+    const root = await lab(page, "Date picker sheet")
+    await root.getByRole("button", { name: "Date and time" }).click()
+    const sheet = page.getByRole("dialog")
+    await settled(sheet)
+    await expect(sheet).toHaveAccessibleName("Select date")
+    await sheet.getByRole("button", { name: "Month: October" }).click()
+    await expect(sheet).toHaveAccessibleName("Select month")
+    await expect(sheet.getByRole("grid")).toHaveCount(0)
+    const wheel = sheet.getByRole("group", { name: "Select month" })
+    const month = wheel.getByRole("spinbutton", { name: "Month" })
+    const year = wheel.getByRole("spinbutton", { name: "Year" })
+    await expect(month).toBeFocused()
+    await expect(month).toHaveAttribute("aria-valuetext", "October")
+    await page.keyboard.press("ArrowDown")
+    await sheet.getByRole("button", { name: "Cancel" }).click()
+    await expect(sheet).toHaveAccessibleName("Select date")
+    await expect(
+      sheet.getByRole("grid", { name: "October 2026" })
+    ).toBeVisible()
+    await expect(
+      sheet.getByRole("button", { name: "Month: October" })
+    ).toBeFocused()
+
+    await sheet.getByRole("button", { name: "Year: 2026" }).click()
+    await expect(year).toBeFocused()
+    // Khoảng năm 2025 đến 2027.
+    await page.keyboard.press("End")
+    await expect(year).toHaveAttribute("aria-valuetext", "2027")
+    await page.keyboard.press("Home")
+    await expect(year).toHaveAttribute("aria-valuetext", "2025")
+    await sheet.getByRole("button", { name: "Apply" }).click()
+    await expect(
+      sheet.getByRole("grid", { name: "October 2025" })
+    ).toBeVisible()
+    await expect(
+      sheet.getByRole("button", { name: "Year: 2025" })
+    ).toBeFocused()
+
+    // Đang ở bước tháng mà đóng: mở lại là lịch, đúng tháng của giá trị.
+    await sheet.getByRole("button", { name: "Year: 2025" }).click()
+    await page.keyboard.press("Escape")
+    await expect(sheet).toHaveCount(0)
+    await root.getByRole("button", { name: "Date and time" }).click()
+    await expect(sheet).toHaveAccessibleName("Select date")
+    await expect(
+      sheet.getByRole("grid", { name: "October 2026" })
+    ).toBeVisible()
+  })
+
+  test("màn thấp: thân sheet cuộn, ô chọn giờ giữ đủ chiều cao", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 568 })
+    const root = await lab(page, "Date picker sheet")
+    await root.getByRole("button", { name: "Date and time" }).click()
+    const sheet = page.getByRole("dialog", { name: "Select date" })
+    await settled(sheet)
+    expect(
+      (await sheet.getByRole("combobox", { name: "Time" }).boundingBox())!
+        .height
+    ).toBe(36)
+  })
+
+  test("tiếng Nhật: năm đứng trước tháng, chữ theo gói ngôn ngữ", async ({
+    page,
+  }) => {
+    const root = await lab(page, "Japanese")
+    await root.locator('[data-slot="date-picker-trigger"]').first().click()
+    const sheet = page.getByRole("dialog")
+    await settled(sheet)
+    await sheet.getByRole("button", { name: "月: 10月" }).click()
+    await expect(sheet).toHaveAccessibleName("年月を選択")
+    const columns = sheet.getByRole("spinbutton")
+    await expect(columns).toHaveCount(2)
+    await expect(columns.nth(0)).toHaveAccessibleName("年")
+    await expect(columns.nth(1)).toHaveAccessibleName("月")
+    await expect(columns.nth(1)).toBeFocused()
+  })
 })

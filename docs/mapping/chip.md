@@ -57,3 +57,7 @@ Claude tự duyệt theo A13. Trang so Figma và code (11 hàng: Chip 5 type, tr
 - Sửa: Chip (gray, white, solid) đã chọn mà khoá bỏ màu brand như Figma (nền, viền disabled_subtle, chữ disabled); icon nút xoá của Dropdown chip 12 ở mọi size. Có test.
 - Giữ có lý do: nút xoá 24 px (WCAG 2.5.8); icon đầu khi khoá màu fg-disabled (Figma để brand ở Dropdown chip).
 - Chờ: mũi tên chevron nhỏ (FB-62).
+
+## Hàng cuộn ngang (24/12/2026)
+
+`ChipGroup layout="scroll"`: mở ra thì chip đang chọn đã nằm trong khung; bấm chip nằm khuất một phần hay sát mép thì hàng cuộn cho nó vào giữa (giảm chuyển động: cuộn ngay). Lề cuộn 16 như Figma. Claude tự duyệt theo A13.

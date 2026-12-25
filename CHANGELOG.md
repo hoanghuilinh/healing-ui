@@ -2,6 +2,98 @@
 
 Thay đổi của component phát hành qua registry `@healing` (cài bằng `npx shadcn add @healing/<tên>`). Component Stable: mọi thay đổi sau đều ghi ở đây (docs/components-plan.md F3).
 
+## 25/12/2026
+
+- **Time picker**: gõ giờ thẳng vào ô (930, 9h30, 9:30 pm, 21:30), không bắt buộc mở menu. Menu vẫn mở khi bấm ô, và đi theo chữ đang gõ. Gõ không ra giờ thì có câu lỗi trong `FieldError` và form không gửi. Khi cập nhật, cần để ý:
+  - `onValueChange` có thể nhận `null` (xoá trắng ô, hoặc chữ không phải giờ).
+  - `ref` nay trỏ tới ô gõ (`HTMLInputElement`), trước đây là nút. Test tìm ô bằng vai trò `combobox` thay cho `button`.
+  - `format` mặc định theo ngôn ngữ của `LabelsProvider`: tiếng Anh 12 giờ như cũ, tiếng Việt và tiếng Nhật 24 giờ. Muốn giữ 12 giờ thì đặt `format="12h"`.
+  - Tiếng Nhật, Trung, Hàn ở kiểu 12 giờ viết buổi trước giờ (午後 09:30).
+- **Date input**: thêm `showTime` (ngày kèm giờ trong một ô, giá trị là một `Date`), `children` cho nút trợ giúp cuối ô, `startName` và `endName` cho khoảng ngày, `autoComplete` (ngày sinh: `bday`). Dán hoặc để trình duyệt điền ngày viết kiểu khác ("2026-03-05", "3/5/2026") đều đọc được. Khi cập nhật, cần để ý:
+  - `name` nay gửi ngày dạng "2026-10-08" như `input type="date"`, trước đây gửi chữ đang hiện ("10/08/2026").
+  - Gõ sai thì form không gửi và `FieldError` có sẵn câu nêu cách gõ đúng.
+  - Đặt `value` về `undefined` thì ô trống theo (trước đây ô giữ ngày cũ).
+- **Date picker**: `presentation="sheet"` làm lại cho điện thoại. Chọn một ngày: bấm tháng hoặc năm thì cuộn chọn bằng bánh xe. Khoảng ngày: các tháng nằm liền nhau, cuộn được cả khoảng năm, chân ghi khoảng ngày và số ngày; truyền `presets` thì có hàng chip chọn nhanh. Thêm:
+  - `name`, `startName`, `endName` để gửi form (ngày dạng "2026-10-08", có `times` thì "2026-10-08T10:30").
+  - `fromYear`, `toYear`: khoảng năm xem và chọn được.
+  - Ngày bị khoá bằng `isDateDisabled` thì gõ tay hay bấm Today cũng không áp dụng được (trước đây được).
+  - Đặt `value` về `undefined` thì nút trống theo (trước đây còn ngày cũ).
+- **Calendar**: thêm `mode="multiple"` (chọn nhiều ngày rời, `max` giới hạn số ngày), `numberOfMonths` nhận số bất kỳ, `onPeriodClick` để mở bộ chọn tháng năm của bạn. Khi cập nhật, cần để ý:
+  - `fromYear`, `toYear` nay là giới hạn thật: tới hai đầu thì nút tháng khoá, phím không đi quá (trước đây chỉ rút gọn danh sách năm).
+  - Tên đọc của ngày đang chọn thêm ", selected". Test tìm ngày bằng tên chính xác thì cần thêm phần này.
+- **Wheel picker**: cột đi theo tay từng điểm ảnh, hất tay thì trôi tiếp rồi dừng đúng hàng, chạm vào là giữ lại; bấm hoặc vuốt ở khoảng trống hai bên cũng được. Bật giảm chuyển động thì đổi ngay, không trượt.
+- **Drawer**: tấm trượt trên điện thoại có đủ kiểu phần đầu. `DrawerHeader type`: `default`, `centered`, `featured` (icon lớn), `large-title`, `media` (ảnh phủ tới đỉnh tấm trượt, tay nắm nằm trên ảnh), kèm `icon`, `onBack`, `leading`, `actions`. Danh sách chọn trong tấm trượt: `DrawerActionItem` thêm `description`, `selected`, `chevron`; `DrawerActionGroup variant="plain"`. Mở ra thì focus vào dòng đang chọn.
+- **Drawer**: kéo bằng ngón tay thì ngăn đi đúng bằng ngón tay (trước đây nhanh gấp đôi). Ô nhập, nút nằm thẳng trong `DrawerBody` không còn bị ép lùn trên màn thấp. Nếu bạn tự thêm class `translate-*` cho `DrawerContent`, đổi sang `[transform:…]`.
+- **Chip group** `layout="scroll"`: chip đang chọn luôn được cuộn vào khung.
+- **Dialog**: `aside` cùng `DialogAside` đặt ảnh hoặc danh sách bước bên cạnh nội dung. Hộp thoại hẹp thì phần này tự lên trên.
+- **Context menu** trên điện thoại: `preview` hiện thẻ xem trước nội dung khi nhấn giữ, nền sau mờ đi; `material="glass"` cho menu kính. Menu trên điện thoại nay có viền ở giao diện tối (trước đây chìm vào nền).
+- **Menu**: `MenuCheckboxItem indicator="switch"` cho dòng bật, tắt một thiết lập có hiệu lực ngay.
+- **Toast**: `Toaster` đặt trong khung có khoảng cách (gap) không còn chiếm một khe trống. `toast.notification` nhận `image`. Các thông báo xếp chồng có chiều cao khác nhau không còn lộ chữ của thông báo phía sau. Đi bằng bàn phím vào vùng thông báo thì cả chồng mở ra và dừng đếm giờ; trước đây thông báo tự biến mất khi đang đọc bằng phím.
+- **Choice card**: `media` đặt hình lên đầu thẻ (chọn giao diện, chọn màu, chọn mẫu), dùng được với Radio, Checkbox và Switch.
+- **Empty state**: `EmptyStatePattern` là nền hoa văn sau icon, ảnh hoặc nhóm avatar.
+- **Sidebar**: `surface` đổi nền cả thanh (`white`, `gray`, `gray-lighter`), các mục bên trong tự đổi màu theo. Khi thu gọn, icon và logo nằm đúng giữa rail và không nhảy trong lúc trượt. Ngăn kéo trên điện thoại rộng 296. Kiểu `floating` chỉ còn lề ở trên, trái, dưới, nên thẻ rộng thêm 4.
+- **Avatar**: `AvatarFallback placeholder` có hình giữ chỗ cho người, công ty, ảnh. `AvatarBadge` thêm `status="verified"` (dấu đã xác minh) và `image` (logo công ty trên góc ảnh). Chấm `away` không còn viền nâu quanh phần khuyết.
+- **Meter**: `shape="bar"` là thanh ngang cho dung lượng, hạn mức: đổi màu và nêu tên vùng theo `zones`, có vạch `target`. Progress dùng cho việc đang chạy, Meter cho lượng đã dùng trên một giới hạn; hai component có vai trò khác nhau với trình đọc màn hình. Các block có thanh dung lượng (`app-shell-01`, `data-table-03`) đã chuyển sang Meter.
+- **App bar**: `modal` cho màn hình đầy đủ mở dạng tấm trượt; `titleAs` nhận cả component, ví dụ `DrawerTitle` để tiêu đề của thanh là tên của tấm trượt. Search bar đặt trong `accessory` thẳng hàng với tiêu đề (trước đây thụt vào hai lần).
+- **Dialog**, **Drawer**, **Resizable**: nội dung dài toàn chữ (điều khoản, bài viết) cuộn được bằng phím trên mọi trình duyệt, trước đây trên Safari phải dùng chuột. Mở bằng phím thì đọc và cuộn được ngay. Gantt chart không có nhóm và Resource schedule trống cũng cuộn ngang được bằng phím. Có thêm mục registry `scroll-focus`, tự cài cùng các component này.
+- **Color picker**: đủ mọi kiểu của Figma, không thêm thư viện.
+  - `GradientPicker` (mới): chuyển màu thẳng, tròn, quay; kéo tay nắm để đổi hướng và tâm, bấm vào thanh để thêm điểm màu; mọi thao tác kéo đều có phím và ô gõ số tương đương.
+  - `ImageFillPicker` (mới): chọn hoặc thả ảnh, cách đặt ảnh, xoay 90 độ, bảy mức chỉnh màu. Tệp gốc không bị sửa. Truyền `upload` để lưu ảnh lên máy chủ của bạn.
+  - `FillPicker`, `FillPickerPopover` (mới): ba tab Solid, Gradient, Image cho cùng một giá trị; `FillView` vẽ nền theo giá trị đó, dùng được trong Server Component. Giá trị lưu được thành JSON; hàm `fillToCss` đổi ra CSS.
+  - `ColorPicker variant` thêm `swatches`, `swatches-sm`, `preview`, `hue`, `alpha`; thêm `ColorSwatchRow` cho hàng màu có sẵn.
+  - Màn điện thoại hẹp hoặc thấp: bảng thả xuống co lại và cuộn bên trong, không còn lệch ra ngoài màn.
+  - Tab vào ô số rồi gõ thì số mới thay số cũ. Nền ô caro sau màu trong suốt giống nhau ở giao diện sáng và tối.
+  - Mục registry `color` và `fill` tách riêng, tự cài cùng.
+- **Tree view**: cho người dùng chuyển chỗ các mục, và chọn nhiều đúng nghĩa của cây.
+  - `onMove` bật chuyển chỗ bằng ba cách: kéo tay kéo, giữ Alt rồi bấm phím mũi tên, bấm tay kéo để mở menu. Chạy cả trên màn hình chạm, không thêm thư viện. Cây chỉ báo chỗ mới; bạn đổi dữ liệu, thường bằng `moveTreeItem` (mục registry `tree`, tự cài cùng). `canMove` cấm một chỗ đặt, `movable={false}` giữ một mục đứng yên.
+  - `selectionMode="multiple"`: ô của nhánh theo các mục bên trong, mới chọn một phần thì hiện dấu gạch. Khi cập nhật, cần để ý: chọn nhánh là chọn mọi mục bên trong và `selected` có cả tên nhánh; bấm hàng của nhánh chỉ mở, thu, bấm ô chọn mới chọn; trạng thái nằm ở `aria-checked` thay cho `aria-selected`. Muốn mỗi mục một ô riêng như trước thì đặt `cascade={false}`.
+  - Bấm mũi tên ở đầu nhánh chỉ mở, thu, không chọn mục. Nút, link đặt trong `trailing` làm việc của nó, không chọn mục.
+  - Đường nối liền nét và bẻ cong vào mục cuối của nhánh.
+- **Video player**: trỏ hoặc kéo trên thanh tiến độ thì hiện ảnh và giờ của chỗ đó.
+  - `thumbnails` (mới) nhận địa chỉ tệp WebVTT hoặc hàm trả về ảnh theo giây; ảnh ghép dùng được với `#xywh=x,y,rộng,cao`. Tệp chỉ tải khi cần. Không truyền thì chỉ hiện giờ.
+  - Hình theo đúng con trỏ khi kéo, trước đây nhảy từng giây. Có thêm đoạn đã tải sẵn trên thanh.
+  - Phím tắt chạy ở bất kỳ đâu trong trình phát, trước đây chỉ có tác dụng ở vài chỗ: Space hoặc K, M, F, thêm C (phụ đề), ← → (tua 5 giây).
+  - Đang phát thì thanh điều khiển ẩn sau 3 giây không động tới. Trên điện thoại, chạm lần đầu chỉ gọi thanh hiện lại; trước đây có thể bấm trúng nút đang ẩn.
+  - Phụ đề không còn bị thanh điều khiển che. Toàn màn hình thấy trọn hình (trước đây bị cắt khi màn không phải 16:9), có tooltip, và mở được trên iPhone.
+- **Resizable**: nhớ bố cục, đặt cỡ theo px, và đổi cỡ được mà không cần kéo. Không thêm thư viện.
+  - `autoSaveId` nhớ cỡ và trạng thái đóng mở trong trình duyệt. Muốn đúng ngay từ lần hiện đầu tiên thì lưu cookie bằng `onLayoutCommitted`, đọc lại bằng `parseLayout` (mục registry `resizable-layout`, tự cài cùng) rồi đưa vào `defaultLayout`.
+  - `defaultSize`, `minSize`, `maxSize`, `collapsedSize`, `step` nhận thêm "240px": thanh bên giữ nguyên bề rộng khi cửa sổ đổi cỡ. Số vẫn là phần trăm như trước.
+  - `collapsed` và `onCollapsedChange` để một nút trên trang cũng đóng mở được vùng; `defaultCollapsed` để đóng sẵn.
+  - Vùng `collapsible` thu gọn được cả bằng cách kéo quá nửa cỡ nhỏ nhất, hoặc nhấn thêm mũi tên khi đã nhỏ nhất; vùng đứng sau tay nắm cũng được (trước đây chỉ vùng đứng trước, chỉ bằng Enter).
+  - Bấm, chạm hoặc nhấn Space ở tay nắm để mở menu: dời từng bước, thu gọn, về cỡ ban đầu. Bấm đúp cũng về cỡ ban đầu.
+  - Cỡ các vùng đúng ngay trong HTML của máy chủ, trước đây nhảy một cái lúc mở trang. Vùng thu gọn về 0 được ẩn hẳn, Tab không còn vào nút nằm bên trong.
+  - Khi cập nhật, cần để ý: thẻ của vùng không còn thuộc tính `data-size`; đọc cỡ ở `aria-valuenow` của tay nắm hoặc bằng `onLayout`.
+- **Message scroller**: biết người đọc đang ở đâu, và không kéo họ khỏi chỗ đang đọc.
+  - `useMessageScrollerVisibility()` (mới) cho biết lượt đang đọc và các tin đang thấy, để làm mục lục câu hỏi hoặc đếm tin chưa đọc.
+  - `initialScroll` nhận thêm `last-anchor` (mở ở lượt hỏi đáp cuối) và `{ messageId }` (mở ở một tin). `scrollToItem` nhận `align` và trả về có tìm thấy tin hay không.
+  - `MessageScrollerButton` nhận chữ, ví dụ "3 new messages".
+  - Tải tin cũ hoặc ảnh ở tin phía trên hiện ra: tin đang đọc đứng yên, kể cả khi đang ở đầu hội thoại (trước đây bị đẩy đi) và khi trình duyệt không tự giữ chỗ (Safari trước bản 27).
+  - Kéo thanh cuộn, tìm trong trang hoặc bôi đen chữ lúc câu trả lời đang chạy thì khung không kéo về cuối nữa. Lăn chuột giữa lúc đang cuộn êm thì dừng ngay tại đó.
+  - Hội thoại hiện sẵn ở tin mới nhất ngay từ HTML của máy chủ, trước đây nhảy xuống sau khi trang chạy.
+  - Nút hoặc liên kết nằm sát mép một tin: vòng focus hiện đủ bốn cạnh, trước đây bị cắt.
+- **Message**: `MessageVideo` nhận `VideoPlayer`, tự bo góc và rộng theo khung.
+- **Tooltip**: `TooltipContent container` chọn nơi gắn tooltip, cần khi một phần trang đang ở toàn màn hình.
+- **Menu**: `MenuContent anchor` neo menu vào một chỗ khác nút mở nó.
+- **Candlestick chart**: `showVolume` thêm hàng khối lượng giao dịch dưới vùng giá, cùng trục X và tooltip. Số lấy từ `volume` của từng phiên, `volumeFormatter` đổi cách viết.
+- **Map chart**: tô màu theo 34 tỉnh, thành.
+  - `VietnamProvinceMapChart` (mới, mục registry `vietnam-province-map-chart`): mỗi tỉnh một màu theo số liệu. Khoá là mã tỉnh, thành, ví dụ "01" Hà Nội, "79" TP. Hồ Chí Minh; `scale="diverging"` cho số tăng giảm. Tooltip, phím mũi tên và bảng cho trình đọc màn hình như các bản đồ khác.
+  - `VIETNAM_PROVINCES` là danh sách mã và tên 34 tỉnh, thành, dùng được cho cả ô chọn tỉnh.
+  - `VietnamMapChart`: đường viền mới từ dữ liệu của cơ quan bản đồ Việt Nam, có các đảo nhỏ đứng riêng như Lý Sơn, Phú Quý; bong bóng tròn đều; chú thích thẳng mép bản đồ. `chartClassName` để phóng to, ví dụ `max-w-120`.
+  - Khi cập nhật, cần để ý: dữ liệu ranh giới của hai bản đồ này theo giấy phép CC BY 3.0 IGO nên phải ghi nguồn gần bản đồ, ví dụ ở `footer` của Chart card: "Ranh giới: COD-AB Việt Nam (FAO, OCHA), CC BY 3.0 IGO".
+  - Chú thích thang màu ở khung hẹp xuống dòng theo nhóm, cả ở Heatmap và World map chart. Trước đây chữ cuối thang rơi xuống dòng một mình.
+- **Chart**, **Scatter chart** và mọi biểu đồ nhận `chartClassName`: một class chiều cao như `h-80` có tác dụng ở mọi bề rộng. Trước đây khung rộng từ 480 px vẫn cao 262.
+- **Slider**, **Slider field**, **Resizable**, **List** có thao tác vuốt, **Scroll area** đặt trong **Drawer**: kéo bằng ngón tay thì chỉ thanh trượt chạy. Trước đây cả ngăn kéo chạy theo và núm dừng giữa chừng.
+- **Blocks**: thêm `forgot-password-02` (Figma Forgot password page, sidebar-version): luồng quên mật khẩu 4 bước có cột tiến trình bên trái, chấm phân trang dưới form; cột, chấm và form luôn cùng một bước. Dưới 1024 px chỉ còn form và chấm.
+- **Blocks**: `forgot-password-01` và `email-verification-01` hiện bước đầu ngay trong HTML của máy chủ; trước đây trang trắng tới khi JavaScript chạy. Hai block này không còn cần `next/navigation` và `Suspense`, nên chép sang dự án không dùng Next vẫn chạy.
+- **Color input** chỉ đọc: ô màu không còn là nút bấm mà không mở gì; chữ vẫn chọn và chép được.
+- **Màu khi trỏ chuột**, ở mọi component:
+  - Mục đang chọn vẫn là đang chọn khi trỏ vào. Trước đây tab, mục của Segmented control và Sidebar đổi sang màu của mục thường; trên ảnh tối, chữ của mục đang chọn gần như mất.
+  - Dòng đang chọn trong Select và Combobox luôn có nền.
+  - Ô, nút, thẻ bị khoá hoặc chỉ đọc không còn đổi màu. Ô đang lỗi giữ viền đỏ, ô đang focus giữ viền focus.
+  - Bộ token có thêm class `hover-off` để làm điều này cho component của bạn, cách dùng ở trang [Colors](https://healing-ui.vercel.app/docs/colors).
+- **Field**: gõ sai rồi bấm ngay nút Gửi, dòng lỗi vừa hiện không còn đẩy nút đi giữa lúc đang bấm. Trước đây cú bấm trượt ra ngoài, phải bấm lần hai. Có sẵn cho mọi form dùng `validationMode="onBlur"`.
+- **Blocks**: `form-section-01` có câu lỗi cho ngày và giờ gõ sai.
+
 ## 24/12/2026
 
 - **Blocks**: 5 block bảng dữ liệu mới, dựng theo set Table của Figma, mọi thao tác chạy thật và dùng được trên điện thoại:

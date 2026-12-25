@@ -1,22 +1,37 @@
 "use client"
 
 import * as React from "react"
+import * as ReactDOM from "react-dom"
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
-import { ChevronDownIcon, CircleWarningIcon, ClockIcon } from "@healing-icons/react"
+import { ChevronDownIcon, ClockIcon } from "@healing-icons/react"
 
-import { useLabels } from "@/registry/healing/lib/labels"
+import { useLabels, useLocale } from "@/registry/healing/lib/labels"
+import {
+  formatTime,
+  parseTime,
+  periodFirst,
+  timeFormatOf,
+  toTime,
+  useTimeText,
+  type TimeFormat,
+} from "@/registry/healing/lib/time"
 import { cn } from "@/registry/healing/lib/utils"
-import { selectTriggerVariants } from "@/registry/healing/ui/select"
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from "@/registry/healing/ui/input-group"
 
 // Time picker theo Figma Time picker 17010:24086 và .Time picker menu 17010:22117
 // (docs/mapping/time-picker.md).
-// shadcn chưa có; ô dùng chung hình với Select (selectTriggerVariants), menu là Base UI Popover chứa các cột
-// listbox Giờ, Phút (và Buổi khi 12h). Giá trị luôn là chuỗi "HH:mm" 24 giờ như <input type="time">.
-// Bàn phím (Figma A11y): ↑ ↓ đổi giá trị ngay, Home End, Tab sang cột kế, Enter xác nhận và đóng, Esc đóng và
-// trả focus về ô. Đổi giá trị không tự đóng (WCAG 3.2.2).
+// shadcn chưa có. Ô gõ được theo mẫu Date Picker Combobox của APG: ô là combobox mở một hộp thoại; khung là InputGroup, cùng
+// hình với Select. Menu là Base UI Popover chứa các cột listbox Giờ, Phút (và Buổi khi 12h). Giá trị luôn là chuỗi "HH:mm" 24 giờ.
+// Gõ: "930", "9:30", "9h30", "9 30 pm" đều hiểu; Enter hoặc rời ô thì nhận, Esc bỏ chữ đang gõ.
+// Phím: ↓ ↑ mở menu và vào cột Giờ. Trong cột: ↑ ↓ đổi giá trị ngay, Home End, gõ số để nhảy tới, Tab sang cột kế,
+// Enter xác nhận và đóng, Esc đóng; đóng thì focus về ô. Đổi giá trị không tự đóng (WCAG 3.2.2).
+// Chuột: bấm ô thì mở menu, con trỏ gõ ở lại trong ô. Màn cảm ứng: bấm ô thì vào thẳng menu, không bật bàn phím ảo.
 
 type TimePickerSize = "xs" | "sm" | "md"
-type TimeFormat = "12h" | "24h"
 
 type TimePickerLabels = {
   dialog: string
@@ -26,6 +41,8 @@ type TimePickerLabels = {
   am: string
   pm: string
   placeholder: string
+  /** Câu lỗi khi chữ gõ vào không đọc được, kèm một giờ mẫu ("09:30 AM"). */
+  invalid: (example: string) => string
 }
 
 const DEFAULT_LABELS: TimePickerLabels = {
@@ -36,25 +53,28 @@ const DEFAULT_LABELS: TimePickerLabels = {
   am: "AM",
   pm: "PM",
   placeholder: "Select time",
+  invalid: (example) => `Enter a time like ${example}`,
 }
 
 type TimePickerProps = {
   value?: string | null
   defaultValue?: string | null
-  /** Giá trị mới dạng "HH:mm" 24 giờ. */
-  onValueChange?: (value: string) => void
-  /** 12h có cột AM/PM, giờ 01 đến 12; 24h giờ 00 đến 23. Mặc định 12h (Figma). */
+  /** Giá trị mới dạng "HH:mm" 24 giờ; null khi xoá trắng ô. */
+  onValueChange?: (value: string | null) => void
+  /** 12h có cột AM/PM, giờ 01 đến 12; 24h giờ 00 đến 23. Mặc định theo ngôn ngữ của LabelsProvider; không có thì 12h (Figma). */
   format?: TimeFormat
-  /** Bước phút. Mặc định 5. */
+  /** Bước phút trong menu. Mặc định 5. Gõ tay thì nhận đúng phút đã gõ. */
   minuteStep?: number
   /** Cao ô 32, 36, 40 (Figma xs · sm · md). Mặc định md. */
   size?: TimePickerSize
   placeholder?: string
   /** Icon trước giá trị (Figma slot icon). Mặc định đồng hồ. */
   icon?: React.ReactNode
+  /** Lỗi từ form; chữ gõ vào không đọc được thì ô tự báo lỗi. */
   invalid?: boolean
   disabled?: boolean
   readOnly?: boolean
+  required?: boolean
   open?: boolean
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
@@ -62,32 +82,14 @@ type TimePickerProps = {
   id?: string
   name?: string
   className?: string
-  /** Ô mở danh sách, để form đưa focus về khi báo lỗi. */
-  ref?: React.Ref<HTMLButtonElement>
+  /** Ô gõ, để form đưa focus về khi báo lỗi. */
+  ref?: React.Ref<HTMLInputElement>
   "aria-label"?: string
   "aria-labelledby"?: string
   "aria-describedby"?: string
 }
 
-function parse(value: string | null | undefined) {
-  const m = value ? /^(\d{1,2}):(\d{2})/.exec(value) : null
-  if (!m) return null
-  const h = Number(m[1])
-  const min = Number(m[2])
-  if (h > 23 || min > 59) return null
-  return { h, min }
-}
-
 const pad = (n: number) => String(n).padStart(2, "0")
-
-/** Hiện giá trị: "09:30 AM" (12h) hoặc "09:30" (24h). */
-function formatTime(value: string | null | undefined, format: TimeFormat, labels: Pick<TimePickerLabels, "am" | "pm"> = DEFAULT_LABELS) {
-  const t = parse(value)
-  if (!t) return ""
-  if (format === "24h") return `${pad(t.h)}:${pad(t.min)}`
-  const h12 = t.h % 12 === 0 ? 12 : t.h % 12
-  return `${pad(h12)}:${pad(t.min)} ${t.h < 12 ? labels.am : labels.pm}`
-}
 
 type ColumnOption = { value: number; label: string }
 
@@ -101,7 +103,14 @@ type ColumnProps = {
 }
 
 /** Một cột: listbox có aria-label, ô đang chọn là aria-activedescendant; chọn theo focus (↑ ↓ đổi ngay). */
-function TimeColumn({ id, label, options, selected, onSelect, onConfirm }: ColumnProps) {
+function TimeColumn({
+  id,
+  label,
+  options,
+  selected,
+  onSelect,
+  onConfirm,
+}: ColumnProps) {
   const listRef = React.useRef<HTMLDivElement>(null)
   const index = options.findIndex((o) => o.value === selected)
 
@@ -110,7 +119,9 @@ function TimeColumn({ id, label, options, selected, onSelect, onConfirm }: Colum
     // Đưa ô đang chọn vào giữa cột (chỉ cuộn cột, không cuộn trang).
     const list = listRef.current
     const el = list?.querySelector<HTMLElement>(`[data-index="${index}"]`)
-    if (list && el) list.scrollTop = el.offsetTop - list.clientHeight / 2 + el.offsetHeight / 2
+    if (list && el)
+      list.scrollTop =
+        el.offsetTop - list.clientHeight / 2 + el.offsetHeight / 2
   }, [index])
 
   const move = (next: number) => {
@@ -118,7 +129,35 @@ function TimeColumn({ id, label, options, selected, onSelect, onConfirm }: Colum
     onSelect(options[((next % n) + n) % n].value)
   }
 
+  // Gõ số (hoặc chữ đầu của AM, PM) để nhảy tới: 1 rồi 2 gõ liền nhau là 12.
+  const typed = React.useRef({ text: "", at: 0 })
+  const typeahead = (key: string, at: number) => {
+    const plain = (o: ColumnOption) =>
+      o.label.toLowerCase().replace(/^0(?=\d)/, "")
+    const find = (text: string) =>
+      options.find((o) => plain(o) === text) ??
+      options.find(
+        (o) =>
+          o.label.toLowerCase().startsWith(text) || plain(o).startsWith(text)
+      )
+    const joined = at - typed.current.at < 800 ? typed.current.text + key : key
+    const found = find(joined)
+    typed.current = { text: found ? joined : key, at }
+    const target = found ?? find(key)
+    if (target) onSelect(target.value)
+  }
+
   const onKeyDown = (event: React.KeyboardEvent) => {
+    if (
+      event.key.length === 1 &&
+      event.key !== " " &&
+      !event.ctrlKey &&
+      !event.metaKey &&
+      !event.altKey
+    ) {
+      typeahead(event.key.toLowerCase(), event.timeStamp)
+      return
+    }
     switch (event.key) {
       case "ArrowDown":
         move(index < 0 ? 0 : index + 1)
@@ -153,7 +192,7 @@ function TimeColumn({ id, label, options, selected, onSelect, onConfirm }: Colum
       onKeyDown={onKeyDown}
       data-slot="time-picker-column"
       className={cn(
-        "relative flex max-h-[min(14.625rem,var(--available-height))] w-16 flex-col gap-xxs overflow-y-auto overscroll-contain p-xs outline-none [scrollbar-width:none]",
+        "relative flex max-h-[min(14.625rem,var(--available-height))] w-16 [scrollbar-width:none] flex-col gap-xxs overflow-y-auto overscroll-contain p-xs outline-none",
         "focus-visible:inset-ring-2 focus-visible:inset-ring-(--color-border-brand)"
       )}
     >
@@ -170,7 +209,7 @@ function TimeColumn({ id, label, options, selected, onSelect, onConfirm }: Colum
             className={cn(
               "flex h-9 shrink-0 cursor-pointer items-center justify-center rounded-xs text-sm tabular-nums select-none",
               isSelected
-                ? "bg-brand-solid font-semibold text-on-brand-solid forced-highlight"
+                ? "forced-highlight bg-brand-solid font-semibold text-on-brand-solid"
                 : "font-medium text-secondary hover:bg-primary-hover"
             )}
           >
@@ -182,15 +221,29 @@ function TimeColumn({ id, label, options, selected, onSelect, onConfirm }: Colum
   )
 }
 
+// Khung cùng số đo với Select: icon 16 (xs, sm) hoặc 20 (md), icon lỗi và mũi tên 16, lề phải 8, 10, 12.
+// Mở: viền brand 2 dù focus đang ở menu.
+const FRAME = [
+  "cursor-pointer data-popup-open:after:inset-ring-2 data-popup-open:after:inset-ring-(--color-border-brand)",
+  "data-popup-open:has-[[aria-invalid=true]]:after:inset-ring-(--color-border-error) data-disabled:cursor-not-allowed",
+  "has-[[readonly]]:cursor-default",
+  "[&>[data-slot=input-group-addon]]:cursor-[inherit] [&>[data-slot=input-group-error-icon]_svg]:size-4",
+]
+const END: Record<TimePickerSize, string> = {
+  xs: "pr-md",
+  sm: "pr-lg",
+  md: "pr-xl",
+}
+
 /**
- * Ô chọn giờ: bấm mở menu cột Giờ, Phút (và AM/PM). Cùng hình, cỡ với Select. Menu cách ô 4 px, bo 8,
- * viền border-secondary_alt, các cột rộng 64 ngăn bằng đường border-secondary.
+ * Ô chọn giờ: gõ thẳng ("930", "9h30", "9:30 pm") hoặc bấm mở menu cột Giờ, Phút (và AM/PM). Cùng hình, cỡ với Select.
+ * Menu cách ô 4 px, bo 8, viền border-secondary_alt, các cột rộng 64 ngăn bằng đường border-secondary.
  */
 function TimePicker({
   value: valueProp,
   defaultValue = null,
   onValueChange,
-  format = "12h",
+  format: formatProp,
   minuteStep = 5,
   size = "md",
   placeholder,
@@ -198,6 +251,7 @@ function TimePicker({
   invalid = false,
   disabled = false,
   readOnly = false,
+  required,
   open: openProp,
   defaultOpen = false,
   onOpenChange,
@@ -209,115 +263,263 @@ function TimePicker({
   ...aria
 }: TimePickerProps) {
   const labels = useLabels("time-picker", DEFAULT_LABELS, labelsProp)
+  const locale = useLocale()
+  const format = formatProp ?? timeFormatOf(locale)
   const baseId = React.useId()
   const [inner, setInner] = React.useState(defaultValue)
   const value = valueProp !== undefined ? valueProp : inner
   const [innerOpen, setInnerOpen] = React.useState(defaultOpen)
   const open = openProp !== undefined ? openProp : innerOpen
+  const change = (next: string | null) => {
+    if (valueProp === undefined) setInner(next)
+    onValueChange?.(next)
+  }
+  const inputRef = React.useRef<HTMLInputElement>(null)
+  React.useImperativeHandle(ref, () => inputRef.current!, [])
+  const field = useTimeText({
+    value,
+    format,
+    labels,
+    locale,
+    onChange: change,
+  })
+  // Chữ không đọc được: đặt câu lỗi cho ô bằng setCustomValidity, nên trình duyệt không cho gửi form và FieldError hiện được
+  // câu đó. Đặt ngay trong sự kiện vì Field đọc nó ở cùng sự kiện.
+  const report = ({ wrong }: { wrong: boolean }) => {
+    inputRef.current?.setCustomValidity(
+      wrong ? labels.invalid(formatTime("09:30", format, labels, locale)) : ""
+    )
+    return !wrong
+  }
+  React.useLayoutEffect(() => void report(field))
+  const edit = (text: string | null) => report(field.edit(text))
+  const settle = () => report(field.settle())
+  const frameRef = React.useRef<HTMLDivElement>(null)
   const popupRef = React.useRef<HTMLDivElement>(null)
+  /** Mở bằng chuột: con trỏ gõ ở lại trong ô. */
+  const stay = React.useRef(false)
 
   const setOpen = (next: boolean) => {
-    if (next && (disabled || readOnly)) return
+    if (next === open || (next && (disabled || readOnly))) return
     if (openProp === undefined) setInnerOpen(next)
     onOpenChange?.(next)
   }
+  const show = (keepInInput: boolean) => {
+    stay.current = keepInInput
+    setOpen(true)
+  }
+  const firstColumn = () =>
+    popupRef.current?.querySelector<HTMLElement>("[role=listbox]") ?? null
 
-  const t = parse(value)
-  const commit = (h: number, min: number) => {
-    const next = `${pad(h)}:${pad(min)}`
-    if (valueProp === undefined) setInner(next)
-    onValueChange?.(next)
+  // Đang gõ mà đã đọc được thì menu đi theo ngay, chưa đổi giá trị.
+  const t = parseTime(field.typed ?? value)
+  const pick = (h: number, min: number) => {
+    const next = toTime(h, min)
+    edit(null)
+    if (next !== value) change(next)
   }
 
   const hours: ColumnOption[] =
     format === "24h"
       ? Array.from({ length: 24 }, (_, h) => ({ value: h, label: pad(h) }))
-      : Array.from({ length: 12 }, (_, i) => ({ value: i + 1, label: pad(i + 1) }))
+      : Array.from({ length: 12 }, (_, i) => ({
+          value: i + 1,
+          label: pad(i + 1),
+        }))
   const step = Math.min(Math.max(Math.round(minuteStep), 1), 30)
-  const minuteValues = Array.from({ length: Math.ceil(60 / step) }, (_, i) => i * step)
+  const minuteValues = Array.from(
+    { length: Math.ceil(60 / step) },
+    (_, i) => i * step
+  )
   if (t && !minuteValues.includes(t.min)) minuteValues.push(t.min)
   minuteValues.sort((a, b) => a - b)
   const minutes = minuteValues.map((m) => ({ value: m, label: pad(m) }))
 
   const isPm = t ? t.h >= 12 : false
-  const hourSelected = t ? (format === "24h" ? t.h : t.h % 12 === 0 ? 12 : t.h % 12) : null
+  const hourSelected = t ? (format === "24h" ? t.h : t.h % 12 || 12) : null
+  const setHour = (h: number) =>
+    pick(format === "24h" ? h : (h % 12) + (isPm ? 12 : 0), t?.min ?? 0)
+  const setMinute = (min: number) => pick(t?.h ?? 0, min)
+  const setPeriod = (pm: number) =>
+    pick(((t?.h ?? 0) % 12) + (pm ? 12 : 0), t?.min ?? 0)
 
-  const setHour = (h: number) => {
-    const h24 = format === "24h" ? h : (h % 12) + (isPm ? 12 : 0)
-    commit(h24, t?.min ?? 0)
-  }
-  const setMinute = (min: number) => commit(t?.h ?? 0, min)
-  const setPeriod = (pm: number) => {
-    const h = t?.h ?? 0
-    commit((h % 12) + (pm ? 12 : 0), t?.min ?? 0)
-  }
-
-  const display = formatTime(value, format, labels)
-  const sizeIcon = size === "md" ? "size-5" : "size-4"
+  const divider = <span data-slot="time-picker-divider" aria-hidden />
+  const period =
+    format === "12h" ? (
+      <TimeColumn
+        id={`${baseId}-p`}
+        label={labels.period}
+        options={[
+          { value: 0, label: labels.am },
+          { value: 1, label: labels.pm },
+        ]}
+        selected={t ? Number(isPm) : null}
+        onSelect={setPeriod}
+        onConfirm={() => setOpen(false)}
+      />
+    ) : null
+  const before = !!period && periodFirst(locale)
 
   return (
-    <PopoverPrimitive.Root open={open} onOpenChange={(next) => setOpen(next)}>
-      <PopoverPrimitive.Trigger
-        ref={ref}
-        id={id}
+    <PopoverPrimitive.Root
+      open={open}
+      onOpenChange={(next, { reason, event }) => {
+        // Bấm lại vào chính ô không phải bấm ra ngoài: ô tự lo mở, đóng.
+        if (
+          reason === "outside-press" &&
+          frameRef.current?.contains(event.target as Node)
+        )
+          return
+        setOpen(next)
+      }}
+    >
+      <InputGroup
+        ref={frameRef}
+        size={size}
         disabled={disabled}
         data-slot="time-picker"
-        data-size={size}
-        data-readonly={readOnly ? "" : undefined}
-        aria-invalid={invalid || undefined}
-        aria-haspopup="dialog"
-        className={cn(selectTriggerVariants({ size }), "group/time-picker", className)}
-        aria-describedby={aria["aria-describedby"]}
-        // Tên = nhãn (aria-labelledby ngoài, hoặc aria-label qua span ẩn) + chữ đang hiện, để chứa chữ nhìn thấy (WCAG 2.5.3):
-        // trình đọc đọc "Giờ hẹn 09:30 AM".
-        aria-labelledby={
-          aria["aria-labelledby"]
-            ? `${aria["aria-labelledby"]} ${baseId}-value`
-            : aria["aria-label"]
-              ? `${baseId}-label ${baseId}-value`
-              : undefined
-        }
+        data-popup-open={open ? "" : undefined}
+        className={cn(FRAME, className)}
+        onMouseDown={(e) => {
+          // Bấm icon, mũi tên: giữ con trỏ gõ trong ô, không để ô mất focus rồi có lại.
+          // Bấm mở menu khi chữ đang được chọn hết: giữ nguyên phần chọn, gõ là thay luôn.
+          const input = inputRef.current!
+          const { selectionStart, selectionEnd, value } = input
+          const all =
+            document.activeElement === input &&
+            selectionStart === 0 &&
+            selectionEnd === value.length
+          if (e.target !== input || (all && !open)) e.preventDefault()
+        }}
+        onClick={(e) => {
+          if (disabled || readOnly) return
+          // Bấm nhãn: trình duyệt gửi click sang ô kèm toạ độ của nhãn. Khi đó chỉ focus, không mở menu.
+          const { clientX: x, clientY: y, detail } = e
+          const box = e.currentTarget.getBoundingClientRect()
+          const inside =
+            x >= box.left && x <= box.right && y >= box.top && y <= box.bottom
+          if (detail > 0 && !inside) return
+          const input = inputRef.current!
+          if (e.target !== input) input.focus()
+          if (open) {
+            if (e.target !== input) setOpen(false)
+            return
+          }
+          // Bấm mở menu thì chọn hết chữ, gõ là thay luôn; bấm lần nữa mới đặt con trỏ vào giữa chữ. Kéo chọn chữ thì giữ phần đã chọn.
+          if (input.selectionStart === input.selectionEnd) input.select()
+          show(!window.matchMedia("(pointer: coarse)").matches)
+        }}
       >
-        {aria["aria-label"] && !aria["aria-labelledby"] ? (
-          <span id={`${baseId}-label`} className="sr-only">
-            {aria["aria-label"]}
-          </span>
-        ) : null}
-        <span data-slot="time-picker-icon" className={cn(
-            "flex shrink-0 text-fg-quaternary [&_svg]:shrink-0",
-            size === "md" ? "[&_svg:not([class*='size-'])]:size-5" : "[&_svg:not([class*='size-'])]:size-4"
-          )}>
-          {icon ?? <ClockIcon aria-hidden className={sizeIcon} />}
-        </span>
-        <span
-          id={`${baseId}-value`}
-          data-slot="time-picker-value"
-          data-placeholder={display ? undefined : ""}
-          className="min-w-0 flex-1 truncate tabular-nums data-placeholder:text-placeholder"
+        <InputGroupAddon
+          data-slot="time-picker-icon"
+          className={
+            size === "md" ? undefined : "[&_svg:not([class*='size-'])]:size-4!"
+          }
         >
-          {display || (placeholder ?? labels.placeholder)}
-        </span>
-        <CircleWarningIcon
-          aria-hidden
-          className="hidden size-4 shrink-0 text-fg-error-secondary group-aria-invalid/time-picker:block"
+          {icon ?? <ClockIcon aria-hidden />}
+        </InputGroupAddon>
+        <PopoverPrimitive.Trigger
+          nativeButton={false}
+          id={id}
+          disabled={disabled}
+          render={
+            <InputGroupInput
+              ref={inputRef}
+              role="combobox"
+              type="text"
+              // Màn cảm ứng: chọn giờ trong menu, không bật bàn phím ảo. Bàn phím thật vẫn gõ được.
+              inputMode="none"
+              autoComplete="off"
+              spellCheck={false}
+              value={field.text}
+              placeholder={placeholder ?? labels.placeholder}
+              readOnly={readOnly}
+              required={required}
+              aria-invalid={invalid || field.wrong || undefined}
+              className="cursor-[inherit] text-ellipsis tabular-nums"
+              onChange={(e) => edit(e.target.value)}
+              onBlur={(e) => {
+                // Đổi cửa sổ trình duyệt: ô vẫn là phần tử đang focus, để yên cho gõ tiếp.
+                if (document.activeElement !== e.currentTarget) settle()
+              }}
+              // Mở, đóng do khung lo: bỏ phần bấm của nút (Enter, Space, click) mà Popover gắn vào ô.
+              onClick={(e) => e.preventBaseUIHandler()}
+              onKeyUp={(e) => e.preventBaseUIHandler()}
+              onKeyDown={(e) => {
+                e.preventBaseUIHandler()
+                if (e.nativeEvent.isComposing || e.keyCode === 229 || readOnly)
+                  return
+                if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+                  e.preventDefault()
+                  settle()
+                  if (open) firstColumn()?.focus()
+                  else show(false)
+                } else if (e.key === "Enter") {
+                  // Menu đang mở thì Enter là xác nhận, chưa gửi form. Chữ chưa thành giờ thì form tự chặn và nêu câu lỗi.
+                  if (settle() && open) e.preventDefault()
+                  setOpen(false)
+                } else if (e.key === "Tab") {
+                  // Gõ xong rồi Tab là sang ô kế: đóng menu trước khi trình duyệt chuyển focus.
+                  if (field.editing && open)
+                    ReactDOM.flushSync(() => setOpen(false))
+                } else if (e.key === "Escape" && field.editing) {
+                  // Đang gõ: Esc chỉ bỏ chữ đang gõ, không đóng Dialog bên ngoài.
+                  e.stopPropagation()
+                  e.nativeEvent.stopImmediatePropagation()
+                  edit(null)
+                  setOpen(false)
+                }
+              }}
+              {...aria}
+            />
+          }
         />
-        <ChevronDownIcon aria-hidden className="size-4 shrink-0 text-fg-quaternary" />
-      </PopoverPrimitive.Trigger>
-      {name ? <input type="hidden" name={name} value={t ? `${pad(t.h)}:${pad(t.min)}` : ""} /> : null}
+        <InputGroupAddon
+          align="inline-end"
+          aria-hidden="true"
+          className={END[size]}
+        >
+          <ChevronDownIcon className="size-4" />
+        </InputGroupAddon>
+      </InputGroup>
+      {name ? (
+        <input
+          type="hidden"
+          name={name}
+          value={value ?? ""}
+          disabled={disabled}
+        />
+      ) : null}
       <PopoverPrimitive.Portal>
-        <PopoverPrimitive.Positioner side="bottom" align="start" sideOffset={4} collisionPadding={8} className="isolate z-50">
+        <PopoverPrimitive.Positioner
+          anchor={frameRef}
+          side="bottom"
+          align="start"
+          sideOffset={4}
+          collisionPadding={8}
+          className="isolate z-50"
+        >
           <PopoverPrimitive.Popup
             data-slot="time-picker-content"
             aria-label={labels.dialog}
             ref={popupRef}
-            initialFocus={() => popupRef.current?.querySelector<HTMLElement>("[role=listbox]") ?? true}
+            initialFocus={() =>
+              stay.current ? false : (firstColumn() ?? true)
+            }
+            finalFocus={() =>
+              popupRef.current?.contains(document.activeElement)
+                ? inputRef.current
+                : false
+            }
             className={cn(
               "flex origin-(--transform-origin) rounded-lg bg-primary text-primary shadow-lg inset-ring inset-ring-(--color-border-secondary-alt) outline-none",
               "transition-[opacity,scale] duration-100 motion-reduce:transition-none",
-              "data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0",
+              "data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0",
               "*:data-[slot=time-picker-divider]:w-px *:data-[slot=time-picker-divider]:self-stretch *:data-[slot=time-picker-divider]:bg-(--color-border-secondary)"
             )}
           >
+            {before ? period : null}
+            {before ? divider : null}
             <TimeColumn
               id={`${baseId}-h`}
               label={labels.hours}
@@ -326,7 +528,7 @@ function TimePicker({
               onSelect={setHour}
               onConfirm={() => setOpen(false)}
             />
-            <span data-slot="time-picker-divider" aria-hidden />
+            {divider}
             <TimeColumn
               id={`${baseId}-m`}
               label={labels.minutes}
@@ -335,22 +537,8 @@ function TimePicker({
               onSelect={setMinute}
               onConfirm={() => setOpen(false)}
             />
-            {format === "12h" ? (
-              <>
-                <span data-slot="time-picker-divider" aria-hidden />
-                <TimeColumn
-                  id={`${baseId}-p`}
-                  label={labels.period}
-                  options={[
-                    { value: 0, label: labels.am },
-                    { value: 1, label: labels.pm },
-                  ]}
-                  selected={t ? Number(isPm) : null}
-                  onSelect={setPeriod}
-                  onConfirm={() => setOpen(false)}
-                />
-              </>
-            ) : null}
+            {period && !before ? divider : null}
+            {before ? null : period}
           </PopoverPrimitive.Popup>
         </PopoverPrimitive.Positioner>
       </PopoverPrimitive.Portal>

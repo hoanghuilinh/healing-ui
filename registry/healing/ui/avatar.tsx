@@ -9,7 +9,7 @@ import { cn } from "@/registry/healing/lib/utils"
 
 // Avatar theo Figma 14237:8818 (docs/mapping/avatar.md).
 // Ba set status (bottom, top, icon) gộp thành AvatarBadge như shadcn; Avatar empty icon là AvatarFallback
-// không có chữ; Avatar profile photo là size 4xl, 5xl, 6xl.
+// không có chữ (placeholder person, company, image); Avatar profile photo là size 4xl, 5xl, 6xl.
 // Số đo theo size đặt bằng biến CSS trên gốc để phần con dùng chung:
 // --avatar-radius (bo góc lớp nền), --avatar-inset (khoảng viền ngoài, shape rounded), --avatar-status (khung status Figma).
 
@@ -112,17 +112,45 @@ function AvatarImage({ className, ...props }: AvatarPrimitive.Image.Props) {
   )
 }
 
-/** Hình người giữ chỗ (Avatar empty icon, avatar-placeholder): vẽ lại hai Ellipse của Figma, màu fg-tertiary. */
-function AvatarPlaceholder() {
-  return (
-    <svg viewBox="0 0 40 40" aria-hidden="true" className="size-full fill-current text-fg-tertiary">
+type AvatarPlaceholder = "person" | "company" | "image"
+
+/** Ô cửa sổ 4x4 bo 0.5 của hình công ty. */
+const pane = (x: number, y: number) =>
+  `M${x + 0.5} ${y}h3a.5.5 0 0 1 .5.5v3a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-3a.5.5 0 0 1 .5-.5Z`
+
+/** Hai toà nhà cắt ở đáy khung, cửa sổ là lỗ (evenodd) nên nền màu nào cũng đúng. */
+const COMPANY_PATH = [
+  "M5 40V17.79a2 2 0 0 1 2-2h8V10a2 2 0 0 1 2-2h15a2 2 0 0 1 2 2v30Z",
+  ...[20, 27, 34].map((y) => pane(9, y)),
+  ...[12.21, 19.21, 26.21, 33.21].flatMap((y) => [pane(19, y), pane(26, y)]),
+].join("")
+
+/** Hình giữ chỗ trong khung 40 của Figma (Avatar empty icon), màu fg-tertiary. */
+const PLACEHOLDER: Record<AvatarPlaceholder, React.ReactNode> = {
+  person: (
+    <>
       <circle cx="20" cy="16" r="8" />
       <ellipse cx="20" cy="43" rx="16" ry="16" />
-    </svg>
-  )
+    </>
+  ),
+  company: <path fillRule="evenodd" d={COMPANY_PATH} />,
+  image: (
+    <>
+      <path
+        fillRule="evenodd"
+        d="M13.93 30h12.14A3.93 3.93 0 0 0 30 26.07V13.93A3.93 3.93 0 0 0 26.07 10H13.93A3.93 3.93 0 0 0 10 13.93v12.14A3.93 3.93 0 0 0 13.93 30Zm-1.79-3.93c0 .38.12.73.32 1.02l7.98-7.97a3.93 3.93 0 0 1 5.55 0l1.87 1.86v-7.05c0-.99-.8-1.79-1.79-1.79H13.93c-.99 0-1.79.8-1.79 1.79Z"
+      />
+      <circle cx="16.07" cy="17.5" r="1.79" />
+    </>
+  ),
 }
 
-function AvatarFallback({ className, children, ...props }: AvatarPrimitive.Fallback.Props) {
+type AvatarFallbackProps = AvatarPrimitive.Fallback.Props & {
+  /** Hình giữ chỗ khi không có chữ: person (người) · company (công ty, tổ chức) · image (ảnh chưa tải hoặc lỗi). Mặc định person. */
+  placeholder?: AvatarPlaceholder
+}
+
+function AvatarFallback({ className, children, placeholder = "person", ...props }: AvatarFallbackProps) {
   const { color, size } = React.useContext(AvatarContext)
   const empty = children == null || children === ""
   // Khung 16 px chỉ vừa một chữ, như Figma.
@@ -130,6 +158,7 @@ function AvatarFallback({ className, children, ...props }: AvatarPrimitive.Fallb
   return (
     <AvatarPrimitive.Fallback
       data-slot="avatar-fallback"
+      data-placeholder={empty ? placeholder : undefined}
       className={cn(
         "flex size-full items-center justify-center overflow-hidden rounded-(--avatar-radius) font-medium forced-edge",
         FALLBACK_COLOR[empty ? "gray" : color],
@@ -137,12 +166,18 @@ function AvatarFallback({ className, children, ...props }: AvatarPrimitive.Fallb
       )}
       {...props}
     >
-      {empty ? <AvatarPlaceholder /> : initials}
+      {empty ? (
+        <svg viewBox="0 0 40 40" aria-hidden="true" className="size-full fill-current text-fg-tertiary">
+          {PLACEHOLDER[placeholder]}
+        </svg>
+      ) : (
+        initials
+      )}
     </AvatarPrimitive.Fallback>
   )
 }
 
-type AvatarStatus = "online" | "offline" | "busy" | "away" | "notification"
+type AvatarStatus = "online" | "offline" | "busy" | "away" | "notification" | "verified"
 type AvatarBadgeColor = "blue" | "violet" | "green" | "gray" | "red"
 
 const BADGE_COLOR: Record<AvatarBadgeColor, string> = {
@@ -154,7 +189,7 @@ const BADGE_COLOR: Record<AvatarBadgeColor, string> = {
 }
 
 // Chấm status theo Figma (khung status 32): vòng bg-primary 20, chấm 12 (notification: vòng 16, chấm 12).
-const STATUS_DOT: Record<AvatarStatus, string> = {
+const STATUS_DOT: Record<Exclude<AvatarStatus, "verified">, string> = {
   online: "bg-fg-success-secondary",
   offline: "bg-primary inset-ring-[calc(var(--avatar-status)*2/32)] inset-ring-utility-neutral-500",
   busy: "bg-fg-error-secondary",
@@ -169,11 +204,34 @@ const LABELS: Record<AvatarStatus, string> = {
   busy: "Busy",
   away: "Away",
   notification: "New notification",
+  verified: "Verified",
+}
+
+/** Con dấu răng cưa của Figma (status top, verified) trong khung status 32: viền bg-primary 2 ở ngoài, dấu 23, dấu tích trắng 10. */
+function VerifiedSeal() {
+  return (
+    <svg viewBox="0 0 32 32" aria-hidden="true" className="size-full">
+      <path
+        strokeLinejoin="round"
+        className="fill-utility-blue-500 stroke-(--color-bg-primary) stroke-4 [paint-order:stroke]"
+        d="M19.93 7.51a1 1 0 0 1-.71-.29l-2.51-2.51a1 1 0 0 0-1.42 0l-2.51 2.51a1 1 0 0 1-.71.29H8.51a1 1 0 0 0-1 1v3.56a1 1 0 0 1-.29.71l-2.51 2.51a1 1 0 0 0 0 1.42l2.51 2.51a1 1 0 0 1 .29.71v3.56a1 1 0 0 0 1 1h3.56a1 1 0 0 1 .71.29l2.51 2.51a1 1 0 0 0 1.42 0l2.51-2.51a1 1 0 0 1 .71-.29h3.56a1 1 0 0 0 1-1v-3.56a1 1 0 0 1 .29-.71l2.51-2.51a1 1 0 0 0 0-1.42l-2.51-2.51a1 1 0 0 1-.29-.71V8.51a1 1 0 0 0-1-1Z"
+      />
+      <path
+        className="fill-fg-white"
+        d="M20.64 11.7a.94.94 0 0 0-1.32.17L14.7 18.03l-2.06-2.35a.94.94 0 0 0-1.4 1.29l2.81 3.21a.94.94 0 0 0 1.44-.05l5.31-7.08a.94.94 0 0 0-.16-1.35Z"
+      />
+    </svg>
+  )
 }
 
 type AvatarBadgeProps = React.ComponentProps<"span"> & {
-  /** Chấm trạng thái. Bỏ trống thì badge chứa icon (children), ví dụ verified, pin. */
+  /** Chấm trạng thái, hoặc verified (con dấu đã xác minh). Bỏ trống thì badge chứa icon (children), ví dụ ghim, yêu thích. */
   status?: AvatarStatus
+  /**
+   * Logo hay ảnh nhỏ thay icon (status bottom company của Figma), ví dụ logo công ty người đó làm việc: img, Image hoặc svg.
+   * Khung trắng ở cả nền tối để logo nền trong suốt vẫn rõ. Để alt="" và ghi tên ở label.
+   */
+  image?: React.ReactNode
   /** Góc đặt badge: bottom (mặc định, như shadcn) hoặc top. */
   position?: "top" | "bottom"
   /** Màu nền badge icon (status top của Figma). Mặc định blue (verified). */
@@ -185,12 +243,23 @@ type AvatarBadgeProps = React.ComponentProps<"span"> & {
   label?: string
 }
 
-function AvatarBadge({ className, status, position = "bottom", color = "blue", label, children, ...props }: AvatarBadgeProps) {
+function AvatarBadge({
+  className,
+  status,
+  position = "bottom",
+  color = "blue",
+  label,
+  image,
+  children,
+  ...props
+}: AvatarBadgeProps) {
   const { shape } = React.useContext(AvatarContext)
   const labels = useLabels("avatar", LABELS)
   const name = label ?? (status ? labels[status] : undefined)
   const a11y = name ? { role: "img", "aria-label": name } : { "aria-hidden": true as const }
-  const isDot = status !== undefined
+  const seal = status === "verified"
+  const dot = seal ? undefined : status
+  const logo = status === undefined && image != null
   return (
     <span
       data-slot="avatar-badge"
@@ -198,32 +267,41 @@ function AvatarBadge({ className, status, position = "bottom", color = "blue", l
       data-status={status}
       {...a11y}
       className={cn(
-        "absolute z-10 inline-flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-primary",
+        "absolute z-10 inline-flex -translate-x-1/2 -translate-y-1/2 items-center justify-center",
+        !seal && "rounded-full bg-primary",
         // Tâm badge: bottom nằm trên đường chéo 45 độ của hình tròn (85.36%), rounded lùi về góc; top như Figma.
         position === "top"
           ? "top-[17.2%] left-[82.8%]"
           : shape === "circle"
             ? "top-[85.36%] left-[85.36%]"
             : "top-[calc(100%-var(--avatar-status)*0.28)] left-[calc(100%-var(--avatar-status)*0.28)]",
-        isDot
-          ? status === "notification"
-            ? "size-[calc(var(--avatar-status)*16/32)] p-[calc(var(--avatar-status)*2/32)]"
-            : "size-[calc(var(--avatar-status)*20/32)] p-[calc(var(--avatar-status)*4/32)]"
-          : "size-[calc(var(--avatar-status)*28/32)] p-[calc(var(--avatar-status)*2/32)]",
+        seal
+          ? "size-(--avatar-status)"
+          : logo
+            ? "size-[calc(var(--avatar-status)*20/32)] bg-fg-white p-[calc(var(--avatar-status)*1.43/32)]"
+            : dot === undefined
+              ? "size-[calc(var(--avatar-status)*28/32)] p-[calc(var(--avatar-status)*2/32)]"
+              : dot === "notification"
+                ? "size-[calc(var(--avatar-status)*16/32)] p-[calc(var(--avatar-status)*2/32)]"
+                : "size-[calc(var(--avatar-status)*20/32)] p-[calc(var(--avatar-status)*4/32)]",
         className
       )}
       {...props}
     >
-      {isDot ? (
+      {seal ? (
+        <VerifiedSeal />
+      ) : logo ? (
+        <span className="block size-full overflow-hidden rounded-full [&>*]:size-full [&>img]:object-cover">{image}</span>
+      ) : dot !== undefined ? (
         <span
           className={cn(
             "relative block size-full overflow-hidden rounded-full",
-            STATUS_DOT[status],
-            // busy: vạch trắng 6x2 trên chấm 12; away: khuyết hình trăng (hình tròn 8 nền bg-primary ở góc trên trái).
-            status === "busy" &&
+            STATUS_DOT[dot],
+            // busy: vạch trắng 6x2 trên chấm 12; away: khuyết hình trăng (hình tròn 8 ở góc trên trái, cắt bằng mask nên mép không lem màu).
+            dot === "busy" &&
               "after:absolute after:top-[41.67%] after:left-1/4 after:h-[16.67%] after:w-1/2 after:rounded-full after:bg-fg-white after:content-[''] forced-colors:after:bg-[Canvas]!",
-            status === "away" &&
-              "after:absolute after:-top-[16.67%] after:-left-[16.67%] after:size-2/3 after:rounded-full after:bg-primary after:content-['']"
+            dot === "away" &&
+              "[mask-image:radial-gradient(circle_closest-side_at_16.67%_16.67%,transparent_194%,black_206%)]"
           )}
         />
       ) : (
@@ -241,4 +319,14 @@ function AvatarBadge({ className, status, position = "bottom", color = "blue", l
 }
 
 export { AvatarGroupContext, Avatar, AvatarImage, AvatarFallback, AvatarBadge, avatarVariants }
-export type { AvatarProps, AvatarBadgeProps, AvatarSize, AvatarShape, AvatarColor, AvatarStatus, AvatarBadgeColor }
+export type {
+  AvatarProps,
+  AvatarFallbackProps,
+  AvatarBadgeProps,
+  AvatarSize,
+  AvatarShape,
+  AvatarColor,
+  AvatarPlaceholder,
+  AvatarStatus,
+  AvatarBadgeColor,
+}

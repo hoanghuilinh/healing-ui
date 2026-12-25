@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 // Badge icon của Figma (status top) là icon fill.
-import { BadgeCheckIcon, PinTack2Icon, PlusIcon, StarIcon, XmarkIcon } from "@healing-icons/react/fill"
+import { PinTack2Icon, PlusIcon, StarIcon, XmarkIcon } from "@healing-icons/react/fill"
 
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
@@ -13,6 +14,7 @@ export const metadata: Metadata = { title: "Avatar" }
 const SIZES = ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "4xl", "5xl", "6xl"] as const
 const COLORS = ["gray", "brand", "sky", "blue", "indigo", "purple", "pink", "orange"] as const
 const STATUSES = ["online", "offline", "busy", "away"] as const
+const LINK = "text-brand-secondary underline underline-offset-2"
 
 const AVATAR_PROPS = [
   ["size", "2xs · xs · sm · md · lg · xl · 2xl · 3xl · 4xl · 5xl · 6xl: 16, 20, 24, 32, 40, 48, 56, 64, 72, 96, 160 px", "md"],
@@ -27,16 +29,18 @@ const IMAGE_PROPS = [
 ] as const
 
 const FALLBACK_PROPS = [
-  ["children", "chữ viết tắt (initials). Bỏ trống thì hiện hình người giữ chỗ", "hình người"],
+  ["children", "chữ viết tắt (initials). Bỏ trống thì hiện hình giữ chỗ", "hình giữ chỗ"],
+  ["placeholder", "hình giữ chỗ khi không có chữ: person (người) · company (công ty, tổ chức) · image (ảnh chưa tải hoặc lỗi)", "person"],
   ["delay", "số ms chờ trước khi hiện, tránh nháy khi ảnh tải nhanh", "0"],
 ] as const
 
 const BADGE_PROPS = [
-  ["status", "online · offline · busy · away · notification: chấm trạng thái. Bỏ trống thì badge chứa icon (children)", "không có"],
+  ["status", "online · offline · busy · away · notification: chấm trạng thái; verified: con dấu đã xác minh. Bỏ trống thì badge chứa icon (children) hoặc logo (image)", "không có"],
+  ["image", "logo hay ảnh nhỏ thay icon (img, Image, svg), ví dụ logo công ty; khung trắng, ảnh phủ kín hình tròn. Để alt=\"\" và ghi tên ở label", "không có"],
   ["position", "bottom (góc dưới phải) · top (góc trên phải)", "bottom"],
   ["color", "blue · violet · green · gray · red: nền badge icon", "blue"],
-  ["label", "tên đọc cho trình đọc màn hình (role img). Status có sẵn tên tiếng Việt; \"\" để ẩn", "theo status"],
-  ["children", "icon từ @healing-icons/react khi không có status (verified, pin...)", "không có"],
+  ["label", "tên đọc cho trình đọc màn hình (role img). Status có sẵn tên (Online, Verified...), đổi ngôn ngữ bằng LabelsProvider; \"\" để ẩn", "theo status"],
+  ["children", "icon từ @healing-icons/react khi không có status và image (ghim, yêu thích, thêm, bỏ)", "không có"],
 ] as const
 
 const CODE = `import { Avatar, AvatarBadge, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
@@ -49,8 +53,8 @@ const CODE = `import { Avatar, AvatarBadge, AvatarFallback, AvatarImage } from "
 
 const COMPOSITION = `Avatar (size, shape, color)
 ├── AvatarImage
-├── AvatarFallback (chữ viết tắt hoặc hình người)
-└── AvatarBadge (status hoặc icon; position bottom, top)`
+├── AvatarFallback (chữ viết tắt hoặc hình giữ chỗ)
+└── AvatarBadge (status, icon hoặc logo; position bottom, top)`
 
 const COMPARE: readonly ComparisonItem[] = [
   ["avatar", "ảnh, chữ viết tắt hoặc hình người đại diện cho một người, một tổ chức."],
@@ -66,9 +70,9 @@ export default function AvatarPage() {
       figmaNodeId="14237-8818"
       description={
         <p>
-          Hình đại diện của một người hay tổ chức: ảnh, chữ viết tắt (initials) hoặc hình người giữ chỗ khi chưa có ảnh. Mười
-          một cỡ từ 16 đến 160 px, hai hình tròn và vuông bo góc. Ảnh lỗi hoặc đang tải thì tự hiện fallback. Thêm chấm trạng
-          thái (online, bận) hoặc icon (đã xác minh, ghim) bằng AvatarBadge.
+          Hình đại diện của một người hay tổ chức: ảnh, chữ viết tắt (initials) hoặc hình giữ chỗ (người, công ty, ảnh) khi
+          chưa có ảnh. Mười một cỡ từ 16 đến 160 px, hai hình tròn và vuông bo góc. Ảnh lỗi hoặc đang tải thì tự hiện fallback.
+          Thêm chấm trạng thái (online, bận), dấu đã xác minh, icon (ghim, yêu thích) hoặc logo công ty bằng AvatarBadge.
         </p>
       }
       usage={CODE}
@@ -78,7 +82,8 @@ export default function AvatarPage() {
           <li>AvatarImage là thẻ img: luôn có alt. Tên người đã ghi ngay cạnh avatar thì đặt alt=&quot;&quot; để trình đọc không đọc hai lần.</li>
           <li>Chỉ có chữ viết tắt (không ảnh): đặt role=&quot;img&quot; và aria-label tên đầy đủ trên Avatar để trình đọc đọc &quot;Hoàng Linh&quot; thay vì &quot;H L&quot;. Màu fallback chỉ để trang trí.</li>
           <li>Base UI chỉ hiện ảnh khi đã tải xong; lỗi hoặc chậm thì hiện AvatarFallback, không có ảnh vỡ.</li>
-          <li>AvatarBadge có status là role=&quot;img&quot; với tên trạng thái (&quot;Online&quot;); badge icon cần label, không có label thì ẩn khỏi trình đọc.</li>
+          <li>Hình giữ chỗ là trang trí, trình đọc bỏ qua: không có tên người, tên công ty ngay cạnh thì đặt role=&quot;img&quot; và aria-label trên Avatar.</li>
+          <li>AvatarBadge có status là role=&quot;img&quot; với tên trạng thái (&quot;Online&quot;, &quot;Verified&quot;); badge icon và logo cần label, không có label thì ẩn khỏi trình đọc.</li>
           <li>Trạng thái không chỉ dựa vào màu: busy có vạch ngang, away hình trăng khuyết, offline là vòng rỗng.</li>
           <li>Avatar không nhận focus. Bấm được (mở menu tài khoản) thì đặt trong Button hoặc làm trigger của Menu, tên nút là tên người.</li>
         </>
@@ -86,7 +91,7 @@ export default function AvatarPage() {
       comparison={<ComparisonList current="avatar" items={COMPARE} />}
       examples={
         <>
-          <Section level={3} id="content" title="Ảnh, chữ viết tắt, hình người" note="Ảnh tải lỗi thì hiện AvatarFallback. Fallback không có chữ thì hiện hình người (Figma Avatar empty icon).">
+          <Section level={3} id="content" title="Ảnh, chữ viết tắt, hình giữ chỗ" note="Ảnh tải lỗi thì hiện AvatarFallback. Fallback không có chữ thì hiện hình giữ chỗ, chọn bằng placeholder: person (mặc định), company, image (Figma Avatar empty icon).">
             <div className="flex flex-wrap items-center gap-md">
               <Avatar size="lg">
                 <AvatarImage src="/examples/avatar-1.svg" alt="Ảnh của An" />
@@ -98,6 +103,12 @@ export default function AvatarPage() {
               </Avatar>
               <Avatar size="lg">
                 <AvatarFallback />
+              </Avatar>
+              <Avatar size="lg" shape="rounded">
+                <AvatarFallback placeholder="company" />
+              </Avatar>
+              <Avatar size="lg" shape="rounded">
+                <AvatarFallback placeholder="image" />
               </Avatar>
             </div>
           </Section>
@@ -142,7 +153,7 @@ export default function AvatarPage() {
             </div>
           </Section>
 
-          <Section level={3} id="status" title="Trạng thái" note="AvatarBadge status: online, offline, busy, away ở góc dưới; notification thường đặt position top.">
+          <Section level={3} id="status" title="Trạng thái" note="AvatarBadge status: online, offline, busy, away ở góc dưới; notification thường đặt position top. Logo công ty của người đó: truyền ảnh vào image và ghi label.">
             <div className="flex flex-wrap items-center gap-xl">
               {STATUSES.map((status) => (
                 <Avatar key={status} size="xl">
@@ -161,17 +172,21 @@ export default function AvatarPage() {
                 <AvatarFallback>DM</AvatarFallback>
                 <AvatarBadge status="notification" position="top" />
               </Avatar>
+              <Avatar size="xl">
+                <AvatarImage src="/examples/avatar-2.svg" alt="" />
+                <AvatarFallback>CH</AvatarFallback>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <AvatarBadge label="Healing Studio" image={<img src="/examples/logo.svg" alt="" />} />
+              </Avatar>
             </div>
           </Section>
 
-          <Section level={3} id="badge-icon" title="Badge icon" note="Figma Avatar status top: verified, pin, favorite, add, remove. Đặt icon làm children, chọn color, ghi label.">
+          <Section level={3} id="badge-icon" title="Badge icon" note="Figma Avatar status top. Đã xác minh: status verified (con dấu, có sẵn tên đọc). Ghim, yêu thích, thêm, bỏ: đặt icon làm children, chọn color, ghi label.">
             <div className="flex flex-wrap items-center gap-xl">
               <Avatar size="2xl">
                 <AvatarImage src="/examples/avatar-1.svg" alt="Ảnh của An" />
                 <AvatarFallback>AN</AvatarFallback>
-                <AvatarBadge position="top" label="Đã xác minh">
-                  <BadgeCheckIcon />
-                </AvatarBadge>
+                <AvatarBadge status="verified" position="top" />
               </Avatar>
               <Avatar size="2xl">
                 <AvatarImage src="/examples/avatar-2.svg" alt="Ảnh của Chi" />
@@ -230,9 +245,7 @@ export default function AvatarPage() {
               <Avatar size="4xl">
                 <AvatarImage src="/examples/avatar-2.svg" alt="Ảnh hồ sơ cỡ nhỏ" />
                 <AvatarFallback>HL</AvatarFallback>
-                <AvatarBadge position="top" label="Đã xác minh">
-                  <BadgeCheckIcon />
-                </AvatarBadge>
+                <AvatarBadge status="verified" position="top" />
               </Avatar>
               <Avatar size="5xl">
                 <AvatarImage src="/examples/avatar-2.svg" alt="Ảnh hồ sơ cỡ vừa" />
@@ -255,18 +268,24 @@ export default function AvatarPage() {
         <>
           <li>size 11 cỡ (2xs đến 6xl) theo Figma; shadcn có sm, default, lg.</li>
           <li>Thêm shape (circle, rounded) và color cho fallback.</li>
-          <li>AvatarFallback không có chữ thì hiện hình người giữ chỗ.</li>
-          <li>AvatarBadge có status (online, offline, busy, away, notification), position (bottom, top), color và label; shadcn chỉ là span tự tô màu.</li>
-          <li>AvatarGroup, AvatarGroupCount làm sau (Avatar group, P2).</li>
+          <li>AvatarFallback không có chữ thì hiện hình giữ chỗ (placeholder person, company, image).</li>
+          <li>AvatarBadge có status (online, offline, busy, away, notification, verified), image (logo), position (bottom, top), color và label; shadcn chỉ là span tự tô màu.</li>
+          <li>
+            AvatarGroup, AvatarGroupCount nằm ở tệp riêng, thêm nút mời người và danh sách cho trình đọc: xem{" "}
+            <Link href="/docs/components/avatar-group" className={LINK}>
+              Avatar group
+            </Link>
+            .
+          </li>
         </>
       }
       shadcnMap={AVATAR_SHADCN_MAP}
       figmaDiff={
         <>
-          <li>Ba set Avatar status bottom, top, icon gộp vào AvatarBadge; Avatar empty icon (avatar-placeholder) là AvatarFallback không có chữ.</li>
+          <li>Ba set Avatar status bottom, top, icon gộp vào AvatarBadge; Avatar empty icon là AvatarFallback không có chữ, chọn hình bằng placeholder.</li>
           <li>content image, initials, placeholder không là prop: do có AvatarImage, có chữ hay không quyết định.</li>
           <li>Avatar profile photo là size 4xl, 5xl, 6xl (không có component riêng).</li>
-          <li>Chưa làm: lớp phản chiếu (Reflection) trên chấm status, company logomark, company-placeholder và image-placeholder (dùng AvatarFallback với icon tự chọn).</li>
+          <li>Chấm trạng thái vẽ phẳng: bỏ lớp phản chiếu (Reflection) và bóng 3% của Figma, vì ở chấm 3 đến 12 px hai lớp đó chỉ làm màu trạng thái nhạt đi.</li>
         </>
       }
     />

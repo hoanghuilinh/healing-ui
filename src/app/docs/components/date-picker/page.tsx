@@ -36,8 +36,8 @@ const PROPS = [
   ["placeholder", "chữ khi chưa chọn", '"Select date" · "Select dates"'],
   [
     "presets",
-    "range: cột khoảng định sẵn (desktop); false ẩn, mảng { label, range(today) } thay danh sách",
-    "true",
+    "range: cột khoảng định sẵn, dưới 1024 là Select; false ẩn, mảng { label, range(today) } thay danh sách. Sheet: truyền vào thì là hàng chip",
+    "true, sheet không có",
   ],
   [
     "showPresetName",
@@ -50,8 +50,23 @@ const PROPS = [
     "",
   ],
   ["hasEvent", "hàm (date) => boolean: ngày có chấm sự kiện", ""],
-  ["isDateDisabled", "hàm (date) => boolean: ngày không chọn được", ""],
-  ["disabled", "khoá nút mở", "false"],
+  [
+    "isDateDisabled",
+    "hàm (date) => boolean: ngày không chọn được; gõ tay ngày đó thì ô báo lỗi, Apply khoá",
+    "",
+  ],
+  [
+    "fromYear, toYear",
+    "khoảng năm xem và chọn được, cũng là khoảng cuộn của sheet",
+    "hôm nay -100, +10",
+  ],
+  [
+    "name",
+    "single: tên khi gửi form, giá trị 2026-10-08, có times thì 2026-10-08T10:30",
+    "",
+  ],
+  ["startName, endName", "range: tên khi gửi form của ngày đầu, ngày cuối", ""],
+  ["disabled", "khoá nút mở, form không gửi ngày", "false"],
   ["open, defaultOpen, onOpenChange", "điều khiển lịch nổi", ""],
   ["ref", "nút mở, để form đưa focus về khi báo lỗi", ""],
   [
@@ -76,7 +91,10 @@ const COMPOSITION = `DatePicker (mode, size)
     ├── Calendar (range desktop: 2 tháng)
     ├── cột giờ Available times (times): Time slot group; mobile là Select
     ├── single: ô gõ ngày MM/DD/YYYY + nút Today
-    └── chân: [ô từ – ô đến] · Cancel · Apply`
+    └── chân: [ô từ – ô đến] · Cancel · Apply
+presentation="sheet": Drawer type sheet
+├── single: Calendar ⇄ bước Select month (Wheel picker) · Cancel · Apply
+└── range: hàng Chip (presets) · các tháng xếp dọc, cuộn được · khoảng đang chọn, số ngày · Apply`
 
 const COMPARE: readonly ComparisonItem[] = [
   [
@@ -120,6 +138,12 @@ export default function DatePickerPage() {
           <li>
             Chọn trong lịch chưa đổi giá trị: Apply mới đổi, Cancel hoặc Esc giữ
             nguyên. Preset là nút có aria-pressed.
+          </li>
+          <li>
+            Sheet: bấm tháng hoặc năm thì sang bước Select month, focus vào đúng
+            cột đó (spinbutton); Cancel, Apply đưa focus về nút vừa bấm. Luôn có
+            nút Close ở đầu sheet, không chỉ vuốt để đóng. Chân range đọc lại
+            khoảng ngày mỗi khi đổi (aria-live).
           </li>
         </>
       }
@@ -170,7 +194,7 @@ export default function DatePickerPage() {
             level={3}
             id="sheet"
             title="Sheet"
-            note="presentation sheet (Figma Date picker sheet): Bottom sheet cho di động, nút lg; range có chân tóm tắt khoảng và số ngày."
+            note="presentation sheet (Figma Date picker sheet): Bottom sheet cho di động. Một ngày: bấm tháng hoặc năm để cuộn chọn. Range: các tháng cuộn liền nhau, chân ghi khoảng và số ngày; presets là hàng chip."
           >
             <DatePickerSheetDemo />
           </Section>
@@ -213,10 +237,13 @@ export default function DatePickerPage() {
             (19029:15585) là một component, chọn khung bằng presentation.
           </li>
           <li>
-            Sheet range: Figma xếp nhiều tháng cuộn dọc (header static); code
-            một tháng có nút chuyển tháng; sheet single cao 506 (Figma 540, lịch
-            md 280 giữ nguyên thay vì giãn theo bề ngang). Chưa có type
-            month-year (Wheel picker): ô chọn tháng, năm của lịch là listbox.
+            Sheet: chiều cao Figma gồm 34 px vùng an toàn của iPhone, code cộng
+            vùng này theo máy. Type month-year là một bước của sheet single (bấm
+            tháng hoặc năm trên đầu lịch), không phải một mode riêng.
+          </li>
+          <li>
+            Sheet range có thêm hàng chip khi truyền presets (Figma chưa vẽ), và
+            chân nhắc Select end date khi mới có ngày đầu.
           </li>
           <li>
             Ô gõ ngày là Date input (16821:13235): gõ liền MM/DD/YYYY trong một

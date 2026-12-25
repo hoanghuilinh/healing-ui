@@ -1,5 +1,8 @@
 import { expect, test } from "@playwright/test"
 
+import { background, token } from "./colors"
+import { settled } from "./settled"
+
 // Drawer (docs/mapping/drawer.md): rộng theo size, dính cạnh phải, header cao 92; dialog có tên; Esc đóng, focus về nút mở.
 
 const PAGE = "/docs/components/drawer"
@@ -124,4 +127,177 @@ test("bottom sheet: tay nắm 36x5, bo trên 20, header lề 16, chân 77; actio
   await page.keyboard.press("Enter")
   await expect(as).toHaveCount(0)
   await expect(page.getByText("Đã chọn: Delete project")).toBeVisible()
+})
+
+test("sheet: các kiểu phần đầu đo theo Figma, nút X theo từng kiểu", async ({ page }) => {
+  await page.setViewportSize({ width: 393, height: 852 })
+  await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
+  const open = async (button: string, title: string) => {
+    await section(page, "sheet-header").getByRole("button", { name: button }).click()
+    const dlg = page.getByRole("dialog", { name: title })
+    await settled(dlg)
+    const box = async (slot: string) => {
+      const b = (await dlg.locator(`[data-slot=${slot}]`).first().boundingBox())!
+      return { x: Math.round(b.x), y: Math.round(b.y), w: Math.round(b.width), h: Math.round(b.height) }
+    }
+    return { dlg, box, header: await box("drawer-header"), close: dlg.getByRole("button", { name: "Close" }) }
+  }
+
+  // centered: Huỷ và Xong hai bên thay cho nút X, tiêu đề đúng giữa sheet dù hai nút rộng khác nhau.
+  const centered = await open("Tiêu đề giữa", "Đổi tên album")
+  expect(centered.header.h).toBe(80)
+  await expect(centered.close).toHaveCount(0)
+  const title = (await centered.dlg.getByRole("heading").boundingBox())!
+  expect(Math.abs(title.x + title.width / 2 - 393 / 2)).toBeLessThan(1)
+  const cancel = (await centered.dlg.getByRole("button", { name: "Huỷ" }).boundingBox())!
+  expect([Math.round(cancel.x), Math.round(cancel.height)]).toEqual([16, 36])
+  await centered.dlg.getByRole("button", { name: "Xong" }).click()
+  await expect(centered.dlg).toHaveCount(0)
+
+  // featured: icon 40 rồi chữ, căn giữa.
+  const featured = await open("Icon ở giữa", "Đã gửi lời mời")
+  expect(featured.header.h).toBe(132)
+  const icon = await featured.box("drawer-header-icon")
+  expect([icon.w, icon.h, icon.y - featured.header.y]).toEqual([40, 40, 16])
+  expect(Math.abs(icon.x + 20 - 393 / 2)).toBeLessThan(1)
+  await expect(featured.close).toBeVisible()
+  await page.keyboard.press("Escape")
+  await expect(featured.dlg).toHaveCount(0)
+
+  // large-title: hàng nút X cao 24, tiêu đề Display xs nằm dưới (điện thoại 20/30, từ 768 px là 24/32).
+  const large = await open("Tiêu đề lớn", "Chuyển tới thư mục")
+  const big = large.dlg.getByRole("heading")
+  await expect(big).toHaveCSS("font-size", "20px")
+  await expect(big).toHaveCSS("font-weight", "600")
+  expect(Math.round((await big.boundingBox())!.y) - large.header.y).toBe(16 + 24 + 8)
+  expect(Math.round((await large.close.boundingBox())!.y) - large.header.y).toBe(16)
+  await large.close.click()
+  await expect(large.dlg).toHaveCount(0)
+
+  // media: ảnh rộng hết, cao 160, phủ tới đỉnh sheet; tay nắm trắng và nút X 28 nằm trên ảnh, nút X cách mép 12.
+  const media = await open("Có ảnh", "Đà Lạt tháng 12")
+  expect(media.header.h).toBe(240)
+  const picture = await media.box("drawer-header-media")
+  expect(picture).toEqual({ x: 0, y: Math.round((await media.dlg.boundingBox())!.y), w: 393, h: 160 })
+  const grabber = media.dlg.locator("[data-slot=drawer-grabber] span")
+  expect(Math.round((await grabber.boundingBox())!.y) - picture.y).toBe(8)
+  expect(await background(grabber)).toBe(await token(page, "--color-fg-white"))
+  const x = (await media.close.boundingBox())!
+  expect([Math.round(x.x), Math.round(x.y) - picture.y, Math.round(x.width)]).toEqual([393 - 12 - 28, 12, 28])
+  await media.close.click()
+  await expect(media.dlg).toHaveCount(0)
+})
+
+test("sheet danh sách: mở là focus mục đang chọn, chọn là đóng, đổi bước không mất focus", async ({ page }) => {
+  await page.setViewportSize({ width: 393, height: 852 })
+  await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
+  const list = section(page, "sheet-list")
+  const item = (name: string | RegExp) => page.getByRole("dialog").getByRole("menuitemradio", { name })
+
+  await list.getByRole("button", { name: "Sắp xếp" }).click()
+  const sort = page.getByRole("dialog", { name: "Sắp xếp ảnh" })
+  await expect(sort.getByRole("menu", { name: "Sắp xếp ảnh" }).getByRole("menuitemradio")).toHaveCount(3)
+  await expect(item(/^Mới nhất/)).toBeFocused()
+  await expect(item(/^Mới nhất/)).toHaveAttribute("aria-checked", "true")
+  await expect(item(/^Cũ nhất/)).toHaveAttribute("aria-checked", "false")
+  expect(Math.round((await item(/^Mới nhất/).boundingBox())!.height)).toBe(62)
+  await page.keyboard.press("ArrowDown")
+  await page.keyboard.press("Enter")
+  await expect(sort).toHaveCount(0)
+  await expect(list.getByText("Cũ nhất, ảnh cỡ vừa")).toBeVisible()
+
+  // Sheet hai bước, chỉ dùng bàn phím: mục có mũi tên không đóng sheet; focus đi theo sang danh sách mới rồi về đúng mục cũ.
+  await list.getByRole("button", { name: "Cách hiển thị" }).focus()
+  await page.keyboard.press("Enter")
+  const step = (name: string) => page.getByRole("dialog", { name })
+  await settled(step("Cách hiển thị"))
+  await page.keyboard.press("Tab")
+  await expect(step("Cách hiển thị").getByRole("menuitem", { name: /^Sắp xếp/ })).toBeFocused()
+  expect(Math.round((await step("Cách hiển thị").getByRole("menuitem").first().boundingBox())!.height)).toBe(44)
+  await page.keyboard.press("ArrowDown")
+  await page.keyboard.press("Enter")
+  // Chờ qua thời gian trượt đóng (300 ms) rồi mới kết luận sheet còn mở.
+  await page.waitForTimeout(450)
+  await expect(step("Cỡ ảnh")).toBeVisible()
+  await expect(item("Vừa")).toBeFocused()
+  await step("Cỡ ảnh").getByRole("button", { name: "Quay lại" }).focus()
+  await page.keyboard.press("Enter")
+  await expect(step("Cách hiển thị").getByRole("menuitem", { name: /^Cỡ ảnh/ })).toBeFocused()
+  await page.keyboard.press("Enter")
+  await expect(item("Vừa")).toBeFocused()
+  await page.keyboard.press("End")
+  await page.keyboard.press("Enter")
+  await expect(page.getByRole("dialog")).toHaveCount(0)
+  await expect(list.getByText("Cũ nhất, ảnh cỡ lớn")).toBeVisible()
+  await expect(list.getByRole("button", { name: "Cách hiển thị" })).toBeFocused()
+})
+
+test.describe("drawer: kéo bằng ngón tay", () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 393, height: 852 } })
+
+  // Base UI ghi transform thẳng lên ngăn khi kéo: dời ngăn bằng thuộc tính khác (translate) là hai lần cộng dồn, ngăn chạy
+  // nhanh gấp đôi ngón tay.
+  for (const [label, dx, dy] of [
+    ["Từ trái", -1, 0],
+    ["Từ dưới", 0, 1],
+    ["Từ trên", 0, -1],
+  ] as const) {
+    test(`${label}: ngăn đi đúng bằng ngón tay; kéo ít thì về chỗ, kéo xa thì đóng`, async ({ page }) => {
+      await page.goto(PAGE)
+      await page.waitForLoadState("networkidle")
+      await section(page, "side").getByRole("button", { name: label }).tap()
+      const dlg = page.getByRole("dialog", { name: "Sửa hồ sơ" })
+      await settled(dlg)
+      const rest = (await dlg.boundingBox())!
+      const header = (await dlg.locator("[data-slot=drawer-header]").boundingBox())!
+      const from = { x: header.x + header.width / 2, y: header.y + header.height / 2 }
+      const cdp = await page.context().newCDPSession(page)
+      const touch = (type: string, by?: number) =>
+        cdp.send("Input.dispatchTouchEvent", {
+          type: type as "touchStart",
+          touchPoints: by === undefined ? [] : [{ x: from.x + dx * by, y: from.y + dy * by }],
+        })
+      const moved = async () => {
+        const box = (await dlg.boundingBox())!
+        return Math.round((box.x - rest.x) * dx + (box.y - rest.y) * dy)
+      }
+      // Kéo chậm từng 10 px. Bỏ đoạn đầu: Base UI chờ vài px để biết là kéo hay chạm.
+      const drag = async (to: number) => {
+        await touch("touchStart", 0)
+        for (let by = 10; by <= 40; by += 10) await touch("touchMove", by)
+        await page.waitForTimeout(50)
+        const start = await moved()
+        expect(start).toBeGreaterThan(0)
+        for (let by = 50; by <= to; by += 10) await touch("touchMove", by)
+        await expect.poll(moved).toBe(start + to - 40)
+        // Dừng tay trước khi buông: không có đà.
+        await page.waitForTimeout(200)
+        await touch("touchMove", to)
+        await touch("touchEnd")
+      }
+      await drag(60)
+      await expect.poll(moved).toBe(0)
+      await expect(dlg).toBeVisible()
+      await drag(300)
+      await expect(dlg).toHaveCount(0)
+    })
+  }
+})
+
+test("drawer: thân chỉ có chữ thì nhận focus để cuộn bằng phím khi thiếu chỗ, đủ chỗ thì thôi", async ({ page }) => {
+  await page.setViewportSize({ width: 393, height: 320 })
+  await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
+  await page.getByRole("button", { name: "Có ảnh", exact: true }).click()
+  const sheet = page.getByRole("dialog", { name: "Đà Lạt tháng 12" })
+  await settled(sheet)
+  const body = sheet.locator("[data-slot=drawer-body]")
+  expect(await body.evaluate((el) => el.scrollHeight - el.clientHeight)).toBeGreaterThan(1)
+  await expect(body).toHaveAttribute("tabindex", "0")
+  // Xoay máy, màn cao lên: hết cuộn nên bớt một điểm Tab.
+  await page.setViewportSize({ width: 393, height: 852 })
+  await expect.poll(() => body.evaluate((el) => el.scrollHeight - el.clientHeight)).toBe(0)
+  await expect(body).not.toHaveAttribute("tabindex")
 })

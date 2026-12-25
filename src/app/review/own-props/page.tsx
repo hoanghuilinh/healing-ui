@@ -6,6 +6,7 @@ import { Form } from "@base-ui/react/form"
 import { LoginForm } from "@/registry/healing/blocks/log-in-02/components/login-form"
 import { SignUpForm } from "@/registry/healing/blocks/sign-up-02/components/signup-form"
 import { AudioWaveform } from "@/registry/healing/ui/audio-player"
+import { Button } from "@/registry/healing/ui/button"
 import { Calendar } from "@/registry/healing/ui/calendar"
 import { ChartMarks } from "@/registry/healing/ui/chart-marks"
 import { CodeBlockTabs } from "@/registry/healing/ui/code-block"
@@ -13,6 +14,17 @@ import { ColorInput } from "@/registry/healing/ui/color-input"
 import { ColorPickerPopover } from "@/registry/healing/ui/color-picker-popover"
 import { DateInput } from "@/registry/healing/ui/date-input"
 import { DatePicker } from "@/registry/healing/ui/date-picker"
+import {
+  Drawer,
+  DrawerActionGroup,
+  DrawerActionItem,
+  DrawerBody,
+  DrawerContent,
+  DrawerHeader,
+  DrawerPanel,
+  DrawerTitle,
+  DrawerTrigger,
+} from "@/registry/healing/ui/drawer"
 import { EditableHeading } from "@/registry/healing/ui/editable-heading"
 import {
   Field,
@@ -21,6 +33,7 @@ import {
   FieldLabel,
 } from "@/registry/healing/ui/field"
 import { FileUploadDropzone } from "@/registry/healing/ui/file-upload"
+import { GanttChart } from "@/registry/healing/ui/gantt-chart"
 import {
   InlineField,
   InlineFieldColor,
@@ -48,6 +61,7 @@ import {
   ResizablePanel,
   ResizablePanelGroup,
 } from "@/registry/healing/ui/resizable"
+import { ResourceSchedule } from "@/registry/healing/ui/resource-schedule"
 import { RichTextEditor } from "@/registry/healing/ui/rich-text-editor"
 import { SearchBar } from "@/registry/healing/ui/search-bar"
 import { SocialButton } from "@/registry/healing/ui/social-button"
@@ -60,6 +74,7 @@ import {
 } from "@/registry/healing/ui/tabs"
 import { TagInput } from "@/registry/healing/ui/tag-input"
 import { TimePicker } from "@/registry/healing/ui/time-picker"
+import { toast, Toaster } from "@/registry/healing/ui/toast"
 import { TreeView, TreeViewItem } from "@/registry/healing/ui/tree-view"
 import { VideoPlayer } from "@/registry/healing/ui/video-player"
 import {
@@ -297,6 +312,44 @@ export default function OwnPropsPage() {
         </ChartMarks>
       </Case>
 
+      <Case name="drawer-title">
+        <Drawer side="bottom">
+          <DrawerTrigger render={<Button size="sm">Open sheet</Button>} />
+          <DrawerContent type="sheet">
+            <DrawerHeader>
+              <DrawerTitle id="own-sheet-title">Sort by</DrawerTitle>
+            </DrawerHeader>
+            <DrawerBody>
+              <DrawerActionGroup variant="plain">
+                <DrawerActionItem selected>Newest</DrawerActionItem>
+                <DrawerActionItem selected={false}>Oldest</DrawerActionItem>
+              </DrawerActionGroup>
+            </DrawerBody>
+          </DrawerContent>
+        </Drawer>
+        <DrawerPanel className="h-auto w-full">
+          <DrawerHeader>
+            <DrawerTitle id="own-panel-title">Details</DrawerTitle>
+          </DrawerHeader>
+        </DrawerPanel>
+      </Case>
+
+      <Case name="toaster">
+        <Button
+          size="sm"
+          onClick={() => {
+            for (const name of ["First", "Second"]) {
+              toast(`${name} saved`, {
+                action: { label: `Undo ${name}`, onClick: () => {} },
+              })
+            }
+          }}
+        >
+          Show toasts
+        </Button>
+        <Toaster ref={ref("toaster")} position="top-left" />
+      </Case>
+
       <Case name="field-error">
         <Field invalid>
           <FieldLabel>Email</FieldLabel>
@@ -422,9 +475,16 @@ export default function OwnPropsPage() {
           ref={ref("tree")}
           aria-label="Files"
           defaultExpanded={["src"]}
+          {...on("tree", "onKeyDown", "onFocus", "onBlur")}
         >
           <TreeViewItem value="src" label="src">
-            <TreeViewItem value="app" label="app.tsx" />
+            <TreeViewItem
+              value="app"
+              label="app.tsx"
+              id="own-item"
+              style={{ color: "inherit", marginTop: 4 }}
+              {...on("item", "onClick", "onFocus")}
+            />
           </TreeViewItem>
           <TreeViewItem value="readme" label="README.md" />
         </TreeView>
@@ -444,7 +504,9 @@ export default function OwnPropsPage() {
             "onTimeUpdate",
             "onLoadedMetadata",
             "onDurationChange",
-            "onVolumeChange"
+            "onVolumeChange",
+            "onRateChange",
+            "onEmptied"
           )}
         />
       </Case>
@@ -488,6 +550,31 @@ export default function OwnPropsPage() {
           ref={ref("editor")}
           aria-label="Notes"
           className="w-full"
+        />
+      </Case>
+
+      {/* Bảng cuộn ngang mà bên trong không có nút nào: khung phải nhận focus để cuộn bằng phím. */}
+      <Case name="scroll">
+        <GanttChart
+          label="Flat plan"
+          className="w-full"
+          weeks={8}
+          tasks={[
+            {
+              id: "interviews",
+              name: "User interviews",
+              start: new Date(2026, 7, 31),
+              end: new Date(2026, 8, 11),
+            },
+          ]}
+        />
+        <ResourceSchedule
+          resourceLabel="Free rooms"
+          className="w-full"
+          scale="days"
+          date={new Date(2026, 9, 8)}
+          resources={[{ id: "sky", name: "Sky room" }]}
+          events={[]}
         />
       </Case>
 

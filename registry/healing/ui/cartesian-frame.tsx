@@ -473,6 +473,10 @@ type CartesianFrameProps = {
   rightLabel?: string
   formatFor?: (key: string) => (value: number) => string
   slot: string
+  /** Cỡ vẽ trước khi đo được khung, khi khung cao khác mặc định. */
+  initialDimension?: React.ComponentProps<
+    typeof ChartContainer
+  >["initialDimension"]
   children: React.ComponentProps<typeof ChartContainer>["children"]
 }
 
@@ -487,6 +491,7 @@ function CartesianFrame({
   rightLabel,
   formatFor,
   slot,
+  initialDimension,
   children,
 }: CartesianFrameProps) {
   const {
@@ -545,7 +550,11 @@ function CartesianFrame({
           </span>
         )}
         <div className="min-w-0 flex-1">
-          <ChartContainer config={config} className={chartClassName}>
+          <ChartContainer
+            config={config}
+            className={chartClassName}
+            initialDimension={initialDimension}
+          >
             {children}
           </ChartContainer>
           {xAxisLabel && (
@@ -628,6 +637,7 @@ function cartesianLayers({
   formatFor,
   tooltip,
   tick,
+  below = 0,
 }: {
   chart: CartesianChartProps
   /** Chữ và cách viết số của biểu đồ, lấy từ useChartText. */
@@ -642,6 +652,8 @@ function cartesianLayers({
   tooltip?: React.ReactElement
   /** Nhãn trục X riêng: nhận đủ mọi mốc rồi tự chọn mốc nào hiện. */
   tick?: React.ReactElement<SVGElement>
+  /** Chừa ngần này px ở đáy vùng vẽ cho một hàng khác cùng trục X (khối lượng dưới nến). */
+  below?: number
 }) {
   const {
     index,
@@ -687,6 +699,7 @@ function cartesianLayers({
         interval={0}
         ticks={ticks}
         domain={axisDomain(ticks)}
+        padding={{ bottom: below }}
         tick={showYAxis ? <SideTick format={axisFormat} /> : false}
       />,
       showTooltip && (

@@ -583,7 +583,36 @@ files["theme.css"] =
     .map((s) => `  --ease-${s.replace("--easing-", "")}: var(${s});`)
     .join("\n") +
   "\n}\n\n" +
-  `@theme {\n  --breakpoint-*: initial;\n  --breakpoint-tablet: ${bp("--breakpoint-tablet")};\n  --breakpoint-desktop: ${bp("--breakpoint-desktop")};\n}\n`
+  `@theme {\n  --breakpoint-*: initial;\n  --breakpoint-tablet: ${bp("--breakpoint-tablet")};\n  --breakpoint-desktop: ${bp("--breakpoint-desktop")};\n}\n\n` +
+  hoverOff()
+
+/**
+ * Class hover-off cho ô bị khoá hoặc chỉ đọc (data-disabled:hover-off): Figma không có trạng thái trỏ cho hai trạng thái đó.
+ * Màu khi trỏ lấy lại màu thường ngay ở token, nên đúng cả khi ô đang lỗi, đang chọn mà không phải viết lại từng luật hover.
+ * Chỉ gồm màu của ô nhập, icon phụ, Checkbox, Radio, Switch, nút trên ảnh. Nền của tab, mục danh sách lúc thường là trong suốt
+ * nên các component đó tự viết data-disabled:hover:bg-transparent.
+ */
+function hoverOff() {
+  const pairs = [
+    ["fg-quaternary-hover", "fg-quaternary"],
+    ["border-control-hover", "border-control"],
+    ["border-primary-hover", "border-primary"],
+    ["border-error-hover", "border-error"],
+    ["bg-tertiary-hover", "bg-tertiary"],
+    ["bg-brand-control-hover", "bg-brand-control"],
+    ["bg-error-solid-hover", "bg-error-solid"],
+    ["bg-overlay-control-hover", "bg-overlay-control"],
+    ["bg-overlay-control-pressed", "bg-overlay-control"],
+    ["bg-overlay-control-light-hover", "bg-overlay-control-light"],
+    ["bg-overlay-control-light-pressed", "bg-overlay-control-light"],
+  ]
+  for (const n of pairs.flat()) if (!bySyntax.has(`--color-${n}`)) throw new Error(`hover-off trỏ tới token không có: --color-${n}`)
+  return (
+    `/* Ô bị khoá hoặc chỉ đọc: trỏ vào không đổi màu. Dùng: data-disabled:hover-off. */\n@utility hover-off {\n` +
+    pairs.map(([hover, rest]) => `  --color-${hover}: var(--color-${rest});`).join("\n") +
+    `\n}\n`
+  )
+}
 
 // Lớp alias shadcn mỏng (tokens-plan mục 6): chỉ để khung shadcn, Base UI chạy; component Healing UI không dùng.
 // inline: class trỏ thẳng vào token Healing nên đổi chủ đề ở khung con vẫn đúng.

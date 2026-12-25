@@ -8,6 +8,7 @@ import { Button } from "@/registry/healing/ui/button"
 import { Checkbox } from "@/registry/healing/ui/checkbox"
 import {
   Dialog,
+  DialogAside,
   DialogBody,
   DialogClose,
   DialogContent,
@@ -19,6 +20,9 @@ import {
   DialogTrigger,
 } from "@/registry/healing/ui/dialog"
 import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"
+import { Field, FieldDescription, FieldLabel } from "@/registry/healing/ui/field"
+import { Input } from "@/registry/healing/ui/input"
+import { Step, Steps } from "@/registry/healing/ui/steps"
 
 const STEPS = [
   ["Chọn nhóm", "Ai được xem dự án này?"],
@@ -60,6 +64,101 @@ export function DialogStepsDemo() {
         </DialogFooter>
       </DialogContent>
     </Dialog>
+  )
+}
+
+const PROJECT_STEPS = [
+  ["Thông tin", "Tên và mô tả ngắn"],
+  ["Thành viên", "Ai cùng làm với bạn"],
+  ["Xác nhận", "Xem lại rồi tạo"],
+] as const
+
+/** Cột phụ bên trái (Figma showAside): các bước của quy trình ở size xl, ảnh giới thiệu ở size lg. */
+export function DialogAsideDemo() {
+  const [step, setStep] = React.useState(0)
+  const last = step === PROJECT_STEPS.length - 1
+  return (
+    <div className="flex flex-wrap gap-lg">
+      <Dialog onOpenChange={(open) => open && setStep(0)}>
+        <DialogTrigger render={<Button hierarchy="secondary" size="sm" />}>Tạo dự án</DialogTrigger>
+        <DialogContent
+          size="xl"
+          aside={
+            <DialogAside>
+              <p className="text-md font-semibold">Tạo dự án</p>
+              {/* Điện thoại: rút còn một dòng để nhường chỗ cho phần nhập liệu. */}
+              <p className="text-tertiary @lg:hidden">
+                Bước {step + 1} trên {PROJECT_STEPS.length}
+              </p>
+              <Steps layout="vertical" current={step} aria-label="Các bước tạo dự án" className="@max-lg:hidden">
+                {PROJECT_STEPS.map(([title, description]) => (
+                  <Step key={title} title={title} description={description} />
+                ))}
+              </Steps>
+            </DialogAside>
+          }
+        >
+          <DialogHeader>
+            <DialogTitle>{PROJECT_STEPS[step][0]}</DialogTitle>
+            <DialogDescription>{PROJECT_STEPS[step][1]}.</DialogDescription>
+          </DialogHeader>
+          <DialogBody className="flex flex-col gap-2xl @lg:basis-48">
+            {step === 0 ? (
+              <>
+                <Field>
+                  <FieldLabel>Tên dự án</FieldLabel>
+                  <Input placeholder="Ví dụ: Ứng dụng đặt lịch" />
+                </Field>
+                <Field>
+                  <FieldLabel>Mô tả</FieldLabel>
+                  <Input placeholder="Một câu là đủ" />
+                </Field>
+              </>
+            ) : step === 1 ? (
+              <Field>
+                <FieldLabel>Email thành viên</FieldLabel>
+                <Input type="email" multiple placeholder="ten@vidu.com" />
+                <FieldDescription>Nhiều người thì cách nhau bằng dấu phẩy.</FieldDescription>
+              </Field>
+            ) : (
+              <p className="text-secondary">Dự án mới ở chế độ riêng tư. Bạn đổi được trong phần Cài đặt bất cứ lúc nào.</p>
+            )}
+          </DialogBody>
+          <DialogFooter>
+            <Button hierarchy="secondary" disabled={step === 0} focusableWhenDisabled onClick={() => setStep(step - 1)}>
+              Quay lại
+            </Button>
+            {last ? <DialogClose render={<Button />}>Tạo dự án</DialogClose> : <Button onClick={() => setStep(step + 1)}>Tiếp</Button>}
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog>
+        <DialogTrigger render={<Button hierarchy="secondary" size="sm" />}>Có gì mới</DialogTrigger>
+        <DialogContent
+          size="lg"
+          aside={
+            <DialogAside>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/examples/landscape.svg" alt="" />
+            </DialogAside>
+          }
+        >
+          <DialogHeader>
+            <DialogTitle>Album chung</DialogTitle>
+            <DialogDescription>Cả nhóm cùng thêm ảnh vào một chỗ.</DialogDescription>
+          </DialogHeader>
+          <DialogBody className="flex flex-col gap-lg text-secondary">
+            <p>Mời bằng email hoặc đường dẫn. Mỗi người thấy ảnh mới ngay khi được thêm.</p>
+            <p>Bạn là chủ album: đổi quyền, gỡ ảnh hoặc đóng album lúc nào cũng được.</p>
+          </DialogBody>
+          <DialogFooter>
+            <DialogClose render={<Button hierarchy="secondary" />}>Để sau</DialogClose>
+            <DialogClose render={<Button />}>Tạo album</DialogClose>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </div>
   )
 }
 

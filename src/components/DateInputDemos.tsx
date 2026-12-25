@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { CircleQuestionIcon } from "@healing-icons/react"
 
 import type { DateRange } from "@/registry/healing/ui/calendar"
 import { DateInput } from "@/registry/healing/ui/date-input"
@@ -10,29 +11,28 @@ import {
   FieldError,
   FieldLabel,
 } from "@/registry/healing/ui/field"
+import {
+  InputGroupAddon,
+  InputGroupButton,
+} from "@/registry/healing/ui/input-group"
 
-/** Ngày sinh trong Field: nhãn tự nối với ô; ngày sau hôm nay báo lỗi. */
+/** Ngày sinh trong Field: nhãn tự nối với ô; gõ sai thì ô tự có câu lỗi, ngày sau hôm nay là lỗi của form. */
 export function DateInputFieldDemo() {
   const [date, setDate] = React.useState<Date | undefined>()
   const future = !!date && date > new Date(2026, 9, 30)
   return (
-    <Field invalid={future} size="sm" className="max-w-80">
+    <Field
+      invalid={future}
+      validationMode="onBlur"
+      size="sm"
+      className="max-w-80"
+    >
       <FieldLabel>Date of birth</FieldLabel>
-      <DateInput
-        value={date}
-        onValueChange={setDate}
-        invalid={future}
-        aria-describedby="di-birth-hint"
-      />
-      {future ? (
-        <FieldError id="di-birth-hint">
-          Date of birth can&apos;t be in the future.
-        </FieldError>
-      ) : (
-        <FieldDescription id="di-birth-hint">
-          Format MM/DD/YYYY.
-        </FieldDescription>
-      )}
+      <DateInput autoComplete="bday" value={date} onValueChange={setDate} />
+      <FieldDescription>Format MM/DD/YYYY.</FieldDescription>
+      <FieldError>
+        {future ? "Date of birth can't be in the future." : null}
+      </FieldError>
     </Field>
   )
 }
@@ -43,10 +43,8 @@ export function DateInputRangeDemo() {
     to: new Date(2026, 9, 14),
   })
   return (
-    <div className="flex max-w-80 flex-col gap-sm">
-      <span id="di-stay-label" className="text-sm font-medium text-secondary">
-        Stay
-      </span>
+    <Field validationMode="onBlur" size="sm" className="max-w-80">
+      <FieldLabel id="di-stay-label">Stay</FieldLabel>
       <DateInput
         mode="range"
         showIcon
@@ -54,11 +52,44 @@ export function DateInputRangeDemo() {
         onValueChange={setRange}
         aria-labelledby="di-stay-label"
       />
-      <p className="text-sm text-tertiary" aria-live="polite">
+      <FieldDescription>
         Từ {range.from ? range.from.toLocaleDateString("vi-VN") : "…"} đến{" "}
         {range.to ? range.to.toLocaleDateString("vi-VN") : "…"}
-      </p>
-    </div>
+      </FieldDescription>
+      <FieldError />
+    </Field>
+  )
+}
+
+/** Ngày kèm giờ, có nút trợ giúp cuối ô. Mới gõ một nửa thì chưa có giá trị. */
+export function DateInputTimeDemo() {
+  const [start, setStart] = React.useState<Date | undefined>(
+    new Date(2026, 9, 8, 10, 30)
+  )
+  return (
+    <Field validationMode="onBlur" size="sm" className="max-w-80">
+      <FieldLabel>Meeting starts</FieldLabel>
+      <DateInput showTime showIcon value={start} onValueChange={setStart}>
+        <InputGroupAddon align="inline-end">
+          <InputGroupButton
+            icon={<CircleQuestionIcon />}
+            accessibleLabel="Which time zone?"
+            tooltip="Times are shown in your own time zone."
+            className="[&_svg]:size-4"
+          />
+        </InputGroupAddon>
+      </DateInput>
+      <FieldDescription>
+        Giá trị:{" "}
+        {start
+          ? start.toLocaleString("vi-VN", {
+              dateStyle: "short",
+              timeStyle: "short",
+            })
+          : "chưa có"}
+      </FieldDescription>
+      <FieldError />
+    </Field>
   )
 }
 

@@ -2,7 +2,7 @@
 
 Đọc set [Field 16465:7362](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=16465-7362) (2 biến thể `invalid`, slot `control`, 2 chỗ dùng) và base [.Hint text 17185:2753](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=17185-2753) (20 biến thể, 1.618 chỗ dùng) ngày 14/12/2026.
 
-**Trạng thái: Aligned** (Linh duyệt trang so sánh Field và Input group 14/12/2026, 16 mục; code `registry/healing/ui/field.tsx`, docs `/docs/components/field`, test `tests/field.spec.ts`). Input group (mục 10 đến 16) làm sau.
+**Trạng thái: Aligned** (Linh duyệt trang so sánh Field và Input group 14/12/2026, 16 mục; code `registry/healing/ui/field.tsx`, docs `/docs/components/field`, test `tests/field.spec.ts`). Input group (mục 10 đến 16): [bảng riêng](input-group.md).
 
 ## API
 
@@ -51,3 +51,7 @@ Trang so Figma và code 2 hàng (không gợi ý, có gợi ý; mỗi hàng inva
 .Hint text (FieldDescription, FieldError) Stable, Claude tự duyệt theo A13. Trang so 5 kiểu × 4 cỡ: https://claude.ai/artifact/3cWYLiDC8TGJQN1e2w89vr
 - Sửa: icon cỡ lg, xl 20 như Figma (trước 16).
 - Giữ: icon warning, success tô màu cùng tông chữ; Figma để xám (FB-84 đề xuất sửa Figma).
+
+## Cú bấm không trượt khỏi nút (24/12/2026)
+
+Claude tự duyệt theo A13. Kiểm tra lúc rời ô (`validationMode="onBlur"`): nhấn chuột vào nút Gửi là ô mất focus, dòng lỗi hiện ra trước lúc nhả chuột và đẩy nút xuống, trình duyệt không tính là đã bấm nút. Field giữ nguyên chiều cao (`data-held`) từ lúc nhấn tới lúc nhả chuột, chỉ khi cú bấm nằm ngoài trường đang focus. Nơi dùng không phải làm gì.

@@ -35,6 +35,7 @@ import { HeatmapYear } from "@/components/charts/heatmap-year"
 import { FunnelCheckout } from "@/components/charts/funnel-checkout"
 import { SankeyVisits } from "@/components/charts/sankey-visits"
 import { MapWorld } from "@/components/charts/map-world"
+import { MapProvinces } from "@/components/charts/map-provinces"
 import { MapVietnam } from "@/components/charts/map-vietnam"
 import { CHART_GUIDE } from "@/lib/chart-docs"
 import { demoSource } from "@/lib/demo-source"
@@ -171,8 +172,13 @@ const CHARTS: Record<(typeof CHART_GUIDE)[number]["id"], Example[]> = {
   place: [
     { slug: "map-world", title: "Map: thế giới", chart: <MapWorld /> },
     {
+      slug: "map-provinces",
+      title: "Map: 34 tỉnh, thành, tiếng Việt",
+      chart: <MapProvinces />,
+    },
+    {
       slug: "map-vietnam",
-      title: "Map: Việt Nam, tiếng Việt",
+      title: "Map: địa điểm ở Việt Nam, tiếng Việt",
       chart: <MapVietnam />,
     },
   ],

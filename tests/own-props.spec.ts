@@ -122,8 +122,28 @@ test("own props: Calendar qua tháng vẫn giữ focus, Tree view vẫn đi bằ
   const items = at(page, "tree-view").getByRole("treeitem")
   await items.first().focus()
   await page.keyboard.press("ArrowDown")
-  await expect(page.getByRole("treeitem", { name: "app.tsx" })).toBeFocused()
+  const app = page.getByRole("treeitem", { name: "app.tsx" })
+  await expect(app).toBeFocused()
   expect(await held(page, "tree", "role")).toBe("tree")
+
+  // Sự kiện của nơi dùng vẫn được gọi, chặn được phím; id và style của mục không làm mất bậc thụt lề.
+  await expect(app).toHaveAttribute("id", "own-item")
+  await expect(app).toHaveCSS("margin-top", "4px")
+  await expect(app.locator("[data-slot=tree-view-row]")).toHaveCSS(
+    "padding-left",
+    "32px"
+  )
+  expect(await called(page, "tree.onKeyDown")).toBe(1)
+  expect(await called(page, "tree.onFocus")).toBe(2)
+  expect(await called(page, "tree.onBlur")).toBe(1)
+  expect(await called(page, "item.onFocus")).toBe(1)
+  await stop(page, "tree.onKeyDown")
+  await page.keyboard.press("ArrowUp")
+  await expect(app).toBeFocused()
+  await stop(page, "item.onClick")
+  await app.click()
+  expect(await called(page, "item.onClick")).toBe(1)
+  await expect(app).toHaveAttribute("aria-selected", "false")
 })
 
 test("own props: biểu đồ nhận chuột, phím; nơi dùng chặn được phím", async ({
@@ -258,8 +278,18 @@ test("own props: Video player đổi trạng thái và gọi sự kiện của n
     el.muted = true
   })
   await expect(root.getByRole("button", { name: "Unmute" })).toBeVisible()
-  for (const event of ["onPlay", "onPause"])
-    expect(await called(page, `video.${event}`), event).toBe(1)
+  await fire("ratechange")
+  await fire("play")
+  await expect(root.getByRole("button", { name: "Pause" })).toHaveCount(1)
+  await fire("emptied")
+  await expect(root.getByRole("button", { name: "Pause" })).toHaveCount(0)
+  expect(await called(page, "video.onRateChange")).toBeGreaterThan(0)
+  expect(await called(page, "video.onEmptied")).toBeGreaterThan(0)
+  for (const [event, times] of [
+    ["onPlay", 2],
+    ["onPause", 1],
+  ] as const)
+    expect(await called(page, `video.${event}`), event).toBe(times)
   expect(await called(page, "video.onVolumeChange")).toBeGreaterThan(0)
   expect(await held(page, "video", "data-slot")).toBe(
     await video.getAttribute("data-slot")
@@ -369,7 +399,7 @@ test("own props: ref của ô trong form trỏ tới chỗ nhận focus", async 
   expect(await held(page, "date-range", "aria-label")).toBe("Start date")
   // Ô chọn ngày nằm trong Suspense nên React gắn sau phần còn lại của trang.
   await expect.poll(() => focused("date-picker")).toBe("date-picker-trigger")
-  expect(await focused("time-picker")).toBe("time-picker")
+  expect(await focused("time-picker")).toBe("combobox")
   expect(await focused("color-input")).toBe("input-group-control")
   expect(await focused("color-popover")).toBe("color-picker-popover-trigger")
   expect(await focused("inline-color")).toBe("inline-field-color")
@@ -390,4 +420,37 @@ test("code block tabs: nhiều khối cùng đổi theo lựa chọn chung", asy
     blocks.first().getByRole("tab", { name: "npm" })
   ).toHaveAttribute("aria-selected", "true")
   await expect(blocks.first().getByText("npm install one")).toBeVisible()
+})
+
+test("own props: DrawerTitle có id riêng vẫn đặt tên cho khung và danh sách trong sheet", async ({
+  page,
+}) => {
+  await page.goto("/review/own-props")
+  await page.waitForLoadState("networkidle")
+  await expect(
+    page.getByRole("complementary", { name: "Details" })
+  ).toBeVisible()
+  await expect(page.locator("#own-panel-title")).toHaveText("Details")
+  await at(page, "drawer-title")
+    .getByRole("button", { name: "Open sheet" })
+    .click()
+  await expect(page.getByRole("dialog", { name: "Sort by" })).toBeVisible()
+  await expect(page.locator("#own-sheet-title")).toHaveText("Sort by")
+  await expect(page.getByRole("menu", { name: "Sort by" })).toBeVisible()
+})
+
+test("own props: Toaster có ref của nơi dùng vẫn mở chồng khi focus bằng phím", async ({
+  page,
+}) => {
+  await page.goto("/review/own-props")
+  await page.waitForLoadState("networkidle")
+  await at(page, "toaster")
+    .getByRole("button", { name: "Show toasts" })
+    .press("Enter")
+  const list = page.locator("[data-sonner-toaster][data-x-position=left]")
+  await expect(list.locator("li")).toHaveCount(2)
+  await expect(list.locator("li[data-expanded=true]")).toHaveCount(0)
+  await list.getByRole("button", { name: "Undo Second" }).focus()
+  await expect(list.locator("li[data-expanded=true]")).toHaveCount(2)
+  expect(await held(page, "toaster", "aria-label")).toContain("Notifications")
 })

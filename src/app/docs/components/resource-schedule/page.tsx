@@ -102,6 +102,10 @@ export default function ResourceSchedulePage() {
             tài nguyên và giờ; Tab đi lần lượt theo hàng.
           </li>
           <li>Vạch giờ hiện tại là trang trí (aria-hidden).</li>
+          <li>
+            Lịch rộng hơn khung thì cuộn ngang bằng ← →: focus ở một sự kiện,
+            hoặc ở chính khung khi lịch đang trống.
+          </li>
         </>
       }
       comparison={

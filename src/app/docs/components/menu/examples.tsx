@@ -2,10 +2,12 @@
 
 import * as React from "react"
 import {
+  BellIcon,
   ChevronDownIcon,
   CopyIcon,
   DotsVerticalIcon,
   DownloadIcon,
+  EnvelopeIcon,
   ExitDoorIcon,
   PencilIcon,
   ShareRightIcon,
@@ -165,6 +167,30 @@ export function CheckboxRadioExample() {
         </MenuGroup>
       </MenuContent>
     </Menu>
+    </div>
+  )
+}
+
+export function SwitchExample() {
+  const [push, setPush] = React.useState(true)
+  const [email, setEmail] = React.useState(false)
+  return (
+    <div className="flex">
+      <Menu>
+        <MenuTrigger render={<Button hierarchy="secondary" iconTrailing={<ChevronDownIcon />} />}>Thông báo</MenuTrigger>
+        <MenuContent>
+          <MenuCheckboxItem indicator="switch" checked={push} onCheckedChange={setPush}>
+            <BellIcon />
+            Thông báo đẩy
+          </MenuCheckboxItem>
+          <MenuCheckboxItem indicator="switch" checked={email} onCheckedChange={setEmail} description="Gửi lúc 8:00 mỗi sáng">
+            <EnvelopeIcon />
+            Email tổng hợp
+          </MenuCheckboxItem>
+          <MenuSeparator />
+          <MenuItem>Mọi thiết lập</MenuItem>
+        </MenuContent>
+      </Menu>
     </div>
   )
 }

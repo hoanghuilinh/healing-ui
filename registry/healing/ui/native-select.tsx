@@ -19,7 +19,7 @@ const nativeSelectVariants = cva(
     "aria-invalid:focus-visible:inset-ring-(--color-border-error) aria-invalid:focus-visible:shadow-focus-ring-error-shadow-xs",
     "in-data-invalid:inset-ring-(--color-border-error) in-data-invalid:hover:inset-ring-(--color-border-error-hover)",
     "in-data-invalid:focus-visible:inset-ring-(--color-border-error) in-data-invalid:focus-visible:shadow-focus-ring-error-shadow-xs",
-    "disabled:cursor-not-allowed disabled:opacity-50",
+    "disabled:cursor-not-allowed disabled:opacity-50 disabled:hover-off",
     // Chưa chọn (option value rỗng đang chọn): text-quaternary, không dùng text-placeholder vì đây là chữ thật (axe đòi 4.5:1).
     "has-[option[value='']:checked]:text-quaternary",
     "[&_option]:bg-primary [&_option]:text-primary",

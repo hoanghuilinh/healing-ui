@@ -162,7 +162,7 @@ export default function KbdPage() {
           <li>Có size sm, md (cao 20, 24) theo Figma; shadcn một cỡ.</li>
           <li>Ký hiệu phím tự có tên đọc cho trình đọc màn hình.</li>
           <li>Prop mod: ⌘ hoặc Ctrl theo hệ điều hành.</li>
-          <li>Chưa có kiểu trong Tooltip (nền tối): làm cùng Tooltip.</li>
+          <li>Trong Tooltip: đặt phím ở prop shortcut của TooltipContent, viền phím lấy màu chữ nên đọc được trên nền tối; shadcn dùng class theo ngữ cảnh.</li>
         </>
       }
       shadcnMap={KBD_SHADCN_MAP}

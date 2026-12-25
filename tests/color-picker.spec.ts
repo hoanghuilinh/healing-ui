@@ -80,7 +80,10 @@ test("color-input: cỡ 32 đến 44, chỉ đọc không mở", async ({ page }
     expect((await group.boundingBox())?.height).toBe(h)
   }
   const ro = page.locator("[data-slot=color-input]").filter({ has: page.getByRole("textbox", { name: "Màu chỉ đọc" }) })
-  await ro.getByRole("button", { name: "Open color picker" }).click()
+  // Ô màu không còn là nút bấm được (không để một nút bấm mà không làm gì); chữ vẫn focus để chọn, chép.
+  await expect(ro.getByRole("button", { name: "Open color picker" })).toBeDisabled()
+  await ro.getByRole("textbox").click()
+  await expect(ro.getByRole("textbox")).toBeFocused()
   await expect(page.getByRole("dialog")).toHaveCount(0)
 })
 
@@ -267,7 +270,7 @@ test("color-picker modal: focus ô đang chọn, Esc trả focus, vừa mobile",
   await page.setViewportSize({ width: 375, height: 700 })
   await page.goto("/docs/components/color-picker")
   await page.waitForLoadState("networkidle")
-  const open = page.getByRole("button", { name: "Choose color" })
+  const open = page.getByRole("button", { name: "Choose color", exact: true })
   await open.click()
   const dialog = page.getByRole("dialog", { name: "Choose a color" })
   await expect(dialog.getByRole("button", { name: /^Indigo 600 / })).toBeFocused()

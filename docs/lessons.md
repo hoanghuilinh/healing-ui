@@ -343,3 +343,81 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **axe đỏ lúc máy bận có thể là lỗi thật.** Thanh mức dùng của `data-table-03` không có tên trong HTML từ máy chủ, vài trăm mili giây sau hydrate mới có. Component chỉ để xem (Progress, Meter) phải đủ tên ngay từ đầu; thử bằng `javaScriptEnabled: false`.
 - **Figma, thanh tiến độ phải khớp con số bên cạnh**: chiều dài là đệm phải của khung trong, instance hẹp hơn bản gốc thì sai. Đo lại sau khi đặt.
 - **Figma, component lồng nhau có thể mất icon đã thay** (hiện ô caro): dữ liệu không báo, chỉ ảnh mới thấy.
+
+## 24/12/2026: ô ngày, ô giờ
+
+- **Câu lỗi hiện lúc rời ô làm trượt cú bấm.** Nhấn chuột vào nút Gửi là ô mất focus, dòng lỗi mọc ra trước lúc nhả, nút tụt xuống và trình duyệt không tính là bấm. Mắt người chỉ thấy "bấm mà không ăn". Test bấm bằng máy nhanh hơn người vẫn bắt được. Sửa ở Field cho mọi form, không vá từng trang.
+- **Hai ô trong một Field: Base UI chỉ xét ô được gắn sau cùng**, còn nhãn nối với ô đầu. Ô sau phải mang cả lỗi của ô đầu, và chuyển qua lại giữa hai ô thì chưa xét vội.
+- **`setCustomValidity` phải đặt xong trong chính sự kiện blur hoặc change**, vì Field đọc nó ở cùng sự kiện. Đặt trong hiệu ứng là trễ một nhịp.
+- **Giá trị gửi form và chữ đang hiện là hai thứ.** Chữ đổi theo ngôn ngữ (03/05 là tháng 3 hay tháng 5), máy chủ không đọc chắc được: gửi dạng ISO bằng input ẩn.
+- **Nơi dùng xoá `value` về `undefined` là đang điều khiển component**, không phải ngừng điều khiển: phải xoá theo, không quay về giá trị bên trong.
+- **Bấm nhãn gửi thêm một click sang ô, kèm toạ độ của nhãn.** Ô mở menu khi bấm thì so toạ độ với khung để không mở nhầm.
+- **`new Date(26, 0, 1)` là năm 1926**: đọc năm từ chữ gõ xong thì so lại `getFullYear()`.
+- **Phá code để thử test, chỗ nào vẫn xanh thì xem lại test trước.** Kiểm "Dialog còn mở" ngay sau phím Esc luôn đúng, vì Dialog chưa kịp đóng.
+- **Tailwind 4: class `translate-x-*` ghi thuộc tính `translate`, không ghi `transform`.** Thư viện ghi `transform` thẳng lên phần tử thì hai cái cộng dồn: ngăn kéo từng chạy nhanh gấp đôi ngón tay. Phần tử do thư viện kéo thì viết `[transform:translateX(…)]`.
+- **Kéo, vuốt phải thử bằng sự kiện chạm thật và so quãng đường** (CDP `Input.dispatchTouchEvent`): bấm chuột, ảnh tĩnh đều không thấy lỗi trên.
+- **Cột flex cuộn được vẫn ép lùn phần tử con** khi màn thấp, thay vì cuộn. Thân cuộn cần `*:shrink-0`. Soát ngăn kéo ở màn thấp (320 × 568), không chỉ màn cao.
+- **Danh sách tháng dài trên iPhone: vẽ sẵn chiều cao của cả danh sách**, chỉ dựng vài tháng quanh chỗ đang xem. Nối thêm rồi sửa `scrollTop` làm hỏng đà cuộn.
+- **`Date` có giờ thì phép trừ ngày sai** (và sai thêm ở ngày đổi giờ mùa hè): đếm ngày bằng `Date.UTC(năm, tháng, ngày)`.
+
+## 24/12/2026: khung nổi, danh sách, trạng thái trỏ chuột
+
+- **Class sinh ra CSS mà vẫn không bao giờ áp dụng.** `data-selected:` của shadcn chỉ khớp giá trị `true`, Base UI ghi giá trị rỗng, nên nền của dòng đang chọn trong Select chưa từng hiện. Kiểm bằng cách mở ra nhìn, không chỉ đọc class.
+- **Ghép "đang chọn" với "đang trỏ".** Chín variant ngắn của shadcn (`data-active:`, `data-checked:`…) không thêm độ ưu tiên nên thua `hover:`: mục đang chọn thành mục thường khi trỏ vào. Viết riêng `data-active:hover:…`. Ảnh tĩnh không thấy lỗi này.
+- **Trỏ cả vào thứ bị khoá, chỉ đọc, đang lỗi, đang focus.** Đặt lại màu bằng quy tắc mạnh hơn thì xoá luôn viền focus; đổi biến màu (`hover-off`) thì không. Mục nền trong suốt: bỏ hẳn class hover là chắc nhất.
+- **Màu hover phải so với nền nó nằm lên.** Rail nền neutral-50 có icon hover neutral-50: có đổi class mà mắt không thấy, Figma cũng vậy.
+- **Đọc màu ngay sau khi trỏ là đọc màu cũ**, vì chuyển màu chưa chạy. Chờ phần tử đứng yên rồi mới đọc (`background(el)`, `textColor(el)` trong `tests/colors.ts`).
+- **Dev server giữ HTML có tên class cũ sau khi sửa class.** Đo màu hoặc phá code để thử test thì khởi động lại server, không thì xanh giả.
+- **Phá code để thử test: đổi sang một màu thật sự khác ở giao diện đang thử**; hai token khác tên có thể cùng giá trị. Công cụ phải báo khi không có test nào chạy.
+- **Bố cục trong khung nổi theo bề rộng của chính khung (container query), không theo màn hình.** Điện thoại nằm ngang 667 × 375 vẫn đủ hai cột.
+- **Khung không viền của Figma vẽ trên nền phủ tối sẽ chìm** khi trang ở giao diện tối hoặc không có lớp phủ: luôn có viền.
+- **Nền kính lấy màu của thứ phía sau**: đo chữ trên cả nền đen và nền trắng.
+- **Biến CSS đặt ở phần tử bọc không tới được khung nổi** (portal nằm cuối body): truyền qua context rồi đặt vào `style` của khung.
+- **Đừng tìm khung nổi bằng `data-slot`**, nơi dùng đổi tên được (Date picker đổi): tìm theo `role` hoặc ref.
+- **Thư viện không tự giấu nội dung riêng của mình.** Sonner xếp chồng toast nhưng chữ của toast cao thò ra dưới toast thấp: xếp thử các toast khác cỡ rồi nhìn.
+- **"Dừng khi focus" phải thử bằng phím Tab**, không chỉ bằng chuột: sonner chỉ dừng đếm khi rê chuột.
+- **Canh giữa trong khung đang trượt bề rộng thì nội dung chạy theo.** Cho phần bên trong bề rộng cuối cùng ngay từ khung hình đầu. Đo từng khung hình bằng `requestAnimationFrame`.
+- **Phần khuyết vẽ bằng một hình đè lên để lại viền màu mảnh**: cắt bằng `mask`. Vòng tròn nét đứt cần `pathLength` là bội số của chu kỳ nét.
+- **Lượng đã dùng trên một giới hạn là `meter`, việc đang chạy là `progressbar`.** Trông giống nhau, trình đọc màn hình đọc khác nhau.
+- **Phần tử có lề riêng đặt vào khung cũng có lề là lề cộng đôi** (Search bar trong App bar): để nó tự bỏ lề ở chỗ đó.
+- **`<header>` trong hộp thoại thành banner của cả trang** vì khung nổi nằm ngoài `main`: dùng `div`.
+- **Hàm đo màu cũng bị chế độ tương phản cao đổi màu**: phần tử thử phải tắt `forced-color-adjust`, không thì so màu hệ thống với màu hệ thống.
+- **Lớp mờ dần (mask) làm nhạt cả viền** ở chế độ tương phản cao: thêm `forced-colors:mask-none`.
+- **Vùng cuộn chỉ có chữ phải nhận focus.** Chrome tự cho nên thử trên Chrome không thấy thiếu; axe báo khi mở hộp thoại ra. Quét axe trên từng khung nổi đang mở, không chỉ trên trang.
+- **Đọc mã thư viện trước khi nói nó làm gì.** Base UI Meter ghi phần trăm của khoảng (8 trên 10 là 80%), không phải của 100.
+- **Nút bấm được mà không làm gì là lỗi, dù test ghi "không mở" vẫn xanh.** Color input chỉ đọc để lại nút "Open color picker" vẫn Tab tới, vẫn bấm được. Trạng thái chỉ đọc thì tắt nút, giữ chữ đọc và chép được.
+- **`tests/a11y-open.spec.ts` mở từng khung nổi rồi mới quét axe**: thêm trang có khung nổi thì thêm tên vào danh sách ở đầu tệp.
+
+## 25/12/2026: công cụ kéo thả, bản đồ, đồng bộ hai chiều với Figma
+
+- **Thứ kéo được phải thử bên trong một khung cũng kéo được.** Slider, Resizable, Tree view nằm trong Drawer từng kéo cả ngăn đi.
+- **Chạm rồi cuộn thì trình duyệt gửi `pointercancel`, không gửi `pointerup`.** Quên xử lý là mục kẹt ở trạng thái đang kéo.
+- **Nút vừa bấm vừa kéo: test bấm phải có rung tay 2 px**, không thì cú bấm thật bị tính là kéo.
+- **Menu mở từ một dòng không được che chính dòng đó** trên điện thoại; dời mục xong (kéo, phím hay menu) thì cuộn nó vào khung.
+- **Hàm gọi muộn (tải ảnh xong, hết giờ) phải đọc prop mới nhất**, không giữ bản lúc bắt đầu.
+- **Hút về mốc chỉ dành cho tay kéo.** Bàn phím, trình đọc màn hình đặt số nào ra đúng số đó.
+- **Con trỏ ra ngoài khung mà bị kẹp toạ độ thì góc đứng yên ở góc khung**: tính góc bằng toạ độ thật.
+- **`preventDefault()` ở pointerdown làm lần focus bằng script sau đó hiện vòng focus cho cả người dùng chuột.**
+- **Chrome không có giao diện thì không chạy phím tắt của trình duyệt**: test phím tắt bằng `defaultPrevented`.
+- **Màu mang nghĩa mà dùng token biến mất ở chế độ tương phản cao là sai token.**
+- **Xem HTML của máy chủ khi tắt JavaScript.** Ba block xác thực trắng trang tới khi JavaScript chạy (`useSearchParams` dưới `Suspense` không có `fallback`), hai trong số đó đã nằm trên web nhiều ngày mà không test nào báo.
+- **Bố cục theo phần trăm cần chiều cao xác định**, và giới hạn không thoả hết được thì vẫn phải còn chỗ để kéo.
+- **Khoá lưu trữ đổi lúc đang chạy là một bố cục khác**: đọc bản của khoá mới, không mang số cũ sang.
+- **"Trình duyệt tự lo" phải thử từng chỗ.** `overflow-anchor` chỉ giữ tin đang đọc ở giữa danh sách, không giữ ở đầu, và không có trên iPhone trước iOS 27. Nó còn che mất phần code thiếu khi test bằng Chrome.
+- **Lăn chuột không dừng được cú cuộn êm do chính trang gọi**: phải tự nghe và dừng.
+- **Đo sau khi vẽ xong.** Phần tử ngoài màn có chiều cao tạm, nháy một khung hình thì phải đếm bằng `MutationObserver`.
+- **Viết một ví dụ thật tìm ra lỗi mà trang thử nhân tạo không thấy**: hai lỗi của Message scroller lộ ra như vậy.
+- **Test đọc ngay sau thao tác thì xanh ở máy mình, đỏ ở CI chậm hơn.** Chờ đúng điều cần có: giá trị đã lưu, menu đã đóng, focus đã về.
+- **Đổi cấu trúc một mảnh nhỏ dùng chung (ô màu) làm vỡ test ở trang khác.** Chạy cả test của trang có dùng nó, và chạy `tests/blocks.spec.ts` khi thêm block cả trang.
+- **Hai đại lượng khác đơn vị thì hai hàng, không vẽ hai thang đo lên một khung.**
+- **Bản đồ tô màu dùng tỉ lệ, không dùng tổng số**: tô tổng số thì nơi đông dân luôn đậm nhất.
+- **Kiểm bản đồ bằng toạ độ đã biết của từng đảo và diện tích từng tỉnh**, kể cả khi dữ liệu lấy từ nguồn chính thức. Đường ngăn vẽ giữa hai vùng nuốt mất đảo nhỏ: vẽ viền ra ngoài.
+- **Đọc giấy phép của dữ liệu trước khi dùng**: CC BY buộc ghi nguồn ở nơi người xem thấy được.
+- **Số liệu mẫu đã xếp sẵn thứ tự che mất lỗi quên sắp xếp.**
+- **Một cỡ mặc định viết bằng hai class theo bề rộng thì một class của nơi dùng không thay được**: để vào biến CSS.
+- **Hai đường làm cùng một việc che lỗi cho nhau** khi phá code thử test: phá từng đường một.
+- **Figma: gắn biến vào một lớp màu thì độ trong suốt trở về của biến.** Gắn xong mới đặt độ trong, rồi chụp lại nhìn.
+- **Figma: hình vẽ dài (bản đồ) đưa vào bằng tệp SVG**, mỗi `id` thành một layer có tên; không gõ lại số.
+- **So hai chiều.** Soát Figma lộ ra một lớp thừa trong code: gờ trắng trên nền trắng của Sidebar.
+- **Phần tử rỗng nằm trong hàng flex vẫn ăn một khe** (`Toaster` trong hàng nút): đặt ra ngoài hàng.
+- **Viết "code đang làm vậy" thì đo code trước.** Hai câu trong bảng góp ý Figma phải sửa lại vì ghi theo trí nhớ.

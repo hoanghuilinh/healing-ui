@@ -6,7 +6,7 @@ import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
 import { BLACK, DEFAULT_COLOR, normalizeHex } from "@/registry/healing/lib/color"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
-import { ColorPicker, ColorSwatch, type ColorPickerProps } from "@/registry/healing/ui/color-picker"
+import { ColorPicker, ColorSwatch, PICKER_FIT_SCREEN, type ColorPickerProps } from "@/registry/healing/ui/color-picker"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/registry/healing/ui/input-group"
 
 // Color input theo Figma Color input 18559:306955 (docs/mapping/color-input.md).
@@ -103,10 +103,10 @@ function ColorInput({
   return (
     <InputGroup size={size} disabled={disabled} data-slot="color-input" className={className}>
       <InputGroupAddon align="inline-start">
-        <PopoverPrimitive.Root open={open} onOpenChange={(next) => setOpen(next && !readOnly && !disabled)}>
+        <PopoverPrimitive.Root open={open && !disabled && !readOnly} onOpenChange={setOpen}>
           <PopoverPrimitive.Trigger
             data-slot="color-input-trigger"
-            disabled={disabled}
+            disabled={disabled || readOnly}
             aria-label={pickerLabel ?? labels.open}
             aria-haspopup="dialog"
             // Figma: ô màu cách mép 12 (xs 8), chữ cách ô màu 8. Addon có nút nên đệm 4; nút 24 bọc ô 20 (thừa 2 mỗi bên)
@@ -137,6 +137,7 @@ function ColorInput({
                   alpha={alpha}
                   swatches={swatches}
                   labels={pickerLabels}
+                  className={PICKER_FIT_SCREEN}
                 />
               </PopoverPrimitive.Popup>
             </PopoverPrimitive.Positioner>

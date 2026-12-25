@@ -3,6 +3,7 @@
 import * as React from "react"
 
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
+import { useScrollFocus } from "@/registry/healing/lib/scroll-focus"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Figma Resource schedule 19062:2215 (scale hours, days; breakpoint desktop 1320, mobile 361), .Schedule resource,
@@ -126,6 +127,8 @@ function ResourceSchedule({
   className,
 }: ResourceScheduleProps) {
   const labels = useLabels("resource-schedule", LABELS)
+  const frame = React.useRef<HTMLDivElement>(null)
+  const tabIndex = useScrollFocus(frame)
   const locale = useLocale(localeProp)
   const minute = useMinute()
   const now =
@@ -211,9 +214,11 @@ function ResourceSchedule({
 
   return (
     <div
+      ref={frame}
       data-slot="resource-schedule"
+      tabIndex={tabIndex}
       className={cn(
-        "overflow-x-auto rounded-xl bg-primary inset-ring inset-ring-(--color-border-secondary) forced-colors:border",
+        "overflow-x-auto rounded-xl bg-primary inset-ring inset-ring-(--color-border-secondary) outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--color-focus-ring) focus-visible:outline-solid forced-colors:border",
         "[--rs-col:--spacing(18)] [--rs-label:--spacing(16)] desktop:[--rs-col:--spacing(24)] desktop:[--rs-label:--spacing(50)]",
         className
       )}

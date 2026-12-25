@@ -1,8 +1,21 @@
-import { expect, test } from "@playwright/test"
+import { expect, test, type Locator, type Page } from "@playwright/test"
 
-// Message scroller: mở ở cuối, nút về cuối hiện khi cuộn lên, neo tin mới gần đỉnh, stream không kéo người đọc.
+// Message scroller, ba ví dụ của trang tài liệu: mở ở cuối, nút về cuối hiện khi cuộn lên, neo tin mới gần đỉnh, stream không
+// kéo người đọc; ô chọn câu hỏi đi theo chỗ đang đọc; mở ở tin chưa đọc, đếm tin còn lại, tải tin cũ.
 
 const URL = "/docs/components/message-scroller"
+
+const section = (page: Page, id: string) =>
+  page.locator(`section[aria-labelledby="${id}"]`)
+
+/** Mép trên của một tin so với đỉnh khung. */
+const rowTop = (view: Locator, id: string) =>
+  view.evaluate((el, id) => {
+    const row = el.querySelector(`[data-message-id="${id}"]`)!
+    return Math.round(
+      row.getBoundingClientRect().top - el.getBoundingClientRect().top
+    )
+  }, id)
 
 test("message scroller: mở ở cuối, nút về cuối, scrollToItem", async ({
   page,
@@ -27,7 +40,7 @@ test("message scroller: tin mới neo gần đỉnh, câu trả lời stream", a
 }) => {
   await page.goto(URL)
   const vp = page.getByRole("region", { name: "Checkout conversation" })
-  await expect(page.getByRole("log")).toBeVisible()
+  await expect(section(page, "streaming").getByRole("log")).toBeVisible()
   await page.getByRole("button", { name: "Send a message" }).click()
   const anchor = vp.locator('[data-message-id="m9"]')
   // Tin vừa gửi nằm gần đỉnh: cách đỉnh khung khoảng 64 px (peek).
@@ -118,4 +131,134 @@ test("message scroller: tắt chuyển động thì cuộn nhảy thẳng", asyn
     return el.scrollTop
   })
   expect(top).toBe(0)
+})
+
+test("nhảy giữa các câu hỏi: ô chọn đi theo chỗ đang đọc, chọn câu nào thì tới câu đó", async ({
+  page,
+}) => {
+  await page.goto(URL)
+  await page.waitForLoadState("networkidle")
+  const example = section(page, "questions")
+  const view = example.getByRole("region", { name: "Weekend in Da Nang" })
+  const picker = example.getByRole("combobox", { name: "Go to question" })
+  await view.scrollIntoViewIfNeeded()
+  await expect(picker).toHaveText("What should we pack?")
+
+  // Cuộn từ dưới lên: qua đủ năm câu, không bỏ câu nào.
+  const seen = [(await picker.textContent())!]
+  for (let top = await view.evaluate((el) => el.scrollTop); top > 0;) {
+    top = Math.max(0, top - 40)
+    await view.evaluate(async (el, top) => {
+      el.scrollTop = top
+      for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame)
+    }, top)
+    const now = (await picker.textContent())!
+    if (seen.at(-1) !== now) seen.push(now)
+  }
+  expect(seen).toEqual([
+    "What should we pack?",
+    "How much will it cost for two?",
+    "What if it rains?",
+    "Where should we stay?",
+    "Can you plan a weekend in Da Nang?",
+  ])
+
+  await picker.click()
+  await page.getByRole("option", { name: "What if it rains?" }).click()
+  // Ô chọn đổi ngay, không chạy qua các câu ở giữa trong lúc cuộn.
+  await expect(picker).toHaveText("What if it rains?")
+  await expect.poll(() => rowTop(view, "rain")).toBe(64)
+  await expect(picker).toHaveText("What if it rains?")
+  await expect(picker).toBeFocused()
+})
+
+test("tin chưa đọc: mở ở tin đầu tiên, nút về cuối đếm đúng số tin còn lại", async ({
+  page,
+}) => {
+  await page.goto(URL)
+  await page.waitForLoadState("networkidle")
+  const example = section(page, "unread")
+  const view = example.getByRole("region", { name: "Team lunch" })
+  const receive = example.getByRole("button", { name: "Receive a message" })
+  const jump = example.locator("[data-slot=message-scroller-button]")
+  await view.evaluate((el) =>
+    el.scrollIntoView({ block: "center", behavior: "instant" })
+  )
+  await expect.poll(() => rowTop(view, "n10")).toBe(64)
+  await expect(
+    example.getByText("New messages", { exact: true })
+  ).toBeInViewport({ ratio: 1 })
+
+  /** Số tin nằm hẳn dưới đáy khung. */
+  const below = () =>
+    view.evaluate((el) => {
+      const edge = el.getBoundingClientRect().bottom - 1
+      return [...el.querySelectorAll("[data-message-id]")].filter(
+        (row) => row.getBoundingClientRect().top >= edge
+      ).length
+    })
+  const words = (count: number) =>
+    `${count} new ${count === 1 ? "message" : "messages"}`
+  const first = await below()
+  expect(first).toBeGreaterThan(1)
+  await expect(jump).toHaveText(words(first))
+  await expect(jump).toHaveAccessibleName(words(first))
+  await receive.click()
+  await expect(jump).toHaveText(words(first + 1))
+
+  // Đọc xuống tới đâu số giảm tới đó; cuộn ngược lên thì tin đã đọc không thành chưa đọc.
+  await view.evaluate((el) => (el.scrollTop += 180))
+  const now = await below()
+  expect(now).toBeLessThan(first + 1)
+  expect(now).toBeGreaterThan(0)
+  await expect(jump).toHaveText(words(now))
+  await view.evaluate((el) => (el.scrollTop -= 180))
+  await page.waitForTimeout(100)
+  await expect(jump).toHaveText(words(now))
+
+  // Về cuối: hết tin mới, nút ẩn, tin tới sau thì khung đi theo.
+  await jump.click()
+  await expect(jump).toHaveAttribute("data-active", "false")
+  await expect(view).toBeFocused()
+  await receive.click()
+  const latest = example.getByText("I will bring the birthday card for Sara.")
+  await expect(latest).toBeInViewport({ ratio: 1 })
+  await expect(jump).toHaveAttribute("data-active", "false")
+  // Cuộn lên khi đã đọc hết: nút tròn không có số.
+  await view.evaluate((el) => (el.scrollTop = 0))
+  await expect(jump).toHaveAttribute("data-active", "true")
+  await expect(jump).toHaveAccessibleName("Scroll to end")
+})
+
+test("tải tin cũ hơn: hàng đang đọc đứng yên, hết tin cũ thì focus về khung", async ({
+  page,
+}) => {
+  await page.goto(URL)
+  await page.waitForLoadState("networkidle")
+  const example = section(page, "unread")
+  const view = example.getByRole("region", { name: "Team lunch" })
+  const load = example.getByRole("button", { name: "Load earlier messages" })
+  await view.scrollIntoViewIfNeeded()
+  for (const [first, next] of [
+    ["n7", "n4"],
+    ["n4", "n1"],
+  ] as const) {
+    await view.evaluate(async (el) => {
+      el.scrollTo({ top: 0, behavior: "instant" })
+      // Hàng vừa lộ ra qua khung hình sau mới có chiều cao thật.
+      for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame)
+    })
+    const top = await rowTop(view, first)
+    await expect(view.locator(`[data-message-id=${next}]`)).toHaveCount(0)
+    await load.press("Enter")
+    await expect(view.locator(`[data-message-id=${next}]`)).toHaveCount(1)
+    await page.waitForTimeout(200)
+    expect(await rowTop(view, first)).toBe(top)
+  }
+  await expect(load).toHaveCount(0)
+  await expect(view).toBeFocused()
+  await view.press("Home")
+  await expect(example.getByText("Start of the conversation")).toBeInViewport({
+    ratio: 1,
+  })
 })

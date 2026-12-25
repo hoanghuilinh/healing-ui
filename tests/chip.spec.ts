@@ -83,3 +83,31 @@ test("chip: đã chọn mà khoá bỏ màu brand; icon nút xoá 12", async ({ 
     .evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().width)))
   expect(icons).toEqual([12, 12, 12, 12])
 })
+
+test("chip group cuộn ngang: bấm chip nằm khuất một phần thì hàng cuộn cho thấy đủ chip đó, có lề hai bên", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 })
+  await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
+  const row = page.getByRole("group", { name: "Danh mục, cuộn ngang" })
+  await row.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }))
+  // Chip bị mép phải của hàng cắt ngang.
+  const index = await row.evaluate((el) => {
+    const right = el.getBoundingClientRect().right
+    return [...el.children].findIndex((chip) => {
+      const box = chip.getBoundingClientRect()
+      return box.left < right && box.right > right
+    })
+  })
+  expect(index).toBeGreaterThan(0)
+  const chip = row.getByRole("button").nth(index)
+  const box = (await chip.boundingBox())!
+  await page.mouse.click(box.x + 6, box.y + box.height / 2)
+  await expect(chip).toHaveAttribute("aria-pressed", "true")
+  const inset = () =>
+    chip.evaluate((el) => {
+      const a = el.getBoundingClientRect()
+      const b = el.parentElement!.getBoundingClientRect()
+      return Math.min(a.left - b.left, b.right - a.right)
+    })
+  await expect.poll(inset).toBeGreaterThanOrEqual(16)
+})

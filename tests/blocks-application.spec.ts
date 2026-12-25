@@ -513,7 +513,7 @@ test("block form-section-01: lưu báo kết quả, sửa tiếp thì lời báo
 }) => {
   await openView(page, "form-section-01", 1440)
   const name = page.getByRole("textbox", { name: "Event name" })
-  const starts = page.getByRole("button", { name: /^Starts/ })
+  const starts = page.getByRole("combobox", { name: "Starts" })
   const status = page.getByRole("status")
   await name.fill("")
   await page.getByRole("button", { name: "Save changes" }).click()
@@ -525,13 +525,24 @@ test("block form-section-01: lưu báo kết quả, sửa tiếp thì lời báo
 
   await page.getByRole("radio", { name: "Private" }).click()
   await expect(status).toBeEmpty()
+  await page.getByRole("button", { name: "Save changes" }).click()
+  await expect(status).toHaveText("Changes saved.")
   await starts.click()
   await page.getByRole("option", { name: "07", exact: true }).click()
+  await expect(status).toBeEmpty()
   await page.keyboard.press("Escape")
-  await expect(starts).toContainText("07:30 PM")
+  await expect(starts).toHaveValue("07:30 PM")
+
+  // Gõ không ra giờ: có câu lỗi, bấm Save không lưu và focus về ô sai.
+  await starts.fill("evening")
+  await page.getByRole("button", { name: "Save changes" }).click()
+  await expect(page.getByText("Enter a time like 09:30 AM")).toBeVisible()
+  await expect(starts).toBeFocused()
+  await expect(status).toBeEmpty()
+
   await page.getByRole("button", { name: "Cancel" }).click()
   await expect(name).toHaveValue("Healing UI meetup")
-  await expect(starts).toContainText("06:30 PM")
+  await expect(starts).toHaveValue("06:30 PM")
   await expect(page.getByRole("radio", { name: "Public" })).toBeChecked()
   await expect(status).toHaveText("Changes discarded.")
 })
@@ -589,6 +600,10 @@ test("block app-shell-01: thanh bên 280 từ 1024, hẹp hơn là ngăn kéo m�
   await expect(tabBar(page)).toBeHidden()
   const card = nav.getByRole("heading", { name: "Storage almost full" })
   await expect(card).toBeVisible()
+  // Dung lượng đã dùng là một lượng đo được (meter), không phải tiến độ của một việc đang chạy.
+  await expect(
+    nav.getByRole("meter", { name: "Storage used" })
+  ).toHaveAttribute("aria-valuetext", "8 GB of 10 GB")
   await nav.getByRole("button", { name: "Dismiss" }).click()
   await expect(card).toHaveCount(0)
   await expect(

@@ -45,3 +45,7 @@ Claude tự duyệt theo A13. Trang so Figma và code: Rating https://claude.ai/
 - Sửa: sao rỗng có viền 1 px fg-quaternary như Figma (Rating và RatingInput; invalid đổi màu viền sang border-error, bỏ lớp sao outline chồng); lớp rỗng của Rating cắt bỏ phần đã tô.
 - Sửa (RatingScale): ô mặt cảm xúc cách 8 px; mặt thứ 5 dùng face-grin như Figma.
 - Số theo `locale` (mặc định en-US như Figma: 4.5; vi-VN: 4,5). Giữ có chủ đích: viền code nằm giữa mép sao (Figma phía trong), lệch dưới 1 px.
+
+## Màu khi trỏ chuột (24/12/2026, Claude tự duyệt theo A13)
+
+- Mức đang chọn của Rating scale giữ nền đã chọn khi trỏ vào; thang bị khoá không đổi màu.

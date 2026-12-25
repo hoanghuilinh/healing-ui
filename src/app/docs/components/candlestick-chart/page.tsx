@@ -13,7 +13,7 @@ const PROPS = [
   LABEL_ROW,
   [
     "data",
-    "mỗi phiên: date, open, high, low, close; tối đa 60 phiên (bắt buộc)",
+    "mỗi phiên: date, open, high, low, close, volume (tuỳ chọn); tối đa 60 phiên (bắt buộc)",
     "",
   ],
   ...TEXT_ROWS,
@@ -22,6 +22,12 @@ const PROPS = [
     "màu nến tăng, giảm",
     "chart-positive · chart-negative",
   ],
+  [
+    "showVolume",
+    "hàng cột khối lượng bên dưới, cùng trục X; mọi phiên đều thiếu volume thì không hiện",
+    "false",
+  ],
+  ["volumeFormatter", "đổi khối lượng thành chữ", "38.2M"],
   ["showLegend", "chú thích tăng, giảm", "true"],
   ...AXIS_ROWS,
   [
@@ -60,7 +66,10 @@ export default function CandlestickChartPage() {
           <li>
             Rỗng là tăng, đặc là giảm: đọc được khi in đen trắng hoặc mù màu.
           </li>
-          <li>Tooltip và bảng ghi đủ bốn giá và mức thay đổi.</li>
+          <li>
+            Tooltip và bảng ghi đủ bốn giá, mức thay đổi, và khối lượng khi có
+            showVolume.
+          </li>
         </>
       }
       comparison={
@@ -78,6 +87,14 @@ export default function CandlestickChartPage() {
             note="Trục giá không bắt đầu từ 0 vì điều cần đọc là biến động."
           >
             <CandlestickChartDemo />
+          </Section>
+          <Section
+            level={3}
+            id="volume"
+            title="Khối lượng giao dịch"
+            note="showVolume: một hàng cột riêng bên dưới, cùng trục X và tooltip. Giá và khối lượng có thang đo khác nhau nên không vẽ chồng lên nhau."
+          >
+            <CandlestickChartDemo showVolume />
           </Section>
           <Section
             level={3}
@@ -115,8 +132,9 @@ export default function CandlestickChartPage() {
       figmaDiff={
         <>
           <li>
-            Khối lượng giao dịch chưa có: đặt một Bar chart thấp ngay bên dưới,
-            cùng yAxisWidth thì hai trục X thẳng nhau.
+            showVolume là phần thêm: Figma chưa vẽ hàng khối lượng. Cột màu
+            trung tính vì khối lượng không có chiều; tăng hay giảm đã thấy ở cây
+            nến ngay phía trên.
           </li>
           <ChartStateNote />
         </>

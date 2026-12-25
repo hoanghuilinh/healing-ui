@@ -32,3 +32,13 @@
 
 - Lăn chuột trên cột không cuộn trang theo: nghe sự kiện gốc với `passive: false` (React gắn `wheel` kiểu passive). Mỗi nấc chuột đổi một giá trị; giữ Ctrl để phóng to trang thì cột đứng yên.
 - Chỉ chuột trái kéo và chọn được.
+
+## Trượt theo tay (24/12/2026)
+
+Claude tự duyệt theo A13. Trước đây cột nhảy từng hàng; dùng trên điện thoại (Date picker sheet) thì không giống bánh xe.
+
+- Cột đi theo tay từng px; hất tay thì trôi tiếp tối đa 750 ms rồi dừng đúng hàng, qua hàng nào đổi giá trị hàng đó. Giữ yên rồi mới buông thì dừng ngay hàng gần nhất. Chạm vào cột đang trôi là giữ nó lại.
+- Kéo quá đầu, quá cuối: cột nhích theo nhiều nhất một hàng rồi về chỗ.
+- Bấm, lăn chuột, phím: giá trị đổi ngay, hình trượt 180 ms. Giảm chuyển động (`prefers-reduced-motion`): không trượt, không trôi.
+- Bấm hoặc vuốt ở khoảng trống hai bên tính cho cột gần nhất. Trong Drawer, vuốt bánh xe không kéo theo cả ngăn.
+- Đứng yên thì hình giống hệt trước (so từng điểm ảnh, sáng và tối).

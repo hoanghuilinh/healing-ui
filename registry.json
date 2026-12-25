@@ -145,6 +145,92 @@
       ]
     },
     {
+      "name": "time",
+      "type": "registry:lib",
+      "title": "Time",
+      "description": "Đọc giờ gõ tay (930, 9h30, 9:30 pm) và viết giờ kiểu 12h, 24h theo ngôn ngữ. Giá trị là chuỗi \"HH:mm\" 24 giờ. Time picker và Date input dùng.",
+      "files": [
+        {
+          "path": "registry/healing/lib/time.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "scroll-focus",
+      "type": "registry:lib",
+      "title": "Scroll focus",
+      "description": "Vùng cuộn chỉ có chữ hoặc hình (điều khoản, bài viết) nhận được focus để cuộn bằng phím. Dialog, Drawer, Resizable, Gantt chart và Resource schedule dùng.",
+      "files": [
+        {
+          "path": "registry/healing/lib/scroll-focus.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "color",
+      "type": "registry:lib",
+      "title": "Color",
+      "description": "Đổi qua lại giữa mã hex, RGB, HSL, HSV và bảng 17 sắc × 11 bậc của hệ thống. Color picker, Color input, Fill picker dùng.",
+      "files": [
+        {
+          "path": "registry/healing/lib/color.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "fill",
+      "type": "registry:lib",
+      "title": "Fill",
+      "description": "Kiểu tô dạng dữ liệu lưu được thành JSON (một màu, gradient, ảnh) và hàm đổi ra CSS: fillToCss, gradientToCss. Fill picker, Fill view dùng.",
+      "registryDependencies": ["@healing/color"],
+      "files": [
+        {
+          "path": "registry/healing/lib/fill.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "resizable-layout",
+      "type": "registry:lib",
+      "title": "Resizable layout",
+      "description": "Phần tính cỡ của Resizable: phần trăm, px, chỗ còn lại, giới hạn, thu gọn; parseLayout đọc bố cục đã lưu trong cookie. Không cần thư viện.",
+      "files": [
+        {
+          "path": "registry/healing/lib/resizable-layout.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "tree",
+      "type": "registry:lib",
+      "title": "Tree",
+      "description": "Dữ liệu cây dạng { value, children }: moveTreeItem đưa một mục tới trước, sau hoặc vào trong một mục khác; treeTicks và tickTreeItem tính ô chọn của nhánh theo các mục bên trong. Tree view dùng.",
+      "files": [
+        {
+          "path": "registry/healing/lib/tree.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "tree-drag",
+      "type": "registry:lib",
+      "title": "Tree drag",
+      "description": "Phần kéo thả bên trong của Tree view: tìm chỗ đặt theo con trỏ, tự cuộn, tự mở nhánh, huỷ bằng Escape. Không cần thư viện kéo thả.",
+      "registryDependencies": ["@healing/tree"],
+      "files": [
+        {
+          "path": "registry/healing/lib/tree-drag.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "label",
       "type": "registry:ui",
       "title": "Label",
@@ -284,12 +370,13 @@
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
-      "description": "Hộp thoại giữa màn hình trên lớp phủ mờ: DialogContent size sm, md, lg, xl (384 đến 768), khung kính 4 px; DialogHeader alignment (left, center, inline), icon, onBack; DialogBody cuộn; DialogFooter nút canh phải, DialogFooterLeading bên trái; nút X là CloseButton.",
+      "description": "Hộp thoại giữa màn hình trên lớp phủ mờ: DialogContent size sm, md, lg, xl (384 đến 768), khung kính 4 px; DialogHeader alignment (left, center, inline), icon, onBack; DialogBody cuộn; DialogFooter nút canh phải, DialogFooterLeading bên trái; DialogAside là phần bên cạnh nội dung (prop aside); nút X là CloseButton.",
       "dependencies": ["@base-ui/react", "@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
         "@healing/labels",
+        "@healing/scroll-focus",
         "@healing/close-button",
         "@healing/button-utility"
       ],
@@ -324,7 +411,7 @@
       "name": "progress",
       "type": "registry:ui",
       "title": "Progress",
-      "description": "Tiến độ xác định (Base UI Progress, role progressbar): shape bar, circle, half-circle; size; tone brand, neutral, success, warning, error; label và labelPosition right, top, bottom, top-floating, bottom-floating.",
+      "description": "Tiến độ xác định của một việc (Base UI Progress, role progressbar; lượng đã dùng trên hạn mức thì dùng Meter): shape bar, circle, half-circle; size; tone brand, neutral, success, warning, error; label và labelPosition right, top, bottom, top-floating, bottom-floating.",
       "dependencies": ["@base-ui/react"],
       "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/progress",
@@ -358,7 +445,7 @@
       "name": "context-menu",
       "type": "registry:ui",
       "title": "Context menu",
-      "description": "Menu chuột phải tại chỗ con trỏ: ContextMenu (size sm, md), ContextMenuTrigger, ContextMenuContent; phần con là bí danh của Menu (Item tone danger, CheckboxItem, RadioGroup, RadioItem, Group, Label, Separator, Shortcut, Sub).",
+      "description": "Menu chuột phải tại chỗ con trỏ: ContextMenu (size sm, md), ContextMenuTrigger, ContextMenuContent (preview: thẻ xem trước khi nhấn giữ; material solid, glass); phần con là bí danh của Menu (Item tone danger, CheckboxItem, RadioGroup, RadioItem, Group, Label, Separator, Shortcut, Sub).",
       "dependencies": ["@base-ui/react"],
       "registryDependencies": ["@healing/utils", "@healing/menu"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/context-menu",
@@ -373,7 +460,7 @@
       "name": "menu",
       "type": "registry:ui",
       "title": "Menu",
-      "description": "Danh sách hành động mở từ một nút: Menu (size sm, md), MenuTrigger, MenuContent, MenuItem (tone danger, description), MenuCheckboxItem, MenuRadioGroup, MenuRadioItem, MenuGroup, MenuLabel, MenuSeparator, MenuShortcut, MenuSub, MenuSubTrigger, MenuSubContent.",
+      "description": "Danh sách hành động mở từ một nút: Menu (size sm, md), MenuTrigger, MenuContent, MenuItem (tone danger, description), MenuCheckboxItem (indicator check, switch), MenuRadioGroup, MenuRadioItem, MenuGroup, MenuLabel, MenuSeparator, MenuShortcut, MenuSub, MenuSubTrigger, MenuSubContent.",
       "dependencies": ["@base-ui/react", "@healing-icons/react"],
       "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/menu",
@@ -533,7 +620,7 @@
       "name": "avatar",
       "type": "registry:ui",
       "title": "Avatar",
-      "description": "Hình đại diện: ảnh, chữ viết tắt hoặc hình người; size 2xs đến 6xl, shape circle, rounded, 8 màu fallback; AvatarBadge cho trạng thái (online, offline, busy, away, notification) hoặc icon góc trên.",
+      "description": "Hình đại diện: ảnh, chữ viết tắt hoặc hình người; size 2xs đến 6xl, shape circle, rounded, 8 màu fallback; hình giữ chỗ người, công ty, ảnh; AvatarBadge cho trạng thái (online, offline, busy, away, notification), dấu đã xác minh, icon hoặc logo công ty.",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
       "registryDependencies": [
         "@healing/utils",
@@ -845,7 +932,7 @@
       "name": "choice-card",
       "type": "registry:ui",
       "title": "Choice card",
-      "description": "Thẻ chọn bọc Checkbox, RadioGroupItem hoặc Switch: ChoiceCard (control, title, subtext, badge, description, icon; size sm, md; controlPosition). Cả thẻ là vùng bấm, chọn có viền brand 2.",
+      "description": "Thẻ chọn bọc Checkbox, RadioGroupItem hoặc Switch: ChoiceCard (control, title, subtext, badge, description, icon, media; size sm, md; controlPosition). Cả thẻ là vùng bấm, chọn có viền brand 2.",
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -901,7 +988,7 @@
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",
-      "description": "Thanh điều hướng dọc của ứng dụng: SidebarProvider (Ctrl/⌘+B), Sidebar (variant flush, floating; collapsible icon: rail 68; mobile là Drawer), SidebarHeader, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupLabel, SidebarMenu, SidebarMenuButton (isActive, tooltip khi thu gọn), SidebarMenuBadge, SidebarMenuAction, SidebarMenuSub, SidebarTrigger, SidebarInset.",
+      "description": "Thanh điều hướng dọc của ứng dụng: SidebarProvider (Ctrl/⌘+B), Sidebar (variant flush, floating; surface white, gray, gray-lighter; collapsible icon: rail 68; mobile là Drawer), SidebarHeader, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupLabel, SidebarMenu, SidebarMenuButton (isActive, tooltip khi thu gọn), SidebarMenuBadge, SidebarMenuAction, SidebarMenuSub, SidebarTrigger, SidebarInset.",
       "dependencies": ["@base-ui/react", "@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
@@ -923,7 +1010,7 @@
       "name": "meter",
       "type": "registry:ui",
       "title": "Meter",
-      "description": "Đồng hồ bán nguyệt đo một giá trị so với vùng ngưỡng hoặc mục tiêu (role meter): Meter (type zones, single; size xs, md, xl; zones, target, showMarker, showZoneLabels).",
+      "description": "Đo một giá trị trong khoảng cho trước (role meter): Meter shape half-circle (type zones, single; size xs, md, xl; showMarker, showZoneLabels) hoặc bar (thanh ngang cho dung lượng, hạn mức; size sm, md; labelPosition); zones, target.",
       "dependencies": ["@base-ui/react"],
       "registryDependencies": [
         "@healing/utils",
@@ -1094,9 +1181,17 @@
       "name": "tree-view",
       "type": "registry:ui",
       "title": "Tree view",
-      "description": "Cây phân cấp theo W3C APG: TreeView (role tree; size, selectionMode single, multiple, none; expanded, selected) và TreeViewItem lồng nhau (treeitem; icon, trailing, disabled). Đủ phím, roving tabindex.",
-      "dependencies": ["@healing-icons/react"],
-      "registryDependencies": ["@healing/utils", "@healing/tokens"],
+      "description": "Cây phân cấp theo W3C APG: TreeView (role tree; size, selectionMode single, multiple, none; expanded, selected) và TreeViewItem lồng nhau (treeitem; icon, trailing, disabled). Chọn nhiều có ô chọn của nhánh theo các mục bên trong. onMove cho chuyển chỗ bằng ba cách: kéo, Alt cùng phím mũi tên, menu của tay kéo. Đủ phím, roving tabindex.",
+      "dependencies": ["@base-ui/react", "@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/labels",
+        "@healing/tree",
+        "@healing/tree-drag",
+        "@healing/kbd",
+        "@healing/menu"
+      ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/tree-view",
       "files": [
         {
@@ -1129,8 +1224,16 @@
       "name": "resizable",
       "type": "registry:ui",
       "title": "Resizable",
-      "description": "Các vùng đổi kích thước được theo W3C APG Window splitter (không thêm thư viện): ResizablePanelGroup (direction), ResizablePanel (defaultSize, minSize, maxSize, collapsible), ResizableHandle (role separator, kéo, phím).",
-      "registryDependencies": ["@healing/utils", "@healing/tokens"],
+      "description": "Các vùng đổi kích thước được theo W3C APG Window splitter (không thêm thư viện): ResizablePanelGroup (direction, autoSaveId nhớ bố cục), ResizablePanel (cỡ theo phần trăm hoặc px, thu gọn được), ResizableHandle (kéo, phím, hoặc bấm để mở menu đổi cỡ).",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/labels",
+        "@healing/resizable-layout",
+        "@healing/scroll-focus",
+        "@healing/menu"
+      ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/resizable",
       "files": [
         {
@@ -1183,13 +1286,14 @@
       "name": "time-picker",
       "type": "registry:ui",
       "title": "Time picker",
-      "description": "Ô chọn giờ cùng hình Select, menu cột Hours, Minutes, Period (Base UI Popover, mỗi cột là listbox): value \"HH:mm\", format 12h · 24h, minuteStep, size xs · sm · md, invalid, readOnly.",
+      "description": "Ô chọn giờ: gõ thẳng (930, 9h30, 9:30 pm) hoặc chọn ở menu cột Hours, Minutes, Period (Base UI Popover, mỗi cột là listbox). value \"HH:mm\", format 12h · 24h, minuteStep, size xs · sm · md, tự báo câu lỗi khi gõ sai.",
       "dependencies": ["@base-ui/react", "@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
         "@healing/labels",
-        "@healing/select"
+        "@healing/time",
+        "@healing/input-group"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/time-picker",
       "files": [
@@ -1203,7 +1307,7 @@
       "name": "calendar",
       "type": "registry:ui",
       "title": "Calendar",
-      "description": "Lưới chọn ngày theo tháng (một ngày hoặc khoảng ngày, một hoặc hai tháng), phím theo APG; tự dựng, không thêm thư viện lịch.",
+      "description": "Lưới chọn ngày theo tháng (một ngày, nhiều ngày rời hoặc khoảng ngày; một hay nhiều tháng), phím theo APG; tự dựng, không thêm thư viện lịch.",
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -1315,11 +1419,12 @@
       "name": "message-scroller",
       "type": "registry:ui",
       "title": "Message scroller",
-      "description": "Khung cuộn hội thoại chat: mở ở tin mới nhất, đi theo câu trả lời đang stream, neo lượt mới gần đỉnh, nút về cuối, scrollToItem; tự dựng không thêm thư viện.",
+      "description": "Khung cuộn hội thoại chat: mở ở tin mới nhất hoặc ở một tin chỉ định, đi theo câu trả lời đang stream, neo lượt mới gần đỉnh, giữ chỗ khi tải tin cũ, nút về cuối, biết đang đọc tới lượt nào; tự dựng không thêm thư viện.",
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
         "@healing/labels",
+        "@healing/button",
         "@healing/icon-button"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/message-scroller",
@@ -1403,7 +1508,8 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/labels"
+        "@healing/labels",
+        "@healing/scroll-focus"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/resource-schedule",
       "files": [
@@ -1677,9 +1783,10 @@
       "name": "candlestick-chart",
       "type": "registry:ui",
       "title": "Candlestick chart",
-      "description": "Giá mở, cao, thấp, đóng theo phiên; nến tăng rỗng, nến giảm đặc.",
+      "description": "Giá mở, cao, thấp, đóng theo phiên; nến tăng rỗng, nến giảm đặc; thêm được hàng khối lượng giao dịch.",
       "dependencies": ["recharts"],
       "registryDependencies": [
+        "@healing/utils",
         "@healing/tokens",
         "@healing/cartesian-frame",
         "@healing/chart-base"
@@ -1849,6 +1956,48 @@
       ]
     },
     {
+      "name": "vietnam-map-base",
+      "type": "registry:ui",
+      "title": "Vietnam map base",
+      "description": "Phần dùng chung của hai bản đồ Việt Nam: đường viền cả nước, quần đảo Hoàng Sa và Trường Sa.",
+      "registryDependencies": ["@healing/utils", "@healing/tokens"],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/map-chart",
+      "files": [
+        {
+          "path": "registry/healing/ui/vietnam-map-base.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/healing/ui/vietnam-map-data.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "vietnam-province-map-chart",
+      "type": "registry:ui",
+      "title": "Vietnam province map chart",
+      "description": "Bản đồ Việt Nam tô màu theo số liệu 34 tỉnh, thành, kèm danh sách mã và tên tỉnh.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/chart-base",
+        "@healing/chart-marks",
+        "@healing/vietnam-map-base"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/map-chart",
+      "files": [
+        {
+          "path": "registry/healing/ui/vietnam-province-map-chart.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/healing/ui/vietnam-province-data.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "vietnam-map-chart",
       "type": "registry:ui",
       "title": "Vietnam map chart",
@@ -1857,16 +2006,13 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/chart-base",
-        "@healing/chart-marks"
+        "@healing/chart-marks",
+        "@healing/vietnam-map-base"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/map-chart",
       "files": [
         {
           "path": "registry/healing/ui/vietnam-map-chart.tsx",
-          "type": "registry:ui"
-        },
-        {
-          "path": "registry/healing/ui/vietnam-map-data.ts",
           "type": "registry:ui"
         }
       ]
@@ -1993,7 +2139,8 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/labels"
+        "@healing/labels",
+        "@healing/scroll-focus"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/gantt-chart",
       "files": [
@@ -2008,11 +2155,12 @@
       "name": "date-input",
       "type": "registry:ui",
       "title": "Date input",
-      "description": "Ô gõ ngày MM/DD/YYYY tự chèn dấu /, một ngày hoặc khoảng ngày (hai ô trong một khung), báo lỗi định dạng bằng aria-invalid.",
+      "description": "Ô gõ ngày MM/DD/YYYY tự chèn dấu /: một ngày, một ngày kèm giờ, hoặc khoảng ngày (hai ô trong một khung). Gửi form dạng 2026-10-08, tự báo câu lỗi khi gõ sai.",
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
         "@healing/labels",
+        "@healing/time",
         "@healing/calendar",
         "@healing/input-group"
       ],
@@ -2029,20 +2177,22 @@
       "name": "date-picker",
       "type": "registry:ui",
       "title": "Date picker",
-      "description": "Nút mở lịch nổi chọn một ngày hoặc khoảng ngày: Popover + Calendar, ô gõ ngày, Today, cột khoảng định sẵn, Cancel và Apply.",
+      "description": "Nút mở lịch nổi chọn một ngày hoặc khoảng ngày: Popover + Calendar, ô gõ ngày, Today, cột khoảng định sẵn, Cancel và Apply. presentation sheet cho điện thoại: chọn tháng năm bằng bánh xe, khoảng ngày cuộn nhiều tháng.",
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
         "@healing/labels",
         "@healing/button",
         "@healing/calendar",
+        "@healing/chip",
         "@healing/date-input",
         "@healing/dialog",
         "@healing/drawer",
         "@healing/popover",
         "@healing/scroll-area",
         "@healing/select",
-        "@healing/time-slot"
+        "@healing/time-slot",
+        "@healing/wheel-picker"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/date-picker",
       "files": [
@@ -2057,22 +2207,19 @@
       "name": "color-picker",
       "type": "registry:ui",
       "title": "Color picker",
-      "description": "Bảng chọn màu tự dựng (không thêm thư viện): vùng màu là slider 2 chiều, thanh hue, độ trong, ô HEX và %, nút hút màu (EyeDropper), màu đã lưu là radio group; ColorSwatch.",
+      "description": "Bảng chọn màu tự dựng (không thêm thư viện): vùng màu là slider 2 chiều, thanh hue, độ trong, ô HEX, RGB, HSL và %, nút hút màu (EyeDropper), màu đã lưu là radio group; các kiểu gọn: palette, minimal, swatches, swatches-sm, preview, hue, alpha; ColorSwatch, ColorSwatchRow.",
       "dependencies": ["@base-ui/react", "@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/labels"
+        "@healing/labels",
+        "@healing/color"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/color-picker",
       "files": [
         {
           "path": "registry/healing/ui/color-picker.tsx",
           "type": "registry:ui"
-        },
-        {
-          "path": "registry/healing/lib/color.ts",
-          "type": "registry:lib"
         }
       ]
     },
@@ -2086,6 +2233,7 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/labels",
+        "@healing/color",
         "@healing/color-picker",
         "@healing/input-group"
       ],
@@ -2370,10 +2518,10 @@
         "@healing/link",
         "@healing/list",
         "@healing/menu",
+        "@healing/meter",
         "@healing/metric",
         "@healing/page-header",
         "@healing/pagination",
-        "@healing/progress",
         "@healing/segmented-control",
         "@healing/sidebar",
         "@healing/skeleton",
@@ -2493,9 +2641,9 @@
         "@healing/kbd",
         "@healing/link",
         "@healing/menu",
+        "@healing/meter",
         "@healing/metric",
         "@healing/page-header",
-        "@healing/progress",
         "@healing/segmented-control",
         "@healing/select",
         "@healing/sidebar",
@@ -2628,8 +2776,8 @@
         "@healing/kbd",
         "@healing/link",
         "@healing/menu",
+        "@healing/meter",
         "@healing/page-header",
-        "@healing/progress",
         "@healing/sidebar",
         "@healing/skip-link",
         "@healing/tab-bar"
@@ -3345,11 +3493,11 @@
         "@healing/link",
         "@healing/list",
         "@healing/menu",
+        "@healing/meter",
         "@healing/page-header",
         "@healing/pagination",
         "@healing/password-input",
         "@healing/payment-method-icon",
-        "@healing/progress",
         "@healing/radio-group",
         "@healing/select",
         "@healing/sidebar",
@@ -3437,8 +3585,8 @@
         "@healing/kbd",
         "@healing/link",
         "@healing/menu",
+        "@healing/meter",
         "@healing/page-header",
-        "@healing/progress",
         "@healing/sidebar",
         "@healing/skip-link",
         "@healing/tab-bar"
@@ -5202,7 +5350,6 @@
         "@healing/button",
         "@healing/featured-icon",
         "@healing/field",
-        "@healing/input",
         "@healing/password-input",
         "@healing/requirement-list",
         "@healing/steps"
@@ -5216,6 +5363,10 @@
         },
         {
           "path": "registry/healing/blocks/sign-up-17/components/signup-progress.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sign-up-17/components/progress-sidebar.tsx",
           "type": "registry:component"
         }
       ]
@@ -5232,7 +5383,6 @@
         "@healing/button",
         "@healing/featured-icon",
         "@healing/field",
-        "@healing/input",
         "@healing/password-input",
         "@healing/requirement-list",
         "@healing/steps"
@@ -5246,6 +5396,10 @@
         },
         {
           "path": "registry/healing/blocks/sign-up-17/components/signup-progress.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sign-up-17/components/progress-sidebar.tsx",
           "type": "registry:component"
         }
       ]
@@ -5262,7 +5416,6 @@
         "@healing/button",
         "@healing/featured-icon",
         "@healing/field",
-        "@healing/input",
         "@healing/password-input",
         "@healing/requirement-list",
         "@healing/steps"
@@ -5276,6 +5429,10 @@
         },
         {
           "path": "registry/healing/blocks/sign-up-17/components/signup-progress.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sign-up-17/components/progress-sidebar.tsx",
           "type": "registry:component"
         }
       ]
@@ -5292,7 +5449,6 @@
         "@healing/button",
         "@healing/featured-icon",
         "@healing/field",
-        "@healing/input",
         "@healing/password-input",
         "@healing/requirement-list",
         "@healing/steps"
@@ -5306,6 +5462,10 @@
         },
         {
           "path": "registry/healing/blocks/sign-up-17/components/signup-progress.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sign-up-17/components/progress-sidebar.tsx",
           "type": "registry:component"
         }
       ]
@@ -5322,7 +5482,6 @@
         "@healing/button",
         "@healing/featured-icon",
         "@healing/field",
-        "@healing/input",
         "@healing/password-input",
         "@healing/requirement-list",
         "@healing/steps"
@@ -5336,6 +5495,10 @@
         },
         {
           "path": "registry/healing/blocks/sign-up-17/components/signup-progress.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sign-up-17/components/progress-sidebar.tsx",
           "type": "registry:component"
         }
       ]
@@ -5394,6 +5557,45 @@
         },
         {
           "path": "registry/healing/blocks/forgot-password-01/components/forgot-password-flow.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "forgot-password-02",
+      "type": "registry:block",
+      "title": "Forgot password 02",
+      "description": "Luồng quên mật khẩu theo Figma Forgot password page (sidebar-version): cột trái có Steps dọc, form 4 bước, chấm phân trang. Dưới 1024 px chỉ còn form và chấm.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/featured-icon",
+        "@healing/field",
+        "@healing/input",
+        "@healing/link",
+        "@healing/password-input",
+        "@healing/requirement-list",
+        "@healing/steps"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/forgot-password#forgot-password-02",
+      "files": [
+        {
+          "path": "registry/healing/blocks/forgot-password-02/page.tsx",
+          "type": "registry:page",
+          "target": "app/forgot-password/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/forgot-password-02/components/forgot-password-progress.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/forgot-password-01/components/forgot-password-flow.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sign-up-17/components/progress-sidebar.tsx",
           "type": "registry:component"
         }
       ]
@@ -5461,12 +5663,108 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/labels",
+        "@healing/color",
         "@healing/color-picker"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/color-picker#dropdown",
       "files": [
         {
           "path": "registry/healing/ui/color-picker-popover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "fill-view",
+      "type": "registry:ui",
+      "title": "Fill view",
+      "description": "Vẽ một kiểu tô (một màu, gradient, ảnh có xoay và chỉnh màu) làm nền; dùng được trong Server Component.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/fill"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/color-picker#fill",
+      "files": [
+        {
+          "path": "registry/healing/ui/fill-view.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "gradient-picker",
+      "type": "registry:ui",
+      "title": "Gradient picker",
+      "description": "Bảng chỉnh gradient theo Figma Color picker type gradient-stops: linear, radial, conic; tay nắm đổi hướng và tâm, thanh thêm, kéo, xoá điểm màu, ô gõ số tương đương, gradient đã lưu.",
+      "dependencies": ["@base-ui/react", "@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/labels",
+        "@healing/color",
+        "@healing/fill",
+        "@healing/button-utility",
+        "@healing/color-picker",
+        "@healing/link",
+        "@healing/select"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/color-picker#gradient",
+      "files": [
+        {
+          "path": "registry/healing/ui/gradient-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "image-fill-picker",
+      "type": "registry:ui",
+      "title": "Image fill picker",
+      "description": "Bảng chọn ảnh nền theo Figma Color picker type image-upload: chọn hoặc thả tệp, cách đặt ảnh, xoay 90 độ, bảy mức chỉnh màu không sửa tệp gốc; hàm upload để lưu lên máy chủ.",
+      "dependencies": ["@base-ui/react", "@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/labels",
+        "@healing/fill",
+        "@healing/button",
+        "@healing/button-utility",
+        "@healing/color-picker",
+        "@healing/fill-view",
+        "@healing/link",
+        "@healing/select"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/color-picker#image",
+      "files": [
+        {
+          "path": "registry/healing/ui/image-fill-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "fill-picker",
+      "type": "registry:ui",
+      "title": "Fill picker",
+      "description": "Bảng chọn kiểu tô theo Figma Color picker có ba tab Solid, Gradient, Image: FillPicker, và FillPickerPopover dạng thả xuống.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/labels",
+        "@healing/color",
+        "@healing/fill",
+        "@healing/close-button",
+        "@healing/color-picker",
+        "@healing/color-picker-popover",
+        "@healing/gradient-picker",
+        "@healing/image-fill-picker",
+        "@healing/tabs"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/color-picker#fill",
+      "files": [
+        {
+          "path": "registry/healing/ui/fill-picker.tsx",
           "type": "registry:ui"
         }
       ]
@@ -5559,7 +5857,7 @@
       "name": "app-bar",
       "type": "registry:ui",
       "title": "App bar",
-      "description": "Thanh đầu màn hình di động theo Figma Navigation bar (iOS) và Top app bar (Android): AppBar (platform, variant, material, title, subtitle, leading, trailing, accessory).",
+      "description": "Thanh đầu màn hình di động theo Figma Navigation bar (iOS) và Top app bar (Android): AppBar (platform, variant, material, title, titleAs, subtitle, leading, trailing, accessory, modal).",
       "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/app-bar",
       "files": [
@@ -5593,7 +5891,7 @@
       "name": "video-player",
       "type": "registry:ui",
       "title": "Video player",
-      "description": "Trình phát video theo Figma: VideoPlayer (size sm, md, lg; nút phát giữa, thanh điều khiển, phụ đề, toàn màn hình), VideoActionButton.",
+      "description": "Trình phát video theo Figma: VideoPlayer (size sm, md, lg; nút phát giữa, thanh điều khiển, thumbnails: ảnh xem trước khi tua, phụ đề, toàn màn hình), VideoActionButton.",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
@@ -5836,6 +6134,7 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/labels",
+        "@healing/color",
         "@healing/button-utility",
         "@healing/color-picker",
         "@healing/select"
@@ -5944,7 +6243,7 @@
       "name": "toast",
       "type": "registry:ui",
       "title": "Toast",
-      "description": "Thông báo tạm thời: Toaster (sonner) và toast() vẽ theo Figma; intent 5, variant filled, dark, light, stroke; size sm, md, lg; hành động, nút X; toast.notification() và NotificationView (Figma Notification: icon nổi bật, avatar, tiến độ).",
+      "description": "Thông báo tạm thời: Toaster (sonner) và toast() vẽ theo Figma; intent 5, variant filled, dark, light, stroke; size sm, md, lg; hành động, nút X; toast.notification() và NotificationView (Figma Notification: icon nổi bật, avatar, ảnh, tiến độ).",
       "dependencies": ["sonner", "@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
@@ -5967,14 +6266,16 @@
       "name": "drawer",
       "type": "registry:ui",
       "title": "Drawer",
-      "description": "Bảng trượt từ cạnh (Base UI Drawer, vuốt để đóng): side right, left, bottom, top; size sm, md, lg; type default, floating; DrawerHeader (icon, nút quay lại, hành động), DrawerHeaderIcon, DrawerTitle (badge), DrawerDescription, DrawerBody, DrawerFooter, DrawerFooterLeading, DrawerClose; DrawerPanel (inline, khung trong trang).",
+      "description": "Bảng trượt từ cạnh (Base UI Drawer, vuốt để đóng): side right, left, bottom, top; size sm, md, lg; type default, floating, sheet, action-sheet; DrawerHeader (type default, centered, featured, large-title, media; icon, nút quay lại, hành động), DrawerHeaderIcon, DrawerTitle (badge), DrawerDescription, DrawerBody, DrawerFooter, DrawerFooterLeading, DrawerClose; DrawerPanel (inline, khung trong trang).",
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
         "@healing/labels",
+        "@healing/scroll-focus",
         "@healing/close-button",
         "@healing/button-utility",
-        "@healing/button"
+        "@healing/button",
+        "@healing/icon-button"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/drawer",
       "files": [
@@ -6049,7 +6350,7 @@
       "name": "empty-state",
       "type": "registry:ui",
       "title": "Empty state",
-      "description": "Trạng thái trống (chưa có dữ liệu, không có kết quả, lỗi tải, không có quyền): EmptyState (size xs, sm, md, lg; align center, left), EmptyStateHeader, EmptyStateMedia, EmptyStateTitle, EmptyStateDescription, EmptyStateContent.",
+      "description": "Trạng thái trống (chưa có dữ liệu, không có kết quả, lỗi tải, không có quyền): EmptyState (size xs, sm, md, lg; align center, left), EmptyStateHeader, EmptyStateMedia, EmptyStatePattern (nền hoa văn), EmptyStateTitle, EmptyStateDescription, EmptyStateContent.",
       "registryDependencies": ["@healing/utils", "@healing/tokens"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/empty-state",
       "files": [
@@ -14371,9 +14672,9 @@
         "@healing/input-group",
         "@healing/kbd",
         "@healing/menu",
+        "@healing/meter",
         "@healing/pagination",
         "@healing/popover",
-        "@healing/progress",
         "@healing/select",
         "@healing/separator",
         "@healing/skeleton",
@@ -15803,7 +16104,6 @@
         "@healing/date-input",
         "@healing/field",
         "@healing/input",
-        "@healing/label",
         "@healing/link",
         "@healing/page-header",
         "@healing/popover",

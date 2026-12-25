@@ -109,7 +109,11 @@ function SearchBar({
       data-slot="search-bar"
       data-platform={platform}
       data-active={active ? "" : undefined}
-      className={cn("flex w-full items-center gap-md bg-primary px-2xl py-md", className)}
+      // Trong khe accessory của App bar: lề và nền là của thanh, không cộng thêm lần nữa.
+      className={cn(
+        "flex w-full items-center gap-md bg-primary px-2xl py-md in-data-[slot=app-bar-accessory]:bg-transparent in-data-[slot=app-bar-accessory]:p-0",
+        className
+      )}
       onBlur={(e) => {
         if (!rootRef.current?.contains(e.relatedTarget as Node | null)) setActive(false)
       }}

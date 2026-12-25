@@ -47,6 +47,9 @@ const indent = (lines: string[], n: number) => lines.map((l) => (l ? " ".repeat(
 const utility = (name: string, lines: string[]) =>
   `@utility ${name} {\n  @media (forced-colors: active) {\n${indent(lines, 4)}\n  }\n}\n`
 
+/** Mọi cách một phần tử tự báo là đang bị khoá. */
+const DISABLED = ':disabled, [data-disabled], [aria-disabled="true"]'
+
 const OUTLINE = [
   "outline: var(--forced-width) solid var(--forced-color) !important;",
   "outline-offset: var(--forced-offset) !important;",
@@ -144,17 +147,18 @@ ${utility("forced-track", ["--forced-edge: 1px;", "--forced-out: 1px;", ...OUTLI
 /* Khung chỉ có nền: nền thành Canvas nên kẻ viền trong 1 px để còn thấy khung. */
 ${["forced-edge", ...solids].map((n) => utility(n, ["--forced-edge: 1px;", ...OUTLINE])).join("\n")}
 /* Nền đổi khi rê chuột, khi bảng nổi đang mở: viền Highlight. Phần tử đang tô Highlight thì viền lùi vào trong 2 px.
-   Màu nền khi rê chuột không có đuôi -hover thì thêm hover:forced-hover. */
-${["forced-hover", ...hovers].map((n) => utility(n, ["--forced-edge: 1px;", "--forced-edge-color: Highlight;", "--forced-hover: 1;", ...OUTLINE])).join("\n")}
+   Màu nền khi rê chuột không có đuôi -hover thì thêm hover:forced-hover. Phần tử bị khoá, chỉ đọc thì không có viền này
+   (:where để không tăng độ ưu tiên của class). */
+${["forced-hover", ...hovers].map((n) => utility(n, [`&:where(:not(${DISABLED}, [data-readonly])) {`, ...["--forced-edge: 1px;", "--forced-edge-color: Highlight;", "--forced-hover: 1;", ...OUTLINE].map((l) => `  ${l}`), "}"])).join("\n")}
 /* 3. Đã chọn: nền Highlight, mọi thứ bên trong theo HighlightText. Phải tắt forced-color-adjust, nếu không trình
    duyệt lót nền Canvas dưới từng dòng chữ; vì vậy cũng phải tự bỏ gradient. */
 ${utility("forced-highlight", HIGHLIGHT)}
 /* Nút chính: cùng nền Highlight. Khi bị khoá thì không tô nữa, chỉ còn viền và chữ GrayText như mọi nút khác, để nút
    không bấm được không nổi hơn nút bấm được; đang tải thì vẫn tô. */
-${utility("forced-action", ["&:is([data-loading], :not(:disabled, [data-disabled], [aria-disabled=\"true\"])) {", ...HIGHLIGHT.map((l) => (l ? `  ${l}` : l)), "}"])}
+${utility("forced-action", [`&:is([data-loading], :not(${DISABLED})) {`, ...HIGHLIGHT.map((l) => (l ? `  ${l}` : l)), "}"])}
 /* 4. Phần bị khoá, hoặc khung bọc sát một ô bị khoá: GrayText, không mờ. Ô đã chọn mà bị khoá thì tô GrayText. */
 ${utility("opacity-50", [
-  "&:is(:disabled, [data-disabled], [aria-disabled=\"true\"], :has(> :disabled), :is(:disabled, [data-disabled], [aria-disabled=\"true\"]) *) {",
+  `&:is(${DISABLED}, :has(> :disabled), :is(${DISABLED}) *) {`,
   "  --forced-fill: GrayText;",
   "  --forced-on: Canvas;",
   "  --forced-text: var(--forced-self, GrayText);",

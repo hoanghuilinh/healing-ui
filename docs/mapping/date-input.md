@@ -11,9 +11,19 @@ Claude tự duyệt theo A13 (21/12/2026). Nguồn: Figma Date input 16821:13235
 | (không có) | state disabled · read-only | `disabled`, `readOnly` | read-only nền bg-secondary, không bóng |
 | (không có) | showIconLeading | `showIcon` | Icon lịch |
 | (không có) | month, day, year (đoạn) | một textbox, tự chèn "/" | Theo dòng A11y của Figma |
-| (không có) | showTimeSelector, showInputHelpIcon | (chưa làm) | Ghép Time picker, InputGroupAddon |
+| `<Input type="time" />` cạnh ô ngày | showTimeSelector | `showTime`, `timeFormat` | Ô giờ thứ hai trong khung; đủ ngày và giờ mới có giá trị |
+| (không có) | showInputHelpIcon | `children` (InputGroupAddon, InputGroupButton) | Như Input group |
 | (không có) | showLabel, showHint | Field, FieldLabel, FieldDescription | Như Input |
 
 ## Lên Stable (22/12/2026)
 
-So ảnh 80 biến thể: khớp. Không có ô giờ trong ô ngày (showTimeSelector): dùng Date picker `times`.
+So ảnh 80 biến thể: khớp.
+
+## Kèm giờ, gửi form, câu lỗi (24/12/2026)
+
+Claude tự duyệt theo A13.
+- `showTime`: ô giờ đọc chữ gõ tay bằng `lib/time.ts` như Time picker. Mới có một nửa thì `value` là undefined; rời khung mới báo ô còn trống.
+- `name` gửi "2026-10-08" (kèm giờ "2026-10-08T10:30") bằng input ẩn, không gửi chữ đang hiện: chữ đổi theo ngôn ngữ, máy chủ không đọc chắc được. Khoảng ngày: `startName`, `endName`.
+- Câu lỗi đặt bằng `setCustomValidity`. Field của Base UI chỉ xét ô được gắn sau cùng, nên ô thứ hai mang cả lỗi của ô đầu.
+- `value` về undefined thì ô xoá trắng (trước đây ô giữ ngày cũ khi nơi dùng bắt đầu bằng undefined).
+- Dán hoặc trình duyệt điền cả ngày: "3/5/2026", "2026-03-05" đều đọc được; chữ số toàn khổ của bộ gõ tiếng Nhật cũng vậy.

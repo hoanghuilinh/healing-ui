@@ -38,7 +38,10 @@ function MenuTrigger(props: MenuPrimitive.Trigger.Props) {
 }
 
 type MenuContentProps = MenuPrimitive.Popup.Props &
-  Pick<MenuPrimitive.Positioner.Props, "side" | "align" | "sideOffset" | "alignOffset" | "collisionPadding">
+  Pick<MenuPrimitive.Positioner.Props, "side" | "align" | "sideOffset" | "alignOffset" | "collisionPadding"> & {
+    /** Neo menu vào chỗ khác thay cho nút mở: một phần tử, ref, hoặc một điểm tính bằng getBoundingClientRect. */
+    anchor?: MenuPrimitive.Positioner.Props["anchor"]
+  }
 
 // Khung menu (Figma Menu slot): bo radius-xl 12, viền border-secondary_alt, shadow-lg, padding dọc 6 (dòng tự lùi ngang 6);
 // rộng 216 tới 320, cao tối đa 320 rồi cuộn.
@@ -51,8 +54,12 @@ const POPUP = [
 ].join(" ")
 /** Class khung menu, dùng chung cho Context menu. */
 const MENU_CONTENT_CLASS = POPUP
-/** Thêm cho size mobile (Figma Mobile context menu: slot items lề ngang 16, không lề dọc; rộng 250). */
-const MENU_CONTENT_MOBILE_CLASS = "min-w-[250px] px-2xl py-0 inset-ring-0"
+/**
+ * Thêm cho size mobile (Figma Mobile context menu: slot items lề ngang 16, không lề dọc; rộng 250).
+ * Viền mảnh vẽ bên ngoài khung vì nền của dòng trải sát mép: không có viền thì menu chìm vào trang ở giao diện tối.
+ */
+const MENU_CONTENT_MOBILE_CLASS =
+  "min-w-[250px] px-2xl py-0 inset-ring-0 ring ring-(--color-border-secondary-alt) forced-colors:border"
 
 /** Menu thả xuống: mặc định mở dưới nút, canh trái, cách 8 px (Figma); rộng theo nội dung, từ 216 tới 320 px. */
 function MenuContent({
@@ -61,6 +68,7 @@ function MenuContent({
   sideOffset = 8,
   alignOffset = 0,
   collisionPadding = 8,
+  anchor,
   className,
   ...props
 }: MenuContentProps) {
@@ -68,6 +76,7 @@ function MenuContent({
   return (
     <MenuPrimitive.Portal>
       <MenuPrimitive.Positioner
+        anchor={anchor}
         side={side}
         align={align}
         sideOffset={sideOffset}
@@ -152,24 +161,57 @@ function MenuItem({ tone = "default", description, className, children, ...props
   )
 }
 
-type MenuCheckboxItemProps = MenuPrimitive.CheckboxItem.Props & { description?: React.ReactNode }
+type MenuCheckboxItemProps = MenuPrimitive.CheckboxItem.Props & {
+  description?: React.ReactNode
+  /**
+   * check (mặc định): dấu check brand khi bật, cho lựa chọn hiển thị (Lưới, Thước) ·
+   * switch: công tắc luôn thấy ở cuối dòng, cho thiết lập có hiệu lực ngay (Thông báo, Chế độ tối).
+   */
+  indicator?: "check" | "switch"
+}
 
-/** Dòng bật, tắt (role menuitemcheckbox): đang bật hiện dấu check brand ở cuối dòng. */
-function MenuCheckboxItem({ description, className, children, ...props }: MenuCheckboxItemProps) {
+/**
+ * Công tắc cuối dòng (Figma Menu item showTrailing, Switch sm 36 × 20), canh giữa cả dòng kể cả khi có mô tả.
+ * Chỉ để nhìn: cả dòng là một nút bật tắt (menuitemcheckbox), nên không đặt Switch thật vào trong.
+ */
+function SwitchMark({ size }: { size: MenuSize }) {
+  return (
+    <span
+      aria-hidden="true"
+      data-slot="menu-checkbox-item-switch"
+      className={cn(
+        "absolute top-1/2 right-sm flex h-5 w-9 -translate-y-1/2 items-center rounded-full bg-tertiary p-xxs inset-ring inset-ring-(--color-border-primary)",
+        "transition-[background-color,box-shadow] duration-150 motion-reduce:transition-none",
+        "group-data-checked/menu-item:bg-brand-control group-data-checked/menu-item:shadow-xs-skeuomorphic group-data-checked/menu-item:inset-ring-0 group-data-checked/menu-item:forced-highlight",
+        size === "mobile" && "right-2xl"
+      )}
+    >
+      <span className="size-4 rounded-full bg-fg-control-thumb-off shadow-sm transition-transform duration-150 ease-out group-data-checked/menu-item:translate-x-4 group-data-checked/menu-item:bg-fg-on-brand-control motion-reduce:transition-none" />
+    </span>
+  )
+}
+
+/** Dòng bật, tắt (role menuitemcheckbox): đang bật hiện dấu check brand ở cuối dòng, hoặc công tắc (indicator="switch"). */
+function MenuCheckboxItem({ description, indicator = "check", className, children, ...props }: MenuCheckboxItemProps) {
   const size = React.useContext(MenuSizeContext)
   return (
     <MenuPrimitive.CheckboxItem
       data-slot="menu-checkbox-item"
-      className={cn(itemBase, ITEM_SIZE[size], className)}
+      // Công tắc đặt ngoài dòng chữ: chừa bên phải đủ 36 của công tắc và khoảng cách 8.
+      className={cn(itemBase, ITEM_SIZE[size], indicator === "switch" && (size === "mobile" ? "pr-15" : "pr-12.5"), className)}
       {...props}
     >
       {children}
-      <MenuPrimitive.CheckboxItemIndicator
-        data-slot="menu-checkbox-item-indicator"
-        className="ml-auto flex text-fg-brand-primary"
-      >
-        <CheckIcon aria-hidden="true" className="size-4" />
-      </MenuPrimitive.CheckboxItemIndicator>
+      {indicator === "switch" ? (
+        <SwitchMark size={size} />
+      ) : (
+        <MenuPrimitive.CheckboxItemIndicator
+          data-slot="menu-checkbox-item-indicator"
+          className="ml-auto flex text-fg-brand-primary"
+        >
+          <CheckIcon aria-hidden="true" className="size-4" />
+        </MenuPrimitive.CheckboxItemIndicator>
+      )}
       {description != null ? <ItemDescription>{description}</ItemDescription> : null}
     </MenuPrimitive.CheckboxItem>
   )

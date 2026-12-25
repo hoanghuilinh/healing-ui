@@ -1,4 +1,6 @@
 import { expect, test } from "@playwright/test"
+
+import { background, textColor, token } from "./colors"
 import { openPanel } from "./open-panel"
 
 // Tabs (docs/mapping/tabs.md): role tablist, mũi tên đổi tab và panel, bỏ qua tab tắt; đo theo Figma
@@ -156,3 +158,34 @@ test("tabs: hàng dài hơn khung cuộn ngang trong hàng (không cần scrollB
   await page.keyboard.press("Home")
   await expect.poll(() => list.evaluate((e) => e.scrollLeft)).toBeLessThanOrEqual(4)
 })
+
+// Figma Tab (43:2412): nền và chữ của tab đang chọn, rồi đang chọn và đang trỏ. Họ line-filled, line-outline: nền ở ô bên trong.
+const NONE = "transparent"
+const SELECTED = [
+  { type: "pill-brand", rest: "--color-bg-brand-primary-alt", hover: "--color-bg-brand-primary-alt", brand: true },
+  { type: "pill-gray", rest: "--color-bg-tertiary", hover: "--color-bg-tertiary-hover" },
+  { type: "line", rest: NONE, hover: NONE, brand: true },
+  { type: "line-filled-brand", rest: "--color-bg-brand-primary-alt", hover: "--color-bg-brand-primary-alt", brand: true, inner: true },
+  { type: "line-filled-gray", rest: "--color-bg-secondary", hover: "--color-bg-secondary-hover", inner: true },
+  { type: "line-outline", rest: "--color-bg-primary", hover: "--color-bg-primary-hover", inner: true },
+  { type: "track", rest: "--color-bg-primary-alt", hover: "--color-bg-primary-hover" },
+  { type: "track-compact", rest: "--color-bg-primary-alt", hover: "--color-bg-primary-hover" },
+] as const
+
+for (const theme of ["light", "dark"] as const)
+  test(`tabs (${theme}): trỏ vào tab đang chọn thì vẫn giữ nền, chữ của tab đang chọn`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: theme })
+    await page.goto(PAGE)
+    await page.waitForLoadState("networkidle")
+    const color = (name: string) => (name === NONE ? "rgba(0, 0, 0, 0)" : token(page, name))
+    for (const item of SELECTED) {
+      const tab = section(page, "type").getByRole("tablist", { name: `Tabs ${item.type}`, exact: true }).getByRole("tab", { selected: true })
+      const box = "inner" in item ? tab.locator("[data-slot=tabs-trigger-content]") : tab
+      const text = "brand" in item ? "--color-text-brand-secondary" : "--color-text-secondary"
+      expect(await background(box), item.type).toBe(await color(item.rest))
+      expect(await textColor(tab), item.type).toBe(await color(text))
+      await tab.hover()
+      expect(await background(box), `${item.type}, đang trỏ`).toBe(await color(item.hover))
+      expect(await textColor(tab), `${item.type}, đang trỏ`).toBe(await color("brand" in item ? `${text}-hover` : text))
+    }
+  })

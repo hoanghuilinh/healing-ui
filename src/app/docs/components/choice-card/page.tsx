@@ -23,8 +23,9 @@ const PROPS = [
   ["badge", "Badge sau tiêu đề (stacked: góc phải thân thẻ)", ""],
   ["description", "mô tả dưới tiêu đề (aria-describedby)", ""],
   ["icon", "Featured icon, Avatar, icon thẻ thanh toán ở đầu thẻ", ""],
+  ["media", "hình minh hoạ phía trên, rộng hết thẻ, cao 160 (sm 120), bo 4: img, video phủ kín khung, hình khác canh giữa; chỉ cho layout inline", ""],
   ["size", "sm (Text sm, control 16) · md (Text md, control 20)", "md"],
-  ["controlPosition", "start · end; mặc định end khi có icon", "start"],
+  ["controlPosition", "start · end; mặc định end khi có icon, media", "start"],
   ["layout", "inline (một hàng) · stacked (Figma icon-card: đầu thẻ icon, tiêu đề Text lg, control, kẻ dưới; thân là mô tả và children)", "inline"],
   ["children", "nội dung dưới mô tả: giá, Badge, hàng link (Default, Edit); bấm được, không chọn thẻ", ""],
 ] as const
@@ -38,7 +39,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 </RadioGroup>`
 
 const COMPOSITION = `RadioGroup | CheckboxGroup | (div)
-└── ChoiceCard (FieldItem: control, icon, title, subtext, badge, description)
+└── ChoiceCard (FieldItem: control, icon, media, title, subtext, badge, description)
     └── control: RadioGroupItem | Checkbox | Switch`
 
 const COMPARE: readonly ComparisonItem[] = [
@@ -81,6 +82,44 @@ function Plans({ size = "md", label }: { size?: "sm" | "md"; label: string }) {
   )
 }
 
+const LINE = "h-1.5 rounded-full bg-quaternary"
+
+/** Hình thu nhỏ một màn ứng dụng, vẽ bằng màu token trong data-theme để đúng giao diện mà nó minh hoạ (giữ màu cả ở chế độ tương phản cao). */
+function ScreenPreview({ theme }: { theme: "light" | "dark" }) {
+  return (
+    <div data-theme={theme} className="size-full bg-tertiary ps-2xl pt-2xl forced-color-adjust-none">
+      <div className="flex size-full gap-lg rounded-ss-md bg-primary p-lg inset-ring inset-ring-(--color-border-secondary)">
+        <div className="flex w-1/4 flex-col gap-sm">
+          <div className="mb-xs size-3 rounded-xs bg-brand-solid" />
+          <div className={LINE} />
+          <div className={LINE} />
+          <div className={LINE} />
+        </div>
+        <div className="flex flex-1 flex-col gap-sm rounded-sm bg-secondary p-md">
+          <div className={LINE} />
+          <div className="h-1.5 w-2/3 rounded-full bg-quaternary" />
+        </div>
+      </div>
+    </div>
+  )
+}
+
+const THEMES = [
+  { value: "light", title: "Sáng", description: "Nền trắng, chữ tối.", preview: <ScreenPreview theme="light" /> },
+  { value: "dark", title: "Tối", description: "Dịu mắt khi làm việc buổi tối.", preview: <ScreenPreview theme="dark" /> },
+  {
+    value: "system",
+    title: "Theo hệ thống",
+    description: "Đổi theo thiết lập của máy.",
+    preview: (
+      <div className="flex size-full *:min-w-0 *:flex-1">
+        <ScreenPreview theme="light" />
+        <ScreenPreview theme="dark" />
+      </div>
+    ),
+  },
+]
+
 export default function ChoiceCardPage() {
   return (
     <ComponentDoc
@@ -101,7 +140,7 @@ export default function ChoiceCardPage() {
           <li>Nhãn phủ cả thẻ nên bấm chỗ nào cũng chọn; vòng focus bao cả thẻ khi focus bằng phím.</li>
           <li>Chọn một (RadioGroup): Tab vào mục đang chọn, mũi tên chọn. Chọn nhiều, Switch: mỗi thẻ một điểm Tab, Space bật tắt.</li>
           <li>Nhóm cần tên: FieldLegend hoặc aria-label. Lỗi báo ở mức nhóm (FieldError), không chỉ bằng màu.</li>
-          <li>Không đặt nút, liên kết trong thẻ (nằm trong vùng nhãn).</li>
+          <li>Nút, liên kết đặt ở children: bấm chúng không chọn thẻ. Không đặt trong title, subtext, description vì đó là nhãn và mô tả của control.</li>
         </>
       }
       comparison={<ComparisonList current="choice-card" items={COMPARE} />}
@@ -137,6 +176,20 @@ export default function ChoiceCardPage() {
                 description="Tính năng mới và mẹo dùng, mỗi thứ Hai."
               />
             </div>
+          </Section>
+
+          <Section level={3} id="media" title="Có hình minh hoạ" note="media: hình rộng hết thẻ phía trên, control ở cuối dòng chữ; dùng chọn giao diện, bố cục, mẫu, xếp nhiều cột. sm hình cao 120, md cao 160.">
+            <RadioGroup size="sm" defaultValue="light" aria-label="Giao diện" className="grid gap-xl tablet:grid-cols-3">
+              {THEMES.map((t) => (
+                <ChoiceCard key={t.value} size="sm" control={<RadioGroupItem value={t.value} />} media={t.preview} title={t.title} description={t.description} />
+              ))}
+            </RadioGroup>
+            <CheckboxGroup size="md" defaultValue={["cover"]} aria-label="Ảnh trong bộ nhận diện" className="mt-2xl grid gap-xl tablet:grid-cols-2">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <ChoiceCard control={<Checkbox value="cover" />} media={<img src="/examples/landscape.svg" alt="" />} title="Ảnh bìa" description="1600 × 900, dùng cho trang chủ và thư mời." />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <ChoiceCard control={<Checkbox value="avatar" />} media={<img src="/examples/avatar-2.svg" alt="" />} title="Ảnh đại diện" description="512 × 512, dùng cho hồ sơ và ứng dụng." />
+            </CheckboxGroup>
           </Section>
 
           <Section level={3} id="stacked" title="Thẻ gói giá (stacked)" note="layout stacked (Figma Radio card type icon-card): đầu thẻ Featured icon, tiêu đề Text lg, radio, kẻ dưới; thân đệm 16 có giá Display md, mô tả; badge góc phải thân thẻ.">
@@ -191,7 +244,7 @@ export default function ChoiceCardPage() {
       figmaDiff={
         <>
           <li>Checkbox card, Radio card, Switch card là một ChoiceCard, khác prop control.</li>
-          <li>type icon-simple, avatar, payment-icon là prop icon (hàng link Default, Edit của payment-icon là children); icon-card là layout=&quot;stacked&quot;; media (ảnh trên) chưa làm.</li>
+          <li>type icon-simple, avatar, payment-icon là prop icon (hàng link Default, Edit của payment-icon là children); icon-card là layout=&quot;stacked&quot;; media là prop media, dùng được với cả Checkbox và Switch (Figma chỉ có ở Radio card).</li>
           <li>Checkbox card group, Radio card group là CheckboxGroup, RadioGroup có sẵn.</li>
           <li>breakpoint desktop, mobile: thẻ rộng theo khung chứa.</li>
         </>

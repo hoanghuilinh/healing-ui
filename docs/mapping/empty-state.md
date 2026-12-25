@@ -23,13 +23,31 @@
 ## Khác (có lý do)
 
 - Không có prop `icon` hay `tone`: nội dung media do nơi dùng đặt (Featured icon, ảnh, nhóm avatar), tránh API phình theo 10 kiểu Figma.
-- Chưa làm: pattern (lưới, vòng đồng tâm), illustration, spot-illustration, folder-icon, file-type-icon (cần bộ ảnh minh hoạ trong code).
+- pattern: `EmptyStatePattern` (24/12/2026, xem cuối trang). illustration, spot-illustration, folder-icon, users-radius là tranh vẽ riêng cho từng màn, không đưa vào thư viện.
 
 ## Lên Stable (17/12/2026)
 
-Trang so Figma và code (icon=featured-icon: center, left × default, error × sm, md, lg): https://claude.ai/artifact/GGUP6tjDz1eFammKwZG8gV. Khớp, không đổi code. Lệch còn lại: khử răng cưa chữ. icon pattern, illustration, spot-illustration, folder-icon, file-type-icon dùng Asset hình (bảng mapping nhóm Assets, làm sau) đặt trong EmptyStateMedia, không chặn Stable. Claude tự duyệt theo A13.
+Trang so Figma và code (icon=featured-icon: center, left × default, error × sm, md, lg): https://claude.ai/artifact/GGUP6tjDz1eFammKwZG8gV. Khớp, không đổi code. Lệch còn lại: khử răng cưa chữ. icon illustration, spot-illustration, folder-icon là Asset hình đặt trong EmptyStateMedia, không chặn Stable. Claude tự duyệt theo A13.
 
 ## Thêm cỡ xs (23/12/2026)
 
 Dùng trong menu, popover: Figma Multi-select state=no-results (Featured icon sm, tiêu đề Text sm Semibold, mô tả Text sm, khe 12, 2, 12) và Filter dropdown menu state=empty (canh trái, không icon, Button xs). Set Empty state trong Figma chưa có size xs.
 Ở xs hàng nút luôn nằm ngang, không trải hết khung (menu và popover hẹp như nhau ở mọi màn hình). Các cỡ khác: Button trải ngang trên điện thoại, Link đứng giữa theo `align`.
+
+## Nền hoa văn và các hình đầu khác (24/12/2026)
+
+Claude tự duyệt theo A13. Đo `.Empty state pattern` 18134:5174 và Empty state 1182:317 icon=pattern, file-type-icon, users-row.
+
+| Figma (sm · md · lg) | Code | Ghi chú |
+|---|---|---|
+| khung vuông 160 · 176 · 208 | `EmptyStatePattern` trong `EmptyStateMedia` | cỡ theo `size` của EmptyState; xs không có trong Figma, dùng số đo sm |
+| 4 đường kẻ ở 1/4 và 3/4, border-secondary 60% | một `path` | |
+| vòng ngoài nét đứt 4 · 4, cách mép 4 | `circle` có `pathLength` bội của 8 | nét đứt khép kín, bản vẽ có một chỗ nối lệch |
+| vòng giữa 109 · 120 · 141; đĩa bg-primary 70 · 77 · 92 | hai `circle` | |
+| Featured icon 48 · 48 · 56, gray modern hoặc error soft | `children` | |
+| file-type-icon: vòng tròn 104 đổ màu bg-secondary xuống bg-quaternary | ví dụ trên trang docs | `FileTypeIcon` đặt trong một `span` |
+| users-row: avatar 32, 32, 40, 48 mỗi bên, mờ dần | ví dụ trên trang docs | mỗi bên ba avatar vì hình đầu không rộng hơn cột chữ (352) |
+
+- Vẽ bằng SVG một lớp, màu theo token nên đổi theo giao diện; ở chế độ tương phản cao nét giữ màu nhạt (hoa văn là trang trí), đĩa theo màu nền của hệ thống.
+- `EmptyStateMedia` có `max-w-full`: hình rộng hơn cột chữ thì thu lại, không đẩy trang cuộn ngang trên điện thoại.
+- illustration, spot-illustration, folder-icon, users-radius: tranh vẽ riêng cho từng màn, xuất SVG từ Figma khi cần (block not-found-12 có hình đám mây). integrations là logo của các hãng, không kèm trong thư viện.

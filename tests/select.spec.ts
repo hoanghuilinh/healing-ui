@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test"
 
+import { background, token } from "./colors"
+
 // Hành vi Select: tên từ FieldLabel, mở bằng phím, chọn bằng Enter, Esc trả focus, menu dưới ô cách 4 rộng bằng ô,
 // cỡ ô 32 đến 44, lỗi theo Field, chỉ đọc không đổi được. Số đo: docs/mapping/select.md.
 const PAGE = "/docs/components/select"
@@ -130,4 +132,26 @@ test("select: chữ dài hơn ô kết thúc bằng dấu ba chấm, không cắ
   await expect(value).toHaveCSS("text-overflow", "ellipsis")
   await value.evaluate((el) => (el.textContent = "Một lựa chọn có tên rất dài không vừa bề ngang của ô chọn này ".repeat(4)))
   expect(await value.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true)
+})
+
+test("select: dòng đang chọn giữ nền khi phím mũi tên đã sang dòng khác", async ({ page }) => {
+  await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
+  await page.getByRole("combobox", { name: "Trái cây" }).focus()
+  await page.keyboard.press("ArrowDown")
+  const list = page.getByRole("listbox")
+  await page.keyboard.press("ArrowDown")
+  await page.keyboard.press("Enter")
+  await expect(list).toBeHidden()
+  await page.keyboard.press("ArrowDown")
+  const chosen = list.getByRole("option", { name: "Chuối" })
+  await expect(chosen).toHaveAttribute("aria-selected", "true")
+  await page.keyboard.press("ArrowDown")
+  const next = list.locator("[data-highlighted]")
+  await expect(next).toHaveAttribute("aria-selected", "false")
+  const fill = await token(page, "--color-bg-primary-hover")
+  expect(await background(next)).toBe(fill)
+  expect(await background(chosen)).toBe(fill)
+  const rest = list.locator("[role=option][aria-selected=false]:not([data-highlighted])").first()
+  expect(await background(rest)).toBe("rgba(0, 0, 0, 0)")
 })

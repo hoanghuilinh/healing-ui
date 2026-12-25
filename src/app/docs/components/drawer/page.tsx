@@ -3,7 +3,15 @@ import type { Metadata } from "next"
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
-import { DrawerActionSheetDemo, DrawerHeaderExtrasDemo, DrawerPanelDemo, DrawerSheetDemo, DrawerStepsDemo } from "@/components/DrawerDemos"
+import {
+  DrawerActionSheetDemo,
+  DrawerHeaderExtrasDemo,
+  DrawerPanelDemo,
+  DrawerSheetDemo,
+  DrawerSheetHeadersDemo,
+  DrawerSheetListDemo,
+  DrawerStepsDemo,
+} from "@/components/DrawerDemos"
 import { DRAWER_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Button } from "@/registry/healing/ui/button"
 import {
@@ -37,7 +45,8 @@ const PROPS_CONTENT = [
   ["showCloseButton, closeLabel", "nút X góc trên phải và tên đọc", "true, Close"],
 ] as const
 const PROPS_PARTS = [
-  ["DrawerHeader", "divider (mặc định true); icon (svg 24 hoặc DrawerHeaderIcon); onBack, backLabel (nút quay lại); actions (Link bên phải); chứa DrawerTitle (h2), DrawerDescription", "divider true, backLabel Back"],
+  ["DrawerHeader", "divider (kẻ dưới: ngăn kéo có sẵn, sheet thì không); icon (svg 24 hoặc DrawerHeaderIcon); onBack, backLabel (nút quay lại); actions (Link bên phải); chứa DrawerTitle (h2), DrawerDescription", "backLabel Back"],
+  ["DrawerHeader type", "default · centered (leading bên trái, actions bên phải; có hai nút này thì ẩn nút X) · featured (icon, chữ căn giữa) · large-title (tiêu đề Display xs dưới hàng nút) · media (media: ảnh hoặc video cao 160, phủ tới đỉnh sheet, tay nắm nằm trên ảnh)", "default"],
   ["DrawerHeaderIcon", "khung tròn 48 viền border-secondary, icon 24 (Figma left-icon có mô tả)", ""],
   ["DrawerTitle", "badge: huy hiệu cuối dòng tiêu đề (Figma showNumber)", ""],
   ["DrawerBody", "lề 24 (16 dưới 768 px), khối cách 24, cuộn khi dài", ""],
@@ -45,8 +54,8 @@ const PROPS_PARTS = [
   ["DrawerFooterLeading", "phần trái chân: Checkbox, Switch, chấm bước, Link, icon và chữ gợi ý (dùng với layout end)", ""],
   ["DrawerPanel", "Figma type=inline: aside trong trang, không lớp phủ; size, side right · left, onClose, closeLabel", "md, right"],
   ["DrawerClose", "không children: nút X (accessibleLabel là tên đọc); render={<Button />}: nút Huỷ", ""],
-  ["DrawerActionGroup", "type action-sheet: thẻ bg-secondary bo 16; title (tên hộp thoại; không có thì đặt aria-label), description; menu, phím mũi tên chuyển mục", ""],
-  ["DrawerActionItem", "một hành động (menuitem), bấm là đóng; tone default · danger", "default"],
+  ["DrawerActionGroup", "danh sách hành động (menu, phím mũi tên chuyển mục). variant card: thẻ bg-secondary bo 16 của action-sheet · plain: danh sách phẳng trong DrawerBody của sheet; title, description (thẻ của action-sheet); aria-label khi tên khác tiêu đề", "card"],
+  ["DrawerActionItem", "một mục cao 44, bấm là chạy rồi đóng; tone default · danger; description (chữ phụ) với layout inline (cuối hàng) · stacked (dưới nhãn); selected true · false (chọn một: menuitemradio, dấu check, mở sheet là focus mục đang chọn); chevron (mở bước tiếp theo, không đóng)", "tone default, layout inline"],
   ["DrawerCancel", "nút Huỷ tách rời: Button xl secondary rộng hết", "Cancel"],
 ] as const
 
@@ -70,14 +79,16 @@ const CODE = `import { Drawer, DrawerBody, DrawerClose, DrawerContent, DrawerDes
 const COMPOSITION = `Drawer (side)
 ├── DrawerTrigger
 └── DrawerContent (size, type; lớp phủ, nút X)
-    ├── DrawerHeader (icon, onBack, actions)
+    ├── DrawerHeader (type, icon, onBack, leading, actions, media)
     │   ├── DrawerTitle (h2, badge)
     │   └── DrawerDescription
     ├── DrawerBody (cuộn)
+    │   └── DrawerActionGroup (variant plain) › DrawerActionItem
     └── DrawerFooter (layout)
         ├── DrawerFooterLeading
         └── DrawerClose · Button
 
+Action sheet: DrawerContent type action-sheet › DrawerActionGroup › DrawerActionItem, rồi DrawerCancel
 DrawerPanel (inline, trong trang): DrawerHeader, DrawerBody, DrawerFooter như trên`
 
 const COMPARE: readonly ComparisonItem[] = [
@@ -133,10 +144,24 @@ export default function DrawerPage() {
       accessibility={
         <>
           <li>role=&quot;dialog&quot; aria-modal, nối aria-labelledby tới DrawerTitle (h2) và aria-describedby tới DrawerDescription.</li>
-          <li>Mở: focus vào phần tử bấm được đầu tiên; Tab vòng trong ngăn; Esc hoặc bấm lớp phủ để đóng; đóng xong focus về nút mở.</li>
+          <li>
+            Mở: focus vào chính ngăn (trình đọc màn hình đọc tên ngăn, điện thoại không tự bật bàn phím), ngăn có danh sách chọn một
+            thì vào mục đang chọn; muốn vào thẳng một ô thì truyền initialFocus. Tab vòng trong ngăn; Esc hoặc bấm lớp phủ để đóng;
+            đóng xong focus về nút mở.
+          </li>
           <li>Nút X là Close button tên &quot;Close&quot; (đổi bằng closeLabel), vùng chạm 24.</li>
           <li>Vuốt để đóng chỉ là cách thêm: luôn có nút X hoặc nút Huỷ (WCAG 2.5.1).</li>
+          <li>
+            Slider, bộ chọn màu, dòng vuốt được, vách đổi cỡ đặt trong ngăn vẫn kéo bình thường, ngăn không chạy theo. Phần tử kéo được
+            tự viết thì thêm data-base-ui-swipe-ignore (chỉ kéo ngang: giá trị &quot;x&quot;).
+          </li>
           <li>Chân: nút phụ trước, nút chính sau theo thứ tự Tab; một nút primary.</li>
+          <li>
+            Danh sách trong sheet là menu, tên lấy từ DrawerTitle. Mục chọn một có role menuitemradio và aria-checked; đổi bước thì focus
+            chuyển sang mục đang chọn của danh sách mới.
+          </li>
+          <li>Ảnh ở phần đầu (type media): trang trí thì alt rỗng, có nội dung thì viết alt.</li>
+          <li>DrawerBody chỉ có chữ mà phải cuộn thì tự nhận focus để cuộn bằng phím, như Dialog.</li>
           <li>
             Bàn phím ảo của điện thoại hiện lên thì khung tự co: ô đang gõ và chân luôn nằm trên bàn phím, không
             phải viết thêm gì.
@@ -177,6 +202,22 @@ export default function DrawerPage() {
               <DrawerSheetDemo label="Sheet large" detent="large" />
             </div>
           </Section>
+          <Section
+            level={3}
+            id="sheet-header"
+            title="Kiểu phần đầu của sheet"
+            note="Figma Bottom sheet header type. centered: leading là nút Huỷ, actions là nút Xong, có hai nút này thì ẩn nút X (sheet sửa nhanh kiểu iOS). featured: icon và chữ căn giữa, cho kết quả hoặc xác nhận. large-title: tiêu đề lớn cho sheet cao, danh sách dài. media: ảnh cao 160 trên cùng, nút quay lại và nút X nằm trên ảnh."
+          >
+            <DrawerSheetHeadersDemo />
+          </Section>
+          <Section
+            level={3}
+            id="sheet-list"
+            title="Sheet danh sách"
+            note="Figma Bottom sheet type=list: DrawerActionGroup variant plain trong DrawerBody, không có chân. Chạm mục là chọn rồi đóng; selected đánh dấu mục đang chọn. Mục có chevron mở bước tiếp theo trong cùng sheet, không đóng."
+          >
+            <DrawerSheetListDemo />
+          </Section>
           <Section level={3} id="action-sheet" title="Action sheet" note="Figma Action sheet: vài hành động ngắn cho một đối tượng. Mở thì focus mục đầu, mũi tên chuyển mục, Esc hoặc Cancel đóng. Hành động phá huỷ đặt cuối, tone danger; không quá 6 mục.">
             <DrawerActionSheetDemo />
           </Section>
@@ -207,7 +248,8 @@ export default function DrawerPage() {
           <li>Drawer header showBack, showNumber, showButton, type left-icon là prop onBack, DrawerTitle badge, actions, icon (không phải variant).</li>
           <li>Drawer footer checkbox, toggle, stepper, link-button, information là DrawerFooterLeading với nội dung tuỳ ý (layout end).</li>
           <li>type inline là DrawerPanel riêng: khác vai trò ARIA (aside trong trang, không phải dialog).</li>
-          <li>Bottom sheet, Action sheet (set mobile riêng) là type sheet, action-sheet của Drawer. Bottom sheet showProgress, showSearch, showTabs: đặt Progress, Search bar, Segmented control vào DrawerBody; header type centered, featured, large-title, media chưa làm.</li>
+          <li>Bottom sheet, Action sheet (set mobile riêng) là type sheet, action-sheet của Drawer. Bottom sheet showProgress, showSearch, showTabs không là prop: đặt Search bar, hoặc Progress, Segmented control bọc lề ngang 16, giữa DrawerHeader và DrawerBody để chúng đứng yên khi nội dung cuộn.</li>
+          <li>Bottom sheet header: showDivider là divider, bật khi nội dung đã cuộn. Có nút quay lại thì type large-title cao thêm 4 trong Figma; code giữ nguyên chiều cao để tiêu đề không nhảy khi đổi bước.</li>
         </>
       }
     />

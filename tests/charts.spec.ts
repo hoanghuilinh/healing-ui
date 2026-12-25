@@ -14,7 +14,7 @@ test("charts: mọi mẫu vẽ được và có tên", async ({ page }) => {
   await page.goto("/charts")
   await page.waitForLoadState("networkidle")
   const examples = page.locator("[data-chart]")
-  await expect(examples).toHaveCount(33)
+  await expect(examples).toHaveCount(34)
   for (const example of await examples.all()) {
     await expect(example.getByRole("heading", { level: 3 })).toHaveCount(1)
     const drawn = example.locator('[data-slot="chart-card"]').locator(DRAWN)
@@ -36,7 +36,7 @@ test("charts: loại nào trong bảng chọn cũng có mẫu", async ({ page })
     await expect(
       page.getByRole("heading", { level: 2, name: title })
     ).toHaveCount(1)
-    // Trang Map chart gồm hai bản đồ: world-map-chart, vietnam-map-chart.
+    // Trang Map chart gồm ba bản đồ: world-map-chart, vietnam-province-map-chart, vietnam-map-chart.
     for (const chart of Object.keys(charts))
       expect(code, chart).toMatch(new RegExp(`ui/(world-|vietnam-)?${chart}"`))
   }

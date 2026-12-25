@@ -7,12 +7,16 @@ import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Figma: Meter (17072:2931), đồng hồ bán nguyệt có vùng ngưỡng. type zones · single; size xs · md · xl;
-// showTarget, showMarker, showZoneLabels. Bảng ánh xạ: docs/mapping/meter.md.
+// showTarget, showMarker, showZoneLabels. shape bar là thanh ngang: hình của Progress (1085:57382) dùng cho hạn mức,
+// dung lượng, nhưng đúng role của số đo. Bảng ánh xạ: docs/mapping/meter.md.
 // Base UI Meter cho role="meter" và aria-value*; cung vẽ bằng SVG (Figma ghi "SVG arc").
 
 const LABELS = { poor: "Poor", fair: "Fair", good: "Good" }
 
+type MeterShape = "half-circle" | "bar"
 type MeterSize = "xs" | "md" | "xl"
+type MeterBarSize = "sm" | "md"
+type MeterLabelPosition = "top" | "right" | "none"
 type MeterType = "zones" | "single"
 type MeterTone = "error" | "warning" | "success" | "brand" | "gray"
 
@@ -78,24 +82,46 @@ const TONE: Record<MeterTone, string> = {
   gray: "stroke-(--color-fg-quaternary) forced-colors:stroke-(--color-chart-neutral)",
 }
 
+// Đoạn tô của thanh: cùng màu với cung.
+const TONE_BG: Record<MeterTone, string> = {
+  error:
+    "bg-(--color-fg-error-primary) forced-colors:bg-(--color-chart-negative)",
+  warning:
+    "bg-(--color-fg-warning-primary) forced-colors:bg-(--color-utility-yellow-500)",
+  success:
+    "bg-(--color-fg-success-primary) forced-colors:bg-(--color-chart-positive)",
+  brand: "bg-(--color-chart-1)",
+  gray: "bg-(--color-fg-quaternary) forced-colors:bg-(--color-chart-neutral)",
+}
+
 const GAP = 4 // khe giữa các vùng (px theo đường giữa nét)
 
 type MeterProps = Omit<MeterPrimitive.Root.Props, "children" | "locale"> & {
   /** Tên chỉ số (Figma label), hiện trên giá trị; cũng là tên đọc. */
   label: React.ReactNode
-  /** Chữ giá trị thay cho số tự định dạng (Figma value), ví dụ "720 points". */
+  /**
+   * Chữ giá trị thay cho số tự định dạng (Figma value), ví dụ "720 points", "8 GB of 10 GB". Số tự định dạng dừng ở max:
+   * dùng quá hạn mức thì viết phần vượt ở đây, ví dụ "11.2 GB of 10 GB".
+   */
   valueText?: string
-  /** zones: các vùng ngưỡng nhiều màu (mặc định) · single: một màu chart-1 trên rãnh bg-tertiary. */
+  /** half-circle: đồng hồ bán nguyệt (mặc định) · bar: thanh ngang cho dung lượng, hạn mức, ô trong bảng. */
+  shape?: MeterShape
+  /**
+   * zones: các vùng ngưỡng nhiều màu; ở bar thì cả đoạn tô mang màu vùng hiện tại · single: một màu chart-1 trên rãnh bg-tertiary.
+   * Mặc định zones; riêng bar không truyền zones thì là single.
+   */
   type?: MeterType
-  /** xs 160 · md 240 · xl 320. Mặc định xs. */
-  size?: MeterSize
+  /** half-circle: xs 160 (mặc định) · md 240 · xl 320. bar: sm (rãnh 4, chữ xs) · md (rãnh 8, chữ sm, mặc định). */
+  size?: MeterSize | MeterBarSize
+  /** Chỉ bar. top: tên và giá trị trên thanh (mặc định) · right: giá trị cuối hàng · none: chỉ thanh. right, none vẫn đọc tên. */
+  labelPosition?: MeterLabelPosition
   /** Các vùng của type zones. Mặc định Poor 0 đến 40, Fair 40 đến 70, Good 70 đến 100. */
   zones?: readonly MeterZone[]
   /** Vạch mục tiêu (Figma showTarget), cùng thang với value. */
   target?: number
-  /** Vạch chỉ giá trị (Figma showMarker). Mặc định true. */
+  /** Chỉ half-circle: vạch chỉ giá trị (Figma showMarker). Mặc định true. */
   showMarker?: boolean
-  /** Tên vùng quanh cung (zones) hoặc nhãn min, max ở hai đầu (single). Mặc định true. */
+  /** Tên vùng quanh cung (zones), nhãn min, max ở hai đầu (single); bar: tên vùng hiện tại cạnh giá trị. Mặc định true. */
   showZoneLabels?: boolean
   /** Cách viết số. Mặc định theo LabelsProvider, không có thì "en-US". */
   locale?: string
@@ -105,9 +131,11 @@ type MeterProps = Omit<MeterPrimitive.Root.Props, "children" | "locale"> & {
 function Meter({
   label,
   valueText,
-  type = "zones",
-  size = "xs",
+  shape = "half-circle",
   zones: zonesProp,
+  type = shape === "bar" && !zonesProp ? "single" : "zones",
+  size,
+  labelPosition = "top",
   target,
   showMarker = true,
   showZoneLabels = true,
@@ -129,11 +157,118 @@ function Meter({
     { to: 70, tone: "warning", label: labels.fair },
     { to: 100, tone: "success", label: labels.good },
   ]
-  const g = GEO[size]
-  const cx = g.w / 2
-  const cy = g.h - g.sw / 2
   const frac = (v: number) =>
     Math.min(1, Math.max(0, (v - min) / (max - min || 1)))
+  const current = zones.find((z) => value <= z.to) ?? zones[zones.length - 1]
+  const zone = type === "zones" ? current : undefined
+  const root = {
+    "data-slot": "meter",
+    "data-shape": shape,
+    "data-type": type,
+    "aria-labelledby": labelId,
+    value,
+    min,
+    max,
+    format,
+    locale,
+    getAriaValueText:
+      getAriaValueText ??
+      ((formatted: string) => {
+        const text = valueText ?? formatted
+        return zone ? `${text}, ${zone.label}` : text
+      }),
+  }
+
+  if (shape === "bar") {
+    const barSize = size === "sm" ? "sm" : "md"
+    const text = barSize === "sm" ? "text-xs" : "text-sm"
+    const name = (
+      <MeterPrimitive.Label
+        id={labelId}
+        data-slot="meter-label"
+        className={
+          labelPosition === "top"
+            ? cn("min-w-0 flex-1 font-medium text-primary", text)
+            : "sr-only"
+        }
+      >
+        {label}
+      </MeterPrimitive.Label>
+    )
+    const number = (
+      <MeterPrimitive.Value
+        data-slot="meter-value"
+        className={cn("font-medium text-secondary tabular-nums", text)}
+      >
+        {(formatted) => valueText ?? formatted}
+      </MeterPrimitive.Value>
+    )
+    const track = (
+      <MeterPrimitive.Track
+        data-slot="meter-track"
+        className={cn(
+          "relative w-full min-w-0 flex-1 rounded-full bg-tertiary forced-track",
+          barSize === "sm" ? "h-1" : "h-2"
+        )}
+      >
+        <MeterPrimitive.Indicator
+          data-slot="meter-indicator"
+          className={cn(
+            "rounded-full transition-[width] duration-300 forced-color-adjust-none",
+            TONE_BG[zone?.tone ?? "brand"]
+          )}
+        />
+        {target !== undefined ? (
+          <span
+            aria-hidden
+            data-slot="meter-target"
+            style={{
+              insetInlineStart: `${Math.round(frac(target) * 1000) / 10}%`,
+            }}
+            className="absolute -inset-y-xs w-0.5 -translate-x-1/2 rounded-full bg-fg-primary forced-color-adjust-none rtl:translate-x-1/2"
+          />
+        ) : null}
+      </MeterPrimitive.Track>
+    )
+    return (
+      <MeterPrimitive.Root
+        {...root}
+        data-size={barSize}
+        className={cn(
+          "flex w-full min-w-0",
+          labelPosition === "top" ? "flex-col gap-md" : "items-center gap-xl",
+          className
+        )}
+        {...props}
+      >
+        {labelPosition === "top" ? (
+          <div className="flex items-baseline gap-md">
+            {name}
+            {zone && showZoneLabels ? (
+              <span
+                aria-hidden
+                data-slot="meter-zone"
+                className={cn("shrink-0 text-tertiary", text)}
+              >
+                {zone.label}
+              </span>
+            ) : null}
+            <span className="shrink-0">{number}</span>
+          </div>
+        ) : null}
+        {track}
+        {labelPosition === "right" ? (
+          <span className="flex min-w-10 shrink-0 justify-end">{number}</span>
+        ) : null}
+        {labelPosition === "top" ? null : name}
+      </MeterPrimitive.Root>
+    )
+  }
+
+  const arcSize: MeterSize = size === "md" || size === "xl" ? size : "xs"
+  const g = GEO[arcSize]
+  const cx = g.w / 2
+  const cy = g.h - g.sw / 2
   // Góc: min ở bên trái (180°), max ở bên phải (0°).
   const point = (f: number, radius: number) => {
     const a = Math.PI * (1 - f)
@@ -173,7 +308,6 @@ function Meter({
     )
   }
 
-  const current = zones.find((z) => value <= z.to) ?? zones[zones.length - 1]
   // Nhãn hai đầu (single): theo format nếu có, không thì phần trăm như giá trị mặc định của Base UI.
   const scale = (n: number) =>
     format
@@ -182,24 +316,8 @@ function Meter({
 
   return (
     <MeterPrimitive.Root
-      data-slot="meter"
-      data-size={size}
-      data-type={type}
-      aria-labelledby={labelId}
-      value={value}
-      min={min}
-      max={max}
-      format={format}
-      locale={locale}
-      getAriaValueText={
-        getAriaValueText ??
-        ((formatted) => {
-          const text = valueText ?? formatted
-          return type === "zones" && current
-            ? `${text}, ${current.label}`
-            : text
-        })
-      }
+      {...root}
+      data-size={arcSize}
       // Khung hẹp hơn thì cả đồng hồ thu nhỏ theo tỉ lệ (svg theo viewBox), không tràn. Đổi bề rộng bằng className.
       className={cn(
         "relative inline-block max-w-full shrink-0",
@@ -327,4 +445,13 @@ function Meter({
 }
 
 export { Meter }
-export type { MeterProps, MeterSize, MeterTone, MeterType, MeterZone }
+export type {
+  MeterProps,
+  MeterShape,
+  MeterSize,
+  MeterBarSize,
+  MeterLabelPosition,
+  MeterTone,
+  MeterType,
+  MeterZone,
+}

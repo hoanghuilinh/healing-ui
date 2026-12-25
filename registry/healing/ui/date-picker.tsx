@@ -8,7 +8,8 @@ import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
 import { Calendar, type DateRange } from "@/registry/healing/ui/calendar"
-import { DateInput } from "@/registry/healing/ui/date-input"
+import { Chip, ChipGroup } from "@/registry/healing/ui/chip"
+import { DateInput, isoDateText } from "@/registry/healing/ui/date-input"
 import {
   Dialog,
   DialogOverlay,
@@ -38,6 +39,10 @@ import {
   SelectValue,
 } from "@/registry/healing/ui/select"
 import { TimeSlot, TimeSlotGroup } from "@/registry/healing/ui/time-slot"
+import {
+  WheelPicker,
+  WheelPickerColumn,
+} from "@/registry/healing/ui/wheel-picker"
 
 // Figma: Date picker dropdown (1150:16803), .Date picker menu (1150:1925), .Date picker list item (1150:62).
 // Bảng ánh xạ: docs/mapping/date-picker.md. Ghép Popover + Calendar như shadcn (pattern), thêm ô gõ ngày, nút Today, Cancel, Apply.
@@ -47,6 +52,8 @@ import { TimeSlot, TimeSlotGroup } from "@/registry/healing/ui/time-slot"
 // range desktop (808): cột preset 152 (Today, Yesterday, This week...; mục chọn nền bg-secondary), hai lịch, mỗi lịch một
 // cột 328 có vạch ngăn; chân: hai Date input nối bằng gạch ngắn, Cancel, Apply. Dưới 1024: một tháng, cột preset thay bằng Select dưới hai ô ngày.
 // times (Figma available-times, 528 rộng): thêm cột "Available times" 200 bên phải lịch; dưới 768 cột này thành Select dưới ô ngày.
+// sheet (Figma Date picker sheet 19029:15585): single là một tháng, bấm tháng hoặc năm thì đổi sang bước Select month (Wheel
+// picker); range cao 720, các tháng xếp dọc cuộn được cả khoảng năm, chân ghi khoảng đang chọn và số ngày.
 // Chọn trong lịch chỉ là nháp; Apply mới đổi giá trị, Cancel hoặc Esc giữ giá trị cũ.
 
 /** Giờ chọn được, dạng 24 giờ "HH:mm"; disabled: đã kín, vẫn hiện nhưng không chọn được. */
@@ -68,10 +75,15 @@ const LABELS = {
   selectTime: "Select time",
   availableTimes: "Available times",
   noDates: "No dates selected",
+  /** Đã chọn ngày đầu của khoảng, còn thiếu ngày cuối (chân của sheet). */
+  selectEnd: "Select end date",
   /** Số ngày của khoảng đang chọn. */
   days: (count: number) => (count === 1 ? "1 day" : `${count} days`),
   ranges: "Date ranges",
   selectRange: "Select range",
+  selectMonth: "Select month",
+  month: "Month",
+  year: "Year",
   today: "Today",
   yesterday: "Yesterday",
   thisWeek: "This week",
@@ -154,6 +166,11 @@ const withTime = (d: Date, time: string) => {
 
 const sameDay = (a?: Date, b?: Date) =>
   !!a && !!b && a.toDateString() === b.toDateString()
+/** Số ngày của khoảng, tính cả hai đầu; không phụ thuộc giờ trong ngày hay ngày đổi giờ mùa hè. */
+const daysBetween = (from: Date, to: Date) => {
+  const day = (d: Date) => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())
+  return (day(to) - day(from)) / 86400000 + 1
+}
 
 /** true khi màn hình khớp query, mặc định từ desktop (1024) trở lên; lần vẽ đầu (server) coi là desktop. Range hai tháng rộng 808 nên tablet dùng một tháng (Figma modal: tablet dùng bản mobile). */
 function useWide(query = "(min-width: 1024px)") {
@@ -181,6 +198,9 @@ type DatePickerBaseProps = {
   isDateDisabled?: (date: Date) => boolean
   /** Ngày có sự kiện: chấm dưới số (truyền xuống Calendar). */
   hasEvent?: (date: Date) => boolean
+  /** Khoảng năm xem và chọn được; mặc định hôm nay trừ 100 tới cộng 10. */
+  fromYear?: number
+  toYear?: number
   /** Khoá cả nút mở. */
   disabled?: boolean
   today?: Date
@@ -207,6 +227,8 @@ type DatePickerSingleProps = DatePickerBaseProps & {
    * value khi đó gồm cả giờ; phải chọn đủ ngày và giờ mới bấm được Apply.
    */
   times?: TimeOption[] | ((date: Date) => TimeOption[])
+  /** Tên khi gửi form: "2026-10-08", có times thì "2026-10-08T10:30". */
+  name?: string
 }
 
 type DatePickerRangeProps = DatePickerBaseProps & {
@@ -214,13 +236,265 @@ type DatePickerRangeProps = DatePickerBaseProps & {
   value?: DateRange
   defaultValue?: DateRange
   onValueChange?: (value: DateRange) => void
-  /** Khoảng ngày định sẵn: desktop là cột bên trái, dưới 1024 là Select dưới hai ô ngày. false: ẩn; mảng: thay danh sách mặc định. */
+  /**
+   * Khoảng ngày định sẵn: desktop là cột bên trái, dưới 1024 là Select dưới hai ô ngày. false: ẩn; mảng: thay danh sách mặc
+   * định. Sheet không có sẵn (như Figma), truyền vào thì là hàng chip trên lịch.
+   */
   presets?: boolean | Preset[]
   /** Giá trị trùng một khoảng định sẵn thì nút mở hiện tên khoảng ("Last 30 days") thay cho hai ngày. Mặc định false. */
   showPresetName?: boolean
+  /** Tên khi gửi form của ngày đầu, ngày cuối: "2026-10-08". */
+  startName?: string
+  endName?: string
 }
 
 type DatePickerProps = DatePickerSingleProps | DatePickerRangeProps
+
+/** Số tháng vẽ cùng lúc trong MonthScroll: chỗ nhìn thấy và hai tháng dư mỗi đầu. */
+const MONTHS_DRAWN = 7
+
+type MonthScrollProps = Pick<
+  Extract<React.ComponentProps<typeof Calendar>, { mode: "range" }>,
+  "selected" | "onSelect" | "disabled" | "hasEvent" | "today" | "locale"
+> & {
+  /** Tháng cuộn tới khi mở, và mỗi lần giá trị này đổi. */
+  at: Date
+  fromYear: number
+  toYear: number
+}
+
+/**
+ * Các tháng xếp dọc của sheet range. Cuộn được cả khoảng năm nhưng chỉ vẽ vài tháng quanh chỗ đang xem, phần còn lại là
+ * khoảng trống đúng chiều cao: không phải nối thêm tháng rồi sửa vị trí cuộn (iPhone đang trôi theo đà sẽ khựng lại).
+ */
+function MonthScroll({ at, fromYear, toYear, ...props }: MonthScrollProps) {
+  const total = (toYear - fromYear + 1) * 12
+  const indexOf = (d: Date) => (d.getFullYear() - fromYear) * 12 + d.getMonth()
+  const fit = (first: number) =>
+    Math.max(0, Math.min(first, total - MONTHS_DRAWN))
+  const [first, setFirst] = React.useState(() => fit(indexOf(at) - 2))
+  // Chiều cao một tháng và khe (px). Đo từ trang vì đổi theo cỡ chữ gốc của trình duyệt.
+  const [step, setStep] = React.useState(364)
+  const body = React.useRef<HTMLDivElement>(null)
+
+  React.useLayoutEffect(() => {
+    const [a, b] = body.current!.querySelectorAll<HTMLElement>(
+      "[data-slot=calendar-month]"
+    )
+    setStep(b.offsetTop - a.offsetTop)
+    const index = (at.getFullYear() - fromYear) * 12 + at.getMonth()
+    body.current!.scrollTop = index * step
+  }, [at, fromYear, step])
+
+  return (
+    <DrawerBody
+      ref={body}
+      className="items-center [overflow-anchor:none]"
+      onScroll={(e) =>
+        setFirst(fit(Math.floor(e.currentTarget.scrollTop / step) - 2))
+      }
+    >
+      <Calendar
+        {...props}
+        mode="range"
+        header="static"
+        numberOfMonths={MONTHS_DRAWN}
+        month={new Date(fromYear, first, 1)}
+        onMonthChange={(m) => setFirst(fit(indexOf(m)))}
+        fromYear={fromYear}
+        toYear={toYear}
+        className="flex-col gap-3xl"
+        style={{
+          paddingTop: first * step,
+          paddingBottom: (total - first - MONTHS_DRAWN) * step,
+        }}
+      />
+    </DrawerBody>
+  )
+}
+
+type MonthWheelsProps = {
+  labels: typeof LABELS
+  /** Ngày 1 của tháng đang chọn. */
+  value: Date
+  onValueChange: (value: Date) => void
+  fromYear: number
+  toYear: number
+  locale: string
+}
+
+/** Bước chọn tháng, năm của sheet single: hai cột cuộn, thứ tự theo ngôn ngữ (tiếng Nhật, tiếng Trung: năm trước). */
+function MonthWheels({
+  labels,
+  value,
+  onValueChange,
+  fromYear,
+  toYear,
+  locale,
+}: MonthWheelsProps) {
+  const { months, years, yearFirst } = React.useMemo(() => {
+    const month = new Intl.DateTimeFormat(locale, { month: "long" })
+    const year = new Intl.DateTimeFormat(locale, { year: "numeric" })
+    const order = new Intl.DateTimeFormat(locale, {
+      month: "long",
+      year: "numeric",
+    })
+      .formatToParts()
+      .map((p) => p.type)
+    return {
+      months: Array.from({ length: 12 }, (_, i) => ({
+        value: String(i),
+        label: month.format(new Date(2026, i, 1)),
+      })),
+      years: Array.from({ length: toYear - fromYear + 1 }, (_, i) => ({
+        value: String(fromYear + i),
+        label: year.format(new Date(fromYear + i, 0, 1)),
+      })),
+      yearFirst: order.indexOf("year") < order.indexOf("month"),
+    }
+  }, [locale, fromYear, toYear])
+  const columns = [
+    <WheelPickerColumn
+      key="month"
+      data-period="month"
+      aria-label={labels.month}
+      align={yearFirst ? "left" : "right"}
+      options={months}
+      value={String(value.getMonth())}
+      onValueChange={(m) =>
+        onValueChange(new Date(value.getFullYear(), Number(m), 1))
+      }
+    />,
+    <WheelPickerColumn
+      key="year"
+      data-period="year"
+      aria-label={labels.year}
+      align={yearFirst ? "right" : "left"}
+      options={years}
+      value={String(value.getFullYear())}
+      onValueChange={(y) =>
+        onValueChange(new Date(Number(y), value.getMonth(), 1))
+      }
+    />,
+  ]
+  return (
+    <WheelPicker aria-label={labels.selectMonth}>
+      {yearFirst ? columns.reverse() : columns}
+    </WheelPicker>
+  )
+}
+
+type SingleSheetProps = {
+  labels: typeof LABELS
+  calendar: Extract<React.ComponentProps<typeof Calendar>, { mode?: "single" }>
+  month: Date
+  onMonthChange: (month: Date) => void
+  fromYear: number
+  toYear: number
+  locale: string
+  /** Ô chọn giờ dưới lịch. */
+  children?: React.ReactNode
+  /** Chưa chọn đủ ngày và giờ thì chưa có. */
+  onApply?: () => void
+  onCancel: () => void
+}
+
+/** Ruột của sheet single: lịch một tháng; bấm tháng hoặc năm trên đầu lịch thì đổi sang bước Select month rồi quay lại. */
+function SingleSheet({
+  labels,
+  calendar,
+  month,
+  onMonthChange,
+  fromYear,
+  toYear,
+  locale,
+  children,
+  onApply,
+  onCancel,
+}: SingleSheetProps) {
+  const body = React.useRef<HTMLDivElement>(null)
+  /** Tháng trên bánh xe; không có: đang xem lịch. */
+  const [picking, setPicking] = React.useState<Date>()
+  // Lần đổi bước vừa rồi: chiều cao cũ, và phần (tháng hay năm) đã bấm để đưa focus tới cột đó rồi về đúng nút đó.
+  const turn = React.useRef<{ period: "month" | "year"; height?: number }>({
+    period: "month",
+  })
+  const show = (month?: Date) => {
+    turn.current.height = body.current!.offsetHeight
+    setPicking(month)
+  }
+  const step = picking ? "month" : "date"
+  React.useLayoutEffect(() => {
+    const el = body.current!
+    const { height, period } = turn.current
+    if (height === undefined) return
+    turn.current.height = undefined
+    el.querySelector<HTMLElement>(`[data-period=${period}]`)?.focus()
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    el.animate(
+      [{ flexBasis: `${height}px` }, { flexBasis: `${el.offsetHeight}px` }],
+      { duration: 300, easing: "cubic-bezier(0.32, 0.72, 0, 1)" }
+    )
+  }, [step])
+
+  return (
+    <>
+      <DrawerHeader divider={false}>
+        <DrawerTitle>
+          {picking ? labels.selectMonth : labels.selectDate}
+        </DrawerTitle>
+      </DrawerHeader>
+      <DrawerBody
+        ref={body}
+        className={cn("items-center gap-2xl", picking && "min-h-50")}
+      >
+        {picking ? (
+          <MonthWheels
+            labels={labels}
+            value={picking}
+            onValueChange={setPicking}
+            fromYear={fromYear}
+            toYear={toYear}
+            locale={locale}
+          />
+        ) : (
+          <>
+            <Calendar
+              {...calendar}
+              month={month}
+              onMonthChange={onMonthChange}
+              onPeriodClick={(period) => {
+                turn.current.period = period
+                show(month)
+              }}
+            />
+            {children}
+          </>
+        )}
+      </DrawerBody>
+      <DrawerFooter>
+        <Button
+          size="lg"
+          hierarchy="secondary"
+          onClick={picking ? () => show() : onCancel}
+        >
+          {labels.cancel}
+        </Button>
+        <Button
+          size="lg"
+          disabled={!picking && !onApply}
+          onClick={() => {
+            if (!picking) return onApply?.()
+            onMonthChange(picking)
+            show()
+          }}
+        >
+          {labels.apply}
+        </Button>
+      </DrawerFooter>
+    </>
+  )
+}
 
 function DatePickerRoot(props: DatePickerProps) {
   const {
@@ -230,6 +504,8 @@ function DatePickerRoot(props: DatePickerProps) {
     presentation = "dropdown",
     isDateDisabled,
     hasEvent,
+    fromYear,
+    toYear,
     disabled,
     today: todayProp,
     locale: localeProp,
@@ -255,10 +531,15 @@ function DatePickerRoot(props: DatePickerProps) {
   const [inner, setInner] = React.useState<Date | DateRange | undefined>(
     props.defaultValue
   )
-  const value = (props.value !== undefined ? props.value : inner) as
-    Date | DateRange | undefined
+  const [seen, setSeen] = React.useState(props.value)
+  // Nơi dùng đổi value, kể cả xoá về undefined: nút mở đổi theo.
+  if (seen !== props.value) {
+    setSeen(props.value)
+    setInner(props.value)
+  }
+  const value = props.value ?? inner
   const commit = (v: Date | DateRange | undefined) => {
-    if (props.value === undefined) setInner(v)
+    setInner(v)
     ;(
       props.onValueChange as
         ((v: Date | DateRange | undefined) => void) | undefined
@@ -316,12 +597,38 @@ function DatePickerRoot(props: DatePickerProps) {
     if (times && d && !timesFor(d).some((t) => t.value === time && !t.disabled))
       setTime(undefined)
   }
-  const incomplete = !!times && !(draft && time)
+  const calendar = {
+    disabled: isDateDisabled,
+    hasEvent,
+    today,
+    locale,
+    fromYear,
+    toYear,
+  }
+  const sheetYears = {
+    fromYear: Math.min(
+      fromYear ?? today.getFullYear() - 100,
+      month.getFullYear()
+    ),
+    toYear: Math.max(toYear ?? today.getFullYear() + 10, month.getFullYear()),
+  }
+  const r = (value ?? {}) as DateRange
+  const dr = (draft ?? {}) as DateRange
+  const saved = range ? [r.from, r.to] : [value as Date | undefined]
+  /** Ngày bị khoá trên lịch thì gõ tay hay bấm Today cũng không áp dụng được; ngày có sẵn trong value thì giữ được. */
+  const blocked = (d?: Date) =>
+    !!d &&
+    !saved.some((s) => sameDay(s, d)) &&
+    (d.getFullYear() < (fromYear ?? -Infinity) ||
+      d.getFullYear() > (toYear ?? Infinity) ||
+      !!isDateDisabled?.(d))
+  const ready = range
+    ? !blocked(dr.from) && !blocked(dr.to)
+    : !blocked(draft as Date | undefined) && !(times && !(draft && time))
   const apply = () => {
     commit(times && draft && time ? withTime(draft as Date, time) : draft)
     setOpen(false)
   }
-  const r = (value ?? {}) as DateRange
   const label = range
     ? r.from
       ? `${fmt.format(r.from)}${r.to ? ` – ${fmt.format(r.to)}` : ""}`
@@ -336,7 +643,6 @@ function DatePickerRoot(props: DatePickerProps) {
         ? ((props as DatePickerRangeProps).presets as Preset[])
         : DEFAULT_PRESETS
       : null
-  const dr = (draft ?? {}) as DateRange
   const presetOf = (v: DateRange) =>
     presets?.find((p) => {
       const pr = p.range(today)
@@ -350,7 +656,8 @@ function DatePickerRoot(props: DatePickerProps) {
   const applyPreset = (p: Preset) => {
     const pr = p.range(today)
     setDraft(pr)
-    if (pr.from) setMonth(pr.from)
+    // Ngày mới mỗi lần: bấm lại khoảng đang chọn thì sheet cũng cuộn về tháng đó.
+    if (pr.from) setMonth(new Date(pr.from))
   }
 
   const footerButtons = (
@@ -365,7 +672,7 @@ function DatePickerRoot(props: DatePickerProps) {
       </Button>
       <Button
         size="sm"
-        disabled={incomplete}
+        disabled={!ready}
         onClick={apply}
         className={range || (times && tablet) ? undefined : "flex-1"}
       >
@@ -395,6 +702,19 @@ function DatePickerRoot(props: DatePickerProps) {
   const triggerText =
     (named && presetLabel(named)) ?? label ?? placeholder ?? selectText
   const dialogLabel = range ? labels.chooseDates : labels.chooseDate
+  const hidden = (name: string | undefined, text: string) =>
+    name ? (
+      <input type="hidden" name={name} value={text} disabled={disabled} />
+    ) : null
+  const formInputs =
+    props.mode === "range" ? (
+      <>
+        {hidden(props.startName, isoDateText(r.from))}
+        {hidden(props.endName, isoDateText(r.to))}
+      </>
+    ) : (
+      hidden(props.name, isoDateText(value as Date | undefined, !!times))
+    )
 
   const timeSelect = times ? (
     <Select
@@ -421,84 +741,102 @@ function DatePickerRoot(props: DatePickerProps) {
   ) : null
 
   if (presentation === "sheet") {
-    const days =
-      dr.from && dr.to
-        ? Math.round((dr.to.getTime() - dr.from.getTime()) / 86400000) + 1
-        : 0
+    // Chỉ ghi năm khi khoảng đang chọn không nằm trong năm nay.
+    const thisYear = [dr.from, dr.to].every(
+      (d) => !d || d.getFullYear() === today.getFullYear()
+    )
     const short = new Intl.DateTimeFormat(locale, {
       month: "short",
       day: "numeric",
+      year: thisYear ? undefined : "numeric",
     })
     return (
       <Drawer side="bottom" open={open} onOpenChange={setOpen}>
         <DrawerTrigger disabled={disabled} render={triggerButton}>
           {triggerText}
         </DrawerTrigger>
-        <DrawerContent type="sheet" data-slot="date-picker-content">
-          <DrawerHeader divider={false}>
-            <DrawerTitle>{selectText}</DrawerTitle>
-          </DrawerHeader>
-          <DrawerBody className="items-center gap-2xl">
-            {range ? (
-              <Calendar
-                mode="range"
-                selected={dr}
-                onSelect={(v) => setDraft(v)}
-                month={month}
-                onMonthChange={setMonth}
-                disabled={isDateDisabled}
-                hasEvent={hasEvent}
-                today={today}
-                locale={locale}
-              />
-            ) : (
-              <Calendar
-                selected={draft as Date | undefined}
-                onSelect={pickDate}
-                month={month}
-                onMonthChange={setMonth}
-                disabled={isDateDisabled}
-                hasEvent={hasEvent}
-                today={today}
-                locale={locale}
-              />
-            )}
-            {timeSelect}
-          </DrawerBody>
+        {formInputs}
+        <DrawerContent
+          type="sheet"
+          data-slot="date-picker-content"
+          className={range ? "h-180" : undefined}
+        >
           {range ? (
-            <DrawerFooter layout="end" className="items-center">
-              <p
-                aria-live="polite"
-                className="mr-auto text-sm font-medium text-secondary"
-              >
-                {dr.from
-                  ? `${short.format(dr.from)}${dr.to ? ` – ${short.format(dr.to)}, ${labels.days(days)}` : ""}`
-                  : labels.noDates}
-              </p>
-              <Button
-                size="lg"
-                disabled={!dr.from}
-                onClick={() => {
-                  commit(draft)
-                  setOpen(false)
-                }}
-              >
-                {labels.apply}
-              </Button>
-            </DrawerFooter>
+            <>
+              <DrawerHeader divider={false}>
+                <DrawerTitle>{selectText}</DrawerTitle>
+              </DrawerHeader>
+              {presets && props.mode === "range" && props.presets ? (
+                <div className="shrink-0 px-2xl pb-md">
+                  <ChipGroup
+                    layout="scroll"
+                    aria-label={labels.ranges}
+                    value={activePreset ? [activePreset.label] : []}
+                    onValueChange={([name]) =>
+                      applyPreset(
+                        presets.find((p) => p.label === name) ?? activePreset!
+                      )
+                    }
+                  >
+                    {presets.map((p) => (
+                      <Chip key={p.label} value={p.label}>
+                        {presetLabel(p)}
+                      </Chip>
+                    ))}
+                  </ChipGroup>
+                </div>
+              ) : null}
+              <MonthScroll
+                {...calendar}
+                {...sheetYears}
+                at={month}
+                selected={dr}
+                onSelect={setDraft}
+              />
+              <DrawerFooter layout="end" className="items-center">
+                {/* Hai dòng cao 48 (Figma) trong chân 77: lấn 2 px vào lề trên, dưới. */}
+                <div
+                  aria-live="polite"
+                  className="-my-xxs mr-auto flex min-h-12 min-w-0 flex-col justify-center text-sm text-tertiary"
+                >
+                  {dr.from ? (
+                    <>
+                      <span>
+                        {short.format(dr.from)}
+                        {dr.to ? ` – ${short.format(dr.to)}` : null}
+                      </span>
+                      <span className="text-lg font-semibold text-primary">
+                        {dr.to
+                          ? labels.days(daysBetween(dr.from, dr.to))
+                          : labels.selectEnd}
+                      </span>
+                    </>
+                  ) : (
+                    labels.noDates
+                  )}
+                </div>
+                <Button size="lg" disabled={!dr.from || !ready} onClick={apply}>
+                  {labels.apply}
+                </Button>
+              </DrawerFooter>
+            </>
           ) : (
-            <DrawerFooter>
-              <Button
-                size="lg"
-                hierarchy="secondary"
-                onClick={() => setOpen(false)}
-              >
-                {labels.cancel}
-              </Button>
-              <Button size="lg" disabled={incomplete} onClick={apply}>
-                {labels.apply}
-              </Button>
-            </DrawerFooter>
+            <SingleSheet
+              labels={labels}
+              calendar={{
+                ...calendar,
+                selected: draft as Date | undefined,
+                onSelect: pickDate,
+              }}
+              month={month}
+              onMonthChange={setMonth}
+              {...sheetYears}
+              locale={locale}
+              onApply={ready ? apply : undefined}
+              onCancel={() => setOpen(false)}
+            >
+              {timeSelect}
+            </SingleSheet>
           )}
         </DrawerContent>
       </Drawer>
@@ -516,11 +854,13 @@ function DatePickerRoot(props: DatePickerProps) {
           pickDate(d)
           if (d) setMonth(d)
         }}
+        invalid={blocked(draft as Date | undefined)}
         className={className}
       />
       <Button
         size="sm"
         hierarchy="secondary"
+        disabled={blocked(today)}
         onClick={() => {
           pickDate(today)
           setMonth(today)
@@ -536,14 +876,11 @@ function DatePickerRoot(props: DatePickerProps) {
       <div className="flex flex-col">
         <div className="flex">
           <Calendar
+            {...calendar}
             selected={draft as Date | undefined}
             onSelect={pickDate}
             month={month}
             onMonthChange={setMonth}
-            disabled={isDateDisabled}
-            hasEvent={hasEvent}
-            today={today}
-            locale={locale}
             className="px-4xl py-3xl"
           />
           <div className="relative w-50 border-l border-secondary">
@@ -557,7 +894,7 @@ function DatePickerRoot(props: DatePickerProps) {
               </h3>
               <ScrollArea
                 aria-label={labels.availableTimes}
-                className="flex-1 mask-b-from-[calc(100%-4rem)] [&_[data-slot=scroll-area-scrollbar]]:bg-transparent [&_[data-slot=scroll-area-scrollbar]]:shadow-none"
+                className="flex-1 mask-b-from-[calc(100%-4rem)] forced-colors:mask-none [&_[data-slot=scroll-area-scrollbar]]:bg-transparent [&_[data-slot=scroll-area-scrollbar]]:shadow-none"
               >
                 <TimeSlotGroup
                   type="column"
@@ -623,29 +960,23 @@ function DatePickerRoot(props: DatePickerProps) {
         <div className="flex flex-col">
           {range ? (
             <Calendar
+              {...calendar}
               mode="range"
               numberOfMonths={wide ? 2 : 1}
               selected={dr}
-              onSelect={(v) => setDraft(v)}
+              onSelect={setDraft}
               month={month}
               onMonthChange={setMonth}
-              disabled={isDateDisabled}
-              hasEvent={hasEvent}
-              today={today}
-              locale={locale}
               className="gap-0 *:data-[slot=calendar-month]:box-content *:data-[slot=calendar-month]:px-4xl *:data-[slot=calendar-month]:py-3xl [&>[data-slot=calendar-month]+[data-slot=calendar-month]]:shadow-[inset_1px_0_0_var(--color-border-secondary)] forced-colors:[&>[data-slot=calendar-month]+[data-slot=calendar-month]]:border-l"
             />
           ) : (
             <div className="flex flex-col gap-2xl px-4xl py-3xl">
               <Calendar
+                {...calendar}
                 selected={draft as Date | undefined}
                 onSelect={pickDate}
                 month={month}
                 onMonthChange={setMonth}
-                disabled={isDateDisabled}
-                hasEvent={hasEvent}
-                today={today}
-                locale={locale}
               />
               <div className="flex w-70 flex-col gap-xl">
                 <div className="flex items-center gap-xl">
@@ -677,6 +1008,7 @@ function DatePickerRoot(props: DatePickerProps) {
                       })
                       if (d) setMonth(d)
                     }}
+                    invalid={blocked(dr.from)}
                   />
                   <span aria-hidden className="text-md text-quaternary">
                     –
@@ -693,6 +1025,7 @@ function DatePickerRoot(props: DatePickerProps) {
                           : { from: d, to: undefined }
                       )
                     }
+                    invalid={blocked(dr.to)}
                   />
                 </div>
                 {presets && !wide ? (
@@ -738,6 +1071,7 @@ function DatePickerRoot(props: DatePickerProps) {
         <DialogTrigger disabled={disabled} render={triggerButton}>
           {triggerText}
         </DialogTrigger>
+        {formInputs}
         <DialogPortal>
           <DialogOverlay />
           <DialogPrimitive.Popup
@@ -761,6 +1095,7 @@ function DatePickerRoot(props: DatePickerProps) {
       <PopoverTrigger disabled={disabled} render={triggerButton}>
         {triggerText}
       </PopoverTrigger>
+      {formInputs}
       <PopoverContent
         align="end"
         data-slot="date-picker-content"

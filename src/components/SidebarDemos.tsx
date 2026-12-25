@@ -5,6 +5,7 @@ import {
   BellIcon,
   CalendarIcon,
   ChartBarIcon,
+  ChatBubbleIcon,
   ChevronDownIcon,
   FolderIcon,
   GearIcon,
@@ -15,7 +16,9 @@ import {
   UsersIcon,
 } from "@healing-icons/react"
 
+import { cn } from "@/registry/healing/lib/utils"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/registry/healing/ui/collapsible"
+import { Dot } from "@/registry/healing/ui/dot"
 import {
   Sidebar,
   SidebarContent,
@@ -40,7 +43,7 @@ import {
 } from "@/registry/healing/ui/sidebar"
 
 // Demo trang Sidebar: khung cao 560 thay cho cả màn hình (SidebarProvider mặc định min-h-svh).
-const FRAME = "min-h-0 h-140 overflow-hidden rounded-xl inset-ring inset-ring-(--color-border-secondary)"
+const FRAME = "min-h-0 h-140 overflow-hidden rounded-xl border border-secondary"
 
 function Brand() {
   const { state, isMobile } = useSidebar()
@@ -55,14 +58,29 @@ function Brand() {
   )
 }
 
-function Main({ title }: { title: string }) {
+/** Logo và nút thu gọn cùng nằm trong đầu thanh (Figma showCollapse): thu gọn thì nút thay chỗ logo. */
+function BrandWithTrigger() {
+  const { state, isMobile } = useSidebar()
+  return (
+    <div className="flex items-center justify-between">
+      {state === "collapsed" && !isMobile ? null : <Brand />}
+      {isMobile ? null : <SidebarTrigger />}
+    </div>
+  )
+}
+
+/** triggerInBar: nút thu gọn nằm trong thanh, đầu trang chỉ còn nút mở menu trên điện thoại. */
+function Main({ title, triggerInBar }: { title: string; triggerInBar?: boolean }) {
+  const { shortcut } = useSidebar()
   return (
     <SidebarInset>
       <header className="flex h-14 items-center gap-md border-b border-secondary px-2xl">
-        <SidebarTrigger />
+        <SidebarTrigger className={triggerInBar ? "tablet:hidden" : undefined} />
         <h3 className="text-sm font-semibold text-primary">{title}</h3>
       </header>
-      <div className="flex-1 p-2xl text-sm text-tertiary">Nội dung trang. Ctrl hoặc ⌘ + B để thu gọn, mở rộng thanh bên.</div>
+      <div className="flex-1 p-2xl text-sm text-tertiary">
+        Nội dung trang. {shortcut ? "Ctrl hoặc ⌘ + B" : "Bấm nút trên đầu"} để thu gọn, mở rộng thanh bên.
+      </div>
     </SidebarInset>
   )
 }
@@ -233,6 +251,119 @@ const RAIL = [
   { id: "reports", label: "Báo cáo", icon: <ChartBarIcon /> },
 ] as const
 
+/** Nền của thanh (Figma Nav item surface): gray có trang hiện tại sẫm hơn nền, gray-lighter có trang hiện tại nổi lên. */
+export function SidebarSurfaceDemo() {
+  return (
+    <div className="flex flex-col gap-2xl">
+      <SurfaceFrame surface="gray" />
+      <SurfaceFrame surface="gray-lighter" />
+    </div>
+  )
+}
+
+function SurfaceFrame({ surface }: { surface: "gray" | "gray-lighter" }) {
+  const [current, setCurrent] = React.useState("Tổng quan")
+  const go = (name: string) => (e: React.MouseEvent) => {
+    e.preventDefault()
+    setCurrent(name)
+  }
+  return (
+    <SidebarProvider keyboardShortcut={false} className={`${FRAME} h-100`}>
+      <Sidebar surface={surface} aria-label={`Nền ${surface}`}>
+        <SidebarHeader>
+          <BrandWithTrigger />
+        </SidebarHeader>
+        <SidebarContent>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton render={<a href="#surface" />} isActive={current === "Tổng quan"} onClick={go("Tổng quan")}>
+                <HouseIcon />
+                <span>Tổng quan</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton render={<a href="#surface" />} isActive={current === "Hộp thư"} onClick={go("Hộp thư")}>
+                <InboxIcon />
+                <span>Hộp thư</span>
+                <SidebarMenuBadge>12</SidebarMenuBadge>
+              </SidebarMenuButton>
+              <SidebarMenuAction icon={<PlusIcon />} accessibleLabel="Soạn thư" />
+            </SidebarMenuItem>
+            <Collapsible defaultOpen render={<SidebarMenuItem />}>
+              <CollapsibleTrigger render={<SidebarMenuButton />}>
+                <FolderIcon />
+                <span>Dự án</span>
+                <ChevronDownIcon className="ml-auto size-4! transition-transform group-data-panel-open/menu-button:rotate-180 motion-reduce:transition-none" />
+              </CollapsibleTrigger>
+              <CollapsibleContent>
+                <SidebarMenuSub>
+                  {PROJECTS.map((p) => (
+                    <SidebarMenuSubItem key={p}>
+                      <SidebarMenuSubButton href="#surface" isActive={current === p} onClick={go(p)}>
+                        <span>{p}</span>
+                      </SidebarMenuSubButton>
+                    </SidebarMenuSubItem>
+                  ))}
+                </SidebarMenuSub>
+              </CollapsibleContent>
+            </Collapsible>
+          </SidebarMenu>
+        </SidebarContent>
+      </Sidebar>
+      <Main title={current} triggerInBar />
+    </SidebarProvider>
+  )
+}
+
+const CHATS = [
+  { name: "Nhóm thiết kế", unread: 4 },
+  { name: "Hỗ trợ khách hàng", unread: 1 },
+  { name: "Vận hành", unread: 0 },
+  { name: "Ý tưởng mới", unread: 0 },
+]
+
+/** Chấm đầu mục (Figma showDot, chat): chấm đặc là có tin mới, vòng rỗng là đã đọc; chữ ẩn đọc số tin cho trình đọc màn hình. */
+export function SidebarDotDemo() {
+  const [current, setCurrent] = React.useState("Vận hành")
+  return (
+    <SidebarProvider keyboardShortcut={false} className={`${FRAME} h-80`}>
+      <Sidebar aria-label="Hội thoại">
+        <SidebarHeader>
+          <Brand />
+        </SidebarHeader>
+        <SidebarContent>
+          <SidebarGroup>
+            <SidebarGroupLabel>Hội thoại</SidebarGroupLabel>
+            <SidebarMenu>
+              {CHATS.map((c) => (
+                <SidebarMenuItem key={c.name}>
+                  <SidebarMenuButton
+                    render={<a href="#dot" />}
+                    isActive={current === c.name}
+                    onClick={(e) => {
+                      e.preventDefault()
+                      setCurrent(c.name)
+                    }}
+                  >
+                    <Dot size="md" color="brand" variant={c.unread ? "solid" : "outline"} className="p-px" />
+                    <ChatBubbleIcon />
+                    <span>
+                      {c.name}
+                      {c.unread ? <span className="sr-only"> ({c.unread} tin chưa đọc)</span> : null}
+                    </span>
+                    {c.unread ? <SidebarMenuBadge aria-hidden>{c.unread}</SidebarMenuBadge> : null}
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+          </SidebarGroup>
+        </SidebarContent>
+      </Sidebar>
+      <Main title={current} />
+    </SidebarProvider>
+  )
+}
+
 /** Rail dọc (Figma Nav item (vertical)): full trên nền trắng, icon trên rail nền xám. */
 export function SidebarRailDemo() {
   const [active, setActive] = React.useState("home")
@@ -242,7 +373,10 @@ export function SidebarRailDemo() {
         <nav
           key={variant}
           aria-label={variant === "full" ? "Rail nền trắng" : "Rail nền xám"}
-          className={variant === "full" ? "w-25 rounded-xl border border-secondary bg-primary p-md" : "w-22 rounded-xl bg-secondary p-md"}
+          className={cn(
+            "rounded-xl border border-secondary p-md",
+            variant === "full" ? "w-25 bg-primary" : "w-22 bg-secondary-alt"
+          )}
         >
           <SidebarMenu className="gap-md">
             {RAIL.map((r) => (

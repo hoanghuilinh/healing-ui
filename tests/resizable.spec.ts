@@ -64,3 +64,17 @@ test("resizable Stable: đường 1 px ở px 12 của vùng 24, tay nắm 9 × 
   const l2 = (await handle.locator("span").first().boundingBox())!
   expect([l2.x - hb2.x, l2.width]).toEqual([11, 2])
 })
+
+test("resizable: nội dung cao hơn vùng thì vùng nhận focus để cuộn bằng phím", async ({ page }) => {
+  await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
+  const handle = page.getByRole("separator", { name: "Đổi cao trình soạn" })
+  const code = page.locator("[data-slot=resizable-panel]").filter({ hasText: "Trình soạn code" })
+  await expect(code).not.toHaveAttribute("tabindex")
+  await code.locator("> div").evaluate((el) => ((el as HTMLElement).style.height = "400px"))
+  await expect(code).toHaveAttribute("tabindex", "0")
+  await handle.focus()
+  await page.keyboard.press("Shift+Tab")
+  await expect(code).toBeFocused()
+  await expect(code).toHaveCSS("outline-style", "solid")
+})

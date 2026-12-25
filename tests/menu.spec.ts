@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test"
 
+import { settled } from "./settled"
+
 // Hành vi Menu: APG Menu Button (aria-haspopup, aria-expanded, role menu), phím mở và chọn, Esc trả focus,
 // cao dòng 32 / 36, danger, checkbox, radio, menu con. Số đo: docs/mapping/menu.md.
 const PAGE = "/docs/components/menu"
@@ -144,4 +146,71 @@ test("menu: MenuAccountItem là menuitemradio, cao 60 (đệm 2 + 56), chọn đ
   await studio.click()
   await expect(studio).toHaveAttribute("aria-checked", "true")
   await expect(linh).toHaveAttribute("aria-checked", "false")
+})
+
+test("menu: dòng có công tắc, cả dòng bật tắt, menu vẫn mở; công tắc canh giữa dòng, cùng hình với Switch", async ({ page }) => {
+  await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
+  await page.locator('section[aria-labelledby="switch"]').getByRole("button", { name: "Thông báo" }).click()
+  const menu = page.getByRole("menu")
+  await settled(menu)
+  // Công tắc chỉ để nhìn: không có role switch lồng trong dòng.
+  await expect(menu.getByRole("switch")).toHaveCount(0)
+  const push = page.getByRole("menuitemcheckbox", { name: "Thông báo đẩy" })
+  const email = page.getByRole("menuitemcheckbox", { name: /Email tổng hợp/ })
+  await expect(push).toHaveAttribute("aria-checked", "true")
+  await expect(email).toHaveAttribute("aria-checked", "false")
+
+  // Figma Menu item showTrailing: Switch sm 36 × 20, cách mép phải của dòng 6, canh giữa theo chiều dọc (dòng có mô tả cao 48).
+  const m = (await menu.boundingBox())!
+  for (const [row, height] of [
+    [push, 32],
+    [email, 48],
+  ] as const) {
+    const r = (await row.boundingBox())!
+    const s = (await row.locator("[data-slot=menu-checkbox-item-switch]").boundingBox())!
+    expect([Math.round(r.height), Math.round(s.width), Math.round(s.height)]).toEqual([height, 36, 20])
+    expect(Math.abs(s.y - r.y - (r.height - s.height) / 2)).toBeLessThan(0.6)
+    expect(Math.round(r.x + r.width - s.x - s.width)).toBe(6)
+    expect(Math.round(m.x + m.width - s.x - s.width)).toBe(12)
+  }
+
+  // Hình lấy từ một chỗ khác (menu.tsx vẽ lại để không kéo theo Switch): so từng thuộc tính với Switch thật, lúc bật và lúc tắt.
+  const look = (el: Element) => {
+    const read = (e: Element) => {
+      const c = getComputedStyle(e)
+      return [c.width, c.height, c.backgroundColor, c.boxShadow, c.borderRadius, c.padding]
+    }
+    const thumb = el.firstElementChild!
+    return [read(el), [...read(thumb), getComputedStyle(thumb).translate]]
+  }
+  await page.mouse.move(0, 0)
+  const marks = []
+  for (const row of [push, email]) marks.push(await row.locator("[data-slot=menu-checkbox-item-switch]").evaluate(look))
+
+  // Bấm vào chữ hay vào công tắc đều đổi trạng thái; menu còn mở.
+  await push.click({ position: { x: 40, y: 16 } })
+  await expect(push).toHaveAttribute("aria-checked", "false")
+  await email.locator("[data-slot=menu-checkbox-item-switch]").click()
+  await expect(email).toHaveAttribute("aria-checked", "true")
+  await page.keyboard.press("Space")
+  await expect(email).toHaveAttribute("aria-checked", "false")
+  await expect(menu).toBeVisible()
+
+  // Mô tả dài xuống dòng trước công tắc, cách ít nhất 8.
+  const gap = await email.evaluate((row) => {
+    const text = row.querySelector("[data-slot=menu-item-description]")!
+    text.textContent = "Gồm mọi việc của nhóm trong ngày hôm trước, gửi một lần lúc 8:00 mỗi sáng"
+    const range = document.createRange()
+    range.selectNodeContents(text)
+    const right = Math.max(...[...range.getClientRects()].map((r) => r.right))
+    return row.querySelector("[data-slot=menu-checkbox-item-switch]")!.getBoundingClientRect().left - right
+  })
+  expect(gap).toBeGreaterThanOrEqual(8)
+
+  await page.goto("/docs/components/switch")
+  await page.waitForLoadState("networkidle")
+  const real = (state: string) =>
+    page.locator(`[data-slot=switch][data-size=sm][data-variant=default][data-${state}]:not([data-disabled], [data-invalid], [aria-invalid])`).first()
+  expect(marks).toEqual([await real("checked").evaluate(look), await real("unchecked").evaluate(look)])
 })

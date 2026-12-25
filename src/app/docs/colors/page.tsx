@@ -110,6 +110,24 @@ function NestedDemo() {
   )
 }
 
+const HOVER = [
+  [
+    "Nền, viền, icon khi trỏ vào",
+    "hover:bg-primary-hover",
+    "tên token thêm -hover",
+  ],
+  [
+    "Mục đang chọn: trỏ vào vẫn thấy là đang chọn",
+    "data-active:hover:bg-tertiary",
+    "viết riêng, vì hover: thắng data-active:",
+  ],
+  [
+    "Ô bị khoá hoặc chỉ đọc: trỏ vào không đổi màu",
+    "disabled:hover-off",
+    "tương tự với data-disabled:, data-readonly:",
+  ],
+] as const
+
 // Ảnh không đổi theo giao diện nên màu đặt trên ảnh cũng không được đổi: chọn theo việc cần làm.
 const ON_PHOTO = [
   [
@@ -167,6 +185,43 @@ function PhotoCard({ theme }: { theme: "light" | "dark" }) {
   )
 }
 
+function UseTable({
+  caption,
+  rows,
+}: {
+  caption: string
+  rows: readonly (readonly [string, string, string])[]
+}) {
+  return (
+    <div tabIndex={0} className="relative overflow-x-auto">
+      <table className="w-full table-fixed text-left text-sm">
+        <caption className="sr-only">{caption}</caption>
+        <thead className="text-tertiary">
+          <tr className="border-b border-secondary">
+            <th scope="col" className="py-sm pr-xl font-medium">
+              Việc cần làm
+            </th>
+            <th scope="col" className="py-sm font-medium">
+              Dùng
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(([job, use, more]) => (
+            <tr key={use} className="border-b border-secondary align-top">
+              <td className="py-sm pr-xl text-secondary">{job}</td>
+              <td className="py-sm [overflow-wrap:anywhere] text-tertiary">
+                <code className="font-mono text-primary">{use}</code>
+                {more && `, ${more}`}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
 function OnPhoto() {
   return (
     <section className="flex flex-col gap-xl" aria-labelledby="on-photo">
@@ -189,32 +244,7 @@ function OnPhoto() {
         <PhotoCard theme="light" />
         <PhotoCard theme="dark" />
       </div>
-      <div tabIndex={0} className="relative overflow-x-auto">
-        <table className="w-full table-fixed text-left text-sm">
-          <caption className="sr-only">Chọn màu trên ảnh, video</caption>
-          <thead className="text-tertiary">
-            <tr className="border-b border-secondary">
-              <th scope="col" className="py-sm pr-xl font-medium">
-                Việc cần làm
-              </th>
-              <th scope="col" className="py-sm font-medium">
-                Dùng
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {ON_PHOTO.map(([job, use, more]) => (
-              <tr key={use} className="border-b border-secondary align-top">
-                <td className="py-sm pr-xl text-secondary">{job}</td>
-                <td className="py-sm [overflow-wrap:anywhere] text-tertiary">
-                  <code className="font-mono text-primary">{use}</code>
-                  {more && `, ${more}`}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <UseTable caption="Chọn màu trên ảnh, video" rows={ON_PHOTO} />
     </section>
   )
 }
@@ -244,6 +274,18 @@ export default function ColorsPage() {
           vẫn đúng.
         </p>
         <NestedDemo />
+      </section>
+
+      <section className="flex flex-col gap-xl" aria-labelledby="hover">
+        <h2 id="hover" className="text-lg font-semibold">
+          Màu khi trỏ chuột
+        </h2>
+        <p className="max-w-(--paragraph-max-width) text-sm text-tertiary">
+          Trỏ chuột chỉ đổi màu ở thứ bấm được. Class hover-off đi kèm bộ token,
+          giữ màu lúc thường cho viền ô, icon phụ và nền của ô đánh dấu, công
+          tắc.
+        </p>
+        <UseTable caption="Chọn màu khi trỏ chuột" rows={HOVER} />
       </section>
 
       <OnPhoto />

@@ -563,7 +563,8 @@ function ComboboxItem({ className, children, description, indicator = "check", .
         "relative flex w-full cursor-pointer items-center gap-md rounded-sm text-primary outline-none select-none",
         "data-highlighted:bg-primary-hover",
         "in-data-keyboard:data-highlighted:inset-ring-2 in-data-keyboard:data-highlighted:inset-ring-(--color-focus-ring)",
-        !checkbox && "data-selected:bg-primary-hover",
+        // Base UI đặt data-selected="" nên phải viết data-[selected]: (biến thể data-selected: của shadcn chỉ khớp "true").
+        !checkbox && "data-[selected]:bg-(--color-bg-primary-hover)",
         "data-disabled:cursor-not-allowed data-disabled:opacity-50",
         "[&_svg:not([class*='size-'])]:size-5 [&_svg]:shrink-0",
         ITEM[size],
