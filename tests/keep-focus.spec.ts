@@ -467,35 +467,39 @@ test.describe("nút biến mất", () => {
       await expect(button(page, "Shared delete two")).toBeFocused()
     })
 
-  test("dòng và hộp thoại mất cùng lúc: focus đi một lần, không nhảy qua hai nơi", async ({
-    page,
-  }) => {
-    await open(page)
-    // Khung nổi đã mở trước đó là nơi Base UI đưa focus về khi nút mở hộp thoại không còn.
-    await press(page, "Open filters")
-    await expect(page.getByRole("dialog", { name: "Filters" })).toBeFocused()
-    await page.keyboard.press("Escape")
-    await expect(page.getByRole("dialog", { name: "Filters" })).toHaveCount(0)
-    await expect(button(page, "Open filters")).toBeFocused()
+  for (const kind of ["inside", "apart"]) {
+    test(`dòng và hộp thoại mất cùng lúc: focus đi một lần, không rơi về trang (${kind})`, async ({
+      page,
+    }) => {
+      await open(page)
+      // Khung nổi mở trước đó: Base UI nhớ nút của nó làm chỗ trả focus khi nút mở hộp thoại không còn.
+      await press(page, `Open filters ${kind}`)
+      await expect(page.getByRole("dialog", { name: "Filters" })).toBeFocused()
+      await page.keyboard.press("Escape")
+      await expect(page.getByRole("dialog", { name: "Filters" })).toHaveCount(0)
+      await expect(button(page, `Open filters ${kind}`)).toBeFocused()
 
-    await press(page, "Drop two")
-    await expect(button(page, "Drop it")).toBeFocused()
-    await page.evaluate(() => {
-      const moves: string[] = []
-      Object.assign(window, { moves })
-      addEventListener("focusin", (event) =>
-        moves.push((event.target as HTMLElement).innerText)
-      )
+      await press(page, `Drop two ${kind}`)
+      await button(page, "Drop it").focus()
+      await page.evaluate(() => {
+        const moves: string[] = []
+        Object.assign(window, { moves })
+        addEventListener("focusin", (event) =>
+          moves.push((event.target as HTMLElement).innerText)
+        )
+      })
+      await page.keyboard.press("Enter")
+      await expect(button(page, `Drop two ${kind}`)).toHaveCount(0)
+      await expect.poll(() => focused(page)).not.toBe("")
+      expect(
+        await page.evaluate(
+          () => (window as unknown as { moves: string[] }).moves
+        )
+      ).toEqual([
+        kind === "inside" ? "Drop three inside" : "Open filters apart",
+      ])
     })
-    await page.keyboard.press("Enter")
-    await expect(button(page, "Drop two")).toHaveCount(0)
-    await expect.poll(() => focused(page)).not.toBe("")
-    expect(
-      await page.evaluate(
-        () => (window as unknown as { moves: string[] }).moves
-      )
-    ).toHaveLength(1)
-  })
+  }
 
   test("mở hộp thoại bằng chuột rồi xác nhận bằng bàn phím", async ({
     page,

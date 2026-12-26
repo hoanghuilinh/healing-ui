@@ -100,6 +100,22 @@ const pressOf = (button: HTMLElement) => ({
   ),
 })
 
+let ring = false
+
+/**
+ * Viền focus có đang hiện lúc nút bị gỡ không. Nhớ cho hết lần vẽ đó: hộp thoại xác nhận và dòng đã mở nó mất cùng lúc thì React gỡ
+ * hộp thoại trước, tới lượt nút của dòng là focus đã rơi về trang.
+ */
+function ringShown() {
+  if (!ring && document.activeElement?.matches(":focus-visible")) {
+    ring = true
+    queueMicrotask(() => {
+      ring = false
+    })
+  }
+  return ring
+}
+
 /** Nút vừa bấm sắp bị gỡ hay vừa bị ẩn: đưa focus sang điểm dừng gần nhất. */
 async function passFocusOn(
   button: HTMLElement,
@@ -211,10 +227,7 @@ export function useKeepFocus<T extends HTMLElement>(
         button.removeEventListener("keydown", press)
         button.removeEventListener("click", press)
         button.removeEventListener("blur", leave)
-        if (
-          pressed.current &&
-          document.activeElement?.matches(":focus-visible")
-        )
+        if (ringShown() && pressed.current)
           void passFocusOn(button, pressed.current)
       }
     },

@@ -428,42 +428,56 @@ function Confirms() {
   )
 }
 
-/** Hộp thoại chỉ được vẽ lúc cần: xác nhận xong thì dòng và hộp thoại mất trong cùng một lần vẽ, không có lúc mờ dần. */
-function DrawnConfirm() {
+function DropDialog({ name, onDrop }: { name?: string; onDrop: () => void }) {
+  return name ? (
+    <AlertDialog open>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>Drop this file?</AlertDialogTitle>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel>Keep it</AlertDialogCancel>
+          {/* Nút riêng của nơi dùng, không có hook của Button. */}
+          <button type="button" onClick={onDrop}>
+            Drop it
+          </button>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  ) : null
+}
+
+/**
+ * Hộp thoại chỉ được vẽ lúc cần: xác nhận xong thì dòng và hộp thoại mất trong cùng một lần vẽ, không có lúc mờ dần. inside: hộp
+ * thoại viết ngay cạnh danh sách, React gỡ nó trước dòng; apart: component riêng tự trả null, React gỡ dòng trước.
+ */
+function DrawnConfirm({ kind }: { kind: "inside" | "apart" }) {
   const [files, setFiles] = React.useState(FILES)
   const [asked, setAsked] = React.useState<string>()
+  const drop = () => {
+    setFiles((now) => now.filter((n) => n !== asked))
+    setAsked(undefined)
+  }
   return (
-    <Case id="drawn confirm">
+    <Case id={`drawn ${kind}`}>
       <Popover>
-        <PopoverTrigger render={<Button size="sm">Open filters</Button>} />
+        <PopoverTrigger
+          render={<Button size="sm">Open filters {kind}</Button>}
+        />
         <PopoverContent>
           <PopoverTitle>Filters</PopoverTitle>
         </PopoverContent>
       </Popover>
       {files.map((name) => (
         <Button key={name} size="sm" onClick={() => setAsked(name)}>
-          Drop {name}
+          Drop {name} {kind}
         </Button>
       ))}
-      {asked ? (
-        <AlertDialog open>
-          <AlertDialogContent>
-            <AlertDialogHeader>
-              <AlertDialogTitle>Drop this file?</AlertDialogTitle>
-            </AlertDialogHeader>
-            <AlertDialogFooter>
-              <AlertDialogAction
-                onClick={() => {
-                  setFiles((now) => now.filter((n) => n !== asked))
-                  setAsked(undefined)
-                }}
-              >
-                Drop it
-              </AlertDialogAction>
-            </AlertDialogFooter>
-          </AlertDialogContent>
-        </AlertDialog>
-      ) : null}
+      {kind === "apart" ? (
+        <DropDialog name={asked} onDrop={drop} />
+      ) : (
+        asked && <DropDialog name={asked} onDrop={drop} />
+      )}
     </Case>
   )
 }
@@ -1085,7 +1099,8 @@ export default function KeepFocusReview() {
       <Steps />
       <RowMenus />
       <Confirms />
-      <DrawnConfirm />
+      <DrawnConfirm kind="inside" />
+      <DrawnConfirm kind="apart" />
       <Labels />
       <Picks />
       <Groups />
