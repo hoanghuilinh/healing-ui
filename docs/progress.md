@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- `claude/code-mau-docs`: docs chép vào là chạy (945 đoạn mã được biên dịch ở mỗi PR, nút "Xem mã" ở mỗi ví dụ), cài bằng một lệnh, bản Markdown và `llms.txt` cho trợ lý AI, đối chiếu lại với shadcn tháng 12/2026, README cho người ngoài. Bước kế tiếp, mỗi việc một PR: focus không rơi khi bấm nút, "hôm nay" không làm lịch nhấp nháy, thanh nút đi được bằng phím mũi tên; rồi các chức năng shadcn có mà Healing UI chưa có.
+- `claude/do-ben-component`: độ bền của component. "Hôm nay" theo máy người xem nên lịch không nhấp nháy khi tải trang; hàng nút của tin đi được bằng phím mũi tên; chạy đúng ở Safari 16.4, Firefox 128; bấm nút bằng bàn phím không mất chỗ đang đứng; dữ liệu trống không làm hỏng component. Bước kế tiếp: các chức năng shadcn có mà Healing UI chưa có (Drawer nhiều nấc, Toast theo tiến trình, Slider dọc, số tuần trong Calendar, Code block tô dòng, Attachment đang tải), kèm Figma CS-348.
 
 ## Chuỗi đã xong
 
+- 26/12/2026: #458 docs chép vào là chạy (945 đoạn mã được biên dịch ở mỗi PR, nút "Xem mã" ở mỗi ví dụ), cài bằng một lệnh, bản Markdown và `llms.txt` cho trợ lý AI, đối chiếu lại với shadcn tháng 12/2026, mã registry biên dịch được với TypeScript chặt, README cho người ngoài.
 - 26/12/2026: #457 dùng trên điện thoại: chữ trong ô nhập 16 px trên máy cảm ứng, nội dung chờ rê chuột tới được bằng chạm, Date picker `presentation="auto"`, 31 block lấy lại nội dung trên điện thoại, `@healing-icons/react` 1.0.13; Figma CS-347.
 - 25/12/2026: #456 rà soát chất lượng cuối: chữ dài không cắt, không bẻ đôi từ; nhãn của Field nối đúng 60 loại ô; hộp thoại không bị bàn phím ảo che; bố cục không nhảy lúc trang nạp xong; phần tử "lazy" từ Server Component; tìm kiếm tới các trang nền tảng; Figma CS-344 đến CS-346.
 - 25/12/2026: #455 phần component còn thiếu so với Figma ở khoảng 30 component: nhóm ngày giờ, khung nổi và danh sách, công cụ (Color picker gradient và ảnh, Tree view kéo thả, Video player ảnh xem trước, Resizable lưu bố cục, Message scroller), bản đồ 34 tỉnh, thành, block forgot-password-02; Figma CS-343.

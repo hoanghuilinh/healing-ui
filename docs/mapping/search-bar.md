@@ -28,6 +28,7 @@
 
 - Bảng mapping lúc kiểm kê ghi gộp vào Input `type="search"`. Code tách `SearchBar` vì khác API: nút Cancel, mũi tên quay lại, mic, nút xoá và trạng thái đang gõ; Input vẫn dùng cho ô tìm trong form, web (A1b).
 - Mic chỉ hiện khi có `onVoiceInput`, tránh nút không làm gì.
+- Cancel, mũi tên quay lại (26/12/2026): focus về khung `role="search"` (tabindex -1), không về ô, vì vào ô là thanh lại mở. Nút dựng trên `ButtonRoot` nên có tabindex: Safari không đưa focus vào nút thường khi chạm, mà nút chỉ hiện lúc ô có focus, nên trước đây nút biến mất trước khi nhận cú chạm.
 
 ## Trong App bar (24/12/2026, Claude tự duyệt theo A13)
 

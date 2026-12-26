@@ -113,3 +113,7 @@ Nguồn: `apps/v4/registry/bases/base/ui` của shadcn (không đổi từ 25/11
 - `side` tương ứng `swipeDirection`; mặc định của Healing là `right` (Figma), của shadcn là `down`.
 - `grabber` (có sẵn ở `type="sheet"`) tương ứng `showSwipeHandle`, `DrawerSwipeHandle`; Portal, Overlay nằm trong `DrawerContent`.
 - Còn thiếu so với shadcn: nấc dừng khi kéo (`snapPoints`), ngăn kéo không khoá trang (`modal={false}`).
+
+## Khi bị khoá (26/12/2026, Claude tự duyệt theo A13)
+
+- `DrawerActionItem` khoá: mờ 50% (dòng chữ phụ cùng mờ theo), trỏ hay nhấn vào không có nền. Figma không vẽ trạng thái này: theo luật "disabled mờ 50% cả component" của Readme.

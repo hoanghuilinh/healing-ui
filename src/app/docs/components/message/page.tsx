@@ -37,7 +37,7 @@ const PROPS = [
 ] as const
 const PART_PROPS = [
   ["MessageReply", "blockquote trích tin được trả lời: viền trái 3 px border-brand, Text sm text-tertiary", ""],
-  ["MessageActions", "cụm thao tác role toolbar (cần aria-label): nền bg-primary-alt, bo 8, shadow-xl", ""],
+  ["MessageActions", "cụm thao tác role toolbar (cần aria-label), Tab vào một lần, ← → đi giữa các nút: nền bg-primary-alt, bo 8, shadow-xl", ""],
   ["MessageAction: icon, accessibleLabel", "nút 20, icon 16 fg-quaternary; tên đọc bắt buộc. Màn cảm ứng: vùng bấm 32, các nút cách nhau 12", ""],
   ["MessageFile: icon, fileName, fileSize", "tệp đính kèm: icon 40 cách 12, tên Text sm Medium, dung lượng", ""],
   ["MessageAudio: duration, playing, onPlayingChange, playLabel", "tin thoại: nút phát 32 (aria-pressed), sóng âm trang trí, thời lượng", ""],
@@ -141,6 +141,7 @@ export default function MessagePage() {
           <li>Đặt các tin trong vùng role=&quot;log&quot; (aria-live polite). Mỗi tin là article có tên lấy từ name; giờ nằm trong thẻ time.</li>
           <li>Trạng thái gửi là icon có tên (Sent, Read, Not delivered), không chỉ bằng màu.</li>
           <li>MessageActions hiện khi rê chuột, khi Tab vào trong tin, và khi chạm vào tin; chạm lần nữa hoặc chạm chỗ khác thì ẩn. Link, nút, ô nhập trong tin vẫn làm việc của nó. Mỗi nút có tên.</li>
+          <li>Cụm thao tác là role=&quot;toolbar&quot;: Tab vào nút đầu, ← → đi giữa các nút (hết hàng thì quay vòng), Home, End tới hai đầu, Tab lần nữa là sang tin kế.</li>
           <li>Đang soạn (typing) là role=&quot;status&quot; tên &quot;Typing&quot;; ba chấm ngừng nháy khi bật giảm chuyển động.</li>
         </>
       }

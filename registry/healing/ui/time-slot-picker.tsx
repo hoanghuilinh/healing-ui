@@ -5,6 +5,7 @@ import * as React from "react"
 import { FieldOwner, firstStop } from "@/registry/healing/lib/field-scope"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { isoDateText } from "@/registry/healing/lib/time"
+import { ANY_DAY, useToday } from "@/registry/healing/lib/today"
 import { cn } from "@/registry/healing/lib/utils"
 import { TimeSlot, TimeSlotGroup } from "@/registry/healing/ui/time-slot"
 
@@ -27,12 +28,13 @@ type TimeSlotPickerProps = {
   value?: Date | null
   defaultValue?: Date | null
   onValueChange?: (value: Date) => void
-  /** Ngày đang xem ở mobile (dải tuần). Mặc định ngày của value hoặc ngày đầu còn giờ. */
+  /** Ngày đang xem ở mobile (dải tuần). Mặc định ngày của value, rồi ngày đầu còn giờ, rồi hôm nay. */
   day?: Date
   defaultDay?: Date
   onDayChange?: (day: Date) => void
   /** Số cột ngày ở desktop (Figma 5). */
   columns?: number
+  /** Hôm nay (để demo, test). Mặc định ngày trên máy người xem, qua nửa đêm thì đổi. */
   today?: Date
   locale?: string
   /** 1 Thứ hai (mặc định) · 0 Chủ nhật, cho dải tuần mobile. */
@@ -73,7 +75,8 @@ const PERIODS = [
   { name: "evening", from: 17, to: 24 },
 ] as const
 
-function TimeSlotPickerRoot({
+/** Chọn khung giờ đặt hẹn: cột theo ngày ở desktop, dải tuần và các buổi ở mobile. */
+function TimeSlotPicker({
   slots,
   value: valueProp,
   defaultValue = null,
@@ -94,10 +97,7 @@ function TimeSlotPickerRoot({
 }: TimeSlotPickerProps) {
   const labels = useLabels("time-slot-picker", LABELS)
   const locale = useLocale(localeProp)
-  const today = React.useMemo(
-    () => startOfDay(todayProp ?? new Date()),
-    [todayProp]
-  )
+  const today = useToday(todayProp)
   const [valueInner, setValueInner] = React.useState(defaultValue)
   const value = valueProp === undefined ? valueInner : valueProp
   const select = (d: Date) => {
@@ -136,14 +136,19 @@ function TimeSlotPickerRoot({
   const findSlot = (key: string) =>
     slots.find((s) => slotKey(s.start) === key)?.start
 
-  const firstOpen =
-    days.find((d) => byDay.get(dayKey(d))!.some((s) => !s.disabled)) ?? today
-  const [dayInner, setDayInner] = React.useState(() =>
-    startOfDay(defaultDay ?? value ?? firstOpen)
-  )
-  const day = dayProp ? startOfDay(dayProp) : dayInner
+  const firstDay =
+    defaultDay ??
+    value ??
+    days.find((d) => byDay.get(dayKey(d))!.some((s) => !s.disabled))
+  const [dayState, setDayState] = React.useState(firstDay)
+  // Giờ trống tải xong sau khi trang mở: lúc đó mới biết ngày đầu còn giờ, mở ngày đó rồi đứng yên.
+  if (!dayState && firstDay) setDayState(firstDay)
+  const shownDay = dayProp ?? dayState ?? today
+  /** Chưa biết ngày nào (HTML từ máy chủ, chưa có giờ trống nào): dải tuần đúng cỡ, số ngày để trống. */
+  const blank = !shownDay
+  const day = startOfDay(shownDay ?? ANY_DAY)
   const setDay = (d: Date) => {
-    if (dayProp === undefined) setDayInner(d)
+    if (dayProp === undefined) setDayState(d)
     onDayChange?.(d)
   }
 
@@ -184,14 +189,20 @@ function TimeSlotPickerRoot({
     <span
       className={cn(
         "flex size-6 items-center justify-center rounded-full text-xs font-semibold text-secondary",
-        d.getTime() === today.getTime() && "bg-secondary forced-edge",
-        selected && "bg-brand-solid text-on-brand-solid forced-highlight"
+        d.getTime() === today?.getTime() && "bg-secondary forced-edge",
+        selected && "bg-brand-solid text-on-brand-solid forced-highlight",
+        blank && "invisible"
       )}
     >
       {d.getDate()}
     </span>
   )
 
+  const empty = (
+    <p role="status" className="text-sm text-tertiary">
+      {labels.empty}
+    </p>
+  )
   const shown = days.slice(0, columns)
   const byColumn = (
     <div
@@ -214,6 +225,7 @@ function TimeSlotPickerRoot({
           ),
         })
       )}
+      {!shown.length && empty}
     </div>
   )
 
@@ -226,21 +238,21 @@ function TimeSlotPickerRoot({
       <div className="grid grid-cols-7">
         {week.map((d, i) => {
           const open = (byDay.get(dayKey(d)) ?? []).some((s) => !s.disabled)
-          const selected = d.getTime() === day.getTime()
+          const selected = !blank && d.getTime() === day.getTime()
           return (
             <button
-              key={dayKey(d)}
+              key={i}
               type="button"
               disabled={disabled}
               aria-pressed={selected}
               aria-current={
-                d.getTime() === today.getTime() ? "date" : undefined
+                d.getTime() === today?.getTime() ? "date" : undefined
               }
-              onClick={() => setDay(d)}
+              onClick={() => blank || setDay(d)}
               className={cn(
                 "flex min-w-0 cursor-pointer flex-col items-center gap-sm p-md outline-none",
                 "shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b hover:bg-primary-hover focus-visible:shadow-focus-ring",
-                "disabled:cursor-not-allowed disabled:opacity-50 disabled:hover-off",
+                "disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent",
                 i < 6 && "border-r border-secondary"
               )}
             >
@@ -255,11 +267,13 @@ function TimeSlotPickerRoot({
                   open ? "bg-fg-brand-primary" : "bg-transparent"
                 )}
               />
-              <span className="sr-only">
-                {open
-                  ? labels.withSlots(fmt.full.format(d))
-                  : fmt.full.format(d)}
-              </span>
+              {!blank && (
+                <span className="sr-only">
+                  {open
+                    ? labels.withSlots(fmt.full.format(d))
+                    : fmt.full.format(d)}
+                </span>
+              )}
             </button>
           )
         })}
@@ -274,7 +288,7 @@ function TimeSlotPickerRoot({
             : null
         })
       ) : (
-        <p className="text-sm text-tertiary">{labels.empty}</p>
+        empty
       )}
     </div>
   )
@@ -311,16 +325,6 @@ function TimeSlotPickerRoot({
         </div>
       )}
     </FieldOwner>
-  )
-}
-
-/** Chọn khung giờ đặt hẹn: cột theo ngày ở desktop, dải tuần và các buổi ở mobile. */
-// "Hôm nay" đọc giờ máy, Next (Cache Components) không cho đọc khi dựng trang tĩnh nếu không có Suspense: bọc sẵn ở đây.
-function TimeSlotPicker(props: TimeSlotPickerProps) {
-  return (
-    <React.Suspense fallback={<div aria-hidden="true" className={"min-h-70 w-full"} />}>
-      <TimeSlotPickerRoot {...props} />
-    </React.Suspense>
   )
 }
 

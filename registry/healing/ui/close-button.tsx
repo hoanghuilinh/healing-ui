@@ -1,10 +1,10 @@
 "use client"
 
-import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { XmarkIcon } from "@healing-icons/react"
 
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
+import { ButtonRoot, type ButtonRootProps } from "@/registry/healing/ui/button-root"
 import { buttonVariants } from "@/registry/healing/ui/button-variants"
 
 // Close button theo Figma 2763:420129 (docs/mapping/close-button.md).
@@ -49,7 +49,7 @@ const VARIANT: Record<CloseButtonVariant, string> = {
   "overlay-light": buttonVariants({ hierarchy: "overlay-light" }),
 }
 
-type CloseButtonProps = Omit<ButtonPrimitive.Props, "children"> & {
+type CloseButtonProps = Omit<ButtonRootProps, "children"> & {
   /** 5xs 16 px đến xl 48 px. Mặc định md (40 px) như Figma gợi ý. */
   size?: CloseButtonSize
   /** base (nền sáng) · dark-background (nền đậm) · overlay (trên ảnh) · overlay-light (trên ảnh sáng). */
@@ -73,7 +73,7 @@ function CloseButton({
 }: CloseButtonProps) {
   const labels = useLabels("close-button", LABELS)
   return (
-    <ButtonPrimitive
+    <ButtonRoot
       data-slot="close-button"
       data-size={size}
       data-variant={variant}
@@ -82,7 +82,7 @@ function CloseButton({
       {...props}
     >
       <XmarkIcon aria-hidden="true" />
-    </ButtonPrimitive>
+    </ButtonRoot>
   )
 }
 

@@ -63,3 +63,7 @@ Bản ghi đầu (cùng ngày) có 3/4 mục sai; đọc lại kỹ ở CS-021 t
 1. Tên prop theo Figma: `badge`, `label`, `children` (message), `showIcon`.
 2. Có `href` là `<a>`, không có là `<button type="button">`; prop `render` của Base UI (`useRender`) để dùng Next `Link`.
 3. FB-26: chấm gray. FB-28: giữ. FB-27, FB-29: không sửa cấu trúc Figma.
+
+## Khi bị khoá (26/12/2026, Claude tự duyệt theo A13)
+
+- Có `disabled` (nút thật): mờ 50%, trỏ vào không đổi nền. Figma không vẽ trạng thái này: theo luật "disabled mờ 50% cả component" của Readme.

@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test"
 
+import { hydrated } from "./hydrated"
+
 test("Assistant message: bong bóng, hành động, chuyển phiên bản", async ({ page }) => {
   await page.goto("/docs/components/assistant-message")
   await page.waitForLoadState("networkidle")
@@ -30,7 +32,7 @@ test("Assistant message: bong bóng, hành động, chuyển phiên bản", asyn
 
 test("Assistant message: chữ đang chạy thì aria-busy, xong thì thôi", async ({ page }) => {
   await page.goto("/docs/components/chat")
-  await page.waitForLoadState("networkidle")
+  await hydrated(page)
   const chat = page.getByRole("log").first()
   await chat.scrollIntoViewIfNeeded()
   await page.getByRole("textbox", { name: "Message" }).first().fill("And later?")

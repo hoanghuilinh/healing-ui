@@ -37,3 +37,12 @@ Claude tự duyệt theo A13. Trang so Figma và code (5 hàng, 36 mẫu): https
 - Sửa: khoá (disabled) thì chỉ đoạn tô mờ 50%, núm giữ màu như Figma isDisabled; có test.
 - Giữ có lý do: valueLabel top-floating chừa chỗ phía trên (pt 40) để bong bóng không đè nội dung; Figma để bong bóng tràn ngoài khung.
 - Slider field (18752:600): đã thành component riêng, xem trên.
+
+## Dữ liệu trống hoặc chỉ một phần tử (26/12/2026, Claude tự duyệt theo A13)
+
+- `max` không lớn hơn `min` (chưa có dữ liệu, hoặc mọi món cùng một giá): thanh khoá, núm ở đầu rãnh. Trước đây núm biến mất vì Base UI chia cho 0. Slider field cũng vậy.
+- Mảng rỗng là cả dải từ min tới max: `value={[]}` hay gặp khi bộ lọc chưa có gì.
+
+## Khi bị khoá (26/12/2026, Claude tự duyệt theo A13)
+
+- Núm kiểu dot, bóng của núm không đổi khi trỏ vào thanh đang khoá.

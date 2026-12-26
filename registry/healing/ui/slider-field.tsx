@@ -82,7 +82,9 @@ function SliderField({
   className,
   ...props
 }: SliderFieldProps) {
-  const disabled = useFieldDisabled(disabledProp)
+  // max bằng min thì không có gì để chọn: khoá, thanh tô ở 0 (Base UI chia cho max - min, để nguyên thì tô kín cả ô).
+  const fixed = max <= min
+  const disabled = useFieldDisabled(disabledProp) || fixed
   const sharedLocale = useLocale()
   const locale = localeProp ?? sharedLocale
   const [inner, setInner] = React.useState(defaultValue ?? min)
@@ -125,7 +127,7 @@ function SliderField({
         value={value}
         onValueChange={(v) => commit(v as number)}
         min={min}
-        max={max}
+        max={fixed ? min + 1 : max}
         step={step}
         format={format}
         locale={locale}

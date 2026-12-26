@@ -213,20 +213,32 @@ const ALIGNED_STEPS = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 7.5, 8, 10]
 /**
  * Mốc trục là số tròn, tối đa 5 khoảng. Luôn có 0, trừ khi zero: false (giá cổ phiếu, toạ độ).
  * intervals: bắt đúng số khoảng này để hai trục trùng đường lưới.
+ * whole: dữ liệu toàn số nguyên (đơn hàng, lượt xem) nên mốc cũng nguyên, không có "2.5 đơn hàng".
  */
 function niceAxis(
   values: readonly number[],
-  { intervals, zero = true }: { intervals?: number; zero?: boolean } = {}
+  {
+    intervals,
+    zero = true,
+    whole = values.every(Number.isInteger),
+  }: { intervals?: number; zero?: boolean; whole?: boolean } = {}
 ) {
   const base = zero || !values.length ? [0] : []
-  const low = Math.min(...base, ...values)
-  const high = Math.max(...base, ...values)
-  const range = high - low || Math.abs(high) || 1
+  let low = Math.min(...base, ...values)
+  let high = Math.max(...base, ...values)
+  if (low === high) {
+    // Mọi giá trị như nhau: một điểm, giá đứng yên. Chừa chỗ hai phía để hình không nằm sát mép; toàn số 0 thì trục từ 0 đến 1.
+    const room = Math.abs(low) / 2
+    low -= room
+    high += room || 1
+  }
+  const range = high - low
   const rough = range / (intervals ?? 5)
   const power = 10 ** Math.floor(Math.log10(rough))
   for (const scale of [power, power * 10]) {
     for (const base of intervals ? ALIGNED_STEPS : STEPS) {
       const step = base * scale
+      if (whole && !Number.isInteger(step)) continue
       const from = Math.floor(low / step + 1e-9)
       const count = intervals ?? Math.ceil(high / step - 1e-9) - from
       if (step * (from + count) < high - 1e-9 * range || count > 5) continue

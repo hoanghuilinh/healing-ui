@@ -10,7 +10,9 @@ import {
 import { MediaPauseIcon, MediaPlayIcon } from "@healing-icons/react/fill"
 
 import { useLabels } from "@/registry/healing/lib/labels"
+import { toolbarKeys } from "@/registry/healing/lib/tab-stops"
 import { cn } from "@/registry/healing/lib/utils"
+import { ButtonRoot } from "@/registry/healing/ui/button-root"
 
 // Figma: Message 1242:996 (type 9 × sent 2 × actionsPanel 2), .Message action panel, .Message action button, .Message status icon.
 // Bảng ánh xạ: docs/mapping/message.md. Tin dạng dòng (tên, giờ, khung viền) cho kênh nhóm, hỗ trợ; chat kiểu Messenger dùng Bubble.
@@ -273,13 +275,24 @@ function MessageReply({
   )
 }
 
-/** Cụm thao tác của tin (Figma .Message action panel): luôn ở chế độ tối (Figma ghim mode Dark), nền bg-primary-alt, bo 8, đệm 6 và 8, khe 6, shadow-xl. Cần aria-label. */
-function MessageActions({ className, ...props }: React.ComponentProps<"div">) {
+/**
+ * Cụm thao tác của tin (Figma .Message action panel): luôn ở chế độ tối (Figma ghim mode Dark), nền bg-primary-alt, bo 8, đệm 6 và 8, khe 6, shadow-xl.
+ * Cần aria-label. Tab vào một lần, ← → đi giữa các nút: hội thoại dài không phải Tab qua từng nút của từng tin.
+ */
+function MessageActions({
+  className,
+  onKeyDown,
+  ...props
+}: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="message-actions"
       data-theme="dark"
       role="toolbar"
+      onKeyDown={(event) => {
+        onKeyDown?.(event)
+        toolbarKeys(event)
+      }}
       className={cn(
         "flex items-center gap-sm rounded-md bg-primary-alt px-md py-sm shadow-xl forced-edge pointer-coarse:gap-xl",
         className
@@ -307,8 +320,7 @@ function MessageAction({
   ...props
 }: MessageActionProps) {
   return (
-    <button
-      type="button"
+    <ButtonRoot
       data-slot="message-action"
       aria-label={accessibleLabel}
       title={accessibleLabel}
@@ -316,6 +328,7 @@ function MessageAction({
         "relative inline-flex size-5 items-center justify-center rounded-xs p-xxs text-fg-quaternary outline-none [&_svg]:size-4",
         "pointer-coarse:after:absolute pointer-coarse:after:-inset-sm",
         "transition-colors duration-100 hover:text-fg-quaternary-hover focus-visible:shadow-focus-ring motion-reduce:transition-none",
+        "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:hover-off",
         className
       )}
       {...props}
@@ -323,7 +336,7 @@ function MessageAction({
       <span aria-hidden className="flex">
         {icon}
       </span>
-    </button>
+    </ButtonRoot>
   )
 }
 

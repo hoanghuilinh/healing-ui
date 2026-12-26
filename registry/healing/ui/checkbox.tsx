@@ -6,6 +6,7 @@ import { CheckIcon, MinusIcon } from "@healing-icons/react"
 import { cva } from "class-variance-authority"
 
 import { FieldPart, FieldScopeContext, FieldSide } from "@/registry/healing/lib/field-scope"
+import { useKeepFocus } from "@/registry/healing/lib/tab-stops"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Checkbox theo Figma Checkbox 1097:63652 và .Checkbox base 1097:63886 (docs/mapping/checkbox.md).
@@ -66,12 +67,15 @@ type CheckboxProps = Omit<CheckboxPrimitive.Root.Props, "className"> & {
  * Ô chọn. checked, defaultChecked, onCheckedChange, indeterminate, disabled, required, name, value như Base UI.
  * Lỗi: aria-invalid hoặc đặt trong Field đang lỗi. Nhãn: đặt trong Field orientation="horizontal" với FieldLabel.
  */
-function Checkbox({ className, size: sizeProp, ...props }: CheckboxProps) {
+function Checkbox({ className, size: sizeProp, ref, ...props }: CheckboxProps) {
+  // Đánh dấu xong thì dòng biến mất (việc đã làm): focus sang dòng kế.
+  const [own] = useKeepFocus(ref)
   const groupSize = React.useContext(CheckboxSizeContext)
   const size = sizeProp ?? groupSize ?? "sm"
   const bare = React.useContext(FieldScopeContext)?.kind === "choices"
   const box = (
     <CheckboxPrimitive.Root
+      ref={own}
       data-slot="checkbox"
       data-size={size}
       className={cn(checkboxVariants({ size }), className)}

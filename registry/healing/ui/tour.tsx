@@ -5,6 +5,7 @@ import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
 
 import { useLabels } from "@/registry/healing/lib/labels"
 import { smoothScroll } from "@/registry/healing/lib/media-query"
+import { focusIsFree, tabStops } from "@/registry/healing/lib/tab-stops"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
 import { CloseButton } from "@/registry/healing/ui/close-button"
@@ -12,7 +13,8 @@ import { CloseButton } from "@/registry/healing/ui/close-button"
 // Tour theo Figma Tour 17018:4968 (docs/mapping/tour.md).
 // shadcn chưa có Tour; Ant Design gọi Tour, Atlassian gọi Spotlight/Onboarding, Material gọi Coachmark.
 // Dựng trên Base UI Popover: khung không modal, neo vào phần tử đích của từng bước (Positioner anchor).
-// Hành vi: mở thì focus vào nút Next; Esc hoặc Skip kết thúc và trả focus về phần tử đích; không tự chuyển bước;
+// Hành vi: mở thì focus vào nút Next; Esc hoặc Skip kết thúc và trả focus về phần tử đích (đích chỉ là chữ, hình thì về
+// nút đã mở tour); không tự chuyển bước;
 // bấm ra ngoài không đóng (người dùng có thể đang thao tác thử trên phần tử đích).
 // spotlight (như Ant Design Tour mask, Atlassian Spotlight): lớp phủ tối bg-overlay/70 khoét sáng
 // quanh phần tử đích, chỉ để nhìn (aria-hidden, không chặn chuột) nên vẫn bấm thử được trên trang.
@@ -222,7 +224,12 @@ function Tour({
             data-slot="tour"
             data-step={index + 1}
             initialFocus={nextRef}
-            finalFocus={() => targetRef.current ?? getTarget(current.target)}
+            finalFocus={() => {
+              if (!focusIsFree()) return false
+              const target = targetRef.current ?? getTarget(current.target)
+              const stops = target?.parentElement ? tabStops(target.parentElement) : []
+              return stops.find((stop) => target?.contains(stop)) ?? true
+            }}
             className={cn(
               "relative flex w-80 max-w-[calc(100vw-2rem)] flex-col gap-lg rounded-xl border border-secondary bg-primary p-xl text-sm text-primary shadow-lg outline-none",
               "origin-(--transform-origin) transition-[opacity,scale] duration-150 motion-reduce:transition-none",

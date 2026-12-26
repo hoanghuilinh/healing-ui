@@ -26,7 +26,7 @@ type ButtonUtilityProps = Omit<IconButtonProps, "size" | "hierarchy" | "tone" | 
 }
 
 /**
- * Nút icon nhỏ, luôn có tên (`accessibleLabel`) và tooltip. Nhiều nút liền nhau: đặt trong role="toolbar".
+ * Nút icon nhỏ, luôn có tên (`accessibleLabel`) và tooltip. Nhiều nút liền nhau: đặt trong role="group" có aria-label; cả hàng một điểm Tab thì dùng Toolbar.
  * Cỡ 4xs (20) dưới vùng bấm 24: chỉ dùng khi tâm cách nút khác ít nhất 24 px.
  */
 function ButtonUtility({ size = "2xs", hierarchy = "secondary", className, ...props }: ButtonUtilityProps) {

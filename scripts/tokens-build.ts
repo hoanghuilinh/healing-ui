@@ -636,15 +636,25 @@ files["theme.css"] =
  * Khung bị khoá mờ 50%, nút, ô chọn bên trong cũng khoá nên tự mờ thêm lần nữa, còn 25%: nhạt hơn hẳn phần chung quanh, trong khi
  * Figma làm mờ cả khung một lần. Khai báo @utility trùng tên class của Tailwind là cộng thêm luật cho class đó (như forced-colors.css),
  * nên mọi component và code của nơi dùng đều đúng mà không phải viết gì. opacity-50 không phải vì bị khoá thì giữ nguyên.
+ * Phần bên trong khoá bằng màu (thẻ của Tag input, nút cộng trừ của Number input) cũng vậy: màu khoá chồng lên lớp mờ thì chữ chỉ còn
+ * hơn một phần tư độ đậm, nên trong khung đã mờ các token màu khoá trả về màu thường.
  */
 function dimOnce() {
+  const pairs = [
+    ["text-disabled", "text-secondary"],
+    ["fg-disabled", "fg-quaternary"],
+    ["bg-disabled-subtle", "bg-primary"],
+    ["border-disabled-subtle", "border-primary"],
+  ]
+  for (const n of pairs.flat()) if (!bySyntax.has(`--color-${n}`)) throw new Error(`opacity-50 trỏ tới token không có: --color-${n}`)
   return `
-/* Phần bị khoá nằm trong khung bị khoá đã mờ: không mờ thêm lần nữa. */
+/* Phần bị khoá nằm trong khung bị khoá đã mờ: không mờ thêm lần nữa, không đổi sang màu khoá. */
 @utility opacity-50 {
   &:is(${DISABLED}, :has(> :disabled)) {
     opacity: var(--dim, 50%);
     & > * {
       --dim: 100%;
+${pairs.map(([locked, rest]) => `      --color-${locked}: var(--color-${rest});`).join("\n")}
     }
   }
 }

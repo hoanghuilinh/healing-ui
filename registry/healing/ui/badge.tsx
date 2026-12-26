@@ -4,6 +4,7 @@ import { XmarkIcon } from "@healing-icons/react"
 import { ONE_LINE } from "@/registry/healing/lib/inline-text"
 import { LabelText } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
+import { ButtonRoot } from "@/registry/healing/ui/button-root"
 import { Dot } from "@/registry/healing/ui/dot"
 import {
   BADGE_CLOSE,
@@ -196,8 +197,7 @@ function Badge({
       {iconOnly ? null : <span className={ONE_LINE}>{children}</span>}
       {slot === "icon-trailing" ? icon(iconTrailing) : null}
       {slot === "x-close" ? (
-        <button
-          type="button"
+        <ButtonRoot
           data-slot="badge-remove"
           aria-label={removeLabel}
           onClick={onRemove}
@@ -223,7 +223,7 @@ function Badge({
               </LabelText>
             </span>
           )}
-        </button>
+        </ButtonRoot>
       ) : null}
     </span>
   )

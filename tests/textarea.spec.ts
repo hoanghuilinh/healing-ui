@@ -1,5 +1,7 @@
 import { expect, test, type Page } from "@playwright/test"
 
+import { hydrated } from "./hydrated"
+
 // Hành vi Textarea (không phụ thuộc điểm ảnh): chiều cao tối thiểu 3 size, cao dần theo chữ, padding 12,
 // focus 2px, lỗi và hover lỗi, khoá và chỉ đọc không kéo đổi cỡ, nối với Field. Số đo: docs/mapping/textarea.md.
 
@@ -37,7 +39,7 @@ test("textarea: size sm, md, lg cao tối thiểu 112, 128, 144, padding 12, ch�
 
 test("textarea: cao dần theo chữ", async ({ page }) => {
   await page.goto("/docs/components/textarea")
-  await page.waitForLoadState("networkidle")
+  await hydrated(page)
   const ta = page.locator(`${sec("field")} textarea`)
   const h0 = await ta.evaluate((e) => e.getBoundingClientRect().height)
   await ta.fill(Array.from({ length: 10 }, (_, i) => `Dòng ${i + 1}`).join("\n"))
@@ -91,7 +93,7 @@ test("textarea: khoá mờ 50%, chỉ đọc nền bg-secondary; cả hai không
 
 test("textarea: resize-none tắt kéo; bộ đếm đổi theo chữ", async ({ page }) => {
   await page.goto("/docs/components/textarea")
-  await page.waitForLoadState("networkidle")
+  await hydrated(page)
   expect(await style(page, `${sec("no-resize")} textarea`, "resize")).toBe("none")
   const ta = page.locator(`${sec("counter")} textarea`)
   await ta.fill("Xin chào")

@@ -42,3 +42,7 @@ Claude tự duyệt theo A13. Trang so Figma và code (actions, command-only, em
 
 - `CommandMenuDialog` nằm trong khoảng màn hình còn thấy phía trên bàn phím ảo (`useVisibleArea`, xem [Dialog](dialog.md)). Trước đó danh sách cao 60% màn hình nên các kết quả cuối nằm sau bàn phím, cuộn hết vẫn không thấy.
 - Cách đỉnh 15% khoảng còn thấy; thấp hơn 24rem, màn ngang thấp hơn 20rem thì cách 12 để danh sách còn vài dòng.
+
+## Khi bị khoá (26/12/2026, Claude tự duyệt theo A13)
+
+- Mục khoá mờ 50%, chuột trỏ vào không có nền. Danh sách này giữ dấu ở mục trỏ gần nhất cả khi chuột đã đi chỗ khác, nên trước đó mục khoá vẫn sáng dù không bấm được. Đi bằng mũi tên tới thì vẫn có nền (`data-keyboard` trên khung cho biết đang dùng phím).

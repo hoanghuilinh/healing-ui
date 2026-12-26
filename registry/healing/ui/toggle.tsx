@@ -5,6 +5,7 @@ import { Toggle as TogglePrimitive } from "@base-ui/react/toggle"
 
 import { ONE_LINE } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
+import { ButtonRoot } from "@/registry/healing/ui/button-root"
 import { buttonVariants } from "@/registry/healing/ui/button-variants"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/healing/ui/tooltip"
 
@@ -85,6 +86,7 @@ function Toggle(props: ToggleProps) {
 
   const button = (
     <TogglePrimitive
+      render={<ButtonRoot />}
       data-slot="toggle"
       data-size={size}
       aria-label={iconOnly ? accessibleLabel : undefined}

@@ -27,3 +27,7 @@ Trang so Figma và code 2 hàng (single, multiple; 4 size): https://claude.ai/ar
 ## Trong form (25/12/2026, Claude tự duyệt theo A13)
 
 - `name`, `required`: gửi các giá trị đang bật, cách nhau dấu phẩy. Trong Field thì nhãn là tên của nhóm; bấm nhãn chỉ đưa focus.
+
+## Khoá lúc đang đứng ở đó (26/12/2026, Claude tự duyệt theo A13)
+
+Khoá một nút hay cả nhóm trong lúc lưu: nút vừa bấm bằng bàn phím giữ focus (`aria-disabled`) tới khi người dùng đi chỗ khác, mở khoá thì bấm tiếp được. Base UI khoá hẳn nên focus rơi về đầu trang. Test: `tests/keep-focus.spec.ts`.

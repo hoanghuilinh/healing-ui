@@ -9,9 +9,16 @@ import {
 } from "@healing-icons/react"
 
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
+import {
+  ANY_DAY,
+  readToday,
+  useNow,
+  useToday,
+} from "@/registry/healing/lib/today"
 import { cn } from "@/registry/healing/lib/utils"
 import { Badge } from "@/registry/healing/ui/badge"
 import { Button } from "@/registry/healing/ui/button"
+import { ButtonRoot } from "@/registry/healing/ui/button-root"
 import { Calendar } from "@/registry/healing/ui/calendar"
 import {
   ButtonGroup,
@@ -118,21 +125,11 @@ const HOURS = Array.from({ length: 24 }, (_, h) => h)
 
 const WIDE_HIDDEN = "desktop:@[640px]/calendar:hidden"
 const NARROW_HIDDEN = "max-desktop:hidden @max-[640px]/calendar:hidden"
+/** Khung còn nguyên, chữ bên trong chưa hiện. */
+const BLANK = "*:invisible"
 /** Phần tử chỉ hiện ở bố cục có dùng tới nó. */
 const shownIn = (wide: boolean, narrow: boolean) =>
   cn(!wide && WIDE_HIDDEN, !narrow && NARROW_HIDDEN)
-
-/** Phút hiện tại, cập nhật mỗi phút; null khi vẽ trên server (vạch giờ chỉ hiện ở trình duyệt). */
-function useMinute() {
-  return React.useSyncExternalStore(
-    (cb) => {
-      const id = window.setInterval(cb, 30_000)
-      return () => window.clearInterval(id)
-    },
-    () => Math.floor(Date.now() / 60_000),
-    () => null
-  )
-}
 
 const minutesOf = (d: Date) => d.getHours() * 60 + d.getMinutes()
 
@@ -231,11 +228,12 @@ function isoWeek(d: Date) {
 type EventCalendarProps = {
   events: readonly CalendarEvent[]
   view?: EventCalendarView
+  /** View mở đầu. Mặc định month, không có month trong views thì view đầu tiên. */
   defaultView?: EventCalendarView
   onViewChange?: (view: EventCalendarView) => void
-  /** Các view có trong Segmented control. Mặc định day, week, month, agenda (như Figma). */
+  /** Các view có trong Segmented control. Mặc định day, week, month, agenda (như Figma); một view thì không hiện Segmented control. */
   views?: readonly EventCalendarView[]
-  /** Ngày đang xem (tháng của lưới, ngày bắt đầu của agenda, ngày chọn ở mobile). */
+  /** Ngày đang xem (tháng của lưới, ngày bắt đầu của agenda, ngày chọn ở mobile). Mặc định hôm nay. */
   date?: Date
   defaultDate?: Date
   onDateChange?: (date: Date) => void
@@ -246,7 +244,7 @@ type EventCalendarProps = {
   onAddEvent?: () => void
   /** Có thì hiện nút tìm (Icon button). */
   onSearch?: () => void
-  /** Ngày coi là hôm nay (demo, test). */
+  /** Hôm nay (để demo, test). Mặc định ngày trên máy người xem, qua nửa đêm thì đổi. */
   today?: Date
   locale?: string
   /** 1 Thứ hai (mặc định, như Figma) · 0 Chủ nhật. */
@@ -260,10 +258,11 @@ type EventCalendarProps = {
   className?: string
 }
 
-function EventCalendarRoot({
+/** Lịch sự kiện: header (ngày, tháng, điều hướng, chọn view), lưới tháng hoặc danh sách agenda. */
+function EventCalendar({
   events,
   view: viewProp,
-  defaultView = "month",
+  defaultView,
   onViewChange,
   views = ["day", "week", "month", "agenda"],
   date: dateProp,
@@ -283,16 +282,13 @@ function EventCalendarRoot({
 }: EventCalendarProps) {
   const labels = useLabels("event-calendar", LABELS)
   const locale = useLocale(localeProp)
-  const minute = useMinute()
-  const now =
-    nowProp ?? (minute === null ? undefined : new Date(minute * 60_000))
+  const now = useNow(nowProp)
+  const today = useToday(todayProp)
   const gridRef = React.useRef<HTMLDivElement>(null)
   const scrollRef = React.useRef<HTMLDivElement>(null)
-  const today = React.useMemo(
-    () => startOfDay(todayProp ?? new Date()),
-    [todayProp]
+  const [viewInner, setViewInner] = React.useState(
+    defaultView ?? (views.includes("month") ? "month" : (views[0] ?? "month"))
   )
-  const [viewInner, setViewInner] = React.useState(defaultView)
   const view = viewProp ?? viewInner
   // Mở week, day: cuộn tới scrollToHour (Figma bắt đầu ở 8 AM).
   const timeView = view === "day" || view === "week"
@@ -304,12 +300,15 @@ function EventCalendarRoot({
     if (viewProp === undefined) setViewInner(v)
     onViewChange?.(v)
   }
-  const [dateInner, setDateInner] = React.useState(() =>
-    startOfDay(defaultDate ?? today)
-  )
-  const date = dateProp ? startOfDay(dateProp) : dateInner
+  const [dateState, setDateState] = React.useState(defaultDate ?? today)
+  // Mở ở hôm nay: chờ tới khi biết hôm nay, rồi đứng yên ở ngày đó dù qua nửa đêm.
+  if (!dateState && today) setDateState(today)
+  const shownDate = dateProp ?? dateState
+  /** Chưa biết ngày nào (HTML từ máy chủ, không có ngày nào được truyền vào): vẽ khung đúng cỡ, phần theo ngày để trống. */
+  const blank = !shownDate
+  const date = startOfDay(shownDate ?? ANY_DAY)
   const setDate = (d: Date) => {
-    if (dateProp === undefined) setDateInner(d)
+    if (dateProp === undefined) setDateState(d)
     onDateChange?.(d)
   }
 
@@ -357,6 +356,7 @@ function EventCalendarRoot({
   // Sự kiện theo ngày: cả ngày trước, rồi theo giờ bắt đầu.
   const byDay = React.useMemo(() => {
     const map = new Map<string, CalendarEvent[]>()
+    if (blank) return map
     for (const e of [...events].sort(
       (a, b) =>
         Number(!!b.allDay) - Number(!!a.allDay) ||
@@ -366,7 +366,7 @@ function EventCalendarRoot({
       map.set(k, [...(map.get(k) ?? []), e])
     }
     return map
-  }, [events])
+  }, [events, blank])
 
   // Tên đọc lấy từ chữ đang hiện (WCAG 2.5.3 Label in Name), thêm ngày đầy đủ bằng chữ ẩn sr-only.
   const srDate = (e: CalendarEvent) => (
@@ -403,16 +403,19 @@ function EventCalendarRoot({
     gridRef.current
       ? Number(getComputedStyle(gridRef.current).getPropertyValue("--ec-days"))
       : 7
-  const step = (dir: -1 | 1) =>
+  const step = (dir: -1 | 1) => {
+    // Bấm khi trang vừa hiện, chưa kịp biết hôm nay: hỏi giờ máy ngay lúc đó.
+    const from = blank ? readToday() : date
     setDate(
       view === "month"
-        ? new Date(date.getFullYear(), date.getMonth() + dir, 1)
+        ? new Date(from.getFullYear(), from.getMonth() + dir, 1)
         : view === "day"
-          ? addDays(date, dir)
+          ? addDays(from, dir)
           : view === "week"
-            ? addDays(date, dir * shownDays())
-            : addDays(date, dir * 7)
+            ? addDays(from, dir * shownDays())
+            : addDays(from, dir * 7)
     )
+  }
   const [previousLabel, nextLabel] =
     view === "month"
       ? [labels.previousMonth, labels.nextMonth]
@@ -438,15 +441,14 @@ function EventCalendarRoot({
           : labels.from(fmt.date.format(date))
   const weekNumber =
     view === "month"
-      ? isoWeek(today >= first && today <= last ? today : first)
+      ? isoWeek(today && today >= first && today <= last ? today : first)
       : isoWeek(date)
 
   const chip = (e: CalendarEvent, outside = false) => {
     const color = e.color ?? "gray"
     return (
-      <button
+      <ButtonRoot
         key={e.id}
-        type="button"
         data-slot="event-calendar-event"
         aria-pressed={selectedEventId === e.id}
         onClick={() => onEventSelect?.(e)}
@@ -475,7 +477,7 @@ function EventCalendarRoot({
           </span>
         )}
         {srDate(e)}
-      </button>
+      </ButtonRoot>
     )
   }
 
@@ -483,8 +485,7 @@ function EventCalendarRoot({
     const color = e.color ?? "gray"
     return (
       <li key={e.id}>
-        <button
-          type="button"
+        <ButtonRoot
           data-slot="event-calendar-agenda-item"
           aria-pressed={selectedEventId === e.id}
           onClick={() => onEventSelect?.(e)}
@@ -524,7 +525,7 @@ function EventCalendarRoot({
               {e.attendees}
             </span>
           ) : null}
-        </button>
+        </ButtonRoot>
       </li>
     )
   }
@@ -537,9 +538,8 @@ function EventCalendarRoot({
     // Cao thêm thì tên được thêm dòng (mỗi dòng 18), chừa padding 12, khoảng cách 2 và dòng giờ.
     const lines = Math.max(1, Math.floor((height - 32) / 18))
     return (
-      <button
+      <ButtonRoot
         key={e.id}
-        type="button"
         data-slot="event-calendar-event"
         aria-pressed={selectedEventId === e.id}
         onClick={() => onEventSelect?.(e)}
@@ -587,7 +587,7 @@ function EventCalendarRoot({
           <span className="sr-only">{fmt.time.format(e.start)}</span>
         )}
         {srDate(e)}
-      </button>
+      </ButtonRoot>
     )
   }
 
@@ -651,18 +651,27 @@ function EventCalendarRoot({
                 )}
               />
               {headerDays.map(({ day: d, ...at }, i) => {
-                const isToday = sameDay(d, today)
-                const selected = view === "day" && sameDay(d, date)
+                const isToday = !!today && sameDay(d, today)
+                const selected = view === "day" && !blank && sameDay(d, date)
                 const label = (
                   <>
-                    <span className="text-xs font-medium whitespace-nowrap text-quaternary">
+                    <span
+                      className={cn(
+                        "text-xs font-medium whitespace-nowrap text-quaternary",
+                        // Ba ngày ở màn hẹp bắt đầu từ ngày đang xem: chưa biết ngày thì chưa biết là thứ mấy.
+                        blank &&
+                          view === "week" &&
+                          "max-desktop:invisible @max-[640px]/calendar:invisible"
+                      )}
+                    >
                       {fmt.weekdayShort.format(d)}
                     </span>
                     <span
                       className={cn(
                         "flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold text-secondary",
                         (selected || (view !== "day" && isToday)) &&
-                          "forced-highlight bg-brand-solid text-on-brand-solid"
+                          "forced-highlight bg-brand-solid text-on-brand-solid",
+                        blank && "invisible"
                       )}
                     >
                       {d.getDate()}
@@ -678,12 +687,12 @@ function EventCalendarRoot({
                 )
                 return view === "day" ? (
                   <button
-                    key={dayKey(d)}
+                    key={i}
                     type="button"
                     aria-pressed={selected}
                     aria-current={isToday ? "date" : undefined}
-                    aria-label={fmt.full.format(d)}
-                    onClick={() => setDate(d)}
+                    aria-label={blank ? undefined : fmt.full.format(d)}
+                    onClick={() => blank || setDate(d)}
                     className={cn(
                       cls,
                       "cursor-pointer outline-none hover:bg-primary-hover focus-visible:shadow-focus-ring"
@@ -693,7 +702,7 @@ function EventCalendarRoot({
                   </button>
                 ) : (
                   <div
-                    key={dayKey(d)}
+                    key={i}
                     aria-current={isToday ? "date" : undefined}
                     className={cls}
                   >
@@ -832,10 +841,10 @@ function EventCalendarRoot({
             >
               <Calendar
                 key={date.getFullYear() * 12 + date.getMonth()}
-                defaultMonth={date}
-                selected={date}
+                defaultMonth={blank ? undefined : date}
+                selected={blank ? undefined : date}
                 onSelect={setDate}
-                today={today}
+                today={todayProp}
                 hasEvent={(d) => byDay.has(dayKey(d))}
                 weekStartsOn={weekStartsOn}
                 locale={locale}
@@ -877,9 +886,9 @@ function EventCalendarRoot({
     addDays(date, i)
   ).filter((d) => byDay.has(dayKey(d)))
   const dayLabel = (d: Date) =>
-    sameDay(d, today)
+    today && sameDay(d, today)
       ? labels.today
-      : sameDay(d, addDays(today, 1))
+      : today && sameDay(d, addDays(today, 1))
         ? labels.tomorrow
         : fmt.weekday.format(d)
 
@@ -889,7 +898,7 @@ function EventCalendarRoot({
     <section
       data-slot="event-calendar"
       data-view={view}
-      aria-labelledby={titleId}
+      aria-labelledby={blank ? undefined : titleId}
       className={cn(
         "@container/calendar flex h-full min-h-0 w-full flex-col overflow-hidden rounded-xl bg-primary inset-ring inset-ring-(--color-border-secondary) forced-colors:border",
         className
@@ -899,8 +908,13 @@ function EventCalendarRoot({
       <header className="flex shrink-0 flex-wrap items-center gap-xl p-2xl shadow-[inset_0_-1px_0_var(--color-border-secondary)] desktop:@[640px]/calendar:gap-2xl desktop:@[640px]/calendar:px-4xl desktop:@[640px]/calendar:py-3xl forced-colors:border-b">
         {/* flex-auto: tên tháng và khoảng ngày không đứng trọn trên một dòng cạnh cụm nút thì cụm nút xuống hàng riêng. */}
         <div className="flex min-w-0 flex-auto items-center gap-xl desktop:@[640px]/calendar:basis-75">
-          {dateIcon(today, NARROW_HIDDEN)}
-          <div className="flex min-w-0 flex-col gap-xxs">
+          {dateIcon(today ?? ANY_DAY, cn(NARROW_HIDDEN, !today && BLANK))}
+          <div
+            className={cn(
+              "flex min-w-0 flex-col gap-xxs",
+              blank && "invisible"
+            )}
+          >
             <div className="flex min-w-0 flex-wrap items-center gap-x-md gap-y-xxs">
               <h2
                 id={titleId}
@@ -913,7 +927,11 @@ function EventCalendarRoot({
                   size="sm"
                   type="modern"
                   color="gray"
-                  className="shrink-0"
+                  // Tháng đang xem có thể là tháng này: chưa biết hôm nay thì chưa biết tuần mấy.
+                  className={cn(
+                    "shrink-0",
+                    view === "month" && !today && "invisible"
+                  )}
                 >
                   {labels.weekNumber(weekNumber)}
                 </Badge>
@@ -948,7 +966,7 @@ function EventCalendarRoot({
             >
               <ArrowLeftIcon />
             </ButtonGroupItem>
-            <ButtonGroupItem onClick={() => setDate(today)}>
+            <ButtonGroupItem onClick={() => setDate(today ?? readToday())}>
               {labels.today}
             </ButtonGroupItem>
             <ButtonGroupItem
@@ -960,24 +978,26 @@ function EventCalendarRoot({
             </ButtonGroupItem>
           </ButtonGroup>
         </div>
-        <SegmentedControl
-          size="sm"
-          aria-label={labels.view}
-          value={view}
-          onValueChange={(v) => setView(v as EventCalendarView)}
-          // Đủ chỗ thì các mục rộng bằng nhau; khung hẹp thì mỗi mục rộng bằng chữ của mình để không tên nào bị cắt.
-          className="order-last w-full auto-cols-[minmax(min-content,1fr)] desktop:@[640px]/calendar:order-none desktop:@[640px]/calendar:w-fit"
-        >
-          {views.map((v) => (
-            <SegmentedControlItem
-              key={v}
-              value={v}
-              className="@max-[480px]/calendar:before:w-0"
-            >
-              {labels[v]}
-            </SegmentedControlItem>
-          ))}
-        </SegmentedControl>
+        {views.length > 1 ? (
+          <SegmentedControl
+            size="sm"
+            aria-label={labels.view}
+            value={view}
+            onValueChange={(v) => setView(v as EventCalendarView)}
+            // Đủ chỗ thì các mục rộng bằng nhau; khung hẹp thì mỗi mục rộng bằng chữ của mình để không tên nào bị cắt.
+            className="order-last w-full auto-cols-[minmax(min-content,1fr)] desktop:@[640px]/calendar:order-none desktop:@[640px]/calendar:w-fit"
+          >
+            {views.map((v) => (
+              <SegmentedControlItem
+                key={v}
+                value={v}
+                className="@max-[480px]/calendar:before:w-0"
+              >
+                {labels[v]}
+              </SegmentedControlItem>
+            ))}
+          </SegmentedControl>
+        ) : null}
         {onAddEvent ? (
           <div className="order-last flex w-full items-center gap-xl desktop:@[640px]/calendar:order-none desktop:@[640px]/calendar:ms-auto desktop:@[640px]/calendar:w-auto">
             <Button size="sm" iconLeading={<PlusIcon />} onClick={onAddEvent}>
@@ -1000,7 +1020,7 @@ function EventCalendarRoot({
       {view === "month" ? (
         <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
           <table
-            aria-labelledby={titleId}
+            aria-labelledby={blank ? undefined : titleId}
             className="grid min-h-0 flex-1 grid-cols-7 desktop:@[640px]/calendar:auto-rows-[minmax(--spacing(39),1fr)] desktop:@[640px]/calendar:grid-rows-[auto]"
           >
             <thead className="contents">
@@ -1024,11 +1044,13 @@ function EventCalendarRoot({
             </thead>
             <tbody className="contents">
               {Array.from({ length: weeks }, (_, w) => (
-                <tr key={w} className="contents">
+                // Khoá theo tuần chứ không theo số thứ tự: bấm ngày của tháng kế bên thì tuần đó còn nguyên trong tháng
+                // mới, nút vừa bấm vẫn giữ focus.
+                <tr key={dayKey(days[w * 7]!)} className="contents">
                   {days.slice(w * 7, w * 7 + 7).map((d, i) => {
-                    const outside = d.getMonth() !== date.getMonth()
+                    const outside = !blank && d.getMonth() !== date.getMonth()
                     const list = byDay.get(dayKey(d)) ?? []
-                    const isToday = sameDay(d, today)
+                    const isToday = !!today && sameDay(d, today)
                     const selected = sameDay(d, date)
                     const hidden = list.length - MAX_CHIPS
                     return (
@@ -1040,7 +1062,8 @@ function EventCalendarRoot({
                           "@container flex min-h-19 min-w-0 flex-col gap-xs border-b border-secondary p-md desktop:@[640px]/calendar:min-h-39",
                           i < 6 && "border-r",
                           w === weeks - 1 && "border-b-0",
-                          outside && "bg-secondary-alt"
+                          outside && "bg-secondary-alt",
+                          blank && BLANK
                         )}
                       >
                         <button
@@ -1141,7 +1164,8 @@ function EventCalendarRoot({
           <div
             className={cn(
               "flex flex-col gap-md px-2xl py-3xl shadow-[inset_0_1px_0_var(--color-border-secondary)] forced-colors:border-t",
-              WIDE_HIDDEN
+              WIDE_HIDDEN,
+              blank && BLANK
             )}
           >
             <h3 className="text-sm font-semibold text-primary">
@@ -1181,7 +1205,7 @@ function EventCalendarRoot({
                 </ul>
               </section>
             ))
-          ) : (
+          ) : blank ? null : (
             <p className="py-4xl text-center text-sm text-tertiary">
               {labels.noUpcoming}
             </p>
@@ -1191,18 +1215,6 @@ function EventCalendarRoot({
         timeGrid()
       )}
     </section>
-  )
-}
-
-/** Lịch sự kiện: header (ngày, tháng, điều hướng, chọn view), lưới tháng hoặc danh sách agenda. */
-// "Hôm nay" đọc giờ máy, Next (Cache Components) không cho đọc khi dựng trang tĩnh nếu không có Suspense: bọc sẵn ở đây.
-function EventCalendar(props: EventCalendarProps) {
-  return (
-    <React.Suspense
-      fallback={<div aria-hidden="true" className={"min-h-228 w-full"} />}
-    >
-      <EventCalendarRoot {...props} />
-    </React.Suspense>
   )
 }
 

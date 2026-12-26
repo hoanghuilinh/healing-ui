@@ -23,16 +23,20 @@ const ROOT = [
     "CalendarEvent[]: id, title, start, end, color, description, dot, attendees",
     "",
   ],
-  ["view · defaultView · onViewChange", "day · week · month · agenda", "month"],
+  [
+    "view · defaultView · onViewChange",
+    "day · week · month · agenda",
+    "month; views không có month thì là view đầu tiên",
+  ],
   [
     "views",
-    "các view hiện trong Segmented control",
+    "các view hiện trong Segmented control; chỉ một view thì không có nút chuyển",
     "day, week, month, agenda",
   ],
   [
     "date · defaultDate · onDateChange",
-    "ngày đang xem: tháng của lưới, ngày bắt đầu agenda, ngày chọn ở mobile",
-    "today",
+    "ngày đang xem: tháng của lưới, ngày bắt đầu agenda, ngày chọn ở mobile; truyền sẵn thì sự kiện có ngay trong HTML từ máy chủ",
+    "hôm nay",
   ],
   [
     "selectedEventId · onEventSelect",
@@ -41,7 +45,11 @@ const ROOT = [
   ],
   ["onAddEvent", "có thì hiện nút Add event", ""],
   ["onSearch", "có thì hiện nút tìm", ""],
-  ["today", "ngày coi là hôm nay (demo, test)", "new Date()"],
+  [
+    "today",
+    "ngày coi là hôm nay (demo, test)",
+    "ngày trên máy người xem, qua nửa đêm thì đổi",
+  ],
   [
     "locale",
     "định dạng tên tháng, thứ, giờ (Intl)",
@@ -181,7 +189,7 @@ export default function EventCalendarPage() {
             level={3}
             id="week-start"
             title="Tuần bắt đầu Chủ nhật"
-            note="weekStartsOn={0}; views chỉ month thì vẫn hiện Segmented control một mục."
+            note="weekStartsOn={0}. views chỉ có month nên thanh công cụ không có nút chuyển view."
           >
             <EventCalendarSundayDemo />
           </Section>
@@ -215,6 +223,10 @@ export default function EventCalendarPage() {
             Tên sự kiện dài xuống dòng tới khi hết chiều cao ô (Figma vẽ một
             dòng). Ô hẹp quá thì ẩn dòng giờ, nhãn giờ ở cột trái ẩn khi vạch
             giờ hiện tại nằm sát nó.
+          </li>
+          <li>
+            Chỉ có một view thì ẩn Segmented control: một nút chuyển không
+            chuyển đi đâu (Figma vẽ đủ các view).
           </li>
           <li>
             Màu chip lấy utility 50, 200, 700 theo color; chọn thì nền 700. Ô

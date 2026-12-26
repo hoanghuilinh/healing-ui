@@ -6,6 +6,7 @@ import { useRender } from "@base-ui/react/use-render"
 
 import { InlineText, ONE_LINE, SHARE_ROW } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
+import { ButtonRoot, type ButtonRootProps } from "@/registry/healing/ui/button-root"
 
 // Figma: Button group (18277:38156), Button group item (1046:9312). Bảng ánh xạ: docs/mapping/button-group.md.
 // Khung nhóm lo viền ngoài, bo góc, bóng; mỗi mục vẽ đường chia bên phải (bên dưới khi dọc), mục cuối bỏ.
@@ -76,7 +77,7 @@ const ITEM_SIZE: Record<ButtonGroupSize, string> = {
   md: "min-h-10 px-2xl py-md data-[icon-only]:px-xl [&:has(>[data-slot=button-group-item-content]>svg:first-child)]:pl-xl",
 }
 
-type ButtonGroupItemProps = useRender.ComponentProps<"button"> & {
+type ButtonGroupItemProps = ButtonRootProps & {
   /**
    * Nút bật tắt (công cụ): aria-pressed và nền nhấn như Figma current=true.
    * Chọn đúng một trong nhiều lựa chọn thì dùng Segmented control.
@@ -90,51 +91,38 @@ type ButtonGroupItemProps = useRender.ComponentProps<"button"> & {
  * Một nút trong nhóm (Figma Button group item). Icon đặt làm con, trước chữ; Dot cũng được.
  * Dùng render để làm trigger của Menu, Popover: `<MenuTrigger render={<ButtonGroupItem />} />`.
  */
-function ButtonGroupItem({
-  className,
-  pressed,
-  iconOnly,
-  render,
-  children,
-  ...props
-}: ButtonGroupItemProps) {
+function ButtonGroupItem({ className, pressed, iconOnly, children, ...props }: ButtonGroupItemProps) {
   const { size, orientation } = React.useContext(GroupContext)
-  return useRender({
-    defaultTagName: "button",
-    render,
-    props: mergeProps<"button">(
-      {
-        type: "button",
-        "aria-pressed": pressed,
-        ...({ "data-slot": "button-group-item", "data-icon-only": iconOnly ? "" : undefined } as object),
-        className: cn(
-          "relative inline-flex cursor-pointer items-center justify-center bg-primary text-sm font-semibold text-secondary outline-none transition-colors",
-          // Nhóm ngang rộng hơn khung thì mục có chữ dài hẹp lại (dấu ba chấm); mục chỉ có icon giữ nguyên.
-          iconOnly || orientation === "vertical" ? "shrink-0" : SHARE_ROW,
-          "hover:bg-primary-hover hover:text-secondary-hover",
-          "focus-visible:z-10 focus-visible:shadow-focus-ring",
-          "aria-pressed:bg-primary-hover aria-pressed:text-secondary-hover aria-pressed:inset-ring-[1.5px] aria-pressed:inset-ring-(--color-border-control) aria-pressed:forced-highlight",
-          "disabled:cursor-not-allowed disabled:hover-off disabled:hover:bg-primary disabled:hover:text-secondary disabled:*:opacity-50",
-          "aria-pressed:disabled:hover:bg-primary-hover aria-pressed:disabled:hover:text-secondary-hover",
-          "[&_svg]:size-5 [&_svg]:shrink-0 [&_svg]:text-fg-quaternary hover:[&_svg]:text-fg-quaternary-hover data-[icon-only]:[&_svg]:text-fg-tertiary",
-          ITEM_SIZE[size],
-          DIVIDER[orientation],
-          CORNER[orientation],
-          className
-        ),
-        children: (
-          <span
-            data-slot="button-group-item-content"
-            className="inline-flex min-w-0 items-center gap-sm has-data-[slot=dot]:gap-md"
-          >
-            <InlineText className={ONE_LINE}>{children}</InlineText>
-          </span>
-        ),
-      },
-      props
-    ),
-    state: { slot: "button-group-item" },
-  })
+  return (
+    <ButtonRoot
+      data-slot="button-group-item"
+      data-icon-only={iconOnly ? "" : undefined}
+      aria-pressed={pressed}
+      className={cn(
+        "relative inline-flex cursor-pointer items-center justify-center bg-primary text-sm font-semibold text-secondary outline-none transition-colors",
+        // Nhóm ngang rộng hơn khung thì mục có chữ dài hẹp lại (dấu ba chấm); mục chỉ có icon giữ nguyên.
+        iconOnly || orientation === "vertical" ? "shrink-0" : SHARE_ROW,
+        "hover:bg-primary-hover hover:text-secondary-hover",
+        "focus-visible:z-10 focus-visible:shadow-focus-ring",
+        "aria-pressed:bg-primary-hover aria-pressed:text-secondary-hover aria-pressed:inset-ring-[1.5px] aria-pressed:inset-ring-(--color-border-control) aria-pressed:forced-highlight",
+        "data-disabled:cursor-not-allowed data-disabled:hover-off data-disabled:hover:bg-primary data-disabled:hover:text-secondary data-disabled:*:opacity-50",
+        "aria-pressed:data-disabled:hover:bg-primary-hover aria-pressed:data-disabled:hover:text-secondary-hover",
+        "[&_svg]:size-5 [&_svg]:shrink-0 [&_svg]:text-fg-quaternary hover:[&_svg]:text-fg-quaternary-hover data-[icon-only]:[&_svg]:text-fg-tertiary",
+        ITEM_SIZE[size],
+        DIVIDER[orientation],
+        CORNER[orientation],
+        className
+      )}
+      {...props}
+    >
+      <span
+        data-slot="button-group-item-content"
+        className="inline-flex min-w-0 items-center gap-sm has-data-[slot=dot]:gap-md"
+      >
+        <InlineText className={ONE_LINE}>{children}</InlineText>
+      </span>
+    </ButtonRoot>
+  )
 }
 
 type ButtonGroupTextProps = useRender.ComponentProps<"div">

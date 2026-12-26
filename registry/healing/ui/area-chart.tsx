@@ -12,6 +12,7 @@ import {
   CURVE,
   DIM,
   endLabel,
+  loneDot,
   MARGIN,
   useSeries,
   type CartesianChartProps,
@@ -140,6 +141,7 @@ function AreaChart(props: AreaChartProps) {
               }
               fillOpacity={fill === "none" ? 0 : fill === "solid" ? 0.3 : 1}
               opacity={dim}
+              dot={loneDot(data, key, color)}
               activeDot={activeDot(color)}
               isAnimationActive={animate ? "auto" : false}
             >
@@ -160,6 +162,7 @@ function AreaChart(props: AreaChartProps) {
             strokeWidth={2}
             strokeDasharray="4 4"
             fill="none"
+            dot={loneDot(data, extra.key, extra.color)}
             activeDot={activeDot(extra.color)}
             isAnimationActive={animate ? "auto" : false}
           />

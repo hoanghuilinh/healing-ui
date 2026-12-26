@@ -69,3 +69,8 @@ Thanh lọc (Figma Filter bar) dùng Multi-select: ô bấm như Select, bảng 
 ## Lựa chọn dài (25/12/2026, Claude tự duyệt theo A13)
 
 - Như [Select](select.md): lựa chọn dài xuống dòng, chữ phụ không vừa thì xuống dưới nhãn.
+
+## Khi bị khoá (26/12/2026, Claude tự duyệt theo A13)
+
+- Lựa chọn khoá như Select: chuột trỏ vào không có nền, mũi tên tới thì có.
+- Ô khoá mờ 50% một lần: thẻ của `ComboboxChips` giữ màu thường, nút X của thẻ không đổi màu khi trỏ.

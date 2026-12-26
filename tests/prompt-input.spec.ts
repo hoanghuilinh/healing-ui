@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test"
 
+import { hydrated } from "./hydrated"
+
 test("Prompt input: số đo Figma, Enter gửi, Dừng, nghe", async ({ page }) => {
   await page.goto("/docs/components/prompt-input")
   await page.waitForLoadState("networkidle")
@@ -29,7 +31,7 @@ test("Prompt input: số đo Figma, Enter gửi, Dừng, nghe", async ({ page })
 
 test("Prompt input: đang trả lời mà gõ tiếp thì nút Dừng chỉ dừng, chữ còn trong ô", async ({ page }) => {
   await page.goto("/docs/components/prompt-input")
-  await page.waitForLoadState("networkidle")
+  await hydrated(page)
   const chat = page.locator("section[aria-labelledby=chat]")
   const box = chat.getByRole("textbox", { name: "Message" })
   await box.fill("Câu đầu")
@@ -43,7 +45,7 @@ test("Prompt input: đang trả lời mà gõ tiếp thì nút Dừng chỉ dừ
 
 test("Prompt input inline: gõ nhiều dòng thì khung cao dần, nút nằm ở đáy", async ({ page }) => {
   await page.goto("/docs/components/prompt-input")
-  await page.waitForLoadState("networkidle")
+  await hydrated(page)
   const field = page.locator("section[aria-labelledby=layout] [data-slot=prompt-input-field]").first()
   await field.getByRole("textbox").fill("một\nhai\nba")
   // Ba dòng 24, đệm chữ 6, đệm khung 10.

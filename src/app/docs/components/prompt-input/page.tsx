@@ -22,6 +22,7 @@ const ROOT_PROPS = [
 ] as const
 const TEXTAREA_PROPS = [
   ["placeholder", "chữ mờ", '"Ask anything…"'],
+  ["rows", "số dòng tối thiểu; chữ dài hơn thì ô cao thêm, tới 240 px thì cuộn", "2 (stacked), 1 (inline)"],
   ["aria-label", "tên đọc", '"Message"'],
 ] as const
 const SUBMIT_PROPS = [

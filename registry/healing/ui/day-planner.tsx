@@ -5,6 +5,7 @@ import { ClockIcon } from "@healing-icons/react"
 
 import { InlineText } from "@/registry/healing/lib/inline-text"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
+import { ANY_DAY, useNow, useToday } from "@/registry/healing/lib/today"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Figma Day planner 19064:3355 (breakpoint desktop 448, mobile 361), .Schedule event card, .Schedule hour label,
@@ -51,7 +52,7 @@ type PlannerEvent = {
 
 type DayPlannerProps = {
   events: readonly PlannerEvent[]
-  /** Ngày đang xem. */
+  /** Ngày đang xem. Mặc định hôm nay. */
   date?: Date
   defaultDate?: Date
   onDateChange?: (date: Date) => void
@@ -62,6 +63,7 @@ type DayPlannerProps = {
   /** Giờ đầu, cuối của trục; mặc định 9 tới 18, nới theo sự kiện. */
   startHour?: number
   endHour?: number
+  /** Hôm nay (để demo, test). Mặc định ngày trên máy người xem, qua nửa đêm thì đổi. */
   today?: Date
   /** Giờ hiện tại để tô nhãn giờ (Figma state=current); mặc định giờ máy. */
   now?: Date
@@ -93,19 +95,8 @@ const addDays = (d: Date, n: number) =>
   new Date(d.getFullYear(), d.getMonth(), d.getDate() + n)
 const dayKey = (d: Date) => d.toDateString()
 
-/** Giờ hiện tại, cập nhật mỗi phút; null khi vẽ trên server. */
-function useMinute() {
-  return React.useSyncExternalStore(
-    (cb) => {
-      const id = window.setInterval(cb, 30_000)
-      return () => window.clearInterval(id)
-    },
-    () => Math.floor(Date.now() / 60_000),
-    () => null
-  )
-}
-
-function DayPlannerRoot({
+/** Kế hoạch trong ngày dạng thẻ: dải tuần, trục giờ và thẻ sự kiện theo giờ bắt đầu. */
+function DayPlanner({
   events,
   date: dateProp,
   defaultDate,
@@ -122,19 +113,17 @@ function DayPlannerRoot({
 }: DayPlannerProps) {
   const labels = useLabels("day-planner", LABELS)
   const locale = useLocale(localeProp)
-  const today = React.useMemo(
-    () => startOfDay(todayProp ?? new Date()),
-    [todayProp]
-  )
-  const minute = useMinute()
-  const now =
-    nowProp ?? (minute === null ? undefined : new Date(minute * 60_000))
-  const [dateInner, setDateInner] = React.useState(() =>
-    startOfDay(defaultDate ?? today)
-  )
-  const date = dateProp ? startOfDay(dateProp) : dateInner
+  const today = useToday(todayProp)
+  const now = useNow(nowProp)
+  const [dateState, setDateState] = React.useState(defaultDate ?? today)
+  // Mở ở hôm nay: chờ tới khi biết hôm nay, rồi đứng yên ở ngày đó dù qua nửa đêm.
+  if (!dateState && today) setDateState(today)
+  const shownDate = dateProp ?? dateState
+  /** Chưa biết ngày nào (HTML từ máy chủ, không có ngày nào được truyền vào): dải tuần và trục giờ đúng cỡ, phần theo ngày để trống. */
+  const blank = !shownDate
+  const date = startOfDay(shownDate ?? ANY_DAY)
   const setDate = (d: Date) => {
-    if (dateProp === undefined) setDateInner(d)
+    if (dateProp === undefined) setDateState(d)
     onDateChange?.(d)
   }
 
@@ -166,7 +155,7 @@ function DayPlannerRoot({
   }, [events])
 
   const list = events
-    .filter((e) => dayKey(e.start) === dayKey(date))
+    .filter((e) => !blank && dayKey(e.start) === dayKey(date))
     .sort((a, b) => a.start.getTime() - b.start.getTime())
   const from = Math.min(startHour ?? 9, ...list.map((e) => e.start.getHours()))
   const to = Math.max(
@@ -215,7 +204,12 @@ function DayPlannerRoot({
       <div className="flex min-h-8 items-center">
         <InlineText>
           {title ?? (
-            <h2 className="text-md font-semibold text-primary first-letter:uppercase">
+            <h2
+              className={cn(
+                "text-md font-semibold text-primary first-letter:uppercase",
+                blank && "invisible"
+              )}
+            >
               {fmt.month.format(date)}
             </h2>
           )}
@@ -227,16 +221,16 @@ function DayPlannerRoot({
         className="grid grid-cols-7 pb-md shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b"
       >
         {week.map((d, i) => {
-          const selected = dayKey(d) === dayKey(date)
-          const isToday = dayKey(d) === dayKey(today)
-          const has = days.has(dayKey(d))
+          const selected = !blank && dayKey(d) === dayKey(date)
+          const isToday = !!today && dayKey(d) === dayKey(today)
+          const has = !blank && days.has(dayKey(d))
           return (
             <button
-              key={dayKey(d)}
+              key={i}
               type="button"
               aria-pressed={selected}
               aria-current={isToday ? "date" : undefined}
-              onClick={() => setDate(d)}
+              onClick={() => blank || setDate(d)}
               className={cn(
                 "flex min-w-0 cursor-pointer flex-col items-center gap-sm p-md outline-none",
                 "hover:bg-primary-hover focus-visible:shadow-focus-ring",
@@ -252,7 +246,8 @@ function DayPlannerRoot({
                   "flex size-6 items-center justify-center rounded-full text-xs font-semibold text-secondary",
                   isToday && "bg-secondary forced-edge",
                   selected &&
-                    "forced-highlight bg-brand-solid text-on-brand-solid"
+                    "forced-highlight bg-brand-solid text-on-brand-solid",
+                  blank && "invisible"
                 )}
               >
                 {d.getDate()}
@@ -264,11 +259,13 @@ function DayPlannerRoot({
                   has ? "bg-fg-brand-primary" : "bg-transparent"
                 )}
               />
-              <span className="sr-only">
-                {has
-                  ? labels.withEvents(fmt.full.format(d))
-                  : fmt.full.format(d)}
-              </span>
+              {!blank && (
+                <span className="sr-only">
+                  {has
+                    ? labels.withEvents(fmt.full.format(d))
+                    : fmt.full.format(d)}
+                </span>
+              )}
             </button>
           )
         })}
@@ -297,12 +294,12 @@ function DayPlannerRoot({
               )}
             </p>
           ) : null}
-          {list.length ? null : (
+          {list.length || blank ? null : (
             <p className="pt-xs text-sm text-tertiary">{labels.empty}</p>
           )}
           <ol
             ref={listRef}
-            aria-label={labels.list(fmt.full.format(date))}
+            aria-label={blank ? undefined : labels.list(fmt.full.format(date))}
             className="relative"
           >
             {list.map((e, i) => (
@@ -364,18 +361,6 @@ function DayPlannerRoot({
         </div>
       </div>
     </div>
-  )
-}
-
-/** Kế hoạch trong ngày dạng thẻ: dải tuần, trục giờ và thẻ sự kiện theo giờ bắt đầu. */
-// "Hôm nay" đọc giờ máy, Next (Cache Components) không cho đọc khi dựng trang tĩnh nếu không có Suspense: bọc sẵn ở đây.
-function DayPlanner(props: DayPlannerProps) {
-  return (
-    <React.Suspense
-      fallback={<div aria-hidden="true" className={"min-h-98 w-full"} />}
-    >
-      <DayPlannerRoot {...props} />
-    </React.Suspense>
   )
 }
 

@@ -460,7 +460,9 @@ function DateInput(props: DateInputProps) {
           onKeyDownCapture={(e) => {
             const typing =
               e.target === firstRef.current || e.target === lastRef.current
-            if (typing && e.key === "Enter" && !e.nativeEvent.isComposing)
+            // Enter của bộ gõ là chốt chữ (Safari báo bằng keyCode 229), chưa phải chốt ngày.
+            const composing = e.nativeEvent.isComposing || e.keyCode === 229
+            if (typing && e.key === "Enter" && !composing)
               settle(e.target, true)
           }}
         >

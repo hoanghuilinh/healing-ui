@@ -88,12 +88,13 @@ function AccordionTrigger({ className, icon, headingLevel = 3, children, ...prop
         data-slot="accordion-trigger"
         data-has-icon={icon ? "" : undefined}
         className={cn(
-          "group/accordion-trigger flex min-w-0 flex-1 cursor-pointer items-start text-left font-semibold text-primary outline-none disabled:cursor-not-allowed",
+          "group/accordion-trigger flex min-w-0 flex-1 cursor-pointer items-start text-left font-semibold text-primary outline-none data-disabled:cursor-not-allowed",
           s.gap,
           s.title,
           s.icon,
           "[&_svg]:shrink-0 [&_svg]:text-fg-quaternary hover:[&>[data-slot=accordion-chevron]]:text-fg-quaternary-hover",
-          "data-disabled:hover-off",
+          // Khoá riêng nút này (không khoá cả mục): mờ ở đây. Cả mục khoá thì mục đã mờ, nút không mờ thêm.
+          "data-disabled:opacity-50 data-disabled:hover-off",
           // divider: vòng focus quanh hàng tiêu đề; card, filled: quanh cả thẻ (ở AccordionItem).
           type === "divider" && "rounded-xs focus-visible:shadow-focus-ring",
           className

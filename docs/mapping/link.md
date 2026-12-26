@@ -25,7 +25,7 @@ Màu chữ: color text-brand-secondary (hover text-brand-secondary_hover); gray 
 | 3 | Size | không có | xs · sm · md, mặc định xs | Giữ 3 size; mặc định **sm** vì Figma đặt mặc định là cỡ nhỏ nhất khi kéo từ Assets, còn chữ thân bài phổ biến là Text sm. |
 | 4 | Hierarchy | Button link một màu | color · gray · white | Giữ tên `hierarchy` như Button. |
 | 5 | Trạng thái | | state | Hover, focus là trạng thái thật; focus chỉ khi dùng phím; khoá bằng `disabled`. |
-| 6 | Khoá thẻ a | | disabled | Bỏ href, `role="link"`, `aria-disabled`; button thì `disabled`. |
+| 6 | Khoá thẻ a | | disabled | Bỏ href, `role="link"`, `aria-disabled`; button thì `disabled`. Đang đứng ở đó bằng bàn phím thì giữ focus tới khi đi chỗ khác (26/12/2026). |
 | 7 | Icon | | showIcon + iconLeading, iconTrailing | `iconLeading`, `iconTrailing` (ReactNode) như Button; icon theo màu chữ, aria-hidden. |
 | 8 | Mở tab mới | | A11y ghi "(opens in a new tab)" | `target="_blank"` tự thêm `rel="noopener noreferrer"` và chữ đọc ẩn; đổi bằng `newTabLabel`. |
 | 9 | Next Link | Button render | | `render={<NextLink href />}`. |

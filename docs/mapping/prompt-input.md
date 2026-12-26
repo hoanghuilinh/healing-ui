@@ -27,7 +27,7 @@
 | `state` disabled | `disabled` | |
 | `state` loading | `PromptInputSubmit status="streaming"` | nút Dừng |
 | `state` listening, `statusText` | `listening`, `statusText` | |
-| `placeholder`, `value` | `PromptInputTextarea placeholder`, `value` | |
+| `placeholder`, `value` | `PromptInputTextarea placeholder`, `value` | tối thiểu 2 dòng (stacked), 1 dòng (inline), đổi bằng `rows` |
 | slot tools (Attach) | `PromptInputTools`, `PromptInputAttachButton` | |
 | `showDictation` | `PromptInputDictation` | |
 | `showEmoji`, `showModelPicker` | `PromptInputButton`, Menu + Button tertiary | thả vào Footer |

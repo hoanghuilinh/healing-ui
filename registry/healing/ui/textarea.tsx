@@ -5,12 +5,14 @@ import { Input as InputPrimitive } from "@base-ui/react/input"
 import { cva } from "class-variance-authority"
 
 import { FieldSide } from "@/registry/healing/lib/field-scope"
+import { rowsStyle, useFieldSizing } from "@/registry/healing/lib/field-sizing"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Textarea theo Figma Textarea 1238:278 (docs/mapping/textarea.md).
 // Chỉ một thẻ <textarea>: nhãn, gợi ý, lỗi, bộ đếm đặt bằng Field. Dựng trên Base UI Input (Field.Control)
 // nên trong Field tự nối nhãn, mô tả, lỗi. Viền, focus, lỗi, khoá, chỉ đọc giữ giống Input (input.tsx).
 // Cao tối thiểu theo Figma (112, 128, 144) rồi cao dần theo chữ (field-sizing-content); kéo dọc được.
+// rows lớn hơn mức đó thì chiều cao tối thiểu là số dòng ấy (rowsStyle).
 
 const textareaVariants = cva(
   [
@@ -20,9 +22,9 @@ const textareaVariants = cva(
   {
     variants: {
       size: {
-        sm: "min-h-28 text-sm",
-        md: "min-h-32 text-md",
-        lg: "min-h-36 text-md",
+        sm: "min-h-[max(--spacing(28),calc(var(--rows,0)*1lh+--spacing(6)))] text-sm",
+        md: "min-h-[max(--spacing(32),calc(var(--rows,0)*1lh+--spacing(6)))] text-md",
+        lg: "min-h-[max(--spacing(36),calc(var(--rows,0)*1lh+--spacing(6)))] text-md",
       },
       // bare: bỏ viền, nền, bóng, vòng focus (InputGroupTextarea: khung InputGroup vẽ). Không phải prop của Textarea.
       bare: {
@@ -64,13 +66,15 @@ type TextareaProps = Omit<React.ComponentProps<"textarea">, "className" | "onCha
  * Ô nhập nhiều dòng. Cao dần theo chữ từ chiều cao tối thiểu; kéo dọc (tắt bằng className="resize-none").
  * Lỗi: aria-invalid hoặc đặt trong Field đang lỗi. Bộ đếm ký tự: FieldDescription aside.
  */
-function Textarea({ className, size = "sm", onValueChange, ...props }: TextareaProps) {
+function Textarea({ className, size = "sm", onValueChange, rows, style, ref, ...props }: TextareaProps) {
+  const box = useFieldSizing(ref)
   return (
     <FieldSide auto="entry">
       <InputPrimitive
         data-slot="textarea"
         data-size={size}
-        render={<textarea />}
+        render={<textarea ref={box} rows={rows} />}
+        style={rowsStyle(rows, style)}
         onValueChange={onValueChange ? (v) => onValueChange(v) : undefined}
         className={cn(textareaVariants({ size }), className)}
         {...(props as Omit<InputPrimitive.Props, "className">)}

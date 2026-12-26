@@ -89,6 +89,8 @@ function DonutChart({
   const names = text.labels
   const format = valueFormatter ?? text.number
   const total = data.reduce((sum, item) => sum + item.value, 0)
+  // Một phần chiếm trọn thì không có khe: khe sẽ thành vết cắt ở 12 giờ.
+  const gap = data.filter((item) => item.value > 0).length > 1 ? 2 : 0
   const share = (value: number) => text.percent(total ? value / total : 0)
   const s = SIZE[size]
   const donut = variant === "donut"
@@ -111,6 +113,24 @@ function DonutChart({
       {...props}
     >
       <div className={cn("relative shrink-0", s.box)}>
+        {/* Tổng bằng 0: còn vòng trống, chữ ở giữa không đứng trơ một mình. */}
+        {total <= 0 && (
+          <svg
+            aria-hidden
+            data-slot="donut-chart-empty"
+            viewBox={`0 0 ${s.px} ${s.px}`}
+            className="absolute inset-0 size-full forced-color-adjust-none"
+          >
+            <circle
+              cx={radius}
+              cy={radius}
+              r={donut ? radius * 0.875 : radius}
+              fill={donut ? "none" : "var(--color-utility-neutral-100)"}
+              stroke={donut ? "var(--color-utility-neutral-100)" : undefined}
+              strokeWidth={radius / 4}
+            />
+          </svg>
+        )}
         {/* Hình là trang trí với trình đọc màn hình: số liệu nằm ở bảng dữ liệu bên dưới. */}
         <div aria-hidden className="size-full">
           <ChartContainer
@@ -149,7 +169,7 @@ function DonutChart({
                 startAngle={90}
                 endAngle={-270}
                 stroke="var(--color-bg-primary)"
-                strokeWidth={2}
+                strokeWidth={gap}
                 rootTabIndex={-1}
                 isAnimationActive={false}
                 shape={(sector) => {

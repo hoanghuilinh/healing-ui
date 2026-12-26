@@ -28,6 +28,7 @@ const ROLES = { admin: "Admin", editor: "Editor", viewer: "Viewer" }
 export function InviteForm() {
   const labelId = React.useId()
   const add = React.useRef<HTMLButtonElement>(null)
+  const send = React.useRef<HTMLButtonElement>(null)
   // id không dùng lại, để React giữ đúng chữ của từng dòng khi bớt dòng ở giữa. added: dòng vừa thêm nhận con trỏ.
   const [rows, setRows] = React.useState<{ id: number; added?: boolean }[]>([
     { id: 1 },
@@ -42,6 +43,8 @@ export function InviteForm() {
       onChange={() => setStatus("")}
       onSubmit={(event) => {
         event.preventDefault()
+        // Gửi bằng Enter trong ô email thì ô đó sắp được thay bằng dòng trống: đưa focus tới nút gửi, cạnh dòng báo đã gửi.
+        send.current?.focus()
         event.currentTarget.reset()
         setStatus(
           rows.length === 1 ? "Invite sent." : `${rows.length} invites sent.`
@@ -148,7 +151,6 @@ export function InviteForm() {
             <Textarea
               name="message"
               size="md"
-              rows={3}
               aria-labelledby={`${labelId}-message`}
               placeholder="Hi! Join us to review the new release."
             />
@@ -162,7 +164,7 @@ export function InviteForm() {
               <Button size="sm" hierarchy="secondary" type="reset">
                 Cancel
               </Button>
-              <Button type="submit" size="sm">
+              <Button ref={send} type="submit" size="sm">
                 Send invites
               </Button>
             </>

@@ -10,6 +10,7 @@ import {
   cartesianLayers,
   CartesianFrame,
   DIM,
+  loneDot,
   MARGIN,
   SideTick,
   useSeries,
@@ -160,7 +161,7 @@ function ComboChart(props: ComboChartProps) {
               type="linear"
               stroke="var(--color-bg-primary)"
               strokeWidth={6}
-              dot={false}
+              dot={loneDot(data, key, "var(--color-bg-primary)", 5)}
               activeDot={false}
               tooltipType="none"
               legendType="none"
@@ -174,7 +175,7 @@ function ComboChart(props: ComboChartProps) {
               stroke={color}
               strokeWidth={2}
               opacity={highlight && highlight !== key ? DIM : 1}
-              dot={false}
+              dot={loneDot(data, key, color)}
               activeDot={activeDot(color)}
               isAnimationActive={animate ? "auto" : false}
             />,

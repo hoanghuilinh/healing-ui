@@ -1,7 +1,6 @@
 "use client"
 
 import * as React from "react"
-import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { mergeProps } from "@base-ui/react/merge-props"
 import { Toggle as TogglePrimitive } from "@base-ui/react/toggle"
 import { ToggleGroup as ToggleGroupPrimitive } from "@base-ui/react/toggle-group"
@@ -14,6 +13,7 @@ import { useLabels } from "@/registry/healing/lib/labels"
 import { smoothScroll } from "@/registry/healing/lib/media-query"
 import { cn } from "@/registry/healing/lib/utils"
 import { Badge } from "@/registry/healing/ui/badge"
+import { ButtonRoot, type ButtonRootProps } from "@/registry/healing/ui/button-root"
 import { CloseButton } from "@/registry/healing/ui/close-button"
 
 // Figma: Chip (13696:6812), Chip group (18142:3093). Bảng ánh xạ: docs/mapping/chip.md.
@@ -130,6 +130,7 @@ function Chip({ className, size, type, icon, avatar, showCheck = true, count, ch
   const t = type ?? group.type ?? "gray"
   return (
     <TogglePrimitive
+      render={<ButtonRoot />}
       data-slot="chip"
       data-size={s}
       data-type={t}
@@ -265,7 +266,7 @@ function ChipGroup({
 }
 
 // Figma Suggestion chip (18366:7898): nút bấm một lần (gửi lời nhắc, hành động nhanh), không giữ trạng thái chọn.
-type SuggestionChipProps = Omit<ButtonPrimitive.Props, "className" | "type"> & {
+type SuggestionChipProps = Omit<ButtonRootProps, "className" | "type"> & {
   className?: string
   /** 3xs · xs · sm · md: cao 24, 32, 36, 40 (mặc định xs, hoặc theo nhóm). */
   size?: ChipSize
@@ -281,7 +282,7 @@ function SuggestionChip({ className, size, type, icon, children, ...props }: Sug
   const s = size ?? group.size ?? "xs"
   const t = type ?? (group.type === "white" ? "white" : "gray")
   return (
-    <ButtonPrimitive
+    <ButtonRoot
       data-slot="suggestion-chip"
       data-size={s}
       data-type={t}
@@ -294,7 +295,7 @@ function SuggestionChip({ className, size, type, icon, children, ...props }: Sug
         </span>
       )}
       <span className="min-w-0 truncate">{children}</span>
-    </ButtonPrimitive>
+    </ButtonRoot>
   )
 }
 
@@ -310,7 +311,7 @@ const DROPDOWN_PAD: Record<ChipSize, { start: string; end: string; clear: string
   md: { start: "ps-2xl", end: "pe-2xl", clear: "me-2xl", gap: "gap-sm" },
 }
 
-type DropdownChipProps = Omit<ButtonPrimitive.Props, "className" | "type" | "value"> & {
+type DropdownChipProps = Omit<ButtonRootProps, "className" | "type" | "value"> & {
   className?: string
   /** Lớp của khung (span) vẽ hình chip, chứa nút mở và nút xoá. */
   wrapperClassName?: string
@@ -368,11 +369,11 @@ function DropdownChip({
         wrapperClassName
       )}
     >
-      <ButtonPrimitive
+      <ButtonRoot
         data-slot="dropdown-chip-trigger"
         disabled={disabled}
         className={cn(
-          "flex h-full min-w-0 cursor-pointer items-center rounded-full outline-none disabled:cursor-not-allowed",
+          "flex h-full min-w-0 cursor-pointer items-center rounded-full outline-none data-disabled:cursor-not-allowed",
           pad.start,
           clear ? "pe-xs" : pad.end,
           pad.gap,
@@ -403,7 +404,7 @@ function DropdownChip({
             className="transition-transform duration-100 group-has-data-popup-open/chip:rotate-180 motion-reduce:transition-none"
           />
         )}
-      </ButtonPrimitive>
+      </ButtonRoot>
       {clear && (
         <CloseButton
           data-slot="dropdown-chip-clear"

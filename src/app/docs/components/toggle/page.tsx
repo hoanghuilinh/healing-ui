@@ -103,8 +103,8 @@ export default function TogglePage() {
             </div>
           </Section>
 
-          <Section level={3} id="toolbar" title="Thanh định dạng" note="Mỗi nút bật, tắt độc lập. Tooltip chuỗi kèm phím tắt. Nhóm chọn một (căn lề) dùng Toggle group.">
-            <div role="toolbar" aria-label="Định dạng chữ" className="flex items-center gap-xxs">
+          <Section level={3} id="toolbar" title="Thanh định dạng" note="Mỗi nút bật, tắt độc lập. Tooltip chuỗi kèm phím tắt. Nhóm chọn một (căn lề) dùng Toggle group. Muốn cả hàng là một điểm Tab, đi bằng phím mũi tên thì dùng Toolbar.">
+            <div role="group" aria-label="Định dạng chữ" className="flex items-center gap-xxs">
               <Toggle icon={<TextBoldIcon />} accessibleLabel="In đậm" tooltip="In đậm (Ctrl B)" defaultPressed />
               <Toggle icon={<TextItalicIcon />} accessibleLabel="In nghiêng" tooltip="In nghiêng (Ctrl I)" />
               <Toggle icon={<TextUnderlineIcon />} accessibleLabel="Gạch chân" tooltip="Gạch chân (Ctrl U)" />

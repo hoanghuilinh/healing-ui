@@ -49,3 +49,7 @@ Figma: Video player 9264:576771 (size 3, playing 2), Video action 13400:687 (nú
 
 - Đang dừng thì bấm vào đâu trên hình cũng phát, không chỉ nút tròn ở giữa.
 - Nền đen và lớp mờ của thanh điều khiển nay mới hiện (theme bỏ bảng màu mặc định của Tailwind nên `bg-black` không sinh CSS; đổi sang token).
+
+## Khi bị khoá (26/12/2026, Claude tự duyệt theo A13)
+
+- `VideoActionButton` nhận `disabled`: mờ 50%, trỏ vào không có nền. Figma không vẽ trạng thái này: theo luật "disabled mờ 50% cả component" của Readme.

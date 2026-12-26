@@ -225,6 +225,7 @@ export const COMPONENT_LABELS: Readonly<Record<string, readonly LabelRow[]>> = {
     ["time","Time","Giờ","時刻"],
     ["selectTime","Select time","Chọn giờ","時刻を選択"],
     ["availableTimes","Available times","Giờ còn trống","予約可能な時間"],
+    ["noTimes","No times available","Không còn giờ trống","予約可能な時間がありません"],
     ["noDates","No dates selected","Chưa chọn ngày","日付が選択されていません"],
     ["selectEnd","Select end date","Chọn ngày kết thúc","終了日を選択"],
     ["days","{count} days","{count} ngày","{count}日間"],
@@ -528,6 +529,9 @@ export const COMPONENT_LABELS: Readonly<Record<string, readonly LabelRow[]>> = {
     ["back","Back","Quay lại","戻る"],
     ["clear","Clear search","Xoá nội dung tìm","検索内容を消去"],
     ["voice","Voice input","Nhập bằng giọng nói","音声入力"],
+  ],
+  "select": [
+    ["empty","No options","Không có lựa chọn nào","選択肢がありません"],
   ],
   "sidebar": [
     ["nav","Main","Chính","メイン"],

@@ -6,6 +6,7 @@ import { PlusIcon } from "@healing-icons/react"
 
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
+import { ButtonRoot } from "@/registry/healing/ui/button-root"
 import { IconButton } from "@/registry/healing/ui/icon-button"
 
 // Figma: Bubble 18388:4346 (type 3 × sent 2 × position 4), Reaction button 1244:298, Reaction picker 18387:3930. Bảng ánh xạ: docs/mapping/bubble.md.
@@ -178,17 +179,17 @@ type BubbleReactionProps = Omit<React.ComponentProps<"button">, "children"> & {
 /** Nút cảm xúc (Figma Reaction button): viên tròn đệm 8 và 4, viền 1 px, cao 24; bấm để thả hoặc bỏ. */
 function BubbleReaction({ selected = false, count, accessibleLabel, className, children, ...props }: BubbleReactionProps) {
   return (
-    <button
-      type="button"
+    <ButtonRoot
       data-slot="bubble-reaction"
       aria-pressed={selected}
       aria-label={count != null ? `${accessibleLabel}, ${count}` : accessibleLabel}
       className={cn(
         "inline-flex h-6 items-center gap-xs rounded-full px-md text-sm font-medium tabular-nums outline-none [&_svg]:size-4",
         "inset-ring transition-colors duration-100 motion-reduce:transition-none focus-visible:shadow-focus-ring",
+        "data-disabled:cursor-not-allowed data-disabled:opacity-50",
         selected
-          ? "bg-brand-primary text-brand-secondary inset-ring-(--color-border-brand) hover:text-brand-secondary-hover forced-highlight"
-          : "bg-secondary text-secondary inset-ring-(--color-border-secondary) hover:bg-secondary-hover",
+          ? "bg-brand-primary text-brand-secondary inset-ring-(--color-border-brand) hover:text-brand-secondary-hover data-disabled:hover:text-brand-secondary forced-highlight"
+          : "bg-secondary text-secondary inset-ring-(--color-border-secondary) hover:bg-secondary-hover data-disabled:hover:bg-secondary",
         className
       )}
       {...props}
@@ -197,7 +198,7 @@ function BubbleReaction({ selected = false, count, accessibleLabel, className, c
         {children}
       </span>
       {count != null ? <span aria-hidden>{count}</span> : null}
-    </button>
+    </ButtonRoot>
   )
 }
 
@@ -260,7 +261,10 @@ function BubbleReactionPickerItem({ selected = false, accessibleLabel, className
       className={cn(
         "inline-flex size-10 shrink-0 items-center justify-center rounded-full p-md text-xl leading-none outline-none [&_svg]:size-6",
         "text-fg-secondary transition-colors duration-100 motion-reduce:transition-none focus-visible:shadow-focus-ring",
-        selected ? "bg-brand-primary text-fg-brand-primary forced-highlight" : "hover:bg-primary-hover",
+        "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+        selected
+          ? "bg-brand-primary text-fg-brand-primary forced-highlight"
+          : "hover:bg-primary-hover data-disabled:hover:bg-transparent",
         className
       )}
       {...props}

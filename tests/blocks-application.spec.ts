@@ -605,6 +605,14 @@ test("block form-section-02: thêm, bớt dòng giữ chữ và chuyển focus �
     "Editor"
   )
 
+  // Gửi bằng Enter trong ô: các dòng được thay mới mà focus không rơi về đầu trang.
+  await emails.nth(1).fill("ben@example.com")
+  await emails.nth(0).fill("ana@example.com")
+  await emails.nth(0).press("Enter")
+  await expect(page.getByRole("status")).toHaveText("2 invites sent.")
+  await expect(emails.nth(0)).toHaveValue("")
+  await expect(send).toBeFocused()
+
   await page.getByRole("button", { name: "Remove email 2" }).click()
   await expect(
     page.getByRole("button", { name: "Remove email 1" })

@@ -107,6 +107,7 @@ export default function ChipPage() {
         <>
           <li>Chip là button có aria-pressed (Base UI Toggle): trình đọc màn hình đọc &quot;đã nhấn&quot; khi chọn.</li>
           <li>ChipGroup là role group, tên từ nhãn của Field hoặc aria-label; mũi tên trái phải đi giữa các chip, Tab vào và ra nhóm một lần.</li>
+          <li>Khoá cả nhóm hay một chip trong lúc lưu: chip vừa bấm vẫn giữ focus, lưu xong bấm tiếp được. Chip khoá khác thì mũi tên bỏ qua.</li>
           <li>Chọn không chỉ bằng màu: dấu check và chữ 600 (WCAG 1.4.1).</li>
           <li>Cỡ 3xs cao 24, đạt vùng chạm tối thiểu 24 (2.5.8) nhờ khe 8 giữa các chip.</li>
           <li>overlay, overlay-light: chỉ đặt trên ảnh đã có lớp tối hoặc sáng đủ đậm; kiểm chữ trên vùng sáng nhất (4.5:1).</li>

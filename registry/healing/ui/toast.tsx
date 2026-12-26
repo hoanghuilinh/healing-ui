@@ -14,6 +14,7 @@ import { Toaster as Sonner, toast as sonnerToast, type ExternalToast, type Toast
 import { useLabels } from "@/registry/healing/lib/labels"
 import { SHARE_ROW } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
+import { ButtonRoot } from "@/registry/healing/ui/button-root"
 import { CloseButton } from "@/registry/healing/ui/close-button"
 import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"
 import { Link } from "@/registry/healing/ui/link"
@@ -553,15 +554,15 @@ function SnackbarView({ message, action, onClose, closeLabel, className, ...prop
             {action.label}
           </a>
         ) : (
-          <button type="button" onClick={action.onClick} className={cn(SNACKBAR_BUTTON, "px-xl")}>
+          <ButtonRoot onClick={action.onClick} className={cn(SNACKBAR_BUTTON, "px-xl")}>
             {action.label}
-          </button>
+          </ButtonRoot>
         )
       ) : null}
       {onClose ? (
-        <button type="button" aria-label={closeLabel ?? labels.close} onClick={onClose} className={cn(SNACKBAR_BUTTON, "w-12")}>
+        <ButtonRoot aria-label={closeLabel ?? labels.close} onClick={onClose} className={cn(SNACKBAR_BUTTON, "w-12")}>
           <XmarkIcon aria-hidden className="size-5" />
-        </button>
+        </ButtonRoot>
       ) : null}
     </div>
   )

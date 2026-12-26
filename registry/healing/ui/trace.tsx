@@ -125,7 +125,7 @@ function TraceCollapsibleTrigger({
     <CollapsibleTrigger
       data-slot="trace-collapsible-trigger"
       className={cn(
-        "group/trace-trigger flex w-fit max-w-full min-w-0 cursor-pointer items-center gap-xs rounded-sm text-start text-tertiary outline-none hover:text-primary focus-visible:shadow-focus-ring",
+        "group/trace-trigger flex w-fit max-w-full min-w-0 cursor-pointer items-center gap-xs rounded-sm text-start text-tertiary outline-none hover:text-primary focus-visible:shadow-focus-ring data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:hover:text-tertiary",
         className
       )}
       {...props}

@@ -1,5 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 
+import { safariFocus } from "./safari-focus"
+
 // Message scroller, ba ví dụ của trang tài liệu: mở ở cuối, nút về cuối hiện khi cuộn lên, neo tin mới gần đỉnh, stream không
 // kéo người đọc; ô chọn câu hỏi đi theo chỗ đang đọc; mở ở tin chưa đọc, đếm tin còn lại, tải tin cũ.
 
@@ -230,6 +232,22 @@ test("tin chưa đọc: mở ở tin đầu tiên, nút về cuối đếm đún
   await view.evaluate((el) => (el.scrollTop = 0))
   await expect(jump).toHaveAttribute("data-active", "true")
   await expect(jump).toHaveAccessibleName("Scroll to end")
+})
+
+test("Safari: chạm nút về cuối thì focus về vùng cuộn khi nút ẩn", async ({
+  page,
+}) => {
+  await safariFocus(page)
+  await page.goto(URL)
+  await page.waitForLoadState("networkidle")
+  const example = section(page, "unread")
+  const jump = example.locator("[data-slot=message-scroller-button]")
+  await expect(jump).toHaveAttribute("data-active", "true")
+  await jump.click()
+  await expect(jump).toHaveAttribute("data-active", "false")
+  await expect(
+    example.getByRole("region", { name: "Team lunch" })
+  ).toBeFocused()
 })
 
 test("tải tin cũ hơn: hàng đang đọc đứng yên, hết tin cũ thì focus về khung", async ({

@@ -6,6 +6,7 @@ import { PlusIcon } from "@healing-icons/react"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { Avatar, AvatarFallback, AvatarGroupContext } from "@/registry/healing/ui/avatar"
+import { ButtonRoot } from "@/registry/healing/ui/button-root"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/healing/ui/tooltip"
 
 // Avatar group theo Figma 18277:57803 và Compact avatar group 14237:11729 (docs/mapping/avatar-group.md).
@@ -136,21 +137,21 @@ function AvatarGroupAdd({
   const labels = useLabels("avatar-group", LABELS)
   const name = accessibleLabel ?? labels.add
   const button = (
-    <button
+    <ButtonRoot
       data-slot="avatar-group-add"
       type={type}
       aria-label={name}
       className={cn(
         "ms-md inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full border border-dashed border-primary bg-primary text-fg-quaternary outline-none transition-colors",
         "hover:bg-primary-hover hover:text-fg-quaternary-hover focus-visible:shadow-focus-ring",
-        "disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-primary disabled:hover:text-fg-quaternary",
+        "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:hover:bg-primary data-disabled:hover:text-fg-quaternary",
         ADD_SIZE[size],
         className
       )}
       {...props}
     >
       <PlusIcon aria-hidden="true" />
-    </button>
+    </ButtonRoot>
   )
   if (!tooltip) return button
   return (

@@ -81,3 +81,7 @@ Claude tự duyệt theo A13. Một trang tài liệu cho cả set Figma 12423:5
 - `name` có ở Color picker, Gradient picker, Image fill picker, Fill picker và hai bản popover. Màu gửi mã màu; kiểu tô gửi đúng dữ liệu của `value` dạng JSON; chưa có ảnh thì gửi chuỗi rỗng. `ImageFillPicker` có `required`.
 - Khoá: khung mờ một lần, phần bên trong rời khỏi thứ tự Tab. Nhóm vẫn có tên và đọc được giá trị (mã màu) để người dùng trình đọc màn hình biết đang chọn gì.
 - Bản popover `trigger="select"` nằm trong Field thì dùng nhãn của Field, không vẽ thêm nhãn riêng; rộng theo nội dung.
+
+## Khi bị khoá (26/12/2026, Claude tự duyệt theo A13)
+
+- Nút mở của ColorPickerPopover khoá (ô màu, nút, link): trỏ hay nhấn vào không đổi màu.

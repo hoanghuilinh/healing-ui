@@ -35,7 +35,7 @@ const PROPS = [
   ],
   [
     "month, defaultMonth, onMonthChange",
-    "tháng đang hiện (điều khiển hoặc không)",
+    "tháng đang hiện (điều khiển hoặc không); truyền sẵn thì số ngày có ngay trong HTML từ máy chủ",
     "tháng của ngày chọn, hoặc hôm nay",
   ],
   [
@@ -76,7 +76,11 @@ const PROPS = [
     "chuỗi Intl cho tên tháng, thứ, thứ tự năm tháng, tên đọc của ô",
     "theo LabelsProvider, rồi en-US",
   ],
-  ["today", "ngày coi là hôm nay (demo, test)", "ngày máy"],
+  [
+    "today",
+    "ngày coi là hôm nay (demo, test)",
+    "ngày trên máy người xem, qua nửa đêm thì đổi",
+  ],
   [
     "fromYear, toYear",
     "khoảng năm xem và chọn được; tới hai đầu thì nút Previous month, Next month khoá",

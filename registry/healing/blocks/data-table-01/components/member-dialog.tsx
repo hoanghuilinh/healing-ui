@@ -1,5 +1,6 @@
 "use client"
 
+import * as React from "react"
 import { Form } from "@base-ui/react/form"
 
 import {
@@ -48,7 +49,7 @@ type MemberDialogProps = {
   member?: Member
   onSave: (values: MemberInput) => void
   /** Nơi nhận focus khi hộp thoại đóng. */
-  finalFocus: () => HTMLElement | null
+  finalFocus: React.ComponentProps<typeof DialogContent>["finalFocus"]
 }
 
 export function MemberDialog({

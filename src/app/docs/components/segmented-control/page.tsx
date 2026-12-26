@@ -162,7 +162,7 @@ export default function SegmentedControlPage() {
             </div>
           </Section>
 
-          <Section level={3} id="disabled" title="Disabled" note="Tắt một mục: chữ text-disabled, bỏ qua khi đi bằng mũi tên.">
+          <Section level={3} id="disabled" title="Disabled" note="Tắt một mục: mờ 50%, bỏ qua khi đi bằng mũi tên.">
             <SegmentedControl size="md" defaultValue="day" aria-label="Kỳ, có mục tắt">
               <SegmentedControlItem value="day">Ngày</SegmentedControlItem>
               <SegmentedControlItem value="week">Tuần</SegmentedControlItem>

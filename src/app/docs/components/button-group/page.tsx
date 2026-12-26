@@ -68,6 +68,7 @@ export default function ButtonGroupPage() {
         <>
           <li>ButtonGroup có role=&quot;group&quot;; đặt aria-label để trình đọc màn hình đọc tên nhóm.</li>
           <li>Tab đi qua từng nút. Thanh công cụ cần phím mũi tên thì dùng Toggle group.</li>
+          <li>Đang đứng ở nút mà nút bị khoá (giảm tới 1) thì vẫn giữ focus tới khi người dùng đi chỗ khác.</li>
           <li>Nút chỉ icon phải có aria-label. Nút bật tắt dùng pressed (aria-pressed), không dùng để chọn một trong nhiều.</li>
           <li>Giá trị trong ButtonGroupText đổi khi bấm thì thêm aria-live=&quot;polite&quot;.</li>
         </>

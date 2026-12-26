@@ -40,6 +40,19 @@ test("tour: Esc kết thúc, focus về phần tử đích; bấm ra ngoài khô
   await expect(page.locator("#tour-filter")).toBeFocused()
 })
 
+test("tour: đích chỉ là chữ thì đóng xong focus về nút đã mở tour", async ({ page }) => {
+  await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
+  const opener = page.getByRole("button", { name: "side left" })
+  await opener.focus()
+  await page.keyboard.press("Enter")
+  const tour = page.locator("[data-slot=tour]")
+  await expect(tour.getByRole("button", { name: "Done" })).toBeFocused()
+  await page.keyboard.press("Escape")
+  await expect(tour).toBeHidden()
+  await expect(opener).toBeFocused()
+})
+
 test("tour: Done ở bước cuối gọi onFinish, Skip ẩn ở bước cuối", async ({ page }) => {
   await page.goto(PAGE)
   await page.waitForLoadState("networkidle")

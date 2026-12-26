@@ -11,6 +11,7 @@ import {
   CURVE,
   DIM,
   endLabel,
+  loneDot,
   MARGIN,
   rowNumber,
   rowText,
@@ -129,7 +130,7 @@ function LineChart(props: LineChartProps) {
             stroke={extra.color}
             strokeWidth={2}
             strokeDasharray="4 4"
-            dot={false}
+            dot={loneDot(data, extra.key, extra.color)}
             activeDot={activeDot(extra.color)}
             isAnimationActive={animate ? "auto" : false}
           />
@@ -144,7 +145,7 @@ function LineChart(props: LineChartProps) {
               stroke={color}
               strokeWidth={2}
               opacity={highlight && highlight !== key ? DIM : 1}
-              dot={false}
+              dot={loneDot(data, key, color)}
               activeDot={activeDot(color)}
               isAnimationActive={animate ? "auto" : false}
             >

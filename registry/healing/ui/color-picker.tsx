@@ -32,6 +32,7 @@ import {
 } from "@/registry/healing/lib/field-scope"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
+import { ButtonRoot } from "@/registry/healing/ui/button-root"
 
 // Color picker theo Figma Color picker 12423:52680, Color swatch, .Color swatch handle (docs/mapping/color-picker.md).
 // shadcn chưa có. Tự dựng, không thêm thư viện màu: vùng màu (bão hoà × độ sáng), thanh hue, thanh độ trong,
@@ -112,12 +113,11 @@ function ColorSwatchAction({
   const labels = useLabels("color-picker", LABELS)
   const [hit, circle] = ACTION[size]
   return (
-    <button
-      type="button"
+    <ButtonRoot
       data-slot="color-swatch-action"
       aria-label={labels.addSwatch}
       className={cn(
-        "group/action flex shrink-0 items-center justify-center rounded-full outline-none disabled:cursor-not-allowed disabled:opacity-50",
+        "group/action flex shrink-0 items-center justify-center rounded-full outline-none data-disabled:cursor-not-allowed data-disabled:opacity-50",
         hit,
         className
       )}
@@ -128,13 +128,13 @@ function ColorSwatchAction({
         className={cn(
           "flex items-center justify-center rounded-full text-fg-quaternary",
           "group-focus-visible/action:bg-primary group-focus-visible/action:shadow-focus-ring",
-          "group-enabled/action:group-hover/action:bg-primary-hover group-enabled/action:group-hover/action:text-fg-quaternary-hover",
+          "group-not-data-disabled/action:group-hover/action:bg-primary-hover group-not-data-disabled/action:group-hover/action:text-fg-quaternary-hover",
           circle
         )}
       >
         <PlusIcon className="size-full" />
       </span>
-    </button>
+    </ButtonRoot>
   )
 }
 

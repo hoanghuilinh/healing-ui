@@ -11,7 +11,9 @@ import {
   reducedMotion,
   useMediaQuery,
 } from "@/registry/healing/lib/media-query"
+import { focusIsFree } from "@/registry/healing/lib/tab-stops"
 import { isoDateText, isoRangeText } from "@/registry/healing/lib/time"
+import { ANY_DAY, useToday } from "@/registry/healing/lib/today"
 import { cn } from "@/registry/healing/lib/utils"
 import {
   VISIBLE_CENTER,
@@ -90,6 +92,7 @@ const LABELS = {
   time: "Time",
   selectTime: "Select time",
   availableTimes: "Available times",
+  noTimes: "No times available",
   noDates: "No dates selected",
   /** Đã chọn ngày đầu của khoảng, còn thiếu ngày cuối (chân của sheet). */
   selectEnd: "Select end date",
@@ -211,6 +214,7 @@ type DatePickerBaseProps = {
   disabled?: boolean
   /** Bắt buộc chọn ngày. Dùng trong Field: chưa chọn thì Form báo lỗi và đưa focus về nút mở. */
   required?: boolean
+  /** Hôm nay (để demo, test). Mặc định ngày trên máy người xem, qua nửa đêm thì đổi. */
   today?: Date
   /** Ngôn ngữ của lịch, chữ trên nút và ô gõ ngày. Mặc định theo LabelsProvider, rồi en-US. */
   locale?: string
@@ -512,7 +516,8 @@ const IN_FIELD = "[[data-slot=field]>&]:justify-start"
 const INVALID =
   "before:border-(--color-border-error) hover:before:border-(--color-border-error-hover) focus-visible:shadow-focus-ring-error-shadow-xs-skeuomorphic"
 
-function DatePickerRoot(props: DatePickerProps) {
+/** Nút mở lịch chọn một ngày hoặc một khoảng ngày; chọn xong bấm Apply mới đổi giá trị. */
+function DatePicker(props: DatePickerProps) {
   const {
     mode = "single",
     size = "xs",
@@ -537,10 +542,9 @@ function DatePickerRoot(props: DatePickerProps) {
   const labels = useLabels("date-picker", LABELS)
   const locale = useLocale(localeProp)
   const range = mode === "range"
-  const today = React.useMemo(() => {
-    const t = todayProp ?? new Date()
-    return new Date(t.getFullYear(), t.getMonth(), t.getDate())
-  }, [todayProp])
+  const knownToday = useToday(todayProp)
+  // Khung lịch chỉ có sau khi bấm, lúc đó đã biết hôm nay. Chữ trên nút thì có ngay trong HTML từ máy chủ: xét knownToday.
+  const today = knownToday ?? ANY_DAY
 
   const [inner, setInner] = React.useState<Date | DateRange | undefined>(
     props.defaultValue
@@ -574,8 +578,10 @@ function DatePickerRoot(props: DatePickerProps) {
   const anchor =
     (range
       ? (value as DateRange | undefined)?.from
-      : (value as Date | undefined)) ?? today
-  const [month, setMonth] = React.useState(anchor)
+      : (value as Date | undefined)) ?? knownToday
+  const [monthState, setMonth] = React.useState(anchor)
+  if (!monthState && anchor) setMonth(anchor)
+  const month = monthState ?? ANY_DAY
 
   // Range hai tháng rộng 808 nên tablet dùng một tháng (Figma modal: tablet dùng bản mobile).
   const wide = useMediaQuery("(min-width: 1024px)", true)
@@ -612,12 +618,15 @@ function DatePickerRoot(props: DatePickerProps) {
       new Intl.DateTimeFormat(locale, { hour: "numeric", minute: "2-digit" }),
     [locale]
   )
-  const timeLabel = (t: string) => timeFmt.format(withTime(today, t))
+  const timeLabel = (t: string) => timeFmt.format(withTime(ANY_DAY, t))
   const timesFor = (d: Date) =>
     ((typeof times === "function" ? times(d) : times) ?? []).map((t) =>
       typeof t === "string" ? { value: t, disabled: false } : t
     )
-  const timeOptions = timesFor((draft as Date | undefined) ?? today)
+  const timesDay = (draft as Date | undefined) ?? knownToday
+  const timeOptions = timesDay ? timesFor(timesDay) : []
+  // Ngày hết giờ (hoặc giờ đang tải): câu báo đứng đúng chỗ của danh sách, thay cho ô chọn mở ra trống.
+  const noTimes = !!timesDay && !timeOptions.length
   // Đổi ngày mà giờ đang chọn không còn trong ngày mới thì bỏ giờ.
   const pickDate = (d: Date | undefined) => {
     setDraft(d)
@@ -627,7 +636,7 @@ function DatePickerRoot(props: DatePickerProps) {
   const calendar = {
     disabled: isDateDisabled,
     hasEvent,
-    today,
+    today: todayProp,
     locale,
     fromYear,
     toYear,
@@ -664,15 +673,14 @@ function DatePickerRoot(props: DatePickerProps) {
       ? `${fmt.format(value as Date)}${times ? ` ${timeFmt.format(value as Date)}` : ""}`
       : undefined
 
+  const ownPresets = (props as DatePickerRangeProps).presets
+  const shownPresets = Array.isArray(ownPresets) ? ownPresets : DEFAULT_PRESETS
+  // Danh sách rỗng cũng là không có khoảng dựng sẵn: không để lại một cột trống.
   const presets =
-    range && (props as DatePickerRangeProps).presets !== false
-      ? Array.isArray((props as DatePickerRangeProps).presets)
-        ? ((props as DatePickerRangeProps).presets as Preset[])
-        : DEFAULT_PRESETS
-      : null
+    range && ownPresets !== false && shownPresets.length ? shownPresets : null
   const presetOf = (v: DateRange) =>
     presets?.find((p) => {
-      const pr = p.range(today)
+      const pr = knownToday ? p.range(knownToday) : {}
       return sameDay(pr.from, v.from) && sameDay(pr.to, v.to)
     })
   const activePreset = presetOf(dr)
@@ -784,7 +792,14 @@ function DatePickerRoot(props: DatePickerProps) {
     </FieldOwner>
   )
 
-  const timeSelect = times ? (
+  const timeSelect = !times ? null : noTimes ? (
+    <p
+      role="status"
+      className="flex h-(--control-height-sm) items-center text-sm text-tertiary"
+    >
+      {labels.noTimes}
+    </p>
+  ) : (
     <Select
       size="sm"
       items={timeOptions.map((t) => ({
@@ -806,7 +821,7 @@ function DatePickerRoot(props: DatePickerProps) {
         ))}
       </SelectContent>
     </Select>
-  ) : null
+  )
 
   // Chỉ ghi năm khi khoảng đang chọn không nằm trong năm nay.
   const thisYear = [dr.from, dr.to].every(
@@ -825,7 +840,7 @@ function DatePickerRoot(props: DatePickerProps) {
       className={range ? "h-180" : undefined}
       onFocus={link.frame.onFocus}
       onBlur={link.frame.onBlur}
-      finalFocus={button}
+      finalFocus={() => focusIsFree() && button.current}
     >
       {range ? (
         <>
@@ -926,7 +941,7 @@ function DatePickerRoot(props: DatePickerProps) {
       <Button
         size="sm"
         hierarchy="secondary"
-        disabled={blocked(today)}
+        disabled={!knownToday || blocked(today)}
         onClick={() => {
           pickDate(today)
           setMonth(today)
@@ -958,35 +973,44 @@ function DatePickerRoot(props: DatePickerProps) {
               >
                 {labels.availableTimes}
               </h3>
-              <ScrollArea
-                aria-label={labels.availableTimes}
-                className="flex-1 mask-b-from-[calc(100%-4rem)] forced-colors:mask-none [&_[data-slot=scroll-area-scrollbar]]:bg-transparent [&_[data-slot=scroll-area-scrollbar]]:shadow-none"
-              >
-                <TimeSlotGroup
-                  type="column"
-                  aria-labelledby={timesId}
-                  value={time ?? null}
-                  onValueChange={(v) => setTime(v as string)}
-                  className="pt-xxs pr-md pb-16 pl-3xl *:gap-sm"
+              {noTimes ? (
+                <p
+                  role="status"
+                  className="px-2xl text-center text-sm text-tertiary"
                 >
-                  {timeOptions.map((t) => (
-                    <TimeSlot
-                      key={t.value}
-                      value={t.value}
-                      disabled={t.disabled}
-                      className="scroll-mt-xs scroll-mb-16"
-                      ref={
-                        t.value === time
-                          ? (el: HTMLElement | null) =>
-                              el?.scrollIntoView({ block: "nearest" })
-                          : undefined
-                      }
-                    >
-                      {timeLabel(t.value)}
-                    </TimeSlot>
-                  ))}
-                </TimeSlotGroup>
-              </ScrollArea>
+                  {labels.noTimes}
+                </p>
+              ) : (
+                <ScrollArea
+                  aria-label={labels.availableTimes}
+                  className="flex-1 mask-b-from-[calc(100%-4rem)] forced-colors:mask-none [&_[data-slot=scroll-area-scrollbar]]:bg-transparent [&_[data-slot=scroll-area-scrollbar]]:shadow-none"
+                >
+                  <TimeSlotGroup
+                    type="column"
+                    aria-labelledby={timesId}
+                    value={time ?? null}
+                    onValueChange={(v) => setTime(v as string)}
+                    className="pt-xxs pr-md pb-16 pl-3xl *:gap-sm"
+                  >
+                    {timeOptions.map((t) => (
+                      <TimeSlot
+                        key={t.value}
+                        value={t.value}
+                        disabled={t.disabled}
+                        className="scroll-mt-xs scroll-mb-16"
+                        ref={
+                          t.value === time
+                            ? (el: HTMLElement | null) =>
+                                el?.scrollIntoView({ block: "nearest" })
+                            : undefined
+                        }
+                      >
+                        {timeLabel(t.value)}
+                      </TimeSlot>
+                    ))}
+                  </TimeSlotGroup>
+                </ScrollArea>
+              )}
             </div>
           </div>
         </div>
@@ -1235,29 +1259,6 @@ function DatePickerRoot(props: DatePickerProps) {
       ) : null}
     </>
   ))
-}
-
-// "Hôm nay" đọc giờ máy, Next (Cache Components) không cho đọc khi dựng trang tĩnh nếu không có Suspense: bọc sẵn ở đây.
-function DatePicker(props: DatePickerProps) {
-  const labels = useLabels("date-picker", LABELS)
-  return (
-    <React.Suspense
-      fallback={
-        <Button
-          hierarchy="secondary"
-          size={props.size ?? "xs"}
-          iconLeading={<CalendarIcon />}
-          disabled
-          className={cn(IN_FIELD, props.className)}
-        >
-          {props.placeholder ??
-            (props.mode === "range" ? labels.selectDates : labels.selectDate)}
-        </Button>
-      }
-    >
-      <DatePickerRoot {...props} />
-    </React.Suspense>
-  )
 }
 
 export { DatePicker, DEFAULT_PRESETS as DATE_PICKER_PRESETS }

@@ -45,3 +45,7 @@ Claude tự duyệt theo A13. Trang so Figma và code: vùng thả https://claud
 
 - Vùng thả nhận nhãn, gợi ý, câu lỗi và viền lỗi của Field, không phải tự nối id. Tên đọc là nhãn rồi tới dòng chữ trong vùng thả. Bấm nhãn mở hộp chọn tệp như ô `file` của trình duyệt.
 - Không gửi giá trị theo Form: tệp do nơi dùng giữ (tải lên, xếp hàng, thử lại).
+
+## Khi bị khoá (26/12/2026, Claude tự duyệt theo A13)
+
+- Vùng thả khoá: nền, viền và dòng chữ bấm được không đổi khi trỏ vào. Vùng thả vừa khoá vừa lỗi thì giữ viền đỏ như Figma.

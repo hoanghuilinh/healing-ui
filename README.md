@@ -19,7 +19,7 @@ Thư viện component React cho dev và designer, dựng từ một hệ thống
 
 ## Cài vào dự án
 
-Cần React 19 và Tailwind CSS v4. Bắt đầu từ một dự án Next.js mới:
+Cần React 19 và Tailwind CSS v4. Chạy từ Safari 16.4, Chrome và Edge 120, Firefox 128. Bắt đầu từ một dự án Next.js mới:
 
 ```bash
 npx create-next-app@latest my-app --yes

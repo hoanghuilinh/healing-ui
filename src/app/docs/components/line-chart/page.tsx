@@ -5,7 +5,11 @@ import {
   LineChartLabelsDemo,
   LineChartMarksDemo,
 } from "@/components/ChartDemos"
-import { AxisChartNotes, ChartStateNote } from "@/components/ChartDocNotes"
+import {
+  AxisChartNotes,
+  AxisTicksNote,
+  ChartStateNote,
+} from "@/components/ChartDocNotes"
 import { ComparisonList } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
@@ -65,7 +69,7 @@ export default function LineChartPage() {
           </li>
           <li>
             Dữ liệu thiếu để trống, không nối: người xem không tưởng nhầm là có
-            số.
+            số. Điểm mà hai bên đều thiếu số vẫn hiện, bằng một chấm.
           </li>
         </>
       }
@@ -139,6 +143,7 @@ export default function LineChartPage() {
             Nhãn của đường mục tiêu ở đầu trục, không ở cuối, để không đè điểm
             mới nhất.
           </li>
+          <AxisTicksNote />
           <ChartStateNote />
         </>
       }

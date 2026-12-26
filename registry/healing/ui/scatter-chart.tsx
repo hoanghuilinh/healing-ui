@@ -118,7 +118,10 @@ function ScatterChart({
     ]
   })
   const axis = (values: number[], domain?: readonly [number, number]) => {
-    const ticks = niceAxis(domain ?? values, { zero: false })
+    const ticks = niceAxis(domain ?? values, {
+      zero: false,
+      whole: values.every(Number.isInteger),
+    })
     const low = domain?.[0] ?? ticks[0] ?? 0
     const high = domain?.[1] ?? ticks[ticks.length - 1] ?? 1
     const at = (value: number) => ((value - low) / (high - low || 1)) * 100

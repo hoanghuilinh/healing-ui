@@ -60,6 +60,8 @@ function SparkChart({
   const line = points
     .map(([x, y]) => `${x.toFixed(2)},${y.toFixed(2)}`)
     .join(" ")
+  // Một giá trị thì chưa có xu hướng: vẽ một chấm (nét dài 0, đầu tròn).
+  const lone = n === 1
   // Cột: từ 0 (hoặc số âm nhỏ nhất) để chiều cao đúng tỉ lệ.
   const floor = Math.min(0, min)
   const top = Math.max(0, max)
@@ -81,7 +83,7 @@ function SparkChart({
       )}
       {...props}
     >
-      {n > 0 && type === "area" && (
+      {n > 1 && type === "area" && (
         <>
           <defs>
             <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
@@ -97,10 +99,10 @@ function SparkChart({
       )}
       {n > 0 && type !== "bar" && (
         <polyline
-          points={line}
+          points={lone ? `${line} ${line}` : line}
           fill="none"
           stroke={color}
-          strokeWidth="2"
+          strokeWidth={lone ? 6 : 2}
           strokeLinecap="round"
           strokeLinejoin="round"
           vectorEffect="non-scaling-stroke"

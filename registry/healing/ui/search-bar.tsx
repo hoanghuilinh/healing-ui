@@ -8,6 +8,7 @@ import { CircleXmarkIcon } from "@healing-icons/react/fill"
 import { FieldSide, useFieldDisabled } from "@/registry/healing/lib/field-scope"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
+import { ButtonRoot } from "@/registry/healing/ui/button-root"
 
 // Figma Search bar (16521:36047). Bảng ánh xạ: docs/mapping/search-bar.md.
 // Ô tìm kiếm đầu màn hình mobile: iOS (cao 36, bo 10, nút chữ Cancel khi đang gõ) và Android (cao 56, bo tròn, mũi tên quay lại khi đang gõ).
@@ -28,7 +29,7 @@ const FIELD: Record<SearchBarPlatform, string> = {
 }
 // Nút icon không đệm: vùng bấm nới ra 8 px mỗi phía bằng ::after.
 const ICON_BUTTON =
-  "relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full outline-none after:absolute after:-inset-md after:content-[''] focus-visible:shadow-focus-ring disabled:cursor-not-allowed"
+  "relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-full outline-none after:absolute after:-inset-md after:content-[''] focus-visible:shadow-focus-ring data-disabled:cursor-not-allowed"
 
 type SearchBarProps = Omit<React.ComponentProps<"input">, "size" | "value" | "defaultValue" | "onChange" | "type"> & {
   /** ios (mặc định) · android. */
@@ -36,7 +37,7 @@ type SearchBarProps = Omit<React.ComponentProps<"input">, "size" | "value" | "de
   value?: string
   defaultValue?: string
   onValueChange?: (value: string) => void
-  /** Bấm Cancel (iOS) hoặc mũi tên quay lại (Android). Mặc định: xoá chữ và bỏ focus. */
+  /** Bấm Cancel (iOS) hoặc mũi tên quay lại (Android). Đã tự xoá chữ và đóng bàn phím ảo. */
   onCancel?: () => void
   /** Có thì hiện nút mic khi không gõ. */
   onVoiceInput?: () => void
@@ -100,7 +101,8 @@ function SearchBar({
   const cancel = () => {
     setValue("")
     setActive(false)
-    inputRef.current?.blur()
+    // Nút vừa bấm biến mất: focus về khung, bấm Tab là vào lại ô. Về thẳng ô thì thanh lại mở ra như đang gõ.
+    rootRef.current?.focus({ preventScroll: true })
     onCancel?.()
   }
 
@@ -108,13 +110,14 @@ function SearchBar({
     <div
       ref={rootRef}
       role="search"
+      tabIndex={-1}
       aria-label={searchLabel}
       data-slot="search-bar"
       data-platform={platform}
       data-active={active ? "" : undefined}
       // Trong khe accessory của App bar: lề và nền là của thanh, không cộng thêm lần nữa.
       className={cn(
-        "flex w-full items-center gap-md bg-primary px-2xl py-md in-data-[slot=app-bar-accessory]:bg-transparent in-data-[slot=app-bar-accessory]:p-0",
+        "flex w-full items-center gap-md bg-primary px-2xl py-md outline-none in-data-[slot=app-bar-accessory]:bg-transparent in-data-[slot=app-bar-accessory]:p-0",
         className
       )}
       onBlur={(e) => {
@@ -123,9 +126,9 @@ function SearchBar({
     >
       <div data-slot="search-bar-field" className={cn("flex min-w-0 flex-1 items-center bg-tertiary text-fg-quaternary forced-edge", disabled && "opacity-50", FIELD[platform])}>
         {platform === "android" && active ? (
-          <button type="button" aria-label={backLabel ?? labels.back} className={cn(ICON_BUTTON, "text-fg-secondary")} onClick={cancel}>
+          <ButtonRoot aria-label={backLabel ?? labels.back} className={cn(ICON_BUTTON, "text-fg-secondary")} onClick={cancel}>
             <ArrowLeftIcon data-slot="search-bar-icon" aria-hidden />
-          </button>
+          </ButtonRoot>
         ) : (
           <MagnifierIcon data-slot="search-bar-icon" aria-hidden className="shrink-0" />
         )}
@@ -163,8 +166,7 @@ function SearchBar({
         </FieldSide>
         {active ? (
           value ? (
-            <button
-              type="button"
+            <ButtonRoot
               aria-label={clearLabel ?? labels.clear}
               className={cn(ICON_BUTTON, platform === "ios" ? "[&_svg]:size-4!" : "[&_svg]:size-5!")}
               onMouseDown={(e) => e.preventDefault()}
@@ -174,23 +176,24 @@ function SearchBar({
               }}
             >
               <CircleXmarkIcon data-slot="search-bar-icon" aria-hidden />
-            </button>
+            </ButtonRoot>
           ) : null
         ) : onVoiceInput ? (
-          <button type="button" disabled={disabled} aria-label={voiceLabel ?? labels.voice} className={ICON_BUTTON} onClick={onVoiceInput}>
+          <ButtonRoot disabled={disabled} aria-label={voiceLabel ?? labels.voice} className={ICON_BUTTON} onClick={onVoiceInput}>
             <MicrophoneIcon data-slot="search-bar-icon" aria-hidden />
-          </button>
+          </ButtonRoot>
         ) : null}
       </div>
       {platform === "ios" && active ? (
-        <button
-          type="button"
+        // ButtonRoot có sẵn tabindex: Safari chỉ đưa focus vào nút có tabindex. Thiếu thì chạm vào Cancel, ô mất focus trước,
+        // thanh đóng và nút biến mất khi chưa kịp nhận bấm.
+        <ButtonRoot
           data-slot="search-bar-cancel"
           className="shrink-0 cursor-pointer rounded-xs text-md font-medium text-brand-secondary outline-none hover:text-brand-secondary-hover focus-visible:shadow-focus-ring"
           onClick={cancel}
         >
           {cancelLabel ?? labels.cancel}
-        </button>
+        </ButtonRoot>
       ) : null}
     </div>
   )

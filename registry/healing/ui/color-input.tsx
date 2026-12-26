@@ -113,7 +113,7 @@ function ColorInput({
             aria-haspopup="dialog"
             // Figma: ô màu cách mép 12 (xs 8), chữ cách ô màu 8. Addon có nút nên đệm 4; nút 24 bọc ô 20 (thừa 2 mỗi bên)
             // nên nút lề trái 6 (xs 2) và ô nhập đệm trái 6 thay vì 8; không dùng lề âm để ô nhập không đè vùng bấm 24.
-            className="ml-sm flex size-6 shrink-0 items-center justify-center rounded-full outline-none group-data-[size=xs]/input-group:ml-xxs focus-visible:shadow-focus-ring disabled:cursor-not-allowed"
+            className="ml-sm flex size-6 shrink-0 items-center justify-center rounded-full outline-none group-data-[size=xs]/input-group:ml-xxs focus-visible:shadow-focus-ring data-disabled:cursor-not-allowed"
           >
             <ColorSwatch color={normalizeHex(value) ?? "transparent"} className={SWATCH[size]} />
           </PopoverPrimitive.Trigger>

@@ -36,7 +36,7 @@
 | `type` file · audio | `type` + `MessageFile` (icon, fileName, fileSize), `MessageAudio` (duration, playing) | Khung nền bg-primary, đệm 12 ở cả tin nhận |
 | `type` video · image | `type` + `MessageVideo`, `MessageImage` (fileName, fileSize) | Không khung; ảnh 4:3 bo 6, video 16:9 bo 8. `MessageVideo` chứa `VideoPlayer size="sm"` như Figma, hoặc thẻ video có controls (25/12/2026) |
 | `type` link-minimal · link-preview | `type` + `MessageLinkCard` (title, description), `MessageLinkPreview`, `MessageLink` | Khung đệm 12 |
-| `actionsPanel` | `actions` (MessageActions) | Hiện khi rê chuột, focus-within, hoặc chạm vào tin (`data-tapped`, 26/12/2026): điện thoại không rê chuột được. Đang ẩn thì không nhận chạm. Màn cảm ứng: khe giữa các nút 12 (Figma 6), vùng bấm mỗi nút 32 |
+| `actionsPanel` | `actions` (MessageActions) | Hiện khi rê chuột, focus-within, hoặc chạm vào tin (`data-tapped`, 26/12/2026): điện thoại không rê chuột được. Đang ẩn thì không nhận chạm. Màn cảm ứng: khe giữa các nút 12 (Figma 6), vùng bấm mỗi nút 32. `role="toolbar"` có đủ phím: mũi tên, Home, End, một điểm dừng Tab (`toolbarKeys`, 26/12/2026) |
 | senderName, time | `name`, `time`, `dateTime` | |
 | showStatusIcon | `status` unread · read · failed | Icon có tên đọc |
 | showReactions | `reactions` | BubbleReactions |
@@ -52,3 +52,7 @@ Nguồn: `apps/v4/registry/bases/base/ui` của shadcn (không đổi từ 25/11
 
 - Hai bên trùng tên nhưng khác vai: shadcn Message là hàng sắp chỗ (avatar, đầu, chân) bọc quanh Bubble; Healing Message là tin dạng dòng có khung riêng theo Figma.
 - Ghép tương ứng: chat bong bóng là `BubbleGroup` cộng `Bubble`; trò chuyện với trợ lý là Assistant message.
+
+## Khi bị khoá (26/12/2026, Claude tự duyệt theo A13)
+
+- `MessageAction` nhận `disabled`: mờ 50%, trỏ hay nhấn vào không đổi màu. Figma không vẽ trạng thái này: theo luật "disabled mờ 50% cả component" của Readme.

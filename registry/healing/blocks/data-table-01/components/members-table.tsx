@@ -49,6 +49,7 @@ import { TODAY } from "@/registry/healing/blocks/filter-bar-01/components/date-r
 import { FilterDrawer } from "@/registry/healing/blocks/filter-bar-01/components/filter-drawer"
 import { FilterMenu } from "@/registry/healing/blocks/filter-bar-01/components/filter-menu"
 import { SearchField } from "@/registry/healing/blocks/filter-bar-01/components/search-field"
+import { focusIsFree } from "@/registry/healing/lib/tab-stops"
 import { Badge, type BadgeColor } from "@/registry/healing/ui/badge"
 import { Button } from "@/registry/healing/ui/button"
 import { ButtonUtility } from "@/registry/healing/ui/button-utility"
@@ -357,7 +358,10 @@ export function MembersTable() {
         onSave={save}
         // Đổi tên có thể đưa hàng sang trang khác, nút Edit vừa bấm khi đó không còn.
         finalFocus={() =>
-          openerRef.current?.isConnected ? openerRef.current : tableRef.current
+          focusIsFree() &&
+          (openerRef.current?.isConnected
+            ? openerRef.current
+            : tableRef.current)
         }
       />
     </div>

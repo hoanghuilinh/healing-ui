@@ -13,7 +13,7 @@ const PERCENT = { style: "unit", unit: "percent" } as const
 const PROPS = [
   ["label", "tên trường, hiện bên trái; cũng là tên đọc của thanh trượt (bắt buộc)", ""],
   ["value, defaultValue, onValueChange", "giá trị (số), có hoặc không điều khiển", "min"],
-  ["min, max, step", "thang và bước; số gõ vào được làm tròn theo bước và giới hạn trong thang", "0, 100, 1"],
+  ["min, max, step", "thang và bước; số gõ vào được làm tròn theo bước và giới hạn trong thang. max không lớn hơn min thì ô khoá", "0, 100, 1"],
   ["size", "xs 32 · sm 36 · md 40 · lg 44 (cao như Input cùng size)", "xs"],
   ["tone", "neutral (thanh tô bg-tertiary) · brand (bg-brand-primary)", "neutral"],
   ["format, locale", "định dạng số bên phải và chữ đọc (Intl.NumberFormat)", "locale theo LabelsProvider, rồi en-US"],

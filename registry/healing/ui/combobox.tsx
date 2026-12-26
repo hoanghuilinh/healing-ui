@@ -408,8 +408,8 @@ function ComboboxChip({ className, children, avatar, showRemove = true, removeLa
       data-slot="combobox-chip"
       className={cn(
         "inline-flex max-w-full shrink-0 items-center gap-xs border border-primary bg-primary font-medium whitespace-nowrap text-secondary outline-none",
-        "focus-visible:shadow-focus-ring-shadow-xs has-[[data-slot=combobox-chip-remove]:hover]:bg-primary-hover",
-        "data-disabled:border-(--color-border-disabled-subtle) data-disabled:bg-(--color-bg-disabled-subtle) data-disabled:text-disabled",
+        // Khoá thì cả khung đã mờ, thẻ giữ màu thường.
+        "focus-visible:shadow-focus-ring-shadow-xs not-data-disabled:has-[[data-slot=combobox-chip-remove]:hover]:bg-primary-hover",
         s.box,
         !showRemove && (size === "md" || size === "lg" ? "pr-md" : "pr-sm"),
         avatar != null && (size === "md" || size === "lg" ? "pl-xs" : "pl-xxs"),
@@ -432,6 +432,8 @@ function ComboboxChip({ className, children, avatar, showRemove = true, removeLa
           className={cn(
             "relative flex shrink-0 cursor-pointer items-center justify-center p-xxs text-fg-quaternary outline-none",
             "hover:bg-primary-hover hover:text-fg-quaternary-hover before:absolute before:-inset-1",
+            // Khung khoá đã giữ màu icon (hover-off); nền thì phải nói riêng ở đây.
+            "data-disabled:cursor-not-allowed data-disabled:hover:bg-transparent",
             s.remove
           )}
         >
@@ -572,7 +574,9 @@ function ComboboxItem({ className, children, description, indicator = "check", .
         "in-data-keyboard:data-highlighted:inset-ring-2 in-data-keyboard:data-highlighted:inset-ring-(--color-focus-ring)",
         // Base UI đặt data-selected="" nên phải viết data-[selected]: (biến thể data-selected: của shadcn chỉ khớp "true").
         !checkbox && "data-[selected]:bg-(--color-bg-primary-hover)",
+        // Khoá: chuột trỏ vào không sáng lên (trừ nền của mục đang chọn); mũi tên tới thì vẫn có nền, viền.
         "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+        checkbox ? "data-disabled:hover:bg-transparent" : "not-data-[selected]:data-disabled:hover:bg-transparent",
         "[&_svg:not([class*='size-'])]:size-5 [&_svg]:shrink-0",
         ITEM[size],
         className

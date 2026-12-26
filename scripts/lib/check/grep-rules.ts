@@ -8,11 +8,32 @@ type Rule = {
   roots: string[]
   ext: RegExp
   pattern: RegExp
-  /** Tệp nói về chính cách viết sai (cột bên trái của bảng đổi cách viết). */
-  except?: string
+  /** Tệp được phép: nói về chính cách viết sai (cột bên trái của bảng đổi cách viết), hoặc đã xem từng chỗ. */
+  except?: string | string[]
+  /** Tệp có chuỗi này thì đã làm đúng. */
+  unless?: RegExp
 }
 
 const HABITS = "src/lib/shadcn-habits.ts"
+
+/** Nút trong các tệp này chỉ đổi trạng thái tại chỗ: bấm xong không bị khoá, không biến mất (đã xem từng nút 26/12/2026). */
+const BUTTON_STAYS = [
+  "audio-player",
+  "breadcrumb",
+  "calendar",
+  "carousel",
+  "chart-base",
+  "color-picker",
+  "date-picker",
+  "day-planner",
+  "event-calendar",
+  "gantt-chart",
+  "message",
+  "table",
+  "table-cell-editor",
+  "time-slot-picker",
+  "video-player",
+].map((name) => `registry/healing/ui/${name}.tsx`)
 
 export const RULES: Rule[] = [
   {
@@ -79,6 +100,64 @@ export const RULES: Rule[] = [
     pattern: /\bbehavior: *"smooth"|matchMedia(\?\.)?\(["'`]\(prefers-reduced-motion/,
   },
   {
+    // Trang tĩnh có khi dựng từ hôm trước, máy chủ có khi ở múi giờ khác: đọc giờ lúc vẽ thì sai ngày của người xem, và Next (Cache
+    // Components) chừa một chỗ trống trong HTML. Date picker từng hiện mờ rồi mới hiện thật mỗi lần mở trang (26/12/2026).
+    name: "Đọc giờ máy (dùng useToday, useNow của lib/today; trong hàm xử lý sự kiện thì readToday)",
+    roots: ["registry/healing/ui", "src"],
+    ext: /\.tsx?$/,
+    pattern: /\bnew Date\(\)|\bDate\.now\(\)/,
+  },
+  {
+    // Trình đọc màn hình nghe "toolbar" là báo người dùng đi bằng phím mũi tên (26/12/2026: Message, Assistant message từng ghi vai trò
+    // mà không có phím).
+    name: 'role="toolbar" không có phím mũi tên (thêm onKeyDown toolbarKeys của lib/tab-stops, dùng Toolbar, hoặc đổi sang role="group")',
+    roots: ["registry/healing/ui", "registry/healing/blocks", "src"],
+    ext: /\.tsx$/,
+    pattern: /(^\s*|<\w[^>]*\s)role="toolbar"/,
+    unless: /\btoolbarKeys\(/,
+  },
+  {
+    // Vừa bấm bằng bàn phím mà nút bị khoá hay biến mất thì focus rơi về đầu trang (26/12/2026: 40 chỗ trong docs và block). Safari
+    // cũng chỉ đưa focus vào nút có tabindex: chạm nút Cancel của Search bar từng không có tác dụng. ButtonRoot lo cả hai.
+    name: "Thẻ button viết thẳng (dùng ButtonRoot, hoặc ref của useKeepFocus trong lib/tab-stops)",
+    roots: ["registry/healing/ui"],
+    ext: /\.tsx$/,
+    pattern: /^\s*<button\b/,
+    except: BUTTON_STAYS,
+  },
+  {
+    // Khung đóng xong là Base UI đưa focus tới phần tử finalFocus chỉ, dù lúc khung mờ dần người dùng đã bấm sang ô khác (26/12/2026:
+    // đóng ngăn kéo của Date picker rồi bấm Time picker thì khung giờ vừa mở đã đóng).
+    name: "finalFocus giật focus khỏi ô người dùng vừa bấm (thêm focusIsFree của lib/tab-stops)",
+    roots: ["registry/healing/ui", "registry/healing/blocks"],
+    ext: /\.tsx$/,
+    pattern: /\bfinalFocus=\{(?!finalFocus\})/,
+    unless: /\bfocusIsFree\(|\.contains\(document\.activeElement\)/,
+  },
+  {
+    // Mức tối thiểu: Safari 16.4, Chrome 120, Firefox 128 (trang Installation). Gọi hàm chưa có thì trang lỗi ngay trên iPhone cũ
+    // (26/12/2026: bấm nhãn của nhóm, thêm link trong Rich text editor). Tra tên khác ở caniuse.com trước khi dùng.
+    name: "Hàm trình duyệt quá mới (Safari 16.4 đến 17 chưa có)",
+    roots: ["registry/healing", "src"],
+    ext: /\.tsx?$/,
+    pattern:
+      /\.(checkVisibility|moveBefore|requestClose|setHTMLUnsafe|caretPositionFromPoint|ariaNotify|startViewTransition)\b|\bURL\.(canParse|parse)\b|\bAbortSignal\.any\b|\.(show|hide|toggle)Popover\b|["']scrollend["']|\bnew Highlight\(|\brequestIdleCallback\b/,
+  },
+  {
+    // Trình duyệt chưa có field-sizing để ô thấp như một dòng: tiêu đề dài từng mất chữ từ dòng thứ hai (26/12/2026).
+    name: "field-sizing không có cách dự phòng (textarea: useFieldSizing của lib/field-sizing; input: htmlSize)",
+    roots: ["registry/healing/ui", "registry/healing/blocks"],
+    ext: /\.tsx$/,
+    pattern: /\bfield-sizing[-:]content\b/,
+    unless: /\buseFieldSizing\(|\bhtmlSize=/,
+  },
+  {
+    name: "Ẩn thanh cuộn mà Safari trước 18.2 vẫn hiện (thêm [&::-webkit-scrollbar]:hidden)",
+    roots: ["registry/healing/ui", "registry/healing/blocks"],
+    ext: /\.tsx$/,
+    pattern: /^(?!.*::-webkit-scrollbar).*(scrollbar-width:none|\bscrollbar-none\b)/,
+  },
+  {
     // Phần tử do Server Component tạo ra có lúc tới component client trong vỏ "lazy" (React tự bọc khi gói dữ liệu lớn): hỏi thẳng
     // prop thì sai. Children.map, forEach, toArray đã mở vỏ nên chỉ hỏi trên biến child của chúng (25/12/2026: Button, FAB, Sidebar,
     // Combobox, Choice card sai tuỳ lần build).
@@ -128,8 +207,10 @@ export const check: Check = {
       const files: string[] = []
       for (const r of rule.roots) walk(join(root, r), files)
       for (const file of files) {
-        if (!rule.ext.test(file) || relative(root, file) === rule.except) continue
-        const lines = readFileSync(file, "utf8").split("\n")
+        if (!rule.ext.test(file) || [rule.except].flat().includes(relative(root, file))) continue
+        const text = readFileSync(file, "utf8")
+        if (rule.unless?.test(text)) continue
+        const lines = text.split("\n")
         lines.forEach((line, i) => {
           if (rule.pattern.test(line)) {
             report(`${relative(root, file)}:${i + 1}  [${rule.name}]  ${line.trim()}`)

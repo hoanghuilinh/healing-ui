@@ -42,6 +42,7 @@ import {
   type ResizableSize,
 } from "@/registry/healing/lib/resizable-layout"
 import { useScrollFocus } from "@/registry/healing/lib/scroll-focus"
+import { focusIsFree } from "@/registry/healing/lib/tab-stops"
 import { cn } from "@/registry/healing/lib/utils"
 import { Menu, MenuContent, MenuItem } from "@/registry/healing/ui/menu"
 
@@ -593,7 +594,7 @@ function ResizableHandle({
           {...menu}
           name={{ "aria-label": props["aria-label"], "aria-labelledby": props["aria-labelledby"] }}
           onClose={() => setMenu((last) => ({ ...last, open: false }))}
-          finalFocus={own}
+          handle={own}
           index={index}
           by={by}
           turn={turn}
@@ -625,7 +626,7 @@ function HandleMenu({
   keyboard,
   name,
   onClose,
-  finalFocus,
+  handle,
   index,
   by,
   turn,
@@ -637,7 +638,8 @@ function HandleMenu({
   keyboard?: boolean
   name: Pick<React.AriaAttributes, "aria-label" | "aria-labelledby">
   onClose: () => void
-  finalFocus: React.RefObject<HTMLDivElement | null>
+  /** Tay nắm: menu đóng thì focus về đây. */
+  handle: React.RefObject<HTMLDivElement | null>
   index: number
   by: (ahead: boolean) => number
   turn: number
@@ -684,7 +686,7 @@ function HandleMenu({
           side={beside ? "right" : "bottom"}
           align="center"
           anchor={spot && { getBoundingClientRect: () => spot }}
-          finalFocus={finalFocus}
+          finalFocus={() => focusIsFree() && handle.current}
         >
           {keyboard && <FocusOnMount target={first} />}
           {vertical ? move(false, ArrowUpIcon, labels.up) : move(false, ArrowLeftIcon, labels.left)}

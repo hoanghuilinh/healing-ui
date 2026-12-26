@@ -3,6 +3,8 @@
 import * as React from "react"
 import { Field as FieldPrimitive } from "@base-ui/react/field"
 
+import { tabStops } from "@/registry/healing/lib/tab-stops"
+
 // Field (Base UI) coi mọi ô nhập bên trong là một: cùng id, cùng tên đọc là nhãn của Field, ô gắn vào sau cùng là ô gửi giá trị. Đúng
 // khi Field có một ô. Component nhiều phần (sao chấm điểm, nhóm lựa chọn, ngày kèm giờ, lịch) thì phải nói rõ từng phần là gì:
 // - FieldPart: một lựa chọn trong nhóm, có id và tên riêng.
@@ -111,12 +113,9 @@ function FieldSide({
 }
 
 /** Phần đầu tiên trong khung dừng được bằng phím Tab và đang nhìn thấy: nơi đưa focus tới khi bấm nhãn của một nhóm. */
-function firstStop(box: Element | null, selector = "*") {
-  return [...(box?.querySelectorAll<HTMLElement>(selector) ?? [])].find(
-    (el) =>
-      el.tabIndex >= 0 &&
-      !el.matches(":disabled, [data-disabled]") &&
-      el.checkVisibility()
+function firstStop(box: Element | null, selector?: string) {
+  return (box ? tabStops(box, selector) : []).find(
+    (el) => !el.matches("[data-disabled]")
   )
 }
 

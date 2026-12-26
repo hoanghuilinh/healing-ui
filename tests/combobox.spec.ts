@@ -1,6 +1,7 @@
 import { expect, test, type Locator } from "@playwright/test"
 
 import { background, token } from "./colors"
+import { hydrated } from "./hydrated"
 
 // Combobox (docs/mapping/combobox.md): cỡ ô theo Figma, gõ để lọc, chọn bằng phím, menu cách 6 px rộng bằng ô,
 // chọn nhiều có chip xoá bằng nút X và Backspace.
@@ -71,7 +72,7 @@ test("combobox: chọn nhiều, chip có tên nút X, Backspace", async ({ page 
 
 test("combobox: chọn nhiều, chip xuống dòng thì icon vẫn đứng giữa dòng đầu", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await hydrated(page)
   const sec = section(page, "multiple")
   const chips = sec.locator("[data-slot=combobox-chip]")
   const input = sec.getByRole("combobox", { name: "Người nhận" })
@@ -280,7 +281,7 @@ test("combobox chọn một: Escape giữ giá trị và đóng được Dialog;
 
 test("combobox: gợi ý đang chọn giữ nền khi phím mũi tên đã sang gợi ý khác", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await hydrated(page)
   const input = section(page, "basic").getByRole("combobox", { name: "Thành phố" })
   await input.fill("Đà")
   await input.press("ArrowDown")

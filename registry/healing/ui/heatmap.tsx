@@ -307,8 +307,9 @@ function CalendarHeatmap({
         */}
         <div
           className={cn(
-            "flex min-w-0 flex-row-reverse flex-wrap justify-end gap-x-xxs gap-y-md overflow-clip [overflow-clip-margin:4px]",
-            showLabels ? "h-28" : "h-24"
+            "flex flex-row-reverse flex-wrap justify-end gap-x-xxs gap-y-md overflow-clip [overflow-clip-margin:4px]",
+            // Một, hai tuần cũng đủ chỗ cho tên tháng.
+            showLabels ? "h-28 min-w-12" : "h-24 min-w-0"
           )}
         >
           {weeks

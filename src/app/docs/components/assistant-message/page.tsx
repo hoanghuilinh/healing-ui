@@ -25,7 +25,7 @@ const BRANCH_PROPS = [
 ] as const
 const OTHER_PROPS = [
   ["AssistantConversation", "khung hội thoại role log, aria-live polite (chỉ phần thêm vào)", ""],
-  ["AssistantMessageActions", "role toolbar, tên \"Message actions\"", ""],
+  ["AssistantMessageActions", "role toolbar, tên \"Message actions\"; Tab vào một lần, ← → đi giữa các nút", ""],
   ["AssistantMessageAction", "Button utility xs tertiary (icon, accessibleLabel)", ""],
 ] as const
 
@@ -78,7 +78,8 @@ export default function AssistantMessagePage() {
         <>
           <li>Khung hội thoại role log (aria-live polite, aria-relevant additions); mỗi lượt là article có tên ẩn &quot;You said&quot;, &quot;Assistant said&quot;.</li>
           <li>pending, streaming: aria-busy trên lượt đó để trình đọc màn hình không đọc từng chữ. Trả lời xong thì báo một câu ngắn trong vùng role status đặt ngoài khung hội thoại, như block Assistant 01.</li>
-          <li>Thích, không thích là Toggle (aria-pressed); các nút chỉ icon có tên và tooltip; hàng hành động luôn hiện, đi bằng Tab.</li>
+          <li>Thích, không thích là Toggle (aria-pressed); các nút chỉ icon có tên và tooltip.</li>
+          <li>Hàng hành động luôn hiện, là role=&quot;toolbar&quot;: Tab vào nút đầu, ← → đi giữa các nút (hết hàng thì quay vòng), Home, End tới hai đầu, Tab lần nữa là rời hàng.</li>
           <li>Lỗi có icon và chữ (role alert), nút Retry có tên rõ.</li>
           <li>Đổi phiên bản: nhóm &quot;Response versions&quot;, đọc &quot;Response 2 of 3&quot; khi đổi; nút đầu, cuối bị khoá.</li>
         </>

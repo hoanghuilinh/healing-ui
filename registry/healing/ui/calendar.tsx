@@ -12,6 +12,7 @@ import {
 import { FieldOwner } from "@/registry/healing/lib/field-scope"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { isoDateText, isoRangeText } from "@/registry/healing/lib/time"
+import { ANY_DAY, readToday, useToday } from "@/registry/healing/lib/today"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonUtility } from "@/registry/healing/ui/button-utility"
 import { Select, SelectContent, SelectItem } from "@/registry/healing/ui/select"
@@ -70,7 +71,7 @@ type CalendarBaseProps = Omit<
    * có sẵn.
    */
   onPeriodClick?: (period: "month" | "year") => void
-  /** Hôm nay (để demo, test); mặc định ngày máy. */
+  /** Hôm nay (để demo, test). Mặc định ngày trên máy người xem, qua nửa đêm thì đổi. */
   today?: Date
   /** Ngôn ngữ tên tháng, thứ (Intl); mặc định theo LabelsProvider, rồi en-US. */
   locale?: string
@@ -263,7 +264,7 @@ function PeriodSelect({
   )
 }
 
-function CalendarRoot(props: CalendarProps) {
+function Calendar(props: CalendarProps) {
   const {
     // Không đặt mặc định ở đây: TypeScript dựa vào mode để biết selected, onSelect thuộc kiểu nào.
     mode,
@@ -293,10 +294,7 @@ function CalendarRoot(props: CalendarProps) {
   const labels = useLabels("calendar", LABELS)
   const locale = useLocale(localeProp)
   const id = React.useId()
-  const today = React.useMemo(
-    () => startOfDay(todayProp ?? new Date()),
-    [todayProp]
-  )
+  const today = useToday(todayProp)
   // Chỉ so theo ngày: nơi dùng có thể truyền ngày kèm giờ.
   const day = (d?: Date) => d && startOfDay(d)
   const range: DateRange =
@@ -313,28 +311,31 @@ function CalendarRoot(props: CalendarProps) {
   const isPicked = (d: Date) => picked.some((p) => sameDay(p, d))
   const full = max !== undefined && picked.length >= max
 
-  const [monthState, setMonthState] = React.useState(() =>
-    startOfMonth(defaultMonth ?? anchor)
-  )
-  const month = monthProp ? startOfMonth(monthProp) : monthState
+  const [monthState, setMonthState] = React.useState(defaultMonth ?? anchor)
+  // Mở ở tháng này: chờ tới khi biết hôm nay, rồi đứng yên ở tháng đó dù qua nửa đêm.
+  if (!monthState && anchor) setMonthState(anchor)
+  const shown = monthProp ?? monthState
+  /** Chưa biết tháng nào (HTML từ máy chủ, không có ngày nào được truyền vào): vẽ khung đúng cỡ, tên tháng và số ngày để trống. */
+  const blank = !shown
+  const month = startOfMonth(shown ?? ANY_DAY)
   const lastMonth = addMonths(month, numberOfMonths - 1)
   // Tháng đang hiện nằm ngoài khoảng năm (giá trị cũ, nơi dùng tự đặt month) thì nới khoảng tới năm đó.
-  const firstYear = Math.min(
-    fromYear ?? today.getFullYear() - 100,
-    month.getFullYear()
-  )
-  const lastYear = Math.max(
-    toYear ?? today.getFullYear() + 10,
-    lastMonth.getFullYear()
-  )
+  const thisYear = (today ?? month).getFullYear()
+  const firstYear = Math.min(fromYear ?? thisYear - 100, month.getFullYear())
+  const lastYear = Math.max(toYear ?? thisYear + 10, lastMonth.getFullYear())
   const start = new Date(firstYear, 0, 1)
   const end = new Date(lastYear, 11, 1)
+  const atStart = !blank && monthDiff(start, month) <= 0
+  const atEnd = !blank && monthDiff(lastMonth, end) <= 0
   const setMonth = (m: Date) => {
     const latest = addMonths(end, 1 - numberOfMonths)
     const next = m < start ? start : startOfMonth(m > latest ? latest : m)
     if (!monthProp) setMonthState(next)
     onMonthChange?.(next)
   }
+  // Bấm nút tháng trước, tháng sau khi trang vừa hiện, chưa kịp biết hôm nay: hỏi giờ máy ngay lúc đó.
+  const turn = (by: 1 | -1) =>
+    setMonth(addMonths(blank ? readToday() : month, by))
 
   // Ô giữ focus (roving tabindex): ngày chọn, hôm nay trong tháng, hoặc ngày 1.
   const [focusDate, setFocusDate] = React.useState<Date | null>(null)
@@ -348,7 +349,7 @@ function CalendarRoot(props: CalendarProps) {
   const tabDate =
     focusDate && visible(focusDate)
       ? focusDate
-      : ([...picked, today].find(visible) ?? month)
+      : ([...picked, today].find((d) => d && visible(d)) ?? month)
 
   React.useEffect(() => {
     if (!wantFocus.current) return
@@ -448,9 +449,9 @@ function CalendarRoot(props: CalendarProps) {
   )
   // Tiếng Nhật, tiếng Trung viết năm trước tháng: hai ô chọn cũng theo thứ tự đó.
   const yearFirst = React.useMemo(() => {
-    const types = titleFormat.formatToParts(today).map((p) => p.type)
+    const types = titleFormat.formatToParts(ANY_DAY).map((p) => p.type)
     return types.indexOf("year") < types.indexOf("month")
-  }, [titleFormat, today])
+  }, [titleFormat])
   const years = React.useMemo(() => {
     const f = new Intl.DateTimeFormat(locale, { year: "numeric" })
     return Array.from({ length: lastYear - firstYear + 1 }, (_, i) => ({
@@ -549,7 +550,10 @@ function CalendarRoot(props: CalendarProps) {
                 {header === "static" ? (
                   <div
                     aria-hidden="true"
-                    className="flex h-8 items-center justify-center text-md font-semibold text-primary"
+                    className={cn(
+                      "flex h-8 items-center justify-center text-md font-semibold text-primary",
+                      blank && "invisible"
+                    )}
                   >
                     {/* Nhiều ngôn ngữ viết tháng bằng chữ thường ("tháng 10 năm 2026"): làm tiêu đề thì viết hoa chữ đầu. */}
                     <span className="block first-letter:uppercase">
@@ -565,9 +569,9 @@ function CalendarRoot(props: CalendarProps) {
                         hierarchy="tertiary"
                         icon={<ChevronLeftIcon />}
                         accessibleLabel={labels.previous}
-                        disabled={locked || monthDiff(start, month) <= 0}
+                        disabled={locked || atStart}
                         focusableWhenDisabled={!locked}
-                        onClick={() => setMonth(addMonths(month, -1))}
+                        onClick={() => turn(-1)}
                       />
                     ) : (
                       <span
@@ -578,7 +582,8 @@ function CalendarRoot(props: CalendarProps) {
                     <div
                       className={cn(
                         "flex min-w-0 items-center",
-                        size === "md" ? "gap-md" : "gap-xxs"
+                        size === "md" ? "gap-md" : "gap-xxs",
+                        blank && "invisible"
                       )}
                     >
                       {yearFirst ? periods.reverse() : periods}
@@ -589,9 +594,9 @@ function CalendarRoot(props: CalendarProps) {
                         hierarchy="tertiary"
                         icon={<ChevronRightIcon />}
                         accessibleLabel={labels.next}
-                        disabled={locked || monthDiff(lastMonth, end) <= 0}
+                        disabled={locked || atEnd}
                         focusableWhenDisabled={!locked}
-                        onClick={() => setMonth(addMonths(month, 1))}
+                        onClick={() => turn(1)}
                       />
                     ) : (
                       <span
@@ -603,10 +608,10 @@ function CalendarRoot(props: CalendarProps) {
                 )}
                 <div
                   id={titleId}
-                  aria-live={list ? undefined : "polite"}
+                  aria-live={list || blank ? undefined : "polite"}
                   className="sr-only"
                 >
-                  {titleFormat.format(m)}
+                  {blank ? null : titleFormat.format(m)}
                 </div>
                 <table
                   role="grid"
@@ -633,7 +638,7 @@ function CalendarRoot(props: CalendarProps) {
                       ))}
                     </tr>
                   </thead>
-                  <tbody>
+                  <tbody className={blank ? "invisible" : undefined}>
                     {monthWeeks(m, weekStartsOn).map((week, w) => (
                       <tr key={w}>
                         {week.map((date, col) => {
@@ -663,7 +668,7 @@ function CalendarRoot(props: CalendarProps) {
                             !!range.to &&
                             date > range.from &&
                             date < range.to
-                          const isToday = sameDay(date, today)
+                          const isToday = !!today && sameDay(date, today)
                           const off = locked || isDisabled(date)
                           const event = !!hasEvent?.(date)
                           let name = fullDate.format(date)
@@ -759,25 +764,6 @@ function CalendarRoot(props: CalendarProps) {
         </div>
       )}
     </FieldOwner>
-  )
-}
-
-// "Hôm nay" đọc giờ máy, Next (Cache Components) không cho đọc khi dựng trang tĩnh nếu không có Suspense: bọc sẵn ở đây.
-function Calendar(props: CalendarProps) {
-  return (
-    <React.Suspense
-      fallback={
-        <div
-          aria-hidden="true"
-          className={cn(
-            "max-w-full",
-            props.size === "sm" ? "min-h-72 w-56" : "min-h-86 w-70"
-          )}
-        />
-      }
-    >
-      <CalendarRoot {...props} />
-    </React.Suspense>
   )
 }
 

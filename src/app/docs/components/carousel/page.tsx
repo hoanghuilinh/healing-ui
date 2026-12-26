@@ -115,7 +115,7 @@ export default function CarouselPage() {
       accessibility={
         <>
           <li>Vùng là region aria-roledescription=&quot;carousel&quot; có tên (aria-label); mỗi slide là group aria-roledescription=&quot;slide&quot; tên &quot;2 of 5&quot;.</li>
-          <li>Nút Trước, Sau có tên (&quot;Previous slide&quot;, &quot;Next slide&quot;); ở đầu, cuối thì mờ đi bằng aria-disabled nên focus không bị mất.</li>
+          <li>Nút Trước, Sau có tên (&quot;Previous slide&quot;, &quot;Next slide&quot;); ở đầu, cuối thì mờ đi bằng aria-disabled nên focus không bị mất. Không còn gì để chuyển thì không có nút nào, nên không thừa điểm dừng Tab.</li>
           <li>Chấm là nút &quot;Go to slide 2&quot;, chấm đang xem có aria-current; vùng bấm 24 × 24. Vùng hiển thị nhận focus, ← → để chuyển. Bấm nút hoặc chấm thì vùng aria-live đọc &quot;2 of 5&quot;.</li>
           <li>Mặc định không tự chạy. autoPlay theo APG Auto-rotating carousel: nút CarouselPlayPause đứng đầu thứ tự Tab (WCAG 2.2.2), dừng khi rê chuột hoặc focus vào trong, vùng aria-live tắt (off) khi đang chạy để không đọc liên tục; bật giảm chuyển động thì không tự chạy.</li>
           <li>Vuốt có nút thay thế (2.5.7). Giảm chuyển động thì chuyển ngay, không trượt. Dọc dùng ↑ ↓.</li>
@@ -234,6 +234,7 @@ export default function CarouselPage() {
           <li>shadcn dùng Embla; Healing cuộn bằng CSS scroll-snap, không thêm thư viện. <code>orientation</code> giữ như shadcn; tự chạy là prop <code>autoPlay</code> kèm nút CarouselPlayPause thay cho plugin Embla Autoplay.</li>
           <li><code>opts</code> thay bằng prop <code>loop</code>; <code>setApi</code> trả API gọn (selected, count, scrollTo, scrollPrevious, scrollNext).</li>
           <li>Nút Trước, Sau nằm trong vùng hiển thị (Figma), không ra ngoài như shadcn; thêm CarouselIndicators và size.</li>
+          <li>Chưa có slide, chỉ một slide, hoặc khung đủ rộng để thấy hết các slide thì nút Trước, Sau, Tự chạy và chấm tự ẩn; shadcn giữ hai nút ở dạng khoá.</li>
           <li>Tabs, Radio, Menu đặt trong slide được dùng phím mũi tên trước; shadcn luôn đổi slide.</li>
         </>
       }

@@ -17,7 +17,7 @@
 | Set riêng Tactile button (18407:1298): `size` 2xs đến xl, `color` brand · gray · green · red | VARIANT | `hierarchy="tactile"`, `tone` default · neutral · success · danger → `data-tactile-tone` | Gộp theo bảng mapping (chỉ khác hình). Thêm 17/12/2026, Claude tự duyệt theo A13 |
 | `tone` default · danger | VARIANT | `tone?: "default" \| "danger"` | danger chỉ có ở primary, secondary, secondary-subtle, tertiary: TypeScript báo lỗi khi ghép sai (union có điều kiện) |
 | `state` default · hover · focused · active | VARIANT | CSS: `hover:`, `focus-visible:`, `active:` | Không thành prop (B3) |
-| `state` disabled | VARIANT | `disabled?: boolean` | Thẻ `<button disabled>`; Base UI `focusableWhenDisabled` khi cần giải thích lý do (description: "ưu tiên để bấm được rồi báo lỗi") |
+| `state` disabled | VARIANT | `disabled?: boolean` | Thẻ `<button disabled>`; Base UI `focusableWhenDisabled` khi cần giải thích lý do (description: "ưu tiên để bấm được rồi báo lỗi"). Đang đứng ở nút bằng bàn phím thì giữ focus (`aria-disabled`) tới khi đi chỗ khác; nút biến mất sau khi bấm thì focus sang điểm dừng kế bên (`lib/tab-stops`, 26/12/2026) |
 | `state` loading | VARIANT | `loading?: boolean` | `aria-busy="true"`, chặn bấm; hiện `spinner` thay icon trái |
 | `label` | TEXT | `children` | Nội dung chính (B3) |
 | `showIconLeading` + `iconLeading` | BOOLEAN + INSTANCE_SWAP | `iconLeading?: ReactNode` | Truyền icon là hiện, không cần prop `show*` riêng (B3 cho phép) |

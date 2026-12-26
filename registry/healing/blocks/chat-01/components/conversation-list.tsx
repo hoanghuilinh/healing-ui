@@ -11,6 +11,7 @@ import {
 } from "@/registry/healing/blocks/chat-01/components/conversations"
 import { PersonAvatar } from "@/registry/healing/blocks/chat-01/components/person-avatar"
 import { SearchField } from "@/registry/healing/blocks/filter-bar-01/components/search-field"
+import { focusIsFree } from "@/registry/healing/lib/tab-stops"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
 import { Chip, ChipGroup } from "@/registry/healing/ui/chip"
@@ -99,7 +100,9 @@ export function ConversationList({
             />
             <MenuContent
               align="end"
-              finalFocus={() => (started ? getComposer() : true)}
+              finalFocus={() =>
+                focusIsFree() && (started ? getComposer() : true)
+              }
             >
               <MenuGroup>
                 <MenuLabel>New message to</MenuLabel>

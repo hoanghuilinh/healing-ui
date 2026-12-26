@@ -5,6 +5,7 @@ import { Switch as SwitchPrimitive } from "@base-ui/react/switch"
 import { cva } from "class-variance-authority"
 
 import { FieldSide } from "@/registry/healing/lib/field-scope"
+import { useKeepFocus } from "@/registry/healing/lib/tab-stops"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Switch theo Figma Switch 1102:4208 và .Switch base 122:3294 (docs/mapping/switch.md).
@@ -123,10 +124,12 @@ type SwitchProps = Omit<SwitchPrimitive.Root.Props, "className"> & {
  * Lỗi: aria-invalid hoặc đặt trong Field đang lỗi. Nhãn: Field orientation="horizontal" với FieldLabel; không có nhãn
  * nhìn thấy thì cần aria-label.
  */
-function Switch({ className, size = "sm", variant = "default", icon, ...props }: SwitchProps) {
+function Switch({ className, size = "sm", variant = "default", icon, ref, ...props }: SwitchProps) {
+  const [own] = useKeepFocus(ref)
   return (
     <FieldSide auto="box">
       <SwitchPrimitive.Root
+        ref={own}
         data-slot="switch"
         data-size={size}
         data-variant={variant}

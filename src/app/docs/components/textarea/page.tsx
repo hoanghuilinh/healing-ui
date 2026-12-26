@@ -18,7 +18,7 @@ const PROPS = [
   ["aria-invalid", "boolean: viền và vòng focus màu lỗi; kèm aria-describedby trỏ tới chữ lỗi", "false"],
   ["readOnly", "boolean: chỉ đọc, nền bg-secondary, không kéo đổi cỡ, vẫn focus và chép được", "false"],
   ["disabled", "boolean: khoá, mờ 50%, không kéo đổi cỡ", "false"],
-  ["rows", "number: số dòng tối thiểu (khi cần cao hơn mức tối thiểu của size)", "không có"],
+  ["rows", "number: số dòng tối thiểu, khi cần cao hơn mức tối thiểu của size", "không có"],
   ["onValueChange", "(value: string) => void: Base UI, gọi khi giá trị đổi", "không có"],
   ["className", 'string: "resize-none" để tắt kéo đổi cỡ', "không có"],
 ] as const
@@ -150,7 +150,7 @@ export default function TextareaPage() {
       figmaDiff={
         <>
           <li>Nhãn, gợi ý, bộ đếm không nằm trong Textarea (Figma showLabel, showHint, showCharacterCounter): dùng Field.</li>
-          <li>Chiều cao Figma là chiều cao tối thiểu; ô cao dần theo chữ (trình duyệt chưa hỗ trợ thì giữ chiều cao này và kéo tay).</li>
+          <li>Chiều cao Figma là chiều cao tối thiểu; ô cao dần theo chữ.</li>
           <li>Tay kéo là của trình duyệt (chỉ kéo dọc), không vẽ icon riêng như showResizeHandle.</li>
           <li>Không có prop state: hover, focus, khoá, chỉ đọc theo trạng thái thật của thẻ textarea.</li>
         </>

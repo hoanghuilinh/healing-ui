@@ -143,6 +143,10 @@ export default function DonutChartPage() {
       figmaDiff={
         <>
           <li>Tỉ lệ tính từ value, không phải nhập tay; tổng luôn là 100%.</li>
+          <li>
+            Chỉ một phần có số thì vòng liền, không có khe. Tổng bằng 0 thì còn
+            vòng trống màu xám, chữ ở giữa vẫn hiện.
+          </li>
           <ChartStateNote />
         </>
       }

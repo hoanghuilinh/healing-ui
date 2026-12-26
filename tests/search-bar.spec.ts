@@ -1,5 +1,8 @@
 import { expect, test } from "@playwright/test"
 
+import { hydrated } from "./hydrated"
+import { safariFocus } from "./safari-focus"
+
 test("Search bar: số đo Figma, Cancel, mũi tên, nút xoá", async ({ page }) => {
   await page.goto("/docs/components/search-bar")
   await page.waitForLoadState("networkidle")
@@ -25,4 +28,43 @@ test("Search bar: số đo Figma, Cancel, mũi tên, nút xoá", async ({ page }
   await android.getByRole("searchbox").click()
   await android.getByRole("button", { name: "Back" }).click()
   await expect(android.getByRole("button", { name: "Back" })).toHaveCount(0)
+})
+
+test("Search bar: Cancel bằng bàn phím thì focus ở lại khung tìm kiếm, Tab vào lại ô", async ({ page }) => {
+  await page.goto("/docs/components/search-bar")
+  await hydrated(page)
+  for (const [platform, name] of [
+    ["ios", "Cancel"],
+    ["android", "Back"],
+  ] as const) {
+    const bar = page.getByRole("search", { name: `Tìm trái cây (${platform})` })
+    const box = bar.getByRole("searchbox", { name: "Search" })
+    await box.fill("an")
+    const close = bar.getByRole("button", { name, exact: true })
+    await page.keyboard.press("Tab")
+    await close.focus()
+    await page.keyboard.press("Enter")
+    await expect(close).toHaveCount(0)
+    await expect(box).toHaveValue("")
+    await expect(bar).toBeFocused()
+    await page.keyboard.press("Tab")
+    await expect(box).toBeFocused()
+  }
+})
+
+test("Search bar: trên Safari, chạm Cancel vẫn xoá chữ và đóng thanh", async ({ page }) => {
+  await safariFocus(page)
+  await page.goto("/docs/components/search-bar")
+  await hydrated(page)
+  for (const [platform, name] of [
+    ["ios", "Cancel"],
+    ["android", "Back"],
+  ] as const) {
+    const bar = page.getByRole("search", { name: `Tìm trái cây (${platform})` })
+    const box = bar.getByRole("searchbox", { name: "Search" })
+    await box.fill("an")
+    await bar.getByRole("button", { name, exact: true }).click()
+    await expect(bar.getByRole("button", { name, exact: true })).toHaveCount(0)
+    await expect(box).toHaveValue("")
+  }
 })

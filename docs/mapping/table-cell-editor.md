@@ -46,3 +46,7 @@
 ## So ảnh
 
 14 trạng thái ở 1280, 768, 375, 320, sáng, tối và tương phản cao: khớp Figma (nền, viền, bo, bóng, chiều cao). Khi so thấy 91 đường kẻ, nền của set Figma vẽ ra trắng dù có gắn biến: đã gắn lại (CS-340).
+
+## Khi bị khoá (26/12/2026, Claude tự duyệt theo A13)
+
+- `TableCellTrigger` khoá: mờ 50%. Figma không vẽ trạng thái này: theo luật "disabled mờ 50% cả component" của Readme.

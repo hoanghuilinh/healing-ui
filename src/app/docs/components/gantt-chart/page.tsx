@@ -20,7 +20,11 @@ const ROOT = [
     "GanttTask[]: id, name, start, end (tính cả ngày), type, color, assignee, children",
     "",
   ],
-  ["start", "ngày đầu trục, làm tròn về đầu tuần", "tuần của việc sớm nhất"],
+  [
+    "start",
+    "ngày đầu trục, làm tròn về đầu tuần",
+    "tuần của việc sớm nhất, chưa có việc nào thì tuần này",
+  ],
   ["weeks", "số tuần hiện", "đủ tới việc muộn nhất"],
   [
     "expanded · defaultExpanded · onExpandedChange",
@@ -28,7 +32,11 @@ const ROOT = [
     "mở hết",
   ],
   ["label", "tiêu đề cột tên", '"Tasks"'],
-  ["today", "ngày của đường hôm nay", "ngày máy"],
+  [
+    "today",
+    "ngày của đường hôm nay",
+    "ngày trên máy người xem, qua nửa đêm thì đổi",
+  ],
   [
     "locale · weekStartsOn",
     "như Event calendar",

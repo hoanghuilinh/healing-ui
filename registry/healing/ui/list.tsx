@@ -4,7 +4,9 @@ import * as React from "react"
 import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 
+import { useKeepFocus } from "@/registry/healing/lib/tab-stops"
 import { cn } from "@/registry/healing/lib/utils"
+import { ButtonRoot } from "@/registry/healing/ui/button-root"
 
 // Figma: List item (15672:121). Bảng ánh xạ: docs/mapping/list.md. shadcn gọi Item; Healing gọi List (luật tên 2).
 // List là <ul role="list">, mỗi ListItem là <li>; dòng bấm được thì truyền render={<a href />} hoặc render={<button />}.
@@ -163,10 +165,12 @@ function ListItem({
   trailingActions,
   className,
   render,
+  ref,
   ...props
 }: ListItemProps) {
   const { size } = React.useContext(ListContext)
   const interactive = render !== undefined
+  const [own] = useKeepFocus(ref)
   const leadingCount = countActions(leadingActions)
   const trailingCount = countActions(trailingActions)
   const swipe = useSwipe(disabled ? 0 : leadingCount, disabled ? 0 : trailingCount)
@@ -174,6 +178,7 @@ function ListItem({
   const row = useRender({
     defaultTagName: "div",
     render,
+    ref: own,
     props: mergeProps<"div">(
       {
         ...({
@@ -272,14 +277,13 @@ const SWIPE_TONE = {
 }
 
 /** Nút lộ ra khi vuốt dòng (Figma .Swipe action): rộng 72, cao bằng dòng, icon 18 và nhãn. */
-function ListSwipeAction({ icon, label, tone = "gray", className, type = "button", ...props }: ListSwipeActionProps) {
+function ListSwipeAction({ icon, label, tone = "gray", className, ...props }: ListSwipeActionProps) {
   return (
-    <button
-      type={type}
+    <ButtonRoot
       data-slot="list-swipe-action"
       data-tone={tone}
       className={cn(
-        "flex h-full w-18 flex-col items-center justify-center gap-xxs text-xs font-medium outline-none focus-visible:inset-ring-2 focus-visible:inset-ring-current [&_svg]:size-[18px]",
+        "flex h-full w-18 flex-col items-center justify-center gap-xxs text-xs font-medium outline-none focus-visible:inset-ring-2 focus-visible:inset-ring-current data-disabled:cursor-not-allowed data-disabled:opacity-50 [&_svg]:size-[18px]",
         SWIPE_TONE[tone],
         className,
       )}
@@ -287,7 +291,7 @@ function ListSwipeAction({ icon, label, tone = "gray", className, type = "button
     >
       {icon}
       <span>{label}</span>
-    </button>
+    </ButtonRoot>
   )
 }
 

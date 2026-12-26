@@ -1,5 +1,7 @@
 import { expect, test, type Page } from "@playwright/test"
 
+import { hydrated } from "./hydrated"
+
 // Block marketing có hành vi riêng. Promo banner: Figma 1130:89371.
 
 // Giờ người xem cố định để đồng hồ đếm tới nửa đêm cho ra đúng số.
@@ -93,7 +95,7 @@ test("block promo-banner-01: email sai thì chưa gửi, gửi xong lời xác n
   page,
 }) => {
   await page.goto("/view/promo-banner-01")
-  await page.waitForLoadState("networkidle")
+  await hydrated(page)
   const banner = page.getByRole("region", { name: "Series A, floating" })
   const email = banner.getByRole("textbox", { name: "Email" })
   await email.fill("linh")

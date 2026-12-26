@@ -65,3 +65,8 @@ Claude tự duyệt theo A13. Figma Menu item 11546:537565 `showTrailing` có Sw
 ## Nhãn dài, màn hẹp (25/12/2026, Claude tự duyệt theo A13)
 
 - Menu không rộng hơn màn hình trừ 32 px: ở 320 px (hoặc phóng to 400%) khung 320 trước đây lòi ra ngoài. Nhãn dài xuống dòng cạnh icon, phím tắt giữ nguyên ở cuối dòng.
+
+## Khi bị khoá (26/12/2026, Claude tự duyệt theo A13)
+
+- Dòng khoá: trỏ hay nhấn chuột vào không có nền; đi bằng mũi tên tới thì vẫn có nền để biết đang đứng ở đâu. Context menu, Menubar dùng chung.
+- Khác shadcn: shadcn chặn chuột bằng `pointer-events-none`. Healing giữ con trỏ `not-allowed` và để `title` hay Tooltip nói lý do khoá vẫn hiện được.

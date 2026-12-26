@@ -36,7 +36,7 @@ Sửa file này trước, rồi mới code. Tách từ `docs/archive/healing-ui-
 - Chép component ra bản thứ hai để có biến thể mới. Thêm variant vào `cva` trong file gốc.
 - Mọi ngoại lệ phải ghi vào file này kèm lý do.
 - Ngoại lệ (11/12/2026, Button): `data-disabled:opacity-50` cho cả nút disabled (WCAG không đòi tương phản cho phần tử disabled; theo Figma). Icon trên nút nền đậm `opacity-60` (hover, active 70) theo Figma: icon đi kèm chữ nên chỉ trang trí, chữ vẫn đạt 4.5:1.
-- Khoá thì mờ một lần (25/12/2026): khung khoá đã `opacity-50` thì phần khoá bên trong (nút, ô màu, Select) không mờ thêm. Quy tắc nằm trong tokens (`dimOnce` ở `scripts/tokens-build.ts`), viết `disabled:opacity-50` như thường ở cả khung lẫn phần con. `opacity-*` dùng cho việc khác (hiện dần, icon 60% trên nút đậm) không bị đụng tới.
+- Khoá thì mờ một lần (25/12/2026, thêm phần màu 26/12/2026): khung khoá đã `opacity-50` thì phần khoá bên trong (nút, ô màu, Select, thẻ) không mờ thêm, và các token màu khoá bên trong (`text-disabled`, `fg-disabled`…) trả về màu thường. Quy tắc nằm trong tokens (`dimOnce` ở `scripts/tokens-build.ts`), viết `disabled:opacity-50` như thường ở cả khung lẫn phần con. `opacity-*` dùng cho việc khác (hiện dần, icon 60% trên nút đậm) không bị đụng tới. Cách làm đủ: B14.
 - Viền nút vẽ bằng lớp `::before` nằm trong nút (như stroke INSIDE của Figma), không dùng `border` (làm nút rộng thêm).
 
 ## B3. Ánh xạ Figma sang API component (đổi ở v03: theo Figma)
@@ -69,6 +69,11 @@ Figma là chuẩn cho tên component, property, giá trị (AI Guide spec 6 mụ
 - Đọc phần tử người dùng đưa vào (`render`, `icon`, `control`) thì qua `lib/element` (25/12/2026): `toElement`, `withDefaults`, `isLinkElement`. Phần tử tạo ở Server Component có lúc nằm trong vỏ "lazy", gọi thẳng `isValidElement`, `cloneElement` là sai tuỳ lần build (check:rules chặn). `React.Children.map`, `forEach`, `toArray` đã tự mở vỏ.
 - Nút mà chữ trên nút là giá trị (ngày, màu): tên đọc gồm cả nhãn và giá trị. Thẻ label hoặc `aria-label` trên nút thay mất chữ của nút.
 - Câu hướng dẫn theo loại màn hình: `pointer-fine:` ("Hover…") và cảm ứng ("Tap…").
+- `role="toolbar"` là lời hứa có phím mũi tên và một điểm dừng Tab cho cả hàng (26/12/2026). Hàng nút biết trước nội dung: dùng Toolbar. Khe nhận nội dung bất kỳ (thao tác của tin): `onKeyDown` gọi `toolbarKeys` của `lib/tab-stops` sau hàm của nơi dùng. Còn lại: `role="group"` (check:rules chặn).
+- Bấm bằng bàn phím mà nút bị khoá hay biến mất thì focus không được rơi về đầu trang (26/12/2026). Nút trong component vẽ qua `ButtonRoot` (`ui/button-root`), không viết thẻ `<button>` riêng: nền chung này giữ focus lúc nút bị khoá và đưa focus sang điểm dừng gần nhất lúc nút biến mất hay bị ẩn. Control khác mà bấm xong có thể biến mất (Checkbox, Switch, dòng của List) thì gắn ref của `useKeepFocus` (`lib/tab-stops`). `check:rules` chặn thẻ `<button>`; nút chỉ đổi trạng thái tại chỗ thì xem xong mới thêm tệp vào `BUTTON_STAYS`. Tình huống mới thêm vào `/review/keep-focus` và `tests/keep-focus.spec.ts`.
+- Nơi dùng chỉ tự chuyển focus khi có chỗ hợp hơn điểm dừng gần nhất, ví dụ ô nhập sau khi gửi tin. Cả khung nhìn đổi (bước mới, trang kết quả) thì đưa focus tới tiêu đề mới.
+- Safari không đưa focus vào nút, link, checkbox khi bấm chuột hay chạm, trừ khi phần tử có `tabindex` (`ButtonRoot` có sẵn). Nút chỉ hiện lúc ô bên cạnh có focus sẽ biến mất trước khi nhận cú chạm. Gặp loại này thì thử bằng `safariFocus(page)` của `tests/safari-focus.ts` (26/12/2026).
+- `finalFocus` của khung nổi viết dạng hàm và hỏi `focusIsFree()` của `lib/tab-stops` trước (check:rules chặn). Khung đóng mất vài trăm mili giây; trong lúc đó người dùng đã bấm sang ô khác thì không được kéo focus về (26/12/2026).
 - Bài học từ Healing Icons viết cho Radix; với Base UI phải kiểm lại bằng axe, không chép nguyên cách sửa:
   - Tabs: mọi tab phải có panel tương ứng để `aria-controls` đúng (Radix cần `forceMount`; Base UI kiểm tra prop tương đương).
   - Nút bật tắt trong Popover dùng `aria-pressed`, không `role="radio"`.
@@ -150,3 +155,47 @@ Hai bố cục (rộng, hẹp) của component lớn:
 - Khung đổi theo màn (khung nổi trên máy tính, ngăn kéo trên điện thoại): giữ một nút mở duy nhất, chỉ đổi khung, chọn khung lúc bấm bằng `matchesMedia` (`lib/media-query`). Đổi cả cây theo `useMediaQuery` thì nút bị dựng lại sau khi JavaScript chạy: mất lần bấm sớm, mất focus (mẫu: Date picker `presentation="auto"`).
 - Sự kiện React đi qua portal: vùng nghe bấm, phím hoặc kéo của nội dung bên trong (nhãn, ô có addon, Carousel, hàng vuốt) phải bỏ qua sự kiện từ khung nổi mở ra ở trong đó, bằng `event.currentTarget.contains(event.target)`. Phím mũi tên thuộc về component bên trong trước: nghe ở pha nổi lên và bỏ qua khi `event.defaultPrevented`. `tests/nested-events.spec.ts` giữ việc này.
 - Component mới có hover, kéo hoặc khung nổi thì thêm một ca vào `tests/touch.spec.ts`.
+
+## B11. Hôm nay, giờ hiện tại (26/12/2026, Claude tự duyệt theo A13)
+
+Máy chủ không biết hôm nay của người xem: trang tĩnh có khi dựng từ hôm trước, máy chủ có khi ở múi giờ khác. HTML từ máy chủ không được đoán.
+
+- Hỏi ngày, giờ chỉ qua `lib/today` (item `today`): `useToday(todayProp)`, `useNow(nowProp)` trả null trong HTML từ máy chủ rồi theo máy người xem, tự đổi qua nửa đêm; `readToday()` cho hàm xử lý sự kiện. `new Date()`, `Date.now()` trong component là lỗi của `check:rules`: Next (Cache Components) để một chỗ trống trong HTML ở đúng chỗ đó, bọc `Suspense` chỉ giấu lỗi.
+- Phần không phụ thuộc hôm nay (nút mở, giá trị đang chọn, tên thứ, trục giờ, lưới, tháng được truyền vào) có đủ trong HTML và dùng được ngay. Không vẽ khung chờ, không khoá nút.
+- Phần theo hôm nay để trống nhưng đúng cỡ: vẽ bằng `ANY_DAY` rồi ẩn bằng `invisible`. Tên đọc (`aria-label`, chữ `sr-only`, `aria-labelledby`) bỏ hẳn, không để trình đọc màn hình đọc một ngày giả.
+- Ngày đang xem nhận hôm nay một lần rồi đứng yên: qua nửa đêm chỉ dấu hôm nay sang ngày mới, tháng đang xem không tự nhảy.
+- Nơi dùng truyền `today`, `now`, `date` thì có đủ lịch ngay từ máy chủ và component không xem đồng hồ nữa.
+- Component mới có hôm nay thì thêm một ca vào `/review/today`. `tests/today.spec.ts` kiểm không trang nào còn chỗ trống, hai múi giờ, nửa đêm, và phần đã hiện không nhích đi đâu khi trang chạy.
+
+## B12. Trình duyệt tối thiểu (26/12/2026, Claude tự duyệt theo A13)
+
+Safari và iOS 16.4, Chrome và Edge 120, Firefox 128. Safari và Firefox là mức của Tailwind v4 (Base UI cũng lấy Safari 16.4). Chrome lấy 120 vì `subgrid` (117), `float: inline-start` (118), `mask` không tiền tố (120); Chrome tự cập nhật nên không viết cách vòng cho bản cũ hơn.
+
+- Hàm của trình duyệt: chỉ dùng hàm có từ các bản trên. `check:rules` chặn những tên hay gặp (`checkVisibility`, `URL.canParse`, `scrollend`, Popover API…). Tên khác thì tra trước ở caniuse.com hoặc MDN.
+- CSS mới hơn dùng được khi thiếu nó nội dung và thao tác vẫn đủ (`text-balance`, `starting:`). Thiếu mà mất chữ hoặc vỡ bố cục thì phải có cách dự phòng:
+  - Ô cao theo chữ: `field-sizing-content` đi cùng `useFieldSizing(ref)` của `lib/field-sizing` (Safari 26.2, Firefox 152 mới có). `rows` đi qua `rowsStyle`, vì ô cao theo chữ thì trình duyệt bỏ qua thuộc tính này.
+  - Ẩn thanh cuộn: `[scrollbar-width:none] [&::-webkit-scrollbar]:hidden` (Safari 18.2 mới hiểu lớp đầu).
+- Thử bằng cách giả làm trình duyệt cũ rồi so với trình duyệt mới: `tests/field-sizing.spec.ts` tắt `field-sizing` ở cả CSS lẫn `CSS.supports`, chiều cao từng ô phải bằng nhau.
+
+## B13. Dữ liệu trống hoặc chỉ một phần tử (26/12/2026, Claude tự duyệt theo A13)
+
+Đang tải, tài khoản mới, lọc không ra kết quả: component nhận danh sách rất hay gặp mảng rỗng, một phần tử, toàn số 0. Không hỏng là chưa đủ, hình vẽ ra phải đúng nghĩa.
+
+- Khung nổi, cột, danh sách trống thì có một câu ("No options", "No times available") với `role="status"`, không để khung trống.
+- Nút không có gì để làm thì không hiện: chuyển slide khi chỉ có một slide, chuyển view khi chỉ có một view. Nút chỉ tạm khoá (đang ở trang cuối) thì vẫn hiện và mờ đi.
+- Thanh, vòng, thang đo: còn rãnh màu trung tính. Không chia cho 0, không để `NaN` lọt vào CSS.
+- Biểu đồ: số thiếu khác số 0 (không vẽ gì, không nối). Điểm đứng một mình vẫn phải thấy. Số nguyên thì mốc trục nguyên. Chưa có dữ liệu thì để Chart card `state="empty"` nói.
+- Giá trị mặc định tính theo thang và danh sách được truyền vào, không viết cứng (vùng của Meter theo phần trăm, `defaultView` lấy view đầu tiên).
+- Component mới nhận danh sách thì thêm ca vào `/review/empty-data`: không có gì, một phần tử, và ca riêng của nó (toàn số 0, ô trống). `tests/empty-data.spec.ts` tự kiểm trang này. Xem cả ảnh: phép quét `NaN` và lỗi chỉ thấy 1 trong 16 chỗ sai, 15 chỗ còn lại chỉ nhìn mới thấy.
+
+## B14. Trạng thái khoá (26/12/2026, Claude tự duyệt theo A13)
+
+Component nhận `disabled` thì phải trông khoá, và trỏ hay nhấn vào không đổi gì. Luật trong Figma (Readme): mờ 50% cả component, một lần.
+
+- Mặc định: `opacity-50` và `cursor-not-allowed` ở phần ngoài cùng; chữ, icon bên trong giữ màu thường. Chip, Tag, Time slot, List item, File upload vẽ bằng màu khoá (`text-disabled`, `bg-disabled`) vì Figma vẽ vậy, không mờ thêm. Figma không vẽ trạng thái khoá thì theo mặc định.
+- Nút bị khoá có ba dạng: `disabled` thật; `aria-disabled` cộng `data-disabled` khi đang giữ focus (B4); và hai thuộc tính đó ở nút trong Toolbar, nơi nút khoá vẫn nhận focus. Component dựng trên `ButtonRoot`, Base UI thì viết `data-disabled:` cho mọi thứ, kể cả `cursor-not-allowed`; `disabled:` chỉ dùng cho thẻ `<button>` viết thẳng. Kiểm phần tử thật sự mang thuộc tính nào: có phần của Base UI không bao giờ có `disabled` (trigger của Navigation menu).
+- Biến thể `data-*` của dự án không cộng độ ưu tiên, nên `data-disabled:X` thua `hover:X`. Mỗi class `hover:`, `active:` cần một class trả về: `data-disabled:hover:<giá trị lúc thường>`, hoặc `data-disabled:hover-off` khi màu trỏ là màu của control. Phần tử con nơi dùng không chạm tới thì đặt điều kiện ngay ở class trỏ: `not-group-data-disabled/<tên>:group-hover/<tên>:`.
+- Dòng khoá trong menu, danh sách: chuột trỏ vào không có nền, mũi tên tới thì vẫn có nền để biết đang đứng ở đâu. Không dùng `pointer-events-none`: mất con trỏ `not-allowed` và mất chỗ nói lý do khoá.
+- Con trỏ là `not-allowed` trên cả mặt khung khoá, không chỉ trên ô nhập: icon, chữ đặt cạnh ô (addon) cũng phải theo, kể cả khi chỉ ô bên trong bị khoá.
+- `text-disabled` trùng màu `text-quaternary` ở giao diện sáng: chỉ đổi màu chữ thì không ai thấy là khoá.
+- Component mới nhận `disabled` thì thêm một ca vào `src/app/review/locked/cases.tsx`. `tests/locked.spec.ts` tự so bản khoá với bản thường: trông khác, trỏ, nhấn, giữ ngón tay không đổi, đang giữ focus hay nằm trong Toolbar vẫn trông như đã khoá, không chữ nào mờ hai lần, không chỗ nào trong khung còn con trỏ bàn tay hay gõ chữ.

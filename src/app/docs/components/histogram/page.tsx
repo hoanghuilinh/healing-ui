@@ -1,6 +1,10 @@
 import type { Metadata } from "next"
 
-import { AxisChartNotes, ChartStateNote } from "@/components/ChartDocNotes"
+import {
+  AxisChartNotes,
+  AxisTicksNote,
+  ChartStateNote,
+} from "@/components/ChartDocNotes"
 import { HistogramBinsDemo, HistogramDemo } from "@/components/ChartStatDemos"
 import { ComparisonList } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
@@ -113,6 +117,7 @@ export default function HistogramPage() {
             Trên hình chỉ đánh dấu trung bình; trung vị và khoảng nhiều nhất đọc
             được ở bảng dữ liệu.
           </li>
+          <AxisTicksNote />
           <ChartStateNote />
         </>
       }

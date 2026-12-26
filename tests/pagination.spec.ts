@@ -55,13 +55,13 @@ test("pagination: nhóm nút liền, nâng cao", async ({ page }) => {
   const prev = group.getByRole("button", { name: "Previous" })
   // Figma .Pagination button group base: cao 36, khoá thì mờ 50%, chữ có lề 2 như Button (Previous rộng 111 ở Figma).
   await expect(prev).toHaveCSS("height", "36px")
-  await expect(prev).toHaveAttribute("aria-disabled", "true")
+  await expect(prev).toBeDisabled()
   await expect(prev).toHaveCSS("opacity", "0.5")
   const one = group.getByRole("button", { name: "Page 1", exact: true })
   await expect(one).toHaveCSS("width", "36px")
   await group.getByRole("button", { name: "Next" }).click()
   await expect(group.getByRole("button", { name: "Page 2", exact: true })).toHaveAttribute("aria-current", "page")
-  await expect(prev).not.toHaveAttribute("aria-disabled", "true")
+  await expect(prev).toBeEnabled()
 
   const adv = page.getByRole("navigation", { name: "Pagination (nâng cao)" })
   // Ô số xs (32), nút icon sm (36).

@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Inline field" }
 const FIELD_PROPS = [
   ["label", "nhãn trong ô, là thẻ label thật nối với ô giá trị", ""],
   ["size", "xs (cao 32, Text sm) · sm (36, Text sm) · md (40, Text md)", "xs"],
-  ["disabled", "khoá cả ô: cả ô mờ 50%, chữ text-disabled, nút số và ô màu khoá theo; Field, FieldSet khoá thì khoá theo", "false"],
+  ["disabled", "khoá cả ô: cả ô mờ 50%, nút số và ô màu khoá theo; Field, FieldSet khoá thì khoá theo", "false"],
   ["children", "một phần giá trị: InlineFieldInput, InlineFieldNumber, InlineFieldColor, hoặc Select có InlineFieldSelectTrigger", ""],
 ] as const
 const INPUT_PROPS = [["...props", "như thẻ input (value, defaultValue, onChange, placeholder)", ""]] as const
@@ -89,7 +89,7 @@ export default function InlineFieldPage() {
             </div>
           </Section>
 
-          <Section level={3} id="disabled" title="Disabled" note="Cả ô mờ 50% như Figma, chữ text-disabled, nút số khoá.">
+          <Section level={3} id="disabled" title="Disabled" note="Cả ô mờ 50% như Figma, nút số khoá.">
             <div className="flex w-full max-w-80 flex-col gap-md">
               <InlineField label="Radius" disabled>
                 <InlineFieldNumber defaultValue={8} />

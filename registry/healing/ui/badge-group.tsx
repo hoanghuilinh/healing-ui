@@ -10,6 +10,7 @@ import {
   ONE_LINE,
   SHARE_ROW,
 } from "@/registry/healing/lib/inline-text"
+import { useKeepFocus } from "@/registry/healing/lib/tab-stops"
 import { cn } from "@/registry/healing/lib/utils"
 import { Badge } from "@/registry/healing/ui/badge"
 import { Dot } from "@/registry/healing/ui/dot"
@@ -57,8 +58,10 @@ function BadgeGroup({
   showIcon = true,
   href,
   render,
+  ref,
   ...props
 }: BadgeGroupProps) {
+  const [own] = useKeepFocus(ref)
   const modern = type === "badge-modern"
   const sizes = SIZE[size]
 
@@ -143,11 +146,13 @@ function BadgeGroup({
   const element = useRender({
     defaultTagName: href ? "a" : "button",
     render,
+    ref: own,
     props: mergeProps(
       {
         "data-slot": "badge-group",
         className: cn(
           "inline-flex w-fit max-w-full items-center gap-md font-medium whitespace-nowrap inset-ring transition-colors duration-100 outline-none hover:forced-hover motion-reduce:transition-none",
+          "disabled:cursor-not-allowed disabled:opacity-50",
           sizes.box,
           PAD[badge][type][size],
           TYPE[type],

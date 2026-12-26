@@ -42,3 +42,8 @@ Vấn đề: ô "Storage used" của app-shell-01, cột "License use" của dat
 - Tương phản cao: rãnh có viền, đoạn tô giữ màu vùng (màu là dữ liệu). Viết từ phải sang trái: đầy từ bên phải.
 - Test đo rãnh, đoạn tô, vạch mục tiêu, màu theo vùng, chữ đọc, phải sang trái, tương phản cao (11 phép phá đều bị bắt).
 - Nơi đã chuyển: app-shell-01, data-table-03, công thức Context, bản xem trước của trang Create. metric-card-04 (tiến độ tới mục tiêu tháng) giữ Progress.
+
+## Dữ liệu trống hoặc chỉ một phần tử (26/12/2026, Claude tự duyệt theo A13)
+
+- Vùng mặc định tính theo phần trăm của thang (40, 70, 100%). Trước đây là số 40, 70, 100 cố định, nên `max={10}` thì cả cung thành một màu.
+- Vùng cuối chưa tới `max` thì phần còn lại là rãnh trống. Vùng không có bề rộng thì không ghi tên, tên không đè lên nhau.

@@ -13,6 +13,7 @@ import {
   SENDERS,
   SHORTCUTS,
 } from "@/registry/healing/blocks/chat-03/components/ticket"
+import { focusIsFree } from "@/registry/healing/lib/tab-stops"
 import { Attachment, Attachments } from "@/registry/healing/ui/attachment"
 import { Button } from "@/registry/healing/ui/button"
 import { CloseButton } from "@/registry/healing/ui/close-button"
@@ -188,7 +189,11 @@ export function TicketReply({
           >
             Shortcuts
           </MenuTrigger>
-          <MenuContent align="end" className="w-80" finalFocus={inputRef}>
+          <MenuContent
+            align="end"
+            className="w-80"
+            finalFocus={() => focusIsFree() && inputRef.current}
+          >
             <MenuGroup>
               <MenuLabel>Insert a saved reply</MenuLabel>
               {SHORTCUTS.map(({ title, text: snippet }) => (

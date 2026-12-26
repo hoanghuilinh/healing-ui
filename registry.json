@@ -238,6 +238,18 @@
       ]
     },
     {
+      "name": "today",
+      "type": "registry:lib",
+      "title": "Today",
+      "description": "Hook useToday, useNow: hôm nay và giờ hiện tại theo máy của người xem, qua nửa đêm thì đổi. Trong HTML từ máy chủ là null, nên trang tĩnh dựng từ hôm trước không hiện sai ngày. Calendar, Date picker, Time slot picker, Event calendar, Day planner, Resource schedule, Gantt chart dùng.",
+      "files": [
+        {
+          "path": "registry/healing/lib/today.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "scroll-focus",
       "type": "registry:lib",
       "title": "Scroll focus",
@@ -245,6 +257,18 @@
       "files": [
         {
           "path": "registry/healing/lib/scroll-focus.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "tab-stops",
+      "type": "registry:lib",
+      "title": "Tab stops",
+      "description": "Các phần tử phím Tab dừng được trong một khung; phím mũi tên cho hàng nút role=\"toolbar\" có nội dung tuỳ ý; giữ focus khi nút đang bấm bị khoá hay biến mất; khung nổi đang đóng không giật focus khỏi ô người dùng vừa bấm. Mọi nút của Healing UI, Link, Checkbox, Switch, List, Sidebar, Field, Tour, Date picker, Message dùng.",
+      "files": [
+        {
+          "path": "registry/healing/lib/tab-stops.ts",
           "type": "registry:lib"
         }
       ]
@@ -282,6 +306,19 @@
       "files": [
         {
           "path": "registry/healing/lib/field-scope.tsx",
+          "type": "registry:lib"
+        }
+      ],
+      "registryDependencies": ["@healing/tab-stops"]
+    },
+    {
+      "name": "field-sizing",
+      "type": "registry:lib",
+      "title": "Field sizing",
+      "description": "Textarea cao theo chữ ở trình duyệt chưa có field-sizing của CSS (Safari trước 26.2, Firefox trước 152). Textarea, Input group, Prompt input, Editable heading dùng.",
+      "files": [
+        {
+          "path": "registry/healing/lib/field-sizing.ts",
           "type": "registry:lib"
         }
       ]
@@ -399,7 +436,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/inline-text",
-        "@healing/labels"
+        "@healing/labels",
+        "@healing/tab-stops"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/link",
       "files": [
@@ -635,7 +673,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/inline-text",
-        "@healing/field-scope"
+        "@healing/field-scope",
+        "@healing/labels"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/select",
       "files": [
@@ -755,7 +794,8 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/field-scope"
+        "@healing/field-scope",
+        "@healing/tab-stops"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/switch",
       "files": [
@@ -818,7 +858,8 @@
         "@healing/tokens",
         "@healing/labels",
         "@healing/avatar",
-        "@healing/tooltip"
+        "@healing/tooltip",
+        "@healing/button"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/avatar-group",
       "files": [
@@ -870,7 +911,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/labels",
-        "@healing/field-scope"
+        "@healing/field-scope",
+        "@healing/button"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/number-input",
       "files": [
@@ -1058,7 +1100,8 @@
         "@healing/badge",
         "@healing/close-button",
         "@healing/field-scope",
-        "@healing/media-query"
+        "@healing/media-query",
+        "@healing/button"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/chip",
       "files": [
@@ -1187,7 +1230,8 @@
         "@healing/drawer",
         "@healing/tooltip",
         "@healing/media-query",
-        "@healing/element"
+        "@healing/element",
+        "@healing/tab-stops"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/sidebar",
       "files": [
@@ -1244,7 +1288,8 @@
         "@healing/popover",
         "@healing/select",
         "@healing/toolbar",
-        "@healing/field-scope"
+        "@healing/field-scope",
+        "@healing/tab-stops"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/rich-text-editor",
       "files": [
@@ -1385,7 +1430,8 @@
         "@healing/tree",
         "@healing/tree-drag",
         "@healing/kbd",
-        "@healing/menu"
+        "@healing/menu",
+        "@healing/tab-stops"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/tree-view",
       "files": [
@@ -1428,7 +1474,8 @@
         "@healing/labels",
         "@healing/resizable-layout",
         "@healing/scroll-focus",
-        "@healing/menu"
+        "@healing/menu",
+        "@healing/tab-stops"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/resizable",
       "files": [
@@ -1450,7 +1497,8 @@
         "@healing/labels",
         "@healing/button",
         "@healing/close-button",
-        "@healing/media-query"
+        "@healing/media-query",
+        "@healing/tab-stops"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/tour",
       "files": [
@@ -1514,7 +1562,8 @@
         "@healing/button-utility",
         "@healing/select",
         "@healing/field-scope",
-        "@healing/time"
+        "@healing/time",
+        "@healing/today"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/calendar",
       "files": [
@@ -1654,7 +1703,8 @@
         "@healing/button-group",
         "@healing/icon-button",
         "@healing/popover",
-        "@healing/segmented-control"
+        "@healing/segmented-control",
+        "@healing/today"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/event-calendar",
       "files": [
@@ -1676,7 +1726,8 @@
         "@healing/labels",
         "@healing/time-slot",
         "@healing/field-scope",
-        "@healing/time"
+        "@healing/time",
+        "@healing/today"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/time-slot-picker",
       "files": [
@@ -1695,7 +1746,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/inline-text",
-        "@healing/labels"
+        "@healing/labels",
+        "@healing/today"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/day-planner",
       "files": [
@@ -1716,7 +1768,9 @@
         "@healing/tokens",
         "@healing/inline-text",
         "@healing/labels",
-        "@healing/scroll-focus"
+        "@healing/scroll-focus",
+        "@healing/today",
+        "@healing/button"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/resource-schedule",
       "files": [
@@ -2237,7 +2291,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/inline-text",
-        "@healing/chart-base"
+        "@healing/chart-base",
+        "@healing/button"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/bar-list",
       "files": [
@@ -2352,7 +2407,8 @@
         "@healing/tokens",
         "@healing/inline-text",
         "@healing/labels",
-        "@healing/scroll-focus"
+        "@healing/scroll-focus",
+        "@healing/today"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/gantt-chart",
       "files": [
@@ -2409,7 +2465,9 @@
         "@healing/field-scope",
         "@healing/time",
         "@healing/visible-area",
-        "@healing/media-query"
+        "@healing/media-query",
+        "@healing/today",
+        "@healing/tab-stops"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/date-picker",
       "files": [
@@ -2431,7 +2489,8 @@
         "@healing/tokens",
         "@healing/labels",
         "@healing/color",
-        "@healing/field-scope"
+        "@healing/field-scope",
+        "@healing/button"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/color-picker",
       "files": [
@@ -2517,7 +2576,8 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/field-scope"
+        "@healing/field-scope",
+        "@healing/tab-stops"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/checkbox",
       "files": [
@@ -2564,7 +2624,8 @@
         "@healing/button",
         "@healing/icon-button",
         "@healing/textarea",
-        "@healing/field-scope"
+        "@healing/field-scope",
+        "@healing/field-sizing"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/input-group",
       "files": [
@@ -2583,7 +2644,8 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/field-scope"
+        "@healing/field-scope",
+        "@healing/field-sizing"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/textarea",
       "files": [
@@ -6182,7 +6244,8 @@
         "@healing/tokens",
         "@healing/labels",
         "@healing/button",
-        "@healing/button-utility"
+        "@healing/button-utility",
+        "@healing/tab-stops"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/assistant-message",
       "files": [
@@ -6202,7 +6265,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/labels",
-        "@healing/icon-button"
+        "@healing/icon-button",
+        "@healing/field-sizing"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/prompt-input",
       "files": [
@@ -6222,7 +6286,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/labels",
-        "@healing/field-scope"
+        "@healing/field-scope",
+        "@healing/button"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/search-bar",
       "files": [
@@ -6370,7 +6435,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/inline-text",
-        "@healing/labels"
+        "@healing/labels",
+        "@healing/button"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/property-field",
       "files": [
@@ -6413,7 +6479,8 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/labels"
+        "@healing/labels",
+        "@healing/field-sizing"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/editable-heading",
       "files": [
@@ -6451,7 +6518,9 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/labels"
+        "@healing/labels",
+        "@healing/tab-stops",
+        "@healing/button"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/message",
       "files": [
@@ -6470,7 +6539,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/labels",
-        "@healing/icon-button"
+        "@healing/icon-button",
+        "@healing/button"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/bubble",
       "files": [
@@ -6486,7 +6556,12 @@
       "type": "registry:ui",
       "title": "List",
       "description": "Danh sách đối tượng: List (size sm, md), ListItem (render a hoặc button, selected, disabled), ListItemMedia, ListItemContent, ListItemTitle, ListItemDescription, ListItemValue, ListItemActions.",
-      "registryDependencies": ["@healing/utils", "@healing/tokens"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/tab-stops"
+      ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/list",
       "files": [
         {
@@ -6510,7 +6585,8 @@
         "@healing/close-button",
         "@healing/featured-icon",
         "@healing/link",
-        "@healing/progress"
+        "@healing/progress",
+        "@healing/button"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/toast",
       "files": [
@@ -6554,7 +6630,8 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/labels"
+        "@healing/labels",
+        "@healing/button"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/tag",
       "files": [
@@ -6659,7 +6736,8 @@
         "@healing/inline-text",
         "@healing/labels",
         "@healing/spinner",
-        "@healing/element"
+        "@healing/element",
+        "@healing/tab-stops"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/button",
       "files": [
@@ -6709,7 +6787,8 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/inline-text"
+        "@healing/inline-text",
+        "@healing/button"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/button-group",
       "files": [
@@ -6819,7 +6898,8 @@
         "@healing/tokens",
         "@healing/inline-text",
         "@healing/labels",
-        "@healing/dot"
+        "@healing/dot",
+        "@healing/button"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/badge",
       "files": [
@@ -6844,7 +6924,8 @@
         "@healing/tokens",
         "@healing/inline-text",
         "@healing/badge",
-        "@healing/dot"
+        "@healing/dot",
+        "@healing/tab-stops"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/badge-group",
       "files": [
@@ -14640,7 +14721,8 @@
         "@healing/skeleton",
         "@healing/table",
         "@healing/toast",
-        "@healing/toolbar"
+        "@healing/toolbar",
+        "@healing/tab-stops"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/data-table#data-table-01",
       "files": [
@@ -16464,7 +16546,8 @@
         "@healing/marker",
         "@healing/menu",
         "@healing/message-scroller",
-        "@healing/popover"
+        "@healing/popover",
+        "@healing/tab-stops"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/chat#chat-01",
       "files": [
@@ -16589,7 +16672,8 @@
         "@healing/close-button",
         "@healing/menu",
         "@healing/message",
-        "@healing/textarea"
+        "@healing/textarea",
+        "@healing/tab-stops"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/chat#chat-03",
       "files": [
