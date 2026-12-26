@@ -2,6 +2,7 @@ import { expect, test, type Locator, type Page } from "@playwright/test"
 
 import { background, token } from "./colors"
 import { hydrated } from "./hydrated"
+import { takeNext } from "./taken-key"
 
 // Thanh bên sidebar-01 đến 06 (Figma Sidebar 18273:24635), thẻ nổi bật sidebar-card-01 đến 13 (.Nav featured card 1157:90307) và bản
 // thẻ nổi ở /review/sidebar-floating. Component Sidebar: sidebar.spec.ts, sidebar-rail.spec.ts.
@@ -252,6 +253,9 @@ test("sidebar: bảng tìm mở đóng bằng Ctrl K, gõ tên nhóm ra các tra
     )
     await expect(input, keys).toHaveCount(0)
   }
+  // Ô khác trong trang đã dùng Ctrl K (ô tìm riêng của một bảng) thì bảng tìm không mở; lần bấm sau mới mở.
+  await takeNext(page, "k")
+  await page.keyboard.press("Control+k")
   await page.keyboard.press("Control+k")
   await expect(input).toBeFocused()
   await expect(page.locator("body")).toHaveAttribute("data-kept", "true")
@@ -329,12 +333,15 @@ test("sidebar: bấm chỗ nào trên thẻ tài khoản cũng mở menu, đổi
   // Focus về thẻ khi menu đóng xong: chờ nó rồi mới gõ phím.
   await expect(menu).toHaveCount(0)
   await expect(card).toBeFocused()
-  // Esc trong menu mở từ cột chỉ đóng menu, không trả focus về nút của nhóm.
+  // Esc trong menu mở từ cột chỉ đóng menu, không trả focus về nút của nhóm. Ctrl B trong menu không đóng cột: menu mất chỗ đứng, đóng menu
+  // xong focus cũng mất theo.
   await page.keyboard.press("Enter")
   await expect(menu).toBeVisible()
+  await page.keyboard.press("Control+b")
   await page.keyboard.press("Escape")
   await expect(menu).toHaveCount(0)
   await expect(card).toBeFocused()
+  await expect(column(page, "Dashboard")).toBeVisible()
 })
 
 test("sidebar-06: đổi không gian làm việc thì về trang đầu; tên hiện ở tooltip, ngăn kéo có menu ghi tên", async ({

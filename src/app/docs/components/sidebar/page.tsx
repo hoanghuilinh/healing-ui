@@ -19,7 +19,7 @@ export const metadata: Metadata = { title: "Sidebar" }
 const PROVIDER_PROPS = [
   ["defaultOpen", "mở rộng lúc đầu (không điều khiển)", "true"],
   ["open, onOpenChange", "mở rộng hay thu gọn (điều khiển)", ""],
-  ["keyboardShortcut", "phím Ctrl hoặc ⌘ + B; tắt khi trang có nhiều SidebarProvider", "true"],
+  ["keyboardShortcut", "phím Ctrl hoặc ⌘ + B; ô soạn thảo đã dùng phím này để in đậm thì thanh đứng yên; tắt khi trang có nhiều SidebarProvider", "true"],
   ["drawerBelow", "màn hẹp hơn mốc này thì thanh bên thành ngăn kéo: tablet (768) · desktop (1024, khi nội dung cần trọn bề ngang máy tính bảng)", "tablet"],
 ] as const
 

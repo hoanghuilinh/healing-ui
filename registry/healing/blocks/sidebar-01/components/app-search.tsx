@@ -78,7 +78,8 @@ export function AppSearch({ items = ALL_ITEMS, children }: AppSearchProps) {
 
   React.useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key.toLowerCase() !== "k") return
+      // Ô nào trong trang đã dùng phím này thì thôi, ví dụ ô tìm riêng của một bảng.
+      if (event.defaultPrevented || event.key.toLowerCase() !== "k") return
       if (!event.metaKey && !event.ctrlKey) return
       if (event.shiftKey || event.altKey) return
       event.preventDefault()

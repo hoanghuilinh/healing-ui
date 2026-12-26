@@ -112,6 +112,8 @@ function SidebarProvider({
   React.useEffect(() => {
     if (!keyboardShortcut) return
     const onKey = (e: KeyboardEvent) => {
+      // Phím đã có nơi khác dùng, ví dụ Ctrl+B in đậm trong ô soạn thảo.
+      if (e.defaultPrevented) return
       if (e.key.toLowerCase() === SHORTCUT && (e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey) {
         e.preventDefault()
         toggleSidebar()

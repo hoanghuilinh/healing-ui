@@ -146,12 +146,15 @@ export function SidebarColumn({
         id={id}
         aria-label={section?.title}
         onKeyDown={(event) => {
-          // Phím bấm trong menu mở từ cột (thẻ tài khoản) là của menu.
-          if (!event.currentTarget.contains(event.target as Node)) return
-          // Esc, hoặc phím tắt đóng cột: về lại nút của nhóm này ở thanh thứ nhất.
           const closing =
             (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "b"
           if (event.key !== "Escape" && !closing) return
+          // Đang ở trong menu mở từ cột (thẻ tài khoản): phím là của menu, cột không đóng kẻo menu mất chỗ đứng.
+          if (!event.currentTarget.contains(event.target as Node)) {
+            if (closing) event.preventDefault()
+            return
+          }
+          // Esc, hoặc phím tắt đóng cột: về lại nút của nhóm này ở thanh thứ nhất.
           document
             .querySelector<HTMLElement>(
               `[aria-controls="${id}"][aria-expanded="true"]`

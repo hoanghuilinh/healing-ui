@@ -54,6 +54,8 @@ export function SiteSearch({ extra = [] }: { extra?: readonly SearchItem[] }) {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      // Ví dụ trong trang có phím riêng (⌘⇧K của Command menu); ô nào đã dùng phím này rồi thì thôi.
+      if (e.defaultPrevented || e.shiftKey || e.altKey) return
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault()
         setQuery("")

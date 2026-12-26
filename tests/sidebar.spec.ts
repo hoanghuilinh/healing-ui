@@ -2,6 +2,8 @@ import { expect, test, type Locator, type Page } from "@playwright/test"
 
 import { background, textColor, token } from "./colors"
 import { hydrated } from "./hydrated"
+import { settled } from "./settled"
+import { takeNext } from "./taken-key"
 
 // Hành vi Sidebar: rộng 280, thu gọn 68 bằng nút và Ctrl+B, mục cao 36, active aria-current, tooltip khi thu gọn,
 // nhóm con mở đóng, mục con active có đường brand 2 px; mobile là ngăn kéo. Số đo: docs/mapping/sidebar.md.
@@ -59,6 +61,11 @@ test("sidebar: rộng 280, mục 36, active, thu gọn 68 có tooltip, nhóm con
   await page.keyboard.press("ControlOrMeta+b")
   await expect.poll(async () => (await nav.boundingBox())?.width).toBe(68)
   await expect(inbox).toBeFocused()
+  // Ô soạn thảo đã dùng Ctrl+B để in đậm thì thanh đứng yên; lần bấm sau mới mở.
+  await takeNext(page, "b")
+  await page.keyboard.press("ControlOrMeta+b")
+  await page.keyboard.press("ControlOrMeta+b")
+  await expect.poll(async () => (await nav.boundingBox())?.width).toBe(280)
 })
 
 test("sidebar: thu gọn thì mục nằm giữa thanh, icon đứng yên suốt lúc thanh trượt", async ({ page }) => {
@@ -293,7 +300,8 @@ for (const [width, height] of [
     await openView(page, "sidebar-01", width, height)
     if (width < 768) await page.getByRole("button", { name: "Open menu" }).click()
     const nav = mainNav(page)
-    await expect(nav).toBeVisible()
+    // Ngăn kéo trượt vào xong mới đo: đang trượt thì chỗ lăn chuột còn nằm ngoài màn hình.
+    await settled(nav)
     // Danh sách hiện đủ, không phải một khung con vài px tự cuộn.
     const list = nav.locator("[data-slot=sidebar-content]")
     const [inner, outer] = await list.evaluate((el) => [el.scrollHeight - el.clientHeight, el.clientHeight])
@@ -477,6 +485,10 @@ test("sidebar: số đếm là Count badge md, vạch ngăn cách hai bên 8, nh
   await expect(count).toHaveCSS("background-color", await token(page, "--color-utility-neutral-100"))
   await expect(count).toHaveCSS("color", await token(page, "--color-utility-neutral-700"))
   await expect(count).toHaveCSS("font-variant-numeric", "tabular-nums")
+  // Mũi tên của nhóm cách số đếm 12.
+  const group = mainNav(page).locator("button:has([data-slot=sidebar-menu-badge])").first()
+  const [number, arrow] = [await boxOf(group.locator("[data-slot=sidebar-menu-badge]")), await boxOf(group.locator("svg").last())]
+  expect(arrow.x - (number.x + number.width)).toBe(12)
 
   await openView(page, "sidebar-03", 1280, 1200)
   const rows = mainNav(page).locator("[data-slot=sidebar-content] li > :is(a, button)")

@@ -1,6 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 
 import { hydrated } from "./hydrated"
+import { recordRowScrolls } from "./row-scrolls"
 
 // Hàng dài hơn khung có hai nút tới lui (docs/mapping/chart.md, tabs.md): chú thích biểu đồ và Tabs.
 // Figma Chart legend 17046:2652 showSlider: mục cao 24, hai nút 24 đứng sát nhau ở cuối hàng, cách hàng 2.
@@ -251,16 +252,7 @@ test("rtl là hình soi gương của ltr, mũi tên cũng lật", async ({ page
 test("mở trang ở tab cuối: hàng đứng sẵn ở đó, không trượt đi trước mắt người xem", async ({
   page,
 }) => {
-  await page.addInitScript(() => {
-    const scrollBy = Element.prototype.scrollBy
-    Element.prototype.scrollBy = function (options?: ScrollToOptions | number) {
-      const { behavior } = options as ScrollToOptions
-      const seen = document.documentElement.dataset
-      if (this.getAttribute("role") === "tablist")
-        seen.scrolls = `${seen.scrolls ?? ""} ${behavior}`.trim()
-      Reflect.apply(scrollBy, this, [options])
-    }
-  })
+  await recordRowScrolls(page, "[role=tablist]")
   await page.reload()
   await hydrated(page)
   const root = box(page, "tabs last ltr")

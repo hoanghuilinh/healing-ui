@@ -105,6 +105,7 @@ Claude tự duyệt theo A13. Figma đặt `surface` ở từng Nav item; code �
 Làm cùng block sidebar-01 đến 06. Đo từng phần của sáu `type`, cả `style` floating, cạnh Figma.
 
 - **Cột icon** `collapsible="rail"`: Figma `type` slim trên máy tính lúc nào cũng là cột 68, `open` chỉ mở cột phụ. Với `icon`, Ctrl B lại mở chính thanh ra 280.
+- **Ctrl B đã có nơi khác dùng thì bỏ qua** (`event.defaultPrevented`): Rich text editor in đậm bằng đúng phím này, trước đó vừa in đậm vừa thu thanh. Shadcn cũng vướng vì nghe phím trên cả trang. Ô tìm ⌘K của block theo cùng luật; phím bấm trong menu mở từ cột phụ là của menu nên cột không đóng dưới chân menu.
 - **Tooltip** đi theo thanh đang chứa mục, không theo trạng thái chung: `collapsible="none"` mà bấm Ctrl B thì tên mục vẫn thấy trên thanh, tooltip là thừa.
 - **Ngăn kéo**: nút X trên lớp phủ như Figma (`breakpoint` mobile, `open`), đúng chỗ nút mở nên ngón tay không phải đi đâu. Bấm một liên kết thì đóng; bấm kèm Ctrl, ⌘, Shift hay liên kết mở tab mới thì ở lại.
 - **Màn thấp** (cao từ 640 px trở xuống: điện thoại xoay ngang, phóng to 400%): cả thanh cùng cuộn. Trước đó đầu và chân chiếm hết chỗ, danh sách còn 8 px và chân thanh nằm ngoài màn. Màn cao hơn thì danh sách giữ ít nhất 160.

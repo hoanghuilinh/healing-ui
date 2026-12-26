@@ -58,6 +58,8 @@ test("command menu: hộp thoại", async ({ page }) => {
 
   await page.keyboard.press("ControlOrMeta+Shift+K")
   await expect(dialog).toBeVisible()
+  // Phím của ví dụ thì ô tìm của trang docs (Ctrl+K) không mở theo.
+  await expect(page.locator("[role=dialog]")).toHaveCount(1)
 })
 
 test("command menu: số đo theo Figma (ô tìm 56, mục cách 4, kẻ nhóm không thêm cao)", async ({ page }) => {

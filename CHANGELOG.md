@@ -87,6 +87,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
   - `collapsible="rail"`: trên máy tính luôn chỉ còn icon, để đặt cột thứ hai cạnh bên (xem block `sidebar-05`).
   - `SidebarMenu` nhận `surface`: danh sách đặt ngoài `Sidebar`, trên nền xám, vẫn đổi màu đúng khi trỏ và khi là trang hiện tại.
   - Danh sách dài có vạch mảnh ở phía còn mục khuất.
+  - Đang soạn văn bản mà bấm Ctrl+B thì chỉ in đậm chữ. Trước đây thanh bên cũng thu gọn theo.
   - Số đếm, đường kẻ, khoảng cách giữa các nhóm khớp Figma. Mục là một người thì thu gọn vẫn thấy ảnh đại diện. `collapsible="none"` không còn hiện tooltip sau Ctrl+B.
 - **Navigation menu**: `variant="line"` là hàng liên kết trông như tab có gạch dưới, cho các trang con của một mục. Hàng dài thì cuộn ngang, trang đang mở luôn nằm trong khung. Đổi nội dung ngay trong trang thì vẫn dùng Tabs.
 - **Icon button**: số đếm từ hai chữ số hiện trọn. Trước đây "10", "99+" bị cắt ở mép nút.
