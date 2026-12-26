@@ -261,8 +261,14 @@ test.describe("nút biến mất", () => {
     await open(page)
     await press(page, "Close notice")
     await expect(button(page, "After alert")).toBeFocused()
-    await press(page, "Load more")
-    await expect(page.getByRole("link", { name: "Post 3" })).toBeFocused()
+    await press(page, "Load more posts")
+    await expect(page.getByRole("link", { name: "posts 3" })).toBeFocused()
+    // Tải hai lượt mới hết: tới mục đầu của lượt sau, không phải của lượt trước.
+    await press(page, "Load more photos")
+    await expect(page.getByRole("link", { name: "photos 4" })).toBeVisible()
+    await expect(button(page, "Load more photos")).toBeFocused()
+    await page.keyboard.press("Enter")
+    await expect(page.getByRole("link", { name: "photos 5" })).toBeFocused()
     await press(page, "Continue")
     await expect(page.getByLabel("Answer 2")).toBeFocused()
   })
@@ -461,6 +467,36 @@ test.describe("nút biến mất", () => {
       await expect(button(page, "Shared delete two")).toBeFocused()
     })
 
+  test("dòng và hộp thoại mất cùng lúc: focus đi một lần, không nhảy qua hai nơi", async ({
+    page,
+  }) => {
+    await open(page)
+    // Khung nổi đã mở trước đó là nơi Base UI đưa focus về khi nút mở hộp thoại không còn.
+    await press(page, "Open filters")
+    await expect(page.getByRole("dialog", { name: "Filters" })).toBeFocused()
+    await page.keyboard.press("Escape")
+    await expect(page.getByRole("dialog", { name: "Filters" })).toHaveCount(0)
+    await expect(button(page, "Open filters")).toBeFocused()
+
+    await press(page, "Drop two")
+    await expect(button(page, "Drop it")).toBeFocused()
+    await page.evaluate(() => {
+      const moves: string[] = []
+      Object.assign(window, { moves })
+      addEventListener("focusin", (event) =>
+        moves.push((event.target as HTMLElement).innerText)
+      )
+    })
+    await page.keyboard.press("Enter")
+    await expect(button(page, "Drop two")).toHaveCount(0)
+    await expect.poll(() => focused(page)).not.toBe("")
+    expect(
+      await page.evaluate(
+        () => (window as unknown as { moves: string[] }).moves
+      )
+    ).toHaveLength(1)
+  })
+
   test("mở hộp thoại bằng chuột rồi xác nhận bằng bàn phím", async ({
     page,
   }) => {
@@ -486,6 +522,10 @@ test.describe("những lúc không được chuyển focus", () => {
     await press(page, "Remove two from list")
     await expect(button(page, "Remove two from list")).toHaveCount(0)
     await expect(page.getByRole("list", { name: "List of list" })).toBeFocused()
+    // Đưa focus trong effect, khi dòng đã bị gỡ.
+    await press(page, "Remove two from late")
+    await expect(button(page, "Remove two from late")).toHaveCount(0)
+    await expect(page.getByRole("list", { name: "List of late" })).toBeFocused()
     await press(page, "Open help")
     await expect(page.getByRole("dialog", { name: "Help" })).toBeFocused()
   })
@@ -500,6 +540,17 @@ test.describe("những lúc không được chuyển focus", () => {
     await page.keyboard.press("Escape")
     await expect(popup).toHaveCount(0)
     await expect(button(page, "Open with inline ref")).toBeFocused()
+  })
+
+  test("ref viết thẳng, giữ phím Enter: nút vẫn chạy liên tục", async ({
+    page,
+  }) => {
+    await open(page)
+    await button(page, "Add one").focus()
+    for (let i = 0; i < 5; i++) await page.keyboard.down("Enter")
+    await page.keyboard.up("Enter")
+    await expect(page.locator("[id=counter] output")).toHaveText("5")
+    await expect(button(page, "Add one")).toBeFocused()
   })
 
   test("gỡ bằng chuột", async ({ page }) => {
@@ -518,6 +569,17 @@ test.describe("những lúc không được chuyển focus", () => {
     await expect(button(page, "Open one")).toBeFocused()
     await expect(button(page, "Open one")).toHaveCount(0)
     expect(await focused(page)).toBe("")
+  })
+
+  test("khung tự ẩn sau một lúc, người dùng chỉ đang đứng ở nút bên trong", async ({
+    page,
+  }) => {
+    await open(page)
+    await press(page, "Hide soon")
+    await page.keyboard.press("Tab")
+    await expect(button(page, "Inside the panel")).toBeFocused()
+    await expect(button(page, "Inside the panel")).toHaveCount(0)
+    await expect.poll(() => focused(page)).toBe("")
   })
 
   test("bấm nút của dòng rồi sang ô khác trong dòng, dòng tự mất sau đó", async ({

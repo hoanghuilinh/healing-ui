@@ -197,6 +197,8 @@ test.describe("biểu đồ có trục", () => {
       }
       // Cả chuỗi có một điểm: mỗi chuỗi một chấm. Điểm có nét nối tới thì không có chấm.
       await expect(dots(at(page, chart, "one"))).toHaveCount(2)
+      // Chỗ trống nằm cạnh chỗ trống cũng không có chấm (chấm lạc sẽ dính ở mép trên).
+      await expect(dots(at(page, chart, "gaps"))).toHaveCount(2)
       for (const data of ["zero", "none", "blank"])
         await expect(dots(at(page, chart, data)), data).toHaveCount(0)
       const before = dots(at(page, `${chart} comparison`, "lone"))

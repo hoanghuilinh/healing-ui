@@ -191,11 +191,14 @@ function LastPage({
 
 const FILES = ["one", "two", "three"]
 
-/** own, list: nơi dùng tự đưa focus tới ô nhập, tới khung danh sách. */
-function Files({ id }: { id: "files" | "own" | "list" }) {
+/** own, list, late: nơi dùng tự đưa focus tới ô nhập, tới khung danh sách ngay lúc bấm hay sau khi dòng đã bị gỡ. */
+function Files({ id }: { id: "files" | "own" | "list" | "late" }) {
   const [files, setFiles] = React.useState(FILES)
   const field = React.useRef<HTMLInputElement>(null)
   const list = React.useRef<HTMLUListElement>(null)
+  React.useEffect(() => {
+    if (id === "late" && files.length < FILES.length) list.current?.focus()
+  }, [id, files])
   return (
     <Case id={id}>
       <ul
@@ -318,18 +321,19 @@ function Alone() {
   )
 }
 
-function LoadMore() {
-  const [count, setCount] = React.useState(2)
+/** Mỗi lần bấm tải thêm hai mục, bấm đủ số lần thì hết và nút biến mất. */
+function LoadMore({ name, times }: { name: string; times: number }) {
+  const [loaded, setLoaded] = React.useState(0)
   return (
-    <Case id="more">
-      {Array.from({ length: count }, (_, i) => (
-        <Link key={i} href={`#post-${i + 1}`}>
-          Post {i + 1}
+    <Case id={`more ${name}`}>
+      {Array.from({ length: 2 + 2 * loaded }, (_, i) => (
+        <Link key={i} href={`#${name}-${i + 1}`}>
+          {name} {i + 1}
         </Link>
       ))}
-      {count < 4 ? (
-        <Button size="sm" onClick={() => setCount(4)}>
-          Load more
+      {loaded < times ? (
+        <Button size="sm" onClick={() => setLoaded(loaded + 1)}>
+          Load more {name}
         </Button>
       ) : null}
     </Case>
@@ -420,6 +424,46 @@ function Confirms() {
       >
         {box(() => remove(asked))}
       </AlertDialog>
+    </Case>
+  )
+}
+
+/** Hộp thoại chỉ được vẽ lúc cần: xác nhận xong thì dòng và hộp thoại mất trong cùng một lần vẽ, không có lúc mờ dần. */
+function DrawnConfirm() {
+  const [files, setFiles] = React.useState(FILES)
+  const [asked, setAsked] = React.useState<string>()
+  return (
+    <Case id="drawn confirm">
+      <Popover>
+        <PopoverTrigger render={<Button size="sm">Open filters</Button>} />
+        <PopoverContent>
+          <PopoverTitle>Filters</PopoverTitle>
+        </PopoverContent>
+      </Popover>
+      {files.map((name) => (
+        <Button key={name} size="sm" onClick={() => setAsked(name)}>
+          Drop {name}
+        </Button>
+      ))}
+      {asked ? (
+        <AlertDialog open>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>Drop this file?</AlertDialogTitle>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogAction
+                onClick={() => {
+                  setFiles((now) => now.filter((n) => n !== asked))
+                  setAsked(undefined)
+                }}
+              >
+                Drop it
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
+      ) : null}
     </Case>
   )
 }
@@ -812,6 +856,23 @@ function SlowRow() {
   )
 }
 
+/** Khung tự ẩn sau một lúc, người dùng chỉ đang đứng ở nút bên trong, không bấm. */
+function HidesItself() {
+  const [shown, setShown] = React.useState(true)
+  return (
+    <Case id="hides itself">
+      <Button size="sm" onClick={() => setTimeout(() => setShown(false), 600)}>
+        Hide soon
+      </Button>
+      <div hidden={!shown}>
+        <Button size="sm" hierarchy="tertiary">
+          Inside the panel
+        </Button>
+      </div>
+    </Case>
+  )
+}
+
 /** Điểm dừng kế nằm ngoài mép màn hình (thanh bên đang trượt ra ngoài), điểm dừng trước thì nhìn thấy. */
 function OffCanvas() {
   const [shown, setShown] = React.useState(true)
@@ -866,6 +927,24 @@ function InlineRef() {
           <PopoverTitle>Inline ref</PopoverTitle>
         </PopoverContent>
       </Popover>
+    </Case>
+  )
+}
+
+/** Như trên, mà mỗi lần bấm là một lần vẽ lại: giữ phím Enter thì số vẫn tăng đều. */
+function Counter() {
+  const [count, setCount] = React.useState(0)
+  const [seen] = React.useState(() => new Map<number, Element | null>())
+  return (
+    <Case id="counter">
+      <Button
+        size="sm"
+        ref={(el) => void seen.set(count, el)}
+        onClick={() => setCount((n) => n + 1)}
+      >
+        Add one
+      </Button>
+      <output>{count}</output>
     </Case>
   )
 }
@@ -997,13 +1076,16 @@ export default function KeepFocusReview() {
       <Files id="files" />
       <Files id="own" />
       <Files id="list" />
+      <Files id="late" />
       <Launcher />
       <Refresh />
       <Notice />
-      <LoadMore />
+      <LoadMore name="posts" times={1} />
+      <LoadMore name="photos" times={2} />
       <Steps />
       <RowMenus />
       <Confirms />
+      <DrawnConfirm />
       <Labels />
       <Picks />
       <Groups />
@@ -1016,9 +1098,11 @@ export default function KeepFocusReview() {
       <HiddenSteps kind="attribute" />
       <SecondPress />
       <SlowRow />
+      <HidesItself />
       <OffCanvas />
       <LocksInPopover />
       <InlineRef />
+      <Counter />
       <LateLock />
       <Refs />
       <Case id="go">
