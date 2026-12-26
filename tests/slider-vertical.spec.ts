@@ -112,6 +112,8 @@ test("nhãn đứng cạnh núm, thanh chừa đủ chỗ cho số dài nhất",
   for (const [name, side, gap] of [
     ["text", "right", 8],
     ["text rtl", "left", 8],
+    // Đầu nhỏ dài hơn đầu lớn (-1000 đến 0).
+    ["text min", "right", 8],
     ["bubble", "left", 10],
     ["bubble rtl", "right", 10],
   ] as const) {

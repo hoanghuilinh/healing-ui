@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
+import { background, token } from "./colors"
 import { hydrated } from "./hydrated"
 import { openPanel } from "./open-panel"
 
@@ -81,8 +82,9 @@ test("số dòng đứng đúng dòng khi mã xuống dòng", async ({ page }) =
   const second = await rect(row(root, 2))
   expect(second.height).toBeGreaterThanOrEqual(40)
   await numbersBesideLines(page, root)
-  // Dòng trống vẫn cao một dòng.
+  // Dòng trống vẫn cao một dòng, kể cả dòng cuối.
   expect((await rect(row(root, 3))).height).toBe(20)
+  expect((await rect(row(box(page, "blank end"), 6))).height).toBe(20)
 })
 
 test("có chiều cao tối đa thì cột số cuộn cùng mã", async ({ page }) => {
@@ -97,14 +99,26 @@ test("có chiều cao tối đa thì cột số cuộn cùng mã", async ({ page
 
 test("cuộn ngang: số và dấu đứng yên, chữ chạy phía dưới", async ({ page }) => {
   const root = box(page, "diff")
+  await root.scrollIntoViewIfNeeded()
   const pre = root.locator("pre")
   const cell = row(root, 4).locator("[data-line]")
   const before = await rect(cell)
+  const card = await rect(root.locator("[data-slot=code-block-content]"))
+  const lead = () =>
+    page.screenshot({
+      clip: {
+        x: card.x,
+        y: card.y,
+        width: before.x + before.width - card.x,
+        height: card.height,
+      },
+    })
+  const still = await lead()
   await pre.evaluate((el) => el.scrollTo(el.scrollWidth, 0))
   expect(await pre.evaluate((el) => el.scrollLeft)).toBeGreaterThan(100)
   expect((await rect(cell)).x).toBe(before.x)
   await numbersBesideLines(page, root)
-  // Chữ của mã không đè lên ô đầu dòng.
+  // Chữ của mã không đè lên ô đầu dòng, cũng không lộ ra dưới số và dấu.
   expect(
     await cell.evaluate((el) => {
       const { left, right, top } = el.getBoundingClientRect()
@@ -113,8 +127,8 @@ test("cuộn ngang: số và dấu đứng yên, chữ chạy phía dưới", as
       )
     })
   ).toBe(true)
+  expect(still.equals(await lead())).toBe(true)
   // Cuộn hết sang phải: nền của dòng vẫn phủ tới mép thẻ.
-  const card = await rect(root.locator("[data-slot=code-block-content]"))
   const line = await rect(row(root, 4))
   expect(line.x + line.width).toBeGreaterThanOrEqual(card.x + card.width - 1)
 })
@@ -141,6 +155,15 @@ test("dòng dài chạy dưới nút nổi: chữ được che, cuộn hết th�
       height: cover.height,
     })
   ).toEqual([])
+  // Mép trái của phần che mờ dần: ở đó còn thấy chữ.
+  expect(
+    await ink(page, {
+      x: cover.x,
+      y: cover.y,
+      width: 8,
+      height: cover.height,
+    })
+  ).not.toEqual([])
   await pre.evaluate((el) => el.scrollTo(el.scrollWidth, 0))
   const last = await row(root, 1)
     .locator("[data-slot=code-block-line-content]")
@@ -150,6 +173,38 @@ test("dòng dài chạy dưới nút nổi: chữ được che, cuộn hết th�
       return Math.max(...[...range.getClientRects()].map((r) => r.right))
     })
   expect(last).toBeLessThanOrEqual(cover.x + 16)
+})
+
+test("mã cuộn dọc: dòng nào tới chỗ nút cũng được che", async ({ page }) => {
+  const root = box(page, "max height wide")
+  await root.scrollIntoViewIfNeeded()
+  const actions = root.locator("[data-slot=code-block-actions]")
+  const bar = await rect(actions)
+  await actions.evaluate((el) => (el.style.visibility = "hidden"))
+  for (const top of [0, 110, 230]) {
+    await root.locator("pre").evaluate((el, y) => el.scrollTo(0, y), top)
+    expect(await ink(page, bar), `cuộn ${top}`).toEqual([])
+  }
+})
+
+test("khung gọn: hai dòng đầu đều dừng trước nút", async ({ page }) => {
+  const root = box(page, "small")
+  const bar = await rect(root.locator("[data-slot=code-block-actions]"))
+  const texts = await root
+    .locator("[data-slot=code-block-line-content]")
+    .evaluateAll((all) =>
+      all.map((el) => {
+        const range = document.createRange()
+        range.selectNodeContents(el)
+        const { top, right } = range.getBoundingClientRect()
+        return { top, right }
+      })
+    )
+  // Nút cao 28 nên nằm ngang cả dòng thứ hai; dòng này dài, xuống hai dòng.
+  const beside = texts.filter((t) => t.top < bar.y + bar.height)
+  expect(beside.length).toBe(2)
+  for (const t of beside) expect(t.right).toBeLessThanOrEqual(bar.x)
+  expect(beside[1]!.right).toBeGreaterThan(bar.x - 60)
 })
 
 test("dòng thêm, bớt, nổi bật: thẻ, dấu, tên đọc", async ({ page }) => {
@@ -180,6 +235,33 @@ test("dòng thêm, bớt, nổi bật: thẻ, dấu, tên đọc", async ({ page
       .locator("[data-line]")
       .evaluate((el) => getComputedStyle(el).borderInlineStartWidth)
   ).toBe("3px")
+  for (const [line, name] of [
+    [3, "error"],
+    [4, "success"],
+    [8, "brand"],
+  ] as const)
+    expect(await background(row(root, line)), name).toBe(
+      await token(page, `--color-bg-${name}-primary`)
+    )
+  // Viền của thẻ vẽ trên nền các dòng: ở mép phải, dòng có màu và dòng thường như nhau.
+  await root.scrollIntoViewIfNeeded()
+  const card = await rect(root.locator("[data-slot=code-block]"))
+  const edge = async (line: number) => {
+    const { y, height } = await rect(row(root, line))
+    const x = card.x + card.width - 1
+    return page.screenshot({ clip: { x, y, width: 1, height } })
+  }
+  expect((await edge(4)).equals(await edge(5))).toBe(true)
+  // Trình duyệt vốn gạch chân ins và gạch ngang del: mã phải đọc được nguyên chữ.
+  for (const tag of ["ins", "del"])
+    await expect(root.locator(tag)).toHaveCSS("text-decoration-line", "none")
+
+  // Một dòng có trong nhiều danh sách: bớt thắng thêm, thêm thắng nổi bật.
+  expect(
+    await box(page, "start diff")
+      .locator("[data-slot=code-block-line]")
+      .evaluateAll((all) => all.map((el) => el.getAttribute("data-mark")))
+  ).toEqual(["removed", null, "added", "highlighted", null])
 })
 
 for (const theme of ["light", "dark"] as const)
@@ -282,10 +364,19 @@ test("nút chép: mã sau khi sửa, không có dòng đã bớt", async ({
   expect(copied).not.toContain('fetch("/api/contact")')
   expect(code).toContain('fetch("/api/contact")')
 
+  // Đoạn trích từ giữa tệp: dòng đã bớt đếm từ số dòng đầu.
+  await box(page, "start diff")
+    .getByRole("button", { name: "Copy code" })
+    .click()
+  await expect.poll(read).toContain("export function Save")
+  expect((await read()).split("\n").length).toBe(4)
+  expect(await read()).not.toContain("import")
+
   // Trong tab: mã của tab đang mở, cũng bỏ dòng đã bớt.
   const tabs = box(page, "tabs")
+  await expect(openPanel(tabs).locator("mark")).toHaveCount(1)
   await tabs.getByRole("button", { name: "Copy code" }).click()
-  await expect.poll(read).toContain("export function Save")
+  await expect.poll(read).toContain("import")
   await tabs.getByRole("tab", { name: "form.ts" }).click()
   await expect(openPanel(tabs).getByRole("deletion")).toHaveCount(1)
   await expect(openPanel(tabs).getByRole("insertion")).toHaveCount(1)
@@ -337,7 +428,10 @@ test("tiêu đề: tên của khung, nút nằm cùng hàng, không đè lên m�
     )
     const code = await rect(figure.locator("[data-slot=code-block-content]"))
     const bar = await rect(header.locator("[data-slot=code-block-actions]"))
+    const card = await rect(figure)
     expect(bar.y + bar.height).toBeLessThanOrEqual(code.y)
+    // Nút ở sát mép phải, cách 8.
+    expect(card.x + card.width - bar.x - bar.width).toBe(8)
   }
   // Không có nút nào: chỉ còn tên. Không có tiêu đề: nơi dùng đặt tên bằng aria-label.
   const alone = box(page, "title alone")
@@ -394,6 +488,8 @@ test("thu gọn: chỉ khi mã cao hơn khung, kể cả khi mã dài dần", as
     box(page, name).getByRole("button", { name: "Show more" })
   await expect(more("collapsible")).toBeVisible()
   await expect(more("collapsible wrap")).toBeVisible()
+  // Khung hẹp: chiều cao thật gấp ba ước lượng 80 chữ một dòng.
+  await expect(more("collapsible narrow")).toBeVisible()
   await expect(more("collapsible short")).toHaveCount(0)
   await expect(more("growing")).toHaveCount(0)
   const short = await rect(
@@ -416,4 +512,22 @@ test("thu gọn: chỉ khi mã cao hơn khung, kể cả khi mã dài dần", as
   await page.keyboard.press("Enter")
   await expect(more("growing")).toBeFocused()
   expect((await rect(content)).height).toBe(320)
+})
+
+test("trước khi có JavaScript: mã dài đã thu gọn sẵn, không giật khi tải xong", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({ javaScriptEnabled: false })
+  const page = await context.newPage()
+  await page.goto("/review/code-lines")
+  for (const [name, count] of [
+    ["collapsible", 1],
+    ["collapsible wrap", 1],
+    ["collapsible short", 0],
+  ] as const)
+    await expect(
+      box(page, name).getByText("Show more", { exact: true }),
+      name
+    ).toHaveCount(count)
+  await context.close()
 })

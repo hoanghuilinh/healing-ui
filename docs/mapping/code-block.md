@@ -65,6 +65,6 @@ Kiểu lấy theo khung sẵn có và token của hệ thống. Figma vẽ cùng
 - Nút chép lấy mã sau khi sửa. [VitePress](https://github.com/vuejs/vitepress/blob/main/src/client/app/composables/copyCode.ts) cũng bỏ các dòng đã bớt khi chép; shadcn chép đúng chuỗi `value` nơi dùng truyền.
 - Mỗi dòng là một hàng khi có số dòng hoặc dòng tô màu: số luôn đứng đúng dòng khi xuống dòng, khi cuộn dọc; ô số và dấu đứng yên khi cuộn ngang. Không có cả hai thì cả đoạn vẫn là một khối chữ (nhật ký nghìn dòng không thành nghìn phần tử).
 - Số dòng, dấu và tên của dòng vẽ bằng CSS (`content: attr(…)`): bôi đen hay chép ra đúng mã gốc, kể cả dòng trống.
-- Trên nền màu, từ khoá đậm thêm một bậc (pink-700), chú thích green-800: pink-600 trên ba nền này chỉ đạt 4.13 đến 4.39.
+- Trên nền màu, từ khoá đậm thêm một bậc (pink-700): pink-600 trên ba nền này chỉ đạt 4.13 đến 4.39. Chú thích giữ green-700: thấp nhất 4.50 (thương hiệu rose).
 - Vùng mã luôn `dir="ltr"`, đầu khung theo hướng của trang.
 - Thu gọn đo chiều cao thật: mã thấp hơn `collapsedHeight` không có nút Show more, mã dài dần (câu trả lời đang chảy) thì tới lúc cao hơn mới có.

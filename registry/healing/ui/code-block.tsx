@@ -43,8 +43,8 @@ const TOKEN =
 
 type Token = readonly [text: string, className?: string]
 
-// Trên nền màu của dòng thêm, bớt, nổi bật thì chữ đậm thêm một bậc để vẫn đủ tương phản 4.5:1.
-const COMMENT = "text-utility-green-700 in-data-mark:text-utility-green-800"
+const COMMENT = "text-utility-green-700"
+// Trên nền màu của dòng thêm, bớt, nổi bật thì đậm thêm một bậc để vẫn đủ tương phản 4.5:1.
 const KEYWORD = "text-utility-pink-600 in-data-mark:text-utility-pink-700"
 const NAME = "text-utility-blue-600"
 

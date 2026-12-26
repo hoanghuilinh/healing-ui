@@ -66,6 +66,8 @@ const CASES: Record<string, React.ReactNode> = {
     />
   ),
   content: <One dayContent={(d) => (weekend(d) ? null : "2 left")} />,
+  // Số 0 vẫn là nội dung: còn 0 chỗ.
+  "content zero": <One dayContent={(d) => d.getDate() % 4} />,
   "content range": <Stay />,
   "content sm": <Stay size="sm" />,
   "content color": (

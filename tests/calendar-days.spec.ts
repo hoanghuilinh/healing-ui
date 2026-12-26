@@ -142,6 +142,12 @@ test("nội dung trong ô: đọc sau tên ngày, số ngày thẳng hàng, khô
       exact: true,
     })
   ).toHaveCount(1)
+  await expect(
+    box(page, "content zero").getByRole("button", {
+      name: "Thursday, October 8, 2026, selected, 0",
+      exact: true,
+    })
+  ).toHaveCount(1)
 
   for (const [name, cell] of [
     ["content", 48],
@@ -209,6 +215,51 @@ test("nội dung trong ô: đọc sau tên ngày, số ngày thẳng hàng, khô
   expect(spare).toBe(line)
 })
 
+test("ô có nội dung là ô vuông bo 10; chấm sự kiện ở góc, không đè lên số hay nội dung", async ({
+  page,
+}) => {
+  for (const name of ["content range", "content sm"]) {
+    const root = box(page, name)
+    await expect(day(root, new Date(2026, 9, 8))).toHaveCSS(
+      "border-radius",
+      "10px"
+    )
+    const dots = await root
+      .locator("[data-slot=calendar-event-dot]")
+      .evaluateAll((all) =>
+        all.map((dot) => {
+          const cell = dot.parentElement!
+          const a = dot.getBoundingClientRect()
+          const frame = cell.getBoundingClientRect()
+          const texts = [
+            ...cell.querySelectorAll(
+              "[aria-hidden]:not([data-slot]), [data-slot=calendar-day-content]"
+            ),
+          ].map((el) => {
+            const range = document.createRange()
+            range.selectNodeContents(el)
+            return range.getBoundingClientRect()
+          })
+          return {
+            texts: texts.length,
+            over: texts.filter(
+              (b) =>
+                a.left < b.right &&
+                b.left < a.right &&
+                a.top < b.bottom &&
+                b.top < a.bottom
+            ).length,
+            inside: a.top >= frame.top && a.right <= frame.right,
+          }
+        })
+      )
+    // Ngày 7, 14, 21, 28.
+    expect(dots, name).toEqual(
+      Array(4).fill({ texts: 2, over: 0, inside: true })
+    )
+  }
+})
+
 test("nội dung quá dài thì cắt bằng dấu ba chấm, giá ngắn thì đủ chữ", async ({
   page,
 }) => {
@@ -267,6 +318,8 @@ test("Date picker: khung nổi, hai lịch của khoảng ngày và sheet rộng
   expect(await months(single)).toEqual([384])
   // Ô gõ ngày và nút Today vừa bằng bề rộng lịch, không đẩy khung rộng thêm.
   expect(Math.round((await single.boundingBox())!.width)).toBe(432)
+  const row = single.locator("[data-date-input]").locator("xpath=..")
+  expect(Math.round((await row.boundingBox())!.width)).toBe(384)
   await expect(
     single.getByRole("rowheader", { name: "Week 41", exact: true })
   ).toHaveCount(1)

@@ -22,6 +22,12 @@ const STEPS = Array.from(
     `export const step${i + 1} = { id: ${i + 1}, label: "Step ${i + 1}" }`
 ).join("\n")
 
+// Dòng nào cũng dài hơn khung: cuộn dọc tới đâu thì chữ cũng chạy dưới nút nổi.
+const WIDE = STEPS.replaceAll(
+  " }",
+  ', note: "Longer than the frame on any screen" }'
+)
+
 const FORM = `/* Sends the form,
    then clears it. */
 const response = await fetch("/api/contact")
@@ -42,6 +48,13 @@ const LONG = Array.from(
   { length: 4 },
   (_, i) =>
     `${i + 1} ${"the billing service did not answer in time and will be asked again ".repeat(8)}`
+).join("\n")
+
+// Sáu dòng gần 80 chữ: chỉ trong khung hẹp mới xuống nhiều dòng tới mức cao hơn khung thu gọn.
+const NOTES = Array.from(
+  { length: 6 },
+  (_, i) =>
+    `${i + 1} the billing service did not answer in time and will be asked again soon`
 ).join("\n")
 
 /** Mã dài dần (câu trả lời đang chảy ra): tới lúc cao hơn khung thu gọn mới có nút Show more. */
@@ -80,6 +93,7 @@ const FILE = (
 const CASES: Record<string, React.ReactNode> = {
   wrap: <CodeBlock code={LOG} wrap highlightedLines={[2]} />,
   "max height": <CodeBlock code={STEPS} language="ts" maxHeight={160} />,
+  "max height wide": <CodeBlock code={WIDE} language="ts" maxHeight={160} />,
   diff: (
     <CodeBlock
       code={FORM}
@@ -116,6 +130,17 @@ const CASES: Record<string, React.ReactNode> = {
       highlightedLines={[101]}
     />
   ),
+  // Một dòng có trong nhiều danh sách: bớt thắng thêm, thêm thắng nổi bật.
+  "start diff": (
+    <CodeBlock
+      code={SHORT}
+      language="tsx"
+      startLine={40}
+      removedLines={[40]}
+      addedLines={[40, 42]}
+      highlightedLines={[40, 42, 43]}
+    />
+  ),
   title: <CodeBlock code={SHORT} language="tsx" title={FILE} actions={more} />,
   "title vertical": (
     <CodeBlock code={SHORT} language="tsx" title={FILE} variant="vertical" />
@@ -149,12 +174,18 @@ const CASES: Record<string, React.ReactNode> = {
     />
   ),
   "small plain": <CodeBlock code={LOG} size="sm" />,
+  "blank end": <CodeBlock code={`${SHORT}\n\n`} language="tsx" />,
   plain: <CodeBlock code={FORM} language="ts" showLineNumbers={false} />,
   collapsible: (
     <CodeBlock code={STEPS} language="ts" collapsible title="steps.ts" />
   ),
   "collapsible wrap": <CodeBlock code={LONG} wrap collapsible />,
   "collapsible short": <CodeBlock code={LOG} wrap collapsible />,
+  "collapsible narrow": (
+    <div className="w-60">
+      <CodeBlock code={NOTES} wrap collapsible />
+    </div>
+  ),
   growing: <Growing />,
   named: <CodeBlock code={SHORT} language="tsx" aria-label="Save button" />,
   tabs: (
@@ -165,7 +196,8 @@ const CASES: Record<string, React.ReactNode> = {
           label: "app.tsx",
           code: SHORT,
           language: "tsx",
-          highlightedLines: [4],
+          startLine: 12,
+          highlightedLines: [15],
         },
         {
           value: "form",

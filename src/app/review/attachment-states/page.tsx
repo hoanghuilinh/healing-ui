@@ -229,6 +229,14 @@ export default function AttachmentStatesReview() {
           <Row name="Quarterly report 2026.pdf" />
         </div>
       </Case>
+      <Case name="narrower than a card">
+        <div className="w-40">
+          <Attachments>
+            <Attachment name="a.md" status="uploading" progress={64} />
+            <Attachment name="a.md" status="error" />
+          </Attachments>
+        </div>
+      </Case>
       <Case name="flow file">
         <Flow type="file" />
       </Case>

@@ -59,6 +59,10 @@ test("attachment: thẻ nằm gọn trong khung hẹp", async ({ page }) => {
     const name = card.locator("[data-slot=attachment-name]")
     expect((await size(name))[0]).toBeGreaterThan(60)
   }
+  // Khung hẹp hơn cả bề rộng tối thiểu của thẻ đang tải (200).
+  const least = cards(box(page, "narrower than a card"))
+  expect(await size(least.first())).toEqual([160, 56])
+  expect((await size(least.nth(1)))[0]).toBe(160)
 })
 
 test("attachment: tiến độ có tên và số; chưa biết bao nhiêu thì là vòng quay", async ({
@@ -267,6 +271,28 @@ test("attachment: bấm bất kỳ đâu trên thẻ để mở, nút gỡ thì 
   await list.getByRole("button", { name: "Open Product shot" }).focus()
   await page.keyboard.press("Enter")
   await expect(dialog).toHaveAccessibleName("Product shot")
+})
+
+test("attachment: tên tệp chỉ đọc một lần", async ({ page }) => {
+  // Ảnh mở được: tên nằm ở nút mở, ảnh không đọc lại. Ảnh chỉ để xem: tên nằm ở ảnh.
+  const list = page.getByRole("list", { name: "Open with a button" })
+  await expect(
+    list.getByRole("button", { name: "Open Product shot" })
+  ).toBeVisible()
+  await expect(list.getByRole("img")).toHaveCount(0)
+  await expect(
+    cards(box(page, "image"))
+      .first()
+      .getByRole("img", { name: "Team photo.jpg", exact: true })
+  ).toHaveCount(1)
+  // Ảnh hỏng thành thẻ có chữ tên thì ảnh cũng thôi đọc.
+  await expect(cards(box(page, "image")).nth(3).getByRole("img")).toHaveCount(0)
+  // Link chỉ có chữ tên: không lặp lại tên ở aria-label.
+  await expect(
+    page
+      .getByRole("list", { name: "Open with a trigger" })
+      .getByRole("link", { name: /^A page of this site/ })
+  ).not.toHaveAttribute("aria-label")
 })
 
 test("attachment: render nhận DialogTrigger và Link", async ({ page }) => {

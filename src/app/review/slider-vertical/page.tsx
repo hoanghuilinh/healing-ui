@@ -60,6 +60,16 @@ const CASES: Record<string, React.ReactNode> = {
       aria-label="Visits"
     />
   ),
+  "text min": (
+    <Slider
+      orientation="vertical"
+      valueLabel="bottom"
+      min={-1000}
+      max={0}
+      defaultValue={-1000}
+      aria-label="Depth"
+    />
+  ),
   bubble: (
     <Slider
       orientation="vertical"
