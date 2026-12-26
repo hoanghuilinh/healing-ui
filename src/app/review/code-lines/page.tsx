@@ -176,7 +176,7 @@ const CASES: Record<string, React.ReactNode> = {
   "small plain": <CodeBlock code={LOG} size="sm" />,
   "blank end": <CodeBlock code={`${SHORT}\n\n`} language="tsx" />,
   plain: <CodeBlock code={FORM} language="ts" showLineNumbers={false} />,
-  "blank end": (
+  "blank end marked": (
     <CodeBlock
       code={"const total = 3\n\n"}
       language="ts"

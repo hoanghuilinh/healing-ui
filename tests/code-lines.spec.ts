@@ -99,7 +99,9 @@ test("có chiều cao tối đa thì cột số cuộn cùng mã", async ({ page
 
 test("cuộn ngang: số và dấu đứng yên, chữ chạy phía dưới", async ({ page }) => {
   const root = box(page, "diff")
-  await root.scrollIntoViewIfNeeded()
+  await root.evaluate((el) =>
+    el.scrollIntoView({ block: "center", behavior: "instant" })
+  )
   const pre = root.locator("pre")
   const cell = row(root, 4).locator("[data-line]")
   const before = await rect(cell)
@@ -168,7 +170,9 @@ test("dòng nào nằm ngang nút nổi thì chừa chỗ cho nút, dòng khác 
 test("dòng trống ở cuối, không có số dòng: vẫn cao một dòng", async ({
   page,
 }) => {
-  const lines = box(page, "blank end").locator("[data-slot=code-block-line]")
+  const lines = box(page, "blank end marked").locator(
+    "[data-slot=code-block-line]"
+  )
   await expect(lines).toHaveCount(2)
   await expect(lines.last()).toHaveText("")
   expect((await rect(lines.last())).height).toBe(20)
