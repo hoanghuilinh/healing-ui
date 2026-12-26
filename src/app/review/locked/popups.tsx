@@ -120,6 +120,21 @@ const Actions = ({ variant }: { variant: "card" | "plain" }) => (
 )
 
 export const POPUPS: Record<string, React.ReactNode> = {
+  "Menu · mobile": (
+    <Menu size="mobile">
+      <Opener name="Menu mobile" />
+      <MenuContent>
+        <Pair
+          item={(disabled) => (
+            <MenuItem disabled={disabled}>
+              <UserIcon />
+              Chia sẻ
+            </MenuItem>
+          )}
+        />
+      </MenuContent>
+    </Menu>
+  ),
   Menu: (
     <Menu>
       <Opener name="Menu" />
@@ -213,6 +228,25 @@ export const POPUPS: Record<string, React.ReactNode> = {
           {(value: string) => (
             <ComboboxItem key={value} value={value} disabled={value === "khoá"}>
               Ba Đình
+            </ComboboxItem>
+          )}
+        </ComboboxList>
+      </ComboboxContent>
+    </Combobox>
+  ),
+  "Combobox · nhiều": (
+    <Combobox items={["mở", "khoá"]} multiple>
+      <ComboboxInput aria-label="Phường" />
+      <ComboboxContent>
+        <ComboboxList>
+          {(value: string) => (
+            <ComboboxItem
+              key={value}
+              value={value}
+              indicator="checkbox"
+              disabled={value === "khoá"}
+            >
+              Ngọc Hà
             </ComboboxItem>
           )}
         </ComboboxList>

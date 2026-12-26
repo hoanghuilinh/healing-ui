@@ -10,6 +10,9 @@ import { settled } from "./settled"
 const CONTROL =
   "button, a, input:not([type=hidden], [type=file], [aria-hidden=true]), textarea, [role=checkbox], [role=switch], [role=radio], [role=slider], [role=spinbutton], [role=option], [role^=menuitem], [contenteditable]"
 
+/** Hơn 150 cặp, mỗi cặp phải trỏ và nhấn thật: máy chậm cần quá 90 giây. */
+const LONG = 180_000
+
 async function open(page: Page) {
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto("/review/locked")
@@ -153,7 +156,7 @@ async function controlsOf(box: Locator, selector = CONTROL) {
   return found
 }
 
-/** Đưa chuột vào giữa nút; trả về hình lúc chưa trỏ và chỗ khác đi khi đã trỏ. */
+/** Đưa chuột vào giữa nút; trả về hình lúc chưa trỏ, chỗ khác đi khi đã trỏ, và con trỏ có còn là bàn tay không. */
 async function point(page: Page, control: Locator, box: Locator) {
   await page.mouse.move(1, 1)
   await control.evaluate((el) =>
@@ -161,13 +164,21 @@ async function point(page: Page, control: Locator, box: Locator) {
   )
   const at = (await control.boundingBox())!
   const rest = await look(box)
-  await page.mouse.move(at.x + Math.min(at.width / 2, 40), at.y + at.height / 2)
-  return { rest, over: change(rest, await look(box)) }
+  const [x, y] = [at.x + Math.min(at.width / 2, 40), at.y + at.height / 2]
+  await page.mouse.move(x, y)
+  const hand = await page.evaluate(
+    ([x, y]) => {
+      const hit = document.elementFromPoint(x!, y!)
+      return hit !== null && getComputedStyle(hit).cursor === "pointer"
+    },
+    [x, y]
+  )
+  return { rest, over: change(rest, await look(box)), hand }
 }
 
 /** Trỏ, nhấn giữ rồi rời đi; trả về những lần khung đổi hình. */
 async function poke(page: Page, control: Locator, box: Locator) {
-  const { rest, over } = await point(page, control, box)
+  const { rest, over, hand } = await point(page, control, box)
   await page.mouse.down()
   const down = change(rest, await look(box))
   // Nhả ở ngoài: chỉ đo hình, không bấm.
@@ -175,10 +186,11 @@ async function poke(page: Page, control: Locator, box: Locator) {
   await page.mouse.up()
   const left = change(rest, await look(box))
   return [
+    hand && "con trỏ vẫn là bàn tay",
     over && `trỏ: ${over}`,
     down && `nhấn: ${down}`,
     left && `rời đi: ${left}`,
-  ].filter((line) => line !== undefined)
+  ].filter(Boolean)
 }
 
 const cases = (page: Page) =>
@@ -191,7 +203,7 @@ const cases = (page: Page) =>
 test("Khoá: trông khác bản thường, trỏ hay nhấn vào không đổi gì", async ({
   page,
 }) => {
-  test.slow()
+  test.setTimeout(LONG)
   await open(page)
   const wrong: string[] = []
   let measured = 0
@@ -223,7 +235,7 @@ test("Khoá: trông khác bản thường, trỏ hay nhấn vào không đổi g
 test("Khoá đúng lúc đang đứng ở nút: vẫn trông như nút khoá", async ({
   page,
 }) => {
-  test.slow()
+  test.setTimeout(LONG)
   await open(page)
   const wrong: string[] = []
   let held = 0
@@ -282,7 +294,7 @@ test("Khoá đúng lúc đang đứng ở nút: vẫn trông như nút khoá", a
 test("Mục khoá trong menu, danh sách, sheet: trông khác mục thường, trỏ hay nhấn vào không đổi gì", async ({
   page,
 }) => {
-  test.slow()
+  test.setTimeout(LONG)
   await open(page)
   const wrong: string[] = []
   const names = await page
@@ -317,6 +329,24 @@ test("Mục khoá trong menu, danh sách, sheet: trông khác mục thường, t
         wrong.push(`${label}: khoá mà trông như chưa khoá`)
       for (const line of await poke(page, locked, locked))
         wrong.push(`${label}, ${line}`)
+    }
+    // Đi bằng mũi tên thì mục khoá vẫn sáng lên, không thì người dùng bàn phím không biết mình đang đứng ở đâu. Mục trong
+    // sheet là nút thật, khoá thì mũi tên bỏ qua.
+    const locked = items[1]!
+    const reached = await locked.evaluate(
+      (el) =>
+        el.matches("[role^=menuitem], [role=option]") &&
+        !el.matches(":disabled")
+    )
+    if (reached) {
+      const rest = await look(locked)
+      const lit = () =>
+        locked.evaluate((el) => el.matches("[data-highlighted]"))
+      for (let k = 0; k <= items.length && !(await lit()); k++)
+        await page.keyboard.press("ArrowDown")
+      expect(await lit(), name).toBe(true)
+      if (!change(rest, await look(locked)))
+        wrong.push(`${name}: mũi tên tới mục khoá mà không thấy gì đổi`)
     }
     await expect(async () => {
       await page.keyboard.press("Escape")

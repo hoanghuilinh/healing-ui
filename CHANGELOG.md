@@ -45,6 +45,11 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
   - **Radar chart**: tiêu chí thiếu số thì hình hở ở đó, trước đây kéo về tâm nên đọc thành 0; điểm đứng một mình hiện bằng một chấm.
   - **Meter**: vùng mặc định ở 40, 70, 100% của thang `min`, `max`; trước đây là số cố định nên `max={10}` thì cả cung một màu. Vùng chưa tới `max` thì phần còn lại là rãnh trống.
   - **Calendar heatmap** ít hơn bốn tuần: tên tháng không còn bị cắt.
+- **Trạng thái khoá** (`disabled`): mọi component nhận `disabled` đã vẽ cạnh bản thường để so, kể cả lúc trỏ và nhấn. Cập nhật `@healing/tokens` cùng component.
+  - Nay mờ 50% khi khoá, trước đây nhận `disabled` mà nhìn như thường: **Badge group**, **Breadcrumb** (nút ba chấm, nút mở menu), **Navigation menu**, **Trace**, **Accordion** (khi chỉ khoá nút), nút vuốt của **List**, nút của **Message**, cảm xúc của **Bubble**, **Property field**, **Table cell editor**, nút của **Carousel** và **Video player**. **Segmented control** cũng vậy: chữ khoá trước đây trùng màu chữ của mục chưa chọn.
+  - Dòng khoá trong **Menu**, **Context menu**, **Menubar**, **Select**, **Combobox**, **Command menu**, **Drawer** không còn sáng lên khi chuột trỏ vào. Đi bằng mũi tên tới thì vẫn có nền.
+  - Trỏ vào phần khoá không còn đổi màu ở **Color picker** (nút mở), **Color swatch**, **Time slot picker** (nút ngày), **Slider** kiểu `dot`.
+  - Ô khoá không còn mờ hai lần: chữ của **Inline field**, nút tăng giảm của **Number input**, thẻ trong **Tag input** và **Combobox** trước đây gần như mất hẳn.
 - **Sidebar**: thu gọn, mở rộng bằng Ctrl+B (⌘ B) thì focus đứng yên ở mục đang chọn. Trước đây focus rơi về đầu trang.
 - **Docs**:
   - Nút "Xem mã" ở mỗi ví dụ. Đoạn mã nào cũng đủ import, chép vào là chạy.

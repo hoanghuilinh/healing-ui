@@ -184,6 +184,7 @@ export default function MenuPage() {
           <li>size sm · md ở Menu (Figma); shadcn một cỡ.</li>
           <li>Dấu check và chấm của CheckboxItem, RadioItem ở cuối dòng (Figma phần cuối); shadcn đặt đầu dòng nên có prop inset. Healing UI bỏ inset.</li>
           <li>Thêm description ở dòng; MenuLabel màu brand (Figma subheading); thêm MenuHeader (phần đầu tài khoản), MenuAccountItem (chọn tài khoản).</li>
+          <li>Dòng khoá vẫn nhận chuột: con trỏ báo không bấm được, đặt title để nói lý do thì vẫn hiện. shadcn tắt hẳn chuột bằng pointer-events-none.</li>
         </>
       }
       shadcnMap={MENU_SHADCN_MAP}

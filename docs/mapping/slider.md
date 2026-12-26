@@ -42,3 +42,7 @@ Claude tự duyệt theo A13. Trang so Figma và code (5 hàng, 36 mẫu): https
 
 - `max` không lớn hơn `min` (chưa có dữ liệu, hoặc mọi món cùng một giá): thanh khoá, núm ở đầu rãnh. Trước đây núm biến mất vì Base UI chia cho 0. Slider field cũng vậy.
 - Mảng rỗng là cả dải từ min tới max: `value={[]}` hay gặp khi bộ lọc chưa có gì.
+
+## Khi bị khoá (26/12/2026, Claude tự duyệt theo A13)
+
+- Núm kiểu dot, bóng của núm không đổi khi trỏ vào thanh đang khoá.

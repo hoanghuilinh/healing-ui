@@ -31,3 +31,7 @@ Claude tự duyệt theo A13. Trang so Figma và code: https://claude.ai/artifac
 
 - `name` gửi danh sách thẻ, cách nhau dấu phẩy (trước đó gửi chữ đang gõ dở). `required` là cần ít nhất một thẻ.
 - Select đứng trong ô (đơn vị tiền) giữ tên và giá trị riêng.
+
+## Khi bị khoá (26/12/2026, Claude tự duyệt theo A13)
+
+- Khung khoá mờ 50% một lần: các thẻ bên trong giữ màu thường. Trước đó thẻ vừa mờ vừa đổi sang màu khoá nên chữ chỉ còn khoảng một phần tư độ đậm.

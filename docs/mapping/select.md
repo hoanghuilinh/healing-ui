@@ -88,3 +88,7 @@ Select menu 14500:40322 là khung menu đang mở (slot content, thanh cuộn) d
 
 - Chưa có lựa chọn nào thì bảng chọn hiện câu "No options" (`role="status"`, đổi qua LabelsProvider: `select.empty`). Base UI Select không có phần Empty như Combobox, shadcn mở ra một khung trống.
 - Dùng CSS (`peer-empty/list`) chứ không đếm phần tử con: lựa chọn có khi nằm sâu trong component của nơi dùng.
+
+## Khi bị khoá (26/12/2026, Claude tự duyệt theo A13)
+
+- Lựa chọn khoá không có nền khi chuột trỏ vào; đi bằng mũi tên tới thì vẫn có nền. Khác shadcn (`pointer-events-none`): giữ con trỏ `not-allowed` và chỗ cho `title` nói lý do khoá.

@@ -25,3 +25,7 @@
 | `state` placeholder | children trống, `placeholder` | mặc định Empty |
 | `state` hover, focused | trạng thái trình duyệt | focused: focus-visible hoặc aria-expanded (picker mở) |
 | (không có) | `PropertyFieldInput` | gõ chữ tại chỗ (text, ngày dạng chữ) |
+
+## Khi bị khoá (26/12/2026, Claude tự duyệt theo A13)
+
+- `PropertyFieldValue` khoá: mờ 50%, không có nền và không hiện chevron khi trỏ vào. Figma không vẽ trạng thái này: theo luật "disabled mờ 50% cả component" của Readme.

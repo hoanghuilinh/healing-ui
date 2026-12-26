@@ -30,7 +30,7 @@ const BUILT_IN = [
   ],
   [
     "Phần bị khoá",
-    "Khoá Field hoặc FieldSet thì mọi phần bên trong khoá theo, phím Tab bỏ qua, giá trị vẫn đọc được. Khung bị khoá chỉ mờ một lần.",
+    "Khoá Field hoặc FieldSet thì mọi phần bên trong khoá theo, phím Tab bỏ qua, giá trị vẫn đọc được. Khung bị khoá mờ một lần, trỏ hay nhấn vào không đổi màu.",
   ],
   [
     "Tương phản",

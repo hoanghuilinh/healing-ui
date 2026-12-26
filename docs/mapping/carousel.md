@@ -41,3 +41,7 @@ Carousel image (Carousel với CarouselIndicators framed) Stable, Claude tự du
 
 - Không còn gì để chuyển (chưa có slide, một slide, hoặc khung đủ rộng để thấy hết) thì nút Trước, Sau, Tự chạy và chấm tự ẩn, sau khi đã đo khung. Khác shadcn: shadcn giữ hai nút ở dạng khoá. Nút không bao giờ bấm được chỉ thêm điểm dừng Tab và che ảnh.
 - Trong HTML từ máy chủ các nút vẫn có: chưa đo thì chưa biết có đủ chỗ hay không, và phần lớn carousel có nhiều slide.
+
+## Khi bị khoá (26/12/2026, Claude tự duyệt theo A13)
+
+- `disabled` do nơi dùng truyền cho nút Trước, Sau, Tự chạy trông như lúc nút tự khoá ở đầu, cuối: mờ 50%, trỏ vào không đổi màu.

@@ -20,6 +20,7 @@ import {
 import { AssistantMessageAction } from "@/registry/healing/ui/assistant-message"
 import { AvatarGroupAdd } from "@/registry/healing/ui/avatar-group"
 import { BadgeGroup } from "@/registry/healing/ui/badge-group"
+import { BADGE_GROUP_COLORS } from "@/registry/healing/ui/badge-group-variants"
 import {
   BreadcrumbDropdown,
   BreadcrumbEllipsis,
@@ -365,6 +366,15 @@ export const CASES: Record<string, Case> = {
       Bản cập nhật tháng 10
     </BadgeGroup>
   ),
+  "BadgeGroup · màu": (disabled) => (
+    <div className="flex flex-col items-start gap-md">
+      {BADGE_GROUP_COLORS.map((color) => (
+        <BadgeGroup key={color} color={color} label="Mới" disabled={disabled}>
+          Bản cập nhật tháng 10
+        </BadgeGroup>
+      ))}
+    </div>
+  ),
   "BadgeGroup · badge-modern": (disabled) => (
     <BadgeGroup type="badge-modern" label="Mới" disabled={disabled}>
       Bản cập nhật tháng 10
@@ -489,6 +499,23 @@ export const CASES: Record<string, Case> = {
       <SegmentedControlItem value="a">Ngày</SegmentedControlItem>
       <SegmentedControlItem value="b">Tuần</SegmentedControlItem>
     </SegmentedControl>
+  ),
+  ...each(
+    "SegmentedControl, trên ảnh",
+    ["overlay", "overlay-light"],
+    (type, disabled) => (
+      <Dark>
+        <SegmentedControl
+          type={type}
+          aria-label="Kỳ"
+          defaultValue="a"
+          disabled={disabled}
+        >
+          <SegmentedControlItem value="a">Ngày</SegmentedControlItem>
+          <SegmentedControlItem value="b">Tuần</SegmentedControlItem>
+        </SegmentedControl>
+      </Dark>
+    )
   ),
   ...each(
     "TabsTrigger",
@@ -758,14 +785,15 @@ export const CASES: Record<string, Case> = {
   Slider: (disabled) => (
     <Slider aria-label="Âm lượng" defaultValue={40} disabled={disabled} />
   ),
-  "Slider · dot": (disabled) => (
+  ...each("Slider · dot", ["brand", "neutral"], (tone, disabled) => (
     <Slider
       aria-label="Âm lượng"
       thumbStyle="dot"
+      tone={tone}
       defaultValue={40}
       disabled={disabled}
     />
-  ),
+  )),
   SliderField: (disabled) => (
     <SliderField label="Độ mờ" defaultValue={60} disabled={disabled} />
   ),

@@ -8,7 +8,7 @@
 
 - Khung Field: rộng 320 (Fill), bo radius-md 8, nền bg-primary, viền border-control 1 phía trong, shadow-xs; nhãn cách giá trị 8.
 - xs cao 32, đệm 8 ngang 6 dọc, Text sm · sm cao 36, đệm 12 ngang 8 dọc, Text sm · md cao 40, đệm 12, Text md; giá trị cách nhau 6 (md 8).
-- Nhãn text-tertiary, giá trị text-primary căn phải. hover viền border-control_hover; focused viền border-brand 2, focus-ring-shadow-xs; disabled: cả ô mờ 50% một lần, chữ text-disabled, nút số khoá (ô màu không mờ thêm, từ CS-346).
+- Nhãn text-tertiary, giá trị text-primary căn phải. hover viền border-control_hover; focused viền border-brand 2, focus-ring-shadow-xs; disabled: cả ô mờ 50% một lần, chữ, icon và ô màu bên trong giữ màu thường (CS-346, CS-348), nút số khoá.
 - select: chevron-down 16 fg-quaternary. color: Color swatch 16 trước mã hex. number: số rồi Button utility 4xs tertiary Decrease, Increase.
 
 ## Ánh xạ

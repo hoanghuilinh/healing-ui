@@ -36,7 +36,7 @@ Sửa file này trước, rồi mới code. Tách từ `docs/archive/healing-ui-
 - Chép component ra bản thứ hai để có biến thể mới. Thêm variant vào `cva` trong file gốc.
 - Mọi ngoại lệ phải ghi vào file này kèm lý do.
 - Ngoại lệ (11/12/2026, Button): `data-disabled:opacity-50` cho cả nút disabled (WCAG không đòi tương phản cho phần tử disabled; theo Figma). Icon trên nút nền đậm `opacity-60` (hover, active 70) theo Figma: icon đi kèm chữ nên chỉ trang trí, chữ vẫn đạt 4.5:1.
-- Khoá thì mờ một lần (25/12/2026): khung khoá đã `opacity-50` thì phần khoá bên trong (nút, ô màu, Select) không mờ thêm. Quy tắc nằm trong tokens (`dimOnce` ở `scripts/tokens-build.ts`), viết `disabled:opacity-50` như thường ở cả khung lẫn phần con. `opacity-*` dùng cho việc khác (hiện dần, icon 60% trên nút đậm) không bị đụng tới.
+- Khoá thì mờ một lần (25/12/2026, thêm phần màu 26/12/2026): khung khoá đã `opacity-50` thì phần khoá bên trong (nút, ô màu, Select, thẻ) không mờ thêm, và các token màu khoá bên trong (`text-disabled`, `fg-disabled`…) trả về màu thường. Quy tắc nằm trong tokens (`dimOnce` ở `scripts/tokens-build.ts`), viết `disabled:opacity-50` như thường ở cả khung lẫn phần con. `opacity-*` dùng cho việc khác (hiện dần, icon 60% trên nút đậm) không bị đụng tới. Cách làm đủ: B14.
 - Viền nút vẽ bằng lớp `::before` nằm trong nút (như stroke INSIDE của Figma), không dùng `border` (làm nút rộng thêm).
 
 ## B3. Ánh xạ Figma sang API component (đổi ở v03: theo Figma)
@@ -187,3 +187,14 @@ Safari và iOS 16.4, Chrome và Edge 120, Firefox 128. Safari và Firefox là m�
 - Biểu đồ: số thiếu khác số 0 (không vẽ gì, không nối). Điểm đứng một mình vẫn phải thấy. Số nguyên thì mốc trục nguyên. Chưa có dữ liệu thì để Chart card `state="empty"` nói.
 - Giá trị mặc định tính theo thang và danh sách được truyền vào, không viết cứng (vùng của Meter theo phần trăm, `defaultView` lấy view đầu tiên).
 - Component mới nhận danh sách thì thêm ca vào `/review/empty-data`: không có gì, một phần tử, và ca riêng của nó (toàn số 0, ô trống). `tests/empty-data.spec.ts` tự kiểm trang này. Xem cả ảnh: phép quét `NaN` và lỗi chỉ thấy 1 trong 16 chỗ sai, 15 chỗ còn lại chỉ nhìn mới thấy.
+
+## B14. Trạng thái khoá (26/12/2026, Claude tự duyệt theo A13)
+
+Component nhận `disabled` thì phải trông khoá, và trỏ hay nhấn vào không đổi gì. Luật trong Figma (Readme): mờ 50% cả component, một lần.
+
+- Mặc định: `opacity-50` và `cursor-not-allowed` ở phần ngoài cùng; chữ, icon bên trong giữ màu thường. Chip, Tag, Time slot, List item, File upload vẽ bằng màu khoá (`text-disabled`, `bg-disabled`) vì Figma vẽ vậy, không mờ thêm. Figma không vẽ trạng thái khoá thì theo mặc định.
+- Nút bị khoá có hai dạng: `disabled` thật, và `aria-disabled` cộng `data-disabled` khi đang giữ focus (B4). Component dựng trên `ButtonRoot`, Base UI thì viết `data-disabled:`; `disabled:` chỉ dùng cho thẻ `<button>` viết thẳng. Kiểm phần tử thật sự mang thuộc tính nào: có phần của Base UI không bao giờ có `disabled` (trigger của Navigation menu).
+- Biến thể `data-*` của dự án không cộng độ ưu tiên, nên `data-disabled:X` thua `hover:X`. Mỗi class `hover:`, `active:` cần một class trả về: `data-disabled:hover:<giá trị lúc thường>`, hoặc `data-disabled:hover-off` khi màu trỏ là màu của control. Phần tử con nơi dùng không chạm tới thì đặt điều kiện ngay ở class trỏ: `not-group-data-disabled/<tên>:group-hover/<tên>:`.
+- Dòng khoá trong menu, danh sách: chuột trỏ vào không có nền, mũi tên tới thì vẫn có nền để biết đang đứng ở đâu. Không dùng `pointer-events-none`: mất con trỏ `not-allowed` và mất chỗ nói lý do khoá.
+- `text-disabled` trùng màu `text-quaternary` ở giao diện sáng: chỉ đổi màu chữ thì không ai thấy là khoá.
+- Component mới nhận `disabled` thì thêm một ca vào `src/app/review/locked/cases.tsx`. `tests/locked.spec.ts` tự so bản khoá với bản thường: trông khác, trỏ và nhấn không đổi, đang giữ focus thì trông như đã khoá, không chữ nào mờ hai lần.

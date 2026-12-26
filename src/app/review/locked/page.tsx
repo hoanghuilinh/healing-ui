@@ -5,8 +5,9 @@ import * as React from "react"
 import { CASES, PARTS } from "./cases"
 import { POPUPS } from "./popups"
 
-// Trang thử của tests/locked.spec.ts: mỗi component nhận `disabled` được vẽ hai bản, bản thường và bản khoá, để đo ba điều:
-// khoá thì trông khác bản thường, trỏ hay nhấn vào không đổi gì, và nút đang giữ focus lúc bị khoá trông y như nút khoá.
+// Trang thử của tests/locked.spec.ts: mỗi component nhận `disabled` được vẽ hai bản, bản thường và bản khoá, để đo bốn điều:
+// khoá thì trông khác bản thường, chữ bên trong không mờ hai lần, trỏ hay nhấn vào không đổi gì, và nút đang giữ focus lúc bị
+// khoá trông y như nút khoá.
 
 function Pair({ name }: { name: string }) {
   const [locked, setLocked] = React.useState(false)

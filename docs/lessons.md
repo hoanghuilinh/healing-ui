@@ -581,3 +581,12 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **Việc cần xong giữa hai lần bấm phím thì gắn vào sự kiện, không gắn vào `setTimeout`.** Hàng nút trả lại `tabindex` bằng hẹn giờ: Tab rồi Shift+Tab bấm liền là vào nhầm nút. Chỉ lộ ra khi máy bận.
 - **Truyền `undefined` cho một prop là xoá mặc định của thư viện.** `tabIndex={active ? undefined : -1}` làm mất `tabindex="0"` mà Base UI đặt sẵn, nên Safari không đưa focus vào nút nữa. Muốn mặc định thì ghi rõ giá trị.
 - **Bản mô phỏng cũng phải đúng như bản thật.** Mô phỏng Safari đưa focus mà quên tắt viền làm một test đỏ oan. Trước khi tin một test đỏ, soi lại chính công cụ mô phỏng.
+
+## 26/12/2026: trạng thái khoá
+
+- **Đổi tên biến thể Tailwind là đổi cả thứ tự ưu tiên.** Thay `disabled:` bằng `data-disabled:` xong thì class đó thua `hover:`, nên File upload và Tag đổi màu khi trỏ vào lúc đang khoá. Lỗi do chính lần sửa trước tạo ra, CI bắt được. Sau loại sửa này phải chạy `hover-states` ngay.
+- **Ví dụ trong docs chỉ có một phần trạng thái.** 75 trong 180 component nhận `disabled` mà không trang nào vẽ bản khoá, nên các phép quét trang docs không thể thấy. Muốn phủ hết thì quét kiểu TypeScript để có danh sách, rồi dựng trang thử vẽ từng cái.
+- **Đặt bản khoá cạnh bản thường.** Đứng một mình thì mục khoá của Segmented control trông vẫn ổn; đặt cạnh nhau mới thấy hai bản giống hệt. `text-disabled` và `text-quaternary` cùng là một màu ở giao diện sáng.
+- **Test xanh rồi vẫn phải nhìn ảnh.** Test chỉ hỏi "có khác bản thường không", nên không thấy chữ bị mờ hai lần. Thấy bằng mắt xong thì dạy lại cho test: đo độ đậm của từng chữ, từng icon.
+- **Ép thuộc tính vào trang có sẵn để quét thì báo sai rất nhiều** (component chọn hình bằng JavaScript không đổi theo). Dựng component với prop thật đáng tin hơn.
+- **Trước khi đặt luật mới, tìm trong Figma xem đã có luật chưa.** Readme ghi sẵn "disabled: mờ 50% cả component"; chính Figma vẽ sai luật đó ở ba bộ.

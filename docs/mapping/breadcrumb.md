@@ -34,3 +34,7 @@ Claude tự duyệt theo A13. Trang so Figma và code 4 hàng (mỗi type, deskt
 - Thêm: `BreadcrumbDropdown` (Figma type=account-dropdowns, Menu type=account-breadcrumb): nút Avatar sm rounded, tên Semibold, chevron-expand-y 12, khe 6, cao 24; gắn vào MenuTrigger. Avatar để aria-hidden để tên nút đúng bằng chữ (axe label-content-name-mismatch).
 - Sửa: text-with-line kẻ vẽ phía trong (box-shadow inset), cao 36 như Figma (trước 38); BreadcrumbBack là flex nên cao 20 (trước 24 do dòng chữ của nav); BreadcrumbBack theo type button có padding, bo 6, nền khi rê chuột.
 - Lệch FB-76 đã hết: Figma bỏ padding trái 8 của text-with-line desktop (CS-330), bản mobile button là một nút có icon 16 (CS-338).
+
+## Khi bị khoá (26/12/2026, Claude tự duyệt theo A13)
+
+- `BreadcrumbDropdown`, `BreadcrumbEllipsis` nhận `disabled`: mờ 50%, trỏ vào không đổi màu. Figma không vẽ trạng thái này: theo luật "disabled mờ 50% cả component" của Readme.

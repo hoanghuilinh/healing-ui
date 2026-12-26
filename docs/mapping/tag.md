@@ -33,3 +33,7 @@ Claude tự duyệt theo A13. Trang so Figma và code (4 hàng, 57 mẫu): https
 - Sửa: icon cảnh báo invalid ở lg từ 12 thành 16 theo Figma (circle-warning-outline 16); sm, md giữ 12. Có test.
 - Giữ có lý do: Figma state=hover đổi nền cả thẻ; code chỉ đổi nền khi trỏ vào nút X (phần bấm được duy nhất), tránh gợi ý cả thẻ bấm được.
 - Lệch nhỏ: chữ rộng hơn 0 đến 1px (khử răng cưa); chấm dot nhỏ hơn 1px; cờ và avatar là ảnh mẫu.
+
+## Khi bị khoá (26/12/2026, Claude tự duyệt theo A13)
+
+- Thẻ khoá: nút X giữ nguyên màu khi trỏ vào.

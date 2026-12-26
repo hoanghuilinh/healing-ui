@@ -52,3 +52,7 @@ Nguồn: `apps/v4/registry/bases/base/ui` của shadcn (không đổi từ 25/11
 
 - Hai bên trùng tên nhưng khác vai: shadcn Message là hàng sắp chỗ (avatar, đầu, chân) bọc quanh Bubble; Healing Message là tin dạng dòng có khung riêng theo Figma.
 - Ghép tương ứng: chat bong bóng là `BubbleGroup` cộng `Bubble`; trò chuyện với trợ lý là Assistant message.
+
+## Khi bị khoá (26/12/2026, Claude tự duyệt theo A13)
+
+- `MessageAction` nhận `disabled`: mờ 50%, trỏ hay nhấn vào không đổi màu. Figma không vẽ trạng thái này: theo luật "disabled mờ 50% cả component" của Readme.

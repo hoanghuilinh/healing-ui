@@ -40,3 +40,7 @@ Nguồn: `apps/v4/registry/bases/base/ui` của shadcn (không đổi từ 25/11
 - Màu theo người gửi (`sent`), không có 7 variant như shadcn: Figma chỉ vẽ hai màu.
 - `BubbleGroup` lo tên, avatar, trạng thái, góc bo theo vị trí; shadcn để tên và avatar cho Message.
 - Thêm so với shadcn: `BubbleReaction` có số đếm và `aria-pressed`, `BubbleReactionPicker`, `type="typing"`, `type="media"`.
+
+## Khi bị khoá (26/12/2026, Claude tự duyệt theo A13)
+
+- `BubbleReaction` và ô của `BubbleReactionPicker` nhận `disabled`: mờ 50%, trỏ hay nhấn vào không đổi màu. Figma không vẽ trạng thái này: theo luật "disabled mờ 50% cả component" của Readme.

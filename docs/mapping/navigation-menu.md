@@ -44,3 +44,7 @@ Claude tự duyệt theo A13. Trang so Figma và code: Nav button https://claude
 - Sửa: chữ của mục ngang đệm 2 mỗi bên (Figma Text padding, slot navigation-menu-label); mũi tên kiểu app 16 (trước 20); thẻ trong panel icon đậm fg-quaternary-hover khi hover, focus, active.
 - Khớp: cao, nền current, hover, focus; thẻ panel đệm 12, icon 20.
 - Thêm 21/12/2026 (không phá API): prop `anchor`, `collisionPadding`, `popupClassName` cho NavigationMenu, để panel neo vào cả header và rộng bằng màn hình (Figma Full-width header navigation, block navbar-11 đến 20).
+
+## Khi bị khoá (26/12/2026, Claude tự duyệt theo A13)
+
+- Trigger khoá: mờ 50%, trỏ vào không đổi màu, không mở được bằng chuột hay phím. Trước đó class viết `disabled:` không có tác dụng vì Base UI chỉ đặt `data-disabled` và `aria-disabled` ở phần này.
