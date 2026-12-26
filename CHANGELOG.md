@@ -97,10 +97,10 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
   - `app-shell-01`, `dashboard-01` đến `03`, `settings-01` dùng chung các phần này. Trước đây ⌘K, nút tìm, thông báo, trợ giúp và ảnh đại diện ở đó chỉ là hình.
 - **Page header** có ảnh bìa, canh giữa và ô tìm kiếm.
   - `cover={<img … />}`: ảnh bìa trên đầu, ảnh đại diện nằm chồng lên mép dưới. `align="center"`: nội dung ở giữa. `search`: ô tìm kiếm cạnh nhóm nút.
-  - **Avatar** thêm `ring`: vành nền trang và bóng quanh ảnh tròn, tách ảnh khỏi ảnh bìa.
+  - **Avatar** thêm `ring`: vành nền trang và bóng quanh ảnh tròn, tách ảnh khỏi ảnh bìa. `shape="rounded"` ở chế độ tương phản cao chỉ còn một viền, trước đây hai viền sát nhau trông như nét đậm.
 - **File upload**: `FileUploadItem` thêm `onReplace` (kèm `accept`), nút chọn tệp khác mà không phải xoá tệp cũ. Dùng cho chỗ chỉ nhận một tệp.
 - **Biểu đồ nhiều chuỗi**: `scrollLegend` giữ chú thích trên một dòng, cuộn ngang, có nút lùi và tới. Mặc định vẫn xuống dòng. Tự ghép chú thích thì dùng `scrollButtons` của `ChartLegendList`, `ChartLegendContent`.
-- **Tabs** trong trang viết từ phải sang trái: `scrollButtons` cuộn đúng hướng, mũi tên quay đúng chiều. Trước đây nút bấm không cuộn. Kiểu `line`: chữ xuống 1 px cho đúng Figma. Có `scrollButtons` mà mở trang ở tab cuối thì tab đó hiện trọn, trước đây khuất một phần sau nút cuộn.
+- **Tabs** trong trang viết từ phải sang trái: `scrollButtons` cuộn đúng hướng, mũi tên quay đúng chiều. Trước đây nút bấm không cuộn. Kiểu `line`: chữ xuống 1 px cho đúng Figma. Có `scrollButtons` mà mở trang ở tab cuối thì tab đó hiện trọn, trước đây khuất một phần sau nút cuộn. Ở chế độ tương phản cao, hàng có nút cuộn chỉ còn một đường kẻ, trước đây thành hai đường sát nhau.
 - **Docs**:
   - Nút "Xem mã" ở mỗi ví dụ. Đoạn mã nào cũng đủ import, chép vào là chạy.
   - Cho trợ lý AI: mọi trang có bản Markdown (thêm `.md` vào cuối đường dẫn), mục lục [llms.txt](https://healing-ui.vercel.app/llms.txt), cách nối registry qua MCP ở trang [AI assistants](https://healing-ui.vercel.app/docs/ai-assistants).

@@ -41,6 +41,8 @@ const box = async (target: Locator) => (await target.boundingBox()) as Box
 const bottom = ({ y, height }: Box) => y + height
 
 test("sidebar: vị trí từng phần theo Figma ở 1280", async ({ page }) => {
+  // Mở nhiều trang: máy bận thì 30 giây không đủ.
+  test.slow()
   // Thanh bắt đầu ở x nào, rộng bao nhiêu; y của ô tìm và của mục đầu tiên. Ô tìm và các mục đều cao 36, mục sau cách mục trước 38.
   const layout = {
     "sidebar-01": { x: 0, width: 280, search: 64, first: 120 },
@@ -194,6 +196,8 @@ test("sidebar-02, 05: mở cột bằng bàn phím thì vào thẳng cột, Esc 
 test("sidebar: tìm trang bằng nút trong thanh, bằng Ctrl K; mục của trang tìm được hiện ra trong thanh", async ({
   page,
 }) => {
+  // Mở nhiều trang: máy bận thì 30 giây không đủ.
+  test.slow()
   for (const name of NAMES) {
     await open(page, name)
     const input = page.getByRole("combobox", { name: "Search pages" })
@@ -419,6 +423,8 @@ test("sidebar-03, 04: nhóm mở sẵn trên máy tính, đóng trong ngăn kéo
 test("sidebar trên điện thoại: nút X đúng chỗ nút mở, thẻ nổi bật cuộn theo danh sách, chọn trang thì ngăn kéo đóng", async ({
   page,
 }) => {
+  // Mở nhiều trang: máy bận thì 30 giây không đủ.
+  test.slow()
   for (const name of NAMES) {
     await open(page, name, 393, 852)
     await expect(bar(page)).toHaveCount(0)
@@ -527,6 +533,8 @@ test("sidebar: không tràn ngang ở 320 đến 1280, thanh hai cột là ngăn
 test("sidebar bản thẻ nổi: thẻ cách mép 4, cột thứ hai nằm trên nền xám mà trang đang mở vẫn thấy được", async ({
   page,
 }) => {
+  // Mở nhiều trang: máy bận thì 30 giây không đủ.
+  test.slow()
   // Trang xem nằm dưới đầu trang của website, cao 57.
   const top = 57
   for (const [type, x, width] of [

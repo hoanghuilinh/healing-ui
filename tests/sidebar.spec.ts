@@ -64,7 +64,8 @@ test("sidebar: rộng 280, mục 36, active, thu gọn 68 có tooltip, nhóm con
 test("sidebar: thu gọn thì mục nằm giữa thanh, icon đứng yên suốt lúc thanh trượt", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  // Bấm trước khi React nối xong thì không có chuyển động nào để đo.
+  await hydrated(page, "[data-slot^=sidebar]")
   const nav = page.getByRole("navigation", { name: "Ứng dụng" })
   const trigger = page.locator("section[aria-labelledby=default]").getByRole("button", { name: "Collapse sidebar" })
   const frames = await trigger.evaluate(async (button, nav) => {

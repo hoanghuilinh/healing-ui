@@ -43,8 +43,9 @@ const avatarVariants = cva(
       shape: {
         circle: "rounded-full [--avatar-inset:0px] [--avatar-radius:9999px]",
         // rounded: lớp ngoài nền bg-primary viền border-secondary_alt, lớp nền lùi vào --avatar-inset, có bóng.
+        // Tương phản cao: viền ngoài đã là khung, lớp trong cách đó 1 px mà kẻ thêm thì thành nét đôi.
         rounded:
-          "rounded-[calc(var(--avatar-radius)+var(--avatar-inset))] bg-primary p-(--avatar-inset) inset-ring-(--color-border-secondary-alt) after:shadow-xs",
+          "rounded-[calc(var(--avatar-radius)+var(--avatar-inset))] bg-primary p-(--avatar-inset) inset-ring-(--color-border-secondary-alt) after:shadow-xs forced-colors:after:[--forced-edge:0px]!",
       },
       ring: { true: "", false: "" },
     },
@@ -170,7 +171,7 @@ type AvatarFallbackProps = AvatarPrimitive.Fallback.Props & {
 }
 
 function AvatarFallback({ className, children, placeholder = "person", ...props }: AvatarFallbackProps) {
-  const { color, size } = React.useContext(AvatarContext)
+  const { color, size, shape } = React.useContext(AvatarContext)
   const empty = children == null || children === ""
   // Khung 16 px chỉ vừa một chữ, như Figma.
   const initials = size === "2xs" && typeof children === "string" ? [...children.normalize()][0] : children
@@ -179,7 +180,8 @@ function AvatarFallback({ className, children, placeholder = "person", ...props 
       data-slot="avatar-fallback"
       data-placeholder={empty ? placeholder : undefined}
       className={cn(
-        "flex size-full items-center justify-center overflow-hidden rounded-(--avatar-radius) font-medium forced-edge",
+        "flex size-full items-center justify-center overflow-hidden rounded-(--avatar-radius) font-medium",
+        shape === "circle" && "forced-edge",
         FALLBACK_COLOR[empty ? "gray" : color],
         className
       )}

@@ -302,6 +302,11 @@ export default function IconButtonPage() {
                   nhau).
                 </li>
                 <li>
+                  Số từ hai chữ số giãn sang phải, ra ngoài mép nút, ở mọi kiểu. Figma
+                  giãn sang trái ở các kiểu có viền, bóng vì khung phải cắt nội dung mới
+                  vẽ đúng bóng.
+                </li>
+                <li>
                   Tooltip gắn sẵn, hiện accessibleLabel; tắt bằng <code className="font-mono">tooltip={"{false}"}</code> khi đã bọc Tooltip riêng.
                 </li>
         </>

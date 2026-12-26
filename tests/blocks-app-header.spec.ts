@@ -209,6 +209,8 @@ test("app-header: trang không thuộc mục nào thì không có hàng trang co
 })
 
 test("app-header: tìm trang bằng nút, bằng Ctrl K", async ({ page }) => {
+  // Mở nhiều trang: máy bận thì 30 giây không đủ.
+  test.slow()
   for (const name of NAMES) {
     await open(page, name)
     const search = header(page).getByRole("button", { name: "Search" })

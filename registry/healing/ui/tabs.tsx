@@ -190,7 +190,7 @@ function TabsList({
         // Rãnh ở khung ngoài: hàng tab vẫn cần 4 px quanh tab, vì khung cuộn cắt bóng và vòng focus của tab.
         scroll && type === "track" && "-m-xs p-xs",
         // Hàng cuộn: đường kẻ nằm ở khung ngoài để chạy dưới cả nút cuộn như Figma.
-        scroll && lineFamily && "shadow-none",
+        scroll && lineFamily && "shadow-none forced-colors:border-b-0",
         className
       )}
       {...props}
