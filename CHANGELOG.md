@@ -50,6 +50,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
   - Dòng khoá trong **Menu**, **Context menu**, **Menubar**, **Select**, **Combobox**, **Command menu**, **Drawer** không còn sáng lên khi chuột trỏ vào. Đi bằng mũi tên tới thì vẫn có nền.
   - Trỏ vào phần khoá không còn đổi màu ở **Color picker** (nút mở), **Color swatch**, **Time slot picker** (nút ngày), **Slider** kiểu `dot`.
   - Ô khoá không còn mờ hai lần: chữ của **Inline field**, nút tăng giảm của **Number input**, thẻ trong **Tag input** và **Combobox** trước đây gần như mất hẳn.
+  - Rê chuột vào icon, chữ nằm cạnh ô khoá thì hiện dấu cấm như ở giữa ô, trước đây vẫn là con trỏ gõ chữ: **Password input**, **Input group**, **Color input**, **Combobox**, **Time picker**.
 - **Sidebar**: thu gọn, mở rộng bằng Ctrl+B (⌘ B) thì focus đứng yên ở mục đang chọn. Trước đây focus rơi về đầu trang.
 - **Docs**:
   - Nút "Xem mã" ở mỗi ví dụ. Đoạn mã nào cũng đủ import, chép vào là chạy.

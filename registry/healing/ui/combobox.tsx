@@ -432,7 +432,8 @@ function ComboboxChip({ className, children, avatar, showRemove = true, removeLa
           className={cn(
             "relative flex shrink-0 cursor-pointer items-center justify-center p-xxs text-fg-quaternary outline-none",
             "hover:bg-primary-hover hover:text-fg-quaternary-hover before:absolute before:-inset-1",
-            "data-disabled:cursor-not-allowed data-disabled:hover-off data-disabled:hover:bg-transparent",
+            // Khung khoá đã giữ màu icon (hover-off); nền thì phải nói riêng ở đây.
+            "data-disabled:cursor-not-allowed data-disabled:hover:bg-transparent",
             s.remove
           )}
         >

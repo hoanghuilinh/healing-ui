@@ -102,6 +102,7 @@ import {
   InputGroupAddon,
   InputGroupButton,
   InputGroupInput,
+  InputGroupText,
   InputGroupTextarea,
 } from "@/registry/healing/ui/input-group"
 import { InputOTP } from "@/registry/healing/ui/input-otp"
@@ -640,6 +641,18 @@ export const CASES: Record<string, Case> = {
       <InputGroupAddon align="inline-end">
         <InputGroupButton>Tìm</InputGroupButton>
       </InputGroupAddon>
+    </InputGroup>
+  ),
+  "InputGroup · chỉ khoá ô": (disabled) => (
+    <InputGroup>
+      <InputGroupAddon>
+        <InputGroupText>https://</InputGroupText>
+      </InputGroupAddon>
+      <InputGroupInput
+        aria-label="Trang web"
+        defaultValue="example.com"
+        disabled={disabled}
+      />
     </InputGroup>
   ),
   InputGroupButton: (disabled) => (

@@ -1,4 +1,10 @@
-import { expect, test, type Locator, type Page } from "@playwright/test"
+import {
+  expect,
+  test,
+  type CDPSession,
+  type Locator,
+  type Page,
+} from "@playwright/test"
 
 import { settled } from "./settled"
 
@@ -44,7 +50,8 @@ const look = (box: Locator, only: "all" | "ink" = "all") =>
         nền: `${s.backgroundColor} ${s.backgroundImage}`,
         viền: s.borderColor,
         bóng: s.boxShadow,
-        outline: s.outline,
+        // Không vẽ viền thì màu, độ dày của nó đổi cũng không ai thấy.
+        outline: s.outlineStyle === "none" ? "none" : s.outline,
       }
       return Object.entries(only === "ink" ? ink : { ...ink, ...edge })
         .map(([key, value]) => `${key} ${value}`)
@@ -156,7 +163,7 @@ async function controlsOf(box: Locator, selector = CONTROL) {
   return found
 }
 
-/** Đưa chuột vào giữa nút; trả về hình lúc chưa trỏ, chỗ khác đi khi đã trỏ, và con trỏ có còn là bàn tay không. */
+/** Đưa chuột vào giữa nút; trả về hình lúc chưa trỏ, chỗ khác đi khi đã trỏ, và con trỏ chuột khi nó không nói là đang khoá. */
 async function point(page: Page, control: Locator, box: Locator) {
   await page.mouse.move(1, 1)
   await control.evaluate((el) =>
@@ -166,19 +173,42 @@ async function point(page: Page, control: Locator, box: Locator) {
   const rest = await look(box)
   const [x, y] = [at.x + Math.min(at.width / 2, 40), at.y + at.height / 2]
   await page.mouse.move(x, y)
-  const hand = await page.evaluate(
-    ([x, y]) => {
-      const hit = document.elementFromPoint(x!, y!)
-      return hit !== null && getComputedStyle(hit).cursor === "pointer"
+  const cursor = await control.evaluate(
+    (control, { box, x, y }) => {
+      const hit = document.elementFromPoint(x, y)
+      if (!hit) return
+      const { cursor } = getComputedStyle(hit)
+      if (control.contains(hit))
+        return cursor === "not-allowed" ? undefined : cursor
+      // Nút không nhận chuột: con trỏ là của khung phía sau.
+      if (cursor === "pointer") return cursor
+      return cursor === "text" && box?.contains(hit) ? cursor : undefined
     },
-    [x, y]
+    { box: await box.elementHandle(), x, y }
   )
-  return { rest, over: change(rest, await look(box)), hand }
+  return { rest, over: change(rest, await look(box)), cursor }
 }
+
+/** Con trỏ chuột còn mời bấm, mời gõ ở bất kỳ điểm nào trên mặt khung đã khoá (icon, chữ đứng cạnh ô nhập cũng tính). */
+const inviting = (box: Locator) =>
+  box.evaluate((root) => {
+    const at = root.getBoundingClientRect()
+    const found = new Set<string>()
+    for (let y = at.top + 3; y < at.bottom; y += 6)
+      for (let x = at.left + 3; x < at.right; x += 6) {
+        const hit = document.elementFromPoint(x, y)
+        if (!hit || !root.contains(hit)) continue
+        const { cursor } = getComputedStyle(hit)
+        if (/^(auto|default|not-allowed)$/.test(cursor)) continue
+        const part = hit.closest("[data-slot]")?.getAttribute("data-slot")
+        found.add(`${part ?? hit.tagName.toLowerCase()}: ${cursor}`)
+      }
+    return [...found]
+  })
 
 /** Trỏ, nhấn giữ rồi rời đi; trả về những lần khung đổi hình. */
 async function poke(page: Page, control: Locator, box: Locator) {
-  const { rest, over, hand } = await point(page, control, box)
+  const { rest, over, cursor } = await point(page, control, box)
   await page.mouse.down()
   const down = change(rest, await look(box))
   // Nhả ở ngoài: chỉ đo hình, không bấm.
@@ -186,12 +216,24 @@ async function poke(page: Page, control: Locator, box: Locator) {
   await page.mouse.up()
   const left = change(rest, await look(box))
   return [
-    hand && "con trỏ vẫn là bàn tay",
+    cursor && `con trỏ: ${cursor}`,
     over && `trỏ: ${over}`,
     down && `nhấn: ${down}`,
     left && `rời đi: ${left}`,
   ].filter(Boolean)
 }
+
+/**
+ * Đổi nút đang khoá bằng disabled sang cách khoá của focusableWhenDisabled: aria-disabled, Tab vẫn tới được. Nút trong thanh công cụ
+ * luôn khoá kiểu này. Trả về false khi nút không nhận kiểu khoá ấy (nút thường viết thẳng, ô nhập).
+ */
+const lockSoftly = (control: Locator) =>
+  control.evaluate((el) => {
+    if (!el.matches("button:disabled[data-disabled]")) return false
+    el.removeAttribute("disabled")
+    el.setAttribute("aria-disabled", "true")
+    return !el.matches(":disabled")
+  })
 
 const cases = (page: Page) =>
   page
@@ -220,6 +262,11 @@ test("Khoá: trông khác bản thường, trỏ hay nhấn vào không đổi g
     expect(locked.length, name).toBe(free.length)
     for (const line of await dimmedTwice(twin, box))
       wrong.push(`${name}, mờ hai lần: ${line}`)
+    await box.evaluate((el) =>
+      el.scrollIntoView({ block: "center", behavior: "instant" })
+    )
+    for (const line of await inviting(box))
+      wrong.push(`${name}, con trỏ trên ${line}`)
     for (const [i, control] of locked.slice(0, 6).entries()) {
       if ((await dimmed(control)) === (await dimmed(free[i]!)))
         wrong.push(`${name}, nút ${i + 1}: khoá mà trông như chưa khoá`)
@@ -291,12 +338,36 @@ test("Khoá đúng lúc đang đứng ở nút: vẫn trông như nút khoá", a
   expect(wrong).toEqual([])
 })
 
-test("Mục khoá trong menu, danh sách, sheet: trông khác mục thường, trỏ hay nhấn vào không đổi gì", async ({
+test("Khoá mà Tab vẫn tới được (nút trong thanh công cụ): trông y như nút khoá thường, trỏ vào không đổi gì", async ({
   page,
 }) => {
   test.setTimeout(LONG)
   await open(page)
   const wrong: string[] = []
+  let measured = 0
+  for (const name of await cases(page)) {
+    const box = await lockedPart(page.locator(`[data-locked="${name}"]`))
+    for (const [i, control] of (await controlsOf(box)).slice(0, 6).entries()) {
+      const hard = await look(box)
+      if (!(await lockSoftly(control))) continue
+      const label = `${name}, nút ${i + 1}`
+      const differs = change(hard, await look(box))
+      if (differs) wrong.push(`${label}: khác nút khoá, ${differs}`)
+      const { over, cursor } = await point(page, control, box)
+      if (over) wrong.push(`${label}, trỏ: ${over}`)
+      if (cursor) wrong.push(`${label}, con trỏ: ${cursor}`)
+      measured++
+    }
+  }
+  expect(measured).toBeGreaterThan(60)
+  expect(wrong).toEqual([])
+})
+
+/** Mở lần lượt từng khung nổi, đưa các cặp mục (bản thường, bản khoá) cho check rồi đóng lại. */
+async function eachPopup(
+  page: Page,
+  check: (name: string, pairs: [Locator, Locator][]) => Promise<void>
+) {
   const names = await page
     .locator("[data-popup]")
     .evaluateAll((all) =>
@@ -320,11 +391,27 @@ test("Mục khoá trong menu, danh sách, sheet: trông khác mục thường, t
       popup,
       "[role^=menuitem], [role=option], [data-slot=popover-close], [data-slot^=alert-dialog-]:is(button)"
     )
-    expect(items.length, name).toBeGreaterThan(1)
-    // Mỗi mục đứng thành cặp: bản thường rồi bản khoá.
-    for (let i = 0; i + 1 < items.length; i += 2) {
-      const [free, locked] = [items[i]!, items[i + 1]!]
-      const label = `${name}, cặp ${i / 2 + 1}`
+    const pairs: [Locator, Locator][] = []
+    for (let i = 0; i + 1 < items.length; i += 2)
+      pairs.push([items[i]!, items[i + 1]!])
+    expect(pairs.length, name).toBeGreaterThan(0)
+    await check(name, pairs)
+    await expect(async () => {
+      await page.keyboard.press("Escape")
+      await expect(popup).toBeHidden({ timeout: 1000 })
+    }).toPass()
+  }
+}
+
+test("Mục khoá trong menu, danh sách, sheet: trông khác mục thường, trỏ hay nhấn vào không đổi gì", async ({
+  page,
+}) => {
+  test.setTimeout(LONG)
+  await open(page)
+  const wrong: string[] = []
+  await eachPopup(page, async (name, pairs) => {
+    for (const [i, [free, locked]] of pairs.entries()) {
+      const label = `${name}, cặp ${i + 1}`
       if ((await dimmed(free)) === (await dimmed(locked)))
         wrong.push(`${label}: khoá mà trông như chưa khoá`)
       for (const line of await poke(page, locked, locked))
@@ -332,7 +419,7 @@ test("Mục khoá trong menu, danh sách, sheet: trông khác mục thường, t
     }
     // Đi bằng mũi tên thì mục khoá vẫn sáng lên, không thì người dùng bàn phím không biết mình đang đứng ở đâu. Mục trong
     // sheet là nút thật, khoá thì mũi tên bỏ qua.
-    const locked = items[1]!
+    const locked = pairs[0]![1]
     const reached = await locked.evaluate(
       (el) =>
         el.matches("[role^=menuitem], [role=option]") &&
@@ -343,17 +430,86 @@ test("Mục khoá trong menu, danh sách, sheet: trông khác mục thường, t
       const lit = () =>
         locked.evaluate((el) => el.matches("[data-highlighted]"))
       // Command menu giữ nguyên mục chuột vừa trỏ, nên lúc nào cũng phải nhấn ít nhất một lần.
-      let left = items.length + 1
+      let left = pairs.length * 2 + 1
       do await page.keyboard.press("ArrowDown")
       while (!(await lit()) && --left)
       expect(await lit(), name).toBe(true)
       if (!change(rest, await look(locked)))
         wrong.push(`${name}: mũi tên tới mục khoá mà không thấy gì đổi`)
     }
-    await expect(async () => {
-      await page.keyboard.press("Escape")
-      await expect(popup).toBeHidden({ timeout: 1000 })
-    }).toPass()
+  })
+  expect(wrong).toEqual([])
+})
+
+/**
+ * Hình của khung khi nút đang bị ngón tay giữ, so với lúc thường. Dùng ô :active của công cụ kiểm tra trong trình duyệt: chuột thì đang
+ * nhấn cũng là đang trỏ, class của lúc trỏ che mất lỗi của lúc nhấn.
+ */
+async function held(cdp: CDPSession, control: Locator, box: Locator) {
+  // Nút không nhận chuột, ngón tay (kể cả khung bị inert) thì không bao giờ ở trạng thái nhấn.
+  if (
+    await control.evaluate(
+      (el) =>
+        Boolean(el.closest("[inert]")) ||
+        getComputedStyle(el).pointerEvents === "none"
+    )
+  )
+    return
+  const rest = await look(box)
+  await control.evaluate((el) => el.setAttribute("data-held", ""))
+  const { root } = await cdp.send("DOM.getDocument")
+  const { nodeId } = await cdp.send("DOM.querySelector", {
+    nodeId: root.nodeId,
+    selector: "[data-held]",
+  })
+  const force = (forcedPseudoClasses: string[]) =>
+    cdp.send("CSS.forcePseudoState", { nodeId, forcedPseudoClasses })
+  await force(["active"])
+  const down = change(rest, await look(box))
+  await force([])
+  await control.evaluate((el) => el.removeAttribute("data-held"))
+  return down
+}
+
+test("Khoá trên máy cảm ứng: giữ ngón tay trên nút không đổi gì", async ({
+  page,
+}) => {
+  test.setTimeout(LONG)
+  await open(page)
+  const cdp = await page.context().newCDPSession(page)
+  await cdp.send("Emulation.setTouchEmulationEnabled", { enabled: true })
+  await cdp.send("DOM.enable")
+  await cdp.send("CSS.enable")
+  expect(await page.evaluate(() => matchMedia("(hover: none)").matches)).toBe(
+    true
+  )
+  const wrong: string[] = []
+  let measured = 0
+  let lively = 0
+  for (const name of await cases(page)) {
+    const twin = await lockedPart(page.locator(`[data-free="${name}"]`))
+    const [free] = await controlsOf(twin)
+    if (free && (await held(cdp, free, twin))) lively++
+    const box = await lockedPart(page.locator(`[data-locked="${name}"]`))
+    for (const [i, control] of (await controlsOf(box)).slice(0, 6).entries()) {
+      const label = `${name}, nút ${i + 1}, giữ ngón tay`
+      const down = await held(cdp, control, box)
+      if (down) wrong.push(`${label}: ${down}`)
+      if (await lockSoftly(control)) {
+        const down = await held(cdp, control, box)
+        if (down) wrong.push(`${label} (Tab vẫn tới được): ${down}`)
+      }
+      measured++
+    }
   }
+  expect(measured).toBeGreaterThan(120)
+  // Phép đo có tác dụng: nhiều nút chưa khoá đổi màu khi giữ.
+  expect(lively).toBeGreaterThan(20)
+  await eachPopup(page, async (name, pairs) => {
+    for (const [i, [, locked]] of pairs.entries()) {
+      const down = await held(cdp, locked, locked)
+      if (down) wrong.push(`${name}, cặp ${i + 1}, giữ ngón tay: ${down}`)
+    }
+  })
   expect(wrong).toEqual([])
 })

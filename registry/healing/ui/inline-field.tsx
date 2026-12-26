@@ -182,7 +182,7 @@ function InlineFieldSelectTrigger({ className, placeholder, ...props }: Omit<Sel
       disabled={disabled}
       aria-labelledby={`${labelId} ${valueId}`}
       className={cn(
-        "flex min-w-0 flex-1 items-center justify-end gap-sm text-primary outline-none disabled:cursor-not-allowed",
+        "flex min-w-0 flex-1 items-center justify-end gap-sm text-primary outline-none data-disabled:cursor-not-allowed",
         className as string | undefined,
       )}
       {...props}
@@ -225,7 +225,7 @@ function InlineFieldColor({ value: valueProp, defaultValue = DEFAULT_COLOR, onVa
             disabled={disabled}
             aria-haspopup="dialog"
             className={cn(
-              "flex min-w-0 items-center gap-sm text-primary outline-none disabled:cursor-not-allowed",
+              "flex min-w-0 items-center gap-sm text-primary outline-none data-disabled:cursor-not-allowed",
               className,
             )}
             {...trigger(hexId)}

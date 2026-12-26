@@ -184,7 +184,11 @@ const ADDON_SELECT = [
 ]
 
 const inputGroupAddonVariants = cva(
-  ["flex min-w-0 cursor-text items-center gap-md text-tertiary select-none [&_svg]:shrink-0 [&_svg]:text-fg-quaternary", ...ADDON_SELECT],
+  [
+    "flex min-w-0 cursor-text items-center gap-md text-tertiary select-none [&_svg]:shrink-0 [&_svg]:text-fg-quaternary",
+    "group-has-[[data-slot=input-group-control]:disabled]/input-group:cursor-not-allowed group-data-disabled/input-group:cursor-not-allowed",
+    ...ADDON_SELECT,
+  ],
   {
     variants: {
       align: {

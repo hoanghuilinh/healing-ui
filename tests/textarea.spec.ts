@@ -94,8 +94,11 @@ test("textarea: resize-none tắt kéo; bộ đếm đổi theo chữ", async ({
   await page.waitForLoadState("networkidle")
   expect(await style(page, `${sec("no-resize")} textarea`, "resize")).toBe("none")
   const ta = page.locator(`${sec("counter")} textarea`)
-  await ta.fill("Xin chào")
-  await expect(page.locator(sec("counter"))).toContainText("8/200")
+  // Máy chậm: React nối vào trang đúng lúc đang điền thì vùng chọn bị bỏ, chữ mới chen vào trước chữ cũ. Điền lại là xong.
+  await expect(async () => {
+    await ta.fill("Xin chào")
+    await expect(page.locator(sec("counter"))).toContainText("8/200", { timeout: 1000 })
+  }).toPass()
   // Xoá hết chữ: dòng lỗi thay gợi ý, bộ đếm vẫn hiện trên dòng lỗi và đổi màu lỗi (FieldError aside).
   await ta.fill("")
   await expect(page.locator(`${sec("counter")} [data-slot=field-error]`)).toContainText("Viết vài chữ trước khi gửi.")

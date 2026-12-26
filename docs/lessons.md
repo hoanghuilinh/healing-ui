@@ -590,3 +590,7 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **Test xanh rồi vẫn phải nhìn ảnh.** Test chỉ hỏi "có khác bản thường không", nên không thấy chữ bị mờ hai lần. Thấy bằng mắt xong thì dạy lại cho test: đo độ đậm của từng chữ, từng icon.
 - **Ép thuộc tính vào trang có sẵn để quét thì báo sai rất nhiều** (component chọn hình bằng JavaScript không đổi theo). Dựng component với prop thật đáng tin hơn.
 - **Trước khi đặt luật mới, tìm trong Figma xem đã có luật chưa.** Readme ghi sẵn "disabled: mờ 50% cả component"; chính Figma vẽ sai luật đó ở ba bộ.
+- **Nhấn bằng chuột thì luôn đang trỏ.** Class của lúc trỏ che mất class nhấn bị thiếu, chỉ người dùng cảm ứng mới thấy. Muốn thử riêng lúc nhấn thì giả màn cảm ứng rồi bật `:active` bằng công cụ của trình duyệt.
+- **Phá thử mà test vẫn xanh thì tìm cho ra lý do.** Lần này có đủ ba loại: class thừa (bỏ), test đọc một giá trị đổi mà mắt không thấy (màu viền của `outline: none`), và phép phá chưa đủ mạnh (viền xanh vẫn còn). Chỉ loại hai là lỗ hổng của test.
+- **Quét cả mặt khung, không chỉ tâm.** Con trỏ ở giữa ô đúng, nhưng ở icon cạnh ô thì sai.
+- **`fill` ngay sau khi mở trang có thể rơi đúng lúc React đang nhận trang**: chữ mới chèn trước chữ cũ. Lần gõ đầu tiên phải nằm trong `toPass`.
