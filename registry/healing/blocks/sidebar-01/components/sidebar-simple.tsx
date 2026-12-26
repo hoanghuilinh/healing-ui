@@ -8,9 +8,9 @@ import { BrandLink } from "@/registry/healing/blocks/sidebar-01/components/brand
 import {
   FOOTER_ITEMS,
   NAV_ITEMS,
+  type SidebarNavItem,
 } from "@/registry/healing/blocks/sidebar-01/components/nav-items"
 import { SidebarNav } from "@/registry/healing/blocks/sidebar-01/components/sidebar-nav"
-import { StorageCard } from "@/registry/healing/blocks/sidebar-card-01/components/storage-card"
 import {
   Sidebar,
   SidebarContent,
@@ -20,17 +20,24 @@ import {
   type SidebarProps,
 } from "@/registry/healing/ui/sidebar"
 
-// Thanh bên một cột (Figma Sidebar 18273:24635, type simple). variant="floating" là thẻ nổi, đặt trên nền bg-secondary.
 type SidebarSimpleProps = Pick<SidebarProps, "variant"> & {
   /** Phần trên ô tìm. Mặc định là logo và tên sản phẩm. */
   brand?: ReactNode
+  /** Mặc định là dữ liệu mẫu. */
+  items?: readonly SidebarNavItem[]
+  footerItems?: readonly SidebarNavItem[]
+  /** Thẻ nổi bật (các block sidebar-card): trên thẻ tài khoản; trong ngăn kéo điện thoại thì cuối danh sách, cuộn theo. */
+  featured?: ReactNode
 }
 
+// Thanh bên một cột (Figma Sidebar 18273:24635, type simple). variant="floating" là thẻ nổi, đặt trên nền bg-secondary.
 export function SidebarSimple({
   variant,
   brand = <BrandLink />,
+  items = NAV_ITEMS,
+  footerItems = FOOTER_ITEMS,
+  featured,
 }: SidebarSimpleProps) {
-  // Ngăn kéo điện thoại thấp: thẻ nổi bật nằm cuối danh sách, cuộn theo, để các mục được nhiều chỗ nhất.
   const { isMobile } = useSidebar()
   return (
     <Sidebar collapsible="none" variant={variant}>
@@ -39,12 +46,12 @@ export function SidebarSimple({
         <AppSearchField />
       </SidebarHeader>
       <SidebarContent>
-        <SidebarNav items={NAV_ITEMS} />
-        {isMobile ? <StorageCard /> : null}
+        <SidebarNav items={items} />
+        {isMobile ? featured : null}
       </SidebarContent>
       <SidebarFooter>
-        <SidebarNav items={FOOTER_ITEMS} />
-        {isMobile ? null : <StorageCard />}
+        <SidebarNav items={footerItems} />
+        {isMobile ? null : featured}
         <AccountCard />
       </SidebarFooter>
     </Sidebar>

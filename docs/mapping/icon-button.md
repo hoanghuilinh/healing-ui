@@ -30,7 +30,7 @@
 
 - Khung: padding đều `button-padding-icon-{size}` (6, 8, 8, 10, 12, 14), radius như Button cùng size (`button-radius-sm`, `md`, `md`, `lg`, `xl`, `xl`). Token đã có trong code (`--button-padding-icon-*`).
 - `icon`: 16 hoặc 20 px.
-- `Dot`, `Count badge`: định vị tuyệt đối ở lớp gốc, chồng góc phải trên icon; biến thể bật Clip content.
+- `Dot`, `Count badge`: định vị tuyệt đối ở lớp gốc, chồng góc phải trên icon. Số từ hai chữ số giãn sang phải, vượt mép nút chứ không bị cắt (26/12/2026).
 
 | size | Nút | Icon | Dot (x, y) | Count badge (x, y) |
 |---|---|---|---|---|
@@ -46,7 +46,7 @@ Quy luật: Dot lệch phải icon 2 px, lên trên 2 px (`right = pad - 2`, `to
 ## Figma đã xem
 
 - **FB-36 (trung bình):** phần `[Code]` cuối description còn tả style kẹo bóng cũ (token `--button-{role}-rim-top`, `gloss`, `lip`, fill bóng kính), mâu thuẫn với đoạn "Style nút (11/12/2026, thay kẹo bóng): … Không còn bóng kính" ngay trên. Dev đọc `[Code]` sẽ dựng sai. **Đã sửa CS-028** (12/12/2026): `[Code]` mới tả IconButton theo code. Chỉ sửa chữ.
-- **FB-37 (thấp, hỏi):** Count badge một chữ số vừa khít (2xs, xs, sm chạm mép phải nút; md, lg, xl cách 2, 4, 6 px). Số dài ("99+", rộng 28) giãn sang phải nên vượt mép nút ở mọi size (2xs vượt 12 px, xl 6 px) và bị Clip content cắt. **Đóng CS-028:** chấp nhận theo Figma (số dài hiếm trên nút); code neo mép trái, nút cắt tràn như Clip content.
+- **FB-37 (thấp, hỏi):** Count badge một chữ số vừa khít (2xs, xs, sm chạm mép phải nút; md, lg, xl cách 2, 4, 6 px). Số dài ("99+", rộng 28) giãn sang phải nên vượt mép nút ở mọi size (2xs vượt 12 px, xl 6 px) và bị Clip content cắt. CS-028 từng chấp nhận vì số dài hiếm trên nút. **Mở lại 26/12/2026:** thanh đầu ứng dụng có chuông 10 tin, số bị cắt mất nửa viên tròn. Code bỏ cắt tràn, vẫn neo mép trái.
 
 ## A11y
 

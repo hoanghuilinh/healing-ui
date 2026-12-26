@@ -1,12 +1,8 @@
 "use client"
 
-import * as React from "react"
 import { MagnifierIcon } from "@healing-icons/react"
 
-import {
-  AccountCard,
-  ACCOUNTS,
-} from "@/registry/healing/blocks/sidebar-01/components/account-card"
+import { AccountCard } from "@/registry/healing/blocks/sidebar-01/components/account-card"
 import {
   AppSearchField,
   useSearchTrigger,
@@ -39,8 +35,6 @@ export function SidebarSlim({ variant }: Pick<SidebarProps, "variant">) {
   const sections = useSections(NAV_ITEMS)
   const search = useSearchTrigger()
   const { isMobile } = useSidebar()
-  const [account, setAccount] = React.useState(ACCOUNTS[0]?.id ?? "")
-  const switcher = { value: account, onValueChange: setAccount }
   return (
     <>
       <Sidebar collapsible="rail" variant={variant}>
@@ -60,18 +54,14 @@ export function SidebarSlim({ variant }: Pick<SidebarProps, "variant">) {
         </SidebarContent>
         <SidebarFooter>
           <SidebarNav items={SHORT_FOOTER_ITEMS} />
-          {isMobile ? (
-            <AccountCard {...switcher} />
-          ) : (
-            <AccountAvatar {...switcher} />
-          )}
+          {isMobile ? <AccountCard /> : <AccountAvatar online />}
         </SidebarFooter>
       </Sidebar>
       <SidebarColumn
         sections={sections}
         variant={variant}
         showTitle
-        footer={<AccountCard plain {...switcher} />}
+        footer={<AccountCard plain />}
       />
     </>
   )

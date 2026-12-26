@@ -1,6 +1,6 @@
 import { AsteriskIcon } from "@healing-icons/react"
 
-import { HOME_PATH } from "@/registry/healing/blocks/sidebar-01/components/use-current-path"
+import { HOME_PATH } from "@/registry/healing/blocks/sidebar-01/components/nav-items"
 import { cn } from "@/registry/healing/lib/utils"
 
 type BrandLinkProps = {

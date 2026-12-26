@@ -3,13 +3,14 @@
 import {
   ACCOUNT_MENU,
   AccountMenuItems,
-  ACCOUNTS,
-  type AccountMenuProps,
 } from "@/registry/healing/blocks/sidebar-01/components/account-card"
+import { useAccount } from "@/registry/healing/blocks/sidebar-01/components/use-account"
+import { cn } from "@/registry/healing/lib/utils"
 import {
   Avatar,
   AvatarBadge,
   AvatarFallback,
+  type AvatarProps,
 } from "@/registry/healing/ui/avatar"
 import { ButtonRoot } from "@/registry/healing/ui/button-root"
 import {
@@ -19,34 +20,40 @@ import {
   type MenuContentProps,
 } from "@/registry/healing/ui/menu"
 
-type AccountAvatarProps = AccountMenuProps & Pick<MenuContentProps, "side">
+type AccountAvatarProps = Pick<MenuContentProps, "side"> &
+  Pick<AvatarProps, "size" | "shape"> & {
+    /** Chấm xanh đang hoạt động. */
+    online?: boolean
+  }
 
-// Ảnh đại diện mở menu tài khoản, cho chỗ hẹp như cột icon (Figma Avatar lg, rounded, chấm online).
+// Ảnh đại diện mở menu tài khoản, cho chỗ hẹp: cột icon (Figma Avatar lg, rounded), thanh đầu (Figma Menu, type account-avatar).
 export function AccountAvatar({
-  accounts = ACCOUNTS,
-  value,
   side = "right",
-  ...menu
+  size = "lg",
+  shape = "rounded",
+  online = false,
 }: AccountAvatarProps) {
-  const current = accounts.find(({ id }) => id === value) ?? accounts[0]
-  if (!current) return null
+  const { account } = useAccount()
   return (
     <Menu size="md">
       <MenuTrigger
         render={
           <ButtonRoot
             aria-label="Account menu"
-            className="flex cursor-pointer rounded-lg outline-none focus-visible:shadow-focus-ring"
+            className={cn(
+              "flex shrink-0 cursor-pointer outline-none focus-visible:shadow-focus-ring",
+              shape === "circle" ? "rounded-full" : "rounded-lg"
+            )}
           />
         }
       >
-        <Avatar size="lg" shape="rounded">
-          <AvatarFallback>{current.initials}</AvatarFallback>
-          <AvatarBadge status="online" label="" />
+        <Avatar size={size} shape={shape}>
+          <AvatarFallback>{account.initials}</AvatarFallback>
+          {online ? <AvatarBadge status="online" label="" /> : null}
         </Avatar>
       </MenuTrigger>
       <MenuContent side={side} align="end" className={ACCOUNT_MENU}>
-        <AccountMenuItems accounts={accounts} value={current.id} {...menu} />
+        <AccountMenuItems />
       </MenuContent>
     </Menu>
   )

@@ -110,7 +110,7 @@ export default function TabsPage() {
           <li>role=&quot;tablist&quot;; mỗi tab role=&quot;tab&quot; với aria-selected, aria-controls trỏ tới tabpanel.</li>
           <li>Mũi tên trái phải (dọc: lên xuống), Home, End đi giữa các tab; Tab chỉ dừng ở tab đang chọn rồi sang panel.</li>
           <li>Tab chọn có chữ 600 kèm nền, viền hoặc gạch, không chỉ đổi màu. Tab chỉ icon cần aria-label.</li>
-          <li>TabsSeparator là trang trí (aria-hidden). Điều hướng sang trang khác thì dùng nav và aria-current, không dùng Tabs.</li>
+          <li>TabsSeparator là trang trí (aria-hidden). Mỗi tab là một trang riêng (đổi URL) thì dùng Navigation menu variant=&quot;line&quot;, không dùng Tabs.</li>
         </>
       }
       comparison={<ComparisonList current="tabs" items={COMPARE} />}

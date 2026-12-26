@@ -2,6 +2,7 @@ import { AppSearch } from "@/registry/healing/blocks/sidebar-01/components/app-s
 import { SamplePage } from "@/registry/healing/blocks/sidebar-01/components/sample-page"
 import { SidebarMobileBar } from "@/registry/healing/blocks/sidebar-01/components/sidebar-mobile-bar"
 import { SidebarSimple } from "@/registry/healing/blocks/sidebar-01/components/sidebar-simple"
+import { StorageCard } from "@/registry/healing/blocks/sidebar-card-01/components/storage-card"
 import { SidebarInset, SidebarProvider } from "@/registry/healing/ui/sidebar"
 import { SkipLink } from "@/registry/healing/ui/skip-link"
 
@@ -12,7 +13,7 @@ export default function Page() {
       <SkipLink href="#content">Skip to content</SkipLink>
       <SidebarProvider>
         <AppSearch>
-          <SidebarSimple />
+          <SidebarSimple featured={<StorageCard />} />
           <SidebarInset>
             <SidebarMobileBar />
             <SamplePage />

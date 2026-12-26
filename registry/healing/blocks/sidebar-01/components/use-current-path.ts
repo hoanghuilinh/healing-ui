@@ -2,11 +2,10 @@
 
 import * as React from "react"
 
-// Trang đang mở, đọc từ địa chỉ dạng #/projects để khối này chạy được trong mọi dự án. App có router thì thay ruột của ba phần dưới, ví
-// dụ Next.js: useCurrentPath trả về usePathname(), goTo gọi router.push(path); rồi đổi các href "#/…" thành đường dẫn thật.
+import { HOME_PATH } from "@/registry/healing/blocks/sidebar-01/components/nav-items"
 
-/** Trang mở đầu tiên. */
-export const HOME_PATH = "#/dashboard"
+// Trang đang mở, đọc từ địa chỉ dạng #/projects để khối này chạy được trong mọi dự án. App có router thì thay ruột của hai hàm dưới, ví
+// dụ Next.js: useCurrentPath trả về usePathname(), goTo gọi router.push(path); rồi đổi các href "#/…" thành đường dẫn thật.
 
 let last = HOME_PATH
 

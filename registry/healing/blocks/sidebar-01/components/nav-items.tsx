@@ -56,6 +56,23 @@ export type SidebarNavItem =
       defaultOpen?: boolean
     })
 
+/** Trang mở đầu tiên, cũng là nơi logo dẫn về. */
+export const HOME_PATH = "#/dashboard"
+
+/** Hai trang có mặt ở nhiều chỗ: trong danh sách, và là nút chỉ có icon trên thanh đầu. */
+export const NOTIFICATIONS: SidebarNavLink = {
+  title: "Notifications",
+  href: "#/dashboard/notifications",
+  icon: <NotificationIcon />,
+  count: 10,
+  countLabel: "unread",
+}
+export const SETTINGS: SidebarNavLink = {
+  title: "Settings",
+  href: "#/settings",
+  icon: <GearIcon />,
+}
+
 export const NAV_ITEMS: SidebarNavItem[] = [
   {
     title: "Home",
@@ -70,14 +87,8 @@ export const NAV_ITEMS: SidebarNavItem[] = [
     title: "Dashboard",
     icon: <ChartColumnIcon />,
     items: [
-      { title: "Overview", href: "#/dashboard", icon: <FocusIcon /> },
-      {
-        title: "Notifications",
-        href: "#/dashboard/notifications",
-        icon: <NotificationIcon />,
-        count: 10,
-        countLabel: "unread",
-      },
+      { title: "Overview", href: HOME_PATH, icon: <FocusIcon /> },
+      NOTIFICATIONS,
       {
         title: "Analytics",
         href: "#/dashboard/analytics",
@@ -165,7 +176,7 @@ export const NAV_ITEMS: SidebarNavItem[] = [
 ]
 
 export const FOOTER_ITEMS: SidebarNavItem[] = [
-  { title: "Settings", href: "#/settings", icon: <GearIcon /> },
+  SETTINGS,
   {
     title: "Support",
     href: "#/support",
@@ -187,7 +198,7 @@ export const FOOTER_ITEMS: SidebarNavItem[] = [
 /** Chân thanh rút gọn, cho các thanh bên có cột thứ hai. */
 export const SHORT_FOOTER_ITEMS: SidebarNavItem[] = [
   { title: "Support", href: "#/support", icon: <LifeRingIcon /> },
-  { title: "Settings", href: "#/settings", icon: <GearIcon /> },
+  SETTINGS,
 ]
 
 /** Tên trang theo địa chỉ, kèm tên nhóm chứa nó. Địa chỉ không có trong danh sách thì lấy đoạn cuối: "#/settings/plan" thành "Plan". */

@@ -11,6 +11,7 @@ import {
   UserIcon,
 } from "@healing-icons/react"
 
+import { useAccount } from "@/registry/healing/blocks/sidebar-01/components/use-account"
 import { cn } from "@/registry/healing/lib/utils"
 import { Avatar, AvatarFallback } from "@/registry/healing/ui/avatar"
 import { buttonVariants } from "@/registry/healing/ui/button-variants"
@@ -24,43 +25,11 @@ import {
   MenuLabel,
   MenuRadioGroup,
   MenuTrigger,
+  type MenuContentProps,
 } from "@/registry/healing/ui/menu"
 import { useSidebar } from "@/registry/healing/ui/sidebar"
 
-// Thẻ tài khoản ở chân thanh bên và menu của nó (Figma .Nav account card 7891:87996). Bấm chỗ nào trên thẻ cũng mở menu: bên phải thẻ
-// trên máy tính, phía trên thẻ trong ngăn kéo điện thoại.
-
-export type Account = {
-  id: string
-  name: string
-  email: string
-  initials: string
-}
-
-/** Dữ liệu mẫu: các tài khoản đã đăng nhập, tài khoản đầu đang dùng. */
-export const ACCOUNTS: Account[] = [
-  {
-    id: "olivia",
-    name: "Olivia Rhye",
-    email: "olivia@example.com",
-    initials: "OR",
-  },
-  {
-    id: "sienna",
-    name: "Sienna Hewitt",
-    email: "sienna@example.com",
-    initials: "SH",
-  },
-]
-
-export type AccountMenuProps = {
-  accounts?: readonly Account[]
-  /** id của tài khoản đang dùng. */
-  value: string
-  onValueChange: (id: string) => void
-  onAddAccount?: () => void
-  onSignOut?: () => void
-}
+// Thẻ tài khoản ở chân thanh bên và menu của nó (Figma .Nav account card 7891:87996). Bấm chỗ nào trên thẻ cũng mở menu.
 
 const LINKS = [
   {
@@ -80,14 +49,9 @@ const LINKS = [
   },
 ]
 
-/** Phần trong của menu, dùng chung cho thẻ tài khoản và nút avatar: phần trên nền trắng, hàng đăng xuất trên nền xám. */
-export function AccountMenuItems({
-  accounts = ACCOUNTS,
-  value,
-  onValueChange,
-  onAddAccount,
-  onSignOut,
-}: AccountMenuProps) {
+/** Phần trong của menu, dùng chung cho mọi nút tài khoản: phần trên nền trắng, hàng đăng xuất trên nền xám. */
+export function AccountMenuItems() {
+  const { account, accounts, setAccount } = useAccount()
   return (
     <>
       <div className="rounded-xl bg-primary inset-ring inset-ring-(--color-border-secondary)">
@@ -103,19 +67,19 @@ export function AccountMenuItems({
           <MenuLabel className="px-xl pb-xs text-tertiary">
             Switch account
           </MenuLabel>
-          <MenuRadioGroup value={value} onValueChange={onValueChange}>
-            {accounts.map((account) => (
+          <MenuRadioGroup value={account.id} onValueChange={setAccount}>
+            {accounts.map(({ id, name, email, initials }) => (
               <MenuAccountItem
-                key={account.id}
-                value={account.id}
+                key={id}
+                value={id}
                 closeOnClick
                 avatar={
                   <Avatar size="lg">
-                    <AvatarFallback>{account.initials}</AvatarFallback>
+                    <AvatarFallback>{initials}</AvatarFallback>
                   </Avatar>
                 }
-                name={account.name}
-                email={account.email}
+                name={name}
+                email={email}
                 className="py-sm data-checked:bg-primary-hover"
               />
             ))}
@@ -123,7 +87,7 @@ export function AccountMenuItems({
         </MenuGroup>
         <div className="px-md pt-xxs pb-md">
           <MenuItem
-            onClick={onAddAccount}
+            render={<a href="#/log-in" />}
             className={cn(
               buttonVariants({ hierarchy: "secondary", size: "sm" }),
               "mx-0 w-full"
@@ -135,7 +99,7 @@ export function AccountMenuItems({
         </div>
       </div>
       <div className="pt-xs pb-sm">
-        <MenuItem onClick={onSignOut}>
+        <MenuItem render={<a href="#/signed-out" />}>
           <RectLogoutIcon className="size-5" />
           Sign out
         </MenuItem>
@@ -147,43 +111,41 @@ export function AccountMenuItems({
 export const ACCOUNT_MENU =
   "max-h-(--available-height) w-66 min-w-0 bg-secondary-alt py-0"
 
-type AccountCardProps = Partial<AccountMenuProps> & {
+type AccountCardProps = Pick<MenuContentProps, "side"> & {
+  /** md: ảnh 40, tên và email (mặc định) · sm: cao 44, ảnh 32 và tên, cho thanh đầu (Figma Menu, type account-card-sm). */
+  size?: "md" | "sm"
   /** Không có khung thẻ, nút là ba chấm (Figma Sidebar type slim, chân cột thứ hai). */
   plain?: boolean
   className?: string
 }
 
 export function AccountCard({
-  accounts = ACCOUNTS,
-  value,
-  onValueChange,
+  size = "md",
   plain = false,
+  side = "right",
   className,
-  ...actions
 }: AccountCardProps) {
   const card = React.useRef<HTMLDivElement>(null)
   const { isMobile } = useSidebar()
-  const [own, setOwn] = React.useState(accounts[0]?.id)
-  const id = value ?? own
-  const current = accounts.find((account) => account.id === id) ?? accounts[0]
-  if (!current) return null
+  const { account } = useAccount()
   return (
     <div
       ref={card}
       className={cn(
         "relative flex items-center gap-md",
         !plain &&
-          "rounded-xl bg-primary-alt p-xl inset-ring inset-ring-(--color-border-secondary) hover:bg-primary-hover has-data-popup-open:bg-primary-hover",
+          "bg-primary-alt inset-ring inset-ring-(--color-border-secondary) hover:bg-primary-hover has-data-popup-open:bg-primary-hover",
+        !plain && (size === "sm" ? "rounded-lg p-sm" : "rounded-xl p-xl"),
         className
       )}
     >
-      <Avatar size="lg">
-        <AvatarFallback>{current.initials}</AvatarFallback>
+      <Avatar size={size === "sm" ? "md" : "lg"}>
+        <AvatarFallback>{account.initials}</AvatarFallback>
       </Avatar>
       <div className="min-w-0 flex-1 text-sm">
         <div className="flex items-center gap-xs">
           <span className="min-w-0 flex-1 truncate font-semibold text-primary">
-            {current.name}
+            {account.name}
           </span>
           <Menu size="md">
             <MenuTrigger
@@ -196,31 +158,27 @@ export function AccountCard({
                   tooltip={false}
                   // Vùng bấm phủ cả thẻ: thẻ là khung tính vị trí của after, nên chính nút phải là static.
                   className={cn(
-                    "static -my-xs after:absolute after:inset-0 after:rounded-xl",
-                    !plain && "-me-xs"
+                    "static -my-xs after:absolute after:inset-0",
+                    size === "sm" ? "after:rounded-lg" : "after:rounded-xl",
+                    size === "md" && !plain && "-me-xs"
                   )}
                 />
               }
             />
             <MenuContent
               anchor={card}
-              side={isMobile ? "top" : "right"}
+              // Trong ngăn kéo điện thoại: phía trên thẻ, rộng bằng thẻ.
+              side={isMobile ? "top" : side}
               align="end"
               className={cn(ACCOUNT_MENU, isMobile && "w-(--anchor-width)")}
             >
-              <AccountMenuItems
-                accounts={accounts}
-                value={current.id}
-                onValueChange={(next) => {
-                  setOwn(next)
-                  onValueChange?.(next)
-                }}
-                {...actions}
-              />
+              <AccountMenuItems />
             </MenuContent>
           </Menu>
         </div>
-        <span className="block truncate text-tertiary">{current.email}</span>
+        {size === "md" ? (
+          <span className="block truncate text-tertiary">{account.email}</span>
+        ) : null}
       </div>
     </div>
   )

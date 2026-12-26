@@ -1,5 +1,6 @@
 "use client"
 
+import type { ReactNode } from "react"
 import { MenuLeftIcon } from "@healing-icons/react"
 
 import { BrandLink } from "@/registry/healing/blocks/sidebar-01/components/brand-link"
@@ -7,9 +8,18 @@ import { cn } from "@/registry/healing/lib/utils"
 import { IconButton } from "@/registry/healing/ui/icon-button"
 import { useSidebar } from "@/registry/healing/ui/sidebar"
 
+type SidebarMobileBarProps = {
+  /** Mặc định là dấu logo, không có tên. */
+  brand?: ReactNode
+  className?: string
+}
+
 // Đầu trang khi thanh bên là ngăn kéo (Figma Sidebar, breakpoint mobile, đang đóng): cao 56, logo và nút mở; hiện đúng ở những bề rộng
 // mà SidebarProvider dùng ngăn kéo.
-export function SidebarMobileBar({ className }: { className?: string }) {
+export function SidebarMobileBar({
+  brand = <BrandLink compact />,
+  className,
+}: SidebarMobileBarProps) {
   const { openMobile, setOpenMobile, drawerBelow } = useSidebar()
   return (
     <header
@@ -19,7 +29,7 @@ export function SidebarMobileBar({ className }: { className?: string }) {
         className
       )}
     >
-      <BrandLink compact />
+      {brand}
       <IconButton
         size="sm"
         hierarchy="tertiary"

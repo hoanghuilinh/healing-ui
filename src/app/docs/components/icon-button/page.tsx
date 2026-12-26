@@ -222,7 +222,7 @@ export default function IconButtonPage() {
             <Section level={3}
               id="indicator"
               title="Chấm và số đếm"
-              note="dot: Dot md error có viền tách; count: Count badge sm error solid có viền tách. Nghĩa của chấm và số phải nằm trong accessibleLabel."
+              note="dot: Dot md error có viền tách; count: Count badge sm error solid có viền tách, số từ hai chữ số giãn sang phải, trên 99 ghi 99+. Nghĩa của chấm và số phải nằm trong accessibleLabel."
             >
               <div className="flex flex-col gap-xl">
                 <div className="flex flex-wrap items-end gap-md">
@@ -246,6 +246,18 @@ export default function IconButtonPage() {
                       icon={<BellIcon />}
                       accessibleLabel="Notifications, 3 unread"
                       count={3}
+                    />
+                  ))}
+                </div>
+                <div className="flex flex-wrap items-end gap-2xl">
+                  {SIZES.map((s) => (
+                    <IconButton
+                      key={s}
+                      size={s}
+                      hierarchy="secondary"
+                      icon={<BellIcon />}
+                      accessibleLabel="Notifications, 120 unread"
+                      count={120}
                     />
                   ))}
                 </div>
@@ -288,9 +300,6 @@ export default function IconButtonPage() {
                 <li>
                   Bật cả hai thì chỉ hiện số đếm (Figma cho bật cả hai, chồng lên
                   nhau).
-                </li>
-                <li>
-                  Số dài (99+) giãn sang phải và bị cắt ở mép nút, giữ như Figma.
                 </li>
                 <li>
                   Tooltip gắn sẵn, hiện accessibleLabel; tắt bằng <code className="font-mono">tooltip={"{false}"}</code> khi đã bọc Tooltip riêng.

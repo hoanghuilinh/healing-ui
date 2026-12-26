@@ -282,11 +282,11 @@ const BOX: Record<TabsSize, string> = {
   md: "h-9 px-xl text-sm [&_svg]:size-4",
   lg: "h-10 px-xl text-md [&_svg]:size-5",
 }
-// line: gạch dưới 2 px, padding trên 4, dưới 8 (sm) hoặc 12.
+// line: gạch dưới 2 px, padding trên 4, dưới 8 (sm) hoặc 12 đã gồm cả gạch.
 const LINE_BOX: Record<TabsSize, string> = {
-  sm: "h-8 px-sm pt-xs pb-md text-sm [&_svg]:size-4",
-  md: "h-9 px-xs pt-xs pb-xl text-sm [&_svg]:size-4",
-  lg: "h-10 px-xs pt-xs pb-xl text-md [&_svg]:size-5",
+  sm: "h-8 px-sm pt-xs pb-sm text-sm [&_svg]:size-4",
+  md: "h-9 px-xs pt-xs pb-lg text-sm [&_svg]:size-4",
+  lg: "h-10 px-xs pt-xs pb-lg text-md [&_svg]:size-5",
 }
 // line dọc: gạch trái 2 px; cao 20, 24, 32.
 const LINE_V_BOX: Record<TabsSize, string> = {

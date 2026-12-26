@@ -239,6 +239,24 @@ test("tabs: nút cuộn không làm hàng cao thêm, nằm trong rãnh ở track
   await expect.poll(() => track.getByRole("tablist").evaluate((e) => Math.round(e.scrollWidth - e.clientWidth - e.scrollLeft))).toBe(0)
 })
 
+test("tabs line: chữ cách mép trên đúng 4 px như Figma, cả ba cỡ; nút cuộn canh giữa theo chữ", async ({ page }) => {
+  await page.goto("/review/tabs")
+  await page.waitForLoadState("networkidle")
+  for (const [size, line] of [["sm", 20], ["md", 20], ["lg", 24]] as const) {
+    const row = page.locator("#scroll [data-slot=tabs-scroll]", { has: page.getByRole("tablist", { name: `Scroll line ${size}`, exact: true }) })
+    const measured = await row.evaluate((el) => {
+      const tab = el.querySelector("[role=tab]")!
+      const style = getComputedStyle(tab)
+      const top = parseFloat(style.paddingTop)
+      // Phần còn lại giữa hai đệm: bằng đúng một dòng chữ thì chữ mới đứng ngay dưới đệm trên.
+      const line = tab.clientHeight - top - parseFloat(style.paddingBottom)
+      const button = el.querySelector("button:not([role=tab])")!.getBoundingClientRect()
+      return { top, line, off: button.y + button.height / 2 - (tab.getBoundingClientRect().y + top + line / 2) }
+    })
+    expect(measured, size).toEqual({ top: 4, line, off: 0 })
+  }
+})
+
 test("tabs: đi bằng phím mũi tên trong hàng cuộn, tab đang focus luôn nằm trọn trong khung", async ({ page }) => {
   await page.goto("/review/tabs")
   await page.waitForLoadState("networkidle")

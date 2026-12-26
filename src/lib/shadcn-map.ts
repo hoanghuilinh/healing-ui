@@ -834,7 +834,7 @@ export const NAVIGATION_MENU_SHADCN_MAP: readonly ShadcnMapRow[] = [
   [
     "<NavigationMenu>",
     '<NavigationMenu variant="app">',
-    "Thêm variant app, website theo hai bộ nút Figma",
+    "Thêm variant app, website theo hai bộ nút Figma, line cho hàng liên kết trông như tab",
   ],
   [
     '<NavigationMenuLink render={<Link href="/" />} className={navigationMenuTriggerStyle()}>',

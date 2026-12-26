@@ -408,6 +408,10 @@ import SidebarCard10 from "@/registry/healing/blocks/sidebar-card-10/page"
 import SidebarCard11 from "@/registry/healing/blocks/sidebar-card-11/page"
 import SidebarCard12 from "@/registry/healing/blocks/sidebar-card-12/page"
 import SidebarCard13 from "@/registry/healing/blocks/sidebar-card-13/page"
+import AppHeader01 from "@/registry/healing/blocks/app-header-01/page"
+import AppHeader02 from "@/registry/healing/blocks/app-header-02/page"
+import AppHeader03 from "@/registry/healing/blocks/app-header-03/page"
+import AppHeader04 from "@/registry/healing/blocks/app-header-04/page"
 import EmailVerification01 from "@/registry/healing/blocks/email-verification-01/page"
 import EmailTemplate01 from "@/registry/healing/blocks/email-template-01/page"
 import EmailTemplate02 from "@/registry/healing/blocks/email-template-02/page"
@@ -917,6 +921,10 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "sidebar-card-11": SidebarCard11,
   "sidebar-card-12": SidebarCard12,
   "sidebar-card-13": SidebarCard13,
+  "app-header-01": AppHeader01,
+  "app-header-02": AppHeader02,
+  "app-header-03": AppHeader03,
+  "app-header-04": AppHeader04,
 }
 
 export const dynamicParams = false
