@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
-import { FileUploadDemo } from "@/components/FileUploadDemos"
+import { FileReplaceDemo, FileUploadDemo } from "@/components/FileUploadDemos"
 import { FILE_UPLOAD_SHADCN_MAP } from "@/lib/shadcn-map"
 import { FileTypeIcon } from "@/registry/healing/ui/file-type-icon"
 import { FileUploadDropzone, FileUploadItem, FileUploadList } from "@/registry/healing/ui/file-upload"
@@ -30,6 +30,8 @@ const PROPS_ITEM = [
   ["icon", "icon loại tệp hoặc ảnh thu nhỏ (alt rỗng)", "icon file"],
   ["statusText", "chữ trạng thái, ví dụ nguyên nhân lỗi", "Uploading..., Complete, Upload failed"],
   ["onRemove", "nút X (huỷ khi đang tải) hoặc thùng rác (xoá); tên kèm tên tệp", ""],
+  ["onReplace", "nút thay tệp trước nút xoá: bấm mở hộp chọn tệp, chọn xong nhận tệp mới (File)", ""],
+  ["accept, replaceLabel", "kiểu tệp nhận khi thay; tên đọc của nút", "\"Replace\" kèm tên tệp"],
   ["onRetry", "dòng lỗi có nút Try again", ""],
   ["retryLabel", "chữ nút thử lại", "\"Try again\""],
 ] as const
@@ -76,12 +78,13 @@ export function Reports() {
 
 const COMPOSITION = `FileUploadDropzone (nút mở hộp chọn tệp, nhận kéo thả; size, hint, invalid)
 FileUploadList (ul)
-└── FileUploadItem (li: tên, dung lượng, trạng thái, tiến độ, nút huỷ hoặc xoá, nút Try again)`
+└── FileUploadItem (li: tên, dung lượng, trạng thái, tiến độ, nút thay tệp, nút huỷ hoặc xoá, nút Try again)`
 
 const COMPARE: readonly ComparisonItem[] = [
   ["file-upload", "đính kèm tài liệu, ảnh, media; một hoặc nhiều tệp, có tiến độ."],
   ["button", "chỉ cần nút chọn tệp gọn trong form."],
-  ["avatar", "ảnh đại diện, logo một ảnh có xem trước (Image upload, sắp có)."],
+  ["image-upload", "ảnh đại diện, logo: một ảnh, có xem trước."],
+  ["attachment", "tệp đã đính kèm vào tin nhắn, phiếu: thẻ nhỏ, bấm để mở."],
 ]
 
 export default function FileUploadPage() {
@@ -103,7 +106,7 @@ export default function FileUploadPage() {
           <li>Vùng thả là button mở hộp chọn tệp; kéo thả chỉ là cách phụ nên ai dùng phím cũng tải được.</li>
           <li>Trong Field, tên nút là nhãn rồi tới chữ hành động và gợi ý; gợi ý, lỗi của Field được đọc kèm. Bấm nhãn mở hộp chọn tệp như input file. Button không nhận aria-invalid, nên lỗi phải có chữ (FieldError).</li>
           <li>Tiến độ là progressbar có tên kèm tên tệp. Lỗi đọc ngay (role alert) và có chữ, không chỉ màu.</li>
-          <li>Nút trên dòng tệp có tên kèm tên tệp: &quot;Cancel upload of report.pdf&quot;, &quot;Remove report.pdf&quot;.</li>
+          <li>Nút trên dòng tệp có tên kèm tên tệp: &quot;Cancel upload of report.pdf&quot;, &quot;Replace report.pdf&quot;, &quot;Remove report.pdf&quot;.</li>
         </>
       }
       comparison={<ComparisonList current="file-upload" items={COMPARE} />}
@@ -115,6 +118,10 @@ export default function FileUploadPage() {
 
           <Section level={3} id="fill" title="Nền tô theo tiến độ" note="type fill: nền dòng tô bg-secondary theo phần trăm, chữ phần trăm thay thanh.">
             <FileUploadDemo type="fill" />
+          </Section>
+
+          <Section level={3} id="replace" title="Chỉ một tệp" note="Chưa có tệp thì hiện vùng thả, có rồi thì hiện dòng tệp. onReplace thêm nút thay tệp (Figma showReplace): chọn tệp mới ngay, không phải xoá tệp cũ trước.">
+            <FileReplaceDemo />
           </Section>
 
           <Section level={3} id="size" title="Size" note="sm: một hàng cao 64 cho khung hẹp (chat, bảng, sidebar); md: cao 124, canh giữa.">

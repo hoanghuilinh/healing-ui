@@ -31,7 +31,7 @@ export function isFullPage(block: Pick<Block, "name" | "category">) {
   return (
     block.category === "authentication" ||
     block.category === "error-pages" ||
-    /^(app-shell|settings|dashboard)-/.test(block.name)
+    /^(app-shell|app-header|settings|dashboard|sidebar)-\d/.test(block.name)
   )
 }
 
@@ -886,6 +886,304 @@ export const BLOCKS: readonly Block[] = [
       "registry/healing/blocks/app-shell-01/components/app-sidebar.tsx",
       "registry/healing/blocks/app-shell-01/components/mobile-bars.tsx",
       "registry/healing/blocks/app-shell-01/components/page-actions.tsx",
+    ],
+  },
+  {
+    name: "sidebar-01",
+    title: "Sidebar 01",
+    description:
+      "Thanh bên một cột: logo, ô tìm mở bảng lệnh (⌘K), sáu mục có nhóm con mở tại chỗ, thẻ dung lượng, thẻ tài khoản có menu đổi tài khoản; trang đang mở tự sáng. Điện thoại: đầu trang có nút mở ngăn kéo.",
+    category: "application",
+    figma: "18273:24636",
+    files: [
+      "registry/healing/blocks/sidebar-01/page.tsx",
+      "registry/healing/blocks/sidebar-01/components/app-search.tsx",
+      "registry/healing/blocks/sidebar-01/components/nav-items.tsx",
+      "registry/healing/blocks/sidebar-01/components/use-current-path.ts",
+      "registry/healing/blocks/sidebar-01/components/sample-page.tsx",
+      "registry/healing/blocks/sidebar-01/components/sidebar-mobile-bar.tsx",
+      "registry/healing/blocks/sidebar-01/components/brand-link.tsx",
+      "registry/healing/blocks/sidebar-01/components/sidebar-simple.tsx",
+      "registry/healing/blocks/sidebar-01/components/account-card.tsx",
+      "registry/healing/blocks/sidebar-01/components/sidebar-nav.tsx",
+      "registry/healing/blocks/sidebar-card-01/components/storage-card.tsx",
+      "registry/healing/blocks/sidebar-card-01/components/featured-card.tsx",
+    ],
+  },
+  {
+    name: "sidebar-02",
+    title: "Sidebar 02",
+    description:
+      "Thanh bên hai cột: bấm một mục lớn thì các trang của nó hiện ở cột thứ hai, bấm lại hoặc Ctrl B (⌘B) thì cột đóng; mở bằng bàn phím thì vào thẳng cột, Esc quay lại. Thẻ số ghế, thẻ tài khoản. Dưới 1024 px là ngăn kéo, các nhóm mở tại chỗ.",
+    category: "application",
+    figma: "18273:24704",
+    files: [
+      "registry/healing/blocks/sidebar-02/page.tsx",
+      "registry/healing/blocks/sidebar-01/components/app-search.tsx",
+      "registry/healing/blocks/sidebar-01/components/nav-items.tsx",
+      "registry/healing/blocks/sidebar-01/components/use-current-path.ts",
+      "registry/healing/blocks/sidebar-01/components/sample-page.tsx",
+      "registry/healing/blocks/sidebar-01/components/sidebar-mobile-bar.tsx",
+      "registry/healing/blocks/sidebar-01/components/brand-link.tsx",
+      "registry/healing/blocks/sidebar-02/components/sidebar-dual-tier.tsx",
+      "registry/healing/blocks/sidebar-01/components/account-card.tsx",
+      "registry/healing/blocks/sidebar-01/components/sidebar-nav.tsx",
+      "registry/healing/blocks/sidebar-02/components/sidebar-column.tsx",
+      "registry/healing/blocks/sidebar-card-03/components/seats-card.tsx",
+      "registry/healing/blocks/sidebar-card-01/components/featured-card.tsx",
+    ],
+  },
+  {
+    name: "sidebar-03",
+    title: "Sidebar 03",
+    description:
+      "Thanh bên một cột chia ba nhóm bằng vạch ngăn, nhóm thư mục có số tệp và mở sẵn trên máy tính. Điện thoại: ngăn kéo, nhóm thư mục đóng cho gọn.",
+    category: "application",
+    figma: "18273:24751",
+    files: [
+      "registry/healing/blocks/sidebar-03/page.tsx",
+      "registry/healing/blocks/sidebar-01/components/app-search.tsx",
+      "registry/healing/blocks/sidebar-01/components/nav-items.tsx",
+      "registry/healing/blocks/sidebar-01/components/use-current-path.ts",
+      "registry/healing/blocks/sidebar-01/components/sample-page.tsx",
+      "registry/healing/blocks/sidebar-01/components/sidebar-mobile-bar.tsx",
+      "registry/healing/blocks/sidebar-01/components/brand-link.tsx",
+      "registry/healing/blocks/sidebar-03/components/sidebar-dividers.tsx",
+      "registry/healing/blocks/sidebar-01/components/account-card.tsx",
+      "registry/healing/blocks/sidebar-01/components/sidebar-nav.tsx",
+    ],
+  },
+  {
+    name: "sidebar-04",
+    title: "Sidebar 04",
+    description:
+      "Thanh bên một cột, mỗi nhóm có tên: trang chung, không gian làm việc, thành viên kèm ảnh và vai trò. Ô tìm thu thành một nút ở đầu thanh.",
+    category: "application",
+    figma: "18273:24805",
+    files: [
+      "registry/healing/blocks/sidebar-04/page.tsx",
+      "registry/healing/blocks/sidebar-01/components/app-search.tsx",
+      "registry/healing/blocks/sidebar-01/components/nav-items.tsx",
+      "registry/healing/blocks/sidebar-01/components/use-current-path.ts",
+      "registry/healing/blocks/sidebar-01/components/sample-page.tsx",
+      "registry/healing/blocks/sidebar-01/components/sidebar-mobile-bar.tsx",
+      "registry/healing/blocks/sidebar-01/components/brand-link.tsx",
+      "registry/healing/blocks/sidebar-04/components/sidebar-subheadings.tsx",
+      "registry/healing/blocks/sidebar-01/components/account-card.tsx",
+      "registry/healing/blocks/sidebar-01/components/sidebar-nav.tsx",
+    ],
+  },
+  {
+    name: "sidebar-05",
+    title: "Sidebar 05",
+    description:
+      "Cột icon rộng 68, tên mục ở tooltip, bấm một mục thì các trang của nó hiện ở cột bên cạnh; ảnh đại diện mở menu tài khoản. Điện thoại: ngăn kéo có đủ chữ.",
+    category: "application",
+    figma: "18953:6553",
+    files: [
+      "registry/healing/blocks/sidebar-05/page.tsx",
+      "registry/healing/blocks/sidebar-01/components/app-search.tsx",
+      "registry/healing/blocks/sidebar-01/components/nav-items.tsx",
+      "registry/healing/blocks/sidebar-01/components/use-current-path.ts",
+      "registry/healing/blocks/sidebar-01/components/sample-page.tsx",
+      "registry/healing/blocks/sidebar-01/components/sidebar-mobile-bar.tsx",
+      "registry/healing/blocks/sidebar-01/components/brand-link.tsx",
+      "registry/healing/blocks/sidebar-05/components/sidebar-slim.tsx",
+      "registry/healing/blocks/sidebar-01/components/account-card.tsx",
+      "registry/healing/blocks/sidebar-01/components/sidebar-nav.tsx",
+      "registry/healing/blocks/sidebar-02/components/sidebar-column.tsx",
+      "registry/healing/blocks/sidebar-05/components/account-avatar.tsx",
+    ],
+  },
+  {
+    name: "sidebar-06",
+    title: "Sidebar 06",
+    description:
+      "Thanh bên có cột đổi không gian làm việc, tên hiện ở tooltip, nút thêm không gian. Điện thoại: đổi không gian bằng một menu ở đầu ngăn kéo.",
+    category: "application",
+    figma: "19135:9593",
+    files: [
+      "registry/healing/blocks/sidebar-06/page.tsx",
+      "registry/healing/blocks/sidebar-01/components/app-search.tsx",
+      "registry/healing/blocks/sidebar-01/components/nav-items.tsx",
+      "registry/healing/blocks/sidebar-01/components/use-current-path.ts",
+      "registry/healing/blocks/sidebar-01/components/sample-page.tsx",
+      "registry/healing/blocks/sidebar-01/components/sidebar-mobile-bar.tsx",
+      "registry/healing/blocks/sidebar-01/components/brand-link.tsx",
+      "registry/healing/blocks/sidebar-06/components/sidebar-workspace.tsx",
+      "registry/healing/blocks/sidebar-01/components/sidebar-simple.tsx",
+      "registry/healing/blocks/sidebar-01/components/account-card.tsx",
+      "registry/healing/blocks/sidebar-01/components/sidebar-nav.tsx",
+      "registry/healing/blocks/sidebar-card-01/components/storage-card.tsx",
+      "registry/healing/blocks/sidebar-card-01/components/featured-card.tsx",
+      "registry/healing/blocks/sidebar-06/components/workspaces.tsx",
+    ],
+  },
+  {
+    name: "sidebar-card-01",
+    title: "Sidebar card 01",
+    description:
+      "Thẻ nổi bật ở chân thanh bên, báo dung lượng sắp hết: thanh đo, hai liên kết, nút X đóng thẻ.",
+    category: "application",
+    figma: "1157:99074",
+    files: [
+      "registry/healing/blocks/sidebar-card-01/page.tsx",
+      "registry/healing/blocks/sidebar-card-01/components/storage-card.tsx",
+      "registry/healing/blocks/sidebar-card-01/components/featured-card.tsx",
+    ],
+  },
+  {
+    name: "sidebar-card-02",
+    title: "Sidebar card 02",
+    description:
+      "Thẻ giới thiệu tính năng mới bằng một video ngắn phát ngay trong thẻ.",
+    category: "application",
+    figma: "1157:99053",
+    files: [
+      "registry/healing/blocks/sidebar-card-02/page.tsx",
+      "registry/healing/blocks/sidebar-card-02/components/release-card.tsx",
+      "registry/healing/blocks/sidebar-card-01/components/featured-card.tsx",
+    ],
+  },
+  {
+    name: "sidebar-card-03",
+    title: "Sidebar card 03",
+    description: "Thẻ báo số ghế đã dùng bằng vòng tiến độ, liên kết mua thêm.",
+    category: "application",
+    figma: "1157:99042",
+    files: [
+      "registry/healing/blocks/sidebar-card-03/page.tsx",
+      "registry/healing/blocks/sidebar-card-03/components/seats-card.tsx",
+      "registry/healing/blocks/sidebar-card-01/components/featured-card.tsx",
+    ],
+  },
+  {
+    name: "sidebar-card-04",
+    title: "Sidebar card 04",
+    description:
+      "Thẻ hỏi về cookie: từ chối hoặc đồng ý hết; bấm X cũng là từ chối.",
+    category: "application",
+    figma: "7910:530582",
+    files: [
+      "registry/healing/blocks/sidebar-card-04/page.tsx",
+      "registry/healing/blocks/sidebar-card-04/components/cookie-card.tsx",
+      "registry/healing/blocks/sidebar-card-01/components/featured-card.tsx",
+    ],
+  },
+  {
+    name: "sidebar-card-05",
+    title: "Sidebar card 05",
+    description:
+      "Thẻ dự án gần đây: chấm màu, tên, mũi tên, liên kết xem tất cả.",
+    category: "application",
+    figma: "7910:530587",
+    files: [
+      "registry/healing/blocks/sidebar-card-05/page.tsx",
+      "registry/healing/blocks/sidebar-card-05/components/projects-card.tsx",
+      "registry/healing/blocks/sidebar-card-01/components/featured-card.tsx",
+    ],
+  },
+  {
+    name: "sidebar-card-06",
+    title: "Sidebar card 06",
+    description:
+      "Thẻ mời bạn: ô liên kết chỉ đọc và nút chép, báo đã chép hoặc không chép được.",
+    category: "application",
+    figma: "7910:530589",
+    files: [
+      "registry/healing/blocks/sidebar-card-06/page.tsx",
+      "registry/healing/blocks/sidebar-card-06/components/referral-card.tsx",
+      "registry/healing/blocks/sidebar-card-01/components/featured-card.tsx",
+    ],
+  },
+  {
+    name: "sidebar-card-07",
+    title: "Sidebar card 07",
+    description:
+      "Thẻ các bước bắt đầu: số bước đã xong, thanh tiến độ, danh sách việc, nút làm tiếp.",
+    category: "application",
+    figma: "7910:530594",
+    files: [
+      "registry/healing/blocks/sidebar-card-07/page.tsx",
+      "registry/healing/blocks/sidebar-card-07/components/onboarding-card.tsx",
+      "registry/healing/blocks/sidebar-card-01/components/featured-card.tsx",
+    ],
+  },
+  {
+    name: "sidebar-card-08",
+    title: "Sidebar card 08",
+    description:
+      "Thẻ mời nâng cấp gói: nhãn giảm giá, một câu lợi ích, nút chính.",
+    category: "application",
+    figma: "7910:530597",
+    files: [
+      "registry/healing/blocks/sidebar-card-08/page.tsx",
+      "registry/healing/blocks/sidebar-card-08/components/upgrade-card.tsx",
+      "registry/healing/blocks/sidebar-card-01/components/featured-card.tsx",
+    ],
+  },
+  {
+    name: "sidebar-card-09",
+    title: "Sidebar card 09",
+    description:
+      "Thẻ gặp bộ phận hỗ trợ: trạng thái trực tuyến, thời gian trả lời, nút mở khung chat.",
+    category: "application",
+    figma: "7910:530600",
+    files: [
+      "registry/healing/blocks/sidebar-card-09/page.tsx",
+      "registry/healing/blocks/sidebar-card-09/components/support-card.tsx",
+      "registry/healing/blocks/sidebar-card-01/components/featured-card.tsx",
+    ],
+  },
+  {
+    name: "sidebar-card-10",
+    title: "Sidebar card 10",
+    description:
+      "Thẻ cuộc gọi đang diễn ra: nhóm avatar, số người còn lại, nút mời thêm, liên kết vào cuộc gọi.",
+    category: "application",
+    figma: "7910:530602",
+    files: [
+      "registry/healing/blocks/sidebar-card-10/page.tsx",
+      "registry/healing/blocks/sidebar-card-10/components/event-card.tsx",
+      "registry/healing/blocks/sidebar-card-01/components/featured-card.tsx",
+    ],
+  },
+  {
+    name: "sidebar-card-11",
+    title: "Sidebar card 11",
+    description:
+      "Thẻ tin nhắn mới: avatar, người gửi, giờ, nội dung; đánh dấu đã đọc hoặc trả lời.",
+    category: "application",
+    figma: "7910:530613",
+    files: [
+      "registry/healing/blocks/sidebar-card-11/page.tsx",
+      "registry/healing/blocks/sidebar-card-11/components/message-card.tsx",
+      "registry/healing/blocks/sidebar-card-01/components/featured-card.tsx",
+    ],
+  },
+  {
+    name: "sidebar-card-12",
+    title: "Sidebar card 12",
+    description: "Thẻ số ngày dùng thử còn lại: thanh đo, nút chọn gói.",
+    category: "application",
+    figma: "7910:530618",
+    files: [
+      "registry/healing/blocks/sidebar-card-12/page.tsx",
+      "registry/healing/blocks/sidebar-card-12/components/trial-card.tsx",
+      "registry/healing/blocks/sidebar-card-01/components/featured-card.tsx",
+    ],
+  },
+  {
+    name: "sidebar-card-13",
+    title: "Sidebar card 13",
+    description:
+      "Thẻ tải ứng dụng bằng mã QR quét được, nút mở cùng địa chỉ cho người đang cầm điện thoại.",
+    category: "application",
+    figma: "7912:554836",
+    files: [
+      "registry/healing/blocks/sidebar-card-13/page.tsx",
+      "registry/healing/blocks/sidebar-card-13/components/qr-code-card.tsx",
+      "registry/healing/blocks/sidebar-card-01/components/featured-card.tsx",
     ],
   },
   {

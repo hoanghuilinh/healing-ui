@@ -91,3 +91,41 @@ export function FileUploadDemo({ type = "bar" }: { type?: "bar" | "fill" }) {
     </Field>
   )
 }
+
+/** Ô chỉ nhận một tệp: chưa có thì hiện vùng thả, có rồi thì hiện dòng tệp với nút thay. Tiến độ giả lập. */
+export function FileReplaceDemo() {
+  const [file, setFile] = React.useState<{ name: string; bytes: number } | null>({ name: "contract-v1.pdf", bytes: 819200 })
+  const [progress, setProgress] = React.useState(100)
+
+  React.useEffect(() => {
+    if (progress >= 100) return
+    const t = window.setTimeout(() => setProgress((now) => Math.min(100, now + 10)), 200)
+    return () => window.clearTimeout(t)
+  }, [progress])
+
+  const send = (next: File) => {
+    setFile({ name: next.name, bytes: next.size })
+    setProgress(0)
+  }
+
+  return (
+    <Field className="max-w-128">
+      <FieldLabel>Signed contract</FieldLabel>
+      {file ? (
+        <FileUploadList aria-label="Signed contract">
+          <FileUploadItem
+            name={file.name}
+            size={formatFileSize(file.bytes)}
+            status={progress < 100 ? "uploading" : "complete"}
+            progress={progress}
+            accept=".pdf"
+            onReplace={send}
+            onRemove={() => setFile(null)}
+          />
+        </FileUploadList>
+      ) : (
+        <FileUploadDropzone accept=".pdf" hint="One PDF file" onFilesChange={([next]) => next && send(next)} />
+      )}
+    </Field>
+  )
+}

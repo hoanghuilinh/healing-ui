@@ -389,6 +389,25 @@ import AppShell01 from "@/registry/healing/blocks/app-shell-01/page"
 import Dashboard01 from "@/registry/healing/blocks/dashboard-01/page"
 import Dashboard02 from "@/registry/healing/blocks/dashboard-02/page"
 import Dashboard03 from "@/registry/healing/blocks/dashboard-03/page"
+import Sidebar01 from "@/registry/healing/blocks/sidebar-01/page"
+import Sidebar02 from "@/registry/healing/blocks/sidebar-02/page"
+import Sidebar03 from "@/registry/healing/blocks/sidebar-03/page"
+import Sidebar04 from "@/registry/healing/blocks/sidebar-04/page"
+import Sidebar05 from "@/registry/healing/blocks/sidebar-05/page"
+import Sidebar06 from "@/registry/healing/blocks/sidebar-06/page"
+import SidebarCard01 from "@/registry/healing/blocks/sidebar-card-01/page"
+import SidebarCard02 from "@/registry/healing/blocks/sidebar-card-02/page"
+import SidebarCard03 from "@/registry/healing/blocks/sidebar-card-03/page"
+import SidebarCard04 from "@/registry/healing/blocks/sidebar-card-04/page"
+import SidebarCard05 from "@/registry/healing/blocks/sidebar-card-05/page"
+import SidebarCard06 from "@/registry/healing/blocks/sidebar-card-06/page"
+import SidebarCard07 from "@/registry/healing/blocks/sidebar-card-07/page"
+import SidebarCard08 from "@/registry/healing/blocks/sidebar-card-08/page"
+import SidebarCard09 from "@/registry/healing/blocks/sidebar-card-09/page"
+import SidebarCard10 from "@/registry/healing/blocks/sidebar-card-10/page"
+import SidebarCard11 from "@/registry/healing/blocks/sidebar-card-11/page"
+import SidebarCard12 from "@/registry/healing/blocks/sidebar-card-12/page"
+import SidebarCard13 from "@/registry/healing/blocks/sidebar-card-13/page"
 import EmailVerification01 from "@/registry/healing/blocks/email-verification-01/page"
 import EmailTemplate01 from "@/registry/healing/blocks/email-template-01/page"
 import EmailTemplate02 from "@/registry/healing/blocks/email-template-02/page"
@@ -879,6 +898,25 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "dashboard-01": Dashboard01,
   "dashboard-02": Dashboard02,
   "dashboard-03": Dashboard03,
+  "sidebar-01": Sidebar01,
+  "sidebar-02": Sidebar02,
+  "sidebar-03": Sidebar03,
+  "sidebar-04": Sidebar04,
+  "sidebar-05": Sidebar05,
+  "sidebar-06": Sidebar06,
+  "sidebar-card-01": SidebarCard01,
+  "sidebar-card-02": SidebarCard02,
+  "sidebar-card-03": SidebarCard03,
+  "sidebar-card-04": SidebarCard04,
+  "sidebar-card-05": SidebarCard05,
+  "sidebar-card-06": SidebarCard06,
+  "sidebar-card-07": SidebarCard07,
+  "sidebar-card-08": SidebarCard08,
+  "sidebar-card-09": SidebarCard09,
+  "sidebar-card-10": SidebarCard10,
+  "sidebar-card-11": SidebarCard11,
+  "sidebar-card-12": SidebarCard12,
+  "sidebar-card-13": SidebarCard13,
 }
 
 export const dynamicParams = false

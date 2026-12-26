@@ -3,6 +3,7 @@ import * as React from "react"
 import { ONE_LINE } from "@/registry/healing/lib/inline-text"
 import { LabelText, useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
+import { ChartLegendRow } from "@/registry/healing/ui/chart-legend-row"
 
 // Phần chung của mọi biểu đồ: màu, chú thích, khung tooltip, bảng số liệu, mốc trục, chữ và cách viết số (docs/mapping/chart.md).
 // Không cần Recharts và không có "use client": biểu đồ dựng bằng HTML, SVG lấy thẳng từ đây
@@ -393,6 +394,11 @@ type ChartLegendListProps = Omit<
   /** Có hàm thì mỗi mục là nút bật, tắt chuỗi. */
   onToggle?: (key: string) => void
   orientation?: "horizontal" | "vertical"
+  /**
+   * Hàng ngang không xuống dòng: dài hơn khung thì cuộn, có hai nút tới lui ở cuối hàng (Figma showSlider). Dùng khi có nhiều
+   * chuỗi mà chiều cao phải giữ nguyên.
+   */
+  scrollButtons?: boolean
 }
 
 const LEGEND_ITEM =
@@ -404,65 +410,73 @@ const MARK_LINE = "flex h-lh shrink-0 items-center"
 /** Chú thích dọc đứng cạnh vòng: nhãn ngắn thì ôm chữ, nhãn dài xuống dòng, còn dưới 160 thì cả khối xuống dưới vòng. */
 const CHART_LEGEND_BESIDE = "max-w-max flex-[1_1_10rem]"
 
-/** Chú thích dạng HTML (Figma Chart legend): mỗi mục cao 24, cách nhau 2, tự xuống dòng. */
+/** Chú thích dạng HTML (Figma Chart legend): mỗi mục cao 24, cách nhau 2, tự xuống dòng; scrollButtons thì giữ một hàng. */
 function ChartLegendList({
   items,
   hidden = [],
   onToggle,
   orientation = "horizontal",
+  scrollButtons = false,
   className,
   ...props
 }: ChartLegendListProps) {
+  const vertical = orientation === "vertical"
+  const row = scrollButtons && !vertical
+  const list = items.map((item) => {
+    const off = hidden.includes(item.key)
+    const body = (
+      <>
+        <span className={MARK_LINE}>
+          <ChartSwatchMark type={item.swatch} color={item.color} />
+        </span>
+        <span className="min-w-0">{item.label}</span>
+        {item.value != null && (
+          <span className="font-medium text-primary tabular-nums">
+            {item.value}
+          </span>
+        )}
+      </>
+    )
+    return (
+      <li key={item.key} className={cn("max-w-full", row && "shrink-0")}>
+        {onToggle && !item.fixed ? (
+          <button
+            type="button"
+            aria-pressed={!off}
+            onClick={() => onToggle(item.key)}
+            className={cn(
+              LEGEND_ITEM,
+              "cursor-pointer transition-colors duration-100 outline-none hover:bg-tertiary hover:forced-hover focus-visible:shadow-focus-ring motion-reduce:transition-none",
+              off && "[&>*]:opacity-40"
+            )}
+          >
+            {body}
+          </button>
+        ) : (
+          <span className={cn(LEGEND_ITEM, off && "[&>*]:opacity-40")}>
+            {body}
+          </span>
+        )}
+      </li>
+    )
+  })
+  if (row)
+    return (
+      <ChartLegendRow className={className} {...props}>
+        {list}
+      </ChartLegendRow>
+    )
   return (
     <ul
       data-slot="chart-legend"
       className={cn(
         "flex max-w-full min-w-0 gap-xxs",
-        orientation === "vertical"
-          ? "flex-col items-start"
-          : "flex-wrap items-center",
+        vertical ? "flex-col items-start" : "flex-wrap items-center",
         className
       )}
       {...props}
     >
-      {items.map((item) => {
-        const off = hidden.includes(item.key)
-        const body = (
-          <>
-            <span className={MARK_LINE}>
-              <ChartSwatchMark type={item.swatch} color={item.color} />
-            </span>
-            <span className="min-w-0">{item.label}</span>
-            {item.value != null && (
-              <span className="font-medium text-primary tabular-nums">
-                {item.value}
-              </span>
-            )}
-          </>
-        )
-        return (
-          <li key={item.key} className="max-w-full">
-            {onToggle && !item.fixed ? (
-              <button
-                type="button"
-                aria-pressed={!off}
-                onClick={() => onToggle(item.key)}
-                className={cn(
-                  LEGEND_ITEM,
-                  "cursor-pointer transition-colors duration-100 outline-none hover:bg-tertiary hover:forced-hover focus-visible:shadow-focus-ring motion-reduce:transition-none",
-                  off && "[&>*]:opacity-40"
-                )}
-              >
-                {body}
-              </button>
-            ) : (
-              <span className={cn(LEGEND_ITEM, off && "[&>*]:opacity-40")}>
-                {body}
-              </span>
-            )}
-          </li>
-        )
-      })}
+      {list}
     </ul>
   )
 }

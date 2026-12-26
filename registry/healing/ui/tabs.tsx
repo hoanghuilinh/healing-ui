@@ -7,6 +7,7 @@ import { ChevronLeftIcon, ChevronRightIcon } from "@healing-icons/react"
 import { InlineText, ONE_LINE } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { smoothScroll } from "@/registry/healing/lib/media-query"
+import { scrollRow, showInRow, useRowEdges } from "@/registry/healing/lib/scroll-row"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonUtility } from "@/registry/healing/ui/button-utility"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/registry/healing/ui/select"
@@ -153,33 +154,9 @@ function TabsList({
   // Bật, tắt nút cuộn thì hàng tab dựng lại thành phần tử mới: trỏ lại ref của nơi dùng.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   React.useImperativeHandle(ref, () => own.current!, [scroll])
-  // overflow null: chưa đo (HTML từ máy chủ). Khi đó vẫn cho cuộn, để trang không tràn trước khi JavaScript chạy.
-  const [edge, setEdge] = React.useState<{ overflow: boolean | null; start: boolean; end: boolean }>({
-    overflow: null,
-    start: true,
-    end: true,
-  })
+  const edge = useRowEdges(own, horizontal, children)
   const scrolls = horizontal && edge.overflow !== false
   const value = React.useMemo(() => ({ type, size, orientation, scrolls }), [type, size, orientation, scrolls])
-  React.useEffect(() => {
-    const el = own.current
-    if (!horizontal || !el) return
-    const update = () => {
-      const max = el.scrollWidth - el.clientWidth
-      const left = Math.abs(el.scrollLeft)
-      const next = { overflow: max > 1, start: left <= 1, end: left >= max - 1 }
-      setEdge((prev) => (prev.overflow === next.overflow && prev.start === next.start && prev.end === next.end ? prev : next))
-    }
-    // Theo dõi cả từng tab: chữ, số đếm đổi thì bề rộng hàng đổi mà khung không đổi.
-    const ro = new ResizeObserver(update)
-    ro.observe(el)
-    for (const tab of el.children) ro.observe(tab)
-    el.addEventListener("scroll", update, { passive: true })
-    return () => {
-      ro.disconnect()
-      el.removeEventListener("scroll", update)
-    }
-  }, [horizontal, children])
   // Tab đang chọn khuất ngoài khung (mở trang ở tab cuối trên điện thoại, thu hẹp cửa sổ): cuộn hàng tới đó, không cuộn trang.
   // Chỉ cuộn êm khi người dùng vừa đổi tab.
   const seen = React.useRef(selected)
@@ -188,21 +165,10 @@ function TabsList({
     const tab = el?.querySelector<HTMLElement>("[data-slot=tabs-trigger][data-active]")
     const behavior = seen.current === selected ? "instant" : smoothScroll()
     seen.current = selected
-    if (!horizontal || !el || !tab || el.scrollWidth <= el.clientWidth) return
-    const start = tab.offsetLeft - 4
-    const end = tab.offsetLeft + tab.offsetWidth + 4 - el.clientWidth
-    if (el.scrollLeft > start) el.scrollTo({ left: start, behavior })
-    else if (el.scrollLeft < end) el.scrollTo({ left: end, behavior })
+    if (horizontal && el && tab && el.scrollWidth > el.clientWidth) showInRow(el, tab, behavior)
   }, [horizontal, selected, scrolls])
   // Không đặt scroll-behavior: smooth cho cả khung: đi bằng phím mũi tên, Base UI cuộn tab vào khung rồi mới focus, và
   // trình duyệt huỷ chuyển động đang chạy khi tab đã lộ một phần, nên tab đang focus vẫn khuất.
-  const by = (dir: -1 | 1) => {
-    const el = own.current!
-    const step = el.clientWidth * 0.8
-    const rest = dir < 0 ? el.scrollLeft : el.scrollWidth - el.clientWidth - el.scrollLeft
-    // Phần còn lại quá ngắn thì cuộn hết, khỏi phải bấm thêm một lần chỉ để thấy vài px.
-    el.scrollBy({ left: dir * (rest < el.clientWidth ? rest : step), behavior: smoothScroll() })
-  }
   const lineFamily = isLine(type) || isFilled(type)
   const list = (
     <TabsPrimitive.List
@@ -247,11 +213,11 @@ function TabsList({
           size="xs"
           hierarchy="tertiary"
           tabIndex={-1}
-          className="-my-xs"
+          className="-my-xs rtl:-scale-x-100"
           icon={dir < 0 ? <ChevronLeftIcon /> : <ChevronRightIcon />}
           accessibleLabel={dir < 0 ? (scrollLabels?.[0] ?? labels.scrollLeft) : (scrollLabels?.[1] ?? labels.scrollRight)}
           disabled={dir < 0 ? edge.start : edge.end}
-          onClick={() => by(dir)}
+          onClick={() => scrollRow(own.current!, dir)}
         />
       </span>
     ) : null
