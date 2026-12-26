@@ -265,7 +265,7 @@
       "name": "tab-stops",
       "type": "registry:lib",
       "title": "Tab stops",
-      "description": "Tìm các phần tử phím Tab dừng được trong một khung, và phím mũi tên cho hàng nút role=\"toolbar\" có nội dung tuỳ ý. Field, Message, Assistant message dùng.",
+      "description": "Các phần tử phím Tab dừng được trong một khung; phím mũi tên cho hàng nút role=\"toolbar\" có nội dung tuỳ ý; giữ focus khi nút đang bấm bị khoá hay biến mất. Button, Link, Checkbox, Switch, Tour, Field, Message, Assistant message dùng.",
       "files": [
         {
           "path": "registry/healing/lib/tab-stops.ts",
@@ -436,7 +436,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/inline-text",
-        "@healing/labels"
+        "@healing/labels",
+        "@healing/tab-stops"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/link",
       "files": [
@@ -792,7 +793,8 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/field-scope"
+        "@healing/field-scope",
+        "@healing/tab-stops"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/switch",
       "files": [
@@ -1095,7 +1097,8 @@
         "@healing/badge",
         "@healing/close-button",
         "@healing/field-scope",
-        "@healing/media-query"
+        "@healing/media-query",
+        "@healing/button"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/chip",
       "files": [
@@ -1487,7 +1490,8 @@
         "@healing/labels",
         "@healing/button",
         "@healing/close-button",
-        "@healing/media-query"
+        "@healing/media-query",
+        "@healing/tab-stops"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/tour",
       "files": [
@@ -2561,7 +2565,8 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/field-scope"
+        "@healing/field-scope",
+        "@healing/tab-stops"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/checkbox",
       "files": [
@@ -6536,7 +6541,11 @@
       "type": "registry:ui",
       "title": "List",
       "description": "Danh sách đối tượng: List (size sm, md), ListItem (render a hoặc button, selected, disabled), ListItemMedia, ListItemContent, ListItemTitle, ListItemDescription, ListItemValue, ListItemActions.",
-      "registryDependencies": ["@healing/utils", "@healing/tokens"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button"
+      ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/list",
       "files": [
         {
@@ -6560,7 +6569,8 @@
         "@healing/close-button",
         "@healing/featured-icon",
         "@healing/link",
-        "@healing/progress"
+        "@healing/progress",
+        "@healing/button"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/toast",
       "files": [
@@ -6604,7 +6614,8 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/labels"
+        "@healing/labels",
+        "@healing/button"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/tag",
       "files": [
@@ -6709,7 +6720,8 @@
         "@healing/inline-text",
         "@healing/labels",
         "@healing/spinner",
-        "@healing/element"
+        "@healing/element",
+        "@healing/tab-stops"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/button",
       "files": [
@@ -6869,7 +6881,8 @@
         "@healing/tokens",
         "@healing/inline-text",
         "@healing/labels",
-        "@healing/dot"
+        "@healing/dot",
+        "@healing/button"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/badge",
       "files": [

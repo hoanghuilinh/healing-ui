@@ -1041,7 +1041,9 @@ function EventCalendar({
             </thead>
             <tbody className="contents">
               {Array.from({ length: weeks }, (_, w) => (
-                <tr key={w} className="contents">
+                // Khoá theo tuần chứ không theo số thứ tự: bấm ngày của tháng kế bên thì tuần đó còn nguyên trong tháng
+                // mới, nút vừa bấm vẫn giữ focus.
+                <tr key={dayKey(days[w * 7]!)} className="contents">
                   {days.slice(w * 7, w * 7 + 7).map((d, i) => {
                     const outside = !blank && d.getMonth() !== date.getMonth()
                     const list = byDay.get(dayKey(d)) ?? []

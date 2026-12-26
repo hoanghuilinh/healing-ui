@@ -9,6 +9,7 @@ import { ONE_LINE, SHARE_ROW } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
+import { ButtonRoot } from "@/registry/healing/ui/button-root"
 import { RIM, RIM_GRADIENT } from "@/registry/healing/ui/button-variants"
 import { IconButton } from "@/registry/healing/ui/icon-button"
 import { Link } from "@/registry/healing/ui/link"
@@ -225,7 +226,8 @@ function Step({
   const ctx = React.useContext(PaginationContext)
   const size = sizeProp ?? ctx.size
   const icon = showIcon || variant === "icon" ? (iconOverride ?? defaultIcon) : undefined
-  const anchor = href != null && !disabled ? <a href={href} /> : undefined
+  // Có href thì trước sau vẫn là thẻ a: tới trang cuối mà đổi sang thẻ button thì trình duyệt bỏ focus.
+  const anchor = href != null ? <a href={disabled ? undefined : href} /> : undefined
   if (variant === "group") {
     // Figma .Pagination button group base type leading-icon, trailing-icon: padding 12, khe 4, icon 20, chữ sm Semibold.
     const cls = cn(
@@ -233,7 +235,7 @@ function Step({
       "inline-flex max-w-full cursor-pointer items-center gap-xs px-xl text-sm font-semibold text-secondary hover:text-secondary-hover",
       "[&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-fg-quaternary",
       // Figma state=disabled: cả ô mờ 50%.
-      "aria-disabled:pointer-events-none aria-disabled:opacity-50",
+      "data-disabled:pointer-events-none data-disabled:opacity-50",
       className
     )
     const content = (
@@ -244,14 +246,10 @@ function Step({
         {dir === "next" ? icon : null}
       </>
     )
-    return href != null ? (
-      <a data-slot={slot} href={disabled ? undefined : href} aria-disabled={disabled || undefined} onClick={onClick} className={cls}>
+    return (
+      <ButtonRoot data-slot={slot} render={anchor} disabled={disabled} onClick={onClick} className={cls}>
         {content}
-      </a>
-    ) : (
-      <button type="button" data-slot={slot} aria-disabled={disabled || undefined} onClick={disabled ? undefined : onClick} className={cls}>
-        {content}
-      </button>
+      </ButtonRoot>
     )
   }
   if (variant === "icon") {

@@ -46,7 +46,8 @@ function DialogClose({ className, children, render, accessibleLabel, ...props }:
   return (
     <DialogPrimitive.Close
       data-slot="dialog-close"
-      render={<CloseButton size="3xs" accessibleLabel={accessibleLabel} className={className} />}
+      className={className}
+      render={<CloseButton size="3xs" accessibleLabel={accessibleLabel} />}
       {...props}
     />
   )

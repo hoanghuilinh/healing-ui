@@ -42,6 +42,31 @@ test("event calendar: lưới tháng desktop", async ({ page }) => {
   await expect(cal.getByRole("heading", { name: "October 2026" })).toBeVisible()
 })
 
+test("event calendar: bấm ngày của tháng kế bên bằng phím thì sang tháng đó, focus vẫn ở ngày vừa bấm", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 1100 })
+  await page.goto("/docs/components/event-calendar")
+  await page.waitForLoadState("networkidle")
+  const cal = page.locator('[data-slot="event-calendar"]').first()
+  const outside = cal.locator("td[data-outside] > button")
+  // Tuần chung của hai tháng: cuối lưới tháng này, đầu lưới tháng kia.
+  for (const [day, month] of [
+    [outside.last(), "November 2026"],
+    [outside.first(), "October 2026"],
+  ] as const) {
+    const name = await day.getAttribute("aria-label")
+    await day.focus()
+    await page.keyboard.press("Enter")
+    await expect(cal.getByRole("heading", { name: month })).toBeVisible()
+    await expect(cal.locator("button:focus")).toHaveAccessibleName(name!)
+    await expect(cal.locator("button:focus")).toHaveAttribute(
+      "aria-pressed",
+      "true"
+    )
+  }
+})
+
 test("event calendar: agenda", async ({ page }) => {
   await page.goto("/docs/components/event-calendar")
   const cal = page.locator('[data-slot="event-calendar"]').nth(3)

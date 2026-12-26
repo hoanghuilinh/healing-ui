@@ -5,6 +5,7 @@ import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 
 import { cn } from "@/registry/healing/lib/utils"
+import { ButtonRoot } from "@/registry/healing/ui/button-root"
 
 // Figma: List item (15672:121). Bảng ánh xạ: docs/mapping/list.md. shadcn gọi Item; Healing gọi List (luật tên 2).
 // List là <ul role="list">, mỗi ListItem là <li>; dòng bấm được thì truyền render={<a href />} hoặc render={<button />}.
@@ -272,10 +273,9 @@ const SWIPE_TONE = {
 }
 
 /** Nút lộ ra khi vuốt dòng (Figma .Swipe action): rộng 72, cao bằng dòng, icon 18 và nhãn. */
-function ListSwipeAction({ icon, label, tone = "gray", className, type = "button", ...props }: ListSwipeActionProps) {
+function ListSwipeAction({ icon, label, tone = "gray", className, ...props }: ListSwipeActionProps) {
   return (
-    <button
-      type={type}
+    <ButtonRoot
       data-slot="list-swipe-action"
       data-tone={tone}
       className={cn(
@@ -287,7 +287,7 @@ function ListSwipeAction({ icon, label, tone = "gray", className, type = "button
     >
       {icon}
       <span>{label}</span>
-    </button>
+    </ButtonRoot>
   )
 }
 

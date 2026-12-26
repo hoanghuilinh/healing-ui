@@ -1,7 +1,6 @@
 "use client"
 
 import * as React from "react"
-import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { Drawer as DrawerPrimitive } from "@base-ui/react/drawer"
 import { CheckIcon, ChevronLeftIcon, ChevronRightIcon } from "@healing-icons/react"
 
@@ -10,6 +9,7 @@ import { useLabels } from "@/registry/healing/lib/labels"
 import { useScrollFocus } from "@/registry/healing/lib/scroll-focus"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
+import { ButtonRoot } from "@/registry/healing/ui/button-root"
 import { ButtonUtility } from "@/registry/healing/ui/button-utility"
 import { CloseButton } from "@/registry/healing/ui/close-button"
 import { IconButton } from "@/registry/healing/ui/icon-button"
@@ -91,7 +91,8 @@ function DrawerClose({ className, children, render, accessibleLabel, ...props }:
   return (
     <DrawerPrimitive.Close
       data-slot="drawer-close"
-      render={<CloseButton size="3xs" accessibleLabel={accessibleLabel} className={className} />}
+      className={className}
+      render={<CloseButton size="3xs" accessibleLabel={accessibleLabel} />}
       {...props}
     />
   )
@@ -711,7 +712,9 @@ function DrawerActionGroup({
   )
 }
 
-type DrawerActionItemProps = DrawerPrimitive.Close.Props & {
+type DrawerActionItemProps = Omit<DrawerPrimitive.Close.Props, "className" | "style"> & {
+  className?: string
+  style?: React.CSSProperties
   /** danger: chữ đỏ (Figma tone=danger), đặt cuối danh sách. */
   tone?: "default" | "danger"
   /** Chữ phụ (Figma showDescription): Text xs Medium, đọc sau nhãn. */
@@ -742,7 +745,7 @@ function DrawerActionItem({
   ...props
 }: DrawerActionItemProps) {
   const variant = React.useContext(ActionVariantContext)
-  const Item = chevron ? ButtonPrimitive : DrawerPrimitive.Close
+  const Item = chevron ? ButtonRoot : DrawerPrimitive.Close
   const secondary = description == null ? null : (
     <span
       data-slot="drawer-action-item-description"

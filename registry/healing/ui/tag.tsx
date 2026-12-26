@@ -5,6 +5,7 @@ import { CircleWarningIcon, XmarkIcon } from "@healing-icons/react"
 
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
+import { ButtonRoot } from "@/registry/healing/ui/button-root"
 
 // Figma: Tag 3307:417515 (size, icon, action, invalid, state), .Tag close X, .Tag count, Tag group 18599:28802.
 // Bảng ánh xạ: docs/mapping/tag.md. Tag là giá trị đã nhập hoặc đã áp, gỡ được; khác Badge (chỉ đọc) và Chip (bật tắt).
@@ -131,9 +132,8 @@ function Tag({
         </span>
       ) : null}
       {onRemove != null ? (
-        <button
+        <ButtonRoot
           ref={removeRef}
-          type="button"
           data-slot="tag-remove"
           aria-label={removeLabel ?? labels.remove(text)}
           disabled={disabled}
@@ -146,14 +146,14 @@ function Tag({
           }}
           className={cn(
             "relative flex shrink-0 cursor-pointer items-center justify-center p-xxs text-fg-quaternary outline-none",
-            "hover:bg-primary-hover hover:text-fg-quaternary-hover disabled:cursor-not-allowed disabled:text-fg-disabled disabled:hover:bg-transparent",
+            "hover:bg-primary-hover hover:text-fg-quaternary-hover data-disabled:cursor-not-allowed data-disabled:text-fg-disabled data-disabled:hover:bg-transparent",
             // Vùng bấm tối thiểu 24 (WCAG 2.5.8).
             "before:absolute before:-inset-1",
             s.action,
           )}
         >
           <XmarkIcon aria-hidden />
-        </button>
+        </ButtonRoot>
       ) : null}
     </span>
   )

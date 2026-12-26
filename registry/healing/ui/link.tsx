@@ -7,6 +7,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 import { InlineText } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
+import { useKeepFocus } from "@/registry/healing/lib/tab-stops"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Link theo Figma Link 15668:268 (docs/mapping/link.md).
@@ -80,10 +81,13 @@ function Link({
   target,
   rel,
   render,
+  onClick,
+  ref,
   children,
   ...props
 }: LinkProps) {
   const labels = useLabels("link", LABELS)
+  const [root, here] = useKeepFocus(ref)
   const newTabLabel = newTabLabelProp ?? labels.newTab
   const isAnchor = href != null || render != null
   const newTab = target === "_blank"
@@ -91,6 +95,8 @@ function Link({
     "data-slot": "link",
     "data-disabled": disabled || undefined,
     className: cn(linkVariants({ size, hierarchy }), className),
+    // render là Link của Next thì href của nó vẫn còn: khoá thì chặn luôn thao tác bấm.
+    onClick: disabled ? (event: React.MouseEvent) => event.preventDefault() : onClick,
     children: (
       <>
         {iconLeading ? (
@@ -110,9 +116,10 @@ function Link({
   }
   if (isAnchor) {
     if (disabled) {
-      // Link khoá: bỏ href để không đi đâu được, vẫn đọc là link bị khoá.
+      // Link khoá: bỏ href để không đi đâu được, vẫn đọc là link bị khoá. Đang đứng ở đó bằng bàn phím thì giữ focus.
       own.role = "link"
       own["aria-disabled"] = true
+      if (here) own.tabIndex = 0
     } else {
       own.href = href
       own.target = target
@@ -120,12 +127,13 @@ function Link({
     }
   } else {
     own.type = "button"
-    own.disabled = disabled
+    if (disabled) own[here ? "aria-disabled" : "disabled"] = true
   }
 
   return useRender({
     defaultTagName: isAnchor ? "a" : "button",
     render,
+    ref: root,
     props: mergeProps<"a">(own, props),
   })
 }
