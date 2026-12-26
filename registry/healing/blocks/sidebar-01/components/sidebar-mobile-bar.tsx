@@ -38,6 +38,8 @@ export function SidebarMobileBar({
         accessibleLabel="Open menu"
         aria-expanded={openMobile}
         onClick={() => setOpenMobile(true)}
+        // Vùng chạm 44 quanh nút 36.
+        className="pointer-coarse:after:absolute pointer-coarse:after:-inset-xs"
       />
     </header>
   )

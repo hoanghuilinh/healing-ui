@@ -222,8 +222,9 @@ function BannerCard({ plan, billing }: { plan: Plan; billing: Billing }) {
         plan.popular ? "" : "desktop:mt-[44px]"
       )}
     >
+      {/* Tương phản cao: khung thẻ đã kẻ ba cạnh trên, trái, phải của dải, dải chỉ kẻ cạnh dưới. */}
       {plan.popular ? (
-        <p className="bg-brand-solid px-md py-xl text-center text-sm font-semibold text-on-brand-solid">
+        <p className="bg-brand-solid px-md py-xl text-center text-sm font-semibold text-on-brand-solid forced-colors:border-b forced-colors:[--forced-edge:0px]!">
           Most popular plan
         </p>
       ) : null}

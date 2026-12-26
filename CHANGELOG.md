@@ -83,7 +83,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
   - Kéo ngăn ngược hướng đóng thì mép màn hình không còn hở ra trang phía sau.
 - **Sidebar**: thu gọn, mở rộng bằng Ctrl+B (⌘ B) thì focus đứng yên ở mục đang chọn. Trước đây focus rơi về đầu trang.
   - Màn thấp (điện thoại xoay ngang, phóng to 400%): cả thanh cùng cuộn nên tới được mọi mục và chân thanh. Trước đây danh sách bị ép còn vài px, chân thanh nằm ngoài màn.
-  - Ngăn kéo trên điện thoại có nút X đúng chỗ nút mở, và tự đóng khi bấm một liên kết. Trước đây trang mới mở ra phía sau ngăn kéo.
+  - Ngăn kéo trên điện thoại có nút X đúng chỗ nút mở, và tự đóng khi bấm một liên kết. Trước đây trang mới mở ra phía sau ngăn kéo. Chạm lệch ra ngoài nút X tới 4 px vẫn trúng (vùng chạm 44).
   - `collapsible="rail"`: trên máy tính luôn chỉ còn icon, để đặt cột thứ hai cạnh bên (xem block `sidebar-05`).
   - `SidebarMenu` nhận `surface`: danh sách đặt ngoài `Sidebar`, trên nền xám, vẫn đổi màu đúng khi trỏ và khi là trang hiện tại.
   - Danh sách dài có vạch mảnh ở phía còn mục khuất.
@@ -97,10 +97,11 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
   - `app-shell-01`, `dashboard-01` đến `03`, `settings-01` dùng chung các phần này. Trước đây ⌘K, nút tìm, thông báo, trợ giúp và ảnh đại diện ở đó chỉ là hình.
 - **Page header** có ảnh bìa, canh giữa và ô tìm kiếm.
   - `cover={<img … />}`: ảnh bìa trên đầu, ảnh đại diện nằm chồng lên mép dưới. `align="center"`: nội dung ở giữa. `search`: ô tìm kiếm cạnh nhóm nút.
-  - **Avatar** thêm `ring`: vành nền trang và bóng quanh ảnh tròn, tách ảnh khỏi ảnh bìa. `shape="rounded"` ở chế độ tương phản cao chỉ còn một viền, trước đây hai viền sát nhau trông như nét đậm.
+  - **Avatar** thêm `ring`: vành nền trang và bóng quanh ảnh tròn, tách ảnh khỏi ảnh bìa. `shape="rounded"` ở chế độ tương phản cao không còn hai viền sát nhau trông như một nét đậm.
 - **File upload**: `FileUploadItem` thêm `onReplace` (kèm `accept`), nút chọn tệp khác mà không phải xoá tệp cũ. Dùng cho chỗ chỉ nhận một tệp.
 - **Biểu đồ nhiều chuỗi**: `scrollLegend` giữ chú thích trên một dòng, cuộn ngang, có nút lùi và tới. Mặc định vẫn xuống dòng. Tự ghép chú thích thì dùng `scrollButtons` của `ChartLegendList`, `ChartLegendContent`.
 - **Tabs** trong trang viết từ phải sang trái: `scrollButtons` cuộn đúng hướng, mũi tên quay đúng chiều. Trước đây nút bấm không cuộn. Kiểu `line`: chữ xuống 1 px cho đúng Figma. Có `scrollButtons` mà mở trang ở tab cuối thì tab đó hiện trọn, trước đây khuất một phần sau nút cuộn. Ở chế độ tương phản cao, hàng có nút cuộn chỉ còn một đường kẻ, trước đây thành hai đường sát nhau.
+- Block `pricing-15`: ở chế độ tương phản cao, khung thẻ và dải "Most popular plan" không còn kẻ hai viền sát nhau.
 - **Docs**:
   - Nút "Xem mã" ở mỗi ví dụ. Đoạn mã nào cũng đủ import, chép vào là chạy.
   - Cho trợ lý AI: mọi trang có bản Markdown (thêm `.md` vào cuối đường dẫn), mục lục [llms.txt](https://healing-ui.vercel.app/llms.txt), cách nối registry qua MCP ở trang [AI assistants](https://healing-ui.vercel.app/docs/ai-assistants).

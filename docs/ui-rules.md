@@ -209,7 +209,7 @@ Component nhận `disabled` thì phải trông khoá, và trỏ hay nhấn vào 
 - Khung có đầu và chân đứng yên phải dùng được trên màn thấp (điện thoại nằm ngang, phóng to 400%): dưới 40rem thì cả khung cuộn chung.
 - Số đếm thử bằng giá trị rộng nhất (99+), không chỉ bằng 3. Nút có số đếm không được cắt phần tràn.
 - Mảng màu trang trí vẽ bằng gradient biến mất trong tương phản cao: thêm `forced-edge`.
-- Tương phản cao: một cạnh chỉ có một nét. Hai khung lồng sát nhau (cách 0 đến 1 px) thì chỉ khung ngoài giữ viền. Chỗ nào tắt đường kẻ bằng `shadow-none` thì tắt luôn viền của tương phản cao (`forced-colors:border-b-0`).
+- Tương phản cao: một cạnh chỉ có một nét. Hai khung lồng sát nhau (cách 0 đến 1 px) thì chỉ khung ngoài giữ viền. Chỗ nào tắt đường kẻ bằng `shadow-none` thì tắt luôn viền của tương phản cao (`forced-colors:border-b-0`). Dải màu nằm sát mép thẻ thì tắt khung tự vẽ của dải, chỉ kẻ cạnh giáp nội dung (`forced-colors:border-b forced-colors:[--forced-edge:0px]!`, mẫu: dải trên thẻ giá của `pricing-15`).
 - Block có thanh bên hay thanh đầu dùng chung phần của `sidebar-01`: dữ liệu mẫu, ô tìm, thẻ tài khoản, địa chỉ trang. Không chép thành bản thứ hai. Phím tắt đã vẽ thì phải chạy, liên kết phải có địa chỉ.
 - Danh sách prop riêng viết tay (để khỏi rơi xuống thẻ HTML) là `Record<Exclude<keyof Props, …>, true>`, không phải `Set` chữ: quên một tên thì TypeScript báo. Mẫu: `OWN` trong `cartesian-frame.tsx`.
 - Hằng số xuất ra từ tệp `"use client"` không phải là giá trị thật ở Server Component. Hằng số dùng chung đặt trong tệp không có `"use client"`.

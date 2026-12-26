@@ -177,7 +177,11 @@ export function AppSearchButton({ className }: { className?: string }) {
       hierarchy="tertiary"
       icon={<MagnifierIcon />}
       accessibleLabel="Search"
-      className={className}
+      // Vùng chạm 44 quanh nút 28.
+      className={cn(
+        "pointer-coarse:after:absolute pointer-coarse:after:-inset-md",
+        className
+      )}
     />
   )
 }

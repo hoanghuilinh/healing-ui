@@ -413,7 +413,7 @@ test("tương phản cao: nút chính bị khoá thôi tô màu, đang tải v�
 })
 
 // Nền và bóng mất đi thì khung lồng nhau dễ kẻ hai viền sát nhau, trông như một viền đậm gấp đôi.
-test("tương phản cao: mỗi cạnh chỉ có một nét (Avatar vuông, hàng tab có nút cuộn)", async ({
+test("tương phản cao: mỗi cạnh chỉ có một nét (Avatar vuông, hàng tab có nút cuộn, dải trên thẻ giá)", async ({
   page,
 }) => {
   /** Độ dày nét tối đầu tiên gặp trên một đoạn thẳng 1 px, tính bằng điểm ảnh. */
@@ -467,4 +467,17 @@ test("tương phản cao: mỗi cạnh chỉ có một nét (Avatar vuông, hàn
     const down = { x: x + width / 2, y: y + height - 3, width: 1, height: 8 }
     expect(await firstLine(down), type).toBe(1)
   }
+
+  await page.goto("/view/pricing-15")
+  await page.waitForLoadState("networkidle")
+  const band = page.getByText("Most popular plan", { exact: true })
+  const { x, y, height } = await place(band)
+  const middle = y + height / 2
+  const edges = {
+    top: { x: x + 40, y: y - 4, width: 1, height: 8 },
+    left: { x: x - 4, y: middle, width: 8, height: 1 },
+    bottom: { x: x + 40, y: y + height - 4, width: 1, height: 8 },
+  }
+  for (const [edge, clip] of Object.entries(edges))
+    expect(await firstLine(clip), edge).toBe(1)
 })

@@ -250,7 +250,17 @@ function Sidebar({
           </nav>
           {/* Đúng chỗ nút mở ở đầu trang điện thoại: cách mép trên 10, mép phải màn hình 12. */}
           <div className="absolute top-2.5 left-[max(100%,calc(100vw-3rem))] transition-opacity duration-300 ease-out in-data-ending-style:opacity-0 in-data-starting-style:opacity-0 motion-reduce:transition-none">
-            <DrawerClose render={<CloseButton size="sm" variant="dark-background" accessibleLabel={labels.close} />} />
+            <DrawerClose
+              render={
+                <CloseButton
+                  size="sm"
+                  variant="dark-background"
+                  accessibleLabel={labels.close}
+                  // Vùng chạm 44 quanh nút 36, như nút mở.
+                  className="pointer-coarse:after:absolute pointer-coarse:after:-inset-xs"
+                />
+              }
+            />
           </div>
         </DrawerContent>
       </Drawer>

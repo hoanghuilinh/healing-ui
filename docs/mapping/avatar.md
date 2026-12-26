@@ -75,3 +75,8 @@ Avatar label group 82:2793 là Blocks (bảng mapping): trang Avatar có mục A
 - away: phần khuyết cắt bằng mask thay cho một hình tròn đè lên, nên mép không còn vệt màu mảnh.
 - Giữ như cũ: không vẽ Reflection và bóng shadow-xs 3% (chấm 3 đến 12 px, hai lớp đó chỉ làm màu trạng thái nhạt đi).
 - Test: ba hình khác nhau và ẩn với trình đọc, cỡ và viền con dấu ở sáng và tối, logo phủ kín kể cả ảnh nhỏ không vuông (7 phép phá đều bị bắt).
+
+## Vành và một viền ở tương phản cao (26/12/2026, Claude tự duyệt theo A13)
+
+- `ring` (số đo ở hàng 8 của bảng trên): cho ảnh tròn nằm chồng lên ảnh bìa, Figma vẽ thành set riêng Avatar profile photo 1217:108477. Ở code là prop của Avatar, không phải component riêng, vì mọi thứ khác giống hệt.
+- `shape="rounded"` ở chế độ tương phản cao: từ 2xs đến 4xl chỉ kẻ khung ngoài, vì khung trong cách nó 1 đến 3 px, kẻ cả hai trông như một nét dày. Cỡ 5xl và 6xl lùi vào 4 và 6 px nên giữ cả hai khung.
