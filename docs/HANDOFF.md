@@ -192,6 +192,8 @@ Linh chuyển sang tài khoản Claude khác vì tài khoản cũ hết token. M
     - Bấm nút bằng bàn phím mà nút bị khoá hay biến mất: giữ hoặc chuyển focus ở nền chung của các nút (`useKeepFocus` của `lib/tab-stops`), không sửa ở từng component. Quét 3.364 nút trên 617 trang thấy 40 chỗ rơi focus; sửa riêng từng chỗ thì danh sách do nơi dùng tự ghép vẫn rơi.
     - Chỉ làm khi dùng bàn phím. Với chuột và chạm, trình duyệt không vẽ viền focus, chuyển focus chỉ làm trang cuộn hoặc mở bàn phím ảo.
     - Nơi nhận focus: điểm dừng ngay sau, rồi ngay trước chỗ vừa mất, tính trên trang lúc nút đã mất, trong khung nhỏ nhất còn lại từng chứa nút. Ngoài màn hình thì thôi, không kéo trang đi. Nơi dùng tự chuyển, đổi trang, hay Base UI trả focus thì giữ nguyên.
+    - Điểm dừng đứng trước nút ghi lại lúc bấm, nơi nhận là điểm dừng đứng ngay sau nó: nội dung mới hiện ra đúng chỗ đó (bước kế, tin tải thêm) được nhận focus. Cũng lo cho nút chỉ bị ẩn (Activity của React, thuộc tính `hidden`) và form biến mất sau khi Enter trong ô nhập.
+    - Nút trong nhóm (Toggle group, Chip group) cũng giữ focus khi bị khoá, để khoá cả nhóm trong lúc lưu không làm người dùng mất chỗ.
     - Chỉ nút vừa được bấm mới chuyển focus. Dòng tự mất vì dữ liệu tải lại thì để như trình duyệt: focus nhảy đi mà người dùng không làm gì là khó hiểu hơn.
     - Trong popover, hộp thoại: focus ở lại trong khung (dòng kế, dòng trước, rồi chính khung). Esc vẫn đóng và trả focus về nút mở.
     - Search bar bấm Cancel thì focus về khung `role="search"`, không về ô nhập: vào ô là thanh lại mở ra.

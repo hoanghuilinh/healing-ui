@@ -17,7 +17,8 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 - **Message**, **Assistant message**: hàng nút của tin đi được bằng phím mũi tên, Home, End, và phím Tab chỉ dừng một lần cho cả hàng rồi sang tin kế. Trước đây hàng báo với trình đọc màn hình là "toolbar" nhưng không có các phím đó. Hàng nút tự ghép thì dùng [Toolbar](https://healing-ui.vercel.app/docs/components/toolbar), hoặc `role="group"`.
 - **Bàn phím: bấm nút không còn mất chỗ đang đứng.** Trước đây nút vừa bấm mà bị khoá hay biến mất thì trình duyệt bỏ focus về đầu trang. Nay mọi nút, link, Checkbox, Switch, dòng của List, Sidebar và lịch trong Healing UI tự giữ hoặc chuyển focus, bạn không phải viết gì thêm.
   - Nút bị khoá lúc đang đứng ở đó (tới trang cuối, đang gửi) thì giữ focus, bấm nữa không chạy, đi chỗ khác thì khoá hẳn.
-  - Nút biến mất vì vừa được bấm (xoá tệp, đóng thông báo, xoá dòng từ menu hay hộp thoại xác nhận, tải thêm) thì focus sang điểm dừng gần nhất đang nhìn thấy: dòng kế, rồi dòng trước, rồi phần tử đứng sau. Giữ phím Enter không xoá luôn dòng kế tiếp.
+  - Nút biến mất hay bị ẩn vì vừa được bấm (xoá tệp, đóng thông báo, xoá dòng từ menu hay hộp thoại xác nhận, tải thêm, sang bước kế), hay form biến mất sau khi Enter trong ô nhập, thì focus sang điểm dừng gần nhất đang nhìn thấy: dòng kế, rồi dòng trước, rồi phần tử đứng sau. Giữ phím Enter không xoá luôn dòng kế tiếp.
+  - Khoá cả nhóm trong lúc lưu (`disabled` của Toggle group, Chip group, Segmented control, Radio group) thì lưu xong vẫn đứng ở nút vừa bấm, bấm tiếp được.
   - Bạn tự chuyển focus thì giữ chỗ bạn chọn. Bấm chuột và chạm như cũ.
   - Khi cập nhật, cần để ý: vừa bấm bằng phím xong, nút bị khoá mang `aria-disabled` thay cho `disabled` tới khi focus rời đi. `toBeDisabled()` của jest-dom chỉ nhìn `disabled`; `toBeDisabled()` của Playwright hiểu cả hai.
   - **Pagination**: nút trước, sau có `href` vẫn là link khi khoá; trước đây đổi thành nút.

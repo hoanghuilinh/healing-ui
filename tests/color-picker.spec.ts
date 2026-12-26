@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test"
 
 import { background, textColor, token } from "./colors"
+import { hydrated } from "./hydrated"
 import { settled } from "./settled"
 
 // Hành vi Color picker và Color input: phím trên vùng màu, hue, độ trong; gõ HEX; màu đã lưu; mở picker từ ô màu; lỗi mã sai.
@@ -92,7 +93,7 @@ test("color-input: cỡ 32 đến 44, chỉ đọc không mở", async ({ page }
 
 test("color-picker: đổi định dạng RGB, HSL; gõ kênh đổi màu", async ({ page }) => {
   await page.goto("/docs/components/color-picker")
-  await page.waitForLoadState("networkidle")
+  await hydrated(page)
   const picker = page.locator("[data-slot=color-picker]").first()
   const hexOf = () => picker.getByRole("textbox", { name: "Hex color" })
   await hexOf().fill("#FF0000")

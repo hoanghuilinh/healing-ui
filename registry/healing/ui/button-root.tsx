@@ -30,8 +30,7 @@ function PressRoot({ ref, focusableWhenDisabled, ...props }: ButtonRootProps) {
   return (
     <ButtonPrimitive
       ref={own}
-      // undefined chứ không phải false: trong Toolbar, nút khoá vẫn tới được bằng phím mũi tên.
-      focusableWhenDisabled={focusableWhenDisabled ?? (here || undefined)}
+      focusableWhenDisabled={focusableWhenDisabled ?? here}
       {...props}
     />
   )

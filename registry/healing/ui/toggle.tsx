@@ -86,8 +86,7 @@ function Toggle(props: ToggleProps) {
 
   const button = (
     <TogglePrimitive
-      // Trong nhóm thì nút khoá không nhận focus (Base UI), nên không giữ focus như lúc đứng riêng.
-      render={<ButtonRoot focusableWhenDisabled={groupSize ? false : undefined} />}
+      render={<ButtonRoot />}
       data-slot="toggle"
       data-size={size}
       aria-label={iconOnly ? accessibleLabel : undefined}

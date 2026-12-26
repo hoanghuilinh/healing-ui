@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test"
 
+import { hydrated } from "./hydrated"
 import { safariFocus } from "./safari-focus"
 
 test("Search bar: số đo Figma, Cancel, mũi tên, nút xoá", async ({ page }) => {
@@ -31,7 +32,7 @@ test("Search bar: số đo Figma, Cancel, mũi tên, nút xoá", async ({ page }
 
 test("Search bar: Cancel bằng bàn phím thì focus ở lại khung tìm kiếm, Tab vào lại ô", async ({ page }) => {
   await page.goto("/docs/components/search-bar")
-  await page.waitForLoadState("networkidle")
+  await hydrated(page)
   for (const [platform, name] of [
     ["ios", "Cancel"],
     ["android", "Back"],
@@ -54,7 +55,7 @@ test("Search bar: Cancel bằng bàn phím thì focus ở lại khung tìm kiế
 test("Search bar: trên Safari, chạm Cancel vẫn xoá chữ và đóng thanh", async ({ page }) => {
   await safariFocus(page)
   await page.goto("/docs/components/search-bar")
-  await page.waitForLoadState("networkidle")
+  await hydrated(page)
   for (const [platform, name] of [
     ["ios", "Cancel"],
     ["android", "Back"],

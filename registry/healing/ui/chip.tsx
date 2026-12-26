@@ -102,8 +102,7 @@ const chipVariants = cva(
 )
 
 // Size và type do Chip group truyền xuống; prop của Chip vẫn thắng.
-const ALONE: { size?: ChipSize; type?: ChipType } = {}
-const ChipGroupContext = React.createContext(ALONE)
+const ChipGroupContext = React.createContext<{ size?: ChipSize; type?: ChipType }>({})
 
 type ChipProps = Omit<TogglePrimitive.Props, "className" | "type"> & {
   className?: string
@@ -131,8 +130,7 @@ function Chip({ className, size, type, icon, avatar, showCheck = true, count, ch
   const t = type ?? group.type ?? "gray"
   return (
     <TogglePrimitive
-      // Trong nhóm thì chip khoá không nhận focus (Base UI), nên không giữ focus như lúc đứng riêng.
-      render={<ButtonRoot focusableWhenDisabled={group === ALONE ? undefined : false} />}
+      render={<ButtonRoot />}
       data-slot="chip"
       data-size={s}
       data-type={t}

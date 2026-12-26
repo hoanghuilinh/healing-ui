@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test"
 
+import { hydrated } from "./hydrated"
+
 // Hành vi Field (không phụ thuộc điểm ảnh): nhãn, gợi ý, lỗi tự nối với ô; lỗi thay chỗ gợi ý;
 // kiểm tra khi rời ô theo match; tone có icon; FieldSet có tên nhóm. Số đo: docs/mapping/field.md.
 
@@ -125,7 +127,7 @@ test("field trong form: thiếu ngày thì báo lỗi và focus về nút chọn
 
 test("field: gõ sai rồi bấm ngay nút bên dưới, câu lỗi vừa hiện không làm trượt cú bấm", async ({ page }) => {
   await page.goto("/review/date-time")
-  await page.waitForLoadState("networkidle")
+  await hydrated(page)
   const form = page.getByRole("region", { name: "Native form", exact: true })
   const start = form.getByRole("textbox", { name: "Start date" })
   const end = form.getByRole("textbox", { name: "End date" })

@@ -89,6 +89,21 @@ test("rời hàng xong, thứ tự Tab của các nút trở lại như cũ", as
   await expect.poll(stops).toEqual(before)
 })
 
+test("Tab bị khung ngoài giữ lại, focus không đi đâu: thứ tự Tab vẫn được trả lại", async ({
+  page,
+}) => {
+  await open(page)
+  const copy = page.getByRole("button", { name: "Copy in trap" })
+  const share = page.getByRole("button", { name: "Share in trap" })
+  const before = await share.getAttribute("tabindex")
+  await copy.focus()
+  await page.keyboard.press("Tab")
+  await expect(copy).toBeFocused()
+  await expect
+    .poll(() => share.evaluate((el) => el.getAttribute("tabindex")))
+    .toBe(before)
+})
+
 test("bấm Toggle rồi đi tiếp bằng mũi tên", async ({ page }) => {
   await open(page)
   const good = page.getByRole("button", { name: "Good answer" })

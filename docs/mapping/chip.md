@@ -65,3 +65,4 @@ Claude tự duyệt theo A13. Trang so Figma và code (11 hàng: Chip 5 type, tr
 ## Trong form (25/12/2026, Claude tự duyệt theo A13)
 
 - `ChipGroup` có `name`, `required`: gửi các giá trị đang chọn, cách nhau dấu phẩy. Trong Field thì nhãn là tên của nhóm; bấm nhãn đưa focus tới chip đầu, không chọn hay bỏ chip nào.
+- Khoá một chip hay cả nhóm trong lúc lưu: chip vừa bấm bằng bàn phím giữ focus tới khi người dùng đi chỗ khác (như Toggle group, 26/12/2026).

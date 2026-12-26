@@ -93,6 +93,7 @@ export default function ToggleGroupPage() {
           <li>Base UI ToggleGroup: role=&quot;group&quot;, mỗi nút là button với aria-pressed (cả single lẫn multiple). Tên nhóm từ nhãn của Field hoặc aria-label.</li>
           <li>Bàn phím: Tab vào nhóm một lần (nút đang bật hoặc nút đầu), mũi tên trái phải (vertical: lên xuống) di chuyển, Space hoặc Enter bật, tắt.</li>
           <li>Single: bấm nút đang bật thì tắt luôn (nhóm có thể không còn nút nào bật). Cần luôn có một lựa chọn thì dùng Segmented control hoặc Radio group.</li>
+          <li>Khoá cả nhóm hay một nút trong lúc lưu: nút vừa bấm vẫn giữ focus, lưu xong bấm tiếp được. Nút khoá khác thì mũi tên bỏ qua.</li>
           <li>Nút chỉ có icon cần accessibleLabel; tooltip hiện tên đó.</li>
         </>
       }

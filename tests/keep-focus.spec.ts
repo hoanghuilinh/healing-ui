@@ -94,6 +94,55 @@ test.describe("nút bị khoá", () => {
     await expect(button(page, "Open two")).toBeFocused()
   })
 
+  test("vừa hiện ra đã nhận focus (autoFocus), sau đó mới bị khoá", async ({
+    page,
+  }) => {
+    await open(page)
+    await press(page, "Show late button")
+    await expect(button(page, "Late button")).toBeFocused()
+    await expect(button(page, "Late button")).toBeDisabled()
+    await expect(button(page, "Late button")).toBeFocused()
+  })
+
+  test("nơi dùng tự đặt focusableWhenDisabled thì theo nơi dùng", async ({
+    page,
+  }) => {
+    await open(page)
+    await button(page, "Before own choice").focus()
+    await page.keyboard.press("Tab")
+    await expect(button(page, "Always reachable")).toBeFocused()
+    await expect(button(page, "Always reachable")).toBeDisabled()
+    await page.keyboard.press("Tab")
+    await page.keyboard.press("Enter")
+    await expect(button(page, "Never held")).toHaveJSProperty("disabled", true)
+    await expect(button(page, "Never held")).not.toBeFocused()
+  })
+
+  test("bấm chuột trước, gõ phím sau ngay ở nút đó", async ({ page }) => {
+    await open(page)
+    const twice = button(page, "Lock on second press")
+    await twice.click()
+    await expect(page.locator("[id='second press'] output")).toHaveText("1")
+    await page.keyboard.press("Enter")
+    await expect(twice).toBeDisabled()
+    await expect(twice).toBeFocused()
+  })
+
+  test("trong khung nổi: giữ focus lúc đang đứng ở nút, sang nút khác trong khung thì khoá hẳn", async ({
+    page,
+  }) => {
+    await open(page)
+    await press(page, "Open locks")
+    const lock = button(page, "Lock here")
+    await expect(lock).toBeFocused()
+    await page.keyboard.press("Enter")
+    await expect(lock).toHaveAttribute("aria-disabled", "true")
+    await expect(lock).toBeFocused()
+    await page.keyboard.press("Tab")
+    await expect(button(page, "Next here")).toBeFocused()
+    await expect(lock).toHaveJSProperty("disabled", true)
+  })
+
   test("Number input: trình đọc màn hình bấm nút cộng tới số lớn nhất", async ({
     page,
   }) => {
@@ -102,6 +151,57 @@ test.describe("nút bị khoá", () => {
     await expect(page.getByLabel("Guests")).toHaveValue("1")
     await expect(button(page, "Lock increase")).toBeDisabled()
     await expect(button(page, "Lock increase")).toBeFocused()
+  })
+
+  test("trong nhóm: nút vừa bấm bị khoá thì vẫn đứng ở đó, mũi tên đi tiếp, Tab ra khỏi nhóm", async ({
+    page,
+  }) => {
+    await open(page)
+    for (const kind of ["toggle", "chip"]) {
+      const item = (name: string) => button(page, `Full ${kind} ${name}`)
+      await item("two").focus()
+      await page.keyboard.press("Enter")
+      await expect(item("two")).toBeDisabled()
+      await expect(item("two")).toHaveAttribute("aria-pressed", "true")
+      await expect(item("two")).toBeFocused()
+      // Khoá rồi thì bấm nữa cũng không đổi.
+      await page.keyboard.press("Enter")
+      await expect(item("two")).toHaveAttribute("aria-pressed", "true")
+      await page.keyboard.press("ArrowRight")
+      await expect(item("three")).toBeFocused()
+      // Rời đi rồi thì khoá hẳn, mũi tên bỏ qua.
+      await expect(item("two")).toHaveJSProperty("disabled", true)
+      await page.keyboard.press("ArrowLeft")
+      await expect(item("one")).toBeFocused()
+      await page.keyboard.press("Tab")
+      await expect(item("one")).not.toBeFocused()
+      await page.keyboard.press("Shift+Tab")
+      await expect(item("one")).toBeFocused()
+    }
+  })
+
+  test("cả nhóm khoá trong lúc lưu: lưu xong vẫn đứng ở nút vừa bấm, bấm tiếp được", async ({
+    page,
+  }) => {
+    await open(page)
+    for (const [kind, role, state] of [
+      ["toggle", "button", "aria-pressed"],
+      ["chip", "button", "aria-pressed"],
+      ["segment", "radio", "aria-checked"],
+    ] as const) {
+      const item = (name: string) =>
+        page.getByRole(role, { name: `Save ${kind} ${name}`, exact: true })
+      await item("two").focus()
+      await page.keyboard.press("Space")
+      await expect(item("two")).toHaveAttribute(state, "true")
+      await expect(item("three")).toBeDisabled()
+      await expect(item("two")).toBeDisabled()
+      await expect(item("two")).toBeFocused()
+      await expect(item("three")).toBeEnabled()
+      await expect(item("two")).toBeFocused()
+      await page.keyboard.press("ArrowRight")
+      await expect(item("three")).toBeFocused()
+    }
   })
 
   test("gửi form bằng Enter trong ô nhập: focus ở lại ô nhập, nút gửi khoá hẳn", async ({
@@ -165,6 +265,43 @@ test.describe("nút biến mất", () => {
     await expect(page.getByRole("link", { name: "Post 3" })).toBeFocused()
     await press(page, "Continue")
     await expect(page.getByLabel("Answer 2")).toBeFocused()
+  })
+
+  test("Enter trong ô nhập gửi form, form nhường chỗ cho lời cảm ơn: focus sang điểm dừng kế", async ({
+    page,
+  }) => {
+    await open(page)
+    const email = page.getByLabel("Your email")
+    // Điểm dừng kế phải nằm trong màn hình mới được chọn.
+    await email.evaluate((el) =>
+      el.scrollIntoView({ block: "center", behavior: "instant" })
+    )
+    await email.fill("minh@example.com")
+    await page.keyboard.press("Enter")
+    await expect(page.getByText("Thanks for signing up")).toBeVisible()
+    await expect(button(page, "After newsletter")).toBeFocused()
+  })
+
+  test("bước cũ chỉ bị ẩn (Activity, thuộc tính hidden), không bị gỡ: focus sang bước mới, quay lại cũng vậy", async ({
+    page,
+  }) => {
+    await open(page)
+    for (const kind of ["activity", "attribute"]) {
+      await press(page, `Leave ${kind} 1`)
+      await expect(button(page, `Leave ${kind} 1`)).toHaveCount(0)
+      await expect(button(page, `Leave ${kind} 2`)).toBeFocused()
+      await page.keyboard.press("Enter")
+      await expect(button(page, `Leave ${kind} 1`)).toBeFocused()
+    }
+  })
+
+  test("điểm dừng kế nằm ngoài mép trái màn hình: về điểm dừng trước", async ({
+    page,
+  }) => {
+    await open(page)
+    await press(page, "Close the tip")
+    await expect(button(page, "Close the tip")).toHaveCount(0)
+    await expect(button(page, "Before off canvas")).toBeFocused()
   })
 
   test("Tag, Badge, Chip: gỡ bằng Enter hay Delete", async ({ page }) => {
@@ -273,18 +410,19 @@ test.describe("nút biến mất", () => {
     await expect(button(page, "Count refs")).toBeFocused()
   })
 
-  test("ref của nơi dùng: hàm mới ở mỗi lần vẽ, hàm thường, hàm trả về hàm dọn", async ({
+  test("ref của nơi dùng: hàm mới ở mỗi lần vẽ, hàm thường, hàm trả về hàm dọn, đối tượng", async ({
     page,
   }) => {
     await open(page)
     const seen = page.locator("#refs output")
     await button(page, "Count refs").click()
-    await expect(seen).toHaveText("1 1 1")
+    await expect(seen).toHaveText("1 1 1 Object")
     await press(page, "Remove slowly")
     await expect(button(page, "Removing")).toBeFocused()
     await expect(button(page, "Removing")).toHaveCount(0)
     await expect(button(page, "Count refs")).toBeFocused()
     await page.keyboard.press("Enter")
+    // Nút gỡ rồi thì ref đối tượng cũng về null.
     await expect(seen).toHaveText("0 0 0")
   })
 
@@ -351,6 +489,18 @@ test.describe("những lúc không được chuyển focus", () => {
     await expect(page.getByRole("dialog", { name: "Help" })).toBeFocused()
   })
 
+  test("ref viết thẳng gắn lại mỗi lần vẽ: đóng khung nổi thì focus về nút đã mở, không sang nút kế", async ({
+    page,
+  }) => {
+    await open(page)
+    await press(page, "Open with inline ref")
+    const popup = page.getByRole("dialog", { name: "Inline ref" })
+    await expect(popup).toBeFocused()
+    await page.keyboard.press("Escape")
+    await expect(popup).toHaveCount(0)
+    await expect(button(page, "Open with inline ref")).toBeFocused()
+  })
+
   test("gỡ bằng chuột", async ({ page }) => {
     await open(page)
     await button(page, "Remove two from files").click()
@@ -366,6 +516,17 @@ test.describe("những lúc không được chuyển focus", () => {
     await page.keyboard.press("Tab")
     await expect(button(page, "Open one")).toBeFocused()
     await expect(button(page, "Open one")).toHaveCount(0)
+    expect(await focused(page)).toBe("")
+  })
+
+  test("bấm nút của dòng rồi sang ô khác trong dòng, dòng tự mất sau đó", async ({
+    page,
+  }) => {
+    await open(page)
+    await press(page, "Archive row")
+    await page.keyboard.press("Tab")
+    await expect(page.getByLabel("Note of the row")).toBeFocused()
+    await expect(page.getByLabel("Note of the row")).toHaveCount(0)
     expect(await focused(page)).toBe("")
   })
 

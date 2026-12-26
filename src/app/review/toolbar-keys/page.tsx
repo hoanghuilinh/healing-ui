@@ -165,6 +165,23 @@ export default function ToolbarKeysReview() {
       <Button size="sm" hierarchy="secondary">
         After
       </Button>
+      {/* Khung ngoài giữ phím Tab cho việc của mình (bẫy focus): Tab không rời hàng nút. */}
+      <div
+        onKeyDown={(event) => {
+          if (event.key === "Tab") event.preventDefault()
+        }}
+      >
+        <AssistantMessageActions aria-label="Inside a trap">
+          <AssistantMessageAction
+            icon={<CopyIcon />}
+            accessibleLabel="Copy in trap"
+          />
+          <AssistantMessageAction
+            icon={<ShareRightIcon />}
+            accessibleLabel="Share in trap"
+          />
+        </AssistantMessageActions>
+      </div>
     </div>
   )
 }

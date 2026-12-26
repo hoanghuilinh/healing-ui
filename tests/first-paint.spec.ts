@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test"
 
+import { hydrated } from "./hydrated"
 import { PAGES } from "./pages"
 
 // HTML từ máy chủ phải đúng bố cục ngay từ khung hình đầu. Component chọn bố cục, số cột, chỗ đứng bằng JavaScript thì điện thoại
@@ -41,38 +42,13 @@ type Box = {
   moving: boolean
 }
 
-/**
- * React gắn từng phần của trang vào lúc khác nhau, có khi sau cả "networkidle". Phần chưa gắn vẫn là HTML của máy chủ: đo lúc đó thì
- * hai lần luôn giống nhau. Chờ mọi phần được gắn rồi thêm một nhịp cho effect chạy.
- */
-async function hydrated(page: Page) {
-  await page.waitForFunction(() => {
-    const parts = document.querySelectorAll(
-      "section[aria-labelledby=examples] [data-slot]"
-    )
-    return (
-      parts.length > 0 &&
-      [...parts].every((el) =>
-        Object.keys(el).some((key) => key.startsWith("__reactFiber"))
-      )
-    )
-  })
-  await page.evaluate(
-    () =>
-      new Promise((done) =>
-        requestAnimationFrame(() =>
-          requestAnimationFrame(() => setTimeout(done, 100))
-        )
-      )
-  )
-}
-
 async function boxes(page: Page, path: string, scripts: boolean) {
   if (!scripts) await page.route(/\/_next\/static\/.*\.js/, (r) => r.abort())
   await page.goto(path, { waitUntil: "load" })
   if (scripts) {
     await page.waitForLoadState("networkidle")
-    await hydrated(page)
+    // Phần chưa gắn vẫn là HTML của máy chủ: đo lúc đó thì hai lần luôn giống nhau.
+    await hydrated(page, "section[aria-labelledby=examples] [data-slot]")
   }
   await page.evaluate(() => document.fonts.ready)
   return page.evaluate((late) => {

@@ -26,9 +26,10 @@ import {
   ButtonGroupItem,
 } from "@/registry/healing/ui/button-group"
 import { Checkbox } from "@/registry/healing/ui/checkbox"
-import { Chip, DropdownChip } from "@/registry/healing/ui/chip"
+import { Chip, ChipGroup, DropdownChip } from "@/registry/healing/ui/chip"
 import { EventCalendar } from "@/registry/healing/ui/event-calendar"
 import { IconButton } from "@/registry/healing/ui/icon-button"
+import { Input } from "@/registry/healing/ui/input"
 import { Link } from "@/registry/healing/ui/link"
 import { List, ListItem } from "@/registry/healing/ui/list"
 import {
@@ -56,6 +57,10 @@ import {
 } from "@/registry/healing/ui/popover"
 import { ResourceSchedule } from "@/registry/healing/ui/resource-schedule"
 import {
+  SegmentedControl,
+  SegmentedControlItem,
+} from "@/registry/healing/ui/segmented-control"
+import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
@@ -64,6 +69,10 @@ import {
 import { Switch } from "@/registry/healing/ui/switch"
 import { Tag, TagGroup } from "@/registry/healing/ui/tag"
 import { Toggle } from "@/registry/healing/ui/toggle"
+import {
+  ToggleGroup,
+  ToggleGroupItem,
+} from "@/registry/healing/ui/toggle-group"
 
 /**
  * Bấm nút bằng bàn phím mà nút bị khoá hay biến mất: focus không được rơi về đầu trang (useKeepFocus của lib/tab-stops).
@@ -133,6 +142,26 @@ function Locks() {
         incrementLabel="Lock increase"
       />
     </>
+  )
+}
+
+/** Nơi dùng tự đặt focusableWhenDisabled: luôn tới được bằng Tab, hay không bao giờ giữ focus. */
+function OwnChoice() {
+  const [locked, setLocked] = React.useState(false)
+  return (
+    <Case id="own choice">
+      <Button size="sm" disabled focusableWhenDisabled>
+        Always reachable
+      </Button>
+      <Button
+        size="sm"
+        disabled={locked}
+        focusableWhenDisabled={false}
+        onClick={() => setLocked(true)}
+      >
+        Never held
+      </Button>
+    </Case>
   )
 }
 
@@ -611,6 +640,251 @@ function Picks() {
   )
 }
 
+/** Nhóm nút bật tắt: bấm thì chính nút đó bị khoá (đủ số), hoặc cả nhóm bị khoá trong lúc lưu. */
+function Groups() {
+  const [full, setFull] = React.useState<string[]>([])
+  const [saving, setSaving] = React.useState("")
+  const save = (kind: string) => () => {
+    setSaving(kind)
+    setTimeout(() => setSaving(""), 1500)
+  }
+  const keep = (name: string) => () => setFull((names) => [...names, name])
+  const names = (kind: string) => FILES.map((name) => `${kind} ${name}`)
+  return (
+    <Case id="groups">
+      <ToggleGroup aria-label="Full toggles">
+        {names("Full toggle").map((name) => (
+          <ToggleGroupItem
+            key={name}
+            value={name}
+            disabled={full.includes(name)}
+            onPressedChange={keep(name)}
+          >
+            {name}
+          </ToggleGroupItem>
+        ))}
+      </ToggleGroup>
+      <ChipGroup aria-label="Full chips">
+        {names("Full chip").map((name) => (
+          <Chip
+            key={name}
+            value={name}
+            disabled={full.includes(name)}
+            onPressedChange={keep(name)}
+          >
+            {name}
+          </Chip>
+        ))}
+      </ChipGroup>
+      <ToggleGroup
+        aria-label="Saving toggles"
+        disabled={saving === "toggle"}
+        onValueChange={save("toggle")}
+      >
+        {names("Save toggle").map((name) => (
+          <ToggleGroupItem key={name} value={name}>
+            {name}
+          </ToggleGroupItem>
+        ))}
+      </ToggleGroup>
+      <ChipGroup
+        aria-label="Saving chips"
+        disabled={saving === "chip"}
+        onValueChange={save("chip")}
+      >
+        {names("Save chip").map((name) => (
+          <Chip key={name} value={name}>
+            {name}
+          </Chip>
+        ))}
+      </ChipGroup>
+      <SegmentedControl
+        aria-label="Saving segments"
+        disabled={saving === "segment"}
+        defaultValue="Save segment one"
+        onValueChange={save("segment")}
+      >
+        {names("Save segment").map((name) => (
+          <SegmentedControlItem key={name} value={name}>
+            {name}
+          </SegmentedControlItem>
+        ))}
+      </SegmentedControl>
+    </Case>
+  )
+}
+
+/** Gửi xong thì cả form nhường chỗ cho lời cảm ơn. */
+function Newsletter() {
+  const [sent, setSent] = React.useState(false)
+  return (
+    <Case id="newsletter">
+      {sent ? (
+        <p>Thanks for signing up</p>
+      ) : (
+        <form
+          className="flex gap-md"
+          onSubmit={(event) => {
+            event.preventDefault()
+            setSent(true)
+          }}
+        >
+          <Input aria-label="Your email" />
+          <Button type="submit">Sign up</Button>
+        </form>
+      )}
+    </Case>
+  )
+}
+
+/** Bước cũ chỉ bị ẩn, không bị gỡ: Activity của React gỡ ref, còn thuộc tính hidden thì ref nằm nguyên. */
+function HiddenSteps({ kind }: { kind: "activity" | "attribute" }) {
+  const [step, setStep] = React.useState(1)
+  return (
+    <Case id={`hidden by ${kind}`}>
+      {[1, 2].map((n) => {
+        const parts = (
+          <>
+            <Button size="sm" onClick={() => setStep(3 - n)}>
+              Leave {kind} {n}
+            </Button>
+            <Input aria-label={`Field of ${kind} ${n}`} />
+          </>
+        )
+        return kind === "activity" ? (
+          <React.Activity key={n} mode={n === step ? "visible" : "hidden"}>
+            {parts}
+          </React.Activity>
+        ) : (
+          <div key={n} hidden={n !== step}>
+            {parts}
+          </div>
+        )
+      })}
+    </Case>
+  )
+}
+
+/** Bấm chuột rồi mới gõ phím ngay ở nút đó: lần bấm thứ hai thì nút bị khoá. */
+function SecondPress() {
+  const [count, setCount] = React.useState(0)
+  return (
+    <Case id="second press">
+      <Button
+        size="sm"
+        disabled={count > 1}
+        onClick={() => setCount((n) => n + 1)}
+      >
+        Lock on second press
+      </Button>
+      <output>{count}</output>
+    </Case>
+  )
+}
+
+/** Bấm nút của dòng rồi đi sang ô khác trong cùng dòng, sau đó dòng tự mất. */
+function SlowRow() {
+  const [shown, setShown] = React.useState(true)
+  return (
+    <Case id="slow row">
+      {shown && (
+        <div className="flex gap-md">
+          <Button
+            size="sm"
+            onClick={() => setTimeout(() => setShown(false), 800)}
+          >
+            Archive row
+          </Button>
+          <input aria-label="Note of the row" />
+        </div>
+      )}
+    </Case>
+  )
+}
+
+/** Điểm dừng kế nằm ngoài mép màn hình (thanh bên đang trượt ra ngoài), điểm dừng trước thì nhìn thấy. */
+function OffCanvas() {
+  const [shown, setShown] = React.useState(true)
+  return (
+    <Case id="off canvas">
+      {shown && (
+        <Button size="sm" onClick={() => setShown(false)}>
+          Close the tip
+        </Button>
+      )}
+      <div className="h-0 overflow-x-clip">
+        <Link href="#off" className="absolute -translate-x-[200vw]">
+          Off screen
+        </Link>
+      </div>
+    </Case>
+  )
+}
+
+/** Nút bị khoá trong khung nổi, còn nút khác để đi tới. */
+function LocksInPopover() {
+  const [locked, setLocked] = React.useState(false)
+  return (
+    <Case id="popover locks">
+      <Popover>
+        <PopoverTrigger render={<Button size="sm">Open locks</Button>} />
+        <PopoverContent>
+          <PopoverTitle>Locks</PopoverTitle>
+          <Button size="sm" disabled={locked} onClick={() => setLocked(true)}>
+            Lock here
+          </Button>
+          <Button size="sm">Next here</Button>
+        </PopoverContent>
+      </Popover>
+    </Case>
+  )
+}
+
+/** Ref viết thẳng là một hàm mới mỗi khi `open` đổi: React gỡ rồi gắn lại, nút vẫn đứng đó. */
+function InlineRef() {
+  const [open, setOpen] = React.useState(false)
+  const [seen] = React.useState(() => new Map<boolean, Element | null>())
+  return (
+    <Case id="inline ref">
+      <Popover open={open} onOpenChange={setOpen}>
+        <PopoverTrigger
+          render={<Button size="sm" ref={(el) => void seen.set(open, el)} />}
+        >
+          Open with inline ref
+        </PopoverTrigger>
+        <PopoverContent>
+          <PopoverTitle>Inline ref</PopoverTitle>
+        </PopoverContent>
+      </Popover>
+    </Case>
+  )
+}
+
+/** Nút vừa hiện ra đã nhận focus (autoFocus), một lúc sau dữ liệu tải lại làm nó bị khoá. */
+function LateLock() {
+  const [state, setState] = React.useState<"hidden" | "shown" | "locked">(
+    "hidden"
+  )
+  return (
+    <Case id="late lock">
+      <Button
+        size="sm"
+        onClick={() => {
+          setState("shown")
+          setTimeout(() => setState("locked"), 1000)
+        }}
+      >
+        Show late button
+      </Button>
+      {state !== "hidden" && (
+        <Button size="sm" autoFocus disabled={state === "locked"}>
+          Late button
+        </Button>
+      )}
+    </Case>
+  )
+}
+
 /** Tạo xong thì nút thành link: cùng một component nhưng là thẻ khác, ref của nơi dùng phải trỏ vào thẻ mới. */
 function Swap() {
   const [made, setMade] = React.useState(false)
@@ -641,9 +915,13 @@ function Swap() {
   )
 }
 
-/** Ba cách viết ref: hàm mới ở mỗi lần vẽ, hàm không trả gì, hàm trả về hàm dọn. Mỗi lúc gắn thì thêm một, gỡ thì bớt một. */
+/**
+ * Bốn cách viết ref: hàm mới ở mỗi lần vẽ, hàm không trả gì, hàm trả về hàm dọn (mỗi lúc gắn thì thêm một, gỡ thì bớt một), đối
+ * tượng của useRef.
+ */
 function Refs() {
   const held = React.useRef({ fresh: 0, plain: 0, tidy: 0 })
+  const object = React.useRef<HTMLButtonElement>(null)
   const [step, setStep] = React.useState("ready")
   const [seen, setSeen] = React.useState("")
   const plain = React.useCallback((el: HTMLElement | null) => {
@@ -672,9 +950,16 @@ function Refs() {
       )}
       {step === "gone" ? null : <Button ref={plain}>Plain</Button>}
       {step === "gone" ? null : <Button ref={tidy}>Tidy</Button>}
+      {step === "gone" ? null : <Button ref={object}>Object</Button>}
       <Button
         size="sm"
-        onClick={() => setSeen(Object.values(held.current).join(" "))}
+        onClick={() =>
+          setSeen(
+            [...Object.values(held.current), object.current?.textContent].join(
+              " "
+            )
+          )
+        }
       >
         Count refs
       </Button>
@@ -698,6 +983,7 @@ export default function KeepFocusReview() {
           <LastPage variant="group" />
         </Pagination>
       </Case>
+      <OwnChoice />
       <Files id="files" />
       <Files id="own" />
       <Files id="list" />
@@ -710,10 +996,20 @@ export default function KeepFocusReview() {
       <Confirms />
       <Labels />
       <Picks />
+      <Groups />
       <InPopover />
       <Send />
       <Parts />
       <Swap />
+      <Newsletter />
+      <HiddenSteps kind="activity" />
+      <HiddenSteps kind="attribute" />
+      <SecondPress />
+      <SlowRow />
+      <OffCanvas />
+      <LocksInPopover />
+      <InlineRef />
+      <LateLock />
       <Refs />
       <Case id="go">
         <Button size="sm" onClick={() => router.push("/review/toolbar-keys")}>
@@ -721,6 +1017,10 @@ export default function KeepFocusReview() {
         </Button>
       </Case>
       <Alone />
+      {/* Luôn ở trong màn hình: focus trong khung nổi mà lọt ra ngoài thì sẽ tới nút này. */}
+      <Button size="sm" className="fixed right-3xl bottom-3xl">
+        Chat with us
+      </Button>
     </div>
   )
 }

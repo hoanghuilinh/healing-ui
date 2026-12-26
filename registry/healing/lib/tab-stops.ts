@@ -1,20 +1,19 @@
 import * as React from "react"
 
-const shownStops = (box: Element, selector = "*") =>
+/** Không dùng checkVisibility: Safari trước 17.4 chưa có. */
+const isShown = (el: Element) =>
+  el.getClientRects().length > 0 &&
+  getComputedStyle(el).visibility === "visible"
+
+/** Các phần tử trong khung mà phím Tab dừng được và đang nhìn thấy, theo thứ tự trên trang. */
+export const tabStops = (box: Element, selector = "*") =>
   [...box.querySelectorAll<HTMLElement>(selector)].filter(
     (el) =>
       el.tabIndex >= 0 &&
       // Thẻ a không có href vẫn báo tabIndex 0 dù không nhận focus được.
       !el.matches(":disabled, a:not([href], [tabindex])") &&
-      // Không dùng checkVisibility: Safari trước 17.4 chưa có.
-      el.getClientRects().length > 0 &&
-      getComputedStyle(el).visibility === "visible"
-  )
-
-/** Các phần tử trong khung mà phím Tab dừng được và đang nhìn thấy, theo thứ tự trên trang. */
-export const tabStops = (box: Element, selector?: string) =>
-  shownStops(box, selector).filter(
-    (el) => !el.closest("[inert], [aria-hidden=true]")
+      isShown(el) &&
+      !el.closest("[inert], [aria-hidden=true]")
   )
 
 /** Phần tử tự dùng phím mũi tên: ô nhập, thanh trượt, nhóm chọn (Toggle group, Segmented control). */
@@ -92,33 +91,40 @@ export function focusIsFree() {
   )
 }
 
-/** Nút vừa bấm sắp bị gỡ: khi gỡ xong thì đưa focus sang điểm dừng gần nhất. */
-async function passFocusOn(button: HTMLElement, page: string) {
-  const scope = popupOf(button) ?? document.body
-  // Tính cả phần đang bị che: hộp thoại xác nhận mở ra thì Base UI đặt aria-hidden lên trang phía sau, đóng xong mới gỡ.
-  const before = shownStops(scope).filter(
+/** Lúc nút được bấm: trang đang mở và các điểm dừng đứng trước nút, trong cùng khung nổi hay trên trang. */
+const pressOf = (button: HTMLElement) => ({
+  path: location.pathname,
+  before: tabStops(popupOf(button) ?? document.body).filter(
     (el) =>
       button.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_PRECEDING
-  )
+  ),
+})
+
+/** Nút vừa bấm sắp bị gỡ hay vừa bị ẩn: đưa focus sang điểm dừng gần nhất. */
+async function passFocusOn(
+  button: HTMLElement,
+  { path, before }: ReturnType<typeof pressOf>
+) {
+  const scope = popupOf(button) ?? document.body
   const frames: Element[] = []
   for (let el = button.parentElement; el; el = el.parentElement) frames.push(el)
 
   // Chờ React gỡ xong phần tử, rồi chờ Base UI trả focus của menu, hộp thoại vừa đóng (nếu có).
   await null
   await null
+  // Nút vẫn đang hiện: chỉ là ref được gắn lại (ref viết thẳng là một hàm mới sau mỗi lần vẽ).
+  if (isShown(button) || location.pathname !== path) return
+  const active = document.activeElement
   // Nút nằm trong khung nổi thì Base UI đưa focus về chính khung.
   const onFrame = frames.some(
-    (el) =>
-      el === document.activeElement &&
-      el.matches("[role=dialog], [role=alertdialog]")
+    (el) => el === active && el.matches("[role=dialog], [role=alertdialog]")
   )
-  // Focus đã có chỗ khác: nơi dùng tự đưa tới.
-  if (!focusIsFree() && !onFrame) return
-  if (button.isConnected || location.pathname !== page) return
+  // Focus đã có chỗ khác: nơi dùng tự đưa tới. Còn ở nút vừa bị ẩn là trình duyệt chưa kịp bỏ.
+  if (active !== button && !onFrame && !focusIsFree()) return
 
   // Đọc lại từ trang lúc này: chỗ vừa trống có thể đã có nội dung mới (danh sách tải thêm, bước kế tiếp).
   const stops = tabStops(scope)
-  const prev = before.reverse().find((el) => stops.includes(el))
+  const prev = [...before].reverse().find((el) => stops.includes(el))
   const next = stops[prev ? stops.indexOf(prev) + 1 : 0]
   const near = [next, prev].filter((el) => el && inView(el))
   // Cùng danh sách, cùng khung với nút vừa mất thì được chọn trước; không có mới tìm ra khung ngoài.
@@ -154,7 +160,7 @@ function attach<T>(ref: React.Ref<T> | undefined, node: T) {
  * Link dùng hook này nên nơi dùng không phải làm gì thêm.
  *
  * - `here`: đang đứng ở nút. Bị khoá lúc này thì nút dùng aria-disabled, focus đi chỗ khác mới khoá hẳn.
- * - Bấm mà nút biến mất, kể cả bấm trong menu, hộp thoại mở từ nút: focus sang điểm dừng gần nhất đang nhìn thấy.
+ * - Bấm mà nút biến mất hay bị ẩn, kể cả bấm trong menu, hộp thoại mở từ nút: focus sang điểm dừng gần nhất đang nhìn thấy.
  *
  * Chỉ làm khi viền focus đang hiện (:focus-visible), tức là người dùng đang dùng bàn phím. Bấm chuột, chạm thì để yên như
  * trình duyệt. Nơi dùng tự chuyển focus thì giữ chỗ nơi dùng chọn.
@@ -163,33 +169,40 @@ export function useKeepFocus<T extends HTMLElement>(
   ref: React.Ref<T> | undefined
 ) {
   const [here, setHere] = React.useState(false)
-  /** Trang đang mở lúc nút được bấm. Mới đi tới nút bằng Tab thì chưa có. */
-  const page = React.useRef<string>(undefined)
+  /** Lần bấm gần nhất. Mới đi tới nút bằng Tab thì chưa có. */
+  const pressed = React.useRef<ReturnType<typeof pressOf>>(undefined)
 
   // Ref dạng hàm: component có lúc vẽ thẻ a, có lúc vẽ thẻ button, đổi thẻ là một phần tử khác nên phải gắn lại.
   const own = React.useCallback(
     (button: T | null) => {
       if (!button) return
       const arrive = () => setHere(button.matches(":focus-visible"))
-      const press = () => {
-        // Enter trong ô nhập cũng bấm nút gửi của form, lúc đó focus không ở nút.
-        if (document.activeElement !== button) return
+      const press = (event: Event) => {
+        // Tab chỉ đi qua nút, không phải bấm nút.
+        if ((event as KeyboardEvent).key === "Tab") return
         // Focus tới bằng chuột rồi mới gõ phím: viền hiện từ phím đầu tiên.
         arrive()
-        page.current = location.pathname
+        // Lần bấm nào cũng ghi lại, kể cả khi focus không ở nút (Enter trong ô nhập bấm nút gửi, form gửi xong thì biến mất) hay
+        // bấm bằng chuột (mở hộp thoại bằng chuột rồi xác nhận bằng phím).
+        pressed.current = pressOf(button)
       }
       const leave = (event: FocusEvent) => {
         const popup = popupOf(event.relatedTarget as Element | null)
         // Sang cửa sổ khác, hay vào menu, hộp thoại mở từ nút: vẫn tính là đang đứng ở nút.
         if (document.activeElement === button) return
         if (popup && popup !== popupOf(button)) return
+        // Khung chứa nút chỉ bị ẩn (thuộc tính hidden, khung thu gọn): ref còn nguyên, trình duyệt tự bỏ focus.
+        if (pressed.current && !isShown(button))
+          void passFocusOn(button, pressed.current)
         setHere(false)
-        page.current = undefined
+        pressed.current = undefined
       }
       button.addEventListener("focus", arrive)
       button.addEventListener("keydown", press)
       button.addEventListener("click", press)
       button.addEventListener("blur", leave)
+      // Có focus từ trước khi gắn (autoFocus, Tab tới lúc trang chưa chạy xong), hay hiện lại sau khi bị ẩn.
+      arrive()
 
       const detach = attach(ref, button)
       return () => {
@@ -198,8 +211,11 @@ export function useKeepFocus<T extends HTMLElement>(
         button.removeEventListener("keydown", press)
         button.removeEventListener("click", press)
         button.removeEventListener("blur", leave)
-        if (page.current && document.activeElement?.matches(":focus-visible"))
-          void passFocusOn(button, page.current)
+        if (
+          pressed.current &&
+          document.activeElement?.matches(":focus-visible")
+        )
+          void passFocusOn(button, pressed.current)
       }
     },
     [ref]

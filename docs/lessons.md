@@ -573,6 +573,8 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **Base UI che cả trang phía sau hộp thoại bằng `aria-hidden`**, gỡ xong mới tới lượt nút của mình. Tính trước danh sách điểm dừng thì đừng loại phần đang bị che.
 - **Ref dạng đối tượng không biết phần tử đã đổi thẻ.** Phân trang đổi `a` thành `button` là một phần tử khác; dùng ref dạng hàm để gắn lại.
 - **Thẻ `a` không có `href` vẫn báo `tabIndex` 0** dù không nhận focus được. Hỏi trình duyệt "đang đứng được ở đâu" thì phải loại nó.
+- **Phép phá xanh là câu hỏi cho cả code lẫn test.** Bỏ điều kiện "focus phải ở nút" mà test vẫn xanh: điều kiện đó chặn mất trường hợp Enter trong ô nhập gửi form rồi form biến mất. Bỏ `|| undefined` vẫn xanh: Base UI coi hai giá trị như nhau, câu ghi chú trong code nói sai. Bảy phép xanh của lượt này cho ra hai chỗ sửa code và năm test mới.
+- **Tối ưu cũng phải qua test.** "Bấm chuột thì khỏi ghi lần bấm" nghe đúng, nhưng làm hỏng việc mở hộp thoại bằng chuột rồi xác nhận bằng phím; test có sẵn bắt ngay.
 
 ## 26/12/2026: dữ liệu trống và cách đưa focus của Safari
 
@@ -593,4 +595,4 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **Nhấn bằng chuột thì luôn đang trỏ.** Class của lúc trỏ che mất class nhấn bị thiếu, chỉ người dùng cảm ứng mới thấy. Muốn thử riêng lúc nhấn thì giả màn cảm ứng rồi bật `:active` bằng công cụ của trình duyệt.
 - **Phá thử mà test vẫn xanh thì tìm cho ra lý do.** Lần này có đủ ba loại: class thừa (bỏ), test đọc một giá trị đổi mà mắt không thấy (màu viền của `outline: none`), và phép phá chưa đủ mạnh (viền xanh vẫn còn). Chỉ loại hai là lỗ hổng của test.
 - **Quét cả mặt khung, không chỉ tâm.** Con trỏ ở giữa ô đúng, nhưng ở icon cạnh ô thì sai.
-- **`fill` ngay sau khi mở trang có thể rơi đúng lúc React đang nhận trang**: chữ mới chèn trước chữ cũ. Lần gõ đầu tiên phải nằm trong `toPass`.
+- **`fill` ngay sau khi mở trang có thể rơi đúng lúc React đang nhận trang**: chữ mới chèn trước chữ cũ, hay không tới được component. Trước lần gõ đầu tiên thì chờ `hydrated(page)` (`tests/hydrated.ts`), không chờ `networkidle`.
