@@ -122,7 +122,7 @@ export default function ToolbarPage() {
                 <ToolbarButton icon={<TextAlignRightIcon />} accessibleLabel="Căn phải" />
               </ToolbarGroup>
               <ToolbarSeparator />
-              <ToolbarButton icon={<BulletListIcon />} accessibleLabel="Danh sách dấu chấm" />
+              <ToolbarButton icon={<BulletListIcon className="rtl:-scale-x-100" />} accessibleLabel="Danh sách dấu chấm" />
               <ToolbarButton icon={<OrderedListIcon />} accessibleLabel="Danh sách số" />
               <ToolbarButton icon={<QuoteIcon />} accessibleLabel="Trích dẫn" />
               <ToolbarButton icon={<CodeIcon />} accessibleLabel="Mã" />

@@ -1106,7 +1106,9 @@ function EventCalendar({
                             {hidden > 0 ? (
                               <Popover>
                                 <PopoverTrigger className="flex h-6 cursor-pointer items-center self-start rounded-xs px-md text-xs font-medium whitespace-nowrap text-quaternary outline-none hover:text-tertiary focus-visible:shadow-focus-ring">
-                                  <span aria-hidden>{labels.more(hidden)}</span>
+                                  <span aria-hidden>
+                                    {asWritten(labels.more(hidden))}
+                                  </span>
                                   <span className="sr-only">
                                     {labels.moreOn(hidden, fmt.full.format(d))}
                                   </span>

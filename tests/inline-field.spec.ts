@@ -10,9 +10,9 @@ test("Inline field: số đo Figma, nhãn thật, số, chọn, màu", async ({ 
       const label = f.querySelector("label")!.getBoundingClientRect()
       return { h: f.getBoundingClientRect().height, pl: cs.paddingLeft, r: cs.borderRadius, labelLeft: Math.round(label.left - f.getBoundingClientRect().left), align: getComputedStyle(el).textAlign }
     })
-  expect(await frame("Size xs")).toEqual({ h: 32, pl: "8px", r: "8px", labelLeft: 8, align: "right" })
-  expect(await frame("Size sm")).toEqual({ h: 36, pl: "12px", r: "8px", labelLeft: 12, align: "right" })
-  expect(await frame("Size md")).toEqual({ h: 40, pl: "12px", r: "8px", labelLeft: 12, align: "right" })
+  expect(await frame("Size xs")).toEqual({ h: 32, pl: "8px", r: "8px", labelLeft: 8, align: "end" })
+  expect(await frame("Size sm")).toEqual({ h: 36, pl: "12px", r: "8px", labelLeft: 12, align: "end" })
+  expect(await frame("Size md")).toEqual({ h: 40, pl: "12px", r: "8px", labelLeft: 12, align: "end" })
 
   const panel = page.getByRole("region", { name: "Thuộc tính lớp" })
   const opacity = panel.getByRole("textbox", { name: "Opacity" })

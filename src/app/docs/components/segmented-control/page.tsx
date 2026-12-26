@@ -114,7 +114,7 @@ export default function SegmentedControlPage() {
                   Lưới
                 </SegmentedControlItem>
                 <SegmentedControlItem value="list">
-                  <BulletListIcon />
+                  <BulletListIcon className="rtl:-scale-x-100" />
                   Danh sách
                 </SegmentedControlItem>
               </SegmentedControl>
@@ -123,7 +123,7 @@ export default function SegmentedControlPage() {
                   <Grid2Icon />
                 </SegmentedControlItem>
                 <SegmentedControlItem value="list" iconOnly aria-label="Danh sách">
-                  <BulletListIcon />
+                  <BulletListIcon className="rtl:-scale-x-100" />
                 </SegmentedControlItem>
               </SegmentedControl>
             </div>

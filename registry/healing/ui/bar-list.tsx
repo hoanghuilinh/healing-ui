@@ -154,7 +154,7 @@ function BarList({
                 {external && (
                   <ExternalLinkIcon
                     aria-hidden
-                    className="size-3.5 shrink-0 text-fg-tertiary"
+                    className="size-3.5 shrink-0 text-fg-tertiary rtl:-scale-x-100"
                   />
                 )}
               </span>

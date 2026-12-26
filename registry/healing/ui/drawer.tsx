@@ -209,15 +209,16 @@ const WIDTH: Record<DrawerSize, string> = {
 
 // Dời ngăn bằng transform, không dùng translate-* (Tailwind ghi vào thuộc tính translate): khi kéo, Base UI ghi transform thẳng
 // lên phần tử, hai thuộc tính cộng dồn thì ngăn đi nhanh gấp đôi ngón tay.
+// justify-content là cạnh trái, phải thật của màn hình: justify-end đi theo hướng chữ, ở trang rtl sẽ đặt ngăn sang cạnh kia.
 const PLACE: Record<DrawerSide, { viewport: string; popup: string; hidden: string; swipe: string }> = {
   right: {
-    viewport: "justify-end",
+    viewport: "[justify-content:right]",
     popup: "h-full max-w-[calc(100vw-24px)]",
     hidden: "data-starting-style:[transform:translateX(calc(100%+8px))] data-ending-style:[transform:translateX(calc(100%+8px))]",
     swipe: "[transform:translateX(var(--drawer-swipe-movement-x,0px))]",
   },
   left: {
-    viewport: "justify-start",
+    viewport: "[justify-content:left]",
     popup: "h-full max-w-[calc(100vw-24px)]",
     hidden: "data-starting-style:[transform:translateX(calc(-100%-8px))] data-ending-style:[transform:translateX(calc(-100%-8px))]",
     swipe: "[transform:translateX(var(--drawer-swipe-movement-x,0px))]",

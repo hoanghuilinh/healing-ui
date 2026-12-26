@@ -53,9 +53,9 @@ function mirrored(utility: string): string | undefined {
 /** Class chọn theo cạnh vật lý của khung nổi, hay theo chiều trượt của Navigation menu: Base UI báo trái phải thật. */
 const BY_SIDE = /side=(left|right)|activation-direction/
 
-/** Icon chỉ hướng: mũi tên ngang và chéo, chia sẻ, gửi, đăng xuất, hoàn tác, thụt lề, thanh bên. */
+/** Icon chỉ hướng: mũi tên ngang và chéo, chia sẻ, gửi, đăng xuất, hoàn tác, thụt lề, thanh bên, dòng chữ canh đầu dòng (danh sách). */
 const TURNS =
-  /^(Double)?(Arrow|Chevron)(Up|Down|Turn)?(Left|Right)Icon$|^Share(Up)?(Left|Right)Icon$|^PaperPlane\d?Icon$|^ExitDoorIcon$|^RectLog(in|out)Icon$|^(Undo|Redo|MenuLeft)Icon$|^Indent(In|De)creaseIcon$|^Sidebar(Left|Right)(Show|Hide)Icon$/
+  /^(Double)?(Arrow|Chevron)(Up|Down|Turn)?(Left|Right)Icon$|^Share(Up)?(Left|Right)Icon$|^PaperPlane\d?Icon$|^ExitDoorIcon$|^RectLog(in|out)Icon$|^(Undo|Redo|MenuLeft)Icon$|^Indent(In|De)creaseIcon$|^Sidebar(Left|Right)(Show|Hide)Icon$|^(LayoutSidebar|ExternalLink|UnorderedList|BulletList|SortVertical)Icon$/
 
 /** Hình minh hoạ của block (điện thoại, màn hình, thẻ ngân hàng): phần hình nằm trong khung dir="ltr". */
 const PICTURES = new Set([

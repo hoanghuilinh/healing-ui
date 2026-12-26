@@ -35,7 +35,7 @@ import { CountBadge } from "@/components/ui/count-badge"
     count={3}
     ring
     aria-hidden="true"
-    className="absolute -top-1 -end-1"
+    className="absolute -end-1 -top-1"
   />
 </button>`
 

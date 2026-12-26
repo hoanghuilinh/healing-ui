@@ -325,7 +325,7 @@ const TOGGLES = {
   "align-right": align("right", "alignRight", <TextAlignRightIcon />, "R"),
   "bullet-list": {
     label: "bulletList",
-    icon: <UnorderedListIcon />,
+    icon: <UnorderedListIcon className="rtl:-scale-x-100" />,
     keys: "Control+Shift+8 Meta+Shift+8",
     active: (editor) => editor.isActive("bulletList"),
     run: (editor) => editor.chain().focus().toggleBulletList().run(),

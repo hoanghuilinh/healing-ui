@@ -683,7 +683,7 @@ function HandleMenu({
       <Menu open={open} onOpenChange={(value) => !value && onClose()}>
         <MenuContent
           {...name}
-          side={beside ? "right" : "bottom"}
+          side={beside ? "inline-end" : "bottom"}
           align="center"
           anchor={spot && { getBoundingClientRect: () => spot }}
           finalFocus={() => focusIsFree() && handle.current}

@@ -76,7 +76,10 @@ import {
     status="read"
     actions={
       <MessageActions aria-label="Thao tác với tin">
-        <MessageAction icon={<ArrowTurnLeftIcon className="rtl:-scale-x-100" />} accessibleLabel="Trả lời" />
+        <MessageAction
+          icon={<ArrowTurnLeftIcon className="rtl:-scale-x-100" />}
+          accessibleLabel="Trả lời"
+        />
       </MessageActions>
     }
   >

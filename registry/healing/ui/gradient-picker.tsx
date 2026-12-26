@@ -748,7 +748,7 @@ function StopSwatch({
       </PopoverPrimitive.Trigger>
       <PopoverPrimitive.Portal dir={dir}>
         <PopoverPrimitive.Positioner
-          side={narrow ? "bottom" : "left"}
+          side={narrow ? "bottom" : "inline-start"}
           align="end"
           sideOffset={12}
           collisionPadding={8}
