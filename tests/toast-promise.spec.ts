@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test"
+import { expect, test, type Locator, type Page } from "@playwright/test"
 
 import { hydrated } from "./hydrated"
 
@@ -26,6 +26,16 @@ const pressWhileLeaving = (page: Page, name: string) =>
       attributeFilter: ["data-removed"],
     })
   }, name)
+
+/**
+ * Chỉ còn một toast và nó mang chữ này. Toast cũ mờ dần trong lúc toast mới hiện ra: đợi toast mới đã rồi mới đếm,
+ * đếm ngay thì có lúc đếm trúng toast cũ còn đứng một mình.
+ */
+const only = async (toast: Locator, text: string) => {
+  await expect(toast.filter({ hasText: text })).toHaveCount(1)
+  await expect(toast).toHaveCount(1)
+  await expect(toast).toHaveText(text)
+}
 
 test.beforeEach(async ({ page }) => {
   await page.clock.install()
@@ -76,9 +86,7 @@ test("hỏng: toast báo lỗi đọc ngay, còn đó tới khi thử lại", as
   await expect(toast).toHaveCount(1)
 
   await toast.getByRole("button", { name: "Retry" }).click()
-  // Toast lỗi mờ dần trong lúc toast mới hiện ra.
-  await expect(toast).toHaveCount(1)
-  await expect(toast).toHaveText("Saving…")
+  await only(toast, "Saving…")
   await press(page, "Finish")
   await expect(toast).toHaveText("Saved 3")
 })
@@ -92,8 +100,7 @@ test("đóng lúc đang chạy thì kết quả vẫn hiện, bằng toast mới
     await toast.getByRole("button", { name: "Close notification" }).click()
     // Xong ngay trong lúc toast cũ còn đang mờ dần.
     await press(page, "Fail")
-    await expect(toast).toHaveCount(1)
-    await expect(toast).toHaveText("Not saved: offlineRetry")
+    await only(toast, "Not saved: offlineRetry")
     await page.clock.fastForward(1000)
     await expect(toast).toHaveCount(1)
     await toast.getByRole("button", { name: "Close notification" }).click()
@@ -121,7 +128,6 @@ test("id tự đặt dùng lại được ngay khi toast cũ đang đóng, đón
     "toast.dismiss()": () => press(page, "Dismiss all"),
   }
   const startsAgain = async (way: string) => {
-    // Toast mới hiện ra trong lúc toast cũ còn mờ dần.
     await expect(toast.filter({ hasText: "Saving…" }), way).toHaveCount(1)
     await expect(toast, way).toHaveCount(1)
     await page.clock.fastForward(1000)
@@ -285,8 +291,7 @@ test("ví dụ trong docs: mất mạng thì thử lại, xong thì mở tệp",
   await page.clock.fastForward(2100)
   await expect(toast).toContainText("Mất mạng, chưa xuất được")
   await toast.getByRole("button", { name: "Thử lại" }).click()
-  await expect(toast).toHaveCount(1)
-  await expect(toast).toHaveText("Đang xuất báo cáo…")
+  await only(toast, "Đang xuất báo cáo…")
   await page.clock.fastForward(2100)
   await expect(toast).toContainText("Đã xuất bao-cao-thang-12.pdf")
   await expect(toast.getByRole("button", { name: "Mở tệp" })).toBeVisible()
