@@ -569,12 +569,16 @@
   }
 }
 
-/* Phần bị khoá nằm trong khung bị khoá đã mờ: không mờ thêm lần nữa. */
+/* Phần bị khoá nằm trong khung bị khoá đã mờ: không mờ thêm lần nữa, không đổi sang màu khoá. */
 @utility opacity-50 {
   &:is(:disabled, [data-disabled], [aria-disabled="true"], :has(> :disabled)) {
     opacity: var(--dim, 50%);
     & > * {
       --dim: 100%;
+      --color-text-disabled: var(--color-text-secondary);
+      --color-fg-disabled: var(--color-fg-quaternary);
+      --color-bg-disabled-subtle: var(--color-bg-primary);
+      --color-border-disabled-subtle: var(--color-border-primary);
     }
   }
 }

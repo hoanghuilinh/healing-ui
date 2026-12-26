@@ -9,15 +9,29 @@ import { background, token } from "./colors"
 const BAD = /\bNaN\b|-?Infinity|\bundefined\b|\bnull\b|Invalid Date|\[object/
   .source
 
-async function open(page: Page, width = 1280) {
-  await page.setViewportSize({ width, height: 900 })
-  await page.goto("/review/empty-data")
-  await page.waitForLoadState("networkidle")
-}
-
 /** Một ca: tên component, rồi tên bộ dữ liệu. */
 const at = (page: Page, component: string, data: string) =>
   page.locator(`[data-case="${component} · ${data}"]`)
+
+/**
+ * Mở trang và đợi mọi biểu đồ vẽ xong. Recharts chỉ vẽ sau khi đo khung, máy chậm mất vài giây; không đợi thì chỗ tìm hình sẽ hụt,
+ * còn chỗ đòi "không có hình nào" lại đạt khi chưa có gì để xem.
+ */
+async function open(page: Page, width = 1280) {
+  const slow = { timeout: 20_000 }
+  await page.setViewportSize({ width, height: 900 })
+  await page.goto("/review/empty-data")
+  await page.waitForLoadState("networkidle")
+  await expect(
+    page.locator(".recharts-responsive-container:has(.recharts-surface)")
+  ).not.toHaveCount(0, slow)
+  await expect(
+    page.locator(".recharts-responsive-container:not(:has(.recharts-surface))")
+  ).toHaveCount(0, slow)
+  await expect(
+    at(page, "donut-chart", "one").locator(".recharts-sector")
+  ).toBeVisible(slow)
+}
 
 /** Các ca hỏng và giá trị hỏng đang thấy trên trang, cả trong khung nổi. */
 const broken = (page: Page) =>

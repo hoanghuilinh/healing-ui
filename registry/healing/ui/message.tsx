@@ -328,6 +328,7 @@ function MessageAction({
         "relative inline-flex size-5 items-center justify-center rounded-xs p-xxs text-fg-quaternary outline-none [&_svg]:size-4",
         "pointer-coarse:after:absolute pointer-coarse:after:-inset-sm",
         "transition-colors duration-100 hover:text-fg-quaternary-hover focus-visible:shadow-focus-ring motion-reduce:transition-none",
+        "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:hover-off",
         className
       )}
       {...props}

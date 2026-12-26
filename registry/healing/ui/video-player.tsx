@@ -114,6 +114,7 @@ function VideoActionButton({ label, shortcut, className, children, ...props }: V
             className={cn(
               "inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-sm p-md text-xs font-semibold text-fg-white outline-none",
               "hover:bg-overlay-ghost-hover hover:backdrop-blur-sm focus-visible:shadow-focus-ring-inverse [&>svg]:size-4",
+              "disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent disabled:hover:backdrop-blur-none",
               className
             )}
             {...props}

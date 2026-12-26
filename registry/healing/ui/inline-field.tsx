@@ -89,7 +89,7 @@ function InlineField({ label, size = "xs", disabled: disabledProp, className, on
           id={labelId}
           htmlFor={controlId}
           data-slot="inline-field-label"
-          className="min-w-0 truncate text-tertiary group-data-disabled/inline-field:text-disabled"
+          className="min-w-0 truncate text-tertiary"
         >
           {label}
         </label>
@@ -105,7 +105,7 @@ function InlineField({ label, size = "xs", disabled: disabledProp, className, on
   )
 }
 
-const VALUE_TEXT = "min-w-0 bg-transparent text-right text-primary outline-none placeholder:text-placeholder disabled:cursor-not-allowed disabled:text-disabled"
+const VALUE_TEXT = "min-w-0 bg-transparent text-right text-primary outline-none placeholder:text-placeholder disabled:cursor-not-allowed"
 
 /** type=text: ô gõ chữ căn phải. */
 function InlineFieldInput({ className, ...props }: Omit<React.ComponentProps<"input">, "id" | "size">) {
@@ -182,7 +182,7 @@ function InlineFieldSelectTrigger({ className, placeholder, ...props }: Omit<Sel
       disabled={disabled}
       aria-labelledby={`${labelId} ${valueId}`}
       className={cn(
-        "flex min-w-0 flex-1 items-center justify-end gap-sm text-primary outline-none disabled:cursor-not-allowed disabled:text-disabled",
+        "flex min-w-0 flex-1 items-center justify-end gap-sm text-primary outline-none disabled:cursor-not-allowed",
         className as string | undefined,
       )}
       {...props}
@@ -225,7 +225,7 @@ function InlineFieldColor({ value: valueProp, defaultValue = DEFAULT_COLOR, onVa
             disabled={disabled}
             aria-haspopup="dialog"
             className={cn(
-              "flex min-w-0 items-center gap-sm text-primary outline-none disabled:cursor-not-allowed disabled:text-disabled",
+              "flex min-w-0 items-center gap-sm text-primary outline-none disabled:cursor-not-allowed",
               className,
             )}
             {...trigger(hexId)}

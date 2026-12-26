@@ -186,9 +186,10 @@ function BubbleReaction({ selected = false, count, accessibleLabel, className, c
       className={cn(
         "inline-flex h-6 items-center gap-xs rounded-full px-md text-sm font-medium tabular-nums outline-none [&_svg]:size-4",
         "inset-ring transition-colors duration-100 motion-reduce:transition-none focus-visible:shadow-focus-ring",
+        "data-disabled:cursor-not-allowed data-disabled:opacity-50",
         selected
-          ? "bg-brand-primary text-brand-secondary inset-ring-(--color-border-brand) hover:text-brand-secondary-hover forced-highlight"
-          : "bg-secondary text-secondary inset-ring-(--color-border-secondary) hover:bg-secondary-hover",
+          ? "bg-brand-primary text-brand-secondary inset-ring-(--color-border-brand) hover:text-brand-secondary-hover data-disabled:hover:text-brand-secondary forced-highlight"
+          : "bg-secondary text-secondary inset-ring-(--color-border-secondary) hover:bg-secondary-hover data-disabled:hover:bg-secondary",
         className
       )}
       {...props}
@@ -260,7 +261,10 @@ function BubbleReactionPickerItem({ selected = false, accessibleLabel, className
       className={cn(
         "inline-flex size-10 shrink-0 items-center justify-center rounded-full p-md text-xl leading-none outline-none [&_svg]:size-6",
         "text-fg-secondary transition-colors duration-100 motion-reduce:transition-none focus-visible:shadow-focus-ring",
-        selected ? "bg-brand-primary text-fg-brand-primary forced-highlight" : "hover:bg-primary-hover",
+        "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+        selected
+          ? "bg-brand-primary text-fg-brand-primary forced-highlight"
+          : "hover:bg-primary-hover data-disabled:hover:bg-transparent",
         className
       )}
       {...props}

@@ -36,7 +36,7 @@ const TONE: Record<SliderTone, { track: string; indicator: string; tick: string;
     indicator: "bg-(--color-fg-brand-primary)",
     tick: "bg-(--color-fg-quaternary)",
     ring: "border-2 border-(--color-slider-handle-border) bg-(--color-slider-handle-bg)",
-    dotThumb: "border border-secondary bg-(--color-slider-handle-bg) hover:border-primary",
+    dotThumb: "border border-secondary bg-(--color-slider-handle-bg) hover:border-primary data-disabled:hover:border-secondary",
     dot: "bg-(--color-bg-brand-control) forced-colors:bg-[Highlight]",
   },
   neutral: {
@@ -44,7 +44,7 @@ const TONE: Record<SliderTone, { track: string; indicator: string; tick: string;
     indicator: "bg-(--color-bg-inverse-solid) forced-colors:bg-[CanvasText]",
     tick: "bg-(--color-fg-quaternary)",
     ring: "border-2 border-(--color-fg-primary) bg-primary",
-    dotThumb: "border border-secondary bg-primary hover:border-primary",
+    dotThumb: "border border-secondary bg-primary hover:border-primary data-disabled:hover:border-secondary",
     dot: "bg-(--color-bg-inverse-solid) forced-colors:bg-[CanvasText]",
   },
   // overlay: trắng trên ảnh, video; chỉ đặt trên nền tối. Màu cố định, không đổi theo giao diện sáng, tối vì ảnh không đổi.
@@ -196,7 +196,7 @@ function Slider({
                   "before:absolute before:-inset-1 before:rounded-full",
                   s.thumb,
                   thumbStyle === "ring" ? t.ring : t.dotThumb,
-                  thumbStyle === "dot" && "hover:shadow-lg",
+                  thumbStyle === "dot" && "hover:shadow-lg data-disabled:hover:shadow-md",
                 )}
                 render={(thumbProps, state) => {
                   const v = state.values[i] ?? 0

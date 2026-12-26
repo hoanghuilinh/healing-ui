@@ -169,7 +169,7 @@ function BreadcrumbEllipsis({ label, className, ...props }: BreadcrumbEllipsisPr
       className={cn(
         "relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-sm text-fg-quaternary outline-none",
         "hover:bg-primary-hover hover:text-fg-quaternary-hover focus-visible:shadow-focus-ring data-popup-open:bg-primary-hover",
-        "[&_svg]:size-4",
+        "disabled:cursor-not-allowed disabled:opacity-50 disabled:hover-off disabled:hover:bg-transparent [&_svg]:size-4",
         type === "button" ? "size-7" : "size-5 before:absolute before:-inset-0.5",
         className
       )}
@@ -198,6 +198,7 @@ function BreadcrumbDropdown({ className, render, children, ...props }: Breadcrum
           "inline-flex h-6 min-w-0 cursor-pointer items-center gap-sm rounded-sm text-sm font-semibold text-primary outline-none",
           "focus-visible:shadow-focus-ring [&>svg:last-child]:size-3 [&>svg:last-child]:shrink-0 [&>svg:last-child]:text-fg-quaternary",
           "hover:[&>svg:last-child]:text-fg-quaternary-hover data-popup-open:[&>svg:last-child]:text-fg-quaternary-hover",
+          "disabled:cursor-not-allowed disabled:opacity-50 disabled:hover-off",
           className
         ),
         children: (

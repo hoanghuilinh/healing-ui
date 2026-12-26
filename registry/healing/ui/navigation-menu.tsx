@@ -25,7 +25,9 @@ const InContentCtx = React.createContext(false)
 const navigationMenuTriggerStyle = cva(
   [
     "group/nav-trigger inline-flex w-max max-w-full shrink-0 items-center justify-center text-sm whitespace-nowrap transition-colors outline-none",
-    "focus-visible:shadow-focus-ring disabled:pointer-events-none disabled:opacity-50",
+    "focus-visible:shadow-focus-ring",
+    // Base UI khoá nút mở bằng aria-disabled (vẫn tới được bằng phím), không phải disabled của trình duyệt.
+    "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:hover:bg-transparent data-disabled:hover:text-secondary",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0",
   ],
   {

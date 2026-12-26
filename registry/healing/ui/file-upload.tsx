@@ -118,6 +118,8 @@ function FileUploadDropzone({
               "data-dragover:bg-brand-primary data-dragover:outline-[1.5px] data-dragover:-outline-offset-[1.5px] data-dragover:outline-(--color-border-brand)",
               "data-invalid:outline-(--color-border-error)",
               "data-disabled:cursor-not-allowed data-disabled:bg-secondary data-disabled:outline-(--color-border-secondary)",
+              // data-disabled nằm trong :where nên thua hover: phải ghi cả lúc đang trỏ. Đang lỗi thì viền đỏ giữ nguyên.
+              "data-disabled:hover:bg-secondary not-data-invalid:data-disabled:hover:outline-(--color-border-secondary)",
               size === "md" ? "flex-col items-center gap-xl px-4xl py-2xl text-center" : "items-center gap-xl px-2xl py-xl",
               className
             )}
@@ -159,7 +161,7 @@ function FileUploadDropzone({
             </span>
             <span id={textId} className={cn("flex max-w-full min-w-0 flex-col gap-xs *:max-w-full", size === "md" && "items-center")}>
               <span className="text-sm text-tertiary group-data-disabled/dropzone:text-disabled">
-                <span className="font-semibold text-brand-secondary group-hover/dropzone:text-brand-secondary-hover group-data-disabled/dropzone:text-disabled">
+                <span className="font-semibold text-brand-secondary group-data-disabled/dropzone:text-disabled not-group-data-disabled/dropzone:group-hover/dropzone:text-brand-secondary-hover">
                   {action ?? labels.action}
                 </span>{" "}
                 <span>{dragText ?? labels.drag}</span>

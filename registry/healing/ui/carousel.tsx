@@ -366,6 +366,7 @@ const ARROW = [
   "z-10 col-start-1 row-start-1 inline-flex items-center justify-center self-center rounded-full p-md",
   "bg-alpha-white-90 text-fg-secondary backdrop-blur-md transition-opacity outline-none forced-edge",
   "hover:text-fg-secondary-hover focus-visible:shadow-focus-ring aria-disabled:cursor-default aria-disabled:opacity-50 aria-disabled:hover:text-fg-secondary",
+  "disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:text-fg-secondary",
   "group-data-[size=md]/carousel:size-9 group-data-[size=lg]/carousel:size-11",
   "[&_svg]:shrink-0 group-data-[size=md]/carousel:[&_svg]:size-5 group-data-[size=lg]/carousel:[&_svg]:size-6",
 ]

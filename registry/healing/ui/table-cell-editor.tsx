@@ -366,7 +366,7 @@ function CellButton({
       type="button"
       data-cell-trigger=""
       className={cn(
-        "min-w-0 cursor-pointer [text-align:inherit] outline-none after:absolute after:inset-0",
+        "min-w-0 cursor-pointer [text-align:inherit] outline-none after:absolute after:inset-0 disabled:cursor-not-allowed disabled:opacity-50",
         className
       )}
       onKeyDown={(event) => {

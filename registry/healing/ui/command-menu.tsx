@@ -26,11 +26,24 @@ type CommandMenuProps<Item> = Omit<AutocompletePrimitive.Root.Props<Item>, "open
  * Khung bảng lệnh: ô tìm ở trên, danh sách lọc theo chữ gõ ở dưới. Truyền `items` (phẳng hoặc theo nhóm
  * `{ label, items }`); mục là object có `label` (chữ để lọc). Mục đầu luôn được trỏ sẵn, Enter chạy lệnh.
  */
-function CommandMenu<Item>({ className, children, autoHighlight = "always", keepHighlight = true, ...props }: CommandMenuProps<Item>) {
+function CommandMenu<Item>({ className, children, autoHighlight = "always", keepHighlight = true, onItemHighlighted, ...props }: CommandMenuProps<Item>) {
+  // Mục đang trỏ giữ nguyên khi chuột rời danh sách: phải biết nó được trỏ bằng phím hay bằng chuột để mục khoá không sáng lên.
+  const [keyboard, setKeyboard] = React.useState(false)
   return (
-    <AutocompleteRoot open inline autoHighlight={autoHighlight} keepHighlight={keepHighlight} {...props}>
+    <AutocompleteRoot
+      open
+      inline
+      autoHighlight={autoHighlight}
+      keepHighlight={keepHighlight}
+      onItemHighlighted={(item, details) => {
+        setKeyboard(details.reason === "keyboard")
+        onItemHighlighted?.(item, details)
+      }}
+      {...props}
+    >
       <div
         data-slot="command-menu"
+        data-keyboard={keyboard || undefined}
         className={cn("flex w-full min-w-0 flex-col overflow-hidden rounded-xl bg-primary text-primary", className)}
       >
         {children}
@@ -127,7 +140,9 @@ function CommandMenuItem({ className, icon, description, stacked, shortcut, chil
       data-slot="command-menu-item"
       className={cn(
         "mx-md my-xxs flex cursor-pointer items-center gap-md rounded-md py-md ps-lg pe-md text-sm outline-none select-none scroll-my-md",
-        "data-highlighted:bg-primary-hover data-disabled:cursor-not-allowed data-disabled:opacity-50",
+        "data-highlighted:bg-primary-hover",
+        // Khoá: chuột trỏ vào không sáng lên; mũi tên tới thì vẫn có nền.
+        "data-disabled:cursor-not-allowed data-disabled:opacity-50 not-in-data-keyboard:data-disabled:data-highlighted:bg-transparent",
         "[&_svg:not([class*='size-'])]:size-5",
         className
       )}

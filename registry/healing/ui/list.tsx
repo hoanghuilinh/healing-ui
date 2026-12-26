@@ -283,7 +283,7 @@ function ListSwipeAction({ icon, label, tone = "gray", className, ...props }: Li
       data-slot="list-swipe-action"
       data-tone={tone}
       className={cn(
-        "flex h-full w-18 flex-col items-center justify-center gap-xxs text-xs font-medium outline-none focus-visible:inset-ring-2 focus-visible:inset-ring-current [&_svg]:size-[18px]",
+        "flex h-full w-18 flex-col items-center justify-center gap-xxs text-xs font-medium outline-none focus-visible:inset-ring-2 focus-visible:inset-ring-current data-disabled:cursor-not-allowed data-disabled:opacity-50 [&_svg]:size-[18px]",
         SWIPE_TONE[tone],
         className,
       )}

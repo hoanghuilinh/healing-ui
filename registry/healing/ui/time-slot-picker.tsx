@@ -252,7 +252,7 @@ function TimeSlotPicker({
               className={cn(
                 "flex min-w-0 cursor-pointer flex-col items-center gap-sm p-md outline-none",
                 "shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b hover:bg-primary-hover focus-visible:shadow-focus-ring",
-                "disabled:cursor-not-allowed disabled:opacity-50 disabled:hover-off",
+                "disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-transparent",
                 i < 6 && "border-r border-secondary"
               )}
             >

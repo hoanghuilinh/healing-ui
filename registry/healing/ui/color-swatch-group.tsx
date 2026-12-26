@@ -104,7 +104,7 @@ function ColorSwatchGroupItem({ color, name, className, ...props }: ColorSwatchG
         )}
         {...props}
       >
-        <ColorSwatch color={color} className="size-full group-hover/swatch:after:inset-ring-(--color-alpha-black-20)" />
+        <ColorSwatch color={color} className="size-full not-group-data-disabled/swatch:group-hover/swatch:after:inset-ring-(--color-alpha-black-20)" />
       </RadioPrimitive.Root>
     </FieldPart>
   )

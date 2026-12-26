@@ -277,7 +277,8 @@ function SelectItem({ className, children, description, ...props }: SelectItemPr
         // Nền viết qua biến: tương phản cao chỉ mục đang trỏ có viền, mục đang chọn đã có dấu check.
         "data-highlighted:bg-primary-hover data-[selected]:bg-(--color-bg-primary-hover)",
         "focus-visible:inset-ring-2 focus-visible:inset-ring-(--color-focus-ring)",
-        "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+        // Khoá: chuột trỏ vào không sáng lên, trừ nền của mục đang chọn; mũi tên tới thì vẫn có nền, viền.
+        "data-disabled:cursor-not-allowed data-disabled:opacity-50 not-data-[selected]:data-disabled:hover:bg-transparent",
         "[&_svg:not([class*='size-'])]:size-5 [&_svg]:shrink-0",
         ITEM[size],
         className

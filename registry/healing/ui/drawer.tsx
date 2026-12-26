@@ -751,7 +751,7 @@ function DrawerActionItem({
       data-slot="drawer-action-item-description"
       className={cn(
         // Đang chạm, rê chuột: nền đậm hơn nên chữ phụ cũng đậm hơn một bậc (Figma state=active).
-        "text-xs font-medium text-quaternary group-hover/item:text-tertiary group-active/item:text-tertiary",
+        "text-xs font-medium text-quaternary not-group-data-disabled/item:group-hover/item:text-tertiary not-group-data-disabled/item:group-active/item:text-tertiary",
         layout === "stacked" ? "group-has-[>span>svg]/label:pl-7" : "max-w-1/2 shrink-0 pr-xs text-end"
       )}
     >
@@ -768,7 +768,7 @@ function DrawerActionItem({
         "group/item -mx-xs flex min-h-11 cursor-pointer items-center gap-xs rounded-md px-xs py-xl text-left text-sm font-semibold outline-none",
         variant === "card" ? "hover:bg-secondary-hover" : "hover:bg-primary-hover",
         "active:bg-tertiary focus-visible:inset-ring-2 focus-visible:inset-ring-(--color-focus-ring)",
-        "disabled:cursor-not-allowed disabled:opacity-50",
+        "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:hover:bg-transparent data-disabled:active:bg-transparent",
         tone === "danger" ? "text-error-primary" : "text-secondary",
         className
       )}

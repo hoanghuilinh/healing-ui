@@ -152,6 +152,7 @@ function BadgeGroup({
         "data-slot": "badge-group",
         className: cn(
           "inline-flex w-fit max-w-full items-center gap-md font-medium whitespace-nowrap inset-ring transition-colors duration-100 outline-none hover:forced-hover motion-reduce:transition-none",
+          "disabled:cursor-not-allowed disabled:opacity-50",
           sizes.box,
           PAD[badge][type][size],
           TYPE[type],

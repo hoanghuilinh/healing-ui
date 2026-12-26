@@ -41,7 +41,8 @@ const ITEM_TYPE: Record<SegmentedControlType, string> = {
     // Biến thể data-checked không cộng độ ưu tiên nên màu khi trỏ vào mục đang chọn phải ghi riêng.
     "data-checked:hover:bg-primary-hover data-checked:hover:text-secondary data-checked:[&_svg]:text-fg-secondary",
     "focus-visible:shadow-focus-ring data-checked:focus-visible:shadow-focus-ring-shadow-sm",
-    "data-disabled:text-disabled data-disabled:hover:text-disabled data-disabled:[&_svg]:text-fg-disabled data-disabled:data-checked:hover:bg-primary"
+    // text-disabled trùng màu với chữ của mục chưa chọn nên không báo được là khoá: mờ 50% như hai loại nằm trên ảnh.
+    "data-disabled:opacity-50 data-disabled:hover:text-quaternary data-disabled:data-checked:hover:bg-primary data-disabled:data-checked:hover:text-secondary"
   ),
   overlay: cn(
     "text-white hover:bg-overlay-control-hover",

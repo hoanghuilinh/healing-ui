@@ -71,12 +71,12 @@ const TRIGGER: Record<ColorPickerPopoverTrigger, string> = {
   button: cn(
     "h-9 gap-xs rounded-md bg-primary py-md pr-xl pl-xl text-sm font-semibold text-secondary shadow-xs-skeuomorphic inset-ring inset-ring-(--color-border-primary)",
     "hover:bg-primary-hover hover:text-secondary-hover active:bg-(--color-bg-primary-pressed) focus-visible:shadow-focus-ring-shadow-xs-skeuomorphic",
-    "data-popup-open:bg-primary-hover",
+    "data-popup-open:bg-primary-hover disabled:hover:bg-primary disabled:hover:text-secondary disabled:active:bg-primary",
     INVALID,
     "aria-invalid:focus-visible:shadow-focus-ring-error-shadow-xs-skeuomorphic"
   ),
   // Chữ dạng link: ô màu 16 cách chữ 6, chữ sm Semibold text-tertiary, mũi tên 12 cách chữ 4.
-  link: "h-5 gap-sm rounded-xs text-sm font-semibold text-tertiary hover:text-tertiary-hover",
+  link: "h-5 gap-sm rounded-xs text-sm font-semibold text-tertiary hover:text-tertiary-hover disabled:hover:text-tertiary",
   // Như Select sm: cao 36, đệm 8 · 10 · 8 · 12, khe 8, viền border-control, chữ sm Regular text-primary.
   select: cn(
     "h-9 w-full gap-md rounded-md bg-primary py-md pr-lg pl-xl text-sm text-primary shadow-xs inset-ring inset-ring-(--color-border-control)",
@@ -150,7 +150,7 @@ function PickerPopoverParts({
       aria-labelledby={outerName ?? (ownLabel ? `${labelId} ${valueId}` : undefined)}
       className={cn(
         "inline-flex max-w-full shrink-0 cursor-pointer items-center outline-none select-none focus-visible:shadow-focus-ring [&_svg]:shrink-0",
-        "disabled:cursor-not-allowed disabled:opacity-50",
+        "disabled:cursor-not-allowed disabled:opacity-50 disabled:hover-off",
         TRIGGER[trigger],
         // Field xếp dọc kéo mọi ô ra hết khung: nút mở thì giữ bề rộng của mình.
         !isSelect && "[[data-slot=field]>&]:w-max",
