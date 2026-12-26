@@ -28,7 +28,7 @@ const ACTIONS = [
 export default function Page() {
   return (
     <AppShell
-      current="Overview"
+      current="#/dashboard"
       tab="Dashboard"
       page="Dashboard"
       heading="Welcome back, Olivia"

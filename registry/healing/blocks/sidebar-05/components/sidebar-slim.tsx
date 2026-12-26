@@ -2,6 +2,7 @@
 
 import { MagnifierIcon } from "@healing-icons/react"
 
+import { AccountAvatar } from "@/registry/healing/blocks/sidebar-01/components/account-avatar"
 import { AccountCard } from "@/registry/healing/blocks/sidebar-01/components/account-card"
 import {
   AppSearchField,
@@ -18,7 +19,6 @@ import {
   SidebarColumn,
   useSections,
 } from "@/registry/healing/blocks/sidebar-02/components/sidebar-column"
-import { AccountAvatar } from "@/registry/healing/blocks/sidebar-05/components/account-avatar"
 import {
   Sidebar,
   SidebarContent,

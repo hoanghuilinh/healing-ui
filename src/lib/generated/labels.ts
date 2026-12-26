@@ -555,6 +555,7 @@ export const COMPONENT_LABELS: Readonly<Record<string, readonly LabelRow[]>> = {
   "sidebar": [
     ["nav","Main","Chính","メイン"],
     ["open","Open menu","Mở menu","メニューを開く"],
+    ["close","Close menu","Đóng menu","メニューを閉じる"],
     ["collapse","Collapse sidebar","Thu gọn thanh bên","サイドバーを折りたたむ"],
     ["expand","Expand sidebar","Mở rộng thanh bên","サイドバーを展開"],
   ],

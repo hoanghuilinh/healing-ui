@@ -9,6 +9,7 @@ import {
   SectionLinks,
   useCurrentSection,
 } from "@/registry/healing/blocks/app-header-02/components/header-tiers"
+import { AccountAvatar } from "@/registry/healing/blocks/sidebar-01/components/account-avatar"
 import { AppSearchField } from "@/registry/healing/blocks/sidebar-01/components/app-search"
 import { BrandLink } from "@/registry/healing/blocks/sidebar-01/components/brand-link"
 import {
@@ -20,7 +21,6 @@ import {
 } from "@/registry/healing/blocks/sidebar-01/components/nav-items"
 import { SidebarMobileBar } from "@/registry/healing/blocks/sidebar-01/components/sidebar-mobile-bar"
 import { SidebarSimple } from "@/registry/healing/blocks/sidebar-01/components/sidebar-simple"
-import { AccountAvatar } from "@/registry/healing/blocks/sidebar-05/components/account-avatar"
 import { Button } from "@/registry/healing/ui/button"
 import { useSidebar } from "@/registry/healing/ui/sidebar"
 

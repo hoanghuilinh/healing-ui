@@ -28,16 +28,19 @@ import {
 // Danh sách mục của thanh bên, vẽ từ dữ liệu: mục có href là liên kết, mục có items là nhóm bấm để mở (Figma Nav item, Nav item dropdown,
 // Nav sub item). Mục của trang đang mở tự sáng theo địa chỉ.
 
-type SidebarNavProps = Pick<
+export type SidebarNavProps = Pick<
   SidebarMenuProps,
   // aria-labelledby: id của tên nhóm (SidebarGroupLabel) đứng trên danh sách.
   "surface" | "aria-labelledby"
 > & {
   items: readonly SidebarNavItem[]
+  /** Trang đang mở, là href của một mục. Mặc định đọc từ địa chỉ. */
+  current?: string
 }
 
-export function SidebarNav({ items, ...props }: SidebarNavProps) {
-  const path = useCurrentPath()
+export function SidebarNav({ items, current, ...props }: SidebarNavProps) {
+  const address = useCurrentPath()
+  const path = current ?? address
   return (
     <SidebarMenu {...props}>
       {items.map((item) =>

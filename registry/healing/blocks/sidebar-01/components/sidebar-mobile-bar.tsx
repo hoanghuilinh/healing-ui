@@ -24,7 +24,8 @@ export function SidebarMobileBar({
   return (
     <header
       className={cn(
-        "flex h-14 shrink-0 items-center justify-between border-b border-secondary bg-primary ps-2xl pe-xl",
+        // Đường kẻ vẽ bằng bóng để hàng cao đủ 56: nút mở đứng đúng chỗ mà nút đóng của ngăn kéo sẽ hiện.
+        "flex h-14 shrink-0 items-center justify-between bg-primary ps-2xl pe-xl shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b",
         drawerBelow === "desktop" ? "desktop:hidden" : "tablet:hidden",
         className
       )}

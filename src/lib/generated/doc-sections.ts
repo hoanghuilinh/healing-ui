@@ -8154,6 +8154,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Navigation menu",
     "href": "/docs/components/navigation-menu",
+    "id": "line",
+    "title": "Trông như tab"
+  },
+  {
+    "page": "Navigation menu",
+    "href": "/docs/components/navigation-menu",
     "id": "icon",
     "title": "Có icon"
   },
