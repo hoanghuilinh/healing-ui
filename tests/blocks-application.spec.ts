@@ -1,5 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 
+import { takeNext } from "./taken-key"
+
 // Block ứng dụng dựng từ set Figma: Metric card (19005:4107), Activity feed (1254:128631), Filter bar (12232:376165), Section
 // label (5013:376534), Section footer (3275:372571), App shell (19136:1355), Dashboard page (17152:5002). Trang nhóm, khung xem và
 // link nằm ở blocks.spec.ts.
@@ -182,8 +184,14 @@ test("block filter-bar-01: ⌘K vào ô tìm, gõ là lọc, đếm lại; bỏ 
 }) => {
   await openView(page, "filter-bar-01")
   await expect(count(page)).toHaveText("10 orders")
-  await page.keyboard.press("ControlOrMeta+k")
   const search = page.getByRole("searchbox", { name: "Search orders" })
+  const focused = () =>
+    page.evaluate(() => document.activeElement?.tagName ?? "")
+  // Chỗ khác trong trang đã dùng lần bấm này thì ô tìm không giành focus.
+  await takeNext(page, "k")
+  await page.keyboard.press("ControlOrMeta+k")
+  expect(await focused()).toBe("BODY")
+  await page.keyboard.press("ControlOrMeta+k")
   await expect(search).toBeFocused()
   await page.keyboard.type("lana")
   await expect(count(page)).toHaveText("1 order")

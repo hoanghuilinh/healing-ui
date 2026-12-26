@@ -341,6 +341,10 @@ test("sidebar: bấm chỗ nào trên thẻ tài khoản cũng mở menu, đổi
   await page.keyboard.press("Escape")
   await expect(menu).toHaveCount(0)
   await expect(card).toBeFocused()
+  // Cột đang trượt vào vẫn còn thấy một lúc: đọc trạng thái ở nút, đổi ngay khi cột bị đóng.
+  await expect(
+    bar(page).getByRole("button", { name: "Dashboard" })
+  ).toHaveAttribute("aria-expanded", "true")
   await expect(column(page, "Dashboard")).toBeVisible()
 })
 
