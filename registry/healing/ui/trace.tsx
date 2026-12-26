@@ -3,7 +3,7 @@
 import * as React from "react"
 import { ChevronRightIcon } from "@healing-icons/react"
 
-import { SHARE_ROW } from "@/registry/healing/lib/inline-text"
+import { asWritten, SHARE_ROW } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 import {
   Collapsible,
@@ -82,6 +82,7 @@ function TraceTitle({ className, ...props }: React.ComponentProps<"span">) {
 /** Chữ phụ sau tiêu đề (thời gian, số lượng, tên miền): tiêu đề dài thì vẫn đủ chữ, chỉ cắt khi cả hai cùng dài. */
 function TraceDescription({
   className,
+  children,
   ...props
 }: React.ComponentProps<"span">) {
   return (
@@ -93,7 +94,9 @@ function TraceDescription({
         className
       )}
       {...props}
-    />
+    >
+      {asWritten(children)}
+    </span>
   )
 }
 

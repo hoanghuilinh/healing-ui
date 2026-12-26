@@ -287,3 +287,19 @@
     }
   }
 }
+
+/* Trang viết từ phải sang trái: số, email, đường dẫn gõ vào ô vẫn hiện đúng thứ tự đã gõ. */
+@layer base {
+  input[type="tel"]:not([dir]) {
+    direction: ltr;
+  }
+  input:where([type="number"], [type="email"], [type="url"], [inputmode="numeric"], [inputmode="decimal"]) {
+    @variant rtl {
+      text-align: right;
+      &,
+      &::placeholder {
+        unicode-bidi: plaintext;
+      }
+    }
+  }
+}

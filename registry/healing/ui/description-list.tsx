@@ -2,6 +2,7 @@
 
 import * as React from "react"
 
+import { asWritten } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
@@ -106,7 +107,7 @@ function DescriptionListItem({ className, label, children, emphasis = false, act
           layout === "justified" && "justify-end text-end"
         )}
       >
-        <span className="min-w-0 flex-1 break-words">{children ?? labels.empty}</span>
+        <span className="min-w-0 flex-1 break-words">{asWritten(children ?? labels.empty)}</span>
         {action ? (
           // Khung nút cao bằng một dòng chữ (20, 24) và nằm cuối hàng như Figma: giá trị giãn hết phần còn lại.
           <span

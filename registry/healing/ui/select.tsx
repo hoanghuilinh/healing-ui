@@ -6,7 +6,12 @@ import { CheckIcon, ChevronDownIcon, CircleWarningIcon } from "@healing-icons/re
 import { cva } from "class-variance-authority"
 
 import { FieldSide } from "@/registry/healing/lib/field-scope"
-import { InlineText, ONE_LINE, splitLeading } from "@/registry/healing/lib/inline-text"
+import {
+  asWritten,
+  InlineText,
+  ONE_LINE,
+  splitLeading,
+} from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { usePortalDir } from "@/registry/healing/lib/rtl"
 import { cn } from "@/registry/healing/lib/utils"
@@ -175,9 +180,11 @@ function SelectValue({ className, children, ...props }: SelectPrimitive.Value.Pr
       data-slot="select-value"
       className={cn(
         // Chỉ có chữ thì là khối để chữ dài kết thúc bằng "…"; có icon, ảnh thì thành hàng.
-        "min-w-0 flex-1 truncate has-[>*]:flex has-[>*]:items-center has-[>*]:gap-md data-placeholder:text-placeholder",
+        "min-w-0 flex-1 truncate has-[>:not(bdi)]:flex has-[>:not(bdi)]:items-center has-[>:not(bdi)]:gap-md data-placeholder:text-placeholder",
         className
       )}
+      // Nhãn lấy từ items là chữ do Base UI đặt vào ("+84"): giữ đúng thứ tự như trong danh sách.
+      render={(value) => <span {...value}>{asWritten(value.children)}</span>}
       {...props}
     >
       {typeof children === "function" ? (value) => oneLine(children(value)) : children != null ? oneLine(children) : children}
@@ -295,7 +302,7 @@ function SelectItem({ className, children, description, ...props }: SelectItemPr
         </SelectPrimitive.ItemText>
         {description != null ? (
           <span data-slot="select-item-description" className="max-w-full min-w-0 text-tertiary">
-            {description}
+            {asWritten(description)}
           </span>
         ) : null}
       </span>

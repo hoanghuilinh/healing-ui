@@ -94,7 +94,7 @@ function CountBadge({
       className={cn(countBadgeVariants({ size, color, type, ring }), className)}
       {...props}
     >
-      {count > max ? `${max}+` : count}
+      {count > max ? <bdi>{`${max}+`}</bdi> : count}
     </span>
   )
 }

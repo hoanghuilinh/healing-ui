@@ -84,7 +84,7 @@ export function DescriptionExample() {
                 <>
                   <UserIcon aria-hidden="true" className="text-fg-quaternary" />
                   <span className="truncate">{p.label}</span>
-                  <span className="truncate text-tertiary">{p.handle}</span>
+                  <bdi className="truncate text-tertiary">{p.handle}</bdi>
                 </>
               ) : null
             }}

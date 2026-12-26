@@ -87,7 +87,7 @@ function ExampleCode({ title, code }: { title: string; code: string }) {
 
 export function CodeBlock({ code }: { code: string }) {
   return (
-    <div className="relative">
+    <div dir="ltr" className="relative">
       <pre
         tabIndex={0}
         className="overflow-auto rounded-lg bg-secondary p-xl pr-5xl font-mono text-sm text-secondary forced-edge"

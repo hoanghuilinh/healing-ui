@@ -309,7 +309,7 @@ files["dimension.css"] =
     overflow-wrap: break-word;
   }
 }
-${touchText()}`
+${touchText()}${typedNumbers()}`
 }
 
 /**
@@ -339,6 +339,38 @@ function touchText() {
       --line-height-text-sm: ${leading};
       font-size: max(16px, 1em);
       line-height: max(${leading}, 1lh);
+    }
+  }
+}
+`
+}
+
+/**
+ * Ở trang viết từ phải sang trái, ô nhập đảo dấu và các cụm số: gõ -5 thấy "5-", gõ số thẻ thấy bốn cụm ngược thứ tự, gõ tới dấu @ của
+ * email thấy "@olivia". plaintext cho chữ trong ô tự chọn chiều theo chữ cái đầu tiên, không có chữ cái thì từ trái sang phải; chữ vẫn
+ * đứng ở đầu ô như các ô khác. Số điện thoại thì chuẩn HTML đã cho viết từ trái sang phải và canh trái, Safari cũ chưa làm nên ghi lại.
+ */
+function typedNumbers() {
+  const typed = [
+    '[type="number"]',
+    '[type="email"]',
+    '[type="url"]',
+    '[inputmode="numeric"]',
+    '[inputmode="decimal"]',
+  ]
+  return `
+/* Trang viết từ phải sang trái: số, email, đường dẫn gõ vào ô vẫn hiện đúng thứ tự đã gõ. */
+@layer base {
+  input[type="tel"]:not([dir]) {
+    direction: ltr;
+  }
+  input:where(${typed.join(", ")}) {
+    @variant rtl {
+      text-align: right;
+      &,
+      &::placeholder {
+        unicode-bidi: plaintext;
+      }
     }
   }
 }

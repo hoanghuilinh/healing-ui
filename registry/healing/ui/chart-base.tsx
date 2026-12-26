@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { ONE_LINE } from "@/registry/healing/lib/inline-text"
+import { asWritten, ONE_LINE } from "@/registry/healing/lib/inline-text"
 import { LabelText, useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { ChartLegendRow } from "@/registry/healing/ui/chart-legend-row"
@@ -363,7 +363,7 @@ function ChartTooltipFrame({
               )}
               <span className="min-w-0 flex-1 text-secondary">{row.label}</span>
               <span className="ps-2xl font-medium text-primary tabular-nums">
-                {row.value}
+                {asWritten(row.value)}
               </span>
             </div>
           ))}
@@ -432,7 +432,7 @@ function ChartLegendList({
         <span className="min-w-0">{item.label}</span>
         {item.value != null && (
           <span className="font-medium text-primary tabular-nums">
-            {item.value}
+            {asWritten(item.value)}
           </span>
         )}
       </>
@@ -609,7 +609,7 @@ function ChartCenter({
           className={cn(ONE_LINE, "font-semibold text-primary", valueClassName)}
           style={{ maxWidth: width }}
         >
-          {value}
+          {asWritten(value)}
         </span>
       )}
     </div>

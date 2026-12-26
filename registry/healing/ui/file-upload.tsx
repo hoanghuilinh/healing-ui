@@ -13,6 +13,7 @@ import {
 } from "@healing-icons/react"
 
 import { FieldOwner } from "@/registry/healing/lib/field-scope"
+import { OWN_NAME } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
@@ -285,7 +286,9 @@ function FileUploadItem({
       </span>
       <span className={cn("flex min-w-0 flex-1 flex-col", status === "error" ? "gap-sm" : "gap-xs")}>
         <span className="flex flex-col gap-xxs">
-          <span className="truncate text-sm font-medium text-secondary">{name}</span>
+          <span dir="auto" className={cn(OWN_NAME, "text-sm font-medium text-secondary")}>
+            {name}
+          </span>
           {/* Vạch ngăn nằm bên trái trạng thái, ngoài mép khung khi trạng thái đứng đầu dòng: xuống dòng thì vạch tự mất. */}
           <span className="flex flex-wrap items-center gap-x-[17px] overflow-x-clip text-sm text-tertiary">
             {size && <span className="min-w-0">{size}</span>}

@@ -9,6 +9,7 @@ import {
 } from "@healing-icons/react"
 import { MediaPauseIcon, MediaPlayIcon } from "@healing-icons/react/fill"
 
+import { OWN_NAME } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { toolbarKeys } from "@/registry/healing/lib/tab-stops"
 import { cn } from "@/registry/healing/lib/utils"
@@ -371,7 +372,9 @@ function MessageFile({
         {icon}
       </span>
       <span className="flex min-w-0 flex-1 flex-col text-sm">
-        <span className="truncate font-medium text-secondary">{fileName}</span>
+        <span dir="auto" className={cn(OWN_NAME, "font-medium text-secondary")}>
+          {fileName}
+        </span>
         {fileSize != null ? (
           <span className="text-tertiary">{fileSize}</span>
         ) : null}
@@ -475,7 +478,13 @@ function MessageImage({
       </div>
       {fileName != null ? (
         <figcaption className="flex min-w-0 items-center gap-xs text-sm">
-          <span className="min-w-0 flex-1 truncate font-medium text-secondary">
+          <span
+            dir="auto"
+            className={cn(
+              OWN_NAME,
+              "min-w-0 flex-1 font-medium text-secondary"
+            )}
+          >
             {fileName}
           </span>
           {fileSize != null ? (

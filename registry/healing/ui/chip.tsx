@@ -8,7 +8,7 @@ import { CheckIcon, ChevronDownIcon } from "@healing-icons/react"
 import { cva } from "class-variance-authority"
 
 import { FieldOwner } from "@/registry/healing/lib/field-scope"
-import { SHARE_ROW } from "@/registry/healing/lib/inline-text"
+import { asWritten, SHARE_ROW } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { smoothScroll } from "@/registry/healing/lib/media-query"
 import { cn } from "@/registry/healing/lib/utils"
@@ -153,7 +153,7 @@ function Chip({ className, size, type, icon, avatar, showCheck = true, count, ch
           )}
         </>
       )}
-      <span className="min-w-0 truncate">{children}</span>
+      <span className="min-w-0 truncate">{asWritten(children)}</span>
       {count != null && (
         <Badge data-slot="chip-count" size="sm" type="soft" color="gray">
           {count}
@@ -294,7 +294,7 @@ function SuggestionChip({ className, size, type, icon, children, ...props }: Sug
           {icon}
         </span>
       )}
-      <span className="min-w-0 truncate">{children}</span>
+      <span className="min-w-0 truncate">{asWritten(children)}</span>
     </ButtonRoot>
   )
 }

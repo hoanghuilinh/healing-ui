@@ -4,7 +4,12 @@ import * as React from "react"
 import { Menu as MenuPrimitive } from "@base-ui/react/menu"
 import { CheckIcon, ChevronRightIcon } from "@healing-icons/react"
 
-import { InlineText, SHARE_ROW } from "@/registry/healing/lib/inline-text"
+import {
+  asWritten,
+  InlineText,
+  OWN_NAME,
+  SHARE_ROW,
+} from "@/registry/healing/lib/inline-text"
 import { usePortalDir } from "@/registry/healing/lib/rtl"
 import { cn } from "@/registry/healing/lib/utils"
 
@@ -141,7 +146,7 @@ function ItemDescription({ children }: { children: React.ReactNode }) {
         size === "mobile" && "mt-xxs font-medium text-quaternary group-has-[>svg]/menu-item:ps-7"
       )}
     >
-      {children}
+      {asWritten(children)}
     </span>
   )
 }
@@ -275,8 +280,14 @@ function MenuAccountItem({ avatar, name, email, className, ...props }: MenuAccou
     >
       {avatar}
       <span className="flex min-w-0 flex-1 flex-col self-center">
-        <span className="truncate font-semibold text-primary">{name}</span>
-        {email != null ? <span className="truncate text-tertiary">{email}</span> : null}
+        <span dir="auto" className={cn(OWN_NAME, "font-semibold text-primary")}>
+          {name}
+        </span>
+        {email != null ? (
+          <span dir="auto" className={cn(OWN_NAME, "text-tertiary")}>
+            {email}
+          </span>
+        ) : null}
       </span>
       <span
         aria-hidden="true"
@@ -334,8 +345,14 @@ function MenuHeader({ className, title, description, avatar, ...props }: MenuHea
     >
       {avatar}
       <div className="flex min-w-0 flex-col">
-        <span className="truncate font-semibold text-primary">{title}</span>
-        {description ? <span className="truncate text-tertiary">{description}</span> : null}
+        <span dir="auto" className={cn(OWN_NAME, "font-semibold text-primary")}>
+          {title}
+        </span>
+        {description ? (
+          <span dir="auto" className={cn(OWN_NAME, "text-tertiary")}>
+            {description}
+          </span>
+        ) : null}
       </div>
     </div>
   )
@@ -353,13 +370,15 @@ function MenuSeparator({ className, ...props }: MenuPrimitive.Separator.Props) {
 }
 
 /** Phím tắt ở cuối dòng: Text xs Medium text-quaternary. Chỉ để nhìn; khai báo phím thật ở nơi xử lý phím. */
-function MenuShortcut({ className, ...props }: React.ComponentProps<"span">) {
+function MenuShortcut({ className, children, ...props }: React.ComponentProps<"span">) {
   return (
     <span
       data-slot="menu-shortcut"
       className={cn("ms-auto shrink-0 pe-xs ps-md text-xs font-medium tracking-wide text-quaternary", className)}
       {...props}
-    />
+    >
+      {asWritten(children, "ltr")}
+    </span>
   )
 }
 

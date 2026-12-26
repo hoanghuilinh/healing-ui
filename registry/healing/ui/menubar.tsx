@@ -4,7 +4,11 @@ import * as React from "react"
 import { Menu as MenuPrimitive } from "@base-ui/react/menu"
 import { Menubar as MenubarPrimitive } from "@base-ui/react/menubar"
 
-import { InlineText, ONE_LINE, SHARE_ROW } from "@/registry/healing/lib/inline-text"
+import {
+  InlineText,
+  ONE_LINE,
+  SHARE_ROW,
+} from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 import {
   Menu,

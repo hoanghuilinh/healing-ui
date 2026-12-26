@@ -5,6 +5,7 @@ import { flushSync } from "react-dom"
 import { Slider as SliderPrimitive } from "@base-ui/react/slider"
 
 import { FieldSide, useFieldDisabled } from "@/registry/healing/lib/field-scope"
+import { asWritten } from "@/registry/healing/lib/inline-text"
 import { useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
@@ -198,7 +199,7 @@ function SliderField({
                 thumbRef.current?.focus()
               }}
               onPointerDown={(e) => e.stopPropagation()}
-              className="w-16 min-w-0 bg-transparent text-end font-medium text-primary tabular-nums outline-none pointer-coarse:w-18"
+              className="w-16 min-w-0 bg-transparent text-end font-medium text-primary tabular-nums outline-none rtl:text-left pointer-coarse:w-18"
             />
           ) : (
             // Bấm vào số để gõ (Figma: bấm để gõ số chính xác); chặn pointerdown để giá trị không nhảy theo chỗ bấm.
@@ -209,7 +210,7 @@ function SliderField({
               onClick={startEditing}
               className="shrink-0 cursor-text font-medium text-primary tabular-nums group-data-disabled/slider-field:cursor-not-allowed"
             >
-              {formatter.format(value)}
+              {asWritten(formatter.format(value))}
             </span>
           )}
         </SliderPrimitive.Control>

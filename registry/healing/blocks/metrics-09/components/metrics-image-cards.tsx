@@ -82,7 +82,7 @@ export function MetricsImageCards({
                 <p className="text-md">{metric.description}</p>
               </div>
               <p className="text-display-2xl font-semibold tablet:text-display-lg desktop:text-display-xl">
-                {metric.value}
+                <bdi>{metric.value}</bdi>
               </p>
             </li>
           ))}

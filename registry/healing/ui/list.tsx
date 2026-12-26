@@ -4,6 +4,7 @@ import * as React from "react"
 import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 
+import { asWritten } from "@/registry/healing/lib/inline-text"
 import { isRtl } from "@/registry/healing/lib/rtl"
 import { useKeepFocus } from "@/registry/healing/lib/tab-stops"
 import { cn } from "@/registry/healing/lib/utils"
@@ -351,26 +352,30 @@ function ListItemTitle({ className, ...props }: React.ComponentProps<"span">) {
   )
 }
 
-function ListItemDescription({ className, ...props }: React.ComponentProps<"span">) {
+function ListItemDescription({ className, children, ...props }: React.ComponentProps<"span">) {
   const { size } = React.useContext(ListContext)
   return (
     <span
       data-slot="list-item-description"
       className={cn("text-tertiary group-data-disabled/list-item:text-disabled", size === "sm" ? "text-xs" : "text-sm", className)}
       {...props}
-    />
+    >
+      {asWritten(children)}
+    </span>
   )
 }
 
 /** Giá trị hiện tại cạnh chevron, ví dụ "Tiếng Việt" ở dòng Ngôn ngữ. */
-function ListItemValue({ className, ...props }: React.ComponentProps<"span">) {
+function ListItemValue({ className, children, ...props }: React.ComponentProps<"span">) {
   const { size } = React.useContext(ListContext)
   return (
     <span
       data-slot="list-item-value"
       className={cn("min-w-0 text-end text-tertiary group-data-disabled/list-item:text-disabled", size === "sm" ? "text-sm" : "text-md", className)}
       {...props}
-    />
+    >
+      {asWritten(children)}
+    </span>
   )
 }
 

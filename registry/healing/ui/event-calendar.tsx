@@ -8,6 +8,7 @@ import {
   PlusIcon,
 } from "@healing-icons/react"
 
+import { asWritten } from "@/registry/healing/lib/inline-text"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { weekOfYear } from "@/registry/healing/lib/time"
 import {
@@ -1144,7 +1145,7 @@ function EventCalendar({
                             ))}
                             {hidden > 0 ? (
                               <span className="w-full text-xs font-medium text-quaternary">
-                                +{hidden}
+                                {asWritten(`+${hidden}`)}
                               </span>
                             ) : null}
                           </div>

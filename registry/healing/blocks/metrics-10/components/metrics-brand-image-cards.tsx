@@ -98,7 +98,7 @@ export function MetricsBrandImageCards({
                 <p className="text-md text-tertiary">{metric.description}</p>
               </div>
               <p className="text-display-2xl font-semibold text-brand-tertiary-alt desktop:text-display-xl">
-                {metric.value}
+                <bdi>{metric.value}</bdi>
               </p>
             </li>
           ))}

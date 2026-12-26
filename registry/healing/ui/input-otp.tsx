@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { DirectionProvider } from "@base-ui/react/direction-provider"
 import { OTPField as OTPFieldPrimitive } from "@base-ui/react/otp-field"
 
 import { FieldSide } from "@/registry/healing/lib/field-scope"
@@ -12,6 +13,7 @@ import { cn } from "@/registry/healing/lib/utils"
 // theo nhãn, mỗi ô một ký tự, gõ tự sang ô kế, Backspace lùi, dán cả mã tự chia ô, autocomplete one-time-code.
 // Tên phần con như shadcn (InputOTP, InputOTPGroup, InputOTPSlot, InputOTPSeparator); không truyền children thì
 // tự vẽ đủ ô theo length, length 6 có gạch giữa hai nhóm 3 như Figma.
+// Trang viết từ phải sang trái: mã là một con số nên các ô vẫn xếp từ trái sang phải; cả hàng đứng ở đầu dòng của trang.
 
 const LABELS = {
   slot: (n: number, total: number) => `Character ${n} of ${total}`,
@@ -93,15 +95,23 @@ function InputOTP({
   return (
     <InputOTPContext.Provider value={value}>
       <FieldSide auto="entry">
-        <OTPFieldPrimitive.Root
-          data-slot="input-otp"
-          data-size={size}
-          length={length}
-          className={cn("group/input-otp flex max-w-full min-w-0 items-center", GAP[size], className)}
-          {...props}
-        >
-          {auto}
-        </OTPFieldPrimitive.Root>
+        {/* Phím ← → của Base UI đi theo chiều các ô, không theo chiều của trang. */}
+        <DirectionProvider direction="ltr">
+          <OTPFieldPrimitive.Root
+            data-slot="input-otp"
+            data-size={size}
+            length={length}
+            className={cn(
+              // start (khác flex-start) là đầu dòng của trang dù hàng bị đảo chiều; justify-center của nơi dùng vẫn thắng.
+              "group/input-otp flex max-w-full min-w-0 items-center [justify-content:start] rtl:flex-row-reverse",
+              GAP[size],
+              className
+            )}
+            {...props}
+          >
+            {auto}
+          </OTPFieldPrimitive.Root>
+        </DirectionProvider>
       </FieldSide>
     </InputOTPContext.Provider>
   )
@@ -109,7 +119,7 @@ function InputOTP({
 
 function InputOTPGroup({ className, ...props }: React.ComponentProps<"div">) {
   const { size } = React.useContext(InputOTPContext)
-  return <div data-slot="input-otp-group" className={cn("flex min-w-0 items-center", GAP[size], className)} {...props} />
+  return <div dir="ltr" data-slot="input-otp-group" className={cn("flex min-w-0 items-center", GAP[size], className)} {...props} />
 }
 
 type InputOTPSlotProps = Omit<OTPFieldPrimitive.Input.Props, "className"> & {

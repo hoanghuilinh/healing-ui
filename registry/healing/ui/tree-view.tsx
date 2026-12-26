@@ -14,6 +14,7 @@ import {
   MinusIcon,
 } from "@healing-icons/react"
 
+import { OWN_NAME } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { flowKey, isRtl, usePortalDir } from "@/registry/healing/lib/rtl"
 import { focusIsFree } from "@/registry/healing/lib/tab-stops"
@@ -580,7 +581,9 @@ function TreeView({
           {drag && (
             <DragPreview at={drag.at}>
               {drag.icon && <span className="shrink-0 text-fg-quaternary [&_svg]:size-4.5">{drag.icon}</span>}
-              <span className="truncate">{drag.label}</span>
+              <span dir="auto" className="truncate">
+                {drag.label}
+              </span>
             </DragPreview>
           )}
         </>
@@ -734,7 +737,11 @@ function TreeViewItem({
               {icon}
             </span>
           )}
-          <span id={`${id}-label`} className={cn("min-w-0 flex-1 truncate font-semibold", marked ? "text-primary" : "text-tertiary")}>
+          <span
+            id={`${id}-label`}
+            dir="auto"
+            className={cn(OWN_NAME, "min-w-0 flex-1 font-semibold", marked ? "text-primary" : "text-tertiary")}
+          >
             {label}
           </span>
           {reorder && (

@@ -14,6 +14,12 @@ const ONE_LINE = "min-w-0 overflow-x-clip text-ellipsis whitespace-nowrap"
  */
 const SHARE_ROW = "max-w-max min-w-0 flex-[1_1_0%] [&.flex-1]:max-w-[none]"
 
+/**
+ * Tên riêng có thể dài (tệp, người, email), dùng cùng dir="auto": tên đọc theo chiều của chính nó nên dài quá thì cắt ở cuối tên,
+ * không mất phần đầu; chỗ đứng vẫn theo trang, trái ở trang viết từ trái sang phải, phải ở trang viết từ phải sang trái.
+ */
+const OWN_NAME = "truncate text-left rtl:text-right"
+
 // Fragment ở ngoài cùng (hay gặp khi children là hàm trả về <>…</>) được mở ra để thấy chữ bên trong.
 function toParts(children: React.ReactNode): React.ReactNode[] {
   return React.Children.toArray(children).flatMap((node) =>
@@ -32,6 +38,39 @@ function toParts(children: React.ReactNode): React.ReactNode[] {
 
 const isText = (node: React.ReactNode) =>
   typeof node === "string" || typeof node === "number"
+
+// Số có dấu rồi tới đơn vị hay chữ viết cách (-50.000 đ, +3 more): chỉ giữ phần số, đơn vị đứng như ở số không dấu.
+const SIGNED = /^([+±−-]\S*\d\S*)(\s.*[\p{L}\p{Sc}].*)$/su
+// Có chữ cái: chỉ xét chữ liền một từ (@olivia, #general, /pricing), câu theo chiều của trang. Không có chữ cái: số điện thoại, số
+// thẻ, tỉ lệ viết cách (16 / 9); số tiền và khoảng (10:30 – 11:30) theo thứ tự tự nhiên của ngôn ngữ.
+const WORDS = /\p{L}.*\s|\s.*\p{L}/su
+const SYMBOL_AT_EDGE = /^[^\p{L}\p{M}\p{N}\p{Sc}]|[^\p{L}\p{M}\p{N}\p{Sc}%]$/u
+const SPACED_DIGITS = /^[^\p{L}\p{Sc}–]*\d\s[^\p{L}\p{Sc}–]*$/u
+
+/**
+ * Số có dấu và chữ liền một từ có ký hiệu ở đầu hay cuối ("+12%", "99+", "+84 912 345 678", "@olivia") hiện đúng như đã viết: ở
+ * trang viết từ phải sang trái trình duyệt đưa ký hiệu sang đầu kia và đảo các cụm số. Chữ khác và phần tử giữ nguyên.
+ * dir="ltr": chữ nào cũng đọc từ trái sang phải (phím tắt như "⌘,").
+ */
+function asWritten(node: React.ReactNode, dir?: "ltr"): React.ReactNode {
+  const parts = React.Children.toArray(node)
+  if (!parts.length || !parts.every(isText)) return node
+  const text = parts.join("")
+  if (dir) return <bdi dir={dir}>{text}</bdi>
+  const signed = SIGNED.exec(text)
+  if (signed)
+    return (
+      <span>
+        <bdi>{signed[1]}</bdi>
+        {signed[2]}
+      </span>
+    )
+  const shuffled =
+    /[\p{L}\p{N}]/u.test(text) &&
+    !WORDS.test(text) &&
+    (SYMBOL_AT_EDGE.test(text) || SPACED_DIGITS.test(text))
+  return shuffled ? <bdi>{text}</bdi> : node
+}
 
 /**
  * Tách phần đứng trước chữ (icon, ảnh, Dot) ra khỏi chữ: dòng phụ đặt dưới chữ thì thẳng hàng với chữ, không nằm dưới icon.
@@ -62,7 +101,7 @@ function InlineText({
   return parts.map((part, i) =>
     typeof part === "string" && part.trim() ? (
       <span key={`text-${i}`} className={cn(className)} {...props}>
-        {part}
+        {asWritten(part)}
       </span>
     ) : (
       part
@@ -70,4 +109,4 @@ function InlineText({
   )
 }
 
-export { InlineText, ONE_LINE, SHARE_ROW, splitLeading }
+export { asWritten, InlineText, ONE_LINE, OWN_NAME, SHARE_ROW, splitLeading }

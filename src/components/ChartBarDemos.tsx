@@ -173,7 +173,7 @@ export function DeltaBarDemo() {
           <span className="w-24 shrink-0 text-secondary">{row.name}</span>
           <DeltaBar value={row.change} max={50} />
           <span className="w-12 shrink-0 text-end font-medium text-primary tabular-nums">
-            {signed(row.change)}
+            <bdi>{signed(row.change)}</bdi>
           </span>
         </li>
       ))}
@@ -192,7 +192,7 @@ export function DeltaBarCostDemo() {
           <span className="w-24 shrink-0 text-secondary">{row.name}</span>
           <DeltaBar value={row.change} max={50} isIncreasePositive={false} />
           <span className="w-12 shrink-0 text-end font-medium text-primary tabular-nums">
-            {signed(row.change)}
+            <bdi>{signed(row.change)}</bdi>
           </span>
         </li>
       ))}

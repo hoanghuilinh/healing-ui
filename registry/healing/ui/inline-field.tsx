@@ -9,6 +9,7 @@ import { ChevronDownIcon, MinusIcon, PlusIcon } from "@healing-icons/react"
 
 import { DEFAULT_COLOR, normalizeHex } from "@/registry/healing/lib/color"
 import { FieldOwner, FieldPart, useFieldDisabled, useFieldGroup } from "@/registry/healing/lib/field-scope"
+import { asWritten } from "@/registry/healing/lib/inline-text"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { usePortalDir } from "@/registry/healing/lib/rtl"
 import { cn } from "@/registry/healing/lib/utils"
@@ -235,7 +236,7 @@ function InlineFieldColor({ value: valueProp, defaultValue = DEFAULT_COLOR, onVa
           >
             <ColorSwatch color={normalizeHex(value) ?? "transparent"} className="size-4" />
             <span id={hexId} className="uppercase tabular-nums">
-              {value}
+              {asWritten(value)}
             </span>
           </PopoverPrimitive.Trigger>
           {input}

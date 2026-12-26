@@ -293,7 +293,8 @@ function Code({ value }: { value: string }) {
     <div
       role="group"
       aria-label={`Verification code ${value}`}
-      className="flex gap-md"
+      // Mã số đọc từ trái sang phải ở mọi ngôn ngữ, chỉ chỗ đứng của cả hàng theo chiều của trang.
+      className="flex gap-md rtl:flex-row-reverse rtl:justify-end"
     >
       {value.split("").map((digit, i) => (
         <span

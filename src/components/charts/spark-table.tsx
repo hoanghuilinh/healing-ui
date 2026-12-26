@@ -65,7 +65,7 @@ export function SparkTable() {
                     data={row.data}
                     domain={[0, Math.max(...row.data) * 1.2]}
                   />
-                  {row.change}
+                  <bdi>{row.change}</bdi>
                 </span>
               </TableCell>
             </TableRow>

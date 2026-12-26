@@ -166,7 +166,8 @@ function ColorInput({
         onKeyDown={(e) => {
           if (e.key === "Enter") onBlur()
         }}
-        className="ps-sm! uppercase tabular-nums"
+        // Trang viết từ phải sang trái: dấu # vẫn đứng trước mã, mã nằm cạnh ô màu.
+        className="ps-sm! uppercase tabular-nums rtl:text-right rtl:[unicode-bidi:plaintext] rtl:placeholder:[unicode-bidi:plaintext]"
         {...aria}
       />
     </InputGroup>

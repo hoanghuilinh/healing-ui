@@ -301,7 +301,7 @@ function GanttChart({
                       aria-hidden
                       className={cn(
                         "size-4 shrink-0 text-fg-quaternary transition-transform duration-100 motion-reduce:transition-none",
-                        !isOpen && "-rotate-90"
+                        !isOpen && "-rotate-90 rtl:rotate-90"
                       )}
                     />
                     <span className="truncate">{t.name}</span>

@@ -18,8 +18,11 @@ export function TimeDemo() {
   return (
     <div className="flex w-full max-w-(--width-xs) flex-col gap-md">
       <WheelPicker aria-label="Time">
-        <WheelPickerColumn aria-label="Hour" options={HOURS} value={h} onValueChange={setH} align="right" />
-        <WheelPickerColumn aria-label="Minute" options={MINUTES} value={m} onValueChange={setM} align="center" />
+        {/* Giờ đứng bên trái phút ở mọi ngôn ngữ; AM, PM theo chiều của trang. */}
+        <div dir="ltr" className="flex min-w-0 gap-lg">
+          <WheelPickerColumn aria-label="Hour" options={HOURS} value={h} onValueChange={setH} align="right" />
+          <WheelPickerColumn aria-label="Minute" options={MINUTES} value={m} onValueChange={setM} align="center" />
+        </div>
         <WheelPickerColumn aria-label="Period" options={["AM", "PM"]} value={p} onValueChange={setP} />
       </WheelPicker>
       <p className="text-center text-sm text-tertiary" aria-live="polite">

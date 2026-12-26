@@ -4,7 +4,11 @@ import * as React from "react"
 import { Toggle as TogglePrimitive } from "@base-ui/react/toggle"
 import { Toolbar as ToolbarPrimitive } from "@base-ui/react/toolbar"
 
-import { InlineText, ONE_LINE } from "@/registry/healing/lib/inline-text"
+import {
+  asWritten,
+  InlineText,
+  ONE_LINE,
+} from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 import { buttonVariants } from "@/registry/healing/ui/button-variants"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/healing/ui/tooltip"
@@ -122,7 +126,7 @@ function ToolbarButton({
           {icon}
         </span>
       ) : null}
-      {children !== undefined ? <span className={cn(ONE_LINE, "px-xxs")}>{children}</span> : null}
+      {children !== undefined ? <span className={cn(ONE_LINE, "px-xxs")}>{asWritten(children)}</span> : null}
     </ToolbarPrimitive.Button>
   )
   if (!iconOnly || tooltip === false) return button

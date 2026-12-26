@@ -5,6 +5,7 @@ import { Autocomplete as AutocompletePrimitive } from "@base-ui/react/autocomple
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
 import { MagnifierIcon } from "@healing-icons/react"
 
+import { asWritten } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { usePortalDir } from "@/registry/healing/lib/rtl"
 import { cn } from "@/registry/healing/lib/utils"
@@ -74,7 +75,7 @@ function CommandMenuInput({ className, shortcut, ...props }: CommandMenuInputPro
         )}
         {...props}
       />
-      {shortcut && <span className="-my-xxs flex shrink-0">{shortcut}</span>}
+      {shortcut && <span dir="ltr" className="-my-xxs flex shrink-0">{shortcut}</span>}
     </AutocompletePrimitive.InputGroup>
   )
 }
@@ -152,9 +153,9 @@ function CommandMenuItem({ className, icon, description, stacked, shortcut, chil
       {icon && <span className="flex shrink-0 text-fg-quaternary">{icon}</span>}
       <span className={cn("flex min-w-0 flex-1", stacked ? "flex-col" : "items-baseline gap-sm")}>
         <span className="truncate font-medium text-primary">{children}</span>
-        {description && <span className="truncate text-tertiary">{description}</span>}
+        {description && <span className="truncate text-tertiary">{asWritten(description)}</span>}
       </span>
-      {shortcut && <span className="-my-xxs flex shrink-0 items-center gap-xs text-fg-quaternary [&_svg]:size-4">{shortcut}</span>}
+      {shortcut && <span dir="ltr" className="-my-xxs flex shrink-0 items-center gap-xs text-fg-quaternary [&_svg]:size-4">{shortcut}</span>}
     </AutocompletePrimitive.Item>
   )
 }

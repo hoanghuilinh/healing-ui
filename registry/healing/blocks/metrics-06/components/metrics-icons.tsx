@@ -90,7 +90,7 @@ export function MetricsIcons({
                   {metric.label}
                 </p>
                 <p className="text-display-2xl font-semibold text-brand-tertiary-alt tablet:text-display-lg">
-                  {metric.value}
+                  <bdi>{metric.value}</bdi>
                 </p>
               </div>
             </li>

@@ -127,7 +127,9 @@ function DefaultMedia({ variant }: { variant: Variant }) {
                   )
                 )}
                 {i === 0 ? (
-                  <span className="block text-tertiary">@oliviarhye</span>
+                  <span className="block text-tertiary">
+                    <bdi>@oliviarhye</bdi>
+                  </span>
                 ) : null}
               </p>
             </li>

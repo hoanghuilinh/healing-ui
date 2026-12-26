@@ -4,7 +4,11 @@ import * as React from "react"
 import { Tabs as TabsPrimitive } from "@base-ui/react/tabs"
 import { ChevronLeftIcon, ChevronRightIcon } from "@healing-icons/react"
 
-import { InlineText, ONE_LINE } from "@/registry/healing/lib/inline-text"
+import {
+  asWritten,
+  InlineText,
+  ONE_LINE,
+} from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { smoothScroll } from "@/registry/healing/lib/media-query"
 import { scrollRow, showInRow, useRowEdges } from "@/registry/healing/lib/scroll-row"
@@ -427,7 +431,7 @@ function TabsTrigger({ className, iconOnly, children, ...props }: TabsTriggerPro
   )
   if (props.disabled) cls = cn(withoutHover(cls), (line || filled) && NO_LINE_DISABLED)
   // Tab ngang không bao giờ hẹp lại (hàng dài thì cuộn), nên chỉ tab dọc cần dấu ba chấm.
-  const content = vertical ? <InlineText className={ONE_LINE}>{children}</InlineText> : children
+  const content = vertical ? <InlineText className={ONE_LINE}>{children}</InlineText> : asWritten(children)
 
   return (
     <TabsPrimitive.Tab

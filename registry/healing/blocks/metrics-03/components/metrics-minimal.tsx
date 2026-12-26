@@ -70,7 +70,7 @@ export function MetricsMinimal({
                   brand ? "text-primary-on-brand" : "text-primary"
                 )}
               >
-                {metric.value}
+                <bdi>{metric.value}</bdi>
               </p>
             </li>
           ))}

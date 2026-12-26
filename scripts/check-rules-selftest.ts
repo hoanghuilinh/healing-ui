@@ -1,6 +1,7 @@
 // Bài thử của check:rules: với từng module trong scripts/lib/check, cài tạm một lỗi đúng loại module đó kiểm,
 // chạy check:rules và đòi phải báo đúng dòng; rồi bỏ lời gọi từng module, chốt chặn trong check-rules.ts phải báo.
 // Mọi file thử được xoá hoặc hoàn lại kể cả khi lỗi giữa chừng.
+// Lúc viết luật mới: thêm một chữ trong tên bài để chỉ chạy bài đó, ví dụ node scripts/check-rules-selftest.ts direction.
 import { execFileSync } from "node:child_process"
 import { readFileSync, rmSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
@@ -186,6 +187,10 @@ export const E = () => <ArrowRightIcon className="size-4" />
 export const F = () => <ArrowRightIcon className="size-4 rtl:-scale-x-100" />
 export const G = () => <b className="rtl:[&_svg]:-scale-x-100"><ChevronLeftIcon /></b>
 export const H = [{ icon: ChevronLeftIcon }, { icon: PlusIcon }]
+export const I = () => <i className="hover:shadow-[inset_2px_0_0_red] -translate-x-4 origin-top-left" />
+export const J = () => <i className="rtl:rotate-90 tablet:-rotate-90 rotate-90" />
+export const K = () => <i className="shadow-[inset_-3px_0_0_red] rtl:shadow-[inset_3px_0_0_red] translate-x-2 rtl:-translate-x-2" />
+export const L = () => <i className="shadow-[1px_2px_3px_red] -translate-x-1/2 rtl:text-right" />
 `,
     expect: [
       "_selftest.tsx:2  [direction]  class cứng trái phải: pl-md (dùng ps-md)",
@@ -196,8 +201,13 @@ export const H = [{ icon: ChevronLeftIcon }, { icon: PlusIcon }]
       "_selftest.tsx:3  [direction]  class cứng trái phải: border-r-2 (dùng border-e-2)",
       "_selftest.tsx:6  [direction]  icon chỉ hướng chưa lật: ArrowRightIcon",
       "_selftest.tsx:9  [direction]  icon chỉ hướng truyền như component: ChevronLeftIcon",
+      "_selftest.tsx:10  [direction]  class theo chiều ngang chưa có bản soi gương: hover:shadow-[inset_2px_0_0_red] (thêm rtl:shadow-[inset_-2px_0_0_red])",
+      "_selftest.tsx:10  [direction]  class theo chiều ngang chưa có bản soi gương: -translate-x-4 (thêm rtl:translate-x-4)",
+      "_selftest.tsx:10  [direction]  class theo chiều ngang chưa có bản soi gương: origin-top-left (thêm rtl:origin-top-right)",
+      "_selftest.tsx:11  [direction]  class theo chiều ngang chưa có bản soi gương: tablet:-rotate-90 (thêm rtl:rotate-90)",
+      "_selftest.tsx:11  [direction]  class theo chiều ngang chưa có bản soi gương: rotate-90 (thêm rtl:-rotate-90)",
     ],
-    reject: ["_selftest.tsx:4  [direction]", "_selftest.tsx:5  [direction]", "_selftest.tsx:7  [direction]", "_selftest.tsx:8  [direction]", "KEEP thừa"],
+    reject: ["_selftest.tsx:12  [direction]", "_selftest.tsx:13  [direction]", "_selftest.tsx:4  [direction]", "_selftest.tsx:5  [direction]", "_selftest.tsx:7  [direction]", "_selftest.tsx:8  [direction]", "KEEP thừa"],
   },
   {
     name: "registry-files: file phát hành chưa có trong registry.json",
@@ -297,7 +307,11 @@ if (base.code !== 0) {
   process.exit(1)
 }
 
-for (const c of CASES) {
+const only = process.argv[2]
+const cases = CASES.filter((c) => !only || c.name.includes(only))
+if (cases.length === 0) fail(`không có bài nào tên chứa "${only}"`)
+
+for (const c of cases) {
   const path = join(ROOT, c.file)
   const before = c.prepend || c.append ? readFileSync(path, "utf8") : null
   writeFileSync(path, before === null ? (c.content ?? "") : `${c.prepend ?? ""}${before}${c.append ?? ""}`)
@@ -318,7 +332,7 @@ const original = readFileSync(SCRIPT, "utf8")
 const listLine = original.match(/const CHECKS: Check\[\] = \[(.*)\]/)
 if (!listLine) {
   fail("không tìm thấy dòng CHECKS trong check-rules.ts")
-} else {
+} else if (!only) {
   for (const name of listLine[1].split(",").map((s) => s.trim())) {
     const rest = listLine[1]
       .split(",")

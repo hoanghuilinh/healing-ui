@@ -6,7 +6,11 @@ import { CheckIcon, ChevronDownIcon, CircleWarningIcon, MagnifierIcon, XmarkIcon
 
 import { toElement } from "@/registry/healing/lib/element"
 import { FieldSide } from "@/registry/healing/lib/field-scope"
-import { InlineText, splitLeading } from "@/registry/healing/lib/inline-text"
+import {
+  asWritten,
+  InlineText,
+  splitLeading,
+} from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { usePortalDir } from "@/registry/healing/lib/rtl"
 import { cn } from "@/registry/healing/lib/utils"
@@ -135,7 +139,7 @@ function ComboboxValue({ max, ...props }: ComboboxValueProps) {
             {rest.length > 0 ? (
               <>
                 <span aria-hidden="true" className="shrink-0 font-normal text-tertiary">
-                  +{rest.length}
+                  {asWritten(`+${rest.length}`)}
                 </span>
                 <span className="sr-only">, {rest.join(", ")}</span>
               </>
@@ -180,11 +184,11 @@ function ComboboxTrigger({ className, children, render, ...props }: ComboboxTrig
       <span
         data-slot="combobox-trigger-value"
         className={cn(
-          "min-w-0 flex-1 truncate font-medium has-[>*]:flex has-[>*]:items-center has-[>*]:gap-md [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
+          "min-w-0 flex-1 truncate font-medium has-[>:not(bdi)]:flex has-[>:not(bdi)]:items-center has-[>:not(bdi)]:gap-md [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
           "group-data-placeholder/combobox-trigger:font-normal group-data-placeholder/combobox-trigger:text-placeholder"
         )}
       >
-        {children}
+        {asWritten(children)}
       </span>
       <CircleWarningIcon
         aria-hidden="true"
@@ -423,7 +427,7 @@ function ComboboxChip({ className, children, avatar, showRemove = true, removeLa
           {avatar}
         </span>
       ) : null}
-      <span data-slot="combobox-chip-label" title={text} className="max-w-40 min-w-0 truncate">
+      <span data-slot="combobox-chip-label" title={text} dir="auto" className="max-w-40 min-w-0 truncate">
         {children}
       </span>
       {showRemove ? (
@@ -607,7 +611,7 @@ function ComboboxItem({ className, children, description, indicator = "check", .
         </span>
         {description != null ? (
           <span data-slot="combobox-item-description" className="max-w-full min-w-0 text-tertiary">
-            {description}
+            {asWritten(description)}
           </span>
         ) : null}
       </span>

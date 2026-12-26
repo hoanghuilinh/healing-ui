@@ -1,7 +1,7 @@
 import * as React from "react"
 import { XmarkIcon } from "@healing-icons/react"
 
-import { ONE_LINE } from "@/registry/healing/lib/inline-text"
+import { asWritten, ONE_LINE } from "@/registry/healing/lib/inline-text"
 import { LabelText } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonRoot } from "@/registry/healing/ui/button-root"
@@ -194,7 +194,9 @@ function Badge({
       {slot === "icon-leading" || slot === "only" ? icon(iconLeading) : null}
       {slot === "country" ? media(flag, "badge-flag") : null}
       {slot === "avatar" ? media(avatar, "badge-avatar") : null}
-      {iconOnly ? null : <span className={ONE_LINE}>{children}</span>}
+      {iconOnly ? null : (
+        <span className={ONE_LINE}>{asWritten(children)}</span>
+      )}
       {slot === "icon-trailing" ? icon(iconTrailing) : null}
       {slot === "x-close" ? (
         <ButtonRoot

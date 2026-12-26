@@ -7,6 +7,7 @@ import {
   ChevronExpandYIcon,
 } from "@healing-icons/react"
 
+import { asWritten } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { CheckboxSizeContext } from "@/registry/healing/ui/checkbox"
@@ -227,7 +228,7 @@ type TableCellProps = React.ComponentProps<"td"> & {
 }
 
 /** Ô dữ liệu: Text sm text-primary, lề ngang 16, kẻ dưới border-secondary. Cột số: className="text-end tabular-nums". */
-function TableCell({ className, rowHeader = false, ...props }: TableCellProps) {
+function TableCell({ className, rowHeader = false, children, ...props }: TableCellProps) {
   const { size } = React.useContext(TableContext)
   const Cell = rowHeader ? "th" : "td"
   return (
@@ -244,7 +245,9 @@ function TableCell({ className, rowHeader = false, ...props }: TableCellProps) {
         className
       )}
       {...props}
-    />
+    >
+      {asWritten(children)}
+    </Cell>
   )
 }
 

@@ -1,7 +1,7 @@
 import * as React from "react"
 import { ExternalLinkIcon } from "@healing-icons/react"
 
-import { SHARE_ROW } from "@/registry/healing/lib/inline-text"
+import { asWritten, SHARE_ROW } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonRoot } from "@/registry/healing/ui/button-root"
 import {
@@ -130,6 +130,7 @@ function BarList({
                     href={item.href}
                     target={item.target}
                     rel={external ? "noreferrer" : undefined}
+                    dir="auto"
                     className={HIT}
                   >
                     {item.name}
@@ -140,12 +141,15 @@ function BarList({
                 ) : onValueChange ? (
                   <ButtonRoot
                     onClick={() => onValueChange(item)}
+                    dir="auto"
                     className={HIT}
                   >
                     {item.name}
                   </ButtonRoot>
                 ) : (
-                  <span className="truncate">{item.name}</span>
+                  <span dir="auto" className="truncate">
+                    {item.name}
+                  </span>
                 )}
                 {external && (
                   <ExternalLinkIcon
@@ -155,7 +159,7 @@ function BarList({
                 )}
               </span>
               <span className="text-end font-medium text-primary tabular-nums">
-                {format(item.value)}
+                {asWritten(format(item.value))}
               </span>
             </li>
           )

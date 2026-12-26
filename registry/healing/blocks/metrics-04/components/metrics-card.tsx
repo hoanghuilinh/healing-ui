@@ -93,7 +93,7 @@ export function MetricsCard({
                   brand ? "text-primary-on-brand" : "text-brand-tertiary-alt"
                 )}
               >
-                {metric.value}
+                <bdi>{metric.value}</bdi>
               </p>
             </li>
           ))}

@@ -4,7 +4,11 @@ import * as React from "react"
 import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 
-import { InlineText, ONE_LINE, SHARE_ROW } from "@/registry/healing/lib/inline-text"
+import {
+  InlineText,
+  ONE_LINE,
+  SHARE_ROW,
+} from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonRoot, type ButtonRootProps } from "@/registry/healing/ui/button-root"
 

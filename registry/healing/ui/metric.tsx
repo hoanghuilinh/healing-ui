@@ -9,6 +9,7 @@ import {
   ArrowUpRightIcon,
 } from "@healing-icons/react"
 
+import { asWritten } from "@/registry/healing/lib/inline-text"
 import { LabelText } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
@@ -140,7 +141,7 @@ function MetricTrend({
           </LabelText>{" "}
         </span>
         {/* Chữ số thường như Figma (100% rộng 37); tabular làm ô rộng hơn. */}
-        <span className="min-w-0">{value}</span>
+        <span className="min-w-0">{asWritten(value)}</span>
       </span>
       {comparison && (
         <span

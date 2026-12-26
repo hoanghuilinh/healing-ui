@@ -116,7 +116,7 @@ function Tag({
           {icon}
         </span>
       ) : null}
-      <span data-slot="tag-label" title={text} className={cn("min-w-0 truncate", s.maxW)}>
+      <span data-slot="tag-label" title={text} dir="auto" className={cn("min-w-0 truncate", s.maxW)}>
         {children}
       </span>
       {count != null ? (

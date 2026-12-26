@@ -6,7 +6,7 @@ import { ChevronDownIcon } from "@healing-icons/react"
 
 import { DEFAULT_COLOR, normalizeHex } from "@/registry/healing/lib/color"
 import { FieldOwner, type FieldLink } from "@/registry/healing/lib/field-scope"
-import { ONE_LINE } from "@/registry/healing/lib/inline-text"
+import { asWritten, ONE_LINE } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { usePortalDir } from "@/registry/healing/lib/rtl"
 import { cn } from "@/registry/healing/lib/utils"
@@ -175,7 +175,7 @@ function PickerPopoverParts({
             </span>
           ) : (
             <span id={valueId} className="min-w-0 flex-1 truncate text-start">
-              {shown}
+              {asWritten(shown)}
             </span>
           )}
           {trigger === "button" ? <ChevronDownIcon aria-hidden className="size-4 text-fg-quaternary" /> : null}

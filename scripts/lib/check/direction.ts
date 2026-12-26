@@ -30,6 +30,26 @@ const SIDES: [RegExp, string][] = [
   [/^(rounded|border)-l(?=-|!?$)/, "$1-s"],
   [/^(rounded|border)-r(?=-|!?$)/, "$1-e"],
 ]
+/**
+ * Class có dấu theo chiều ngang mà Tailwind không có bản theo hướng chữ: đường kẻ vẽ bằng bóng ở một bên (inset_2px_0_0; bóng đổ mờ là
+ * ánh sáng, không lật), dịch ngang, xoay 90 độ, gốc phóng, nền chuyển màu. Trả về class soi gương; cùng tệp phải có class đó sau rtl:.
+ */
+function mirrored(utility: string): string | undefined {
+  const important = utility.endsWith("!") ? "!" : ""
+  const name = important ? utility.slice(0, -1) : utility
+  const shadow = /^shadow-\[(.*)\]$/.exec(name)
+  if (shadow) {
+    const flipped = shadow[1]!.replace(/(^|,)((?:inset_)?)(-?)([\d.]+)(?=(?:px|rem)?_0(?:px)?_0(?:px)?_)/g, (all, start, inset, minus, x) =>
+      Number(x) ? `${start}${inset}${minus ? "" : "-"}${x}` : all
+    )
+    return flipped === shadow[1] ? undefined : `shadow-[${flipped}]${important}`
+  }
+  const signed = /^(-?)(translate-x-(?!1\/2$|0$)\S+|rotate-90)$/.exec(name)
+  if (signed) return `${signed[1] ? "" : "-"}${signed[2]}${important}`
+  const aimed = /^(origin-(?:top-|bottom-)?|bg-linear-to-[tb]?)(left|right|l|r)$/.exec(name)
+  if (aimed) return `${aimed[1]}${{ left: "right", right: "left", l: "r", r: "l" }[aimed[2]!]}${important}`
+}
+
 /** Class chọn theo cạnh vật lý của khung nổi, hay theo chiều trượt của Navigation menu: Base UI báo trái phải thật. */
 const BY_SIDE = /side=(left|right)|activation-direction/
 
@@ -55,19 +75,29 @@ const KEEP: Record<string, string[]> = {
   "tree-view.tsx": ["left-0"],
   "fill-view.tsx": ["left-1/2"],
   // Biểu đồ, trình phát, hình tệp nằm trong khung dir="ltr" hoặc là hình vẽ.
-  "scatter-chart.tsx": ["right-full", "right-0", "pr-md"],
+  "scatter-chart.tsx": ["right-full", "right-0", "pr-md", "-translate-x-full"],
   "sankey-chart.tsx": ["left-full", "right-full", "pl-md", "pl-sm", "pr-md", "text-left", "text-right"],
-  "video-player.tsx": ["left-0", "left-1/2", "pr-0", "pr-md"],
+  "video-player.tsx": ["left-0", "left-1/2", "pr-0", "pr-md", "origin-top-left"],
+  "code-block.tsx": ["bg-linear-to-l"],
   "file-type-icon.tsx": ["left-px"],
   "contact-world-map.tsx": ["-ml-5"],
+  // Vòng tròn bắt đầu từ 12 giờ, đi theo chiều kim đồng hồ ở mọi ngôn ngữ.
+  "activity-gauge.tsx": ["-rotate-90"],
+  "chart-card.tsx": ["-rotate-90"],
+  "chart-mockup.tsx": ["-rotate-90"],
   // Mũi tên của khung nổi là hình vuông xoay 45 độ, hai cạnh có viền không đổi theo hướng chữ.
   "popover.tsx": ["border-l", "border-r"],
   "tour.tsx": ["border-l", "border-r"],
   // side là trái, phải thật do nơi dùng chọn.
-  "drawer.tsx": ["border-l", "border-r"],
+  "drawer.tsx": [
+    "border-l",
+    "border-r",
+    "shadow-[32px_0_0_var(--color-bg-primary),var(--shadow-xl)]",
+    "shadow-[-32px_0_0_var(--color-bg-primary),var(--shadow-xl)]",
+  ],
   // Cả cụm hình lật một lần ở khung ngoài (rtl:-scale-x-100).
   "angled-edge.tsx": ["left-[calc(50%-601.5px)]"],
-  "blog-post-featured.tsx": ["left-[-42px]"],
+  "blog-post-featured.tsx": ["left-[-42px]", "origin-top-left"],
 }
 /** Icon giữ hướng: phím mũi tên trên bàn phím, chiều tăng giảm của số liệu, cạnh trái phải thật của bảng chia cột. */
 const KEEP_ICONS = new Set(["kbd.tsx", "metric.tsx", "resizable.tsx"])
@@ -111,14 +141,29 @@ export const check: Check = {
         report(`${relative(root, file)}:${line + 1}  [direction]  ${what}`)
       }
 
+      /** Class có dấu theo chiều ngang, và mọi class rtl: của tệp, để ghép cặp sau khi đọc hết tệp. */
+      const signed: { node: ts.Node; token: string; variants: string[]; utility: string; want: string }[] = []
+      const flips = new Set<string>()
+      const key = (variants: string[], utility: string) => [...variants].sort().join(":") + " " + utility
+
       const visit = (node: ts.Node) => {
         if (ts.isStringLiteralLike(node) || ts.isTemplateHead(node) || ts.isTemplateMiddle(node) || ts.isTemplateTail(node)) {
           // Canh giữa bằng left-1/2 và dịch lại nửa bề rộng: hai chiều như nhau.
           const centred = /translate(-x)?-1\/2/.test(node.text)
+          // Phần tử có dir="auto" canh theo chữ của nó, nên phải ghi cả hai cạnh thật của trang.
+          const pinned = /(^|\s)text-left\s(.*\s)?rtl:text-right(\s|$)/.test(node.text)
           for (const token of node.text.split(/\s+/)) {
             const [variants, utility] = splitVariants(token)
             if (variants.some((v) => BY_SIDE.test(v))) continue
             if (centred && /^-?(left|right)-1\/2$/.test(utility)) continue
+            if (pinned && token === "text-left") continue
+            if (variants.includes("rtl")) {
+              flips.add(key(variants.filter((v) => v !== "rtl"), utility))
+              // Ô có unicode-bidi: plaintext canh theo chữ gõ vào, text-start không còn là đầu dòng của trang.
+              if (/^text-(left|right)!?$/.test(utility)) continue
+            }
+            const want = mirrored(utility)
+            if (want && !variants.includes("rtl")) signed.push({ node, token, variants, utility, want })
             const side = SIDES.find(([from]) => from.test(utility))
             if (!side) continue
             if (KEEP[name]?.includes(utility)) unused.delete(`${name} ${utility}`)
@@ -142,6 +187,10 @@ export const check: Check = {
         ts.forEachChild(node, visit)
       }
       visit(source)
+      for (const { node, token, variants, utility, want } of signed) {
+        if (KEEP[name]?.includes(utility)) unused.delete(`${name} ${utility}`)
+        else if (!flips.has(key(variants, want))) say(node, `class theo chiều ngang chưa có bản soi gương: ${token} (thêm rtl:${want})`)
+      }
     }
     for (const entry of unused) report(`scripts/lib/check/direction.ts  [direction]  KEEP thừa, mã không còn dùng: ${entry}`)
   },

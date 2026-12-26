@@ -10,6 +10,7 @@ import {
 } from "@healing-icons/react"
 
 import { isLinkElement } from "@/registry/healing/lib/element"
+import { OWN_NAME } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonRoot } from "@/registry/healing/ui/button-root"
@@ -260,13 +261,14 @@ function Attachment({
         <span className="flex min-w-0 flex-1 flex-col">
           <span
             data-slot="attachment-name"
-            className="truncate text-sm font-medium text-primary"
+            dir="auto"
+            className={cn(OWN_NAME, "text-sm font-medium text-primary")}
           >
             {opener && !image ? (
               <Opener
                 render={opener}
                 label={openName}
-                className="block max-w-full truncate text-start after:absolute after:inset-0 after:z-1 after:rounded-xl"
+                className="block max-w-full truncate [text-align:inherit] after:absolute after:inset-0 after:z-1 after:rounded-xl"
               >
                 {name}
               </Opener>

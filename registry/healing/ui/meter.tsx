@@ -3,6 +3,7 @@
 import * as React from "react"
 import { Meter as MeterPrimitive } from "@base-ui/react/meter"
 
+import { asWritten } from "@/registry/healing/lib/inline-text"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
@@ -201,7 +202,7 @@ function Meter({
         data-slot="meter-value"
         className={cn("font-medium text-secondary tabular-nums", text)}
       >
-        {(formatted) => valueText ?? formatted}
+        {(formatted) => asWritten(valueText ?? formatted)}
       </MeterPrimitive.Value>
     )
     const track = (
@@ -455,7 +456,7 @@ function Meter({
           data-slot="meter-value"
           className={cn("font-semibold text-primary tabular-nums", g.value)}
         >
-          {(formatted) => valueText ?? formatted}
+          {(formatted) => asWritten(valueText ?? formatted)}
         </MeterPrimitive.Value>
       </div>
     </MeterPrimitive.Root>

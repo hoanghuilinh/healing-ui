@@ -130,7 +130,8 @@ export function PhoneDemo({ size = "md" }: { size?: "xs" | "sm" | "md" | "lg" })
   return (
     <div className="flex max-w-80 flex-col gap-sm">
       <Label htmlFor={`phone-${size}`}>Số điện thoại</Label>
-      <InputGroup size={size}>
+      {/* Số điện thoại đọc từ trái sang phải ở mọi ngôn ngữ, mã nước đứng trước số. */}
+      <InputGroup dir="ltr" size={size}>
         <InputGroupAddon>
           <Select
             size={size}

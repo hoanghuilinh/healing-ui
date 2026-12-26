@@ -2,7 +2,11 @@
 
 import * as React from "react"
 
-import { InlineText, ONE_LINE } from "@/registry/healing/lib/inline-text"
+import {
+  InlineText,
+  ONE_LINE,
+  OWN_NAME,
+} from "@/registry/healing/lib/inline-text"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { useScrollFocus } from "@/registry/healing/lib/scroll-focus"
 import { useNow, useToday } from "@/registry/healing/lib/today"
@@ -266,14 +270,29 @@ function ResourceSchedule({
               >
                 {r.avatar ? <span className="shrink-0">{r.avatar}</span> : null}
                 <span className="flex min-w-0 flex-col max-desktop:max-w-full max-desktop:items-center">
-                  <span className="truncate text-sm font-medium text-primary max-desktop:hidden">
+                  <span
+                    dir="auto"
+                    className={cn(
+                      OWN_NAME,
+                      "text-sm font-medium text-primary max-desktop:hidden"
+                    )}
+                  >
                     {r.name}
                   </span>
-                  <span className="max-w-full truncate text-xs font-medium text-secondary desktop:hidden">
+                  <span
+                    dir="auto"
+                    className="max-w-full truncate text-xs font-medium text-secondary desktop:hidden"
+                  >
                     {r.shortName ?? r.name}
                   </span>
                   {r.description ? (
-                    <span className="truncate text-xs text-tertiary max-desktop:hidden">
+                    <span
+                      dir="auto"
+                      className={cn(
+                        OWN_NAME,
+                        "text-xs text-tertiary max-desktop:hidden"
+                      )}
+                    >
                       {r.description}
                     </span>
                   ) : null}

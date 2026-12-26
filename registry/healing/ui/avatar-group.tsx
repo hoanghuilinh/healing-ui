@@ -3,6 +3,7 @@
 import * as React from "react"
 import { PlusIcon } from "@healing-icons/react"
 
+import { asWritten } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { Avatar, AvatarFallback, AvatarGroupContext } from "@/registry/healing/ui/avatar"
@@ -86,11 +87,11 @@ function AvatarGroupCount({ className, label, children, ...props }: AvatarGroupC
   const { size, variant } = React.useContext(GroupContext)
   const content = label ? (
     <>
-      <span aria-hidden="true">{children}</span>
+      <span aria-hidden="true">{asWritten(children)}</span>
       <span className="sr-only">{label}</span>
     </>
   ) : (
-    children
+    asWritten(children)
   )
   if (variant === "compact") {
     return (
