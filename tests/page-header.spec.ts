@@ -1,5 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 
+import { background, token } from "./colors"
+
 // Page header (docs/mapping/page-header.md): đo theo Figma Page header, Section header; nút xuống dưới chữ ở màn hẹp.
 // Ảnh bìa, ô tìm, xếp giữa: trang thử /review/page-header.
 
@@ -55,11 +57,20 @@ test("ảnh bìa trên máy tính: số đo theo Figma", async ({ page }) => {
 
   for (const name of ["banner", "banner centered", "banner avatar", "banner avatar centered"]) {
     const root = kind(page, name)
+    await root.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }))
     const frame = await box(root)
     const cover = await box(slot(root, "cover"))
     expect(cover, name).toMatchObject({ x: 4, y: frame.y + 4, width: 1432, height: 240 })
     await expect(slot(root, "cover")).toHaveCSS("border-radius", "12px")
     await expect(slot(root, "cover").locator("img")).toHaveCSS("object-fit", "cover")
+    // Ảnh chưa tải xong thì thấy nền xám; ảnh bị cắt theo góc bo, góc khung không còn là ảnh.
+    expect(await background(slot(root, "cover")), name).toBe(await token(page, "--color-bg-tertiary"))
+    const corner = await slot(root, "cover").evaluate((el) => {
+      const { x, y } = el.getBoundingClientRect()
+      const at = (d: number) => el.contains(document.elementFromPoint(x + d, y + d))
+      return [at(1), at(8)]
+    })
+    expect(corner, name).toEqual([false, true])
     // Phần dưới rộng tối đa 1280, lề 20.
     const content = await box(slot(root, "content"))
     expect(content, name).toMatchObject({ x: 100, width: 1240, y: cover.bottom })
@@ -195,6 +206,35 @@ test("ảnh bìa màn 320, 360: link dài không đè lên ảnh bìa, không ch
       expect((await box(slot(root, "text"))).y, name).toBeGreaterThanOrEqual(photo.bottom + 16)
     }
   }
+})
+
+test("ảnh bìa màn hẹp: link rất dài xuống dòng cạnh ảnh, ảnh đứng yên; tiêu đề ngắn vẫn nằm dưới ảnh", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 900 })
+  await page.goto(REVIEW)
+  await page.waitForLoadState("networkidle")
+  for (const [name, x] of [
+    ["banner avatar long link", 16],
+    ["banner avatar centered long link", 112],
+  ] as const) {
+    const root = kind(page, name)
+    const photo = await box(slot(root, "avatar"))
+    expect(photo.x, name).toBe(x)
+    const link = await box(back(root))
+    expect(link.y, name).toBeGreaterThanOrEqual((await box(slot(root, "cover"))).bottom)
+    expect(link.y, name).toBeLessThan(photo.bottom)
+    expect(link.x, name).toBeGreaterThanOrEqual(16)
+    expect(link.right, name).toBeLessThanOrEqual(304)
+    expect(Math.max(photo.x - link.right, link.x - photo.right), name).toBeGreaterThanOrEqual(8)
+  }
+  const short = kind(page, "banner avatar short")
+  expect(await box(slot(short, "text"))).toMatchObject({ x: 16, y: (await box(slot(short, "avatar"))).bottom + 16 })
+
+  // Khung hẹp hơn hàng nút (cột bên, cửa sổ chia đôi): nút xuống hàng thứ hai vẫn ở giữa.
+  await page.setViewportSize({ width: 280, height: 900 })
+  const buttons = slot(kind(page, "banner avatar centered"), "actions").getByRole("button")
+  const [first, last] = [await box(buttons.first()), await box(buttons.last())]
+  expect(last.y).toBeGreaterThan(first.y)
+  expect(last.x + last.width / 2).toBeCloseTo(140, 0)
 })
 
 test("xếp giữa không có ảnh bìa: breadcrumb, ảnh, chữ, nút, ô tìm theo cột", async ({ page }) => {

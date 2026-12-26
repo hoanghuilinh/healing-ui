@@ -40,6 +40,17 @@ const ITEMS: ChartLegendItem[] = NAMES.map((label, i) => ({
   color: `var(--color-chart-${i + 1})`,
 }))
 
+/** Mục đầu dài hơn cả khung. */
+const LONG: ChartLegendItem[] = [
+  {
+    key: "long",
+    label:
+      "Western Europe, including the United Kingdom, Ireland and the Nordic countries",
+    color: "var(--color-chart-1)",
+  },
+  ...ITEMS.slice(0, 2),
+]
+
 function Legend({
   items = ITEMS,
   ...props
@@ -60,9 +71,9 @@ function Legend({
   )
 }
 
-function Months() {
+function Months({ open = 1 }: { open?: number }) {
   return (
-    <Tabs defaultValue="m1">
+    <Tabs defaultValue={`m${open}`}>
       <TabsList aria-label="Months" type="line" scrollButtons>
         {Array.from({ length: 12 }, (_, i) => (
           <TabsTrigger key={i} value={`m${i + 1}`}>
@@ -70,7 +81,7 @@ function Months() {
           </TabsTrigger>
         ))}
       </TabsList>
-      <TabsContent value="m1">First month</TabsContent>
+      <TabsContent value={`m${open}`}>Details</TabsContent>
     </Tabs>
   )
 }
@@ -124,19 +135,8 @@ const CASES: Record<string, React.ReactNode> = {
   growing: <Growing />,
   vertical: <Legend orientation="vertical" />,
   wraps: <Legend scrollButtons={false} />,
-  "long name": (
-    <Legend
-      items={[
-        {
-          key: "long",
-          label:
-            "Western Europe, including the United Kingdom, Ireland and the Nordic countries",
-          color: "var(--color-chart-1)",
-        },
-        ...ITEMS.slice(0, 2),
-      ]}
-    />
-  ),
+  "long name": <Legend items={LONG} />,
+  "wraps long name": <Legend scrollButtons={false} items={LONG} />,
   values: (
     <Legend
       onToggle={undefined}
@@ -144,6 +144,7 @@ const CASES: Record<string, React.ReactNode> = {
     />
   ),
   tabs: <Months />,
+  "tabs last": <Months open={12} />,
   custom: <Custom />,
   "custom row": <Custom scrollButtons />,
   scatter: (

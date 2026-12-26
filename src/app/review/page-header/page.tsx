@@ -48,6 +48,13 @@ const TRAIL = (
   </>
 )
 
+const LONG_LINK = (
+  <Link size="xs" hierarchy="gray" href="#home">
+    <ArrowLeftIcon aria-hidden />
+    Back to all members of the Donaudampfschifffahrtsgesellschaft
+  </Link>
+)
+
 const ACTIONS = (
   <>
     <Button size="sm" hierarchy="secondary">
@@ -110,6 +117,22 @@ const CASES: Record<string, React.ReactNode> = {
   "banner avatar": <PageHeader {...TEXT} cover={COVER} avatar={PHOTO} />,
   "banner avatar centered": (
     <PageHeader {...TEXT} cover={COVER} avatar={PHOTO} align="center" />
+  ),
+  // Tiêu đề một chữ, không breadcrumb: chữ vẫn xuống dưới ảnh ở màn hẹp, không chen lên cạnh ảnh.
+  "banner avatar short": (
+    <PageHeader titleAs="div" title="Olivia" cover={COVER} avatar={PHOTO} />
+  ),
+  "banner avatar long link": (
+    <PageHeader {...TEXT} breadcrumb={LONG_LINK} cover={COVER} avatar={PHOTO} />
+  ),
+  "banner avatar centered long link": (
+    <PageHeader
+      {...TEXT}
+      breadcrumb={LONG_LINK}
+      cover={COVER}
+      avatar={PHOTO}
+      align="center"
+    />
   ),
   "banner bare": (
     <PageHeader

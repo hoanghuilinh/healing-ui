@@ -100,7 +100,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
   - **Avatar** thêm `ring`: vành nền trang và bóng quanh ảnh tròn, tách ảnh khỏi ảnh bìa.
 - **File upload**: `FileUploadItem` thêm `onReplace` (kèm `accept`), nút chọn tệp khác mà không phải xoá tệp cũ. Dùng cho chỗ chỉ nhận một tệp.
 - **Biểu đồ nhiều chuỗi**: `scrollLegend` giữ chú thích trên một dòng, cuộn ngang, có nút lùi và tới. Mặc định vẫn xuống dòng. Tự ghép chú thích thì dùng `scrollButtons` của `ChartLegendList`, `ChartLegendContent`.
-- **Tabs** trong trang viết từ phải sang trái: `scrollButtons` cuộn đúng hướng, mũi tên quay đúng chiều. Trước đây nút bấm không cuộn. Kiểu `line`: chữ xuống 1 px cho đúng Figma.
+- **Tabs** trong trang viết từ phải sang trái: `scrollButtons` cuộn đúng hướng, mũi tên quay đúng chiều. Trước đây nút bấm không cuộn. Kiểu `line`: chữ xuống 1 px cho đúng Figma. Có `scrollButtons` mà mở trang ở tab cuối thì tab đó hiện trọn, trước đây khuất một phần sau nút cuộn.
 - **Docs**:
   - Nút "Xem mã" ở mỗi ví dụ. Đoạn mã nào cũng đủ import, chép vào là chạy.
   - Cho trợ lý AI: mọi trang có bản Markdown (thêm `.md` vào cuối đường dẫn), mục lục [llms.txt](https://healing-ui.vercel.app/llms.txt), cách nối registry qua MCP ở trang [AI assistants](https://healing-ui.vercel.app/docs/ai-assistants).

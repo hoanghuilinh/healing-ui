@@ -99,33 +99,40 @@ type CartesianChartProps = Omit<React.ComponentProps<"figure">, "children"> &
     chartClassName?: string
   }
 
-/** Khoá của CartesianChartProps: bỏ ra để phần còn lại là thuộc tính HTML của <figure>. */
-const OWN = new Set([
-  "label",
-  "data",
-  "index",
-  "config",
-  "valueFormatter",
-  "showLegend",
-  "interactiveLegend",
-  "scrollLegend",
-  "showXAxis",
-  "showYAxis",
-  "showGridLines",
-  "showTooltip",
-  "xAxisLabel",
-  "yAxisLabel",
-  "yAxisWidth",
-  "referenceLine",
-  "annotation",
-  "highlight",
-  "showDataLabels",
-  "animate",
-  "chartClassName",
-  "className",
-  "locale",
-  "labels",
-])
+/**
+ * Prop riêng của biểu đồ: bỏ ra để phần còn lại là thuộc tính HTML của <figure>. Thêm prop vào CartesianChartProps mà quên ở
+ * đây thì TypeScript báo thiếu khoá.
+ */
+const OWN: Record<
+  | Exclude<keyof CartesianChartProps, keyof React.ComponentProps<"figure">>
+  | "className",
+  true
+> = {
+  label: true,
+  data: true,
+  index: true,
+  config: true,
+  valueFormatter: true,
+  showLegend: true,
+  interactiveLegend: true,
+  scrollLegend: true,
+  showXAxis: true,
+  showYAxis: true,
+  showGridLines: true,
+  showTooltip: true,
+  xAxisLabel: true,
+  yAxisLabel: true,
+  yAxisWidth: true,
+  referenceLine: true,
+  annotation: true,
+  highlight: true,
+  showDataLabels: true,
+  animate: true,
+  chartClassName: true,
+  className: true,
+  locale: true,
+  labels: true,
+}
 
 const rowText = (value: unknown) => (value == null ? "" : String(value))
 const rowNumber = (row: Datum, key: string) => {
@@ -674,7 +681,7 @@ function CartesianFrame({
     className,
   } = chart
   const figureProps = Object.fromEntries(
-    Object.entries(chart).filter(([key]) => !OWN.has(key))
+    Object.entries(chart).filter(([key]) => !(key in OWN))
   )
   const text = useChartText(chart)
   const format = valueFormatter ?? text.number

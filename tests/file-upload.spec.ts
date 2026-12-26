@@ -116,4 +116,10 @@ test("file upload: nút thay tệp mở hộp chọn tệp, nhận tệp mới, 
   await page.goto("/review/long-text")
   const named = page.locator("[data-slot=file-upload-item]").first().getByRole("button", { name: "Đổi tệp", exact: true })
   await expect(named).toBeVisible()
+
+  // Không có nút nào thì chữ rộng tới đệm 16 của dòng, không chừa chỗ trống cho nút.
+  const bare = page.locator("[data-slot=file-upload-item]").nth(1)
+  await expect(bare.getByRole("button")).toHaveCount(0)
+  const [frame, inner] = [(await bare.boundingBox())!, (await bare.locator("> span").nth(1).boundingBox())!]
+  expect(frame.x + frame.width - (inner.x + inner.width)).toBe(16)
 })

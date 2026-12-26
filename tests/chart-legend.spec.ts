@@ -55,6 +55,10 @@ test("một hàng cao 24, hai nút 24 ở cuối hàng; không đặt thì xuố
   expect(one.x - (await rect(row(root))).right).toBe(2)
   const first = await rect(root.getByRole("listitem").first())
   expect(first.x).toBe(frame.x)
+  const second = await rect(root.getByRole("listitem").nth(1))
+  expect(second.x - first.right).toBe(2)
+  // Firefox ẩn thanh cuộn bằng thuộc tính này, Safari trước 18.2 bằng ::-webkit-scrollbar.
+  await expect(row(root)).toHaveCSS("scrollbar-width", "none")
 
   const wraps = await rect(
     box(page, "wraps ltr").locator("[data-slot=chart-legend]")
@@ -244,6 +248,34 @@ test("rtl là hình soi gương của ltr, mũi tên cũng lật", async ({ page
     }
 })
 
+test("mở trang ở tab cuối: hàng đứng sẵn ở đó, không trượt đi trước mắt người xem", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const scrollBy = Element.prototype.scrollBy
+    Element.prototype.scrollBy = function (options?: ScrollToOptions | number) {
+      const { behavior } = options as ScrollToOptions
+      const seen = document.documentElement.dataset
+      if (this.getAttribute("role") === "tablist")
+        seen.scrolls = `${seen.scrolls ?? ""} ${behavior}`.trim()
+      Reflect.apply(scrollBy, this, [options])
+    }
+  })
+  await page.reload()
+  await hydrated(page)
+  const root = box(page, "tabs last ltr")
+  const [tab, list] = [
+    await rect(root.getByRole("tab", { selected: true })),
+    await rect(root.getByRole("tablist")),
+  ]
+  expect(tab.x).toBeGreaterThanOrEqual(list.x)
+  expect(tab.right).toBeLessThanOrEqual(list.right + 1)
+  await expect(page.locator("html")).toHaveAttribute(
+    "data-scrolls",
+    /^instant( instant)*$/
+  )
+})
+
 test("vừa khung thì không có nút; thêm chuỗi tới khi dài hơn khung thì nút hiện ra", async ({
   page,
 }) => {
@@ -288,6 +320,29 @@ test("chữ của một mục rộng ra (font tải xong, đổi cỡ chữ) th�
     .last()
     .evaluate((item) => (item.style.paddingInlineEnd = "300px"))
   await expect(next(fits)).toBeEnabled()
+
+  // Khung đã rộng hết cỡ nên không đổi, chỉ mục rộng ra: đang ở cuối hàng thì đi tiếp được.
+  const full = box(page, "buttons ltr")
+  while (await next(full).isEnabled()) {
+    await next(full).click()
+    await passed(row(full))
+  }
+  await full
+    .getByRole("listitem")
+    .last()
+    .evaluate((item) => (item.style.paddingInlineEnd = "300px"))
+  await expect(next(full)).toBeEnabled()
+})
+
+test("nhãn dài hơn cả khung: chú thích xuống dòng thì nhãn cũng xuống dòng trong mục của nó", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 900 })
+  const root = box(page, "wraps long name ltr")
+  const frame = await rect(root)
+  const item = await rect(root.getByRole("listitem").first())
+  expect(item.right).toBeLessThanOrEqual(frame.right)
+  expect(item.height).toBeGreaterThan(24)
 })
 
 test("biểu đồ tự ghép và Scatter: scrollButtons, scrollLegend giữ một hàng; không đặt thì xuống dòng", async ({

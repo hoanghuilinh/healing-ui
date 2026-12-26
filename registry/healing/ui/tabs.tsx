@@ -158,7 +158,7 @@ function TabsList({
   const scrolls = horizontal && edge.overflow !== false
   const value = React.useMemo(() => ({ type, size, orientation, scrolls }), [type, size, orientation, scrolls])
   // Tab đang chọn khuất ngoài khung (mở trang ở tab cuối trên điện thoại, thu hẹp cửa sổ): cuộn hàng tới đó, không cuộn trang.
-  // Chỉ cuộn êm khi người dùng vừa đổi tab.
+  // Đo xong thì hai nút cuộn hiện ra và hàng hẹp lại, nên phải cuộn lại lần nữa. Chỉ cuộn êm khi người dùng vừa đổi tab.
   const seen = React.useRef(selected)
   React.useEffect(() => {
     const el = own.current
@@ -166,7 +166,7 @@ function TabsList({
     const behavior = seen.current === selected ? "instant" : smoothScroll()
     seen.current = selected
     if (horizontal && el && tab && el.scrollWidth > el.clientWidth) showInRow(el, tab, behavior)
-  }, [horizontal, selected, scrolls])
+  }, [horizontal, selected, edge.overflow])
   // Không đặt scroll-behavior: smooth cho cả khung: đi bằng phím mũi tên, Base UI cuộn tab vào khung rồi mới focus, và
   // trình duyệt huỷ chuyển động đang chạy khi tab đã lộ một phần, nên tab đang focus vẫn khuất.
   const lineFamily = isLine(type) || isFilled(type)

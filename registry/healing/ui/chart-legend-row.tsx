@@ -54,7 +54,7 @@ function ChartLegendRow({
             showInRow(row, item, "instant")
         }}
         // Lề âm và đệm 4: vòng focus của mục nằm trong khung cuộn nên không bị cắt. Khe từ mép khung tới nút là 2.
-        className="-m-xs flex min-w-0 scroll-px-xs [scrollbar-width:none] gap-xxs overflow-x-auto overscroll-x-contain rounded-xs p-xs outline-none focus-visible:shadow-focus-ring [&::-webkit-scrollbar]:hidden"
+        className="-m-xs flex [scrollbar-width:none] gap-xxs overflow-x-auto overscroll-x-contain rounded-xs p-xs outline-none focus-visible:shadow-focus-ring [&::-webkit-scrollbar]:hidden"
         {...props}
       >
         {children}
