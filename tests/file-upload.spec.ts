@@ -33,7 +33,8 @@ test("file upload: dòng tệp, lỗi, thử lại, xoá", async ({ page }) => {
   await page.waitForLoadState("networkidle")
   const list = page.getByRole("list", { name: "Selected files" }).first()
   const err = list.getByRole("listitem").filter({ hasText: "contract.docx" })
-  await expect(err.getByRole("alert")).toContainText("Upload failed")
+  // Nhiều tệp cùng tải: lời báo đọc riêng một mình vẫn nói được tệp nào.
+  await expect(err.getByRole("alert")).toHaveText("contract.docx: Upload failed")
   await err.getByRole("button", { name: "Try again" }).click()
   await expect(err.getByRole("progressbar", { name: "Uploading contract.docx" })).toBeVisible()
   await err.getByRole("button", { name: "Cancel upload of contract.docx" }).click()

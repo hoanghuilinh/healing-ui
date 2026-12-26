@@ -69,4 +69,18 @@ Claude tự duyệt theo A13.
 Nguồn: `apps/v4/registry/bases/base/ui` của shadcn (không đổi từ 25/11/2026). shadcn có thêm Toast trên Base UI Toast (`toast.add`, `createToastManager`) cạnh Sonner.
 
 - Giữ sonner: API `toast(…)` đang Stable, cách gọi giống Sonner của shadcn; hành vi đã sửa ở gốc (trả focus, Tab vào chồng, id hiện lại) đều có test. Đổi sang Base UI Toast là đổi API phá vỡ.
-- Còn thiếu so với shadcn: `toast.promise` và kiểu đang chạy (loading).
+- Lúc so còn thiếu `toast.promise` và kiểu đang chạy (loading): đã làm, xem mục cuối.
+
+## Việc đang chạy (26/12/2026, Claude tự duyệt theo A13)
+
+`loading` (vòng quay thay icon, không tự ẩn), `toast.loading(title, options)`, `toast.promise(work, { loading, success, error })`.
+
+- Figma không thêm biến thể: vẽ bằng intent neutral, icon thay bằng vòng quay của Button (8993:429278), cùng cỡ và cùng màu với icon của kiểu đó; trang Toast có ví dụ từ lúc chạy tới lúc có kết quả (CS-349).
+- Một toast đổi nội dung tại chỗ, không đóng rồi mở toast khác: chỗ đứng trong chồng, focus ở nút X đều giữ nguyên. Màu nền chuyển trong 200 ms; đang bật giảm chuyển động thì đổi ngay.
+- Cách gọi giống Sonner và Base UI Toast. Khác có lý do:
+  - `error` bắt buộc (sonner cho bỏ). Hỏng mà toast chỉ biến mất thì trông như đã xong. `success` bỏ được: xong thì toast đóng lại.
+  - Mỗi trạng thái nhận chuỗi, hoặc `{ title, description, action, intent… }`: nút "Thử lại" thuộc về lúc hỏng, "Mở tệp" thuộc về lúc xong, nên không nhận `action`, `description` chung cho cả ba.
+  - Trả về promise của việc đó như Base UI (sonner trả id kèm `unwrap`): `await toast.promise(…)` có giá trị, việc hỏng thì lỗi vẫn ném ra ở nơi await. Không await thì không để lại lỗi "unhandled rejection".
+- Máy chủ trả 4xx, 5xx là hỏng (như sonner): `fetch` không báo lỗi trong trường hợp này. Hàm ném lỗi trước khi kịp trả promise cũng là hỏng.
+- Người dùng đóng toast lúc đang chạy: kết quả vẫn hiện bằng toast mới. Họ đóng vì đã đọc xong câu "đang chạy", không phải vì không cần biết kết quả.
+- Sửa kèm: id do `toast()` tự sinh giờ dùng được để thay nội dung (`const id = toast.loading(…)`, rồi `toast.success(…, { id })`). Trước đây chỉ id tự đặt mới thay được, dùng id trả về thì hiện thêm một toast thứ hai còn toast đầu ở lại.

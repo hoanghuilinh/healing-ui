@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
-import { DemoAvatar, StaticNotification, StaticSnackbar, StaticToast, ToastTriggers } from "@/components/ToastDemos"
+import { DemoAvatar, StaticNotification, StaticSnackbar, StaticToast, ToastPromiseDemo, ToastTriggers } from "@/components/ToastDemos"
 import { TOAST_SHADCN_MAP } from "@/lib/shadcn-map"
 import type { ToastIntent, ToastVariant } from "@/registry/healing/ui/toast"
 
@@ -16,11 +16,20 @@ const PROPS_TOAST = [
   ["variant", "filled (nền đặc theo intent) · dark · light (nền nhạt) · stroke (nền trắng có viền)", "filled"],
   ["size", "sm (cao 32) · md (cao 36) · lg (mô tả, hai hành động)", "md"],
   ["icon", "đổi icon (nên dùng với neutral); false để ẩn", "theo intent"],
+  ["loading", "việc còn đang chạy: vòng quay thay icon (icon={false} thì vẫn không có gì), không tự ẩn (hoặc toast.loading)", "false"],
   ["action, secondaryAction", "{ label, onClick, href }; secondaryAction chỉ ở lg; bấm xong tự đóng", ""],
   ["closable", "hiện nút X", "true"],
   ["duration", "mili giây; mặc định 5000, có hành động thì không tự ẩn", "5000"],
-  ["id", "gọi lại cùng id thì thay toast đang hiện, đã đóng thì hiện toast mới; đóng bằng toast.dismiss(id), không truyền id là đóng hết", "tự sinh"],
+  ["id", "toast() trả về id này. Gọi lại cùng id thì thay toast đang hiện, đã đóng thì hiện toast mới; đóng bằng toast.dismiss(id), không truyền id là đóng hết", "tự sinh"],
   ["onDismiss, onAutoClose", "như sonner: gọi khi người dùng đóng, khi tự ẩn", ""],
+] as const
+const PROPS_PROMISE = [
+  ["work (tham số 1)", "promise của việc đang chạy, hoặc hàm trả về promise", ""],
+  ["loading", "lúc đang chạy: tiêu đề, hoặc { title, description, action… } khi trạng thái có phần riêng", ""],
+  ["success", "lúc xong: như loading, hoặc hàm nhận giá trị trả về. Không có thì toast chỉ đóng lại", ""],
+  ["error", "lúc hỏng: như loading, hoặc hàm nhận lỗi. Máy chủ trả mã 4xx, 5xx cũng là hỏng, hàm nhận Response. Bắt buộc có", ""],
+  ["variant, size, closable, id, duration…", "dùng chung cho cả ba trạng thái, như toast(); duration tính từ lúc xong", ""],
+  ["giá trị trả về", "promise của việc đó: await được giá trị, việc hỏng thì lỗi vẫn ném ra ở nơi await", ""],
 ] as const
 const PROPS_VIEW = [
   ["mọi prop hình của hàm tương ứng", "title hoặc message, intent, variant, size, icon, action…", ""],
@@ -107,6 +116,7 @@ export default function ToastPage() {
           <li>Toaster là vùng aria-live polite (sonner), không cướp focus; Alt+T đưa focus vào vùng thông báo. Đóng toast bằng phím thì focus về đúng chỗ đang làm trước đó.</li>
           <li>intent error thêm role=&quot;alert&quot; để đọc ngay.</li>
           <li>Tab vào một toast thì cả chồng mở ra nên nút không bị toast khác che; Esc thu lại và trả focus về chỗ cũ.</li>
+          <li>Việc đang chạy thì toast không tự ẩn; xong hay hỏng thì chữ đổi ngay trong toast đó và được đọc lại. Vòng quay chỉ để nhìn, nên chữ phải nói rõ việc gì đang chạy.</li>
           <li>Tự ẩn sau 5 giây, dừng khi rê chuột hoặc focus. Toast có hành động không tự ẩn (WCAG 2.2.1); hành động quan trọng phải có đường khác trong trang.</li>
           <li>Hành động là Link dạng nút; nút X là Close button tên &quot;Close notification&quot; (đổi bằng closeLabel).</li>
           <li>Màu không là tín hiệu duy nhất: mỗi intent có icon riêng và chữ nói rõ chuyện gì.</li>
@@ -151,6 +161,10 @@ export default function ToastPage() {
                
               />
             </div>
+          </Section>
+
+          <Section level={3} id="promise" title="Việc đang chạy" note="toast.promise: một toast đi theo cả việc, từ đang chạy sang xong hoặc hỏng, không hiện thêm toast thứ hai. Đóng toast lúc đang chạy thì kết quả vẫn hiện. Không có promise sẵn thì dùng toast.loading, xong gọi toast.success hay toast.error với id nó trả về.">
+            <ToastPromiseDemo />
           </Section>
 
           <Section level={3} id="notification" title="Notification" note="toast.notification(): thẻ 400 nền bg-primary_alt, bo 12, shadow-lg; icon nổi bật outline (brand, success, warning, error), modern (gray), avatar kèm thời gian, hoặc thanh tiến độ. Dùng NotificationView để đặt tĩnh trong trung tâm thông báo.">
@@ -220,6 +234,7 @@ export default function ToastPage() {
       }
       api={[
         { name: "toast(title, options)", rows: PROPS_TOAST },
+        { name: "toast.promise(work, options)", rows: PROPS_PROMISE },
         { name: "toast.notification(title, options)", rows: PROPS_NOTIFICATION },
         { name: "toast.snackbar(message, options)", rows: PROPS_SNACKBAR },
         { name: "ToastView, NotificationView, SnackbarView (vẽ tĩnh trong trang)", rows: PROPS_VIEW },
@@ -230,6 +245,7 @@ export default function ToastPage() {
           <li>shadcn có hai bản: Toast (Base UI Toast, gọi toast.add) và Sonner (giao diện mặc định của sonner). Healing dùng hàng đợi của sonner và tự vẽ toast theo Figma: 5 intent, 4 variant, 3 size.</li>
           <li>Tên component là Toast (tệp toast.tsx, export Toaster và toast): tên chức năng, không theo tên thư viện. Cách gọi toast(…) giữ như sonner.</li>
           <li>Có hành động thì mặc định không tự ẩn (WCAG 2.2.1); sonner mặc định 4 giây.</li>
+          <li>toast.promise bắt buộc có error: hỏng mà toast chỉ biến mất thì trông như đã xong. Mỗi trạng thái nhận thêm action, description, intent riêng.</li>
         </>
       }
       shadcnMap={TOAST_SHADCN_MAP}
@@ -239,6 +255,7 @@ export default function ToastPage() {
           <li>showIcon, showActions, showSecondaryAction, showClose, showDescription là có hay không icon, action, secondaryAction, closable, description.</li>
           <li>Notification (1135:618) là toast.notification() và NotificationView; type theo intent, avatar, image, progress. breakpoint mobile là cùng bố cục co theo bề rộng; riêng loại có ảnh đổi sang xếp dọc khi thẻ hẹp hơn 448.</li>
           <li>Snackbar (17018:7843, mobile) là toast.snackbar() và SnackbarView.</li>
+          <li>Việc đang chạy không phải biến thể trong Figma: Toast intent neutral, icon đổi sang vòng quay. Code có sẵn loading, toast.loading, toast.promise.</li>
         </>
       }
     />

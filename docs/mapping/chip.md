@@ -35,7 +35,7 @@
 
 - Size mặc định xs thay 3xs: Figma ghi "thường dùng xs hoặc sm"; 3xs cần khe 8 để đạt vùng chạm.
 - ChipGroup chọn một vẫn là aria-pressed (Base UI Toggle group) thay radiogroup như A11y Figma: cùng cách với Toggle group; đề xuất sửa dòng A11y của Chip group (FIGMA_FEEDBACK).
-- Chưa làm: Suggestion chip (Chip không giữ trạng thái) và Dropdown chip (Chip mở Menu); sẽ là biến thể của Chip.
+- Suggestion chip và Dropdown chip là component riêng cùng tệp, xem mục ngay dưới.
 
 ## Suggestion chip, Dropdown chip (17/12/2026, Claude tự duyệt theo A13)
 

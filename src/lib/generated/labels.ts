@@ -22,6 +22,12 @@ export const COMPONENT_LABELS: Readonly<Record<string, readonly LabelRow[]>> = {
   ],
   "attachment": [
     ["list","Attachments","Tệp đính kèm","添付ファイル"],
+    ["open","Open {name}","Mở {name}","{name}を開く"],
+    ["uploading","Uploading...","Đang tải lên...","アップロード中..."],
+    ["error","Upload failed","Tải lên thất bại","アップロードできませんでした"],
+    ["progress","Uploading {name}","Đang tải lên {name}","{name}をアップロード中"],
+    ["retry","Retry upload of {name}","Tải lên lại {name}","{name}を再アップロード"],
+    ["cancel","Cancel upload of {name}","Huỷ tải lên {name}","{name}のアップロードをキャンセル"],
     ["remove","Remove {name}","Xoá {name}","{name}を削除"],
   ],
   "audio-player": [
@@ -66,6 +72,8 @@ export const COMPONENT_LABELS: Readonly<Record<string, readonly LabelRow[]>> = {
     ["year","Year","Năm","年"],
     ["withEvents","{date}, has events","{date}, có sự kiện","{date}、予定あり"],
     ["selected","{date}, selected","{date}, đang chọn","{date}、選択中"],
+    ["week","Week","Tuần","週"],
+    ["weekNumber","Week {week}","Tuần {week}","第{week}週"],
     ["selectEnd","Select end date","Chọn ngày kết thúc","終了日を選択"],
   ],
   "carousel": [
@@ -161,6 +169,9 @@ export const COMPONENT_LABELS: Readonly<Record<string, readonly LabelRow[]>> = {
     ["expand","Show more","Xem thêm","もっと見る"],
     ["collapse","Show less","Thu gọn","折りたたむ"],
     ["tabs","Language","Ngôn ngữ","言語"],
+    ["added","Added","Dòng thêm","追加"],
+    ["removed","Removed","Dòng bớt","削除"],
+    ["highlighted","Highlighted","Dòng nổi bật","強調"],
   ],
   "color-input": [
     ["open","Open color picker","Mở bảng chọn màu","カラーピッカーを開く"],
@@ -259,6 +270,8 @@ export const COMPONENT_LABELS: Readonly<Record<string, readonly LabelRow[]>> = {
   "drawer": [
     ["back","Back","Quay lại","戻る"],
     ["cancel","Cancel","Huỷ","キャンセル"],
+    ["expand","Expand","Mở rộng","広げる"],
+    ["collapse","Collapse","Thu gọn","折りたたむ"],
   ],
   "editable-heading": [
     ["placeholder","Untitled","Chưa đặt tên","無題"],

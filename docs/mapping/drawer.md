@@ -112,8 +112,29 @@ Nguồn: `apps/v4/registry/bases/base/ui` của shadcn (không đổi từ 25/11
 
 - `side` tương ứng `swipeDirection`; mặc định của Healing là `right` (Figma), của shadcn là `down`.
 - `grabber` (có sẵn ở `type="sheet"`) tương ứng `showSwipeHandle`, `DrawerSwipeHandle`; Portal, Overlay nằm trong `DrawerContent`.
-- Còn thiếu so với shadcn: nấc dừng khi kéo (`snapPoints`), ngăn kéo không khoá trang (`modal={false}`).
+- `snapPoints`, `modal={false}`: làm cùng ngày, xem mục cuối.
 
 ## Khi bị khoá (26/12/2026, Claude tự duyệt theo A13)
 
 - `DrawerActionItem` khoá: mờ 50% (dòng chữ phụ cùng mờ theo), trỏ hay nhấn vào không có nền. Figma không vẽ trạng thái này: theo luật "disabled mờ 50% cả component" của Readme.
+
+## Nhiều nấc cao, không chặn trang (26/12/2026, Claude tự duyệt theo A13)
+
+Figma không thêm biến thể cho nấc: nấc nào cũng là Bottom sheet, hạ chiều cao instance là ra nấc thấp. Trang Sheet và trang Drawer có ví dụ (CS-349); sheet không có lớp phủ thì bật `showTopBorder`. Hành vi của Base UI Drawer, hình theo Bottom sheet.
+
+| shadcn | Code | Ghi chú |
+|---|---|---|
+| `snapPoints` | `Drawer side="bottom" snapPoints` | số 0 đến 1 là phần của màn hình, lớn hơn 1 là px, hoặc chuỗi px, rem |
+| `snapPoint`, `onSnapPointChange`, `defaultSnapPoint`, `snapToSequentialPoints` | như shadcn | không truyền gì thì mở ở nấc đầu |
+| `showSwipeHandle` | `grabber` | có nhiều nấc thì tay nắm là nút |
+| `modal={false}`, `"trap-focus"` | `modal` | không có lớp phủ, trang phía sau dùng được |
+
+- Chỉ nhận `snapPoints` ở `side="bottom"`: ngăn từ cạnh trên thì tay nắm phải nằm ở mép dưới, Figma không có mẫu; ngăn hai bên thì Base UI không hỗ trợ. Action sheet luôn cao theo nội dung nên bỏ qua.
+- Tay nắm là nút (shadcn chỉ để trang trí): bấm, Enter, Space lên nấc kế, từ nấc cao nhất về nấc thấp nhất. Người không kéo được vẫn dùng đủ các nấc (WCAG 2.5.7). Tên đọc "Expand", "Collapse" đổi qua `LabelsProvider`. Các nấc bằng nhau (điện thoại nằm ngang) thì tay nắm lại chỉ để trang trí. Vùng chạm 68x24, ngón tay 68x44. Chuột kéo được từ ngay tay nắm: Base UI không cho kéo từ nút, nên lúc nhấn chuột nút tạm tránh đi.
+- Khung cao hết cỡ, phần chưa kéo lên nằm dưới đáy màn hình, và khung chừa đúng phần khuất đó: ở nấc nào thân cũng cuộn được tới dòng cuối, chân cũng nằm ngay đáy màn hình. Ở shadcn chân nằm dưới đáy cho tới khi kéo hết cỡ.
+- Bàn phím ảo mở thì sheet đang ở nấc thấp nhô lên bằng đúng bàn phím. Lần nhô này không có chuyển động: Base UI đo chỗ của ô đang gõ ngay lúc bàn phím mở, đang trượt thì đo sai và chân nằm lại sau bàn phím. Vì vậy chuyển động đặt ở hai biến `--drawer-snap-point-offset`, `--drawer-swipe-movement-y` chứ không ở `transform`.
+- Base UI trả ngăn về nấc đầu ngay khi bắt đầu đóng; Drawer giữ nấc tới khi ngăn khuất hẳn để nội dung không nhảy giữa chừng.
+- Lớp phủ đậm hết ở nấc cao nhất, còn một nửa ở nấc thấp nhất.
+- Không có lớp phủ thì sheet cùng màu với trang: kẻ mép trên `border-secondary_alt`.
+- Sửa kèm (lỗi có từ trước): kéo ngăn ngược hướng đóng thì ngăn nhích theo tay vài px (Base UI), mép màn hình hở ra trang phía sau. Nay nền ngăn nối dài thêm 32 ra ngoài mép.
+- Chưa thử: Safari, điện thoại thật (bàn phím ảo mới giả lập trong Chromium).

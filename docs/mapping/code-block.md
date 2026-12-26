@@ -47,4 +47,24 @@ Tab của `CodeBlockTabs` nằm trong hàng cuộn nên vòng focus vẽ phía t
 Nguồn: `apps/v4/registry/bases/base/ui` của shadcn (không đổi từ 25/11/2026). shadcn đưa Code Block thành component riêng từ tháng 10/2026 (trước đó là một phần của AI Elements).
 
 - Giữ prop `code` thay cho ghép phần con: nút chép, số dòng, tô màu, Xem thêm có sẵn, nơi dùng chỉ truyền chữ.
-- Còn thiếu so với shadcn: đầu khung ghi tên tệp, dòng thêm và bớt (diff), dòng tô nổi, số dòng bắt đầu khác 1.
+- Đầu khung ghi tên tệp, dòng thêm và bớt, dòng nổi bật, số dòng đầu: đã làm cùng ngày, xem mục dưới.
+
+## Tiêu đề, dòng thêm, bớt, nổi bật, số dòng đầu (26/12/2026, Claude tự duyệt theo A13)
+
+Kiểu lấy theo khung sẵn có và token của hệ thống. Figma vẽ cùng ngày (CS-349): Code block có `type=horizontal-with-title`, `vertical-with-title`; mỗi dòng là `.Code block line` 20936:104 (`mark` default, added, removed, highlighted).
+
+| shadcn | Code | Ghi chú |
+|---|---|---|
+| `CodeBlockHeader`, `CodeBlockTitle` | `title` | Horizontal: đầu khung nền bg-secondary, kẻ dưới, cao 45 (sm 37) kể cả đường kẻ. Vertical: đầu khung như dải tab của `CodeBlockTabs`. Khung là `role="figure"` mang tên của tiêu đề. |
+| `CodeBlockLine variant="added"` | `addedLines` | Nền bg-success-primary, dấu +, thẻ `ins`. |
+| `CodeBlockLine variant="removed"` | `removedLines` | Nền bg-error-primary, dấu −, thẻ `del`; nút chép bỏ các dòng này. |
+| `CodeBlockLine variant="highlighted"` | `highlightedLines` | Nền bg-brand-primary, vạch 2 px border-brand ở mép, thẻ `mark`. |
+| `startLine` | `startLine` | Mọi số dòng truyền vào đều đếm như cột số dòng. |
+
+- Truyền số dòng thay cho ghép từng `CodeBlockLine`: giữ một prop `code`, nút chép và tô màu vẫn tự có.
+- Nút chép lấy mã sau khi sửa. [VitePress](https://github.com/vuejs/vitepress/blob/main/src/client/app/composables/copyCode.ts) cũng bỏ các dòng đã bớt khi chép; shadcn chép đúng chuỗi `value` nơi dùng truyền.
+- Mỗi dòng là một hàng khi có số dòng hoặc dòng tô màu: số luôn đứng đúng dòng khi xuống dòng, khi cuộn dọc; ô số và dấu đứng yên khi cuộn ngang. Không có cả hai thì cả đoạn vẫn là một khối chữ (nhật ký nghìn dòng không thành nghìn phần tử).
+- Số dòng, dấu và tên của dòng vẽ bằng CSS (`content: attr(…)`): bôi đen hay chép ra đúng mã gốc, kể cả dòng trống.
+- Trên nền màu, từ khoá đậm thêm một bậc (pink-700): pink-600 trên ba nền này chỉ đạt 4.13 đến 4.39. Chú thích giữ green-700: thấp nhất 4.50 (thương hiệu rose).
+- Vùng mã luôn `dir="ltr"`, đầu khung theo hướng của trang.
+- Thu gọn đo chiều cao thật: mã thấp hơn `collapsedHeight` không có nút Show more, mã dài dần (câu trả lời đang chảy) thì tới lúc cao hơn mới có.

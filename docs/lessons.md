@@ -596,3 +596,15 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **Phá thử mà test vẫn xanh thì tìm cho ra lý do.** Lần này có đủ ba loại: class thừa (bỏ), test đọc một giá trị đổi mà mắt không thấy (màu viền của `outline: none`), và phép phá chưa đủ mạnh (viền xanh vẫn còn). Chỉ loại hai là lỗ hổng của test.
 - **Quét cả mặt khung, không chỉ tâm.** Con trỏ ở giữa ô đúng, nhưng ở icon cạnh ô thì sai.
 - **`fill` ngay sau khi mở trang có thể rơi đúng lúc React đang nhận trang**: chữ mới chèn trước chữ cũ, hay không tới được component. Trước lần gõ đầu tiên thì chờ `hydrated(page)` (`tests/hydrated.ts`), không chờ `networkidle`.
+
+## 26/12/2026: thêm chức năng cho ngang shadcn
+
+- **Đọc mã nguồn của thư viện trước khi dựng lên trên nó.** Base UI đặt lại nấc của Drawer ngay khi ngăn mới bắt đầu trượt ra, sonner gỡ toast theo id 200 ms sau khi đóng. Docs không nói cả hai chuyện này; đoán thì nội dung nhảy giữa chừng, toast mới bị gỡ theo toast cũ.
+- **Thư viện đo ngay sau khi đặt một biến thì đừng cho chính biến đó chuyển động.** Ngăn còn đang trượt mà Base UI đã đo chỗ của ô đang gõ thì đo sai, chân ngăn nằm lại sau bàn phím.
+- **Chức năng của shadcn mang về phải dùng được bằng mọi cách nhập.** Tay nắm của họ chỉ để trang trí, đổi nấc phải kéo. Của mình bấm cũng đổi được, vì người dùng bàn phím và trình đọc màn hình không kéo được.
+- **Vẽ chức năng mới trong mọi hoàn cảnh nó sẽ gặp rồi nhìn ảnh:** nền tối, tương phản cao, viết từ phải sang trái, 320 px, bàn phím ảo. Tương phản cao làm mất hẳn ảnh đang tải (lớp phủ thành nền đặc), viền của khung mã thành hai nét; test đang có không bắt được.
+- **Hỏi "nếu thứ này không có thì sao" cho từng prop:** `progress` là 0 chia 0, `src` là ảnh HEIC Chrome không mở được, mã thấp hơn khung thu gọn. Component nào cũng có một chỗ như vậy.
+- **Toast đang mờ dần vẫn nằm trong trang**, nên câu kiểm "toast còn đó" chạy ngay sau khi hết giờ thì luôn đạt. Phải tua thêm quá lúc nó biến mất rồi mới hỏi. Tổng quát: câu kiểm "vẫn còn" phải hỏi sau khi mọi chuyển động có thể làm nó mất đã xong.
+- **Phá thử từng dòng mã mới, kể cả dòng trông hiển nhiên.** Phần Toast có 20 phép phá thì 9 phép lọt: test chỉ đi con đường thẳng, chưa đóng toast rồi gọi lại đúng id, chưa thử tiêu đề là phần tử React. Chín chỗ đó đã có test.
+- **Hai làn phá thử chạy cùng lúc làm máy quá tải và báo đỏ giả** (hết 30 giây chờ). Chỉ tính phép phá đỏ vì câu kiểm, không tính đỏ vì hết giờ.
+- **Phần tử con không đổi cỡ được trong một instance Figma**: `resize()` bị bỏ qua mà không báo. Bố cục có cỡ ô khác phải là biến thể riêng của component.

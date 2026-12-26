@@ -23,7 +23,7 @@ const CLASS_CALL = /^(cn|cva|cx|clsx|twMerge)$/
 const HAIRLINE = /^(?!rtl:).*shadow-\[inset_-?[\d.]+(px)?_-?[\d.]+(px)?_0_var\(--color-(border|fg)/
 /** Biến do Base UI đặt lúc chạy. */
 const BASE_UI_VAR =
-  /^--(accordion-panel|collapsible-panel|popup|positioner)-(width|height)$|^--(anchor|available)-(width|height)$|^--transform-origin$|^--drawer-(swipe|keyboard)-[\w-]+$|^--(scroll-area|toast|tabs|active-tab|slider|nested)[\w-]*$/
+  /^--(accordion-panel|collapsible-panel|popup|positioner)-(width|height)$|^--(anchor|available)-(width|height)$|^--transform-origin$|^--drawer-(swipe|keyboard|snap)-[\w-]+$|^--(scroll-area|toast|tabs|active-tab|slider|nested)[\w-]*$/
 
 /** Chữ này chỉ là giá trị (so sánh, khoá tra bảng, biến thể mặc định), không phải class. */
 function isValue(node: ts.Node): boolean {

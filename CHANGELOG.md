@@ -53,6 +53,34 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
   - Trỏ vào phần khoá không còn đổi màu ở **Color picker** (nút mở), **Color swatch**, **Time slot picker** (nút ngày), **Slider** kiểu `dot`.
   - Ô khoá không còn mờ hai lần: chữ của **Inline field**, nút tăng giảm của **Number input**, thẻ trong **Tag input** và **Combobox** trước đây gần như mất hẳn.
   - Rê chuột vào icon, chữ nằm cạnh ô khoá thì hiện dấu cấm như ở giữa ô, trước đây vẫn là con trỏ gõ chữ: **Password input**, **Input group**, **Color input**, **Combobox**, **Time picker**.
+- **Toast** đi theo một việc đang chạy: `toast.promise(work, { loading, success, error })` hiện một toast từ lúc đang chạy tới lúc xong hoặc hỏng. Có thêm `toast.loading(…)` và prop `loading`.
+  - Mỗi trạng thái nhận chuỗi, hoặc `{ title, description, action, intent… }`, hoặc hàm đọc giá trị trả về hay lỗi. Hàm trả về promise của việc đó nên vẫn `await` được.
+  - id mà `toast()` trả về dùng được để thay nội dung toast đó. Trước đây chỉ id tự đặt mới thay được, dùng id trả về thì hiện thêm một toast nữa.
+- **Attachment** có trạng thái đang tải lên, tải hỏng và bấm để mở xem trước, như Attachment của shadcn.
+  - `status="uploading"` kèm `progress={64}`: thanh tiến độ ở chỗ của dung lượng, trên ảnh thì nằm ở đáy ảnh. Không có `progress` thì là vòng quay kèm `statusText`.
+  - `status="error"`: viền đỏ, lý do trong `statusText`, có `onRetry` thì có nút thử lại. Ảnh tải hỏng thành thẻ để đọc được lý do trên cả điện thoại.
+  - Mở xem trước: `render={<DialogTrigger />}`, hoặc `onOpen` khi bạn tự giữ trạng thái mở. Bấm đâu trên thẻ cũng mở, nút gỡ và nút thử lại vẫn bấm riêng được.
+  - Ảnh trình duyệt không mở được (ảnh HEIC của iPhone trên Chrome) hoặc chưa có `src`: ô xám có icon thay cho dấu ảnh vỡ.
+- **File upload**: dòng tải hỏng đọc kèm tên tệp cho trình đọc màn hình. Trước đây nhiều tệp cùng tải thì chỉ nghe "Upload failed".
+- **Code block** có tiêu đề, dòng thêm, bớt, nổi bật và số dòng đầu, như Code Block của shadcn.
+  - `title`: tên tệp ở đầu khung, nút chép và `actions` nằm cùng hàng. Trước đây `title` là thuộc tính HTML (chữ hiện khi trỏ chuột).
+  - `addedLines`, `removedLines`, `highlightedLines` nhận số dòng: `addedLines={[4, 5]}`. Có dấu +, − và chữ cho trình đọc màn hình, không chỉ có màu. Nút chép lấy mã sau khi sửa, không kèm dòng đã bớt.
+  - `startLine={98}`: đoạn trích từ giữa tệp. Mỗi tab của `CodeBlockTabs` cũng nhận các prop này và `showLineNumbers`.
+  - Số dòng nay đứng đúng dòng khi có `wrap`, cuộn cùng mã khi có `maxHeight`. Trước đây `wrap` làm số lệch dòng, `maxHeight` làm cột số không cuộn theo.
+  - Trang viết từ phải sang trái: mã vẫn viết từ trái sang phải, trước đây bị lật.
+  - `collapsible`: mã thấp hơn khung thu gọn thì không còn nút Show more.
+  - Thẻ mã trong `CodeBlockTabs` có đủ viền và bóng, khung có số dòng có đủ viền bên trái, trước đây bị cắt mất.
+- **Calendar**, **Date picker** có cột số tuần và nội dung riêng trong ô ngày.
+  - `dayContent={(date) => "850k"}`: giá từng đêm, số chỗ còn lại dưới số ngày. Ô tự cao lên (48, cỡ sm 40), ngày đang chọn thì chữ đổi màu theo nền, trình đọc màn hình nghe sau tên ngày.
+  - `showWeekNumber`: tuần bắt đầu Thứ hai đánh số theo ISO 8601, bắt đầu Chủ nhật theo kiểu Mỹ.
+  - Cỡ ô khác thì đổi biến `--cell-size`: `className="[--cell-size:3.5rem]"`, như shadcn.
+  - **Event calendar** với `weekStartsOn={0}`: số tuần trên nhãn "Week 41" nay theo đúng tuần đang hiện; trước đây ngày Chủ nhật mang số của tuần trước.
+- **Slider** dọc: `orientation="vertical"`, giá trị tăng từ dưới lên, cao 160 (đổi bằng `className="h-…"`). Nhãn giá trị nằm cạnh núm.
+  - Thanh ngang: chữ dưới núm và bong bóng trên núm dời 1 đến 2 px cho đúng Figma.
+- **Drawer**: nhiều nấc cao và không chặn trang, như Drawer của shadcn.
+  - `snapPoints={["24rem", 1]}` (cùng `side="bottom"`): mở thấp để còn thấy trang phía sau, kéo lên hoặc bấm tay nắm để xem tiếp. Chân luôn nằm ngay đáy màn hình; bàn phím điện thoại mở thì cả sheet nhô lên trên bàn phím. Tay nắm là nút nên dùng được bằng bàn phím và trình đọc màn hình.
+  - `modal={false}`: trang phía sau vẫn bấm, cuộn, gõ được, không có lớp phủ. Trước đây có `modal={false}` nhưng lớp phủ vẫn che trang.
+  - Kéo ngăn ngược hướng đóng thì mép màn hình không còn hở ra trang phía sau.
 - **Sidebar**: thu gọn, mở rộng bằng Ctrl+B (⌘ B) thì focus đứng yên ở mục đang chọn. Trước đây focus rơi về đầu trang.
 - **Docs**:
   - Nút "Xem mã" ở mỗi ví dụ. Đoạn mã nào cũng đủ import, chép vào là chạy.

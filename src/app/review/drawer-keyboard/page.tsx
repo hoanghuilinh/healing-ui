@@ -21,6 +21,7 @@ import {
   DrawerTitle,
   DrawerTrigger,
   type DrawerContentProps,
+  type DrawerProps,
   type DrawerSide,
 } from "@/registry/healing/ui/drawer"
 import { Field, FieldLabel } from "@/registry/healing/ui/field"
@@ -54,13 +55,15 @@ function FormDrawer({
   label,
   side,
   fields = FIELDS,
+  snapPoints,
   ...content
 }: { label: string; side?: DrawerSide; fields?: string[] } & Pick<
-  DrawerContentProps,
-  "type" | "detent"
->) {
+  DrawerProps,
+  "snapPoints"
+> &
+  Pick<DrawerContentProps, "type" | "detent">) {
   return (
-    <Drawer side={side}>
+    <Drawer side={side} snapPoints={snapPoints}>
       <DrawerTrigger render={<Button hierarchy="secondary" />}>
         {label}
       </DrawerTrigger>
@@ -107,6 +110,19 @@ export default function DrawerKeyboardPage() {
         type="sheet"
         fields={["Coupon"]}
       />
+      <FormDrawer
+        label="Stepped sheet"
+        side="bottom"
+        type="sheet"
+        snapPoints={["24rem", 1]}
+      />
+      <FormDrawer
+        label="Low stepped sheet"
+        side="bottom"
+        type="sheet"
+        snapPoints={["15rem", 1]}
+      />
+      <FormDrawer label="Stepped drawer" side="bottom" snapPoints={[0.5, 1]} />
       <FormDrawer label="Top" side="top" fields={["Search"]} />
       <FormDrawer label="Long top" side="top" />
 

@@ -1074,6 +1074,18 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Attachment",
     "href": "/docs/components/attachment",
+    "id": "status",
+    "title": "Đang tải lên, tải hỏng"
+  },
+  {
+    "page": "Attachment",
+    "href": "/docs/components/attachment",
+    "id": "preview",
+    "title": "Mở xem trước"
+  },
+  {
+    "page": "Attachment",
+    "href": "/docs/components/attachment",
     "id": "prompt",
     "title": "Trong Prompt input"
   },
@@ -2316,6 +2328,18 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Calendar",
     "href": "/docs/components/calendar",
+    "id": "day-content",
+    "title": "Nội dung trong ô ngày"
+  },
+  {
+    "page": "Calendar",
+    "href": "/docs/components/calendar",
+    "id": "week-numbers",
+    "title": "Số tuần"
+  },
+  {
+    "page": "Calendar",
+    "href": "/docs/components/calendar",
     "id": "events",
     "title": "Ngày có sự kiện, header tĩnh"
   },
@@ -3470,6 +3494,24 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/code-block",
     "id": "tabs",
     "title": "Có tab"
+  },
+  {
+    "page": "Code block",
+    "href": "/docs/components/code-block",
+    "id": "title",
+    "title": "Tiêu đề"
+  },
+  {
+    "page": "Code block",
+    "href": "/docs/components/code-block",
+    "id": "diff",
+    "title": "Dòng thêm, dòng bớt"
+  },
+  {
+    "page": "Code block",
+    "href": "/docs/components/code-block",
+    "id": "highlight",
+    "title": "Dòng nổi bật, số dòng đầu"
   },
   {
     "page": "Code block",
@@ -5126,6 +5168,18 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/drawer",
     "id": "sheet-list",
     "title": "Sheet danh sách"
+  },
+  {
+    "page": "Drawer",
+    "href": "/docs/components/drawer",
+    "id": "snap-points",
+    "title": "Nhiều nấc cao"
+  },
+  {
+    "page": "Drawer",
+    "href": "/docs/components/drawer",
+    "id": "non-modal",
+    "title": "Không chặn trang"
   },
   {
     "page": "Drawer",
@@ -10440,6 +10494,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Slider",
     "href": "/docs/components/slider",
+    "id": "vertical",
+    "title": "Thanh dọc"
+  },
+  {
+    "page": "Slider",
+    "href": "/docs/components/slider",
     "id": "ticks",
     "title": "Vạch chia"
   },
@@ -12320,6 +12380,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/toast",
     "id": "size",
     "title": "Size"
+  },
+  {
+    "page": "Toast",
+    "href": "/docs/components/toast",
+    "id": "promise",
+    "title": "Việc đang chạy"
   },
   {
     "page": "Toast",

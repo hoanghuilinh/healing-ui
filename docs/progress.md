@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- `claude/do-ben-component`: độ bền của component. "Hôm nay" theo máy người xem nên lịch không nhấp nháy khi tải trang; hàng nút của tin đi được bằng phím mũi tên; chạy đúng ở Safari 16.4, Firefox 128; bấm nút bằng bàn phím không mất chỗ đang đứng; dữ liệu trống không làm hỏng component. Bước kế tiếp: các chức năng shadcn có mà Healing UI chưa có (Drawer nhiều nấc, Toast theo tiến trình, Slider dọc, số tuần trong Calendar, Code block tô dòng, Attachment đang tải), kèm Figma CS-348.
+- `claude/ngang-shadcn`: đủ chức năng như shadcn. Drawer nhiều nấc cao và không chặn trang, Toast đi theo một việc đang chạy, Slider dọc, Calendar có số tuần và nội dung riêng trong ô ngày, Code block có tên tệp và dòng thêm, bớt, nổi bật, Attachment có đang tải lên, tải hỏng, mở xem trước; Figma CS-349. Bước kế tiếp: làm nốt vài phần Figma đã vẽ mà code chưa có (Page header có ảnh bìa, nút thay tệp của File upload, chú thích biểu đồ cuộn ngang, block thanh bên và thanh đầu ứng dụng), rồi soát lần cuối cả dự án (tốc độ trang docs, gói phụ thuộc, mã thừa, thử cài ở create-t3-app và React Router).
 
 ## Chuỗi đã xong
 
+- 26/12/2026: #459 độ bền của component: "hôm nay" theo máy người xem nên lịch không nhấp nháy khi tải trang, hàng nút của tin đi được bằng phím mũi tên, chạy đúng từ Safari 16.4, Chrome 120, Firefox 128, bấm nút bằng bàn phím không mất chỗ đang đứng, dữ liệu trống và trạng thái khoá đúng ở mọi component; Figma CS-348.
 - 26/12/2026: #458 docs chép vào là chạy (945 đoạn mã được biên dịch ở mỗi PR, nút "Xem mã" ở mỗi ví dụ), cài bằng một lệnh, bản Markdown và `llms.txt` cho trợ lý AI, đối chiếu lại với shadcn tháng 12/2026, mã registry biên dịch được với TypeScript chặt, README cho người ngoài.
 - 26/12/2026: #457 dùng trên điện thoại: chữ trong ô nhập 16 px trên máy cảm ứng, nội dung chờ rê chuột tới được bằng chạm, Date picker `presentation="auto"`, 31 block lấy lại nội dung trên điện thoại, `@healing-icons/react` 1.0.13; Figma CS-347.
 - 25/12/2026: #456 rà soát chất lượng cuối: chữ dài không cắt, không bẻ đôi từ; nhãn của Field nối đúng 60 loại ô; hộp thoại không bị bàn phím ảo che; bố cục không nhảy lúc trang nạp xong; phần tử "lazy" từ Server Component; tìm kiếm tới các trang nền tảng; Figma CS-344 đến CS-346.

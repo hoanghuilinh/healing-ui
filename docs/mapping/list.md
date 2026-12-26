@@ -28,7 +28,7 @@
 
 - Tên List thay Item (luật tên 2: M3, Ant, HIG gọi List; "Item" quá chung khi tìm).
 - Không có variant outline, muted của shadcn Item: Figma đặt List item trong Card.
-- Chưa làm: Content label (17187:320), Cell (iOS).
+- Content label (17187:320) là component riêng ([bảng](content-label.md)); Cell (iOS) là `List size="cell"`.
 
 ## Lên Stable (17/12/2026)
 

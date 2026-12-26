@@ -50,7 +50,16 @@ const LABELS_JA = {
     version: (current: number, count: number) =>
       `${count}件中${current}件目の回答`,
   },
-  attachment: { list: "添付ファイル", remove },
+  attachment: {
+    list: "添付ファイル",
+    open: (name: string) => `${name}を開く`,
+    uploading: "アップロード中...",
+    error: "アップロードできませんでした",
+    progress: (name: string) => `${name}をアップロード中`,
+    retry: (name: string) => `${name}を再アップロード`,
+    cancel: (name: string) => `${name}のアップロードをキャンセル`,
+    remove,
+  },
   "audio-player": {
     play: "再生",
     pause: "一時停止",
@@ -84,6 +93,8 @@ const LABELS_JA = {
     year: "年",
     withEvents: (date: string) => `${date}、予定あり`,
     selected: (date: string) => `${date}、選択中`,
+    week: "週",
+    weekNumber: (week: number) => `第${week}週`,
     selectEnd: "終了日を選択",
   },
   carousel: {
@@ -104,6 +115,9 @@ const LABELS_JA = {
     expand: "もっと見る",
     collapse: "折りたたむ",
     tabs: "言語",
+    added: "追加",
+    removed: "削除",
+    highlighted: "強調",
   },
   "color-input": { open: "カラーピッカーを開く", dialog: "カラーピッカー" },
   "color-picker": {
@@ -183,7 +197,12 @@ const LABELS_JA = {
   },
   "description-list": { empty: "未設定" },
   dialog: { back: "戻る" },
-  drawer: { back: "戻る", cancel: "キャンセル" },
+  drawer: {
+    back: "戻る",
+    cancel: "キャンセル",
+    expand: "広げる",
+    collapse: "折りたたむ",
+  },
   "editable-heading": { placeholder: "無題" },
   "event-calendar": {
     day: "日",

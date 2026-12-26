@@ -1,19 +1,35 @@
 "use client"
 
 import * as React from "react"
-import { FileIcon, XmarkIcon } from "@healing-icons/react"
+import { useRender } from "@base-ui/react/use-render"
+import {
+  FileIcon,
+  ImageIcon,
+  RefreshIcon,
+  XmarkIcon,
+} from "@healing-icons/react"
 
+import { isLinkElement } from "@/registry/healing/lib/element"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
+import { ButtonRoot } from "@/registry/healing/ui/button-root"
 import { ButtonUtility } from "@/registry/healing/ui/button-utility"
 import { FileTypeIcon } from "@/registry/healing/ui/file-type-icon"
+import { Progress } from "@/registry/healing/ui/progress"
+import { SpinnerGraphic } from "@/registry/healing/ui/spinner"
 
 // Figma: Prompt attachment (18365:906). Bảng ánh xạ: docs/mapping/attachment.md.
-// Tệp đã đính kèm trước khi gửi lời nhắc (Prompt input) hoặc trong bong bóng đã gửi (không có nút gỡ).
-// Danh sách tải lên có tiến độ dùng FileUpload (FileUploadItem), không dùng Attachment.
+// Tệp đính kèm trước khi gửi lời nhắc (Prompt input) hoặc trong bong bóng đã gửi (không có nút gỡ).
+// Danh sách tệp của một form (dung lượng đã tải, thanh tiến độ rộng) dùng FileUpload (FileUploadItem).
 
 const LABELS = {
   list: "Attachments",
+  open: (name: string) => `Open ${name}`,
+  uploading: "Uploading...",
+  error: "Upload failed",
+  progress: (name: string) => `Uploading ${name}`,
+  retry: (name: string) => `Retry upload of ${name}`,
+  cancel: (name: string) => `Cancel upload of ${name}`,
   remove: (name: string) => `Remove ${name}`,
 }
 
@@ -23,10 +39,23 @@ type AttachmentsProps = React.ComponentProps<"ul"> & {
 }
 
 /** Danh sách tệp đính kèm: hàng ngang, xuống dòng khi hết chỗ, khe 8. */
-function Attachments({ className, "aria-label": label, ...props }: AttachmentsProps) {
+function Attachments({
+  className,
+  "aria-label": label,
+  ...props
+}: AttachmentsProps) {
   const labels = useLabels("attachment", LABELS)
-  return <ul data-slot="attachments" aria-label={label ?? labels.list} className={cn("flex flex-wrap gap-md", className)} {...props} />
+  return (
+    <ul
+      data-slot="attachments"
+      aria-label={label ?? labels.list}
+      className={cn("flex flex-wrap gap-md", className)}
+      {...props}
+    />
+  )
 }
+
+type AttachmentStatus = "uploading" | "complete" | "error"
 
 type AttachmentProps = Omit<React.ComponentProps<"li">, "children"> & {
   /** file: icon loại tệp 40, tên, dung lượng (mặc định) · image: ảnh thu nhỏ 56 × 56. */
@@ -35,17 +64,33 @@ type AttachmentProps = Omit<React.ComponentProps<"li">, "children"> & {
   name: string
   /** Dung lượng, ví dụ "1,2 MB" (type file). */
   size?: React.ReactNode
-  /** Ảnh thu nhỏ (type image). */
+  /** Ảnh thu nhỏ (type image). Chưa có, hoặc trình duyệt không mở được, thì là ô xám có icon ảnh. */
   src?: string
   /** Icon loại tệp 40 (type file). Mặc định theo đuôi trong tên tệp (FileTypeIcon), tên không có đuôi thì ô xám có icon tệp. */
   icon?: React.ReactNode
+  /** uploading: đang tải lên · complete: đã có (mặc định) · error: tải hỏng, viền đỏ và lý do. Ảnh hỏng hiện thành thẻ để có chỗ cho lý do. */
+  status?: AttachmentStatus
+  /** 0 đến 100 khi uploading: thanh tiến độ. Không truyền thì là vòng quay kèm statusText. */
+  progress?: number
+  /** Chữ trạng thái: mặc định "Uploading..." khi đang tải, "Upload failed" khi hỏng. Nêu lý do nếu biết ("Tệp lớn hơn 10 MB"). */
+  statusText?: React.ReactNode
+  /** Có thì tệp hỏng có nút thử lại. */
+  onRetry?: () => void
+  /** Tên nút thử lại, mặc định "Retry upload of " + tên tệp. */
+  retryLabel?: string
   /** Địa chỉ tệp đã gửi: bấm cả thẻ (hoặc ảnh) để mở. Đi kèm target, download của thẻ a. */
   href?: string
   target?: React.HTMLAttributeAnchorTarget
   download?: boolean | string
-  /** Có thì hiện nút gỡ (Figma showRemove). Tệp đã gửi thì bỏ. */
+  /** Bấm cả thẻ (hoặc ảnh) để mở bản xem trước do nơi dùng vẽ (Dialog, Drawer). */
+  onOpen?: () => void
+  /** Phần tử để mở của nơi dùng, phủ cả thẻ: <DialogTrigger />, <Link href="…" />. Thay cho href, onOpen. */
+  render?: React.ReactElement
+  /** Tên nút mở, mặc định "Open " + tên tệp. Link thì tên là tên tệp. */
+  openLabel?: string
+  /** Có thì hiện nút gỡ (Figma showRemove), lúc đang tải là nút huỷ. Tệp đã gửi thì bỏ. */
   onRemove?: () => void
-  /** Tên nút gỡ, mặc định "Remove " + tên tệp. */
+  /** Tên nút gỡ, mặc định "Remove " + tên tệp, lúc đang tải là "Cancel upload of " + tên tệp. */
   removeLabel?: string
 }
 
@@ -56,98 +101,289 @@ function Attachment({
   size,
   src,
   icon,
+  status,
+  progress,
+  statusText,
+  onRetry,
+  retryLabel,
   href,
   target,
   download,
+  onOpen,
+  render,
+  openLabel,
   onRemove,
   removeLabel,
   className,
   ...props
 }: AttachmentProps) {
   const labels = useLabels("attachment", LABELS)
-  const label = removeLabel ?? labels.remove(name)
-  // Liên kết phủ cả thẻ, nút gỡ (nếu có) nằm trên.
-  const link = href !== undefined && {
-    href,
-    target,
-    download,
-    rel: target === "_blank" ? "noreferrer" : undefined,
-  }
-  if (type === "image") {
-    return (
-      <li data-slot="attachment" data-type="image" className={cn("relative size-14 shrink-0", className)} {...props}>
-        {/* eslint-disable-next-line @next/next/no-img-element -- ảnh người dùng vừa chọn (blob URL), không qua next/image */}
-        <img
-          src={src}
-          alt={link ? "" : name}
-          className="size-14 rounded-xl object-cover outline-1 -outline-offset-1 outline-(--color-border-image) outline-solid"
-        />
-        {link ? (
-          <a {...link} aria-label={name} className="absolute inset-0 rounded-xl outline-none focus-visible:shadow-focus-ring" />
-        ) : null}
-        {onRemove ? (
-          <ButtonUtility
-            size="4xs"
-            hierarchy="elevated"
-            icon={<XmarkIcon />}
-            accessibleLabel={label}
-            onClick={onRemove}
-            className="absolute top-xs right-xs"
-          />
-        ) : null}
-      </li>
-    )
-  }
+  const image = type === "image"
+  const uploading = status === "uploading"
+  const failed = status === "error"
+  // Ảnh 56 không đủ chỗ cho lý do và nút thử lại: ảnh hỏng thành thẻ, ảnh thu nhỏ nằm ở chỗ của icon.
+  const tile = image && !failed
+
+  // Ảnh không mở được (HEIC của iPhone trên Chrome, link hỏng) hoặc chưa có src: ô xám có icon.
+  const picture = React.useRef<HTMLImageElement>(null)
+  const [broken, setBroken] = React.useState<string>()
+  React.useEffect(() => {
+    // Hỏng trước khi trang kịp chạy thì sự kiện error đã qua: hỏi lại một lần. SVG không ghi cỡ cũng có naturalWidth 0 nên không kết luận ngay.
+    const el = picture.current
+    if (!el?.complete || el.naturalWidth) return
+    const probe = new Image()
+    probe.onerror = () => setBroken(src)
+    probe.src = el.src
+    return () => {
+      probe.onerror = null
+    }
+  }, [src])
+  const shown = image && src !== undefined && src !== broken
+  const frame = cn(
+    "shrink-0 outline-1 -outline-offset-1 outline-(--color-border-image) outline-solid",
+    tile ? "size-14 rounded-xl" : "size-10 rounded-xs"
+  )
+
+  // Phần bấm để mở phủ cả thẻ, nút thử lại và nút gỡ nằm trên.
+  const link =
+    href !== undefined ? (
+      <a
+        href={href}
+        target={target}
+        download={download}
+        rel={target === "_blank" ? "noreferrer" : undefined}
+      />
+    ) : undefined
+  const opener = render ?? link ?? (onOpen && <ButtonRoot onClick={onOpen} />)
+  const openName =
+    openLabel ?? (isLinkElement(opener) ? name : labels.open(name))
+
+  // Chưa biết đã tải bao nhiêu (không truyền, hoặc chia cho tổng bằng 0): vòng quay thay cho thanh.
+  const percent =
+    progress !== undefined && Number.isFinite(progress)
+      ? Math.min(100, Math.max(0, progress))
+      : undefined
+
   return (
     <li
       data-slot="attachment"
-      data-type="file"
+      data-type={type}
+      data-status={status}
       className={cn(
-        "relative flex max-w-[280px] min-w-0 items-center gap-md rounded-xl bg-primary p-md inset-ring inset-ring-(--color-border-secondary)",
-        link && "transition-colors duration-100 has-[a:hover]:bg-primary-hover has-[a:focus-visible]:shadow-focus-ring motion-reduce:transition-none",
-        className,
+        "relative",
+        tile
+          ? "size-14 shrink-0"
+          : [
+              "flex max-w-[280px] min-w-0 items-center gap-md rounded-xl bg-primary p-md",
+              failed
+                ? "inset-ring-2 inset-ring-(--color-border-error)"
+                : "inset-ring inset-ring-(--color-border-secondary)",
+              // Thẻ không co giãn theo chữ trạng thái: rộng ít nhất bằng khổ mẫu của Figma.
+              status && "min-w-[min(200px,100%)]",
+              opener &&
+                "transition-colors duration-100 has-[[data-slot=attachment-open]:focus-visible]:shadow-focus-ring has-[[data-slot=attachment-open]:hover]:bg-primary-hover motion-reduce:transition-none",
+            ],
+        className
       )}
       {...props}
     >
-      <span data-slot="attachment-icon" className="flex size-10 shrink-0 items-center justify-center">
-        {icon ??
-          (/\.\w+$/.test(name) ? (
-            <FileTypeIcon format={name} />
-          ) : (
-            <span className="flex size-10 items-center justify-center rounded-md bg-tertiary text-fg-quaternary [&_svg]:size-5">
-              <FileIcon aria-hidden />
-            </span>
-          ))}
-      </span>
-      <span className="flex min-w-0 flex-1 flex-col">
-        <span data-slot="attachment-name" className="truncate text-sm font-medium text-primary">
-          {link ? (
-            <a {...link} className="outline-none after:absolute after:inset-0 after:z-1 after:rounded-xl">
-              {name}
-            </a>
-          ) : (
-            name
-          )}
-        </span>
-        {size != null ? (
-          <span data-slot="attachment-size" className="text-xs text-tertiary">
-            {size}
-          </span>
-        ) : null}
-      </span>
-      {onRemove ? (
-        <ButtonUtility
-          size="3xs"
-          hierarchy="tertiary"
-          icon={<XmarkIcon />}
-          accessibleLabel={label}
-          onClick={onRemove}
-          className="z-2"
+      {shown ? (
+        // eslint-disable-next-line @next/next/no-img-element -- ảnh người dùng vừa chọn (blob URL), không qua next/image
+        <img
+          ref={picture}
+          src={src}
+          alt={opener || failed ? "" : name}
+          onError={() => setBroken(src)}
+          className={cn("object-cover", frame)}
         />
+      ) : image ? (
+        <span
+          data-slot="attachment-icon"
+          role={opener || failed ? undefined : "img"}
+          aria-label={opener || failed ? undefined : name}
+          className={cn(
+            "flex items-center justify-center bg-tertiary text-fg-quaternary [&_svg]:size-5",
+            frame
+          )}
+        >
+          <ImageIcon aria-hidden />
+        </span>
+      ) : (
+        <span
+          data-slot="attachment-icon"
+          className="flex size-10 shrink-0 items-center justify-center"
+        >
+          {icon ??
+            (/\.\w+$/.test(name) ? (
+              <FileTypeIcon format={name} />
+            ) : (
+              <span className="flex size-10 items-center justify-center rounded-xs bg-tertiary text-fg-quaternary [&_svg]:size-5">
+                <FileIcon aria-hidden />
+              </span>
+            ))}
+        </span>
+      )}
+      {tile ? (
+        uploading && (
+          <span
+            data-slot="attachment-progress"
+            className={cn(
+              "absolute inset-0 flex items-end rounded-xl p-sm",
+              shown
+                ? // Lớp phủ để thanh nổi trên mọi ảnh. Tương phản cao: bỏ lớp phủ để còn thấy ảnh, thanh và vòng quay tự có nền.
+                  "bg-overlay-control text-fg-white forced-colors:bg-transparent"
+                : "text-tertiary"
+            )}
+          >
+            {percent !== undefined ? (
+              <Progress
+                value={percent}
+                aria-label={labels.progress(name)}
+                className={
+                  shown
+                    ? "[&_[data-slot=progress-indicator]]:bg-fg-white [&_[data-slot=progress-track]]:bg-overlay-track"
+                    : "[&_[data-slot=progress-track]]:bg-quaternary"
+                }
+              />
+            ) : (
+              <span
+                role="progressbar"
+                aria-label={labels.progress(name)}
+                className="flex rounded-full forced-colors:bg-[Canvas]"
+              >
+                <SpinnerGraphic size="inline" className="size-4" />
+              </span>
+            )}
+          </span>
+        )
+      ) : (
+        <span className="flex min-w-0 flex-1 flex-col">
+          <span
+            data-slot="attachment-name"
+            className="truncate text-sm font-medium text-primary"
+          >
+            {opener && !image ? (
+              <Opener
+                render={opener}
+                label={openName}
+                className="block max-w-full truncate text-start after:absolute after:inset-0 after:z-1 after:rounded-xl"
+              >
+                {name}
+              </Opener>
+            ) : (
+              name
+            )}
+          </span>
+          {uploading ? (
+            percent !== undefined ? (
+              <span className="flex items-center gap-md">
+                <Progress
+                  value={percent}
+                  aria-label={labels.progress(name)}
+                  className="min-w-0 flex-1"
+                />
+                {/* Chừa sẵn chỗ cho "100%": số dài ra thì thanh không ngắn lại. */}
+                <span
+                  aria-hidden
+                  data-slot="attachment-percent"
+                  className="text-end text-xs font-medium text-secondary tabular-nums before:invisible before:block before:h-0 before:content-['100%']"
+                >
+                  {Math.round(percent)}%
+                </span>
+              </span>
+            ) : (
+              <span
+                data-slot="attachment-status"
+                className="flex gap-xs text-xs text-tertiary"
+              >
+                <SpinnerGraphic size="inline" className="h-lh" />
+                <span className="min-w-0">
+                  {statusText ?? labels.uploading}
+                </span>
+              </span>
+            )
+          ) : failed ? (
+            <span
+              role="alert"
+              data-slot="attachment-status"
+              className="text-xs font-medium text-error-primary"
+            >
+              {/* Nhiều tệp cùng tải: lời báo đọc riêng một mình phải nói rõ tệp nào. */}
+              <span className="sr-only">{name}: </span>
+              {statusText ?? labels.error}
+            </span>
+          ) : size != null ? (
+            <span data-slot="attachment-size" className="text-xs text-tertiary">
+              {size}
+            </span>
+          ) : null}
+        </span>
+      )}
+      {opener && image ? (
+        <Opener
+          render={opener}
+          label={openName}
+          className="absolute inset-0 z-1 rounded-xl focus-visible:shadow-focus-ring"
+        />
+      ) : null}
+      {onRemove || (failed && onRetry) ? (
+        <span
+          data-slot="attachment-actions"
+          className={cn(
+            "z-2 flex shrink-0 gap-xxs",
+            tile && "absolute end-xs top-xs"
+          )}
+        >
+          {failed && onRetry ? (
+            <ButtonUtility
+              size="3xs"
+              hierarchy="tertiary"
+              icon={<RefreshIcon />}
+              accessibleLabel={retryLabel ?? labels.retry(name)}
+              onClick={onRetry}
+            />
+          ) : null}
+          {onRemove ? (
+            <ButtonUtility
+              size={tile ? "4xs" : "3xs"}
+              hierarchy={tile ? "elevated" : "tertiary"}
+              icon={<XmarkIcon />}
+              accessibleLabel={
+                removeLabel ??
+                (uploading ? labels.cancel(name) : labels.remove(name))
+              }
+              onClick={onRemove}
+            />
+          ) : null}
+        </span>
       ) : null}
     </li>
   )
 }
 
+/** Link, nút hoặc phần tử của nơi dùng, mang chung một kiểu phủ cả thẻ. */
+function Opener({
+  render,
+  label,
+  className,
+  children,
+}: {
+  render: React.ReactElement
+  label: string
+  className: string
+  children?: string
+}) {
+  return useRender({
+    render,
+    props: {
+      "data-slot": "attachment-open",
+      // Chữ đang hiện đã đúng là tên thì không cần thêm.
+      "aria-label": label === children ? undefined : label,
+      className: cn("cursor-pointer outline-none", className),
+      children,
+    },
+  })
+}
+
 export { Attachments, Attachment }
-export type { AttachmentsProps, AttachmentProps }
+export type { AttachmentsProps, AttachmentProps, AttachmentStatus }

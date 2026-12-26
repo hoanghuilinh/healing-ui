@@ -26,6 +26,24 @@ export function isoRangeText(range?: { from?: Date; to?: Date }) {
     : ""
 }
 
+/**
+ * Số tuần trong năm của tuần chứa ngày d. Tuần bắt đầu Thứ hai thì theo ISO 8601 (tuần 1 có Thứ năm đầu tiên của năm), bắt đầu
+ * Chủ nhật thì kiểu Mỹ (tuần 1 có ngày 1/1).
+ */
+export function weekOfYear(d: Date, weekStartsOn: 0 | 1 = 1) {
+  // Ngày quyết định tuần thuộc năm nào: Thứ năm, kiểu Mỹ là Thứ bảy. Đếm theo UTC để không lệch vì giờ mùa hè.
+  const from = (d.getDay() - weekStartsOn + 7) % 7
+  const day = new Date(
+    Date.UTC(
+      d.getFullYear(),
+      d.getMonth(),
+      d.getDate() - from + (weekStartsOn ? 3 : 6)
+    )
+  )
+  const past = day.getTime() - Date.UTC(day.getUTCFullYear(), 0, 1)
+  return Math.floor(past / 86400000 / 7) + 1
+}
+
 /** "HH:mm" (có giây thì bỏ qua) thành giờ, phút; sai thì null. */
 export function parseTime(value: string | null | undefined): Clock | null {
   const m = value ? /^(\d{1,2}):(\d{2})/.exec(value) : null

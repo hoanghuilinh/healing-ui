@@ -53,7 +53,16 @@ const LABELS_VI = {
     version: (current: number, count: number) =>
       `Câu trả lời ${current} trên ${count}`,
   },
-  attachment: { list: "Tệp đính kèm", remove },
+  attachment: {
+    list: "Tệp đính kèm",
+    open: (name: string) => `Mở ${name}`,
+    uploading: "Đang tải lên...",
+    error: "Tải lên thất bại",
+    progress: (name: string) => `Đang tải lên ${name}`,
+    retry: (name: string) => `Tải lên lại ${name}`,
+    cancel: (name: string) => `Huỷ tải lên ${name}`,
+    remove,
+  },
   "audio-player": {
     play: "Phát",
     pause: "Tạm dừng",
@@ -87,6 +96,8 @@ const LABELS_VI = {
     year: "Năm",
     withEvents: (date: string) => `${date}, có sự kiện`,
     selected: (date: string) => `${date}, đang chọn`,
+    week: "Tuần",
+    weekNumber: (week: number) => `Tuần ${week}`,
     selectEnd: "Chọn ngày kết thúc",
   },
   carousel: {
@@ -107,6 +118,9 @@ const LABELS_VI = {
     expand: "Xem thêm",
     collapse: "Thu gọn",
     tabs: "Ngôn ngữ",
+    added: "Dòng thêm",
+    removed: "Dòng bớt",
+    highlighted: "Dòng nổi bật",
   },
   "color-input": { open: "Mở bảng chọn màu", dialog: "Bảng chọn màu" },
   "color-picker": {
@@ -186,7 +200,12 @@ const LABELS_VI = {
   },
   "description-list": { empty: "Chưa đặt" },
   dialog: { back: "Quay lại" },
-  drawer: { back: "Quay lại", cancel: "Huỷ" },
+  drawer: {
+    back: "Quay lại",
+    cancel: "Huỷ",
+    expand: "Mở rộng",
+    collapse: "Thu gọn",
+  },
   "editable-heading": { placeholder: "Chưa đặt tên" },
   "event-calendar": {
     day: "Ngày",

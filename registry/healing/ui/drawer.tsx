@@ -19,7 +19,7 @@ import { IconButton } from "@/registry/healing/ui/icon-button"
 // Hành vi: Base UI Drawer (Dialog có vuốt để đóng): khoá focus, Esc đóng, bấm nền đóng, trả focus về nút mở.
 // Hình: default dính cạnh, viền trong border-secondary_alt, shadow-xl; floating cách mép 8, bo 16.
 
-const LABELS = { back: "Back", cancel: "Cancel" }
+const LABELS = { back: "Back", cancel: "Cancel", expand: "Expand", collapse: "Collapse" }
 
 type DrawerSide = "right" | "left" | "bottom" | "top"
 type DrawerSize = "sm" | "md" | "lg"
@@ -27,7 +27,22 @@ type DrawerType = "default" | "floating" | "sheet" | "action-sheet"
 
 const SWIPE: Record<DrawerSide, "right" | "left" | "down" | "up"> = { right: "right", left: "left", bottom: "down", top: "up" }
 
-const SideContext = React.createContext<DrawerSide>("right")
+type DrawerSnapPoint = DrawerPrimitive.Root.SnapPoint
+type DrawerSnapPointDetails = DrawerPrimitive.Root.SnapPointChangeEventDetails
+
+type DrawerRootValue = {
+  side: DrawerSide
+  /** false: trang phía sau vẫn dùng được, không có lớp phủ. */
+  modal: boolean
+  /** Ngăn có nhiều nấc cao: các nấc, nấc đang đứng, hàm đổi nấc của tay nắm. */
+  steps?: DrawerSteps
+}
+type DrawerSteps = {
+  points: DrawerSnapPoint[]
+  active: DrawerSnapPoint | null
+  go: (point: DrawerSnapPoint, event: Event) => void
+}
+const RootContext = React.createContext<DrawerRootValue>({ side: "right", modal: true })
 // Kiểu ngăn để phần con đổi số đo (Figma Bottom sheet: header lề 16, tiêu đề Text md).
 const TypeContext = React.createContext<DrawerType>("default")
 // DrawerPanel (Figma type=inline): khung tĩnh trong trang, không phải hộp thoại. Phần con đổi sang thẻ thường (h2, p, div).
@@ -60,13 +75,91 @@ function useCloseLook(shown: boolean) {
 type DrawerProps = Omit<DrawerPrimitive.Root.Props, "swipeDirection"> & {
   /** Cạnh trượt ra: right (mặc định, như Figma) · left · bottom · top. Vuốt về phía cạnh này để đóng. */
   side?: DrawerSide
+  /**
+   * true (mặc định): có lớp phủ, chỉ dùng được ngăn · false: trang phía sau vẫn bấm, cuộn được, không có lớp phủ; bấm ra ngoài thì
+   * ngăn đóng, muốn để yên thì thêm disablePointerDismissal · "trap-focus": như false nhưng phím Tab chỉ đi trong ngăn.
+   */
+  modal?: boolean | "trap-focus"
+  /**
+   * Các nấc cao, chỉ cho side bottom: số từ 0 đến 1 là phần của màn hình, số lớn hơn 1 là px, hoặc chuỗi "240px", "30rem".
+   * Kéo hoặc bấm tay nắm để đổi nấc.
+   */
+  snapPoints?: DrawerSnapPoint[]
+  /** Nấc đang đứng, khi muốn tự điều khiển (dùng với onSnapPointChange). */
+  snapPoint?: DrawerSnapPoint | null
+  /** Nấc lúc mở. Mặc định là nấc đầu của snapPoints. */
+  defaultSnapPoint?: DrawerSnapPoint | null
 }
 
-function Drawer({ side = "right", ...props }: DrawerProps) {
+/** Chi tiết gửi kèm onSnapPointChange khi bấm tay nắm, cùng dạng với chi tiết Base UI gửi khi kéo. */
+function pressDetails(event: Event): DrawerSnapPointDetails {
+  const details = {
+    reason: "none" as const,
+    event,
+    trigger: undefined,
+    isCanceled: false,
+    isPropagationAllowed: false,
+    cancel: () => {
+      details.isCanceled = true
+    },
+    allowPropagation: () => {
+      details.isPropagationAllowed = true
+    },
+  }
+  return details
+}
+
+function Drawer({
+  side = "right",
+  modal = true,
+  snapPoints,
+  snapPoint,
+  defaultSnapPoint = snapPoints?.[0] ?? null,
+  onSnapPointChange,
+  onOpenChange,
+  onOpenChangeComplete,
+  ...props
+}: DrawerProps) {
+  const points = side === "bottom" && snapPoints?.length ? snapPoints : undefined
+  // Giữ nấc ở đây, không để Base UI tự giữ: tay nắm cũng đổi được nấc.
+  const [own, setOwn] = React.useState(defaultSnapPoint)
+  const active = !points ? null : snapPoint !== undefined ? snapPoint : points.some((point) => point === own) ? own : defaultSnapPoint
+  const closing = React.useRef(false)
+
+  const go = (point: DrawerSnapPoint, event: Event) => {
+    const details = pressDetails(event)
+    onSnapPointChange?.(point, details)
+    if (!details.isCanceled) setOwn(point)
+  }
   return (
-    <SideContext.Provider value={side}>
-      <DrawerPrimitive.Root data-slot="drawer" swipeDirection={SWIPE[side]} {...props} />
-    </SideContext.Provider>
+    <RootContext.Provider value={{ side, modal: modal === true, steps: points && { points, active, go } }}>
+      <DrawerPrimitive.Root
+        data-slot="drawer"
+        swipeDirection={SWIPE[side]}
+        modal={modal}
+        snapPoints={points}
+        snapPoint={active}
+        onSnapPointChange={(point, details) => {
+          // Lúc đóng, Base UI bỏ nấc (null) rồi đặt lại nấc đầu ngay khi ngăn mới bắt đầu trượt ra. Giữ nguyên nấc tới khi ngăn khuất
+          // hẳn, không thì nội dung nhảy giữa chừng.
+          const kept = closing.current || point === null
+          closing.current = false
+          // Nhấn vào đầu ngăn mà không kéo, Base UI cũng báo "đổi" sang chính nấc đang đứng.
+          if (point === active) return
+          onSnapPointChange?.(point, details)
+          if (!kept && !details.isCanceled) setOwn(point)
+        }}
+        onOpenChange={(open, details) => {
+          onOpenChange?.(open, details)
+          closing.current = points !== undefined && !open && !details.isCanceled
+        }}
+        onOpenChangeComplete={(open) => {
+          if (!open) setOwn(defaultSnapPoint)
+          onOpenChangeComplete?.(open)
+        }}
+        {...props}
+      />
+    </RootContext.Provider>
   )
 }
 
@@ -124,7 +217,9 @@ const PLACE: Record<DrawerSide, { viewport: string; popup: string; hidden: strin
     viewport: "items-end",
     popup: "max-h-[calc(100dvh-24px)] w-full",
     hidden: "data-starting-style:[transform:translateY(calc(100%+8px))] data-ending-style:[transform:translateY(calc(100%+8px))]",
-    swipe: "[transform:translateY(var(--drawer-swipe-movement-y,0px))]",
+    // Ngăn nhiều nấc đứng thấp hơn đáy màn hình --drawer-snap-point-offset (ngăn thường: 0); bàn phím mở thì nhô lên bằng bàn phím.
+    swipe:
+      "[transform:translateY(calc(max(0px,var(--drawer-snap-point-offset,0px)-var(--drawer-lift))+var(--drawer-swipe-movement-y,0px)))]",
   },
   top: {
     viewport: "items-start",
@@ -142,11 +237,31 @@ const EDGE: Record<DrawerSide, string> = {
   top: "border-b rounded-b-2xl",
 }
 
+// Kéo ngược hướng đóng, ngăn vẫn nhích theo tay một chút (Base UI: căn bậc hai của quãng kéo). Bóng đặc cùng màu nền nối ngăn dài ra ngoài
+// mép màn hình 32 để chỗ đó không hở trang phía sau.
+const EXTENDED: Record<DrawerSide, string> = {
+  right: "shadow-[32px_0_0_var(--color-bg-primary),var(--shadow-xl)]",
+  left: "shadow-[-32px_0_0_var(--color-bg-primary),var(--shadow-xl)]",
+  bottom: "shadow-[0_32px_0_var(--color-bg-primary),var(--shadow-xl)]",
+  top: "shadow-[0_-32px_0_var(--color-bg-primary),var(--shadow-xl)]",
+}
+
 // Bàn phím ảo của điện thoại: --drawer-keyboard-inset là phần màn hình bị che (Base UI đo, đặt trên khung Viewport).
 // Khung ngăn đứng yên, chừa đáy đúng phần đó: thân co lại, chân (nút Lưu, ô soạn tin) nằm ngay trên bàn phím.
 // Màn thấp (điện thoại nằm ngang) luôn giữ 16rem cho nội dung: chân nằm sau bàn phím, ô đang gõ vẫn thấy đủ.
 // Không thêm transition cho khoảng chừa: Base UI đo ngay sau khi đặt biến để cuộn tới ô đang gõ.
 const KEYBOARD_LIFT = "[--drawer-lift:min(var(--drawer-keyboard-inset,0px),max(0px,100dvh-16rem))]"
+
+// Ngăn nhiều nấc cao hết cỡ, phần chưa kéo lên nằm dưới đáy màn hình. Khung chừa đúng phần khuất đó (--drawer-hidden) nên ở nấc nào
+// thân cũng cuộn được tới cuối và chân cũng nằm ngay đáy màn hình. Mở và đóng thì trượt đúng phần đang thấy, không co giãn.
+// Chuyển động đặt ở hai biến của Base UI (đã khai báo là độ dài) chứ không ở transform: đổi nấc thì êm, còn bàn phím ảo mở thì ngăn nhô
+// lên ngay. Base UI đo chỗ của ô đang gõ đúng lúc đó, ngăn còn đang trượt thì đo sai và chân nằm lại sau bàn phím.
+const STEPPED = cn(
+  "h-[calc(100dvh-24px)] transition-[translate,--drawer-snap-point-offset,--drawer-swipe-movement-y] data-starting-style:duration-0",
+  "[--drawer-hidden:calc(var(--drawer-snap-point-offset,0px)+var(--drawer-swipe-movement-y,0px))]",
+  "[--drawer-away:calc(100%+8px-var(--drawer-snap-point-offset,0px))]",
+  "data-starting-style:[translate:0_var(--drawer-away)] data-ending-style:[translate:0_var(--drawer-away)]"
+)
 
 /**
  * Chạm vào ô nhập: Base UI tự đặt focus (để trang không bị đẩy) rồi chỉ bắn lại `click`, chuỗi sự kiện chuột mất.
@@ -155,6 +270,102 @@ const KEYBOARD_LIFT = "[--drawer-lift:min(var(--drawer-keyboard-inset,0px),max(0
 function replayMouseDown({ target, nativeEvent, clientX, clientY }: React.MouseEvent) {
   if (nativeEvent.isTrusted || !(target instanceof HTMLInputElement) || target.role !== "combobox") return
   target.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, cancelable: true, clientX, clientY }))
+}
+
+/** Chiều cao thật của một nấc: Base UI không cho nấc cao hơn ngăn. */
+function heightOf(point: DrawerSnapPoint, popup: HTMLElement) {
+  let px = typeof point === "number" ? point : parseFloat(point)
+  if (typeof point === "number" && point <= 1) px *= window.innerHeight
+  if (typeof point === "string" && point.trim().endsWith("rem")) px *= parseFloat(getComputedStyle(document.documentElement).fontSize)
+  return Math.min(px, popup.offsetHeight)
+}
+
+/** Bấm tay nắm thì tới nấc nào: nấc cao hơn liền kề, đang ở nấc cao nhất thì về nấc thấp nhất. Không có nấc nào khác thì undefined. */
+function nextStep(grabber: HTMLElement | null, steps: DrawerSteps | undefined) {
+  const popup = grabber?.closest<HTMLElement>("[role=dialog], [role=alertdialog]")
+  if (!popup || !steps) return undefined
+  const heights = steps.points.map((point) => heightOf(point, popup))
+  const now = steps.active === null ? popup.offsetHeight : heightOf(steps.active, popup)
+  const higher = heights.filter((height) => height > now + 1)
+  const target = Math.min(...(higher.length ? higher : heights))
+  if (Math.abs(target - now) <= 1) return undefined
+  return { point: steps.points[heights.indexOf(target)]!, way: target > now ? ("expand" as const) : ("collapse" as const) }
+}
+
+function onResize(notify: () => void) {
+  window.addEventListener("resize", notify)
+  return () => window.removeEventListener("resize", notify)
+}
+
+/**
+ * Tay nắm. Ngăn thường: chỉ để trang trí. Ngăn nhiều nấc: là nút, bấm để đổi nấc, nên người không kéo được (bàn phím, tay run, trình đọc
+ * màn hình) vẫn dùng đủ các nấc (WCAG 2.5.7).
+ */
+function DrawerGrabber({ steps, onPhoto }: { steps?: DrawerSteps; onPhoto: boolean }) {
+  const labels = useLabels("drawer", LABELS)
+  const frame = React.useRef<HTMLDivElement>(null)
+  const way = React.useSyncExternalStore(
+    onResize,
+    () => nextStep(frame.current, steps)?.way,
+    () => undefined
+  )
+  const late = React.useRef(0)
+  const press = (event: Event) => {
+    window.clearTimeout(late.current)
+    const next = nextStep(frame.current, steps)
+    if (next) steps?.go(next.point, event)
+  }
+  const pill = cn(
+    "h-[5px] w-9 rounded-full",
+    // Trên ảnh: trắng, quầng tối để thấy trên ảnh sáng.
+    onPhoto ? "bg-fg-white shadow-[0_0_4px_var(--color-bg-overlay-control)]" : "bg-fg-quaternary"
+  )
+  return (
+    // Header có ảnh (Figma type=media): ảnh phủ tới đỉnh sheet, tay nắm nằm trên ảnh.
+    <div
+      ref={frame}
+      data-slot="drawer-grabber"
+      aria-hidden={way ? undefined : true}
+      className={cn("flex shrink-0 justify-center pt-md", onPhoto && "pointer-events-none absolute inset-x-0 top-0 z-10")}
+    >
+      {way ? (
+        <ButtonRoot
+          data-slot="drawer-step"
+          aria-label={labels[way]}
+          onClick={(event) => press(event.nativeEvent)}
+          // Đang gõ trong ngăn mà bấm tay nắm thì con trỏ ở lại trong ô, bàn phím ảo không đóng.
+          onMouseDown={(event) => event.preventDefault()}
+          onPointerDown={(down) => {
+            // Ngón tay thì Base UI cho kéo từ nút. Chuột thì không: nó hỏi trình duyệt dưới con trỏ là gì, gặp nút là thôi. Nên lúc nhấn chuột
+            // nút tránh đi để kéo được ngay từ tay nắm.
+            if (down.pointerType !== "mouse" || down.button !== 0) return
+            const button = down.currentTarget
+            button.style.pointerEvents = "none"
+            const stop = new AbortController()
+            const release = (up: PointerEvent) => {
+              stop.abort()
+              button.style.pointerEvents = ""
+              // Lúc đó Base UI giữ con trỏ nên trình duyệt gửi `click` cho khung ngăn, không cho nút: nhả ra ở chỗ cũ là đã bấm. Trình duyệt
+              // nào vẫn gửi cho nút thì `click` tới trước và huỷ lần hẹn này.
+              const moved = Math.hypot(up.clientX - down.clientX, up.clientY - down.clientY)
+              if (up.type === "pointerup" && moved < 4 && button.isConnected) late.current = window.setTimeout(press, 0, up)
+            }
+            window.addEventListener("pointerup", release, { signal: stop.signal })
+            window.addEventListener("pointercancel", release, { signal: stop.signal })
+          }}
+          className={cn(
+            pill,
+            "pointer-events-auto relative z-1 cursor-pointer outline-none focus-visible:shadow-focus-ring",
+            !onPhoto && "hover:bg-fg-quaternary-hover",
+            // Vùng bấm rộng 68, cao 24 (ngón tay 44) tính từ mép trên của ngăn.
+            "before:absolute before:-inset-x-2xl before:-top-md before:h-6 pointer-coarse:before:h-11"
+          )}
+        />
+      ) : (
+        <span className={pill} />
+      )}
+    </div>
+  )
 }
 
 type DrawerContentProps = DrawerPrimitive.Popup.Props & {
@@ -168,7 +379,7 @@ type DrawerContentProps = DrawerPrimitive.Popup.Props & {
   type?: DrawerType
   /** Chỉ cho type sheet: fit (cao theo nội dung, mặc định) · large (cao gần hết màn hình, như detent large của iOS). */
   detent?: "fit" | "large"
-  /** Tay nắm trên đầu sheet (Figma showGrabber, trang trí). Mặc định true với type sheet. */
+  /** Tay nắm trên đầu (Figma showGrabber) của type sheet và của ngăn có snapPoints. Nhiều nấc thì bấm được để đổi nấc. Mặc định true. */
   grabber?: boolean
   /** Nút X góc trên phải (Figma showClose). Mặc định true. */
   showCloseButton?: boolean
@@ -188,13 +399,17 @@ function DrawerContent({
   initialFocus,
   ...props
 }: DrawerContentProps) {
-  const side = React.useContext(SideContext)
+  const root = React.useContext(RootContext)
+  const { side, modal } = root
   const [closeLook, closeContext] = useCloseLook(showCloseButton)
   const onPhoto = closeLook === "overlay"
   const p = PLACE[side]
   const horizontal = side === "left" || side === "right"
   const sheet = type === "sheet"
   const actionSheet = type === "action-sheet"
+  // Action sheet luôn cao theo nội dung.
+  const steps = actionSheet ? undefined : root.steps
+  const grab = grabber && (sheet || steps !== undefined)
   const titleId = useTitleId()
   const viewport = React.useRef<HTMLDivElement>(null)
   // Sheet có danh sách: mở thì focus mục đang chọn. Action sheet: mục đầu (Figma A11y), như menu. Còn lại là khung ngăn.
@@ -211,17 +426,27 @@ function DrawerContent({
   return (
     <DrawerPrimitive.VirtualKeyboardProvider>
       <DrawerPrimitive.Portal data-slot="drawer-portal">
-        <DrawerPrimitive.Backdrop
-          data-slot="drawer-overlay"
-          className={cn(
-            "fixed inset-0 z-50 bg-overlay/70 backdrop-blur-md opacity-[calc(1-var(--drawer-swipe-progress,0))]",
-            "transition-opacity duration-300 ease-out motion-reduce:transition-none data-swiping:duration-0 data-starting-style:opacity-0 data-ending-style:opacity-0",
-          )}
-        />
+        {modal ? (
+          <DrawerPrimitive.Backdrop
+            data-slot="drawer-overlay"
+            className={cn(
+              "fixed inset-0 z-50 bg-overlay/70 backdrop-blur-md",
+              // Nhiều nấc: nấc cao nhất phủ đậm, nấc thấp hơn còn một nửa (Base UI đưa tiến độ về 1 ở nấc thấp).
+              steps ? "opacity-[max(0.5,1-var(--drawer-swipe-progress,0))]" : "opacity-[calc(1-var(--drawer-swipe-progress,0))]",
+              "transition-opacity duration-300 ease-out motion-reduce:transition-none data-swiping:duration-0 data-starting-style:opacity-0 data-ending-style:opacity-0",
+            )}
+          />
+        ) : null}
         <DrawerPrimitive.Viewport
           ref={viewport}
           data-slot="drawer-viewport"
-          className={cn("fixed inset-0 z-50 flex", p.viewport, type === "floating" && "p-md", actionSheet && "justify-center")}
+          className={cn(
+            "fixed inset-0 z-50 flex",
+            !modal && "pointer-events-none",
+            p.viewport,
+            type === "floating" && "p-md",
+            actionSheet && "justify-center"
+          )}
           onClickCapture={replayMouseDown}
         >
           <DrawerPrimitive.Popup
@@ -232,20 +457,28 @@ function DrawerContent({
             initialFocus={initialFocus ?? (actionSheet || sheet ? focusAction : undefined)}
             className={cn(
               "relative flex flex-col text-sm text-primary outline-none",
-              !actionSheet && "overflow-hidden border-(--color-border-secondary-alt) bg-primary shadow-xl",
+              !actionSheet && "overflow-hidden border-(--color-border-secondary-alt) bg-primary",
+              type === "floating" && "shadow-xl",
+              (type === "default" || sheet) && EXTENDED[side],
               "transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none data-swiping:duration-0 data-swiping:select-none",
+              !modal && "pointer-events-auto",
               KEYBOARD_LIFT,
               // Ngăn dính cạnh trên thì thấp lại (max-h) thay vì chừa đáy.
-              side !== "top" && (type === "floating" ? "pb-[max(0px,var(--drawer-lift)-var(--spacing-md))]" : "pb-(--drawer-lift)"),
+              side !== "top" &&
+                (type === "floating"
+                  ? "pb-[max(0px,var(--drawer-lift)-var(--spacing-md),var(--drawer-hidden,0px)-var(--spacing-md))]"
+                  : "pb-[max(var(--drawer-lift),var(--drawer-hidden,0px))]"),
               p.popup,
               p.swipe,
-              p.hidden,
+              steps ? STEPPED : p.hidden,
               horizontal && !sheet && !actionSheet && WIDTH[size],
               type === "floating" && "rounded-2xl border",
               type === "default" && EDGE[side],
-              // Sheet: bo trên 20, không viền (tương phản cao thì kẻ mép trên); chừa vùng an toàn đáy (thanh home của iOS).
-              sheet && "rounded-t-3xl pb-[max(env(safe-area-inset-bottom),var(--drawer-lift))] forced-colors:border-t",
-              sheet && detent === "large" && "h-[calc(100dvh-69px)]",
+              // Sheet: bo trên 20, không viền; chừa vùng an toàn đáy (thanh home của iOS). Không có lớp phủ, hoặc tương phản cao, thì sheet
+              // cùng màu với trang nên kẻ mép trên.
+              sheet && "rounded-t-3xl pb-[max(var(--drawer-lift),var(--drawer-hidden,0px)+env(safe-area-inset-bottom))]",
+              sheet && (modal ? "forced-colors:border-t" : "border-t"),
+              sheet && (steps || detent === "large") && "h-[calc(100dvh-69px)]",
               // Action sheet: thẻ và nút Huỷ cách nhau 8, cách mép 8; rộng tối đa 480 trên màn lớn.
               actionSheet && "max-w-[480px] gap-md px-md pb-[max(var(--drawer-lift)+var(--spacing-md),env(safe-area-inset-bottom))]",
               className,
@@ -255,21 +488,7 @@ function DrawerContent({
             <TypeContext.Provider value={type}>
               <TitleIdContext.Provider value={titleId}>
                 <CloseLookContext.Provider value={closeContext}>
-                  {sheet && grabber ? (
-                    // Header có ảnh (Figma type=media): ảnh phủ tới đỉnh sheet, tay nắm trắng nằm trên ảnh, quầng tối để thấy trên ảnh sáng.
-                    <div
-                      data-slot="drawer-grabber"
-                      aria-hidden
-                      className={cn("flex shrink-0 justify-center pt-md", onPhoto && "pointer-events-none absolute inset-x-0 top-0 z-10")}
-                    >
-                      <span
-                        className={cn(
-                          "h-[5px] w-9 rounded-full",
-                          onPhoto ? "bg-fg-white shadow-[0_0_4px_var(--color-bg-overlay-control)]" : "bg-fg-quaternary"
-                        )}
-                      />
-                    </div>
-                  ) : null}
+                  {grab ? <DrawerGrabber steps={steps} onPhoto={onPhoto} /> : null}
                   {children}
                 </CloseLookContext.Provider>
               </TitleIdContext.Provider>
@@ -292,8 +511,8 @@ function DrawerContent({
                 className={cn(
                   "absolute",
                   sheet
-                    ? cn("right-2xl", grabber ? "top-[calc(var(--spacing-md)+5px+var(--spacing-2xl))]" : "top-2xl")
-                    : "top-[calc(var(--spacing-3xl)+2px)] right-3xl"
+                    ? cn("right-2xl", grab ? "top-[calc(var(--spacing-md)+5px+var(--spacing-2xl))]" : "top-2xl")
+                    : cn("right-3xl", grab ? "top-[calc(var(--spacing-md)+5px+var(--spacing-3xl)+2px)]" : "top-[calc(var(--spacing-3xl)+2px)]")
                 )}
               />
             )}

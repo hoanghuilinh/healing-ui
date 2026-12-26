@@ -4,7 +4,9 @@ import * as React from "react"
 import { BellIcon, CheckIcon, FolderIcon, SortVerticalIcon, ImageIcon } from "@healing-icons/react"
 import { CircleInfoIcon } from "@healing-icons/react/fill"
 
+import { smoothScroll, useMediaQuery } from "@/registry/healing/lib/media-query"
 import { cn } from "@/registry/healing/lib/utils"
+import { Avatar, AvatarFallback } from "@/registry/healing/ui/avatar"
 import { Badge } from "@/registry/healing/ui/badge"
 import { Button } from "@/registry/healing/ui/button"
 import { Checkbox } from "@/registry/healing/ui/checkbox"
@@ -362,6 +364,102 @@ export function DrawerSheetListDemo() {
       <p className="text-sm text-tertiary" aria-live="polite">
         {sortName}, ảnh cỡ {sizeName.toLowerCase()}
       </p>
+    </div>
+  )
+}
+
+const COMMENTS = [
+  { id: 6, initials: "MA", name: "Mai Anh", text: "Ảnh số 3 đẹp quá, cho mình xin bản gốc nhé." },
+  { id: 5, initials: "QT", name: "Quốc Trung", text: "Sáng hôm đó 6 giờ đã có sương rồi, ai đi sau nhớ dậy sớm." },
+  { id: 4, initials: "BN", name: "Bảo Ngọc", text: "Quán cà phê ở ảnh 7 tên gì vậy bạn?" },
+  { id: 3, initials: "HL", name: "Hoàng Linh", text: "Quán trên đường Triệu Việt Vương, mở từ 7 giờ." },
+  { id: 2, initials: "TV", name: "Thu Vân", text: "Mình vừa thêm 12 ảnh chụp buổi tối ở chợ." },
+  { id: 1, initials: "ĐK", name: "Đăng Khoa", text: "Cuối tháng cả nhóm đi lại lần nữa đi." },
+]
+
+/** Nhiều nấc cao (snapPoints): mở thấp để còn thấy trang phía sau, kéo lên hoặc bấm tay nắm để đọc tiếp; chân luôn ở đáy màn hình. */
+export function DrawerSnapPointsDemo() {
+  const [comments, setComments] = React.useState(COMMENTS)
+  const body = React.useRef<HTMLDivElement>(null)
+  return (
+    <Drawer side="bottom" snapPoints={["24rem", 1]}>
+      <DrawerTrigger render={<Button hierarchy="secondary" />}>{comments.length} bình luận</DrawerTrigger>
+      <DrawerContent type="sheet">
+        <DrawerHeader>
+          <DrawerTitle>{comments.length} bình luận</DrawerTitle>
+        </DrawerHeader>
+        <DrawerBody ref={body}>
+          <ul aria-label="Bình luận, mới nhất trước" aria-live="polite" className="flex flex-col gap-2xl">
+            {comments.map(({ id, initials, name, text }) => (
+              <li key={id} className="flex gap-xl">
+                <Avatar size="md">
+                  <AvatarFallback>{initials}</AvatarFallback>
+                </Avatar>
+                <div className="min-w-0 flex-1">
+                  <p className="font-semibold">{name}</p>
+                  <p className="text-secondary">{text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </DrawerBody>
+        <DrawerFooter>
+          <form
+            className="flex gap-md"
+            onSubmit={(event) => {
+              event.preventDefault()
+              const form = event.currentTarget
+              const text = String(new FormData(form).get("comment")).trim()
+              if (!text) return
+              setComments([{ id: comments.length + 1, initials: "B", name: "Bạn", text }, ...comments])
+              form.reset()
+              body.current?.scrollTo({ top: 0, behavior: smoothScroll() })
+            }}
+          >
+            <Input name="comment" aria-label="Bình luận của bạn" placeholder="Viết bình luận" autoComplete="off" className="flex-1" />
+            <Button type="submit">Gửi</Button>
+          </form>
+        </DrawerFooter>
+      </DrawerContent>
+    </Drawer>
+  )
+}
+
+/**
+ * Không chặn trang (modal={false}): vừa đọc hướng dẫn vừa điền form phía sau. Màn rộng thì ngăn đứng bên phải; điện thoại không đủ chỗ
+ * nên là sheet thấp ở đáy, kéo lên khi cần đọc hết.
+ */
+export function DrawerNonModalDemo() {
+  const wide = useMediaQuery("(min-width: 768px)")
+  return (
+    <div className="flex w-full max-w-80 flex-col items-start gap-2xl">
+      <Field>
+        <FieldLabel>Mã số thuế công ty</FieldLabel>
+        <Input inputMode="numeric" autoComplete="off" />
+      </Field>
+      <Field>
+        <FieldLabel>Mã bưu chính</FieldLabel>
+        <Input inputMode="numeric" autoComplete="off" />
+      </Field>
+      <Drawer modal={false} disablePointerDismissal side={wide ? "right" : "bottom"} snapPoints={["14rem", 1]}>
+        <DrawerTrigger render={<Button hierarchy="secondary" />}>Cách điền</DrawerTrigger>
+        <DrawerContent size="sm" type={wide ? "default" : "sheet"}>
+          <DrawerHeader>
+            <DrawerTitle>Cách điền</DrawerTitle>
+            <DrawerDescription>Để ngăn này mở trong lúc điền.</DrawerDescription>
+          </DrawerHeader>
+          <DrawerBody>
+            <section>
+              <h3 className="font-semibold">Mã số thuế công ty</h3>
+              <p className="text-secondary">Có 10 số, hoặc 13 số với chi nhánh. Xem trên giấy đăng ký doanh nghiệp.</p>
+            </section>
+            <section>
+              <h3 className="font-semibold">Mã bưu chính</h3>
+              <p className="text-secondary">Có 5 số, theo nơi nhận thư. Không nhớ thì để trống.</p>
+            </section>
+          </DrawerBody>
+        </DrawerContent>
+      </Drawer>
     </div>
   )
 }

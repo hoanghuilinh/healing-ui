@@ -30,6 +30,23 @@ test("slider: đo theo Figma", async ({ page }) => {
   expect(before).toBe("-4px")
 })
 
+test("slider: nhãn giá trị cách núm đúng như Figma, khung chừa vừa đủ chỗ", async ({ page }) => {
+  await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
+  const measure = (slider: import("@playwright/test").Locator) =>
+    slider.evaluate((e) => {
+      const thumb = e.querySelector("[data-slot=slider-thumb]")!.getBoundingClientRect()
+      const label = e.querySelector("[data-slot=slider-value]")!.getBoundingClientRect()
+      const frame = e.getBoundingClientRect()
+      return { under: label.top - thumb.bottom, over: thumb.top - label.bottom, height: label.height, below: frame.bottom - label.bottom }
+    })
+  const [under, bubble] = await section(page, "value-label").locator("[data-slot=slider]").all()
+  const a = await measure(under!)
+  expect([a.under, a.height, a.below]).toEqual([8, 24, 0])
+  const b = await measure(bubble!)
+  expect([b.over, b.height]).toEqual([10, 28])
+})
+
 test("slider: tên, phím, bấm rãnh", async ({ page }) => {
   await page.goto(PAGE)
   await page.waitForLoadState("networkidle")

@@ -984,7 +984,7 @@
       "name": "code-block",
       "type": "registry:ui",
       "title": "Code block",
-      "description": "Khối mã nguồn có nút chép: CodeBlock (variant horizontal có số dòng, vertical; collapsible che mờ và nút Xem thêm; tô cú pháp nhẹ cho họ JavaScript), CodeBlockTabs (tab npm, pnpm hoặc từng tệp), CodeBlockCopyButton.",
+      "description": "Khối mã nguồn có nút chép: CodeBlock (variant horizontal có số dòng, vertical; title ghi tên tệp; addedLines, removedLines, highlightedLines, startLine; collapsible che mờ và nút Xem thêm; tô cú pháp nhẹ cho họ JavaScript), CodeBlockTabs (tab npm, pnpm hoặc từng tệp), CodeBlockCopyButton.",
       "dependencies": ["@base-ui/react", "@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
@@ -1554,7 +1554,7 @@
       "name": "calendar",
       "type": "registry:ui",
       "title": "Calendar",
-      "description": "Lưới chọn ngày theo tháng (một ngày, nhiều ngày rời hoặc khoảng ngày; một hay nhiều tháng), phím theo APG; tự dựng, không thêm thư viện lịch.",
+      "description": "Lưới chọn ngày theo tháng (một ngày, nhiều ngày rời hoặc khoảng ngày; một hay nhiều tháng), có cột số tuần, nội dung riêng trong ô ngày (giá phòng, số chỗ còn lại), phím theo APG; tự dựng, không thêm thư viện lịch.",
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -1704,7 +1704,8 @@
         "@healing/icon-button",
         "@healing/popover",
         "@healing/segmented-control",
-        "@healing/today"
+        "@healing/today",
+        "@healing/time"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/event-calendar",
       "files": [
@@ -2751,7 +2752,7 @@
       "name": "slider",
       "type": "registry:ui",
       "title": "Slider",
-      "description": "Thanh trượt một giá trị hoặc khoảng (hai núm): size sm, md; tone brand, neutral, overlay; thumbStyle ring, dot; valueLabel bottom, top-floating; ticks.",
+      "description": "Thanh trượt một giá trị hoặc khoảng (hai núm): ngang hoặc dọc; size sm, md; tone brand, neutral, overlay; thumbStyle ring, dot; valueLabel bottom, top-floating; ticks.",
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -6125,14 +6126,18 @@
       "name": "attachment",
       "type": "registry:ui",
       "title": "Attachment",
-      "description": "Tệp đính kèm theo Figma Prompt attachment: Attachments (danh sách có tên), Attachment (type file, image; tên, dung lượng, nút gỡ).",
-      "dependencies": ["@healing-icons/react"],
+      "description": "Tệp đính kèm theo Figma Prompt attachment: Attachments (danh sách có tên), Attachment (type file, image; tên, dung lượng, nút gỡ; status uploading, error có tiến độ, lý do, nút thử lại; bấm để mở xem trước).",
+      "dependencies": ["@healing-icons/react", "@base-ui/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
         "@healing/labels",
         "@healing/button-utility",
-        "@healing/file-type-icon"
+        "@healing/file-type-icon",
+        "@healing/button",
+        "@healing/element",
+        "@healing/progress",
+        "@healing/spinner"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/attachment",
       "files": [
@@ -6575,7 +6580,7 @@
       "name": "toast",
       "type": "registry:ui",
       "title": "Toast",
-      "description": "Thông báo tạm thời: Toaster (sonner) và toast() vẽ theo Figma; intent 5, variant filled, dark, light, stroke; size sm, md, lg; hành động, nút X; toast.notification() và NotificationView (Figma Notification: icon nổi bật, avatar, ảnh, tiến độ).",
+      "description": "Thông báo tạm thời: Toaster (sonner) và toast() vẽ theo Figma; intent 5, variant filled, dark, light, stroke; size sm, md, lg; hành động, nút X; toast.promise() và toast.loading() cho việc đang chạy; toast.notification() và NotificationView (Figma Notification: icon nổi bật, avatar, ảnh, tiến độ).",
       "dependencies": ["sonner", "@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
@@ -6586,7 +6591,8 @@
         "@healing/featured-icon",
         "@healing/link",
         "@healing/progress",
-        "@healing/button"
+        "@healing/button",
+        "@healing/spinner"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/toast",
       "files": [

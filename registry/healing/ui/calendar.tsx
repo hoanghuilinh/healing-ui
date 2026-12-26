@@ -11,7 +11,11 @@ import {
 
 import { FieldOwner } from "@/registry/healing/lib/field-scope"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
-import { isoDateText, isoRangeText } from "@/registry/healing/lib/time"
+import {
+  isoDateText,
+  isoRangeText,
+  weekOfYear,
+} from "@/registry/healing/lib/time"
 import { ANY_DAY, readToday, useToday } from "@/registry/healing/lib/today"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonUtility } from "@/registry/healing/ui/button-utility"
@@ -37,6 +41,9 @@ const LABELS = {
   withEvents: (date: string) => `${date}, has events`,
   /** Tên đọc của ngày đang chọn (focus nằm trên nút trong ô nên aria-selected của ô không phải lúc nào cũng được đọc). */
   selected: (date: string) => `${date}, selected`,
+  /** Tên cột số tuần, và tên đọc của từng số. */
+  week: "Week",
+  weekNumber: (week: number) => `Week ${week}`,
   /** Câu lỗi khi khoảng ngày bắt buộc mà mới có ngày đầu. */
   selectEnd: "Select end date",
 }
@@ -47,7 +54,10 @@ type CalendarBaseProps = Omit<
   React.ComponentProps<"div">,
   "onSelect" | "defaultValue"
 > & {
-  /** md (mặc định): ô 40 · sm: ô 32, dùng cho lịch nhỏ trong panel. */
+  /**
+   * md (mặc định): ô 40 · sm: ô 32, dùng cho lịch nhỏ trong panel. Có dayContent thì ô là 48 và 40. Cỡ khác:
+   * className="[--cell-size:3.5rem]"; khung hẹp thì ô tự co lại.
+   */
   size?: "sm" | "md"
   /** Tháng đang hiện (điều khiển); mặc định tháng của ngày chọn hoặc hôm nay. */
   month?: Date
@@ -64,6 +74,13 @@ type CalendarBaseProps = Omit<
   weekStartsOn?: 0 | 1
   /** Ngày có sự kiện: hiện chấm brand dưới số, trình đọc màn hình nghe thêm "has events". */
   hasEvent?: (date: Date) => boolean
+  /**
+   * Nội dung riêng dưới số ngày: giá phòng, số chỗ còn lại. Trình đọc màn hình nghe sau tên ngày. Viết ngắn, dài hơn ô thì
+   * cắt bằng dấu ba chấm.
+   */
+  dayContent?: (date: Date) => React.ReactNode
+  /** Thêm cột số tuần ở đầu mỗi hàng. Tuần bắt đầu Thứ hai theo ISO 8601, bắt đầu Chủ nhật theo kiểu Mỹ. */
+  showWeekNumber?: boolean
   /** interactive (mặc định): nút tháng trước, tháng sau và ô chọn tháng, năm · static: chỉ tên tháng (nơi khác điều khiển tháng). */
   header?: "interactive" | "static"
   /**
@@ -157,7 +174,16 @@ function monthWeeks(month: Date, weekStartsOn: number) {
   )
 }
 
-// Ô ngày rộng một phần bảy tháng: 40 và 32 như Figma, khung hẹp hơn thì co lại mà vẫn tròn.
+// Cạnh ô ngày: 40 và 32. Có nội dung riêng dưới số (Figma dayContent) thì 48 và 40, đủ hai dòng chữ.
+const CELL_SIZE = {
+  md: "[--cell-size:--spacing(10)]",
+  sm: "[--cell-size:--spacing(8)]",
+}
+const CELL_SIZE_TALL = {
+  md: "[--cell-size:--spacing(12)]",
+  sm: "[--cell-size:--spacing(10)]",
+}
+// Ô rộng một phần bảy tháng (thêm cột số tuần thì một phần tám): khung hẹp hơn thì co lại mà vẫn vuông.
 const CELL = {
   md: "aspect-square w-full text-sm",
   sm: "aspect-square w-full text-xs",
@@ -184,6 +210,48 @@ const SELECTED = [
   "before:bg-(image:--gradient-skeuomorphic-border)",
   "before:[mask-image:linear-gradient(black,black),linear-gradient(black,black)] before:[mask-clip:content-box,border-box] before:[mask-composite:exclude]",
 ]
+
+// Số vẽ bằng CSS content: chỉ để nhìn (aria-hidden), không phải chữ cần đủ tương phản.
+const OUTSIDE =
+  "opacity-50 before:content-[attr(data-label)] forced-colors:text-[GrayText] forced-colors:opacity-100"
+
+const hasNode = (node: React.ReactNode) =>
+  node !== null &&
+  node !== undefined &&
+  typeof node !== "boolean" &&
+  node !== ""
+
+// Chừa đúng một dòng nội dung: số của ngày ngoài tháng và số tuần thẳng hàng với số ngày.
+const CONTENT_SPACE = "after:h-4 after:content-['']"
+
+function WeekNumber({
+  week,
+  outside,
+  tall,
+  label,
+}: {
+  week: number
+  outside: boolean
+  /** Các ngày cùng hàng có dòng nội dung. */
+  tall: boolean
+  label: (week: number) => string
+}) {
+  const look = cn(
+    "flex flex-col items-center text-xs font-normal text-quaternary",
+    tall && CONTENT_SPACE
+  )
+  return outside ? (
+    <td role="gridcell" aria-hidden className="p-0">
+      <span data-label={week} className={cn(look, OUTSIDE)} />
+    </td>
+  ) : (
+    <th scope="row" aria-label={label(week)} className="p-0">
+      <span data-slot="calendar-week-number" className={look}>
+        {week}
+      </span>
+    </th>
+  )
+}
 
 function PeriodSelect({
   period,
@@ -278,6 +346,8 @@ function Calendar(props: CalendarProps) {
     numberOfMonths = 1,
     disabled,
     hasEvent,
+    dayContent,
+    showWeekNumber = false,
     header = "interactive",
     onPeriodClick,
     weekStartsOn = 1,
@@ -488,7 +558,14 @@ function Calendar(props: CalendarProps) {
         <div
           data-slot="calendar"
           data-size={size}
-          className={cn("flex w-fit max-w-full flex-wrap gap-4xl", className)}
+          className={cn(
+            "flex w-fit max-w-full flex-wrap gap-4xl",
+            (dayContent ? CELL_SIZE_TALL : CELL_SIZE)[size],
+            showWeekNumber
+              ? "[--calendar-columns:8]"
+              : "[--calendar-columns:7]",
+            className
+          )}
           ref={gridRef}
           {...mergeProps<"div">(
             {
@@ -542,10 +619,7 @@ function Calendar(props: CalendarProps) {
               <div
                 key={key}
                 data-slot="calendar-month"
-                className={cn(
-                  "flex max-w-full min-w-0 flex-col gap-md",
-                  size === "md" ? "w-70" : "w-56"
-                )}
+                className="flex w-[calc(var(--cell-size)*var(--calendar-columns))] max-w-full min-w-0 flex-col gap-md"
               >
                 {header === "static" ? (
                   <div
@@ -623,6 +697,11 @@ function Calendar(props: CalendarProps) {
                 >
                   <thead>
                     <tr>
+                      {showWeekNumber ? (
+                        <th scope="col" className="p-0">
+                          <span className="sr-only">{labels.week}</span>
+                        </th>
+                      ) : null}
                       {weekdays.map((w) => (
                         <th
                           key={w.long}
@@ -641,6 +720,17 @@ function Calendar(props: CalendarProps) {
                   <tbody className={blank ? "invisible" : undefined}>
                     {monthWeeks(m, weekStartsOn).map((week, w) => (
                       <tr key={w}>
+                        {showWeekNumber ? (
+                          <WeekNumber
+                            week={weekOfYear(week[0]!, weekStartsOn)}
+                            // Tuần cuối có thể nằm hẳn ở tháng sau: mờ như các ngày của nó.
+                            outside={week.every(
+                              (d) => d.getMonth() !== m.getMonth()
+                            )}
+                            tall={!!dayContent}
+                            label={labels.weekNumber}
+                          />
+                        ) : null}
                         {week.map((date, col) => {
                           const outside = date.getMonth() !== m.getMonth()
                           if (outside) {
@@ -651,12 +741,13 @@ function Calendar(props: CalendarProps) {
                                 aria-hidden
                                 className="p-0"
                               >
-                                {/* Số vẽ bằng CSS content: chỉ để nhìn (aria-hidden), không phải chữ cần đủ tương phản. */}
                                 <span
                                   data-label={date.getDate()}
                                   className={cn(
                                     CELL[size],
-                                    "flex items-center justify-center opacity-50 text-secondary before:content-[attr(data-label)] forced-colors:text-[GrayText] forced-colors:opacity-100"
+                                    "flex flex-col items-center justify-center text-secondary",
+                                    OUTSIDE,
+                                    dayContent && CONTENT_SPACE
                                   )}
                                 />
                               </td>
@@ -671,6 +762,7 @@ function Calendar(props: CalendarProps) {
                           const isToday = !!today && sameDay(date, today)
                           const off = locked || isDisabled(date)
                           const event = !!hasEvent?.(date)
+                          const content = dayContent?.(date)
                           let name = fullDate.format(date)
                           if (event) name = labels.withEvents(name)
                           if (isSelected || inRange)
@@ -687,8 +779,14 @@ function Calendar(props: CalendarProps) {
                           const band = inRange
                             ? cn(
                                 BAND_FULL,
-                                rowStart && "rounded-l-full",
-                                rowEnd && "rounded-r-full"
+                                rowStart &&
+                                  (dayContent
+                                    ? "rounded-l-lg"
+                                    : "rounded-l-full"),
+                                rowEnd &&
+                                  (dayContent
+                                    ? "rounded-r-lg"
+                                    : "rounded-r-full")
                               )
                             : rangeEnd && sameDay(date, range.from) && !rowEnd
                               ? BAND_START
@@ -709,7 +807,7 @@ function Calendar(props: CalendarProps) {
                                 data-selected={isSelected || undefined}
                                 data-range-middle={inRange || undefined}
                                 tabIndex={sameDay(date, tabDate) ? 0 : -1}
-                                aria-label={name}
+                                aria-label={dayContent ? undefined : name}
                                 aria-current={isToday ? "date" : undefined}
                                 disabled={locked}
                                 aria-disabled={off || undefined}
@@ -720,7 +818,8 @@ function Calendar(props: CalendarProps) {
                                 onFocus={() => setFocusDate(date)}
                                 className={cn(
                                   CELL[size],
-                                  "relative isolate flex items-center justify-center rounded-full text-secondary outline-none",
+                                  "relative isolate flex flex-col items-center justify-center text-secondary outline-none",
+                                  dayContent ? "rounded-lg" : "rounded-full",
                                   "transition-colors duration-100 focus-visible:shadow-focus-ring motion-reduce:transition-none",
                                   // Ngày khoá đứng yên khi trỏ, kể cả ngày khoá đang được chọn.
                                   off
@@ -736,14 +835,44 @@ function Calendar(props: CalendarProps) {
                                     "hover:bg-brand-solid-hover hover:text-on-brand-solid"
                                 )}
                               >
-                                {date.getDate()}
+                                {dayContent ? (
+                                  <>
+                                    {/* Tên ngày đứng trước, nội dung nối theo sau; số ngày đã có trong tên. */}
+                                    <span className="sr-only">
+                                      {hasNode(content) ? `${name}, ` : name}
+                                    </span>
+                                    <span aria-hidden="true">
+                                      {date.getDate()}
+                                    </span>
+                                    <span
+                                      data-slot="calendar-day-content"
+                                      className={cn(
+                                        "h-4 max-w-full truncate text-xs font-normal",
+                                        // Trên nền brand thì mọi chữ theo màu trên nền brand, kể cả chữ nơi dùng tự tô màu.
+                                        isSelected
+                                          ? "**:text-inherit"
+                                          : "text-tertiary"
+                                      )}
+                                    >
+                                      {content}
+                                    </span>
+                                  </>
+                                ) : (
+                                  date.getDate()
+                                )}
                                 {event ? (
                                   <span
                                     aria-hidden="true"
                                     data-slot="calendar-event-dot"
                                     className={cn(
-                                      "absolute left-1/2 size-1.25 -translate-x-1/2 rounded-full",
-                                      size === "md" ? "bottom-1" : "bottom-px",
+                                      "absolute size-1.25 rounded-full",
+                                      dayContent
+                                        ? "end-1 top-1"
+                                        : "left-1/2 -translate-x-1/2",
+                                      !dayContent &&
+                                        (size === "md"
+                                          ? "bottom-1"
+                                          : "bottom-px"),
                                       isSelected
                                         ? "bg-fg-on-brand-solid"
                                         : "bg-fg-brand-primary"

@@ -3,9 +3,11 @@ import type { Metadata } from "next"
 import {
   CalendarEventsDemo,
   CalendarMultipleDemo,
+  CalendarPricesDemo,
   CalendarRangeDemo,
   CalendarSingleDemo,
   CalendarSmallDemo,
+  CalendarWeekNumbersDemo,
 } from "@/components/CalendarDemos"
 import {
   ComparisonList,
@@ -45,11 +47,21 @@ const PROPS = [
   ],
   [
     "size",
-    "md: ô 40, rộng 280 · sm: ô 32, rộng 224; khung hẹp hơn thì ô co lại",
+    'md: ô 40, rộng 280 · sm: ô 32, rộng 224; khung hẹp hơn thì ô co lại. Cỡ khác: className="[--cell-size:3.5rem]"',
     "md",
   ],
   ["disabled", "hàm (date) => boolean: ngày không chọn được", ""],
   ["hasEvent", "hàm (date) => boolean: ngày có chấm sự kiện", ""],
+  [
+    "dayContent",
+    "hàm (date) => nội dung riêng dưới số ngày: giá phòng, số chỗ còn lại. Ô cao hơn (48, sm 40) và bo góc thay vì tròn. Viết ngắn, dài hơn ô thì cắt bằng dấu ba chấm",
+    "",
+  ],
+  [
+    "showWeekNumber",
+    "thêm cột số tuần. Tuần bắt đầu Thứ hai đánh số theo ISO 8601, bắt đầu Chủ nhật theo kiểu Mỹ (tuần có ngày 1/1 là tuần 1)",
+    "false",
+  ],
   [
     "name",
     'tên khi gửi form: "2026-10-08"; nhiều ngày cách nhau dấu phẩy; khoảng "2026-10-08/2026-10-12"',
@@ -153,6 +165,10 @@ export default function CalendarPage() {
             aria-current=&quot;date&quot;, ngày khoá có aria-disabled.
           </li>
           <li>
+            Nội dung của dayContent đọc sau tên ngày (Thursday, October 8, 2026,
+            850k). Số tuần là tên hàng, đọc là Week 41, không nhận focus.
+          </li>
+          <li>
             Chọn nhiều ngày hoặc khoảng ngày thì lưới có aria-multiselectable.
             Nút tháng khoá ở đầu, cuối khoảng năm vẫn giữ focus, bàn phím không
             bị đẩy về đầu trang.
@@ -200,6 +216,22 @@ export default function CalendarPage() {
           </Section>
           <Section
             level={3}
+            id="day-content"
+            title="Nội dung trong ô ngày"
+            note="dayContent: giá từng đêm dưới số ngày; đêm hết phòng thì khoá và ghi Hết. Viết gọn (850k, 1,2tr) để vừa ô trên điện thoại."
+          >
+            <CalendarPricesDemo />
+          </Section>
+          <Section
+            level={3}
+            id="week-numbers"
+            title="Số tuần"
+            note="showWeekNumber: tuần 41 của năm 2026 là từ 5 đến 11 tháng 10."
+          >
+            <CalendarWeekNumbersDemo />
+          </Section>
+          <Section
+            level={3}
             id="events"
             title="Ngày có sự kiện, header tĩnh"
             note="hasEvent: chấm dưới số, trình đọc màn hình nghe thêm has events. header static: chỉ tên tháng, dùng khi nơi khác điều khiển tháng."
@@ -225,6 +257,11 @@ export default function CalendarPage() {
             mode multiple, đủ max: khoá các ngày còn lại (react-day-picker bỏ
             hết ngày đã chọn, chỉ giữ ngày vừa bấm).
           </li>
+          <li>
+            Thêm giá, số chỗ vào ô ngày bằng dayContent, không phải viết lại cả
+            nút ngày (components DayButton): trạng thái, phím và tên đọc giữ
+            nguyên.
+          </li>
         </>
       }
       figmaDiff={
@@ -241,6 +278,10 @@ export default function CalendarPage() {
           <li>
             showActiveDot (chấm sự kiện, bật tay từng ô) là hasEvent: hàm trả
             lời theo từng ngày.
+          </li>
+          <li>
+            weekNumbers là showWeekNumber; dayContent là hàm trả nội dung theo
+            từng ngày, Figma sửa chữ content ở từng ô.
           </li>
         </>
       }

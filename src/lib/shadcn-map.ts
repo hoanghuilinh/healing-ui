@@ -617,8 +617,8 @@ export const CODE_BLOCK_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ],
   [
     "<CodeBlockHeader><CodeBlockTitle>",
-    "(không có)",
-    "Chưa có đầu khung ghi tên tệp; nhiều tệp thì dùng CodeBlockTabs",
+    '<CodeBlock title="app/page.tsx">',
+    "Tên tệp ở đầu khung, nút chép và actions nằm cùng hàng; tên dài thì xuống dòng (shadcn cắt bằng dấu ba chấm)",
   ],
   [
     "(không có)",
@@ -646,9 +646,19 @@ export const CODE_BLOCK_SHADCN_MAP: readonly ShadcnMapRow[] = [
     "Tô cú pháp nhẹ, không thêm thư viện; ngôn ngữ khác hiện chữ trơn",
   ],
   [
-    '<CodeBlockLine variant="added">, startLine',
-    "(không có)",
-    "Chưa có dòng thêm, bớt, dòng tô nổi và số dòng bắt đầu",
+    '<CodeBlockLine variant="added">',
+    "<CodeBlock addedLines={[4]} removedLines={[3]}>",
+    "Truyền số dòng, không cần ghép từng dòng. Nút chép bỏ các dòng đã bớt",
+  ],
+  [
+    '<CodeBlockLine variant="highlighted">',
+    "<CodeBlock highlightedLines={[8]}>",
+    "Nền màu thương hiệu và vạch ở mép",
+  ],
+  [
+    "<CodeBlockContent startLine={98}>",
+    "<CodeBlock startLine={98}>",
+    "Giống; addedLines, removedLines, highlightedLines cũng đếm từ số này",
   ],
   [
     "<CodeBlockFooter> (mẫu Show more)",
@@ -789,7 +799,7 @@ export const FILE_UPLOAD_SHADCN_MAP: readonly ShadcnMapRow[] = [
   [
     '<Attachment state="uploading">',
     '<FileUploadItem status="uploading" progress={40} />',
-    "Dòng tệp có thanh tiến độ, nút huỷ, xoá",
+    "Dòng tệp có thanh tiến độ, nút huỷ, xoá; trong khung chat dùng Attachment của Healing",
   ],
   [
     '<Attachment state="error">',
@@ -1257,7 +1267,17 @@ export const DRAWER_SHADCN_MAP: readonly ShadcnMapRow[] = [
   [
     "<DrawerSwipeHandle>, showSwipeHandle",
     '<DrawerContent type="sheet" grabber>',
-    "Thanh kéo có sẵn ở type sheet, tắt bằng grabber={false}",
+    "Tay nắm có sẵn ở type sheet và ngăn có snapPoints, tắt bằng grabber={false}",
+  ],
+  [
+    "<Drawer snapPoints={SNAP_POINTS} showSwipeHandle>",
+    '<Drawer side="bottom" snapPoints={SNAP_POINTS}>',
+    "Cùng cách viết nấc; tay nắm là nút đổi nấc. Healing chỉ nhận ở side bottom",
+  ],
+  [
+    "<Drawer modal={false} disablePointerDismissal>",
+    "<Drawer modal={false} disablePointerDismissal>",
+    "Giống: trang phía sau vẫn dùng được, không có lớp phủ",
   ],
   [
     "<DrawerPortal>, <DrawerOverlay>",
@@ -1290,11 +1310,6 @@ export const DRAWER_SHADCN_MAP: readonly ShadcnMapRow[] = [
     '<DrawerContent type="sheet"><DrawerHeader type="centered" />',
     "Tấm trượt trên điện thoại, 5 kiểu phần đầu theo Figma",
   ],
-  [
-    "snapPoints, modal={false}",
-    "(không có)",
-    "Chưa có nấc dừng và ngăn kéo không khoá trang",
-  ],
 ]
 
 export const TOAST_SHADCN_MAP: readonly ShadcnMapRow[] = [
@@ -1325,9 +1340,14 @@ export const TOAST_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ],
   ["toast.close(id)", "toast.dismiss(id)", "Không truyền id thì đóng hết"],
   [
-    "toast.promise, type loading",
-    "(không có)",
-    "Chưa có toast đổi trạng thái theo một việc đang chạy",
+    "toast.promise(work, { loading, success, error })",
+    "toast.promise(work, { loading, success, error })",
+    "Giống; error bắt buộc, mỗi trạng thái nhận thêm { title, action, description }",
+  ],
+  [
+    'toast.add({ type: "loading" }), rồi toast.update(id, …)',
+    "toast.loading(…), rồi toast.success(…, { id })",
+    "Gọi lại cùng id là thay nội dung tại chỗ",
   ],
   [
     "ToastContent, ToastTitle, ToastDescription, ToastAction, ToastClose",
@@ -1407,9 +1427,9 @@ export const SLIDER_SHADCN_MAP: readonly ShadcnMapRow[] = [
     "Mặc định tâm núm nằm đúng giá trị như Figma, hai đầu núm nhô ra nửa núm",
   ],
   [
+    '<Slider orientation="vertical" className="h-40" />',
     '<Slider orientation="vertical" />',
-    "(không có)",
-    "Chưa có thanh dọc",
+    "Giống; cao sẵn 160, đổi bằng className",
   ],
 ]
 
@@ -2046,14 +2066,29 @@ export const ATTACHMENT_SHADCN_MAP: readonly ShadcnMapRow[] = [
     "Có onRemove thì hiện nút gỡ",
   ],
   [
+    "<DialogTrigger render={<AttachmentTrigger />}>",
+    "render={<DialogTrigger />}",
+    "Nút phủ cả thẻ để mở xem trước, tên có sẵn; tự giữ trạng thái mở thì dùng onOpen",
+  ],
+  [
     "<AttachmentTrigger render={<a />}>",
     "href, target, download",
     "Cả thẻ là link mở tệp",
   ],
   [
     '<Attachment state="uploading">',
-    '<FileUploadItem status="uploading" progress={40} />',
-    "Tiến độ, lỗi, thử lại nằm ở File upload",
+    '<Attachment status="uploading" progress={64} />',
+    "Thanh tiến độ có sẵn; không có progress thì là vòng quay",
+  ],
+  [
+    '<Attachment state="processing">',
+    '<Attachment status="uploading" statusText="Đang đọc tệp" />',
+    "Vòng quay kèm chữ của bạn",
+  ],
+  [
+    '<Attachment state="error">',
+    '<Attachment status="error" statusText="…" onRetry={…} />',
+    "Viền đỏ, lý do, nút thử lại; ảnh hỏng thành thẻ để có chỗ",
   ],
   [
     'size="sm", orientation="vertical"',
@@ -2138,11 +2173,20 @@ export const CALENDAR_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["(không có)", 'size="sm"', "Ô 32 cho lịch nhỏ trong panel (Figma size sm)"],
   ["(không có)", "hasEvent · header", "Chấm sự kiện, header tĩnh"],
   [
-    "components={{ DayButton }}, <CalendarDayButton>",
-    "hasEvent={(d) => …}",
-    "Chưa có nội dung riêng trong ô ngày, chỉ có chấm sự kiện",
+    "components={{ DayButton: … <CalendarDayButton>{children}<span>$100</span></CalendarDayButton> }}",
+    'dayContent={(d) => "$100"}',
+    "Chỉ viết phần thêm vào; ô tự cao lên, trạng thái, phím và tên đọc của nút ngày giữ nguyên",
   ],
-  ["showWeekNumber", "(không có)", "Chưa có cột số tuần"],
+  [
+    "showWeekNumber",
+    "showWeekNumber",
+    "Giống; tuần bắt đầu Thứ hai theo ISO 8601, Chủ nhật theo kiểu Mỹ",
+  ],
+  [
+    'className="[--cell-size:--spacing(12)]"',
+    'className="[--cell-size:--spacing(12)]"',
+    "Giống; khung hẹp hơn thì ô tự co lại",
+  ],
 ]
 
 export const DATE_PICKER_SHADCN_MAP: readonly ShadcnMapRow[] = [

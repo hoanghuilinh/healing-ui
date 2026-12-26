@@ -57,6 +57,11 @@ const PROPS = [
   ],
   ["hasEvent", "hàm (date) => boolean: ngày có chấm sự kiện", ""],
   [
+    "dayContent, showWeekNumber",
+    "nội dung riêng dưới số ngày (giá từng đêm), cột số tuần: như Calendar",
+    "",
+  ],
+  [
     "isDateDisabled",
     "hàm (date) => boolean: ngày không chọn được; gõ tay ngày đó thì ô báo lỗi, Apply khoá",
     "",

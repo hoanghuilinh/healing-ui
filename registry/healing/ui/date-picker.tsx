@@ -207,6 +207,10 @@ type DatePickerBaseProps = {
   isDateDisabled?: (date: Date) => boolean
   /** Ngày có sự kiện: chấm dưới số (truyền xuống Calendar). */
   hasEvent?: (date: Date) => boolean
+  /** Nội dung riêng dưới số ngày, như giá từng đêm (truyền xuống Calendar). */
+  dayContent?: (date: Date) => React.ReactNode
+  /** Thêm cột số tuần (truyền xuống Calendar). */
+  showWeekNumber?: boolean
   /** Khoảng năm xem và chọn được; mặc định hôm nay trừ 100 tới cộng 10. */
   fromYear?: number
   toYear?: number
@@ -270,7 +274,14 @@ const MONTHS_DRAWN = 7
 
 type MonthScrollProps = Pick<
   Extract<React.ComponentProps<typeof Calendar>, { mode: "range" }>,
-  "selected" | "onSelect" | "disabled" | "hasEvent" | "today" | "locale"
+  | "selected"
+  | "onSelect"
+  | "disabled"
+  | "hasEvent"
+  | "dayContent"
+  | "showWeekNumber"
+  | "today"
+  | "locale"
 > & {
   /** Tháng cuộn tới khi mở, và mỗi lần giá trị này đổi. */
   at: Date
@@ -526,6 +537,8 @@ function DatePicker(props: DatePickerProps) {
     align,
     isDateDisabled,
     hasEvent,
+    dayContent,
+    showWeekNumber,
     fromYear,
     toYear,
     disabled,
@@ -636,6 +649,8 @@ function DatePicker(props: DatePickerProps) {
   const calendar = {
     disabled: isDateDisabled,
     hasEvent,
+    dayContent,
+    showWeekNumber,
     today: todayProp,
     locale,
     fromYear,
@@ -1057,7 +1072,7 @@ function DatePicker(props: DatePickerProps) {
               onSelect={setDraft}
               month={month}
               onMonthChange={setMonth}
-              className="gap-0 *:data-[slot=calendar-month]:w-82 *:data-[slot=calendar-month]:px-4xl *:data-[slot=calendar-month]:py-3xl [&>[data-slot=calendar-month]+[data-slot=calendar-month]]:shadow-[inset_1px_0_0_var(--color-border-secondary)] forced-colors:[&>[data-slot=calendar-month]+[data-slot=calendar-month]]:border-l"
+              className="gap-0 *:data-[slot=calendar-month]:w-[calc(var(--cell-size)*var(--calendar-columns)+3rem)] *:data-[slot=calendar-month]:px-4xl *:data-[slot=calendar-month]:py-3xl [&>[data-slot=calendar-month]+[data-slot=calendar-month]]:shadow-[inset_1px_0_0_var(--color-border-secondary)] forced-colors:[&>[data-slot=calendar-month]+[data-slot=calendar-month]]:border-l"
             />
           ) : (
             <div className="flex flex-col gap-2xl px-4xl py-3xl">
@@ -1068,7 +1083,7 @@ function DatePicker(props: DatePickerProps) {
                 month={month}
                 onMonthChange={setMonth}
               />
-              <div className="flex w-70 max-w-full flex-col gap-xl">
+              <div className="flex w-0 min-w-full flex-col gap-xl">
                 <div className="flex items-center gap-xl">
                   {dateField("flex-1")}
                 </div>
