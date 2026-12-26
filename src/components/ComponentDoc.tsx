@@ -39,6 +39,7 @@ const STATUS_COLOR = { Planned: "gray", Aligned: "blue", Stable: "success" } as 
 /** Trang gồm nhiều file component: nhóm chữ của từng file. Các trang khác: nhóm trùng slug. */
 const LABEL_GROUPS: Record<string, readonly string[]> = {
   "color-picker": ["color-picker", "color-picker-popover", "color-picker-modal"],
+  chart: ["chart", "chart-legend-row"],
   "input-group": ["color-input"],
 }
 

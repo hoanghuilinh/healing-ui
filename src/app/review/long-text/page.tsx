@@ -562,6 +562,8 @@ const CASES: Record<string, (t: string) => React.ReactNode> = {
         size="1,2 MB"
         status="error"
         statusText={t}
+        onReplace={() => {}}
+        replaceLabel="Đổi tệp"
         onRemove={() => {}}
         onRetry={() => {}}
       />

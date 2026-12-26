@@ -106,6 +106,11 @@ const LABELS_JA = {
     pause: "自動再生を停止",
   },
   chart: CHART_LABELS_JA,
+  "chart-legend-row": {
+    list: "凡例",
+    back: "前の凡例",
+    next: "次の凡例",
+  },
   chip: { clear: "フィルターを解除" },
   "close-button": { close: "閉じる", remove },
   "code-block": {
@@ -243,6 +248,7 @@ const LABELS_JA = {
     progress: (name: string) => `${name}をアップロード中`,
     cancel: (name: string) => `${name}のアップロードをキャンセル`,
     remove,
+    replace: (name: string) => `${name}を差し替え`,
   },
   "fill-picker": {
     types: "塗りの種類",

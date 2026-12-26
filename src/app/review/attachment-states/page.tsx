@@ -82,7 +82,7 @@ function Flow({
 
 /** Trình duyệt không mở được (ảnh HEIC trên Chrome), chưa có ảnh thu nhỏ, đổi qua lại giữa ảnh mở được và không. */
 function NoPicture({ onOpen }: { onOpen: (name: string) => () => void }) {
-  const [good, setGood] = React.useState(true)
+  const [turn, setTurn] = React.useState(0)
   return (
     <>
       <Attachments aria-label="No picture">
@@ -116,14 +116,14 @@ function NoPicture({ onOpen }: { onOpen: (name: string) => () => void }) {
         <Attachment
           type="image"
           name="Swapped"
-          src={good ? PHOTO : NOT_A_PICTURE}
+          src={[PHOTO, NOT_A_PICTURE, undefined][turn % 3]}
           onRemove={off}
         />
       </Attachments>
       <Button
         size="sm"
         hierarchy="secondary"
-        onClick={() => setGood((on) => !on)}
+        onClick={() => setTurn((n) => n + 1)}
       >
         Swap picture
       </Button>

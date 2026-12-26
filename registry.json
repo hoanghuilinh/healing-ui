@@ -262,6 +262,19 @@
       ]
     },
     {
+      "name": "scroll-row",
+      "type": "registry:lib",
+      "title": "Scroll row",
+      "description": "Hàng ngang dài hơn khung có nút tới lui: đang ở đầu hay cuối hàng, bấm một lần thì cuộn bao xa, cuộn vừa đủ để thấy một mục; đúng cả khi viết từ phải sang trái. Tabs và chú thích biểu đồ dùng.",
+      "registryDependencies": ["@healing/media-query"],
+      "files": [
+        {
+          "path": "registry/healing/lib/scroll-row.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "tab-stops",
       "type": "registry:lib",
       "title": "Tab stops",
@@ -818,7 +831,8 @@
         "@healing/labels",
         "@healing/button-utility",
         "@healing/select",
-        "@healing/media-query"
+        "@healing/media-query",
+        "@healing/scroll-row"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/tabs",
       "files": [
@@ -1786,16 +1800,24 @@
       "type": "registry:ui",
       "title": "Chart base",
       "description": "Nền chung của biểu đồ, không cần Recharts: thang màu, trục số tròn, chữ và số theo ngôn ngữ, chú thích, khung tooltip, bảng dữ liệu.",
+      "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
         "@healing/inline-text",
-        "@healing/labels"
+        "@healing/labels",
+        "@healing/button-utility",
+        "@healing/scroll-focus",
+        "@healing/scroll-row"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/chart",
       "files": [
         {
           "path": "registry/healing/ui/chart-base.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/healing/ui/chart-legend-row.tsx",
           "type": "registry:ui"
         }
       ]

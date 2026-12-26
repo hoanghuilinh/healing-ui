@@ -74,6 +74,8 @@ type CartesianChartProps = Omit<React.ComponentProps<"figure">, "children"> &
     showLegend?: boolean
     /** Mục chú thích là nút bật, tắt chuỗi. */
     interactiveLegend?: boolean
+    /** Nhiều chuỗi: chú thích giữ một hàng, cuộn ngang bằng hai nút (Figma Chart legend showSlider). */
+    scrollLegend?: boolean
     showXAxis?: boolean
     showYAxis?: boolean
     showGridLines?: boolean
@@ -106,6 +108,7 @@ const OWN = new Set([
   "valueFormatter",
   "showLegend",
   "interactiveLegend",
+  "scrollLegend",
   "showXAxis",
   "showYAxis",
   "showGridLines",
@@ -664,6 +667,7 @@ function CartesianFrame({
     valueFormatter,
     showLegend,
     interactiveLegend = false,
+    scrollLegend,
     xAxisLabel,
     yAxisLabel,
     chartClassName,
@@ -696,6 +700,7 @@ function CartesianFrame({
           className="justify-end"
           hidden={series.hidden}
           onToggle={interactiveLegend ? series.toggle : undefined}
+          scrollButtons={scrollLegend}
           items={items}
         />
       )}

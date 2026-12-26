@@ -109,6 +109,11 @@ const LABELS_VI = {
     pause: "Dừng tự chuyển",
   },
   chart: CHART_LABELS_VI,
+  "chart-legend-row": {
+    list: "Chú thích",
+    back: "Các mục chú thích trước",
+    next: "Các mục chú thích sau",
+  },
   chip: { clear: "Xoá bộ lọc" },
   "close-button": { close: "Đóng", remove },
   "code-block": {
@@ -246,6 +251,7 @@ const LABELS_VI = {
     progress: (name: string) => `Đang tải lên ${name}`,
     cancel: (name: string) => `Huỷ tải lên ${name}`,
     remove,
+    replace: (name: string) => `Thay ${name}`,
   },
   "fill-picker": {
     types: "Kiểu nền",

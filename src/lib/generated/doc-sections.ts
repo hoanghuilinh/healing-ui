@@ -2778,6 +2778,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Chart",
     "href": "/docs/components/chart",
+    "id": "legend",
+    "title": "Nhiều chuỗi"
+  },
+  {
+    "page": "Chart",
+    "href": "/docs/components/chart",
     "id": "locale",
     "title": "Ngôn ngữ"
   },
@@ -5910,6 +5916,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "File upload",
     "href": "/docs/components/file-upload",
+    "id": "replace",
+    "title": "Chỉ một tệp"
+  },
+  {
+    "page": "File upload",
+    "href": "/docs/components/file-upload",
     "id": "size",
     "title": "Size"
   },
@@ -8288,6 +8300,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/page-header",
     "id": "page",
     "title": "Page header"
+  },
+  {
+    "page": "Page header",
+    "href": "/docs/components/page-header",
+    "id": "cover",
+    "title": "Ảnh bìa"
   },
   {
     "page": "Page header",

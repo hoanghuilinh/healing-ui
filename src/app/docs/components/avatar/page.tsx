@@ -20,6 +20,7 @@ const AVATAR_PROPS = [
   ["size", "2xs · xs · sm · md · lg · xl · 2xl · 3xl · 4xl · 5xl · 6xl: 16, 20, 24, 32, 40, 48, 56, 64, 72, 96, 160 px", "md"],
   ["shape", "circle (tròn) · rounded (vuông bo góc, có viền ngoài và bóng)", "circle"],
   ["color", "gray · brand · sky · blue · indigo · purple · pink · orange: màu nền, chữ của AvatarFallback", "gray"],
+  ["ring", "vành nền trang quanh ảnh tròn, cho ảnh hồ sơ và ảnh nằm trên ảnh bìa; shape rounded luôn có", "false"],
 ] as const
 
 const IMAGE_PROPS = [
@@ -56,7 +57,7 @@ const CODE = `import {
   <AvatarBadge status="online" />
 </Avatar>`
 
-const COMPOSITION = `Avatar (size, shape, color)
+const COMPOSITION = `Avatar (size, shape, color, ring)
 ├── AvatarImage
 ├── AvatarFallback (chữ viết tắt hoặc hình giữ chỗ)
 └── AvatarBadge (status, icon hoặc logo; position bottom, top)`
@@ -245,16 +246,22 @@ export default function AvatarPage() {
             </div>
           </Section>
 
-          <Section level={3} id="profile" title="Ảnh hồ sơ" note="Figma Avatar profile photo sm, md, lg là size 4xl (72), 5xl (96), 6xl (160).">
-            <div className="flex flex-wrap items-end gap-xl">
-              <Avatar size="4xl">
+          <Section level={3} id="profile" title="Ảnh hồ sơ" note="Figma Avatar profile photo sm, md, lg là size 4xl (72), 5xl (96), 6xl (160) kèm ring: vành nền trang và bóng tách ảnh khỏi ảnh bìa. shape rounded có sẵn vành. Đặt trên ảnh bìa: xem Page header.">
+            <div className="flex flex-wrap items-end gap-3xl">
+              <Avatar size="4xl" ring>
                 <AvatarImage src="/examples/avatar-2.svg" alt="Ảnh hồ sơ cỡ nhỏ" />
                 <AvatarFallback>HL</AvatarFallback>
-                <AvatarBadge status="verified" position="top" />
+                <AvatarBadge status="verified" />
               </Avatar>
-              <Avatar size="5xl">
+              <Avatar size="5xl" ring>
                 <AvatarImage src="/examples/avatar-2.svg" alt="Ảnh hồ sơ cỡ vừa" />
                 <AvatarFallback>HL</AvatarFallback>
+                <AvatarBadge status="verified" />
+              </Avatar>
+              <Avatar size="6xl" ring>
+                <AvatarImage src="/examples/avatar-2.svg" alt="Ảnh hồ sơ cỡ lớn" />
+                <AvatarFallback>HL</AvatarFallback>
+                <AvatarBadge status="verified" />
               </Avatar>
               <Avatar size="6xl" shape="rounded">
                 <AvatarFallback />
@@ -272,7 +279,7 @@ export default function AvatarPage() {
       shadcnDiff={
         <>
           <li>size 11 cỡ (2xs đến 6xl) theo Figma; shadcn có sm, default, lg.</li>
-          <li>Thêm shape (circle, rounded) và color cho fallback.</li>
+          <li>Thêm shape (circle, rounded), ring (vành quanh ảnh hồ sơ) và color cho fallback.</li>
           <li>AvatarFallback không có chữ thì hiện hình giữ chỗ (placeholder person, company, image).</li>
           <li>AvatarBadge có status (online, offline, busy, away, notification, verified), image (logo), position (bottom, top), color và label; shadcn chỉ là span tự tô màu.</li>
           <li>
@@ -289,7 +296,7 @@ export default function AvatarPage() {
         <>
           <li>Ba set Avatar status bottom, top, icon gộp vào AvatarBadge; Avatar empty icon là AvatarFallback không có chữ, chọn hình bằng placeholder.</li>
           <li>content image, initials, placeholder không là prop: do có AvatarImage, có chữ hay không quyết định.</li>
-          <li>Avatar profile photo là size 4xl, 5xl, 6xl (không có component riêng).</li>
+          <li>Avatar profile photo là size 4xl, 5xl, 6xl kèm ring (không có component riêng).</li>
           <li>Chấm trạng thái vẽ phẳng: bỏ lớp phản chiếu (Reflection) và bóng 3% của Figma, vì ở chấm 3 đến 12 px hai lớp đó chỉ làm màu trạng thái nhạt đi.</li>
         </>
       }

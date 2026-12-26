@@ -166,10 +166,28 @@ test("attachment: ảnh trình duyệt không mở được, chưa có ảnh thu
 
   // Đổi địa chỉ lúc đang xem: hỏng thì thay bằng ô, có ảnh mới thì hiện ảnh.
   await expect(swapped.locator("img")).toHaveCount(1)
-  await page.getByRole("button", { name: "Swap picture" }).click()
-  await expect(swapped.locator("img")).toHaveCount(0)
-  await expect(swapped.getByRole("img")).toHaveAccessibleName("Swapped")
-  await page.getByRole("button", { name: "Swap picture" }).click()
+  const swap = page.getByRole("button", { name: "Swap picture" })
+  // Ảnh hỏng, rồi chưa có địa chỉ nào: cả hai đều là ô, không có thẻ img trống, dù chỉ một thoáng.
+  await page.evaluate(() => {
+    const look = () => {
+      if (document.querySelector("img:not([src])"))
+        document.body.dataset.emptyPicture = ""
+    }
+    new MutationObserver(look).observe(document.body, {
+      subtree: true,
+      childList: true,
+      attributeFilter: ["src"],
+    })
+  })
+  for (const state of ["hỏng", "chưa có địa chỉ"]) {
+    await swap.click()
+    await expect(swapped.locator("img"), state).toHaveCount(0)
+    await expect(swapped.getByRole("img"), state).toHaveAccessibleName(
+      "Swapped"
+    )
+  }
+  await expect(page.locator("body")).not.toHaveAttribute("data-empty-picture")
+  await swap.click()
   await expect(swapped.locator("img")).toHaveCount(1)
   await expect(swapped.locator("[data-slot=attachment-icon]")).toHaveCount(0)
 })

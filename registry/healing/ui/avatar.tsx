@@ -9,7 +9,7 @@ import { cn } from "@/registry/healing/lib/utils"
 
 // Avatar theo Figma 14237:8818 (docs/mapping/avatar.md).
 // Ba set status (bottom, top, icon) gộp thành AvatarBadge như shadcn; Avatar empty icon là AvatarFallback
-// không có chữ (placeholder person, company, image); Avatar profile photo là size 4xl, 5xl, 6xl.
+// không có chữ (placeholder person, company, image); Avatar profile photo là size 4xl, 5xl, 6xl kèm ring.
 // Số đo theo size đặt bằng biến CSS trên gốc để phần con dùng chung:
 // --avatar-radius (bo góc lớp nền), --avatar-inset (khoảng viền ngoài, shape rounded), --avatar-status (khung status Figma).
 
@@ -46,8 +46,18 @@ const avatarVariants = cva(
         rounded:
           "rounded-[calc(var(--avatar-radius)+var(--avatar-inset))] bg-primary p-(--avatar-inset) inset-ring-(--color-border-secondary-alt) after:shadow-xs",
       },
+      ring: { true: "", false: "" },
     },
     compoundVariants: [
+      // ring: vành bg-primary viền ngoài 1, ảnh lùi vào như shape rounded; dấu xác minh nhỏ hơn (31.5 trên 160).
+      {
+        shape: "circle",
+        ring: true,
+        className: "bg-primary p-(--avatar-inset) ring-1 ring-(--color-border-secondary-alt) [--avatar-inset:2px]",
+      },
+      { shape: "circle", ring: true, size: "4xl", className: "[--avatar-inset:3px] [--avatar-status:27px]" },
+      { shape: "circle", ring: true, size: "5xl", className: "[--avatar-inset:4px] [--avatar-status:33px] after:shadow-xl" },
+      { shape: "circle", ring: true, size: "6xl", className: "[--avatar-inset:6px] [--avatar-status:44px] after:shadow-2xl" },
       { shape: "rounded", size: "2xs", className: "[--avatar-radius:4px] [--avatar-inset:1px] inset-ring-[0.5px]" },
       { shape: "rounded", size: "xs", className: "[--avatar-radius:5px] [--avatar-inset:1px] inset-ring-[0.5px]" },
       { shape: "rounded", size: "sm", className: "[--avatar-radius:6px] [--avatar-inset:1px] inset-ring-[0.5px]" },
@@ -60,7 +70,7 @@ const avatarVariants = cva(
       { shape: "rounded", size: "5xl", className: "[--avatar-radius:24px] [--avatar-inset:4px] inset-ring-1 after:shadow-xl" },
       { shape: "rounded", size: "6xl", className: "[--avatar-radius:40px] [--avatar-inset:6px] inset-ring-1 after:shadow-2xl" },
     ],
-    defaultVariants: { size: "md", shape: "circle" },
+    defaultVariants: { size: "md", shape: "circle", ring: false },
   }
 )
 
@@ -83,9 +93,18 @@ type AvatarProps = AvatarPrimitive.Root.Props & {
   shape?: AvatarShape
   /** Màu nền của AvatarFallback. Mặc định gray. */
   color?: AvatarColor
+  /** Vành nền trang quanh ảnh tròn, cho ảnh hồ sơ và ảnh nằm trên ảnh bìa (Figma Avatar profile photo). shape rounded luôn có. */
+  ring?: boolean
 }
 
-function Avatar({ className, size: sizeProp, shape = "circle", color = "gray", ...props }: AvatarProps) {
+function Avatar({
+  className,
+  size: sizeProp,
+  shape = "circle",
+  color = "gray",
+  ring = false,
+  ...props
+}: AvatarProps) {
   const group = React.useContext(AvatarGroupContext)
   const size = sizeProp ?? group?.size ?? "md"
   const value = React.useMemo(() => ({ size, shape, color }), [size, shape, color])
@@ -95,7 +114,7 @@ function Avatar({ className, size: sizeProp, shape = "circle", color = "gray", .
         data-slot="avatar"
         data-size={size}
         data-shape={shape}
-        className={cn(avatarVariants({ size, shape }), className)}
+        className={cn(avatarVariants({ size, shape, ring }), className)}
         {...props}
       />
     </AvatarContext.Provider>

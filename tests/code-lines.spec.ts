@@ -133,6 +133,47 @@ test("cuộn ngang: số và dấu đứng yên, chữ chạy phía dưới", as
   expect(line.x + line.width).toBeGreaterThanOrEqual(card.x + card.width - 1)
 })
 
+test("dòng nào nằm ngang nút nổi thì chừa chỗ cho nút, dòng khác thì không", async ({
+  page,
+}) => {
+  for (const [name, beside] of [
+    ["first line", 1],
+    ["diff vertical", 1],
+    ["small", 2],
+  ] as const) {
+    const root = box(page, name)
+    const lines = await root.evaluate((el) => {
+      const bar = el
+        .querySelector("[data-slot=code-block-actions]")!
+        .getBoundingClientRect()
+      return [...el.querySelectorAll("[data-slot=code-block-line]")].map(
+        (line) => {
+          const { top, bottom } = line.getBoundingClientRect()
+          const cover = line.lastElementChild!
+          return {
+            beside: Math.min(bottom, bar.bottom) - Math.max(top, bar.top) > 1,
+            covered:
+              cover.getAttribute("aria-hidden") === "true" &&
+              cover.getBoundingClientRect().left <= bar.left,
+          }
+        }
+      )
+    })
+    expect(lines.filter((line) => line.beside).length, name).toBe(beside)
+    for (const [i, line] of lines.entries())
+      expect(line.covered, `${name}, dòng ${i + 1}`).toBe(line.beside)
+  }
+})
+
+test("dòng trống ở cuối, không có số dòng: vẫn cao một dòng", async ({
+  page,
+}) => {
+  const lines = box(page, "blank end").locator("[data-slot=code-block-line]")
+  await expect(lines).toHaveCount(2)
+  await expect(lines.last()).toHaveText("")
+  expect((await rect(lines.last())).height).toBe(20)
+})
+
 test("dòng dài chạy dưới nút nổi: chữ được che, cuộn hết thì đọc đủ", async ({
   page,
 }) => {

@@ -176,6 +176,14 @@ const CASES: Record<string, React.ReactNode> = {
   "small plain": <CodeBlock code={LOG} size="sm" />,
   "blank end": <CodeBlock code={`${SHORT}\n\n`} language="tsx" />,
   plain: <CodeBlock code={FORM} language="ts" showLineNumbers={false} />,
+  "blank end": (
+    <CodeBlock
+      code={"const total = 3\n\n"}
+      language="ts"
+      showLineNumbers={false}
+      addedLines={[1]}
+    />
+  ),
   collapsible: (
     <CodeBlock code={STEPS} language="ts" collapsible title="steps.ts" />
   ),

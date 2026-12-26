@@ -155,6 +155,11 @@ export const COMPONENT_LABELS: Readonly<Record<string, readonly LabelRow[]>> = {
     ["noResultsText","Try changing the filters or date range.","Thử đổi bộ lọc hoặc khoảng thời gian.","フィルターまたは期間を変更してください。"],
     ["clearFilters","Clear filters","Xoá bộ lọc","フィルターを解除"],
   ],
+  "chart-legend-row": [
+    ["list","Legend","Chú thích","凡例"],
+    ["back","Previous legend items","Các mục chú thích trước","前の凡例"],
+    ["next","Next legend items","Các mục chú thích sau","次の凡例"],
+  ],
   "chip": [
     ["clear","Clear filter","Xoá bộ lọc","フィルターを解除"],
   ],
@@ -315,6 +320,7 @@ export const COMPONENT_LABELS: Readonly<Record<string, readonly LabelRow[]>> = {
     ["progress","Uploading {name}","Đang tải lên {name}","{name}をアップロード中"],
     ["cancel","Cancel upload of {name}","Huỷ tải lên {name}","{name}のアップロードをキャンセル"],
     ["remove","Remove {name}","Xoá {name}","{name}を削除"],
+    ["replace","Replace {name}","Thay {name}","{name}を差し替え"],
   ],
   "fill-picker": [
     ["types","Fill type","Kiểu nền","塗りの種類"],

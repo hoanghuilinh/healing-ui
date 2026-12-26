@@ -29,6 +29,7 @@ const PROPS = [
   ],
   ["xDomain · yDomain", "khoảng [thấp, cao] của trục", "số tròn quanh dữ liệu"],
   ["showLegend", "hiện chú thích", "bật khi có từ 2 nhóm"],
+  ["scrollLegend", "nhiều nhóm: chú thích giữ một hàng, cuộn ngang", "false"],
   ["showXAxis · showYAxis · showGridLines", "hiện trục, đường lưới", "true"],
   ["showAxisLabels · showTooltip", "tên trục · tooltip", "true"],
   ["highlight", "khoá nhóm làm nổi", ""],

@@ -486,6 +486,41 @@ export function ChartColorDemo() {
   )
 }
 
+const REGIONS = {
+  northAmerica: { label: "North America" },
+  latinAmerica: { label: "Latin America" },
+  westernEurope: { label: "Western Europe" },
+  easternEurope: { label: "Eastern Europe" },
+  middleEast: { label: "Middle East" },
+  southAsia: { label: "South Asia" },
+  eastAsia: { label: "East Asia" },
+  oceania: { label: "Oceania" },
+} satisfies ChartConfig
+const REGION_SALES = [
+  [42, 18, 31, 12, 9, 14, 27, 6],
+  [45, 19, 33, 12, 10, 16, 29, 7],
+  [44, 21, 36, 14, 11, 18, 32, 7],
+  [51, 22, 38, 15, 13, 21, 35, 8],
+].map((row, i) => ({
+  quarter: `Q${i + 1}`,
+  ...Object.fromEntries(Object.keys(REGIONS).map((key, at) => [key, row[at]])),
+}))
+
+export function ChartLegendDemo() {
+  return (
+    <BarChart
+      type="stacked"
+      interactiveLegend
+      scrollLegend
+      data={REGION_SALES}
+      index="quarter"
+      config={REGIONS}
+      valueFormatter={(value) => `$${value}k`}
+      label="Sales by region over four quarters. North America leads, South Asia grows fastest"
+    />
+  )
+}
+
 export function ChartLocaleDemo() {
   return (
     <div className="flex flex-col gap-4xl">
