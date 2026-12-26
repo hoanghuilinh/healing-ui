@@ -22,6 +22,7 @@ const start = () =>
 const hold = () => {
   held = toast.loading("Uploading…")
 }
+const nextFrame = (run: () => unknown) => requestAnimationFrame(() => run())
 
 const SIZES = ["sm", "md", "lg"] as const
 
@@ -50,6 +51,18 @@ export default function ToastPromiseReview() {
     },
     "Save quietly": () => save({ success: undefined }),
     "Save with one id": () => save({ id: "save" }),
+    "Dismiss that id": () => toast.dismiss("save"),
+    "Dismiss all": () => toast.dismiss(),
+    "Dismiss that id, save again": () => {
+      toast.dismiss("save")
+      nextFrame(() => save({ id: "save" }))
+    },
+    "Dismiss all, save again": () => {
+      toast.dismiss()
+      nextFrame(() => save({ id: "save" }))
+    },
+    "Save with elements": () =>
+      save({ loading: <b>Saving…</b>, success: <b>Saved</b> }),
     "Save large": () =>
       save({
         size: "lg",
@@ -81,7 +94,12 @@ export default function ToastPromiseReview() {
       ),
     "Start by hand": hold,
     "End by hand": () => toast.success("Uploaded", { id: held }),
-    "Plain toast": () => toast("Copied"),
+    "Plain toast": () => {
+      const id = toast("Copied", {
+        onDismiss: (item) => setResult(`closed ${item.id === id}`),
+        onAutoClose: (item) => setResult(`hidden ${item.id === id}`),
+      })
+    },
   }
 
   return (
@@ -124,6 +142,9 @@ export default function ToastPromiseReview() {
             ))}
           </div>
         ))}
+      </div>
+      <div data-case="no icon" className="max-w-100">
+        <ToastView loading icon={false} title="Saving…" />
       </div>
     </div>
   )

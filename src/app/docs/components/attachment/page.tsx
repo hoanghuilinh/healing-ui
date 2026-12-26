@@ -17,7 +17,7 @@ const PROPS = [
   ["name", "tên tệp (cắt bằng dấu ba chấm, rộng tối đa 280; alt của ảnh)", ""],
   ["type", "file (icon 40, tên, dung lượng) · image (ảnh 56 × 56)", "file"],
   ["size", "dung lượng, ví dụ 1,2 MB", ""],
-  ["src", "ảnh thu nhỏ (type image)", ""],
+  ["src", "ảnh thu nhỏ (type image); chưa có hoặc trình duyệt không mở được (ảnh HEIC trên Chrome) thì là ô xám có icon", ""],
   ["icon", "icon loại tệp 40 (type file)", "FileTypeIcon theo đuôi tệp"],
   ["status", "uploading (đang tải lên) · complete · error (tải hỏng: viền đỏ, lý do; ảnh hỏng thành thẻ)", "complete"],
   ["progress", "0 đến 100 khi uploading: thanh tiến độ; không truyền thì là vòng quay", ""],

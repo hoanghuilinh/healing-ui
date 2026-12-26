@@ -2,7 +2,12 @@
 
 import * as React from "react"
 import { useRender } from "@base-ui/react/use-render"
-import { FileIcon, RefreshIcon, XmarkIcon } from "@healing-icons/react"
+import {
+  FileIcon,
+  ImageIcon,
+  RefreshIcon,
+  XmarkIcon,
+} from "@healing-icons/react"
 
 import { isLinkElement } from "@/registry/healing/lib/element"
 import { useLabels } from "@/registry/healing/lib/labels"
@@ -59,7 +64,7 @@ type AttachmentProps = Omit<React.ComponentProps<"li">, "children"> & {
   name: string
   /** Dung lượng, ví dụ "1,2 MB" (type file). */
   size?: React.ReactNode
-  /** Ảnh thu nhỏ (type image). */
+  /** Ảnh thu nhỏ (type image). Chưa có, hoặc trình duyệt không mở được, thì là ô xám có icon ảnh. */
   src?: string
   /** Icon loại tệp 40 (type file). Mặc định theo đuôi trong tên tệp (FileTypeIcon), tên không có đuôi thì ô xám có icon tệp. */
   icon?: React.ReactNode
@@ -119,6 +124,26 @@ function Attachment({
   // Ảnh 56 không đủ chỗ cho lý do và nút thử lại: ảnh hỏng thành thẻ, ảnh thu nhỏ nằm ở chỗ của icon.
   const tile = image && !failed
 
+  // Ảnh không mở được (HEIC của iPhone trên Chrome, link hỏng) hoặc chưa có src: ô xám có icon.
+  const picture = React.useRef<HTMLImageElement>(null)
+  const [broken, setBroken] = React.useState<string>()
+  React.useEffect(() => {
+    // Hỏng trước khi trang kịp chạy thì sự kiện error đã qua: hỏi lại một lần. SVG không ghi cỡ cũng có naturalWidth 0 nên không kết luận ngay.
+    const el = picture.current
+    if (!el?.complete || el.naturalWidth) return
+    const probe = new Image()
+    probe.onerror = () => setBroken(src)
+    probe.src = el.src
+    return () => {
+      probe.onerror = null
+    }
+  }, [src])
+  const shown = image && src !== undefined && src !== broken
+  const frame = cn(
+    "shrink-0 outline-1 -outline-offset-1 outline-(--color-border-image) outline-solid",
+    tile ? "size-14 rounded-xl" : "size-10 rounded-xs"
+  )
+
   // Phần bấm để mở phủ cả thẻ, nút thử lại và nút gỡ nằm trên.
   const link =
     href !== undefined ? (
@@ -162,16 +187,27 @@ function Attachment({
       )}
       {...props}
     >
-      {image ? (
+      {shown ? (
         // eslint-disable-next-line @next/next/no-img-element -- ảnh người dùng vừa chọn (blob URL), không qua next/image
         <img
+          ref={picture}
           src={src}
           alt={opener || failed ? "" : name}
-          className={cn(
-            "shrink-0 object-cover outline-1 -outline-offset-1 outline-(--color-border-image) outline-solid",
-            tile ? "size-14 rounded-xl" : "size-10 rounded-xs"
-          )}
+          onError={() => setBroken(src)}
+          className={cn("object-cover", frame)}
         />
+      ) : image ? (
+        <span
+          data-slot="attachment-icon"
+          role={opener || failed ? undefined : "img"}
+          aria-label={opener || failed ? undefined : name}
+          className={cn(
+            "flex items-center justify-center bg-tertiary text-fg-quaternary [&_svg]:size-5",
+            frame
+          )}
+        >
+          <ImageIcon aria-hidden />
+        </span>
       ) : (
         <span
           data-slot="attachment-icon"
@@ -191,14 +227,23 @@ function Attachment({
         uploading && (
           <span
             data-slot="attachment-progress"
-            // Tương phản cao: bỏ lớp phủ để còn thấy ảnh, thanh và vòng quay tự có nền.
-            className="absolute inset-0 flex items-end rounded-xl bg-overlay-control p-sm text-fg-white forced-colors:bg-transparent"
+            className={cn(
+              "absolute inset-0 flex items-end rounded-xl p-sm",
+              shown
+                ? // Lớp phủ để thanh nổi trên mọi ảnh. Tương phản cao: bỏ lớp phủ để còn thấy ảnh, thanh và vòng quay tự có nền.
+                  "bg-overlay-control text-fg-white forced-colors:bg-transparent"
+                : "text-tertiary"
+            )}
           >
             {percent !== undefined ? (
               <Progress
                 value={percent}
                 aria-label={labels.progress(name)}
-                className="[&_[data-slot=progress-indicator]]:bg-fg-white [&_[data-slot=progress-track]]:bg-overlay-track"
+                className={
+                  shown
+                    ? "[&_[data-slot=progress-indicator]]:bg-fg-white [&_[data-slot=progress-track]]:bg-overlay-track"
+                    : "[&_[data-slot=progress-track]]:bg-quaternary"
+                }
               />
             ) : (
               <span

@@ -1,5 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 
+import { hydrated } from "./hydrated"
 import { settled } from "./settled"
 import { PHONE } from "./virtual-keyboard"
 
@@ -29,6 +30,22 @@ const expectHeight = (drawer: Locator, height: number) =>
       )
     )
     .toBe(Math.round(height))
+
+/** Mọi chiều cao của thân ngăn, từng khung hình một, tới khi ngăn đóng hẳn. */
+const bodyHeightsUntilGone = (page: Page) =>
+  page.evaluate(
+    () =>
+      new Promise<number[]>((resolve) => {
+        const heights = new Set<number>()
+        const read = () => {
+          const el = document.querySelector("[data-slot=drawer-body]")
+          if (!el) return resolve([...heights])
+          heights.add(Math.round(el.getBoundingClientRect().height))
+          requestAnimationFrame(read)
+        }
+        read()
+      })
+  )
 
 /** Kéo bằng chuột từ giữa phần tử, đi `dy` px qua vài bước như tay người. */
 async function drag(from: Locator, dy: number, steps = 8) {
@@ -87,6 +104,11 @@ test.describe("chuột và bàn phím", () => {
           if (i) await step(drawer).click()
           await expectHeight(drawer, height)
           await settled(drawer)
+          // Nấc thấp thì lớp phủ nhạt đi một nửa chứ không mất: trang phía sau vẫn đang bị chặn.
+          await expect(page.locator("[data-slot=drawer-overlay]")).toHaveCSS(
+            "opacity",
+            height === Math.max(...heights) ? "1" : "0.5"
+          )
           const foot = (await drawer
             .locator("[data-slot=drawer-footer]")
             .boundingBox())!
@@ -133,6 +155,23 @@ test.describe("chuột và bàn phím", () => {
     await expectHeight(drawer, 0.5 * SCREEN)
     await drag(step(drawer), -230)
     await expectHeight(drawer, 0.8 * SCREEN)
+    // Trình duyệt vẫn gửi `click` cho nút sau khi nhả chuột: chỉ tính là bấm một lần.
+    await step(drawer).evaluate((button) => {
+      const { x, y } = button.getBoundingClientRect()
+      const at = { bubbles: true, clientX: x + 18, clientY: y + 2 }
+      const mouse = { ...at, pointerType: "mouse", pointerId: 1 }
+      button.dispatchEvent(new PointerEvent("pointerdown", mouse))
+      button.dispatchEvent(new PointerEvent("pointerup", mouse))
+      button.dispatchEvent(new MouseEvent("click", at))
+    })
+    await expectHeight(drawer, 12 * REM)
+    await settled(drawer)
+    await expectHeight(drawer, 12 * REM)
+    await step(drawer).click()
+    await expectHeight(drawer, 0.5 * SCREEN)
+    await step(drawer).click()
+    await expectHeight(drawer, 0.8 * SCREEN)
+    await settled(drawer)
     // Kéo đi rồi về chỗ cũ, nhả ra: vẫn ở nấc cũ.
     const box = (await step(drawer).boundingBox())!
     await page.mouse.move(box.x + 18, box.y + 2)
@@ -149,6 +188,35 @@ test.describe("chuột và bàn phím", () => {
     await expectHeight(drawer, 12 * REM)
   })
 
+  test("mở ở nấc thấp: ngăn trượt lên nguyên khối, thân không co giãn dọc đường", async ({
+    page,
+  }) => {
+    await page.goto("/review/drawer-steps")
+    await hydrated(page)
+    const seen = await page
+      .getByRole("button", { name: "Sheet", exact: true })
+      .evaluate(async (button) => {
+        const frame = () => new Promise(requestAnimationFrame)
+        const tops = new Set<number>()
+        const heights = new Set<number>()
+        ;(button as HTMLElement).click()
+        for (let still = 0; still < 3; await frame()) {
+          const el = document.querySelector("[data-slot=drawer-body]")
+          const popup = el?.closest("[role=dialog]")
+          if (!el || !popup) continue
+          tops.add(Math.round(popup.getBoundingClientRect().top))
+          heights.add(Math.round(el.getBoundingClientRect().height))
+          const moving =
+            popup.hasAttribute("data-starting-style") ||
+            popup.getAnimations().length
+          still = moving ? 0 : still + 1
+        }
+        return { tops: tops.size, heights: heights.size }
+      })
+    expect(seen.tops).toBeGreaterThan(2)
+    expect(seen.heights).toBe(1)
+  })
+
   test("đóng từ nấc cao: ngăn trượt ra nguyên khối, lần sau mở lại ở nấc đầu", async ({
     page,
   }) => {
@@ -157,23 +225,51 @@ test.describe("chuột và bàn phím", () => {
     await expectHeight(drawer, SCREEN - 69)
     await settled(drawer)
     const before = (await body(drawer).boundingBox())!.height
-    const seen = page.evaluate(
-      () =>
-        new Promise<number[]>((resolve) => {
-          const heights = new Set<number>()
+    const seen = bodyHeightsUntilGone(page)
+    await page.keyboard.press("Escape")
+    expect(await seen).toEqual([Math.round(before)])
+    await page.getByRole("button", { name: "Sheet", exact: true }).click()
+    await expectHeight(drawer, 26 * REM)
+  })
+
+  test("đóng từ nấc thấp: ngăn chỉ đi hết phần đang thấy, không đi cả phần khuất", async ({
+    page,
+  }) => {
+    const drawer = await open(page, "Sheet")
+    const lowest = drawer.evaluate(
+      (el) =>
+        new Promise<number>((resolve) => {
+          let top = 0
           const read = () => {
-            const el = document.querySelector("[data-slot=drawer-body]")
-            if (!el) return resolve([...heights])
-            heights.add(Math.round(el.getBoundingClientRect().height))
+            if (!el.isConnected) return resolve(top)
+            top = Math.max(top, el.getBoundingClientRect().top)
             requestAnimationFrame(read)
           }
           read()
         })
     )
     await page.keyboard.press("Escape")
-    expect(await seen).toEqual([Math.round(before)])
-    await page.getByRole("button", { name: "Sheet", exact: true }).click()
-    await expectHeight(drawer, 26 * REM)
+    expect(await lowest).toBeGreaterThan(SCREEN - 40)
+    expect(await lowest).toBeLessThanOrEqual(SCREEN + 8.5)
+  })
+
+  test("nút X thẳng hàng với tiêu đề, có tay nắm hay không", async ({
+    page,
+  }) => {
+    const middle = async (part: Locator) => {
+      const box = (await part.boundingBox())!
+      return box.y + box.height / 2
+    }
+    for (const name of ["Sheet", "Ba nấc", "Nổi", "Không tay nắm"]) {
+      const drawer = await open(page, name)
+      const close = drawer.getByRole("button", { name: "Close", exact: true })
+      expect(await middle(close), name).toBeCloseTo(
+        await middle(drawer.locator("[data-slot=drawer-title]")),
+        0
+      )
+      await close.click()
+      await expect(drawer).toHaveCount(0)
+    }
   })
 
   test("nấc mở đầu tiên theo defaultSnapPoint", async ({ page }) => {
@@ -290,6 +386,19 @@ test.describe("ngón tay", () => {
     await expect(drawer).toHaveCount(0)
     await page.getByRole("button", { name: "Sheet", exact: true }).tap()
     await expectHeight(drawer, 26 * REM)
+  })
+
+  test("vuốt đóng từ nấc thấp trong khi nấc lúc mở là nấc cao: ngăn trượt ra nguyên khối", async ({
+    page,
+  }) => {
+    const drawer = await open(page, "Nấc đầu")
+    await step(drawer).tap()
+    await expectHeight(drawer, 12 * REM)
+    await settled(drawer)
+    const before = (await body(drawer).boundingBox())!.height
+    const seen = bodyHeightsUntilGone(page)
+    await swipe(step(drawer), 150)
+    expect(await seen).toEqual([Math.round(before)])
   })
 
   test("vùng chạm của tay nắm cao 44, rộng 68, không đè lên nút X", async ({

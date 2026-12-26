@@ -19,6 +19,7 @@ import {
 
 // Attachment khi đang tải lên, tải hỏng, mở xem trước. Test: tests/attachment-states.spec.ts.
 const PHOTO = "/examples/sample-video-poster.jpg"
+const NOT_A_PICTURE = "data:image/heic;base64,AAAA"
 const REASON = "File is larger than 10 MB. Choose a smaller file."
 const off = () => {}
 // Máy chủ chưa cho biết tổng dung lượng: 0 chia 0.
@@ -75,6 +76,57 @@ function Flow({
           Finish {type}
         </Button>
       </div>
+    </>
+  )
+}
+
+/** Trình duyệt không mở được (ảnh HEIC trên Chrome), chưa có ảnh thu nhỏ, đổi qua lại giữa ảnh mở được và không. */
+function NoPicture({ onOpen }: { onOpen: (name: string) => () => void }) {
+  const [good, setGood] = React.useState(true)
+  return (
+    <>
+      <Attachments aria-label="No picture">
+        <Attachment
+          type="image"
+          name="IMG_2041.heic"
+          src={NOT_A_PICTURE}
+          onRemove={off}
+        />
+        <Attachment
+          type="image"
+          name="IMG_2042.heic"
+          status="uploading"
+          progress={40}
+          onRemove={off}
+        />
+        <Attachment
+          type="image"
+          name="IMG_2043.heic"
+          src={NOT_A_PICTURE}
+          onOpen={onOpen("IMG_2043.heic")}
+        />
+        <Attachment
+          type="image"
+          name="IMG_2044.heic"
+          src={NOT_A_PICTURE}
+          status="error"
+          onRetry={off}
+          onRemove={off}
+        />
+        <Attachment
+          type="image"
+          name="Swapped"
+          src={good ? PHOTO : NOT_A_PICTURE}
+          onRemove={off}
+        />
+      </Attachments>
+      <Button
+        size="sm"
+        hierarchy="secondary"
+        onClick={() => setGood((on) => !on)}
+      >
+        Swap picture
+      </Button>
     </>
   )
 }
@@ -168,6 +220,9 @@ export default function AttachmentStatesReview() {
             onRemove={off}
           />
         </Attachments>
+      </Case>
+      <Case name="no picture">
+        <NoPicture onOpen={open} />
       </Case>
       <Case name="narrow">
         <div className="w-50">

@@ -10,6 +10,22 @@ const toasts = (page: Page) =>
     .locator("[data-slot=toast]")
 const press = (page: Page, name: string) =>
   page.getByRole("button", { name, exact: true }).click()
+/** Bấm nút đúng lúc toast vừa bắt đầu mờ dần: còn 200 ms nữa nó mới rời khỏi trang. */
+const pressWhileLeaving = (page: Page, name: string) =>
+  page.evaluate((name) => {
+    const button = [...document.querySelectorAll("button")].find(
+      (el) => el.textContent === name
+    )!
+    new MutationObserver((_, observer) => {
+      if (!document.querySelector("[data-sonner-toast][data-removed=true]"))
+        return
+      observer.disconnect()
+      button.click()
+    }).observe(document.body, {
+      subtree: true,
+      attributeFilter: ["data-removed"],
+    })
+  }, name)
 
 test.beforeEach(async ({ page }) => {
   await page.clock.install()
@@ -85,6 +101,62 @@ test("đóng lúc đang chạy thì kết quả vẫn hiện, bằng toast mới
   }
 })
 
+test("id tự đặt dùng lại được ngay khi toast cũ đang đóng, đóng bằng cách nào cũng vậy", async ({
+  page,
+}) => {
+  const toast = toasts(page)
+  const closing: Record<string, () => Promise<void>> = {
+    "nút X": () =>
+      toast.getByRole("button", { name: "Close notification" }).click(),
+    "hết giờ": () => page.clock.fastForward(5000),
+    vuốt: async () => {
+      // Từ chỗ trống bên phải chữ: kéo chuột trên chữ là bôi đen, sonner không coi là vuốt.
+      const box = (await toast.boundingBox())!
+      await page.mouse.move(box.x + 160, box.y + 12)
+      await page.mouse.down()
+      await page.mouse.move(box.x + 360, box.y + 12, { steps: 4 })
+      await page.mouse.up()
+    },
+    "toast.dismiss(id)": () => press(page, "Dismiss that id"),
+    "toast.dismiss()": () => press(page, "Dismiss all"),
+  }
+  const startsAgain = async (way: string) => {
+    // Toast mới hiện ra trong lúc toast cũ còn mờ dần.
+    await expect(toast.filter({ hasText: "Saving…" }), way).toHaveCount(1)
+    await expect(toast, way).toHaveCount(1)
+    await page.clock.fastForward(1000)
+    await expect(toast, `${way}: toast mới còn đó`).toHaveCount(1)
+    await expect(toast, way).toHaveText("Saving…")
+  }
+
+  await press(page, "Save with one id")
+  for (const [way, close] of Object.entries(closing)) {
+    await press(page, "Finish")
+    await expect(toast).toHaveText("Saved 3")
+    await page.mouse.move(0, 0)
+    await pressWhileLeaving(page, "Save with one id")
+    await close()
+    await startsAgain(way)
+  }
+  // Sớm hơn nữa: ngay khung hình kế, toast cũ chưa kịp mờ.
+  for (const way of ["Dismiss that id", "Dismiss all"]) {
+    await press(page, `${way}, save again`)
+    await startsAgain(`${way}, khung hình kế`)
+  }
+  await page.evaluate(() => {
+    const again = [...document.querySelectorAll("button")].find(
+      (el) => el.textContent === "Save with one id"
+    )!
+    document
+      .querySelector<HTMLElement>(
+        "[data-sonner-toast] [data-slot=close-button]"
+      )!
+      .click()
+    requestAnimationFrame(() => again.click())
+  })
+  await startsAgain("nút X, khung hình kế")
+})
+
 test("không có chữ lúc xong: toast chỉ đóng lại; hỏng thì vẫn báo", async ({
   page,
 }) => {
@@ -104,6 +176,8 @@ test("mỗi trạng thái có phần riêng: mô tả, intent; kiểu và cỡ d
 }) => {
   const toast = toasts(page)
   await press(page, "Save large")
+  // Đang chạy thì không tính giờ, dù nơi dùng có đặt duration.
+  await page.clock.fastForward(60_000)
   await expect(toast).toHaveText("Saving…About ten seconds left.")
   await press(page, "Finish")
   await expect(toast).toHaveText("SavedEveryone can see it now.")
@@ -118,6 +192,14 @@ test("mỗi trạng thái có phần riêng: mô tả, intent; kiểu và cỡ d
   await press(page, "Save some")
   await press(page, "Finish")
   await expect(toast).toHaveAttribute("data-intent", "warning")
+})
+
+test("tiêu đề là phần tử React, không chỉ là chuỗi", async ({ page }) => {
+  const title = toasts(page).locator("[data-slot=toast-title] b")
+  await press(page, "Save with elements")
+  await expect(title).toHaveText("Saving…")
+  await press(page, "Finish")
+  await expect(title).toHaveText("Saved")
 })
 
 test("việc hỏng ngay từ đầu, hay máy chủ trả 500: đều là hỏng", async ({
@@ -166,6 +248,30 @@ test("id mà toast.loading trả về dùng được để đổi nội dung, đ
   await expect(toast.first()).toHaveText("Uploaded")
   await expect(toast).toHaveCount(2)
   await expect(toast.last()).toHaveText("Copied")
+
+  await page.clock.fastForward(6000)
+  await expect(toast).toHaveCount(0)
+  await press(page, "Start by hand")
+  await expect(toast).toHaveText("Uploading…")
+  // Hết giờ thì mờ dần thêm 200 ms: đi quá lúc đó rồi mới nhìn.
+  await page.clock.fastForward(60_000)
+  await page.clock.fastForward(1000)
+  await expect(toast, "đang chạy thì không tự ẩn").toHaveCount(1)
+})
+
+test("onDismiss, onAutoClose nhận đúng id mà toast() đã trả về", async ({
+  page,
+}) => {
+  const toast = toasts(page)
+  const output = page.locator("output")
+  await press(page, "Plain toast")
+  await toast.getByRole("button", { name: "Close notification" }).click()
+  await expect(output).toHaveText("closed true")
+  await expect(toast).toHaveCount(0)
+  await press(page, "Plain toast")
+  await expect(toast).toHaveCount(1)
+  await page.clock.fastForward(5500)
+  await expect(output).toHaveText("hidden true")
 })
 
 test("ví dụ trong docs: mất mạng thì thử lại, xong thì mở tệp", async ({
@@ -208,4 +314,13 @@ test("bốn kiểu, ba cỡ: vòng quay cùng cỡ, cùng màu với icon của 
     expect(width, size).toBe(size === "sm" ? 16 : 20)
     expect(same, size).toBe(true)
   }
+})
+
+test("icon={false}: lúc đang chạy cũng không có vòng quay", async ({
+  page,
+}) => {
+  const toast = page.locator('[data-case="no icon"] [data-slot=toast]')
+  await expect(toast).toHaveText("Saving…")
+  await expect(toast.locator("svg")).toHaveCount(0)
+  await expect(toast).toHaveAttribute("data-loading", "")
 })

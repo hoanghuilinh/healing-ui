@@ -60,6 +60,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
   - `status="uploading"` kèm `progress={64}`: thanh tiến độ ở chỗ của dung lượng, trên ảnh thì nằm ở đáy ảnh. Không có `progress` thì là vòng quay kèm `statusText`.
   - `status="error"`: viền đỏ, lý do trong `statusText`, có `onRetry` thì có nút thử lại. Ảnh tải hỏng thành thẻ để đọc được lý do trên cả điện thoại.
   - Mở xem trước: `render={<DialogTrigger />}`, hoặc `onOpen` khi bạn tự giữ trạng thái mở. Bấm đâu trên thẻ cũng mở, nút gỡ và nút thử lại vẫn bấm riêng được.
+  - Ảnh trình duyệt không mở được (ảnh HEIC của iPhone trên Chrome) hoặc chưa có `src`: ô xám có icon thay cho dấu ảnh vỡ.
 - **File upload**: dòng tải hỏng đọc kèm tên tệp cho trình đọc màn hình. Trước đây nhiều tệp cùng tải thì chỉ nghe "Upload failed".
 - **Code block** có tiêu đề, dòng thêm, bớt, nổi bật và số dòng đầu, như Code Block của shadcn.
   - `title`: tên tệp ở đầu khung, nút chép và `actions` nằm cùng hàng. Trước đây `title` là thuộc tính HTML (chữ hiện khi trỏ chuột).

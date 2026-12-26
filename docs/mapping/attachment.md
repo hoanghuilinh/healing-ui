@@ -42,6 +42,7 @@ Nguồn: `apps/v4/registry/bases/base/ui` của shadcn (không đổi từ 25/11
 
 - Ảnh 56 đang tải: lớp phủ bg-overlay-control (đen 60%), thanh trắng 4 ở đáy cách mép 6; chưa biết tiến độ thì vòng quay 16 ở góc dưới trái, không đụng nút X ở góc trên phải. Đo trên ảnh trắng tinh: phần đã tải so với lớp phủ và so với rãnh đều trên 3:1.
 - Ảnh tải hỏng thành thẻ có ảnh thu nhỏ 40: ô 56 không đủ chỗ cho lý do và nút thử lại, mà chữ chỉ hiện khi trỏ chuột thì điện thoại không đọc được (docs/ui-rules.md B10).
+- Ảnh chưa có `src`, hoặc trình duyệt không mở được (ảnh HEIC của iPhone trên Chrome, link hỏng): ô bg-tertiary có icon ảnh 20 fg-quaternary, như ô của tệp không rõ loại, vẫn đọc tên tệp. Đang tải trên ô này thì không có lớp phủ, thanh và vòng quay theo màu thường.
 - Có `status` thì thẻ rộng ít nhất 200 (khổ mẫu của Figma), để chữ trạng thái dài ngắn không làm thẻ co giãn. Số phần trăm chừa sẵn chỗ cho 100%, thanh không ngắn lại.
 - Nút X là cùng một nút lúc tải, hỏng, xong (chỉ đổi tên huỷ, gỡ) và cả khi ảnh đổi thành thẻ, nên đang đứng ở đó thì focus không mất. Bấm thử lại bằng bàn phím: nút biến mất, focus sang nút X.
 - Lời báo lỗi (role alert) mở đầu bằng tên tệp, chỉ trình đọc màn hình đọc: nhiều tệp cùng tải thì câu "Upload failed" đứng một mình không nói được tệp nào. FileUploadItem sửa theo.

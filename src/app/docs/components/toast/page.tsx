@@ -16,7 +16,7 @@ const PROPS_TOAST = [
   ["variant", "filled (nền đặc theo intent) · dark · light (nền nhạt) · stroke (nền trắng có viền)", "filled"],
   ["size", "sm (cao 32) · md (cao 36) · lg (mô tả, hai hành động)", "md"],
   ["icon", "đổi icon (nên dùng với neutral); false để ẩn", "theo intent"],
-  ["loading", "việc còn đang chạy: vòng quay thay icon, không tự ẩn (hoặc toast.loading)", "false"],
+  ["loading", "việc còn đang chạy: vòng quay thay icon (icon={false} thì vẫn không có gì), không tự ẩn (hoặc toast.loading)", "false"],
   ["action, secondaryAction", "{ label, onClick, href }; secondaryAction chỉ ở lg; bấm xong tự đóng", ""],
   ["closable", "hiện nút X", "true"],
   ["duration", "mili giây; mặc định 5000, có hành động thì không tự ẩn", "5000"],

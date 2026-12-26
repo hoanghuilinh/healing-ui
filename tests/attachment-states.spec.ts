@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
+import { background } from "./colors"
 import { hydrated } from "./hydrated"
 
 // Attachment lúc đang tải lên, tải hỏng, mở xem trước. Trang thử: /review/attachment-states.
@@ -117,6 +118,56 @@ test("attachment: số phần trăm ngắn hay dài thì thanh vẫn dài như n
   await flow.getByRole("button", { name: "Retry upload of report.pdf" }).click()
   await expect(flow.locator("[data-slot=attachment-percent]")).toHaveText("0%")
   expect(await size(track)).toEqual(before)
+})
+
+test("attachment: ảnh trình duyệt không mở được, chưa có ảnh thu nhỏ thì là ô xám có icon", async ({
+  page,
+}) => {
+  const root = box(page, "no picture")
+  const [heic, waiting, opens, failed, swapped] = [0, 1, 2, 3, 4].map((i) =>
+    cards(root).nth(i)
+  ) as [Locator, Locator, Locator, Locator, Locator]
+  // Hỏng ngay trong HTML của máy chủ, trước khi React kịp nghe sự kiện error.
+  for (const card of [heic, waiting, opens, failed]) {
+    await expect(card.locator("img")).toHaveCount(0)
+    await expect(card.locator("[data-slot=attachment-icon] svg")).toBeVisible()
+  }
+  expect(await size(heic)).toEqual([56, 56])
+  expect(await size(heic.locator("[data-slot=attachment-icon]"))).toEqual([
+    56, 56,
+  ])
+  expect(await size(failed.locator("[data-slot=attachment-icon]"))).toEqual([
+    40, 40,
+  ])
+  // Tên tệp vẫn được đọc đúng một lần: ở ô, ở phần bấm để mở, hoặc ở chữ của thẻ.
+  await expect(heic.getByRole("img")).toHaveAccessibleName("IMG_2041.heic")
+  await expect(waiting.getByRole("img")).toHaveAccessibleName("IMG_2042.heic")
+  // Không có ảnh thì không cần lớp phủ tối, thanh tiến độ theo màu thường.
+  await expect(waiting.locator("[data-slot=attachment-progress]")).toHaveCSS(
+    "background-color",
+    "rgba(0, 0, 0, 0)"
+  )
+  await expect(waiting.locator("[data-slot=progress-indicator]")).toHaveCSS(
+    "background-color",
+    await background(
+      box(page, "file").locator("[data-slot=progress-indicator]")
+    )
+  )
+  await expect(opens.getByRole("img")).toHaveCount(0)
+  await expect(
+    opens.getByRole("button", { name: "Open IMG_2043.heic" })
+  ).toBeVisible()
+  await expect(failed.getByRole("img")).toHaveCount(0)
+  await expect(failed).toContainText("IMG_2044.heic")
+
+  // Đổi địa chỉ lúc đang xem: hỏng thì thay bằng ô, có ảnh mới thì hiện ảnh.
+  await expect(swapped.locator("img")).toHaveCount(1)
+  await page.getByRole("button", { name: "Swap picture" }).click()
+  await expect(swapped.locator("img")).toHaveCount(0)
+  await expect(swapped.getByRole("img")).toHaveAccessibleName("Swapped")
+  await page.getByRole("button", { name: "Swap picture" }).click()
+  await expect(swapped.locator("img")).toHaveCount(1)
+  await expect(swapped.locator("[data-slot=attachment-icon]")).toHaveCount(0)
 })
 
 test("attachment: tải hỏng thì báo ngay kèm tên tệp, có nút thử lại, lý do dài không bị cắt", async ({

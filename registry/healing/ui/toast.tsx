@@ -112,7 +112,7 @@ type ToastViewProps = Omit<React.ComponentProps<"div">, "title"> & {
   size?: ToastSize
   /** Đổi icon (chỉ nên dùng với neutral); false để ẩn. */
   icon?: React.ReactNode | false
-  /** Việc còn đang chạy: vòng quay thay icon, toast không tự ẩn. */
+  /** Việc còn đang chạy: vòng quay thay icon (icon={false} thì vẫn không có gì), toast không tự ẩn. */
   loading?: boolean
   /** Hành động chính (Link): label, onClick hoặc href. */
   action?: ToastAction
@@ -161,7 +161,7 @@ function ToastView({
   const labels = useLabels("toast", LABELS)
   const l = look(intent, variant)
   const s = SIZE[size]
-  const iconNode = loading ? <SpinnerGraphic size="inline" /> : icon === false ? null : (icon ?? ICON[intent])
+  const iconNode = icon === false ? null : loading ? <SpinnerGraphic size="inline" /> : (icon ?? ICON[intent])
   const close = onClose ? (
     <CloseButton
       size="3xs"
