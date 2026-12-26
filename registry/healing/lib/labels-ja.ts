@@ -50,7 +50,16 @@ const LABELS_JA = {
     version: (current: number, count: number) =>
       `${count}件中${current}件目の回答`,
   },
-  attachment: { list: "添付ファイル", remove },
+  attachment: {
+    list: "添付ファイル",
+    open: (name: string) => `${name}を開く`,
+    uploading: "アップロード中...",
+    error: "アップロードできませんでした",
+    progress: (name: string) => `${name}をアップロード中`,
+    retry: (name: string) => `${name}を再アップロード`,
+    cancel: (name: string) => `${name}のアップロードをキャンセル`,
+    remove,
+  },
   "audio-player": {
     play: "再生",
     pause: "一時停止",

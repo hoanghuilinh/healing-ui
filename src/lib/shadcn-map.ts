@@ -799,7 +799,7 @@ export const FILE_UPLOAD_SHADCN_MAP: readonly ShadcnMapRow[] = [
   [
     '<Attachment state="uploading">',
     '<FileUploadItem status="uploading" progress={40} />',
-    "Dòng tệp có thanh tiến độ, nút huỷ, xoá",
+    "Dòng tệp có thanh tiến độ, nút huỷ, xoá; trong khung chat dùng Attachment của Healing",
   ],
   [
     '<Attachment state="error">',
@@ -2066,14 +2066,29 @@ export const ATTACHMENT_SHADCN_MAP: readonly ShadcnMapRow[] = [
     "Có onRemove thì hiện nút gỡ",
   ],
   [
+    "<DialogTrigger render={<AttachmentTrigger />}>",
+    "render={<DialogTrigger />}",
+    "Nút phủ cả thẻ để mở xem trước, tên có sẵn; tự giữ trạng thái mở thì dùng onOpen",
+  ],
+  [
     "<AttachmentTrigger render={<a />}>",
     "href, target, download",
     "Cả thẻ là link mở tệp",
   ],
   [
     '<Attachment state="uploading">',
-    '<FileUploadItem status="uploading" progress={40} />',
-    "Tiến độ, lỗi, thử lại nằm ở File upload",
+    '<Attachment status="uploading" progress={64} />',
+    "Thanh tiến độ có sẵn; không có progress thì là vòng quay",
+  ],
+  [
+    '<Attachment state="processing">',
+    '<Attachment status="uploading" statusText="Đang đọc tệp" />',
+    "Vòng quay kèm chữ của bạn",
+  ],
+  [
+    '<Attachment state="error">',
+    '<Attachment status="error" statusText="…" onRetry={…} />',
+    "Viền đỏ, lý do, nút thử lại; ảnh hỏng thành thẻ để có chỗ",
   ],
   [
     'size="sm", orientation="vertical"',

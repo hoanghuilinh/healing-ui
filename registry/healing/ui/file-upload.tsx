@@ -287,6 +287,8 @@ function FileUploadItem({
               )}
             >
               <StatusIcon aria-hidden="true" />
+              {/* Nhiều tệp cùng tải: lời báo lỗi đọc riêng một mình phải nói rõ tệp nào. */}
+              {status === "error" && <span className="sr-only">{name}: </span>}
               <span className="min-w-0">{type === "fill" && status === "uploading" ? `${Math.round(value)}%` : text}</span>
             </span>
           </span>

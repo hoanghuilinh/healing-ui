@@ -31,6 +31,7 @@
 - Viền nét đứt vẽ bằng outline lệch vào 1 px: không đổi kích thước khi viền dày 1,5 lúc kéo vào (Figma stroke INSIDE).
 - Viền dòng tệp ở lớp ::after: nền tô tiến độ không che viền.
 - Không dùng aria-invalid trên vùng thả (button không nhận); lỗi đọc qua chữ lỗi nối aria-describedby.
+- Lời báo lỗi của dòng tệp (role alert) có tên tệp đứng trước, chỉ trình đọc màn hình đọc (26/12/2026): nhiều tệp cùng tải thì phải nghe được tệp nào hỏng.
 - Thanh Progress dùng size sm (rãnh 4) cho gọn trong dòng; Figma md (rãnh 8). Đề xuất xem lại khi lên Stable.
 - Chưa làm: Image upload (ảnh đại diện, logo), showReplace, bộ icon loại tệp.
 

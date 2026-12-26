@@ -56,6 +56,11 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 - **Toast** đi theo một việc đang chạy: `toast.promise(work, { loading, success, error })` hiện một toast từ lúc đang chạy tới lúc xong hoặc hỏng. Có thêm `toast.loading(…)` và prop `loading`.
   - Mỗi trạng thái nhận chuỗi, hoặc `{ title, description, action, intent… }`, hoặc hàm đọc giá trị trả về hay lỗi. Hàm trả về promise của việc đó nên vẫn `await` được.
   - id mà `toast()` trả về dùng được để thay nội dung toast đó. Trước đây chỉ id tự đặt mới thay được, dùng id trả về thì hiện thêm một toast nữa.
+- **Attachment** có trạng thái đang tải lên, tải hỏng và bấm để mở xem trước, như Attachment của shadcn.
+  - `status="uploading"` kèm `progress={64}`: thanh tiến độ ở chỗ của dung lượng, trên ảnh thì nằm ở đáy ảnh. Không có `progress` thì là vòng quay kèm `statusText`.
+  - `status="error"`: viền đỏ, lý do trong `statusText`, có `onRetry` thì có nút thử lại. Ảnh tải hỏng thành thẻ để đọc được lý do trên cả điện thoại.
+  - Mở xem trước: `render={<DialogTrigger />}`, hoặc `onOpen` khi bạn tự giữ trạng thái mở. Bấm đâu trên thẻ cũng mở, nút gỡ và nút thử lại vẫn bấm riêng được.
+- **File upload**: dòng tải hỏng đọc kèm tên tệp cho trình đọc màn hình. Trước đây nhiều tệp cùng tải thì chỉ nghe "Upload failed".
 - **Code block** có tiêu đề, dòng thêm, bớt, nổi bật và số dòng đầu, như Code Block của shadcn.
   - `title`: tên tệp ở đầu khung, nút chép và `actions` nằm cùng hàng. Trước đây `title` là thuộc tính HTML (chữ hiện khi trỏ chuột).
   - `addedLines`, `removedLines`, `highlightedLines` nhận số dòng: `addedLines={[4, 5]}`. Có dấu +, − và chữ cho trình đọc màn hình, không chỉ có màu. Nút chép lấy mã sau khi sửa, không kèm dòng đã bớt.

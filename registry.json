@@ -6126,14 +6126,18 @@
       "name": "attachment",
       "type": "registry:ui",
       "title": "Attachment",
-      "description": "Tệp đính kèm theo Figma Prompt attachment: Attachments (danh sách có tên), Attachment (type file, image; tên, dung lượng, nút gỡ).",
-      "dependencies": ["@healing-icons/react"],
+      "description": "Tệp đính kèm theo Figma Prompt attachment: Attachments (danh sách có tên), Attachment (type file, image; tên, dung lượng, nút gỡ; status uploading, error có tiến độ, lý do, nút thử lại; bấm để mở xem trước).",
+      "dependencies": ["@healing-icons/react", "@base-ui/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
         "@healing/labels",
         "@healing/button-utility",
-        "@healing/file-type-icon"
+        "@healing/file-type-icon",
+        "@healing/button",
+        "@healing/element",
+        "@healing/progress",
+        "@healing/spinner"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/attachment",
       "files": [

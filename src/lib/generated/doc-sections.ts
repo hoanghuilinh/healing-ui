@@ -1074,6 +1074,18 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Attachment",
     "href": "/docs/components/attachment",
+    "id": "status",
+    "title": "Đang tải lên, tải hỏng"
+  },
+  {
+    "page": "Attachment",
+    "href": "/docs/components/attachment",
+    "id": "preview",
+    "title": "Mở xem trước"
+  },
+  {
+    "page": "Attachment",
+    "href": "/docs/components/attachment",
     "id": "prompt",
     "title": "Trong Prompt input"
   },

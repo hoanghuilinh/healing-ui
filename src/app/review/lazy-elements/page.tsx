@@ -11,6 +11,7 @@ import {
   UsersIcon,
 } from "@healing-icons/react"
 
+import { Attachment, Attachments } from "@/registry/healing/ui/attachment"
 import { Bubble, BubbleGroup } from "@/registry/healing/ui/bubble"
 import { Button } from "@/registry/healing/ui/button"
 import { Checkbox } from "@/registry/healing/ui/checkbox"
@@ -86,6 +87,19 @@ const CASES: Record<string, React.ReactElement> = {
   ),
   "social button link": (
     <SocialButton social="google" render={<a href="#google" />} />
+  ),
+  // Link thì tên là tên tệp, nút thì là "Open" kèm tên tệp.
+  attachment: (
+    <Attachments>
+      <Attachment name="contract.pdf" render={<a href="#contract" />} />
+      <Attachment name="notes.txt" render={<button type="button" />} />
+      <Attachment
+        type="image"
+        name="Photo"
+        src="/examples/sample-video-poster.jpg"
+        render={<a href="#photo" />}
+      />
+    </Attachments>
   ),
   "fab link": (
     <Fab icon={<PencilIcon />} render={<a href="#write" />}>

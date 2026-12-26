@@ -22,6 +22,12 @@ export const COMPONENT_LABELS: Readonly<Record<string, readonly LabelRow[]>> = {
   ],
   "attachment": [
     ["list","Attachments","Tệp đính kèm","添付ファイル"],
+    ["open","Open {name}","Mở {name}","{name}を開く"],
+    ["uploading","Uploading...","Đang tải lên...","アップロード中..."],
+    ["error","Upload failed","Tải lên thất bại","アップロードできませんでした"],
+    ["progress","Uploading {name}","Đang tải lên {name}","{name}をアップロード中"],
+    ["retry","Retry upload of {name}","Tải lên lại {name}","{name}を再アップロード"],
+    ["cancel","Cancel upload of {name}","Huỷ tải lên {name}","{name}のアップロードをキャンセル"],
     ["remove","Remove {name}","Xoá {name}","{name}を削除"],
   ],
   "audio-player": [

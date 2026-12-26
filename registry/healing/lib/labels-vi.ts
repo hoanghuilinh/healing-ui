@@ -53,7 +53,16 @@ const LABELS_VI = {
     version: (current: number, count: number) =>
       `Câu trả lời ${current} trên ${count}`,
   },
-  attachment: { list: "Tệp đính kèm", remove },
+  attachment: {
+    list: "Tệp đính kèm",
+    open: (name: string) => `Mở ${name}`,
+    uploading: "Đang tải lên...",
+    error: "Tải lên thất bại",
+    progress: (name: string) => `Đang tải lên ${name}`,
+    retry: (name: string) => `Tải lên lại ${name}`,
+    cancel: (name: string) => `Huỷ tải lên ${name}`,
+    remove,
+  },
   "audio-player": {
     play: "Phát",
     pause: "Tạm dừng",

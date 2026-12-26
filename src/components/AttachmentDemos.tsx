@@ -2,7 +2,8 @@
 
 import * as React from "react"
 
-import { Attachment, Attachments } from "@/registry/healing/ui/attachment"
+import { Attachment, Attachments, type AttachmentProps } from "@/registry/healing/ui/attachment"
+import { Dialog, DialogBody, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/registry/healing/ui/dialog"
 import {
   PromptInput,
   PromptInputAttachButton,
@@ -77,5 +78,93 @@ export function AttachmentTypesDemo() {
         />
       </Attachments>
     </div>
+  )
+}
+
+const PHOTO = "/examples/sample-video-poster.jpg"
+
+type Upload = Pick<AttachmentProps, "type" | "name" | "size" | "src" | "status" | "progress" | "statusText"> & {
+  /** Tải lại được: mất kết nối thì được, tệp quá lớn thì không. */
+  retry?: boolean
+}
+
+const UPLOADS: Upload[] = [
+  { name: "Bao-cao-quy-4-2026.pdf", size: "1,2 MB", status: "uploading", progress: 64 },
+  { name: "Phu-luc.docx", size: "86 KB", status: "uploading", statusText: "Đang quét virus" },
+  { name: "Ngan-sach-2027.xlsx", size: "340 KB", status: "error", statusText: "Mất kết nối", retry: true },
+  { name: "Buoi-hop.mp4", size: "48 MB", status: "error", statusText: "Tệp lớn hơn 10 MB" },
+  { type: "image", name: "Ảnh 1", src: PHOTO, status: "uploading", progress: 64 },
+  { type: "image", name: "Ảnh 2", src: PHOTO, status: "uploading" },
+  { type: "image", name: "Ảnh 3", src: PHOTO, status: "error", statusText: "Mất kết nối", retry: true },
+]
+
+/** Chỉ tệp vừa bấm thử lại mới chạy; các mẫu đang tải đứng yên để lúc nào mở trang cũng xem được. */
+const isRunning = (file: Upload) => !!file.retry && file.status === "uploading"
+
+function step({ progress = 0, ...file }: Upload): Upload {
+  return progress < 100 ? { ...file, progress: progress + 10 } : { ...file, status: "complete" }
+}
+
+/** Đang tải (biết và chưa biết bao nhiêu), tải hỏng có lý do. Bấm thử lại: tiến độ giả lập tới khi xong. */
+export function AttachmentStatusDemo() {
+  const [files, setFiles] = React.useState(UPLOADS)
+
+  React.useEffect(() => {
+    if (!files.some(isRunning)) return
+    const timer = window.setInterval(
+      () => setFiles((list) => list.map((file) => (isRunning(file) ? step(file) : file))),
+      200
+    )
+    return () => window.clearInterval(timer)
+  }, [files])
+
+  const retryUpload = (name: string) =>
+    setFiles((list) =>
+      list.map((file) => (file.name === name ? { ...file, status: "uploading", progress: 0 } : file))
+    )
+
+  return (
+    <Attachments aria-label="Tệp đang tải lên">
+      {files.map(({ retry, ...file }) => (
+        <Attachment
+          key={file.name}
+          {...file}
+          onRetry={retry ? () => retryUpload(file.name) : undefined}
+          onRemove={() => setFiles((list) => list.filter((other) => other.name !== file.name))}
+        />
+      ))}
+    </Attachments>
+  )
+}
+
+/** Một tệp và bản xem trước của nó: DialogTrigger phủ cả thẻ. */
+function Preview({ children, ...file }: AttachmentProps & { children: React.ReactNode }) {
+  return (
+    <Dialog>
+      <Attachment {...file} render={<DialogTrigger />} />
+      <DialogContent size="lg">
+        <DialogHeader>
+          <DialogTitle>{file.name}</DialogTitle>
+        </DialogHeader>
+        <DialogBody>{children}</DialogBody>
+      </DialogContent>
+    </Dialog>
+  )
+}
+
+/** Bấm vào thẻ hoặc ảnh để xem trước trong Dialog. */
+export function AttachmentPreviewDemo() {
+  return (
+    <Attachments aria-label="Tệp xem trước được">
+      <Preview name="Ghi-chu-hop.txt" size="2 KB">
+        <p className="text-sm text-tertiary">
+          Chốt lịch ra mắt vào thứ hai tuần sau. Nhóm nội dung gửi bản cuối trước 17 giờ thứ sáu.
+        </p>
+      </Preview>
+      <Preview type="image" name="Ảnh sản phẩm" src={PHOTO}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- ảnh mẫu, giống ảnh người dùng tải lên */}
+        <img src={PHOTO} alt="Khinh khí cầu bay qua một thung lũng lúc hoàng hôn" className="w-full rounded-md" />
+      </Preview>
+    </Attachments>
   )
 }
