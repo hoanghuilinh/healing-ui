@@ -15,7 +15,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
   - **Time slot picker**: giờ trống tải xong sau khi trang mở thì chuyển tới ngày đầu còn giờ (trước đây đứng ở hôm nay). `slots` trống thì trên máy tính cũng hiện "No times available".
   - **Gantt chart** chưa có việc nào thì trục bắt đầu từ tuần này.
 - **Message**, **Assistant message**: hàng nút của tin đi được bằng phím mũi tên, Home, End, và phím Tab chỉ dừng một lần cho cả hàng rồi sang tin kế. Trước đây hàng báo với trình đọc màn hình là "toolbar" nhưng không có các phím đó. Hàng nút tự ghép thì dùng [Toolbar](https://healing-ui.vercel.app/docs/components/toolbar), hoặc `role="group"`.
-- **Bàn phím: bấm nút không còn mất chỗ đang đứng.** Trước đây nút vừa bấm mà bị khoá hay biến mất thì trình duyệt bỏ focus về đầu trang. Nay có sẵn trong Button, Icon button, Button utility, Close button, Link, Toggle, Chip, Tag, Badge, List, Alert, Snackbar, Pagination, Checkbox, Switch và mọi component dùng chúng, bạn không phải viết gì thêm.
+- **Bàn phím: bấm nút không còn mất chỗ đang đứng.** Trước đây nút vừa bấm mà bị khoá hay biến mất thì trình duyệt bỏ focus về đầu trang. Nay mọi nút, link, Checkbox, Switch, dòng của List, Sidebar và lịch trong Healing UI tự giữ hoặc chuyển focus, bạn không phải viết gì thêm.
   - Nút bị khoá lúc đang đứng ở đó (tới trang cuối, đang gửi) thì giữ focus, bấm nữa không chạy, đi chỗ khác thì khoá hẳn.
   - Nút biến mất vì vừa được bấm (xoá tệp, đóng thông báo, xoá dòng từ menu hay hộp thoại xác nhận, tải thêm) thì focus sang điểm dừng gần nhất đang nhìn thấy: dòng kế, rồi dòng trước, rồi phần tử đứng sau. Giữ phím Enter không xoá luôn dòng kế tiếp.
   - Bạn tự chuyển focus thì giữ chỗ bạn chọn. Bấm chuột và chạm như cũ.
@@ -23,12 +23,28 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
   - **Pagination**: nút trước, sau có `href` vẫn là link khi khoá; trước đây đổi thành nút.
   - **Tour**: phần được giới thiệu chỉ là chữ thì đóng tour xong focus về nút đã mở tour.
   - **Event calendar**: bấm ngày của tháng kế bên thì lịch sang tháng đó và focus vẫn ở ngày vừa bấm.
+  - **Search bar**: bấm Cancel (iOS) hay mũi tên quay lại (Android) bằng bàn phím thì focus ở lại khung tìm kiếm.
+- **Search bar**: trên Safari, chạm Cancel hay mũi tên quay lại nay xoá chữ và gọi `onCancel`. Trước đây Safari ẩn nút trước khi nút nhận cú chạm, nên thanh đóng lại mà chữ còn nguyên.
+- **Message scroller**: trên Safari, chạm nút về cuối xong thì focus về vùng cuộn như ở Chrome, bấm tiếp phím mũi tên là cuộn được.
+- **Date picker** dạng ngăn kéo, **Rich text editor**, **Tour**, menu của **Resizable** và **Tree view**: khung đang đóng mà người dùng đã bấm sang ô khác thì focus ở lại ô đó. Trước đây focus bị kéo về chỗ cũ.
 - **Textarea**, **Input group**, **Prompt input**: `rows` nay có tác dụng, là số dòng tối thiểu của ô. Trước đây trình duyệt bỏ qua vì ô cao theo chữ.
 - **Trình duyệt cũ** (từ Safari 16.4, Chrome 120, Firefox 128, ghi ở trang [Installation](https://healing-ui.vercel.app/docs/installation#browsers)):
   - Ô nhiều dòng cao theo chữ cả ở Safari trước 26.2 và Firefox trước 152. Ở đó **Editable heading** từng cắt mất tiêu đề từ dòng thứ hai. Phần dùng chung là mục registry `field-sizing`, tự cài cùng.
   - iPhone chưa lên iOS 17.4: bấm nhãn của một nhóm (Radio group, Rating, Slider…) lại đưa focus vào nhóm; **Rich text editor** lại thêm được link.
   - Safari trước 18.2 không còn hiện thanh cuộn thừa ở **Time picker** và các block `team-08`, `team-12`, `testimonial-14`, `testimonial-16`.
-- **Questionnaire**: `items` còn trống (câu hỏi đang tải) thì chưa hiện nút và số câu; trước đây cả trang báo lỗi.
+- **Dữ liệu trống hoặc chỉ một phần tử** (đang tải, tài khoản mới, lọc không ra kết quả): đã thử 86 component nhận danh sách với mảng rỗng, một phần tử, toàn số 0, ô trống.
+  - **Questionnaire**: `items` còn trống (câu hỏi đang tải) thì chưa hiện nút và số câu; trước đây cả trang báo lỗi.
+  - **Select** chưa có lựa chọn nào thì mở ra câu "No options" (đổi qua `LabelsProvider`), trước đây là một khung trống.
+  - **Date picker**: ngày không còn giờ nào thì hiện "No times available"; `presets={[]}` không còn để lại một cột trống.
+  - **Event calendar**: `views` không có `month` thì mở view đầu tiên (trước đây vẫn mở ở tháng); chỉ có một view thì không hiện nút chuyển.
+  - **Carousel**: chưa có slide, chỉ một slide hoặc đã thấy hết các slide thì các nút và chấm tự ẩn.
+  - **Slider**, **Slider field**: `max` không lớn hơn `min` thì thanh khoá, núm ở đầu rãnh (trước đây núm biến mất). Giá trị `[]` là cả dải.
+  - **Line chart**, **Area chart**, **Combo chart**: điểm mà hai bên đều thiếu số hiện bằng một chấm, trước đây không thấy gì. **Spark chart** một giá trị cũng là một chấm.
+  - Biểu đồ có trục: số liệu toàn số nguyên thì mốc trục là số nguyên (không còn 2.5), toàn số 0 thì trục từ 0 đến 1; **Scatter chart**, **Box plot**, **Candlestick chart** có mọi giá trị bằng nhau thì giá trị nằm giữa trục.
+  - **Donut chart**: chỉ một phần có số thì vòng liền, không còn khe; tổng bằng 0 thì hiện vòng trống. **Category bar**, **Bullet chart**: còn rãnh trống khi chưa có gì.
+  - **Radar chart**: tiêu chí thiếu số thì hình hở ở đó, trước đây kéo về tâm nên đọc thành 0; điểm đứng một mình hiện bằng một chấm.
+  - **Meter**: vùng mặc định ở 40, 70, 100% của thang `min`, `max`; trước đây là số cố định nên `max={10}` thì cả cung một màu. Vùng chưa tới `max` thì phần còn lại là rãnh trống.
+  - **Calendar heatmap** ít hơn bốn tuần: tên tháng không còn bị cắt.
 - **Sidebar**: thu gọn, mở rộng bằng Ctrl+B (⌘ B) thì focus đứng yên ở mục đang chọn. Trước đây focus rơi về đầu trang.
 - **Docs**:
   - Nút "Xem mã" ở mỗi ví dụ. Đoạn mã nào cũng đủ import, chép vào là chạy.

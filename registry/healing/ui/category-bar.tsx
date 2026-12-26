@@ -131,18 +131,26 @@ function CategoryBar({
             : []
         }
       >
-        <div className="flex h-2 gap-xxs">
-          {data.map((item) => (
-            <span
-              key={item.key}
-              data-mark={item.key}
-              className="relative h-full min-w-0 forced-color-adjust-none before:absolute before:-inset-x-px before:-inset-y-md first:rounded-s-full last:rounded-e-full"
-              style={{
-                flex: `${Math.max(item.value, 0)} 1 0`,
-                background: chartColor(config, item.key),
-              }}
-            />
-          ))}
+        {/* Tổng bằng 0 thì còn rãnh; đoạn 0 không vẽ để hai đầu thanh vẫn tròn. */}
+        <div
+          className={cn(
+            "flex h-2 gap-xxs",
+            total === 0 && "rounded-full bg-tertiary forced-track"
+          )}
+        >
+          {data
+            .filter((item) => item.value > 0)
+            .map((item) => (
+              <span
+                key={item.key}
+                data-mark={item.key}
+                className="relative h-full min-w-0 forced-color-adjust-none before:absolute before:-inset-x-px before:-inset-y-md first:rounded-s-full last:rounded-e-full"
+                style={{
+                  flex: `${item.value} 1 0`,
+                  background: chartColor(config, item.key),
+                }}
+              />
+            ))}
         </div>
         {marker && (
           <span

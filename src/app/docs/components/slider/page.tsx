@@ -10,9 +10,9 @@ import { Slider, type SliderTone } from "@/registry/healing/ui/slider"
 export const metadata: Metadata = { title: "Slider" }
 
 const PROPS = [
-  ["value / defaultValue", "số (một núm) hoặc mảng hai số (khoảng, hai núm)", "0"],
+  ["value / defaultValue", "số (một núm) hoặc mảng hai số (khoảng, hai núm); mảng rỗng là cả dải từ min tới max", "min"],
   ["onValueChange, onValueCommitted", "như Base UI Slider", ""],
-  ["min, max, step, largeStep", "dải và bước; largeStep cho PageUp, PageDown, Shift + mũi tên", "0, 100, 1, 10"],
+  ["min, max, step, largeStep", "dải và bước; largeStep cho PageUp, PageDown, Shift + mũi tên. max không lớn hơn min (chưa có dữ liệu, mọi món cùng giá) thì thanh khoá, núm ở đầu rãnh", "0, 100, 1, 10"],
   ["size", "sm (rãnh 4, núm 16) · md (rãnh 8, núm 24)", "sm"],
   ["tone", "brand · neutral · overlay (trắng, trên ảnh hoặc video nền tối)", "brand"],
   ["thumbStyle", "ring (viền 2) · dot (chấm giữa)", "ring"],

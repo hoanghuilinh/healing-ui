@@ -228,9 +228,10 @@ function isoWeek(d: Date) {
 type EventCalendarProps = {
   events: readonly CalendarEvent[]
   view?: EventCalendarView
+  /** View mở đầu. Mặc định month, không có month trong views thì view đầu tiên. */
   defaultView?: EventCalendarView
   onViewChange?: (view: EventCalendarView) => void
-  /** Các view có trong Segmented control. Mặc định day, week, month, agenda (như Figma). */
+  /** Các view có trong Segmented control. Mặc định day, week, month, agenda (như Figma); một view thì không hiện Segmented control. */
   views?: readonly EventCalendarView[]
   /** Ngày đang xem (tháng của lưới, ngày bắt đầu của agenda, ngày chọn ở mobile). Mặc định hôm nay. */
   date?: Date
@@ -261,7 +262,7 @@ type EventCalendarProps = {
 function EventCalendar({
   events,
   view: viewProp,
-  defaultView = "month",
+  defaultView,
   onViewChange,
   views = ["day", "week", "month", "agenda"],
   date: dateProp,
@@ -285,7 +286,9 @@ function EventCalendar({
   const today = useToday(todayProp)
   const gridRef = React.useRef<HTMLDivElement>(null)
   const scrollRef = React.useRef<HTMLDivElement>(null)
-  const [viewInner, setViewInner] = React.useState(defaultView)
+  const [viewInner, setViewInner] = React.useState(
+    defaultView ?? (views.includes("month") ? "month" : (views[0] ?? "month"))
+  )
   const view = viewProp ?? viewInner
   // Mở week, day: cuộn tới scrollToHour (Figma bắt đầu ở 8 AM).
   const timeView = view === "day" || view === "week"
@@ -975,24 +978,26 @@ function EventCalendar({
             </ButtonGroupItem>
           </ButtonGroup>
         </div>
-        <SegmentedControl
-          size="sm"
-          aria-label={labels.view}
-          value={view}
-          onValueChange={(v) => setView(v as EventCalendarView)}
-          // Đủ chỗ thì các mục rộng bằng nhau; khung hẹp thì mỗi mục rộng bằng chữ của mình để không tên nào bị cắt.
-          className="order-last w-full auto-cols-[minmax(min-content,1fr)] desktop:@[640px]/calendar:order-none desktop:@[640px]/calendar:w-fit"
-        >
-          {views.map((v) => (
-            <SegmentedControlItem
-              key={v}
-              value={v}
-              className="@max-[480px]/calendar:before:w-0"
-            >
-              {labels[v]}
-            </SegmentedControlItem>
-          ))}
-        </SegmentedControl>
+        {views.length > 1 ? (
+          <SegmentedControl
+            size="sm"
+            aria-label={labels.view}
+            value={view}
+            onValueChange={(v) => setView(v as EventCalendarView)}
+            // Đủ chỗ thì các mục rộng bằng nhau; khung hẹp thì mỗi mục rộng bằng chữ của mình để không tên nào bị cắt.
+            className="order-last w-full auto-cols-[minmax(min-content,1fr)] desktop:@[640px]/calendar:order-none desktop:@[640px]/calendar:w-fit"
+          >
+            {views.map((v) => (
+              <SegmentedControlItem
+                key={v}
+                value={v}
+                className="@max-[480px]/calendar:before:w-0"
+              >
+                {labels[v]}
+              </SegmentedControlItem>
+            ))}
+          </SegmentedControl>
+        ) : null}
         {onAddEvent ? (
           <div className="order-last flex w-full items-center gap-xl desktop:@[640px]/calendar:order-none desktop:@[640px]/calendar:ms-auto desktop:@[640px]/calendar:w-auto">
             <Button size="sm" iconLeading={<PlusIcon />} onClick={onAddEvent}>

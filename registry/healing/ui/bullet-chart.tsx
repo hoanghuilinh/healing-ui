@@ -90,7 +90,7 @@ function BulletChart({
           className={cn(
             "relative w-full forced-track forced-color-adjust-none",
             size === "sm" ? "h-3" : "h-5",
-            !zones.length && "bg-tertiary"
+            (!zones.length || max <= 0) && "bg-tertiary"
           )}
         >
           {/* Vẽ từ vùng tốt (rộng nhất) đến vùng kém, vùng sau đè lên vùng trước. */}

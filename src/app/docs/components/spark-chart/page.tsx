@@ -99,6 +99,7 @@ export default function SparkChartPage() {
             Màu theo nghĩa là prop trend, không đổi theo dữ liệu: component
             không biết tăng là tốt hay xấu.
           </li>
+          <li>Mới có một giá trị thì hiện một chấm ở giữa.</li>
           <ChartStateNote />
         </>
       }

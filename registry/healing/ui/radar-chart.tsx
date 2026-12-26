@@ -78,13 +78,27 @@ function RadarChart({
       y: fixed(-radius * Math.cos(angle)),
     }
   }
-  const polygon = (radius: (i: number) => number) =>
-    data
-      .map((_, i) => at(i, radius(i)))
+  const all = data.map((_, i) => i)
+  const corners = (axes: readonly number[], radius: (i: number) => number) =>
+    axes
+      .map((i) => at(i, radius(i)))
       .map((p) => `${p.x},${p.y}`)
       .join(" ")
   const share = (row: Record<string, unknown>, key: string) =>
     max > 0 ? Math.min(1, Math.max(0, (number(row, key) ?? 0) / max)) : 0
+  // Các tiêu chí liền nhau có đủ số, đi vòng qua đỉnh. Thiếu số thì hình hở ở đó: kéo về tâm sẽ đọc thành 0.
+  const runs = (key: string) => {
+    const has = (i: number) => number(data[i] ?? {}, key) != null
+    const gap = all.findIndex((i) => !has(i))
+    if (gap < 0) return [all]
+    const found: number[][] = [[]]
+    for (const step of all.slice(1)) {
+      const i = (gap + step) % all.length
+      if (has(i)) found.at(-1)?.push(i)
+      else found.push([])
+    }
+    return found.filter((run) => run.length > 0)
+  }
   // Tâm cách mép trên một bán kính và 32 cho nhãn; số trục lẻ thì đáy hình cao hơn đỉnh nên khung thấp lại theo.
   const low = Math.max(0, ...data.map((_, i) => at(i, 1).y))
   const place = (p: { x: number; y: number }, offset = 0) => ({
@@ -165,7 +179,11 @@ function RadarChart({
                 className="forced-colors:stroke-(--color-border-secondary)"
               >
                 {RINGS.map((ring) => (
-                  <polygon key={ring} points={polygon(() => ring)} {...line} />
+                  <polygon
+                    key={ring}
+                    points={corners(all, () => ring)}
+                    {...line}
+                  />
                 ))}
                 {data.map((_, i) => {
                   const p = at(i, 1)
@@ -173,18 +191,26 @@ function RadarChart({
                 })}
               </g>
             )}
-            {[...keys].reverse().map((key) => (
-              <polygon
-                key={key}
-                points={polygon((i) => share(data[i] ?? {}, key))}
-                fill={chartColor(config, key)}
-                fillOpacity={0.2}
-                stroke={chartColor(config, key)}
-                strokeWidth={2}
-                strokeLinejoin="round"
-                {...line}
-              />
-            ))}
+            {[...keys].reverse().map((key) =>
+              runs(key).map((run) => {
+                const points = corners(run, (i) => share(data[i] ?? {}, key))
+                const fill = { fill: chartColor(config, key), fillOpacity: 0.2 }
+                const stroke = {
+                  stroke: chartColor(config, key),
+                  strokeWidth: 2,
+                  strokeLinejoin: "round" as const,
+                  ...line,
+                }
+                return run.length === all.length ? (
+                  <polygon key={key} points={points} {...fill} {...stroke} />
+                ) : (
+                  <React.Fragment key={`${key} ${run[0]}`}>
+                    <polygon points={`0,0 ${points}`} {...fill} />
+                    <polyline points={points} fill="none" {...stroke} />
+                  </React.Fragment>
+                )
+              })
+            )}
             {/* Vùng trỏ của một trục: nửa góc mỗi bên. */}
             {showTooltip &&
               data.map((_, i) => {
@@ -223,17 +249,28 @@ function RadarChart({
                 >
                   {String(row[index] ?? "")}
                 </span>
-                {[...keys].reverse().map((key) => (
-                  <span
-                    key={key}
-                    data-with={i}
-                    className="pointer-events-none absolute size-3 -translate-1/2 rounded-full border-2 border-(--color-bg-primary) opacity-0 forced-color-adjust-none data-active:opacity-100"
-                    style={{
-                      ...place(at(i, share(row, key))),
-                      background: chartColor(config, key),
-                    }}
-                  />
-                ))}
+                {[...keys]
+                  .reverse()
+                  .filter((key) => number(row, key) != null)
+                  .map((key) => (
+                    <span
+                      key={key}
+                      data-with={i}
+                      className={cn(
+                        "pointer-events-none absolute size-3 -translate-1/2 rounded-full border-2 border-(--color-bg-primary) forced-color-adjust-none",
+                        // Một, hai trục, hay hai bên đều thiếu số thì không có nét nào: chấm luôn hiện để giá trị không mất.
+                        data.length > 2 &&
+                          !runs(key).some(
+                            (run) => run.length === 1 && run[0] === i
+                          ) &&
+                          "opacity-0 data-active:opacity-100"
+                      )}
+                      style={{
+                        ...place(at(i, share(row, key))),
+                        background: chartColor(config, key),
+                      }}
+                    />
+                  ))}
               </React.Fragment>
             )
           })}

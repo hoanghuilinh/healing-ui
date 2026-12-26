@@ -198,7 +198,11 @@ function TimeSlotPicker({
     </span>
   )
 
-  const empty = <p className="text-sm text-tertiary">{labels.empty}</p>
+  const empty = (
+    <p role="status" className="text-sm text-tertiary">
+      {labels.empty}
+    </p>
+  )
   const shown = days.slice(0, columns)
   const byColumn = (
     <div

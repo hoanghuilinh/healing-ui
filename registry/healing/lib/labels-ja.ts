@@ -156,6 +156,7 @@ const LABELS_JA = {
     time: "時刻",
     selectTime: "時刻を選択",
     availableTimes: "予約可能な時間",
+    noTimes: "予約可能な時間がありません",
     noDates: "日付が選択されていません",
     selectEnd: "終了日を選択",
     days: (count: number) => `${count}日間`,
@@ -439,6 +440,7 @@ const LABELS_JA = {
     clear: "検索内容を消去",
     voice: "音声入力",
   },
+  select: { empty: "選択肢がありません" },
   sidebar: {
     nav: "メイン",
     open: "メニューを開く",

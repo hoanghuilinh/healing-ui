@@ -36,3 +36,8 @@ Vùng cuộn của lưới giờ có vòng trong 2 px, vẽ ở lớp trên cùn
 - Áp dụng chung cho Date picker, Calendar, Event calendar, Day planner, Time slot picker, Resource schedule, Gantt chart: hôm nay và giờ hiện tại đọc qua `lib/today`, theo máy người xem. Quy tắc ở `docs/ui-rules.md` mục B11.
 - HTML từ máy chủ vẽ đủ khung, nút và phần theo ngày được truyền vào; phần theo hôm nay để trống đúng cỡ rồi hiện khi trang chạy. Trước đó cả component nằm trong `Suspense`: trang hiện một khung trống, nút của Date picker mờ một nhịp.
 - Chấp nhận: ở view tháng trên điện thoại, ngày hôm nay có sự kiện thì phần danh sách dưới lưới cao thêm khi trang chạy. Truyền `date` hoặc `today` thì không có bước này.
+
+## Dữ liệu trống hoặc chỉ một phần tử (26/12/2026, Claude tự duyệt theo A13)
+
+- `views` có một view thì ẩn Segmented control. Figma vẽ đủ bốn view nên không có trường hợp này.
+- `defaultView` không còn mặc định cứng: `views` không có month thì mở view đầu tiên. Trước đây `views={["week"]}` vẫn mở ở tháng, một view không có trong danh sách.

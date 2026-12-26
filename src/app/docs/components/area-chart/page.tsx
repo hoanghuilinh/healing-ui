@@ -1,7 +1,11 @@
 import type { Metadata } from "next"
 
 import { AreaChartDemo, AreaChartMarksDemo } from "@/components/ChartDemos"
-import { AxisChartNotes, ChartStateNote } from "@/components/ChartDocNotes"
+import {
+  AxisChartNotes,
+  AxisTicksNote,
+  ChartStateNote,
+} from "@/components/ChartDocNotes"
 import { ComparisonList } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
@@ -59,6 +63,10 @@ export default function AreaChartPage() {
           <li>
             Không phân biệt chuỗi chỉ bằng màu: chú thích và tooltip đều ghi tên
             chuỗi.
+          </li>
+          <li>
+            Dữ liệu thiếu để trống, không nối. Điểm mà hai bên đều thiếu số vẫn
+            hiện, bằng một chấm.
           </li>
         </>
       }
@@ -131,6 +139,7 @@ export default function AreaChartPage() {
             Khung hẹp hơn 480 (không phải màn hình) thì thấp hơn; không đủ chỗ
             cho mọi nhãn trục X thì chỉ hiện nhãn đầu, cuối.
           </li>
+          <AxisTicksNote />
           <ChartStateNote />
         </>
       }

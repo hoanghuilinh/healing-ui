@@ -40,16 +40,19 @@ export function toolbarKeys(event: React.KeyboardEvent<HTMLElement>) {
   if (at < 0) return
 
   if (event.key === "Tab") {
-    // Các nút còn lại rời thứ tự Tab trong lúc trình duyệt tìm chỗ dừng kế, xong thì trả lại như cũ.
+    // Các nút còn lại rời thứ tự Tab trong lúc trình duyệt tìm chỗ dừng kế. Focus đi rồi là trả lại như cũ ngay: chờ hẹn giờ thì
+    // Shift+Tab bấm liền sau đó vào sai nút. Hẹn giờ lo phần focus không đi đâu cả.
     const skipped = (
       event.shiftKey ? stops.slice(0, at) : stops.slice(at + 1)
     ).map((el) => [el, el.getAttribute("tabindex")] as const)
     for (const [el] of skipped) el.setAttribute("tabindex", "-1")
-    setTimeout(() => {
-      for (const [el, before] of skipped)
+    const restore = () => {
+      for (const [el, before] of skipped.splice(0))
         if (before === null) el.removeAttribute("tabindex")
         else el.setAttribute("tabindex", before)
-    })
+    }
+    target.addEventListener("blur", restore, { once: true })
+    setTimeout(restore)
     return
   }
 
@@ -120,7 +123,7 @@ async function passFocusOn(button: HTMLElement, page: string) {
   const near = [next, prev].filter((el) => el && inView(el))
   // Cùng danh sách, cùng khung với nút vừa mất thì được chọn trước; không có mới tìm ra khung ngoài.
   const target = frames
-    .map((box) => box.isConnected && near.find((el) => el && box.contains(el)))
+    .map((box) => near.find((el) => el && box.contains(el)))
     .find(Boolean)
   if (!target) return
 

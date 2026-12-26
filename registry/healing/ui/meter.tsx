@@ -115,7 +115,7 @@ type MeterProps = Omit<MeterPrimitive.Root.Props, "children" | "locale"> & {
   size?: MeterSize | MeterBarSize
   /** Chỉ bar. top: tên và giá trị trên thanh (mặc định) · right: giá trị cuối hàng · none: chỉ thanh. right, none vẫn đọc tên. */
   labelPosition?: MeterLabelPosition
-  /** Các vùng của type zones. Mặc định Poor 0 đến 40, Fair 40 đến 70, Good 70 đến 100. */
+  /** Các vùng của type zones. Mặc định Poor tới 40%, Fair tới 70%, Good tới hết thang min, max. */
   zones?: readonly MeterZone[]
   /** Vạch mục tiêu (Figma showTarget), cùng thang với value. */
   target?: number
@@ -152,10 +152,11 @@ function Meter({
   const labelId = React.useId()
   const labels = useLabels("meter", LABELS)
   const locale = useLocale(localeProp)
+  const scaled = (percent: number) => min + ((max - min) * percent) / 100
   const zones: readonly MeterZone[] = zonesProp ?? [
-    { to: 40, tone: "error", label: labels.poor },
-    { to: 70, tone: "warning", label: labels.fair },
-    { to: 100, tone: "success", label: labels.good },
+    { to: scaled(40), tone: "error", label: labels.poor },
+    { to: scaled(70), tone: "warning", label: labels.fair },
+    { to: max, tone: "success", label: labels.good },
   ]
   const frac = (v: number) =>
     Math.min(1, Math.max(0, (v - min) / (max - min || 1)))
@@ -308,6 +309,16 @@ function Meter({
     )
   }
 
+  // Vùng nằm ngoài thang min, max thì không có cung để vẽ; hiện tên thì các tên đè nhau ở mút.
+  const bands = zones
+    .map((z, i) => ({
+      ...z,
+      from: frac(i === 0 ? min : zones[i - 1]!.to),
+      until: frac(z.to),
+    }))
+    .filter((band) => band.until > band.from)
+  const covered = bands.at(-1)?.until ?? 0
+
   // Nhãn hai đầu (single): theo format nếu có, không thì phần trăm như giá trị mặc định của Base UI.
   const scale = (n: number) =>
     format
@@ -332,21 +343,29 @@ function Meter({
         className="absolute inset-0 size-full overflow-visible"
       >
         {type === "zones" ? (
-          zones.map((z, i) => {
-            const f0 = frac(i === 0 ? min : zones[i - 1]!.to)
-            const f1 = frac(z.to)
-            const a = i === 0 ? f0 : f0 + gapF / 2
-            const b = i === zones.length - 1 ? f1 : f1 - gapF / 2
-            return (
+          <>
+            {bands.map((band, i) => (
               <path
                 key={i}
-                d={arc(a, b)}
+                d={arc(
+                  i === 0 ? band.from : band.from + gapF / 2,
+                  band.until < 1 ? band.until - gapF / 2 : 1
+                )}
                 fill="none"
                 strokeWidth={g.sw}
-                className={TONE[z.tone]}
+                className={TONE[band.tone]}
               />
-            )
-          })
+            ))}
+            {/* Phần thang chưa có vùng nào (vùng đang tải, vùng cuối dừng trước max) là rãnh trống. */}
+            {covered < 1 ? (
+              <path
+                d={arc(covered && covered + gapF / 2, 1)}
+                fill="none"
+                strokeWidth={g.sw}
+                className="stroke-(--color-bg-tertiary)"
+              />
+            ) : null}
+          </>
         ) : (
           <>
             <path
@@ -385,9 +404,8 @@ function Meter({
             )
           : null}
         {showZoneLabels && type === "zones"
-          ? zones.map((z, i) => {
-              const f0 = frac(i === 0 ? min : zones[i - 1]!.to)
-              const mid = (f0 + frac(z.to)) / 2
+          ? bands.map((band, i) => {
+              const mid = (band.from + band.until) / 2
               const [x, y] = point(mid, g.r + g.sw / 2 + 6)
               const anchor =
                 Math.abs(x - cx) < 8 ? "middle" : x < cx ? "end" : "start"
@@ -400,7 +418,7 @@ function Meter({
                   dominantBaseline={anchor === "middle" ? "auto" : "middle"}
                   className="fill-(--color-text-tertiary) text-xs font-medium"
                 >
-                  {z.label}
+                  {band.label}
                 </text>
               )
             })

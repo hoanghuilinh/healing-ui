@@ -77,7 +77,7 @@ export default function TourPage() {
         <>
           <li>Khung là dialog không modal, tên lấy từ tiêu đề, mô tả nối aria-describedby; trang phía sau vẫn dùng được.</li>
           <li>Mở tour thì focus vào nút Next; đổi bước thì vùng aria-live đọc &quot;2 of 3&quot;; Back biến mất ở bước đầu thì focus về Next.</li>
-          <li>Esc, Skip hoặc nút đóng kết thúc tour và trả focus về phần tử đích. Bấm ra ngoài không đóng.</li>
+          <li>Esc, Skip hoặc nút đóng kết thúc tour và trả focus về phần tử đích; đích chỉ là chữ, hình thì về nút đã mở tour. Bấm ra ngoài không đóng.</li>
           <li>spotlight chỉ là lớp nhìn (aria-hidden, không chặn chuột): trình đọc màn hình và bàn phím không đổi.</li>
           <li>Không tự chuyển bước theo thời gian (WCAG 2.2.1); phần tử đích được cuộn vào tầm nhìn, giảm chuyển động thì cuộn ngay.</li>
         </>

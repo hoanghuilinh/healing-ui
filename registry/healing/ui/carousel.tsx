@@ -65,6 +65,8 @@ type CarouselApi = {
 }
 
 type CarouselContextValue = CarouselApi & {
+  /** Đã đo và chỉ có một điểm dừng (hoặc chưa có slide): không có gì để chuyển nên nút và chấm không hiện. */
+  still: boolean
   size: CarouselSize
   orientation: CarouselOrientation
   labels: CarouselLabels
@@ -128,7 +130,7 @@ function Carousel({
   const vertical = orientation === "vertical"
   const labels = useLabels("carousel", LABELS, labelsProp)
   const viewportRef = React.useRef<HTMLDivElement>(null)
-  const [state, setState] = React.useState({ selected: startIndex, count: 0, atStart: true, atEnd: true })
+  const [state, setState] = React.useState({ selected: startIndex, count: 0, atStart: true, atEnd: true, measured: false })
   const [announce, setAnnounce] = React.useState("")
   const frame = React.useRef(0)
 
@@ -163,8 +165,8 @@ function Carousel({
     })
     const max = vertical ? vp.scrollHeight - vp.clientHeight : vp.scrollWidth - vp.clientWidth
     setState((prev) => {
-      const next = { selected, count: stops.length, atStart: x <= 1, atEnd: x >= max - 1 }
-      return prev.selected === next.selected && prev.count === next.count && prev.atStart === next.atStart && prev.atEnd === next.atEnd
+      const next = { selected, count: stops.length, atStart: x <= 1, atEnd: x >= max - 1, measured: true }
+      return prev.measured && prev.selected === next.selected && prev.count === next.count && prev.atStart === next.atStart && prev.atEnd === next.atEnd
         ? prev
         : next
     })
@@ -284,7 +286,7 @@ function Carousel({
   }
 
   return (
-    <CarouselContext.Provider value={{ ...api, size, orientation, labels, viewportRef, onScroll }}>
+    <CarouselContext.Provider value={{ ...api, still: state.measured && state.count < 2, size, orientation, labels, viewportRef, onScroll }}>
       <section
         data-slot="carousel"
         data-size={size}
@@ -376,7 +378,8 @@ const NEXT_POS = { horizontal: "mr-2xl justify-self-end", vertical: "mb-2xl self
 
 /** Nút Trước: tròn 36 (lg 44), nền alpha-white-90 mờ nền, cách mép trái 16; mờ đi (aria-disabled, vẫn giữ focus) khi ở đầu, trừ loop. */
 function CarouselPrevious({ className, children, onClick, ...props }: CarouselArrowProps) {
-  const { canPrevious, scrollPrevious, labels, orientation } = useCarousel()
+  const { canPrevious, scrollPrevious, labels, orientation, still } = useCarousel()
+  if (still) return null
   return (
     <button
       type="button"
@@ -397,7 +400,8 @@ function CarouselPrevious({ className, children, onClick, ...props }: CarouselAr
 
 /** Nút Sau: như CarouselPrevious, cách mép phải 16. */
 function CarouselNext({ className, children, onClick, ...props }: CarouselArrowProps) {
-  const { canNext, scrollNext, labels, orientation } = useCarousel()
+  const { canNext, scrollNext, labels, orientation, still } = useCarousel()
+  if (still) return null
   return (
     <button
       type="button"
@@ -421,7 +425,8 @@ function CarouselNext({ className, children, onClick, ...props }: CarouselArrowP
  * trái). Đặt trước CarouselContent để đứng đầu thứ tự Tab. Tên đổi theo trạng thái ("Stop slide rotation" khi đang chạy).
  */
 function CarouselPlayPause({ className, onClick, ...props }: Omit<React.ComponentProps<"button">, "children">) {
-  const { playing, setPlaying, labels, orientation } = useCarousel()
+  const { playing, setPlaying, labels, orientation, still } = useCarousel()
+  if (still) return null
   return (
     <button
       type="button"
@@ -469,10 +474,10 @@ const MARK = {
  * Mỗi nút rộng ít nhất 24 × 24 (WCAG 2.5.8), chấm nằm giữa; nên chấm md cách nhau 18 px thay vì 12 như Figma.
  */
 function CarouselIndicators({ variant = "dot", framed = false, surface = "default", className, ...props }: CarouselIndicatorsProps) {
-  const { count, selected, scrollTo, labels, size } = useCarousel()
+  const { count, selected, scrollTo, labels, size, still } = useCarousel()
+  if (still) return null
   // count 0 là chưa đo (HTML từ máy chủ): giữ sẵn chỗ của hàng chấm, trang không nhảy khi JavaScript chạy xong.
   const measuring = count === 0
-  if (count === 1) return null
   return (
     <div
       data-slot="carousel-indicators"

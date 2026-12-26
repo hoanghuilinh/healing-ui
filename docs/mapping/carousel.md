@@ -36,3 +36,8 @@ Carousel image (Carousel với CarouselIndicators framed) Stable, Claude tự du
 ## Vẽ đúng ngay từ máy chủ (25/12/2026, Claude tự duyệt theo A13)
 
 - Hàng chấm giữ sẵn chỗ 24 px trước khi biết số slide, nên phần dưới không nhảy khi JavaScript chạy xong. Một slide thì không có hàng chấm.
+
+## Dữ liệu trống hoặc chỉ một phần tử (26/12/2026, Claude tự duyệt theo A13)
+
+- Không còn gì để chuyển (chưa có slide, một slide, hoặc khung đủ rộng để thấy hết) thì nút Trước, Sau, Tự chạy và chấm tự ẩn, sau khi đã đo khung. Khác shadcn: shadcn giữ hai nút ở dạng khoá. Nút không bao giờ bấm được chỉ thêm điểm dừng Tab và che ảnh.
+- Trong HTML từ máy chủ các nút vẫn có: chưa đo thì chưa biết có đủ chỗ hay không, và phần lớn carousel có nhiều slide.

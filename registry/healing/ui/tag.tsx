@@ -48,7 +48,7 @@ type TagProps = Omit<React.ComponentProps<"span">, "children"> & {
   invalid?: boolean
   /** Khoá: nền disabled_subtle, chữ disabled, nút X không bấm được, không nhận focus. */
   disabled?: boolean
-  /** Ref tới nút X, để chuyển focus sau khi xoá thẻ khác. */
+  /** Ref tới nút X. */
   removeRef?: React.Ref<HTMLButtonElement>
 }
 

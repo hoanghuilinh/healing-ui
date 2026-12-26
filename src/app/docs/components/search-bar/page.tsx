@@ -58,7 +58,7 @@ export default function SearchBarPage() {
         <>
           <li>Khung là landmark role search (đặt tên bằng searchLabel khi trang có nhiều vùng tìm); ô là input type=search (role searchbox), tên từ nhãn của Field, Label htmlFor hoặc aria-label; không có thì là placeholder.</li>
           <li>Các nút icon có tên: Back, Clear search, Voice input; vùng bấm nới 8 px mỗi phía. Cancel là button chữ.</li>
-          <li>Escape xoá chữ; bấm nút xoá giữ focus trong ô.</li>
+          <li>Escape xoá chữ; bấm nút xoá giữ focus trong ô. Bấm Cancel hay nút quay lại thì focus ở khung tìm kiếm, bàn phím ảo đóng, Tab là vào lại ô.</li>
           <li>Kết quả lọc nên đặt trong vùng aria-live để người dùng trình đọc màn hình biết số kết quả thay đổi.</li>
         </>
       }

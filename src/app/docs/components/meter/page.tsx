@@ -17,7 +17,7 @@ const PROPS = [
   ["type", "zones (vùng ngưỡng nhiều màu; ở bar cả đoạn tô mang màu vùng hiện tại) · single (một màu chart-1 trên rãnh)", "zones; bar không truyền zones thì single"],
   ["size", "half-circle: xs 160 · md 240 · xl 320. bar: sm (rãnh 4, chữ xs) · md (rãnh 8, chữ sm)", "xs; bar là md"],
   ["labelPosition", "chỉ bar: top (tên, giá trị trên thanh) · right (giá trị cuối hàng) · none (chỉ thanh). right, none vẫn đọc tên cho trình đọc", "top"],
-  ["zones", "[{ to, tone: error · warning · success · brand · gray, label }]", "Poor 40, Fair 70, Good 100"],
+  ["zones", "[{ to, tone: error · warning · success · brand · gray, label }], to tính theo thang min, max. Vùng cuối chưa tới max thì phần còn lại là rãnh trống", "Poor, Fair, Good ở 40, 70, 100% của thang"],
   ["target", "vạch mục tiêu 2 px (Figma showTarget)", ""],
   ["showMarker", "chỉ half-circle: vạch chỉ giá trị 4 px viền bg-primary", "true"],
   ["showZoneLabels", "tên vùng quanh cung (zones) · nhãn min, max ở hai đầu (single) · bar: tên vùng hiện tại cạnh giá trị", "true"],

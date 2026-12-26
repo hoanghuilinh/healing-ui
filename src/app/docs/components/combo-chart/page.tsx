@@ -1,7 +1,11 @@
 import type { Metadata } from "next"
 
 import { ComboChartDemo, ComboChartTargetDemo } from "@/components/ChartDemos"
-import { AxisChartNotes, ChartStateNote } from "@/components/ChartDocNotes"
+import {
+  AxisChartNotes,
+  AxisTicksNote,
+  ChartStateNote,
+} from "@/components/ChartDocNotes"
 import { ComparisonList } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
@@ -55,6 +59,10 @@ export default function ComboChartPage() {
             Hai trục thì bắt buộc có yAxisLabel và rightAxisLabel: không có tên
             trục, người xem không biết đọc số nào ở bên nào.
           </li>
+          <li>
+            Dữ liệu thiếu thì đường để trống, không nối. Điểm mà hai bên đều
+            thiếu số vẫn hiện, bằng một chấm.
+          </li>
         </>
       }
       comparison={
@@ -101,6 +109,7 @@ export default function ComboChartPage() {
             Hai trục dùng cùng số khoảng nên các mốc nằm trên cùng một đường
             lưới.
           </li>
+          <AxisTicksNote />
           <ChartStateNote />
         </>
       }

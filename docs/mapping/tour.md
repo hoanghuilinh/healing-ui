@@ -13,7 +13,7 @@ Claude tự duyệt theo A13 (17/12/2026). Nguồn: Figma Tour 17018:4968 (đổ
 | (không có) | showFooter: Skip, Back, Next | Skip (tertiary), Back (secondary), Next/Done (primary), size sm | Back ẩn ở bước đầu, Skip ẩn ở bước cuối |
 | Ant `arrow` | Arrow 12×12 | `arrow` mặc định true | Cùng hình mũi tên Popover |
 | Ant `mask` | (không có) | chưa làm | Chờ Figma có thiết kế lớp phủ |
-| [A11y] | dialog không modal, focus vào khung, Esc, Skip trả focus về đích, không tự chuyển | Giống; thêm aria-live đọc "2 of 3", bấm ra ngoài không đóng | |
+| [A11y] | dialog không modal, focus vào khung, Esc, Skip trả focus về đích, không tự chuyển | Giống; thêm aria-live đọc "2 of 3", bấm ra ngoài không đóng. Đích không nhận được focus (chữ, hình) thì focus về nút đã mở tour (26/12/2026) | |
 
 ## Bổ sung 17/12/2026 (Claude tự duyệt theo A13)
 

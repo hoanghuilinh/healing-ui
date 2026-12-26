@@ -42,7 +42,7 @@ const PROPS = [
   ["placeholder", "chữ khi chưa chọn", '"Select date" · "Select dates"'],
   [
     "presets",
-    "range: cột khoảng định sẵn, dưới 1024 là Select, trong sheet là hàng chip; false ẩn, mảng { label, range(today) } thay danh sách",
+    "range: cột khoảng định sẵn, dưới 1024 là Select, trong sheet là hàng chip; false hoặc mảng rỗng thì ẩn, mảng { label, range(today) } thay danh sách",
     "true; presentation sheet: false",
   ],
   [
@@ -52,7 +52,7 @@ const PROPS = [
   ],
   [
     "times",
-    'single: chọn thêm giờ; mảng "HH:mm" hoặc { value, disabled }, hoặc hàm (date) => mảng. value gồm cả giờ',
+    'single: chọn thêm giờ; mảng "HH:mm" hoặc { value, disabled }, hoặc hàm (date) => mảng. value gồm cả giờ. Ngày không còn giờ nào thì hiện câu "No times available"',
     "",
   ],
   ["hasEvent", "hàm (date) => boolean: ngày có chấm sự kiện", ""],

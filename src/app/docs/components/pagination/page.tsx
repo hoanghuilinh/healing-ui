@@ -96,7 +96,7 @@ export default function PaginationPage() {
       accessibility={
         <>
           <li>nav có tên &ldquo;Pagination&rdquo;; ô trang đang xem có aria-current=&quot;page&quot;, phân biệt bằng nền và chữ đậm, không chỉ bằng màu.</li>
-          <li>Nút chỉ có icon có tên Previous page, Next page, First page, Last page (kèm tooltip); ở trang đầu, cuối nút bị khoá.</li>
+          <li>Nút chỉ có icon có tên Previous page, Next page, First page, Last page (kèm tooltip); ở trang đầu, cuối nút bị khoá, đang đứng ở nút thì vẫn giữ focus. Nút có href khi khoá vẫn là liên kết.</li>
           <li>Dấu … aria-hidden, trình đọc nghe &ldquo;More pages&rdquo;. Chữ vị trí (PaginationDetails) aria-live polite nên đọc lại khi đổi trang.</li>
           <li>Ô số 28 px trở lên đạt vùng bấm tối thiểu 24 px (WCAG 2.5.8).</li>
         </>

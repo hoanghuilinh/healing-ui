@@ -78,6 +78,10 @@ type SliderProps = Omit<SliderPrimitive.Root.Props<number | readonly number[]>, 
   formatValueLabel?: (formattedValue: string, value: number, index: number) => React.ReactNode
 }
 
+/** Khoảng chưa chọn gì (mảng rỗng) là cả dải. */
+const wholeRange = <V,>(value: V, min: number, max: number) =>
+  Array.isArray(value) && !value.length ? [min, max] : value
+
 /**
  * Thanh trượt chọn một giá trị hoặc một khoảng trong dải liên tục. Cần nhãn trường thì bọc trong Field
  * (FieldLabel nối tên cho núm). Cần số chính xác: Number input.
@@ -91,8 +95,11 @@ function Slider({
   thumbLabels,
   getValueText,
   formatValueLabel,
-  value,
-  defaultValue,
+  value: valueProp,
+  defaultValue: defaultProp,
+  min = 0,
+  max = 100,
+  disabled = false,
   format,
   locale: localeProp,
   className,
@@ -107,7 +114,12 @@ function Slider({
   const labels = useLabels("slider", LABELS)
   const s = SIZE[size]
   const t = TONE[tone]
-  const initial = value ?? defaultValue ?? 0
+  // max bằng min (mọi món cùng giá, dữ liệu đang tải): không có gì để chọn, nên khoá và núm đứng ở đầu rãnh.
+  // Base UI chia cho max - min: để nguyên thì mất núm và cả rãnh bị tô.
+  const fixed = max <= min
+  const value = wholeRange(valueProp, min, max)
+  const defaultValue = wholeRange(defaultProp, min, max)
+  const initial = value ?? defaultValue ?? min
   const thumbCount = Array.isArray(initial) ? initial.length : 1
   // Hai núm: nhãn của Field, hoặc tên tự đặt, gọi tên cả nhóm, không trỏ tới núm nào.
   const range = thumbCount > 1
@@ -124,6 +136,9 @@ function Slider({
         data-slot="slider"
         value={value}
         defaultValue={defaultValue}
+        min={min}
+        max={fixed ? min + 1 : max}
+        disabled={disabled || fixed}
         format={format}
         locale={locale}
         aria-label={range ? ariaLabel : undefined}

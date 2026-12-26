@@ -159,6 +159,7 @@ export default function SelectPage() {
           <li>Menu mở dưới ô, cách 4 px, rộng bằng ô (alignItemWithTrigger false); shadcn mặc định đè lên ô. Lý do: Figma state open.</li>
           <li>Thêm description ở SelectItem; dấu check bên phải màu brand; dòng đã chọn có nền hover. Ô rộng 100% khung cha (shadcn w-fit) như Input.</li>
           <li>Lựa chọn dài xuống dòng trong menu, shadcn cắt ở một dòng: hai lựa chọn giống nhau ở đầu câu mà bị cắt thì không phân biệt được. Ô chọn vẫn một dòng có dấu ba chấm.</li>
+          <li>Chưa có lựa chọn nào (đang tải, lọc hết) thì menu hiện câu &quot;No options&quot;, trình đọc cũng đọc; shadcn mở ra một khung trống. Đổi câu này qua <code>LabelsProvider</code>.</li>
         </>
       }
       shadcnMap={SELECT_SHADCN_MAP}

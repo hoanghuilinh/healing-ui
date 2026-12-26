@@ -92,6 +92,7 @@ const LABELS = {
   time: "Time",
   selectTime: "Select time",
   availableTimes: "Available times",
+  noTimes: "No times available",
   noDates: "No dates selected",
   /** Đã chọn ngày đầu của khoảng, còn thiếu ngày cuối (chân của sheet). */
   selectEnd: "Select end date",
@@ -624,6 +625,8 @@ function DatePicker(props: DatePickerProps) {
     )
   const timesDay = (draft as Date | undefined) ?? knownToday
   const timeOptions = timesDay ? timesFor(timesDay) : []
+  // Ngày hết giờ (hoặc giờ đang tải): câu báo đứng đúng chỗ của danh sách, thay cho ô chọn mở ra trống.
+  const noTimes = !!timesDay && !timeOptions.length
   // Đổi ngày mà giờ đang chọn không còn trong ngày mới thì bỏ giờ.
   const pickDate = (d: Date | undefined) => {
     setDraft(d)
@@ -670,12 +673,11 @@ function DatePicker(props: DatePickerProps) {
       ? `${fmt.format(value as Date)}${times ? ` ${timeFmt.format(value as Date)}` : ""}`
       : undefined
 
+  const ownPresets = (props as DatePickerRangeProps).presets
+  const shownPresets = Array.isArray(ownPresets) ? ownPresets : DEFAULT_PRESETS
+  // Danh sách rỗng cũng là không có khoảng dựng sẵn: không để lại một cột trống.
   const presets =
-    range && (props as DatePickerRangeProps).presets !== false
-      ? Array.isArray((props as DatePickerRangeProps).presets)
-        ? ((props as DatePickerRangeProps).presets as Preset[])
-        : DEFAULT_PRESETS
-      : null
+    range && ownPresets !== false && shownPresets.length ? shownPresets : null
   const presetOf = (v: DateRange) =>
     presets?.find((p) => {
       const pr = knownToday ? p.range(knownToday) : {}
@@ -790,7 +792,14 @@ function DatePicker(props: DatePickerProps) {
     </FieldOwner>
   )
 
-  const timeSelect = times ? (
+  const timeSelect = !times ? null : noTimes ? (
+    <p
+      role="status"
+      className="flex h-(--control-height-sm) items-center text-sm text-tertiary"
+    >
+      {labels.noTimes}
+    </p>
+  ) : (
     <Select
       size="sm"
       items={timeOptions.map((t) => ({
@@ -812,7 +821,7 @@ function DatePicker(props: DatePickerProps) {
         ))}
       </SelectContent>
     </Select>
-  ) : null
+  )
 
   // Chỉ ghi năm khi khoảng đang chọn không nằm trong năm nay.
   const thisYear = [dr.from, dr.to].every(
@@ -964,35 +973,44 @@ function DatePicker(props: DatePickerProps) {
               >
                 {labels.availableTimes}
               </h3>
-              <ScrollArea
-                aria-label={labels.availableTimes}
-                className="flex-1 mask-b-from-[calc(100%-4rem)] forced-colors:mask-none [&_[data-slot=scroll-area-scrollbar]]:bg-transparent [&_[data-slot=scroll-area-scrollbar]]:shadow-none"
-              >
-                <TimeSlotGroup
-                  type="column"
-                  aria-labelledby={timesId}
-                  value={time ?? null}
-                  onValueChange={(v) => setTime(v as string)}
-                  className="pt-xxs pr-md pb-16 pl-3xl *:gap-sm"
+              {noTimes ? (
+                <p
+                  role="status"
+                  className="px-2xl text-center text-sm text-tertiary"
                 >
-                  {timeOptions.map((t) => (
-                    <TimeSlot
-                      key={t.value}
-                      value={t.value}
-                      disabled={t.disabled}
-                      className="scroll-mt-xs scroll-mb-16"
-                      ref={
-                        t.value === time
-                          ? (el: HTMLElement | null) =>
-                              el?.scrollIntoView({ block: "nearest" })
-                          : undefined
-                      }
-                    >
-                      {timeLabel(t.value)}
-                    </TimeSlot>
-                  ))}
-                </TimeSlotGroup>
-              </ScrollArea>
+                  {labels.noTimes}
+                </p>
+              ) : (
+                <ScrollArea
+                  aria-label={labels.availableTimes}
+                  className="flex-1 mask-b-from-[calc(100%-4rem)] forced-colors:mask-none [&_[data-slot=scroll-area-scrollbar]]:bg-transparent [&_[data-slot=scroll-area-scrollbar]]:shadow-none"
+                >
+                  <TimeSlotGroup
+                    type="column"
+                    aria-labelledby={timesId}
+                    value={time ?? null}
+                    onValueChange={(v) => setTime(v as string)}
+                    className="pt-xxs pr-md pb-16 pl-3xl *:gap-sm"
+                  >
+                    {timeOptions.map((t) => (
+                      <TimeSlot
+                        key={t.value}
+                        value={t.value}
+                        disabled={t.disabled}
+                        className="scroll-mt-xs scroll-mb-16"
+                        ref={
+                          t.value === time
+                            ? (el: HTMLElement | null) =>
+                                el?.scrollIntoView({ block: "nearest" })
+                            : undefined
+                        }
+                      >
+                        {timeLabel(t.value)}
+                      </TimeSlot>
+                    ))}
+                  </TimeSlotGroup>
+                </ScrollArea>
+              )}
             </div>
           </div>
         </div>

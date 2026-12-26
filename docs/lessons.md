@@ -561,3 +561,23 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **Đọc lại câu "trình duyệt chưa hỗ trợ thì giữ như cũ" rồi thử thật.** Câu đó đúng với Textarea, sai với Editable heading: ô cao một dòng và cắt phần tràn, nên mất chữ.
 - **Thuộc tính có trong bảng props phải được đo, không chỉ ghi.** `rows` của Textarea đứng trong bảng từ đầu mà không có tác dụng ở trình duyệt mới.
 - **Giả làm trình duyệt cũ rồi so với trình duyệt mới** thì không phải tự nghĩ ra con số đúng: hai bên lệch nhau là lỗi. Cách này bắt ngay bản đầu của `useFieldSizing` ghi đè chiều cao mà nơi dùng đặt.
+
+## 26/12/2026: giữ focus khi nút bị khoá hay biến mất
+
+- **Quét trang docs chưa đủ, phải viết ra tình huống thật.** Hai lượt quét 9.597 lần bấm không gặp "xoá dòng từ hộp thoại xác nhận" hay "danh sách trong popover", vì không ví dụ nào có. Dựng trang thử theo việc người dùng làm, rồi đọc mã của từng thẻ `<button>`.
+- **Lượt quét chỉ thấy nút đang hiện.** Nút Cancel của Search bar chỉ hiện lúc ô có focus nên cả hai lượt đều bỏ qua.
+- **Một dấu hiệu nhìn thấy được thay cho nhiều suy đoán.** "Viền focus đang hiện" (`:focus-visible`) gọn và đúng hơn ghi nhớ phím nào, chuột hay chạm, `event.detail` bằng mấy.
+- **Đọc mã trình duyệt khi không có máy thật.** WebKit ghi rõ nút không nhận focus bằng chuột nếu không có `tabindex`. Từ đó viết được bản mô phỏng 10 dòng chạy trong Chromium và bắt đúng lỗi.
+- **Test lúc đỏ lúc xanh thì ghi lại chuỗi sự kiện.** In `focusin`, `focusout`, `click` kèm thời gian là thấy ngay focus bị kéo về nút ngày 34 ms sau khi bấm ô giờ. Đó là lỗi người dùng gặp thật, không phải test yếu.
+- **Truyền prop là đổi cả luật mặc định.** `finalFocus` của Base UI không chỉ đổi nơi nhận focus mà còn bỏ luôn phép hỏi "focus đã sang chỗ khác chưa". Đọc mã nguồn chỗ prop được dùng, không chỉ đọc dòng mô tả.
+- **Base UI che cả trang phía sau hộp thoại bằng `aria-hidden`**, gỡ xong mới tới lượt nút của mình. Tính trước danh sách điểm dừng thì đừng loại phần đang bị che.
+- **Ref dạng đối tượng không biết phần tử đã đổi thẻ.** Phân trang đổi `a` thành `button` là một phần tử khác; dùng ref dạng hàm để gắn lại.
+- **Thẻ `a` không có `href` vẫn báo `tabIndex` 0** dù không nhận focus được. Hỏi trình duyệt "đang đứng được ở đâu" thì phải loại nó.
+
+## 26/12/2026: dữ liệu trống và cách đưa focus của Safari
+
+- **Quét tìm `NaN` và lỗi không thấy được "vẽ sai nghĩa".** Phép quét chỉ gặp 1 trong 16 chỗ; 15 chỗ còn lại (điểm lẻ biến mất, vòng có khe, cột trống, thang 0 đến 0,1) phải nhìn ảnh từng ca. Mở cả khung nổi ra xem: khung trống của Select và cột giờ trống của Date picker chỉ hiện khi đã mở.
+- **So trước và sau thì dùng hai bản production.** Máy chủ dev vẽ biểu đồ chậm nên ảnh khác nhau giả, và phình bộ nhớ tới khi bị hệ điều hành dừng.
+- **Việc cần xong giữa hai lần bấm phím thì gắn vào sự kiện, không gắn vào `setTimeout`.** Hàng nút trả lại `tabindex` bằng hẹn giờ: Tab rồi Shift+Tab bấm liền là vào nhầm nút. Chỉ lộ ra khi máy bận.
+- **Truyền `undefined` cho một prop là xoá mặc định của thư viện.** `tabIndex={active ? undefined : -1}` làm mất `tabindex="0"` mà Base UI đặt sẵn, nên Safari không đưa focus vào nút nữa. Muốn mặc định thì ghi rõ giá trị.
+- **Bản mô phỏng cũng phải đúng như bản thật.** Mô phỏng Safari đưa focus mà quên tắt viền làm một test đỏ oan. Trước khi tin một test đỏ, soi lại chính công cụ mô phỏng.

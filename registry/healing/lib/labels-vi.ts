@@ -159,6 +159,7 @@ const LABELS_VI = {
     time: "Giờ",
     selectTime: "Chọn giờ",
     availableTimes: "Giờ còn trống",
+    noTimes: "Không còn giờ trống",
     noDates: "Chưa chọn ngày",
     selectEnd: "Chọn ngày kết thúc",
     days: (count: number) => `${count} ngày`,
@@ -440,6 +441,7 @@ const LABELS_VI = {
     clear: "Xoá nội dung tìm",
     voice: "Nhập bằng giọng nói",
   },
+  select: { empty: "Không có lựa chọn nào" },
   sidebar: {
     nav: "Chính",
     open: "Mở menu",

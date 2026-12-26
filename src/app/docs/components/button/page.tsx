@@ -90,6 +90,11 @@ export default function ButtonPage() {
                   loading: aria-busy, vẫn giữ focus, tên đọc đổi thành loadingLabel.
                 </li>
                 <li>
+                  Bấm bằng bàn phím mà nút bị khoá thì nút giữ focus (aria-disabled) tới khi người dùng đi chỗ khác; nút biến mất
+                  (xoá dòng, đóng thông báo) thì focus sang phần tử kế bên, không rơi về đầu trang. Có chỗ hợp hơn, ví dụ ô nhập sau
+                  khi gửi, thì tự chuyển focus trong onClick: chỗ bạn chọn được giữ.
+                </li>
+                <li>
                   Icon chỉ để trang trí (ẩn với trình đọc màn hình); tên nút là chữ
                   hiển thị.
                 </li>
@@ -293,6 +298,7 @@ export default function ButtonPage() {
             token, cùng tên property Figma.
           </li>
           <li>loading có sẵn: aria-busy, chặn bấm, giữ focus, loadingLabel; không phải tự đặt Spinner vào children.</li>
+          <li>Đang đứng ở nút bằng bàn phím mà nút bị khoá hay biến mất thì focus được giữ hoặc chuyển sang phần tử kế bên; với shadcn, trình duyệt bỏ focus.</li>
           <li>Con trỏ bàn tay có sẵn (Tailwind v4 mặc định là mũi tên); không cần cấu hình thêm.</li>
           <li>Bo tròn theo mode ultra-rounded cho cả vùng; nút lẻ vẫn dùng className=&quot;rounded-full&quot;.</li>
         </>

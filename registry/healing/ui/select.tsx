@@ -7,12 +7,15 @@ import { cva } from "class-variance-authority"
 
 import { FieldSide } from "@/registry/healing/lib/field-scope"
 import { InlineText, ONE_LINE, splitLeading } from "@/registry/healing/lib/inline-text"
+import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Select theo Figma Select 3281:377673 và .Select menu item 3281:380429 (docs/mapping/select.md).
 // Khung shadcn (Base UI Select): Root, Trigger, Value,
 // Content (Portal + Positioner + Popup + List), Item, Group, Label, Separator.
 // Khác shadcn: size đặt ở Select (ô và menu cùng cỡ); menu mở dưới ô (không đè lên ô), rộng bằng ô.
+
+const LABELS = { empty: "No options" }
 
 type SelectSize = "xs" | "sm" | "md" | "lg"
 const SelectSizeContext = React.createContext<SelectSize>("md")
@@ -204,6 +207,7 @@ function SelectContent({
   ...props
 }: SelectContentProps) {
   const size = React.useContext(SelectSizeContext)
+  const labels = useLabels("select", LABELS)
   return (
     <SelectPrimitive.Portal>
       <SelectPrimitive.Positioner
@@ -227,9 +231,17 @@ function SelectContent({
           )}
           {...props}
         >
-          <SelectPrimitive.List data-slot="select-list" className="outline-none">
+          <SelectPrimitive.List data-slot="select-list" className="peer/list outline-none">
             {children}
           </SelectPrimitive.List>
+          {/* Chưa có lựa chọn nào (danh sách rỗng, đang tải): khung không mở ra một vệt trống. */}
+          <div
+            role="status"
+            data-slot="select-empty"
+            className={cn("hidden items-center text-tertiary peer-empty/list:flex", ITEM[size])}
+          >
+            {labels.empty}
+          </div>
         </SelectPrimitive.Popup>
       </SelectPrimitive.Positioner>
     </SelectPrimitive.Portal>

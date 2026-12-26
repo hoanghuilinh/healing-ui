@@ -1,7 +1,11 @@
 import type { Metadata } from "next"
 
 import { BarChartDemo, BarChartHorizontalDemo } from "@/components/ChartDemos"
-import { AxisChartNotes, ChartStateNote } from "@/components/ChartDocNotes"
+import {
+  AxisChartNotes,
+  AxisTicksNote,
+  ChartStateNote,
+} from "@/components/ChartDocNotes"
 import { ComparisonList } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
@@ -129,6 +133,7 @@ export default function BarChartPage() {
             Nhãn trên cột khi các chuỗi đứng cạnh nhau: chỉ ghi cột cao nhất của
             mỗi nhóm để số không đè nhau.
           </li>
+          <AxisTicksNote />
           <ChartStateNote />
         </>
       }

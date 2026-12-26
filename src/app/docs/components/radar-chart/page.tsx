@@ -121,6 +121,11 @@ export default function RadarChartPage() {
       figmaDiff={
         <>
           <li>Tên tiêu chí xuống dòng khi khung hẹp, không bị cắt.</li>
+          <li>
+            Tiêu chí thiếu số thì hình hở ở đó, không kéo về tâm, để không nhầm
+            với số 0. Điểm không nối được với điểm nào (chỉ có một, hai tiêu
+            chí, hoặc hai bên đều thiếu số) hiện bằng một chấm.
+          </li>
           <ChartStateNote />
         </>
       }

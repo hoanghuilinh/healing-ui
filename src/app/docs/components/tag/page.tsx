@@ -16,7 +16,7 @@ const PROPS_TAG = [
   ["children", "chữ nhãn; dài thì cắt ba chấm (tối đa 160 ở sm, 200 ở md, lg), đủ chữ ở title", ""],
   ["size", "sm (cao 20) · md (24) · lg (28)", "sm"],
   ["icon, avatar, dot", "phần đầu: icon (fg-quaternary), Avatar 2xs hoặc cờ, chấm màu", ""],
-  ["onRemove, removeLabel, removeRef", "nút X; tên đọc mặc định \"Remove <nhãn>\"; ref để chuyển focus", ""],
+  ["onRemove, removeLabel, removeRef", "nút X; tên đọc mặc định \"Remove <nhãn>\"; ref của nút X", ""],
   ["count", "số đếm cuối thẻ", ""],
   ["invalid", "giá trị sai: viền, nền, chữ lỗi và icon cảnh báo", "false"],
   ["disabled", "khoá thẻ và nút X", "false"],
@@ -81,7 +81,7 @@ export default function TagPage() {
         <>
           <li>Tag không có role; nhiều tag đặt trong TagGroup (role list, mỗi tag listitem) có aria-label.</li>
           <li>Nút X là button có tên riêng (&quot;Remove Figma&quot;); Enter, Space, Delete, Backspace đều xoá. Vùng bấm đệm tới 24 px (WCAG 2.5.8).</li>
-          <li>Xoá xong chuyển focus sang thẻ kế tiếp hoặc ô nhập, nút Xoá hết (ví dụ ở mục Gỡ được); dùng removeRef.</li>
+          <li>Xoá bằng bàn phím thì focus tự sang thẻ kế tiếp, hết thẻ kế thì thẻ trước, hết thẻ thì phần tử đứng cạnh. Muốn focus về chỗ khác, ví dụ ô nhập, thì tự chuyển trong onRemove.</li>
           <li>Icon, avatar, chấm là aria-hidden. invalid có icon cảnh báo để không chỉ dựa vào màu; nói rõ lỗi trong removeLabel hoặc dòng gợi ý của ô.</li>
           <li>disabled: nút X bị khoá, không nhận focus.</li>
         </>
@@ -89,7 +89,7 @@ export default function TagPage() {
       comparison={<ComparisonList current="tag" items={COMPARE} />}
       examples={
         <>
-          <Section level={3} id="removable" title="Gỡ được" note="Xoá một thẻ thì focus sang thẻ kế tiếp; hết thẻ thì sang nút Xoá hết.">
+          <Section level={3} id="removable" title="Gỡ được" note="Xoá bằng bàn phím: focus sang thẻ kế tiếp, hết thẻ thì sang nút Khôi phục. Không phải viết gì thêm.">
             <RemovableTags />
           </Section>
 

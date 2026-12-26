@@ -104,3 +104,12 @@ Thang chart-seq đảo chiều ở chế độ tối (số lớn sáng hơn), n�
 - Chữ giữa vòng Donut, Activity gauge nằm trong lòng vòng, dài thì xuống dòng rồi có dấu ba chấm. Tiêu đề trục dọc dài hơn vùng vẽ thì có dấu ba chấm.
 - Tên đầy đủ luôn có trong tooltip và bảng dữ liệu ẩn. Treemap, Funnel, Sankey: ô quá nhỏ thì không vẽ tên.
 - Recharts đo chữ ở ngoài biểu đồ nên class không tới: cỡ chữ và màu phải đặt bằng `style`, `fill`.
+
+## Dữ liệu trống hoặc chỉ một phần tử (26/12/2026, Claude tự duyệt theo A13)
+
+- Chưa có dữ liệu thì dùng Chart card `state="empty"`. Có ít dữ liệu thì chính biểu đồ phải vẽ cho đúng nghĩa, theo các dòng dưới.
+- Line, Area, Combo: điểm mà hai bên đều thiếu số hiện bằng chấm đặc 6 px cùng màu chuỗi. Recharts chỉ vẽ chấm khi cả chuỗi có đúng một điểm, nên điểm lẻ ở giữa từng biến mất. Spark chart một giá trị cũng là một chấm.
+- Mốc trục: số liệu toàn số nguyên thì mốc nguyên (không có 2,5 đơn hàng), toàn số 0 thì trục từ 0 đến 1. Trục không có 0 (Scatter, Box plot, Candlestick): mọi giá trị bằng nhau thì giá trị nằm giữa trục.
+- Radar: tiêu chí thiếu số thì hình hở ở đó, không kéo về tâm (tâm đọc thành 0). Một, hai tiêu chí, hoặc hai bên đều thiếu số thì chấm luôn hiện vì không có nét nào.
+- Donut: chỉ một phần có số thì vòng liền, không khe; tổng 0 thì còn vòng trống màu trung tính. Category bar, Bullet: còn rãnh trống; mục bằng 0 không chiếm chỗ.
+- Calendar heatmap: ít hơn bốn tuần thì khung giữ bề rộng tối thiểu để tên tháng không bị cắt.

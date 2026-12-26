@@ -119,6 +119,10 @@ export default function CategoryBarPage() {
             Số ở ranh giới tự ẩn khi sát nhau, không đè lên nhau như khi kéo hẹp
             trong Figma.
           </li>
+          <li>
+            Mục bằng 0 không chiếm chỗ trên thanh, vẫn có trong chú thích và
+            bảng số liệu. Tổng bằng 0 thì còn rãnh trống.
+          </li>
           <ChartStateNote />
         </>
       }

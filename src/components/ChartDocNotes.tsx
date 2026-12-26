@@ -35,6 +35,16 @@ function DataTableNote() {
   )
 }
 
+/** Mốc trục do niceAxis (chart-base) tính. */
+export function AxisTicksNote() {
+  return (
+    <li>
+      Mốc trục tính theo dữ liệu và luôn là số tròn: số liệu toàn số nguyên (đơn
+      hàng, người dùng) thì mốc cũng nguyên, toàn số 0 thì trục từ 0 đến 1.
+    </li>
+  )
+}
+
 /** Trạng thái không nằm trong biểu đồ (mọi set biểu đồ trong Figma ghi như vậy). */
 export function ChartStateNote() {
   return (

@@ -38,6 +38,21 @@ test("mỗi hàng nút là một điểm dừng của Tab, đi tới và đi lui
   ).toEqual(["Refresh right to left", "More", "Delete", "Before"])
 })
 
+test("Tab rồi Shift+Tab bấm liền nhau vẫn vào đúng nút cuối hàng", async ({
+  page,
+}) => {
+  await page.clock.install({ time: 0 })
+  await open(page)
+  // Đồng hồ đứng: như lúc trang đang bận, hẹn giờ chưa kịp chạy giữa hai lần bấm.
+  await page.clock.pauseAt(60_000)
+  await page.getByRole("button", { name: "Copy right to left" }).focus()
+  expect(await press(page, "Tab", "Shift+Tab", "Shift+Tab")).toEqual([
+    "Copy text",
+    "Refresh right to left",
+    "More",
+  ])
+})
+
 test("mũi tên đi qua nút, Toggle, nút mở menu, bỏ qua nút khoá, nút ẩn, hết hàng thì quay vòng", async ({
   page,
 }) => {

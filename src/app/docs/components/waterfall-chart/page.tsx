@@ -1,6 +1,10 @@
 import type { Metadata } from "next"
 
-import { AxisChartNotes, ChartStateNote } from "@/components/ChartDocNotes"
+import {
+  AxisChartNotes,
+  AxisTicksNote,
+  ChartStateNote,
+} from "@/components/ChartDocNotes"
 import {
   WaterfallChartCostDemo,
   WaterfallChartDemo,
@@ -113,6 +117,7 @@ export default function WaterfallChartPage() {
             Quá 12 khoản thì gộp khoản nhỏ vào Other: component không tự gộp vì
             không biết khoản nào quan trọng.
           </li>
+          <AxisTicksNote />
           <ChartStateNote />
         </>
       }

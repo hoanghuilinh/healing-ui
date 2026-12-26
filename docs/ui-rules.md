@@ -70,8 +70,10 @@ Figma là chuẩn cho tên component, property, giá trị (AI Guide spec 6 mụ
 - Nút mà chữ trên nút là giá trị (ngày, màu): tên đọc gồm cả nhãn và giá trị. Thẻ label hoặc `aria-label` trên nút thay mất chữ của nút.
 - Câu hướng dẫn theo loại màn hình: `pointer-fine:` ("Hover…") và cảm ứng ("Tap…").
 - `role="toolbar"` là lời hứa có phím mũi tên và một điểm dừng Tab cho cả hàng (26/12/2026). Hàng nút biết trước nội dung: dùng Toolbar. Khe nhận nội dung bất kỳ (thao tác của tin): `onKeyDown` gọi `toolbarKeys` của `lib/tab-stops` sau hàm của nơi dùng. Còn lại: `role="group"` (check:rules chặn).
-- Bấm bằng bàn phím mà nút bị khoá hay biến mất thì focus không được rơi về đầu trang (26/12/2026). Nút trong component vẽ qua `ButtonRoot` (`ui/button-root`), không viết thẻ `<button>` riêng: nền chung này giữ focus lúc nút bị khoá và đưa focus sang điểm dừng gần nhất lúc nút biến mất. Control khác mà bấm xong có thể biến mất (Checkbox, Switch) thì gắn ref của `useKeepFocus` (`lib/tab-stops`). Tình huống mới thêm vào `/review/keep-focus` và `tests/keep-focus.spec.ts`.
+- Bấm bằng bàn phím mà nút bị khoá hay biến mất thì focus không được rơi về đầu trang (26/12/2026). Nút trong component vẽ qua `ButtonRoot` (`ui/button-root`), không viết thẻ `<button>` riêng: nền chung này giữ focus lúc nút bị khoá và đưa focus sang điểm dừng gần nhất lúc nút biến mất. Control khác mà bấm xong có thể biến mất (Checkbox, Switch, dòng của List) thì gắn ref của `useKeepFocus` (`lib/tab-stops`). `check:rules` chặn thẻ `<button>`; nút chỉ đổi trạng thái tại chỗ thì xem xong mới thêm tệp vào `BUTTON_STAYS`. Tình huống mới thêm vào `/review/keep-focus` và `tests/keep-focus.spec.ts`.
 - Nơi dùng chỉ tự chuyển focus khi có chỗ hợp hơn điểm dừng gần nhất, ví dụ ô nhập sau khi gửi tin. Cả khung nhìn đổi (bước mới, trang kết quả) thì đưa focus tới tiêu đề mới.
+- Safari không đưa focus vào nút, link, checkbox khi bấm chuột hay chạm, trừ khi phần tử có `tabindex` (`ButtonRoot` có sẵn). Nút chỉ hiện lúc ô bên cạnh có focus sẽ biến mất trước khi nhận cú chạm. Gặp loại này thì thử bằng `safariFocus(page)` của `tests/safari-focus.ts` (26/12/2026).
+- `finalFocus` của khung nổi viết dạng hàm và hỏi `focusIsFree()` của `lib/tab-stops` trước (check:rules chặn). Khung đóng mất vài trăm mili giây; trong lúc đó người dùng đã bấm sang ô khác thì không được kéo focus về (26/12/2026).
 - Bài học từ Healing Icons viết cho Radix; với Base UI phải kiểm lại bằng axe, không chép nguyên cách sửa:
   - Tabs: mọi tab phải có panel tương ứng để `aria-controls` đúng (Radix cần `forceMount`; Base UI kiểm tra prop tương đương).
   - Nút bật tắt trong Popover dùng `aria-pressed`, không `role="radio"`.
@@ -174,3 +176,14 @@ Safari và iOS 16.4, Chrome và Edge 120, Firefox 128. Safari và Firefox là m�
   - Ô cao theo chữ: `field-sizing-content` đi cùng `useFieldSizing(ref)` của `lib/field-sizing` (Safari 26.2, Firefox 152 mới có). `rows` đi qua `rowsStyle`, vì ô cao theo chữ thì trình duyệt bỏ qua thuộc tính này.
   - Ẩn thanh cuộn: `[scrollbar-width:none] [&::-webkit-scrollbar]:hidden` (Safari 18.2 mới hiểu lớp đầu).
 - Thử bằng cách giả làm trình duyệt cũ rồi so với trình duyệt mới: `tests/field-sizing.spec.ts` tắt `field-sizing` ở cả CSS lẫn `CSS.supports`, chiều cao từng ô phải bằng nhau.
+
+## B13. Dữ liệu trống hoặc chỉ một phần tử (26/12/2026, Claude tự duyệt theo A13)
+
+Đang tải, tài khoản mới, lọc không ra kết quả: component nhận danh sách rất hay gặp mảng rỗng, một phần tử, toàn số 0. Không hỏng là chưa đủ, hình vẽ ra phải đúng nghĩa.
+
+- Khung nổi, cột, danh sách trống thì có một câu ("No options", "No times available") với `role="status"`, không để khung trống.
+- Nút không có gì để làm thì không hiện: chuyển slide khi chỉ có một slide, chuyển view khi chỉ có một view. Nút chỉ tạm khoá (đang ở trang cuối) thì vẫn hiện và mờ đi.
+- Thanh, vòng, thang đo: còn rãnh màu trung tính. Không chia cho 0, không để `NaN` lọt vào CSS.
+- Biểu đồ: số thiếu khác số 0 (không vẽ gì, không nối). Điểm đứng một mình vẫn phải thấy. Số nguyên thì mốc trục nguyên. Chưa có dữ liệu thì để Chart card `state="empty"` nói.
+- Giá trị mặc định tính theo thang và danh sách được truyền vào, không viết cứng (vùng của Meter theo phần trăm, `defaultView` lấy view đầu tiên).
+- Component mới nhận danh sách thì thêm ca vào `/review/empty-data`: không có gì, một phần tử, và ca riêng của nó (toàn số 0, ô trống). `tests/empty-data.spec.ts` tự kiểm trang này. Xem cả ảnh: phép quét `NaN` và lỗi chỉ thấy 1 trong 16 chỗ sai, 15 chỗ còn lại chỉ nhìn mới thấy.

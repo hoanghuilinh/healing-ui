@@ -795,7 +795,8 @@ function MessageScrollerButton({
     "data-slot": "message-scroller-button",
     "data-direction": direction,
     "data-active": active,
-    tabIndex: active ? undefined : -1,
+    // 0 chứ không bỏ trống: Safari chỉ đưa focus vào nút vừa chạm khi nút có tabindex, focus có vào nút thì mới về được vùng cuộn.
+    tabIndex: active ? 0 : -1,
     "aria-hidden": active ? undefined : true,
     onFocus: () => {
       focused.current = true

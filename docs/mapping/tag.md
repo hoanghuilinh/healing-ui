@@ -24,7 +24,7 @@
 
 ## Khác (có lý do)
 
-- Xoá xong thì nơi dùng tự chuyển focus (demo chuyển sang thẻ kế tiếp hoặc nút "Xoá hết"); Tag không tự quản danh sách.
+- Xoá bằng bàn phím thì focus tự sang thẻ kế tiếp (nền chung của các nút, 26/12/2026); Tag không tự quản danh sách.
 - Thẻ chọn được (checkbox trong Figma) là component `Chip` (docs/mapping/chip.md) vì vai trò ARIA khác.
 
 ## Lên Stable (17/12/2026)

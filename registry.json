@@ -265,7 +265,7 @@
       "name": "tab-stops",
       "type": "registry:lib",
       "title": "Tab stops",
-      "description": "Các phần tử phím Tab dừng được trong một khung; phím mũi tên cho hàng nút role=\"toolbar\" có nội dung tuỳ ý; giữ focus khi nút đang bấm bị khoá hay biến mất. Button, Link, Checkbox, Switch, Tour, Field, Message, Assistant message dùng.",
+      "description": "Các phần tử phím Tab dừng được trong một khung; phím mũi tên cho hàng nút role=\"toolbar\" có nội dung tuỳ ý; giữ focus khi nút đang bấm bị khoá hay biến mất; khung nổi đang đóng không giật focus khỏi ô người dùng vừa bấm. Mọi nút của Healing UI, Link, Checkbox, Switch, List, Sidebar, Field, Tour, Date picker, Message dùng.",
       "files": [
         {
           "path": "registry/healing/lib/tab-stops.ts",
@@ -673,7 +673,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/inline-text",
-        "@healing/field-scope"
+        "@healing/field-scope",
+        "@healing/labels"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/select",
       "files": [

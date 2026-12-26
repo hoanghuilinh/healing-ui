@@ -111,7 +111,8 @@ export default function BulletChartPage() {
         <>
           <li>
             Vùng đánh giá là ba bậc xám, không dùng đỏ, vàng, xanh: người đọc
-            nhìn vị trí của thanh, không phải màu.
+            nhìn vị trí của thanh, không phải màu. Không có vùng nào thì thanh
+            nằm trên rãnh trống.
           </li>
           <ChartStateNote />
         </>

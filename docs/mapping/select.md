@@ -83,3 +83,8 @@ Select menu 14500:40322 là khung menu đang mở (slot content, thanh cuộn) d
 
 - Lựa chọn dài xuống dòng (shadcn giữ một dòng và cắt): hai lựa chọn giống nhau ở đầu câu mà bị cắt thì không phân biệt được. Chữ phụ không vừa cùng hàng thì xuống dưới nhãn. Ô chọn vẫn một dòng có dấu ba chấm.
 - Bảng chọn vẫn rộng bằng ô như Figma và shadcn.
+
+## Dữ liệu trống hoặc chỉ một phần tử (26/12/2026, Claude tự duyệt theo A13)
+
+- Chưa có lựa chọn nào thì bảng chọn hiện câu "No options" (`role="status"`, đổi qua LabelsProvider: `select.empty`). Base UI Select không có phần Empty như Combobox, shadcn mở ra một khung trống.
+- Dùng CSS (`peer-empty/list`) chứ không đếm phần tử con: lựa chọn có khi nằm sâu trong component của nơi dùng.

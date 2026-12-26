@@ -16,6 +16,7 @@ import {
   XAxis,
   YAxis,
   ZIndexLayer,
+  type DotItemDotProps,
 } from "recharts"
 
 import { cn } from "@/registry/healing/lib/utils"
@@ -568,6 +569,23 @@ const activeDot = (color: string) => ({
   strokeWidth: 2,
 })
 
+/**
+ * Điểm hai bên đều trống (hoặc cả chuỗi chỉ có một điểm) không có nét nào nối tới, nên hiện bằng chấm.
+ * Điểm có nét nối thì không vẽ gì.
+ */
+function loneDot(data: readonly Datum[], key: string, color: string, r = 3) {
+  const has = (i: number) => rowNumber(data[i] ?? {}, key) != null
+  return function LoneDot({
+    cx,
+    cy,
+    index: i,
+  }: Pick<DotItemDotProps, "cx" | "cy" | "index">) {
+    return has(i) && !has(i - 1) && !has(i + 1) ? (
+      <circle data-slot="chart-lone-dot" cx={cx} cy={cy} r={r} fill={color} />
+    ) : null
+  }
+}
+
 /** Kỳ so sánh: chuỗi nét đứt màu trung tính, không nằm trong config. */
 type ExtraSeries = { key: string; label: string; color: string }
 type Comparison = {
@@ -891,6 +909,7 @@ export {
   labelWidth,
   GRID,
   HALO,
+  loneDot,
   MARGIN,
   noShape,
   PlotLayer,

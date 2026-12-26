@@ -56,3 +56,8 @@ Claude tự duyệt theo A13. Đo trên Figma: single 506 + 34 vùng an toàn, m
 - Nút mở luôn là trigger của Popover, sheet là một Drawer không có trigger riêng. Bản thử đầu tiên đổi cả cụm theo cỡ màn hình: nút bị dựng lại lúc trang nối xong JavaScript, cú chạm sớm trên điện thoại rơi mất, và đang focus nút mà kéo cửa sổ qua mốc 768 thì mất focus.
 - Khung chọn lúc mở rồi giữ tới lần mở sau: xoay máy khi đang chọn ngày thì khung đứng yên, ngày nháp còn nguyên.
 - Tám block có Date picker (data-table-01 đến 03, filter-bar-01, 05, 06, 08, dashboard-02) dùng `auto`.
+
+## Dữ liệu trống hoặc chỉ một phần tử (26/12/2026, Claude tự duyệt theo A13)
+
+- `presets={[]}` như `false`: trước đây còn một cột trống bên trái lịch.
+- Ngày không còn giờ nào (`times` trả về mảng rỗng): câu "No times available" (`role="status"`) nằm dưới tiêu đề Available times, ở màn hẹp thì thay ô chọn giờ. Trước đây chỉ có một cột trống, người dùng tưởng đang tải.
