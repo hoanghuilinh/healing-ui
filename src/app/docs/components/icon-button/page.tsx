@@ -222,7 +222,7 @@ export default function IconButtonPage() {
             <Section level={3}
               id="indicator"
               title="Chấm và số đếm"
-              note="dot: Dot md error có viền tách; count: Count badge sm error solid có viền tách, số từ hai chữ số giãn sang phải, trên 99 ghi 99+. Nghĩa của chấm và số phải nằm trong accessibleLabel."
+              note="dot: Dot md error có viền tách; count: Count badge sm error solid có viền tách, số từ hai chữ số giãn sang phải, trên 99 ghi 99+. Nghĩa của chấm và số phải nằm trong accessibleLabel, ghi đúng số đang thấy (99+ thì ghi 99+)."
             >
               <div className="flex flex-col gap-xl">
                 <div className="flex flex-wrap items-end gap-md">
@@ -256,7 +256,7 @@ export default function IconButtonPage() {
                       size={s}
                       hierarchy="secondary"
                       icon={<BellIcon />}
-                      accessibleLabel="Notifications, 120 unread"
+                      accessibleLabel="Notifications, 99+ unread"
                       count={120}
                     />
                   ))}

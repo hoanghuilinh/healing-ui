@@ -5289,7 +5289,7 @@
       "name": "app-shell-01",
       "type": "registry:block",
       "title": "App shell 01",
-      "description": "Khung ứng dụng theo Figma App shell (flush, top bar): Skip link, Sidebar, App header, Page header, nội dung; điện thoại dùng App bar và Tab bar. Component AppShell dùng lại cho mọi trang.",
+      "description": "Khung ứng dụng theo Figma App shell (flush, top bar): Skip link, thanh bên một cột như Sidebar 01, App header (breadcrumb, ô tìm mở bảng lệnh ⌘K, trợ giúp, thông báo, menu tài khoản), Page header, nội dung; điện thoại dùng App bar và Tab bar. Component AppShell dùng lại cho mọi trang.",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",

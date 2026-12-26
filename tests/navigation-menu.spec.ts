@@ -131,7 +131,10 @@ test("navigation-menu line: hàng dài hơn khung thì cuộn ngang, trang hiệ
   await page.keyboard.press("Shift+Tab")
   const last = row.getByRole("link", { name: "Billing" })
   await expect(last).toBeFocused()
-  await expect(last).toHaveCSS("outline", `${await token(page, "--color-focus-ring")} solid 2px`)
+  // Đọc từng phần: các bản Chrome xếp chữ của outline theo thứ tự khác nhau.
+  await expect(last).toHaveCSS("outline-color", await token(page, "--color-focus-ring"))
+  await expect(last).toHaveCSS("outline-style", "solid")
+  await expect(last).toHaveCSS("outline-width", "2px")
   await expect(last).toHaveCSS("outline-offset", "-2px")
   expect(await hasRing(last)).toBe(false)
   await expect.poll(() => hidden("Billing")).toBeLessThan(1)

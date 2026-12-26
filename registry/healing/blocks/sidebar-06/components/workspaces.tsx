@@ -85,16 +85,16 @@ export function WorkspaceRail({
                   <TooltipTrigger
                     render={
                       <ButtonRoot
-                        aria-label={name}
                         aria-current={id === value ? "true" : undefined}
                         onClick={() => onValueChange(id)}
-                        className="flex size-10 cursor-pointer items-center justify-center rounded-xl outline-none hover:bg-primary-hover focus-visible:shadow-focus-ring aria-[current=true]:inset-ring-[1.5px] aria-[current=true]:inset-ring-(--color-border-brand)"
+                        className="relative flex size-10 cursor-pointer items-center justify-center rounded-xl outline-none hover:bg-primary-hover focus-visible:shadow-focus-ring aria-[current=true]:inset-ring-[1.5px] aria-[current=true]:inset-ring-(--color-border-brand)"
                       />
                     }
                   >
-                    <Avatar shape="rounded" color={color}>
+                    <Avatar shape="rounded" color={color} aria-hidden>
                       <AvatarFallback>{initials}</AvatarFallback>
                     </Avatar>
+                    <span className="sr-only">{name}</span>
                   </TooltipTrigger>
                   <TooltipContent side="right">{name}</TooltipContent>
                 </Tooltip>

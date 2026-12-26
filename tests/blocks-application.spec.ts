@@ -680,9 +680,11 @@ test("block app-shell-01: phím tắt vẽ ở ô tìm chạy thật, đổi tà
   await expect(page.getByRole("menu")).toHaveCount(0)
   await expect(nav).toContainText("Sienna Hewitt")
   await expect(nav).not.toContainText("Olivia Rhye")
-  await expect(header.getByRole("button", { name: "Account menu" })).toHaveText(
-    "SH"
-  )
+  await expect(
+    header
+      .getByRole("button", { name: "Account menu" })
+      .locator("[data-slot=avatar-fallback]")
+  ).toHaveText("SH")
   await expect(
     header.getByRole("link", { name: "Notifications, 10 unread" })
   ).toHaveAttribute("href", "#/dashboard/notifications")

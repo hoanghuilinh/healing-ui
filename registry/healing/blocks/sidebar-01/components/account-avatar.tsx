@@ -39,18 +39,18 @@ export function AccountAvatar({
       <MenuTrigger
         render={
           <ButtonRoot
-            aria-label="Account menu"
             className={cn(
-              "flex shrink-0 cursor-pointer outline-none focus-visible:shadow-focus-ring",
+              "relative flex shrink-0 cursor-pointer outline-none focus-visible:shadow-focus-ring",
               shape === "circle" ? "rounded-full" : "rounded-lg"
             )}
           />
         }
       >
-        <Avatar size={size} shape={shape}>
+        <Avatar size={size} shape={shape} aria-hidden>
           <AvatarFallback>{account.initials}</AvatarFallback>
           {online ? <AvatarBadge status="online" label="" /> : null}
         </Avatar>
+        <span className="sr-only">Account menu</span>
       </MenuTrigger>
       <MenuContent side={side} align="end" className={ACCOUNT_MENU}>
         <AccountMenuItems />

@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { Field, FieldDescription, FieldLabel } from "@/registry/healing/ui/field"
+import { Field, FieldDescription, FieldLabel, FieldLegend, FieldSet } from "@/registry/healing/ui/field"
 import {
   FileUploadDropzone,
   FileUploadItem,
@@ -92,7 +92,10 @@ export function FileUploadDemo({ type = "bar" }: { type?: "bar" | "fill" }) {
   )
 }
 
-/** Ô chỉ nhận một tệp: chưa có thì hiện vùng thả, có rồi thì hiện dòng tệp với nút thay. Tiến độ giả lập. */
+/**
+ * Ô chỉ nhận một tệp: chưa có thì hiện vùng thả, có rồi thì hiện dòng tệp với nút thay. Tiến độ giả lập.
+ * Tên của ô là FieldLegend vì dòng tệp không phải một ô nhập để nhãn trỏ tới.
+ */
 export function FileReplaceDemo() {
   const [file, setFile] = React.useState<{ name: string; bytes: number } | null>({ name: "contract-v1.pdf", bytes: 819200 })
   const [progress, setProgress] = React.useState(100)
@@ -109,8 +112,8 @@ export function FileReplaceDemo() {
   }
 
   return (
-    <Field className="max-w-128">
-      <FieldLabel>Signed contract</FieldLabel>
+    <FieldSet className="max-w-128 gap-sm">
+      <FieldLegend variant="label">Signed contract</FieldLegend>
       {file ? (
         <FileUploadList aria-label="Signed contract">
           <FileUploadItem
@@ -126,6 +129,6 @@ export function FileReplaceDemo() {
       ) : (
         <FileUploadDropzone accept=".pdf" hint="One PDF file" onFilesChange={([next]) => next && send(next)} />
       )}
-    </Field>
+    </FieldSet>
   )
 }

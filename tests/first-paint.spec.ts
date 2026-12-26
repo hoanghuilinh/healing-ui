@@ -22,8 +22,9 @@ const LATE = [
   "[data-slot=message-scroller-button], [data-slot=message-scroller-button] *",
   // Thanh cuộn nằm trong rãnh đã chừa sẵn.
   "[data-slot=scroll-area-scrollbar], [data-slot=scroll-area-thumb]",
-  // Nút cuộn chỉ hiện khi hàng tab dài hơn khung.
+  // Nút cuộn chỉ hiện khi hàng tab, hàng chú thích của biểu đồ dài hơn khung.
   "[data-slot=tabs-scroll] *",
+  "[data-slot=chart-legend]:has(> [data-slot=chart-legend-row]) *",
   // Nút phụ đề, toàn màn hình tuỳ tệp và trình duyệt, thanh thời gian cạnh nó hẹp lại.
   "[data-slot=video-actions-bar] *",
   // Hình của biểu đồ vẽ sau khi đo khung.

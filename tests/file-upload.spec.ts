@@ -106,7 +106,8 @@ test("file upload: nút thay tệp mở hộp chọn tệp, nhận tệp mới, 
   // Xoá thì vùng thả thế chỗ, chọn tệp thì dòng tệp thế chỗ: focus đi theo, không rơi về đầu trang.
   await button("Cancel upload of contract-v2.pdf").focus()
   await page.keyboard.press("Enter")
-  const drop = section.getByRole("button", { name: /^Signed contract/ })
+  // Tên của ô là tên nhóm: đứng ở vùng thả hay dòng tệp, trình đọc màn hình đều đọc "Signed contract".
+  const drop = section.getByRole("group", { name: "Signed contract" }).getByRole("button", { name: /^Click to upload/ })
   await expect(drop).toBeFocused()
   await pick(drop, "contract-v3.pdf")
   await expect(button("Replace contract-v3.pdf")).toBeFocused()

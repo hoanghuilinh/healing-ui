@@ -776,7 +776,7 @@ export const BLOCKS: readonly Block[] = [
     name: "app-shell-01",
     title: "App shell 01",
     description:
-      "Khung ứng dụng: thanh bên (logo, ô tìm, menu có nhóm con, thẻ dung lượng, thẻ tài khoản), App header (breadcrumb, tìm, thông báo, avatar), Page header, nội dung. Điện thoại: App bar, Tab bar dính đáy; thanh bên thành ngăn kéo.",
+      "Khung ứng dụng: thanh bên một cột như Sidebar 01, App header (breadcrumb, ô tìm mở bảng lệnh ⌘K, trợ giúp, thông báo, menu tài khoản), Page header, nội dung. Điện thoại: App bar, Tab bar dính đáy; thanh bên thành ngăn kéo.",
     category: "application",
     figma: "19136:1355",
     files: [

@@ -236,7 +236,9 @@ test("sidebar: bấm chỗ nào trên thẻ tài khoản cũng mở menu, đổi
   await expect(button).toBeFocused()
 
   await open(page, "sidebar-05")
-  const avatar = bar(page).getByRole("button", { name: "Account menu" })
+  const avatar = bar(page)
+    .getByRole("button", { name: "Account menu" })
+    .locator("[data-slot=avatar-fallback]")
   await expect(avatar).toHaveText("OR")
   await column(page, "Dashboard")
     .getByRole("button", { name: "Account menu" })

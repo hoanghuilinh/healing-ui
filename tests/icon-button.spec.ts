@@ -65,7 +65,7 @@ test("icon-button: số từ hai chữ số giãn sang phải, thấy trọn ch�
 }) => {
   await page.goto("/docs/components/icon-button")
   const buttons = page.getByRole("button", {
-    name: "Notifications, 120 unread",
+    name: "Notifications, 99+ unread",
   })
   await expect(buttons).toHaveCount(6)
   for (const button of await buttons.all()) {

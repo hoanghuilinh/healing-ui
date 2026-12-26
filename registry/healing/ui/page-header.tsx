@@ -193,7 +193,7 @@ function PageHeader({
       <div className="px-xs pt-xs">
         <div
           data-slot="page-header-cover"
-          className="relative h-40 overflow-hidden rounded-xl bg-tertiary tablet:h-60 [&>:first-child]:size-full [&>:first-child]:object-cover"
+          className="relative h-40 overflow-hidden rounded-xl bg-tertiary forced-edge tablet:h-60 [&>:first-child]:size-full [&>:first-child]:object-cover"
         >
           {cover}
         </div>
