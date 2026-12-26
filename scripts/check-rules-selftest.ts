@@ -175,6 +175,31 @@ export const H = () => <i className="before:opacity-0 hover:before:opacity-100" 
     reject: ["_selftest.tsx:5  [hover-only]", "_selftest.tsx:6  [hover-only]", "_selftest.tsx:7  [hover-only]", "_selftest.tsx:8  [hover-only]", "_selftest.tsx:9  [hover-only]"],
   },
   {
+    name: "direction: class cứng trái phải, icon chỉ hướng chưa lật (canh giữa, cạnh vật lý, icon có rtl: ở mình hay ở thẻ bọc thì không tính)",
+    file: "registry/healing/ui/_selftest.tsx",
+    content: `import { ArrowRightIcon, ChevronLeftIcon, PlusIcon } from "@healing-icons/react"
+export const A = () => <i className="pl-md hover:-ml-xs tablet:text-right" />
+export const B = () => <i className="absolute left-0 rounded-tl-lg border-r-2" />
+export const C = () => <i className="absolute left-1/2 -translate-x-1/2" />
+export const D = () => <i className="data-[side=left]:right-0 text-left-links" />
+export const E = () => <ArrowRightIcon className="size-4" />
+export const F = () => <ArrowRightIcon className="size-4 rtl:-scale-x-100" />
+export const G = () => <b className="rtl:[&_svg]:-scale-x-100"><ChevronLeftIcon /></b>
+export const H = [{ icon: ChevronLeftIcon }, { icon: PlusIcon }]
+`,
+    expect: [
+      "_selftest.tsx:2  [direction]  class cứng trái phải: pl-md (dùng ps-md)",
+      "_selftest.tsx:2  [direction]  class cứng trái phải: hover:-ml-xs (dùng -ms-xs)",
+      "_selftest.tsx:2  [direction]  class cứng trái phải: tablet:text-right (dùng text-end)",
+      "_selftest.tsx:3  [direction]  class cứng trái phải: left-0 (dùng start-0)",
+      "_selftest.tsx:3  [direction]  class cứng trái phải: rounded-tl-lg (dùng rounded-ss-lg)",
+      "_selftest.tsx:3  [direction]  class cứng trái phải: border-r-2 (dùng border-e-2)",
+      "_selftest.tsx:6  [direction]  icon chỉ hướng chưa lật: ArrowRightIcon",
+      "_selftest.tsx:9  [direction]  icon chỉ hướng truyền như component: ChevronLeftIcon",
+    ],
+    reject: ["_selftest.tsx:4  [direction]", "_selftest.tsx:5  [direction]", "_selftest.tsx:7  [direction]", "_selftest.tsx:8  [direction]", "KEEP thừa"],
+  },
+  {
     name: "registry-files: file phát hành chưa có trong registry.json",
     file: "registry/healing/lib/_selftest.ts",
     content: "export {}\n",
