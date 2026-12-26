@@ -1,5 +1,5 @@
 {
-  "scannedAt": "2026-12-26T10:01:31.092Z",
+  "scannedAt": "2026-12-26T17:59:36.580Z",
   "note": "Bản chụp link healing-ui.vercel.app/docs/... trong description Figma. Cập nhật từ kết quả `links` của pnpm figma:scan (A9 bước 1). CI kiểm bằng pnpm figma:links.",
   "links": [
     { "id": "43:2412", "name": "Tab", "path": "/docs/components/tabs" },
@@ -295,11 +295,14 @@
     { "id": "18124:19586", "name": "Dropdown chip", "path": "/docs/components/chip" },
     { "id": "13788:9426", "name": "Filter chip", "path": "/docs/components/chip" },
     { "id": "1054:13", "name": "Help icon", "path": "/docs/components/tooltip#help-icon" },
+    { "id": "18266:7342", "name": "Header navigation", "path": "/blocks/app-header" },
     { "id": "18266:7342", "name": "Header navigation", "path": "/docs/components/navigation-menu" },
     { "id": "1165:736", "name": "Nav button", "path": "/docs/components/navigation-menu" },
     { "id": "9175:550142", "name": "Dropdown header navigation button", "path": "/docs/components/navigation-menu" },
     { "id": "1288:189", "name": "Dropdown header navigation trigger", "path": "/docs/components/navigation-menu" },
     { "id": "1280:1541", "name": "Nav menu item", "path": "/docs/components/navigation-menu" },
+    { "id": "18273:24635", "name": "Sidebar", "path": "/blocks/sidebar" },
+    { "id": "18273:24635", "name": "Sidebar", "path": "/blocks/sidebar-card" },
     { "id": "18273:24635", "name": "Sidebar", "path": "/docs/components/sidebar" },
     { "id": "1152:89220", "name": "Nav item", "path": "/docs/components/sidebar" },
     { "id": "18951:4074", "name": "Nav sub item", "path": "/docs/components/sidebar" },
@@ -485,6 +488,9 @@
     { "id": "20875:2571", "name": ".Tree view drag preview", "path": "/docs/components/tree-view" },
     { "id": "20885:726", "name": ".Video caption", "path": "/docs/components/video-player" },
     { "id": "20936:104", "name": ".Code block line", "path": "/docs/components/code-block" },
-    { "id": "20939:794", "name": "Slider (vertical)", "path": "/docs/components/slider" }
+    { "id": "20939:794", "name": "Slider (vertical)", "path": "/docs/components/slider" },
+    { "id": "7891:87996", "name": ".Nav account card", "path": "/blocks/sidebar#sidebar-01" },
+    { "id": "1157:90307", "name": ".Nav featured card", "path": "/blocks/sidebar-card" },
+    { "id": "1157:90307", "name": ".Nav featured card", "path": "/blocks/sidebar#sidebar-01" }
   ]
 }

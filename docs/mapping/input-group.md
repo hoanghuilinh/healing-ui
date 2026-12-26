@@ -29,7 +29,8 @@
 - Addon không segment: ô bớt padding phía đó còn 8 px (spacing-md); addon chứa nút sát mép 4 px (spacing-xs).
 - Khoá: thêm prop `disabled` ở InputGroup (không có trong 16 mục; Linh duyệt 14/12/2026 qua "Duyệt tất cả theo đề xuất"): đặt `aria-disabled` cho nhóm và khoá ô, nút bên trong. Lý do: axe báo chữ trong addon của nhóm khoá thiếu tương phản; `aria-disabled` cho biết cả nhóm đang khoá (shadcn dùng `data-disabled` trên nhóm cho cùng việc).
 - Icon lỗi: luôn có trong DOM, chỉ hiện khi ô có `aria-invalid` hoặc Field cha lỗi; ẩn với ô `type=password` và khi có addon block.
-- InputGroupTextarea là thẻ textarea thường (Healing chưa có Textarea); khi có Textarea thì đổi sang dùng chung style.
+- InputGroupTextarea dùng chung kiểu với Textarea (`textareaVariants` kèm `bare`: bỏ viền, nền, bóng, vòng focus), từ khi có Textarea.
+- `InputGroupTextarea rows` là số dòng tối thiểu, khi cần cao hơn mức tối thiểu của cỡ, như Textarea ([textarea.md](textarea.md), 26/12/2026).
 - Bộ đếm ký tự (mục 15): `FieldDescription` prop `aside`, ví dụ "Bộ đếm ký tự" trên trang (aria-live polite khi còn 10 ký tự).
 - Dropdown, số điện thoại: xong 16/12/2026 (mục 14). Help icon: InputGroupButton có icon circle-question mở Popover (26/12/2026; trước đó Icon button tự hiện Tooltip). Phím tắt: đã dùng Kbd (14/12/2026). Lệch nhỏ còn lại: ô nhập cách phần dropdown 8 (Figma 8, 8, 10, 12 theo cỡ).
 

@@ -68,6 +68,7 @@ Figma là chuẩn cho tên component, property, giá trị (AI Guide spec 6 mụ
 - `aria-label`, `aria-describedby` đặt lên component phải tới phần người dùng chạm vào, không nằm ở `div` bọc ngoài (TypeScript không báo).
 - Đọc phần tử người dùng đưa vào (`render`, `icon`, `control`) thì qua `lib/element` (25/12/2026): `toElement`, `withDefaults`, `isLinkElement`. Phần tử tạo ở Server Component có lúc nằm trong vỏ "lazy", gọi thẳng `isValidElement`, `cloneElement` là sai tuỳ lần build (check:rules chặn). `React.Children.map`, `forEach`, `toArray` đã tự mở vỏ.
 - Nút mà chữ trên nút là giá trị (ngày, màu): tên đọc gồm cả nhãn và giá trị. Thẻ label hoặc `aria-label` trên nút thay mất chữ của nút.
+- Chữ nhìn thấy trên nút phải có trong tên nút (WCAG 2.5.3; axe tính cả chữ nằm trong `aria-hidden` khi nút có `aria-label`). Nút chỉ có avatar chữ viết tắt: Avatar `aria-hidden`, tên viết trong `sr-only`, không `aria-label`. Số đếm hiện "99+" thì tên cũng ghi "99+" (26/12/2026).
 - Câu hướng dẫn theo loại màn hình: `pointer-fine:` ("Hover…") và cảm ứng ("Tap…").
 - `role="toolbar"` là lời hứa có phím mũi tên và một điểm dừng Tab cho cả hàng (26/12/2026). Hàng nút biết trước nội dung: dùng Toolbar. Khe nhận nội dung bất kỳ (thao tác của tin): `onKeyDown` gọi `toolbarKeys` của `lib/tab-stops` sau hàm của nơi dùng. Còn lại: `role="group"` (check:rules chặn).
 - Bấm bằng bàn phím mà nút bị khoá hay biến mất thì focus không được rơi về đầu trang (26/12/2026). Nút trong component vẽ qua `ButtonRoot` (`ui/button-root`), không viết thẻ `<button>` riêng: nền chung này giữ focus lúc nút bị khoá và đưa focus sang điểm dừng gần nhất lúc nút biến mất hay bị ẩn. Control khác mà bấm xong có thể biến mất (Checkbox, Switch, dòng của List) thì gắn ref của `useKeepFocus` (`lib/tab-stops`). `check:rules` chặn thẻ `<button>`; nút chỉ đổi trạng thái tại chỗ thì xem xong mới thêm tệp vào `BUTTON_STAYS`. Tình huống mới thêm vào `/review/keep-focus` và `tests/keep-focus.spec.ts`.
@@ -199,3 +200,16 @@ Component nhận `disabled` thì phải trông khoá, và trỏ hay nhấn vào 
 - Con trỏ là `not-allowed` trên cả mặt khung khoá, không chỉ trên ô nhập: icon, chữ đặt cạnh ô (addon) cũng phải theo, kể cả khi chỉ ô bên trong bị khoá.
 - `text-disabled` trùng màu `text-quaternary` ở giao diện sáng: chỉ đổi màu chữ thì không ai thấy là khoá.
 - Component mới nhận `disabled` thì thêm một ca vào `src/app/review/locked/cases.tsx`. `tests/locked.spec.ts` tự so bản khoá với bản thường: trông khác, trỏ, nhấn, giữ ngón tay không đổi, đang giữ focus hay nằm trong Toolbar vẫn trông như đã khoá, không chữ nào mờ hai lần, không chỗ nào trong khung còn con trỏ bàn tay hay gõ chữ.
+
+## B15. Thanh cố định, hàng cuộn, khung ứng dụng (26/12/2026, Claude tự duyệt theo A13)
+
+- Thanh có chiều cao cố định mà canh giữa nội dung (thanh đầu, hàng tab): vẽ đường kẻ bằng `shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b`. `border-b` thật lấy mất 1 px bên trong nên mọi thứ lệch nửa pixel.
+- Danh sách cuộn trong khung cố định phải cho thấy còn mục bị khuất: đường kẻ ở mép bằng CSS (`SCROLL_EDGES` trong Sidebar), hoặc hai nút cuộn (`lib/scroll-row`, dùng ở Tabs và chú thích biểu đồ).
+- Mục đang chọn nằm trọn trong khung ngay khi mở trang. Hai nút cuộn chỉ hiện sau khi đo và làm hàng hẹp lại, nên phải cuộn tới mục đó thêm một lần khi nút hiện.
+- Khung có đầu và chân đứng yên phải dùng được trên màn thấp (điện thoại nằm ngang, phóng to 400%): dưới 40rem thì cả khung cuộn chung.
+- Số đếm thử bằng giá trị rộng nhất (99+), không chỉ bằng 3. Nút có số đếm không được cắt phần tràn.
+- Mảng màu trang trí vẽ bằng gradient biến mất trong tương phản cao: thêm `forced-edge`.
+- Tương phản cao: một cạnh chỉ có một nét. Hai khung lồng sát nhau (cách 0 đến 1 px) thì chỉ khung ngoài giữ viền. Chỗ nào tắt đường kẻ bằng `shadow-none` thì tắt luôn viền của tương phản cao (`forced-colors:border-b-0`). Dải màu nằm sát mép thẻ thì tắt khung tự vẽ của dải, chỉ kẻ cạnh giáp nội dung (`forced-colors:border-b forced-colors:[--forced-edge:0px]!`, mẫu: dải trên thẻ giá của `pricing-15`).
+- Block có thanh bên hay thanh đầu dùng chung phần của `sidebar-01`: dữ liệu mẫu, ô tìm, thẻ tài khoản, địa chỉ trang. Không chép thành bản thứ hai. Phím tắt đã vẽ thì phải chạy, liên kết phải có địa chỉ.
+- Danh sách prop riêng viết tay (để khỏi rơi xuống thẻ HTML) là `Record<Exclude<keyof Props, …>, true>`, không phải `Set` chữ: quên một tên thì TypeScript báo. Mẫu: `OWN` trong `cartesian-frame.tsx`.
+- Hằng số xuất ra từ tệp `"use client"` không phải là giá trị thật ở Server Component. Hằng số dùng chung đặt trong tệp không có `"use client"`.

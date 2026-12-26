@@ -37,3 +37,7 @@
 | invalid | `aria-invalid` (hoặc Field `invalid`) |
 | text=true | Field ngang + FieldLabel, FieldContent |
 | controlPosition trailing | thứ tự con trong Field |
+
+## Giữ focus (26/12/2026, Claude tự duyệt theo A13)
+
+- Đang đứng ở ô bằng bàn phím mà ô bị khoá thì focus ở lại; ô biến mất (dòng của nó bị xoá, danh sách lọc lại) thì focus sang điểm dừng gần nhất, không rơi về đầu trang (`useKeepFocus`, quy tắc B4 trong [ui-rules.md](../ui-rules.md)).

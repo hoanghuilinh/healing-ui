@@ -175,6 +175,7 @@ test.describe("màn cảm ứng", () => {
   test.use({ hasTouch: true, isMobile: true, viewport: { width: 393, height: 740 } })
 
   test("context menu: nhấn giữ nửa giây mở thẻ và menu trong màn hình; chạm ra ngoài thì đóng", async ({ page }) => {
+    await page.clock.install()
     await page.goto(PAGE)
     await page.waitForLoadState("networkidle")
     const photo = preview(page, 1)
@@ -188,9 +189,18 @@ test.describe("màn cảm ứng", () => {
     await page.waitForTimeout(650)
     await expect(page.getByRole("menu")).toHaveCount(0)
 
+    // Trình duyệt giả lập còn gửi thêm một cú bấm khi nhả tay (điện thoại thật thì không); Base UI bỏ qua cú bấm tới trong
+    // nửa giây sau khi mở. Dừng đồng hồ của trang tới lúc cú bấm đã tới, để máy chậm không làm quá nửa giây đó.
+    await page.evaluate(() => {
+      document.addEventListener("click", () => (document.body.dataset.clicked = ""), { capture: true, once: true })
+    })
+    await page.clock.pauseAt(new Date(Date.now() + 1000))
     await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [point] })
+    await page.clock.runFor(520)
     await expect(page.getByRole("menu")).toBeVisible()
     await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] })
+    await expect(page.locator("body[data-clicked]")).toBeAttached()
+    await page.clock.resume()
     const { card, menu } = await frames(page)
     expect([card.w, card.h, menu.y - card.y - card.h]).toEqual([250, 160, 8])
     expect(card.x).toBeGreaterThanOrEqual(8)

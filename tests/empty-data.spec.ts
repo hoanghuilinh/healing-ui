@@ -107,11 +107,14 @@ test("bấm phím ở mọi điểm dừng cũng không hỏng", async ({ page }
       return inside.length
     })
     for (let i = 0; i < count; i++) {
-      const stop = all.locator(`[data-stop="${i}"]`)
-      // Phím trước có thể đã làm nút này biến mất.
-      if (!(await stop.count())) continue
+      // Phím trước có thể đã làm nút này biến mất. Tìm và focus trong cùng một lượt: tách làm hai thì nút mất ở giữa, test đợi tới hết giờ.
+      const reached = await all.evaluate((el, i) => {
+        const stop = el.querySelector<HTMLElement>(`[data-stop="${i}"]`)
+        stop?.focus()
+        return stop !== null
+      }, i)
+      if (!reached) continue
       stops++
-      await stop.evaluate((el) => (el as HTMLElement).focus())
       for (const key of ["ArrowDown", "ArrowLeft", "Home", "End", "Enter"])
         await page.keyboard.press(key)
       expect(await broken(page), name).toEqual([])

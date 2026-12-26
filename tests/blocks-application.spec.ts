@@ -1,5 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 
+import { takeNext } from "./taken-key"
+
 // Block ứng dụng dựng từ set Figma: Metric card (19005:4107), Activity feed (1254:128631), Filter bar (12232:376165), Section
 // label (5013:376534), Section footer (3275:372571), App shell (19136:1355), Dashboard page (17152:5002). Trang nhóm, khung xem và
 // link nằm ở blocks.spec.ts.
@@ -182,8 +184,14 @@ test("block filter-bar-01: ⌘K vào ô tìm, gõ là lọc, đếm lại; bỏ 
 }) => {
   await openView(page, "filter-bar-01")
   await expect(count(page)).toHaveText("10 orders")
-  await page.keyboard.press("ControlOrMeta+k")
   const search = page.getByRole("searchbox", { name: "Search orders" })
+  const focused = () =>
+    page.evaluate(() => document.activeElement?.tagName ?? "")
+  // Chỗ khác trong trang đã dùng lần bấm này thì ô tìm không giành focus.
+  await takeNext(page, "k")
+  await page.keyboard.press("ControlOrMeta+k")
+  expect(await focused()).toBe("BODY")
+  await page.keyboard.press("ControlOrMeta+k")
   await expect(search).toBeFocused()
   await page.keyboard.type("lana")
   await expect(count(page)).toHaveText("1 order")
@@ -630,21 +638,20 @@ test("block app-shell-01: thanh bên 280 từ 1024, hẹp hơn là ngăn kéo m�
   ).toHaveAttribute("aria-current", "page")
   const header = page.getByRole("banner")
   await expect(header).toHaveCSS("height", "64px")
-  await expect(
-    header.getByRole("searchbox", { name: "Search" }).locator("..")
-  ).toHaveCSS("width", "280px")
+  await expect(header.getByRole("button", { name: "Search" })).toHaveCSS(
+    "width",
+    "280px"
+  )
   await expect(tabBar(page)).toBeHidden()
-  const card = nav.getByRole("heading", { name: "Storage almost full" })
+  const card = nav.getByRole("group", { name: "Storage almost full" })
   await expect(card).toBeVisible()
   // Dung lượng đã dùng là một lượng đo được (meter), không phải tiến độ của một việc đang chạy.
   await expect(
     nav.getByRole("meter", { name: "Storage used" })
   ).toHaveAttribute("aria-valuetext", "8 GB of 10 GB")
-  await nav.getByRole("button", { name: "Dismiss" }).click()
+  await card.getByRole("button", { name: "Dismiss" }).first().press("Enter")
   await expect(card).toHaveCount(0)
-  await expect(
-    nav.getByRole("button", { name: "Switch account" })
-  ).toBeFocused()
+  await expect(nav.getByRole("button", { name: "Account menu" })).toBeFocused()
 
   await page.setViewportSize({ width: 1000, height: 900 })
   await expect(nav).toBeHidden()
@@ -655,6 +662,64 @@ test("block app-shell-01: thanh bên 280 từ 1024, hẹp hơn là ngăn kéo m�
   await page.keyboard.press("Escape")
   await expect(nav).toBeHidden()
   await expect(open).toBeFocused()
+})
+
+test("block app-shell-01: phím tắt vẽ ở ô tìm chạy thật, đổi tài khoản ở thanh đầu thì thẻ ở thanh bên đổi theo", async ({
+  page,
+}) => {
+  await openView(page, "app-shell-01", 1440)
+  const header = page.getByRole("banner")
+  const nav = page.getByRole("navigation", { name: "Main", exact: true })
+  const dialog = page.getByRole("dialog", { name: "Search" })
+  await page.keyboard.press("ControlOrMeta+k")
+  await expect(dialog).toBeVisible()
+  await expect(dialog.getByRole("combobox")).toBeFocused()
+  await page.keyboard.press("Escape")
+  await expect(dialog).toHaveCount(0)
+  for (const place of [header, nav]) {
+    await place.getByRole("button", { name: "Search" }).click()
+    await expect(dialog).toBeVisible()
+    await page.keyboard.press("Escape")
+    await expect(dialog).toHaveCount(0)
+  }
+
+  await header.getByRole("button", { name: "Account menu" }).click()
+  await page.getByRole("menuitemradio", { name: /Sienna Hewitt/ }).click()
+  await expect(page.getByRole("menu")).toHaveCount(0)
+  await expect(nav).toContainText("Sienna Hewitt")
+  await expect(nav).not.toContainText("Olivia Rhye")
+  await expect(
+    header
+      .getByRole("button", { name: "Account menu" })
+      .locator("[data-slot=avatar-fallback]")
+  ).toHaveText("SH")
+  await expect(
+    header.getByRole("link", { name: "Notifications, 10 unread" })
+  ).toHaveAttribute("href", "#/dashboard/notifications")
+})
+
+test("khung ứng dụng: mục trong thanh bên và Tab bar sáng đúng trang đang mở", async ({
+  page,
+}) => {
+  for (const [name, side, tab] of [
+    ["app-shell-01", "Healing UI", "Home"],
+    ["dashboard-01", "Overview", "Dashboard"],
+    ["dashboard-02", "Analytics", "Dashboard"],
+    ["dashboard-03", "Overview", "Dashboard"],
+    ["settings-01", "Settings", "Settings"],
+  ] as const) {
+    await openView(page, name, 1440)
+    await expect(
+      page
+        .getByRole("navigation", { name: "Main", exact: true })
+        .locator("[aria-current=page]"),
+      name
+    ).toHaveText(side)
+    await page.setViewportSize({ width: 393, height: 852 })
+    await expect(tabBar(page).locator("[aria-current=page]"), name).toHaveText(
+      tab
+    )
+  }
 })
 
 test("block app-shell-01: điện thoại có App bar, Tab bar; hành động của trang gom vào menu", async ({
@@ -678,8 +743,16 @@ test("block app-shell-01: điện thoại có App bar, Tab bar; hành động c�
     /Notifications/,
     "Help",
   ])
+  await expect(
+    page.getByRole("menuitem", { name: /Notifications/ })
+  ).toHaveAttribute("href", "#/dashboard/notifications")
   await page.keyboard.press("Escape")
   await expect(page.getByRole("menu")).toHaveCount(0)
+  await page.getByRole("button", { name: "Search", exact: true }).click()
+  const search = page.getByRole("dialog", { name: "Search" })
+  await expect(search).toBeVisible()
+  await page.keyboard.press("Escape")
+  await expect(search).toHaveCount(0)
   await page.getByRole("button", { name: "Open menu" }).click()
   await expect(
     page.getByRole("navigation", { name: "Main", exact: true })

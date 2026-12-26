@@ -19,6 +19,8 @@ import {
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { NAVIGATION_MENU_SHADCN_MAP } from "@/lib/shadcn-map"
+import { CountBadge } from "@/registry/healing/ui/count-badge"
+import { Link } from "@/registry/healing/ui/link"
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -33,7 +35,7 @@ export const metadata: Metadata = { title: "Navigation menu" }
 const ROOT_PROPS = [
   [
     "variant",
-    "app (Nav button: cao 32, mục hiện tại có nền) · website (Dropdown header navigation button: cao 28, Semibold)",
+    "app (Nav button: cao 32, mục hiện tại có nền) · website (Dropdown header navigation button: cao 28, Semibold) · line (Tab type line: cao 36, mục hiện tại có gạch dưới, hàng dài tự cuộn ngang)",
     "app",
   ],
   ["align", "căn panel theo mục: start · center · end", "start"],
@@ -81,7 +83,7 @@ const LINK_PROPS = [
   ["href", "đường dẫn; dùng render={<Link href=… />} cho next/link", ""],
   [
     "active",
-    'trang hiện tại: aria-current="page", chữ Semibold, nền bg-secondary (app)',
+    'trang hiện tại: aria-current="page", chữ Semibold, nền bg-secondary (app), gạch dưới màu brand (line)',
     "false",
   ],
   ["icon", "thanh ngang: icon trước chữ · trong panel: icon 20 bên trái", ""],
@@ -140,7 +142,10 @@ const COMPARE: readonly ComparisonItem[] = [
     "menu",
     "danh sách hành động (role menu) của một nút; không dùng cho điều hướng trang.",
   ],
-  ["tabs", "chuyển khung nội dung trong cùng trang, không đổi URL."],
+  [
+    "tabs",
+    "chuyển khung nội dung trong cùng trang, không đổi URL. Đổi URL mà muốn trông như tab thì dùng variant line ở đây.",
+  ],
 ]
 
 const PRODUCTS = [
@@ -197,8 +202,9 @@ export default function NavigationMenuPage() {
       description={
         <p>
           Liên kết điều hướng ngang ở đầu trang. Mục thường là liên kết; mục có
-          mũi tên mở panel các liên kết kèm icon và mô tả (mega menu). Hai kiểu:
-          app cho ứng dụng, website cho trang giới thiệu.
+          mũi tên mở panel các liên kết kèm icon và mô tả (mega menu). Ba kiểu:
+          app cho ứng dụng, website cho trang giới thiệu, line cho hàng liên kết
+          trông như tab.
         </p>
       }
       usage={CODE}
@@ -207,7 +213,9 @@ export default function NavigationMenuPage() {
         <>
           <li>
             Thẻ nav (landmark); đặt aria-label khi trang có nhiều nav. Trang
-            hiện tại: active, ra aria-current=&quot;page&quot;.
+            hiện tại: active, ra aria-current=&quot;page&quot;. Mục chỉ chứa
+            trang hiện tại, còn liên kết của nó dẫn tới trang khác: thêm
+            aria-current=&quot;true&quot;.
           </li>
           <li>
             Mục mở panel là nút có aria-expanded; không dùng role menu cho điều
@@ -284,6 +292,43 @@ export default function NavigationMenuPage() {
 
           <Section
             level={3}
+            id="line"
+            title="Trông như tab"
+            note="variant line: các trang con của một mục, vẽ như Tabs kiểu line (cao 36, cách nhau 12, gạch dưới 2). Mỗi mục là liên kết tới một trang; chỉ đổi khung nội dung trong cùng trang thì dùng Tabs. Hàng dài hơn khung thì cuộn ngang, trang hiện tại luôn nằm trong khung."
+          >
+            <NavigationMenu variant="line" aria-label="Cài đặt">
+              <NavigationMenuList>
+                <NavigationMenuItem>
+                  <NavigationMenuLink href="#line" active>
+                    Hồ sơ
+                  </NavigationMenuLink>
+                </NavigationMenuItem>
+                <NavigationMenuItem>
+                  <NavigationMenuLink href="#line">
+                    Thông báo
+                    <CountBadge count={3} size="md" color="gray" type="soft" />
+                    <span className="sr-only">chưa đọc</span>
+                  </NavigationMenuLink>
+                </NavigationMenuItem>
+                <NavigationMenuItem>
+                  <NavigationMenuLink href="#line">
+                    Thành viên
+                  </NavigationMenuLink>
+                </NavigationMenuItem>
+                <NavigationMenuItem>
+                  <NavigationMenuLink href="#line">
+                    Thanh toán
+                  </NavigationMenuLink>
+                </NavigationMenuItem>
+                <NavigationMenuItem>
+                  <NavigationMenuLink href="#line">Bảo mật</NavigationMenuLink>
+                </NavigationMenuItem>
+              </NavigationMenuList>
+            </NavigationMenu>
+          </Section>
+
+          <Section
+            level={3}
             id="icon"
             title="Có icon"
             note="Figma showIconLeading: icon 20 fg-quaternary trước chữ (mục hiện tại fg-quaternary-hover)."
@@ -327,7 +372,8 @@ export default function NavigationMenuPage() {
         <>
           <li>
             Thêm variant app, website theo hai bộ nút của Figma (Nav button,
-            Dropdown header navigation button); shadcn một kiểu.
+            Dropdown header navigation button) và line cho hàng liên kết trông
+            như tab; shadcn một kiểu.
           </li>
           <li>
             NavigationMenuLink có icon, description: trong panel tự thành thẻ
@@ -343,7 +389,9 @@ export default function NavigationMenuPage() {
           <li>
             Header navigation (18266:7342) là cả thanh đầu trang (logo, tìm
             kiếm, tài khoản, menu mobile): code chỉ lấy phần liên kết; cả thanh
-            là Blocks (App header, Website header).
+            là các block <Link href="/blocks/app-header">App header</Link> và{" "}
+            <Link href="/blocks/navbar">Navbar</Link>. Hàng tab của type tabs là
+            variant line, vì mỗi tab ở đó là một trang.
           </li>
           <li>
             Nav button state hover, focused, disabled và current theo tương tác,
@@ -359,8 +407,8 @@ export default function NavigationMenuPage() {
             NavigationMenuContent.
           </li>
           <li>
-            Menu mobile toàn màn hình (mobileOpen) thuộc Blocks: dùng Drawer
-            hoặc Dialog chứa danh sách liên kết.
+            Menu mobile (mobileOpen) là ngăn kéo của Sidebar, có sẵn trong các
+            block App header.
           </li>
         </>
       }

@@ -46,6 +46,8 @@ type ScatterChartProps = Omit<React.ComponentProps<"figure">, "children"> &
     yDomain?: readonly [number, number]
     /** Mặc định hiện khi có từ hai nhóm. */
     showLegend?: boolean
+    /** Nhiều nhóm: chú thích giữ một hàng, cuộn ngang bằng hai nút. */
+    scrollLegend?: boolean
     showXAxis?: boolean
     showYAxis?: boolean
     showGridLines?: boolean
@@ -78,6 +80,7 @@ function ScatterChart({
   xDomain,
   yDomain,
   showLegend,
+  scrollLegend,
   showXAxis = true,
   showYAxis = true,
   showGridLines = true,
@@ -154,6 +157,7 @@ function ScatterChart({
       {(showLegend ?? keys.length > 1) && (
         <ChartLegendList
           className="justify-end"
+          scrollButtons={scrollLegend}
           items={keys.map((key) => ({
             key,
             label: config[key]?.label ?? key,

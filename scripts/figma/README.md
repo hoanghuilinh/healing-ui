@@ -49,6 +49,13 @@ Chạy qua MCP `use_figma` trên file [HL] Design System (`RCHSdihNFoRAU45jXRv6J
 4. `overflow`: chữ, instance tràn khỏi khung của biến thể, kèm số px. Chủ ý khi là khung nổi (Tooltip, menu đang mở), chữ dưới tay kéo của Slider.
 5. Lý do: 34 instance của Cell đã tắt `showDivider` mà kẻ vẫn hiện, vì property không nối với lớp nào (CS-347).
 
+## Quét bóng có spread
+
+1. Chạy nguyên `scan-spread.js` (chỉ đọc, cả file một lượt, khoảng 12 giây) sau mỗi đợt thêm biến thể focused, khung nổi hoặc đổi effect style. Đạt khi `found` rỗng.
+2. Sửa theo cái khung đang thiếu: không có nền thì thêm `bg-primary` (hoặc nền như các biến thể cạnh nó); không có gì tràn mép thì bật Clip content; nền nằm ở lớp `Content` bên trong thì chuyển effect style vào lớp đó; có mũi tên, menu con, tooltip cố ý tràn mép thì thêm lớp `Surface` dưới cùng mang nền, viền, bóng.
+3. Lý do: Figma chỉ tính spread khi khung có nền và bật Clip content. Luật này đã ghi trong AI Guide từ 11/2026 mà 26/12/2026 vẫn còn 251 khung sai, chưa kể Icon button (vòng focus không thấy, bóng đậm hơn code), vì không có bước quét.
+4. `KEEP` đầu tệp là các khung đã xem và cố ý để lại; thêm vào thì ghi lý do.
+
 ## Quét description bị mã hoá lặp
 
 1. Chạy nguyên `scan-descriptions.js` (chỉ đọc; quét mọi component, variant và style).

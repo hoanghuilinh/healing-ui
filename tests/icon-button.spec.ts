@@ -60,6 +60,35 @@ test("icon-button: chấm và số đếm đúng vị trí Figma, ẩn với tr�
   }
 })
 
+test("icon-button: số từ hai chữ số giãn sang phải, thấy trọn chứ không bị cắt ở mép nút", async ({
+  page,
+}) => {
+  await page.goto("/docs/components/icon-button")
+  const buttons = page.getByRole("button", {
+    name: "Notifications, 99+ unread",
+  })
+  await expect(buttons).toHaveCount(6)
+  for (const button of await buttons.all()) {
+    await button.evaluate((el) =>
+      el.scrollIntoView({ block: "center", behavior: "instant" })
+    )
+    const seen = await button.evaluate((el) => {
+      const badge = el.querySelector("[data-slot=count-badge]")!
+      const box = badge.getBoundingClientRect()
+      const at = document.elementFromPoint(
+        box.right - 3,
+        box.top + box.height / 2
+      )
+      return {
+        text: badge.textContent,
+        past: box.right > el.getBoundingClientRect().right,
+        hit: el.contains(at),
+      }
+    })
+    expect(seen).toEqual({ text: "99+", past: true, hit: true })
+  }
+})
+
 test("icon-button: aria-label từ accessibleLabel; loading giữ tên, aria-busy, vẫn focus được", async ({
   page,
 }) => {

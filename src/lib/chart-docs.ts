@@ -164,6 +164,11 @@ export const SERIES_ROWS: readonly Row[] = [
   ...TEXT_ROWS,
   ["showLegend", "hiện chú thích", "bật khi có từ 2 chuỗi"],
   ["interactiveLegend", "mục chú thích là nút bật, tắt chuỗi", "false"],
+  [
+    "scrollLegend",
+    "nhiều chuỗi: chú thích giữ một hàng, cuộn ngang bằng hai nút",
+    "false",
+  ],
   ...AXIS_ROWS,
   ["referenceLine", "đường mục tiêu nét đứt: value, label", ""],
   ["annotation", "mốc sự kiện: at, label", ""],

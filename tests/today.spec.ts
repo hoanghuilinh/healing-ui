@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test"
 
 import { PAGES } from "./pages"
+import { settled } from "./settled"
 
 // "Hôm nay" và giờ hiện tại là của người xem. HTML từ máy chủ không đoán ngày: phần đã biết vẽ đủ và dùng được ngay, phần theo hôm nay
 // để trống đúng cỡ, trang chạy thì hiện theo máy người xem. Trang thử /review/today dùng các component mà không truyền today, now.
@@ -166,11 +167,10 @@ for (const [timezoneId, day] of [
       ).toHaveText("This week")
       const due = part(page, "Date pickers").getByRole("button").first()
       await due.click()
-      await page
-        .getByRole("button", { name: "Today", exact: true })
-        .last()
-        .click()
-      await page.getByRole("button", { name: "Apply" }).click()
+      const popup = page.getByRole("dialog")
+      await settled(popup)
+      await popup.getByRole("button", { name: "Today", exact: true }).click()
+      await popup.getByRole("button", { name: "Apply" }).click()
       await expect(due).toHaveText(`Oct ${day}, 2026`)
     })
   })

@@ -46,7 +46,7 @@ Recharts chỉ dùng ở area, line, bar, combo, donut, histogram, waterfall, bo
 | Delta bar 17066:125 | `DeltaBar` | `value` có dấu; trang trí (aria-hidden) khi không có `label` |
 | Tracker 17056:893 | `Tracker` | Khung hẹp hiện 30, 60, 90 ô gần nhất |
 | Chart card 17062:3959 | `ChartCard` | Card lg, dưới 768 như Card sm; đủ 5 state, vùng nội dung giữ chiều cao |
-| Chart legend 17046:2652, Legend item 17045:2553 | `ChartLegendList` | Mục cao 24, cách 2; swatch square, line, dot, thêm dashed; `onToggle` thành button aria-pressed |
+| Chart legend 17046:2652, Legend item 17045:2553 | `ChartLegendList` | Mục cao 24, cách 2; swatch square, line, dot, thêm dashed; `onToggle` thành button aria-pressed; showSlider là `scrollButtons` (biểu đồ dựng sẵn: `scrollLegend`) |
 | Chart marker 8100:193259 | tooltip, cursor, activeDot | Vạch 1 border-primary; cột dùng nền bg-tertiary |
 
 ## Thuộc tính

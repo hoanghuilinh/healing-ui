@@ -40,8 +40,8 @@ export default function Page() {
 
   return (
     <AppShell
-      current="Analytics"
-      tab="Reports"
+      current="#/dashboard/analytics"
+      tab="Dashboard"
       page="Analytics"
       description={`Traffic and conversion for ${period.replace("Last", "the last")}.`}
       subtitle={period}

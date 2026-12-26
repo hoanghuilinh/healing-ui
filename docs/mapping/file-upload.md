@@ -23,8 +23,8 @@
 | File upload item | Attachment | `FileUploadItem` | |
 | status in-progress · complete · error | (không) | `status` uploading · complete · error | |
 | type progress-bar · progress-fill | (không) | `type` bar · fill | |
-| iconType | (không) | `icon` | Chưa có bộ icon loại tệp; mặc định icon file 20. |
-| showReplace | (không) | (chưa) | Chế độ một tệp; thêm khi cần. |
+| iconType | (không) | `icon` | file-type là `FileTypeIcon`, thumbnail là ảnh 40 (alt rỗng); mặc định icon file 20. |
+| showReplace | (không) | `onReplace` | Có hàm thì có nút thay tệp trước nút xoá, cách 4. Bấm mở hộp chọn tệp (`accept`), chọn xong hàm nhận tệp mới. |
 
 ## Khác (có lý do)
 
@@ -33,7 +33,6 @@
 - Không dùng aria-invalid trên vùng thả (button không nhận); lỗi đọc qua chữ lỗi nối aria-describedby.
 - Lời báo lỗi của dòng tệp (role alert) có tên tệp đứng trước, chỉ trình đọc màn hình đọc (26/12/2026): nhiều tệp cùng tải thì phải nghe được tệp nào hỏng.
 - Image upload (ảnh đại diện, logo) là component riêng ([bảng](image-upload.md)); icon loại tệp là `FileTypeIcon` trong prop `icon`.
-- Chưa làm: showReplace (nút thay tệp).
 
 ## Lên Stable (17/12/2026)
 

@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test"
+import { expect, test, type Locator, type Page } from "@playwright/test"
 
 import { typedText } from "./cut-text"
 import { settled } from "./settled"
@@ -153,6 +153,45 @@ test.describe("điện thoại", () => {
       }
       expect(await typedText(page)).toEqual([])
     })
+
+  test("thanh bên: nút mở, nút X, nút tìm của ngăn kéo nhận chạm trong ô 44, rộng hơn nút đang thấy", async ({
+    page,
+  }) => {
+    /** Từ tâm nút dò ra bốn phía, đếm số điểm ảnh liền nhau mà chạm vào thì trúng nút. */
+    const reach = (button: Locator) =>
+      button.evaluate((el) => {
+        const box = el.getBoundingClientRect()
+        const x = box.x + box.width / 2
+        const y = box.y + box.height / 2
+        const own = (dx: number, dy: number) =>
+          el.contains(document.elementFromPoint(x + dx, y + dy))
+        const run = (hit: (n: number) => boolean) => {
+          let from = 0
+          let to = 0
+          while (from > -60 && hit(from - 1)) from--
+          while (to < 60 && hit(to + 1)) to++
+          return to - from + 1
+        }
+        return {
+          seen: [box.width, box.height],
+          tap: [run((n) => own(n, 0)), run((n) => own(0, n))],
+        }
+      })
+    const size = { seen: [36, 36], tap: [44, 44] }
+    await open(page, "/view/sidebar-04")
+    const menu = page.getByRole("button", { name: "Open menu" })
+    expect(await reach(menu)).toEqual(size)
+    await menu.tap()
+    const close = page.getByRole("button", { name: "Close menu" })
+    await settled(close)
+    expect(await reach(close)).toEqual(size)
+    const search = page.getByRole("dialog").getByRole("button", {
+      name: "Search",
+    })
+    expect(await reach(search)).toEqual({ seen: [28, 28], tap: [44, 44] })
+    await close.tap()
+    await expect(page.getByRole("dialog")).toHaveCount(0)
+  })
 
   test("property field: ô chọn luôn có mũi tên", async ({ page }) => {
     await open(page, "/docs/components/property-field")

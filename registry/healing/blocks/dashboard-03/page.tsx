@@ -16,7 +16,7 @@ import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"
 export default function Page() {
   return (
     <AppShell
-      current="Overview"
+      current="#/dashboard"
       tab="Dashboard"
       page="Dashboard"
       description="Welcome to Acme. Your numbers will show up here once data starts flowing."

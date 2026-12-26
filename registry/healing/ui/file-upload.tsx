@@ -33,6 +33,7 @@ const LABELS = {
   progress: (name: string) => `Uploading ${name}`,
   cancel: (name: string) => `Cancel upload of ${name}`,
   remove: (name: string) => `Remove ${name}`,
+  replace: (name: string) => `Replace ${name}`,
 }
 
 type FileUploadSize = "sm" | "md"
@@ -213,6 +214,12 @@ type FileUploadItemProps = Omit<React.ComponentProps<"li">, "children"> & {
   statusText?: React.ReactNode
   /** Bấm X khi đang tải (huỷ) hoặc thùng rác khi xong, lỗi (xoá). Không truyền thì không có nút. */
   onRemove?: () => void
+  /** Có hàm thì có nút thay tệp trước nút xoá (Figma showReplace, chế độ một tệp): bấm mở hộp chọn tệp, chọn xong nhận tệp mới. */
+  onReplace?: (file: File) => void
+  /** Kiểu tệp nhận khi thay, như accept của vùng thả. */
+  accept?: string
+  /** Tên đọc của nút thay tệp. Mặc định "Replace" kèm tên tệp. */
+  replaceLabel?: string
   /** Có hàm thì dòng lỗi có nút thử lại. */
   onRetry?: () => void
   /** Chữ nút thử lại. Mặc định "Try again". */
@@ -220,8 +227,8 @@ type FileUploadItemProps = Omit<React.ComponentProps<"li">, "children"> & {
 }
 
 /**
- * Một tệp trong hàng đợi: tên, dung lượng, trạng thái, tiến độ, nút huỷ hoặc xoá. Lỗi: viền border-error 2, chữ lỗi
- * đọc ngay (role alert). Nút có tên kèm tên tệp.
+ * Một tệp trong hàng đợi: tên, dung lượng, trạng thái, tiến độ, nút thay tệp, nút huỷ hoặc xoá. Lỗi: viền border-error 2, chữ
+ * lỗi đọc ngay (role alert). Nút có tên kèm tên tệp.
  */
 function FileUploadItem({
   className,
@@ -233,10 +240,14 @@ function FileUploadItem({
   icon,
   statusText,
   onRemove,
+  onReplace,
+  accept,
+  replaceLabel,
   onRetry,
   retryLabel,
   ...props
 }: FileUploadItemProps) {
+  const picker = React.useRef<HTMLInputElement>(null)
   const value = Math.min(100, Math.max(0, progress))
   const labels = useLabels("file-upload", LABELS)
   const text = statusText ?? labels[status]
@@ -304,15 +315,42 @@ function FileUploadItem({
           </span>
         )}
       </span>
-      {onRemove && (
-        <IconButton
-          size="2xs"
-          hierarchy="tertiary"
-          className="ms-xs"
-          icon={status === "uploading" ? <XmarkIcon /> : <TrashIcon />}
-          accessibleLabel={status === "uploading" ? labels.cancel(name) : labels.remove(name)}
-          onClick={onRemove}
-        />
+      {(onReplace || onRemove) && (
+        <span className="ms-xs flex shrink-0 gap-xs">
+          {onReplace && (
+            <>
+              <IconButton
+                size="2xs"
+                hierarchy="tertiary"
+                icon={<RefreshIcon />}
+                accessibleLabel={replaceLabel ?? labels.replace(name)}
+                onClick={() => picker.current?.click()}
+              />
+              <input
+                ref={picker}
+                type="file"
+                hidden
+                tabIndex={-1}
+                accept={accept}
+                onChange={(e) => {
+                  const file = e.currentTarget.files?.[0]
+                  // Chọn lại đúng tệp cũ vẫn phải báo.
+                  e.currentTarget.value = ""
+                  if (file) onReplace(file)
+                }}
+              />
+            </>
+          )}
+          {onRemove && (
+            <IconButton
+              size="2xs"
+              hierarchy="tertiary"
+              icon={status === "uploading" ? <XmarkIcon /> : <TrashIcon />}
+              accessibleLabel={status === "uploading" ? labels.cancel(name) : labels.remove(name)}
+              onClick={onRemove}
+            />
+          )}
+        </span>
       )}
     </li>
   )

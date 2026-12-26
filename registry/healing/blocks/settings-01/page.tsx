@@ -13,7 +13,7 @@ const TABS = ["Profile", "Notifications", "Integrations", "Billing", "Security"]
 export default function Page() {
   return (
     <AppShell
-      current="Settings"
+      current="#/settings"
       tab="Settings"
       page="Settings"
       description="Manage your account, notifications and connected apps."

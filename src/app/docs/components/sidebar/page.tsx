@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
@@ -18,18 +19,22 @@ export const metadata: Metadata = { title: "Sidebar" }
 const PROVIDER_PROPS = [
   ["defaultOpen", "mở rộng lúc đầu (không điều khiển)", "true"],
   ["open, onOpenChange", "mở rộng hay thu gọn (điều khiển)", ""],
-  ["keyboardShortcut", "phím Ctrl hoặc ⌘ + B; tắt khi trang có nhiều SidebarProvider", "true"],
+  ["keyboardShortcut", "phím Ctrl hoặc ⌘ + B; ô soạn thảo đã dùng phím này để in đậm thì thanh đứng yên; tắt khi trang có nhiều SidebarProvider", "true"],
   ["drawerBelow", "màn hẹp hơn mốc này thì thanh bên thành ngăn kéo: tablet (768) · desktop (1024, khi nội dung cần trọn bề ngang máy tính bảng)", "tablet"],
 ] as const
 
 const SIDEBAR_PROPS = [
   ["variant", "flush (dính cạnh, viền phải) · floating (thẻ lùi 4 ở trái, trên, dưới; bo 12, viền, bóng xs)", "flush"],
-  ["collapsible", "icon (thu gọn còn rail 68, Figma slim) · none", "icon"],
+  ["collapsible", "icon (thu gọn còn rail 68, Figma slim) · none (luôn mở rộng) · rail (trên máy tính luôn là rail 68; mở rộng, thu gọn khi đó dành cho cột thứ hai đặt cạnh)", "icon"],
   ["surface", "nền của thanh, mục bên trong tự đổi màu theo: white (bg-primary) · gray (bg-secondary, trang hiện tại sẫm hơn nền) · gray-lighter (bg-secondary-alt, trang hiện tại là thẻ nổi)", "white"],
   ["aria-label", "tên vùng điều hướng (thẻ nav)", "\"Main\""],
 ] as const
 
 const GROUP_LABEL_PROPS = [["action", "nút cuối dòng (Figma showAction), ví dụ SidebarMenuAction", ""]] as const
+
+const MENU_PROPS = [
+  ["surface", "nền dưới danh sách khi danh sách đứng ngoài Sidebar (cột thứ hai trên nền xám): white · gray · gray-lighter", "theo Sidebar chứa nó"],
+] as const
 
 const BUTTON_PROPS = [
   ["isActive", "trang hiện tại: nền theo surface của thanh (white là bg-secondary), Semibold; liên kết ra aria-current=\"page\"", "false"],
@@ -137,7 +142,9 @@ export default function SidebarPage() {
       description={
         <p>
           Thanh điều hướng dọc chính của ứng dụng: logo, các nhóm mục, mục con, chân thanh. Desktop rộng 280, thu gọn còn
-          rail 68 chỉ có icon; dưới 768 px là ngăn kéo trái mở bằng SidebarTrigger.
+          rail 68 chỉ có icon; dưới 768 px là ngăn kéo trái mở bằng SidebarTrigger. Cần cả thanh dựng sẵn (ô tìm, tài
+          khoản, cột thứ hai) thì lấy ở <Link href="/blocks/sidebar">Blocks: Sidebar</Link>, thẻ đặt trong thanh ở{" "}
+          <Link href="/blocks/sidebar-card">Blocks: Sidebar card</Link>.
         </p>
       }
       usage={CODE}
@@ -148,7 +155,9 @@ export default function SidebarPage() {
           <li>SidebarTrigger là nút có aria-expanded và aria-controls trỏ tới nav; tên đổi theo trạng thái; focus giữ trên nút.</li>
           <li>Thu gọn: mục chỉ còn icon nhưng vẫn có tên (chữ trong span ẩn bằng CSS) và tooltip bên phải khi rê chuột, focus.</li>
           <li>Nhóm con dùng Collapsible: nút cha có aria-expanded; Enter, Space mở, đóng.</li>
-          <li>Mobile: ngăn kéo là dialog, bẫy focus, Esc đóng, trả focus về nút menu.</li>
+          <li>Mobile: ngăn kéo là dialog, bẫy focus, Esc đóng, trả focus về nút menu. Nút X nằm trên lớp phủ, đúng chỗ nút mở.</li>
+          <li>Bấm một liên kết trong ngăn kéo thì ngăn đóng để thấy trang vừa tới; mở ở tab khác thì ngăn ở lại.</li>
+          <li>Màn thấp (điện thoại xoay ngang, phóng to 400%): cả thanh cùng cuộn, không phần nào nằm ngoài tầm với.</li>
           <li>SidebarMenuAction là nút riêng cạnh mục, cỡ 24 (Figma 20): vùng bấm không chồng lên mục.</li>
           <li>Ctrl hoặc ⌘ + B thu gọn, mở rộng (aria-keyshortcuts trên nút).</li>
         </>
@@ -185,6 +194,7 @@ export default function SidebarPage() {
         { name: "SidebarProvider", rows: PROVIDER_PROPS },
         { name: "Sidebar", rows: SIDEBAR_PROPS },
         { name: "SidebarGroupLabel", rows: GROUP_LABEL_PROPS },
+        { name: "SidebarMenu", rows: MENU_PROPS },
         { name: "SidebarMenuButton", rows: BUTTON_PROPS },
         { name: "SidebarMenuSubButton", rows: SUB_BUTTON_PROPS },
         { name: "SidebarRailButton", rows: RAIL_PROPS },
@@ -193,9 +203,10 @@ export default function SidebarPage() {
       shadcnMap={SIDEBAR_SHADCN_MAP}
       shadcnDiff={
         <>
-          <li>variant flush, floating theo Figma (shadcn sidebar, floating, inset); collapsible icon, none (không có offcanvas: Figma không có).</li>
+          <li>variant flush, floating theo Figma (shadcn sidebar, floating, inset); collapsible icon, none, rail (không có offcanvas: Figma không có).</li>
           <li>Rút gọn: không có SidebarRail, SidebarInput, SidebarMenuSkeleton, SidebarGroupAction, SidebarGroupContent (nút của nhóm là action của SidebarGroupLabel).</li>
           <li>Mobile dùng Drawer của Healing (shadcn dùng Sheet). Rộng 280 và 68 theo biến Sidebar/width của Figma (shadcn 256 và 48).</li>
+          <li>Bấm liên kết trong ngăn kéo thì ngăn tự đóng (shadcn để mở, che mất trang vừa tới); ngăn kéo có nút X thấy được.</li>
           <li>Không lưu trạng thái vào cookie: dùng open, onOpenChange nếu cần nhớ.</li>
         </>
       }
@@ -203,8 +214,12 @@ export default function SidebarPage() {
         <>
           <li>Nút phụ (slot action) 24 thay vì 20 và nằm cạnh mục thay vì trong mục: vùng bấm 24, không chồng.</li>
           <li>Nav item surface là prop surface của Sidebar, đặt một lần cho cả thanh thay vì từng mục. showDot, chat, showIconTrailing: đặt Dot, icon trong children.</li>
-          <li>type dual-tier, workspace (rail và cột phụ) và .Nav featured card, .Nav account card là Blocks, dựng từ Sidebar.</li>
-          <li>Nav item (vertical), Nav item dropdown (menu mobile của Header navigation) không thuộc component này.</li>
+          <li>
+            type dual-tier, slim có cột phụ, workspace và .Nav featured card, .Nav account card là{" "}
+            <Link href="/blocks/sidebar">Blocks</Link>, dựng từ Sidebar.
+          </li>
+          <li>Nav item dropdown (menu mobile của Header navigation) ghép từ Collapsible và SidebarMenuButton, như nhóm con ở ví dụ đầu.</li>
+          <li>Danh sách dài hơn khung có vạch 1 px ở phía còn mục khuất; Figma chỉ vẽ danh sách vừa khung.</li>
           <li>Thu gọn: Figma slim chỉ có icon, logomark; code ẩn chữ bằng CSS nên logo cần tự đổi theo useSidebar().state.</li>
         </>
       }

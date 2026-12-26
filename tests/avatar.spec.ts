@@ -181,3 +181,49 @@ test("avatar: avatar kèm tên cao 36, 40, 48 như Figma Avatar label group", as
     .evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().height)))
   expect(h).toEqual([36, 40, 48])
 })
+
+test("avatar: ring là vành nền trang quanh ảnh tròn, ảnh lùi vào như shape rounded; dấu xác minh vẫn nằm trên đường chéo", async ({ page }) => {
+  await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
+  const read = (id: string) =>
+    page.locator(`section[aria-labelledby="${id}"] [data-slot=avatar][data-shape=circle]`).evaluateAll((els) =>
+      els.map((e) => {
+        const box = e.getBoundingClientRect()
+        const inner = e.querySelector("img, [data-slot=avatar-fallback]")!.getBoundingClientRect()
+        const badge = e.querySelector("[data-slot=avatar-badge]")?.getBoundingClientRect()
+        const { backgroundColor, boxShadow } = getComputedStyle(e)
+        return {
+          size: [box.width, inner.x - box.x, inner.width],
+          mark: badge?.width,
+          badge: badge && [(badge.x + badge.width / 2 - box.x) / box.width, (badge.y + badge.height / 2 - box.y) / box.height],
+          shadow: getComputedStyle(e, "::after").boxShadow,
+          background: backgroundColor,
+          line: boxShadow.includes(" 0px 0px 0px 1px"),
+        }
+      })
+    )
+  const profile = await read("profile")
+  // Figma Avatar profile photo 72, 96, 160: vành 3, 4, 6.
+  expect(profile.map((a) => a.size)).toEqual([
+    [72, 3, 66],
+    [96, 4, 88],
+    [160, 6, 148],
+  ])
+  // Dấu xác minh nhỏ hơn dấu của avatar thường cùng cỡ (32, 38.4, 64).
+  expect(profile.map((a) => a.mark)).toEqual([27, 33, 44])
+  // Bóng tăng theo cỡ: 72 không có bóng riêng, 96 shadow-xl, 160 shadow-2xl.
+  expect(new Set(profile.map((a) => a.shadow)).size).toBe(3)
+  const surface = await token(page, "--color-bg-primary")
+  for (const { badge, background, line } of profile) {
+    for (const at of badge!) expect(at).toBeCloseTo(0.8536, 2)
+    expect(background).toBe(surface)
+    expect(line).toBe(true)
+  }
+  // Không đặt ring thì ảnh phủ kín, không vành, không viền ngoài.
+  const plain = (await read("size")).slice(-3)
+  expect(plain.map((a) => [a.size, a.line])).toEqual([
+    [[72, 0, 72], false],
+    [[96, 0, 96], false],
+    [[160, 0, 160], false],
+  ])
+})

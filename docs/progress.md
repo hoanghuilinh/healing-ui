@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- `claude/ngang-shadcn`: đủ chức năng như shadcn. Drawer nhiều nấc cao và không chặn trang, Toast đi theo một việc đang chạy, Slider dọc, Calendar có số tuần và nội dung riêng trong ô ngày, Code block có tên tệp và dòng thêm, bớt, nổi bật, Attachment có đang tải lên, tải hỏng, mở xem trước; Figma CS-349. Bước kế tiếp: làm nốt vài phần Figma đã vẽ mà code chưa có (Page header có ảnh bìa, nút thay tệp của File upload, chú thích biểu đồ cuộn ngang, block thanh bên và thanh đầu ứng dụng), rồi soát lần cuối cả dự án (tốc độ trang docs, gói phụ thuộc, mã thừa, thử cài ở create-t3-app và React Router).
+- `claude/khop-figma`: làm nốt phần Figma đã vẽ mà code chưa có. Xong: Page header có ảnh bìa, ô tìm, canh giữa (kèm `ring` của Avatar); nút thay tệp của File upload; chú thích biểu đồ cuộn ngang. Còn: block cho sáu kiểu thanh bên và bốn kiểu thanh đầu ứng dụng, Figma CS-350. Bước kế tiếp: trang viết từ phải sang trái (class theo hướng chữ ở mọi component), rồi soát lần cuối cả dự án (tốc độ trang docs, gói phụ thuộc, mã thừa, thử cài ở create-t3-app và React Router).
 
 ## Chuỗi đã xong
 
+- 26/12/2026: #460 đủ chức năng như shadcn: Drawer nhiều nấc cao và không chặn trang, Toast đi theo một việc đang chạy, Slider dọc, Calendar có số tuần và nội dung riêng trong ô ngày, Code block có tên tệp và dòng thêm, bớt, nổi bật, Attachment có đang tải lên, tải hỏng, mở xem trước; Figma CS-349.
 - 26/12/2026: #459 độ bền của component: "hôm nay" theo máy người xem nên lịch không nhấp nháy khi tải trang, hàng nút của tin đi được bằng phím mũi tên, chạy đúng từ Safari 16.4, Chrome 120, Firefox 128, bấm nút bằng bàn phím không mất chỗ đang đứng, dữ liệu trống và trạng thái khoá đúng ở mọi component; Figma CS-348.
 - 26/12/2026: #458 docs chép vào là chạy (945 đoạn mã được biên dịch ở mỗi PR, nút "Xem mã" ở mỗi ví dụ), cài bằng một lệnh, bản Markdown và `llms.txt` cho trợ lý AI, đối chiếu lại với shadcn tháng 12/2026, mã registry biên dịch được với TypeScript chặt, README cho người ngoài.
 - 26/12/2026: #457 dùng trên điện thoại: chữ trong ô nhập 16 px trên máy cảm ứng, nội dung chờ rê chuột tới được bằng chạm, Date picker `presentation="auto"`, 31 block lấy lại nội dung trên điện thoại, `@healing-icons/react` 1.0.13; Figma CS-347.

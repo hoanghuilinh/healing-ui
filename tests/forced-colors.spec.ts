@@ -411,3 +411,73 @@ test("tương phản cao: nút chính bị khoá thôi tô màu, đang tải v�
   const fills = await Promise.all((await locked.all()).map(paint))
   expect(fills).toContain(await system(page, "GrayText"))
 })
+
+// Nền và bóng mất đi thì khung lồng nhau dễ kẻ hai viền sát nhau, trông như một viền đậm gấp đôi.
+test("tương phản cao: mỗi cạnh chỉ có một nét (Avatar vuông, hàng tab có nút cuộn, dải trên thẻ giá)", async ({
+  page,
+}) => {
+  /** Độ dày nét tối đầu tiên gặp trên một đoạn thẳng 1 px, tính bằng điểm ảnh. */
+  const firstLine = async (clip: {
+    x: number
+    y: number
+    width: number
+    height: number
+  }) => {
+    const png = (await page.screenshot({ clip })).toString("base64")
+    return page.evaluate(async (png) => {
+      const { data } = await window.readPixels(png)
+      const dark = Array.from(
+        { length: data.length / 4 },
+        (_, i) => data[i * 4] < 128
+      )
+      const start = dark.indexOf(true)
+      const end = dark.indexOf(false, start)
+      return start < 0 ? 0 : (end < 0 ? dark.length : end) - start
+    }, png)
+  }
+  /** Đưa vào giữa màn hình rồi đo khung, vì ảnh chỉ chụp được phần đang thấy. */
+  const place = async (target: Locator) => {
+    await target.evaluate((el) =>
+      el.scrollIntoView({ block: "center", behavior: "instant" })
+    )
+    return (await target.boundingBox())!
+  }
+  await forcedColors(page)
+
+  await page.goto("/docs/components/avatar")
+  await page.waitForLoadState("networkidle")
+  // Hàng đủ 11 cỡ, chỉ có chữ viết tắt: ảnh tải xong thì hàng khác đổi giữa chừng.
+  const squares = page
+    .locator("section[aria-labelledby=size]")
+    .locator("[data-slot=avatar][data-shape=rounded]")
+  await expect(squares).toHaveCount(11)
+  for (const square of await squares.all()) {
+    const { x, y, height } = await place(square)
+    const across = { x: x - 2, y: y + height / 2, width: 6, height: 1 }
+    expect(await firstLine(across)).toBe(1)
+  }
+
+  await page.goto("/review/tabs")
+  await page.waitForLoadState("networkidle")
+  for (const type of ["line", "line-filled-brand"]) {
+    const list = page.getByRole("tablist", { name: `Scroll ${type} md` })
+    const tab = list.getByRole("tab").nth(1)
+    await expect(tab).toHaveAttribute("aria-selected", "false")
+    const { x, y, width, height } = await place(tab)
+    const down = { x: x + width / 2, y: y + height - 3, width: 1, height: 8 }
+    expect(await firstLine(down), type).toBe(1)
+  }
+
+  await page.goto("/view/pricing-15")
+  await page.waitForLoadState("networkidle")
+  const band = page.getByText("Most popular plan", { exact: true })
+  const { x, y, height } = await place(band)
+  const middle = y + height / 2
+  const edges = {
+    top: { x: x + 40, y: y - 4, width: 1, height: 8 },
+    left: { x: x - 4, y: middle, width: 8, height: 1 },
+    bottom: { x: x + 40, y: y + height - 4, width: 1, height: 8 },
+  }
+  for (const [edge, clip] of Object.entries(edges))
+    expect(await firstLine(clip), edge).toBe(1)
+})

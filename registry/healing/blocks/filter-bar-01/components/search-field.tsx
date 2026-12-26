@@ -41,7 +41,7 @@ export function SearchField({
   React.useEffect(() => {
     if (!shortcut) return
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key.toLowerCase() !== "k") return
+      if (event.defaultPrevented || event.key.toLowerCase() !== "k") return
       if (!event.metaKey && !event.ctrlKey) return
       event.preventDefault()
       inputRef.current?.focus()

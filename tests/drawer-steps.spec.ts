@@ -85,6 +85,17 @@ async function swipe(from: Locator, dy: number, pause = 150) {
   await send("touchEnd")
 }
 
+/** Nhấn, nhả chuột trên nút rồi trình duyệt gửi `click` cho chính nút, dù Base UI đang giữ con trỏ. */
+const pressWithClick = (button: Locator) =>
+  button.evaluate((el) => {
+    const { x, y } = el.getBoundingClientRect()
+    const at = { bubbles: true, clientX: x + 18, clientY: y + 2 }
+    const mouse = { ...at, pointerType: "mouse", pointerId: 1 }
+    el.dispatchEvent(new PointerEvent("pointerdown", mouse))
+    el.dispatchEvent(new PointerEvent("pointerup", mouse))
+    el.dispatchEvent(new MouseEvent("click", at))
+  })
+
 test.describe("chuột và bàn phím", () => {
   test.use({ viewport: PHONE.viewport })
 
@@ -155,15 +166,7 @@ test.describe("chuột và bàn phím", () => {
     await expectHeight(drawer, 0.5 * SCREEN)
     await drag(step(drawer), -230)
     await expectHeight(drawer, 0.8 * SCREEN)
-    // Trình duyệt vẫn gửi `click` cho nút sau khi nhả chuột: chỉ tính là bấm một lần.
-    await step(drawer).evaluate((button) => {
-      const { x, y } = button.getBoundingClientRect()
-      const at = { bubbles: true, clientX: x + 18, clientY: y + 2 }
-      const mouse = { ...at, pointerType: "mouse", pointerId: 1 }
-      button.dispatchEvent(new PointerEvent("pointerdown", mouse))
-      button.dispatchEvent(new PointerEvent("pointerup", mouse))
-      button.dispatchEvent(new MouseEvent("click", at))
-    })
+    await pressWithClick(step(drawer))
     await expectHeight(drawer, 12 * REM)
     await settled(drawer)
     await expectHeight(drawer, 12 * REM)
@@ -284,7 +287,13 @@ test.describe("chuột và bàn phím", () => {
     await expectHeight(drawer, 0.5 * SCREEN)
     await drag(step(drawer), -300)
     await expectHeight(drawer, SCREEN - 69)
-    await expect(page.locator("[data-log]")).toHaveText("0.5:none 1:swipe")
+    const log = page.locator("[data-log]")
+    await expect(log).toHaveText("0.5:none 1:swipe")
+    // Trình duyệt vẫn gửi `click` cho nút sau khi nhả chuột: chỉ báo đổi nấc một lần.
+    await pressWithClick(step(drawer))
+    await expectHeight(drawer, 12 * REM)
+    await settled(drawer)
+    await expect(log).toHaveText("0.5:none 1:swipe 12rem:none")
 
     const locked = await open(page, "Giữ nguyên nấc")
     await step(locked).click()

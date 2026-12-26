@@ -30,7 +30,7 @@
 
 - Khung: padding đều `button-padding-icon-{size}` (6, 8, 8, 10, 12, 14), radius như Button cùng size (`button-radius-sm`, `md`, `md`, `lg`, `xl`, `xl`). Token đã có trong code (`--button-padding-icon-*`).
 - `icon`: 16 hoặc 20 px.
-- `Dot`, `Count badge`: định vị tuyệt đối ở lớp gốc, chồng góc phải trên icon; biến thể bật Clip content.
+- `Dot`, `Count badge`: định vị tuyệt đối ở lớp gốc, chồng góc phải trên icon. Số từ hai chữ số giãn sang phải, vượt mép nút chứ không bị cắt (26/12/2026).
 
 | size | Nút | Icon | Dot (x, y) | Count badge (x, y) |
 |---|---|---|---|---|
@@ -46,7 +46,7 @@ Quy luật: Dot lệch phải icon 2 px, lên trên 2 px (`right = pad - 2`, `to
 ## Figma đã xem
 
 - **FB-36 (trung bình):** phần `[Code]` cuối description còn tả style kẹo bóng cũ (token `--button-{role}-rim-top`, `gloss`, `lip`, fill bóng kính), mâu thuẫn với đoạn "Style nút (11/12/2026, thay kẹo bóng): … Không còn bóng kính" ngay trên. Dev đọc `[Code]` sẽ dựng sai. **Đã sửa CS-028** (12/12/2026): `[Code]` mới tả IconButton theo code. Chỉ sửa chữ.
-- **FB-37 (thấp, hỏi):** Count badge một chữ số vừa khít (2xs, xs, sm chạm mép phải nút; md, lg, xl cách 2, 4, 6 px). Số dài ("99+", rộng 28) giãn sang phải nên vượt mép nút ở mọi size (2xs vượt 12 px, xl 6 px) và bị Clip content cắt. **Đóng CS-028:** chấp nhận theo Figma (số dài hiếm trên nút); code neo mép trái, nút cắt tràn như Clip content.
+- **FB-37 (thấp, hỏi):** Count badge một chữ số vừa khít (2xs, xs, sm chạm mép phải nút; md, lg, xl cách 2, 4, 6 px). Số dài ("99+", rộng 28) giãn sang phải nên vượt mép nút ở mọi size (2xs vượt 12 px, xl 6 px) và bị Clip content cắt. CS-028 từng chấp nhận vì số dài hiếm trên nút. **Mở lại 26/12/2026:** thanh đầu ứng dụng có chuông 10 tin, số bị cắt mất nửa viên tròn. Code bỏ cắt tràn, vẫn neo mép trái. **Figma sửa ở CS-350 (27/12/2026):** kiểu có gờ, bóng, nền kính, mọi biến thể focused và size 2xs cần Clip content để vẽ đúng bóng, nên ở đó số neo mép phải và giãn sang trái, nằm trọn trong nút; kiểu phẳng còn lại tắt Clip content, số giãn sang phải như code.
 
 ## A11y
 
@@ -72,13 +72,15 @@ Tương phản `fg-quaternary` (neutral-500): 4,7:1 trên nền trắng, thấp 
 ## Khác Figma (code)
 
 - FB-38 (đã sửa CS-030): Figma bỏ viền, bóng ở tertiary-brand và tertiary danger khi hover, focused, active; code vốn theo Button nên không đổi.
-- FB-39 (đóng): ảnh chụp Figma không vẽ vòng focus ở secondary-subtle, tertiary dù effect style đúng; code có vòng focus.
+- Số từ hai chữ số: code giãn sang phải ở mọi kiểu (che icon ít nhất); Figma giãn sang trái ở các kiểu bật Clip content (FB-37, CS-350).
+- FB-39 (đã sửa CS-350): Figma không vẽ vòng focus ở secondary-subtle, tertiary, glass vì các biến thể đó tắt Clip content (Figma chỉ tính spread của bóng khi khung có nền và bật Clip content). Trước đây ghi nhầm là lỗi của ảnh chụp. Code vẫn có vòng focus như Button.
+- FB-202 (đã sửa CS-350): Figma bỏ viền, gờ sáng thừa ở secondary-subtle danger; code vốn theo Button nên không đổi.
 - Bật cả `dot` và `count`: code chỉ hiện số (Figma cho bật cả hai, chồng lên nhau).
 - Vị trí Dot, Count badge viết bằng `calc(var(--button-padding-icon-{size}) ± n)`; test `tests/icon-button.spec.ts` kiểm từng size khớp bảng trên.
 
 ## Lên Stable (17/12/2026)
 
-Trang so Figma và code 8 hàng và mục blur nền: https://claude.ai/artifact/41E4ZREtJSj1sn4y6BztCL. Khớp; lệch nhỏ: nền secondary-subtle danger bên code nhạt hơn một chút; ảnh chụp Figma không vẽ vòng focus ở secondary-subtle, tertiary (FB-39 đóng). Claude tự duyệt theo A13.
+Trang so Figma và code 8 hàng và mục blur nền: https://claude.ai/artifact/41E4ZREtJSj1sn4y6BztCL. Khớp; lệch nhỏ: nền secondary-subtle danger bên code nhạt hơn một chút; Figma không vẽ vòng focus ở secondary-subtle, tertiary (FB-39, sửa ở CS-350). Claude tự duyệt theo A13.
 
 ## Lên Stable (17/12/2026)
 

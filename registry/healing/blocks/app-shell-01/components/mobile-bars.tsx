@@ -13,6 +13,12 @@ import {
 } from "@healing-icons/react"
 
 import type { PageAction } from "@/registry/healing/blocks/app-shell-01/components/page-actions"
+import { useSearchTrigger } from "@/registry/healing/blocks/sidebar-01/components/app-search"
+import {
+  HOME_PATH,
+  NOTIFICATIONS,
+  SETTINGS,
+} from "@/registry/healing/blocks/sidebar-01/components/nav-items"
 import { AppBar } from "@/registry/healing/ui/app-bar"
 import { Badge } from "@/registry/healing/ui/badge"
 import { IconButton } from "@/registry/healing/ui/icon-button"
@@ -60,12 +66,13 @@ export function MobileAppBar({
           accessibleLabel="Open menu"
           aria-expanded={openMobile}
           onClick={toggleSidebar}
-          className="-ml-xl"
+          className="-ms-xl"
         />
       }
       trailing={
         <>
           <IconButton
+            {...useSearchTrigger()}
             size="lg"
             hierarchy="tertiary"
             icon={<MagnifierIcon />}
@@ -93,14 +100,14 @@ export function MobileAppBar({
                   </MenuItem>
                 ))}
               {actions.length > 0 ? <MenuSeparator /> : null}
-              <MenuItem>
+              <MenuItem render={<a href={NOTIFICATIONS.href} />}>
                 <BellIcon aria-hidden />
                 Notifications
-                <Badge size="sm" color="error" className="ml-auto">
-                  New
+                <Badge size="sm" color="error" className="ms-auto">
+                  {NOTIFICATIONS.count} new
                 </Badge>
               </MenuItem>
-              <MenuItem>
+              <MenuItem render={<a href="#/support" />}>
                 <CircleQuestionIcon aria-hidden />
                 Help
               </MenuItem>
@@ -113,10 +120,10 @@ export function MobileAppBar({
 }
 
 const TABS = [
-  { label: "Home", icon: <House2Icon /> },
-  { label: "Dashboard", icon: <ChartColumnIcon /> },
-  { label: "Reports", icon: <ChartPieIcon /> },
-  { label: "Settings", icon: <GearIcon /> },
+  { label: "Home", href: "#/home", icon: <House2Icon /> },
+  { label: "Dashboard", href: HOME_PATH, icon: <ChartColumnIcon /> },
+  { label: "Reports", href: "#/reports", icon: <ChartPieIcon /> },
+  { label: "Settings", href: SETTINGS.href, icon: <GearIcon /> },
 ] as const
 
 export type AppTab = (typeof TABS)[number]["label"]
@@ -133,7 +140,7 @@ export function MobileTabBar({ current, className }: MobileTabBarProps) {
       {TABS.map((tab) => (
         <TabBarItem
           key={tab.label}
-          href={`#${tab.label.toLowerCase()}`}
+          href={tab.href}
           icon={tab.icon}
           label={tab.label}
           selected={tab.label === current}

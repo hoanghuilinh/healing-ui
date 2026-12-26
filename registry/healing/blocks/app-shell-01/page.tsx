@@ -28,7 +28,7 @@ const ACTIONS = [
 export default function Page() {
   return (
     <AppShell
-      current="Healing UI"
+      current="#/projects/healing-ui"
       tab="Home"
       trail={["Home", "Projects", "Healing UI"]}
       page="Settings"

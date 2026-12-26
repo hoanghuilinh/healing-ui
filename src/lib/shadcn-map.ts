@@ -834,7 +834,7 @@ export const NAVIGATION_MENU_SHADCN_MAP: readonly ShadcnMapRow[] = [
   [
     "<NavigationMenu>",
     '<NavigationMenu variant="app">',
-    "Thêm variant app, website theo hai bộ nút Figma",
+    "Thêm variant app, website theo hai bộ nút Figma, line cho hàng liên kết trông như tab",
   ],
   [
     '<NavigationMenuLink render={<Link href="/" />} className={navigationMenuTriggerStyle()}>',
@@ -2100,7 +2100,7 @@ export const ATTACHMENT_SHADCN_MAP: readonly ShadcnMapRow[] = [
 export const PAGE_HEADER_SHADCN_MAP: readonly ShadcnMapRow[] = [
   [
     "(không có)",
-    "<PageHeader title description breadcrumb avatar actions divider />",
+    "<PageHeader title description breadcrumb avatar cover align actions search divider />",
     "đầu trang ứng dụng theo Figma Page header",
   ],
   [

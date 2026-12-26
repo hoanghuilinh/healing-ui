@@ -245,6 +245,7 @@ function ChartLegendContent({
   hidden,
   onToggle,
   orientation,
+  scrollButtons,
 }: ChartLegendContentProps) {
   const { config } = useChart()
   const items = (payload ?? [])
@@ -265,6 +266,7 @@ function ChartLegendContent({
       hidden={hidden}
       onToggle={onToggle}
       orientation={orientation}
+      scrollButtons={scrollButtons}
       className={cn(
         "justify-center",
         verticalAlign === "top" ? "pb-md" : "pt-md",

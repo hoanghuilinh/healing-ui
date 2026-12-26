@@ -7,6 +7,7 @@ import { ChevronLeftIcon, ChevronRightIcon } from "@healing-icons/react"
 import { InlineText, ONE_LINE } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { smoothScroll } from "@/registry/healing/lib/media-query"
+import { scrollRow, showInRow, useRowEdges } from "@/registry/healing/lib/scroll-row"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonUtility } from "@/registry/healing/ui/button-utility"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/registry/healing/ui/select"
@@ -153,56 +154,21 @@ function TabsList({
   // Bật, tắt nút cuộn thì hàng tab dựng lại thành phần tử mới: trỏ lại ref của nơi dùng.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   React.useImperativeHandle(ref, () => own.current!, [scroll])
-  // overflow null: chưa đo (HTML từ máy chủ). Khi đó vẫn cho cuộn, để trang không tràn trước khi JavaScript chạy.
-  const [edge, setEdge] = React.useState<{ overflow: boolean | null; start: boolean; end: boolean }>({
-    overflow: null,
-    start: true,
-    end: true,
-  })
+  const edge = useRowEdges(own, horizontal, children)
   const scrolls = horizontal && edge.overflow !== false
   const value = React.useMemo(() => ({ type, size, orientation, scrolls }), [type, size, orientation, scrolls])
-  React.useEffect(() => {
-    const el = own.current
-    if (!horizontal || !el) return
-    const update = () => {
-      const max = el.scrollWidth - el.clientWidth
-      const left = Math.abs(el.scrollLeft)
-      const next = { overflow: max > 1, start: left <= 1, end: left >= max - 1 }
-      setEdge((prev) => (prev.overflow === next.overflow && prev.start === next.start && prev.end === next.end ? prev : next))
-    }
-    // Theo dõi cả từng tab: chữ, số đếm đổi thì bề rộng hàng đổi mà khung không đổi.
-    const ro = new ResizeObserver(update)
-    ro.observe(el)
-    for (const tab of el.children) ro.observe(tab)
-    el.addEventListener("scroll", update, { passive: true })
-    return () => {
-      ro.disconnect()
-      el.removeEventListener("scroll", update)
-    }
-  }, [horizontal, children])
   // Tab đang chọn khuất ngoài khung (mở trang ở tab cuối trên điện thoại, thu hẹp cửa sổ): cuộn hàng tới đó, không cuộn trang.
-  // Chỉ cuộn êm khi người dùng vừa đổi tab.
+  // Đo xong thì hai nút cuộn hiện ra và hàng hẹp lại, nên phải cuộn lại lần nữa. Chỉ cuộn êm khi người dùng vừa đổi tab.
   const seen = React.useRef(selected)
   React.useEffect(() => {
     const el = own.current
     const tab = el?.querySelector<HTMLElement>("[data-slot=tabs-trigger][data-active]")
     const behavior = seen.current === selected ? "instant" : smoothScroll()
     seen.current = selected
-    if (!horizontal || !el || !tab || el.scrollWidth <= el.clientWidth) return
-    const start = tab.offsetLeft - 4
-    const end = tab.offsetLeft + tab.offsetWidth + 4 - el.clientWidth
-    if (el.scrollLeft > start) el.scrollTo({ left: start, behavior })
-    else if (el.scrollLeft < end) el.scrollTo({ left: end, behavior })
-  }, [horizontal, selected, scrolls])
+    if (horizontal && el && tab && el.scrollWidth > el.clientWidth) showInRow(el, tab, behavior)
+  }, [horizontal, selected, edge.overflow])
   // Không đặt scroll-behavior: smooth cho cả khung: đi bằng phím mũi tên, Base UI cuộn tab vào khung rồi mới focus, và
   // trình duyệt huỷ chuyển động đang chạy khi tab đã lộ một phần, nên tab đang focus vẫn khuất.
-  const by = (dir: -1 | 1) => {
-    const el = own.current!
-    const step = el.clientWidth * 0.8
-    const rest = dir < 0 ? el.scrollLeft : el.scrollWidth - el.clientWidth - el.scrollLeft
-    // Phần còn lại quá ngắn thì cuộn hết, khỏi phải bấm thêm một lần chỉ để thấy vài px.
-    el.scrollBy({ left: dir * (rest < el.clientWidth ? rest : step), behavior: smoothScroll() })
-  }
   const lineFamily = isLine(type) || isFilled(type)
   const list = (
     <TabsPrimitive.List
@@ -224,7 +190,7 @@ function TabsList({
         // Rãnh ở khung ngoài: hàng tab vẫn cần 4 px quanh tab, vì khung cuộn cắt bóng và vòng focus của tab.
         scroll && type === "track" && "-m-xs p-xs",
         // Hàng cuộn: đường kẻ nằm ở khung ngoài để chạy dưới cả nút cuộn như Figma.
-        scroll && lineFamily && "shadow-none",
+        scroll && lineFamily && "shadow-none forced-colors:border-b-0",
         className
       )}
       {...props}
@@ -247,11 +213,11 @@ function TabsList({
           size="xs"
           hierarchy="tertiary"
           tabIndex={-1}
-          className="-my-xs"
+          className="-my-xs rtl:-scale-x-100"
           icon={dir < 0 ? <ChevronLeftIcon /> : <ChevronRightIcon />}
           accessibleLabel={dir < 0 ? (scrollLabels?.[0] ?? labels.scrollLeft) : (scrollLabels?.[1] ?? labels.scrollRight)}
           disabled={dir < 0 ? edge.start : edge.end}
-          onClick={() => by(dir)}
+          onClick={() => scrollRow(own.current!, dir)}
         />
       </span>
     ) : null
@@ -316,11 +282,11 @@ const BOX: Record<TabsSize, string> = {
   md: "h-9 px-xl text-sm [&_svg]:size-4",
   lg: "h-10 px-xl text-md [&_svg]:size-5",
 }
-// line: gạch dưới 2 px, padding trên 4, dưới 8 (sm) hoặc 12.
+// line: gạch dưới 2 px, padding trên 4, dưới 8 (sm) hoặc 12 đã gồm cả gạch.
 const LINE_BOX: Record<TabsSize, string> = {
-  sm: "h-8 px-sm pt-xs pb-md text-sm [&_svg]:size-4",
-  md: "h-9 px-xs pt-xs pb-xl text-sm [&_svg]:size-4",
-  lg: "h-10 px-xs pt-xs pb-xl text-md [&_svg]:size-5",
+  sm: "h-8 px-sm pt-xs pb-sm text-sm [&_svg]:size-4",
+  md: "h-9 px-xs pt-xs pb-lg text-sm [&_svg]:size-4",
+  lg: "h-10 px-xs pt-xs pb-lg text-md [&_svg]:size-5",
 }
 // line dọc: gạch trái 2 px; cao 20, 24, 32.
 const LINE_V_BOX: Record<TabsSize, string> = {

@@ -26,3 +26,7 @@ Có chữ: sm cách 8, md, lg cách 12; nhãn và mô tả cùng cỡ Text sm, m
 | 8 | Vùng bấm | | sm cao 20 cần ngoại lệ 24 px | Vùng bấm vô hình rộng thêm 2 px mỗi phía (24 px với sm). |
 | 9 | Núm lg | | lg không có bóng (sm, md shadow-sm) | Code để shadow-sm cả ba cỡ; Figma đã thêm bóng cho lg (FB-64, CS-330). |
 | 10 | Hiệu ứng | trượt | không mô tả | Núm trượt 150 ms; tắt khi prefers-reduced-motion. |
+
+## Giữ focus (26/12/2026, Claude tự duyệt theo A13)
+
+- Như [Checkbox](checkbox.md): công tắc bị khoá trong lúc lưu thì focus ở lại, công tắc biến mất thì focus sang điểm dừng gần nhất (`useKeepFocus`).

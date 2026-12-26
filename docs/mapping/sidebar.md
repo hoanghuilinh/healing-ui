@@ -10,18 +10,18 @@ Claude tự duyệt theo A13 (17/12/2026). Nguồn: Figma Sidebar (18273:24635),
 | `type` simple | SidebarContent + SidebarMenu |
 | `type` sections-dividers | `SidebarSeparator` giữa các nhóm |
 | `type` sections-subheadings | `SidebarGroup` + `SidebarGroupLabel` |
-| `type` slim, `showCollapse` | `collapsible="icon"` (mặc định), `SidebarTrigger`; thu gọn còn 68 |
-| `open` (dual-tier, slim: cột phụ) | không là prop: cột phụ là một `Sidebar` nữa cạnh rail `SidebarRailButton`, dựng thành Blocks (dual-tier, workspace) |
-| `breakpoint` mobile, `open` | dưới 768 px tự thành Drawer trái; `SidebarTrigger` mở. `SidebarProvider drawerBelow="desktop"`: dưới 1024 px |
+| `type` slim, `showCollapse` | `collapsible="icon"` (mặc định), `SidebarTrigger`; thu gọn còn 68. Luôn là cột icon như `type` slim: `collapsible="rail"` |
+| `open` (dual-tier, slim: cột phụ) | `open` của `SidebarProvider`: cột phụ là một `nav` đặt cạnh `Sidebar`. Block sidebar-02 (dual-tier), sidebar-05 (slim); `type` workspace là sidebar-06 |
+| `breakpoint` mobile, `open` | dưới 768 px tự thành Drawer trái, nút X trên lớp phủ; `SidebarTrigger` mở. `SidebarProvider drawerBelow="desktop"`: dưới 1024 px |
 | slot items, footerItems | `SidebarContent`, `SidebarFooter` |
-| .Nav featured card, .Nav account card | Blocks (đặt trong SidebarFooter) |
+| .Nav featured card, .Nav account card | block sidebar-card-01 đến 13; `AccountCard` của sidebar-01 (đặt trong SidebarFooter) |
 | Nav item `current` | `SidebarMenuButton isActive` (aria-current trên liên kết) |
 | Nav item `size` sm · md | `size` sm 32 · md 36 (mặc định md) |
 | Nav item `iconOnly` | tự khi thu gọn: 36 × 36, tooltip bên phải |
 | Nav item `showBadge` | `SidebarMenuBadge` |
 | Nav item `showIconTrailing` (chevron) | icon trong children (ví dụ ChevronDownIcon xoay khi Collapsible mở) |
 | Nav item `showAction`, slot action | `SidebarMenuAction` (3xs 24, cạnh mục; Figma cũng 24 từ CS-338, FB-75) |
-| Nav item `surface` white · gray · gray-lighter | `Sidebar surface`, đặt một lần cho cả thanh |
+| Nav item `surface` white · gray · gray-lighter | `Sidebar surface`, đặt một lần cho cả thanh; danh sách đứng ngoài Sidebar: `SidebarMenu surface` |
 | Nav item `showDot`, `chat` | `Dot` trong children, trước icon |
 | Nav sub item `current`, `size`, `showBadge` | `SidebarMenuSubButton isActive`, `size`, badge trong children |
 | Nav section header `label`, `showAction` | `SidebarGroupLabel` children, `action` |
@@ -31,17 +31,19 @@ Claude tự duyệt theo A13 (17/12/2026). Nguồn: Figma Sidebar (18273:24635),
 | Phần | Giá trị |
 |---|---|
 | Thanh | rộng 280 (Sidebar/width), thu gọn 68 (width-slim); flush: bg-primary, viền phải border-secondary; floating: lùi 4 ở trái, trên, dưới (sát phải, phần nội dung tự có đệm), bo radius-xl, viền border-secondary, shadow-xs |
-| Header | đệm 20, khe 20; thu gọn đệm ngang 12 |
-| Content, Footer | đệm ngang 16 (thu gọn 12); Footer đệm dưới 16, khe 12; mục cách 2 |
+| Header | đệm 20, khe 20; thu gọn đệm ngang 12, khe 12; ngăn kéo đệm ngang, trên 16 |
+| Content | đệm ngang 16 (thu gọn 12); mục cách 2; vạch ngăn cách hai bên 8, lùi vào mỗi bên 4; nhóm có tên cách nhau 20 (ngăn kéo 12); cao ít nhất 160 |
+| Footer | đệm trên 12, ngang 16, dưới 20, khe 12; thu gọn đệm ngang 12, dưới 16; ngăn kéo dưới 16 |
+| Nút X của ngăn kéo | 36, cách mép trên 10, mép phải màn hình 12: đúng chỗ nút mở ở đầu trang điện thoại |
 | Nav item | cao 36 (sm 32), đệm 8, khe 8, bo radius-md; icon 20 fg-quaternary (hover fg-quaternary-hover); Text sm Medium text-secondary; hover bg-primary-hover, chữ text-secondary-hover; current bg-secondary (trỏ bg-secondary-hover), Semibold text-primary. Màu theo surface: mục 24/12/2026 bên dưới |
 | Nav sub item | đường dẫn 1 px border-secondary ở x 18 (giữa icon cha); current 2 px fg-brand-primary; nội dung từ x 28, đệm 8, chữ thẳng cột với nhãn cha (x 36) |
 | Nav section header | cao 28, đệm 8 / 8 / 4, Text xs Semibold text-tertiary |
 
 ## Khác shadcn
 
-- variant flush, floating (shadcn sidebar, floating, inset); collapsible icon, none.
+- variant flush, floating (shadcn sidebar, floating, inset); collapsible icon, none, rail.
 - Rút gọn: không có SidebarRail, SidebarInput, SidebarMenuSkeleton, SidebarGroupAction, SidebarGroupContent.
-- Mobile là Drawer của Healing; rộng 280 và 68 theo Figma.
+- Mobile là Drawer của Healing; rộng 280 và 68 theo Figma. Ngăn kéo có nút X và tự đóng khi bấm một liên kết: shadcn để mở, trang vừa tới nằm khuất phía sau.
 - Không dùng cookie lưu trạng thái.
 
 ## Lên Stable (17/12/2026)
@@ -67,7 +69,7 @@ Style icon-active trong Figma trước đây không đổi gì khi hover; CS-145
 
 ## Nav item dropdown (17/12/2026)
 
-[Nav item dropdown 1152:90366](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1152-90366) (open, current, state) là một Nav item làm nút mở và danh sách Nav item bên dưới, dùng trong menu mobile của Header navigation (Blocks). Code ghép: `Collapsible` chứa `SidebarMenuButton` làm `CollapsibleTrigger` (aria-expanded, aria-controls có sẵn), `CollapsibleContent` là `SidebarMenu` các `SidebarMenuButton` (như ví dụ nhóm con ở trang Sidebar). Không tách component vì không có hành vi riêng. Figma CS-146.
+[Nav item dropdown 1152:90366](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1152-90366) (open, current, state) là một Nav item làm nút mở và danh sách Nav item bên dưới, dùng trong menu mobile của Header navigation (block app-header-01 đến 04). Code ghép: `Collapsible` chứa `SidebarMenuButton` làm `CollapsibleTrigger` (aria-expanded, aria-controls có sẵn), `CollapsibleContent` là `SidebarMenu` các `SidebarMenuButton` (như ví dụ nhóm con ở trang Sidebar). Không tách component vì không có hành vi riêng. Figma CS-146.
 
 ## Viền focus (23/12/2026)
 
@@ -97,3 +99,23 @@ Claude tự duyệt theo A13. Figma đặt `surface` ở từng Nav item; code �
 
 - Nhãn dài có dấu ba chấm kể cả khi sau nó còn huy hiệu, mũi tên. Trước đó chỉ phần tử cuối được cắt nên nhãn đẩy huy hiệu ra ngoài.
 - `SidebarMenuBadge` đặt cạnh `SidebarMenuButton` như shadcn cũng đúng chỗ (nổi ở cuối dòng); đặt trong nút vẫn là cách chính.
+
+## Khớp nốt với Figma, màn thấp, ngăn kéo (26/12/2026, Claude tự duyệt theo A13)
+
+Làm cùng block sidebar-01 đến 06. Đo từng phần của sáu `type`, cả `style` floating, cạnh Figma.
+
+- **Cột icon** `collapsible="rail"`: Figma `type` slim trên máy tính lúc nào cũng là cột 68, `open` chỉ mở cột phụ. Với `icon`, Ctrl B lại mở chính thanh ra 280.
+- **Ctrl B đã có nơi khác dùng thì bỏ qua** (`event.defaultPrevented`): Rich text editor in đậm bằng đúng phím này, trước đó vừa in đậm vừa thu thanh. Shadcn cũng vướng vì nghe phím trên cả trang. Ô tìm ⌘K của block theo cùng luật; phím bấm trong menu mở từ cột phụ là của menu nên cột không đóng dưới chân menu.
+- **Tooltip** đi theo thanh đang chứa mục, không theo trạng thái chung: `collapsible="none"` mà bấm Ctrl B thì tên mục vẫn thấy trên thanh, tooltip là thừa.
+- **Ngăn kéo**: nút X trên lớp phủ như Figma (`breakpoint` mobile, `open`), đúng chỗ nút mở nên ngón tay không phải đi đâu. Bấm một liên kết thì đóng; bấm kèm Ctrl, ⌘, Shift hay liên kết mở tab mới thì ở lại.
+- **Màn thấp** (cao từ 640 px trở xuống: điện thoại xoay ngang, phóng to 400%): cả thanh cùng cuộn. Trước đó đầu và chân chiếm hết chỗ, danh sách còn 8 px và chân thanh nằm ngoài màn. Màn cao hơn thì danh sách giữ ít nhất 160.
+- **Vạch báo còn mục khuất**: 1 px border-secondary ở mép trên, mép dưới danh sách, vẽ bằng bốn lớp nền (`background-attachment` local và scroll) nên không cần JavaScript. Safari trước 15.4 trên iPhone không có thì chỉ mất vạch. Chế độ tương phản cao không vẽ.
+- **Số đếm** là Count badge md gray soft như Figma (trước đó cao 20 nhưng khác màu).
+- **Mục là một người** (Nav item có ảnh): thu gọn vẫn thấy ảnh đại diện, chữ và huy hiệu ẩn.
+- `SidebarMenu surface` cho danh sách đứng ngoài Sidebar: cột phụ của bản floating nằm trên nền xám.
+
+**Khác Figma**, giữ như code:
+
+- Bản floating: thẻ luôn rộng 276 (280 trừ 4 lùi mép trái). Figma vẽ 276 khi cột phụ đóng nhưng 280 khi cột mở và ở type workspace; làm theo thì thẻ giật 4 px mỗi lần mở cột.
+- Menu tài khoản không vẽ phím tắt (Figma ghi ⇧⌘P, ⌘,): block chưa có phím đó, vẽ ra mà bấm không chạy thì sai.
+- Vạch báo còn mục khuất, và danh sách giữ ít nhất 160: Figma vẽ hình tĩnh nên không có.

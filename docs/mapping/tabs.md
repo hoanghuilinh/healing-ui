@@ -65,3 +65,10 @@ Tab divider (TabsSeparator) Stable, Claude tự duyệt theo A13. Trang so 3 c�
 - Đi bằng phím mũi tên: tab đang focus luôn nằm trọn trong khung. Trước đó khung có `scroll-behavior: smooth`: Base UI cuộn rồi mới focus, trình duyệt thấy tab đã lộ hơn 32 px nên huỷ chuyển động, tab vẫn khuất (đo được tới 114 px). Nay chỉ cuộn êm khi bấm nút cuộn và khi đổi tab.
 - Bấm nút cuộn mà phần còn lại ngắn hơn một khung thì cuộn tới hết, khỏi bấm thêm một lần để thấy vài px cuối.
 - Tab dọc trong khung hẹp nhường ít nhất một phần ba khung cho nội dung, chữ tab có dấu ba chấm.
+
+## Hướng chữ, chữ của kiểu line, tab ở cuối hàng (26/12/2026, Claude tự duyệt theo A13)
+
+- Trang viết từ phải sang trái: hai nút cuộn đi đúng hướng, mũi tên quay đúng chiều. Trước đó bấm không cuộn, vì `scrollLeft` ở đó là số âm.
+- Kiểu `line`: chữ xuống 1 px cho đúng Figma ở cả ba cỡ. Nét gạch dưới dày 2 px là một phần của tab, nên đệm dưới phải bớt đúng 2.
+- Mở trang ở tab cuối: hai nút hiện sau khi đo và làm hàng hẹp lại, nên tab được cuộn vào khung thêm một lần lúc nút hiện. Trước đó tab bị khuất 72 px.
+- Tương phản cao: hàng có nút cuộn chỉ kẻ một đường (khung ngoài). Nét của tab đang chọn vẫn dày hơn để nhận ra.

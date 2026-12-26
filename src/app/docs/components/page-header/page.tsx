@@ -5,7 +5,7 @@ import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { PAGE_HEADER_SHADCN_MAP } from "@/lib/shadcn-map"
-import { Avatar, AvatarFallback } from "@/registry/healing/ui/avatar"
+import { Avatar, AvatarBadge, AvatarFallback, AvatarImage } from "@/registry/healing/ui/avatar"
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/registry/healing/ui/breadcrumb"
 import { Button } from "@/registry/healing/ui/button"
 import { ButtonGroup, ButtonGroupItem } from "@/registry/healing/ui/button-group"
@@ -22,8 +22,11 @@ const PROPS_PAGE = [
   ["title", "tiêu đề trang (h1, Text xl Semibold)", ""],
   ["description", "mô tả (Text md text-tertiary); style avatar là email", ""],
   ["breadcrumb", "Breadcrumb trên tiêu đề; màn hẹp thường là Link xs gray quay lại", ""],
-  ["avatar", "Avatar 2xl trước tiêu đề (Figma style avatar)", ""],
-  ["actions", "nút Button sm (tối đa 4) hoặc ô tìm; dưới 768 px xuống dưới chữ", ""],
+  ["avatar", "Avatar 2xl trước tiêu đề (Figma style avatar); có cover hoặc align center thì đứng riêng, dùng Avatar 6xl ring", ""],
+  ["cover", "ảnh bìa cao 240 (dưới 768 px là 160): img, Image của Next, hoặc khối có nền; nút đặt sau phần tử đầu tự chọn chỗ bằng absolute", ""],
+  ["align", "start · center (avatar, chữ, nút, ô tìm xếp dọc ở giữa)", "start"],
+  ["actions", "nút Button sm (tối đa 4); dưới 768 px xuống dưới chữ", ""],
+  ["search", "ô tìm sau nhóm nút: rộng 280, dưới 768 px rộng hết hàng", ""],
   ["divider", "kẻ dưới border-secondary", "true"],
   ["titleAs", "h1 · h2 · div", "h1"],
 ] as const
@@ -51,11 +54,13 @@ import { PageHeader, SectionHeader } from "@/components/ui/page-header"
   description="Gửi lại hoặc huỷ lời mời."
 />`
 
-const COMPOSITION = `PageHeader
+const COMPOSITION = `PageHeader (align)
+├── cover
 ├── breadcrumb
 ├── avatar
 ├── tiêu đề (h1) và mô tả
-└── actions
+├── actions
+└── search
 
 SectionHeader (size)
 ├── tiêu đề (h2) và mô tả
@@ -87,7 +92,7 @@ export default function PageHeaderPage() {
       description={
         <p>
           Đầu trang ứng dụng (PageHeader, h1) và đầu một khối trong trang (SectionHeader, h2): tiêu đề, mô tả, nút hành động,
-          breadcrumb, menu, tabs và kẻ dưới. Dưới 768 px nút xuống dưới chữ.
+          breadcrumb, ảnh bìa, ô tìm, menu, tabs và kẻ dưới. Dưới 768 px nút xuống dưới chữ.
         </p>
       }
       usage={CODE}
@@ -97,12 +102,13 @@ export default function PageHeaderPage() {
           <li>Mỗi trang một PageHeader chứa h1; SectionHeader là h2 (titleAs đổi cấp khi lồng sâu hơn). Thứ tự heading không nhảy cấp.</li>
           <li>Breadcrumb, Tabs, Menu trong header theo luật của chúng; nút ba chấm cần accessibleLabel nói rõ khối (Thêm thao tác cho Lời mời).</li>
           <li>Ô tìm có aria-label; nút hành động có tên rõ.</li>
+          <li>Ảnh bìa chỉ để trang trí và ảnh hồ sơ đứng cạnh tên thì để alt rỗng: tên đã đọc ở tiêu đề.</li>
         </>
       }
       comparison={<ComparisonList current="page-header" items={COMPARE} />}
       examples={
         <>
-          <Section level={3} id="page" title="Page header" note="style simple: breadcrumb, tiêu đề, mô tả, nút. style avatar: Avatar 2xl, email. Ô tìm thay nhóm nút (showSearch). Màn hẹp: breadcrumb thành Link quay lại.">
+          <Section level={3} id="page" title="Page header" note="style simple: breadcrumb, tiêu đề, mô tả, nút. style avatar: Avatar 2xl, email. Ô tìm ở search (showSearch), đứng sau nhóm nút. Màn hẹp: breadcrumb thành Link quay lại.">
             <div className="flex w-full flex-col gap-6xl">
               <PageHeader
                 titleAs="div"
@@ -138,7 +144,7 @@ export default function PageHeaderPage() {
                 }
                 title="Hoàng Linh"
                 description="linh@healing.vn"
-                actions={SEARCH("Tìm trong hồ sơ")}
+                search={SEARCH("Tìm trong hồ sơ")}
               />
               <div className="w-full max-w-[393px]">
                 <PageHeader
@@ -152,6 +158,57 @@ export default function PageHeaderPage() {
                   title="Thành viên"
                   description="Quản lý người trong nhóm và quyền của họ."
                   actions={<Button size="sm">Mời thành viên</Button>}
+                />
+              </div>
+            </div>
+          </Section>
+          <Section level={3} id="cover" title="Ảnh bìa" note='cover là ảnh bìa trên cùng (Figma style banner-*): 240, dưới 768 px là 160. Avatar 6xl ring đè lên ảnh bìa, dưới 768 px tự về 96. align="center" xếp mọi thứ ở giữa. Header tự chừa lề hai bên nên đặt sát mép vùng nội dung, không nằm trong phần đệm của trang.'>
+            <div className="flex w-full flex-col gap-6xl">
+              <div className="rounded-2xl border border-secondary">
+                <PageHeader
+                  titleAs="div"
+                  divider={false}
+                  className="pb-4xl"
+                  // eslint-disable-next-line @next/next/no-img-element -- ảnh mẫu svg tĩnh
+                  cover={<img src="/examples/landscape.svg" alt="" />}
+                  avatar={
+                    <Avatar size="6xl" ring>
+                      <AvatarImage src="/examples/avatar-2.svg" alt="" />
+                      <AvatarFallback>LH</AvatarFallback>
+                      <AvatarBadge status="verified" />
+                    </Avatar>
+                  }
+                  title="Lan Hương"
+                  description="Nhà thiết kế sản phẩm, Đà Nẵng"
+                  actions={
+                    <>
+                      <Button size="sm" hierarchy="secondary">Nhắn tin</Button>
+                      <Button size="sm">Theo dõi</Button>
+                    </>
+                  }
+                />
+              </div>
+              <div className="rounded-2xl border border-secondary">
+                <PageHeader
+                  titleAs="div"
+                  align="center"
+                  divider={false}
+                  className="pb-4xl"
+                  cover={<div style={{ backgroundImage: "var(--gradient-brand-800-600-45deg)" }} />}
+                  avatar={
+                    <Avatar size="6xl" shape="rounded">
+                      <AvatarFallback placeholder="company" />
+                    </Avatar>
+                  }
+                  title="Xưởng gốm Nắng"
+                  description="Lớp làm gốm cuối tuần, 248 thành viên."
+                  actions={
+                    <>
+                      <Button size="sm" hierarchy="secondary">Cài đặt</Button>
+                      <Button size="sm" iconLeading={<PlusIcon />}>Mời thành viên</Button>
+                    </>
+                  }
+                  search={SEARCH("Tìm thành viên")}
                 />
               </div>
             </div>
@@ -219,7 +276,7 @@ export default function PageHeaderPage() {
         <>
           <li>Page header và Section header chung một file (cùng khung, khác cấp heading và cỡ chữ).</li>
           <li>breakpoint desktop, mobile tự đổi theo màn (768 px); không là prop.</li>
-          <li>Page header style banner-* (ảnh bìa) để Blocks. showBreadcrumbs, showActions, showSearch, showTabs là có hay không slot tương ứng.</li>
+          <li>style avatar, banner-avatar, banner-avatar-centered, banner-simple, banner-simple-centered không là prop: do có avatar, cover hay không và align quyết định. showBreadcrumbs, showActions, showSearch, showTabs là có hay không slot tương ứng.</li>
         </>
       }
     />

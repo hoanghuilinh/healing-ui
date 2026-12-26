@@ -96,6 +96,10 @@ export default function TimeSlotPickerPage() {
             Giờ đã kín là radio disabled, đọc thêm &quot;unavailable&quot;.
           </li>
           <li>
+            Ngày không có giờ nào hiện dòng &quot;No times available&quot; (role
+            status): đổi sang ngày đó thì trình đọc màn hình nói ra.
+          </li>
+          <li>
             Ngày trong dải tuần là nút aria-pressed; hôm nay
             aria-current=&quot;date&quot;; chấm còn giờ có chữ ẩn &quot;slots
             available&quot;.

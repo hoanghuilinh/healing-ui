@@ -3,6 +3,7 @@ import type { Metadata } from "next"
 import {
   ChartColorDemo,
   ChartComposeDemo,
+  ChartLegendDemo,
   ChartLocaleDemo,
 } from "@/components/ChartDemos"
 import { AxisChartNotes, ChartStateNote } from "@/components/ChartDocNotes"
@@ -45,6 +46,11 @@ const LEGEND = [
   ["items", "{ key, label, color, swatch, value, fixed }[] (bắt buộc)", ""],
   ["hidden · onToggle", "khoá đang ẩn · mỗi mục thành nút bật, tắt", ""],
   ["orientation", "horizontal · vertical", "horizontal"],
+  [
+    "scrollButtons",
+    "hàng ngang không xuống dòng, dài hơn khung thì cuộn bằng hai nút",
+    "false",
+  ],
 ] as const
 
 const SCALE = [
@@ -189,6 +195,14 @@ export default function ChartPage() {
             note="chart-1 đến chart-8 cho danh mục, theo đúng thứ tự khoá trong config. positive, negative, neutral chỉ khi màu mang nghĩa. Hai thang đậm nhạt cho Heatmap, Treemap, bản đồ."
           >
             <ChartColorDemo />
+          </Section>
+          <Section
+            level={3}
+            id="legend"
+            title="Nhiều chuỗi"
+            note="scrollLegend giữ chú thích ở một hàng, cuộn ngang bằng hai nút, nên số chuỗi không đẩy biểu đồ xuống. Không đặt thì chú thích tự xuống dòng."
+          >
+            <ChartLegendDemo />
           </Section>
           <Section
             level={3}

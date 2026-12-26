@@ -160,6 +160,13 @@ export const typedText = (page: Page) =>
       const name = `ô "${el.getAttribute("aria-label") || (el as HTMLInputElement).placeholder || el.id || el.tagName}"`
       if (px(style.fontSize) < 16)
         errors.push(`${name} có chữ ${style.fontSize}`)
+      // Ô chỉ để đọc và chép (liên kết mời): dài thì có dấu ba chấm, người dùng không gõ gì vào đó.
+      if (
+        el instanceof HTMLInputElement &&
+        el.readOnly &&
+        style.textOverflow === "ellipsis"
+      )
+        continue
       // Ô nhiều dòng tự xuống dòng. Không đo bằng scrollWidth: ô có padding thì Chrome báo thiếu.
       const text =
         el instanceof HTMLSelectElement
