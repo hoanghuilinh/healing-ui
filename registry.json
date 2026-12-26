@@ -984,7 +984,7 @@
       "name": "code-block",
       "type": "registry:ui",
       "title": "Code block",
-      "description": "Khối mã nguồn có nút chép: CodeBlock (variant horizontal có số dòng, vertical; collapsible che mờ và nút Xem thêm; tô cú pháp nhẹ cho họ JavaScript), CodeBlockTabs (tab npm, pnpm hoặc từng tệp), CodeBlockCopyButton.",
+      "description": "Khối mã nguồn có nút chép: CodeBlock (variant horizontal có số dòng, vertical; title ghi tên tệp; addedLines, removedLines, highlightedLines, startLine; collapsible che mờ và nút Xem thêm; tô cú pháp nhẹ cho họ JavaScript), CodeBlockTabs (tab npm, pnpm hoặc từng tệp), CodeBlockCopyButton.",
       "dependencies": ["@base-ui/react", "@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",

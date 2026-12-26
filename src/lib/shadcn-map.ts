@@ -617,8 +617,8 @@ export const CODE_BLOCK_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ],
   [
     "<CodeBlockHeader><CodeBlockTitle>",
-    "(không có)",
-    "Chưa có đầu khung ghi tên tệp; nhiều tệp thì dùng CodeBlockTabs",
+    '<CodeBlock title="app/page.tsx">',
+    "Tên tệp ở đầu khung, nút chép và actions nằm cùng hàng; tên dài thì xuống dòng (shadcn cắt bằng dấu ba chấm)",
   ],
   [
     "(không có)",
@@ -646,9 +646,19 @@ export const CODE_BLOCK_SHADCN_MAP: readonly ShadcnMapRow[] = [
     "Tô cú pháp nhẹ, không thêm thư viện; ngôn ngữ khác hiện chữ trơn",
   ],
   [
-    '<CodeBlockLine variant="added">, startLine',
-    "(không có)",
-    "Chưa có dòng thêm, bớt, dòng tô nổi và số dòng bắt đầu",
+    '<CodeBlockLine variant="added">',
+    "<CodeBlock addedLines={[4]} removedLines={[3]}>",
+    "Truyền số dòng, không cần ghép từng dòng. Nút chép bỏ các dòng đã bớt",
+  ],
+  [
+    '<CodeBlockLine variant="highlighted">',
+    "<CodeBlock highlightedLines={[8]}>",
+    "Nền màu thương hiệu và vạch ở mép",
+  ],
+  [
+    "<CodeBlockContent startLine={98}>",
+    "<CodeBlock startLine={98}>",
+    "Giống; addedLines, removedLines, highlightedLines cũng đếm từ số này",
   ],
   [
     "<CodeBlockFooter> (mẫu Show more)",

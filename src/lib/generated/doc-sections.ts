@@ -3486,6 +3486,24 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Code block",
     "href": "/docs/components/code-block",
+    "id": "title",
+    "title": "Tiêu đề"
+  },
+  {
+    "page": "Code block",
+    "href": "/docs/components/code-block",
+    "id": "diff",
+    "title": "Dòng thêm, dòng bớt"
+  },
+  {
+    "page": "Code block",
+    "href": "/docs/components/code-block",
+    "id": "highlight",
+    "title": "Dòng nổi bật, số dòng đầu"
+  },
+  {
+    "page": "Code block",
+    "href": "/docs/components/code-block",
     "id": "collapsible",
     "title": "Thu gọn"
   },

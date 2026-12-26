@@ -109,6 +109,9 @@ const LABELS_VI = {
     expand: "Xem thêm",
     collapse: "Thu gọn",
     tabs: "Ngôn ngữ",
+    added: "Dòng thêm",
+    removed: "Dòng bớt",
+    highlighted: "Dòng nổi bật",
   },
   "color-input": { open: "Mở bảng chọn màu", dialog: "Bảng chọn màu" },
   "color-picker": {

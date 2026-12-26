@@ -163,6 +163,9 @@ export const COMPONENT_LABELS: Readonly<Record<string, readonly LabelRow[]>> = {
     ["expand","Show more","Xem thêm","もっと見る"],
     ["collapse","Show less","Thu gọn","折りたたむ"],
     ["tabs","Language","Ngôn ngữ","言語"],
+    ["added","Added","Dòng thêm","追加"],
+    ["removed","Removed","Dòng bớt","削除"],
+    ["highlighted","Highlighted","Dòng nổi bật","強調"],
   ],
   "color-input": [
     ["open","Open color picker","Mở bảng chọn màu","カラーピッカーを開く"],

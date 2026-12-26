@@ -106,6 +106,9 @@ const LABELS_JA = {
     expand: "もっと見る",
     collapse: "折りたたむ",
     tabs: "言語",
+    added: "追加",
+    removed: "削除",
+    highlighted: "強調",
   },
   "color-input": { open: "カラーピッカーを開く", dialog: "カラーピッカー" },
   "color-picker": {
