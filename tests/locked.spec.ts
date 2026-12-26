@@ -342,8 +342,10 @@ test("Mục khoá trong menu, danh sách, sheet: trông khác mục thường, t
       const rest = await look(locked)
       const lit = () =>
         locked.evaluate((el) => el.matches("[data-highlighted]"))
-      for (let k = 0; k <= items.length && !(await lit()); k++)
-        await page.keyboard.press("ArrowDown")
+      // Command menu giữ nguyên mục chuột vừa trỏ, nên lúc nào cũng phải nhấn ít nhất một lần.
+      let left = items.length + 1
+      do await page.keyboard.press("ArrowDown")
+      while (!(await lit()) && --left)
       expect(await lit(), name).toBe(true)
       if (!change(rest, await look(locked)))
         wrong.push(`${name}: mũi tên tới mục khoá mà không thấy gì đổi`)
