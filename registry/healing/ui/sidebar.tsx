@@ -333,7 +333,7 @@ function SidebarContent({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="sidebar-content"
       className={cn(
         "-mt-xs flex min-h-40 flex-1 flex-col gap-xl overflow-x-hidden overflow-y-auto px-2xl py-xs [scrollbar-width:thin] group-data-collapsed/sidebar:w-(--sidebar-collapsed) group-data-collapsed/sidebar:items-center group-data-collapsed/sidebar:px-xl",
-        "[@media(max-height:40rem)]:flex-[1_0_auto] [@media(max-height:40rem)]:overflow-visible",
+        "[@media(max-height:40rem)]:flex-[1_0_auto]",
         SCROLL_EDGES,
         className
       )}

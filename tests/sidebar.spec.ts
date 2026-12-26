@@ -300,11 +300,22 @@ for (const [width, height] of [
     expect(inner).toBeLessThanOrEqual(1)
     expect(outer).toBeGreaterThan(400)
     const frame = await boxOf(nav)
+    // Con lăn chuột (như ngón tay) kéo được cả thanh: scrollIntoView bên dưới cuộn được cả khung đã cấm cuộn nên chưa đủ.
+    const account = nav.getByRole("button", { name: "Account menu" })
+    expect((await boxOf(account)).y).toBeGreaterThan(frame.y + frame.height)
+    await page.mouse.move(frame.x + 40, frame.y + 60)
+    await page.mouse.wheel(0, 5000)
+    await expect
+      .poll(async () => {
+        const { y, height: tall } = await boxOf(account)
+        return y + tall
+      })
+      .toBeLessThanOrEqual(frame.y + frame.height + 0.5)
     for (const target of [
       nav.getByRole("link", { name: "Healing UI", exact: true }).first(),
       nav.getByRole("button", { name: "Users" }),
       nav.getByRole("link", { name: "Settings" }),
-      nav.getByRole("button", { name: "Account menu" }),
+      account,
     ]) {
       await target.evaluate((el) => el.scrollIntoView({ block: "nearest", behavior: "instant" }))
       const { y, height: tall } = await boxOf(target)
