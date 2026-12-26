@@ -4,6 +4,7 @@ import * as React from "react"
 import {
   BookOpenIcon,
   ChevronExpandYIcon,
+  DotsVerticalIcon,
   GearIcon,
   PlusIcon,
   RectLogoutIcon,
@@ -107,6 +108,7 @@ export function AccountMenuItems({
               <MenuAccountItem
                 key={account.id}
                 value={account.id}
+                closeOnClick
                 avatar={
                   <Avatar size="lg">
                     <AvatarFallback>{account.initials}</AvatarFallback>
@@ -145,26 +147,33 @@ export function AccountMenuItems({
 export const ACCOUNT_MENU =
   "max-h-(--available-height) w-66 min-w-0 bg-secondary-alt py-0"
 
-type AccountCardProps = Pick<
-  AccountMenuProps,
-  "accounts" | "onAddAccount" | "onSignOut"
-> & { className?: string }
+type AccountCardProps = Partial<AccountMenuProps> & {
+  /** Không có khung thẻ, nút là ba chấm (Figma Sidebar type slim, chân cột thứ hai). */
+  plain?: boolean
+  className?: string
+}
 
 export function AccountCard({
   accounts = ACCOUNTS,
+  value,
+  onValueChange,
+  plain = false,
   className,
   ...actions
 }: AccountCardProps) {
   const card = React.useRef<HTMLDivElement>(null)
   const { isMobile } = useSidebar()
-  const [id, setId] = React.useState(accounts[0]?.id ?? "")
+  const [own, setOwn] = React.useState(accounts[0]?.id)
+  const id = value ?? own
   const current = accounts.find((account) => account.id === id) ?? accounts[0]
   if (!current) return null
   return (
     <div
       ref={card}
       className={cn(
-        "relative flex items-center gap-md rounded-xl bg-primary-alt p-xl inset-ring inset-ring-(--color-border-secondary) hover:bg-primary-hover has-data-popup-open:bg-primary-hover",
+        "relative flex items-center gap-md",
+        !plain &&
+          "rounded-xl bg-primary-alt p-xl inset-ring inset-ring-(--color-border-secondary) hover:bg-primary-hover has-data-popup-open:bg-primary-hover",
         className
       )}
     >
@@ -182,11 +191,14 @@ export function AccountCard({
                 <ButtonUtility
                   size="2xs"
                   hierarchy="tertiary"
-                  icon={<ChevronExpandYIcon />}
+                  icon={plain ? <DotsVerticalIcon /> : <ChevronExpandYIcon />}
                   accessibleLabel="Account menu"
                   tooltip={false}
                   // Vùng bấm phủ cả thẻ: thẻ là khung tính vị trí của after, nên chính nút phải là static.
-                  className="static -my-xs -me-xs after:absolute after:inset-0 after:rounded-xl"
+                  className={cn(
+                    "static -my-xs after:absolute after:inset-0 after:rounded-xl",
+                    !plain && "-me-xs"
+                  )}
                 />
               }
             />
@@ -199,7 +211,10 @@ export function AccountCard({
               <AccountMenuItems
                 accounts={accounts}
                 value={current.id}
-                onValueChange={setId}
+                onValueChange={(next) => {
+                  setOwn(next)
+                  onValueChange?.(next)
+                }}
                 {...actions}
               />
             </MenuContent>

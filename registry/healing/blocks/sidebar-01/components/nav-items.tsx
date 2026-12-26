@@ -16,6 +16,7 @@ import {
   GridLayoutRowsIcon,
   House2Icon,
   InboxIcon,
+  LifeRingIcon,
   MsgsIcon,
   NotificationIcon,
   RectLayoutGridIcon,
@@ -51,6 +52,8 @@ export type SidebarNavItem =
   | (Omit<SidebarNavLink, "href" | "external"> & {
       href?: undefined
       items: SidebarNavLink[]
+      /** Mở sẵn trên máy tính dù trang đang mở không nằm trong nhóm. */
+      defaultOpen?: boolean
     })
 
 export const NAV_ITEMS: SidebarNavItem[] = [
@@ -179,6 +182,12 @@ export const FOOTER_ITEMS: SidebarNavItem[] = [
     icon: <RectLayoutGridIcon />,
     external: true,
   },
+]
+
+/** Chân thanh rút gọn, cho các thanh bên có cột thứ hai. */
+export const SHORT_FOOTER_ITEMS: SidebarNavItem[] = [
+  { title: "Support", href: "#/support", icon: <LifeRingIcon /> },
+  { title: "Settings", href: "#/settings", icon: <GearIcon /> },
 ]
 
 /** Tên trang theo địa chỉ, kèm tên nhóm chứa nó. Địa chỉ không có trong danh sách thì lấy đoạn cuối: "#/settings/plan" thành "Plan". */

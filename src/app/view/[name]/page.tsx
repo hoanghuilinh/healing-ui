@@ -390,6 +390,11 @@ import Dashboard01 from "@/registry/healing/blocks/dashboard-01/page"
 import Dashboard02 from "@/registry/healing/blocks/dashboard-02/page"
 import Dashboard03 from "@/registry/healing/blocks/dashboard-03/page"
 import Sidebar01 from "@/registry/healing/blocks/sidebar-01/page"
+import Sidebar02 from "@/registry/healing/blocks/sidebar-02/page"
+import Sidebar03 from "@/registry/healing/blocks/sidebar-03/page"
+import Sidebar04 from "@/registry/healing/blocks/sidebar-04/page"
+import Sidebar05 from "@/registry/healing/blocks/sidebar-05/page"
+import Sidebar06 from "@/registry/healing/blocks/sidebar-06/page"
 import SidebarCard01 from "@/registry/healing/blocks/sidebar-card-01/page"
 import SidebarCard02 from "@/registry/healing/blocks/sidebar-card-02/page"
 import SidebarCard03 from "@/registry/healing/blocks/sidebar-card-03/page"
@@ -894,6 +899,11 @@ const BLOCK_PAGES: Record<string, React.ComponentType> = {
   "dashboard-02": Dashboard02,
   "dashboard-03": Dashboard03,
   "sidebar-01": Sidebar01,
+  "sidebar-02": Sidebar02,
+  "sidebar-03": Sidebar03,
+  "sidebar-04": Sidebar04,
+  "sidebar-05": Sidebar05,
+  "sidebar-06": Sidebar06,
   "sidebar-card-01": SidebarCard01,
   "sidebar-card-02": SidebarCard02,
   "sidebar-card-03": SidebarCard03,

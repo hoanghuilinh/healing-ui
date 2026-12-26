@@ -3212,6 +3212,379 @@
       ]
     },
     {
+      "name": "sidebar-02",
+      "type": "registry:block",
+      "title": "Sidebar 02",
+      "description": "Thanh bên hai cột: bấm một mục lớn thì các trang của nó hiện ở cột thứ hai, bấm lại hoặc Ctrl B (⌘B) thì cột đóng; mở bằng bàn phím thì vào thẳng cột, Esc quay lại. Thẻ số ghế, thẻ tài khoản. Dưới 1024 px là ngăn kéo, các nhóm mở tại chỗ.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/badge",
+        "@healing/button",
+        "@healing/button-utility",
+        "@healing/close-button",
+        "@healing/collapsible",
+        "@healing/command-menu",
+        "@healing/icon-button",
+        "@healing/kbd",
+        "@healing/link",
+        "@healing/menu",
+        "@healing/progress",
+        "@healing/sidebar",
+        "@healing/skip-link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/sidebar#sidebar-02",
+      "files": [
+        {
+          "path": "registry/healing/blocks/sidebar-02/page.tsx",
+          "type": "registry:page",
+          "target": "app/sidebar-02/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-01/components/app-search.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-01/components/nav-items.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-01/components/use-current-path.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-01/components/sample-page.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-01/components/sidebar-mobile-bar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-01/components/brand-link.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-02/components/sidebar-dual-tier.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-01/components/account-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-01/components/sidebar-nav.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-02/components/sidebar-column.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-card-03/components/seats-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-card-01/components/featured-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-03",
+      "type": "registry:block",
+      "title": "Sidebar 03",
+      "description": "Thanh bên một cột chia ba nhóm bằng vạch ngăn, nhóm thư mục có số tệp và mở sẵn trên máy tính. Điện thoại: ngăn kéo, nhóm thư mục đóng cho gọn.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/badge",
+        "@healing/button",
+        "@healing/button-utility",
+        "@healing/collapsible",
+        "@healing/command-menu",
+        "@healing/icon-button",
+        "@healing/kbd",
+        "@healing/menu",
+        "@healing/sidebar",
+        "@healing/skip-link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/sidebar#sidebar-03",
+      "files": [
+        {
+          "path": "registry/healing/blocks/sidebar-03/page.tsx",
+          "type": "registry:page",
+          "target": "app/sidebar-03/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-01/components/app-search.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-01/components/nav-items.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-01/components/use-current-path.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-01/components/sample-page.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-01/components/sidebar-mobile-bar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-01/components/brand-link.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-03/components/sidebar-dividers.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-01/components/account-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-01/components/sidebar-nav.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-04",
+      "type": "registry:block",
+      "title": "Sidebar 04",
+      "description": "Thanh bên một cột, mỗi nhóm có tên: trang chung, không gian làm việc, thành viên kèm ảnh và vai trò. Ô tìm thu thành một nút ở đầu thanh.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/badge",
+        "@healing/button",
+        "@healing/button-utility",
+        "@healing/collapsible",
+        "@healing/command-menu",
+        "@healing/icon-button",
+        "@healing/kbd",
+        "@healing/menu",
+        "@healing/sidebar",
+        "@healing/skip-link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/sidebar#sidebar-04",
+      "files": [
+        {
+          "path": "registry/healing/blocks/sidebar-04/page.tsx",
+          "type": "registry:page",
+          "target": "app/sidebar-04/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-01/components/app-search.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-01/components/nav-items.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-01/components/use-current-path.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-01/components/sample-page.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-01/components/sidebar-mobile-bar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-01/components/brand-link.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-04/components/sidebar-subheadings.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-01/components/account-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-01/components/sidebar-nav.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-05",
+      "type": "registry:block",
+      "title": "Sidebar 05",
+      "description": "Cột icon rộng 68, tên mục ở tooltip, bấm một mục thì các trang của nó hiện ở cột bên cạnh; ảnh đại diện mở menu tài khoản. Điện thoại: ngăn kéo có đủ chữ.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/badge",
+        "@healing/button",
+        "@healing/button-utility",
+        "@healing/collapsible",
+        "@healing/command-menu",
+        "@healing/icon-button",
+        "@healing/kbd",
+        "@healing/menu",
+        "@healing/sidebar",
+        "@healing/skip-link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/sidebar#sidebar-05",
+      "files": [
+        {
+          "path": "registry/healing/blocks/sidebar-05/page.tsx",
+          "type": "registry:page",
+          "target": "app/sidebar-05/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-01/components/app-search.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-01/components/nav-items.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-01/components/use-current-path.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-01/components/sample-page.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-01/components/sidebar-mobile-bar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-01/components/brand-link.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-05/components/sidebar-slim.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-01/components/account-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-01/components/sidebar-nav.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-02/components/sidebar-column.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-05/components/account-avatar.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-06",
+      "type": "registry:block",
+      "title": "Sidebar 06",
+      "description": "Thanh bên có cột đổi không gian làm việc, tên hiện ở tooltip, nút thêm không gian. Điện thoại: đổi không gian bằng một menu ở đầu ngăn kéo.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/badge",
+        "@healing/button",
+        "@healing/button-utility",
+        "@healing/close-button",
+        "@healing/collapsible",
+        "@healing/command-menu",
+        "@healing/icon-button",
+        "@healing/kbd",
+        "@healing/link",
+        "@healing/menu",
+        "@healing/meter",
+        "@healing/sidebar",
+        "@healing/skip-link",
+        "@healing/tooltip"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/sidebar#sidebar-06",
+      "files": [
+        {
+          "path": "registry/healing/blocks/sidebar-06/page.tsx",
+          "type": "registry:page",
+          "target": "app/sidebar-06/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-01/components/app-search.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-01/components/nav-items.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-01/components/use-current-path.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-01/components/sample-page.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-01/components/sidebar-mobile-bar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-01/components/brand-link.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-06/components/sidebar-workspace.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-01/components/sidebar-simple.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-01/components/account-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-01/components/sidebar-nav.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-card-01/components/storage-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-card-01/components/featured-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-06/components/workspaces.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "sidebar-card-01",
       "type": "registry:block",
       "title": "Sidebar card 01",

@@ -153,17 +153,25 @@ function SidebarProvider({
 }
 
 type SidebarVariant = "flush" | "floating"
-type SidebarCollapsible = "icon" | "none"
+type SidebarCollapsible = "icon" | "none" | "rail"
 type SidebarSurface = "white" | "gray" | "gray-lighter"
 
 const SURFACE_BG: Record<SidebarSurface, string> = {
-  white: "bg-primary",
-  gray: "bg-secondary",
-  "gray-lighter": "bg-secondary-alt",
+  white: "bg-primary [--sidebar-bg:var(--color-bg-primary)]",
+  gray: "bg-secondary [--sidebar-bg:var(--color-bg-secondary)]",
+  "gray-lighter": "bg-secondary-alt [--sidebar-bg:var(--color-bg-secondary-alt)]",
 }
 
-/** Nền của thanh đang chứa mục, để mục đổi màu trỏ, màu trang hiện tại cho hợp. Mục đứng ngoài Sidebar (menu mobile) là white. */
+// Danh sách dài hơn khung: mép còn phần khuất có một vạch 1 px. Hai vạch đứng yên theo khung (attachment scroll), hai miếng che cùng màu nền
+// thanh đi theo nội dung (local), nên cuộn tới đầu, tới cuối thì vạch bị che.
+const SCROLL_EDGES =
+  "bg-[linear-gradient(var(--sidebar-bg)_0_0),linear-gradient(var(--sidebar-bg)_0_0),linear-gradient(var(--color-border-secondary)_0_0),linear-gradient(var(--color-border-secondary)_0_0)] [background-attachment:local,local,scroll,scroll] [background-position:top,bottom,top,bottom] bg-no-repeat [background-size:100%_1px] forced-colors:bg-none"
+
+/** Nền của thanh đang chứa mục, để mục đổi màu trỏ, màu trang hiện tại cho hợp. Mục đứng ngoài Sidebar là white, trừ khi SidebarMenu có surface. */
 const SurfaceContext = React.createContext<SidebarSurface>("white")
+
+/** Thanh chứa mục đang chỉ còn icon: khi đó tên mục nằm ở tooltip. */
+const CollapsedContext = React.createContext(false)
 
 /** Nút phẳng trong thanh nền xám: màu trỏ có sẵn (bg-primary-hover) trùng đúng màu thanh nên lấy bậc kế. */
 const FLAT_BUTTON: Record<SidebarSurface, string> = {
@@ -180,7 +188,10 @@ const RAISED =
 type SidebarProps = React.ComponentProps<"div"> & {
   /** flush: dính cạnh, viền phải (mặc định) · floating: thẻ lùi 4 ở trái, trên, dưới, bo 12, viền, bóng xs (nền trang bg-secondary). */
   variant?: SidebarVariant
-  /** icon: thu gọn còn rail 68 chỉ có icon (Figma slim) · none: luôn mở rộng. Mặc định icon. */
+  /**
+   * icon: thu gọn còn rail 68 chỉ có icon (mặc định) · none: luôn mở rộng · rail: trên máy tính luôn là rail 68 (Figma slim), việc mở rộng,
+   * thu gọn của SidebarProvider dành cho cột thứ hai đặt cạnh nó.
+   */
   collapsible?: SidebarCollapsible
   /**
    * Nền của thanh (Figma Nav item surface); mục bên trong tự đổi màu theo. white: bg-primary (mặc định) · gray: bg-secondary,
@@ -206,7 +217,7 @@ function Sidebar({
   const labels = useLabels("sidebar", LABELS)
   const ariaLabel = ariaLabelProp ?? labels.nav
   const { state, isMobile, drawerBelow, openMobile, setOpenMobile, sidebarId, mobileWidth } = useSidebar()
-  const collapsed = collapsible === "icon" && state === "collapsed"
+  const collapsed = collapsible === "rail" || (collapsible === "icon" && state === "collapsed")
   // Bấm một liên kết thì ngăn kéo đóng, kể cả liên kết trong menu mở từ ngăn kéo: để mở là che mất trang vừa tới.
   // Mở ở tab khác thì trang này vẫn nguyên nên ngăn kéo cũng nguyên.
   const closeOnFollow = (event: React.MouseEvent) => {
@@ -278,19 +289,21 @@ function Sidebar({
             : "[--sidebar-collapsed:calc(var(--sidebar-width-icon)-var(--spacing-xs)-2px)]"
         )}
       >
-        <SurfaceContext.Provider value={surface}>{children}</SurfaceContext.Provider>
+        <SurfaceContext.Provider value={surface}>
+          <CollapsedContext.Provider value={collapsed}>{children}</CollapsedContext.Provider>
+        </SurfaceContext.Provider>
       </nav>
     </div>
   )
 }
 
-/** Đầu thanh: logo, ô tìm, nút thu gọn (Figma Header: đệm 20, khe 20; thu gọn đệm 12; ngăn kéo đệm 16, logo nằm đúng chỗ logo ở đầu trang). */
+/** Đầu thanh: logo, ô tìm, nút thu gọn (Figma Header: đệm 20, khe 20; thu gọn đệm ngang 12, khe 12; ngăn kéo đệm 16, logo nằm đúng chỗ logo ở đầu trang). */
 function SidebarHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="sidebar-header"
       className={cn(
-        "flex flex-col gap-3xl p-3xl group-data-mobile/sidebar:px-2xl group-data-mobile/sidebar:pt-2xl group-data-collapsed/sidebar:w-(--sidebar-collapsed) group-data-collapsed/sidebar:items-center group-data-collapsed/sidebar:px-xl",
+        "flex flex-col gap-3xl p-3xl group-data-mobile/sidebar:px-2xl group-data-mobile/sidebar:pt-2xl group-data-collapsed/sidebar:w-(--sidebar-collapsed) group-data-collapsed/sidebar:items-center group-data-collapsed/sidebar:gap-xl group-data-collapsed/sidebar:px-xl",
         className
       )}
       {...props}
@@ -301,8 +314,8 @@ function SidebarHeader({ className, ...props }: React.ComponentProps<"div">) {
 /**
  * Phần cuộn chứa các nhóm mục (Figma Navigation: đệm ngang 16; thu gọn 12). Vùng cuộn nới thêm 4 px trên, dưới để viền
  * focus của mục đầu, mục cuối không bị cắt; vị trí các mục không đổi.
- * Chân thanh cao tới đâu danh sách vẫn giữ ít nhất 160. Màn thấp (điện thoại xoay ngang, phóng to 400%) thì đầu, danh sách
- * và chân cùng cuộn trong thanh, không phần nào bị cắt mất.
+ * Danh sách dài thì mép trên, mép dưới có vạch khi phía đó còn mục khuất. Chân thanh cao tới đâu danh sách vẫn giữ ít nhất
+ * 160. Màn thấp (điện thoại xoay ngang, phóng to 400%) thì đầu, danh sách và chân cùng cuộn trong thanh, không phần nào bị cắt mất.
  */
 function SidebarContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
@@ -311,6 +324,7 @@ function SidebarContent({ className, ...props }: React.ComponentProps<"div">) {
       className={cn(
         "-mt-xs flex min-h-40 flex-1 flex-col gap-xl overflow-x-hidden overflow-y-auto px-2xl py-xs [scrollbar-width:thin] group-data-collapsed/sidebar:w-(--sidebar-collapsed) group-data-collapsed/sidebar:items-center group-data-collapsed/sidebar:px-xl",
         "[@media(max-height:40rem)]:min-h-0 [@media(max-height:40rem)]:flex-[1_0_auto] [@media(max-height:40rem)]:overflow-visible",
+        SCROLL_EDGES,
         className
       )}
       {...props}
@@ -335,20 +349,29 @@ function SidebarFooter({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-/** Đường kẻ giữa các nhóm (Figma type sections-dividers). */
+/** Đường kẻ giữa các nhóm (Figma type sections-dividers): cách nhóm trên, dưới 8, lùi vào mỗi bên 4. */
 function SidebarSeparator({ className, ...props }: React.ComponentProps<"hr">) {
   return (
     <hr
       data-slot="sidebar-separator"
-      className={cn("my-xs w-full shrink-0 border-0 border-t border-secondary", className)}
+      className={cn("mx-xs -my-xs shrink-0 self-stretch border-0 border-t border-secondary", className)}
       {...props}
     />
   )
 }
 
-/** Một nhóm mục; có SidebarGroupLabel thì là nhóm có tên (Figma type sections-subheadings). */
+/** Một nhóm mục; có SidebarGroupLabel thì là nhóm có tên (Figma type sections-subheadings): nhóm sau cách nhóm trước 20, trong ngăn kéo 12. */
 function SidebarGroup({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="sidebar-group" className={cn("flex w-full flex-col", className)} {...props} />
+  return (
+    <div
+      data-slot="sidebar-group"
+      className={cn(
+        "flex w-full flex-col [[data-slot=sidebar-group]+&]:mt-md group-data-mobile/sidebar:[[data-slot=sidebar-group]+&]:mt-0",
+        className
+      )}
+      {...props}
+    />
+  )
 }
 
 type SidebarGroupLabelProps = React.ComponentProps<"div"> & {
@@ -373,9 +396,19 @@ function SidebarGroupLabel({ className, action, children, ...props }: SidebarGro
   )
 }
 
+type SidebarMenuProps = React.ComponentProps<"ul"> & {
+  /** Nền dưới danh sách khi danh sách đứng ngoài Sidebar (menu điện thoại, cột thứ hai trên nền xám). Mặc định theo Sidebar chứa nó. */
+  surface?: SidebarSurface
+}
+
 /** Danh sách mục (ul), khe 2. */
-function SidebarMenu({ className, ...props }: React.ComponentProps<"ul">) {
-  return <ul data-slot="sidebar-menu" className={cn("flex w-full list-none flex-col gap-xxs p-0", className)} {...props} />
+function SidebarMenu({ surface, className, ...props }: SidebarMenuProps) {
+  const inherited = React.useContext(SurfaceContext)
+  return (
+    <SurfaceContext.Provider value={surface ?? inherited}>
+      <ul data-slot="sidebar-menu" className={cn("flex w-full list-none flex-col gap-xxs p-0", className)} {...props} />
+    </SurfaceContext.Provider>
+  )
 }
 
 function SidebarMenuItem({ className, ...props }: React.ComponentProps<"li">) {
@@ -431,7 +464,7 @@ const MENU_SURFACE: Record<SidebarSurface, string> = {
  * Thu gọn: chỉ còn icon 36 × 36, nhãn chuyển thành tooltip bên phải.
  */
 function SidebarMenuButton({ className, isActive = false, size = "md", tooltip, render, children, ref, ...props }: SidebarMenuButtonProps) {
-  const { state, isMobile } = useSidebar()
+  const collapsed = React.useContext(CollapsedContext)
   const surface = React.useContext(SurfaceContext)
   // Mục "Xem thêm" bấm xong thì biến mất: focus sang mục vừa hiện ra.
   const [own] = useKeepFocus(ref)
@@ -454,7 +487,7 @@ function SidebarMenuButton({ className, isActive = false, size = "md", tooltip, 
   const label = tooltip ?? collectText(children)
   return (
     // Luôn bọc Tooltip, chỉ tắt khi không cần: bớt lớp bọc thì nút bị dựng lại, đang đứng ở mục mà bấm Ctrl+B là mất focus.
-    <Tooltip disabled={state !== "collapsed" || isMobile || !label}>
+    <Tooltip disabled={!collapsed || !label}>
       <TooltipTrigger render={element as React.ReactElement<Record<string, unknown>>} />
       <TooltipContent side="right" arrow>
         {label}
@@ -711,6 +744,7 @@ export type {
   SidebarCollapsible,
   SidebarGroupLabelProps,
   SidebarMenuButtonProps,
+  SidebarMenuProps,
   SidebarMenuSubButtonProps,
   SidebarProps,
   SidebarProviderProps,

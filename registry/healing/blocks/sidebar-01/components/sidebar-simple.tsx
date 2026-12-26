@@ -1,3 +1,7 @@
+"use client"
+
+import type { ReactNode } from "react"
+
 import { AccountCard } from "@/registry/healing/blocks/sidebar-01/components/account-card"
 import { AppSearchField } from "@/registry/healing/blocks/sidebar-01/components/app-search"
 import { BrandLink } from "@/registry/healing/blocks/sidebar-01/components/brand-link"
@@ -12,23 +16,35 @@ import {
   SidebarContent,
   SidebarFooter,
   SidebarHeader,
+  useSidebar,
   type SidebarProps,
 } from "@/registry/healing/ui/sidebar"
 
 // Thanh bên một cột (Figma Sidebar 18273:24635, type simple). variant="floating" là thẻ nổi, đặt trên nền bg-secondary.
-export function SidebarSimple({ variant }: Pick<SidebarProps, "variant">) {
+type SidebarSimpleProps = Pick<SidebarProps, "variant"> & {
+  /** Phần trên ô tìm. Mặc định là logo và tên sản phẩm. */
+  brand?: ReactNode
+}
+
+export function SidebarSimple({
+  variant,
+  brand = <BrandLink />,
+}: SidebarSimpleProps) {
+  // Ngăn kéo điện thoại thấp: thẻ nổi bật nằm cuối danh sách, cuộn theo, để các mục được nhiều chỗ nhất.
+  const { isMobile } = useSidebar()
   return (
     <Sidebar collapsible="none" variant={variant}>
       <SidebarHeader>
-        <BrandLink />
+        {brand}
         <AppSearchField />
       </SidebarHeader>
       <SidebarContent>
         <SidebarNav items={NAV_ITEMS} />
+        {isMobile ? <StorageCard /> : null}
       </SidebarContent>
       <SidebarFooter>
         <SidebarNav items={FOOTER_ITEMS} />
-        <StorageCard />
+        {isMobile ? null : <StorageCard />}
         <AccountCard />
       </SidebarFooter>
     </Sidebar>

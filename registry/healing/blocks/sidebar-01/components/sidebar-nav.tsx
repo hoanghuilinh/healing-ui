@@ -21,15 +21,25 @@ import {
   SidebarMenuSub,
   SidebarMenuSubButton,
   SidebarMenuSubItem,
+  useSidebar,
+  type SidebarMenuProps,
 } from "@/registry/healing/ui/sidebar"
 
 // Danh sách mục của thanh bên, vẽ từ dữ liệu: mục có href là liên kết, mục có items là nhóm bấm để mở (Figma Nav item, Nav item dropdown,
 // Nav sub item). Mục của trang đang mở tự sáng theo địa chỉ.
 
-export function SidebarNav({ items }: { items: readonly SidebarNavItem[] }) {
+type SidebarNavProps = Pick<
+  SidebarMenuProps,
+  // aria-labelledby: id của tên nhóm (SidebarGroupLabel) đứng trên danh sách.
+  "surface" | "aria-labelledby"
+> & {
+  items: readonly SidebarNavItem[]
+}
+
+export function SidebarNav({ items, ...props }: SidebarNavProps) {
   const path = useCurrentPath()
   return (
-    <SidebarMenu>
+    <SidebarMenu {...props}>
       {items.map((item) =>
         item.items ? (
           <NavGroup key={item.title} item={item} path={path} />
@@ -57,7 +67,10 @@ type NavGroupProps = {
 
 function NavGroup({ item, path }: NavGroupProps) {
   const holdsPage = item.items.some((link) => link.href === path)
-  const [open, setOpen] = React.useState(holdsPage)
+  const { isMobile } = useSidebar()
+  const [open, setOpen] = React.useState(
+    holdsPage || (item.defaultOpen === true && !isMobile)
+  )
   // Sang một trang trong nhóm bằng đường khác (ô tìm, nút Back) thì nhóm tự mở để thấy mục đang sáng.
   const [seen, setSeen] = React.useState(path)
   if (seen !== path) {
@@ -102,7 +115,7 @@ function NavGroup({ item, path }: NavGroupProps) {
   )
 }
 
-function linkProps({ href, external }: SidebarNavLink) {
+export function linkProps({ href, external }: SidebarNavLink) {
   return external ? { href, target: "_blank", rel: "noreferrer" } : { href }
 }
 
@@ -111,7 +124,8 @@ type NavLabelItem = Pick<
   "title" | "icon" | "count" | "countLabel" | "badge"
 >
 
-function NavLabel({ item }: { item: NavLabelItem }) {
+/** Phần trong của một mục: icon, tên, số đếm hoặc nhãn. */
+export function NavLabel({ item }: { item: NavLabelItem }) {
   return (
     <>
       {item.icon}
