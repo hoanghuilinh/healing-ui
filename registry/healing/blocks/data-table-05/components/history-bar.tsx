@@ -41,7 +41,7 @@ export function HistoryBar({
       <div className="flex gap-xxs">
         <HistoryButton
           label="Undo"
-          icon={<UndoIcon />}
+          icon={<UndoIcon className="rtl:-scale-x-100" />}
           shortcut={apple ? "⌘Z" : "Ctrl Z"}
           keys="Control+Z Meta+Z"
           disabled={!canUndo}
@@ -49,7 +49,7 @@ export function HistoryBar({
         />
         <HistoryButton
           label="Redo"
-          icon={<RedoIcon />}
+          icon={<RedoIcon className="rtl:-scale-x-100" />}
           shortcut={apple ? "⇧⌘Z" : "Ctrl Y"}
           keys="Control+Y Control+Shift+Z Meta+Shift+Z"
           disabled={!canRedo}

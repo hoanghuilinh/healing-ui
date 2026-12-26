@@ -4,6 +4,7 @@ import * as React from "react"
 import { ArrowLeftIcon, ArrowRightIcon } from "@healing-icons/react"
 
 import { smoothScroll } from "@/registry/healing/lib/media-query"
+import { isRtl } from "@/registry/healing/lib/rtl"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
 import { Rating } from "@/registry/healing/ui/rating"
@@ -72,7 +73,7 @@ export function TestimonialGlassCards({
     if (!track || !card) return
     const gap = parseFloat(getComputedStyle(track).columnGap) || 0
     track.scrollBy({
-      left: dir * (card.offsetWidth + gap),
+      left: (isRtl(track) ? -dir : dir) * (card.offsetWidth + gap),
       behavior: smoothScroll(),
     })
   }
@@ -174,7 +175,7 @@ export function TestimonialGlassCards({
               className={ARROW}
               onClick={() => scroll(-1)}
             >
-              <ArrowLeftIcon />
+              <ArrowLeftIcon className="rtl:-scale-x-100" />
             </button>
             <button
               type="button"
@@ -182,7 +183,7 @@ export function TestimonialGlassCards({
               className={ARROW}
               onClick={() => scroll(1)}
             >
-              <ArrowRightIcon />
+              <ArrowRightIcon className="rtl:-scale-x-100" />
             </button>
           </div>
         </div>

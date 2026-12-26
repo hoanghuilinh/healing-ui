@@ -111,10 +111,10 @@ export function NewsletterIphoneCard({
             </div>
           </div>
           <div className="relative h-[280px] desktop:h-auto desktop:w-[620px]">
-            <IphoneMockup className="absolute top-0 left-1/2 w-[268px] -translate-x-1/2 desktop:top-[40px] desktop:left-[236px] desktop:w-[314px] desktop:translate-x-0">
+            <IphoneMockup className="absolute top-0 left-1/2 w-[268px] -translate-x-1/2 desktop:start-[236px] desktop:top-[40px] desktop:w-[314px] desktop:translate-x-0">
               {screen}
             </IphoneMockup>
-            <NotificationQueue className="absolute top-[116px] -left-[8px] hidden desktop:flex" />
+            <NotificationQueue className="absolute -start-[8px] top-[116px] hidden desktop:flex" />
           </div>
         </div>
       </div>

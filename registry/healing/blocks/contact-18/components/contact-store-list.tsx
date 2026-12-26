@@ -113,7 +113,7 @@ export function ContactStoreList({
                 tabIndex={i === active ? 0 : -1}
                 onClick={() => setActive(i)}
                 className={cn(
-                  "flex cursor-pointer flex-col gap-xs border-l-4 py-2xl ps-4xl text-start transition-colors outline-none focus-visible:shadow-focus-ring",
+                  "flex cursor-pointer flex-col gap-xs border-s-4 py-2xl ps-4xl text-start transition-colors outline-none focus-visible:shadow-focus-ring",
                   i === active
                     ? "border-brand"
                     : "border-tertiary hover:border-primary"

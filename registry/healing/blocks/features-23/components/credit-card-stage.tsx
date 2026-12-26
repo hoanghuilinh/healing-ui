@@ -10,7 +10,7 @@ import { CreditCard, type CreditCardTheme } from "./credit-card"
 // variant "stack": ô bg-tertiary bo 16 cao 560, 4 thẻ isometric chồng cách 64 kèm bóng mờ dưới cùng.
 // variant "spread": ô nền brand 800 sang 700 cao 560, 3 thẻ kính mờ xoè dần từ isometric tới -60 độ.
 // Mobile: ô tràn hết bề ngang (lề âm theo khung chứa), cao 320, thẻ nhỏ lại theo Figma breakpoint mobile (khung 393 căn giữa).
-// Chỉ là hình minh hoạ nên aria-hidden.
+// Chỉ là hình minh hoạ nên aria-hidden và phần hình giữ chiều trái sang phải ở trang viết từ phải sang trái (dir).
 
 type Matrix = [number, number, number, number, number, number]
 
@@ -145,7 +145,10 @@ export function CreditCardStage({
         className
       )}
     >
-      <div className="absolute inset-y-0 left-1/2 w-[393px] -translate-x-1/2 desktop:left-0 desktop:w-full desktop:translate-x-0">
+      <div
+        dir="ltr"
+        className="absolute inset-y-0 left-1/2 w-[393px] -translate-x-1/2 desktop:left-0 desktop:w-full desktop:translate-x-0"
+      >
         {layout.cards.map((card, i) => {
           const style = {
             "--card-m": toCss(card.mobile, !card.shadow),

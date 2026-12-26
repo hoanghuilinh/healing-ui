@@ -64,7 +64,7 @@ function Arrows({
         className={cls}
         onClick={onPrev}
       >
-        <ArrowLeftIcon />
+        <ArrowLeftIcon className="rtl:-scale-x-100" />
       </button>
       <button
         type="button"
@@ -72,7 +72,7 @@ function Arrows({
         className={cls}
         onClick={onNext}
       >
-        <ArrowRightIcon />
+        <ArrowRightIcon className="rtl:-scale-x-100" />
       </button>
     </div>
   )

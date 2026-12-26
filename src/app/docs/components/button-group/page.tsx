@@ -108,7 +108,7 @@ export default function ButtonGroupPage() {
                   Sửa
                 </ButtonGroupItem>
                 <ButtonGroupItem>
-                  <ShareRightIcon />
+                  <ShareRightIcon className="rtl:-scale-x-100" />
                   Chia sẻ
                 </ButtonGroupItem>
               </ButtonGroup>
@@ -128,10 +128,10 @@ export default function ButtonGroupPage() {
           <Section level={3} id="icon-only" title="Chỉ icon" note="Figma icon=only: phân trang, mỗi nút có aria-label.">
             <ButtonGroup aria-label="Phân trang">
               <ButtonGroupItem iconOnly aria-label="Trang trước">
-                <ArrowLeftIcon />
+                <ArrowLeftIcon className="rtl:-scale-x-100" />
               </ButtonGroupItem>
               <ButtonGroupItem iconOnly aria-label="Trang sau">
-                <ArrowRightIcon />
+                <ArrowRightIcon className="rtl:-scale-x-100" />
               </ButtonGroupItem>
             </ButtonGroup>
           </Section>

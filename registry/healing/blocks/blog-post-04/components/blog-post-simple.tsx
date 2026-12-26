@@ -258,7 +258,7 @@ export function BlogPostSimple({
             value="summary"
             className="mx-auto flex max-w-[672px] flex-col"
           >
-            <ul className="flex list-disc flex-col gap-md pl-4xl text-md text-tertiary tablet:text-lg">
+            <ul className="flex list-disc flex-col gap-md ps-4xl text-md text-tertiary tablet:text-lg">
               {summary.map((s) => (
                 <li key={s}>{s}</li>
               ))}

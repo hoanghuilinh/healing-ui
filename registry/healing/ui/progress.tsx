@@ -123,9 +123,9 @@ function Bar({
         <span
           aria-hidden
           data-slot="progress-bubble"
-          style={{ left: `${value}%` }}
+          style={{ insetInlineStart: `${value}%` }}
           className={cn(
-            "absolute -translate-x-1/2 rounded-md border border-secondary-alt bg-primary-alt px-xl py-md text-xs font-semibold whitespace-nowrap text-secondary shadow-lg tabular-nums",
+            "absolute -translate-x-1/2 rtl:translate-x-1/2 rounded-md border border-secondary-alt bg-primary-alt px-xl py-md text-xs font-semibold whitespace-nowrap text-secondary shadow-lg tabular-nums",
             position === "top-floating" ? "bottom-[calc(100%+10px)]" : "top-[calc(100%+10px)]"
           )}
         >

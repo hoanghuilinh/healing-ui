@@ -131,10 +131,10 @@ export function FeaturesLaptopGrid({
             ))}
           </ul>
           <div className="relative -mx-2xl tablet:-mx-3xl desktop:mx-0 desktop:h-[560px] desktop:flex-1">
-            <div className="flex h-[286px] justify-center overflow-hidden bg-tertiary py-4xl desktop:absolute desktop:top-0 desktop:left-0 desktop:block desktop:h-[560px] desktop:w-[768px] desktop:rounded-4xl desktop:py-0">
-              <LaptopMockup className="w-[407px] [--mockup-scale:0.53] desktop:absolute desktop:top-[56px] desktop:left-6xl desktop:w-[768px] desktop:[--mockup-scale:1]" />
+            <div className="flex h-[286px] justify-center overflow-hidden bg-tertiary py-4xl desktop:absolute desktop:start-0 desktop:top-0 desktop:block desktop:h-[560px] desktop:w-[768px] desktop:rounded-4xl desktop:py-0">
+              <LaptopMockup className="w-[407px] [--mockup-scale:0.53] desktop:absolute desktop:start-6xl desktop:top-[56px] desktop:w-[768px] desktop:[--mockup-scale:1]" />
             </div>
-            <LaptopArrow className="pointer-events-none absolute top-[-141px] left-[113px] hidden text-fg-brand-primary desktop:block" />
+            <LaptopArrow className="pointer-events-none absolute start-[113px] top-[-141px] hidden text-fg-brand-primary desktop:block" />
           </div>
         </div>
       </div>

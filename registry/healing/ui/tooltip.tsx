@@ -4,6 +4,7 @@ import * as React from "react"
 import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip"
 import { cva, type VariantProps } from "class-variance-authority"
 
+import { usePortalDir } from "@/registry/healing/lib/rtl"
 import { cn } from "@/registry/healing/lib/utils"
 import { Kbd } from "@/registry/healing/ui/kbd"
 
@@ -57,9 +58,9 @@ const ARROW = [
   "data-[side=top]:-bottom-1.5",
   "data-[side=bottom]:-top-1.5 data-[side=bottom]:rotate-180",
   "data-[side=left]:-right-[9px] data-[side=left]:-rotate-90",
-  "data-[side=inline-start]:-right-[9px] data-[side=inline-start]:-rotate-90",
+  "data-[side=inline-start]:-end-[9px] data-[side=inline-start]:-rotate-90 rtl:data-[side=inline-start]:rotate-90",
   "data-[side=right]:-left-[9px] data-[side=right]:rotate-90",
-  "data-[side=inline-end]:-left-[9px] data-[side=inline-end]:rotate-90",
+  "data-[side=inline-end]:-start-[9px] data-[side=inline-end]:rotate-90 rtl:data-[side=inline-end]:-rotate-90",
 ]
 
 function TooltipArrow({ variant }: { variant: TooltipVariant }) {
@@ -109,6 +110,7 @@ function TooltipContent({
   children,
   ...props
 }: TooltipContentProps) {
+  const dir = usePortalDir()
   const label =
     shortcut != null ? (
       <span data-slot="tooltip-label" className="flex items-center gap-md">
@@ -125,7 +127,7 @@ function TooltipContent({
       children
     )
   return (
-    <TooltipPrimitive.Portal container={container}>
+    <TooltipPrimitive.Portal dir={dir} container={container}>
       <TooltipPrimitive.Positioner
         align={align}
         alignOffset={alignOffset}

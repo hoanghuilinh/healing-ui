@@ -1,16 +1,17 @@
 "use client"
 
 import * as React from "react"
-import { ArrowUpRightIcon } from "@healing-icons/react"
+import { ArrowUpRightIcon, FlipHorizontalIcon } from "@healing-icons/react"
 
 import { CodeBlock } from "@/components/DocSection"
 import type { Block } from "@/lib/blocks"
 import { cn } from "@/registry/healing/lib/utils"
 import { Link } from "@/registry/healing/ui/link"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/healing/ui/tabs"
+import { Toggle } from "@/registry/healing/ui/toggle"
 import { ToggleGroup, ToggleGroupItem } from "@/registry/healing/ui/toggle-group"
 
-// Khung xem một block như shadcn Blocks: tab Xem trước (iframe /view/<tên>, đổi bề ngang Desktop, Tablet, Mobile)
+// Khung xem một block như shadcn Blocks: tab Xem trước (iframe /view/<tên>, đổi bề ngang Desktop, Tablet, Mobile, đổi chiều chữ)
 // và Mã (từng file của block); lệnh cài ở dưới (PackageCommand do trang truyền vào).
 
 const VIEWPORTS = {
@@ -38,8 +39,8 @@ function fitFrame(frame: HTMLIFrameElement) {
   if (before.bottom < 0 && !CSS.supports("overflow-anchor", "auto")) window.scrollBy(0, height - before.height)
 }
 
-/** Theo dõi nội dung trong iframe: tải xong, đổi bề ngang, block tự đổi cao thì khung đổi theo. */
-function useFittedFrame() {
+/** Theo dõi nội dung trong iframe: tải xong, đổi bề ngang, đổi chiều chữ, block tự đổi cao thì khung đổi theo. */
+function useFittedFrame(rtl: boolean) {
   const ref = React.useRef<HTMLIFrameElement>(null)
   const observer = React.useRef<ResizeObserver>(null)
   const watch = React.useCallback(() => {
@@ -55,7 +56,20 @@ function useFittedFrame() {
     watch()
     return () => observer.current?.disconnect()
   }, [watch])
-  return { ref, onLoad: watch }
+  // Đổi thẳng trong khung, không tải lại: block giữ nguyên chỗ đang xem, nút Quay lại của trình duyệt không thêm bước.
+  const turn = React.useCallback(() => {
+    const page = ref.current?.contentDocument?.documentElement
+    if (rtl) page?.setAttribute("dir", "rtl")
+    else page?.removeAttribute("dir")
+  }, [rtl])
+  React.useEffect(turn, [turn])
+  return {
+    ref,
+    onLoad: () => {
+      turn()
+      watch()
+    },
+  }
 }
 
 type BlockViewerProps = {
@@ -71,7 +85,8 @@ export function BlockViewer({ block, files, height = FRAME_MAX, install }: Block
   const [file, setFile] = React.useState(files[0]?.path ?? "")
   const current = files.find((f) => f.path === file) ?? files[0]
   const headingId = `${block.name}-title`
-  const frame = useFittedFrame()
+  const [rtl, setRtl] = React.useState(false)
+  const frame = useFittedFrame(rtl)
   return (
     <section aria-labelledby={headingId} data-slot="block-viewer" data-block={block.name} className="flex scroll-mt-20 flex-col gap-xl" id={block.name}>
       <Tabs defaultValue="preview" className="gap-xl">
@@ -100,7 +115,10 @@ export function BlockViewer({ block, files, height = FRAME_MAX, install }: Block
               </ToggleGroupItem>
             ))}
           </ToggleGroup>
-          <Link href={`/view/${block.name}`} target="_blank" size="sm" iconTrailing={<ArrowUpRightIcon aria-hidden />} newTabLabel="(mở tab mới)">
+          <Toggle size="xs" iconLeading={<FlipHorizontalIcon />} pressed={rtl} onPressedChange={setRtl}>
+            Phải sang trái
+          </Toggle>
+          <Link href={`/view/${block.name}${rtl ? "?dir=rtl" : ""}`} target="_blank" size="sm" iconTrailing={<ArrowUpRightIcon aria-hidden />} newTabLabel="(mở tab mới)">
             Mở riêng
           </Link>
         </div>

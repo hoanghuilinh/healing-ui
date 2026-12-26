@@ -4,6 +4,7 @@ import * as React from "react"
 import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 
+import { isRtl } from "@/registry/healing/lib/rtl"
 import { useKeepFocus } from "@/registry/healing/lib/tab-stops"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonRoot } from "@/registry/healing/ui/button-root"
@@ -50,9 +51,9 @@ const ROW: Record<ListSize, string> = {
   // Figma Cell: lề trái 12, khe 10, phải 12; padding dọc nằm ở ListItemContent (10 một dòng, cao 44; 8 có mô tả, cao 62), ô icon 30 căn giữa dòng. Kẻ dưới border-secondary
   // bắt đầu sau ô icon (12 + 30 + 10) hoặc từ lề 12; dòng cuối không kẻ.
   cell: [
-    "relative min-h-11 gap-lg rounded-none py-0 pr-xl pl-xl",
-    "after:absolute after:right-0 after:bottom-0 after:left-xl after:h-px after:bg-(--color-border-secondary)",
-    "has-[[data-slot=list-item-media]]:after:left-[calc(var(--spacing-xl)+30px+var(--spacing-lg))] [li:last-child>&]:after:hidden",
+    "relative min-h-11 gap-lg rounded-none py-0 pe-xl ps-xl",
+    "after:absolute after:end-0 after:bottom-0 after:start-xl after:h-px after:bg-(--color-border-secondary)",
+    "has-[[data-slot=list-item-media]]:after:start-[calc(var(--spacing-xl)+30px+var(--spacing-lg))] [li:last-child>&]:after:hidden",
   ].join(" "),
 }
 
@@ -64,11 +65,11 @@ type ListItemProps = useRender.ComponentProps<"div"> & {
   /** Thuộc tính cho thẻ <li> bao ngoài. */
   itemProps?: React.ComponentProps<"li">
   /**
-   * Nút lộ ra khi vuốt dòng sang phải (Figma Cell swipe actions side=leading): 1 đến 3 ListSwipeAction, hành động tích cực
+   * Nút đầu dòng, lộ ra khi vuốt sang phải (Figma Cell swipe actions side=leading): 1 đến 3 ListSwipeAction, hành động tích cực
    * (Ghim, Đánh dấu đã đọc).
    */
   leadingActions?: React.ReactNode
-  /** Nút lộ ra khi vuốt sang trái (side=trailing): More, hành động phá huỷ đặt cuối (mép ngoài). */
+  /** Nút cuối dòng, lộ ra khi vuốt sang trái (side=trailing): More, hành động phá huỷ đặt cuối (mép ngoài). */
   trailingActions?: React.ReactNode
 }
 
@@ -88,10 +89,11 @@ function countActions(node: React.ReactNode): number {
   )
 }
 
+/** offset theo chiều chữ: dương là đang lộ nút đầu dòng, âm là nút cuối dòng. */
 function useSwipe(leadingCount: number, trailingCount: number) {
   const [offset, setOffset] = React.useState(0)
   const [dragging, setDragging] = React.useState(false)
-  const start = React.useRef<{ x: number; y: number; base: number; active: boolean } | null>(null)
+  const start = React.useRef<{ x: number; y: number; turn: 1 | -1; base: number; active: boolean } | null>(null)
   const moved = React.useRef(false)
   const max = leadingCount * ACTION_WIDTH
   const min = -trailingCount * ACTION_WIDTH
@@ -102,13 +104,13 @@ function useSwipe(leadingCount: number, trailingCount: number) {
         onPointerDown: (e: React.PointerEvent) => {
           // Kéo trong menu mở từ dòng không phải là vuốt dòng.
           if (e.button !== 0 || !e.currentTarget.contains(e.target as Node)) return
-          start.current = { x: e.clientX, y: e.clientY, base: offset, active: false }
+          start.current = { x: e.clientX, y: e.clientY, turn: isRtl(e.currentTarget) ? -1 : 1, base: offset, active: false }
           moved.current = false
         },
         onPointerMove: (e: React.PointerEvent) => {
           const s = start.current
           if (!s) return
-          const dx = e.clientX - s.x
+          const dx = (e.clientX - s.x) * s.turn
           const dy = e.clientY - s.y
           if (!s.active) {
             if (Math.abs(dy) > SWIPE_SLOP && Math.abs(dy) > Math.abs(dx)) {
@@ -189,7 +191,7 @@ function ListItem({
           "aria-disabled": interactive && disabled ? true : undefined,
         } as object),
         className: cn(
-          "group/list-item flex w-full items-center rounded-md text-left outline-none",
+          "group/list-item flex w-full items-center rounded-md text-start outline-none",
           ROW[size],
           // Dòng đang focus nổi lên trên dòng kế: nền của dòng dưới (đang chọn, hover) không che cạnh dưới của viền.
           interactive && "cursor-pointer focus-visible:relative focus-visible:z-10 focus-visible:shadow-focus-ring",
@@ -204,6 +206,7 @@ function ListItem({
           // Dòng vuốt được: nền đặc che các nút phía sau, trượt theo ngón tay, không chặn cuộn dọc.
           swipeable && "relative z-10 touch-pan-y bg-primary select-none hover:bg-primary",
           swipeable && !swipe.dragging && "transition-transform duration-200 ease-out motion-reduce:transition-none",
+          swipe.offset !== 0 && "translate-x-(--swipe) rtl:-translate-x-(--swipe)",
           className,
         ),
         ...(swipeable
@@ -214,7 +217,7 @@ function ListItem({
               // Liên kết mặc định kéo thả được: trình duyệt huỷ pointer giữa chừng, nên tắt kéo gốc.
               draggable: false,
               onDragStart: (e: React.DragEvent) => e.preventDefault(),
-              style: swipe.offset ? { transform: `translateX(${swipe.offset}px)` } : undefined }
+              style: swipe.offset ? ({ "--swipe": `${swipe.offset}px` } as React.CSSProperties) : undefined }
           : {}),
       },
       props,
@@ -233,7 +236,7 @@ function ListItem({
       <div
         data-slot="list-swipe-actions"
         data-side={which}
-        className={cn("absolute inset-y-0 flex", which === "leading" ? "left-0" : "right-0")}
+        className={cn("absolute inset-y-0 flex", which === "leading" ? "start-0" : "end-0")}
         onFocus={() => swipe.open(which)}
       >
         {children}

@@ -3,6 +3,7 @@
 import * as React from "react"
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
 
+import { usePortalDir } from "@/registry/healing/lib/rtl"
 import { cn } from "@/registry/healing/lib/utils"
 import { CloseButton } from "@/registry/healing/ui/close-button"
 
@@ -26,8 +27,9 @@ const ARROW = [
   "data-[side=top]:-bottom-1.5 data-[side=top]:border-r data-[side=top]:border-b",
   "data-[side=left]:-right-1.5 data-[side=left]:border-t data-[side=left]:border-r",
   "data-[side=right]:-left-1.5 data-[side=right]:border-b data-[side=right]:border-l",
-  "data-[side=inline-end]:-left-1.5 data-[side=inline-end]:border-b data-[side=inline-end]:border-l",
-  "data-[side=inline-start]:-right-1.5 data-[side=inline-start]:border-t data-[side=inline-start]:border-r",
+  // Phía theo hướng chữ: viết từ phải sang trái thì mũi tên là hình soi gương, nên xoay ngược lại.
+  "data-[side=inline-end]:-start-1.5 data-[side=inline-end]:border-s data-[side=inline-end]:border-b rtl:data-[side=inline-end]:-rotate-45",
+  "data-[side=inline-start]:-end-1.5 data-[side=inline-start]:border-e data-[side=inline-start]:border-t rtl:data-[side=inline-start]:-rotate-45",
 ]
 
 type PopoverContentProps = PopoverPrimitive.Popup.Props &
@@ -49,8 +51,9 @@ function PopoverContent({
   children,
   ...props
 }: PopoverContentProps) {
+  const dir = usePortalDir()
   return (
-    <PopoverPrimitive.Portal>
+    <PopoverPrimitive.Portal dir={dir}>
       <PopoverPrimitive.Positioner
         align={align}
         alignOffset={alignOffset}

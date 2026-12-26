@@ -6,6 +6,7 @@ import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
 import { BLACK, DEFAULT_COLOR, normalizeHex } from "@/registry/healing/lib/color"
 import { useFieldDisabled } from "@/registry/healing/lib/field-scope"
 import { useLabels } from "@/registry/healing/lib/labels"
+import { usePortalDir } from "@/registry/healing/lib/rtl"
 import { cn } from "@/registry/healing/lib/utils"
 import { ColorPicker, ColorSwatch, PICKER_FIT_SCREEN, type ColorPickerProps } from "@/registry/healing/ui/color-picker"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/registry/healing/ui/input-group"
@@ -71,6 +72,7 @@ function ColorInput({
   ref,
   ...aria
 }: ColorInputProps) {
+  const dir = usePortalDir()
   const labels = useLabels("color-input", LABELS)
   const disabled = useFieldDisabled(disabledProp)
   const [inner, setInner] = React.useState(() => normalizeHex(defaultValue) ?? BLACK)
@@ -113,11 +115,11 @@ function ColorInput({
             aria-haspopup="dialog"
             // Figma: ô màu cách mép 12 (xs 8), chữ cách ô màu 8. Addon có nút nên đệm 4; nút 24 bọc ô 20 (thừa 2 mỗi bên)
             // nên nút lề trái 6 (xs 2) và ô nhập đệm trái 6 thay vì 8; không dùng lề âm để ô nhập không đè vùng bấm 24.
-            className="ml-sm flex size-6 shrink-0 items-center justify-center rounded-full outline-none group-data-[size=xs]/input-group:ml-xxs focus-visible:shadow-focus-ring data-disabled:cursor-not-allowed"
+            className="ms-sm flex size-6 shrink-0 items-center justify-center rounded-full outline-none group-data-[size=xs]/input-group:ms-xxs focus-visible:shadow-focus-ring data-disabled:cursor-not-allowed"
           >
             <ColorSwatch color={normalizeHex(value) ?? "transparent"} className={SWATCH[size]} />
           </PopoverPrimitive.Trigger>
-          <PopoverPrimitive.Portal>
+          <PopoverPrimitive.Portal dir={dir}>
             <PopoverPrimitive.Positioner side="bottom" align="start" sideOffset={8} alignOffset={size === "xs" ? -6 : -10} collisionPadding={8} sticky className="isolate z-50">
               <PopoverPrimitive.Popup
                 data-slot="color-input-content"
@@ -164,7 +166,7 @@ function ColorInput({
         onKeyDown={(e) => {
           if (e.key === "Enter") onBlur()
         }}
-        className="pl-sm! uppercase tabular-nums"
+        className="ps-sm! uppercase tabular-nums"
         {...aria}
       />
     </InputGroup>

@@ -16,6 +16,7 @@ const PROPS = [
   ["size", "sm (rãnh 4, núm 16) · md (rãnh 8, núm 24)", "sm"],
   ["tone", "brand · neutral · overlay (trắng, trên ảnh hoặc video nền tối)", "brand"],
   ["orientation", "horizontal (rộng hết khung) · vertical (giá trị tăng từ dưới lên, cao 160, đổi bằng className, ví dụ h-64)", "horizontal"],
+  ["dir", "ltr · rtl: chiều riêng của thanh. Để trống thì theo trang; đặt ltr cho thanh tua, âm lượng trong trang viết từ phải sang trái", "theo trang"],
   ["thumbStyle", "ring (viền 2) · dot (chấm giữa)", "ring"],
   ["valueLabel", "none · bottom (chữ dưới núm; thanh dọc: bên cạnh núm) · top-floating (bong bóng trên núm; thanh dọc: phía còn lại)", "none"],
   ["ticks", "true: 5 vạch 0, 25, 50, 75, 100%; số: số vạch", "false"],

@@ -130,7 +130,7 @@ export default function KbdPage() {
             <div className="flex flex-wrap items-center gap-md">
               <Button hierarchy="secondary" size="sm" aria-keyshortcuts="Control+S Meta+S">
                 Lưu
-                <Kbd mod aria-hidden="true" className="ml-xs">
+                <Kbd mod aria-hidden="true" className="ms-xs">
                   S
                 </Kbd>
               </Button>

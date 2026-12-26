@@ -248,7 +248,7 @@ function ImageFillPicker({
           className={cn(
             "absolute flex flex-col items-center gap-md",
             value
-              ? "right-md bottom-md"
+              ? "end-md bottom-md"
               : "inset-0 justify-center rounded-lg bg-overlay-control forced-colors:bg-[Canvas]"
           )}
         >
@@ -423,7 +423,7 @@ function LevelSlider({
               className="absolute inset-y-0 bg-(--color-fg-brand-primary)"
               style={{
                 // Tay nắm 16 nằm trong thanh nên quãng chạy ngắn hơn thanh 16; nửa quãng ứng với 100.
-                left: `calc(50% + (50% - 8px) * ${Math.min(value, 0) / 100})`,
+                insetInlineStart: `calc(50% + (50% - 8px) * ${Math.min(value, 0) / 100})`,
                 width: `calc((50% - 8px) * ${Math.abs(value) / 100})`,
               }}
             />

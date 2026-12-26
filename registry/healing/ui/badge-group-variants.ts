@@ -60,12 +60,12 @@ export const BADGE_GROUP_PAD: Record<
   Record<BadgeGroupType, Record<BadgeGroupSize, string>>
 > = {
   leading: {
-    "pill-color": { md: "py-xs pr-md pl-xs", lg: "py-xs pr-md pl-xs" },
-    "badge-modern": { md: "py-xs pr-md pl-xs", lg: "py-xs pr-md pl-xs" },
+    "pill-color": { md: "py-xs pe-md ps-xs", lg: "py-xs pe-md ps-xs" },
+    "badge-modern": { md: "py-xs pe-md ps-xs", lg: "py-xs pe-md ps-xs" },
   },
   trailing: {
-    "pill-color": { md: "py-xs pr-xs pl-xl", lg: "py-xs pr-xs pl-xl" },
-    "badge-modern": { md: "py-xs pr-xs pl-lg", lg: "py-xs pr-xs pl-xl" },
+    "pill-color": { md: "py-xs pe-xs ps-xl", lg: "py-xs pe-xs ps-xl" },
+    "badge-modern": { md: "py-xs pe-xs ps-lg", lg: "py-xs pe-xs ps-xl" },
   },
 }
 

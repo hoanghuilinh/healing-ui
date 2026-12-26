@@ -127,7 +127,7 @@ function SearchBar({
       <div data-slot="search-bar-field" className={cn("flex min-w-0 flex-1 items-center bg-tertiary text-fg-quaternary forced-edge", disabled && "opacity-50", FIELD[platform])}>
         {platform === "android" && active ? (
           <ButtonRoot aria-label={backLabel ?? labels.back} className={cn(ICON_BUTTON, "text-fg-secondary")} onClick={cancel}>
-            <ArrowLeftIcon data-slot="search-bar-icon" aria-hidden />
+            <ArrowLeftIcon data-slot="search-bar-icon" aria-hidden className="rtl:-scale-x-100" />
           </ButtonRoot>
         ) : (
           <MagnifierIcon data-slot="search-bar-icon" aria-hidden className="shrink-0" />

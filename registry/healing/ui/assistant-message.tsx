@@ -197,7 +197,7 @@ function AssistantMessageBranch({
       className={cn("flex items-center gap-xxs", className)}
       {...props}
     >
-      <ButtonUtility size="xs" hierarchy="tertiary" icon={<ChevronLeftIcon />} accessibleLabel={previousLabel ?? labels.previous} disabled={current <= 1} onClick={onPrevious} />
+      <ButtonUtility size="xs" hierarchy="tertiary" icon={<ChevronLeftIcon className="rtl:-scale-x-100" />} accessibleLabel={previousLabel ?? labels.previous} disabled={current <= 1} onClick={onPrevious} />
       <span className="text-sm text-tertiary tabular-nums">
         <span aria-hidden>
           {current}/{count}
@@ -206,7 +206,7 @@ function AssistantMessageBranch({
           {(formatLabel ?? labels.version)(current, count)}
         </span>
       </span>
-      <ButtonUtility size="xs" hierarchy="tertiary" icon={<ChevronRightIcon />} accessibleLabel={nextLabel ?? labels.next} disabled={current >= count} onClick={onNext} />
+      <ButtonUtility size="xs" hierarchy="tertiary" icon={<ChevronRightIcon className="rtl:-scale-x-100" />} accessibleLabel={nextLabel ?? labels.next} disabled={current >= count} onClick={onNext} />
     </div>
   )
 }

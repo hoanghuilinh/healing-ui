@@ -43,7 +43,7 @@ export function PlacementDemo() {
   return (
     <div className="relative h-60 w-full max-w-(--width-sm) overflow-hidden rounded-xl bg-secondary inset-ring inset-ring-(--color-border-secondary)">
       <p className="p-2xl text-sm text-tertiary">Danh sách thư</p>
-      <Fab className="absolute right-2xl bottom-2xl" icon={<PencilIcon />}>
+      <Fab className="absolute end-2xl bottom-2xl" icon={<PencilIcon />}>
         Soạn thư
       </Fab>
     </div>

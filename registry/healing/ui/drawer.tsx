@@ -1,11 +1,13 @@
 "use client"
 
 import * as React from "react"
+import { useDirection } from "@base-ui/react/direction-provider"
 import { Drawer as DrawerPrimitive } from "@base-ui/react/drawer"
 import { CheckIcon, ChevronLeftIcon, ChevronRightIcon } from "@healing-icons/react"
 
 import { InlineText } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
+import { usePortalDir } from "@/registry/healing/lib/rtl"
 import { useScrollFocus } from "@/registry/healing/lib/scroll-focus"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
@@ -22,6 +24,8 @@ import { IconButton } from "@/registry/healing/ui/icon-button"
 const LABELS = { back: "Back", cancel: "Cancel", expand: "Expand", collapse: "Collapse" }
 
 type DrawerSide = "right" | "left" | "bottom" | "top"
+/** Cạnh theo chiều chữ: cuối dòng là bên phải, trang viết từ phải sang trái thì bên trái. */
+type DrawerFlowSide = "inline-start" | "inline-end"
 type DrawerSize = "sm" | "md" | "lg"
 type DrawerType = "default" | "floating" | "sheet" | "action-sheet"
 
@@ -73,8 +77,11 @@ function useCloseLook(shown: boolean) {
 }
 
 type DrawerProps = Omit<DrawerPrimitive.Root.Props, "swipeDirection"> & {
-  /** Cạnh trượt ra: right (mặc định, như Figma) · left · bottom · top. Vuốt về phía cạnh này để đóng. */
-  side?: DrawerSide
+  /**
+   * Cạnh trượt ra: inline-end (mặc định, như Figma: bên phải, trang viết từ phải sang trái thì bên trái) · inline-start · right ·
+   * left · bottom · top. Vuốt về phía cạnh này để đóng.
+   */
+  side?: DrawerSide | DrawerFlowSide
   /**
    * true (mặc định): có lớp phủ, chỉ dùng được ngăn · false: trang phía sau vẫn bấm, cuộn được, không có lớp phủ; bấm ra ngoài thì
    * ngăn đóng, muốn để yên thì thêm disablePointerDismissal · "trap-focus": như false nhưng phím Tab chỉ đi trong ngăn.
@@ -110,7 +117,7 @@ function pressDetails(event: Event): DrawerSnapPointDetails {
 }
 
 function Drawer({
-  side = "right",
+  side: sideProp = "inline-end",
   modal = true,
   snapPoints,
   snapPoint,
@@ -120,6 +127,8 @@ function Drawer({
   onOpenChangeComplete,
   ...props
 }: DrawerProps) {
+  const rtl = useDirection() === "rtl"
+  const side = sideProp === "inline-end" ? (rtl ? "left" : "right") : sideProp === "inline-start" ? (rtl ? "right" : "left") : sideProp
   const points = side === "bottom" && snapPoints?.length ? snapPoints : undefined
   // Giữ nấc ở đây, không để Base UI tự giữ: tay nắm cũng đổi được nấc.
   const [own, setOwn] = React.useState(defaultSnapPoint)
@@ -399,6 +408,7 @@ function DrawerContent({
   initialFocus,
   ...props
 }: DrawerContentProps) {
+  const dir = usePortalDir()
   const root = React.useContext(RootContext)
   const { side, modal } = root
   const [closeLook, closeContext] = useCloseLook(showCloseButton)
@@ -425,7 +435,7 @@ function DrawerContent({
   }, [actionSheet])
   return (
     <DrawerPrimitive.VirtualKeyboardProvider>
-      <DrawerPrimitive.Portal data-slot="drawer-portal">
+      <DrawerPrimitive.Portal dir={dir} data-slot="drawer-portal">
         {modal ? (
           <DrawerPrimitive.Backdrop
             data-slot="drawer-overlay"
@@ -501,7 +511,7 @@ function DrawerContent({
                     size="2xs"
                     variant="overlay"
                     accessibleLabel={closeLabel}
-                    className="absolute top-xl right-xl"
+                    className="absolute top-xl end-xl"
                   />
                 }
               />
@@ -511,8 +521,8 @@ function DrawerContent({
                 className={cn(
                   "absolute",
                   sheet
-                    ? cn("right-2xl", grab ? "top-[calc(var(--spacing-md)+5px+var(--spacing-2xl))]" : "top-2xl")
-                    : cn("right-3xl", grab ? "top-[calc(var(--spacing-md)+5px+var(--spacing-3xl)+2px)]" : "top-[calc(var(--spacing-3xl)+2px)]")
+                    ? cn("end-2xl", grab ? "top-[calc(var(--spacing-md)+5px+var(--spacing-2xl))]" : "top-2xl")
+                    : cn("end-3xl", grab ? "top-[calc(var(--spacing-md)+5px+var(--spacing-3xl)+2px)]" : "top-[calc(var(--spacing-3xl)+2px)]")
                 )}
               />
             )}
@@ -526,7 +536,7 @@ function DrawerContent({
 type DrawerHeaderProps = React.ComponentProps<"div"> & {
   /**
    * Bố cục phần đầu (Figma .Bottom sheet header type):
-   * default: tiêu đề trái, nút X phải ·
+   * default: tiêu đề đầu dòng, nút X cuối dòng ·
    * centered: tiêu đề giữa, `leading` (Huỷ) trái, `actions` (Xong) phải; có hai nút này thì ẩn nút X (sheet sửa kiểu iOS) ·
    * featured: `icon` rồi chữ, căn giữa (xác nhận, kết quả) ·
    * large-title: tiêu đề Display xs dưới hàng nút (sheet cao, danh sách dài) ·
@@ -583,7 +593,7 @@ function DrawerHeader({
   }, [setCloseLook, closeLook])
 
   const pad = sheet ? "p-2xl" : "p-3xl"
-  const backProps = { icon: <ChevronLeftIcon />, accessibleLabel: backLabel ?? labels.back, onClick: onBack }
+  const backProps = { icon: <ChevronLeftIcon className="rtl:-scale-x-100" />, accessibleLabel: backLabel ?? labels.back, onClick: onBack }
   // Sheet (Figma): nút quay lại 28, tâm ngang với dòng tiêu đề 24 và nút X. Ngăn kéo: 24 trong dòng 28.
   const back =
     onBack == null ? null : type === "media" ? (
@@ -635,7 +645,7 @@ function DrawerHeader({
     layout = cn("relative flex flex-col items-center gap-xl text-center", pad)
     body = (
       <>
-        {back ? <div className={cn("absolute", sheet ? "top-2xl left-2xl" : "top-3xl left-3xl")}>{back}</div> : null}
+        {back ? <div className={cn("absolute", sheet ? "top-2xl start-2xl" : "top-3xl start-3xl")}>{back}</div> : null}
         {iconFrame}
         <div className="flex max-w-full min-w-0 flex-col gap-xs">{children}</div>
       </>
@@ -645,7 +655,7 @@ function DrawerHeader({
     body = (
       <>
         {back || actionsRow || close?.shown ? (
-          <div data-slot="drawer-header-bar" className={cn("flex items-center gap-xl", sheet ? "h-6" : "h-7", close?.shown && "pr-9")}>
+          <div data-slot="drawer-header-bar" className={cn("flex items-center gap-xl", sheet ? "h-6" : "h-7", close?.shown && "pe-9")}>
             {back}
             <span className="flex-1" />
             {actionsRow}
@@ -663,7 +673,7 @@ function DrawerHeader({
           className="relative h-40 w-full shrink-0 overflow-hidden bg-secondary [&>img]:size-full [&>img]:object-cover [&>video]:size-full [&>video]:object-cover"
         >
           {media}
-          {back ? <div className="absolute top-xl left-xl flex">{back}</div> : null}
+          {back ? <div className="absolute top-xl start-xl flex">{back}</div> : null}
         </div>
         <div className={cn("flex min-w-0 flex-col gap-xs", pad)}>{children}</div>
       </>
@@ -672,10 +682,10 @@ function DrawerHeader({
     layout = cn(
       // Figma: chỉ có tiêu đề thì canh giữa, khe 12 (chừa phải 56 cho nút X); có mô tả thì canh trên, khe 16 (chừa 60).
       // Kẻ dưới vẽ phía trong (cao đúng 68, 92 như Figma).
-      "flex items-center gap-xl py-3xl pr-14 pl-3xl",
-      "has-[[data-slot=drawer-description]]:items-start has-[[data-slot=drawer-description]]:gap-2xl has-[[data-slot=drawer-description]]:pr-15",
+      "flex items-center gap-xl py-3xl pe-14 ps-3xl",
+      "has-[[data-slot=drawer-description]]:items-start has-[[data-slot=drawer-description]]:gap-2xl has-[[data-slot=drawer-description]]:pe-15",
       // Sheet (Figma .Bottom sheet header): lề 16, khe 12, chừa phải 52 cho nút X 24, không kẻ dưới mặc định.
-      sheet && "items-start p-2xl pr-13 has-[[data-slot=drawer-description]]:gap-xl has-[[data-slot=drawer-description]]:pr-13"
+      sheet && "items-start p-2xl pe-13 has-[[data-slot=drawer-description]]:gap-xl has-[[data-slot=drawer-description]]:pe-13"
     )
     body = (
       <>
@@ -822,7 +832,7 @@ function DrawerFooterLeading({ className, ...props }: React.ComponentProps<"div"
     <div
       data-slot="drawer-footer-leading"
       className={cn(
-        "mr-auto flex max-w-max min-w-0 flex-[1_1_10rem] items-center gap-sm self-center text-sm text-primary [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-fg-quaternary",
+        "me-auto flex max-w-max min-w-0 flex-[1_1_10rem] items-center gap-sm self-center text-sm text-primary [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-fg-quaternary",
         className
       )}
       {...props}
@@ -971,7 +981,7 @@ function DrawerActionItem({
       className={cn(
         // Đang chạm, rê chuột: nền đậm hơn nên chữ phụ cũng đậm hơn một bậc (Figma state=active).
         "text-xs font-medium text-quaternary not-group-data-disabled/item:group-hover/item:text-tertiary not-group-data-disabled/item:group-active/item:text-tertiary",
-        layout === "stacked" ? "group-has-[>span>svg]/label:pl-7" : "max-w-1/2 shrink-0 pr-xs text-end"
+        layout === "stacked" ? "group-has-[>span>svg]/label:ps-7" : "max-w-1/2 shrink-0 pe-xs text-end"
       )}
     >
       {description}
@@ -984,7 +994,7 @@ function DrawerActionItem({
       role={selected == null ? "menuitem" : "menuitemradio"}
       aria-checked={selected}
       className={cn(
-        "group/item -mx-xs flex min-h-11 cursor-pointer items-center gap-xs rounded-md px-xs py-xl text-left text-sm font-semibold outline-none",
+        "group/item -mx-xs flex min-h-11 cursor-pointer items-center gap-xs rounded-md px-xs py-xl text-start text-sm font-semibold outline-none",
         variant === "card" ? "hover:bg-secondary-hover" : "hover:bg-primary-hover",
         "active:bg-tertiary focus-visible:inset-ring-2 focus-visible:inset-ring-(--color-focus-ring)",
         "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:hover:bg-transparent data-disabled:active:bg-transparent",
@@ -1006,7 +1016,7 @@ function DrawerActionItem({
       </span>
       {layout === "inline" ? secondary : null}
       {selected ? <CheckIcon className="size-5 shrink-0 text-fg-brand-primary" /> : null}
-      {chevron ? <ChevronRightIcon className="size-5 shrink-0 text-fg-quaternary" /> : null}
+      {chevron ? <ChevronRightIcon className="size-5 shrink-0 text-fg-quaternary rtl:-scale-x-100" /> : null}
     </Item>
   )
 }
@@ -1028,7 +1038,7 @@ function DrawerCancel({ className, children, ...props }: DrawerPrimitive.Close.P
 type DrawerPanelProps = Omit<React.ComponentProps<"aside">, "title"> & {
   /** Rộng: sm 384 · md 448 (mặc định) · lg 576. */
   size?: DrawerSize
-  /** Cạnh dính vào nội dung trang: right (mặc định, viền trái) · left (viền phải). */
+  /** Cạnh dính vào nội dung trang: right (mặc định, viền trái) · left (viền phải). Trang viết từ phải sang trái thì đổi bên. */
   side?: "right" | "left"
   /** Có hàm là hiện nút X (Figma showClose), ví dụ ẩn khung. */
   onClose?: () => void
@@ -1051,7 +1061,7 @@ function DrawerPanel({ className, size = "md", side = "right", onClose, closeLab
         aria-labelledby={titleId.id}
         className={cn(
           "relative flex h-full max-w-full flex-col border-(--color-border-secondary-alt) bg-primary text-sm text-primary",
-          side === "right" ? "border-l" : "border-r",
+          side === "right" ? "border-s" : "border-e",
           WIDTH[size],
           className
         )}
@@ -1066,7 +1076,7 @@ function DrawerPanel({ className, size = "md", side = "right", onClose, closeLab
             variant={closeLook === "overlay" ? "overlay" : "base"}
             accessibleLabel={closeLabel}
             onClick={onClose}
-            className={cn("absolute", closeLook === "overlay" ? "top-xl right-xl" : "top-[calc(var(--spacing-3xl)+2px)] right-3xl")}
+            className={cn("absolute", closeLook === "overlay" ? "top-xl end-xl" : "top-[calc(var(--spacing-3xl)+2px)] end-3xl")}
           />
         ) : null}
       </aside>

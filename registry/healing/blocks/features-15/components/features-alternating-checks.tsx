@@ -135,7 +135,7 @@ export function FeaturesAlternatingChecks({
               <ScreenMockup
                 className={cn(
                   "w-[343px] [--mockup-scale:0.282] desktop:absolute desktop:top-0 desktop:w-[763px] desktop:[--mockup-scale:0.6275]",
-                  i % 2 === 1 ? "desktop:right-0" : "desktop:left-0"
+                  i % 2 === 1 ? "desktop:end-0" : "desktop:start-0"
                 )}
               />
             </div>

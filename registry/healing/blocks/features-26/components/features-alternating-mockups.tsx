@@ -87,15 +87,15 @@ function DesktopMockup({ kind }: { kind: Row["mockup"] }) {
     <div
       className={cn(
         "absolute top-0 hidden h-[512px] w-[768px] overflow-hidden bg-tertiary desktop:block",
-        kind === "phones" ? "right-0" : "left-0"
+        kind === "phones" ? "end-0" : "start-0"
       )}
     >
       {kind === "phones" ? (
         <>
-          <IphoneMockup className={cn(phone, "top-[112px] left-[208px]")}>
+          <IphoneMockup className={cn(phone, "start-[208px] top-[112px]")}>
             <MockupDashboard />
           </IphoneMockup>
-          <IphoneMockup className={cn(phone, "top-[48px] left-[406px]")}>
+          <IphoneMockup className={cn(phone, "start-[406px] top-[48px]")}>
             <MockupDashboard />
           </IphoneMockup>
         </>
@@ -104,11 +104,11 @@ function DesktopMockup({ kind }: { kind: Row["mockup"] }) {
           <ScreenMockup
             className={cn(
               "absolute top-[48px] w-[768px] [--mockup-scale:0.6316]",
-              kind === "screen" ? "left-[48px]" : "left-[200px]"
+              kind === "screen" ? "start-[48px]" : "start-[200px]"
             )}
           />
           {kind === "screen-phone" ? (
-            <IphoneMockup className={cn(phone, "top-[112px] left-[48px]")}>
+            <IphoneMockup className={cn(phone, "start-[48px] top-[112px]")}>
               <MockupDashboard />
             </IphoneMockup>
           ) : null}

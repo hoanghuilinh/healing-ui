@@ -529,7 +529,7 @@ function QuestionnairePrevious({ children, className, ...props }: ActionProps) {
     <Button
       size="sm"
       hierarchy="secondary"
-      className={cn("order-1 mr-auto", className)}
+      className={cn("order-1 me-auto", className)}
       {...props}
       type="button"
       onClick={() => go(index - 1)}

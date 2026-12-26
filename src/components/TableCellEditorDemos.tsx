@@ -211,7 +211,7 @@ export function EditableTeamDemo() {
             <TableHead>Tên</TableHead>
             <TableHead>Vai trò</TableHead>
             <TableHead>Kỹ năng</TableHead>
-            <TableHead className="text-right">Đơn giá ngày</TableHead>
+            <TableHead className="text-end">Đơn giá ngày</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -248,7 +248,7 @@ export function EditableTeamDemo() {
                 }
               />
               <TableCellInput
-                className="text-right font-normal tabular-nums"
+                className="text-end font-normal tabular-nums"
                 value={person.rate}
                 format={money}
                 validate={wholeNumber}
@@ -417,7 +417,7 @@ export function PlainTableDemo() {
       <TableHeader>
         <TableRow>
           <TableHead>Gói</TableHead>
-          <TableHead className="text-right">Giá mỗi tháng</TableHead>
+          <TableHead className="text-end">Giá mỗi tháng</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -428,7 +428,7 @@ export function PlainTableDemo() {
             </TableCell>
             <TableCellInput
               className={cn(
-                "text-right font-normal tabular-nums",
+                "text-end font-normal tabular-nums",
                 plan.locked && "text-tertiary"
               )}
               value={prices[plan.id]}

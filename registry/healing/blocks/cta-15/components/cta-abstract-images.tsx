@@ -11,11 +11,11 @@ import { Button } from "@/registry/healing/ui/button"
 
 // Vị trí 5 ảnh của cụm (Figma Contents, mobile 361x488, desktop 588x496): trái, trên, rộng, cao.
 const COLLAGE = [
-  "left-[184px] top-0 h-[240px] w-[160px] desktop:left-[302px]",
-  "left-[268px] top-[248px] h-[128px] w-[192px] desktop:left-[390px] desktop:top-[256px]",
-  "-left-[100px] top-[248px] h-[128px] w-[192px] desktop:left-[6px] desktop:top-[256px]",
-  "left-[100px] top-[248px] h-[240px] w-[160px] desktop:left-[214px] desktop:top-[256px]",
-  "left-[16px] top-[80px] h-[160px] w-[160px] desktop:left-[126px]",
+  "start-[184px] top-0 h-[240px] w-[160px] desktop:start-[302px]",
+  "start-[268px] top-[248px] h-[128px] w-[192px] desktop:start-[390px] desktop:top-[256px]",
+  "-start-[100px] top-[248px] h-[128px] w-[192px] desktop:start-[6px] desktop:top-[256px]",
+  "start-[100px] top-[248px] h-[240px] w-[160px] desktop:start-[214px] desktop:top-[256px]",
+  "start-[16px] top-[80px] h-[160px] w-[160px] desktop:start-[126px]",
 ]
 
 type CtaAbstractImagesProps = Omit<

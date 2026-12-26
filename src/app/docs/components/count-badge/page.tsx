@@ -35,7 +35,7 @@ import { CountBadge } from "@/components/ui/count-badge"
     count={3}
     ring
     aria-hidden="true"
-    className="absolute -top-1 -right-1"
+    className="absolute -top-1 -end-1"
   />
 </button>`
 
@@ -130,7 +130,7 @@ export default function CountBadgePage() {
                       count={count}
                       ring
                       aria-hidden="true"
-                      className="absolute -top-xs -right-xs"
+                      className="absolute -top-xs -end-xs"
                     />
                     <span className="sr-only">Thông báo, {count} chưa đọc</span>
                   </span>

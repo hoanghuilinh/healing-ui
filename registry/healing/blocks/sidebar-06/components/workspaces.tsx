@@ -96,7 +96,7 @@ export function WorkspaceRail({
                     </Avatar>
                     <span className="sr-only">{name}</span>
                   </TooltipTrigger>
-                  <TooltipContent side="right">{name}</TooltipContent>
+                  <TooltipContent side="inline-end">{name}</TooltipContent>
                 </Tooltip>
               </li>
             ))}

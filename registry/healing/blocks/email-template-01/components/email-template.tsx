@@ -367,7 +367,7 @@ function Body({ type }: { type: EmailTemplateType }) {
           </div>
           <Button
             size="md"
-            iconTrailing={<ArrowRightIcon />}
+            iconTrailing={<ArrowRightIcon className="rtl:-scale-x-100" />}
             render={<a href="#download" />}
           >
             Download now
@@ -382,15 +382,15 @@ function Body({ type }: { type: EmailTemplateType }) {
         <div className="relative h-[199px] w-full overflow-hidden bg-tertiary tablet:h-[400px]">
           <div className="absolute top-0 left-1/2 h-[400px] w-[528px] origin-top -translate-x-1/2 scale-[0.498] tablet:scale-100">
             {[
-              { left: 60, top: 64 },
-              { left: 224, top: 32 },
+              { start: 60, top: 64 },
+              { start: 224, top: 32 },
             ].map((pos) => (
               <div
-                key={pos.left}
+                key={pos.start}
                 className="absolute h-[497px] w-[244px]"
-                style={{ left: pos.left, top: pos.top }}
+                style={{ insetInlineStart: pos.start, top: pos.top }}
               >
-                <IphoneMockup className="w-[314px] origin-top-left scale-[0.7771] desktop:w-[314px]">
+                <IphoneMockup className="w-[314px] origin-top-left scale-[0.7771] desktop:w-[314px] rtl:origin-top-right">
                   <MockupDashboard />
                 </IphoneMockup>
               </div>

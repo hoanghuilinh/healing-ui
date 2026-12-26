@@ -204,7 +204,7 @@ function ArticleQuote({
             : "gap-4xl py-md tablet:gap-5xl",
           !center &&
             bar &&
-            "border-l-2 border-(--color-fg-brand-primary-alt) pl-2xl tablet:pl-3xl"
+            "border-s-2 border-(--color-fg-brand-primary-alt) ps-2xl tablet:ps-3xl"
         )}
       >
         <blockquote className="text-display-xs font-medium text-primary italic">
@@ -580,7 +580,7 @@ export function BlogPostToc({
     >
       <header className="pb-8xl desktop:pt-8xl desktop:pb-10xl">
         <div className="mx-auto flex max-w-[1280px] flex-col-reverse gap-8xl desktop:flex-row desktop:items-center desktop:gap-5xl desktop:px-3xl">
-          <div className="flex flex-col gap-2xl px-2xl tablet:gap-4xl tablet:px-3xl desktop:flex-1 desktop:px-0 desktop:pr-5xl">
+          <div className="flex flex-col gap-2xl px-2xl tablet:gap-4xl tablet:px-3xl desktop:flex-1 desktop:px-0 desktop:pe-5xl">
             <div className="flex flex-col gap-2xl">
               <BadgeGroup
                 href={categoryHref}

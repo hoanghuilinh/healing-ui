@@ -68,6 +68,7 @@ function VietnamIslandNames({
       style={vietnamPlace(VIETNAM_ARCHIPELAGOS[name])}
     >
       <span
+        dir="auto"
         className={cn(
           "absolute left-1/2 w-max -translate-x-1/2 text-center text-balance @max-[330px]:max-w-16",
           VIETNAM_ARCHIPELAGOS[name].label

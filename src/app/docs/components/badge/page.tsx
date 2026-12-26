@@ -147,7 +147,7 @@ export default function BadgePage() {
                     <Badge type={t} color="brand" iconLeading={<ArrowUpIcon />}>
                       Label
                     </Badge>
-                    <Badge type={t} color="brand" iconTrailing={<ArrowRightIcon />}>
+                    <Badge type={t} color="brand" iconTrailing={<ArrowRightIcon className="rtl:-scale-x-100" />}>
                       Label
                     </Badge>
                     <Badge type={t} color="brand" flag={<GlobeIcon />}>

@@ -61,7 +61,7 @@ export function ListSwipeDemo() {
       </p>
       {mails.length < MAILS.length ? (
         <button type="button" className="self-start px-xl text-sm font-medium text-(--color-text-brand-secondary)" onClick={() => setMails(MAILS)}>
-          <EnvelopeOpenCheckIcon aria-hidden className="mr-xs inline size-4" />
+          <EnvelopeOpenCheckIcon aria-hidden className="me-xs inline size-4" />
           Khôi phục thư
         </button>
       ) : null}

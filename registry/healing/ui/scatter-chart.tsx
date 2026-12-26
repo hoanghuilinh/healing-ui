@@ -166,12 +166,13 @@ function ScatterChart({
           }))}
         />
       )}
-      <div className="flex min-w-0">
+      <div className="flex min-w-0 rtl:flex-row-reverse">
         {showAxisLabels && (
           <ChartAxisLabel aria-hidden>{yAxisLabel}</ChartAxisLabel>
         )}
         <div className="@container min-w-0 flex-1">
           <ChartMarks
+            dir="ltr"
             label={label}
             // Phím mũi tên đi từ trái sang phải theo trục X.
             marks={
@@ -226,7 +227,7 @@ function ScatterChart({
                       className="absolute right-full translate-y-1/2 pr-md whitespace-nowrap tabular-nums"
                       style={{ bottom: `${ay.at(tick)}%` }}
                     >
-                      {format.y(tick)}
+                      <bdi>{format.y(tick)}</bdi>
                     </span>
                   )}
                 </React.Fragment>
@@ -247,7 +248,7 @@ function ScatterChart({
                       )}
                       style={{ left: `${ax.at(tick)}%` }}
                     >
-                      {format.x(tick)}
+                      <bdi>{format.x(tick)}</bdi>
                     </span>
                   )
                 })}

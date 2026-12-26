@@ -95,7 +95,7 @@ function QuoteOverImage({ image }: { image?: React.ReactNode }) {
       role="region"
       aria-roledescription="carousel"
       aria-label="Testimonials"
-      className="relative flex size-full flex-col justify-end overflow-hidden rounded-l-[80px] bg-primary-solid"
+      className="relative flex size-full flex-col justify-end overflow-hidden rounded-s-[80px] bg-primary-solid"
     >
       {image ? (
         <div className="absolute inset-0 *:size-full *:object-cover">
@@ -129,14 +129,14 @@ function QuoteOverImage({ image }: { image?: React.ReactNode }) {
             </div>
           ))}
         </div>
-        <div className="absolute right-8xl bottom-8xl flex gap-5xl">
+        <div className="absolute end-8xl bottom-8xl flex gap-5xl">
           <button
             type="button"
             aria-label="Previous testimonial"
             className={ARROW}
             onClick={() => step(-1)}
           >
-            <ArrowLeftIcon />
+            <ArrowLeftIcon className="rtl:-scale-x-100" />
           </button>
           <button
             type="button"
@@ -144,7 +144,7 @@ function QuoteOverImage({ image }: { image?: React.ReactNode }) {
             className={ARROW}
             onClick={() => step(1)}
           >
-            <ArrowRightIcon />
+            <ArrowRightIcon className="rtl:-scale-x-100" />
           </button>
         </div>
       </div>
@@ -210,7 +210,7 @@ export function LoginSplit({
       <p
         className={cn(
           "absolute bottom-5xl hidden text-sm text-tertiary desktop:block",
-          variant === "image" ? "left-3xl" : "left-5xl",
+          variant === "image" ? "start-3xl" : "start-5xl",
           variant === "quote" && "desktop:hidden"
         )}
       >
@@ -225,12 +225,12 @@ export function LoginSplit({
       {...props}
     >
       {topLogo ? (
-        <Logo className="absolute top-5xl left-5xl z-10 hidden desktop:flex" />
+        <Logo className="absolute start-5xl top-5xl z-10 hidden desktop:flex" />
       ) : null}
       {variant === "quote" ? (
         <div className="relative hidden w-1/2 items-center justify-center bg-secondary px-3xl desktop:flex">
           <QuotePanel />
-          <p className="absolute bottom-5xl left-5xl text-sm text-tertiary">
+          <p className="absolute start-5xl bottom-5xl text-sm text-tertiary">
             © Healing UI 2077
           </p>
         </div>
@@ -255,7 +255,7 @@ export function LoginSplit({
         </div>
       ) : null}
       {variant === "quote-image-03" ? (
-        <div className="hidden w-1/2 py-4xl pr-4xl desktop:block">
+        <div className="hidden w-1/2 py-4xl pe-4xl desktop:block">
           <QuoteImage variant="flush" className="h-full rounded-[20px]" />
         </div>
       ) : null}

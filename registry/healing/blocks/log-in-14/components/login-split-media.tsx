@@ -82,7 +82,7 @@ export function BrandCarousel() {
     >
       <div aria-hidden className="relative h-[300px] w-[432px]">
         <LineChartCard className="w-[432px] shadow-none desktop:gap-0 desktop:p-3xl desktop:[&>div]:h-[196px] desktop:[&>p]:text-sm" />
-        <div className="absolute top-[108px] left-[280px] size-[192px] rounded-xl bg-(--color-alpha-white-90) p-2xl shadow-lg forced-edge backdrop-blur-sm">
+        <div className="absolute start-[280px] top-[108px] size-[192px] rounded-xl bg-(--color-alpha-white-90) p-2xl shadow-lg forced-edge backdrop-blur-sm">
           <ActivityGauge className="size-full" />
         </div>
       </div>
@@ -113,7 +113,7 @@ export function BrandCarousel() {
           className={CHEVRON}
           onClick={() => go(index - 1)}
         >
-          <ChevronLeftIcon />
+          <ChevronLeftIcon className="rtl:-scale-x-100" />
         </button>
         <div className="flex items-center gap-2xl">
           {SLIDES.map((s, i) => (
@@ -138,7 +138,7 @@ export function BrandCarousel() {
           className={CHEVRON}
           onClick={() => go(index + 1)}
         >
-          <ChevronRightIcon />
+          <ChevronRightIcon className="rtl:-scale-x-100" />
         </button>
       </div>
     </div>
@@ -148,7 +148,7 @@ export function BrandCarousel() {
 /** split-mockup-quote: trích dẫn Display sm Medium, tên Text lg, chức danh Text md, 5 sao neutral; cách 80 là dashboard tràn mép. */
 export function QuoteMockup() {
   return (
-    <div className="absolute inset-x-0 top-0 flex flex-col gap-9xl pt-10xl pr-8xl pl-9xl">
+    <div className="absolute inset-x-0 top-0 flex flex-col gap-9xl ps-9xl pe-8xl pt-10xl">
       <figure className="flex flex-col gap-4xl">
         <blockquote className="text-display-sm font-medium text-primary">
           <p>
@@ -216,7 +216,7 @@ export function LoginSplitMedia({
             <SignUpPrompt />
           </div>
         </div>
-        <p className="absolute bottom-5xl left-3xl hidden text-sm text-tertiary desktop:block">
+        <p className="absolute start-3xl bottom-5xl hidden text-sm text-tertiary desktop:block">
           © Healing UI 2077
         </p>
       </div>
@@ -227,7 +227,7 @@ export function LoginSplitMedia({
       ) : null}
       {variant === "mockup" ? (
         <div className="relative hidden flex-1 overflow-hidden bg-tertiary desktop:block">
-          <ScreenMockup className="absolute top-[136px] left-10xl w-[1024px] [--mockup-scale:0.84211]" />
+          <ScreenMockup className="absolute start-10xl top-[136px] w-[1024px] [--mockup-scale:0.84211]" />
         </div>
       ) : null}
       {variant === "mockup-quote" ? (

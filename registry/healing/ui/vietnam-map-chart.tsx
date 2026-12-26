@@ -121,6 +121,7 @@ function VietnamMapChart({
         )}
       >
         <ChartMarks
+          dir="ltr"
           label={label}
           marks={
             showTooltip
@@ -168,7 +169,7 @@ function VietnamMapChart({
                     SIDE[point.labelSide ?? "right"]
                   )}
                 >
-                  {point.name}
+                  <bdi>{point.name}</bdi>
                 </span>
               )}
             </span>

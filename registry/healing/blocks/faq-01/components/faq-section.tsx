@@ -80,7 +80,7 @@ export function FaqSection({
           <p className={cn("text-lg tablet:text-xl", brand ? "text-tertiary-on-brand" : "text-tertiary")}>{description}</p>
         </div>
 
-        <Accordion.Root defaultValue={[0]} className="flex w-full max-w-[768px] flex-col gap-5xl text-left">
+        <Accordion.Root defaultValue={[0]} className="flex w-full max-w-[768px] flex-col gap-5xl text-start">
           {items.map((item, index) => (
             <Accordion.Item
               key={item.question}
@@ -91,7 +91,7 @@ export function FaqSection({
                 ])}
             >
               <Accordion.Header render={<h3 />} className="flex">
-                <Accordion.Trigger className="group/faq-trigger flex flex-1 cursor-pointer items-start gap-2xl rounded-xs text-left outline-none focus-visible:shadow-focus-ring">
+                <Accordion.Trigger className="group/faq-trigger flex flex-1 cursor-pointer items-start gap-2xl rounded-xs text-start outline-none focus-visible:shadow-focus-ring">
                   <span className={cn("flex-1 text-md font-semibold", brand ? "text-primary-on-brand" : "text-primary")}>
                     {item.question}
                   </span>

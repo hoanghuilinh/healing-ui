@@ -172,7 +172,7 @@ export function DeltaBarDemo() {
         <li key={row.name} className="flex items-center gap-xl">
           <span className="w-24 shrink-0 text-secondary">{row.name}</span>
           <DeltaBar value={row.change} max={50} />
-          <span className="w-12 shrink-0 text-right font-medium text-primary tabular-nums">
+          <span className="w-12 shrink-0 text-end font-medium text-primary tabular-nums">
             {signed(row.change)}
           </span>
         </li>
@@ -191,7 +191,7 @@ export function DeltaBarCostDemo() {
         <li key={row.name} className="flex items-center gap-xl">
           <span className="w-24 shrink-0 text-secondary">{row.name}</span>
           <DeltaBar value={row.change} max={50} isIncreasePositive={false} />
-          <span className="w-12 shrink-0 text-right font-medium text-primary tabular-nums">
+          <span className="w-12 shrink-0 text-end font-medium text-primary tabular-nums">
             {signed(row.change)}
           </span>
         </li>

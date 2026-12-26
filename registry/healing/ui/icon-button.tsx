@@ -70,24 +70,24 @@ const SQUARE: Record<IconButtonSize, string> = {
 // Dot 8 px: lệch phải và lên trên icon 2 px (right = top = padding - 2).
 const DOT_POS: Record<IconButtonSize, string> = {
   "2xs":
-    "top-[calc(var(--button-padding-icon-2xs)-2px)] right-[calc(var(--button-padding-icon-2xs)-2px)]",
-  xs: "top-[calc(var(--button-padding-icon-xs)-2px)] right-[calc(var(--button-padding-icon-xs)-2px)]",
-  sm: "top-[calc(var(--button-padding-icon-sm)-2px)] right-[calc(var(--button-padding-icon-sm)-2px)]",
-  md: "top-[calc(var(--button-padding-icon-md)-2px)] right-[calc(var(--button-padding-icon-md)-2px)]",
-  lg: "top-[calc(var(--button-padding-icon-lg)-2px)] right-[calc(var(--button-padding-icon-lg)-2px)]",
-  xl: "top-[calc(var(--button-padding-icon-xl)-2px)] right-[calc(var(--button-padding-icon-xl)-2px)]",
+    "top-[calc(var(--button-padding-icon-2xs)-2px)] end-[calc(var(--button-padding-icon-2xs)-2px)]",
+  xs: "top-[calc(var(--button-padding-icon-xs)-2px)] end-[calc(var(--button-padding-icon-xs)-2px)]",
+  sm: "top-[calc(var(--button-padding-icon-sm)-2px)] end-[calc(var(--button-padding-icon-sm)-2px)]",
+  md: "top-[calc(var(--button-padding-icon-md)-2px)] end-[calc(var(--button-padding-icon-md)-2px)]",
+  lg: "top-[calc(var(--button-padding-icon-lg)-2px)] end-[calc(var(--button-padding-icon-lg)-2px)]",
+  xl: "top-[calc(var(--button-padding-icon-xl)-2px)] end-[calc(var(--button-padding-icon-xl)-2px)]",
 }
 
 // Count badge: neo mép trái như Figma (số dài giãn sang phải), top = padding - 3.
 // left = padding + icon - 8; 2xs kéo vào 2 px để một chữ số không bị cắt.
 const COUNT_POS: Record<IconButtonSize, string> = {
   "2xs":
-    "top-[calc(var(--button-padding-icon-2xs)-3px)] left-[calc(var(--button-padding-icon-2xs)+6px)]",
-  xs: "top-[calc(var(--button-padding-icon-xs)-3px)] left-[calc(var(--button-padding-icon-xs)+8px)]",
-  sm: "top-[calc(var(--button-padding-icon-sm)-3px)] left-[calc(var(--button-padding-icon-sm)+12px)]",
-  md: "top-[calc(var(--button-padding-icon-md)-3px)] left-[calc(var(--button-padding-icon-md)+12px)]",
-  lg: "top-[calc(var(--button-padding-icon-lg)-3px)] left-[calc(var(--button-padding-icon-lg)+12px)]",
-  xl: "top-[calc(var(--button-padding-icon-xl)-3px)] left-[calc(var(--button-padding-icon-xl)+12px)]",
+    "top-[calc(var(--button-padding-icon-2xs)-3px)] start-[calc(var(--button-padding-icon-2xs)+6px)]",
+  xs: "top-[calc(var(--button-padding-icon-xs)-3px)] start-[calc(var(--button-padding-icon-xs)+8px)]",
+  sm: "top-[calc(var(--button-padding-icon-sm)-3px)] start-[calc(var(--button-padding-icon-sm)+12px)]",
+  md: "top-[calc(var(--button-padding-icon-md)-3px)] start-[calc(var(--button-padding-icon-md)+12px)]",
+  lg: "top-[calc(var(--button-padding-icon-lg)-3px)] start-[calc(var(--button-padding-icon-lg)+12px)]",
+  xl: "top-[calc(var(--button-padding-icon-xl)-3px)] start-[calc(var(--button-padding-icon-xl)+12px)]",
 }
 
 type IconButtonProps = Omit<

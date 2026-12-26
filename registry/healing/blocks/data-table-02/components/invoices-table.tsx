@@ -117,7 +117,7 @@ const COLUMNS: readonly DataTableColumn<Invoice>[] = [
         {money.format(invoice.amount)}
       </span>
     ),
-    className: "text-right @6xl:w-40",
+    className: "text-end @6xl:w-40",
   },
 ]
 

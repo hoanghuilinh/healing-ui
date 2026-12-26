@@ -6,6 +6,7 @@ import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
 import { MagnifierIcon } from "@healing-icons/react"
 
 import { useLabels } from "@/registry/healing/lib/labels"
+import { usePortalDir } from "@/registry/healing/lib/rtl"
 import { cn } from "@/registry/healing/lib/utils"
 import { useVisibleArea } from "@/registry/healing/lib/visible-area"
 
@@ -222,11 +223,12 @@ type CommandMenuDialogProps = Omit<DialogPrimitive.Root.Props, "children"> & {
  * chỗ mở. Phím tắt mở bảng (⌘K, Ctrl K) do trang tự bắt: xem ví dụ trong docs.
  */
 function CommandMenuDialog({ label, trigger, className, children, ...props }: CommandMenuDialogProps) {
+  const dir = usePortalDir()
   const labels = useLabels("command-menu", LABELS)
   return (
     <DialogPrimitive.Root {...props}>
       {trigger && <DialogPrimitive.Trigger render={trigger} />}
-      <DialogPrimitive.Portal>
+      <DialogPrimitive.Portal dir={dir}>
         <DialogPrimitive.Backdrop
           data-slot="command-menu-overlay"
           className="fixed inset-0 z-50 bg-overlay/70 backdrop-blur-md transition-opacity duration-150 motion-reduce:transition-none data-starting-style:opacity-0 data-ending-style:opacity-0"

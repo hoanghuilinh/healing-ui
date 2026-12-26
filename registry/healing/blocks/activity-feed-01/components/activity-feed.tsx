@@ -99,7 +99,7 @@ export function ActivityFeed({
             {item.unread ? (
               <Dot
                 size="md"
-                className="absolute top-px right-px text-fg-success-secondary"
+                className="absolute end-px top-px text-fg-success-secondary"
               />
             ) : null}
           </div>

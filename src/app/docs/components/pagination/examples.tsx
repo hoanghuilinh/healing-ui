@@ -113,20 +113,20 @@ export function CompactExample() {
     <div className="flex flex-col items-start gap-3xl">
       <Pagination size="2xs" aria-label="Pagination (gọn, số trang)" className="gap-md">
         <PaginationFirst disabled={page === 1} onClick={() => setPage(1)} />
-        <PaginationPrevious variant="icon" icon={<ChevronLeftIcon />} disabled={page === 1} onClick={() => setPage(page - 1)} />
+        <PaginationPrevious variant="icon" icon={<ChevronLeftIcon className="rtl:-scale-x-100" />} disabled={page === 1} onClick={() => setPage(page - 1)} />
         <PaginationDetails className="tablet:hidden">
           Page {page} of {TOTAL}
         </PaginationDetails>
         <Pages className="hidden tablet:flex" page={page} setPage={setPage} />
-        <PaginationNext variant="icon" icon={<ChevronRightIcon />} disabled={page === TOTAL} onClick={() => setPage(page + 1)} />
+        <PaginationNext variant="icon" icon={<ChevronRightIcon className="rtl:-scale-x-100" />} disabled={page === TOTAL} onClick={() => setPage(page + 1)} />
         <PaginationLast disabled={page === TOTAL} onClick={() => setPage(TOTAL)} />
       </Pagination>
       <Pagination size="2xs" aria-label="Pagination (gọn, phạm vi)" className="gap-md">
         <PaginationDetails kind="range">
           {start + 1}–{start + 50} of 100
         </PaginationDetails>
-        <PaginationPrevious variant="icon" icon={<ChevronLeftIcon />} disabled={start === 0} onClick={() => setStart(start - 50)} />
-        <PaginationNext variant="icon" icon={<ChevronRightIcon />} disabled={start === 50} onClick={() => setStart(start + 50)} />
+        <PaginationPrevious variant="icon" icon={<ChevronLeftIcon className="rtl:-scale-x-100" />} disabled={start === 0} onClick={() => setStart(start - 50)} />
+        <PaginationNext variant="icon" icon={<ChevronRightIcon className="rtl:-scale-x-100" />} disabled={start === 50} onClick={() => setStart(start + 50)} />
       </Pagination>
     </div>
   )
@@ -182,7 +182,7 @@ export function AdvancedExample() {
       <div className="flex w-full items-center justify-between gap-2xl tablet:w-auto">
         <div className="flex gap-md">
           <PaginationFirst size="sm" disabled={page === 1} onClick={() => go(1)} />
-          <PaginationPrevious size="sm" variant="icon" icon={<ChevronLeftIcon />} disabled={page === 1} onClick={() => go(page - 1)} />
+          <PaginationPrevious size="sm" variant="icon" icon={<ChevronLeftIcon className="rtl:-scale-x-100" />} disabled={page === 1} onClick={() => go(page - 1)} />
         </div>
         <PaginationDetails className="tablet:hidden">
           Page {page} of {TOTAL}
@@ -191,7 +191,7 @@ export function AdvancedExample() {
           <Pages page={page} setPage={go} />
         </div>
         <div className="flex gap-md">
-          <PaginationNext size="sm" variant="icon" icon={<ChevronRightIcon />} disabled={page === TOTAL} onClick={() => go(page + 1)} />
+          <PaginationNext size="sm" variant="icon" icon={<ChevronRightIcon className="rtl:-scale-x-100" />} disabled={page === TOTAL} onClick={() => go(page + 1)} />
           <PaginationLast size="sm" disabled={page === TOTAL} onClick={() => go(TOTAL)} />
         </div>
       </div>

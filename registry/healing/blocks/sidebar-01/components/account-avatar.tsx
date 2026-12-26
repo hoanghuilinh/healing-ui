@@ -28,7 +28,7 @@ type AccountAvatarProps = Pick<MenuContentProps, "side"> &
 
 // Ảnh đại diện mở menu tài khoản, cho chỗ hẹp: cột icon (Figma Avatar lg, rounded), thanh đầu (Figma Menu, type account-avatar).
 export function AccountAvatar({
-  side = "right",
+  side = "inline-end",
   size = "lg",
   shape = "rounded",
   online = false,

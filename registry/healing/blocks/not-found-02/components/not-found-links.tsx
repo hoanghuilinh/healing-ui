@@ -38,7 +38,7 @@ export function NotFoundLinks({
           <p className="text-lg text-tertiary tablet:text-xl">Sorry, the page you are looking for doesn’t exist.</p>
         </div>
         <div className="flex flex-col gap-xl tablet:flex-row">
-          <Button size="xl" hierarchy="secondary" iconLeading={<ArrowLeftIcon aria-hidden />} onClick={() => window.history.back()}>
+          <Button size="xl" hierarchy="secondary" iconLeading={<ArrowLeftIcon className="rtl:-scale-x-100" aria-hidden />} onClick={() => window.history.back()}>
             Go back
           </Button>
           <Button size="xl" render={<a href={homeHref} />}>
@@ -48,7 +48,7 @@ export function NotFoundLinks({
         <ul className="flex flex-col gap-4xl">
           {resources.map((item) => (
             <li key={item.href} className="flex flex-col items-start gap-xs">
-              <Link href={item.href} size="md" iconTrailing={<ArrowRightIcon aria-hidden />}>
+              <Link href={item.href} size="md" iconTrailing={<ArrowRightIcon className="rtl:-scale-x-100" aria-hidden />}>
                 {item.title}
               </Link>
               <p className="text-md text-tertiary">{item.description}</p>

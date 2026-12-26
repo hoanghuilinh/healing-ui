@@ -8,7 +8,8 @@ import { cn } from "@/registry/healing/lib/utils"
 // salmon-strip (dải nửa dưới), gray-strip-vertical, gradient-strip-vertical (dải trái rộng 228). Phần màu của theme strip:
 // gray neutral-100, gradient xanh sang hồng, salmon hồng nhạt (Figma để mã màu không gắn biến nên code dùng biến gần nhất).
 // Chữ trên dải tối và trên nền đậm màu trắng; tên thương hiệu và biểu tượng không chạm trên phần màu nhạt màu tối.
-// Logo hãng thẻ của Figma (logo thương hiệu thật) thay bằng hình chip trung tính. Chỉ là hình minh hoạ, đặt trong khung aria-hidden.
+// Logo hãng thẻ của Figma (logo thương hiệu thật) thay bằng hình chip trung tính. Chỉ là hình minh hoạ, đặt trong khung aria-hidden;
+// thẻ giữ chiều trái sang phải ở trang viết từ phải sang trái (dir).
 
 export type CreditCardTheme =
   | "brand-dark"
@@ -85,6 +86,7 @@ export function CreditCard({
   return (
     <div
       data-slot="credit-card"
+      dir="ltr"
       className={cn(
         "relative h-[190px] w-[316px] overflow-hidden rounded-2xl text-fg-white ring-1 ring-(--color-white)/30 ring-inset",
         THEMES[theme],

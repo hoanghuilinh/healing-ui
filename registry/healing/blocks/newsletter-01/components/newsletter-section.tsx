@@ -63,7 +63,7 @@ export function NewsletterSection({
           </p>
         </div>
         <form
-          className="flex w-full flex-col gap-2xl text-left tablet:w-[448px] tablet:flex-row tablet:items-start"
+          className="flex w-full flex-col gap-2xl text-start tablet:w-[448px] tablet:flex-row tablet:items-start"
           onSubmit={(event) => {
             event.preventDefault()
             setDone(true)

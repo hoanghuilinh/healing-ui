@@ -97,6 +97,7 @@ function AudioWaveform({
     <div
       ref={own}
       data-slot="audio-waveform"
+      dir="ltr"
       aria-hidden
       className={cn(
         "flex h-8 w-full min-w-0 items-center justify-between overflow-hidden",
@@ -253,6 +254,8 @@ function AudioPlayer({
       role="group"
       aria-label={label}
       data-slot="audio-player"
+      // Âm thanh chạy từ trái sang phải ở mọi ngôn ngữ, nút phát đứng đầu: cả hàng giữ nguyên trong trang viết từ phải sang trái.
+      dir="ltr"
       data-size={size}
       data-playing={playing || undefined}
       className={cn(
@@ -348,17 +351,14 @@ function AudioPlayer({
               }[e.key]
               if (!step) return
               e.preventDefault()
-              const rtl =
-                e.key.startsWith("Arrow") &&
-                /Left|Right/.test(e.key) &&
-                getComputedStyle(e.currentTarget).direction === "rtl"
-              seek(Math.min(duration, Math.max(0, at + (rtl ? -step : step))))
+              seek(Math.min(duration, Math.max(0, at + step)))
             }}
             className="absolute inset-0 m-0 size-full cursor-pointer opacity-0"
           />
         </div>
       ) : (
         <Slider
+          dir="ltr"
           aria-label={labels.seek}
           className="mx-sm min-w-0 flex-1"
           min={0}

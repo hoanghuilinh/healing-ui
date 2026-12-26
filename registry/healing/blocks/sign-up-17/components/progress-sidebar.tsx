@@ -21,7 +21,7 @@ export function Logomark() {
 const ON_BRAND_STEPS = cn(
   "[&_[data-slot=step-title]]:text-primary-on-brand",
   "[&_[data-slot=step-description]]:text-tertiary-on-brand",
-  "[&_[data-slot=step-connector]]:border-l-2 [&_[data-slot=step-connector]]:border-dotted",
+  "[&_[data-slot=step-connector]]:border-s-2 [&_[data-slot=step-connector]]:border-dotted",
   "[&_[data-slot=step-connector]]:border-(--color-white)/50 [&_[data-slot=step-connector]]:bg-transparent"
 )
 

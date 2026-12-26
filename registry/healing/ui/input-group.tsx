@@ -48,8 +48,8 @@ const inputGroupVariants = cva(
     "has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-end]]:flex-col",
     "has-[>[data-align=block-start]]:items-stretch has-[>[data-align=block-end]]:items-stretch",
     // Addon đầu, cuối không phải segment: ô bớt padding phía đó, chừa khoảng 8 px sau icon hoặc chữ.
-    "has-[>[data-align=inline-start]:not([data-variant=segment])]:[&>[data-slot=input-group-control]]:pl-md",
-    "has-[>[data-align=inline-end]:not([data-variant=segment])]:[&>[data-slot=input-group-control]]:pr-md",
+    "has-[>[data-align=inline-start]:not([data-variant=segment])]:[&>[data-slot=input-group-control]]:ps-md",
+    "has-[>[data-align=inline-end]:not([data-variant=segment])]:[&>[data-slot=input-group-control]]:pe-md",
   ],
   {
     variants: {
@@ -97,9 +97,9 @@ function InputGroup({ className, size = "md", disabled: disabledProp, children, 
           data-slot="input-group-error-icon"
           aria-hidden="true"
           className={cn(
-            "order-1 hidden shrink-0 items-center pr-xl text-fg-error-secondary group-data-[size=xs]/input-group:pr-md",
+            "order-1 hidden shrink-0 items-center pe-xl text-fg-error-secondary group-data-[size=xs]/input-group:pe-md",
             "group-has-[[data-slot=input-group-control][aria-invalid=true]]/input-group:flex in-data-invalid:flex",
-            "group-has-[>[data-align=inline-end]]/input-group:pr-md",
+            "group-has-[>[data-align=inline-end]]/input-group:pe-md",
             "group-has-[input[type=password]]/input-group:hidden!",
             "group-has-[>[data-align=block-start]]/input-group:hidden! group-has-[>[data-align=block-end]]/input-group:hidden!"
           )}
@@ -192,8 +192,8 @@ const inputGroupAddonVariants = cva(
   {
     variants: {
       align: {
-        "inline-start": "order-first pl-xl group-data-[size=xs]/input-group:pl-md",
-        "inline-end": "order-last pr-xl group-data-[size=xs]/input-group:pr-md",
+        "inline-start": "order-first ps-xl group-data-[size=xs]/input-group:ps-md",
+        "inline-end": "order-last pe-xl group-data-[size=xs]/input-group:pe-md",
         "block-start": "order-first w-full shrink-0 justify-start px-xl pt-md",
         "block-end": "order-last w-full shrink-0 justify-start px-xl pb-md",
       },
@@ -205,10 +205,10 @@ const inputGroupAddonVariants = cva(
     },
     compoundVariants: [
       // Addon có nút nằm trong ô: sát mép hơn để nút cân giữa chiều cao ô.
-      { variant: "default", align: "inline-start", class: "has-[>button:not([data-slot=select-trigger])]:pl-xs" },
-      { variant: "default", align: "inline-end", class: "has-[>button:not([data-slot=select-trigger])]:pr-xs" },
-      { variant: "segment", align: "inline-start", class: "border-r border-(--color-border-control)" },
-      { variant: "segment", align: "inline-end", class: "border-l border-(--color-border-control)" },
+      { variant: "default", align: "inline-start", class: "has-[>button:not([data-slot=select-trigger])]:ps-xs" },
+      { variant: "default", align: "inline-end", class: "has-[>button:not([data-slot=select-trigger])]:pe-xs" },
+      { variant: "segment", align: "inline-start", class: "border-e border-(--color-border-control)" },
+      { variant: "segment", align: "inline-end", class: "border-s border-(--color-border-control)" },
     ],
     defaultVariants: { align: "inline-start", variant: "default" },
   }
@@ -270,7 +270,7 @@ const INLINE_SIZE: Record<InputGroupSize, ButtonSize> = { xs: "2xs", sm: "2xs", 
 
 // Dính cạnh phải (Figma trailing-button): bỏ bóng, bo theo nhóm, chỉ còn vạch ngăn bên trái.
 const SEGMENT =
-  "order-last h-auto self-stretch rounded-l-none rounded-r-[inherit] shadow-none before:border-y-0 before:border-r-0 before:border-l before:border-(--color-border-control) focus-visible:z-20"
+  "order-last h-auto self-stretch rounded-s-none rounded-e-[inherit] shadow-none before:border-y-0 before:border-e-0 before:border-s before:border-(--color-border-control) focus-visible:z-20"
 
 type InputGroupButtonVariant = {
   /** inline (mặc định): nút nằm trong ô, đặt trong InputGroupAddon. segment: dính cạnh phải, con trực tiếp của InputGroup. */

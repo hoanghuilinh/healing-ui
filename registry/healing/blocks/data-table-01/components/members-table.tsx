@@ -269,7 +269,7 @@ export function MembersTable() {
             placeholder="Date added"
             value={filters.dates}
             onValueChange={(dates) => filter({ dates })}
-            className="ml-auto max-tablet:order-1 max-tablet:flex-1"
+            className="ms-auto max-tablet:order-1 max-tablet:flex-1"
           />
           <FilterMenu
             fields={MEMBER_FIELDS}

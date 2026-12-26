@@ -6,6 +6,7 @@ import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
 import { ChevronLeftIcon } from "@healing-icons/react"
 
 import { useLabels } from "@/registry/healing/lib/labels"
+import { usePortalDir } from "@/registry/healing/lib/rtl"
 import { useScrollFocus } from "@/registry/healing/lib/scroll-focus"
 import { cn } from "@/registry/healing/lib/utils"
 import { useVisibleArea, VISIBLE_CENTER, VISIBLE_MAX_HEIGHT } from "@/registry/healing/lib/visible-area"
@@ -30,7 +31,8 @@ function DialogTrigger(props: DialogPrimitive.Trigger.Props) {
 }
 
 function DialogPortal(props: DialogPrimitive.Portal.Props) {
-  return <DialogPrimitive.Portal data-slot="dialog-portal" {...props} />
+  const dir = usePortalDir()
+  return <DialogPrimitive.Portal dir={dir} data-slot="dialog-portal" {...props} />
 }
 
 type DialogCloseProps = DialogPrimitive.Close.Props & {
@@ -129,7 +131,7 @@ function DialogContent({
       )}
     >
       {children}
-      {showCloseButton ? <DialogClose accessibleLabel={closeLabel} className="absolute top-2xl right-2xl" /> : null}
+      {showCloseButton ? <DialogClose accessibleLabel={closeLabel} className="absolute top-2xl end-2xl" /> : null}
     </div>
   )
   return (
@@ -231,10 +233,10 @@ function DialogHeader({
         data-slot="dialog-back"
         size="3xs"
         hierarchy="tertiary"
-        icon={<ChevronLeftIcon />}
+        icon={<ChevronLeftIcon className="rtl:-scale-x-100" />}
         accessibleLabel={backLabel ?? labels.back}
         onClick={onBack}
-        className={cn(alignment === "center" ? "absolute top-2xl left-2xl" : alignment === "left" && "mb-lg")}
+        className={cn(alignment === "center" ? "absolute top-2xl start-2xl" : alignment === "left" && "mb-lg")}
       />
     ) : null
   const iconNode = icon != null ? <div data-slot="dialog-icon" className={cn("flex shrink-0", alignment !== "inline" && "mb-lg")}>{icon}</div> : null
@@ -244,9 +246,9 @@ function DialogHeader({
       data-alignment={alignment}
       className={cn(
         "flex shrink-0 py-2xl",
-        alignment === "inline" ? "flex-row items-start gap-xl pr-14 pl-3xl" : "flex-col gap-xxs",
+        alignment === "inline" ? "flex-row items-start gap-xl pe-14 ps-3xl" : "flex-col gap-xxs",
         alignment === "center" && "items-center px-14 text-center",
-        alignment === "left" && "items-start pr-14 pl-3xl",
+        alignment === "left" && "items-start pe-14 ps-3xl",
         divider && "border-b border-secondary",
         className
       )}
@@ -353,12 +355,12 @@ function DialogFooter({
               "*:data-[slot=dialog-footer-leading]:order-none",
               orientation === "horizontal" && [
                 WRAP,
-                "flex-row items-center justify-end *:data-[slot=dialog-footer-leading]:mr-auto",
+                "flex-row items-center justify-end *:data-[slot=dialog-footer-leading]:me-auto",
                 "*:data-[slot=dialog-footer-leading]:max-w-max *:data-[slot=dialog-footer-leading]:min-w-0 *:data-[slot=dialog-footer-leading]:flex-[1_1_10rem]",
               ],
               orientation === "vertical" && "flex-col-reverse *:w-full *:data-[slot=dialog-footer-leading]:order-last",
               orientation === "stretch" &&
-                "flex-row flex-wrap *:flex-1 *:data-[slot=dialog-footer-leading]:mr-0 *:data-[slot=dialog-footer-leading]:basis-full",
+                "flex-row flex-wrap *:flex-1 *:data-[slot=dialog-footer-leading]:me-0 *:data-[slot=dialog-footer-leading]:basis-full",
             ]
           : [
               "flex-col-reverse px-3xl py-2xl *:w-full",
@@ -382,7 +384,7 @@ function DialogFooterLeading({ className, ...props }: React.ComponentProps<"div"
     <div
       data-slot="dialog-footer-leading"
       className={cn(
-        "flex items-center gap-sm text-sm text-primary max-tablet:order-last tablet:mr-auto [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-fg-quaternary",
+        "flex items-center gap-sm text-sm text-primary max-tablet:order-last tablet:me-auto [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-fg-quaternary",
         className
       )}
       {...props}

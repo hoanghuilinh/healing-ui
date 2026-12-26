@@ -141,7 +141,7 @@ function BlogPostCard({ post }: { post: BlogPost }) {
               <p className="font-semibold">{post.author}</p>
               <time dateTime={post.dateTime}>{post.date}</time>
             </div>
-            <p className="text-right font-semibold">{post.category}</p>
+            <p className="text-end font-semibold">{post.category}</p>
           </div>
         </div>
       </div>
@@ -150,7 +150,7 @@ function BlogPostCard({ post }: { post: BlogPost }) {
           <h2 className="text-lg font-semibold text-primary">{post.title}</h2>
           <p className="line-clamp-2 text-md text-tertiary">{post.excerpt}</p>
         </div>
-        <Link href={post.href} size="md" className="self-start" iconTrailing={<ArrowUpRightIcon />}>
+        <Link href={post.href} size="md" className="self-start" iconTrailing={<ArrowUpRightIcon className="rtl:-scale-x-100" />}>
           Read post<span className="sr-only">: {post.title}</span>
         </Link>
       </div>

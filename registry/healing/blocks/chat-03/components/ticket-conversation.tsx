@@ -118,7 +118,7 @@ export function TicketConversation() {
                     onClick={() => toggleLike(id)}
                   />
                   <MessageAction
-                    icon={<ArrowTurnLeftIcon />}
+                    icon={<ArrowTurnLeftIcon className="rtl:-scale-x-100" />}
                     accessibleLabel="Reply"
                     onClick={() => {
                       setQuote(message)

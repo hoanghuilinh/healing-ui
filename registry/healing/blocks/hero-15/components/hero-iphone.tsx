@@ -249,23 +249,23 @@ function Media({ type }: { type: HeroIphoneType }) {
     case "iphone-mockup-01":
       return (
         <div className="relative -mx-2xl h-[360px] overflow-hidden tablet:-mx-3xl desktop:mx-0 desktop:h-[640px] desktop:w-[512px] desktop:shrink-0 desktop:overflow-visible">
-          <Blob className="top-[94px] left-[calc(50%-220px)] h-[380px] w-[440px] desktop:top-[80px] desktop:-left-[10px] desktop:h-[480px] desktop:w-[532px]" />
-          <Phone className="absolute top-px left-1/2 -translate-x-1/2 desktop:top-0 desktop:left-[99px] desktop:translate-x-0" />
+          <Blob className="start-[calc(50%-220px)] top-[94px] h-[380px] w-[440px] desktop:-start-[10px] desktop:top-[80px] desktop:h-[480px] desktop:w-[532px]" />
+          <Phone className="absolute top-px left-1/2 -translate-x-1/2 desktop:start-[99px] desktop:top-0 desktop:translate-x-0" />
         </div>
       )
     case "iphone-mockup-02":
       return (
         <div className="relative -mx-2xl h-[360px] overflow-hidden tablet:-mx-3xl desktop:mx-0 desktop:h-[568px] desktop:w-[588px] desktop:shrink-0 desktop:overflow-visible">
-          <Blob className="top-[94px] left-[calc(50%-210px)] h-[380px] w-[420px] desktop:hidden" />
-          <ScreenPlain className="absolute top-0 left-[96px] hidden w-[768px] [--mockup-scale:0.64] desktop:block" />
-          <Phone className="absolute top-px left-1/2 -translate-x-1/2 desktop:top-[72px] desktop:left-0 desktop:w-[244px] desktop:translate-x-0" />
+          <Blob className="start-[calc(50%-210px)] top-[94px] h-[380px] w-[420px] desktop:hidden" />
+          <ScreenPlain className="absolute start-[96px] top-0 hidden w-[768px] [--mockup-scale:0.64] desktop:block" />
+          <Phone className="absolute top-px left-1/2 -translate-x-1/2 desktop:start-0 desktop:top-[72px] desktop:w-[244px] desktop:translate-x-0" />
         </div>
       )
     case "iphone-mockup-03":
       return (
         <div className="relative -mx-2xl h-[360px] overflow-hidden tablet:-mx-3xl desktop:mx-0 desktop:h-[512px] desktop:w-[604px] desktop:shrink-0 desktop:overflow-visible">
-          <ScreenMockup className="absolute top-0 left-[64px] hidden w-[1024px] [--mockup-scale:calc(1024/1216)] desktop:block" />
-          <PhoneScreen className="absolute top-px left-1/2 -translate-x-1/2 desktop:top-[104px] desktop:left-0 desktop:translate-x-0" />
+          <ScreenMockup className="absolute start-[64px] top-0 hidden w-[1024px] [--mockup-scale:calc(1024/1216)] desktop:block" />
+          <PhoneScreen className="absolute top-px left-1/2 -translate-x-1/2 desktop:start-0 desktop:top-[104px] desktop:translate-x-0" />
         </div>
       )
     default:
@@ -273,12 +273,12 @@ function Media({ type }: { type: HeroIphoneType }) {
         <div className="relative -mx-2xl h-[416px] overflow-hidden tablet:-mx-3xl desktop:mx-0 desktop:h-[640px] desktop:w-[512px] desktop:shrink-0 desktop:overflow-visible">
           <div
             aria-hidden
-            className="absolute top-[80px] left-[calc(50%-249px)] h-[376px] w-[498px] rounded-t-[320px] bg-tertiary desktop:inset-0 desktop:h-auto desktop:w-auto desktop:rounded-b-[24px]"
+            className="absolute start-[calc(50%-249px)] top-[80px] h-[376px] w-[498px] rounded-t-[320px] bg-tertiary desktop:inset-0 desktop:h-auto desktop:w-auto desktop:rounded-b-[24px]"
           />
-          <div className="absolute top-0 left-1/2 h-[480px] w-[393px] -translate-x-1/2 overflow-hidden desktop:top-[80px] desktop:left-[98px] desktop:h-[560px] desktop:w-[316px] desktop:translate-x-0">
-            <Phone className="absolute top-0 left-1/2 -translate-x-1/2 desktop:left-px desktop:translate-x-0" />
+          <div className="absolute top-0 left-1/2 h-[480px] w-[393px] -translate-x-1/2 overflow-hidden desktop:start-[98px] desktop:top-[80px] desktop:h-[560px] desktop:w-[316px] desktop:translate-x-0">
+            <Phone className="absolute top-0 left-1/2 -translate-x-1/2 desktop:start-px desktop:translate-x-0" />
           </div>
-          <NotificationQueue className="absolute top-[328px] -left-[96px] hidden desktop:flex" />
+          <NotificationQueue className="absolute -start-[96px] top-[328px] hidden desktop:flex" />
         </div>
       )
   }

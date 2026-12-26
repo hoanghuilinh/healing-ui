@@ -104,7 +104,7 @@ export function ForgotPasswordFlow({ step: stepProp, onStepChange, className, ..
 
       {step === 1 && (
         <form
-          className="flex w-full flex-col gap-4xl text-left"
+          className="flex w-full flex-col gap-4xl text-start"
           onSubmit={(e) => {
             e.preventDefault()
             // Gọi API gửi email đặt lại mật khẩu ở đây.
@@ -152,7 +152,7 @@ export function ForgotPasswordFlow({ step: stepProp, onStepChange, className, ..
       {step === 3 && (
         <form
           noValidate
-          className="flex w-full flex-col gap-4xl text-left"
+          className="flex w-full flex-col gap-4xl text-start"
           onSubmit={(e) => {
             e.preventDefault()
             setSubmitted(true)
@@ -208,7 +208,7 @@ export function ForgotPasswordFlow({ step: stepProp, onStepChange, className, ..
         </Button>
       )}
 
-      <Link href="#log-in" hierarchy="gray" size="sm" iconLeading={<ArrowLeftIcon aria-hidden />}>
+      <Link href="#log-in" hierarchy="gray" size="sm" iconLeading={<ArrowLeftIcon className="rtl:-scale-x-100" aria-hidden />}>
         Back to log in
       </Link>
     </div>

@@ -122,7 +122,7 @@ function Rating({
           </span>
           <span
             data-slot="rating-fill"
-            className={cn("absolute inset-y-0 left-0 inline-flex overflow-hidden", STARS_GAP[size], TONE[tone])}
+            className={cn("absolute inset-y-0 start-0 inline-flex overflow-hidden", STARS_GAP[size], TONE[tone])}
             style={{ width: `${(v / max) * 100}%` }}
           >
             {Array.from({ length: max }, (_, i) => star("", i))}
@@ -371,7 +371,7 @@ function RatingScale({
       {hasLabels && (
         <div id={`${id}-labels`} className={cn("flex justify-between gap-xl text-tertiary", s.labels)}>
           <span>{labelStart}</span>
-          <span className="text-right">{labelEnd}</span>
+          <span className="text-end">{labelEnd}</span>
         </div>
       )}
     </div>

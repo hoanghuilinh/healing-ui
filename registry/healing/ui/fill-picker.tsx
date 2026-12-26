@@ -229,10 +229,7 @@ function FillPicker({
       {onClose ? (
         <CloseButton
           size="sm"
-          className={cn(
-            "absolute",
-            bare ? "-top-xl -right-xl" : "top-md right-md"
-          )}
+          className={cn("absolute", bare ? "-end-xl -top-xl" : "end-md top-md")}
           onClick={onClose}
         />
       ) : null}

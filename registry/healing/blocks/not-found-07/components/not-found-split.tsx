@@ -224,7 +224,7 @@ export function NotFoundSplit({
           <Button
             size="xl"
             hierarchy="secondary"
-            iconLeading={<ArrowLeftIcon />}
+            iconLeading={<ArrowLeftIcon className="rtl:-scale-x-100" />}
             onClick={() => window.history.back()}
           >
             Go back
@@ -241,7 +241,7 @@ export function NotFoundSplit({
               <Link
                 href={item.href}
                 size="md"
-                iconTrailing={<ArrowRightIcon />}
+                iconTrailing={<ArrowRightIcon className="rtl:-scale-x-100" />}
               >
                 {item.title}
               </Link>
@@ -291,7 +291,7 @@ export function NotFoundSplit({
       <div
         className={cn(
           "px-2xl tablet:px-3xl desktop:px-0",
-          variant === "icon-search" && "desktop:py-4xl desktop:pr-4xl"
+          variant === "icon-search" && "desktop:py-4xl desktop:pe-4xl"
         )}
       >
         <div

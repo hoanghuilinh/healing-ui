@@ -183,7 +183,7 @@ function ArticleQuote({
             : "gap-4xl py-md tablet:gap-5xl",
           !center &&
             bar &&
-            "border-l-2 border-(--color-fg-brand-primary-alt) pl-2xl tablet:pl-3xl"
+            "border-s-2 border-(--color-fg-brand-primary-alt) ps-2xl tablet:ps-3xl"
         )}
       >
         <blockquote className="text-display-xs font-medium text-primary italic">
@@ -430,7 +430,7 @@ function GalleryArrows() {
   const { canPrevious, canNext, scrollPrevious, scrollNext, labels } =
     useCarousel()
   return (
-    <div className="flex gap-2xl pl-(--inset) tablet:gap-5xl">
+    <div className="flex gap-2xl ps-(--inset) tablet:gap-5xl">
       <button
         type="button"
         aria-label={labels.previous}
@@ -438,7 +438,7 @@ function GalleryArrows() {
         onClick={() => canPrevious && scrollPrevious()}
         className={ARROW}
       >
-        <ArrowLeftIcon aria-hidden />
+        <ArrowLeftIcon className="rtl:-scale-x-100" aria-hidden />
       </button>
       <button
         type="button"
@@ -447,7 +447,7 @@ function GalleryArrows() {
         onClick={() => canNext && scrollNext()}
         className={ARROW}
       >
-        <ArrowRightIcon aria-hidden />
+        <ArrowRightIcon className="rtl:-scale-x-100" aria-hidden />
       </button>
     </div>
   )
@@ -515,7 +515,7 @@ export function BlogPostGallery({
         </div>
         <Carousel
           aria-label="Photos"
-          className="gap-y-5xl [--inset:max(16px,calc((100%_-_1280px)/2_+_16px))] tablet:[--inset:max(20px,calc((100%_-_1280px)/2_+_20px))] [&_[data-slot=carousel-content]]:scroll-pl-(--inset) [&_[data-slot=carousel-content]]:rounded-none [&_[data-slot=carousel-content]]:bg-transparent"
+          className="gap-y-5xl [--inset:max(16px,calc((100%_-_1280px)/2_+_16px))] tablet:[--inset:max(20px,calc((100%_-_1280px)/2_+_20px))] [&_[data-slot=carousel-content]]:scroll-ps-(--inset) [&_[data-slot=carousel-content]]:rounded-none [&_[data-slot=carousel-content]]:bg-transparent"
         >
           <CarouselContent className="items-start gap-3xl px-(--inset) tablet:gap-5xl">
             {GALLERY.map((g) => (

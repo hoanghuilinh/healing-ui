@@ -10,6 +10,7 @@ import { ChevronDownIcon, MinusIcon, PlusIcon } from "@healing-icons/react"
 import { DEFAULT_COLOR, normalizeHex } from "@/registry/healing/lib/color"
 import { FieldOwner, FieldPart, useFieldDisabled, useFieldGroup } from "@/registry/healing/lib/field-scope"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
+import { usePortalDir } from "@/registry/healing/lib/rtl"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonUtility } from "@/registry/healing/ui/button-utility"
 import { ColorPicker, ColorSwatch, PICKER_FIT_SCREEN, type ColorPickerProps } from "@/registry/healing/ui/color-picker"
@@ -105,7 +106,7 @@ function InlineField({ label, size = "xs", disabled: disabledProp, className, on
   )
 }
 
-const VALUE_TEXT = "min-w-0 bg-transparent text-right text-primary outline-none placeholder:text-placeholder disabled:cursor-not-allowed"
+const VALUE_TEXT = "min-w-0 bg-transparent text-end text-primary outline-none placeholder:text-placeholder disabled:cursor-not-allowed"
 
 /** type=text: ô gõ chữ căn phải. */
 function InlineFieldInput({ className, ...props }: Omit<React.ComponentProps<"input">, "id" | "size">) {
@@ -187,7 +188,7 @@ function InlineFieldSelectTrigger({ className, placeholder, ...props }: Omit<Sel
       )}
       {...props}
     >
-      <SelectPrimitive.Value id={valueId} placeholder={placeholder} className="truncate text-right data-placeholder:text-placeholder" />
+      <SelectPrimitive.Value id={valueId} placeholder={placeholder} className="truncate text-end data-placeholder:text-placeholder" />
       <ChevronDownIcon aria-hidden="true" className="size-4 shrink-0 text-fg-quaternary" />
     </SelectPrimitive.Trigger>
   )
@@ -210,6 +211,7 @@ type InlineFieldColorProps = {
 
 /** type=color: ô màu 16 và mã hex; bấm mở Color picker. */
 function InlineFieldColor({ value: valueProp, defaultValue = DEFAULT_COLOR, onValueChange, name, alpha = false, swatches, pickerLabels, className, ref }: InlineFieldColorProps) {
+  const dir = usePortalDir()
   const labels = useLabels("inline-field", LABELS)
   const { controlId, labelId, disabled: disabledProp } = useInlineField()
   const hexId = React.useId()
@@ -237,7 +239,7 @@ function InlineFieldColor({ value: valueProp, defaultValue = DEFAULT_COLOR, onVa
             </span>
           </PopoverPrimitive.Trigger>
           {input}
-          <PopoverPrimitive.Portal>
+          <PopoverPrimitive.Portal dir={dir}>
             <PopoverPrimitive.Positioner side="bottom" align="end" sideOffset={8} collisionPadding={8} sticky className="isolate z-50">
               <PopoverPrimitive.Popup
                 data-slot="inline-field-color-content"

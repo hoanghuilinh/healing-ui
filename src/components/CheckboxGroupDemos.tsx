@@ -24,7 +24,7 @@ export function SelectAllGroupDemo() {
         <FieldLabel>Chọn tất cả</FieldLabel>
       </FieldItem>
       {CHANNELS.map(([k, label]) => (
-        <FieldItem key={k} className="pl-3xl">
+        <FieldItem key={k} className="ps-3xl">
           <Checkbox value={k} />
           <FieldLabel>{label}</FieldLabel>
         </FieldItem>

@@ -178,7 +178,7 @@ export function PromoBanner({
             accessibleLabel="Close notification"
             onClick={close}
             className={cn(
-              "absolute top-md right-md",
+              "absolute end-md top-md",
               center ? "@2xl:inset-y-0 @2xl:my-auto" : "@2xl:static @2xl:-ms-xs"
             )}
           />

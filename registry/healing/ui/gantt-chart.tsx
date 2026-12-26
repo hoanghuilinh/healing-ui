@@ -250,7 +250,7 @@ function GanttChart({
         <div role="row" className="contents">
           <div
             role="columnheader"
-            className="sticky left-0 z-20 flex h-10 min-w-0 items-center bg-secondary px-xl text-xs font-medium text-tertiary shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b"
+            className="sticky start-0 z-20 flex h-10 min-w-0 items-center bg-secondary px-xl text-xs font-medium text-tertiary shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b"
           >
             <InlineText className={ONE_LINE}>
               {label ?? labels.tasks}
@@ -260,7 +260,7 @@ function GanttChart({
             <div
               key={c.getTime()}
               role="columnheader"
-              className="flex h-10 items-center border-l border-secondary bg-secondary px-md text-xs font-medium whitespace-nowrap text-tertiary shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b"
+              className="flex h-10 items-center border-s border-secondary bg-secondary px-md text-xs font-medium whitespace-nowrap text-tertiary shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b"
             >
               {first && fmt.week.format(c)}
             </div>
@@ -285,8 +285,8 @@ function GanttChart({
               <div
                 role="rowheader"
                 className={cn(
-                  "sticky left-0 z-20 flex h-11 min-w-0 items-center gap-md bg-primary pr-xl",
-                  level === 2 ? "pl-9" : "pl-xl",
+                  "sticky start-0 z-20 flex h-11 min-w-0 items-center gap-md bg-primary pe-xl",
+                  level === 2 ? "ps-9" : "ps-xl",
                   line
                 )}
               >
@@ -295,7 +295,7 @@ function GanttChart({
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => toggle(t.id)}
-                    className="-mx-xs flex min-w-0 flex-1 cursor-pointer items-center gap-md rounded-sm px-xs py-xxs text-left text-sm font-semibold text-primary outline-none focus-visible:shadow-focus-ring"
+                    className="-mx-xs flex min-w-0 flex-1 cursor-pointer items-center gap-md rounded-sm px-xs py-xxs text-start text-sm font-semibold text-primary outline-none focus-visible:shadow-focus-ring"
                   >
                     <ChevronDownIcon
                       aria-hidden
@@ -332,7 +332,7 @@ function GanttChart({
                   <span
                     key={c.getTime()}
                     aria-hidden
-                    className="border-l border-secondary"
+                    className="border-s border-secondary"
                   />
                 ))}
                 {span && group ? (
@@ -344,7 +344,7 @@ function GanttChart({
                       TASK[color][1]
                     )}
                     style={{
-                      left: `calc(${a}% + 2px)`,
+                      insetInlineStart: `calc(${a}% + 2px)`,
                       width: `calc(${b - a}% - 4px)`,
                     }}
                   >
@@ -361,8 +361,14 @@ function GanttChart({
                     )}
                     style={
                       flip
-                        ? { left: 0, right: `calc(${100 - at}% - 8px)` }
-                        : { left: `calc(${at}% - 8px)`, right: 0 }
+                        ? {
+                            insetInlineStart: 0,
+                            insetInlineEnd: `calc(${100 - at}% - 8px)`,
+                          }
+                        : {
+                            insetInlineStart: `calc(${at}% - 8px)`,
+                            insetInlineEnd: 0,
+                          }
                     }
                   >
                     <span
@@ -385,18 +391,18 @@ function GanttChart({
                     data-slot="gantt-bar"
                     data-type="task"
                     className={cn(
-                      "@container absolute top-1/2 flex h-7 min-w-0 -translate-y-1/2 items-center gap-md overflow-hidden rounded-md pr-md text-xs font-semibold inset-ring",
+                      "@container absolute top-1/2 flex h-7 min-w-0 -translate-y-1/2 items-center gap-md overflow-hidden rounded-md pe-md text-xs font-semibold inset-ring",
                       TASK[color][0]
                     )}
                     style={{
-                      left: `calc(${a}% + 2px)`,
+                      insetInlineStart: `calc(${a}% + 2px)`,
                       width: `calc(${b - a}% - 4px)`,
                     }}
                   >
                     <span
                       aria-hidden
                       className={cn(
-                        "h-full w-0.75 shrink-0 rounded-l-md forced-color-adjust-none",
+                        "h-full w-0.75 shrink-0 rounded-s-md forced-color-adjust-none",
                         TASK[color][1]
                       )}
                     />
@@ -415,13 +421,13 @@ function GanttChart({
           <div
             aria-hidden
             data-slot="gantt-chart-today"
-            className="pointer-events-none absolute top-9 bottom-0 z-10 w-2 -translate-x-1/2"
+            className="pointer-events-none absolute top-9 bottom-0 z-10 w-2 -translate-x-1/2 rtl:translate-x-1/2"
             style={{
-              left: `calc(var(--gantt-label) + (100% - var(--gantt-label)) * ${todayFrac})`,
+              insetInlineStart: `calc(var(--gantt-label) + (100% - var(--gantt-label)) * ${todayFrac})`,
             }}
           >
-            <span className="absolute top-0 left-0 size-2 rounded-full bg-fg-brand-primary-alt" />
-            <span className="absolute top-1.5 bottom-0 left-[3.5px] w-px bg-fg-brand-primary-alt" />
+            <span className="absolute start-0 top-0 size-2 rounded-full bg-fg-brand-primary-alt" />
+            <span className="absolute start-[3.5px] top-1.5 bottom-0 w-px bg-fg-brand-primary-alt" />
           </div>
         ) : null}
       </div>

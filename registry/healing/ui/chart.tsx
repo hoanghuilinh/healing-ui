@@ -73,6 +73,8 @@ function ChartContainer({
             "[&_.recharts-text[style*='rgb(102,_102,_102)']]:fill-(--color-text-quaternary)!",
             "[&_.recharts-text[style*='rgb(128,_128,_128)']]:fill-(--color-text-tertiary)!",
             "[&_.recharts-layer]:outline-none [&_.recharts-sector]:outline-none",
+            // Trang viết từ phải sang trái: hình và trục vẫn đi từ trái sang phải; mỗi nhãn đọc theo chữ của chính nó.
+            "[&_.recharts-surface]:[direction:ltr] [&_text]:[unicode-bidi:plaintext]",
             // Trước khi đo được khung, Recharts vẽ theo initialDimension: thu hình cho vừa, trang hẹp không cuộn ngang.
             "[&_.recharts-wrapper]:max-w-[100cqw]",
             "[&_.recharts-surface]:rounded-sm [&_.recharts-surface]:outline-none [&_.recharts-surface:focus-visible]:shadow-focus-ring",

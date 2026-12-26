@@ -218,7 +218,7 @@ export default function InputGroupPage() {
                 <Label htmlFor="bt-invite">Mời thành viên</Label>
                 <InputGroup>
                   <InputGroupInput id="bt-invite" type="email" placeholder="olivia@untitledui.com" />
-                  <InputGroupButton variant="segment" iconLeading={<PaperPlaneIcon />}>
+                  <InputGroupButton variant="segment" iconLeading={<PaperPlaneIcon className="rtl:-scale-x-100" />}>
                     Gửi
                   </InputGroupButton>
                 </InputGroup>
@@ -366,7 +366,7 @@ export default function InputGroupPage() {
                 <InputGroupTextarea id="ta-msg" placeholder="Viết tin nhắn..." />
                 <InputGroupAddon align="block-end" className="justify-between">
                   <InputGroupText>0/280</InputGroupText>
-                  <InputGroupButton hierarchy="primary" iconLeading={<PaperPlaneIcon />}>
+                  <InputGroupButton hierarchy="primary" iconLeading={<PaperPlaneIcon className="rtl:-scale-x-100" />}>
                     Gửi
                   </InputGroupButton>
                 </InputGroupAddon>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
+import { PageDirection } from "@/components/PageDirection"
 import { BLOCKS, isFullPage } from "@/lib/blocks"
 import Settings01 from "@/registry/healing/blocks/settings-01/page"
 import Cta01 from "@/registry/healing/blocks/cta-01/page"
@@ -948,16 +949,25 @@ export default async function BlockViewPage({
   const Block = BLOCK_PAGES[name]
   const block = BLOCKS.find((b) => b.name === name)
   if (!Block || !block) notFound()
-  // Khung xem trên trang /blocks và script blocks:heights đo chiều cao của khung bọc này.
   return (
-    <div id="block">
-      {isFullPage(block) ? (
-        <Block />
-      ) : (
-        <main>
+    <PageDirection>
+      {/* Đổi chiều trước khi vẽ, nên mở link có ?dir=rtl không thấy trang lật qua lại. */}
+      <script
+        dangerouslySetInnerHTML={{
+          __html:
+            'if(new URLSearchParams(location.search).get("dir")==="rtl")document.documentElement.dir="rtl"',
+        }}
+      />
+      {/* Khung xem trên trang /blocks và script blocks:heights đo chiều cao của khung bọc này. */}
+      <div id="block">
+        {isFullPage(block) ? (
           <Block />
-        </main>
-      )}
-    </div>
+        ) : (
+          <main>
+            <Block />
+          </main>
+        )}
+      </div>
+    </PageDirection>
   )
 }

@@ -112,7 +112,7 @@ export function FilterMenu({
                 hierarchy="secondary"
                 iconLeading={<PlusIcon />}
                 onClick={add}
-                className="mr-auto"
+                className="me-auto"
               >
                 Add filter
               </Button>

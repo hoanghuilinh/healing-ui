@@ -293,14 +293,14 @@ function AvatarBadge({
       data-status={status}
       {...a11y}
       className={cn(
-        "absolute z-10 inline-flex -translate-x-1/2 -translate-y-1/2 items-center justify-center",
+        "absolute z-10 inline-flex -translate-x-1/2 -translate-y-1/2 rtl:translate-x-1/2 items-center justify-center",
         !seal && "rounded-full bg-primary",
         // Tâm badge: bottom nằm trên đường chéo 45 độ của hình tròn (85.36%), rounded lùi về góc; top như Figma.
         position === "top"
-          ? "top-[17.2%] left-[82.8%]"
+          ? "top-[17.2%] start-[82.8%]"
           : shape === "circle"
-            ? "top-[85.36%] left-[85.36%]"
-            : "top-[calc(100%-var(--avatar-status)*0.28)] left-[calc(100%-var(--avatar-status)*0.28)]",
+            ? "top-[85.36%] start-[85.36%]"
+            : "top-[calc(100%-var(--avatar-status)*0.28)] start-[calc(100%-var(--avatar-status)*0.28)]",
         seal
           ? "size-(--avatar-status)"
           : logo
@@ -325,7 +325,7 @@ function AvatarBadge({
             STATUS_DOT[dot],
             // busy: vạch trắng 6x2 trên chấm 12; away: khuyết hình trăng (hình tròn 8 ở góc trên trái, cắt bằng mask nên mép không lem màu).
             dot === "busy" &&
-              "after:absolute after:top-[41.67%] after:left-1/4 after:h-[16.67%] after:w-1/2 after:rounded-full after:bg-fg-white after:content-[''] forced-colors:after:bg-[Canvas]!",
+              "after:absolute after:top-[41.67%] after:start-1/4 after:h-[16.67%] after:w-1/2 after:rounded-full after:bg-fg-white after:content-[''] forced-colors:after:bg-[Canvas]!",
             dot === "away" &&
               "[mask-image:radial-gradient(circle_closest-side_at_16.67%_16.67%,transparent_194%,black_206%)]"
           )}

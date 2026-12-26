@@ -251,7 +251,7 @@ function JobCardCategory({ job }: { job: Job }) {
             className="hidden shrink-0 items-center gap-xs text-sm font-semibold text-brand-secondary underline underline-offset-2 tablet:flex"
           >
             View job
-            <ArrowUpRightIcon className="size-5" />
+            <ArrowUpRightIcon className="size-5 rtl:-scale-x-100" />
           </span>
         </div>
         <p className="text-md text-tertiary">{job.description}</p>

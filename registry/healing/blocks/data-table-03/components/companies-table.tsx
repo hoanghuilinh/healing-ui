@@ -232,7 +232,7 @@ export function CompaniesTable() {
         actions={(company) => (
           <RowMenu label={company.name}>
             <MenuItem render={<a href={`#${company.id}`} />}>
-              <ArrowUpRightIcon aria-hidden />
+              <ArrowUpRightIcon className="rtl:-scale-x-100" aria-hidden />
               Open
             </MenuItem>
             <MenuItem render={<a href={`#${company.id}-edit`} />}>

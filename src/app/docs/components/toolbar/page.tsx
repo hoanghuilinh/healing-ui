@@ -128,8 +128,8 @@ export default function ToolbarPage() {
               <ToolbarButton icon={<CodeIcon />} accessibleLabel="Mã" />
               <ToolbarButton icon={<LinkIcon />} accessibleLabel="Chèn liên kết" />
               <ToolbarSeparator />
-              <ToolbarButton icon={<UndoIcon />} accessibleLabel="Hoàn tác" />
-              <ToolbarButton icon={<RedoIcon />} accessibleLabel="Làm lại" disabled />
+              <ToolbarButton icon={<UndoIcon className="rtl:-scale-x-100" />} accessibleLabel="Hoàn tác" />
+              <ToolbarButton icon={<RedoIcon className="rtl:-scale-x-100" />} accessibleLabel="Làm lại" disabled />
             </Toolbar>
           </Section>
 
@@ -168,7 +168,7 @@ export default function ToolbarPage() {
               <ToolbarButton icon={<TextBoldIcon />} accessibleLabel="In đậm (dọc)" defaultPressed={false} />
               <ToolbarButton icon={<TextItalicIcon />} accessibleLabel="In nghiêng (dọc)" defaultPressed={false} />
               <ToolbarSeparator />
-              <ToolbarButton icon={<UndoIcon />} accessibleLabel="Hoàn tác (dọc)" />
+              <ToolbarButton icon={<UndoIcon className="rtl:-scale-x-100" />} accessibleLabel="Hoàn tác (dọc)" />
             </Toolbar>
           </Section>
         </>

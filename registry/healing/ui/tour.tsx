@@ -5,6 +5,7 @@ import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
 
 import { useLabels } from "@/registry/healing/lib/labels"
 import { smoothScroll } from "@/registry/healing/lib/media-query"
+import { usePortalDir } from "@/registry/healing/lib/rtl"
 import { focusIsFree, tabStops } from "@/registry/healing/lib/tab-stops"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
@@ -152,6 +153,7 @@ function Tour({
   spotlightPadding = 4,
   className,
 }: TourProps) {
+  const dir = usePortalDir()
   const labels = useLabels("tour", DEFAULT_LABELS, labelsProp)
   const [open, setOpen] = useControlled(openProp, defaultOpen, onOpenChange)
   const [rawStep, setStep] = useControlled(stepProp, defaultStep, onStepChange)
@@ -198,7 +200,7 @@ function Tour({
         setOpen(next)
       }}
     >
-      <PopoverPrimitive.Portal>
+      <PopoverPrimitive.Portal dir={dir}>
         {rect ? (
           <div
             aria-hidden

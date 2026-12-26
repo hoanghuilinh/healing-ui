@@ -22,9 +22,9 @@ const SIZE: Record<
   TagSize,
   { box: string; text: string; padR: string; padRAction: string; padLAvatar: string; icon: string; warn: string; action: string; maxW: string }
 > = {
-  sm: { box: "h-5 rounded-sm py-xxs pl-sm", text: "text-xs", padR: "pr-sm", padRAction: "pr-xxs", padLAvatar: "pl-xxs", icon: "[&>svg]:size-3", warn: "[&>svg]:size-3", action: "size-4 rounded-xs [&>svg]:size-3", maxW: "max-w-40" },
-  md: { box: "h-6 rounded-md py-xxs pl-md", text: "text-sm", padR: "pr-md", padRAction: "pr-xs", padLAvatar: "pl-xs", icon: "[&>svg]:size-4", warn: "[&>svg]:size-3", action: "size-4 rounded-xs [&>svg]:size-3", maxW: "max-w-50" },
-  lg: { box: "h-7 rounded-lg py-xs pl-lg", text: "text-sm", padR: "pr-lg", padRAction: "pr-xs", padLAvatar: "pl-sm", icon: "[&>svg]:size-4", warn: "[&>svg]:size-4", action: "size-5 rounded-sm [&>svg]:size-4", maxW: "max-w-50" },
+  sm: { box: "h-5 rounded-sm py-xxs ps-sm", text: "text-xs", padR: "pe-sm", padRAction: "pe-xxs", padLAvatar: "ps-xxs", icon: "[&>svg]:size-3", warn: "[&>svg]:size-3", action: "size-4 rounded-xs [&>svg]:size-3", maxW: "max-w-40" },
+  md: { box: "h-6 rounded-md py-xxs ps-md", text: "text-sm", padR: "pe-md", padRAction: "pe-xs", padLAvatar: "ps-xs", icon: "[&>svg]:size-4", warn: "[&>svg]:size-3", action: "size-4 rounded-xs [&>svg]:size-3", maxW: "max-w-50" },
+  lg: { box: "h-7 rounded-lg py-xs ps-lg", text: "text-sm", padR: "pe-lg", padRAction: "pe-xs", padLAvatar: "ps-sm", icon: "[&>svg]:size-4", warn: "[&>svg]:size-4", action: "size-5 rounded-sm [&>svg]:size-4", maxW: "max-w-50" },
 }
 
 type TagProps = Omit<React.ComponentProps<"span">, "children"> & {

@@ -105,7 +105,7 @@ function DefaultMedia({ variant }: { variant: Variant }) {
         <div className="relative desktop:mt-[80px] desktop:h-[560px] desktop:w-[316px] desktop:overflow-hidden desktop:ps-px">
           <Phone />
         </div>
-        <ul className="absolute top-[328px] left-1/2 ms-[-352px] hidden w-[320px] flex-col gap-xl desktop:flex">
+        <ul className="absolute start-1/2 top-[328px] ms-[-352px] hidden w-[320px] flex-col gap-xl desktop:flex">
           {NOTIFICATIONS.map((item, i) => (
             <li
               key={item.initials}
@@ -140,8 +140,8 @@ function DefaultMedia({ variant }: { variant: Variant }) {
     <div className="relative flex h-[416px] justify-center overflow-hidden pt-px desktop:h-[512px] desktop:pt-0">
       {variant === "phones" ? (
         <>
-          <Phone className="hidden desktop:absolute desktop:top-[64px] desktop:left-1/2 desktop:ms-[-288px] desktop:block" />
-          <Phone className="desktop:absolute desktop:top-0 desktop:left-1/2 desktop:ms-[-26px]" />
+          <Phone className="hidden desktop:absolute desktop:start-1/2 desktop:top-[64px] desktop:ms-[-288px] desktop:block" />
+          <Phone className="desktop:absolute desktop:start-1/2 desktop:top-0 desktop:ms-[-26px]" />
         </>
       ) : (
         <Phone />

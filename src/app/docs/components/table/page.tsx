@@ -43,7 +43,7 @@ const PROPS_HEAD = [
   ["sort", "ascending · descending · none: aria-sort trên th, chữ thành nút có mũi tên", ""],
   ["onSort", "bấm nút sắp xếp", ""],
   ["icon", "icon 16 trước tên cột", ""],
-  ["className=\"text-right\"", "cột số: canh phải, mũi tên sang trái", ""],
+  ["className=\"text-end\"", "cột số: canh cuối dòng, mũi tên sắp xếp nằm trước tên cột", ""],
 ] as const
 
 const PROPS_CELL = [["rowHeader", "ô tên của hàng: thẻ th scope=row, hình không đổi", "false"]] as const
@@ -65,7 +65,7 @@ const CODE = `import {
   <TableHeader>
     <TableRow>
       <TableHead>Mã</TableHead>
-      <TableHead className="text-right">Số tiền</TableHead>
+      <TableHead className="text-end">Số tiền</TableHead>
     </TableRow>
   </TableHeader>
   <TableBody>
@@ -73,7 +73,7 @@ const CODE = `import {
       <TableCell rowHeader className="font-medium">
         HD-001
       </TableCell>
-      <TableCell className="text-right tabular-nums">2.500.000</TableCell>
+      <TableCell className="text-end tabular-nums">2.500.000</TableCell>
     </TableRow>
   </TableBody>
 </Table>`
@@ -103,7 +103,7 @@ function Invoices({ size, striped = false, label }: { size?: TableSize; striped?
           <TableHead>Mã</TableHead>
           <TableHead>Trạng thái</TableHead>
           <TableHead>Phương thức</TableHead>
-          <TableHead className="text-right">Số tiền (đ)</TableHead>
+          <TableHead className="text-end">Số tiền (đ)</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -112,7 +112,7 @@ function Invoices({ size, striped = false, label }: { size?: TableSize; striped?
             <TableCell rowHeader className="font-medium">{id}</TableCell>
             <TableCell className="text-tertiary">{status}</TableCell>
             <TableCell className="text-tertiary">{method}</TableCell>
-            <TableCell className="text-right tabular-nums">{amount}</TableCell>
+            <TableCell className="text-end tabular-nums">{amount}</TableCell>
           </TableRow>
         ))}
       </TableBody>
@@ -161,7 +161,7 @@ export default function TablePage() {
                 <TableRow>
                   <TableHead>Mã</TableHead>
                   <TableHead>Trạng thái</TableHead>
-                  <TableHead className="text-right">Số tiền (đ)</TableHead>
+                  <TableHead className="text-end">Số tiền (đ)</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -169,14 +169,14 @@ export default function TablePage() {
                   <TableRow key={id}>
                     <TableCell rowHeader className="font-medium">{id}</TableCell>
                     <TableCell className="text-tertiary">{status}</TableCell>
-                    <TableCell className="text-right tabular-nums">{amount}</TableCell>
+                    <TableCell className="text-end tabular-nums">{amount}</TableCell>
                   </TableRow>
                 ))}
               </TableBody>
               <TableFooter>
                 <TableRow>
                   <TableCell colSpan={2}>Tổng</TableCell>
-                  <TableCell className="text-right tabular-nums">4.930.000</TableCell>
+                  <TableCell className="text-end tabular-nums">4.930.000</TableCell>
                 </TableRow>
               </TableFooter>
             </Table>

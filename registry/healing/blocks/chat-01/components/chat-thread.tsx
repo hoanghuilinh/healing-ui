@@ -98,7 +98,7 @@ export function ThreadHeader({
       <IconButton
         size="sm"
         hierarchy="tertiary"
-        icon={<ChevronLeftIcon />}
+        icon={<ChevronLeftIcon className="rtl:-scale-x-100" />}
         accessibleLabel="Back to messages"
         onClick={onBack}
         className="-mx-md tablet:hidden"

@@ -2,6 +2,7 @@
 
 import { PreviewCard as PreviewCardPrimitive } from "@base-ui/react/preview-card"
 
+import { usePortalDir } from "@/registry/healing/lib/rtl"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Không có set Figma: khung dùng chung hình Popover (bo radius-xl, viền border-secondary, bg-primary,
@@ -28,8 +29,9 @@ function HoverCardContent({
   alignOffset = 0,
   ...props
 }: HoverCardContentProps) {
+  const dir = usePortalDir()
   return (
-    <PreviewCardPrimitive.Portal data-slot="hover-card-portal">
+    <PreviewCardPrimitive.Portal dir={dir} data-slot="hover-card-portal">
       <PreviewCardPrimitive.Positioner
         align={align}
         alignOffset={alignOffset}

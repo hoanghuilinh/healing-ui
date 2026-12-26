@@ -106,11 +106,11 @@ export function TablePagination<Row>({
         <Separator orientation="vertical" className="h-4 self-center" />
         <RowsPerPage table={table} />
       </div>
-      <div className="flex gap-md tablet:ml-auto">
+      <div className="flex gap-md tablet:ms-auto">
         <PaginationFirst disabled={first} onClick={() => setPage(1)} />
         <PaginationPrevious
           variant="icon"
-          icon={<ChevronLeftIcon />}
+          icon={<ChevronLeftIcon className="rtl:-scale-x-100" />}
           disabled={first}
           onClick={back}
         />
@@ -121,7 +121,7 @@ export function TablePagination<Row>({
       <div className="flex gap-md">
         <PaginationNext
           variant="icon"
-          icon={<ChevronRightIcon />}
+          icon={<ChevronRightIcon className="rtl:-scale-x-100" />}
           disabled={last}
           onClick={next}
         />

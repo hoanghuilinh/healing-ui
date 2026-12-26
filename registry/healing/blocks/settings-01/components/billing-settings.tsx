@@ -187,7 +187,7 @@ export function BillingSettings() {
                       </Badge>
                     </TableCell>
                     <TableCell className="text-tertiary tabular-nums">{inv.amount}</TableCell>
-                    <TableCell className="text-right">
+                    <TableCell className="text-end">
                       <Button hierarchy="tertiary" size="2xs" aria-label={`Delete ${inv.id}`}>
                         Delete
                       </Button>

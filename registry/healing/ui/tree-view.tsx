@@ -15,6 +15,7 @@ import {
 } from "@healing-icons/react"
 
 import { useLabels } from "@/registry/healing/lib/labels"
+import { flowKey, isRtl, usePortalDir } from "@/registry/healing/lib/rtl"
 import { focusIsFree } from "@/registry/healing/lib/tab-stops"
 import { tickTreeItem, treeTicks, type TreeBranch, type TreeMove } from "@/registry/healing/lib/tree"
 import {
@@ -127,7 +128,9 @@ function readBranches(nodes: React.ReactNode): TreeBranch[] {
 
 const STEP_KEYS: Record<string, TreeStep> = { ArrowUp: "up", ArrowDown: "down", ArrowRight: "into", ArrowLeft: "out" }
 
-/** Chỗ cần có bên phải tay kéo: menu thường rộng 216 tới 260, thêm khe 8. */
+const SIGN = { ArrowRight: "→", ArrowLeft: "←" }
+
+/** Chỗ cần có bên cạnh tay kéo: menu thường rộng 216 tới 260, thêm khe 8. */
 const MENU_WIDTH = 270
 
 /** Menu của tay kéo đang nói về mục nào, lúc này chuyển được đi đâu. */
@@ -136,6 +139,7 @@ type MenuPlace = {
   above?: string
   parent?: string
   can: Record<TreeStep, boolean>
+  rtl: boolean
   /** Chỗ của tay kéo lúc mở: mục đi chỗ khác thì menu vẫn đứng yên, để bấm liền nhiều lần. */
   grip: DOMRect
 }
@@ -158,19 +162,20 @@ function MoveMenu({ place, labels, onStep, ...props }: { place: MenuPlace; label
       </MenuShortcut>
     </MenuItem>
   )
-  // Bên phải tay kéo thì không che mục nào. Hết chỗ (điện thoại, cây sát mép phải): mở dưới hàng, mục đang chuyển vẫn thấy được.
-  const beside = place.grip.right + MENU_WIDTH < window.innerWidth
+  // Bên ngoài tay kéo thì không che mục nào. Hết chỗ (điện thoại, cây sát mép): mở dưới hàng, mục đang chuyển vẫn thấy được.
+  const beside = place.rtl ? place.grip.left > MENU_WIDTH : place.grip.right + MENU_WIDTH < window.innerWidth
+  const [into, out] = place.rtl ? (["ArrowLeft", "ArrowRight"] as const) : (["ArrowRight", "ArrowLeft"] as const)
   return (
     <MenuContent
-      side={beside ? "right" : "bottom"}
+      side={!beside ? "bottom" : place.rtl ? "left" : "right"}
       align={beside ? "start" : "end"}
       anchor={{ getBoundingClientRect: () => place.grip }}
       {...props}
     >
       {item("up", <ArrowUpIcon aria-hidden="true" />, labels.up, "ArrowUp", "↑")}
       {item("down", <ArrowDownIcon aria-hidden="true" />, labels.down, "ArrowDown", "↓")}
-      {item("into", <IndentIncreaseIcon aria-hidden="true" />, labels.into(place.above), "ArrowRight", "→")}
-      {item("out", <IndentDecreaseIcon aria-hidden="true" />, labels.out(place.parent), "ArrowLeft", "←")}
+      {item("into", <IndentIncreaseIcon aria-hidden="true" className="rtl:-scale-x-100" />, labels.into(place.above), into, SIGN[into])}
+      {item("out", <IndentDecreaseIcon aria-hidden="true" className="rtl:-scale-x-100" />, labels.out(place.parent), out, SIGN[out])}
     </MenuContent>
   )
 }
@@ -178,6 +183,7 @@ function MoveMenu({ place, labels, onStep, ...props }: { place: MenuPlace; label
 /** Bản xem trước đi theo con trỏ; với ngón tay thì nằm phía trên ngón cho khỏi bị che. Luôn nằm trọn trong màn hình. */
 function DragPreview({ at, children }: { at: PointerEvent; children: React.ReactNode }) {
   const own = React.useRef<HTMLDivElement>(null)
+  const dir = usePortalDir()
   React.useLayoutEffect(() => {
     const el = own.current!
     const follow = (e: PointerEvent) => {
@@ -194,6 +200,7 @@ function DragPreview({ at, children }: { at: PointerEvent; children: React.React
   return createPortal(
     <div
       ref={own}
+      dir={dir}
       aria-hidden="true"
       data-slot="tree-view-preview"
       className="pointer-events-none fixed top-0 left-0 z-50 flex max-w-60 items-center gap-sm rounded-sm bg-primary px-md py-sm text-sm font-semibold text-primary shadow-lg ring ring-(--color-border-secondary-alt)"
@@ -354,6 +361,7 @@ function TreeView({
       above: prev && labelOf(prev),
       parent: parent ? labelOf(parent) : undefined,
       can: { up: can("up"), down: can("down"), into: can("into"), out: can("out") },
+      rtl: isRtl(el),
       grip,
     }
   }
@@ -428,7 +436,9 @@ function TreeView({
     // Chỉ khi chính mục đang giữ focus: phím bấm ở tay kéo, ở nút cuối hàng hay ở menu mở ra từ đó là của chúng.
     if (e.defaultPrevented || current.getAttribute("role") !== "treeitem" || !e.currentTarget.contains(current)) return
     const value = valueOf(current)
-    const step = STEP_KEYS[e.key]
+    // Viết từ phải sang trái: cây soi gương, nên ← là vào nhánh, → là ra.
+    const key = flowKey(e)
+    const step = STEP_KEYS[key]
     if (onMove && step && e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
       // Kể cả khi không chuyển được: Alt cùng ← là Quay lại của trình duyệt.
       e.preventDefault()
@@ -441,7 +451,7 @@ function TreeView({
     const isParent = current.hasAttribute("aria-expanded")
     const isOpen = current.getAttribute("aria-expanded") === "true"
     let handled = true
-    switch (e.key) {
+    switch (key) {
       case "ArrowDown":
         focusItem(list[i + 1])
         break
@@ -537,7 +547,7 @@ function TreeView({
                 "pointer-events-none absolute border-brand",
                 drop.move.position === "inside"
                   ? "rounded-sm border-2 bg-(--color-border-brand)/10"
-                  : "border-t-2 before:absolute before:-top-[5px] before:-left-xs before:size-2 before:rounded-full before:border-2 before:border-brand before:bg-primary"
+                  : "border-t-2 before:absolute before:-top-[5px] before:-start-xs before:size-2 before:rounded-full before:border-2 before:border-brand before:bg-primary"
               )}
               style={{ top: drop.top, left: drop.left, width: drop.width, height: drop.height }}
             />
@@ -652,7 +662,7 @@ function TreeViewItem({
         // Đường nối (Figma Level connector): mục nào chưa phải mục cuối thì kẻ dọc từ đáy hàng trên tới đáy của nhánh mình,
         // chạy qua cả các mục con; mục cuối thì cong vào (vẽ ở hàng).
         inside &&
-          "after:pointer-events-none after:absolute after:-top-[5px] after:bottom-[3px] after:left-[calc(var(--tree-depth)*24px-8.5px)] after:border-l after:border-primary last:after:hidden",
+          "after:pointer-events-none after:absolute after:-top-[5px] after:bottom-[3px] after:start-[calc(var(--tree-depth)*24px-8.5px)] after:border-s after:border-primary last:after:hidden",
         className
       )}
       style={{ "--tree-depth": level - 1, ...style } as React.CSSProperties}
@@ -679,11 +689,11 @@ function TreeViewItem({
       <div
         data-slot="tree-view-row"
         className={cn(
-          "group/tree-row relative flex cursor-pointer items-center gap-md rounded-sm pr-md pl-[calc(var(--tree-depth)*24px+8px)] text-sm transition-colors duration-100 motion-reduce:transition-none",
+          "group/tree-row relative flex cursor-pointer items-center gap-md rounded-sm pe-md ps-[calc(var(--tree-depth)*24px+8px)] text-sm transition-colors duration-100 motion-reduce:transition-none",
           "after:pointer-events-none after:absolute after:inset-0 after:z-1 after:rounded-sm",
           ROW[tree.size],
           inside && [
-            "before:pointer-events-none before:absolute before:-top-[5px] before:bottom-[calc(50%-0.5px)] before:left-[calc(var(--tree-depth)*24px-8.5px)] before:rounded-bl-md before:border-b before:border-l before:border-primary [li:not(:last-child)>&]:before:hidden",
+            "before:pointer-events-none before:absolute before:-top-[5px] before:bottom-[calc(50%-0.5px)] before:start-[calc(var(--tree-depth)*24px-8.5px)] before:rounded-es-md before:border-b before:border-s before:border-primary [li:not(:last-child)>&]:before:hidden",
             BEND[tree.size],
           ],
           // Tương phản cao: chọn một thì tô cả hàng; chọn nhiều thì ô chọn đã tô, hàng chỉ có viền.
@@ -698,7 +708,7 @@ function TreeViewItem({
             className="relative shrink-0 text-fg-quaternary after:absolute after:-inset-xs"
           >
             <ChevronRightIcon
-              className={cn("size-4 transition-transform duration-150 motion-reduce:transition-none", open && "rotate-90")}
+              className={cn("size-4 transition-transform duration-150 motion-reduce:transition-none rtl:-scale-x-100", open && "rotate-90 rtl:-rotate-90")}
             />
           </span>
         ) : (
@@ -750,7 +760,7 @@ function TreeViewItem({
                 // Chỉ hiện khi cần: đang trỏ vào hàng, mục đã chọn, đang dùng. Màn hình chạm không có trỏ nên luôn hiện.
                 !marked && "opacity-0 group-hover/tree-row:opacity-100 focus-visible:opacity-100 data-popup-open:opacity-100 pointer-coarse:opacity-100",
                 // Ngón tay: vùng chạm 40 px, cao hết hàng.
-                "pointer-coarse:after:absolute pointer-coarse:after:-inset-y-xs pointer-coarse:after:-right-xs pointer-coarse:after:-left-xl"
+                "pointer-coarse:after:absolute pointer-coarse:after:-inset-y-xs pointer-coarse:after:-end-xs pointer-coarse:after:-start-xl"
               )}
             >
               <GridDotsIcon aria-hidden="true" className="size-4" />

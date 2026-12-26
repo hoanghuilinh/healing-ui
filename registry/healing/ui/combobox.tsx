@@ -8,6 +8,7 @@ import { toElement } from "@/registry/healing/lib/element"
 import { FieldSide } from "@/registry/healing/lib/field-scope"
 import { InlineText, splitLeading } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
+import { usePortalDir } from "@/registry/healing/lib/rtl"
 import { cn } from "@/registry/healing/lib/utils"
 import { checkboxVariants } from "@/registry/healing/ui/checkbox"
 import { Kbd } from "@/registry/healing/ui/kbd"
@@ -213,8 +214,8 @@ type ComboboxInputProps = Omit<ComboboxPrimitive.Input.Props, "size" | "classNam
 
 // Ô tìm đầu bảng (Figma Menu header): cao 44, 44, 44, 48 gồm vạch dưới; icon 16 (xs, sm) hoặc 20; không khung riêng.
 const SEARCH: Record<ComboboxSize, string> = {
-  xs: "h-11 pr-md pl-xl text-sm [&_svg]:size-4",
-  sm: "h-11 pr-md pl-xl text-sm [&_svg]:size-4",
+  xs: "h-11 pe-md ps-xl text-sm [&_svg]:size-4",
+  sm: "h-11 pe-md ps-xl text-sm [&_svg]:size-4",
   md: "h-11 px-xl text-md [&_svg]:size-5",
   lg: "h-12 px-xl text-md [&_svg]:size-5",
 }
@@ -324,10 +325,10 @@ const ICON_BUTTON = cn(
 
 // Khung chip: lề như ô (xs 6/8, sm 6/12, md 8/12, lg 10/12), chip cách 6; nhiều chip thì xuống dòng (Figma một dòng).
 const CHIPS: Record<ComboboxSize, string> = {
-  xs: "min-h-(--control-height-xs) py-xs pr-md",
-  sm: "min-h-(--control-height-sm) py-sm pr-xl",
-  md: "min-h-(--control-height-md) py-md pr-xl",
-  lg: "min-h-(--control-height-lg) py-lg pr-xl",
+  xs: "min-h-(--control-height-xs) py-xs pe-md",
+  sm: "min-h-(--control-height-sm) py-sm pe-xl",
+  md: "min-h-(--control-height-md) py-md pe-xl",
+  lg: "min-h-(--control-height-lg) py-lg pe-xl",
 }
 
 type ComboboxChipsProps = Omit<ComboboxPrimitive.Chips.Props, "className"> & {
@@ -356,7 +357,7 @@ function ComboboxChips({ className, icon, shortcut, disabled, children, ...props
       ) : null}
       <ComboboxPrimitive.Chips
         data-slot="combobox-chips"
-        className={cn("flex min-w-0 flex-1 flex-wrap items-center gap-sm", CHIPS[size], leading != null ? "pl-md" : size === "xs" ? "pl-md" : "pl-xl")}
+        className={cn("flex min-w-0 flex-1 flex-wrap items-center gap-sm", CHIPS[size], leading != null ? "ps-md" : size === "xs" ? "ps-md" : "ps-xl")}
         {...props}
       >
         {children}
@@ -382,10 +383,10 @@ const FIRST_ROW: Record<ComboboxSize, string> = {
 
 // Chip giống Tag action=x-close: sm (ô xs, sm) cao 20; md (ô md, lg) cao 24.
 const CHIP: Record<ComboboxSize, { box: string; remove: string }> = {
-  xs: { box: "h-5 rounded-sm py-xxs pr-xxs pl-sm text-xs", remove: "size-4 rounded-xs [&_svg]:size-3" },
-  sm: { box: "h-5 rounded-sm py-xxs pr-xxs pl-sm text-xs", remove: "size-4 rounded-xs [&_svg]:size-3" },
-  md: { box: "h-6 rounded-md py-xxs pr-xs pl-md text-sm", remove: "size-4 rounded-xs [&_svg]:size-3" },
-  lg: { box: "h-6 rounded-md py-xxs pr-xs pl-md text-sm", remove: "size-4 rounded-xs [&_svg]:size-3" },
+  xs: { box: "h-5 rounded-sm py-xxs pe-xxs ps-sm text-xs", remove: "size-4 rounded-xs [&_svg]:size-3" },
+  sm: { box: "h-5 rounded-sm py-xxs pe-xxs ps-sm text-xs", remove: "size-4 rounded-xs [&_svg]:size-3" },
+  md: { box: "h-6 rounded-md py-xxs pe-xs ps-md text-sm", remove: "size-4 rounded-xs [&_svg]:size-3" },
+  lg: { box: "h-6 rounded-md py-xxs pe-xs ps-md text-sm", remove: "size-4 rounded-xs [&_svg]:size-3" },
 }
 
 type ComboboxChipProps = ComboboxPrimitive.Chip.Props & {
@@ -411,8 +412,8 @@ function ComboboxChip({ className, children, avatar, showRemove = true, removeLa
         // Khoá thì cả khung đã mờ, thẻ giữ màu thường.
         "focus-visible:shadow-focus-ring-shadow-xs not-data-disabled:has-[[data-slot=combobox-chip-remove]:hover]:bg-primary-hover",
         s.box,
-        !showRemove && (size === "md" || size === "lg" ? "pr-md" : "pr-sm"),
-        avatar != null && (size === "md" || size === "lg" ? "pl-xs" : "pl-xxs"),
+        !showRemove && (size === "md" || size === "lg" ? "pe-md" : "pe-sm"),
+        avatar != null && (size === "md" || size === "lg" ? "ps-xs" : "ps-xxs"),
         className
       )}
       {...props}
@@ -494,10 +495,11 @@ function ComboboxContent({
   anchor,
   ...props
 }: ComboboxContentProps) {
+  const dir = usePortalDir()
   const size = React.useContext(ComboboxSizeContext)
   const { hasTrigger } = React.useContext(ComboboxRootContext)
   return (
-    <ComboboxPrimitive.Portal>
+    <ComboboxPrimitive.Portal dir={dir}>
       <ComboboxPrimitive.Positioner
         side={side}
         sideOffset={sideOffset ?? (hasTrigger ? 4 : 6)}
@@ -550,7 +552,7 @@ const ITEM: Record<ComboboxSize, string> = {
   xs: "min-h-9 p-md text-sm",
   sm: "min-h-9 p-md text-sm",
   md: "min-h-10 p-md text-md",
-  lg: "min-h-11 py-lg pr-lg pl-md text-md",
+  lg: "min-h-11 py-lg pe-lg ps-md text-md",
 }
 
 type ComboboxItemProps = ComboboxPrimitive.Item.Props & {

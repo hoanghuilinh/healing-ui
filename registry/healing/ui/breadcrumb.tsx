@@ -144,7 +144,7 @@ function BreadcrumbSeparator({ kind, children, className, ...props }: Breadcrumb
       className={cn("flex size-4 shrink-0 items-center justify-center text-fg-quaternary [&>svg]:size-4", className)}
       {...props}
     >
-      {children ?? (k === "slash" ? <span className="text-md leading-none font-normal">/</span> : <ChevronRightIcon />)}
+      {children ?? (k === "slash" ? <span className="text-md leading-none font-normal">/</span> : <ChevronRightIcon className="rtl:-scale-x-100" />)}
     </li>
   )
 }
@@ -236,7 +236,7 @@ function BreadcrumbBack({ className, render, children, ...props }: BreadcrumbBac
         ),
         children: (
           <>
-            <ChevronLeftIcon aria-hidden />
+            <ChevronLeftIcon aria-hidden className="rtl:-scale-x-100" />
             {itemText(type, children)}
           </>
         ),

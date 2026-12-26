@@ -290,6 +290,7 @@ function VideoSeek({
       ) : null}
       {/* Núm nằm gọn trong rãnh ở hai đầu, nên lúc 00:00 núm không chạm vào chữ số. */}
       <Slider
+        dir="ltr"
         tone="overlay"
         thumbAlignment="edge-client-only"
         aria-label={label}
@@ -680,7 +681,8 @@ function VideoPlayer({
       ) : null}
 
       {showActionsBar ? (
-        <div className="@container absolute inset-x-0 bottom-0">
+        // Hàng nút và thanh tua đi từ trái sang phải ở mọi ngôn ngữ, như chiều chạy của hình.
+        <div dir="ltr" className="@container absolute inset-x-0 bottom-0">
           <div
             ref={barRef}
             data-slot="video-actions-bar"
@@ -704,6 +706,7 @@ function VideoPlayer({
               </VideoActionButton>
               {bar === "lg" && can.volume ? (
                 <Slider
+                  dir="ltr"
                   tone="overlay"
                   thumbAlignment="edge-client-only"
                   aria-label={labels.volume}

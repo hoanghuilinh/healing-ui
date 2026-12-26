@@ -26,6 +26,8 @@ import {
   type BadgeGroupType,
 } from "@/registry/healing/ui/badge-group-variants"
 
+const ARROW = <ArrowRightIcon className="rtl:-scale-x-100" />
+
 type BadgeGroupProps = Omit<
   useRender.ComponentProps<"button">,
   "color" | "children" | "type"
@@ -84,7 +86,7 @@ function BadgeGroup({
       <Badge
         type="modern"
         size={sizes.badge}
-        iconTrailing={showIcon ? <ArrowRightIcon /> : undefined}
+        iconTrailing={showIcon ? ARROW : undefined}
         className={SHARE_ROW}
       >
         {label}
@@ -95,9 +97,7 @@ function BadgeGroup({
       type="outline-pill"
       size={sizes.badge}
       color={color}
-      iconTrailing={
-        badge === "trailing" && showIcon ? <ArrowRightIcon /> : undefined
-      }
+      iconTrailing={badge === "trailing" && showIcon ? ARROW : undefined}
       className={SHARE_ROW}
     >
       {label}
@@ -127,7 +127,7 @@ function BadgeGroup({
         <ArrowRightIcon
           aria-hidden="true"
           className={cn(
-            "size-4 shrink-0",
+            "size-4 shrink-0 rtl:-scale-x-100",
             modern ? "text-utility-neutral-500" : PILL[color].arrow
           )}
         />

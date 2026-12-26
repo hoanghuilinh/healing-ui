@@ -108,7 +108,9 @@ export function FeaturesImageList({
                   <Link
                     href={feature.href ?? "#"}
                     size="md"
-                    iconTrailing={<ArrowRightIcon />}
+                    iconTrailing={
+                      <ArrowRightIcon className="rtl:-scale-x-100" />
+                    }
                     className="w-fit"
                   >
                     Learn more

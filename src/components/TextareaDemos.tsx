@@ -37,7 +37,7 @@ export function TextareaSendDemo() {
       <InputGroupTextarea aria-label="Tin nhắn" placeholder="Viết tin nhắn..." value={value} onValueChange={setValue} />
       <InputGroupAddon align="block-end" className="justify-between">
         <InputGroupText>{value.length}/280</InputGroupText>
-        <InputGroupButton hierarchy="primary" iconLeading={<PaperPlaneIcon />} disabled={!value.trim()}>
+        <InputGroupButton hierarchy="primary" iconLeading={<PaperPlaneIcon className="rtl:-scale-x-100" />} disabled={!value.trim()}>
           Gửi
         </InputGroupButton>
       </InputGroupAddon>

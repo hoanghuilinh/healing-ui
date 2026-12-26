@@ -11,6 +11,7 @@ import {
 
 import { FieldOwner } from "@/registry/healing/lib/field-scope"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
+import { flowKey } from "@/registry/healing/lib/rtl"
 import {
   isoDateText,
   isoRangeText,
@@ -190,16 +191,16 @@ const CELL = {
 }
 const WEEKDAY = { md: "h-10 text-sm", sm: "h-8 text-xs" }
 
-// Nền nối khoảng (Figma connector): ô giữa khoảng phủ đầy; đầu khoảng phủ nửa phải, cuối khoảng nửa trái.
+// Nền nối khoảng (Figma connector): ô giữa khoảng phủ đầy; đầu khoảng phủ nửa sau, cuối khoảng nửa trước.
 // Tương phản cao: không còn nền nhạt nên dải là hai nét Highlight chạy trên và dưới từ ngày đầu đến ngày cuối.
 const BAND_LINES = "forced-colors:border-y forced-colors:border-[Highlight]"
 const BAND_FULL = cn("bg-secondary", BAND_LINES)
 const BAND_START = cn(
-  "bg-[linear-gradient(to_right,transparent_50%,var(--color-bg-secondary)_50%)]",
+  "bg-[linear-gradient(to_right,transparent_50%,var(--color-bg-secondary)_50%)] rtl:bg-[linear-gradient(to_left,transparent_50%,var(--color-bg-secondary)_50%)]",
   BAND_LINES
 )
 const BAND_END = cn(
-  "bg-[linear-gradient(to_left,transparent_50%,var(--color-bg-secondary)_50%)]",
+  "bg-[linear-gradient(to_left,transparent_50%,var(--color-bg-secondary)_50%)] rtl:bg-[linear-gradient(to_right,transparent_50%,var(--color-bg-secondary)_50%)]",
   BAND_LINES
 )
 
@@ -452,7 +453,7 @@ function Calendar(props: CalendarProps) {
     event: React.KeyboardEvent<HTMLButtonElement>,
     date: Date
   ) {
-    const k = event.key
+    const k = flowKey(event)
     let next: Date | null = null
     if (k === "ArrowLeft") next = addDays(date, -1)
     else if (k === "ArrowRight") next = addDays(date, 1)
@@ -641,7 +642,7 @@ function Calendar(props: CalendarProps) {
                       <ButtonUtility
                         size={size === "md" ? "xs" : "3xs"}
                         hierarchy="tertiary"
-                        icon={<ChevronLeftIcon />}
+                        icon={<ChevronLeftIcon className="rtl:-scale-x-100" />}
                         accessibleLabel={labels.previous}
                         disabled={locked || atStart}
                         focusableWhenDisabled={!locked}
@@ -666,7 +667,7 @@ function Calendar(props: CalendarProps) {
                       <ButtonUtility
                         size={size === "md" ? "xs" : "3xs"}
                         hierarchy="tertiary"
-                        icon={<ChevronRightIcon />}
+                        icon={<ChevronRightIcon className="rtl:-scale-x-100" />}
                         accessibleLabel={labels.next}
                         disabled={locked || atEnd}
                         focusableWhenDisabled={!locked}
@@ -781,12 +782,12 @@ function Calendar(props: CalendarProps) {
                                 BAND_FULL,
                                 rowStart &&
                                   (dayContent
-                                    ? "rounded-l-lg"
-                                    : "rounded-l-full"),
+                                    ? "rounded-s-lg"
+                                    : "rounded-s-full"),
                                 rowEnd &&
                                   (dayContent
-                                    ? "rounded-r-lg"
-                                    : "rounded-r-full")
+                                    ? "rounded-e-lg"
+                                    : "rounded-e-full")
                               )
                             : rangeEnd && sameDay(date, range.from) && !rowEnd
                               ? BAND_START

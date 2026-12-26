@@ -46,9 +46,9 @@ function LinePattern({ className }: { className?: string }) {
 
 // Vị trí Line pattern so với khung xám từng hàng (Figma): hàng 1 dưới phải, hàng 2 dưới trái, hàng 3 trên phải.
 const PATTERN = [
-  "top-[88px] left-[370px]",
-  "top-[88px] left-[-96px]",
-  "top-[-96px] left-[370px]",
+  "top-[88px] start-[370px]",
+  "top-[88px] start-[-96px]",
+  "top-[-96px] start-[370px]",
 ]
 
 const ROWS: Row[] = [

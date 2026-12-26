@@ -26,13 +26,17 @@ export function ProjectsCard() {
               <span className="min-w-0 flex-1 truncate">{project.name}</span>
               <ChevronRightIcon
                 aria-hidden
-                className="size-4 shrink-0 text-fg-quaternary group-hover/project:text-fg-quaternary-hover"
+                className="size-4 shrink-0 text-fg-quaternary group-hover/project:text-fg-quaternary-hover rtl:-scale-x-100"
               />
             </a>
           </li>
         ))}
       </ul>
-      <Link size="xs" href="#/projects" iconTrailing={<ArrowRightIcon />}>
+      <Link
+        size="xs"
+        href="#/projects"
+        iconTrailing={<ArrowRightIcon className="rtl:-scale-x-100" />}
+      >
         All projects
       </Link>
     </FeaturedCard>

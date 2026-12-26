@@ -198,7 +198,7 @@ function SliderField({
                 thumbRef.current?.focus()
               }}
               onPointerDown={(e) => e.stopPropagation()}
-              className="w-16 min-w-0 bg-transparent text-right font-medium text-primary tabular-nums outline-none pointer-coarse:w-18"
+              className="w-16 min-w-0 bg-transparent text-end font-medium text-primary tabular-nums outline-none pointer-coarse:w-18"
             />
           ) : (
             // Bấm vào số để gõ (Figma: bấm để gõ số chính xác); chặn pointerdown để giá trị không nhảy theo chỗ bấm.

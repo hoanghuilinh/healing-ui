@@ -178,7 +178,7 @@ function TimelineItem({
       {...props}
     >
       {vertical && (start !== undefined || duration !== undefined) && (
-        <div className={cn("flex w-16 shrink-0 flex-col items-end text-right", t.pad)}>
+        <div className={cn("flex w-16 shrink-0 flex-col items-end text-end", t.pad)}>
           {start !== undefined && <span className={cn("font-medium text-secondary tabular-nums", t.title)}>{start}</span>}
           {duration !== undefined && <span className={cn("text-tertiary", t.time)}>{duration}</span>}
         </div>
@@ -197,7 +197,7 @@ function TimelineItem({
       <div
         className={cn(
           "flex min-w-0 flex-1 flex-col gap-xxs",
-          vertical ? cn(t.pad, "pb-3xl group-last/tl:pb-0") : "pr-3xl"
+          vertical ? cn(t.pad, "pb-3xl group-last/tl:pb-0") : "pe-3xl"
         )}
       >
         <div className="flex flex-wrap items-baseline gap-x-md gap-y-xxs">
@@ -207,7 +207,7 @@ function TimelineItem({
           {time !== undefined && (
             <time
               dateTime={dateTime}
-              className={cn("ml-auto shrink-0", t.time, status === "current" ? "text-brand-secondary" : "text-tertiary")}
+              className={cn("ms-auto shrink-0", t.time, status === "current" ? "text-brand-secondary" : "text-tertiary")}
             >
               {time}
             </time>

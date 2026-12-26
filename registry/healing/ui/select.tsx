@@ -8,6 +8,7 @@ import { cva } from "class-variance-authority"
 import { FieldSide } from "@/registry/healing/lib/field-scope"
 import { InlineText, ONE_LINE, splitLeading } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
+import { usePortalDir } from "@/registry/healing/lib/rtl"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Select theo Figma Select 3281:377673 và .Select menu item 3281:380429 (docs/mapping/select.md).
@@ -42,7 +43,7 @@ function Select<Value, Multiple extends boolean | undefined = false>({
 // Ô: cùng viền, nền, bóng, focus với Input (inset-ring 1 px, focus và đang mở 2 px border-brand).
 const selectTriggerVariants = cva(
   [
-    "flex w-full min-w-0 cursor-pointer items-center gap-md rounded-md bg-primary text-left text-primary shadow-xs outline-none select-none",
+    "flex w-full min-w-0 cursor-pointer items-center gap-md rounded-md bg-primary text-start text-primary shadow-xs outline-none select-none",
     "inset-ring inset-ring-(--color-border-control) transition-[box-shadow] duration-100",
     "hover:inset-ring-(--color-border-control-hover)",
     "focus-visible:inset-ring-2 focus-visible:inset-ring-(--color-border-brand) focus-visible:shadow-focus-ring-shadow-xs",
@@ -63,10 +64,10 @@ const selectTriggerVariants = cva(
   {
     variants: {
       size: {
-        xs: "h-(--control-height-xs) pr-md pl-md text-sm",
-        sm: "h-(--control-height-sm) pr-lg pl-xl text-sm",
-        md: "h-(--control-height-md) pr-xl pl-xl text-md",
-        lg: "h-(--control-height-lg) pr-xl pl-xl text-md",
+        xs: "h-(--control-height-xs) pe-md ps-md text-sm",
+        sm: "h-(--control-height-sm) pe-lg ps-xl text-sm",
+        md: "h-(--control-height-md) pe-xl ps-xl text-md",
+        lg: "h-(--control-height-lg) pe-xl ps-xl text-md",
       },
     },
     defaultVariants: { size: "md" },
@@ -77,17 +78,17 @@ const selectTriggerVariants = cva(
 // Figma Inline select (14485:92421): trong câu văn, tiêu đề; không khung, chữ text-primary, chevron 16 (sm) hoặc 20 (md).
 // sm cao 20 Text sm, icon 16; md cao 24 Text md, icon 20. focused: vòng focus-ring góc vuông; mở: chevron quay lên, giữ fg-quaternary.
 const INLINE_BASE = [
-  "inline-flex w-auto min-w-0 cursor-pointer items-center gap-xxs text-left text-primary outline-none select-none",
+  "inline-flex w-auto min-w-0 cursor-pointer items-center gap-xxs text-start text-primary outline-none select-none",
   "focus-visible:bg-primary focus-visible:shadow-focus-ring",
   "hover:[&_[data-slot=select-icon]]:text-fg-quaternary-hover data-popup-open:[&_[data-slot=select-icon]]:rotate-180",
   "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:hover-off data-disabled:[&_[data-slot=select-value]]:text-placeholder",
   "[&_[data-slot=select-value]]:flex-none [&_[data-slot=select-value]_svg]:text-fg-quaternary [&>svg]:shrink-0 [&>svg]:text-fg-quaternary",
 ]
 const INLINE_SIZE: Record<SelectSize, string> = {
-  xs: "h-5 text-sm [&>svg]:mr-xxs [&>svg:not([class*='size-'])]:size-4 [&_[data-slot=select-value]]:gap-xs [&_[data-slot=select-value]_svg:not([class*='size-'])]:size-4",
-  sm: "h-5 text-sm [&>svg]:mr-xxs [&>svg:not([class*='size-'])]:size-4 [&_[data-slot=select-value]]:gap-xs [&_[data-slot=select-value]_svg:not([class*='size-'])]:size-4",
-  md: "h-6 text-md [&>svg]:mr-xs [&>svg:not([class*='size-'])]:size-5 [&_[data-slot=select-value]]:gap-sm [&_[data-slot=select-value]_svg:not([class*='size-'])]:size-5",
-  lg: "h-6 text-md [&>svg]:mr-xs [&>svg:not([class*='size-'])]:size-5 [&_[data-slot=select-value]]:gap-sm [&_[data-slot=select-value]_svg:not([class*='size-'])]:size-5",
+  xs: "h-5 text-sm [&>svg]:me-xxs [&>svg:not([class*='size-'])]:size-4 [&_[data-slot=select-value]]:gap-xs [&_[data-slot=select-value]_svg:not([class*='size-'])]:size-4",
+  sm: "h-5 text-sm [&>svg]:me-xxs [&>svg:not([class*='size-'])]:size-4 [&_[data-slot=select-value]]:gap-xs [&_[data-slot=select-value]_svg:not([class*='size-'])]:size-4",
+  md: "h-6 text-md [&>svg]:me-xs [&>svg:not([class*='size-'])]:size-5 [&_[data-slot=select-value]]:gap-sm [&_[data-slot=select-value]_svg:not([class*='size-'])]:size-5",
+  lg: "h-6 text-md [&>svg]:me-xs [&>svg:not([class*='size-'])]:size-5 [&_[data-slot=select-value]]:gap-sm [&_[data-slot=select-value]_svg:not([class*='size-'])]:size-5",
 }
 
 // Figma Compact select (14485:92143): ô thu gọn chỉ icon, cờ hoặc chữ ngắn; chữ Text sm, icon và chevron 20.
@@ -96,7 +97,7 @@ const INLINE_SIZE: Record<SelectSize, string> = {
 // hover: nền bg-primary_hover, viền border-control_hover; focused: focus-ring; mở: chevron quay lên; lỗi chỉ đổi viền (ô hẹp, chữ lỗi ở ô cha).
 // Đã chọn thì icon fg-primary (Base UI bỏ data-placeholder khi có giá trị).
 const COMPACT_BASE = [
-  "flex w-auto shrink-0 cursor-pointer items-center bg-primary text-left text-sm text-primary shadow-xs outline-none select-none",
+  "flex w-auto shrink-0 cursor-pointer items-center bg-primary text-start text-sm text-primary shadow-xs outline-none select-none",
   "inset-ring inset-ring-(--color-border-control) transition-[box-shadow,background-color] duration-100 motion-reduce:transition-none",
   "hover:bg-primary-hover hover:inset-ring-(--color-border-control-hover)",
   "focus-visible:shadow-focus-ring data-popup-open:shadow-focus-ring",
@@ -108,10 +109,10 @@ const COMPACT_BASE = [
   "data-popup-open:[&_[data-slot=select-icon]]:rotate-180",
 ]
 const COMPACT_SIZE: Record<SelectSize, string> = {
-  xs: "h-(--control-height-xs) gap-xxs rounded-md p-sm [&:not(:has(>svg,>img,[data-slot=select-value]_svg))]:pl-lg",
-  sm: "h-(--control-height-sm) gap-xs rounded-md p-md [&:not(:has(>svg,>img,[data-slot=select-value]_svg))]:pl-xl",
-  md: "h-(--control-height-md) gap-xs rounded-lg p-lg [&:not(:has(>svg,>img,[data-slot=select-value]_svg))]:pl-xl",
-  lg: "h-(--control-height-md) gap-xs rounded-lg p-lg [&:not(:has(>svg,>img,[data-slot=select-value]_svg))]:pl-xl",
+  xs: "h-(--control-height-xs) gap-xxs rounded-md p-sm [&:not(:has(>svg,>img,[data-slot=select-value]_svg))]:ps-lg",
+  sm: "h-(--control-height-sm) gap-xs rounded-md p-md [&:not(:has(>svg,>img,[data-slot=select-value]_svg))]:ps-xl",
+  md: "h-(--control-height-md) gap-xs rounded-lg p-lg [&:not(:has(>svg,>img,[data-slot=select-value]_svg))]:ps-xl",
+  lg: "h-(--control-height-md) gap-xs rounded-lg p-lg [&:not(:has(>svg,>img,[data-slot=select-value]_svg))]:ps-xl",
 }
 
 type SelectTriggerProps = SelectPrimitive.Trigger.Props & {
@@ -206,10 +207,11 @@ function SelectContent({
   alignItemWithTrigger = false,
   ...props
 }: SelectContentProps) {
+  const dir = usePortalDir()
   const size = React.useContext(SelectSizeContext)
   const labels = useLabels("select", LABELS)
   return (
-    <SelectPrimitive.Portal>
+    <SelectPrimitive.Portal dir={dir}>
       <SelectPrimitive.Positioner
         side={side}
         sideOffset={sideOffset}
@@ -253,7 +255,7 @@ const ITEM: Record<SelectSize, string> = {
   xs: "min-h-9 p-md text-sm",
   sm: "min-h-9 p-md text-sm",
   md: "min-h-10 p-md text-md",
-  lg: "min-h-11 py-lg pr-lg pl-md text-md",
+  lg: "min-h-11 py-lg pe-lg ps-md text-md",
 }
 
 type SelectItemProps = SelectPrimitive.Item.Props & {

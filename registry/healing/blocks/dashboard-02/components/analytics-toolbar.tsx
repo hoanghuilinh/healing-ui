@@ -126,7 +126,7 @@ export function AnalyticsToolbar({
             isDateDisabled={(date) => date < FIRST_DAY || date > TODAY}
             value={dates}
             onValueChange={(next) => change({ dates: next })}
-            className="mr-auto @[1100px]:mr-0"
+            className="me-auto @[1100px]:me-0"
           />
           <FilterDrawer
             fields={TRAFFIC_FIELDS}

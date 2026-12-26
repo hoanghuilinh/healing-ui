@@ -63,7 +63,7 @@ import {
     </ListItemContent>
     <ListItemValue>Tiếng Việt</ListItemValue>
     <ListItemActions>
-      <ChevronRightIcon aria-hidden />
+      <ChevronRightIcon className="rtl:-scale-x-100" aria-hidden />
     </ListItemActions>
   </ListItem>
 </List>`
@@ -128,7 +128,7 @@ export default function ListPage() {
                     </ListItemContent>
                     {s.value ? <ListItemValue>{s.value}</ListItemValue> : null}
                     <ListItemActions>
-                      <ChevronRightIcon aria-hidden />
+                      <ChevronRightIcon className="rtl:-scale-x-100" aria-hidden />
                     </ListItemActions>
                   </ListItem>
                 ))}
@@ -150,7 +150,7 @@ export default function ListPage() {
                         <ListItemDescription>Tên, múi giờ, giao diện</ListItemDescription>
                       </ListItemContent>
                       <ListItemActions>
-                        <ChevronRightIcon aria-hidden />
+                        <ChevronRightIcon className="rtl:-scale-x-100" aria-hidden />
                       </ListItemActions>
                     </ListItem>
                     <ListItem render={<button type="button" />} disabled>
@@ -213,7 +213,7 @@ export default function ListPage() {
                       <ListItemTitle>Tài khoản</ListItemTitle>
                     </ListItemContent>
                     <ListItemActions>
-                      <ChevronRightIcon aria-hidden />
+                      <ChevronRightIcon className="rtl:-scale-x-100" aria-hidden />
                     </ListItemActions>
                   </ListItem>
                   <ListItem render={<a href="#cell" />}>
@@ -226,7 +226,7 @@ export default function ListPage() {
                     </ListItemContent>
                     <ListItemValue>Bật</ListItemValue>
                     <ListItemActions>
-                      <ChevronRightIcon aria-hidden />
+                      <ChevronRightIcon className="rtl:-scale-x-100" aria-hidden />
                     </ListItemActions>
                   </ListItem>
                   <ListItem render={<button type="button" />} disabled>
@@ -237,7 +237,7 @@ export default function ListPage() {
                       <ListItemTitle>Khoá ứng dụng</ListItemTitle>
                     </ListItemContent>
                     <ListItemActions>
-                      <ChevronRightIcon aria-hidden />
+                      <ChevronRightIcon className="rtl:-scale-x-100" aria-hidden />
                     </ListItemActions>
                   </ListItem>
                 </List>

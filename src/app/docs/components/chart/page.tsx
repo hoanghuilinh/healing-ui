@@ -145,7 +145,7 @@ export default function ChartPage() {
           {CHART_GUIDE.map((group) => (
             <li key={group.id}>
               <span className="font-medium text-primary">{group.title}</span>
-              <ul className="flex list-disc flex-col gap-xs py-xs pl-xl">
+              <ul className="flex list-disc flex-col gap-xs py-xs ps-xl">
                 <ComparisonList
                   current="chart"
                   items={Object.entries(group.charts)}
@@ -157,7 +157,7 @@ export default function ChartPage() {
             <span className="font-medium text-primary">
               Khung và thành phần không phải biểu đồ
             </span>
-            <ul className="flex list-disc flex-col gap-xs py-xs pl-xl">
+            <ul className="flex list-disc flex-col gap-xs py-xs ps-xl">
               <ComparisonList
                 current="chart"
                 items={[

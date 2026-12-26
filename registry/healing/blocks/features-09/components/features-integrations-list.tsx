@@ -135,7 +135,7 @@ export function FeaturesIntegrationsList({
                 <Link
                   href={item.href ?? "#"}
                   size="md"
-                  iconTrailing={<ArrowRightIcon />}
+                  iconTrailing={<ArrowRightIcon className="rtl:-scale-x-100" />}
                 >
                   View integration
                   <span className="sr-only"> for {item.name}</span>

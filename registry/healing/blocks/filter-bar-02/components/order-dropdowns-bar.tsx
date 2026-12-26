@@ -71,7 +71,7 @@ export function OrderDropdownsBar() {
           disabled={!active}
           focusableWhenDisabled
           onClick={clear}
-          className="-ml-md shrink-0 tablet:hidden"
+          className="-ms-md shrink-0 tablet:hidden"
         />
         <OrderCount ref={countRef} count={orders.length} />
         <Button
@@ -80,7 +80,7 @@ export function OrderDropdownsBar() {
           disabled={!active}
           focusableWhenDisabled
           onClick={clear}
-          className="ml-auto max-tablet:hidden"
+          className="ms-auto max-tablet:hidden"
         >
           Clear
         </Button>

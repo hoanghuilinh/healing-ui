@@ -189,7 +189,7 @@ function Message({
               data-slot="message-body"
               role="status"
               aria-label={labels.typing}
-              className="flex items-center gap-xs rounded-md rounded-tl-none bg-secondary p-lg inset-ring inset-ring-(--color-border-secondary)"
+              className="flex items-center gap-xs rounded-md rounded-ss-none bg-secondary p-lg inset-ring inset-ring-(--color-border-secondary)"
             >
               {[
                 ["bg-fg-tertiary", "items-end"],
@@ -215,7 +215,7 @@ function Message({
                 type !== "video" &&
                   type !== "image" && [
                     "rounded-md inset-ring inset-ring-(--color-border-secondary)",
-                    sent ? "rounded-tr-none" : "rounded-tl-none",
+                    sent ? "rounded-se-none" : "rounded-ss-none",
                     type === "message" ? "px-xl py-md" : "p-xl",
                     type === "file" || type === "audio" || sent
                       ? "bg-primary"
@@ -230,7 +230,7 @@ function Message({
             <div
               data-slot="message-actions-anchor"
               className={cn(
-                "absolute right-md -bottom-3xl z-10 transition-opacity duration-100 motion-reduce:transition-none",
+                "absolute end-md -bottom-3xl z-10 transition-opacity duration-100 motion-reduce:transition-none",
                 // Đang ẩn thì không bắt cú bấm, cú chạm dành cho tin ngay dưới.
                 "pointer-events-none opacity-0",
                 "group-hover/message:pointer-events-auto group-hover/message:opacity-100",
@@ -267,7 +267,8 @@ function MessageReply({
       data-slot="message-reply"
       className={cn(
         "w-full rounded-md bg-primary px-xl py-md text-sm text-tertiary forced-edge group-data-sent/message:bg-secondary",
-        "shadow-[inset_3px_0_0_var(--color-border-brand),inset_0_0_0_1px_var(--color-border-secondary)] forced-colors:border forced-colors:border-l-3 forced-colors:border-l-[Highlight]",
+        "shadow-[inset_3px_0_0_var(--color-border-brand),inset_0_0_0_1px_var(--color-border-secondary)] forced-colors:border forced-colors:border-s-3 forced-colors:border-s-[Highlight]",
+        "rtl:shadow-[inset_-3px_0_0_var(--color-border-brand),inset_0_0_0_1px_var(--color-border-secondary)]",
         className
       )}
       {...props}
@@ -409,6 +410,8 @@ function MessageAudio({
   return (
     <div
       data-slot="message-audio"
+      // Như Audio player: âm thanh chạy từ trái sang phải ở mọi ngôn ngữ.
+      dir="ltr"
       className={cn("flex items-center gap-md", className)}
       {...props}
     >
@@ -521,7 +524,7 @@ function MessageLinkCard({
     <div
       data-slot="message-link-card"
       className={cn(
-        "flex w-full gap-sm rounded-md bg-primary py-md pr-xl pl-md text-sm inset-ring inset-ring-(--color-border-secondary)",
+        "flex w-full gap-sm rounded-md bg-primary py-md ps-md pe-xl text-sm inset-ring inset-ring-(--color-border-secondary)",
         className
       )}
       {...props}

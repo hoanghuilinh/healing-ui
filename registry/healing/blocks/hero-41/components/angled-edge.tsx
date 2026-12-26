@@ -12,7 +12,10 @@ const BAND_SM_WIDE = "M0 41.63L331.71 0V34.69L0 76.32Z"
 export function AngledEdge({ className }: { className?: string }) {
   const fill = (n: number) => `var(--color-utility-brand-${n}-alt)`
   return (
-    <div aria-hidden className={cn("relative h-16", className)}>
+    <div
+      aria-hidden
+      className={cn("relative h-16 rtl:-scale-x-100", className)}
+    >
       <svg
         viewBox="-480 0 2400 430"
         fill="none"

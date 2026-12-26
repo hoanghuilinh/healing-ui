@@ -50,7 +50,7 @@ export function BasicExample() {
         </ContextMenuItem>
         <ContextMenuSub>
           <ContextMenuSubTrigger>
-            <ShareRightIcon />
+            <ShareRightIcon className="rtl:-scale-x-100" />
             Chia sẻ
           </ContextMenuSubTrigger>
           <ContextMenuSubContent>
@@ -111,20 +111,20 @@ export function MobileExample() {
       <ContextMenuContent>
         <ContextMenuItem>
           Copy
-          <CopyIcon className="ml-auto" />
+          <CopyIcon className="ms-auto" />
         </ContextMenuItem>
         <ContextMenuItem>
           Share
-          <ShareRightIcon className="ml-auto" />
+          <ShareRightIcon className="ms-auto rtl:-scale-x-100" />
         </ContextMenuItem>
         <ContextMenuItem>
           Edit
-          <PencilIcon className="ml-auto" />
+          <PencilIcon className="ms-auto" />
         </ContextMenuItem>
         <ContextMenuSeparator />
         <ContextMenuItem tone="danger">
           Delete
-          <TrashIcon className="ml-auto" />
+          <TrashIcon className="ms-auto" />
         </ContextMenuItem>
       </ContextMenuContent>
     </ContextMenu>
@@ -137,20 +137,20 @@ function PhotoActions() {
     <>
       <ContextMenuItem>
         Sao chép
-        <CopyIcon className="ml-auto" />
+        <CopyIcon className="ms-auto" />
       </ContextMenuItem>
       <ContextMenuItem>
         Chia sẻ
-        <ShareRightIcon className="ml-auto" />
+        <ShareRightIcon className="ms-auto rtl:-scale-x-100" />
       </ContextMenuItem>
       <ContextMenuItem>
         Tải về
-        <DownloadIcon className="ml-auto" />
+        <DownloadIcon className="ms-auto" />
       </ContextMenuItem>
       <ContextMenuSeparator />
       <ContextMenuItem tone="danger">
         Xoá
-        <TrashIcon className="ml-auto" />
+        <TrashIcon className="ms-auto" />
       </ContextMenuItem>
     </>
   )
@@ -188,7 +188,7 @@ export function PreviewExample() {
                     accessibleLabel={`Lệnh của ảnh ${material}`}
                     hierarchy="overlay"
                     size="2xs"
-                    className="absolute top-md right-md"
+                    className="absolute top-md end-md"
                   />
                 }
               />

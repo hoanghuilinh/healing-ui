@@ -100,7 +100,7 @@ export function AccountMenuItems() {
       </div>
       <div className="pt-xs pb-sm">
         <MenuItem render={<a href="#/signed-out" />}>
-          <RectLogoutIcon className="size-5" />
+          <RectLogoutIcon className="size-5 rtl:-scale-x-100" />
           Sign out
         </MenuItem>
       </div>
@@ -122,7 +122,7 @@ type AccountCardProps = Pick<MenuContentProps, "side"> & {
 export function AccountCard({
   size = "md",
   plain = false,
-  side = "right",
+  side = "inline-end",
   className,
 }: AccountCardProps) {
   const card = React.useRef<HTMLDivElement>(null)

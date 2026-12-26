@@ -106,6 +106,7 @@ function Heatmap({
         />
       )}
       <ChartMarks
+        dir="ltr"
         label={label}
         step={{ right: 1, down: columns.length }}
         marks={
@@ -135,7 +136,9 @@ function Heatmap({
               <span
                 className={cn(LABEL, "flex h-7 min-w-10 items-center pe-md")}
               >
-                <span className={ONE_LINE}>{row}</span>
+                <span dir="auto" className={ONE_LINE}>
+                  {row}
+                </span>
               </span>
             )}
             {cells
@@ -166,6 +169,7 @@ function Heatmap({
             >
               {c % columnLabelStep === 0 && (
                 <span
+                  dir="auto"
                   className={cn(ONE_LINE, "absolute")}
                   // Rộng tối đa bằng số cột đến nhãn kế tiếp; nhãn cuối không vượt mép phải.
                   style={{
@@ -269,6 +273,7 @@ function CalendarHeatmap({
       {...props}
     >
       <ChartMarks
+        dir="ltr"
         label={label}
         step={{ right: 7, down: 1 }}
         marks={
@@ -293,7 +298,7 @@ function CalendarHeatmap({
             {Array.from({ length: 7 }, (_, i) => {
               const day = (i + weekStartsOn) % 7
               return (
-                <span key={i} className={cn(LABEL, "h-3 leading-3")}>
+                <span key={i} dir="auto" className={cn(LABEL, "h-3 leading-3")}>
                   {/* Thứ Hai, Tư, Sáu: cách một hàng để không dính nhau. 04/01/2026 là Chủ nhật. */}
                   {day % 2 === 1 && weekday(Date.UTC(2026, 0, 4 + day))}
                 </span>
@@ -329,7 +334,7 @@ function CalendarHeatmap({
                       "absolute start-0 top-0 leading-3 whitespace-nowrap"
                     )}
                   >
-                    {heading(w)}
+                    <bdi>{heading(w)}</bdi>
                   </span>
                 )}
                 {week.map((day) => (

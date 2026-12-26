@@ -464,7 +464,7 @@ function EventCalendar({
             )}
           />
         ) : null}
-        <span className="min-w-0 flex-1 truncate text-left font-semibold">
+        <span className="min-w-0 flex-1 truncate text-start font-semibold">
           {e.title}
         </span>
         {e.allDay ? null : (
@@ -486,7 +486,7 @@ function EventCalendar({
           aria-pressed={selectedEventId === e.id}
           onClick={() => onEventSelect?.(e)}
           className={cn(
-            "flex w-full cursor-pointer items-center gap-xl rounded-md bg-primary px-xl py-md text-left outline-none",
+            "flex w-full cursor-pointer items-center gap-xl rounded-md bg-primary px-xl py-md text-start outline-none",
             "transition-colors duration-100 hover:bg-primary-hover focus-visible:shadow-focus-ring aria-pressed:forced-highlight aria-pressed:bg-secondary motion-reduce:transition-none"
           )}
         >
@@ -542,11 +542,11 @@ function EventCalendar({
         style={{
           top: (start * HOUR) / 60 + EVENT_INSET,
           height,
-          left: `calc(${(lane / lanes) * 100}% + ${EVENT_INSET}px)`,
+          insetInlineStart: `calc(${(lane / lanes) * 100}% + ${EVENT_INSET}px)`,
           width: `calc(${100 / lanes}% - ${EVENT_INSET * 2}px)`,
         }}
         className={cn(
-          "group/event @container absolute flex min-w-0 cursor-pointer flex-col items-stretch gap-xxs overflow-hidden rounded-sm px-md py-sm text-left text-xs inset-ring outline-none",
+          "group/event @container absolute flex min-w-0 cursor-pointer flex-col items-stretch gap-xxs overflow-hidden rounded-sm px-md py-sm text-start text-xs inset-ring outline-none",
           "transition-colors duration-100 hover:forced-hover focus-visible:z-10 focus-visible:shadow-focus-ring aria-pressed:forced-highlight motion-reduce:transition-none",
           CHIP[color]
         )}
@@ -594,10 +594,10 @@ function EventCalendar({
     const lastNarrow = gridDays.map((g) => g.narrow).lastIndexOf(true)
     const columnEdge = (i: number) =>
       cn(
-        "border-r border-secondary",
-        i === lastWide && "desktop:@[640px]/calendar:border-r-0",
+        "border-e border-secondary",
+        i === lastWide && "desktop:@[640px]/calendar:border-e-0",
         i === lastNarrow &&
-          "max-desktop:border-r-0 @max-[640px]/calendar:border-r-0"
+          "max-desktop:border-e-0 @max-[640px]/calendar:border-e-0"
       )
     const nowMin = now ? minutesOf(now) : 0
     const nowDay = now ? gridDays.find((g) => sameDay(g.day, now)) : undefined
@@ -642,7 +642,7 @@ function EventCalendar({
               <div
                 aria-hidden
                 className={cn(
-                  "border-r border-secondary",
+                  "border-e border-secondary",
                   view === "day" && "hidden"
                 )}
               />
@@ -677,7 +677,7 @@ function EventCalendar({
                 const cls = cn(
                   "flex min-w-0 flex-col items-center justify-center gap-xs p-md desktop:@[640px]/calendar:h-10 desktop:@[640px]/calendar:flex-row desktop:@[640px]/calendar:gap-md",
                   view === "day"
-                    ? i < 6 && "border-r border-secondary"
+                    ? i < 6 && "border-e border-secondary"
                     : columnEdge(i),
                   shownIn(at.wide, at.narrow)
                 )
@@ -718,7 +718,7 @@ function EventCalendar({
                 )}
                 style={{ gridTemplateColumns: columns }}
               >
-                <div className="flex items-start justify-center border-r border-secondary bg-secondary py-md text-xs font-medium text-quaternary">
+                <div className="flex items-start justify-center border-e border-secondary bg-secondary py-md text-xs font-medium text-quaternary">
                   {labels.allDay}
                 </div>
                 {allDay.map((g, i) => (
@@ -750,7 +750,7 @@ function EventCalendar({
                 >
                   <div
                     aria-hidden
-                    className="border-r border-secondary bg-secondary"
+                    className="border-e border-secondary bg-secondary"
                   >
                     {HOURS.map((h) => (
                       <div
@@ -761,7 +761,7 @@ function EventCalendar({
                         {h > 0 ? (
                           <span
                             className={cn(
-                              "absolute -top-2 right-md text-xs font-medium whitespace-nowrap text-quaternary",
+                              "absolute end-md -top-2 text-xs font-medium whitespace-nowrap text-quaternary",
                               underNow(h)
                             )}
                           >
@@ -804,7 +804,7 @@ function EventCalendar({
                         gridTemplateColumns: columns,
                       }}
                     >
-                      <span className="pr-md text-right text-xs font-medium text-brand-tertiary-alt">
+                      <span className="pe-md text-end text-xs font-medium text-brand-tertiary-alt">
                         {fmt.time.format(now!)}
                       </span>
                       {/* Desktop: vạch chạy hết các cột. Mobile: chỉ ở cột hôm nay (Figma). */}
@@ -818,7 +818,7 @@ function EventCalendar({
                           } as React.CSSProperties
                         }
                       >
-                        <span className="absolute top-0 left-0 size-2 -translate-x-1/2 rounded-full bg-fg-brand-primary-alt" />
+                        <span className="absolute start-0 top-0 size-2 -translate-x-1/2 rounded-full bg-fg-brand-primary-alt rtl:translate-x-1/2" />
                         <span className="absolute inset-x-0 top-[3.5px] h-px bg-fg-brand-primary-alt" />
                       </span>
                     </div>
@@ -831,7 +831,7 @@ function EventCalendar({
             <aside
               aria-label={labels.details}
               className={cn(
-                "flex w-82 shrink-0 flex-col gap-2xl overflow-y-auto px-2xl py-xl shadow-[inset_1px_0_0_var(--color-border-secondary)] forced-colors:border-l",
+                "flex w-82 shrink-0 flex-col gap-2xl overflow-y-auto px-2xl py-xl shadow-[inset_1px_0_0_var(--color-border-secondary)] rtl:shadow-[inset_-1px_0_0_var(--color-border-secondary)] forced-colors:border-s",
                 NARROW_HIDDEN
               )}
             >
@@ -960,7 +960,7 @@ function EventCalendar({
               aria-label={previousLabel}
               onClick={() => step(-1)}
             >
-              <ArrowLeftIcon />
+              <ArrowLeftIcon className="rtl:-scale-x-100" />
             </ButtonGroupItem>
             <ButtonGroupItem onClick={() => setDate(today ?? readToday())}>
               {labels.today}
@@ -970,7 +970,7 @@ function EventCalendar({
               aria-label={nextLabel}
               onClick={() => step(1)}
             >
-              <ArrowRightIcon />
+              <ArrowRightIcon className="rtl:-scale-x-100" />
             </ButtonGroupItem>
           </ButtonGroup>
         </div>
@@ -1026,7 +1026,7 @@ function EventCalendar({
                     key={d.getDay()}
                     scope="col"
                     abbr={fmt.weekday.format(d)}
-                    className="border-r border-b border-secondary px-md py-md text-xs font-medium text-quaternary last:border-r-0"
+                    className="border-e border-b border-secondary px-md py-md text-xs font-medium text-quaternary last:border-e-0"
                   >
                     <span className={WIDE_HIDDEN}>
                       {fmt.weekdayNarrow.format(d)}
@@ -1056,7 +1056,7 @@ function EventCalendar({
                         data-today={isToday || undefined}
                         className={cn(
                           "@container flex min-h-19 min-w-0 flex-col gap-xs border-b border-secondary p-md desktop:@[640px]/calendar:min-h-39",
-                          i < 6 && "border-r",
+                          i < 6 && "border-e",
                           w === weeks - 1 && "border-b-0",
                           outside && "bg-secondary-alt",
                           blank && BLANK

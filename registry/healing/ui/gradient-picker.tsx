@@ -23,6 +23,7 @@ import {
 } from "@/registry/healing/lib/fill"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { useMediaQuery } from "@/registry/healing/lib/media-query"
+import { usePortalDir } from "@/registry/healing/lib/rtl"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonUtility } from "@/registry/healing/ui/button-utility"
 import {
@@ -662,7 +663,7 @@ function GradientPicker({
                     value={s.position}
                     max={100}
                     suffix="%"
-                    className="pointer-coarse:@max-[17rem]/stops:pl-xs"
+                    className="pointer-coarse:@max-[17rem]/stops:ps-xs"
                     onCommit={(position) => editStop(s.id, { position })}
                   />
                 </span>
@@ -729,6 +730,7 @@ function StopSwatch({
   swatches: ColorPickerProps["swatches"]
   onValueChange: (color: string) => void
 }) {
+  const dir = usePortalDir()
   // Điện thoại: hai bên không đủ chỗ, bảng màu nằm đè lên và hiện trọn; màn rộng: nằm bên cạnh để vẫn thấy gradient.
   const narrow = useMediaQuery("(max-width: 767px)")
   return (
@@ -738,13 +740,13 @@ function StopSwatch({
         aria-label={label}
         // Vùng bấm 24 quanh chấm 16: mép chấm cách mép ô 10 như Figma.
         className={cn(
-          "ml-sm flex size-6 shrink-0 cursor-pointer items-center justify-center self-center rounded-full",
+          "ms-sm flex size-6 shrink-0 cursor-pointer items-center justify-center self-center rounded-full",
           HANDLE_FOCUS
         )}
       >
         <ColorSwatch color={color} className="size-4" />
       </PopoverPrimitive.Trigger>
-      <PopoverPrimitive.Portal>
+      <PopoverPrimitive.Portal dir={dir}>
         <PopoverPrimitive.Positioner
           side={narrow ? "bottom" : "left"}
           align="end"

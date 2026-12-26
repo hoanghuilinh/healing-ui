@@ -168,7 +168,7 @@ function Alert({
               onDark ? "text-white" : "text-primary",
               variant !== "stroke" && "forced-edge",
               size === "md" ? "py-xl" : "py-sm",
-              "pr-5xl pl-2xl tablet:items-center tablet:justify-center tablet:px-5xl",
+              "pe-5xl ps-2xl tablet:items-center tablet:justify-center tablet:px-5xl",
               size === "sm" ? "items-center" : "items-start",
               // light: Link gray (text-tertiary) trên nền *-secondary ở chế độ tối dưới 4.5:1: Link trong dải dùng text-secondary.
               variant === "light" && "[&_[data-slot=alert-actions]_a]:text-secondary",
@@ -205,7 +205,7 @@ function Alert({
                 accessibleLabel={closeLabel}
                 onClick={onClose}
                 className={cn(
-                  "absolute right-xs",
+                  "absolute end-xs",
                   size === "md" ? "top-xs tablet:top-1/2 tablet:-translate-y-1/2" : "top-1/2 -translate-y-1/2"
                 )}
               />
@@ -222,7 +222,7 @@ function Alert({
   const iconNode =
     icon === false ? null : stroke ? (
       <>
-        <FeaturedIcon type="outline" color={t.color} className={cn(full && "max-tablet:hidden tablet:mr-md")}>
+        <FeaturedIcon type="outline" color={t.color} className={cn(full && "max-tablet:hidden tablet:me-md")}>
           {glyph ?? t.outline}
         </FeaturedIcon>
         {full ? (
@@ -306,7 +306,7 @@ function AlertText({ className, ...props }: React.ComponentProps<"div">) {
         layout === "full-width" && "tablet:flex-row tablet:flex-wrap tablet:items-baseline tablet:gap-x-sm tablet:gap-y-0",
         // banner: mobile tiêu đề trên mô tả cách 2; desktop một dòng, ngăn bằng ∙ (trình đọc bỏ qua dấu này).
         layout === "banner" &&
-          "min-w-0 gap-xxs tablet:flex-row tablet:items-center tablet:gap-md tablet:[&>[data-slot=alert-description]]:before:mr-md tablet:[&>[data-slot=alert-description]]:before:content-['∙'_/_'']",
+          "min-w-0 gap-xxs tablet:flex-row tablet:items-center tablet:gap-md tablet:[&>[data-slot=alert-description]]:before:me-md tablet:[&>[data-slot=alert-description]]:before:content-['∙'_/_'']",
         layout === "banner" && size === "sm" && "max-tablet:[&>[data-slot=alert-description]]:hidden max-tablet:[&>[data-slot=alert-title]]:truncate",
         className
       )}
@@ -337,7 +337,7 @@ function AlertActions({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="alert-actions"
-      className={cn("flex flex-wrap items-center gap-xl", layout === "full-width" && "tablet:ml-auto", className)}
+      className={cn("flex flex-wrap items-center gap-xl", layout === "full-width" && "tablet:ms-auto", className)}
       {...props}
     />
   )

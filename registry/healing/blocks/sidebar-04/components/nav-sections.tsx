@@ -29,7 +29,7 @@ function member(name: string, role: string): SidebarNavLink {
         <Badge type="modern" size="sm">
           {role}
         </Badge>
-        <ChevronRightIcon className="ms-xs size-4!" />
+        <ChevronRightIcon className="ms-xs size-4! rtl:-scale-x-100" />
       </>
     ),
   }

@@ -126,7 +126,7 @@ export function EmailVerificationFlow({ email = "you@example.com", className, ..
         </Button>
       )}
 
-      <Link href="#log-in" hierarchy="gray" size="sm" iconLeading={<ArrowLeftIcon aria-hidden />}>
+      <Link href="#log-in" hierarchy="gray" size="sm" iconLeading={<ArrowLeftIcon className="rtl:-scale-x-100" aria-hidden />}>
         Back to log in
       </Link>
     </div>

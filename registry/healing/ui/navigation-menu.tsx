@@ -7,6 +7,7 @@ import { cva } from "class-variance-authority"
 
 import { InlineText, ONE_LINE } from "@/registry/healing/lib/inline-text"
 import { smoothScroll } from "@/registry/healing/lib/media-query"
+import { usePortalDir } from "@/registry/healing/lib/rtl"
 import { showInRow, useRowEdges } from "@/registry/healing/lib/scroll-row"
 import { cn } from "@/registry/healing/lib/utils"
 
@@ -93,6 +94,7 @@ function NavigationMenu({
   children,
   ...props
 }: NavigationMenuProps) {
+  const dir = usePortalDir()
   return (
     <VariantCtx.Provider value={variant}>
       <NavigationMenuPrimitive.Root
@@ -106,7 +108,7 @@ function NavigationMenu({
         {...props}
       >
         {children}
-        <NavigationMenuPrimitive.Portal>
+        <NavigationMenuPrimitive.Portal dir={dir}>
           <NavigationMenuPrimitive.Positioner
             side="bottom"
             align={align}

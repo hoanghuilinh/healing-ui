@@ -64,6 +64,9 @@
 /* Tối: class .dark (next-themes) hoặc data-theme="dark" trên một khung con. */
 @custom-variant dark (&:is(.dark *, [data-theme="dark"] *));
 
+/* Viết từ phải sang trái: theo dir gần nhất, nên khung dir="ltr" (khối mã, biểu đồ) trong trang tiếng Ả Rập không bị lật. */
+@custom-variant rtl (&:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *):not(:where([dir="rtl"] [dir="ltr"], [dir="rtl"] [dir="ltr"] *):not(:where([dir="rtl"] [dir="ltr"] [dir="rtl"], [dir="rtl"] [dir="ltr"] [dir="rtl"] *))));
+
 @layer base {
   * {
     border-color: var(--color-border-secondary);

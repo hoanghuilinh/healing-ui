@@ -223,7 +223,7 @@ function ResourceSchedule({
         <div role="row" className="contents">
           <div
             role="columnheader"
-            className="sticky left-0 z-20 flex h-10 min-w-0 items-center bg-secondary px-xl text-xs font-medium text-tertiary shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b"
+            className="sticky start-0 z-20 flex h-10 min-w-0 items-center bg-secondary px-xl text-xs font-medium text-tertiary shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b"
           >
             <InlineText className={ONE_LINE}>
               {resourceLabel ?? labels.resources}
@@ -235,7 +235,7 @@ function ResourceSchedule({
               role="columnheader"
               aria-current={isTodayCol(c) ? "date" : undefined}
               className={cn(
-                "flex h-10 items-center border-l border-secondary bg-secondary px-md text-xs font-medium whitespace-nowrap text-tertiary shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b",
+                "flex h-10 items-center border-s border-secondary bg-secondary px-md text-xs font-medium whitespace-nowrap text-tertiary shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b",
                 isTodayCol(c) && "font-semibold text-brand-secondary"
               )}
             >
@@ -258,7 +258,7 @@ function ResourceSchedule({
               <div
                 role="rowheader"
                 className={cn(
-                  "sticky left-0 z-20 flex h-16 min-w-0 items-center gap-md bg-primary px-xl",
+                  "sticky start-0 z-20 flex h-16 min-w-0 items-center gap-md bg-primary px-xl",
                   "max-desktop:flex-col max-desktop:justify-center max-desktop:gap-xs max-desktop:px-xs",
                   !last &&
                     "shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b"
@@ -298,7 +298,7 @@ function ResourceSchedule({
                     key={c.getTime()}
                     aria-hidden
                     className={cn(
-                      "border-l border-secondary",
+                      "border-s border-secondary",
                       isTodayCol(c) && "bg-secondary-alt"
                     )}
                   />
@@ -313,11 +313,11 @@ function ResourceSchedule({
                       aria-pressed={selectedEventId === e.id}
                       onClick={() => onEventSelect?.(e)}
                       style={{
-                        left: `calc(${a * 100}% + 4px)`,
+                        insetInlineStart: `calc(${a * 100}% + 4px)`,
                         width: `calc(${(b - a) * 100}% - 7px)`,
                       }}
                       className={cn(
-                        "@container absolute inset-y-1.5 flex min-w-0 cursor-pointer flex-col items-start justify-center gap-xxs overflow-hidden rounded-sm px-md text-left text-xs inset-ring outline-none",
+                        "@container absolute inset-y-1.5 flex min-w-0 cursor-pointer flex-col items-start justify-center gap-xxs overflow-hidden rounded-sm px-md text-start text-xs inset-ring outline-none",
                         "transition-colors duration-100 hover:forced-hover focus-visible:z-10 focus-visible:shadow-focus-ring aria-pressed:forced-highlight motion-reduce:transition-none",
                         CHIP[e.color ?? "brand"]
                       )}
@@ -341,13 +341,13 @@ function ResourceSchedule({
           <div
             aria-hidden
             data-slot="resource-schedule-now"
-            className="pointer-events-none absolute top-9 bottom-0 z-10 w-2 -translate-x-1/2"
+            className="pointer-events-none absolute top-9 bottom-0 z-10 w-2 -translate-x-1/2 rtl:translate-x-1/2"
             style={{
-              left: `calc(var(--rs-label) + (100% - var(--rs-label)) * ${nowFrac})`,
+              insetInlineStart: `calc(var(--rs-label) + (100% - var(--rs-label)) * ${nowFrac})`,
             }}
           >
-            <span className="absolute top-0 left-0 size-2 rounded-full bg-fg-brand-primary-alt" />
-            <span className="absolute top-1.5 bottom-0 left-[3.5px] w-px bg-fg-brand-primary-alt" />
+            <span className="absolute start-0 top-0 size-2 rounded-full bg-fg-brand-primary-alt" />
+            <span className="absolute start-[3.5px] top-1.5 bottom-0 w-px bg-fg-brand-primary-alt" />
           </div>
         ) : null}
       </div>

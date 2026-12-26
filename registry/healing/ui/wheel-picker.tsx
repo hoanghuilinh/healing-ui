@@ -110,9 +110,9 @@ function WheelPicker({
 }
 
 const ALIGN: Record<WheelPickerAlign, string> = {
-  left: "items-start text-left",
+  left: "items-start text-start",
   center: "items-center text-center",
-  right: "items-end text-right",
+  right: "items-end text-end",
 }
 
 /** Hàng chọn rõ 100%, hàng kề 60%, hàng xa 30% (Figma); đang trôi thì đổi dần theo khoảng cách. */

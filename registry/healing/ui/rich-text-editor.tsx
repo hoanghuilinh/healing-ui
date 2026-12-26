@@ -368,6 +368,7 @@ function HistoryButton({ type }: { type: "undo" | "redo" }) {
   const can = useTool((current) => current.can()[type](), false)
   return (
     <ToolbarButton
+      className="rtl:[&_svg]:-scale-x-100"
       icon={type === "undo" ? <UndoIcon /> : <RedoIcon />}
       accessibleLabel={labels[type]}
       aria-keyshortcuts={

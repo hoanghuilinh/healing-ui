@@ -129,7 +129,7 @@ export function OrdersTable({ orders, onClear }: OrdersTableProps) {
           <TableHead>Status</TableHead>
           <TableHead className="max-tablet:hidden">Channel</TableHead>
           <TableHead className="max-desktop:hidden">Country</TableHead>
-          <TableHead className="text-right">Total</TableHead>
+          <TableHead className="text-end">Total</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -166,7 +166,7 @@ export function OrdersTable({ orders, onClear }: OrdersTableProps) {
             <TableCell className="text-tertiary max-desktop:hidden">
               {order.country}
             </TableCell>
-            <TableCell className="text-right text-tertiary tabular-nums">
+            <TableCell className="text-end text-tertiary tabular-nums">
               {money.format(order.total)}
             </TableCell>
           </TableRow>

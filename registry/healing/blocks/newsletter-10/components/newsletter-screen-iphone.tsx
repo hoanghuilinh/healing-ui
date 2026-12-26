@@ -110,9 +110,9 @@ export function NewsletterScreenIphone({
           />
           <ScreenPlain
             screen={screen}
-            className="absolute top-0 left-[96px] hidden w-[768px] [--mockup-scale:0.64] desktop:block"
+            className="absolute start-[96px] top-0 hidden w-[768px] [--mockup-scale:0.64] desktop:block"
           />
-          <IphoneMockup className="absolute top-0 left-1/2 -translate-x-1/2 desktop:top-[72px] desktop:left-0 desktop:w-[244px] desktop:translate-x-0">
+          <IphoneMockup className="absolute top-0 left-1/2 -translate-x-1/2 desktop:start-0 desktop:top-[72px] desktop:w-[244px] desktop:translate-x-0">
             {phoneScreen}
           </IphoneMockup>
         </div>

@@ -138,7 +138,7 @@ const initials = (name: string) =>
 // Badge group pill-color brand dựng tĩnh (Badge group là nút, không lồng trong thẻ có link).
 function ReadTimeBadge({ label }: { label: string }) {
   return (
-    <p className="inline-flex h-7 w-fit items-center gap-md rounded-full bg-utility-brand-50 py-xs pr-xl pl-xs text-xs font-medium text-utility-brand-700 inset-ring inset-ring-utility-brand-200">
+    <p className="inline-flex h-7 w-fit items-center gap-md rounded-full bg-utility-brand-50 py-xs pe-xl ps-xs text-xs font-medium text-utility-brand-700 inset-ring inset-ring-utility-brand-200">
       <Badge type="outline-pill" size="sm" color="brand">
         {label}
       </Badge>
@@ -200,7 +200,7 @@ function BlogPostCard({ post }: { post: BlogPost }) {
               >
                 {post.title}
               </a>
-              <ArrowUpRightIcon aria-hidden="true" className="mt-xs size-5 shrink-0 text-fg-quaternary group-hover/post:text-fg-quaternary-hover" />
+              <ArrowUpRightIcon aria-hidden="true" className="mt-xs size-5 shrink-0 text-fg-quaternary group-hover/post:text-fg-quaternary-hover rtl:-scale-x-100" />
             </h2>
             <p className="line-clamp-2 text-md text-tertiary">{post.excerpt}</p>
           </div>
@@ -224,7 +224,7 @@ function EmailCapture() {
   const [done, setDone] = React.useState(false)
   return (
     <form
-      className="flex w-full flex-col gap-2xl text-left tablet:w-[448px] tablet:flex-row tablet:items-start"
+      className="flex w-full flex-col gap-2xl text-start tablet:w-[448px] tablet:flex-row tablet:items-start"
       onSubmit={(event) => {
         event.preventDefault()
         setDone(true)

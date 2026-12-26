@@ -38,7 +38,7 @@ function EmptyState({ size = "sm", align = "center", className, ...props }: Empt
         data-align={align}
         className={cn(
           "flex w-full min-w-0 flex-col",
-          align === "center" ? "items-center text-center" : "items-start text-left",
+          align === "center" ? "items-center text-center" : "items-start text-start",
           ROOT[size],
           className
         )}

@@ -23,8 +23,8 @@ type BubblePosition = "single" | "first" | "middle" | "last"
 
 /** Góc phía người gửi thu về radius-xs theo vị trí trong chuỗi (Figma position). */
 const CORNER: Record<"sent" | "received", Record<BubblePosition, string>> = {
-  received: { single: "", first: "rounded-bl-xs", middle: "rounded-l-xs", last: "rounded-tl-xs" },
-  sent: { single: "", first: "rounded-br-xs", middle: "rounded-r-xs", last: "rounded-tr-xs" },
+  received: { single: "", first: "rounded-es-xs", middle: "rounded-s-xs", last: "rounded-ss-xs" },
+  sent: { single: "", first: "rounded-ee-xs", middle: "rounded-e-xs", last: "rounded-se-xs" },
 }
 
 const BubbleGroupContext = React.createContext<{ sent: boolean } | null>(null)
@@ -86,7 +86,7 @@ function Bubble({ type = "text", sent: sentProp, position = "single", time, reac
         >
           {children}
           {time != null ? (
-            <span data-slot="bubble-time" className={cn("self-stretch text-right text-xs", sent && type === "text" ? "text-primary-on-brand" : "text-tertiary")}>
+            <span data-slot="bubble-time" className={cn("self-stretch text-end text-xs", sent && type === "text" ? "text-primary-on-brand" : "text-tertiary")}>
               {time}
             </span>
           ) : null}
@@ -117,7 +117,7 @@ function BubbleGroup({ sent = false, name, avatar, status, className, children, 
   const nameId = React.useId()
   const showAvatar = !sent && avatar != null
   // Tên, trạng thái thụt vào 32 khi có avatar (Figma), không thì 12 cho thẳng chữ trong bong bóng.
-  const inset = sent ? "pr-xl" : showAvatar ? "pl-5xl" : "pl-xl"
+  const inset = sent ? "pe-xl" : showAvatar ? "ps-5xl" : "ps-xl"
   const labelled = name != null || props["aria-label"] != null
   return (
     <BubbleGroupContext.Provider value={{ sent }}>

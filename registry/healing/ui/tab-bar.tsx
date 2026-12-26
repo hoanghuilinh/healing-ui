@@ -158,11 +158,11 @@ function TabBarItem({
           count={badge}
           size="md"
           aria-hidden
-          className={cn("absolute -top-[5px]", ios ? "left-3.5" : "left-[34px]")}
+          className={cn("absolute -top-[5px]", ios ? "start-3.5" : "start-[34px]")}
         />
       ) : null}
       {dot && badge == null ? (
-        <Dot size="md" color="error" aria-hidden className={cn("absolute -top-px", ios ? "left-[18px]" : "left-[38px]")} />
+        <Dot size="md" color="error" aria-hidden className={cn("absolute -top-px", ios ? "start-[18px]" : "start-[38px]")} />
       ) : null}
     </span>
   )

@@ -497,7 +497,7 @@ function DateInput(props: DateInputProps) {
               htmlSize={range || showTime ? 11 : undefined}
               className={
                 range || showTime
-                  ? "field-sizing-content w-auto min-w-0 flex-none pr-0!"
+                  ? "field-sizing-content w-auto min-w-0 flex-none pe-0!"
                   : undefined
               }
             />
@@ -530,7 +530,7 @@ function DateInput(props: DateInputProps) {
                     (!firstProblem && typed["aria-invalid"]) ||
                     undefined
                   }
-                  className="pl-0!"
+                  className="ps-0!"
                 />
               </FieldSide>
             </>

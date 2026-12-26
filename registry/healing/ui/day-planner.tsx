@@ -235,7 +235,7 @@ function DayPlanner({
                 "flex min-w-0 cursor-pointer flex-col items-center gap-sm p-md outline-none",
                 "hover:bg-primary-hover focus-visible:shadow-focus-ring",
                 i < 6 &&
-                  "shadow-[inset_-1px_0_0_var(--color-border-secondary)] forced-colors:border-r"
+                  "shadow-[inset_-1px_0_0_var(--color-border-secondary)] rtl:shadow-[inset_1px_0_0_var(--color-border-secondary)] forced-colors:border-e"
               )}
             >
               <span className="text-xs font-medium text-quaternary">
@@ -338,7 +338,7 @@ function DayPlanner({
                   </div>
                   <div className="flex flex-col items-start gap-md @min-[320px]:flex-row @min-[320px]:items-center @min-[320px]:justify-between">
                     {e.attendees ? <div>{e.attendees}</div> : null}
-                    <p className="flex items-center gap-xs text-xs text-tertiary @min-[320px]:ml-auto">
+                    <p className="flex items-center gap-xs text-xs text-tertiary @min-[320px]:ms-auto">
                       <ClockIcon
                         aria-hidden
                         className="size-4 shrink-0 text-fg-quaternary"

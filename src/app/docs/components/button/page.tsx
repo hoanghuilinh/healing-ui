@@ -198,7 +198,7 @@ export default function ButtonPage() {
                     key={s}
                     size={s}
                     hierarchy="secondary"
-                    iconTrailing={<ArrowRightIcon />}
+                    iconTrailing={<ArrowRightIcon className="rtl:-scale-x-100" />}
                   >
                     {s}
                   </Button>
@@ -268,7 +268,7 @@ export default function ButtonPage() {
               <div className="flex flex-wrap items-center gap-md">
                 <Button
                   hierarchy="secondary"
-                  iconTrailing={<ArrowRightIcon />}
+                  iconTrailing={<ArrowRightIcon className="rtl:-scale-x-100" />}
                   render={<a href="#hierarchy" />}
                 >
                   Xem các hierarchy

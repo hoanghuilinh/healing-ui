@@ -7,6 +7,7 @@ import { ChevronDownIcon, ClockIcon } from "@healing-icons/react"
 
 import { FieldOwner, FieldSide } from "@/registry/healing/lib/field-scope"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
+import { usePortalDir } from "@/registry/healing/lib/rtl"
 import {
   formatTime,
   parseTime,
@@ -231,9 +232,9 @@ const FRAME = [
   "[&>[data-slot=input-group-addon]]:cursor-[inherit]",
 ]
 const END: Record<TimePickerSize, string> = {
-  xs: "pr-md",
-  sm: "pr-lg",
-  md: "pr-xl",
+  xs: "pe-md",
+  sm: "pe-lg",
+  md: "pe-xl",
 }
 
 /**
@@ -262,6 +263,7 @@ function TimePicker({
   ref,
   ...names
 }: TimePickerProps) {
+  const dir = usePortalDir()
   const labels = useLabels("time-picker", DEFAULT_LABELS, labelsProp)
   const locale = useLocale()
   const format = formatProp ?? timeFormatOf(locale)
@@ -514,7 +516,7 @@ function TimePicker({
             </InputGroupAddon>
             {input}
           </InputGroup>
-          <PopoverPrimitive.Portal>
+          <PopoverPrimitive.Portal dir={dir}>
             <PopoverPrimitive.Positioner
               anchor={frameRef}
               side="bottom"

@@ -209,7 +209,7 @@ function ArticleQuote({
             : "gap-4xl py-md tablet:gap-5xl",
           !center &&
             bar &&
-            "border-l-2 border-(--color-fg-brand-primary-alt) pl-2xl tablet:pl-3xl"
+            "border-s-2 border-(--color-fg-brand-primary-alt) ps-2xl tablet:ps-3xl"
         )}
       >
         <blockquote className="text-display-xs font-medium text-primary italic">
@@ -398,7 +398,7 @@ function SubscribeCard() {
   return (
     <div className="flex w-full flex-col gap-4xl rounded-2xl bg-secondary p-4xl forced-edge tablet:p-5xl">
       <FeaturedIcon type="modern" color="gray" size="xl">
-        <PaperPlaneIcon />
+        <PaperPlaneIcon className="rtl:-scale-x-100" />
       </FeaturedIcon>
       <div className="flex flex-col gap-xs">
         <h2 className="text-xl font-semibold text-primary">

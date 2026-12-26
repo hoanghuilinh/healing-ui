@@ -734,8 +734,25 @@ function variants() {
     states
       .map(([name, where]) => `@custom-variant data-${name} {\n${where.map((s) => `  &:where(${s})`).join(",\n")} {\n    @slot;\n  }\n}\n`)
       .join("\n") +
-    `\n/* Tối: class .dark (next-themes) hoặc data-theme="dark" trên một khung con. */\n@custom-variant dark (&:is(.dark *, [data-theme="dark"] *));\n\n`
+    `\n/* Tối: class .dark (next-themes) hoặc data-theme="dark" trên một khung con. */\n@custom-variant dark (&:is(.dark *, [data-theme="dark"] *));\n\n` +
+    rtlVariant()
   )
+}
+
+/**
+ * rtl: của Tailwind áp cả vào khung dir="ltr" nằm trong trang viết từ phải sang trái (khối mã, biểu đồ, trình phát video), vì bộ
+ * chọn [dir="rtl"] * không biết khung ở giữa. :dir(rtl) thì đúng, nhưng khi dựng cho trình duyệt cũ hơn Chrome 120 nó bị đổi thành
+ * :lang(ar), :lang(he)…, cũng không biết dir. Nên bớt ra phần nằm trong khung trái sang phải; khung phải sang trái nằm trong khung đó
+ * (tooltip trong biểu đồ) thì lại tính vào.
+ */
+function rtlVariant() {
+  const inside = (...dirs: string[]) => {
+    const path = dirs.map((dir) => `[dir="${dir}"]`).join(" ")
+    return `${path}, ${path} *`
+  }
+  const rtl = `:where(:dir(rtl), ${inside("rtl")})`
+  const ltr = `:where(${inside("rtl", "ltr")}):not(:where(${inside("rtl", "ltr", "rtl")}))`
+  return `/* Viết từ phải sang trái: theo dir gần nhất, nên khung dir="ltr" (khối mã, biểu đồ) trong trang tiếng Ả Rập không bị lật. */\n@custom-variant rtl (&${rtl}:not(${ltr}));\n\n`
 }
 
 /**

@@ -72,15 +72,15 @@ function DefaultMedia({ variant }: { variant: Variant }) {
   if (variant === "screen") {
     return (
       <div className="relative -mx-2xl flex h-[276px] justify-center overflow-hidden bg-tertiary py-4xl tablet:-mx-3xl desktop:mx-0 desktop:block desktop:h-[528px] desktop:py-0">
-        <ScreenMockup className="w-[342px] [--mockup-scale:0.28125] desktop:absolute desktop:top-[51px] desktop:left-[48px] desktop:w-[640px] desktop:[--mockup-scale:0.5263]" />
+        <ScreenMockup className="w-[342px] [--mockup-scale:0.28125] desktop:absolute desktop:start-[48px] desktop:top-[51px] desktop:w-[640px] desktop:[--mockup-scale:0.5263]" />
       </div>
     )
   }
   if (variant === "screen-phone") {
     return (
       <div className="relative flex h-[360px] justify-center overflow-hidden pt-px desktop:block desktop:h-[512px] desktop:overflow-visible desktop:pt-0">
-        <ScreenMockup className="hidden desktop:absolute desktop:top-0 desktop:left-[64px] desktop:block desktop:w-[1024px] desktop:[--mockup-scale:0.8421]" />
-        <PhoneScreenMockup className="desktop:absolute desktop:top-[104px] desktop:left-0" />
+        <ScreenMockup className="hidden desktop:absolute desktop:start-[64px] desktop:top-0 desktop:block desktop:w-[1024px] desktop:[--mockup-scale:0.8421]" />
+        <PhoneScreenMockup className="desktop:absolute desktop:start-0 desktop:top-[104px]" />
       </div>
     )
   }
@@ -154,7 +154,7 @@ export function FeaturesTabsSide({
                   value={i}
                   style={{ gridRow: i * 2 + 1 }}
                   className={cn(
-                    "flex cursor-pointer flex-col gap-xs border-l-4 ps-[20px] pt-2xl text-start outline-none focus-visible:shadow-focus-ring",
+                    "flex cursor-pointer flex-col gap-xs border-s-4 ps-[20px] pt-2xl text-start outline-none focus-visible:shadow-focus-ring",
                     active === i ? "border-brand" : "border-tertiary"
                   )}
                 >
@@ -172,14 +172,14 @@ export function FeaturesTabsSide({
                 key={feature.title}
                 style={{ gridRow: i * 2 + 2 }}
                 className={cn(
-                  "border-l-4 py-2xl ps-[20px]",
+                  "border-s-4 py-2xl ps-[20px]",
                   active === i ? "border-brand" : "border-tertiary"
                 )}
               >
                 <Link
                   href={feature.href ?? "#"}
                   size="md"
-                  iconTrailing={<ArrowRightIcon />}
+                  iconTrailing={<ArrowRightIcon className="rtl:-scale-x-100" />}
                   className="w-fit"
                 >
                   Learn more

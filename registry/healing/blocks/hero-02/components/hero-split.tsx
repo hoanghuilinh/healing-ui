@@ -172,7 +172,7 @@ function FileQueue() {
   const remove = (key: string) =>
     setFiles((list) => list.filter((f) => f !== key))
   return (
-    <FileUploadList className="absolute top-[396px] -left-[72px] hidden w-[368px] gap-xl desktop:flex">
+    <FileUploadList className="absolute -start-[72px] top-[396px] hidden w-[368px] gap-xl desktop:flex">
       {files.includes("one") ? (
         <FileUploadItem
           className="bg-primary shadow-lg"
@@ -273,7 +273,7 @@ export function HeroSplit({
             {/* Ảnh lấn sang trái 40, mép trái cắt chéo từ 80 (trên) về 0 (dưới) như Figma. */}
             <div
               aria-hidden="true"
-              className="h-[281px] w-full bg-tertiary desktop:absolute desktop:inset-y-0 desktop:right-0 desktop:-left-[40px] desktop:h-auto desktop:w-auto desktop:[clip-path:polygon(80px_0,100%_0,100%_100%,0_100%)]"
+              className="h-[281px] w-full bg-tertiary desktop:absolute desktop:inset-y-0 desktop:-start-[40px] desktop:end-0 desktop:h-auto desktop:w-auto desktop:[clip-path:polygon(80px_0,100%_0,100%_100%,0_100%)]"
             />
             <div className="hidden desktop:block desktop:min-h-[720px]" />
           </div>
@@ -337,9 +337,9 @@ export function HeroSplit({
               "w-full bg-tertiary desktop:h-[640px]",
               wideImage ? "h-[280px]" : "h-[240px]",
               type === "split-image-03" &&
-                "rounded-tl-[64px] desktop:rounded-tl-[160px]",
+                "rounded-ss-[64px] desktop:rounded-ss-[160px]",
               type === "split-image-05" &&
-                "rounded-tr-[32px] rounded-bl-[32px] desktop:rounded-tr-[64px] desktop:rounded-bl-[64px]"
+                "rounded-se-[32px] rounded-es-[32px] desktop:rounded-se-[64px] desktop:rounded-es-[64px]"
             )}
           />
           {type === "split-image-03" ? <FileQueue /> : null}
@@ -355,7 +355,7 @@ export function HeroSplit({
               >
                 <MediaPlayIcon aria-hidden />
               </a>
-              <HandDrawnArrow className="absolute top-[354px] -left-[131px] hidden w-[305px] desktop:block" />
+              <HandDrawnArrow className="absolute -start-[131px] top-[354px] hidden w-[305px] desktop:block" />
             </>
           ) : null}
         </div>

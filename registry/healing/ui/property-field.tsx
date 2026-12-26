@@ -57,7 +57,7 @@ function PropertyField({ label, icon, action, className, children, ...props }: P
 // Không viền khi nghỉ, nền bg-primary_hover khi rê, nền bg-primary viền brand 2 và vòng focus khi đang sửa (picker mở).
 // Máy cảm ứng: ô gõ là 16 px (typography.css) nên mọi giá trị trong cột cũng 16.
 const VALUE_CLASS = [
-  "group/property-value flex min-h-10 min-w-0 flex-1 items-center gap-sm rounded-md px-xl py-xs text-left text-sm text-primary outline-none pointer-coarse:text-md",
+  "group/property-value flex min-h-10 min-w-0 flex-1 items-center gap-sm rounded-md px-xl py-xs text-start text-sm text-primary outline-none pointer-coarse:text-md",
   "transition-colors duration-100 motion-reduce:transition-none",
   "hover:bg-primary-hover",
   "focus-visible:bg-primary focus-visible:inset-ring-2 focus-visible:inset-ring-(--color-border-brand) focus-visible:shadow-focus-ring-shadow-xs",

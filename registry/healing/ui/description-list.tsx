@@ -103,7 +103,7 @@ function DescriptionListItem({ className, label, children, emphasis = false, act
           text,
           "flex min-w-0 flex-1 items-start gap-2xl text-primary",
           emphasis ? "font-semibold" : "font-normal",
-          layout === "justified" && "justify-end text-right"
+          layout === "justified" && "justify-end text-end"
         )}
       >
         <span className="min-w-0 flex-1 break-words">{children ?? labels.empty}</span>

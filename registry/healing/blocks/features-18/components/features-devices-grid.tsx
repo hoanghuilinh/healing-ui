@@ -127,9 +127,9 @@ export function FeaturesDevicesGrid({
           <div className="relative -mx-2xl h-[360px] overflow-hidden tablet:-mx-3xl desktop:mx-0 desktop:h-[512px] desktop:flex-1 desktop:overflow-visible">
             <ScreenPlain
               screen={screen}
-              className="absolute top-0 left-8xl hidden w-[1024px] [--mockup-scale:0.8533] desktop:block"
+              className="absolute start-8xl top-0 hidden w-[1024px] [--mockup-scale:0.8533] desktop:block"
             />
-            <IphoneMockup className="absolute top-px left-1/2 w-[284px] -translate-x-1/2 desktop:top-8xl desktop:left-0 desktop:w-[314px] desktop:translate-x-0">
+            <IphoneMockup className="absolute top-px left-1/2 w-[284px] -translate-x-1/2 desktop:start-0 desktop:top-8xl desktop:w-[314px] desktop:translate-x-0">
               {phoneScreen}
             </IphoneMockup>
           </div>

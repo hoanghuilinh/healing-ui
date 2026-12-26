@@ -5,6 +5,7 @@ import { Menu as MenuPrimitive } from "@base-ui/react/menu"
 import { CheckIcon, ChevronRightIcon } from "@healing-icons/react"
 
 import { InlineText, SHARE_ROW } from "@/registry/healing/lib/inline-text"
+import { usePortalDir } from "@/registry/healing/lib/rtl"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Menu theo Figma Menu 18279:2654, Menu item 11546:537565, Menu header 3281:382878 (docs/mapping/menu.md).
@@ -74,9 +75,10 @@ function MenuContent({
   className,
   ...props
 }: MenuContentProps) {
+  const dir = usePortalDir()
   const size = React.useContext(MenuSizeContext)
   return (
-    <MenuPrimitive.Portal>
+    <MenuPrimitive.Portal dir={dir}>
       <MenuPrimitive.Positioner
         anchor={anchor}
         side={side}
@@ -107,7 +109,7 @@ const ITEM_SIZE: Record<MenuSize, string> = {
 }
 
 const itemBase = [
-  "group/menu-item relative mx-sm flex cursor-pointer items-center gap-x-md rounded-sm pr-sm pl-lg",
+  "group/menu-item relative mx-sm flex cursor-pointer items-center gap-x-md rounded-sm pe-sm ps-lg",
   // Có mô tả thì mô tả xuống dòng dưới; không có thì mọi thứ ở một hàng, nhãn dài tự xuống dòng cạnh icon.
   "has-[>[data-slot=menu-item-description]]:flex-wrap",
   "text-sm font-semibold text-secondary outline-none select-none",
@@ -134,9 +136,9 @@ function ItemDescription({ children }: { children: React.ReactNode }) {
     <span
       data-slot="menu-item-description"
       className={cn(
-        "order-last min-w-0 basis-full text-xs font-normal text-tertiary group-has-[>svg]/menu-item:pl-6",
+        "order-last min-w-0 basis-full text-xs font-normal text-tertiary group-has-[>svg]/menu-item:ps-6",
         // Figma Mobile dropdown menu item layout stacked: Text xs Medium text-quaternary, cách nhãn 2; lùi theo icon 20.
-        size === "mobile" && "mt-xxs font-medium text-quaternary group-has-[>svg]/menu-item:pl-7"
+        size === "mobile" && "mt-xxs font-medium text-quaternary group-has-[>svg]/menu-item:ps-7"
       )}
     >
       {children}
@@ -185,13 +187,13 @@ function SwitchMark({ size }: { size: MenuSize }) {
       aria-hidden="true"
       data-slot="menu-checkbox-item-switch"
       className={cn(
-        "absolute top-1/2 right-sm flex h-5 w-9 -translate-y-1/2 items-center rounded-full bg-tertiary p-xxs inset-ring inset-ring-(--color-border-primary)",
+        "absolute top-1/2 end-sm flex h-5 w-9 -translate-y-1/2 items-center rounded-full bg-tertiary p-xxs inset-ring inset-ring-(--color-border-primary)",
         "transition-[background-color,box-shadow] duration-150 motion-reduce:transition-none",
         "group-data-checked/menu-item:bg-brand-control group-data-checked/menu-item:shadow-xs-skeuomorphic group-data-checked/menu-item:inset-ring-0 group-data-checked/menu-item:forced-highlight",
-        size === "mobile" && "right-2xl"
+        size === "mobile" && "end-2xl"
       )}
     >
-      <span className="size-4 rounded-full bg-fg-control-thumb-off shadow-sm transition-transform duration-150 ease-out group-data-checked/menu-item:translate-x-4 group-data-checked/menu-item:bg-fg-on-brand-control motion-reduce:transition-none" />
+      <span className="size-4 rounded-full bg-fg-control-thumb-off shadow-sm transition-transform duration-150 ease-out group-data-checked/menu-item:translate-x-4 rtl:group-data-checked/menu-item:-translate-x-4 group-data-checked/menu-item:bg-fg-on-brand-control motion-reduce:transition-none" />
     </span>
   )
 }
@@ -203,7 +205,7 @@ function MenuCheckboxItem({ description, indicator = "check", className, childre
     <MenuPrimitive.CheckboxItem
       data-slot="menu-checkbox-item"
       // Công tắc đặt ngoài dòng chữ: chừa bên phải đủ 36 của công tắc và khoảng cách 8.
-      className={cn(itemBase, ITEM_SIZE[size], indicator === "switch" && (size === "mobile" ? "pr-15" : "pr-12.5"), className)}
+      className={cn(itemBase, ITEM_SIZE[size], indicator === "switch" && (size === "mobile" ? "pe-15" : "pe-12.5"), className)}
       {...props}
     >
       <InlineText className={SHARE_ROW}>{children}</InlineText>
@@ -212,7 +214,7 @@ function MenuCheckboxItem({ description, indicator = "check", className, childre
       ) : (
         <MenuPrimitive.CheckboxItemIndicator
           data-slot="menu-checkbox-item-indicator"
-          className="ml-auto flex text-fg-brand-primary"
+          className="ms-auto flex text-fg-brand-primary"
         >
           <CheckIcon aria-hidden="true" className="size-4" />
         </MenuPrimitive.CheckboxItemIndicator>
@@ -241,7 +243,7 @@ function MenuRadioItem({ description, className, children, ...props }: MenuRadio
       <InlineText className={SHARE_ROW}>{children}</InlineText>
       <MenuPrimitive.RadioItemIndicator
         data-slot="menu-radio-item-indicator"
-        className="ml-auto flex size-4 shrink-0 items-center justify-center"
+        className="ms-auto flex size-4 shrink-0 items-center justify-center"
       >
         <span aria-hidden="true" className="size-2 rounded-full bg-fg-brand-primary" />
       </MenuPrimitive.RadioItemIndicator>
@@ -355,7 +357,7 @@ function MenuShortcut({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span
       data-slot="menu-shortcut"
-      className={cn("ml-auto shrink-0 pr-xs pl-md text-xs font-medium tracking-wide text-quaternary", className)}
+      className={cn("ms-auto shrink-0 pe-xs ps-md text-xs font-medium tracking-wide text-quaternary", className)}
       {...props}
     />
   )
@@ -366,7 +368,7 @@ function MenuSub(props: MenuPrimitive.SubmenuRoot.Props) {
   return <MenuPrimitive.SubmenuRoot data-slot="menu-sub" {...props} />
 }
 
-/** Dòng mở menu con: chevron phải; menu con đang mở giữ nền hover (state open). */
+/** Dòng mở menu con: chevron cuối dòng; menu con đang mở giữ nền hover (state open). */
 function MenuSubTrigger({ className, children, ...props }: MenuPrimitive.SubmenuTrigger.Props) {
   const size = React.useContext(MenuSizeContext)
   return (
@@ -376,13 +378,13 @@ function MenuSubTrigger({ className, children, ...props }: MenuPrimitive.Submenu
       {...props}
     >
       <InlineText className={SHARE_ROW}>{children}</InlineText>
-      <ChevronRightIcon aria-hidden="true" className="ml-auto size-4 text-fg-quaternary" />
+      <ChevronRightIcon aria-hidden="true" className="ms-auto size-4 text-fg-quaternary rtl:-scale-x-100" />
     </MenuPrimitive.SubmenuTrigger>
   )
 }
 
-/** Menu con: mở bên phải, dòng đầu thẳng hàng dòng mở. */
-function MenuSubContent({ side = "right", align = "start", sideOffset = 2, alignOffset = -6, ...props }: MenuContentProps) {
+/** Menu con: mở về phía cuối dòng (bên phải; viết từ phải sang trái thì bên trái), dòng đầu thẳng hàng dòng mở. */
+function MenuSubContent({ side = "inline-end", align = "start", sideOffset = 2, alignOffset = -6, ...props }: MenuContentProps) {
   return (
     <MenuContent
       data-slot="menu-sub-content"

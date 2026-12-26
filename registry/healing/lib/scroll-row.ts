@@ -1,6 +1,7 @@
 import * as React from "react"
 
 import { smoothScroll } from "@/registry/healing/lib/media-query"
+import { isRtl } from "@/registry/healing/lib/rtl"
 
 // Hàng ngang dài hơn khung (tab, chú thích biểu đồ) có nút tới lui: đang ở đầu hay cuối hàng, bấm một lần thì đi bao xa.
 // Đầu và cuối theo chiều chữ: viết từ phải sang trái thì đầu hàng ở bên phải và scrollLeft đi về số âm.
@@ -10,6 +11,8 @@ type RowEdges = {
   overflow: boolean | null
   start: boolean
   end: boolean
+  /** Viết từ phải sang trái: đầu hàng ở bên phải. */
+  rtl: boolean
 }
 
 /** Hàng có dài hơn khung không, đang chạm đầu hay cuối. content: nội dung của hàng, đổi thì đo lại. */
@@ -22,6 +25,7 @@ export function useRowEdges(
     overflow: null,
     start: true,
     end: true,
+    rtl: false,
   })
   React.useEffect(() => {
     const el = ref.current
@@ -33,11 +37,13 @@ export function useRowEdges(
         overflow: max > 1,
         start: passed <= 1,
         end: passed >= max - 1,
+        rtl: isRtl(el),
       }
       setEdges((now) =>
         now.overflow === next.overflow &&
         now.start === next.start &&
-        now.end === next.end
+        now.end === next.end &&
+        now.rtl === next.rtl
           ? now
           : next
       )
@@ -60,7 +66,7 @@ export function scrollRow(el: HTMLElement, direction: -1 | 1) {
   const room = el.clientWidth
   const passed = Math.abs(el.scrollLeft)
   const rest = direction < 0 ? passed : el.scrollWidth - room - passed
-  const forward = getComputedStyle(el).direction === "rtl" ? -1 : 1
+  const forward = isRtl(el) ? -1 : 1
   el.scrollBy({
     left: direction * forward * (rest < room ? rest : room * 0.8),
     behavior: smoothScroll(),

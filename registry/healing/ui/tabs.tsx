@@ -129,7 +129,7 @@ type TabsListProps = Omit<TabsPrimitive.List.Props, "className"> & {
    * (Figma showScrollButtons) khi tràn. Nút không nhận Tab: bàn phím dùng mũi tên trong hàng tab.
    */
   scrollButtons?: boolean
-  /** Tên đọc của nút cuộn. Mặc định "Scroll left", "Scroll right". */
+  /** Tên đọc của nút đầu hàng, nút cuối hàng. Mặc định "Scroll left", "Scroll right"; viết từ phải sang trái thì đổi chỗ. */
   scrollLabels?: [string, string]
 }
 
@@ -215,7 +215,7 @@ function TabsList({
           tabIndex={-1}
           className="-my-xs rtl:-scale-x-100"
           icon={dir < 0 ? <ChevronLeftIcon /> : <ChevronRightIcon />}
-          accessibleLabel={dir < 0 ? (scrollLabels?.[0] ?? labels.scrollLeft) : (scrollLabels?.[1] ?? labels.scrollRight)}
+          accessibleLabel={scrollLabels?.[dir < 0 ? 0 : 1] ?? (dir < 0 !== edge.rtl ? labels.scrollLeft : labels.scrollRight)}
           disabled={dir < 0 ? edge.start : edge.end}
           onClick={() => scrollRow(own.current!, dir)}
         />
@@ -338,7 +338,7 @@ const FOCUS_FILLED = {
 // Họ line: gạch nằm đè lên đường kẻ của danh sách.
 const UNDERLINE: Record<TabsOrientation, string> = {
   horizontal: "border-b-2 border-transparent hover:border-primary",
-  vertical: "border-l-2 border-transparent hover:border-primary",
+  vertical: "border-s-2 border-transparent hover:border-primary",
 }
 // Tương phản cao: trình duyệt vẽ cả viền trong suốt, nên tab thường phải có gạch trùng màu nền.
 const NO_LINE = "forced-colors:not-data-active:not-hover:border-[Canvas]"
@@ -372,7 +372,7 @@ const FILLED: Partial<Record<TabsType, string>> = {
 // Figma: ngang sm đệm 4 hai bên (md, lg 2); dọc đệm 10 hoặc 12 hai bên (gồm gạch trái 2), trên dưới 0, 2, 4.
 const FILLED_OUTER: Record<TabsOrientation, Record<TabsSize, string>> = {
   horizontal: { sm: "px-xs pb-sm", md: "px-xxs pb-sm", lg: "px-xxs pb-sm" },
-  vertical: { sm: "pl-md pr-lg", md: "py-xxs pl-lg pr-xl", lg: "py-xs pl-lg pr-xl" },
+  vertical: { sm: "ps-md pe-lg", md: "py-xxs ps-lg pe-xl", lg: "py-xs ps-lg pe-xl" },
 }
 // Khung trong của tab dọc: không có lớp đệm chữ 2 px như tab ngang (sm cao 28, đệm 8; md, lg đệm 10).
 const FILLED_V_BOX: Record<TabsSize, string> = {

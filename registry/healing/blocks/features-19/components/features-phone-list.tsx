@@ -117,7 +117,9 @@ export function FeaturesPhoneList({
                   <Link
                     href={feature.href ?? "#"}
                     size="md"
-                    iconTrailing={<ArrowRightIcon />}
+                    iconTrailing={
+                      <ArrowRightIcon className="rtl:-scale-x-100" />
+                    }
                     className="w-fit"
                   >
                     Learn more
@@ -133,9 +135,9 @@ export function FeaturesPhoneList({
           <div className="relative -mx-2xl h-[416px] overflow-hidden tablet:-mx-3xl desktop:mx-0 desktop:h-[640px] desktop:w-[512px] desktop:shrink-0 desktop:overflow-visible">
             <div
               aria-hidden="true"
-              className="absolute top-[80px] left-1/2 h-[376px] w-[498px] -translate-x-1/2 rounded-[48%_52%_44%_56%/55%_45%_55%_45%] bg-secondary desktop:left-[-10px] desktop:h-[480px] desktop:w-[532px] desktop:translate-x-0"
+              className="absolute top-[80px] left-1/2 h-[376px] w-[498px] -translate-x-1/2 rounded-[48%_52%_44%_56%/55%_45%_55%_45%] bg-secondary desktop:start-[-10px] desktop:h-[480px] desktop:w-[532px] desktop:translate-x-0"
             />
-            <IphoneMockup className="absolute top-0 left-1/2 w-[284px] -translate-x-1/2 desktop:left-[99px] desktop:w-[314px] desktop:translate-x-0">
+            <IphoneMockup className="absolute top-0 left-1/2 w-[284px] -translate-x-1/2 desktop:start-[99px] desktop:w-[314px] desktop:translate-x-0">
               {phoneScreen}
             </IphoneMockup>
           </div>

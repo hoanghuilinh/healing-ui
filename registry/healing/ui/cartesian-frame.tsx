@@ -711,7 +711,8 @@ function CartesianFrame({
           items={items}
         />
       )}
-      <div className="flex min-w-0">
+      {/* Hình luôn đi từ trái sang phải nên tên hai trục dọc cũng đứng yên bên trái, bên phải. */}
+      <div className="flex min-w-0 rtl:flex-row-reverse">
         {yAxisLabel && <ChartAxisLabel>{yAxisLabel}</ChartAxisLabel>}
         <div className="min-w-0 flex-1">
           <ChartContainer

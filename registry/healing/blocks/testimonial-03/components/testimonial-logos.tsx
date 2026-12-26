@@ -130,7 +130,7 @@ export function TestimonialLogos({
             className={arrow}
             onClick={() => step(-1)}
           >
-            <ArrowLeftIcon />
+            <ArrowLeftIcon className="rtl:-scale-x-100" />
           </button>
           <div aria-live="polite" className="flex">
             <Logo logo={logos[index]!} className={cn("h-8", logoColor)} />
@@ -141,7 +141,7 @@ export function TestimonialLogos({
             className={arrow}
             onClick={() => step(1)}
           >
-            <ArrowRightIcon />
+            <ArrowRightIcon className="rtl:-scale-x-100" />
           </button>
         </div>
       </div>

@@ -35,7 +35,7 @@ import { Input } from "@/registry/healing/ui/input"
 export const metadata: Metadata = { title: "Drawer" }
 
 const PROPS_ROOT = [
-  ["side", "right · left · bottom · top; vuốt về phía cạnh này để đóng", "right"],
+  ["side", "inline-end (cuối dòng: bên phải, ở trang viết từ phải sang trái là bên trái) · inline-start · right · left · bottom · top; vuốt về phía cạnh này để đóng", "inline-end"],
   ["open, defaultOpen, onOpenChange", "như Base UI Drawer", "false"],
   ["modal", "true (có lớp phủ, chỉ dùng được ngăn) · false (trang phía sau vẫn bấm, cuộn, gõ được; không có lớp phủ) · 'trap-focus' (như false nhưng phím Tab chỉ đi trong ngăn)", "true"],
   ["disablePointerDismissal", "bấm ra ngoài thì không đóng; hay đi cùng modal bằng false", "false"],

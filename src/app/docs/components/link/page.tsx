@@ -95,13 +95,13 @@ export default function LinkPage() {
 
           <Section level={3} id="icon" title="Có icon" note="iconLeading, iconTrailing; icon theo màu chữ.">
             <div className="flex flex-wrap items-center gap-xl">
-              <Link href="#icon" iconTrailing={<ChevronRightIcon />}>
+              <Link href="#icon" iconTrailing={<ChevronRightIcon className="rtl:-scale-x-100" />}>
                 Xem tất cả
               </Link>
-              <Link href="https://www.figma.com" target="_blank" iconTrailing={<ArrowUpRightIcon />}>
+              <Link href="https://www.figma.com" target="_blank" iconTrailing={<ArrowUpRightIcon className="rtl:-scale-x-100" />}>
                 Mở Figma
               </Link>
-              <Link href="#icon" hierarchy="gray" size="xs" iconLeading={<ChevronRightIcon />}>
+              <Link href="#icon" hierarchy="gray" size="xs" iconLeading={<ChevronRightIcon className="rtl:-scale-x-100" />}>
                 Chi tiết
               </Link>
             </div>
@@ -142,7 +142,7 @@ export default function LinkPage() {
           </Section>
 
           <Section level={3} id="next-link" title="Với Next Link" note="render nhận phần tử thay thẻ a; class và icon giữ nguyên.">
-            <Link render={<NextLink href="/docs/components/button" />} iconTrailing={<ChevronRightIcon />}>
+            <Link render={<NextLink href="/docs/components/button" />} iconTrailing={<ChevronRightIcon className="rtl:-scale-x-100" />}>
               Trang Button
             </Link>
           </Section>

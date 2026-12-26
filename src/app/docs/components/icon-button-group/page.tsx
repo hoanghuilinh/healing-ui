@@ -133,7 +133,7 @@ export default function IconButtonGroupPage() {
                       accessibleLabel="Favorite (overlay)"
                     />
                     <IconButtonGroupItem
-                      icon={<ShareUpRightIcon />}
+                      icon={<ShareUpRightIcon className="rtl:-scale-x-100" />}
                       accessibleLabel="Share (overlay)"
                     />
                     <IconButtonGroupItem
@@ -152,7 +152,7 @@ export default function IconButtonGroupPage() {
                       accessibleLabel="Favorite (overlay-light)"
                     />
                     <IconButtonGroupItem
-                      icon={<ShareUpRightIcon />}
+                      icon={<ShareUpRightIcon className="rtl:-scale-x-100" />}
                       accessibleLabel="Share (overlay-light)"
                     />
                     <IconButtonGroupItem

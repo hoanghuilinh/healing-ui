@@ -64,7 +64,7 @@ function Arrows({
         className={cls}
         onClick={onPrev}
       >
-        <ArrowLeftIcon />
+        <ArrowLeftIcon className="rtl:-scale-x-100" />
       </button>
       <button
         type="button"
@@ -72,7 +72,7 @@ function Arrows({
         className={cls}
         onClick={onNext}
       >
-        <ArrowRightIcon />
+        <ArrowRightIcon className="rtl:-scale-x-100" />
       </button>
     </div>
   )
@@ -175,11 +175,11 @@ export function TestimonialAbstractImage({
           aria-hidden
           className="relative mx-auto h-[488px] w-[361px] shrink-0 desktop:h-[496px] desktop:w-auto desktop:flex-1"
         >
-          <div className="absolute top-0 left-[184px] h-[240px] w-[160px] bg-tertiary desktop:left-[302px]" />
-          <div className="absolute top-[248px] left-[268px] h-[128px] w-[192px] bg-tertiary desktop:top-[256px] desktop:left-[390px]" />
-          <div className="absolute top-[248px] -left-[100px] h-[128px] w-[192px] bg-tertiary desktop:top-[256px] desktop:left-[6px]" />
-          <div className="absolute top-[248px] left-[100px] h-[240px] w-[160px] bg-tertiary desktop:top-[256px] desktop:left-[214px]" />
-          <div className="absolute top-[80px] left-[16px] size-[160px] bg-tertiary desktop:left-[126px]" />
+          <div className="absolute start-[184px] top-0 h-[240px] w-[160px] bg-tertiary desktop:start-[302px]" />
+          <div className="absolute start-[268px] top-[248px] h-[128px] w-[192px] bg-tertiary desktop:start-[390px] desktop:top-[256px]" />
+          <div className="absolute -start-[100px] top-[248px] h-[128px] w-[192px] bg-tertiary desktop:start-[6px] desktop:top-[256px]" />
+          <div className="absolute start-[100px] top-[248px] h-[240px] w-[160px] bg-tertiary desktop:start-[214px] desktop:top-[256px]" />
+          <div className="absolute start-[16px] top-[80px] size-[160px] bg-tertiary desktop:start-[126px]" />
         </div>
       </div>
       <p aria-live="polite" className="sr-only">

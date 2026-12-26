@@ -3,6 +3,7 @@
 import * as React from "react"
 import { ContextMenu as ContextMenuPrimitive } from "@base-ui/react/context-menu"
 
+import { usePortalDir } from "@/registry/healing/lib/rtl"
 import { cn } from "@/registry/healing/lib/utils"
 import {
   MENU_CONTENT_CLASS,
@@ -81,10 +82,11 @@ function ContextMenuContent({
   className,
   ...props
 }: ContextMenuContentProps) {
+  const dir = usePortalDir()
   const size = React.useContext(MenuSizeContext)
   const hasPreview = preview != null
   return (
-    <ContextMenuPrimitive.Portal>
+    <ContextMenuPrimitive.Portal dir={dir}>
       {hasPreview ? (
         <ContextMenuPrimitive.Backdrop
           data-slot="context-menu-overlay"

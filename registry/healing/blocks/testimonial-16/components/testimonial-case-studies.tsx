@@ -5,6 +5,7 @@ import { ArrowLeftIcon, ArrowRightIcon } from "@healing-icons/react"
 
 import { COMPANY_LOGOS } from "@/registry/healing/blocks/testimonial-16/components/company-logos-testimonial-16"
 import { smoothScroll } from "@/registry/healing/lib/media-query"
+import { isRtl } from "@/registry/healing/lib/rtl"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
 import { Link } from "@/registry/healing/ui/link"
@@ -79,7 +80,7 @@ export function TestimonialCaseStudies({
     if (!track || !card) return
     const gap = parseFloat(getComputedStyle(track).columnGap) || 0
     track.scrollBy({
-      left: dir * (card.offsetWidth + gap),
+      left: (isRtl(track) ? -dir : dir) * (card.offsetWidth + gap),
       behavior: smoothScroll(),
     })
   }
@@ -151,7 +152,9 @@ export function TestimonialCaseStudies({
                     href={c.href}
                     aria-label={`Read case study: ${c.company}`}
                     className="self-start"
-                    iconTrailing={<ArrowRightIcon />}
+                    iconTrailing={
+                      <ArrowRightIcon className="rtl:-scale-x-100" />
+                    }
                   >
                     Read case study
                   </Link>
@@ -179,7 +182,7 @@ export function TestimonialCaseStudies({
               className={ARROW}
               onClick={() => scroll(-1)}
             >
-              <ArrowLeftIcon />
+              <ArrowLeftIcon className="rtl:-scale-x-100" />
             </button>
             <button
               type="button"
@@ -187,7 +190,7 @@ export function TestimonialCaseStudies({
               className={ARROW}
               onClick={() => scroll(1)}
             >
-              <ArrowRightIcon />
+              <ArrowRightIcon className="rtl:-scale-x-100" />
             </button>
           </div>
         </div>

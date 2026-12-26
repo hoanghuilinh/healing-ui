@@ -154,7 +154,7 @@ function CardCornerAction({ className, ...props }: React.ComponentProps<"div">) 
   return (
     <div
       data-slot="card-corner-action"
-      className={cn("absolute top-[calc(var(--card-pad)-4px-var(--card-bw,0px))] right-[calc(var(--card-pad)-4px-var(--card-bw,0px))] z-10 flex", className)}
+      className={cn("absolute top-[calc(var(--card-pad)-4px-var(--card-bw,0px))] end-[calc(var(--card-pad)-4px-var(--card-bw,0px))] z-10 flex", className)}
       {...props}
     />
   )

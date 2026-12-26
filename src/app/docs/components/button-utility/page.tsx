@@ -108,7 +108,7 @@ export default function ButtonUtilityPage() {
               <ButtonUtility hierarchy="tertiary" icon={<BulletListIcon />} accessibleLabel="Danh sách" />
               <ButtonUtility hierarchy="tertiary" icon={<CopyIcon />} accessibleLabel="Sao chép" />
               <ButtonUtility hierarchy="tertiary" icon={<DownloadIcon />} accessibleLabel="Tải xuống" />
-              <ButtonUtility hierarchy="tertiary" icon={<ShareRightIcon />} accessibleLabel="Chia sẻ" />
+              <ButtonUtility hierarchy="tertiary" icon={<ShareRightIcon className="rtl:-scale-x-100" />} accessibleLabel="Chia sẻ" />
             </div>
           </Section>
 

@@ -895,7 +895,7 @@ function DatePicker(props: DatePickerProps) {
             {/* Hai dòng cao 48 (Figma) trong chân 77: lấn 2 px vào lề trên, dưới. */}
             <div
               aria-live="polite"
-              className="-my-xxs mr-auto flex min-h-12 min-w-0 flex-col justify-center text-sm text-tertiary"
+              className="-my-xxs me-auto flex min-h-12 min-w-0 flex-col justify-center text-sm text-tertiary"
             >
               {dr.from ? (
                 <>
@@ -979,7 +979,7 @@ function DatePicker(props: DatePickerProps) {
             onMonthChange={setMonth}
             className="px-4xl py-3xl"
           />
-          <div className="relative w-50 border-l border-secondary">
+          <div className="relative w-50 border-s border-secondary">
             {/* absolute: chiều cao cột theo lịch, danh sách giờ dài thì cuộn. */}
             <div className="absolute inset-0 flex flex-col">
               <h3
@@ -1005,7 +1005,7 @@ function DatePicker(props: DatePickerProps) {
                     aria-labelledby={timesId}
                     value={time ?? null}
                     onValueChange={(v) => setTime(v as string)}
-                    className="pt-xxs pr-md pb-16 pl-3xl *:gap-sm"
+                    className="ps-3xl pe-md pt-xxs pb-16 *:gap-sm"
                   >
                     {timeOptions.map((t) => (
                       <TimeSlot
@@ -1039,7 +1039,7 @@ function DatePicker(props: DatePickerProps) {
         {presets && wide ? (
           <ul
             aria-label={labels.ranges}
-            className="flex w-38 shrink-0 flex-col gap-xxs border-r border-secondary p-xl"
+            className="flex w-38 shrink-0 flex-col gap-xxs border-e border-secondary p-xl"
           >
             {presets.map((p) => {
               const on = activePreset === p
@@ -1050,7 +1050,7 @@ function DatePicker(props: DatePickerProps) {
                     aria-pressed={on}
                     onClick={() => applyPreset(p)}
                     className={cn(
-                      "flex h-9 w-full cursor-pointer items-center rounded-md px-xl text-left text-sm font-medium text-secondary outline-none",
+                      "flex h-9 w-full cursor-pointer items-center rounded-md px-xl text-start text-sm font-medium text-secondary outline-none",
                       "transition-colors duration-100 hover:bg-primary-hover focus-visible:shadow-focus-ring motion-reduce:transition-none",
                       on && "forced-highlight bg-secondary text-secondary-hover"
                     )}
@@ -1072,7 +1072,7 @@ function DatePicker(props: DatePickerProps) {
               onSelect={setDraft}
               month={month}
               onMonthChange={setMonth}
-              className="gap-0 *:data-[slot=calendar-month]:w-[calc(var(--cell-size)*var(--calendar-columns)+3rem)] *:data-[slot=calendar-month]:px-4xl *:data-[slot=calendar-month]:py-3xl [&>[data-slot=calendar-month]+[data-slot=calendar-month]]:shadow-[inset_1px_0_0_var(--color-border-secondary)] forced-colors:[&>[data-slot=calendar-month]+[data-slot=calendar-month]]:border-l"
+              className="gap-0 *:data-[slot=calendar-month]:w-[calc(var(--cell-size)*var(--calendar-columns)+3rem)] *:data-[slot=calendar-month]:px-4xl *:data-[slot=calendar-month]:py-3xl [&>[data-slot=calendar-month]+[data-slot=calendar-month]]:shadow-[inset_1px_0_0_var(--color-border-secondary)] rtl:[&>[data-slot=calendar-month]+[data-slot=calendar-month]]:shadow-[inset_-1px_0_0_var(--color-border-secondary)] forced-colors:[&>[data-slot=calendar-month]+[data-slot=calendar-month]]:border-s"
             />
           ) : (
             <div className="flex flex-col gap-2xl px-4xl py-3xl">

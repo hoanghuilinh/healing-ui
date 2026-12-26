@@ -74,7 +74,7 @@ export function MetricsIcons({
           {metrics.map((metric) => (
             <li
               key={metric.label}
-              className="flex flex-col items-center gap-2xl text-center tablet:flex-row tablet:items-start tablet:text-left"
+              className="flex flex-col items-center gap-2xl text-center tablet:flex-row tablet:items-start tablet:text-start"
             >
               <FeaturedIcon
                 size="lg"

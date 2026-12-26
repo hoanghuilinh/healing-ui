@@ -76,7 +76,7 @@ import {
     status="read"
     actions={
       <MessageActions aria-label="Thao tác với tin">
-        <MessageAction icon={<ArrowTurnLeftIcon />} accessibleLabel="Trả lời" />
+        <MessageAction icon={<ArrowTurnLeftIcon className="rtl:-scale-x-100" />} accessibleLabel="Trả lời" />
       </MessageActions>
     }
   >
@@ -115,7 +115,7 @@ function Actions() {
   return (
     <MessageActions aria-label="Thao tác với tin">
       <MessageAction icon={<FacePlusIcon />} accessibleLabel="Thêm cảm xúc" />
-      <MessageAction icon={<ArrowTurnLeftIcon />} accessibleLabel="Trả lời" />
+      <MessageAction icon={<ArrowTurnLeftIcon className="rtl:-scale-x-100" />} accessibleLabel="Trả lời" />
       <MessageAction icon={<CopyIcon />} accessibleLabel="Sao chép" />
       <MessageAction icon={<DotsIcon />} accessibleLabel="Thêm" />
     </MessageActions>

@@ -494,7 +494,7 @@ function ColorNumberInput({
       }}
       className={cn(
         // Đệm phải nhỏ để "100%" không bị cắt trong ô rộng 56; máy cảm ứng chữ 16 px nên bớt cả đệm trái.
-        "w-full min-w-0 bg-transparent pr-xs pl-lg text-sm text-primary outline-none pointer-coarse:pl-md",
+        "w-full min-w-0 bg-transparent ps-lg pe-xs text-sm text-primary outline-none pointer-coarse:ps-md",
         className
       )}
     />
@@ -533,7 +533,7 @@ function HexInput({
         commit()
       }}
       className={cn(
-        "w-full min-w-0 flex-1 bg-transparent pr-lg pl-md text-sm text-primary uppercase tabular-nums outline-none",
+        "w-full min-w-0 flex-1 bg-transparent ps-md pe-lg text-sm text-primary uppercase tabular-nums outline-none",
         className
       )}
     />
@@ -551,14 +551,14 @@ function AlphaInput({
   onCommit: (alpha: number) => void
 }) {
   return (
-    <span className="flex w-14 shrink-0 items-center border-l border-(--color-border-control) pointer-coarse:@max-[11rem]/code:w-13">
+    <span className="flex w-14 shrink-0 items-center border-s border-(--color-border-control) pointer-coarse:@max-[11rem]/code:w-13">
       <ColorNumberInput
         label={label}
         value={Math.round(value * 100)}
         max={100}
         suffix="%"
         onCommit={(n) => onCommit(n / 100)}
-        className="pointer-coarse:@max-[11rem]/code:pl-xs"
+        className="pointer-coarse:@max-[11rem]/code:ps-xs"
       />
     </span>
   )
@@ -595,7 +595,7 @@ function ColorCodeInput({
       )}
     >
       {swatch ?? (
-        <span className="flex items-center pl-lg">
+        <span className="flex items-center ps-lg">
           <ColorSwatch color={value} className="size-4" />
         </span>
       )}
@@ -604,7 +604,7 @@ function ColorCodeInput({
         label={hexLabel}
         // Màn 320 đến 344: mã rộng nhất (CCCCCC) vẫn hiện trọn cạnh ô phần trăm, cả khi chữ là 16 px trên máy cảm ứng.
         className={cn(
-          alpha && "@max-[11rem]/code:pr-xxs @max-[11rem]/code:pl-xs"
+          alpha && "@max-[11rem]/code:ps-xs @max-[11rem]/code:pe-xxs"
         )}
         onCommit={(next) =>
           onValueChange(
@@ -1099,7 +1099,7 @@ function ColorPicker({
           {/* Chừa sẵn chỗ của "100%" (chữ ẩn, đúng theo font đang dùng): số đổi không làm thanh co lại giữa lúc kéo. */}
           <span
             aria-hidden
-            className="shrink-0 text-right text-sm text-primary tabular-nums before:invisible before:block before:h-0 before:content-['100%']"
+            className="shrink-0 text-end text-sm text-primary tabular-nums before:invisible before:block before:h-0 before:content-['100%']"
           >
             {variant === "hue" ? `${Math.round(hsva.h)}°` : pct(hsva.a)}
           </span>
@@ -1206,7 +1206,7 @@ function ColorPicker({
                   aria-label={labels.format}
                   value={format}
                   onChange={(e) => setFormat(e.target.value as ColorFormat)}
-                  className="size-full cursor-pointer appearance-none rounded-md bg-transparent pr-4xl pl-xl text-sm font-medium text-secondary outline-none"
+                  className="size-full cursor-pointer appearance-none rounded-md bg-transparent ps-xl pe-4xl text-sm font-medium text-secondary outline-none"
                 >
                   {formats.map((f) => (
                     <option key={f} value={f}>
@@ -1216,7 +1216,7 @@ function ColorPicker({
                 </select>
                 <ChevronDownIcon
                   aria-hidden
-                  className="pointer-events-none absolute right-lg size-4 text-fg-quaternary"
+                  className="pointer-events-none absolute end-lg size-4 text-fg-quaternary"
                 />
               </span>
             ) : null}
@@ -1230,7 +1230,7 @@ function ColorPicker({
                 {formats.length > 1 ? null : (
                   <span
                     aria-hidden
-                    className="flex items-center pl-lg text-sm font-medium text-tertiary"
+                    className="flex items-center ps-lg text-sm font-medium text-tertiary"
                   >
                     {FORMAT_LABEL[format]}
                   </span>
