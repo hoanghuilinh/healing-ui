@@ -3,6 +3,7 @@ import { ExternalLinkIcon } from "@healing-icons/react"
 
 import { SHARE_ROW } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
+import { ButtonRoot } from "@/registry/healing/ui/button-root"
 import {
   chartText,
   type ChartTextProps,
@@ -137,13 +138,12 @@ function BarList({
                     )}
                   </a>
                 ) : onValueChange ? (
-                  <button
-                    type="button"
+                  <ButtonRoot
                     onClick={() => onValueChange(item)}
                     className={HIT}
                   >
                     {item.name}
-                  </button>
+                  </ButtonRoot>
                 ) : (
                   <span className="truncate">{item.name}</span>
                 )}

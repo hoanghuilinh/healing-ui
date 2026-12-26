@@ -15,6 +15,7 @@ import {
 } from "@healing-icons/react"
 
 import { useLabels } from "@/registry/healing/lib/labels"
+import { focusIsFree } from "@/registry/healing/lib/tab-stops"
 import { tickTreeItem, treeTicks, type TreeBranch, type TreeMove } from "@/registry/healing/lib/tree"
 import {
   isOff,
@@ -560,7 +561,9 @@ function TreeView({
                 labels={labels}
                 onStep={(step) => stepItem(place.value, step, null)}
                 // Mục đã sang nhánh khác thì tay kéo cũ không còn: focus về tay kéo mới của nó.
-                finalFocus={() => treeItem(own.current, place.value)?.querySelector<HTMLElement>("[data-slot=tree-view-handle]")}
+                finalFocus={() =>
+                  focusIsFree() && (treeItem(own.current, place.value)?.querySelector<HTMLElement>("[data-slot=tree-view-handle]") ?? true)
+                }
               />
             )}
           </Menu>

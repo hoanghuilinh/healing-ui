@@ -4,6 +4,7 @@ import * as React from "react"
 import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 
+import { useKeepFocus } from "@/registry/healing/lib/tab-stops"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonRoot } from "@/registry/healing/ui/button-root"
 
@@ -164,10 +165,12 @@ function ListItem({
   trailingActions,
   className,
   render,
+  ref,
   ...props
 }: ListItemProps) {
   const { size } = React.useContext(ListContext)
   const interactive = render !== undefined
+  const [own] = useKeepFocus(ref)
   const leadingCount = countActions(leadingActions)
   const trailingCount = countActions(trailingActions)
   const swipe = useSwipe(disabled ? 0 : leadingCount, disabled ? 0 : trailingCount)
@@ -175,6 +178,7 @@ function ListItem({
   const row = useRender({
     defaultTagName: "div",
     render,
+    ref: own,
     props: mergeProps<"div">(
       {
         ...({

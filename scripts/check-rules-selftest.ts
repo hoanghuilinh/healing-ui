@@ -87,6 +87,20 @@ const CASES: Case[] = [
     reject: ["_selftest.tsx:1  [role"],
   },
   {
+    name: "grep-rules: thẻ button viết thẳng trong component",
+    file: "registry/healing/ui/_selftest.tsx",
+    content: "export const a = (\n  <button type=\"button\" />\n)\n// render={<button />} thì được\n",
+    expect: ["_selftest.tsx:2  [Thẻ button viết thẳng"],
+    reject: ["_selftest.tsx:4  [Thẻ button"],
+  },
+  {
+    name: "grep-rules: finalFocus không hỏi focus đang ở đâu",
+    file: "registry/healing/ui/_selftest.tsx",
+    content: "export const a = <Menu finalFocus={button} />\nexport const b = <Menu finalFocus={() => button.current} />\nexport const c = <Menu finalFocus={finalFocus} />\n",
+    expect: ["_selftest.tsx:1  [finalFocus giật focus", "_selftest.tsx:2  [finalFocus giật focus"],
+    reject: ["_selftest.tsx:3  [finalFocus"],
+  },
+  {
     name: "grep-rules: trình duyệt cũ (hàm quá mới, field-sizing không dự phòng, thanh cuộn ẩn thiếu cách của Safari)",
     file: "registry/healing/ui/_selftest.tsx",
     content:

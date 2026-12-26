@@ -11,6 +11,8 @@ Cùng danh sách với trang tiến độ. Việc nào xong thì xoá ở cả h
 5. Publish thư viện Figma: các thay đổi sau lần publish khoảng 23/12/2026 chưa tới được file dùng thư viện.
 6. Thêm `chevron-down-small`, `chevron-up-small` vào gói `@healing-icons/react` (FB-62): bản 1.0.13 vẫn chưa có.
 7. Thử trên điện thoại thật: Dialog, Date picker, Drawer khi bàn phím mở; chạm vào ô nhập cỡ nhỏ trên iPhone; bấm vào biểu đồ, Message, lời giải thích.
+8. Đưa Healing UI vào danh bạ registry của shadcn: khi đó `npx shadcn@latest add @healing/button` chạy ngay, không phải sửa `components.json`. Cần một PR vào repo của shadcn đứng tên Linh; Claude soạn sẵn được khi Linh đồng ý.
+9. Bỏ gói `tw-animate-css`: không component nào dùng nữa, còn trong `package.json` vì nằm trong stack A3.
 
 ## Chuyển sang tài khoản Claude khác (14/12/2026)
 
@@ -187,6 +189,11 @@ Linh chuyển sang tài khoản Claude khác vì tài khoản cũ hết token. M
     - Trình duyệt tối thiểu: Safari 16.4, Chrome 120, Firefox 128, ghi ở trang Installation, quy tắc ở `docs/ui-rules.md` mục B12. Đã đối chiếu mọi hàm trình duyệt mà mã trong registry gọi và mọi thuộc tính CSS website dựng ra với dữ liệu tương thích của MDN. Có hai hàm quá mới (`checkVisibility`, `URL.canParse`), một chỗ mất chữ (Editable heading), năm chỗ thừa thanh cuộn.
     - Ô cao theo chữ ở trình duyệt chưa có `field-sizing` đo trên một bản sao của ô rồi bỏ đi ngay: thu ô thật lại để đo thì trang nhảy chỗ cuộn. Người dùng kéo góc ô thì thôi đo.
     - `rows` thành chiều cao tối thiểu: ô cao theo chữ thì trình duyệt bỏ qua `rows` (đo: `rows={10}` cao một dòng), trong khi trang docs ghi là số dòng tối thiểu. Ba block bỏ `rows` vì hình hiện tại đã đúng.
+    - Bấm nút bằng bàn phím mà nút bị khoá hay biến mất: giữ hoặc chuyển focus ở nền chung của các nút (`useKeepFocus` của `lib/tab-stops`), không sửa ở từng component. Quét 3.364 nút trên 617 trang thấy 40 chỗ rơi focus; sửa riêng từng chỗ thì danh sách do nơi dùng tự ghép vẫn rơi.
+    - Chỉ làm khi dùng bàn phím. Với chuột và chạm, trình duyệt không vẽ viền focus, chuyển focus chỉ làm trang cuộn hoặc mở bàn phím ảo.
+    - Nơi nhận focus: điểm dừng ngay sau, rồi ngay trước chỗ vừa mất, tính trên trang lúc nút đã mất, trong khung nhỏ nhất còn lại từng chứa nút. Ngoài màn hình thì thôi, không kéo trang đi. Nơi dùng tự chuyển, đổi trang, hay Base UI trả focus thì giữ nguyên.
+    - Chỉ nút vừa được bấm mới chuyển focus. Dòng tự mất vì dữ liệu tải lại thì để như trình duyệt: focus nhảy đi mà người dùng không làm gì là khó hiểu hơn.
+    - Trang thử `/review/keep-focus`.
 533. Docs chép vào là chạy, cài một lệnh, trợ lý AI đọc được (26/12/2026, Claude tự duyệt theo A13). Quyết định:
     - Đoạn code mẫu phải biên dịch được đúng như người đọc chép vào: `scripts/docs-samples.ts` tách từng đoạn ở trang docs, mã của mọi ví dụ, mẫu AI Elements, mẫu Charts và mã của trang Create, rồi biên dịch với component trong registry. Công cụ tự thử với 12 đoạn sai cố ý ở mỗi lần chạy. Cách viết đoạn mẫu: `docs/ui-rules.md` mục B7.
     - Mã registry và đoạn mẫu biên dịch với cấu hình chặt nhất trong các mẫu dự án phổ biến (create-vite, create-t3-app, React Router: `noUncheckedIndexedAccess`, biến thừa, `erasableSyntaxOnly`, thư viện ES2022), đặt ở `registry/tsconfig.json`, chạy trong `pnpm typecheck` và `registry:smoke`. Không theo `exactOptionalPropertyTypes`, `noPropertyAccessFromIndexSignature`: 269 chỗ phải viết vòng, không mẫu phổ biến nào bật. Dấu `!` chỉ dùng khi chỉ số chắc chắn nằm trong mảng; dữ liệu của nơi dùng có thể trống thì xử lý thật.

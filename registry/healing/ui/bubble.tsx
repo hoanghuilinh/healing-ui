@@ -6,6 +6,7 @@ import { PlusIcon } from "@healing-icons/react"
 
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
+import { ButtonRoot } from "@/registry/healing/ui/button-root"
 import { IconButton } from "@/registry/healing/ui/icon-button"
 
 // Figma: Bubble 18388:4346 (type 3 × sent 2 × position 4), Reaction button 1244:298, Reaction picker 18387:3930. Bảng ánh xạ: docs/mapping/bubble.md.
@@ -178,8 +179,7 @@ type BubbleReactionProps = Omit<React.ComponentProps<"button">, "children"> & {
 /** Nút cảm xúc (Figma Reaction button): viên tròn đệm 8 và 4, viền 1 px, cao 24; bấm để thả hoặc bỏ. */
 function BubbleReaction({ selected = false, count, accessibleLabel, className, children, ...props }: BubbleReactionProps) {
   return (
-    <button
-      type="button"
+    <ButtonRoot
       data-slot="bubble-reaction"
       aria-pressed={selected}
       aria-label={count != null ? `${accessibleLabel}, ${count}` : accessibleLabel}
@@ -197,7 +197,7 @@ function BubbleReaction({ selected = false, count, accessibleLabel, className, c
         {children}
       </span>
       {count != null ? <span aria-hidden>{count}</span> : null}
-    </button>
+    </ButtonRoot>
   )
 }
 

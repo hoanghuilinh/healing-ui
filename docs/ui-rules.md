@@ -70,6 +70,8 @@ Figma là chuẩn cho tên component, property, giá trị (AI Guide spec 6 mụ
 - Nút mà chữ trên nút là giá trị (ngày, màu): tên đọc gồm cả nhãn và giá trị. Thẻ label hoặc `aria-label` trên nút thay mất chữ của nút.
 - Câu hướng dẫn theo loại màn hình: `pointer-fine:` ("Hover…") và cảm ứng ("Tap…").
 - `role="toolbar"` là lời hứa có phím mũi tên và một điểm dừng Tab cho cả hàng (26/12/2026). Hàng nút biết trước nội dung: dùng Toolbar. Khe nhận nội dung bất kỳ (thao tác của tin): `onKeyDown` gọi `toolbarKeys` của `lib/tab-stops` sau hàm của nơi dùng. Còn lại: `role="group"` (check:rules chặn).
+- Bấm bằng bàn phím mà nút bị khoá hay biến mất thì focus không được rơi về đầu trang (26/12/2026). Nút trong component vẽ qua `ButtonRoot` (`ui/button-root`), không viết thẻ `<button>` riêng: nền chung này giữ focus lúc nút bị khoá và đưa focus sang điểm dừng gần nhất lúc nút biến mất. Control khác mà bấm xong có thể biến mất (Checkbox, Switch) thì gắn ref của `useKeepFocus` (`lib/tab-stops`). Tình huống mới thêm vào `/review/keep-focus` và `tests/keep-focus.spec.ts`.
+- Nơi dùng chỉ tự chuyển focus khi có chỗ hợp hơn điểm dừng gần nhất, ví dụ ô nhập sau khi gửi tin. Cả khung nhìn đổi (bước mới, trang kết quả) thì đưa focus tới tiêu đề mới.
 - Bài học từ Healing Icons viết cho Radix; với Base UI phải kiểm lại bằng axe, không chép nguyên cách sửa:
   - Tabs: mọi tab phải có panel tương ứng để `aria-controls` đúng (Radix cần `forceMount`; Base UI kiểm tra prop tương đương).
   - Nút bật tắt trong Popover dùng `aria-pressed`, không `role="radio"`.

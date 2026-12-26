@@ -15,12 +15,22 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/registry/healing/ui/alert-dialog"
+import { AvatarGroup, AvatarGroupAdd } from "@/registry/healing/ui/avatar-group"
 import { Badge } from "@/registry/healing/ui/badge"
+import { BadgeGroup } from "@/registry/healing/ui/badge-group"
+import { BarList } from "@/registry/healing/ui/bar-list"
+import { BubbleReaction } from "@/registry/healing/ui/bubble"
 import { Button } from "@/registry/healing/ui/button"
+import {
+  ButtonGroup,
+  ButtonGroupItem,
+} from "@/registry/healing/ui/button-group"
 import { Checkbox } from "@/registry/healing/ui/checkbox"
 import { Chip, DropdownChip } from "@/registry/healing/ui/chip"
+import { EventCalendar } from "@/registry/healing/ui/event-calendar"
 import { IconButton } from "@/registry/healing/ui/icon-button"
 import { Link } from "@/registry/healing/ui/link"
+import { List, ListItem } from "@/registry/healing/ui/list"
 import {
   Menu,
   MenuContent,
@@ -28,10 +38,29 @@ import {
   MenuTrigger,
 } from "@/registry/healing/ui/menu"
 import {
+  Message,
+  MessageAction,
+  MessageActions,
+} from "@/registry/healing/ui/message"
+import { NumberInput } from "@/registry/healing/ui/number-input"
+import {
   Pagination,
   PaginationNext,
   type PaginationStepProps,
 } from "@/registry/healing/ui/pagination"
+import {
+  Popover,
+  PopoverContent,
+  PopoverTitle,
+  PopoverTrigger,
+} from "@/registry/healing/ui/popover"
+import { ResourceSchedule } from "@/registry/healing/ui/resource-schedule"
+import {
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarProvider,
+} from "@/registry/healing/ui/sidebar"
 import { Switch } from "@/registry/healing/ui/switch"
 import { Tag, TagGroup } from "@/registry/healing/ui/tag"
 import { Toggle } from "@/registry/healing/ui/toggle"
@@ -87,7 +116,22 @@ function Locks() {
       </Link>
       <Toggle {...lock("toggle")}>Lock toggle</Toggle>
       <Chip {...lock("chip")}>Lock chip</Chip>
+      <ButtonGroup aria-label="Lock group">
+        <ButtonGroupItem {...lock("group item")}>
+          Lock group item
+        </ButtonGroupItem>
+      </ButtonGroup>
+      <AvatarGroup aria-label="Lock people">
+        <AvatarGroupAdd accessibleLabel="Lock add people" {...lock("people")} />
+      </AvatarGroup>
       <output>{count}</output>
+      <NumberInput
+        className="max-w-40"
+        aria-label="Guests"
+        defaultValue={0}
+        max={1}
+        incrementLabel="Lock increase"
+      />
     </>
   )
 }
@@ -117,12 +161,19 @@ function LastPage({
 
 const FILES = ["one", "two", "three"]
 
-function Files({ id }: { id: string }) {
+/** own, list: nơi dùng tự đưa focus tới ô nhập, tới khung danh sách. */
+function Files({ id }: { id: "files" | "own" | "list" }) {
   const [files, setFiles] = React.useState(FILES)
   const field = React.useRef<HTMLInputElement>(null)
+  const list = React.useRef<HTMLUListElement>(null)
   return (
     <Case id={id}>
-      <ul className="flex flex-col gap-md">
+      <ul
+        ref={list}
+        tabIndex={-1}
+        aria-label={`List of ${id}`}
+        className="flex flex-col gap-md"
+      >
         {files.map((name) => (
           <li key={name}>
             <Button
@@ -131,6 +182,7 @@ function Files({ id }: { id: string }) {
               onClick={() => {
                 setFiles((now) => now.filter((n) => n !== name))
                 if (id === "own") field.current?.focus()
+                if (id === "list") list.current?.focus()
               }}
             >
               Remove {name} from {id}
@@ -139,6 +191,29 @@ function Files({ id }: { id: string }) {
         ))}
       </ul>
       {id === "own" ? <input ref={field} aria-label="Add a file" /> : null}
+    </Case>
+  )
+}
+
+/** Nút mở nhường chỗ cho khung nó mở ra, khung tự nhận focus khi hiện. */
+function Launcher() {
+  const [open, setOpen] = React.useState(false)
+  return (
+    <Case id="launcher">
+      {open ? (
+        <div
+          ref={(panel) => panel?.focus()}
+          role="dialog"
+          aria-label="Help"
+          tabIndex={-1}
+        >
+          <Button size="sm">Ask</Button>
+        </div>
+      ) : (
+        <Button size="sm" onClick={() => setOpen(true)}>
+          Open help
+        </Button>
+      )}
     </Case>
   )
 }
@@ -168,6 +243,7 @@ function Refresh() {
   )
 }
 
+/** Ngay sau thông báo là mọi kiểu phần tử không nhận được focus: phải đi qua hết để tới nút "After alert". */
 function Notice() {
   const [shown, setShown] = React.useState(true)
   return (
@@ -177,6 +253,19 @@ function Notice() {
           Notice
         </Alert>
       ) : null}
+      <p tabIndex={-1}>Text</p>
+      <Button disabled>Locked button</Button>
+      <Link href="#locked" disabled>
+        Locked link
+      </Link>
+      <div inert>
+        <Button>Inert</Button>
+      </div>
+      <div aria-hidden="true">
+        <button type="button">Decoration</button>
+      </div>
+      <Button className="invisible">Invisible</Button>
+      <Button className="hidden">Not drawn</Button>
     </Case>
   )
 }
@@ -343,6 +432,150 @@ function Labels() {
   )
 }
 
+/** Danh sách nằm trong khung nổi: focus ở lại trong khung. */
+function InPopover() {
+  const [files, setFiles] = React.useState(FILES)
+  return (
+    <Case id="popover">
+      <Popover>
+        <PopoverTrigger render={<Button size="sm">Open list</Button>} />
+        <PopoverContent>
+          <PopoverTitle>Files</PopoverTitle>
+          {files.map((name) => (
+            <Button
+              key={name}
+              size="sm"
+              onClick={() => setFiles((now) => now.filter((n) => n !== name))}
+            >
+              Remove {name} here
+            </Button>
+          ))}
+        </PopoverContent>
+      </Popover>
+    </Case>
+  )
+}
+
+/** Gửi form bằng Enter trong ô nhập: nút gửi bị khoá nhưng focus không ở đó, nên khoá hẳn. */
+function Send() {
+  const [sent, setSent] = React.useState(false)
+  return (
+    <Case id="form">
+      <form
+        className="flex gap-md"
+        onSubmit={(event) => {
+          event.preventDefault()
+          setSent(true)
+        }}
+      >
+        <input aria-label="Your answer" />
+        <Button type="submit" size="sm" disabled={sent}>
+          Send
+        </Button>
+      </form>
+    </Case>
+  )
+}
+
+/** Nút có sẵn trong component: thao tác của tin, dòng của List, sự kiện trong lịch… Bấm là gỡ mục đó. */
+function Parts() {
+  const [gone, setGone] = React.useState<string[]>([])
+  const drop = (id: string) => setGone((now) => [...now, id])
+  const left = (ids: string[]) => ids.filter((id) => !gone.includes(id))
+  const events = left(["event one", "event two"]).map((id, i) => ({
+    id,
+    title: id,
+    start: new Date(2026, 9, 6, 9 + 2 * i),
+    end: new Date(2026, 9, 6, 10 + 2 * i),
+  }))
+  return (
+    <Case id="parts">
+      {left(["message one", "message two"]).map((id) => (
+        <Message
+          key={id}
+          name={id}
+          actions={
+            <MessageActions aria-label={`Actions of ${id}`}>
+              <MessageAction
+                icon={<TrashIcon />}
+                accessibleLabel={`Delete ${id}`}
+                onClick={() => drop(id)}
+              />
+            </MessageActions>
+          }
+        >
+          {id}
+        </Message>
+      ))}
+      <div className="flex gap-xs">
+        {left(["like", "love"]).map((id) => (
+          <BubbleReaction
+            key={id}
+            selected
+            accessibleLabel={id}
+            onClick={() => drop(id)}
+          >
+            {id}
+          </BubbleReaction>
+        ))}
+      </div>
+      <List aria-label="People to add">
+        {left(["row one", "row two"]).map((id) => (
+          <ListItem key={id} render={<button />} onClick={() => drop(id)}>
+            {id}
+          </ListItem>
+        ))}
+      </List>
+      <BarList
+        className="w-full"
+        label="Visits"
+        data={left(["bar one", "bar two"]).map((name, i) => ({
+          name,
+          value: 20 - i,
+        }))}
+        onValueChange={(item) => drop(item.name)}
+      />
+      {left(["news one", "news two"]).map((id) => (
+        <BadgeGroup key={id} label="New" onClick={() => drop(id)}>
+          {id}
+        </BadgeGroup>
+      ))}
+      <SidebarProvider className="min-h-0">
+        <SidebarMenu aria-label="Projects">
+          {left(["menu one", "menu two"]).map((id) => (
+            <SidebarMenuItem key={id}>
+              <SidebarMenuButton onClick={() => drop(id)}>
+                {id}
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          ))}
+        </SidebarMenu>
+      </SidebarProvider>
+      <EventCalendar
+        className="w-full"
+        events={events}
+        defaultDate={new Date(2026, 9, 6)}
+        today={new Date(2026, 9, 6)}
+        defaultView="agenda"
+        onEventSelect={(event) => drop(event.id)}
+      />
+      <ResourceSchedule
+        className="w-full"
+        resources={[{ id: "room", name: "Room" }]}
+        events={left(["booking one", "booking two"]).map((id, i) => ({
+          id,
+          title: id,
+          resourceId: "room",
+          start: new Date(2026, 9, 6, 9 + 3 * i),
+          end: new Date(2026, 9, 6, 11 + 3 * i),
+        }))}
+        date={new Date(2026, 9, 6)}
+        onEventSelect={(event) => drop(event.id)}
+      />
+    </Case>
+  )
+}
+
 /** Chọn xong thì mục rời khỏi danh sách: việc đã làm, bộ lọc đã thêm. */
 function Picks() {
   const [picked, setPicked] = React.useState<string[]>([])
@@ -467,6 +700,8 @@ export default function KeepFocusReview() {
       </Case>
       <Files id="files" />
       <Files id="own" />
+      <Files id="list" />
+      <Launcher />
       <Refresh />
       <Notice />
       <LoadMore />
@@ -475,6 +710,9 @@ export default function KeepFocusReview() {
       <Confirms />
       <Labels />
       <Picks />
+      <InPopover />
+      <Send />
+      <Parts />
       <Swap />
       <Refs />
       <Case id="go">

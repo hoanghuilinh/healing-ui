@@ -8,13 +8,32 @@ type Rule = {
   roots: string[]
   ext: RegExp
   pattern: RegExp
-  /** Tệp nói về chính cách viết sai (cột bên trái của bảng đổi cách viết). */
-  except?: string
+  /** Tệp được phép: nói về chính cách viết sai (cột bên trái của bảng đổi cách viết), hoặc đã xem từng chỗ. */
+  except?: string | string[]
   /** Tệp có chuỗi này thì đã làm đúng. */
   unless?: RegExp
 }
 
 const HABITS = "src/lib/shadcn-habits.ts"
+
+/** Nút trong các tệp này chỉ đổi trạng thái tại chỗ: bấm xong không bị khoá, không biến mất (đã xem từng nút 26/12/2026). */
+const BUTTON_STAYS = [
+  "audio-player",
+  "breadcrumb",
+  "calendar",
+  "carousel",
+  "chart-base",
+  "color-picker",
+  "date-picker",
+  "day-planner",
+  "event-calendar",
+  "gantt-chart",
+  "message",
+  "table",
+  "table-cell-editor",
+  "time-slot-picker",
+  "video-player",
+].map((name) => `registry/healing/ui/${name}.tsx`)
 
 export const RULES: Rule[] = [
   {
@@ -98,6 +117,24 @@ export const RULES: Rule[] = [
     unless: /\btoolbarKeys\(/,
   },
   {
+    // Vừa bấm bằng bàn phím mà nút bị khoá hay biến mất thì focus rơi về đầu trang (26/12/2026: 40 chỗ trong docs và block). Safari
+    // cũng chỉ đưa focus vào nút có tabindex: chạm nút Cancel của Search bar từng không có tác dụng. ButtonRoot lo cả hai.
+    name: "Thẻ button viết thẳng (dùng ButtonRoot, hoặc ref của useKeepFocus trong lib/tab-stops)",
+    roots: ["registry/healing/ui"],
+    ext: /\.tsx$/,
+    pattern: /^\s*<button\b/,
+    except: BUTTON_STAYS,
+  },
+  {
+    // Khung đóng xong là Base UI đưa focus tới phần tử finalFocus chỉ, dù lúc khung mờ dần người dùng đã bấm sang ô khác (26/12/2026:
+    // đóng ngăn kéo của Date picker rồi bấm Time picker thì khung giờ vừa mở đã đóng).
+    name: "finalFocus giật focus khỏi ô người dùng vừa bấm (thêm focusIsFree của lib/tab-stops)",
+    roots: ["registry/healing/ui", "registry/healing/blocks"],
+    ext: /\.tsx$/,
+    pattern: /\bfinalFocus=\{(?!finalFocus\})/,
+    unless: /\bfocusIsFree\(|\.contains\(document\.activeElement\)/,
+  },
+  {
     // Mức tối thiểu: Safari 16.4, Chrome 120, Firefox 128 (trang Installation). Gọi hàm chưa có thì trang lỗi ngay trên iPhone cũ
     // (26/12/2026: bấm nhãn của nhóm, thêm link trong Rich text editor). Tra tên khác ở caniuse.com trước khi dùng.
     name: "Hàm trình duyệt quá mới (Safari 16.4 đến 17 chưa có)",
@@ -170,7 +207,7 @@ export const check: Check = {
       const files: string[] = []
       for (const r of rule.roots) walk(join(root, r), files)
       for (const file of files) {
-        if (!rule.ext.test(file) || relative(root, file) === rule.except) continue
+        if (!rule.ext.test(file) || [rule.except].flat().includes(relative(root, file))) continue
         const text = readFileSync(file, "utf8")
         if (rule.unless?.test(text)) continue
         const lines = text.split("\n")

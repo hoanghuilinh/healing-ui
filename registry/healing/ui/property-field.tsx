@@ -6,6 +6,7 @@ import { ChevronDownIcon } from "@healing-icons/react"
 import { InlineText } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
+import { ButtonRoot } from "@/registry/healing/ui/button-root"
 
 // Figma Property field (18561:8443) và .Property value (18561:8442), bảng ánh xạ docs/mapping/property-field.md.
 // Một dòng thuộc tính của bản ghi: cột nhãn 128 (icon 20, nhãn, nút thêm), ô giá trị bấm để sửa tại chỗ.
@@ -61,7 +62,7 @@ const VALUE_CLASS = [
   "hover:bg-primary-hover",
   "focus-visible:bg-primary focus-visible:inset-ring-2 focus-visible:inset-ring-(--color-border-brand) focus-visible:shadow-focus-ring-shadow-xs",
   "aria-expanded:bg-primary aria-expanded:inset-ring-2 aria-expanded:inset-ring-(--color-border-brand) aria-expanded:shadow-focus-ring-shadow-xs",
-  "disabled:cursor-not-allowed disabled:hover:bg-transparent",
+  "disabled:cursor-not-allowed disabled:hover:bg-transparent data-disabled:cursor-not-allowed data-disabled:hover:bg-transparent",
 ]
 
 type PropertyFieldValueProps = Omit<React.ComponentProps<"button">, "type"> & {
@@ -80,8 +81,7 @@ function PropertyFieldValue({ type = "text", placeholder, className, children, .
   const { label } = usePropertyField()
   const empty = children == null || children === "" || (Array.isArray(children) && children.length === 0)
   return (
-    <button
-      type="button"
+    <ButtonRoot
       data-slot="property-field-value"
       data-type={type}
       data-empty={empty || undefined}
@@ -99,7 +99,7 @@ function PropertyFieldValue({ type = "text", placeholder, className, children, .
           className="hidden size-4 shrink-0 text-fg-quaternary group-hover/property-value:block group-focus-visible/property-value:block group-aria-expanded/property-value:block [@media(hover:none)]:block"
         />
       )}
-    </button>
+    </ButtonRoot>
   )
 }
 

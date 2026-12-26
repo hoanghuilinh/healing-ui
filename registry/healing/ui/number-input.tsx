@@ -6,10 +6,12 @@ import { ChevronDownIcon, ChevronUpIcon, MinusIcon, PlusIcon } from "@healing-ic
 import { FieldSide } from "@/registry/healing/lib/field-scope"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
+import { ButtonRoot } from "@/registry/healing/ui/button-root"
 
 // Number input theo Figma 16821:36515 (docs/mapping/number-input.md).
 // Base UI NumberField: ô textbox (aria-roledescription "Number field"), mũi tên lên xuống, Page Up/Down, Home/End; nút tăng giảm tự khoá ở min, max
 // và có tên Increase, Decrease, tabindex -1 (ô số đã nhận phím). Base UI ghi sẵn ba chữ này bằng tiếng Anh nên phải truyền đè.
+// Nút vẽ bằng ButtonRoot: trình đọc màn hình đặt focus lên nút, bấm tới min, max thì nút khoá mà focus không rơi.
 // controls horizontal: nút − và + hai bên (Icon button tertiary cùng size), số căn giữa.
 // controls vertical: hai mũi tên chồng nhau bên phải, ngăn bằng viền border-control.
 // Khung như Input: bg-primary, viền border-control, shadow-xs, bo 8; focus viền 2 border-brand và focus ring.
@@ -130,6 +132,7 @@ function NumberInput({
             <>
               <NumberFieldPrimitive.Decrement
                 data-slot="number-input-decrement"
+                render={<ButtonRoot />}
                 aria-label={decrementLabel ?? labels.decrease}
                 className={cn(BUTTON, SIDE_BUTTON[size], "rounded-s-md")}
               >
@@ -138,6 +141,7 @@ function NumberInput({
               {input}
               <NumberFieldPrimitive.Increment
                 data-slot="number-input-increment"
+                render={<ButtonRoot />}
                 aria-label={incrementLabel ?? labels.increase}
                 className={cn(BUTTON, SIDE_BUTTON[size], "rounded-e-md")}
               >
@@ -156,6 +160,7 @@ function NumberInput({
               >
                 <NumberFieldPrimitive.Increment
                   data-slot="number-input-increment"
+                  render={<ButtonRoot />}
                   aria-label={incrementLabel ?? labels.increase}
                   className={cn(BUTTON, "flex-1 rounded-se-md")}
                 >
@@ -164,6 +169,7 @@ function NumberInput({
                 <span aria-hidden="true" className="h-px bg-(--color-border-control) group-hover/number-input:bg-(--color-border-control-hover)" />
                 <NumberFieldPrimitive.Decrement
                   data-slot="number-input-decrement"
+                  render={<ButtonRoot />}
                   aria-label={decrementLabel ?? labels.decrease}
                   className={cn(BUTTON, "flex-1 rounded-ee-md")}
                 >

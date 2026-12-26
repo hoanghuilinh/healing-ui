@@ -12,6 +12,7 @@ import { MediaPauseIcon, MediaPlayIcon } from "@healing-icons/react/fill"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { toolbarKeys } from "@/registry/healing/lib/tab-stops"
 import { cn } from "@/registry/healing/lib/utils"
+import { ButtonRoot } from "@/registry/healing/ui/button-root"
 
 // Figma: Message 1242:996 (type 9 × sent 2 × actionsPanel 2), .Message action panel, .Message action button, .Message status icon.
 // Bảng ánh xạ: docs/mapping/message.md. Tin dạng dòng (tên, giờ, khung viền) cho kênh nhóm, hỗ trợ; chat kiểu Messenger dùng Bubble.
@@ -319,8 +320,7 @@ function MessageAction({
   ...props
 }: MessageActionProps) {
   return (
-    <button
-      type="button"
+    <ButtonRoot
       data-slot="message-action"
       aria-label={accessibleLabel}
       title={accessibleLabel}
@@ -335,7 +335,7 @@ function MessageAction({
       <span aria-hidden className="flex">
         {icon}
       </span>
-    </button>
+    </ButtonRoot>
   )
 }
 

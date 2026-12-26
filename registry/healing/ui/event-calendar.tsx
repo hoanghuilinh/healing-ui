@@ -18,6 +18,7 @@ import {
 import { cn } from "@/registry/healing/lib/utils"
 import { Badge } from "@/registry/healing/ui/badge"
 import { Button } from "@/registry/healing/ui/button"
+import { ButtonRoot } from "@/registry/healing/ui/button-root"
 import { Calendar } from "@/registry/healing/ui/calendar"
 import {
   ButtonGroup,
@@ -443,9 +444,8 @@ function EventCalendar({
   const chip = (e: CalendarEvent, outside = false) => {
     const color = e.color ?? "gray"
     return (
-      <button
+      <ButtonRoot
         key={e.id}
-        type="button"
         data-slot="event-calendar-event"
         aria-pressed={selectedEventId === e.id}
         onClick={() => onEventSelect?.(e)}
@@ -474,7 +474,7 @@ function EventCalendar({
           </span>
         )}
         {srDate(e)}
-      </button>
+      </ButtonRoot>
     )
   }
 
@@ -482,8 +482,7 @@ function EventCalendar({
     const color = e.color ?? "gray"
     return (
       <li key={e.id}>
-        <button
-          type="button"
+        <ButtonRoot
           data-slot="event-calendar-agenda-item"
           aria-pressed={selectedEventId === e.id}
           onClick={() => onEventSelect?.(e)}
@@ -523,7 +522,7 @@ function EventCalendar({
               {e.attendees}
             </span>
           ) : null}
-        </button>
+        </ButtonRoot>
       </li>
     )
   }
@@ -536,9 +535,8 @@ function EventCalendar({
     // Cao thêm thì tên được thêm dòng (mỗi dòng 18), chừa padding 12, khoảng cách 2 và dòng giờ.
     const lines = Math.max(1, Math.floor((height - 32) / 18))
     return (
-      <button
+      <ButtonRoot
         key={e.id}
-        type="button"
         data-slot="event-calendar-event"
         aria-pressed={selectedEventId === e.id}
         onClick={() => onEventSelect?.(e)}
@@ -586,7 +584,7 @@ function EventCalendar({
           <span className="sr-only">{fmt.time.format(e.start)}</span>
         )}
         {srDate(e)}
-      </button>
+      </ButtonRoot>
     )
   }
 

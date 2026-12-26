@@ -16,6 +16,7 @@ import { FieldOwner } from "@/registry/healing/lib/field-scope"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
+import { ButtonRoot } from "@/registry/healing/ui/button-root"
 import { IconButton } from "@/registry/healing/ui/icon-button"
 import { Progress } from "@/registry/healing/ui/progress"
 
@@ -102,8 +103,7 @@ function FileUploadDropzone({
     >
       {({ disabled, invalid: fieldInvalid, trigger, input, frame }) => (
         <>
-          <button
-            type="button"
+          <ButtonRoot
             data-slot="file-upload-dropzone"
             data-size={size}
             data-dragover={dragover || undefined}
@@ -117,7 +117,7 @@ function FileUploadDropzone({
               "hover:bg-primary-hover hover:outline-(--color-border-primary) focus-visible:shadow-focus-ring",
               "data-dragover:bg-brand-primary data-dragover:outline-[1.5px] data-dragover:-outline-offset-[1.5px] data-dragover:outline-(--color-border-brand)",
               "data-invalid:outline-(--color-border-error)",
-              "disabled:cursor-not-allowed disabled:bg-secondary disabled:outline-(--color-border-secondary)",
+              "data-disabled:cursor-not-allowed data-disabled:bg-secondary data-disabled:outline-(--color-border-secondary)",
               size === "md" ? "flex-col items-center gap-xl px-4xl py-2xl text-center" : "items-center gap-xl px-2xl py-xl",
               className
             )}
@@ -151,22 +151,22 @@ function FileUploadDropzone({
               aria-hidden="true"
               className={cn(
                 "flex shrink-0 items-center justify-center rounded-full bg-primary text-fg-secondary shadow-xs-skeuomorphic inset-ring inset-ring-(--color-border-primary)",
-                "group-disabled/dropzone:text-fg-disabled",
+                "group-data-disabled/dropzone:text-fg-disabled",
                 size === "md" ? "size-10 [&_svg]:size-5" : "size-8 [&_svg]:size-4"
               )}
             >
               {icon ?? <CloudUploadIcon />}
             </span>
             <span id={textId} className={cn("flex max-w-full min-w-0 flex-col gap-xs *:max-w-full", size === "md" && "items-center")}>
-              <span className="text-sm text-tertiary group-disabled/dropzone:text-disabled">
-                <span className="font-semibold text-brand-secondary group-hover/dropzone:text-brand-secondary-hover group-disabled/dropzone:text-disabled">
+              <span className="text-sm text-tertiary group-data-disabled/dropzone:text-disabled">
+                <span className="font-semibold text-brand-secondary group-hover/dropzone:text-brand-secondary-hover group-data-disabled/dropzone:text-disabled">
                   {action ?? labels.action}
                 </span>{" "}
                 <span>{dragText ?? labels.drag}</span>
               </span>
-              {hint && <span className="text-xs text-tertiary group-disabled/dropzone:text-disabled">{hint}</span>}
+              {hint && <span className="text-xs text-tertiary group-data-disabled/dropzone:text-disabled">{hint}</span>}
             </span>
-          </button>
+          </ButtonRoot>
           {input}
           <input
             ref={inputRef}

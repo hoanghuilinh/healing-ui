@@ -5,7 +5,7 @@ import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
 
 import { useLabels } from "@/registry/healing/lib/labels"
 import { smoothScroll } from "@/registry/healing/lib/media-query"
-import { tabStops } from "@/registry/healing/lib/tab-stops"
+import { focusIsFree, tabStops } from "@/registry/healing/lib/tab-stops"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
 import { CloseButton } from "@/registry/healing/ui/close-button"
@@ -225,6 +225,7 @@ function Tour({
             data-step={index + 1}
             initialFocus={nextRef}
             finalFocus={() => {
+              if (!focusIsFree()) return false
               const target = targetRef.current ?? getTarget(current.target)
               const stops = target?.parentElement ? tabStops(target.parentElement) : []
               return stops.find((stop) => target?.contains(stop)) ?? true

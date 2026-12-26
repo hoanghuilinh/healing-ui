@@ -9,6 +9,7 @@ import { isLinkElement, toElement } from "@/registry/healing/lib/element"
 import { InlineText, ONE_LINE } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { useMediaQuery } from "@/registry/healing/lib/media-query"
+import { useKeepFocus } from "@/registry/healing/lib/tab-stops"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonUtility, type ButtonUtilityProps } from "@/registry/healing/ui/button-utility"
 import { Drawer, DrawerContent, DrawerTitle } from "@/registry/healing/ui/drawer"
@@ -404,13 +405,16 @@ const MENU_SURFACE: Record<SidebarSurface, string> = {
  * Mục điều hướng (Figma Nav item): icon 20, nhãn, badge, mũi tên nhóm con. Liên kết: render={<a href="…" />}.
  * Thu gọn: chỉ còn icon 36 × 36, nhãn chuyển thành tooltip bên phải.
  */
-function SidebarMenuButton({ className, isActive = false, size = "md", tooltip, render, children, ...props }: SidebarMenuButtonProps) {
+function SidebarMenuButton({ className, isActive = false, size = "md", tooltip, render, children, ref, ...props }: SidebarMenuButtonProps) {
   const { state, isMobile } = useSidebar()
   const surface = React.useContext(SurfaceContext)
+  // Mục "Xem thêm" bấm xong thì biến mất: focus sang mục vừa hiện ra.
+  const [own] = useKeepFocus(ref)
   const isLink = isLinkElement(render)
   const element = useRender({
     defaultTagName: "button",
     render,
+    ref: own,
     props: mergeProps<"button">(
       {
         ...({ "data-slot": "sidebar-menu-button", "data-size": size } as object),
@@ -476,12 +480,15 @@ function SidebarRailButton({
   hideLabel = false,
   render,
   children,
+  ref,
   ...props
 }: SidebarRailButtonProps) {
+  const [own] = useKeepFocus(ref)
   const isLink = isLinkElement(render)
   return useRender({
     defaultTagName: "button",
     render,
+    ref: own,
     props: mergeProps<"button">(
       {
         ...({ "data-slot": "sidebar-rail-button", "data-variant": variant } as object),

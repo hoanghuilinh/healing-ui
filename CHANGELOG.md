@@ -15,6 +15,14 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
   - **Time slot picker**: giờ trống tải xong sau khi trang mở thì chuyển tới ngày đầu còn giờ (trước đây đứng ở hôm nay). `slots` trống thì trên máy tính cũng hiện "No times available".
   - **Gantt chart** chưa có việc nào thì trục bắt đầu từ tuần này.
 - **Message**, **Assistant message**: hàng nút của tin đi được bằng phím mũi tên, Home, End, và phím Tab chỉ dừng một lần cho cả hàng rồi sang tin kế. Trước đây hàng báo với trình đọc màn hình là "toolbar" nhưng không có các phím đó. Hàng nút tự ghép thì dùng [Toolbar](https://healing-ui.vercel.app/docs/components/toolbar), hoặc `role="group"`.
+- **Bàn phím: bấm nút không còn mất chỗ đang đứng.** Trước đây nút vừa bấm mà bị khoá hay biến mất thì trình duyệt bỏ focus về đầu trang. Nay có sẵn trong Button, Icon button, Button utility, Close button, Link, Toggle, Chip, Tag, Badge, List, Alert, Snackbar, Pagination, Checkbox, Switch và mọi component dùng chúng, bạn không phải viết gì thêm.
+  - Nút bị khoá lúc đang đứng ở đó (tới trang cuối, đang gửi) thì giữ focus, bấm nữa không chạy, đi chỗ khác thì khoá hẳn.
+  - Nút biến mất vì vừa được bấm (xoá tệp, đóng thông báo, xoá dòng từ menu hay hộp thoại xác nhận, tải thêm) thì focus sang điểm dừng gần nhất đang nhìn thấy: dòng kế, rồi dòng trước, rồi phần tử đứng sau. Giữ phím Enter không xoá luôn dòng kế tiếp.
+  - Bạn tự chuyển focus thì giữ chỗ bạn chọn. Bấm chuột và chạm như cũ.
+  - Khi cập nhật, cần để ý: vừa bấm bằng phím xong, nút bị khoá mang `aria-disabled` thay cho `disabled` tới khi focus rời đi. `toBeDisabled()` của jest-dom chỉ nhìn `disabled`; `toBeDisabled()` của Playwright hiểu cả hai.
+  - **Pagination**: nút trước, sau có `href` vẫn là link khi khoá; trước đây đổi thành nút.
+  - **Tour**: phần được giới thiệu chỉ là chữ thì đóng tour xong focus về nút đã mở tour.
+  - **Event calendar**: bấm ngày của tháng kế bên thì lịch sang tháng đó và focus vẫn ở ngày vừa bấm.
 - **Textarea**, **Input group**, **Prompt input**: `rows` nay có tác dụng, là số dòng tối thiểu của ô. Trước đây trình duyệt bỏ qua vì ô cao theo chữ.
 - **Trình duyệt cũ** (từ Safari 16.4, Chrome 120, Firefox 128, ghi ở trang [Installation](https://healing-ui.vercel.app/docs/installation#browsers)):
   - Ô nhiều dòng cao theo chữ cả ở Safari trước 26.2 và Firefox trước 152. Ở đó **Editable heading** từng cắt mất tiêu đề từ dòng thứ hai. Phần dùng chung là mục registry `field-sizing`, tự cài cùng.

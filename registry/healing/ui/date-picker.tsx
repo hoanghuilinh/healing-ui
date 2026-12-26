@@ -11,6 +11,7 @@ import {
   reducedMotion,
   useMediaQuery,
 } from "@/registry/healing/lib/media-query"
+import { focusIsFree } from "@/registry/healing/lib/tab-stops"
 import { isoDateText, isoRangeText } from "@/registry/healing/lib/time"
 import { ANY_DAY, useToday } from "@/registry/healing/lib/today"
 import { cn } from "@/registry/healing/lib/utils"
@@ -830,7 +831,7 @@ function DatePicker(props: DatePickerProps) {
       className={range ? "h-180" : undefined}
       onFocus={link.frame.onFocus}
       onBlur={link.frame.onBlur}
-      finalFocus={button}
+      finalFocus={() => focusIsFree() && button.current}
     >
       {range ? (
         <>

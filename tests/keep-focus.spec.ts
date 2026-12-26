@@ -40,6 +40,8 @@ test.describe("nút bị khoá", () => {
       { el: link("Lock link"), stays: false },
       { el: button(page, "Lock toggle"), stays: false },
       { el: button(page, "Lock chip"), stays: false },
+      { el: button(page, "Lock group item"), stays: false },
+      { el: button(page, "Lock add people"), stays: false },
     ]
     const count = page.locator("#lock output")
     for (const [i, { el, stays }] of controls.entries()) {
@@ -90,6 +92,26 @@ test.describe("nút bị khoá", () => {
     await expect(button(page, "Open one")).toHaveCount(0)
     await expect(button(page, "Open two")).toBeDisabled()
     await expect(button(page, "Open two")).toBeFocused()
+  })
+
+  test("Number input: trình đọc màn hình bấm nút cộng tới số lớn nhất", async ({
+    page,
+  }) => {
+    await open(page)
+    await press(page, "Lock increase")
+    await expect(page.getByLabel("Guests")).toHaveValue("1")
+    await expect(button(page, "Lock increase")).toBeDisabled()
+    await expect(button(page, "Lock increase")).toBeFocused()
+  })
+
+  test("gửi form bằng Enter trong ô nhập: focus ở lại ô nhập, nút gửi khoá hẳn", async ({
+    page,
+  }) => {
+    await open(page)
+    await page.getByLabel("Your answer").fill("Yes")
+    await page.keyboard.press("Enter")
+    await expect(button(page, "Send")).toHaveJSProperty("disabled", true)
+    await expect(page.getByLabel("Your answer")).toBeFocused()
   })
 
   test("bấm chuột thì khoá hẳn như trình duyệt", async ({ page }) => {
@@ -194,6 +216,63 @@ test.describe("nút biến mất", () => {
     await expect(seen).toHaveText("BUTTON true")
   })
 
+  test("nút có sẵn trong component: tin nhắn, cảm xúc, List, Bar list, Badge group, Sidebar, lịch", async ({
+    page,
+  }) => {
+    await open(page)
+    const parts = page.locator("#parts")
+    for (const [one, two] of [
+      ["Delete message one", "Delete message two"],
+      ["like", "love"],
+      ["row one", "row two"],
+      ["bar one", "bar two"],
+      ["news one", "news two"],
+      ["menu one", "menu two"],
+      ["event one", "event two"],
+      ["booking one", "booking two"],
+    ] as const) {
+      const part = (name: string) => parts.getByRole("button", { name })
+      await part(one).focus()
+      await page.keyboard.press("Enter")
+      await expect(part(one)).toHaveCount(0)
+      await expect(part(two)).toBeFocused()
+    }
+  })
+
+  test("danh sách trong khung nổi: focus ở lại trong khung", async ({
+    page,
+  }) => {
+    await open(page)
+    await press(page, "Open list")
+    await expect(button(page, "Remove one here")).toBeFocused()
+    await page.keyboard.press("Enter")
+    await expect(button(page, "Remove one here")).toHaveCount(0)
+    await expect(button(page, "Remove two here")).toBeFocused()
+    await page.keyboard.press("Tab")
+    await expect(button(page, "Remove three here")).toBeFocused()
+    await page.keyboard.press("Enter")
+    await expect(button(page, "Remove two here")).toBeFocused()
+    // Hết dòng thì đứng ở chính khung nổi: Escape vẫn đóng được và trả focus về nút mở.
+    await page.keyboard.press("Enter")
+    await expect(button(page, "Remove two here")).toHaveCount(0)
+    await expect(page.getByRole("dialog")).toBeFocused()
+    await page.keyboard.press("Escape")
+    await expect(button(page, "Open list")).toBeFocused()
+  })
+
+  test("sang cửa sổ khác trong lúc chờ gỡ: quay lại vẫn thấy focus ở nút kế", async ({
+    page,
+  }) => {
+    await open(page)
+    await press(page, "Remove slowly")
+    const removing = button(page, "Removing")
+    await expect(removing).toBeFocused()
+    // Cửa sổ mất focus thì trình duyệt báo blur, còn nút vẫn là phần tử đang focus của trang.
+    await removing.evaluate((el) => el.dispatchEvent(new FocusEvent("blur")))
+    await expect(removing).toHaveCount(0)
+    await expect(button(page, "Count refs")).toBeFocused()
+  })
+
   test("ref của nơi dùng: hàm mới ở mỗi lần vẽ, hàm thường, hàm trả về hàm dọn", async ({
     page,
   }) => {
@@ -242,6 +321,19 @@ test.describe("nút biến mất", () => {
       await expect(button(page, `${kind} delete one`)).toHaveCount(0)
       await expect(button(page, "Shared delete two")).toBeFocused()
     })
+
+  test("mở hộp thoại bằng chuột rồi xác nhận bằng bàn phím", async ({
+    page,
+  }) => {
+    await open(page)
+    await button(page, "Shared delete one").click()
+    await expect(button(page, "Cancel")).toBeFocused()
+    await page.keyboard.press("Tab")
+    await page.keyboard.press("Enter")
+    await expect(page.getByRole("alertdialog")).toHaveCount(0)
+    await expect(button(page, "Shared delete one")).toHaveCount(0)
+    await expect(button(page, "Shared delete two")).toBeFocused()
+  })
 })
 
 test.describe("những lúc không được chuyển focus", () => {
@@ -252,6 +344,11 @@ test.describe("những lúc không được chuyển focus", () => {
     await press(page, "Remove two from own")
     await expect(button(page, "Remove two from own")).toHaveCount(0)
     await expect(page.getByLabel("Add a file")).toBeFocused()
+    await press(page, "Remove two from list")
+    await expect(button(page, "Remove two from list")).toHaveCount(0)
+    await expect(page.getByRole("list", { name: "List of list" })).toBeFocused()
+    await press(page, "Open help")
+    await expect(page.getByRole("dialog", { name: "Help" })).toBeFocused()
   })
 
   test("gỡ bằng chuột", async ({ page }) => {
@@ -285,5 +382,84 @@ test.describe("những lúc không được chuyển focus", () => {
     await page.waitForURL("**/review/toolbar-keys")
     await expect(button(page, "Before")).toBeVisible()
     expect(await focused(page)).toBe("")
+  })
+})
+
+test.describe("khung nổi đang mờ dần để đóng mà người dùng đã sang ô khác: không kéo focus về", () => {
+  /** Mở khung, bấm Escape, khung vừa bắt đầu mờ dần thì focus sang một ô khác trên trang. */
+  async function leaveEarly(page: Page, popup: string) {
+    await expect(page.locator(popup)).toBeVisible()
+    await page.evaluate((popup) => {
+      const other = document.body.appendChild(document.createElement("input"))
+      other.id = "other"
+      const watch = new MutationObserver(() => {
+        if (!document.querySelector(`${popup}[data-closed]`)) return
+        watch.disconnect()
+        other.focus({ preventScroll: true })
+      })
+      watch.observe(document.body, {
+        subtree: true,
+        attributeFilter: ["data-closed"],
+      })
+    }, popup)
+    await page.keyboard.press("Escape")
+    await expect(page.locator(popup)).toBeHidden()
+    await expect(page.locator("#other")).toBeFocused()
+  }
+  const go = async (page: Page, path: string) => {
+    await page.goto(path)
+    await page.waitForLoadState("networkidle")
+  }
+
+  test("Date picker mở thành ngăn kéo", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await go(page, "/docs/components/date-picker")
+    for (const name of ["Auto: one date", "Sheet: one date"]) {
+      await button(page, name).click()
+      await leaveEarly(page, "[data-slot=date-picker-content][data-type=sheet]")
+      await page.evaluate(() => document.querySelector("#other")!.remove())
+    }
+  })
+
+  test("menu của Resizable, menu của Tree view", async ({ page }) => {
+    await go(page, "/review/resizable-panels")
+    await page.getByRole("separator", { name: "px 1", exact: true }).click()
+    await leaveEarly(page, "[role=menu]")
+    await go(page, "/review/tree-view-move")
+    await page.locator("[data-slot=tree-view-handle]").first().click()
+    await leaveEarly(page, "[role=menu]")
+  })
+
+  test("Rich text editor: chọn kiểu chữ, màu, link", async ({ page }) => {
+    for (const [name, popup] of [
+      ["Text style", "[data-slot=select-content]"],
+      ["Text color, Default", "[role=menu]"],
+      ["Insert link", "[role=dialog]"],
+    ] as const) {
+      await go(page, "/docs/components/rich-text-editor")
+      const editor = page
+        .locator("[data-slot=rich-text-editor]")
+        .filter({ has: page.getByRole("textbox", { name: "Release notes" }) })
+      await editor.getByLabel(name, { exact: true }).click()
+      await leaveEarly(page, popup)
+    }
+  })
+
+  test("Tour", async ({ page }) => {
+    await go(page, "/docs/components/tour")
+    await button(page, "Bắt đầu tour").click()
+    await leaveEarly(page, "[data-slot=tour]")
+  })
+
+  test("menu và hộp thoại trong block", async ({ page }) => {
+    for (const [block, name, popup] of [
+      ["chat-01", "New message", "[role=menu]"],
+      ["chat-03", "Shortcuts", "[role=menu]"],
+      ["data-table-01", "Edit Alisa Hester", "[role=dialog]"],
+    ] as const) {
+      await go(page, `/view/${block}`)
+      await button(page, name).click()
+      await leaveEarly(page, popup)
+    }
   })
 })

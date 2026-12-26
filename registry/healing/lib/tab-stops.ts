@@ -75,7 +75,21 @@ function inView(el: Element) {
   return bottom > 0 && right > 0 && top < innerHeight && left < innerWidth
 }
 
-/** Nút vừa bấm bằng phím sắp bị gỡ: khi gỡ xong thì đưa focus sang điểm dừng gần nhất. */
+/**
+ * Focus đang không có chỗ: ở trang, hay trong khung nổi đang mờ dần để đóng. Dùng cho prop finalFocus, vì khung đóng xong là Base UI
+ * đưa focus tới phần tử finalFocus chỉ, kể cả khi người dùng đã bấm sang ô khác trong lúc khung mờ dần:
+ * `finalFocus={() => focusIsFree() && ref.current}`.
+ */
+export function focusIsFree() {
+  const active = document.activeElement
+  return (
+    !active ||
+    active === document.body ||
+    !!active.closest("[data-base-ui-portal] [data-closed]")
+  )
+}
+
+/** Nút vừa bấm sắp bị gỡ: khi gỡ xong thì đưa focus sang điểm dừng gần nhất. */
 async function passFocusOn(button: HTMLElement, page: string) {
   const scope = popupOf(button) ?? document.body
   // Tính cả phần đang bị che: hộp thoại xác nhận mở ra thì Base UI đặt aria-hidden lên trang phía sau, đóng xong mới gỡ.
@@ -89,15 +103,15 @@ async function passFocusOn(button: HTMLElement, page: string) {
   // Chờ React gỡ xong phần tử, rồi chờ Base UI trả focus của menu, hộp thoại vừa đóng (nếu có).
   await null
   await null
-  const active = document.activeElement
-  if (
-    button.isConnected ||
-    location.pathname !== page ||
-    // Nơi dùng đã tự đưa focus tới chỗ khác. Hộp thoại đang mờ dần để đóng thì sắp biến mất, focus trong đó cũng coi như rơi.
-    (active !== document.body &&
-      !active?.closest("[data-base-ui-portal] [data-closed]"))
+  // Nút nằm trong khung nổi thì Base UI đưa focus về chính khung.
+  const onFrame = frames.some(
+    (el) =>
+      el === document.activeElement &&
+      el.matches("[role=dialog], [role=alertdialog]")
   )
-    return
+  // Focus đã có chỗ khác: nơi dùng tự đưa tới.
+  if (!focusIsFree() && !onFrame) return
+  if (button.isConnected || location.pathname !== page) return
 
   // Đọc lại từ trang lúc này: chỗ vừa trống có thể đã có nội dung mới (danh sách tải thêm, bước kế tiếp).
   const stops = tabStops(scope)
@@ -112,12 +126,10 @@ async function passFocusOn(button: HTMLElement, page: string) {
 
   // Enter còn đang giữ sẽ lặp lại ở phần tử vừa nhận focus (xoá luôn dòng kế tiếp): bỏ qua cho tới khi nhả phím.
   const guard = (event: KeyboardEvent) => {
-    if (event.repeat) return event.preventDefault()
-    removeEventListener("keydown", guard, true)
-    removeEventListener("keyup", guard, true)
+    if (event.repeat) event.preventDefault()
+    else removeEventListener("keydown", guard, true)
   }
   addEventListener("keydown", guard, true)
-  addEventListener("keyup", guard, true)
   target.focus({ focusVisible: true } as FocusOptions)
 }
 
@@ -138,33 +150,30 @@ function attach<T>(ref: React.Ref<T> | undefined, node: T) {
  * thì trình duyệt bỏ focus: người dùng bàn phím không thấy mình đang ở đâu, trình đọc màn hình về đầu trang. Button, Icon button,
  * Link dùng hook này nên nơi dùng không phải làm gì thêm.
  *
- * - `here`: đang đứng ở nút bằng bàn phím. Bị khoá lúc này thì nút dùng aria-disabled, focus đi chỗ khác mới khoá hẳn.
- * - Bấm bằng phím mà nút biến mất, kể cả bấm trong menu, hộp thoại mở từ nút: focus sang điểm dừng gần nhất đang nhìn thấy.
+ * - `here`: đang đứng ở nút. Bị khoá lúc này thì nút dùng aria-disabled, focus đi chỗ khác mới khoá hẳn.
+ * - Bấm mà nút biến mất, kể cả bấm trong menu, hộp thoại mở từ nút: focus sang điểm dừng gần nhất đang nhìn thấy.
  *
- * Bấm chuột, chạm thì để yên như trình duyệt. Nơi dùng tự chuyển focus thì giữ chỗ nơi dùng chọn.
+ * Chỉ làm khi viền focus đang hiện (:focus-visible), tức là người dùng đang dùng bàn phím. Bấm chuột, chạm thì để yên như
+ * trình duyệt. Nơi dùng tự chuyển focus thì giữ chỗ nơi dùng chọn.
  */
 export function useKeepFocus<T extends HTMLElement>(
   ref: React.Ref<T> | undefined
 ) {
   const [here, setHere] = React.useState(false)
-  /** Trang đang mở lúc nút được bấm bằng phím. Mới đi tới nút bằng Tab thì chưa có. */
+  /** Trang đang mở lúc nút được bấm. Mới đi tới nút bằng Tab thì chưa có. */
   const page = React.useRef<string>(undefined)
-  const last = React.useRef<T>(null)
 
   // Ref dạng hàm: component có lúc vẽ thẻ a, có lúc vẽ thẻ button, đổi thẻ là một phần tử khác nên phải gắn lại.
   const own = React.useCallback(
     (button: T | null) => {
       if (!button) return
-      const arrive = () => {
-        if (document.activeElement === button) setHere(true)
-      }
-      const press = (event: KeyboardEvent | MouseEvent) => {
+      const arrive = () => setHere(button.matches(":focus-visible"))
+      const press = () => {
         // Enter trong ô nhập cũng bấm nút gửi của form, lúc đó focus không ở nút.
         if (document.activeElement !== button) return
-        if ("key" in event && event.key === "Tab") return
-        // detail khác 0 là chuột, chạm.
-        setHere(!event.detail)
-        page.current = event.detail ? undefined : location.pathname
+        // Focus tới bằng chuột rồi mới gõ phím: viền hiện từ phím đầu tiên.
+        arrive()
+        page.current = location.pathname
       }
       const leave = (event: FocusEvent) => {
         const popup = popupOf(event.relatedTarget as Element | null)
@@ -174,28 +183,19 @@ export function useKeepFocus<T extends HTMLElement>(
         setHere(false)
         page.current = undefined
       }
-      button.addEventListener("keyup", arrive)
+      button.addEventListener("focus", arrive)
       button.addEventListener("keydown", press)
       button.addEventListener("click", press)
       button.addEventListener("blur", leave)
-      if (last.current !== button) {
-        last.current = button
-        page.current = undefined
-        setHere(false)
-      }
 
       const detach = attach(ref, button)
       return () => {
         detach()
-        button.removeEventListener("keyup", arrive)
+        button.removeEventListener("focus", arrive)
         button.removeEventListener("keydown", press)
         button.removeEventListener("click", press)
         button.removeEventListener("blur", leave)
-        const active = document.activeElement
-        if (
-          page.current &&
-          (active === button || popupOf(active) !== popupOf(button))
-        )
+        if (page.current && document.activeElement?.matches(":focus-visible"))
           void passFocusOn(button, page.current)
       }
     },

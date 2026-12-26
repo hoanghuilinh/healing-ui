@@ -41,6 +41,7 @@ import {
   type FieldLink,
 } from "@/registry/healing/lib/field-scope"
 import { useLabels } from "@/registry/healing/lib/labels"
+import { focusIsFree } from "@/registry/healing/lib/tab-stops"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
 import { Field, FieldError, FieldLabel } from "@/registry/healing/ui/field"
@@ -378,14 +379,9 @@ function HistoryButton({ type }: { type: "undo" | "redo" }) {
   )
 }
 
-// Popup đóng xong animation mới trả focus. Lúc đó người dùng có thể đã sang nút khác trong editor: giữ nguyên, không giật focus.
-function returnFocus(editor: Editor | null) {
-  const dom = editor?.view.dom
-  const inside = dom
-    ?.closest("[data-slot=rich-text-editor]")
-    ?.contains(document.activeElement)
-  return inside ? false : (dom ?? true)
-}
+/** Menu, khung link đóng thì gõ tiếp được ngay. */
+const returnFocus = (editor: Editor | null) =>
+  focusIsFree() && (editor?.view.dom ?? true)
 
 function TextStyleSelect() {
   const labels = useLabels("rich-text-editor", LABELS)

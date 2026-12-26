@@ -7,6 +7,7 @@ import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { useScrollFocus } from "@/registry/healing/lib/scroll-focus"
 import { useNow, useToday } from "@/registry/healing/lib/today"
 import { cn } from "@/registry/healing/lib/utils"
+import { ButtonRoot } from "@/registry/healing/ui/button-root"
 
 // Figma Resource schedule 19062:2215 (scale hours, days; breakpoint desktop 1320, mobile 361), .Schedule resource,
 // .Calendar event/Day and week view, .Calendar time marker orientation=vertical. Bảng ánh xạ: docs/mapping/resource-schedule.md.
@@ -306,9 +307,8 @@ function ResourceSchedule({
                   const a = frac(e.start.getTime())
                   const b = frac(e.end.getTime())
                   return (
-                    <button
+                    <ButtonRoot
                       key={e.id}
-                      type="button"
                       data-slot="resource-schedule-event"
                       aria-pressed={selectedEventId === e.id}
                       onClick={() => onEventSelect?.(e)}
@@ -330,7 +330,7 @@ function ResourceSchedule({
                       <span className="max-w-full truncate opacity-0 @[56px]:opacity-100">
                         {eventText(e)}
                       </span>
-                    </button>
+                    </ButtonRoot>
                   )
                 })}
               </div>
