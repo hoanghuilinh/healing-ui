@@ -288,6 +288,55 @@ test.describe("drawer: kéo bằng ngón tay", () => {
   }
 })
 
+test("ví dụ nhiều nấc cao: đang xem cuối danh sách mà gửi bình luận thì về đầu, thấy ngay bình luận vừa gửi", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto(PAGE)
+  await page.waitForLoadState("networkidle")
+  await section(page, "snap-points").getByRole("button", { name: "6 bình luận" }).click()
+  const sheet = page.getByRole("dialog", { name: "6 bình luận" })
+  await settled(sheet)
+  const last = sheet.getByRole("listitem").last()
+  await last.scrollIntoViewIfNeeded()
+  await expect(last).toBeInViewport({ ratio: 1 })
+
+  // Tên của sheet đổi theo số bình luận nên tìm ô nhập trong cả trang.
+  const input = page.getByRole("textbox", { name: "Bình luận của bạn" })
+  await input.press("Enter")
+  await expect(sheet.getByRole("listitem")).toHaveCount(6)
+  await input.fill("Tối nay mình gửi nhé.")
+  await input.press("Enter")
+  const after = page.getByRole("dialog", { name: "7 bình luận" })
+  await expect(after.getByRole("listitem").first()).toContainText("Tối nay mình gửi nhé.")
+  await expect(after.getByRole("listitem").first()).toBeInViewport({ ratio: 1 })
+  await expect(input).toHaveValue("")
+  await expect(input).toBeFocused()
+})
+
+for (const [width, side] of [
+  [390, "bottom"],
+  [1280, "right"],
+] as const)
+  test(`ví dụ không chặn trang, rộng ${width}: ngăn ở cạnh ${side}, vẫn điền được form phía sau`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 })
+    await page.goto(PAGE)
+    await page.waitForLoadState("networkidle")
+    const part = section(page, "non-modal")
+    await part.evaluate((el) => el.scrollIntoView({ block: "start", behavior: "instant" }))
+    await part.getByRole("button", { name: "Cách điền" }).click()
+    const guide = page.getByRole("dialog", { name: "Cách điền" })
+    await expect(guide).toHaveAttribute("data-side", side)
+    await expect(page.locator("[data-slot=drawer-overlay]")).toHaveCount(0)
+    for (const name of ["Mã số thuế công ty", "Mã bưu chính"]) {
+      const field = part.getByRole("textbox", { name })
+      await field.click()
+      await page.keyboard.type("12345")
+      await expect(field).toHaveValue("12345")
+    }
+    await expect(guide).toBeVisible()
+    await guide.getByRole("button", { name: "Close" }).click()
+    await expect(guide).toHaveCount(0)
+  })
+
 test("drawer: thân chỉ có chữ thì nhận focus để cuộn bằng phím khi thiếu chỗ, đủ chỗ thì thôi", async ({ page }) => {
   await page.setViewportSize({ width: 393, height: 320 })
   await page.goto(PAGE)

@@ -4,6 +4,7 @@ import { settled } from "./settled"
 import {
   expectVisible,
   fakeKeyboard,
+  KEYBOARD,
   PHONE,
   showKeyboard,
 } from "./virtual-keyboard"
@@ -30,6 +31,9 @@ for (const name of [
   "Sheet",
   "Large sheet",
   "Long top",
+  // Nhiều nấc cao: ngăn đang đứng thấp thì nhô lên bằng bàn phím.
+  "Stepped sheet",
+  "Stepped drawer",
 ]) {
   test(`ngăn kéo ${name}: ô đang gõ và nút Save nằm trên bàn phím ảo`, async ({
     page,
@@ -44,7 +48,10 @@ for (const name of [
 
     await expectVisible(field)
     await expectVisible(drawer.getByRole("button", { name: "Save" }))
-    await expectVisible(drawer.getByRole("heading", { name }))
+    // Vùng chạm của tay nắm nằm trên một phần tiêu đề nên chỉ xem chỗ đứng.
+    await expect(drawer.getByRole("heading", { name })).toBeInViewport({
+      ratio: 1,
+    })
     expect(await page.evaluate(() => window.scrollY)).toBe(scroll)
 
     await showKeyboard(page, 0)
@@ -60,6 +67,31 @@ test("sheet thấp: cả tờ được nâng lên trên bàn phím ảo", async 
   await expectVisible(field)
   await expectVisible(drawer.getByRole("button", { name: "Save" }))
   await expectVisible(drawer.getByRole("heading", { name: "Short sheet" }))
+})
+
+test("sheet nhiều nấc, nấc thấp: nhô lên bằng bàn phím ảo, bấm tay nắm vẫn lên nấc cao", async ({
+  page,
+}) => {
+  const drawer = await openDrawer(page, "Low stepped sheet")
+  const top = async () => Math.round((await drawer.boundingBox())!.y)
+  const { height } = page.viewportSize()!
+  const field = drawer.getByRole("textbox", { name: "Full name" })
+  const save = drawer.getByRole("button", { name: "Save" })
+  await field.tap()
+  await showKeyboard(page)
+  await expect.poll(top).toBe(height - KEYBOARD - 240)
+  await expectVisible(field)
+  await expectVisible(save)
+  await drawer.getByRole("button", { name: "Expand" }).tap()
+  await expect.poll(top).toBe(69)
+  await settled(drawer)
+  await expect(field).toBeFocused()
+  await expectVisible(field)
+  await expectVisible(save)
+  await showKeyboard(page, 0)
+  await expect.poll(top).toBe(69)
+  await drawer.getByRole("button", { name: "Collapse" }).tap()
+  await expect.poll(top).toBe(height - 240)
 })
 
 test("ô soạn tin ở chân ngăn: gõ và gửi được khi bàn phím ảo đang mở", async ({
@@ -96,7 +128,7 @@ test("Combobox trong ngăn kéo: chạm một lần là mở danh sách, chọn 
 test.describe("điện thoại nằm ngang", () => {
   test.use({ viewport: { width: 844, height: 390 } })
 
-  for (const name of ["Right", "Sheet", "Long top"]) {
+  for (const name of ["Right", "Sheet", "Long top", "Stepped sheet"]) {
     test(`ngăn kéo ${name}: chỗ còn lại ít thì ô đang gõ vẫn thấy đủ`, async ({
       page,
     }) => {

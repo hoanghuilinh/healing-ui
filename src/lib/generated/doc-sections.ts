@@ -5130,6 +5130,18 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Drawer",
     "href": "/docs/components/drawer",
+    "id": "snap-points",
+    "title": "Nhiều nấc cao"
+  },
+  {
+    "page": "Drawer",
+    "href": "/docs/components/drawer",
+    "id": "non-modal",
+    "title": "Không chặn trang"
+  },
+  {
+    "page": "Drawer",
+    "href": "/docs/components/drawer",
     "id": "action-sheet",
     "title": "Action sheet"
   },
@@ -10440,6 +10452,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Slider",
     "href": "/docs/components/slider",
+    "id": "vertical",
+    "title": "Thanh dọc"
+  },
+  {
+    "page": "Slider",
+    "href": "/docs/components/slider",
     "id": "ticks",
     "title": "Vạch chia"
   },
@@ -12320,6 +12338,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/toast",
     "id": "size",
     "title": "Size"
+  },
+  {
+    "page": "Toast",
+    "href": "/docs/components/toast",
+    "id": "promise",
+    "title": "Việc đang chạy"
   },
   {
     "page": "Toast",

@@ -22,6 +22,7 @@
 | label | (không) | `valueLabel` none · bottom · top-floating | Tránh nhầm với nhãn trường (Field). |
 | showTicks | (không) | `ticks` | Thêm cách đặt số vạch. |
 | isDisabled | `disabled` | `disabled` | |
+| (không vẽ) | `orientation="vertical"` | `orientation` horizontal · vertical | Xem "Thanh dọc". |
 | Handle start, Handle end | Thumb | thumb tự sinh theo value | `thumbLabels` đặt tên từng núm; không có thì đọc kèm "range start", "range end" (nhóm chữ `slider`, thay chữ tiếng Anh có sẵn của Base UI). |
 
 ## Khác (có lý do)
@@ -46,3 +47,14 @@ Claude tự duyệt theo A13. Trang so Figma và code (5 hàng, 36 mẫu): https
 ## Khi bị khoá (26/12/2026, Claude tự duyệt theo A13)
 
 - Núm kiểu dot, bóng của núm không đổi khi trỏ vào thanh đang khoá.
+
+## Thanh dọc (26/12/2026, Claude tự duyệt theo A13)
+
+- `orientation="vertical"` như shadcn (Base UI lo phím, kéo và `aria-orientation`). Trước đây truyền vào được nhưng rãnh vẫn nằm ngang. Figma chưa vẽ bản dọc: số đo lấy từ bản ngang xoay lại (rãnh 4 hoặc 8, núm 16 hoặc 24, đoạn tô từ đáy lên).
+- Cao sẵn 160 (shadcn: `min-h-40`), đổi bằng `className="h-…"`; rộng vừa núm nên đặt cạnh nhau được, kể cả trong Field rộng.
+- Nhãn giá trị: `bottom` là chữ sau núm (bên phải, ở giao diện phải sang trái là bên trái), cách 8; `top-floating` là bong bóng ở phía còn lại, cách 10, để tay phải đang kéo không che. Thanh tự chừa bề rộng bằng chữ của hai đầu thang, nên số dài ra khi kéo không đè phần bên cạnh.
+- Trên màn cảm ứng, vuốt dọc trên thanh là kéo núm, trang đứng yên. Trong ngăn kéo cũng vậy (`data-base-ui-swipe-ignore`).
+
+## Khoảng cách nhãn tới núm (26/12/2026, Claude tự duyệt theo A13)
+
+- Đo lại với Figma (.Control handle): chữ dưới núm cách 8, bong bóng cách 10 và cao 28. Code để lệch 1 đến 2 vì vị trí tính từ mép trong của viền núm: chữ cách 10, bong bóng cách 8 và cao 30. Đã sửa, có test.

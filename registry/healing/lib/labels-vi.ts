@@ -186,7 +186,12 @@ const LABELS_VI = {
   },
   "description-list": { empty: "Chưa đặt" },
   dialog: { back: "Quay lại" },
-  drawer: { back: "Quay lại", cancel: "Huỷ" },
+  drawer: {
+    back: "Quay lại",
+    cancel: "Huỷ",
+    expand: "Mở rộng",
+    collapse: "Thu gọn",
+  },
   "editable-heading": { placeholder: "Chưa đặt tên" },
   "event-calendar": {
     day: "Ngày",

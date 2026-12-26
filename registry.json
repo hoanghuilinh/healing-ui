@@ -2751,7 +2751,7 @@
       "name": "slider",
       "type": "registry:ui",
       "title": "Slider",
-      "description": "Thanh trượt một giá trị hoặc khoảng (hai núm): size sm, md; tone brand, neutral, overlay; thumbStyle ring, dot; valueLabel bottom, top-floating; ticks.",
+      "description": "Thanh trượt một giá trị hoặc khoảng (hai núm): ngang hoặc dọc; size sm, md; tone brand, neutral, overlay; thumbStyle ring, dot; valueLabel bottom, top-floating; ticks.",
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -6575,7 +6575,7 @@
       "name": "toast",
       "type": "registry:ui",
       "title": "Toast",
-      "description": "Thông báo tạm thời: Toaster (sonner) và toast() vẽ theo Figma; intent 5, variant filled, dark, light, stroke; size sm, md, lg; hành động, nút X; toast.notification() và NotificationView (Figma Notification: icon nổi bật, avatar, ảnh, tiến độ).",
+      "description": "Thông báo tạm thời: Toaster (sonner) và toast() vẽ theo Figma; intent 5, variant filled, dark, light, stroke; size sm, md, lg; hành động, nút X; toast.promise() và toast.loading() cho việc đang chạy; toast.notification() và NotificationView (Figma Notification: icon nổi bật, avatar, ảnh, tiến độ).",
       "dependencies": ["sonner", "@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
@@ -6586,7 +6586,8 @@
         "@healing/featured-icon",
         "@healing/link",
         "@healing/progress",
-        "@healing/button"
+        "@healing/button",
+        "@healing/spinner"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/toast",
       "files": [

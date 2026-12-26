@@ -19,6 +19,7 @@ import { CloseButton } from "@/registry/healing/ui/close-button"
 import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"
 import { Link } from "@/registry/healing/ui/link"
 import { Progress } from "@/registry/healing/ui/progress"
+import { SpinnerGraphic } from "@/registry/healing/ui/spinner"
 
 // Figma: Toast (13766:2045), 5 intent × 4 style × 3 size. Bảng ánh xạ: docs/mapping/toast.md.
 // Hàng đợi, vị trí, vuốt, dừng khi rê chuột hoặc focus, phím Alt+T: sonner. Giao diện: ToastView dựng theo Figma.
@@ -97,7 +98,7 @@ const SIZE: Record<ToastSize, { box: string; icon: string; title: string; link: 
 // Thẻ nằm sau khi chồng toast đang thu gọn: cao bằng toast trên cùng, nội dung phủ bằng chính màu nền của thẻ, chỉ còn mép thẻ ló ra.
 // Không có phần này thì thông báo cao nằm sau toast thấp sẽ lòi chữ ra dưới toast trên cùng (sonner chỉ ẩn nội dung của toast mặc định của nó).
 const IN_STACK =
-  "relative h-full overflow-clip after:pointer-events-none after:absolute after:inset-px after:rounded-[inherit] after:bg-inherit after:opacity-0 after:transition-opacity after:duration-(--duration-slower) motion-reduce:after:transition-none in-[[data-front=false][data-expanded=false]]:min-h-0 in-[[data-front=false][data-expanded=false]]:after:opacity-100"
+  "relative h-full overflow-clip transition-colors duration-(--duration-normal) motion-reduce:transition-none after:pointer-events-none after:absolute after:inset-px after:rounded-[inherit] after:bg-inherit after:opacity-0 after:transition-opacity after:duration-(--duration-slower) motion-reduce:after:transition-none in-[[data-front=false][data-expanded=false]]:min-h-0 in-[[data-front=false][data-expanded=false]]:after:opacity-100"
 
 type ToastViewProps = Omit<React.ComponentProps<"div">, "title"> & {
   title: React.ReactNode
@@ -111,6 +112,8 @@ type ToastViewProps = Omit<React.ComponentProps<"div">, "title"> & {
   size?: ToastSize
   /** Đổi icon (chỉ nên dùng với neutral); false để ẩn. */
   icon?: React.ReactNode | false
+  /** Việc còn đang chạy: vòng quay thay icon, toast không tự ẩn. */
+  loading?: boolean
   /** Hành động chính (Link): label, onClick hoặc href. */
   action?: ToastAction
   /** Hành động phụ, chỉ ở lg (thường "Bỏ qua"). */
@@ -147,6 +150,7 @@ function ToastView({
   variant = "filled",
   size = "md",
   icon,
+  loading = false,
   action,
   secondaryAction,
   onClose,
@@ -157,7 +161,7 @@ function ToastView({
   const labels = useLabels("toast", LABELS)
   const l = look(intent, variant)
   const s = SIZE[size]
-  const iconNode = icon === false ? null : (icon ?? ICON[intent])
+  const iconNode = loading ? <SpinnerGraphic size="inline" /> : icon === false ? null : (icon ?? ICON[intent])
   const close = onClose ? (
     <CloseButton
       size="3xs"
@@ -175,6 +179,7 @@ function ToastView({
       data-intent={intent}
       data-variant={variant}
       data-size={size}
+      data-loading={loading ? "" : undefined}
       // Vùng của Toaster đã là aria-live polite; lỗi cần đọc ngay nên role alert.
       role={intent === "error" ? "alert" : undefined}
       className={cn("pointer-events-auto flex w-full shadow-xl forced-edge", l.box, s.box, className)}
@@ -232,18 +237,22 @@ type ToastOptions = Omit<ToastViewProps, "title" | "onClose" | keyof React.HTMLA
 type ToastId = string | number
 type ShowOptions = Pick<ExternalToast, "id" | "duration" | "onDismiss" | "onAutoClose"> & { className?: string }
 
-// id nơi dùng đặt → toast đang hiện của id đó. Đóng rồi thì lần gọi sau là một toast mới: sonner gỡ toast theo id 200 ms sau khi đóng, nên hiện
-// lại đúng id ấy trong lúc chờ thì toast mới bị gỡ theo.
+// id của toast (nơi dùng đặt, hoặc tự sinh) → toast đang hiện của id đó. Đóng rồi thì lần gọi sau là một toast mới: sonner gỡ toast theo id
+// 200 ms sau khi đóng, nên hiện lại đúng id ấy trong lúc chờ thì toast mới bị gỡ theo.
 const shown = new Map<ToastId, ToastId>()
+let count = 0
 
 /** Đưa nội dung vào hàng đợi của sonner. close: cho nút X và các hành động trong toast. */
-function show(render: (close: () => void) => React.ReactElement, { id, duration, onDismiss, onAutoClose, className }: ShowOptions): ToastId {
+function show(
+  render: (close: () => void) => React.ReactElement,
+  { id = `toast-${++count}`, duration, onDismiss, onAutoClose, className }: ShowOptions,
+): ToastId {
   const forget = (toastId: ToastId) => {
-    if (id != null && shown.get(id) === toastId) shown.delete(id)
+    if (shown.get(id) === toastId) shown.delete(id)
   }
   const closed = (callback: ShowOptions["onDismiss"]): ShowOptions["onDismiss"] => (item) => {
     forget(item.id)
-    callback?.(id == null ? item : { ...item, id })
+    callback?.({ ...item, id })
   }
   const toastId = sonnerToast.custom(
     (toastId) =>
@@ -254,9 +263,8 @@ function show(render: (close: () => void) => React.ReactElement, { id, duration,
         forget(toastId)
         sonnerToast.dismiss(toastId)
       }),
-    { id: id == null ? undefined : shown.get(id), duration, className, onDismiss: closed(onDismiss), onAutoClose: closed(onAutoClose) },
+    { id: shown.get(id), duration, className, onDismiss: closed(onDismiss), onAutoClose: closed(onAutoClose) },
   )
-  if (id == null) return toastId
   shown.set(id, toastId)
   return id
 }
@@ -276,7 +284,8 @@ function thenClose(action: ToastAction | undefined, close: () => void): ToastAct
 
 /**
  * Hiện một toast. Mặc định tự ẩn sau 5 giây (dừng khi rê chuột hoặc focus);
- * có hành động thì không tự ẩn (WCAG 2.2.1), trừ khi đặt duration. Trả về id để toast.dismiss(id).
+ * có hành động (WCAG 2.2.1) hay đang chạy (loading) thì không tự ẩn, trừ khi đặt duration.
+ * Trả về id: gọi lại với id đó để thay nội dung, toast.dismiss(id) để đóng.
  */
 function toast(title: React.ReactNode, options: ToastOptions = {}) {
   const { id, duration, onDismiss, onAutoClose, closable = true, action, secondaryAction, ...view } = options
@@ -291,7 +300,7 @@ function toast(title: React.ReactNode, options: ToastOptions = {}) {
         onClose={closable ? close : undefined}
       />
     ),
-    { id, duration: duration ?? (action || secondaryAction ? Infinity : 5000), onDismiss, onAutoClose },
+    { id, duration: duration ?? (action || secondaryAction || view.loading ? Infinity : 5000), onDismiss, onAutoClose },
   )
 }
 
@@ -300,6 +309,8 @@ toast.info = ((title, options) => toast(title, { ...options, intent: "informatio
 toast.success = ((title, options) => toast(title, { ...options, intent: "success" })) as IntentShortcut
 toast.warning = ((title, options) => toast(title, { ...options, intent: "warning" })) as IntentShortcut
 toast.error = ((title, options) => toast(title, { ...options, intent: "error" })) as IntentShortcut
+/** Việc đang chạy: vòng quay, không tự ẩn. Xong thì gọi toast.success, toast.error với cùng id; có sẵn promise thì dùng toast.promise. */
+toast.loading = (title: React.ReactNode, options?: Omit<ToastOptions, "loading">) => toast(title, { ...options, loading: true })
 /** Đóng toast có id này; không truyền id là đóng hết. */
 toast.dismiss = (id?: ToastId) => {
   if (id == null) {
@@ -309,6 +320,48 @@ toast.dismiss = (id?: ToastId) => {
   const toastId = shown.get(id) ?? id
   shown.delete(id)
   return sonnerToast.dismiss(toastId)
+}
+
+/** Nội dung của một trạng thái: chỉ tiêu đề, hoặc tiêu đề kèm phần riêng của trạng thái đó (description, action, intent…). */
+type ToastMessage = React.ReactNode | ToastDetails
+type ToastDetails = Omit<ToastOptions, "id" | "loading"> & { title: React.ReactNode }
+
+type ToastPromiseOptions<T> = Omit<ToastOptions, "loading" | "intent" | "icon" | "description" | "action" | "secondaryAction"> & {
+  /** Lúc đang chạy. */
+  loading: ToastMessage
+  /** Lúc xong, đọc được giá trị trả về. Không có thì toast chỉ đóng lại. */
+  success?: ToastMessage | ((value: T) => ToastMessage)
+  /** Lúc hỏng, đọc được lỗi (hoặc Response khi máy chủ trả mã 4xx, 5xx). Bắt buộc: hỏng mà toast chỉ biến mất thì trông như đã xong. */
+  error: ToastMessage | ((reason: unknown) => ToastMessage)
+}
+
+const hasDetails = (message: ToastMessage): message is ToastDetails =>
+  typeof message === "object" && message !== null && "title" in message
+/** fetch không báo lỗi khi máy chủ trả 4xx, 5xx. Response có thể chưa có trong môi trường test của nơi dùng. */
+const isBadResponse = (value: unknown) => typeof Response !== "undefined" && value instanceof Response && !value.ok
+
+/**
+ * Một toast đi theo một việc: đang chạy, rồi xong hoặc hỏng. Người dùng đóng toast lúc đang chạy thì kết quả vẫn hiện, bằng toast mới.
+ * Trả về promise của việc đó: await được giá trị, việc hỏng thì lỗi vẫn ném ra ở nơi await.
+ */
+toast.promise = <T,>(
+  work: PromiseLike<T> | (() => PromiseLike<T>),
+  { loading, success, error, ...options }: ToastPromiseOptions<T>,
+): Promise<T> => {
+  // Bọc lại: hàm ném lỗi trước khi kịp trả promise cũng là việc hỏng.
+  const running = new Promise<T>((resolve) => resolve(typeof work === "function" ? work() : work))
+  const say = (message: ToastMessage, state: ToastOptions) => {
+    const { title, ...own } = hasDetails(message) ? message : { title: message }
+    return toast(title, { ...options, ...state, ...own })
+  }
+  const id = say(loading, { loading: true, duration: Infinity })
+  const fail = (reason: unknown) => say(typeof error === "function" ? error(reason) : error, { id, intent: "error" })
+  running.then((value) => {
+    if (isBadResponse(value)) return fail(value)
+    const message = typeof success === "function" ? success(value) : success
+    return message == null ? toast.dismiss(id) : say(message, { id, intent: "success" })
+  }, fail)
+  return running
 }
 
 // Notification (Figma 1135:618): thẻ thông báo nổi lớn hơn toast, có icon nổi bật, avatar hoặc tiến độ, hai hành động.
@@ -686,4 +739,4 @@ function Toaster({
 }
 
 export { NotificationView, SnackbarView, Toaster, toast, ToastView }
-export type { NotificationIntent, NotificationOptions, NotificationViewProps, SnackbarOptions, SnackbarViewProps, ToasterProps, ToastOptions, ToastViewProps, ToastIntent, ToastVariant, ToastSize, ToastAction }
+export type { NotificationIntent, NotificationOptions, NotificationViewProps, SnackbarOptions, SnackbarViewProps, ToasterProps, ToastMessage, ToastOptions, ToastPromiseOptions, ToastViewProps, ToastIntent, ToastVariant, ToastSize, ToastAction }

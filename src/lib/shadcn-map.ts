@@ -1257,7 +1257,17 @@ export const DRAWER_SHADCN_MAP: readonly ShadcnMapRow[] = [
   [
     "<DrawerSwipeHandle>, showSwipeHandle",
     '<DrawerContent type="sheet" grabber>',
-    "Thanh kéo có sẵn ở type sheet, tắt bằng grabber={false}",
+    "Tay nắm có sẵn ở type sheet và ngăn có snapPoints, tắt bằng grabber={false}",
+  ],
+  [
+    "<Drawer snapPoints={SNAP_POINTS} showSwipeHandle>",
+    '<Drawer side="bottom" snapPoints={SNAP_POINTS}>',
+    "Cùng cách viết nấc; tay nắm là nút đổi nấc. Healing chỉ nhận ở side bottom",
+  ],
+  [
+    "<Drawer modal={false} disablePointerDismissal>",
+    "<Drawer modal={false} disablePointerDismissal>",
+    "Giống: trang phía sau vẫn dùng được, không có lớp phủ",
   ],
   [
     "<DrawerPortal>, <DrawerOverlay>",
@@ -1290,11 +1300,6 @@ export const DRAWER_SHADCN_MAP: readonly ShadcnMapRow[] = [
     '<DrawerContent type="sheet"><DrawerHeader type="centered" />',
     "Tấm trượt trên điện thoại, 5 kiểu phần đầu theo Figma",
   ],
-  [
-    "snapPoints, modal={false}",
-    "(không có)",
-    "Chưa có nấc dừng và ngăn kéo không khoá trang",
-  ],
 ]
 
 export const TOAST_SHADCN_MAP: readonly ShadcnMapRow[] = [
@@ -1325,9 +1330,14 @@ export const TOAST_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ],
   ["toast.close(id)", "toast.dismiss(id)", "Không truyền id thì đóng hết"],
   [
-    "toast.promise, type loading",
-    "(không có)",
-    "Chưa có toast đổi trạng thái theo một việc đang chạy",
+    "toast.promise(work, { loading, success, error })",
+    "toast.promise(work, { loading, success, error })",
+    "Giống; error bắt buộc, mỗi trạng thái nhận thêm { title, action, description }",
+  ],
+  [
+    'toast.add({ type: "loading" }), rồi toast.update(id, …)',
+    "toast.loading(…), rồi toast.success(…, { id })",
+    "Gọi lại cùng id là thay nội dung tại chỗ",
   ],
   [
     "ToastContent, ToastTitle, ToastDescription, ToastAction, ToastClose",
@@ -1407,9 +1417,9 @@ export const SLIDER_SHADCN_MAP: readonly ShadcnMapRow[] = [
     "Mặc định tâm núm nằm đúng giá trị như Figma, hai đầu núm nhô ra nửa núm",
   ],
   [
+    '<Slider orientation="vertical" className="h-40" />',
     '<Slider orientation="vertical" />',
-    "(không có)",
-    "Chưa có thanh dọc",
+    "Giống; cao sẵn 160, đổi bằng className",
   ],
 ]
 

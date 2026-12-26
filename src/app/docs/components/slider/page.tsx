@@ -15,15 +15,16 @@ const PROPS = [
   ["min, max, step, largeStep", "dải và bước; largeStep cho PageUp, PageDown, Shift + mũi tên. max không lớn hơn min (chưa có dữ liệu, mọi món cùng giá) thì thanh khoá, núm ở đầu rãnh", "0, 100, 1, 10"],
   ["size", "sm (rãnh 4, núm 16) · md (rãnh 8, núm 24)", "sm"],
   ["tone", "brand · neutral · overlay (trắng, trên ảnh hoặc video nền tối)", "brand"],
+  ["orientation", "horizontal (rộng hết khung) · vertical (giá trị tăng từ dưới lên, cao 160, đổi bằng className, ví dụ h-64)", "horizontal"],
   ["thumbStyle", "ring (viền 2) · dot (chấm giữa)", "ring"],
-  ["valueLabel", "none · bottom (chữ dưới núm) · top-floating (bong bóng trên núm)", "none"],
+  ["valueLabel", "none · bottom (chữ dưới núm; thanh dọc: bên cạnh núm) · top-floating (bong bóng trên núm; thanh dọc: phía còn lại)", "none"],
   ["ticks", "true: 5 vạch 0, 25, 50, 75, 100%; số: số vạch", "false"],
   ["aria-label, aria-labelledby", "tên của núm; có hai núm thì là tên của cả nhóm", "nhãn của Field"],
   ["thumbLabels", "tên từng núm khi có hai núm", "tên của nhóm"],
   ["getValueText", "chữ đọc cho giá trị (aria-valuetext)", "số đã định dạng; hai núm chưa có tên riêng thì kèm range start, range end"],
   ["formatValueLabel", "chữ hiện của nhãn giá trị (valueLabel bottom, top-floating)", "số đã định dạng"],
   ["format, locale", "Intl.NumberFormat cho số hiển thị và đọc", "locale theo LabelsProvider, rồi en-US"],
-  ["disabled, name, orientation", "như Base UI Slider", ""],
+  ["disabled, name", "như Base UI Slider", ""],
 ] as const
 
 const CODE = `import { Slider } from "@/components/ui/slider"
@@ -51,6 +52,12 @@ const COMPARE: readonly ComparisonItem[] = [
 
 const TONES: readonly SliderTone[] = ["brand", "neutral"]
 
+const CHANNELS = [
+  ["Giọng", 70],
+  ["Nhạc", 35],
+  ["Trống", 50],
+] as const
+
 export default function SliderPage() {
   return (
     <ComponentDoc
@@ -70,6 +77,7 @@ export default function SliderPage() {
           <li>Mỗi núm là một input type=&quot;range&quot; (role slider) có aria-valuenow, aria-valuemin, aria-valuemax; aria-valuetext lấy từ getValueText hoặc số đã định dạng.</li>
           <li>Phím: ← → (và ↑ ↓) một bước; PageUp, PageDown và Shift + mũi tên 10 bước (largeStep); Home, End về min, max.</li>
           <li>Tên: bọc trong Field (FieldLabel nối tên cho núm) hoặc aria-label. Hai núm: thumbLabels đặt tên riêng từng núm (&quot;Giá thấp nhất&quot;, &quot;Giá cao nhất&quot;).</li>
+          <li>Thanh dọc báo aria-orientation=&quot;vertical&quot;; ↑ là tăng, ↓ là giảm. Trên màn cảm ứng, vuốt dọc trên thanh là kéo núm, trang không cuộn theo.</li>
           <li>Bấm vào rãnh để nhảy tới vị trí, không bắt buộc kéo (WCAG 2.5.7). Núm sm 16 px có vùng chạm đệm tới 24 px (2.5.8).</li>
           <li>Nhãn giá trị trên núm là aria-hidden vì đã có aria-valuetext. tone overlay chỉ đặt trên nền tối đủ tương phản 3:1.</li>
         </>
@@ -121,6 +129,30 @@ export default function SliderPage() {
             <div className="flex w-full max-w-(--width-sm) flex-col gap-3xl">
               <Slider valueLabel="bottom" defaultValue={30} aria-label="Độ mờ, nhãn dưới" />
               <Slider valueLabel="top-floating" size="md" defaultValue={70} aria-label="Độ mờ, bong bóng" />
+            </div>
+          </Section>
+
+          <Section level={3} id="vertical" title="Thanh dọc" note="orientation vertical, khi bề ngang hẹp hoặc chiều dọc có nghĩa: âm lượng từng kênh, nhiệt độ, độ cao. Cao 160, đổi bằng className, ví dụ h-64.">
+            <div className="flex flex-wrap items-start justify-center gap-6xl">
+              <div role="group" aria-label="Âm lượng từng kênh" className="flex gap-4xl">
+                {CHANNELS.map(([name, value]) => (
+                  <Field key={name} className="w-auto items-center">
+                    <Slider orientation="vertical" defaultValue={value} />
+                    <FieldLabel>{name}</FieldLabel>
+                  </Field>
+                ))}
+              </div>
+              <Slider
+                orientation="vertical"
+                size="md"
+                valueLabel="bottom"
+                ticks={8}
+                min={16}
+                max={30}
+                defaultValue={22}
+                format={{ style: "unit", unit: "celsius" }}
+                aria-label="Nhiệt độ phòng"
+              />
             </div>
           </Section>
 

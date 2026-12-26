@@ -77,6 +77,34 @@ function ToastTriggers() {
   )
 }
 
+/** Giả lập một việc mất hai giây. Thay bằng lệnh gọi máy chủ của bạn. */
+const exportReport = (online: boolean) =>
+  new Promise<{ name: string }>((resolve, reject) => {
+    setTimeout(() => (online ? resolve({ name: "bao-cao-thang-12.pdf" }) : reject(new Error("offline"))), 2000)
+  })
+
+const run = (online: boolean) => {
+  void toast.promise(exportReport(online), {
+    loading: "Đang xuất báo cáo…",
+    success: (file) => ({ title: `Đã xuất ${file.name}`, action: { label: "Mở tệp" } }),
+    error: { title: "Mất mạng, chưa xuất được", action: { label: "Thử lại", onClick: () => run(true) } },
+  })
+}
+
+/** Một toast đi theo việc xuất báo cáo: đang chạy, xong thì mở tệp, hỏng thì thử lại. */
+function ToastPromiseDemo() {
+  return (
+    <div className="flex flex-wrap gap-md">
+      <Button hierarchy="secondary" onClick={() => run(true)}>
+        Xuất báo cáo
+      </Button>
+      <Button hierarchy="secondary" onClick={() => run(false)}>
+        Xuất khi mất mạng
+      </Button>
+    </div>
+  )
+}
+
 /** Toast vẽ tĩnh cho phần ví dụ (trang server không truyền được hàm onClose). */
 function StaticToast(props: Omit<ToastViewProps, "onClose">) {
   return <ToastView {...props} onClose={() => {}} />
@@ -102,4 +130,4 @@ function DemoAvatar() {
   )
 }
 
-export { DemoAvatar, StaticNotification, StaticSnackbar, StaticToast, ToastTriggers }
+export { DemoAvatar, StaticNotification, StaticSnackbar, StaticToast, ToastPromiseDemo, ToastTriggers }

@@ -259,6 +259,8 @@ export const COMPONENT_LABELS: Readonly<Record<string, readonly LabelRow[]>> = {
   "drawer": [
     ["back","Back","Quay lại","戻る"],
     ["cancel","Cancel","Huỷ","キャンセル"],
+    ["expand","Expand","Mở rộng","広げる"],
+    ["collapse","Collapse","Thu gọn","折りたたむ"],
   ],
   "editable-heading": [
     ["placeholder","Untitled","Chưa đặt tên","無題"],

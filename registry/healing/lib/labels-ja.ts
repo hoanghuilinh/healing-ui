@@ -183,7 +183,12 @@ const LABELS_JA = {
   },
   "description-list": { empty: "未設定" },
   dialog: { back: "戻る" },
-  drawer: { back: "戻る", cancel: "キャンセル" },
+  drawer: {
+    back: "戻る",
+    cancel: "キャンセル",
+    expand: "広げる",
+    collapse: "折りたたむ",
+  },
   "editable-heading": { placeholder: "無題" },
   "event-calendar": {
     day: "日",

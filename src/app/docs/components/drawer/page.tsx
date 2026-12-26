@@ -6,10 +6,12 @@ import { Section } from "@/components/DocSection"
 import {
   DrawerActionSheetDemo,
   DrawerHeaderExtrasDemo,
+  DrawerNonModalDemo,
   DrawerPanelDemo,
   DrawerSheetDemo,
   DrawerSheetHeadersDemo,
   DrawerSheetListDemo,
+  DrawerSnapPointsDemo,
   DrawerStepsDemo,
 } from "@/components/DrawerDemos"
 import { DRAWER_SHADCN_MAP } from "@/lib/shadcn-map"
@@ -35,13 +37,18 @@ export const metadata: Metadata = { title: "Drawer" }
 const PROPS_ROOT = [
   ["side", "right · left · bottom · top; vuốt về phía cạnh này để đóng", "right"],
   ["open, defaultOpen, onOpenChange", "như Base UI Drawer", "false"],
-  ["modal", "true · false · 'trap-focus'", "true"],
+  ["modal", "true (có lớp phủ, chỉ dùng được ngăn) · false (trang phía sau vẫn bấm, cuộn, gõ được; không có lớp phủ) · 'trap-focus' (như false nhưng phím Tab chỉ đi trong ngăn)", "true"],
+  ["disablePointerDismissal", "bấm ra ngoài thì không đóng; hay đi cùng modal bằng false", "false"],
+  ["snapPoints", "các nấc cao, chỉ cho side bottom. Mỗi nấc là số từ 0 đến 1 (phần của màn hình), số lớn hơn 1 (px) hoặc chuỗi '240px', '24rem'", ""],
+  ["defaultSnapPoint", "nấc lúc mở", "nấc đầu của snapPoints"],
+  ["snapPoint, onSnapPointChange", "tự điều khiển nấc đang đứng", ""],
+  ["snapToSequentialPoints", "vuốt nhanh cũng chỉ qua từng nấc một", "false"],
 ] as const
 const PROPS_CONTENT = [
   ["size", "sm 384 · md 448 · lg 576 (cạnh trái, phải)", "md"],
   ["type", "default (dính cạnh) · floating (cách mép 8, bo 16) · sheet (Bottom sheet: bo trên 20, tay nắm, lề 16) · action-sheet (thẻ hành động và nút Cancel tách rời)", "default"],
   ["detent", "type sheet: fit (cao theo nội dung) · large (gần hết màn hình, như iOS)", "fit"],
-  ["grabber", "type sheet: tay nắm trang trí trên đầu", "true"],
+  ["grabber", "tay nắm trên đầu của type sheet và của ngăn có snapPoints; có nhiều nấc thì là nút đổi nấc (tên Expand, Collapse), không thì chỉ để trang trí", "true"],
   ["showCloseButton, closeLabel", "nút X góc trên phải và tên đọc", "true, Close"],
 ] as const
 const PROPS_PARTS = [
@@ -165,6 +172,14 @@ export default function DrawerPage() {
           <li>Nút X là Close button tên &quot;Close&quot; (đổi bằng closeLabel), vùng chạm 24.</li>
           <li>Vuốt để đóng chỉ là cách thêm: luôn có nút X hoặc nút Huỷ (WCAG 2.5.1).</li>
           <li>
+            Nhiều nấc cao: tay nắm là nút, bấm (hoặc Enter, Space) lên nấc kế tiếp, từ nấc cao nhất về nấc thấp nhất; ai không kéo được
+            vẫn dùng đủ các nấc (WCAG 2.5.7).
+          </li>
+          <li>
+            modal bằng false: không có aria-modal, Tab đi tiếp ra trang; Esc và nút X vẫn đóng. Ngăn che mất chỗ đang gõ trên trang thì đặt
+            ngăn ở cạnh khác hoặc cho nấc thấp hơn.
+          </li>
+          <li>
             Slider, bộ chọn màu, dòng vuốt được, vách đổi cỡ đặt trong ngăn vẫn kéo bình thường, ngăn không chạy theo. Phần tử kéo được
             tự viết thì thêm data-base-ui-swipe-ignore (chỉ kéo ngang: giá trị &quot;x&quot;).
           </li>
@@ -209,7 +224,7 @@ export default function DrawerPage() {
           <Section level={3} id="inline" title="Inline" note="Figma type=inline: DrawerPanel nằm cạnh nội dung trang, không lớp phủ, không khoá focus; là aside có tên theo tiêu đề. Màn hẹp hơn 768 px không đủ chỗ cho hai cột: cho khung rộng hết, ẩn nội dung tới khi đóng.">
             <DrawerPanelDemo />
           </Section>
-          <Section level={3} id="sheet" title="Bottom sheet" note="Figma Bottom sheet: side bottom, type sheet. Tay nắm là trang trí; luôn có nút X và chạm nền để đóng (WCAG 2.5.7). detent large cao gần hết màn hình, thân cuộn, chân dính đáy.">
+          <Section level={3} id="sheet" title="Bottom sheet" note="Figma Bottom sheet: side bottom, type sheet. Một chiều cao thì tay nắm chỉ để trang trí; luôn có nút X và chạm nền để đóng. detent large cao gần hết màn hình, thân cuộn, chân dính đáy.">
             <div className="flex flex-wrap gap-md">
               <DrawerSheetDemo label="Sheet fit" />
               <DrawerSheetDemo label="Sheet large" detent="large" />
@@ -231,6 +246,22 @@ export default function DrawerPage() {
           >
             <DrawerSheetListDemo />
           </Section>
+          <Section
+            level={3}
+            id="snap-points"
+            title="Nhiều nấc cao"
+            note="snapPoints (side bottom): mở ở nấc đầu để còn thấy trang phía sau, kéo lên hoặc bấm tay nắm để xem tiếp. Chân luôn nằm ngay đáy màn hình; bàn phím điện thoại mở thì cả sheet nhô lên trên bàn phím. Nấc đầu nên cao hơn phần đầu cộng phần chân để còn thấy nội dung."
+          >
+            <DrawerSnapPointsDemo />
+          </Section>
+          <Section
+            level={3}
+            id="non-modal"
+            title="Không chặn trang"
+            note="modal={false}: trang phía sau vẫn bấm, cuộn, gõ được. Thêm disablePointerDismissal để bấm ra ngoài không đóng ngăn. Hợp với hướng dẫn, trợ lý, chi tiết cần xem cạnh trang; việc cần làm xong mới đi tiếp thì để modal."
+          >
+            <DrawerNonModalDemo />
+          </Section>
           <Section level={3} id="action-sheet" title="Action sheet" note="Figma Action sheet: vài hành động ngắn cho một đối tượng. Mở thì focus mục đầu, mũi tên chuyển mục, Esc hoặc Cancel đóng. Hành động phá huỷ đặt cuối, tone danger; không quá 6 mục.">
             <DrawerActionSheetDemo />
           </Section>
@@ -251,7 +282,7 @@ export default function DrawerPage() {
       shadcnDiff={
         <>
           <li>shadcn có hai component: Sheet (Dialog đặt ở cạnh) và Drawer (Base UI Drawer, vuốt để đóng). Healing gộp thành một Drawer trên Base UI Drawer: mọi cạnh đều vuốt được.</li>
-          <li>Chưa có như shadcn: nấc dừng khi kéo (snapPoints) và ngăn kéo không khoá trang phía sau (modal bằng false).</li>
+          <li>snapPoints: tay nắm là nút bấm được, ở shadcn chỉ để trang trí nên muốn đổi nấc phải kéo. Chỉ dùng cho side bottom, như Bottom sheet trong Figma.</li>
           <li>Thêm size, type floating theo Figma; DrawerBody cuộn riêng giữa header, footer.</li>
         </>
       }
@@ -261,6 +292,7 @@ export default function DrawerPage() {
           <li>breakpoint mobile: tự co, chừa 24 bên trái để thấy nền (không là prop).</li>
           <li>Drawer header showBack, showNumber, showButton, type left-icon là prop onBack, DrawerTitle badge, actions, icon (không phải variant).</li>
           <li>Drawer footer checkbox, toggle, stepper, link-button, information là DrawerFooterLeading với nội dung tuỳ ý (layout end).</li>
+          <li>Nhiều nấc cao, modal bằng false không vẽ riêng trong Figma: vẫn là Bottom sheet và Drawer, chỉ khác phần đang thấy và lớp phủ. Sheet không có lớp phủ thì kẻ mép trên để tách khỏi trang.</li>
           <li>type inline là DrawerPanel riêng: khác vai trò ARIA (aside trong trang, không phải dialog).</li>
           <li>Bottom sheet, Action sheet (set mobile riêng) là type sheet, action-sheet của Drawer. Bottom sheet showProgress, showSearch, showTabs không là prop: đặt Search bar, hoặc Progress, Segmented control bọc lề ngang 16, giữa DrawerHeader và DrawerBody để chúng đứng yên khi nội dung cuộn.</li>
           <li>Bottom sheet header: showDivider là divider, bật khi nội dung đã cuộn. Có nút quay lại thì type large-title cao thêm 4 trong Figma; code giữ nguyên chiều cao để tiêu đề không nhảy khi đổi bước.</li>

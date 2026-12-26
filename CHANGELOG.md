@@ -53,6 +53,15 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
   - Trỏ vào phần khoá không còn đổi màu ở **Color picker** (nút mở), **Color swatch**, **Time slot picker** (nút ngày), **Slider** kiểu `dot`.
   - Ô khoá không còn mờ hai lần: chữ của **Inline field**, nút tăng giảm của **Number input**, thẻ trong **Tag input** và **Combobox** trước đây gần như mất hẳn.
   - Rê chuột vào icon, chữ nằm cạnh ô khoá thì hiện dấu cấm như ở giữa ô, trước đây vẫn là con trỏ gõ chữ: **Password input**, **Input group**, **Color input**, **Combobox**, **Time picker**.
+- **Toast** đi theo một việc đang chạy: `toast.promise(work, { loading, success, error })` hiện một toast từ lúc đang chạy tới lúc xong hoặc hỏng. Có thêm `toast.loading(…)` và prop `loading`.
+  - Mỗi trạng thái nhận chuỗi, hoặc `{ title, description, action, intent… }`, hoặc hàm đọc giá trị trả về hay lỗi. Hàm trả về promise của việc đó nên vẫn `await` được.
+  - id mà `toast()` trả về dùng được để thay nội dung toast đó. Trước đây chỉ id tự đặt mới thay được, dùng id trả về thì hiện thêm một toast nữa.
+- **Slider** dọc: `orientation="vertical"`, giá trị tăng từ dưới lên, cao 160 (đổi bằng `className="h-…"`). Nhãn giá trị nằm cạnh núm.
+  - Thanh ngang: chữ dưới núm và bong bóng trên núm dời 1 đến 2 px cho đúng Figma.
+- **Drawer**: nhiều nấc cao và không chặn trang, như Drawer của shadcn.
+  - `snapPoints={["24rem", 1]}` (cùng `side="bottom"`): mở thấp để còn thấy trang phía sau, kéo lên hoặc bấm tay nắm để xem tiếp. Chân luôn nằm ngay đáy màn hình; bàn phím điện thoại mở thì cả sheet nhô lên trên bàn phím. Tay nắm là nút nên dùng được bằng bàn phím và trình đọc màn hình.
+  - `modal={false}`: trang phía sau vẫn bấm, cuộn, gõ được, không có lớp phủ. Trước đây có `modal={false}` nhưng lớp phủ vẫn che trang.
+  - Kéo ngăn ngược hướng đóng thì mép màn hình không còn hở ra trang phía sau.
 - **Sidebar**: thu gọn, mở rộng bằng Ctrl+B (⌘ B) thì focus đứng yên ở mục đang chọn. Trước đây focus rơi về đầu trang.
 - **Docs**:
   - Nút "Xem mã" ở mỗi ví dụ. Đoạn mã nào cũng đủ import, chép vào là chạy.
