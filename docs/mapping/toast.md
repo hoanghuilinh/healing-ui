@@ -75,7 +75,7 @@ Nguồn: `apps/v4/registry/bases/base/ui` của shadcn (không đổi từ 25/11
 
 `loading` (vòng quay thay icon, không tự ẩn), `toast.loading(title, options)`, `toast.promise(work, { loading, success, error })`.
 
-- Figma không có trạng thái này: vẽ bằng intent neutral, icon thay bằng vòng quay của Button (8993:429278), cùng cỡ và cùng màu với icon của kiểu đó.
+- Figma không thêm biến thể: vẽ bằng intent neutral, icon thay bằng vòng quay của Button (8993:429278), cùng cỡ và cùng màu với icon của kiểu đó; trang Toast có ví dụ từ lúc chạy tới lúc có kết quả (CS-349).
 - Một toast đổi nội dung tại chỗ, không đóng rồi mở toast khác: chỗ đứng trong chồng, focus ở nút X đều giữ nguyên. Màu nền chuyển trong 200 ms; đang bật giảm chuyển động thì đổi ngay.
 - Cách gọi giống Sonner và Base UI Toast. Khác có lý do:
   - `error` bắt buộc (sonner cho bỏ). Hỏng mà toast chỉ biến mất thì trông như đã xong. `success` bỏ được: xong thì toast đóng lại.

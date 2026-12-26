@@ -280,8 +280,8 @@ export default function CalendarPage() {
             lời theo từng ngày.
           </li>
           <li>
-            Figma chưa vẽ cột số tuần và nội dung riêng trong ô ngày. Ô có nội
-            dung bo góc thay vì tròn để đủ chỗ cho hai dòng chữ.
+            weekNumbers là showWeekNumber; dayContent là hàm trả nội dung theo
+            từng ngày, Figma sửa chữ content ở từng ô.
           </li>
         </>
       }

@@ -51,11 +51,11 @@ Nguồn: `apps/v4/registry/bases/base/ui` của shadcn (không đổi từ 25/11
 
 ## Tiêu đề, dòng thêm, bớt, nổi bật, số dòng đầu (26/12/2026, Claude tự duyệt theo A13)
 
-Figma chưa vẽ các phần này. Kiểu lấy theo khung sẵn có và token của hệ thống.
+Kiểu lấy theo khung sẵn có và token của hệ thống. Figma vẽ cùng ngày (CS-349): Code block có `type=horizontal-with-title`, `vertical-with-title`; mỗi dòng là `.Code block line` 20936:104 (`mark` default, added, removed, highlighted).
 
 | shadcn | Code | Ghi chú |
 |---|---|---|
-| `CodeBlockHeader`, `CodeBlockTitle` | `title` | Horizontal: đầu khung nền bg-secondary, kẻ dưới, cao 44 (sm 36). Vertical: đầu khung như dải tab của `CodeBlockTabs`. Khung là `role="figure"` mang tên của tiêu đề. |
+| `CodeBlockHeader`, `CodeBlockTitle` | `title` | Horizontal: đầu khung nền bg-secondary, kẻ dưới, cao 45 (sm 37) kể cả đường kẻ. Vertical: đầu khung như dải tab của `CodeBlockTabs`. Khung là `role="figure"` mang tên của tiêu đề. |
 | `CodeBlockLine variant="added"` | `addedLines` | Nền bg-success-primary, dấu +, thẻ `ins`. |
 | `CodeBlockLine variant="removed"` | `removedLines` | Nền bg-error-primary, dấu −, thẻ `del`; nút chép bỏ các dòng này. |
 | `CodeBlockLine variant="highlighted"` | `highlightedLines` | Nền bg-brand-primary, vạch 2 px border-brand ở mép, thẻ `mark`. |

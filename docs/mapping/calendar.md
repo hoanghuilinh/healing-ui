@@ -53,7 +53,7 @@ Claude tự duyệt theo A13.
 
 ## Số tuần, nội dung riêng trong ô ngày (26/12/2026, Claude tự duyệt theo A13)
 
-Hai phần shadcn có mà Healing còn thiếu. Figma chưa vẽ, nên theo hình của lịch sẵn có.
+Hai phần shadcn có mà Healing còn thiếu, hình theo lịch sẵn có. Figma vẽ cùng ngày (CS-349): `.Date picker calendar` 19019:23156 có `weekNumbers`, `dayContent`; `.Date picker cell` 7365:57922 có `dayContent` và chữ `content`.
 
 - `showWeekNumber`: cột đầu mỗi hàng, Text xs màu text-quaternary như nhãn giờ của Event calendar, tiêu đề cột chỉ để đọc ("Week"). Tuần nằm hẳn ở tháng sau thì mờ và ẩn với trình đọc màn hình như các ngày của nó. Hàm `weekOfYear` nằm ở `lib/time`, đối chiếu với cách đếm khác trên 70 năm không lệch ngày nào.
 - Event calendar dùng chung hàm đó: `weekStartsOn={0}` thì nhãn "Week 41" đếm theo tuần đang vẽ. Trước đây luôn đếm theo ISO, nên ngày Chủ nhật mang số của tuần trước.

@@ -127,10 +127,10 @@ export default function AttachmentPage() {
       }
       figmaDiff={
         <>
-          <li>Figma chưa vẽ trạng thái đang tải lên, tải hỏng cho Prompt attachment; code lấy cách vẽ của File upload item (viền đỏ 2, chữ lỗi, nút thử lại) ở cỡ nhỏ.</li>
+          <li>status processing của Figma là uploading không có progress: cùng một việc đang chạy, chỉ khác đã biết phần trăm hay chưa. percent là progress; processingText, errorText là statusText.</li>
           <li>Figma chọn loại tệp bằng tay ở File type icon; code lấy theo đuôi trong tên tệp, vẫn thay được qua prop icon.</li>
           <li>href, render, onOpen là phần thêm trong code: tệp mở được bằng chuột và bàn phím.</li>
-          <li>showRemove là có hay không onRemove.</li>
+          <li>showRemove, showRetry là có hay không onRemove, onRetry.</li>
         </>
       }
     />

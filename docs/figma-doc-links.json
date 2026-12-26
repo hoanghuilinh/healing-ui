@@ -1,5 +1,5 @@
 {
-  "scannedAt": "2026-12-25T00:51:39.109Z",
+  "scannedAt": "2026-12-26T10:01:31.092Z",
   "note": "Bản chụp link healing-ui.vercel.app/docs/... trong description Figma. Cập nhật từ kết quả `links` của pnpm figma:scan (A9 bước 1). CI kiểm bằng pnpm figma:links.",
   "links": [
     { "id": "43:2412", "name": "Tab", "path": "/docs/components/tabs" },
@@ -483,6 +483,8 @@
     { "id": "18103:404", "name": ".Bottom sheet header", "path": "/docs/components/drawer#sheet-header" },
     { "id": "20875:2570", "name": ".Tree view drop indicator", "path": "/docs/components/tree-view" },
     { "id": "20875:2571", "name": ".Tree view drag preview", "path": "/docs/components/tree-view" },
-    { "id": "20885:726", "name": ".Video caption", "path": "/docs/components/video-player" }
+    { "id": "20885:726", "name": ".Video caption", "path": "/docs/components/video-player" },
+    { "id": "20936:104", "name": ".Code block line", "path": "/docs/components/code-block" },
+    { "id": "20939:794", "name": "Slider (vertical)", "path": "/docs/components/slider" }
   ]
 }

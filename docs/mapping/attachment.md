@@ -11,7 +11,10 @@ Figma Prompt attachment 18365:906. Code `registry/healing/ui/attachment.tsx` (At
 | Remove (Button utility tertiary 3xs) | `onRemove`, `removeLabel` | Tên mặc định "Remove " + tên tệp |
 | type image | `type="image"`, `src` | 56 × 56, bo 12, viền border-image trong; nút gỡ Button utility elevated 4xs ở (32, 4) |
 | showRemove | có hay không `onRemove` | Tệp đã gửi: bỏ onRemove |
-| (không có) | `status`, `progress`, `statusText`, `onRetry`, `retryLabel` | Đang tải lên, tải hỏng: xem mục dưới |
+| status complete · uploading · processing · error (CS-349) | `status` | processing là `status="uploading"` không kèm `progress`; xem mục dưới |
+| percent | `progress` | số 0 đến 100 |
+| processingText, errorText | `statusText` | |
+| showRetry | có hay không `onRetry`, `retryLabel` | Thử lại cũng không được (tệp quá lớn): bỏ onRetry |
 | (không có) | `render`, `onOpen`, `openLabel` | Bấm cả thẻ để mở xem trước: xem mục dưới |
 | (không có) | `href`, `target`, `download` | Tệp đã gửi mở được: tên tệp là liên kết phủ cả thẻ, ảnh có liên kết tên là tên tệp (Activity feed yêu cầu "tệp đính kèm là liên kết có tên tệp") |
 | (danh sách) | `Attachments` | ul có tên (mặc định Attachments), khe 8, xuống dòng |

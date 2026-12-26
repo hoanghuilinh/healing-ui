@@ -21,6 +21,8 @@ import {
 const PHOTO = "/examples/sample-video-poster.jpg"
 const REASON = "File is larger than 10 MB. Choose a smaller file."
 const off = () => {}
+// Máy chủ chưa cho biết tổng dung lượng: 0 chia 0.
+const sent = { loaded: 0, total: 0 }
 
 function Case({ name, children }: { name: string; children: React.ReactNode }) {
   return (
@@ -141,6 +143,30 @@ export default function AttachmentStatesReview() {
             onRemove={off}
           />
           <Attachment name="notes" status="error" />
+        </Attachments>
+      </Case>
+      <Case name="odd progress">
+        <Attachments>
+          <Attachment
+            name="recording.mp4"
+            status="uploading"
+            progress={(sent.loaded / sent.total) * 100}
+            onRemove={off}
+          />
+          <Attachment
+            type="image"
+            name="Panorama of the bay.jpg"
+            src={PHOTO}
+            status="uploading"
+            progress={(sent.loaded / sent.total) * 100}
+            onRemove={off}
+          />
+          <Attachment
+            name="notes.md"
+            status="uploading"
+            progress={104}
+            onRemove={off}
+          />
         </Attachments>
       </Case>
       <Case name="narrow">

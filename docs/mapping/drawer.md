@@ -120,7 +120,7 @@ Nguồn: `apps/v4/registry/bases/base/ui` của shadcn (không đổi từ 25/11
 
 ## Nhiều nấc cao, không chặn trang (26/12/2026, Claude tự duyệt theo A13)
 
-Figma không vẽ riêng: nấc nào cũng là Bottom sheet, chỉ khác phần đang thấy. Hành vi của Base UI Drawer, hình theo Bottom sheet.
+Figma không thêm biến thể cho nấc: nấc nào cũng là Bottom sheet, hạ chiều cao instance là ra nấc thấp. Trang Sheet và trang Drawer có ví dụ (CS-349); sheet không có lớp phủ thì bật `showTopBorder`. Hành vi của Base UI Drawer, hình theo Bottom sheet.
 
 | shadcn | Code | Ghi chú |
 |---|---|---|

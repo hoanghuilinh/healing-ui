@@ -292,7 +292,7 @@ export default function DrawerPage() {
           <li>breakpoint mobile: tự co, chừa 24 bên trái để thấy nền (không là prop).</li>
           <li>Drawer header showBack, showNumber, showButton, type left-icon là prop onBack, DrawerTitle badge, actions, icon (không phải variant).</li>
           <li>Drawer footer checkbox, toggle, stepper, link-button, information là DrawerFooterLeading với nội dung tuỳ ý (layout end).</li>
-          <li>Nhiều nấc cao, modal bằng false không vẽ riêng trong Figma: vẫn là Bottom sheet và Drawer, chỉ khác phần đang thấy và lớp phủ. Sheet không có lớp phủ thì kẻ mép trên để tách khỏi trang.</li>
+          <li>Nhiều nấc cao, modal bằng false không phải biến thể trong Figma: vẫn là Bottom sheet và Drawer, chỉ khác phần đang thấy và lớp phủ. Sheet không có lớp phủ có sẵn viền trên để tách khỏi trang (Figma: showTopBorder).</li>
           <li>type inline là DrawerPanel riêng: khác vai trò ARIA (aside trong trang, không phải dialog).</li>
           <li>Bottom sheet, Action sheet (set mobile riêng) là type sheet, action-sheet của Drawer. Bottom sheet showProgress, showSearch, showTabs không là prop: đặt Search bar, hoặc Progress, Segmented control bọc lề ngang 16, giữa DrawerHeader và DrawerBody để chúng đứng yên khi nội dung cuộn.</li>
           <li>Bottom sheet header: showDivider là divider, bật khi nội dung đã cuộn. Có nút quay lại thì type large-title cao thêm 4 trong Figma; code giữ nguyên chiều cao để tiêu đề không nhảy khi đổi bước.</li>

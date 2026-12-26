@@ -174,7 +174,7 @@ function monthWeeks(month: Date, weekStartsOn: number) {
   )
 }
 
-// Cạnh ô ngày: 40 và 32 như Figma. Có nội dung riêng dưới số (Figma chưa vẽ) thì 48 và 40, đủ hai dòng chữ.
+// Cạnh ô ngày: 40 và 32. Có nội dung riêng dưới số (Figma dayContent) thì 48 và 40, đủ hai dòng chữ.
 const CELL_SIZE = {
   md: "[--cell-size:--spacing(10)]",
   sm: "[--cell-size:--spacing(8)]",

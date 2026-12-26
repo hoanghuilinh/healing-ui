@@ -187,7 +187,7 @@ export default function CodeBlockPage() {
         <>
           <li>Tên Code snippet thành Code block (shadcn, Atlassian cùng gọi Code block).</li>
           <li>Nút phóng to (arrows-expand) không làm sẵn: thêm qua actions khi cần; Show more đã mở hết mã.</li>
-          <li>Đầu khung ghi tên tệp, dòng thêm, bớt, nổi bật chưa có trong Figma: màu lấy từ token success, error, brand của hệ thống.</li>
+          <li>type horizontal-with-title, vertical-with-title không là giá trị riêng: truyền title là khung có đầu. mark của từng .Code block line là addedLines, removedLines, highlightedLines (danh sách số dòng).</li>
         </>
       }
     />

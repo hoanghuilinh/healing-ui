@@ -27,6 +27,7 @@ Menu: cách ô 4, rộng 320 (bằng ô), cao tối đa 224 (xs, sm), 256 (md), 
 | 9 | Nhóm | Group, Label, Separator | .Select menu item type=group-label, separator (thêm 23/12/2026, CS-338) | Giữ của shadcn: SelectLabel Text xs Semibold text-tertiary, SelectSeparator 1 px border-secondary. Figma vẽ theo code. |
 | 10 | Chỉ đọc | | read-only: nền xám, không bóng | Base UI readOnly: menu mở xem được, không đổi được. |
 | 11 | Thanh cuộn | trình duyệt | showScrollBar, thanh vẽ riêng | Thanh cuộn mảnh của trình duyệt (scrollbar-width thin); không vẽ riêng vì khác hệ điều hành. |
+| 12 | Danh sách trống | không có | .Select menu item type=empty (thêm 26/12/2026, CS-349) | Chưa có lựa chọn nào (đang tải, danh sách rỗng): một dòng "No options" text-tertiary, `role="status"`, đổi chữ qua `LabelsProvider`. Figma vẽ theo code. |
 
 ## Prop
 

@@ -255,6 +255,7 @@ export default function ToastPage() {
           <li>showIcon, showActions, showSecondaryAction, showClose, showDescription là có hay không icon, action, secondaryAction, closable, description.</li>
           <li>Notification (1135:618) là toast.notification() và NotificationView; type theo intent, avatar, image, progress. breakpoint mobile là cùng bố cục co theo bề rộng; riêng loại có ảnh đổi sang xếp dọc khi thẻ hẹp hơn 448.</li>
           <li>Snackbar (17018:7843, mobile) là toast.snackbar() và SnackbarView.</li>
+          <li>Việc đang chạy không phải biến thể trong Figma: Toast intent neutral, icon đổi sang vòng quay. Code có sẵn loading, toast.loading, toast.promise.</li>
         </>
       }
     />

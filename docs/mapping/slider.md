@@ -50,7 +50,7 @@ Claude tự duyệt theo A13. Trang so Figma và code (5 hàng, 36 mẫu): https
 
 ## Thanh dọc (26/12/2026, Claude tự duyệt theo A13)
 
-- `orientation="vertical"` như shadcn (Base UI lo phím, kéo và `aria-orientation`). Trước đây truyền vào được nhưng rãnh vẫn nằm ngang. Figma chưa vẽ bản dọc: số đo lấy từ bản ngang xoay lại (rãnh 4 hoặc 8, núm 16 hoặc 24, đoạn tô từ đáy lên).
+- `orientation="vertical"` như shadcn (Base UI lo phím, kéo và `aria-orientation`). Trước đây truyền vào được nhưng rãnh vẫn nằm ngang. Số đo lấy từ bản ngang xoay lại (rãnh 4 hoặc 8, núm 16 hoặc 24, đoạn tô từ đáy lên). Figma vẽ thành set riêng Slider (vertical) 20939:794 (CS-349): 12 biến thể style ring, tone brand; dot, neutral, overlay đổi ở núm và đoạn tô.
 - Cao sẵn 160 (shadcn: `min-h-40`), đổi bằng `className="h-…"`; rộng vừa núm nên đặt cạnh nhau được, kể cả trong Field rộng.
 - Nhãn giá trị: `bottom` là chữ sau núm (bên phải, ở giao diện phải sang trái là bên trái), cách 8; `top-floating` là bong bóng ở phía còn lại, cách 10, để tay phải đang kéo không che. Thanh tự chừa bề rộng bằng chữ của hai đầu thang, nên số dài ra khi kéo không đè phần bên cạnh.
 - Trên màn cảm ứng, vuốt dọc trên thanh là kéo núm, trang đứng yên. Trong ngăn kéo cũng vậy (`data-base-ui-swipe-ignore`).

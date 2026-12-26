@@ -86,6 +86,26 @@ test("attachment: tiến độ có tên và số; chưa biết bao nhiêu thì l
   ).toBeVisible()
 })
 
+test("attachment: chưa chia được phần trăm thì là vòng quay, quá 100 thì dừng ở 100", async ({
+  page,
+}) => {
+  const [file, image, over] = [0, 1, 2].map((i) =>
+    cards(box(page, "odd progress")).nth(i)
+  ) as [Locator, Locator, Locator]
+  await expect(file).toContainText("Uploading...")
+  await expect(file.getByRole("progressbar")).toHaveCount(0)
+  await expect(image.getByRole("progressbar")).toHaveCount(1)
+  await expect(image.getByRole("progressbar")).not.toHaveAttribute(
+    "aria-valuenow"
+  )
+  await expect(image.locator("[data-slot=progress-track]")).toHaveCount(0)
+  await expect(over).toContainText("100%")
+  await expect(over.getByRole("progressbar")).toHaveAttribute(
+    "aria-valuenow",
+    "100"
+  )
+})
+
 test("attachment: số phần trăm ngắn hay dài thì thanh vẫn dài như nhau", async ({
   page,
 }) => {
