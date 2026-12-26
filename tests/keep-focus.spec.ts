@@ -562,6 +562,12 @@ test.describe("những lúc không được chuyển focus", () => {
     await button(page, "Remove two from files").click()
     await expect(button(page, "Remove two from files")).toHaveCount(0)
     expect(await focused(page)).toBe("")
+    // Vừa gỡ một dòng bằng phím rồi chuyển sang chuột: viền focus của lần trước không tính cho lần này.
+    await press(page, "Remove one from files")
+    await expect(button(page, "Remove three from files")).toBeFocused()
+    await button(page, "Close notice").click()
+    await expect(button(page, "Close notice")).toHaveCount(0)
+    expect(await focused(page)).toBe("")
   })
 
   test("dòng tự mất vì dữ liệu tải lại, người dùng chỉ đang đứng ở đó", async ({
