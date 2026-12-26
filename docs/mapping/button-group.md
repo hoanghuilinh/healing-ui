@@ -36,3 +36,7 @@
 ## Lên Stable (17/12/2026)
 
 Trang so Figma và code (4 kiểu icon × sm, md): https://claude.ai/artifact/T9UriwawbFj5XfkSGxq54H. Sửa code: viền nhóm vẽ phía trong như Figma (::after, trước cộng thêm 2 px cao, rộng); md có icon đứng đầu đệm trái 12; ô số (ButtonGroupText) md rộng tối thiểu 44. Claude tự duyệt theo A13.
+
+## Giữ focus (26/12/2026, Claude tự duyệt theo A13)
+
+- Mục vẽ bằng `ButtonRoot`: bấm bằng phím mà mục bị khoá (bước cuối của stepper) thì focus ở lại, mục biến mất thì focus sang điểm dừng gần nhất.

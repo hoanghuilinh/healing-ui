@@ -92,6 +92,7 @@ export default function AvatarPage() {
           <li>AvatarBadge có status là role=&quot;img&quot; với tên trạng thái (&quot;Online&quot;, &quot;Verified&quot;); badge icon và logo cần label, không có label thì ẩn khỏi trình đọc.</li>
           <li>Trạng thái không chỉ dựa vào màu: busy có vạch ngang, away hình trăng khuyết, offline là vòng rỗng.</li>
           <li>Avatar không nhận focus. Bấm được (mở menu tài khoản) thì đặt trong Button hoặc làm trigger của Menu, tên nút là tên người.</li>
+          <li>Nút chỉ có avatar chữ viết tắt: đặt aria-hidden trên Avatar, tên nút viết trong một span sr-only ngay cạnh. Đừng đặt aria-label trên nút: chữ nhìn thấy (&quot;HL&quot;) phải nằm trong tên nút thì người điều khiển bằng giọng nói mới gọi đúng.</li>
         </>
       }
       comparison={<ComparisonList current="avatar" items={COMPARE} />}

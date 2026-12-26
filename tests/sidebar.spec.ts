@@ -67,30 +67,29 @@ test("sidebar: thu gọn thì mục nằm giữa thanh, icon đứng yên suốt
   await page.waitForLoadState("networkidle")
   const nav = page.getByRole("navigation", { name: "Ứng dụng" })
   const trigger = page.locator("section[aria-labelledby=default]").getByRole("button", { name: "Collapse sidebar" })
-  const frames = await trigger.evaluate(
-    (button, nav) =>
-      new Promise<{ width: number; logo: number; item: number; icon: number }[]>((resolve) => {
-        const left = (css: string) =>
-          nav!.querySelector(css)!.getBoundingClientRect().left - nav!.getBoundingClientRect().left
-        const seen: { width: number; logo: number; item: number; icon: number }[] = []
-        const start = performance.now()
-        const step = () => {
-          seen.push({
-            width: nav!.getBoundingClientRect().width,
-            logo: left("[data-slot=sidebar-header] > *"),
-            item: left("[data-slot=sidebar-menu-button]"),
-            icon: left("[data-slot=sidebar-menu-button] svg"),
-          })
-          if (performance.now() - start < 350) requestAnimationFrame(step)
-          else resolve(seen)
-        }
-        ;(button as HTMLElement).click()
-        requestAnimationFrame(step)
-      }),
-    await nav.elementHandle()
-  )
+  const frames = await trigger.evaluate(async (button, nav) => {
+    const left = (css: string) =>
+      nav!.querySelector(css)!.getBoundingClientRect().left - nav!.getBoundingClientRect().left
+    ;(button as HTMLElement).click()
+    // React ghi trạng thái mới trong microtask; lấy ngay các chuyển động rồi tự đặt từng mốc thời gian. Chụp theo khung hình
+    // thì máy bận là lỡ hết lúc đang trượt.
+    await Promise.resolve()
+    const slides = nav!.parentElement!.getAnimations({ subtree: true })
+    return [20, 60, 100, 140, 1000].map((at) => {
+      for (const slide of slides) {
+        slide.pause()
+        slide.currentTime = at
+      }
+      return {
+        width: nav!.getBoundingClientRect().width,
+        logo: left("[data-slot=sidebar-header] > *"),
+        item: left("[data-slot=sidebar-menu-button]"),
+        icon: left("[data-slot=sidebar-menu-button] svg"),
+      }
+    })
+  }, await nav.elementHandle())
   // Có đo được lúc đang trượt, không chỉ đầu và cuối.
-  expect(frames.filter((f) => f.width > 80 && f.width < 270).length).toBeGreaterThan(2)
+  expect(frames.filter((f) => f.width > 68 && f.width < 280)).toHaveLength(4)
   expect(frames.at(-1)!.width).toBe(68)
   // Figma slim: mục 36 từ 16 đến 52, icon 24, logo 22 (lúc mở là 16, 24, 20).
   for (const f of frames) {
@@ -134,6 +133,14 @@ for (const theme of ["light", "dark"] as const) {
 
       const nav = page.getByRole("navigation", { name: `Nền ${surface}`, exact: true })
       expect(await background(nav)).toBe(bar)
+      // Vạch báo còn mục khuất ẩn đi nhờ một mảng cùng màu thanh, nên biến này phải theo nền.
+      expect(await nav.evaluate((el) => {
+        const probe = el.appendChild(document.createElement("i"))
+        probe.style.backgroundColor = "var(--sidebar-bg)"
+        const color = getComputedStyle(probe).backgroundColor
+        probe.remove()
+        return color
+      })).toBe(bar)
       const home = nav.getByRole("link", { name: "Tổng quan" })
       expect(await background(home)).toBe(current)
       await home.hover()
@@ -344,6 +351,7 @@ for (const theme of ["light", "dark"] as const)
     const list = mainNav(page).locator("[data-slot=sidebar-content]")
     const scrollTo = (top: number) => list.evaluate((el, y) => el.scrollTo({ top: y, behavior: "instant" }), top)
     expect(await list.evaluate((el) => el.scrollHeight - el.clientHeight)).toBeGreaterThan(100)
+    await expect(list).toHaveCSS("scrollbar-width", "thin")
     expect(await listEdges(page)).toEqual([bar, line])
     await scrollTo(60)
     expect(await listEdges(page)).toEqual([line, line])
@@ -354,7 +362,12 @@ for (const theme of ["light", "dark"] as const)
   })
 
 test("sidebar điện thoại: nút X cách mép trên 10, mép phải 12 ở mọi bề ngang; bấm thì đóng và trả focus", async ({ page }) => {
-  for (const width of [320, 375, 767]) {
+  for (const [width, theme] of [
+    [320, "light"],
+    [375, "dark"],
+    [767, "light"],
+  ] as const) {
+    await page.emulateMedia({ colorScheme: theme })
     await openView(page, "sidebar-01", width, 800)
     const menu = page.getByRole("button", { name: "Open menu" })
     await menu.click()
@@ -362,6 +375,17 @@ test("sidebar điện thoại: nút X cách mép trên 10, mép phải 12 ở m�
     await expect(async () => {
       expect(await boxOf(close), `${width}`).toEqual({ x: width - 48, y: 10, width: 36, height: 36 })
     }).toPass()
+    // Nút nằm ngoài khung của ngăn kéo: phải thấy được thật. Lệnh click không đủ, nó tự cuộn khung để lộ nút.
+    const seen = await close.evaluate((el) => {
+      const { x, y } = el.getBoundingClientRect()
+      return el.contains(document.elementFromPoint(x + 18, y + 18))
+    })
+    expect(seen, `${width}`).toBe(true)
+    // Đứng trên lớp phủ tối ở cả hai giao diện nên icon luôn sáng.
+    expect(await textColor(close), theme).toBe("rgb(255, 255, 255)")
+    // Chân ngăn kéo: thẻ tài khoản cách đáy 16 (trên máy tính 20).
+    const card = await boxOf(page.getByRole("dialog").locator("[data-slot=sidebar-footer] > :last-child"))
+    expect(800 - card.y - card.height, `${width}`).toBe(16)
     await close.click()
     await expect(page.getByRole("dialog")).toHaveCount(0)
     await expect(menu).toBeFocused()
@@ -440,6 +464,7 @@ test("sidebar: số đếm là Count badge md, vạch ngăn cách hai bên 8, nh
   expect(await boxOf(count)).toMatchObject({ width: 20, height: 20 })
   await expect(count).toHaveCSS("background-color", await token(page, "--color-utility-neutral-100"))
   await expect(count).toHaveCSS("color", await token(page, "--color-utility-neutral-700"))
+  await expect(count).toHaveCSS("font-variant-numeric", "tabular-nums")
 
   await openView(page, "sidebar-03", 1280, 1200)
   const rows = mainNav(page).locator("[data-slot=sidebar-content] li > :is(a, button)")

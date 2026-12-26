@@ -112,3 +112,9 @@ Làm cùng block sidebar-01 đến 06. Đo từng phần của sáu `type`, cả
 - **Số đếm** là Count badge md gray soft như Figma (trước đó cao 20 nhưng khác màu).
 - **Mục là một người** (Nav item có ảnh): thu gọn vẫn thấy ảnh đại diện, chữ và huy hiệu ẩn.
 - `SidebarMenu surface` cho danh sách đứng ngoài Sidebar: cột phụ của bản floating nằm trên nền xám.
+
+**Khác Figma**, giữ như code:
+
+- Bản floating: thẻ luôn rộng 276 (280 trừ 4 lùi mép trái). Figma vẽ 276 khi cột phụ đóng nhưng 280 khi cột mở và ở type workspace; làm theo thì thẻ giật 4 px mỗi lần mở cột.
+- Menu tài khoản không vẽ phím tắt (Figma ghi ⇧⌘P, ⌘,): block chưa có phím đó, vẽ ra mà bấm không chạy thì sai.
+- Vạch báo còn mục khuất, và danh sách giữ ít nhất 160: Figma vẽ hình tĩnh nên không có.

@@ -165,7 +165,7 @@ const SURFACE_BG: Record<SidebarSurface, string> = {
 // Danh sách dài hơn khung: mép còn phần khuất có một vạch 1 px. Hai vạch đứng yên theo khung (attachment scroll), hai miếng che cùng màu nền
 // thanh đi theo nội dung (local), nên cuộn tới đầu, tới cuối thì vạch bị che.
 const SCROLL_EDGES =
-  "bg-[linear-gradient(var(--sidebar-bg)_0_0),linear-gradient(var(--sidebar-bg)_0_0),linear-gradient(var(--color-border-secondary)_0_0),linear-gradient(var(--color-border-secondary)_0_0)] [background-attachment:local,local,scroll,scroll] [background-position:top,bottom,top,bottom] bg-no-repeat [background-size:100%_1px] forced-colors:bg-none"
+  "bg-[linear-gradient(var(--sidebar-bg)_0_0),linear-gradient(var(--sidebar-bg)_0_0),linear-gradient(var(--color-border-secondary)_0_0),linear-gradient(var(--color-border-secondary)_0_0)] [background-attachment:local,local,scroll,scroll] [background-position:top,bottom,top,bottom] bg-no-repeat [background-size:100%_1px]"
 
 /** Nền của thanh đang chứa mục, để mục đổi màu trỏ, màu trang hiện tại cho hợp. Mục đứng ngoài Sidebar là white, trừ khi SidebarMenu có surface. */
 const SurfaceContext = React.createContext<SidebarSurface>("white")
@@ -323,7 +323,7 @@ function SidebarContent({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="sidebar-content"
       className={cn(
         "-mt-xs flex min-h-40 flex-1 flex-col gap-xl overflow-x-hidden overflow-y-auto px-2xl py-xs [scrollbar-width:thin] group-data-collapsed/sidebar:w-(--sidebar-collapsed) group-data-collapsed/sidebar:items-center group-data-collapsed/sidebar:px-xl",
-        "[@media(max-height:40rem)]:min-h-0 [@media(max-height:40rem)]:flex-[1_0_auto] [@media(max-height:40rem)]:overflow-visible",
+        "[@media(max-height:40rem)]:flex-[1_0_auto] [@media(max-height:40rem)]:overflow-visible",
         SCROLL_EDGES,
         className
       )}

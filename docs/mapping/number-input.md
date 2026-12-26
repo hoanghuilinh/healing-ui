@@ -37,3 +37,7 @@ Claude tự duyệt theo A13. Trang so Figma và code (16 hàng, 64 mẫu): http
 
 - Ô lỗi nằm trong Field lỗi giữ viền đỏ khi trỏ vào (trước đổi sang xám); ô bị khoá, chỉ đọc không đổi màu, kể cả nút tăng giảm và đường ngăn.
 - Ô bị khoá mờ 50% một lần: nút tăng giảm và placeholder bên trong giữ màu thường như Figma (26/12/2026; trước đó hai nút vừa mờ vừa đổi sang fg-disabled nên gần như mất hẳn).
+
+## Giữ focus (26/12/2026, Claude tự duyệt theo A13)
+
+- Hai nút tăng giảm vẽ bằng `ButtonRoot`: trình đọc màn hình đứng ở nút, bấm tới `min`, `max` thì nút khoá mà focus không rơi. Bàn phím không dừng ở hai nút này, mũi tên lên xuống trong ô làm cùng việc.

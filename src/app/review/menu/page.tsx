@@ -45,13 +45,13 @@ function SimpleItems() {
   return (
     <>
       <MenuItem>
-        View profile<MenuShortcut>⌘C</MenuShortcut>
+        View profile<MenuShortcut>⇧⌘P</MenuShortcut>
       </MenuItem>
       <MenuItem>
-        Settings<MenuShortcut>⌘C</MenuShortcut>
+        Settings<MenuShortcut>⌘,</MenuShortcut>
       </MenuItem>
       <MenuItem>
-        Keyboard shortcuts<MenuShortcut>⌘C</MenuShortcut>
+        Keyboard shortcuts<MenuShortcut>⌘K</MenuShortcut>
       </MenuItem>
       <MenuSeparator />
       <MenuItem>Team</MenuItem>
@@ -78,7 +78,7 @@ function AdvancedItems() {
       </MenuItem>
       <MenuItem>
         <RefreshIcon />
-        Keyboard shortcuts<MenuShortcut>⌘C</MenuShortcut>
+        Keyboard shortcuts<MenuShortcut>⌘K</MenuShortcut>
       </MenuItem>
       <MenuItem>
         <PenWritingIcon />

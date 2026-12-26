@@ -153,7 +153,7 @@ function PageHeader({
         {photo}
         {row}
         {breadcrumb != null ? (
-          <div className="col-start-1 row-start-1 mb-xl flex min-w-0 self-end pe-md tablet:mb-0 tablet:self-auto tablet:pe-0">
+          <div className="col-start-1 row-start-1 mb-xl flex self-end pe-md tablet:mb-0 tablet:self-auto tablet:pe-0">
             {breadcrumb}
           </div>
         ) : null}
