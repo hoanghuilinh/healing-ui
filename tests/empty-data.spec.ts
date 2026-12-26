@@ -167,8 +167,13 @@ test.describe("biểu đồ có trục", () => {
     const scatter = at(page, "scatter-chart", "one")
     const area = await box(scatter.locator('[data-slot="chart-marks"]'))
     const point = await middle(scatter.locator("[data-mark]"))
-    expect(point.x - area.x).toBeGreaterThan(area.width * 0.3)
-    expect(area.y + area.height - point.y).toBeGreaterThan(area.height * 0.3)
+    for (const share of [
+      (point.x - area.x) / area.width,
+      (point.y - area.y) / area.height,
+    ]) {
+      expect(share).toBeGreaterThan(0.3)
+      expect(share).toBeLessThan(0.7)
+    }
   })
 
   test("điểm hai bên đều trống hiện bằng chấm đúng màu, đúng chỗ", async ({
@@ -192,7 +197,14 @@ test.describe("biểu đồ có trục", () => {
       }
       // Cả chuỗi có một điểm: mỗi chuỗi một chấm. Điểm có nét nối tới thì không có chấm.
       await expect(dots(at(page, chart, "one"))).toHaveCount(2)
-      await expect(dots(at(page, chart, "zero"))).toHaveCount(0)
+      for (const data of ["zero", "none", "blank"])
+        await expect(dots(at(page, chart, data)), data).toHaveCount(0)
+      const before = dots(at(page, `${chart} comparison`, "lone"))
+      await expect(before).toHaveCount(2)
+      await expect(before.first()).toHaveCSS(
+        "fill",
+        await token(page, "--color-chart-neutral")
+      )
     }
     // Combo: chấm của đường có quầng nền, để không chìm vào cột.
     const combo = dots(at(page, "combo-chart", "one"))
@@ -232,6 +244,8 @@ test.describe("biểu đồ HTML và SVG", () => {
     expect(beta.y - alpha.y).toBeGreaterThan(10)
     await expect(dots("blank")).toHaveCount(0)
     expect(await shown("gaps")).toBe(2)
+    // Hai tiêu chí chỉ thành một nét thẳng: chấm luôn hiện để thấy hai đầu.
+    expect(await shown("zero")).toBe(4)
 
     // Alpha có Jan, Feb, Apr, Jun; Beta từ Jan tới May. Chỉ Apr của Alpha đứng một mình.
     await expect(dots("lone")).toHaveCount(9)
@@ -242,6 +256,15 @@ test.describe("biểu đồ HTML và SVG", () => {
     )) as number[]
     // Beta một nét năm điểm; Alpha một nét Jun, Jan, Feb và một điểm lẻ.
     expect(lines.sort()).toEqual([1, 3, 5])
+    // Hai tiêu chí liền nhau cùng thiếu: không để lại nét rỗng.
+    for (const [data, count] of [
+      ["gaps", 2],
+      ["blank", 0],
+    ] as const)
+      await expect(
+        at(page, "radar-chart", data).locator("svg polyline"),
+        data
+      ).toHaveCount(count)
     for (const points of await strokes.evaluateAll((all) =>
       all.map((el) => el.getAttribute("points")!.split(" "))
     ))
@@ -294,7 +317,7 @@ test.describe("biểu đồ HTML và SVG", () => {
     const parts = bar("rest").locator("> *")
     await expect(parts).toHaveCount(1)
     expect((await box(parts)).width).toBe((await box(bar("rest"))).width)
-    for (const data of ["none", "ranges", "zero"])
+    for (const data of ["none", "ranges", "plain", "zero"])
       expect(
         await background(
           at(page, "bullet-chart", data).locator(".forced-track")
@@ -314,6 +337,8 @@ test.describe("biểu đồ HTML và SVG", () => {
       /^40\.00,16\.00 40\.00,16\.00$/
     )
     await expect(chart.locator("polyline")).toHaveCSS("stroke-linecap", "round")
+    // Chấm 6 px: nét 2 px như đường thường thì gần như không thấy.
+    await expect(chart.locator("polyline")).toHaveCSS("stroke-width", "6px")
     await expect(
       at(page, "spark-chart", "flat").locator("polygon")
     ).toHaveCount(1)
@@ -377,7 +402,7 @@ test("Slider không có khoảng để chọn thì khoá, núm ở đầu rãnh;
   await open(page)
   const part = (data: string, slot: string) =>
     at(page, "slider", data).locator(`[data-slot="slider-${slot}"]`)
-  for (const data of ["zero", "same"]) {
+  for (const data of ["zero", "same", "swapped"]) {
     const track = await box(part(data, "track"))
     expect((await box(part(data, "indicator"))).width).toBe(0)
     const thumb = part(data, "thumb").first()

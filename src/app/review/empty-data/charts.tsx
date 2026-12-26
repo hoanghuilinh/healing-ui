@@ -114,6 +114,29 @@ export const CHARTS: Cases = {
   "line-chart": each(ROWS, (data) => (
     <LineChart label="Line" index="m" data={data} config={SERIES} />
   )),
+  // Kỳ so sánh là chuỗi thiếu số.
+  "area-chart comparison": {
+    lone: (
+      <AreaChart
+        label="Area"
+        index="m"
+        data={ROWS.lone!}
+        config={{ b: SERIES.b }}
+        comparison={{ key: "a" }}
+      />
+    ),
+  },
+  "line-chart comparison": {
+    lone: (
+      <LineChart
+        label="Line"
+        index="m"
+        data={ROWS.lone!}
+        config={{ b: SERIES.b }}
+        comparison={{ key: "a" }}
+      />
+    ),
+  },
   "bar-chart": each(ROWS, (data) => (
     <BarChart label="Bar" index="m" data={data} config={SERIES} />
   )),
@@ -340,6 +363,7 @@ export const CHARTS: Cases = {
   "bullet-chart": {
     none: <BulletChart label="Revenue" value={0} target={0} />,
     ranges: <BulletChart label="Revenue" value={0} target={0} ranges={[]} />,
+    plain: <BulletChart label="Revenue" value={4} target={8} ranges={[]} />,
     zero: <BulletChart label="Revenue" value={0} target={0} ranges={[0]} />,
     one: <BulletChart label="Revenue" value={4} target={8} ranges={[10]} />,
   },

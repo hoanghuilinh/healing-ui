@@ -25,6 +25,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
   - **Tour**: phần được giới thiệu chỉ là chữ thì đóng tour xong focus về nút đã mở tour.
   - **Event calendar**: bấm ngày của tháng kế bên thì lịch sang tháng đó và focus vẫn ở ngày vừa bấm.
   - **Search bar**: bấm Cancel (iOS) hay mũi tên quay lại (Android) bằng bàn phím thì focus ở lại khung tìm kiếm.
+  - Block `form-section-02`: gửi lời mời bằng Enter ngay trong ô email thì focus sang nút gửi, cạnh dòng báo đã gửi.
 - **Search bar**: trên Safari, chạm Cancel hay mũi tên quay lại nay xoá chữ và gọi `onCancel`. Trước đây Safari ẩn nút trước khi nút nhận cú chạm, nên thanh đóng lại mà chữ còn nguyên.
 - **Message scroller**: trên Safari, chạm nút về cuối xong thì focus về vùng cuộn như ở Chrome, bấm tiếp phím mũi tên là cuộn được.
 - **Date picker** dạng ngăn kéo, **Rich text editor**, **Tour**, menu của **Resizable** và **Tree view**: khung đang đóng mà người dùng đã bấm sang ô khác thì focus ở lại ô đó. Trước đây focus bị kéo về chỗ cũ.

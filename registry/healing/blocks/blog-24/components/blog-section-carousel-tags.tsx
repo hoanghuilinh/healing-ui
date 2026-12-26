@@ -136,7 +136,7 @@ function BlogPostCard({ post }: { post: BlogPost }) {
 }
 
 const ARROW =
-  "inline-flex size-12 items-center justify-center rounded-full text-fg-quaternary inset-ring inset-ring-(--color-border-secondary) outline-none hover:bg-primary-hover hover:text-fg-quaternary-hover focus-visible:shadow-focus-ring aria-disabled:cursor-default aria-disabled:opacity-50 aria-disabled:hover:bg-transparent tablet:size-14 [&_svg]:size-5 tablet:[&_svg]:size-6"
+  "inline-flex size-12 items-center justify-center rounded-full text-fg-quaternary inset-ring inset-ring-(--color-border-secondary) outline-none hover:bg-primary-hover hover:text-fg-quaternary-hover focus-visible:shadow-focus-ring aria-disabled:cursor-not-allowed aria-disabled:opacity-50 aria-disabled:hover:bg-transparent aria-disabled:hover:text-fg-quaternary tablet:size-14 [&_svg]:size-5 tablet:[&_svg]:size-6"
 
 /** Hai nút mũi tên dưới dải thẻ (Figma button-arrow): tròn 48 (tablet+ 56) viền border-secondary, cách nhau 16 (tablet+ 32). */
 function PostArrows() {

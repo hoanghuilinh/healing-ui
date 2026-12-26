@@ -365,6 +365,7 @@ test.describe("nút biến mất", () => {
       ["bar one", "bar two"],
       ["news one", "news two"],
       ["menu one", "menu two"],
+      ["rail one", "rail two"],
       ["event one", "event two"],
       ["booking one", "booking two"],
     ] as const) {

@@ -65,6 +65,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarProvider,
+  SidebarRailButton,
 } from "@/registry/healing/ui/sidebar"
 import { Switch } from "@/registry/healing/ui/switch"
 import { Tag, TagGroup } from "@/registry/healing/ui/tag"
@@ -576,6 +577,15 @@ function Parts() {
               <SidebarMenuButton onClick={() => drop(id)}>
                 {id}
               </SidebarMenuButton>
+            </SidebarMenuItem>
+          ))}
+        </SidebarMenu>
+        <SidebarMenu aria-label="Shortcuts">
+          {left(["rail one", "rail two"]).map((id) => (
+            <SidebarMenuItem key={id}>
+              <SidebarRailButton icon={<TrashIcon />} onClick={() => drop(id)}>
+                {id}
+              </SidebarRailButton>
             </SidebarMenuItem>
           ))}
         </SidebarMenu>

@@ -301,6 +301,7 @@ export const LISTS: Cases = {
     same: (
       <Slider aria-label="Price" min={50} max={50} defaultValue={[50, 50]} />
     ),
+    swapped: <Slider aria-label="Price" min={50} max={0} defaultValue={50} />,
     none: <Slider aria-label="Price" defaultValue={[]} />,
     "no value": <Slider aria-label="Price" min={20} max={80} value={[]} />,
   },
