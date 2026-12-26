@@ -331,16 +331,16 @@ test("app-header: không tràn ngang; ở 1024 các mục không đè lên nút 
   page,
 }) => {
   for (const name of NAMES) {
+    await open(page, name, 320, 700)
     for (const width of [320, 393, 768, 1023, 1024, 1280]) {
-      await open(page, name, width, 700)
+      await page.setViewportSize({ width, height: 700 })
+      if (width < 1024) await expect(main(page)).toHaveCount(0)
+      else await expect(main(page)).toBeVisible()
       const over = await page.evaluate(
         () => document.documentElement.scrollWidth - innerWidth
       )
       expect(over, `${name} ở ${width}`).toBe(0)
-      if (width < 1024) {
-        await expect(main(page)).toHaveCount(0)
-        continue
-      }
+      if (width < 1024) continue
       // Trong mỗi hàng, phần tử sau bắt đầu ở bên phải phần tử trước.
       const gaps = await header(page)
         .locator(":scope > div > div")
