@@ -470,6 +470,7 @@ const LABELS_VI = {
   sidebar: {
     nav: "Chính",
     open: "Mở menu",
+    close: "Đóng menu",
     collapse: "Thu gọn thanh bên",
     expand: "Mở rộng thanh bên",
   },

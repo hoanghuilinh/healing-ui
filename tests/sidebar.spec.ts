@@ -21,10 +21,10 @@ test("sidebar: rộng 280, mục 36, active, thu gọn 68 có tooltip, nhóm con
   const iconColor = (name: string) =>
     nav.getByRole("link", { name }).locator("svg").first().evaluate((el) => getComputedStyle(el).color)
   expect(await iconColor("Tổng quan")).not.toBe(await iconColor("Hộp thư"))
-  // Figma Footer: đệm dưới 20, không đệm trên.
+  // Figma Footer: đệm dưới 20. Đệm trên 12 là của code: danh sách dài đang cuộn không dính vào chân thanh.
   const footer = nav.locator("[data-slot=sidebar-footer]")
   await expect(footer).toHaveCSS("padding-bottom", "20px")
-  await expect(footer).toHaveCSS("padding-top", "0px")
+  await expect(footer).toHaveCSS("padding-top", "12px")
 
   const sub = nav.getByRole("link", { name: "Website" })
   await sub.click()

@@ -1245,7 +1245,9 @@
         "@healing/tooltip",
         "@healing/media-query",
         "@healing/element",
-        "@healing/tab-stops"
+        "@healing/tab-stops",
+        "@healing/close-button",
+        "@healing/count-badge"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/sidebar",
       "files": [
@@ -3128,6 +3130,475 @@
         },
         {
           "path": "registry/healing/blocks/app-shell-01/components/page-actions.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-01",
+      "type": "registry:block",
+      "title": "Sidebar 01",
+      "description": "Thanh bên một cột: logo, ô tìm mở bảng lệnh (⌘K), sáu mục có nhóm con mở tại chỗ, thẻ dung lượng, thẻ tài khoản có menu đổi tài khoản; trang đang mở tự sáng. Điện thoại: đầu trang có nút mở ngăn kéo.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/badge",
+        "@healing/button",
+        "@healing/button-utility",
+        "@healing/close-button",
+        "@healing/collapsible",
+        "@healing/command-menu",
+        "@healing/icon-button",
+        "@healing/kbd",
+        "@healing/link",
+        "@healing/menu",
+        "@healing/meter",
+        "@healing/sidebar",
+        "@healing/skip-link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/sidebar#sidebar-01",
+      "files": [
+        {
+          "path": "registry/healing/blocks/sidebar-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/sidebar-01/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-01/components/app-search.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-01/components/nav-items.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-01/components/use-current-path.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-01/components/sample-page.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-01/components/sidebar-mobile-bar.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-01/components/brand-link.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-01/components/sidebar-simple.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-01/components/account-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-01/components/sidebar-nav.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-card-01/components/storage-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-card-01/components/featured-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-card-01",
+      "type": "registry:block",
+      "title": "Sidebar card 01",
+      "description": "Thẻ nổi bật ở chân thanh bên, báo dung lượng sắp hết: thanh đo, hai liên kết, nút X đóng thẻ.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/close-button",
+        "@healing/link",
+        "@healing/meter"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/sidebar-card#sidebar-card-01",
+      "files": [
+        {
+          "path": "registry/healing/blocks/sidebar-card-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/sidebar-card-01/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-card-01/components/storage-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-card-01/components/featured-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-card-02",
+      "type": "registry:block",
+      "title": "Sidebar card 02",
+      "description": "Thẻ giới thiệu tính năng mới bằng một video ngắn phát ngay trong thẻ.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/close-button",
+        "@healing/link",
+        "@healing/video-player"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/sidebar-card#sidebar-card-02",
+      "files": [
+        {
+          "path": "registry/healing/blocks/sidebar-card-02/page.tsx",
+          "type": "registry:page",
+          "target": "app/sidebar-card-02/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-card-02/components/release-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-card-01/components/featured-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-card-03",
+      "type": "registry:block",
+      "title": "Sidebar card 03",
+      "description": "Thẻ báo số ghế đã dùng bằng vòng tiến độ, liên kết mua thêm.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/close-button",
+        "@healing/link",
+        "@healing/progress"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/sidebar-card#sidebar-card-03",
+      "files": [
+        {
+          "path": "registry/healing/blocks/sidebar-card-03/page.tsx",
+          "type": "registry:page",
+          "target": "app/sidebar-card-03/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-card-03/components/seats-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-card-01/components/featured-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-card-04",
+      "type": "registry:block",
+      "title": "Sidebar card 04",
+      "description": "Thẻ hỏi về cookie: từ chối hoặc đồng ý hết; bấm X cũng là từ chối.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/close-button",
+        "@healing/featured-icon",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/sidebar-card#sidebar-card-04",
+      "files": [
+        {
+          "path": "registry/healing/blocks/sidebar-card-04/page.tsx",
+          "type": "registry:page",
+          "target": "app/sidebar-card-04/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-card-04/components/cookie-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-card-01/components/featured-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-card-05",
+      "type": "registry:block",
+      "title": "Sidebar card 05",
+      "description": "Thẻ dự án gần đây: chấm màu, tên, mũi tên, liên kết xem tất cả.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/close-button",
+        "@healing/dot",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/sidebar-card#sidebar-card-05",
+      "files": [
+        {
+          "path": "registry/healing/blocks/sidebar-card-05/page.tsx",
+          "type": "registry:page",
+          "target": "app/sidebar-card-05/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-card-05/components/projects-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-card-01/components/featured-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-card-06",
+      "type": "registry:block",
+      "title": "Sidebar card 06",
+      "description": "Thẻ mời bạn: ô liên kết chỉ đọc và nút chép, báo đã chép hoặc không chép được.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/close-button",
+        "@healing/featured-icon",
+        "@healing/icon-button",
+        "@healing/input",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/sidebar-card#sidebar-card-06",
+      "files": [
+        {
+          "path": "registry/healing/blocks/sidebar-card-06/page.tsx",
+          "type": "registry:page",
+          "target": "app/sidebar-card-06/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-card-06/components/referral-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-card-01/components/featured-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-card-07",
+      "type": "registry:block",
+      "title": "Sidebar card 07",
+      "description": "Thẻ các bước bắt đầu: số bước đã xong, thanh tiến độ, danh sách việc, nút làm tiếp.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/close-button",
+        "@healing/link",
+        "@healing/progress"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/sidebar-card#sidebar-card-07",
+      "files": [
+        {
+          "path": "registry/healing/blocks/sidebar-card-07/page.tsx",
+          "type": "registry:page",
+          "target": "app/sidebar-card-07/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-card-07/components/onboarding-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-card-01/components/featured-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-card-08",
+      "type": "registry:block",
+      "title": "Sidebar card 08",
+      "description": "Thẻ mời nâng cấp gói: nhãn giảm giá, một câu lợi ích, nút chính.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge",
+        "@healing/button",
+        "@healing/close-button",
+        "@healing/featured-icon",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/sidebar-card#sidebar-card-08",
+      "files": [
+        {
+          "path": "registry/healing/blocks/sidebar-card-08/page.tsx",
+          "type": "registry:page",
+          "target": "app/sidebar-card-08/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-card-08/components/upgrade-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-card-01/components/featured-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-card-09",
+      "type": "registry:block",
+      "title": "Sidebar card 09",
+      "description": "Thẻ gặp bộ phận hỗ trợ: trạng thái trực tuyến, thời gian trả lời, nút mở khung chat.",
+      "dependencies": ["@healing-icons/react"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/badge",
+        "@healing/button",
+        "@healing/close-button",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/sidebar-card#sidebar-card-09",
+      "files": [
+        {
+          "path": "registry/healing/blocks/sidebar-card-09/page.tsx",
+          "type": "registry:page",
+          "target": "app/sidebar-card-09/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-card-09/components/support-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-card-01/components/featured-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-card-10",
+      "type": "registry:block",
+      "title": "Sidebar card 10",
+      "description": "Thẻ cuộc gọi đang diễn ra: nhóm avatar, số người còn lại, nút mời thêm, liên kết vào cuộc gọi.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/avatar-group",
+        "@healing/badge",
+        "@healing/close-button",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/sidebar-card#sidebar-card-10",
+      "files": [
+        {
+          "path": "registry/healing/blocks/sidebar-card-10/page.tsx",
+          "type": "registry:page",
+          "target": "app/sidebar-card-10/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-card-10/components/event-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-card-01/components/featured-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-card-11",
+      "type": "registry:block",
+      "title": "Sidebar card 11",
+      "description": "Thẻ tin nhắn mới: avatar, người gửi, giờ, nội dung; đánh dấu đã đọc hoặc trả lời.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/avatar",
+        "@healing/close-button",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/sidebar-card#sidebar-card-11",
+      "files": [
+        {
+          "path": "registry/healing/blocks/sidebar-card-11/page.tsx",
+          "type": "registry:page",
+          "target": "app/sidebar-card-11/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-card-11/components/message-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-card-01/components/featured-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-card-12",
+      "type": "registry:block",
+      "title": "Sidebar card 12",
+      "description": "Thẻ số ngày dùng thử còn lại: thanh đo, nút chọn gói.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/close-button",
+        "@healing/link",
+        "@healing/meter"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/sidebar-card#sidebar-card-12",
+      "files": [
+        {
+          "path": "registry/healing/blocks/sidebar-card-12/page.tsx",
+          "type": "registry:page",
+          "target": "app/sidebar-card-12/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-card-12/components/trial-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-card-01/components/featured-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-card-13",
+      "type": "registry:block",
+      "title": "Sidebar card 13",
+      "description": "Thẻ tải ứng dụng bằng mã QR quét được, nút mở cùng địa chỉ cho người đang cầm điện thoại.",
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/button",
+        "@healing/close-button",
+        "@healing/link"
+      ],
+      "docs": "Docs: https://healing-ui.vercel.app/blocks/sidebar-card#sidebar-card-13",
+      "files": [
+        {
+          "path": "registry/healing/blocks/sidebar-card-13/page.tsx",
+          "type": "registry:page",
+          "target": "app/sidebar-card-13/page.tsx"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-card-13/components/qr-code-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/sidebar-card-01/components/featured-card.tsx",
           "type": "registry:component"
         }
       ]

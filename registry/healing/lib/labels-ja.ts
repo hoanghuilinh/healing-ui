@@ -469,6 +469,7 @@ const LABELS_JA = {
   sidebar: {
     nav: "メイン",
     open: "メニューを開く",
+    close: "メニューを閉じる",
     collapse: "サイドバーを折りたたむ",
     expand: "サイドバーを展開",
   },
