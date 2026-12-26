@@ -84,6 +84,8 @@ const LABELS_JA = {
     year: "年",
     withEvents: (date: string) => `${date}、予定あり`,
     selected: (date: string) => `${date}、選択中`,
+    week: "週",
+    weekNumber: (week: number) => `第${week}週`,
     selectEnd: "終了日を選択",
   },
   carousel: {

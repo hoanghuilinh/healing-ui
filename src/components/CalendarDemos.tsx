@@ -65,6 +65,64 @@ export function CalendarRangeDemo() {
   )
 }
 
+export function CalendarWeekNumbersDemo() {
+  const [date, setDate] = React.useState<Date | undefined>(new Date(2026, 9, 8))
+  return (
+    <Calendar showWeekNumber selected={date} onSelect={setDate} today={TODAY} />
+  )
+}
+
+// Giá một đêm, tính bằng nghìn đồng: đêm thứ sáu, thứ bảy đắt hơn.
+const nightPrice = (d: Date) =>
+  d.getDay() === 5 || d.getDay() === 6 ? 1200 : 850
+const soldOut = (d: Date) =>
+  d.getMonth() === 9 && d.getDate() >= 20 && d.getDate() <= 22
+
+function nightsOf({ from, to }: DateRange) {
+  const nights: Date[] = []
+  if (!from || !to) return nights
+  for (let d = from; d < to;) {
+    nights.push(d)
+    d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1)
+  }
+  return nights
+}
+
+export function CalendarPricesDemo() {
+  const [range, setRange] = React.useState<DateRange>({
+    from: new Date(2026, 9, 8),
+    to: new Date(2026, 9, 11),
+  })
+  const nights = nightsOf(range)
+  const total = nights.reduce((sum, night) => sum + nightPrice(night), 0)
+
+  return (
+    <div className="flex flex-col gap-xl">
+      <Calendar
+        mode="range"
+        selected={range}
+        onSelect={setRange}
+        today={new Date(2026, 9, 1)}
+        disabled={soldOut}
+        dayContent={(d) => {
+          if (soldOut(d)) return "Hết"
+          const price = nightPrice(d)
+          return price < 1000
+            ? `${price}k`
+            : `${(price / 1000).toLocaleString("vi-VN")}tr`
+        }}
+      />
+      <p className="text-sm text-tertiary" aria-live="polite">
+        {!nights.length
+          ? "Chọn ngày nhận và ngày trả phòng"
+          : nights.some(soldOut)
+            ? "Có đêm đã hết phòng, chọn khoảng khác"
+            : `${nights.length} đêm: ${(total * 1000).toLocaleString("vi-VN")} đồng`}
+      </p>
+    </div>
+  )
+}
+
 export function CalendarEventsDemo() {
   const [date, setDate] = React.useState<Date | undefined>(new Date(2026, 9, 8))
   return (

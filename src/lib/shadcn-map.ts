@@ -2148,11 +2148,20 @@ export const CALENDAR_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ["(không có)", 'size="sm"', "Ô 32 cho lịch nhỏ trong panel (Figma size sm)"],
   ["(không có)", "hasEvent · header", "Chấm sự kiện, header tĩnh"],
   [
-    "components={{ DayButton }}, <CalendarDayButton>",
-    "hasEvent={(d) => …}",
-    "Chưa có nội dung riêng trong ô ngày, chỉ có chấm sự kiện",
+    "components={{ DayButton: … <CalendarDayButton>{children}<span>$100</span></CalendarDayButton> }}",
+    'dayContent={(d) => "$100"}',
+    "Chỉ viết phần thêm vào; ô tự cao lên, trạng thái, phím và tên đọc của nút ngày giữ nguyên",
   ],
-  ["showWeekNumber", "(không có)", "Chưa có cột số tuần"],
+  [
+    "showWeekNumber",
+    "showWeekNumber",
+    "Giống; tuần bắt đầu Thứ hai theo ISO 8601, Chủ nhật theo kiểu Mỹ",
+  ],
+  [
+    'className="[--cell-size:--spacing(12)]"',
+    'className="[--cell-size:--spacing(12)]"',
+    "Giống; khung hẹp hơn thì ô tự co lại",
+  ],
 ]
 
 export const DATE_PICKER_SHADCN_MAP: readonly ShadcnMapRow[] = [

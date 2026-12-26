@@ -61,3 +61,9 @@ Claude tự duyệt theo A13. Đo trên Figma: single 506 + 34 vùng an toàn, m
 
 - `presets={[]}` như `false`: trước đây còn một cột trống bên trái lịch.
 - Ngày không còn giờ nào (`times` trả về mảng rỗng): câu "No times available" (`role="status"`) nằm dưới tiêu đề Available times, ở màn hẹp thì thay ô chọn giờ. Trước đây chỉ có một cột trống, người dùng tưởng đang tải.
+
+## Số tuần, nội dung riêng trong ô ngày (26/12/2026, Claude tự duyệt theo A13)
+
+- `showWeekNumber`, `dayContent` nhận như Calendar và chuyển thẳng xuống mọi tháng, cả dropdown, modal, sheet (lý do và cách trình bày: calendar.md).
+- Khung nổi rộng theo tháng (`--cell-size` nhân số cột), không còn bề rộng cố định: có số tuần thì mỗi tháng thêm một cột, có nội dung thì ô rộng 48. Không có hai prop này thì khung vẫn đúng 328 và 808 như Figma.
+- Đo ở 1280, 800, 375, 320 px: không khung nào tràn; màn hẹp thì ô co lại, 320 px còn 30 đến 36 px mỗi ô.

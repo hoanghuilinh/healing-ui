@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test"
 
+import { hydrated } from "./hydrated"
+
 // Event calendar: ô tháng theo Figma (183×157 ở 1280), chip, +N more, agenda, bố cục mobile.
 
 test("event calendar: lưới tháng desktop", async ({ page }) => {
@@ -64,6 +66,25 @@ test("event calendar: bấm ngày của tháng kế bên bằng phím thì sang 
       "aria-pressed",
       "true"
     )
+  }
+})
+
+test("event calendar: số tuần tính theo ngày đầu tuần của lịch", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 1100 })
+  await page.goto("/docs/components/event-calendar")
+  await hydrated(page)
+  // 1/11/2026 là Chủ nhật: tuần từ thứ Hai thì còn ở tuần 44, tuần từ Chủ nhật thì mở đầu tuần 45.
+  for (const [cal, week] of [
+    [page.locator('[data-slot="event-calendar"]').first(), "Week 44"],
+    [page.locator('section[aria-labelledby="week-start"]'), "Week 45"],
+  ] as const) {
+    await cal.getByRole("button", { name: "Next month" }).click()
+    await expect(
+      cal.getByRole("heading", { name: "November 2026" })
+    ).toBeVisible()
+    await expect(cal.getByText(week)).toBeVisible()
   }
 })
 

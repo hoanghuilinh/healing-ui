@@ -9,6 +9,7 @@ import {
 } from "@healing-icons/react"
 
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
+import { weekOfYear } from "@/registry/healing/lib/time"
 import {
   ANY_DAY,
   readToday,
@@ -215,15 +216,6 @@ const addDays = (d: Date, n: number) =>
   new Date(d.getFullYear(), d.getMonth(), d.getDate() + n)
 const sameDay = (a: Date, b: Date) => a.toDateString() === b.toDateString()
 const dayKey = (d: Date) => d.toDateString()
-
-/** Số tuần ISO 8601 (Figma badge "Week 41"). */
-function isoWeek(d: Date) {
-  const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()))
-  const day = t.getUTCDay() || 7
-  t.setUTCDate(t.getUTCDate() + 4 - day)
-  const yearStart = new Date(Date.UTC(t.getUTCFullYear(), 0, 1))
-  return Math.ceil(((t.getTime() - yearStart.getTime()) / 86400000 + 1) / 7)
-}
 
 type EventCalendarProps = {
   events: readonly CalendarEvent[]
@@ -439,10 +431,14 @@ function EventCalendar({
         : view === "day"
           ? fmt.weekday.format(date)
           : labels.from(fmt.date.format(date))
-  const weekNumber =
-    view === "month"
-      ? isoWeek(today && today >= first && today <= last ? today : first)
-      : isoWeek(date)
+  const weekNumber = weekOfYear(
+    view !== "month"
+      ? date
+      : today && today >= first && today <= last
+        ? today
+        : first,
+    weekStartsOn
+  )
 
   const chip = (e: CalendarEvent, outside = false) => {
     const color = e.color ?? "gray"

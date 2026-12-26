@@ -87,6 +87,8 @@ const LABELS_VI = {
     year: "Năm",
     withEvents: (date: string) => `${date}, có sự kiện`,
     selected: (date: string) => `${date}, đang chọn`,
+    week: "Tuần",
+    weekNumber: (week: number) => `Tuần ${week}`,
     selectEnd: "Chọn ngày kết thúc",
   },
   carousel: {

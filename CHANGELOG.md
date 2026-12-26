@@ -56,6 +56,11 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 - **Toast** đi theo một việc đang chạy: `toast.promise(work, { loading, success, error })` hiện một toast từ lúc đang chạy tới lúc xong hoặc hỏng. Có thêm `toast.loading(…)` và prop `loading`.
   - Mỗi trạng thái nhận chuỗi, hoặc `{ title, description, action, intent… }`, hoặc hàm đọc giá trị trả về hay lỗi. Hàm trả về promise của việc đó nên vẫn `await` được.
   - id mà `toast()` trả về dùng được để thay nội dung toast đó. Trước đây chỉ id tự đặt mới thay được, dùng id trả về thì hiện thêm một toast nữa.
+- **Calendar**, **Date picker** có cột số tuần và nội dung riêng trong ô ngày.
+  - `dayContent={(date) => "850k"}`: giá từng đêm, số chỗ còn lại dưới số ngày. Ô tự cao lên (48, cỡ sm 40), ngày đang chọn thì chữ đổi màu theo nền, trình đọc màn hình nghe sau tên ngày.
+  - `showWeekNumber`: tuần bắt đầu Thứ hai đánh số theo ISO 8601, bắt đầu Chủ nhật theo kiểu Mỹ.
+  - Cỡ ô khác thì đổi biến `--cell-size`: `className="[--cell-size:3.5rem]"`, như shadcn.
+  - **Event calendar** với `weekStartsOn={0}`: số tuần trên nhãn "Week 41" nay theo đúng tuần đang hiện; trước đây ngày Chủ nhật mang số của tuần trước.
 - **Slider** dọc: `orientation="vertical"`, giá trị tăng từ dưới lên, cao 160 (đổi bằng `className="h-…"`). Nhãn giá trị nằm cạnh núm.
   - Thanh ngang: chữ dưới núm và bong bóng trên núm dời 1 đến 2 px cho đúng Figma.
 - **Drawer**: nhiều nấc cao và không chặn trang, như Drawer của shadcn.

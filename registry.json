@@ -1554,7 +1554,7 @@
       "name": "calendar",
       "type": "registry:ui",
       "title": "Calendar",
-      "description": "Lưới chọn ngày theo tháng (một ngày, nhiều ngày rời hoặc khoảng ngày; một hay nhiều tháng), phím theo APG; tự dựng, không thêm thư viện lịch.",
+      "description": "Lưới chọn ngày theo tháng (một ngày, nhiều ngày rời hoặc khoảng ngày; một hay nhiều tháng), có cột số tuần, nội dung riêng trong ô ngày (giá phòng, số chỗ còn lại), phím theo APG; tự dựng, không thêm thư viện lịch.",
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -1704,7 +1704,8 @@
         "@healing/icon-button",
         "@healing/popover",
         "@healing/segmented-control",
-        "@healing/today"
+        "@healing/today",
+        "@healing/time"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/event-calendar",
       "files": [

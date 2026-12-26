@@ -19,6 +19,9 @@ Claude tự duyệt theo A13 (21/12/2026). Nguồn: Figma .Date picker calendar 
 | `locale` (date-fns) | | `locale` chuỗi Intl; mặc định theo LabelsProvider, rồi en-US | Không cần date-fns. Thứ, tháng, thứ tự năm tháng theo ngôn ngữ (ja, zh: năm trước) |
 | (không có) | hôm nay: nền bg-secondary, viền border-brand | `today` (mặc định ngày trên máy người xem, qua nửa đêm thì đổi) | Prop để demo, test cố định ngày. HTML từ máy chủ chưa biết hôm nay: lịch có tháng truyền vào thì đủ số ngày, chỉ thiếu viền hôm nay; không có thì khung trống đúng cỡ |
 | (không có) | showActiveDot (chấm sự kiện) | `hasEvent: (date) => boolean` | Chấm 5; tên ngày đọc thêm "has events" |
+| `components={{ DayButton }}`, `<CalendarDayButton>` | | `dayContent: (date) => ReactNode` | Một dòng Text xs dưới số ngày; nơi dùng chỉ viết phần thêm vào, nút ngày giữ nguyên trạng thái, phím, tên đọc |
+| `showWeekNumber` | | `showWeekNumber` | Thứ hai: ISO 8601 · Chủ nhật: kiểu Mỹ (tuần có ngày 1/1 là tuần 1) |
+| `[--cell-size:--spacing(12)]` | ô 40 · 32 | Giống: biến `--cell-size` | Bề rộng tháng bằng cỡ ô nhân số cột |
 | (không có) | header interactive · static | `header` mặc định interactive | static: chỉ tên tháng, md semibold |
 | [A11y] | grid, columnheader có abbr, gridcell aria-selected, aria-current=date; mũi tên, PageUp/Down, Shift, Home/End; một ô tabindex 0 | Giống | Tiêu đề tháng ẩn (aria-live polite) làm tên lưới |
 
@@ -47,3 +50,14 @@ Claude tự duyệt theo A13.
 - Ô ngày rộng một phần bảy tháng (40 và 32 như Figma khi đủ chỗ), khung hẹp hơn thì co lại mà vẫn tròn. Trước đó ô cứng 40: Date picker trên màn 320 px bị cắt mất cột Chủ nhật và nút tháng sau, không cuộn tới được.
 - Nhiều tháng cạnh nhau không đủ chỗ thì xếp dọc, như shadcn.
 - `tests/reflow.spec.ts` mở mọi khung nổi của trang docs ở 320 px, báo khung ra ngoài màn và chữ bị cắt.
+
+## Số tuần, nội dung riêng trong ô ngày (26/12/2026, Claude tự duyệt theo A13)
+
+Hai phần shadcn có mà Healing còn thiếu. Figma chưa vẽ, nên theo hình của lịch sẵn có.
+
+- `showWeekNumber`: cột đầu mỗi hàng, Text xs màu text-quaternary như nhãn giờ của Event calendar, tiêu đề cột chỉ để đọc ("Week"). Tuần nằm hẳn ở tháng sau thì mờ và ẩn với trình đọc màn hình như các ngày của nó. Hàm `weekOfYear` nằm ở `lib/time`, đối chiếu với cách đếm khác trên 70 năm không lệch ngày nào.
+- Event calendar dùng chung hàm đó: `weekStartsOn={0}` thì nhãn "Week 41" đếm theo tuần đang vẽ. Trước đây luôn đếm theo ISO, nên ngày Chủ nhật mang số của tuần trước.
+- `dayContent`: ô 48 (sm 40), bo 10 thay vì tròn vì chữ hai dòng không vừa hình tròn; dải khoảng ngày bo cùng góc. Mọi ô chừa sẵn một dòng nên số ngày thẳng hàng cả khi ngày đó không có nội dung. Chấm sự kiện chuyển lên góc trên.
+- Ngày đang chọn: nội dung theo màu chữ trên nền brand, kể cả chữ nơi dùng tự tô màu (chữ xanh lá trên nền brand không đọc được).
+- Tên đọc: tên ngày, trạng thái, rồi tới nội dung. Vì vậy nút không còn `aria-label` mà ghép từ chữ ẩn và nội dung.
+- Date picker truyền cả hai xuống lịch; khung nổi, hai lịch của khoảng ngày và sheet tự rộng theo.
