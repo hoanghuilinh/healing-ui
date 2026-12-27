@@ -150,6 +150,8 @@ import {
   QuestionnaireTitle,
 } from "@/registry/healing/ui/questionnaire"
 import { RatingScale } from "@/registry/healing/ui/rating"
+import { ResourceSchedule } from "@/registry/healing/ui/resource-schedule"
+import { ScatterChart } from "@/registry/healing/ui/scatter-chart"
 import {
   RequirementItem,
   RequirementList,
@@ -292,6 +294,27 @@ export const TITLES: Record<string, React.ReactNode> = {
       config={{ users: { label: "Users" } }}
       annotation={{ at: "-1", label: TITLE }}
       xAxisLabel="°C"
+    />
+  ),
+  "scatter-chart": (
+    <ScatterChart
+      label="Kênh"
+      data={[{ x: -1, y: 3 }]}
+      x="x"
+      y="y"
+      xAxisLabel="°C"
+      yAxisLabel="Kênh"
+    />
+  ),
+  "resource-schedule": (
+    <ResourceSchedule
+      date={new Date(2026, 9, 8)}
+      now={new Date(2026, 9, 8, 9)}
+      startHour={9}
+      endHour={11}
+      resourceLabel={HANDLE}
+      resources={[{ id: "a", name: "A" }]}
+      events={[]}
     />
   ),
   "code-block": (

@@ -1,7 +1,3 @@
-// Hình khối của Hero header section type geometric-shapes (Figma khung "Geometric shapes"), xuất SVG từ Figma rồi đổi màu
-// sang biến (01: utility-brand-300 đến 800; 03, 04: utility-brand-*-alt và bg-primary) để theo sáng và tối.
-// Mobile của 03 và 04 giống nhau trong Figma nên dùng chung SHAPES_03_MOBILE. Chỉ là hình minh hoạ: aria-hidden ở nơi dùng.
-
 export const SHAPE_SIZES = {
   "01d": [592, 740],
   "01m": [361, 342],
@@ -10,6 +6,9 @@ export const SHAPE_SIZES = {
   "03m": [361, 342],
 } as const
 
+// Hình khối của Hero header section type geometric-shapes (Figma khung "Geometric shapes"), xuất SVG từ Figma rồi đổi màu
+// sang biến (01: utility-brand-300 đến 800; 03, 04: utility-brand-*-alt và bg-primary) để theo sáng và tối.
+// Mobile của 03 và 04 giống nhau trong Figma nên dùng chung SHAPES_03_MOBILE. Chỉ là hình minh hoạ: aria-hidden ở nơi dùng.
 export const SHAPES_01_DESKTOP = (
   <>
     <path

@@ -131,6 +131,11 @@ const TURNS = [
     "",
   ],
   [
+    "Hình vẽ trong block",
+    "Mũi tên vẽ tay, hoa văn nền, mép cắt chéo. Hình của bạn có hướng thì thêm rtl:-scale-x-100.",
+    "",
+  ],
+  [
     "Phím và cử chỉ",
     "Đi theo chiều nhìn thấy: ở Slider, phím mũi tên trái làm tăng; vuốt sang phải tới slide kế tiếp.",
     "",
@@ -161,6 +166,11 @@ const STAYS = [
   [
     "Biểu đồ có trục",
     "Area, Bar, Line, Scatter, Heatmap, Radar, Sankey, Treemap, bản đồ. Tiêu đề, chú thích và tooltip theo trang.",
+    "",
+  ],
+  [
+    "Vòng và cung tròn",
+    "Activity gauge, Meter dạng cung, Progress tròn, Spinner: chạy theo chiều kim đồng hồ.",
     "",
   ],
   [
@@ -293,6 +303,11 @@ export default function RightToLeftPage() {
         </ul>
         <h3 className="text-md font-semibold">Chỉ một vùng của trang</h3>
         <CodeBlock code={PART} />
+        <p className="text-sm text-tertiary">
+          Vùng viết từ trái sang phải trong trang phải sang trái cũng làm như
+          vậy: đổi cả hai giá trị thành ltr. Menu, hộp thoại mở trong vùng thì
+          theo chiều của vùng.
+        </p>
       </Section>
 
       <Section
@@ -352,7 +367,7 @@ export default function RightToLeftPage() {
             Iraq: 6. Ả Rập Xê Út, Israel: 0. UAE, Maroc: 1.
           </li>
           <li>
-            Ô ngày, giờ, số và mã một lần nhận cả ba kiểu chữ số: 123, ١٢٣, ۱۲۳.
+            Ô ngày, giờ, số và mã một lần nhận cả ba kiểu chữ số: 456, ٤٥٦, ۴۵۶.
             Giá trị trả về luôn là 0 đến 9.
           </li>
           <li>

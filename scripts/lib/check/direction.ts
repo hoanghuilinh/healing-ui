@@ -44,7 +44,8 @@ const SPOILED: [RegExp, string][] = [
 
 /**
  * Class có dấu theo chiều ngang mà Tailwind không có bản theo hướng chữ: đường kẻ vẽ bằng bóng ở một bên (inset_2px_0_0; bóng đổ mờ là
- * ánh sáng, không lật), dịch ngang, xoay 90 độ, gốc phóng, nền chuyển màu. Trả về class soi gương; cùng tệp phải có class đó sau rtl:.
+ * ánh sáng, không lật), dịch ngang, xoay 90 độ, gốc phóng, nền chuyển màu, mép cắt chéo. Trả về class soi gương; cùng tệp phải có class
+ * đó sau rtl:.
  */
 function mirrored(utility: string): string | undefined {
   const important = utility.endsWith("!") ? "!" : ""
@@ -62,6 +63,25 @@ function mirrored(utility: string): string | undefined {
   if (origin) return `origin-${{ "0": "top-", "50%": "", "100%": "bottom-" }[origin[2]!]}${origin[1] === "0" ? "right" : "left"}${important}`
   const aimed = /^(bg-linear-to-[tb]?)(l|r)$/.exec(name)
   if (aimed) return `${aimed[1]}${aimed[2] === "l" ? "r" : "l"}${important}`
+  if (name === "-scale-x-100") return `scale-x-100${important}`
+  const polygon = /^\[clip-path:polygon\((.*)\)\]$/.exec(name)
+  if (polygon) return `[clip-path:polygon(${polygon[1]!.replace(/(^|,)(calc\([^)]*\)|[^_]+)/g, (_, start, x) => start + otherSide(x))})]${important}`
+  const inset = /^\[clip-path:inset\(([^_)]+)_([^_)]+)_([^_)]+)_([^_)]+)\)\]$/.exec(name)
+  if (inset && inset[2] !== inset[4]) return `[clip-path:inset(${inset[1]}_${inset[4]}_${inset[3]}_${inset[2]})]${important}`
+  // Bốn góc của khối nền méo: trên trái, trên phải, dưới phải, dưới trái, chiều ngang rồi chiều dọc sau dấu /.
+  const corners = /^rounded-\[((?:[^_\]/]+_){3}[^_\]/]+(?:\/(?:[^_\]/]+_){3}[^_\]/]+)?)\]$/.exec(name)
+  if (corners) {
+    const flipped = corners[1]!.split("/").map((side) => side.replace(/^(.+)_(.+)_(.+)_(.+)$/, "$2_$1_$4_$3")).join("/")
+    return flipped === corners[1] ? undefined : `rounded-[${flipped}]${important}`
+  }
+}
+
+/** Hoành độ của điểm soi gương: 0 thành 100%, 30% thành 70%, 80px thành calc(100%-80px). */
+function otherSide(x: string): string {
+  if (x === "0") return "100%"
+  const percent = /^([\d.]+)%$/.exec(x)
+  if (percent) return Number(percent[1]) === 100 ? "0" : `${100 - Number(percent[1])}%`
+  return /^calc\(100%-(.+)\)$/.exec(x)?.[1] ?? `calc(100%-${x})`
 }
 
 /** Class chọn theo cạnh vật lý của khung nổi, hay theo chiều trượt của Navigation menu: Base UI báo trái phải thật. */
@@ -70,6 +90,9 @@ const BY_SIDE = /side=(left|right)|activation-direction/
 /** Icon chỉ hướng: mũi tên ngang và chéo, chia sẻ, gửi, đăng xuất, hoàn tác, thụt lề, thanh bên, dòng chữ canh đầu dòng (danh sách). */
 const TURNS =
   /^(Double)?(Arrow|Chevron)(Up|Down|Turn)?(Left|Right)Icon$|^Share(Up)?(Left|Right)Icon$|^PaperPlane\d?Icon$|^ExitDoorIcon$|^RectLog(in|out)Icon$|^(Undo|Redo|MenuLeft)Icon$|^Indent(In|De)creaseIcon$|^Sidebar(Left|Right)(Show|Hide)Icon$|^(LayoutSidebar|ExternalLink|UnorderedList|BulletList|SortVertical)Icon$/
+
+/** Hình vẽ có hướng của block: mũi tên vẽ tay, hoa văn vạch nghiêng (vạch ngắn quá, test so ảnh không thấy nó nghiêng ngược). */
+const DRAWN = /^(\w+Arrow|LinePattern)$/
 
 /** Hình minh hoạ của block (điện thoại, màn hình, thẻ ngân hàng): phần hình nằm trong khung dir="ltr". */
 const PICTURES = new Set([
@@ -208,6 +231,8 @@ export const check: Check = {
           const middle = /(^|[\s:])(left|right|start|end)-1\/2(\s|$)/.test(node.text)
           // Phần tử có dir="auto" canh theo chữ của nó, nên phải ghi cả hai cạnh thật của trang.
           const pinned = /(^|\s)text-left\s(.*\s)?rtl:text-right(\s|$)/.test(node.text)
+          // Cả hình lật một lần thì mép cắt, góc bo lật theo.
+          const turned = /(^|[\s:])rtl:-scale-x-100(\s|$)/.test(node.text)
           for (const token of node.text.split(/\s+/)) {
             const [variants, utility] = splitVariants(token)
             if (variants.some((v) => BY_SIDE.test(v))) continue
@@ -218,7 +243,7 @@ export const check: Check = {
               // Ô có unicode-bidi: plaintext canh theo chữ gõ vào, text-start không còn là đầu dòng của trang.
               if (/^text-(left|right)!?$/.test(utility)) continue
             }
-            const want = middle && /^-?translate-x-1\/2$/.test(utility) ? undefined : mirrored(utility)
+            const want = (middle && /^-?translate-x-1\/2$/.test(utility)) || (turned && /^(\[clip-path:|rounded-\[)/.test(utility)) ? undefined : mirrored(utility)
             if (want && !variants.includes("rtl")) signed.push({ node, token, variants, utility, want })
             const spoiled = SPOILED.find(([from]) => from.test(utility))
             if (spoiled && !variants.includes("rtl")) say(node, `${token}: ${spoiled[1]}`)
@@ -234,6 +259,9 @@ export const check: Check = {
           for (const text of rawText(node))
             if (KEEP_TEXT[name]?.includes(text)) unused.delete(`${name} ${text}`)
             else say(node, `chữ in thẳng, trang phải sang trái đảo "+5" thành "5+": ${text} (viết asWritten(…) của lib/inline-text; tên người dùng nhập thì dir="auto")`)
+        if (file.includes("/registry/healing/blocks/") && ts.isJsxOpeningLikeElement(node) && DRAWN.test(node.tagName.getText())) {
+          if (!/\brtl:/.test(classText(node))) say(node, `hình vẽ có hướng chưa lật: ${node.tagName.getText()} (thêm className="rtl:-scale-x-100")`)
+        }
         if (ts.isJsxOpeningLikeElement(node) && TURNS.test(node.tagName.getText())) {
           const outside = holder(node)
           if (!/\brtl:/.test(classText(node)) && !(outside && /\brtl:/.test(classText(outside))))

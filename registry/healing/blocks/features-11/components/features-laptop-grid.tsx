@@ -134,7 +134,7 @@ export function FeaturesLaptopGrid({
             <div className="flex h-[286px] justify-center overflow-hidden bg-tertiary py-4xl desktop:absolute desktop:start-0 desktop:top-0 desktop:block desktop:h-[560px] desktop:w-[768px] desktop:rounded-4xl desktop:py-0">
               <LaptopMockup className="w-[407px] [--mockup-scale:0.53] desktop:absolute desktop:start-6xl desktop:top-[56px] desktop:w-[768px] desktop:[--mockup-scale:1]" />
             </div>
-            <LaptopArrow className="pointer-events-none absolute start-[113px] top-[-141px] hidden text-fg-brand-primary desktop:block" />
+            <LaptopArrow className="pointer-events-none absolute start-[113px] top-[-141px] hidden text-fg-brand-primary desktop:block rtl:-scale-x-100" />
           </div>
         </div>
       </div>

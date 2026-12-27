@@ -64,7 +64,7 @@ function Shapes({
       focusable="false"
       viewBox={`0 0 ${size[0]} ${size[1]}`}
       fill="none"
-      className={cn("block h-auto", className)}
+      className={cn("block h-auto rtl:-scale-x-100", className)}
     >
       {shapes}
     </svg>

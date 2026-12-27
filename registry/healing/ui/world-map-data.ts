@@ -1,12 +1,11 @@
+const WORLD_WIDTH = 9600
+const WORLD_HEIGHT = 4310
+
 // Dữ liệu cho World map chart, sinh một lần, không sửa tay.
 // Nguồn: Natural Earth 1:110m (public domain, naturalearthdata.com) qua gói world-atlas 2.
 // Phép chiếu Natural Earth, xoay 11° sang đông để Nga không bị cắt đôi; bỏ Nam Cực; đơn vị là 1/10 px ở bề rộng 960.
 // Guyane thuộc Pháp tách khỏi FR thành GF; bỏ đảo St. Lawrence của Mỹ vì nằm sau mép cắt.
 // Somaliland nằm trong SO, Bắc Síp trong CY theo ISO 3166-1; Kosovo dùng mã XK.
-
-/** Khung vẽ của WORLD_SHAPES và WORLD_POINTS. */
-const WORLD_WIDTH = 9600
-const WORLD_HEIGHT = 4310
 
 /** Nước và vùng lãnh thổ quá nhỏ để có hình ở tỉ lệ này: một điểm [x, y]. */
 const WORLD_POINTS: Record<string, readonly [x: number, y: number]> = {

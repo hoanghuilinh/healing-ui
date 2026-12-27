@@ -83,6 +83,8 @@ export function showInRow(
   const box = item.getBoundingClientRect()
   const before = box.left - row.left - 4
   const after = box.right - row.right + 4
+  // Viết từ phải sang trái, hàng rộng lẻ điểm ảnh: Chrome cho cuộn quá đầu hàng 1 px.
+  const rest = isRtl(el) ? -el.scrollLeft : after
   if (before < 0) el.scrollBy({ left: before, behavior })
-  else if (after > 0) el.scrollBy({ left: after, behavior })
+  else if (after > 0) el.scrollBy({ left: Math.min(after, rest), behavior })
 }

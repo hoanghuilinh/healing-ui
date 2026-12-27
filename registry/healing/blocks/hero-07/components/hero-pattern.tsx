@@ -112,7 +112,7 @@ export function BackgroundPattern({ pattern }: { pattern: HeroPattern }) {
       aria-hidden
       data-slot="hero-pattern"
       style={STYLES[pattern]}
-      className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[960px] [mask-image:radial-gradient(ellipse_52%_100%_at_50%_0%,black,transparent_95%)] desktop:h-[1440px]"
+      className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[960px] [mask-image:radial-gradient(ellipse_52%_100%_at_50%_0%,black,transparent_95%)] desktop:h-[1440px] rtl:-scale-x-100"
     />
   )
 }

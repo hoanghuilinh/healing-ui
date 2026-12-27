@@ -135,6 +135,20 @@ export const RULES: Rule[] = [
     unless: /\bfocusIsFree\(|\.contains\(document\.activeElement\)/,
   },
   {
+    // Khung nổi gắn vào cuối thẻ body, ngoài phần tử dir="rtl" đang mở nó: không đặt dir thì chữ và bố cục trong khung theo chiều kia.
+    name: "Khung nổi không theo chiều chữ (thêm dir={dir}, dir lấy từ usePortalDir của lib/rtl)",
+    roots: ["registry/healing/ui", "registry/healing/blocks"],
+    ext: /\.tsx$/,
+    pattern: /<\w+\.Portal(?![\w.])(?![^>]*\bdir=)[^>]*>/,
+  },
+  {
+    name: "createPortal không theo chiều chữ (dùng usePortalDir của lib/rtl)",
+    roots: ["registry/healing/ui", "registry/healing/blocks"],
+    ext: /\.tsx$/,
+    pattern: /\bcreatePortal\(/,
+    unless: /\busePortalDir\(/,
+  },
+  {
     // Mức tối thiểu: Safari 16.4, Chrome 120, Firefox 128 (trang Installation). Gọi hàm chưa có thì trang lỗi ngay trên iPhone cũ
     // (26/12/2026: bấm nhãn của nhóm, thêm link trong Rich text editor). Tra tên khác ở caniuse.com trước khi dùng.
     name: "Hàm trình duyệt quá mới (Safari 16.4 đến 17 chưa có)",

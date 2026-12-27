@@ -35,6 +35,8 @@ const WRITTEN: Record<string, Record<string, string>> = {
     tabs: "4",
     audio: "1:23 1×",
     alpha: "100%",
+    floating: "72%",
+    hue: "221°",
   },
   "vi-VN": {
     count: "5",
@@ -56,6 +58,8 @@ const WRITTEN: Record<string, Record<string, string>> = {
     tabs: "4",
     audio: "1:23 1×",
     alpha: "100%",
+    floating: "72%",
+    hue: "221°",
   },
   "ar-EG": {
     count: "٥",
@@ -77,6 +81,8 @@ const WRITTEN: Record<string, Record<string, string>> = {
     tabs: "٤",
     audio: "١:٢٣ ١×",
     alpha: "١٠٠٪",
+    floating: "٧٢٪",
+    hue: "٢٢١°",
   },
   "fa-IR": {
     count: "۵",
@@ -98,6 +104,8 @@ const WRITTEN: Record<string, Record<string, string>> = {
     tabs: "۴",
     audio: "۱:۲۳ ۱×",
     alpha: "۱۰۰٪",
+    floating: "۷۲٪",
+    hue: "۲۲۱°",
   },
 }
 
@@ -155,7 +163,13 @@ test("locale-numbers: không sót chữ số 0 đến 9 nào, kể cả câu cho
         if (!node.parentElement!.closest("style, script"))
           texts.push(node.nodeValue!)
       for (const el of section.querySelectorAll("*"))
-        for (const name of ["aria-label", "aria-valuetext", "title"]) {
+        for (const name of [
+          "aria-label",
+          "aria-valuetext",
+          "title",
+          // Số dài nhất, vẽ ẩn để chừa sẵn chỗ.
+          "data-longest",
+        ]) {
           const text = el.getAttribute(name)
           if (text) texts.push(text)
         }
@@ -203,6 +217,8 @@ test("locale-numbers: trình duyệt không có dữ liệu của ngôn ngữ th
     tabs: "४",
     audio: "१:२३ १×",
     alpha: "१००%",
+    floating: "७२%",
+    hue: "२२१°",
   }
   for (const [name, text] of Object.entries(written))
     expect(await numbersIn(page, "ne-NP", name), name).toBe(text)
@@ -257,4 +273,15 @@ test("locale-numbers: câu đọc của tiến độ, cảm xúc, âm lượng, 
     alpha: "١٠٠٪",
     branch: "Response 2 of 5",
   })
+})
+
+test("locale-numbers: menu của tay nắm Resizable đọc cỡ đang có", async ({
+  page,
+}) => {
+  const at = await open(page)
+  await at("ar-EG").getByRole("separator", { name: "Panel width" }).click()
+  await expect(page.getByRole("menu")).toBeVisible()
+  await expect(
+    at("ar-EG").locator('[data-case="split"] [role=status]')
+  ).toHaveText(/^٣٥٪\u061c?$/)
 })

@@ -1,6 +1,3 @@
-// Sinh một lần bằng script (scratchpad), sửa tay được; giữ class viết đủ để Tailwind quét thấy.
-// Figma: Badge (1046:3819), .Dot (1046:12310), .Badge close X (4824:404158). Bảng ánh xạ: docs/mapping/badge.md.
-
 export const BADGE_COLORS = [
   "gray",
   "brand",
@@ -15,6 +12,10 @@ export const BADGE_COLORS = [
   "pink",
   "orange",
 ] as const
+
+// Class viết đủ từng chữ, không ghép chuỗi, để Tailwind quét thấy.
+// Figma: Badge (1046:3819), .Dot (1046:12310), .Badge close X (4824:404158). Bảng ánh xạ: docs/mapping/badge.md.
+
 export const BADGE_TYPES = [
   "outline-pill",
   "outline",

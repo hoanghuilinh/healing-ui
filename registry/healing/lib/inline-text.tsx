@@ -40,12 +40,12 @@ const isText = (node: React.ReactNode) =>
   typeof node === "string" || typeof node === "number"
 
 // Số có dấu rồi tới đơn vị hay chữ viết cách (-50.000 đ, +3 more): chỉ giữ phần số, đơn vị đứng như ở số không dấu.
-const SIGNED = /^([+±−-]\S*\d\S*)(\s.*[\p{L}\p{Sc}].*)$/su
+const SIGNED = /^([+±−-]\S*\d\S*)(\s[\s\S]*[\p{L}\p{Sc}][\s\S]*)$/u
 // Nhiệt độ viết cách (24 °C): ký hiệu độ đi liền chữ C, để rời nhau thì thành "C°".
 const DEGREES = /^\S*\d\S*\s°\p{L}$/u
 // Có chữ cái: chỉ xét chữ liền một từ (@olivia, #general, /pricing), câu theo chiều của trang. Không có chữ cái: số điện thoại, số
 // thẻ, tỉ lệ viết cách (16 / 9); số tiền và khoảng (10:30 – 11:30) theo thứ tự tự nhiên của ngôn ngữ.
-const WORDS = /\p{L}.*\s|\s.*\p{L}/su
+const WORDS = /\p{L}[\s\S]*\s|\s[\s\S]*\p{L}/u
 const SYMBOL_AT_EDGE = /^[^\p{L}\p{M}\p{N}\p{Sc}]|[^\p{L}\p{M}\p{N}\p{Sc}%]$/u
 const SPACED_DIGITS = /^[^\p{L}\p{Sc}–]*\d\s[^\p{L}\p{Sc}–]*$/u
 

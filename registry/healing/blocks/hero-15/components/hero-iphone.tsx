@@ -226,7 +226,7 @@ function Blob({ className }: { className?: string }) {
       aria-hidden
       viewBox="0 0 532 480"
       preserveAspectRatio="none"
-      className={cn("pointer-events-none absolute", className)}
+      className={cn("pointer-events-none absolute rtl:-scale-x-100", className)}
     >
       <path
         d="M182.034 461.691C74.9901 428.768 1.32278 329.846 0.0121784 217.408C-1.15817 117.003 82.1936 43.2414 176.777 10.7273C260.07 -17.9056 346.327 12.9156 406.143 77.7959C484.913 163.236 571.343 274.645 512.702 375.097C449.003 484.212 302.448 498.727 182.034 461.691Z"

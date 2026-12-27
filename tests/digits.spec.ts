@@ -296,15 +296,20 @@ test("digits: các lịch công việc cũng một kiểu chữ số, không l�
   page,
 }) => {
   const at = await open(page)
-  // Chữ có sẵn bằng tiếng Anh ("Week 41") thì nơi dùng dịch; phần viết theo locale không còn chữ số Latin nào.
+  // Chữ có sẵn bằng tiếng Anh ("Week 41", "+2 more") thì nơi dùng dịch; phần viết theo locale không còn chữ số Latin nào.
   const latin = (name: string) =>
     at(name).evaluate((el) => {
       const text = el.cloneNode(true) as HTMLElement
       text.querySelector("figcaption")!.remove()
-      return text.textContent!.replace(/Week \d+/g, "").match(/[0-9]+/g) ?? []
+      return (
+        text
+          .textContent!.replace(/Week \d+|\+\d+ more/g, "")
+          .match(/[0-9]+/g) ?? []
+      )
     })
   for (const [name, some] of [
     ["events month", "٣١"],
+    ["events phone", "+٢"],
     ["events week", "۹"],
     ["events agenda", "٩:٣٠"],
     ["planner", "١٠:٣٠"],

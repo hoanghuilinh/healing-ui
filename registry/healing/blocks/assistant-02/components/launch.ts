@@ -1,6 +1,5 @@
-// Nội dung mẫu của trang; câu trả lời mẫu của trợ lý lấy từ đây nên luôn khớp với trang.
-
 export const LAUNCH = {
+  // Nội dung mẫu của trang; câu trả lời mẫu của trợ lý lấy từ đây nên luôn khớp với trang.
   title: "Dashboard launch",
   when: "Thursday at 10:00",
   goal: "The new dashboard replaces the weekly report email. Every team sees the same numbers, refreshed every hour.",

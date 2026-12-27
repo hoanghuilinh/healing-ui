@@ -733,10 +733,13 @@ function Toaster({
         className={cn(
           "transition-[bottom]! duration-(--duration-normal)! ease-standard! motion-reduce:transition-none!",
           "[--toast-front-width:var(--width)] has-[[data-front=true]_[data-image]]:[--toast-front-width:31rem]",
+          // Điện thoại: danh sách cách đều hai mép, toast rộng bằng danh sách. sonner để danh sách rộng bằng cả màn hình rồi mới thu toast
+          // lại, nên ở trang viết từ phải sang trái toast lệch 8 px hoặc tràn ra ngoài.
+          "max-[601px]:inset-x-(--mobile-offset-left)! max-[601px]:w-auto!",
           className
         )}
         containerAriaLabel={labels.region}
-        toastOptions={{ unstyled: true, className: "w-full", classNames: { content: "h-full", title: "h-full" } }}
+        toastOptions={{ unstyled: true, className: "w-full max-[601px]:w-full!", classNames: { content: "h-full", title: "h-full" } }}
         style={{ "--width": "390px", "--toast-cut": CUT[position.split("-")[1] as keyof typeof CUT], ...style } as React.CSSProperties}
         {...props}
       />

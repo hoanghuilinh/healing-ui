@@ -270,10 +270,10 @@ export function HeroSplit({
             </div>
           </div>
           <div className="relative px-2xl tablet:px-3xl desktop:px-0">
-            {/* Ảnh lấn sang trái 40, mép trái cắt chéo từ 80 (trên) về 0 (dưới) như Figma. */}
+            {/* Ảnh lấn 40 về phía chữ, mép đó cắt chéo từ 80 (trên) về 0 (dưới) như Figma. */}
             <div
               aria-hidden="true"
-              className="h-[281px] w-full bg-tertiary desktop:absolute desktop:inset-y-0 desktop:-start-[40px] desktop:end-0 desktop:h-auto desktop:w-auto desktop:[clip-path:polygon(80px_0,100%_0,100%_100%,0_100%)]"
+              className="h-[281px] w-full bg-tertiary desktop:absolute desktop:inset-y-0 desktop:-start-[40px] desktop:end-0 desktop:h-auto desktop:w-auto desktop:[clip-path:polygon(80px_0,100%_0,100%_100%,0_100%)] desktop:rtl:[clip-path:polygon(calc(100%-80px)_0,0_0,0_100%,100%_100%)]"
             />
             <div className="hidden desktop:block desktop:min-h-[720px]" />
           </div>
@@ -355,7 +355,7 @@ export function HeroSplit({
               >
                 <MediaPlayIcon aria-hidden />
               </a>
-              <HandDrawnArrow className="absolute -start-[131px] top-[354px] hidden w-[305px] desktop:block" />
+              <HandDrawnArrow className="absolute -start-[131px] top-[354px] hidden w-[305px] desktop:block rtl:-scale-x-100" />
             </>
           ) : null}
         </div>

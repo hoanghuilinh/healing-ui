@@ -1,5 +1,3 @@
-// Tải các hàng về máy thành tệp CSV mở được bằng Excel, Google Sheets, Numbers. Tên cột lấy từ tên thuộc tính.
-
 type CsvValue = string | number | Date
 
 const isoDay = new Intl.DateTimeFormat("sv-SE") // 2026-01-06, theo giờ máy
@@ -11,6 +9,7 @@ function toCell(value: CsvValue) {
   return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text
 }
 
+// Tải các hàng về máy thành tệp CSV mở được bằng Excel, Google Sheets, Numbers. Tên cột lấy từ tên thuộc tính.
 export function exportCsv(
   fileName: string,
   records: readonly Record<string, CsvValue>[]

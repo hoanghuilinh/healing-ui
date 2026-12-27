@@ -1,12 +1,12 @@
-// Dữ liệu dạng cây cho Tree view: chuyển chỗ một mục, và ô chọn của nhánh theo các mục bên trong.
-// Chỉ là hàm thuần (không React, không DOM), dùng được cả ở máy chủ khi lưu thứ tự mới.
-
 /** Chỗ mới của một mục: ngay trước, ngay sau target (cùng cấp với target), hoặc inside: thành mục con cuối cùng của target. */
 export type TreeMove = {
   value: string
   target: string
   position: "before" | "after" | "inside"
 }
+
+// Dữ liệu dạng cây cho Tree view: chuyển chỗ một mục, và ô chọn của nhánh theo các mục bên trong.
+// Chỉ là hàm thuần (không React, không DOM), dùng được cả ở máy chủ khi lưu thứ tự mới.
 
 /** Dữ liệu một mục: value duy nhất trong cả cây, children là các mục con. Các trường khác (label, icon…) tuỳ ý. */
 type TreeData<T> = { value: string; children?: readonly T[] }

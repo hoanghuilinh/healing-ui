@@ -184,8 +184,9 @@ function Logos({ className }: { className?: string }) {
   )
 }
 
-// Cắt phần dưới của hình nhưng giữ bóng đổ hai bên và phần tràn ra mép phải (bố cục chia đôi).
-const CLIP_BOTTOM = "[clip-path:inset(-48px_-100vw_0_-48px)]"
+// Cắt phần dưới của hình nhưng giữ bóng đổ hai bên và phần tràn ra mép cuối dòng (bố cục chia đôi).
+const CLIP_BOTTOM =
+  "[clip-path:inset(-48px_-100vw_0_-48px)] rtl:[clip-path:inset(-48px_-48px_0_-100vw)]"
 
 /** Hình bên dưới chữ của bố cục giữa. */
 function CenterMedia({ type }: { type: HeroScreenMockupType }) {

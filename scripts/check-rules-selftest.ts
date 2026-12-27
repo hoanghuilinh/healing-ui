@@ -102,6 +102,13 @@ const CASES: Case[] = [
     reject: ["_selftest.tsx:3  [finalFocus"],
   },
   {
+    name: "grep-rules: khung nổi không theo chiều chữ",
+    file: "registry/healing/ui/_selftest.tsx",
+    content: "export const a = <Menu.Portal>{x}</Menu.Portal>\nexport const b = <Menu.Portal dir={dir}>{x}</Menu.Portal>\nexport const c = createPortal(x, document.body)\n",
+    expect: ["_selftest.tsx:1  [Khung nổi không theo chiều chữ", "_selftest.tsx:3  [createPortal không theo chiều chữ"],
+    reject: ["_selftest.tsx:2  [Khung nổi không"],
+  },
+  {
     name: "grep-rules: trình duyệt cũ (hàm quá mới, field-sizing không dự phòng, thanh cuộn ẩn thiếu cách của Safari)",
     file: "registry/healing/ui/_selftest.tsx",
     content:
@@ -201,8 +208,16 @@ export const S = ({ children }) => <span>{children}</span>
 export const T = ({ title, name, children }) => <i><b>{asWritten(title)}</b><b dir="auto">{name}</b><bdi>{name}</bdi><InlineText>{title}</InlineText><div>{children}</div></i>
 export const U = ({ items }) => <ul dir="auto">{items.map((item) => <li>{item.name}</li>)}</ul>
 export const V = ({ label, value }) => <i><b className="sr-only"><i>{label}</i></b><b className="[unicode-bidi:plaintext]">{value}</b></i>
+export const W = () => <i className="tablet:[clip-path:polygon(80px_0,100%_0,70%_100%,calc(100%-2px)_100%)] [clip-path:inset(-8px_-100vw_0_-8px)]" />
+export const X = () => <i className="[clip-path:inset(-4px)] [clip-path:inset(0_4px_1px_4px)] [clip-path:polygon(0_0,100%_0)] rtl:-scale-x-100" />
+export const Y = () => <i className="hover:[clip-path:polygon(0_0,30%_0)] hover:rtl:[clip-path:polygon(100%_0,70%_0)]" />
+export const Z = () => <i className="hidden -scale-x-100 rounded-[1px_2px_3px_4px/5%_5%_6%_6%]" />
+export const AA = () => <i className="rounded-[1px_2px_3px_4px] rtl:-scale-x-100"><b className="-scale-x-100 rounded-[4px_4px_0_0] rtl:scale-x-100" /></i>
 `,
     expect: [
+      "_selftest.tsx:24  [direction]  class theo chiều ngang chưa có bản soi gương: tablet:[clip-path:polygon(80px_0,100%_0,70%_100%,calc(100%-2px)_100%)] (thêm rtl:[clip-path:polygon(calc(100%-80px)_0,0_0,30%_100%,2px_100%)])",
+      "_selftest.tsx:27  [direction]  class theo chiều ngang chưa có bản soi gương: rounded-[1px_2px_3px_4px/5%_5%_6%_6%] (thêm rtl:rounded-[2px_1px_4px_3px/5%_5%_6%_6%])",
+      "_selftest.tsx:24  [direction]  class theo chiều ngang chưa có bản soi gương: [clip-path:inset(-8px_-100vw_0_-8px)] (thêm rtl:[clip-path:inset(-8px_-8px_0_-100vw)])",
       "_selftest.tsx:2  [direction]  class cứng trái phải: pl-md (dùng ps-md)",
       "_selftest.tsx:2  [direction]  class cứng trái phải: hover:-ml-xs (dùng -ms-xs)",
       "_selftest.tsx:2  [direction]  class cứng trái phải: tablet:text-right (dùng text-end)",
@@ -227,13 +242,48 @@ export const V = ({ label, value }) => <i><b className="sr-only"><i>{label}</i><
         return `_selftest.tsx:${line}  [direction]  chữ in thẳng, trang phải sang trái đảo "+5" thành "5+": ${text} (`
       }),
     ],
-    reject: ["_selftest.tsx:21  [direction]", "_selftest.tsx:22  [direction]", "_selftest.tsx:23  [direction]", "_selftest.tsx:12  [direction]", "_selftest.tsx:13  [direction]", "_selftest.tsx:16  [direction]", "_selftest.tsx:4  [direction]", "_selftest.tsx:5  [direction]", "_selftest.tsx:7  [direction]", "_selftest.tsx:8  [direction]", "KEEP thừa"],
+    reject: ["_selftest.tsx:21  [direction]", "_selftest.tsx:22  [direction]", "_selftest.tsx:23  [direction]", "_selftest.tsx:25  [direction]", "_selftest.tsx:26  [direction]", "_selftest.tsx:28  [direction]", "_selftest.tsx:12  [direction]", "_selftest.tsx:13  [direction]", "_selftest.tsx:16  [direction]", "_selftest.tsx:4  [direction]", "_selftest.tsx:5  [direction]", "_selftest.tsx:7  [direction]", "_selftest.tsx:8  [direction]", "KEEP thừa"],
+  },
+  {
+    name: "direction: hình vẽ có hướng, hình đã lật sẵn của block",
+    file: "registry/healing/blocks/faq-01/components/_selftest.tsx",
+    content: `export const A = () => <HandDrawnArrow className="absolute start-0" />
+export const B = () => <HandDrawnArrow className="absolute start-0 rtl:-scale-x-100" />
+export const C = () => <Popover.Arrow className="size-2" />
+export const D = () => <Wreath className="size-2 -scale-x-100" />
+export const E = () => <LinePattern className="absolute" />
+`,
+    expect: [
+      "_selftest.tsx:1  [direction]  hình vẽ có hướng chưa lật: HandDrawnArrow",
+      "_selftest.tsx:4  [direction]  class theo chiều ngang chưa có bản soi gương: -scale-x-100 (thêm rtl:scale-x-100)",
+      "_selftest.tsx:5  [direction]  hình vẽ có hướng chưa lật: LinePattern",
+    ],
+    reject: ["_selftest.tsx:2  [direction]", "_selftest.tsx:3  [direction]"],
   },
   {
     name: "registry-files: file phát hành chưa có trong registry.json",
     file: "registry/healing/lib/_selftest.ts",
     content: "export {}\n",
     expect: ["registry/healing/lib/_selftest.ts  [registry.json]"],
+  },
+  {
+    name: "registry-files: ghi chú đứng trước câu lệnh đầu tiên",
+    file: "registry/healing/lib/_selftest.ts",
+    content: "// Nguồn dữ liệu\nexport {}\n",
+    expect: ["registry/healing/lib/_selftest.ts:1  [ghi chú đầu tệp]"],
+  },
+  {
+    name: "registry-files: JSDoc đầu tệp có ghi nguồn",
+    file: "registry/healing/lib/_selftest.ts",
+    content: "/**\n * Đường viền.\n * Giấy phép CC BY 3.0 IGO.\n */\nexport const a = 1\n",
+    expect: ["registry/healing/lib/_selftest.ts:1  [ghi chú đầu tệp]"],
+  },
+  {
+    name: "registry-files: JSDoc của câu lệnh đầu, ghi nguồn đứng sau đó",
+    file: "registry/healing/lib/_selftest.ts",
+    content: "/** Một số. */\nexport const a = 1\n\n/** Giấy phép CC BY 3.0 IGO. */\nexport const b = 2\n",
+    expect: ["registry/healing/lib/_selftest.ts  [registry.json]"],
+    reject: ["[ghi chú đầu tệp]"],
   },
   {
     name: "registry-deps: file import gói npm chưa khai báo trong dependencies",

@@ -23,6 +23,12 @@ type Part = {
   turn?: number[]
 }
 
+/** Phần giữ trái phải ở mọi trang: mã nguồn, trình phát, hình minh hoạ, biểu đồ, bản đồ, vùng màu, nhãn trên biểu đồ tròn. */
+export const KEEP =
+  "[dir=ltr], .recharts-responsive-container, [data-slot=color-picker-area], [data-slot=color-picker-hue], [data-slot=color-picker-alpha], " +
+  "[data-slot=gradient-picker-area], [data-slot=gradient-picker-bar], [data-slot=fill-view], [data-slot=donut-chart] .relative, " +
+  "[data-slot=file-type-icon]"
+
 /**
  * Đo mọi phần tử đang hiện trong khung: mục Examples của một trang docs, một block, hay một khung nổi (đo từ nút mở nó). Khung có
  * dir="ltr" (mã nguồn, trình phát, hình điện thoại) chỉ đo chỗ đứng của khung.
@@ -31,17 +37,12 @@ export async function measure(
   root: Locator,
   opener?: Locator
 ): Promise<Part[]> {
-  const anchor = (await opener?.elementHandle()) ?? null
-  return root.evaluate((root, anchor) => {
+  const given = { anchor: (await opener?.elementHandle()) ?? null, KEEP }
+  return root.evaluate((root, { anchor, KEEP }) => {
     // Phần không có chỗ đứng để soi: phần ẩn, bẫy focus và ô ẩn của Base UI, khung tooltip của Recharts.
     const OUT =
       "option, optgroup, track, source, script, style, .sr-only, [data-base-ui-focus-guard], [data-example-code], " +
       "input[aria-hidden=true], span[role=presentation], span[aria-owns][style*=clip-path], .recharts-tooltip-wrapper"
-    // Phần giữ trái phải ở mọi trang: mã nguồn, trình phát, hình minh hoạ, biểu đồ, bản đồ, vùng màu, nhãn trên biểu đồ tròn.
-    const KEEP =
-      "[dir=ltr], .recharts-responsive-container, [data-slot=color-picker-area], [data-slot=color-picker-hue], [data-slot=color-picker-alpha], " +
-      "[data-slot=gradient-picker-area], [data-slot=gradient-picker-bar], [data-slot=fill-view], [data-slot=donut-chart] .relative, " +
-      "[data-slot=file-type-icon]"
     const parts: Part[] = []
     const px = (value: string) =>
       Math.round((parseFloat(value) || 0) * 100) / 100
@@ -212,7 +213,7 @@ export async function measure(
       walk(root, frame, 0)
     }
     return parts
-  }, anchor)
+  }, given)
 }
 
 /** Chuyển động tắt hẳn, dòng ngoài màn hình cũng được dựng: số đo chỉ còn phụ thuộc bố cục. Đặt trước khi trang tải. */

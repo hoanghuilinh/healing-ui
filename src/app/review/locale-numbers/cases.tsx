@@ -42,6 +42,14 @@ export function NumberCases() {
         label="Storage"
         labelPosition="top"
       />
+      <div className="pb-6xl">
+        <Progress
+          data-case="floating"
+          value={72}
+          label="Memory"
+          labelPosition="bottom-floating"
+        />
+      </div>
       <div className="flex flex-wrap items-center gap-3xl">
         <Progress data-case="ring" value={72} shape="circle" label="Quota" />
         <Progress
@@ -128,6 +136,14 @@ export function NumberCases() {
           defaultValue={SAMPLE.blue}
         />
       </div>
+      <div data-case="hue">
+        <ColorPicker
+          variant="hue"
+          aria-label="Hue"
+          defaultValue={SAMPLE.blue}
+        />
+      </div>
+      <ColorPicker alpha aria-label="Colour" defaultValue={SAMPLE.blue} />
       <div data-case="split" className="h-24">
         <ResizablePanelGroup>
           <ResizablePanel defaultSize={35} />

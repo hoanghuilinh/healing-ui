@@ -1,11 +1,23 @@
+import type { ComponentProps } from "react"
 import { ArrowRightIcon } from "@healing-icons/react"
 
 import { asWritten } from "@/registry/healing/lib/inline-text"
+import { Button } from "@/registry/healing/ui/button"
+import { DirectionProvider } from "@/registry/healing/ui/direction"
+import {
+  Popover,
+  PopoverContent,
+  PopoverTitle,
+  PopoverTrigger,
+} from "@/registry/healing/ui/popover"
 
 import { ChatCases, NameCases } from "./cases"
+import { ChartLabelCases } from "./charts"
 import { NumberCases } from "./numbers"
+import { ScheduleNameCases } from "./schedules"
 
-// Trang thử của tests/rtl.spec.ts: tên dài và tin nhắn đọc theo chiều của chính nó, số và mã giữ thứ tự, icon theo dir gần nhất khi hai chiều lồng nhau.
+// Trang thử của tests/rtl.spec.ts: tên dài, tin nhắn, nhãn biểu đồ đọc theo chiều của chính nó, số và mã giữ thứ tự, icon theo dir gần nhất khi hai
+// chiều lồng nhau.
 
 const TEXTS = [
   "+5",
@@ -28,10 +40,38 @@ const TEXTS = [
   "24 °C",
   "10:30 – 11:30",
   "Team plan",
+  "Chọn một kênh.",
 ]
 
 const Arrow = () => (
   <ArrowRightIcon data-testid="arrow" className="size-5 rtl:-scale-x-100" />
+)
+
+/** Khung nổi gắn vào cuối trang: chiều chữ lấy từ DirectionProvider gần nhất, không phải từ dir của khung đang mở nó. */
+const Opener = ({ name }: { name: string }) => (
+  <Popover>
+    <PopoverTrigger
+      render={
+        <Button size="sm" hierarchy="secondary">
+          {name}
+        </Button>
+      }
+    />
+    <PopoverContent>
+      <PopoverTitle>{name}</PopoverTitle>
+    </PopoverContent>
+  </Popover>
+)
+
+const Area = ({
+  dir,
+  children,
+}: Pick<ComponentProps<"div">, "children"> & { dir: "ltr" | "rtl" }) => (
+  <DirectionProvider direction={dir}>
+    <div dir={dir} className={BOX}>
+      {children}
+    </div>
+  </DirectionProvider>
 )
 
 const BOX =
@@ -41,6 +81,10 @@ export default function RtlReview() {
   return (
     <div className="flex flex-col gap-6xl p-6xl">
       <NameCases />
+
+      <ScheduleNameCases />
+
+      <ChartLabelCases />
 
       <ChatCases />
 
@@ -76,6 +120,16 @@ export default function RtlReview() {
             </div>
           </div>
         </div>
+      </section>
+
+      <section aria-label="Khung nổi trong hai chiều lồng nhau">
+        <Opener name="Không có provider" />
+        <Area dir="rtl">
+          <Opener name="Phải sang trái" />
+          <Area dir="ltr">
+            <Opener name="Trái sang phải" />
+          </Area>
+        </Area>
       </section>
     </div>
   )

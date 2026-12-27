@@ -1,5 +1,3 @@
-// Hằng và bảng class của Badge group (Figma 1046:8088), tách khỏi component client để trang server import được.
-// Bảng ánh xạ: docs/mapping/badge-group.md.
 export const BADGE_GROUP_COLORS = [
   "gray",
   "brand",
@@ -7,6 +5,10 @@ export const BADGE_GROUP_COLORS = [
   "warning",
   "success",
 ] as const
+
+// Hằng và bảng class của Badge group (Figma 1046:8088), tách khỏi component client để trang server import được.
+// Bảng ánh xạ: docs/mapping/badge-group.md.
+
 export const BADGE_GROUP_TYPES = ["pill-color", "badge-modern"] as const
 export const BADGE_GROUP_SIZES = ["md", "lg"] as const
 export const BADGE_GROUP_POSITIONS = ["leading", "trailing"] as const

@@ -146,7 +146,7 @@ function FeaturedArticle({ post }: { post: BlogPost }) {
   return (
     <article className="group/post relative hidden aspect-[1240/734] bg-overlay tablet:block">
       <div aria-hidden="true" className="absolute top-0 start-0 size-20 bg-(--color-bg-primary-solid)">
-        <div className="size-full bg-primary [clip-path:polygon(0_0,100%_0,0_100%)]" />
+        <div className="size-full bg-primary [clip-path:polygon(0_0,100%_0,0_100%)] rtl:-scale-x-100" />
       </div>
       {/* Lớp phủ trùm cả thẻ: link kéo dài (after) và viền focus ôm trọn thẻ, không chỉ phần chữ. */}
       <div className="absolute inset-0 flex flex-col justify-end">

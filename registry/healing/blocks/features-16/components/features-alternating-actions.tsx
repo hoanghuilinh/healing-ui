@@ -154,7 +154,7 @@ export function FeaturesAlternatingActions({
             >
               <LinePattern
                 className={cn(
-                  "pointer-events-none absolute hidden desktop:block",
+                  "pointer-events-none absolute hidden desktop:block rtl:-scale-x-100",
                   PATTERN[i % PATTERN.length]
                 )}
               />

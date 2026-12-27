@@ -500,6 +500,13 @@ function strictTypes(app: string) {
   writeFileSync(file, JSON.stringify(own, null, 2))
 }
 
+/** Giấy phép buộc giữ phần ghi nguồn khi chép tệp: bản cài về phải còn. */
+function keepsCredit(app: string) {
+  for (const name of ["vietnam-map-data", "vietnam-province-data"])
+    if (!readFileSync(join(app, `components/ui/${name}.ts`), "utf8").includes("CC BY 3.0 IGO"))
+      throw new Error(`${name}.ts cài về mất phần ghi nguồn (lệnh cài bỏ chú thích đứng trước câu lệnh đầu tiên)`)
+}
+
 let ok = false
 try {
   await run("npx", [
@@ -525,6 +532,7 @@ try {
   await sameLook(app)
   strictTypes(app)
   await run(shadcn, ["add", ...[...ui, ...blocks].map((i) => i.name).concat(packs).map((name) => `@healing/${name}`)], app)
+  keepsCredit(app)
   const missing = ui.filter((i) => !SAMPLES[i.name]).map((i) => i.name)
   const lines = ui.map((i) =>
     SAMPLES[i.name]

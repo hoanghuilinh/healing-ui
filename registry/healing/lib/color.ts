@@ -1,7 +1,7 @@
+import { plainDigits } from "@/registry/healing/lib/digits"
+
 // Hàm màu dùng chung cho Color picker và Color input.
 // Mã hex nằm riêng ở đây vì là dữ liệu màu người dùng chọn; giao diện luôn dùng token.
-
-import { plainDigits } from "@/registry/healing/lib/digits"
 
 export type Hsva = { h: number; s: number; v: number; a: number }
 

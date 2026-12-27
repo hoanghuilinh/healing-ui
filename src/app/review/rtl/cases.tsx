@@ -30,17 +30,7 @@ import { ResourceSchedule } from "@/registry/healing/ui/resource-schedule"
 import { TreeView, TreeViewItem } from "@/registry/healing/ui/tree-view"
 import { Button } from "@/registry/healing/ui/button"
 
-/** Tên ngắn (thấy được chỗ đứng) và tên dài (thấy được phần bị cắt), viết bằng chữ của chiều kia. */
-const NAMES = {
-  ltr: {
-    short: "تقرير.pdf",
-    long: "التقرير السنوي النهائي لجميع الأقسام مع الملاحق والجداول التفصيلية.pdf",
-  },
-  rtl: {
-    short: "report.pdf",
-    long: "annual-report-of-all-departments-with-appendix-and-tables.pdf",
-  },
-}
+import { NAMES } from "./names"
 
 const DAY = new Date(2026, 9, 8)
 
@@ -171,6 +161,13 @@ export function ChatCases() {
           <AssistantMessage from="user">{`${CHAT[dir]}\n${
             CHAT[dir === "ltr" ? "rtl" : "ltr"]
           }`}</AssistantMessage>
+        </Case>
+        <Case id="mention">
+          {/* Trích một tên gọi: vẫn canh theo chữ của tên, dù đứng đầu là ký hiệu. */}
+          <Message name="Olivia">
+            <MessageReply>{dir === "ltr" ? "@سارة." : "@olivia."}</MessageReply>
+            {CHAT[dir]}
+          </Message>
         </Case>
         <Case id="prompt-input">
           <PromptInput defaultValue={CHAT[dir]}>

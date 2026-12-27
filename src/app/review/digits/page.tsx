@@ -56,6 +56,12 @@ const EVENTS = [
     resourceId: "a",
   },
 ]
+const BUSY = [9, 10, 11, 14, 16].map((hour) => ({
+  id: String(hour),
+  title: "اجتماع",
+  start: at(8, hour),
+  end: at(8, hour + 1),
+}))
 const ROOMS = [{ id: "a", name: "القاعة الكبرى" }]
 const TASKS = [
   { id: "1", name: "البحث", start: at(3, 0), end: at(14, 0) },
@@ -309,6 +315,17 @@ const CASES: Record<string, React.ReactNode> = {
       defaultDate={DAY}
       today={TODAY}
       className="w-240"
+    />
+  ),
+  // Khung hẹp như điện thoại: ngày đông việc ghi "+N" dưới ba chấm.
+  "events phone": (
+    <EventCalendar
+      events={BUSY}
+      locale="ar-EG"
+      weekStartsOn={6}
+      defaultDate={DAY}
+      today={TODAY}
+      className="w-88"
     />
   ),
   "events week": (

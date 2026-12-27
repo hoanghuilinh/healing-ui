@@ -1,8 +1,3 @@
-// Logo công ty mẫu cho block testimonial-13 (Figma Company logo 7531:71186, style default), khung cao 48.
-// Chữ logo dùng currentColor; màu logomark lấy biến primitive của Figma (var(--color-...)), màu không có biến giữ mã gốc.
-// id trong SVG có tiền tố theo tên logo để hai logo cùng trang không đè gradient, filter của nhau.
-// Đây là logo hư cấu để dựng mẫu; thay bằng logo thật của khách hàng khi dùng.
-
 type CompanyLogo = {
   name: string
   width: number
@@ -10,6 +5,10 @@ type CompanyLogo = {
   markup: string
 }
 
+// Logo công ty mẫu cho block testimonial-13 (Figma Company logo 7531:71186, style default), khung cao 48.
+// Chữ logo dùng currentColor; màu logomark lấy biến primitive của Figma (var(--color-...)), màu không có biến giữ mã gốc.
+// id trong SVG có tiền tố theo tên logo để hai logo cùng trang không đè gradient, filter của nhau.
+// Đây là logo hư cấu để dựng mẫu; thay bằng logo thật của khách hàng khi dùng.
 const COMPANY_LOGOS: CompanyLogo[] = [
   {
     name: "Powersurge",

@@ -93,8 +93,8 @@ export default function DirectionProviderPage() {
           </li>
           <li>
             Menu, Popover, Dialog, Drawer nằm ở cuối thẻ body, ngoài vùng có
-            dir: chúng tự nhận dir=&quot;rtl&quot; từ provider, không phải
-            truyền thêm.
+            dir: chúng tự nhận chiều của provider gần nhất, không phải truyền
+            thêm.
           </li>
         </>
       }
@@ -123,8 +123,8 @@ export default function DirectionProviderPage() {
             ltr.
           </li>
           <li>
-            Khung nổi tự nhận dir từ provider. Tài liệu của shadcn nhắc truyền
-            dir cho từng khung nổi.
+            Khung nổi tự nhận chiều của provider gần nhất. Tài liệu của shadcn
+            nhắc truyền dir cho từng khung nổi.
           </li>
         </>
       }

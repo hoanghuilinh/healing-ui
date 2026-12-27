@@ -178,8 +178,8 @@ export function HeroColorCard({
       <div className="relative mx-auto max-w-[1280px] desktop:px-3xl desktop:pt-5xl">
         {centered ? (
           <>
-            <LinePattern className="absolute -start-[190px] top-[426px] hidden desktop:block" />
-            <LinePattern className="absolute start-[1026px] top-[754px] hidden -scale-x-100 desktop:block" />
+            <LinePattern className="absolute -start-[190px] top-[426px] hidden desktop:block rtl:-scale-x-100" />
+            <LinePattern className="absolute start-[1026px] top-[754px] hidden -scale-x-100 desktop:block rtl:scale-x-100" />
           </>
         ) : null}
         <div

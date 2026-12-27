@@ -2,12 +2,14 @@ import { expect, test, type Locator, type Page } from "@playwright/test"
 
 import { BLOCK_VIEW_PAGES } from "../src/lib/blocks"
 import { DOCS_PAGES } from "../src/lib/site"
+import { drawing, redrawn } from "./drawings"
 import { hydrated } from "./hydrated"
 import { measure, mirrored, shuffled, steady, still } from "./mirror"
 import { eachPopup, POPUP_PAGES } from "./open-popups"
 
 // Trang viết từ phải sang trái (tiếng Ả Rập, tiếng Do Thái) là hình soi gương của trang viết từ trái sang phải: chỗ đứng, lề, viền, góc bo,
-// icon chỉ hướng. Đo mọi ví dụ trong docs, mọi block, mọi khung nổi ở cả hai chiều rồi so. Số, mã, phím tắt giữ thứ tự đã viết.
+// icon chỉ hướng, hình vẽ. Đo và chụp mọi ví dụ trong docs, mọi block, đo mọi khung nổi ở cả hai chiều rồi so. Số, mã, phím tắt giữ thứ tự
+// đã viết.
 
 const COMPONENT_PAGES = DOCS_PAGES.filter((path) =>
   path.startsWith("/docs/components/")
@@ -20,18 +22,29 @@ const WIDTHS = [1280, 390]
 /** Ví dụ chọn đích danh cạnh trái hay phải: khung nổi đứng nguyên cạnh đó ở mọi trang. */
 const PHYSICAL_SIDE = ["Từ trái", "side left", "side right"]
 
-/** Đo trang ở hai chiều, hai cỡ màn hình. `turn` đổi chiều: lần đầu sang phải sang trái, lần sau đổi về. */
+/** Đo và chụp trang ở hai chiều, hai cỡ màn hình. `turn` đổi chiều: lần đầu sang phải sang trái, lần sau đổi về. */
 async function compare(page: Page, root: Locator, turn: () => Promise<void>) {
   for (const [i, width] of WIDTHS.entries()) {
     await page.setViewportSize({ width, height: 900 })
-    const first = await steady(page, root)
+    const first = { parts: await steady(page, root), shot: await drawing(root) }
     if (i > 0) await expectOrder(root, width)
     await turn()
-    const second = await steady(page, root)
+    const second = {
+      parts: await steady(page, root),
+      shot: await drawing(root),
+    }
     if (i === 0) await expectOrder(root, width)
     // Cỡ thứ nhất đo ltr rồi rtl, cỡ thứ hai ngược lại: mỗi trang chỉ đổi chiều hai lần.
     const [ltr, rtl] = i === 0 ? [first, second] : [second, first]
-    expect(mirrored(ltr, rtl), `màn rộng ${width}`).toEqual([])
+    expect(mirrored(ltr.parts, rtl.parts), `màn rộng ${width}`).toEqual([])
+    const apart = await redrawn(page, ltr.shot, rtl.shot)
+    if (apart.length)
+      for (const [name, body] of [
+        ["trái sang phải", ltr.shot],
+        ["phải sang trái", rtl.shot],
+      ] as const)
+        await test.info().attach(name, { body, contentType: "image/png" })
+    expect(apart, `hình vẽ, màn rộng ${width}`).toEqual([])
   }
 }
 
@@ -48,8 +61,9 @@ for (const path of COMPONENT_PAGES) {
     await page.waitForLoadState("networkidle")
     await hydrated(page, "[data-examples-direction]")
     const toggle = page.getByRole("button", { name: "Phải sang trái" })
+    // Đổi bằng phím: con trỏ chuột nằm lại thì phần tử ở dưới nó sáng lên trong một ảnh.
     await compare(page, page.locator("section[aria-labelledby=examples]"), () =>
-      toggle.click()
+      toggle.press("Enter")
     )
   })
 }

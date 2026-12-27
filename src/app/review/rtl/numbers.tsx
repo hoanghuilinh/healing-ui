@@ -3,7 +3,7 @@
 import * as React from "react"
 import { PlusIcon } from "@healing-icons/react"
 
-import { SAMPLE } from "@/lib/color-samples"
+import { SAMPLE, SAVED_COLORS } from "@/lib/color-samples"
 import { Avatar, AvatarFallback } from "@/registry/healing/ui/avatar"
 import {
   AvatarGroup,
@@ -94,6 +94,10 @@ import { Message } from "@/registry/healing/ui/message"
 import { Meter } from "@/registry/healing/ui/meter"
 import { Metric, MetricTrend } from "@/registry/healing/ui/metric"
 import { PageHeader, SectionHeader } from "@/registry/healing/ui/page-header"
+import {
+  PropertyField,
+  PropertyFieldValue,
+} from "@/registry/healing/ui/property-field"
 import {
   SegmentedControl,
   SegmentedControlItem,
@@ -335,6 +339,14 @@ const PARTS: Record<string, React.ReactNode> = {
       <AvatarGroupCount>{N}</AvatarGroupCount>
     </AvatarGroup>
   ),
+  "avatar-group-compact": (
+    <AvatarGroup variant="compact" aria-label="Nhóm sát nhau">
+      <Avatar>
+        <AvatarFallback>AN</AvatarFallback>
+      </Avatar>
+      <AvatarGroupCount>{N}</AvatarGroupCount>
+    </AvatarGroup>
+  ),
   "avatar-group-label": (
     <AvatarGroup aria-label="Nhóm có tên">
       <Avatar>
@@ -356,7 +368,11 @@ const PARTS: Record<string, React.ReactNode> = {
     </InlineField>
   ),
   "color-picker-popover": (
-    <ColorPickerPopover trigger="select" defaultValue={SAMPLE.blue} />
+    // Mã bắt đầu bằng chữ cái: đứng trước chữ số thì trình duyệt tự giữ dấu # ở đầu.
+    <ColorPickerPopover
+      trigger="select"
+      defaultValue={SAVED_COLORS[5]!.color}
+    />
   ),
   kbd: <Kbd>⌘K</Kbd>,
   select: (
@@ -370,6 +386,18 @@ const PARTS: Record<string, React.ReactNode> = {
         </SelectItem>
       </SelectContent>
     </Select>
+  ),
+  "select-function": (
+    <Select defaultValue="+84">
+      <SelectTrigger aria-label="Mã vùng">
+        <SelectValue>{(value: string) => value}</SelectValue>
+      </SelectTrigger>
+    </Select>
+  ),
+  "property-field-value": (
+    <PropertyField label="Nhóm">
+      <PropertyFieldValue>#general</PropertyFieldValue>
+    </PropertyField>
   ),
   combobox: (
     <Combobox items={["+84"]}>
@@ -399,6 +427,11 @@ const PARTS: Record<string, React.ReactNode> = {
         <MenuItem description="+2">
           +84
           <MenuShortcut>⌘K</MenuShortcut>
+        </MenuItem>
+        {/* Phím của bàn phím Ả Rập: phím tắt vẫn đọc từ trái sang phải. */}
+        <MenuItem>
+          Lưu
+          <MenuShortcut>⌘س</MenuShortcut>
         </MenuItem>
       </MenuContent>
     </Menu>
