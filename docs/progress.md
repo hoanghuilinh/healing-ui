@@ -4,10 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- `claude/rtl`: mọi component và block chạy đúng ở trang viết từ phải sang trái (tiếng Ả Rập, tiếng Do Thái): class theo hướng chữ, icon chỉ hướng lật theo, phím mũi tên và cử chỉ đọc chiều của trang, biểu đồ và trình phát giữ chiều trái sang phải, số và mã giữ thứ tự; nút "Phải sang trái" ở mục Examples của mỗi trang docs và ở trang Blocks; luật `direction` trong `check:rules`. Bước kế tiếp: Message scroller với hàng nghìn tin, rồi soát lần cuối cả dự án (tốc độ trang docs, gói phụ thuộc, mã thừa, thử cài ở create-t3-app và React Router).
+- `claude/final-polish`: khung chat dài chạy êm (nút về cuối không bò, bấm nút không khựng, gõ phím không vẽ lại cả hội thoại), mẫu danh sách ảo cho hàng chục nghìn tin, hướng dẫn nạp chữ nghiêng cho người cài về.
 
 ## Chuỗi đã xong
 
+- 27/12/2026: #462 mọi component và 460 block chạy đúng ở trang viết từ phải sang trái (tiếng Ả Rập, Do Thái, Ba Tư, Urdu); số, mã, tên giữ đúng thứ tự; tin nhắn đọc theo ngôn ngữ của nó; chữ số theo ngôn ngữ; trang docs Right to left; test soi gương đo và chụp mọi trang docs, block.
 - 27/12/2026: #461 làm nốt phần Figma đã vẽ: Page header có ảnh bìa, ô tìm, canh giữa; nút thay tệp của File upload; chú thích biểu đồ cuộn ngang; Navigation menu dạng gạch chân; 23 block (6 kiểu thanh bên, 13 thẻ nổi bật, 4 kiểu thanh đầu ứng dụng), App shell, Dashboard, Settings dùng chung các phần đó; Figma CS-350.
 - 26/12/2026: #460 đủ chức năng như shadcn: Drawer nhiều nấc cao và không chặn trang, Toast đi theo một việc đang chạy, Slider dọc, Calendar có số tuần và nội dung riêng trong ô ngày, Code block có tên tệp và dòng thêm, bớt, nổi bật, Attachment có đang tải lên, tải hỏng, mở xem trước; Figma CS-349.
 - 26/12/2026: #459 độ bền của component: "hôm nay" theo máy người xem nên lịch không nhấp nháy khi tải trang, hàng nút của tin đi được bằng phím mũi tên, chạy đúng từ Safari 16.4, Chrome 120, Firefox 128, bấm nút bằng bàn phím không mất chỗ đang đứng, dữ liệu trống và trạng thái khoá đúng ở mọi component; Figma CS-348.

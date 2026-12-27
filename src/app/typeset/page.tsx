@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 
 import {
   CodeBlock,
@@ -25,6 +26,8 @@ const USAGE = `import { Typeset } from "@/components/ui/typeset"
 export function Terms({ html }: { html: string }) {
   return <Typeset size="sm" dangerouslySetInnerHTML={{ __html: html }} />
 }`
+
+const LINK = "text-brand-secondary underline underline-offset-2"
 
 const PROPS = [
   ["size", "md: bài viết · sm: tài liệu, điều khoản", "md"],
@@ -70,6 +73,14 @@ export default function TypesetPage() {
           <li>
             Bảng rộng và khối mã: đặt tabIndex=0 để cuộn được bằng phím trên
             điện thoại.
+          </li>
+          <li>
+            Trích dẫn và thẻ em là chữ nghiêng: nạp thêm bộ nghiêng của font,
+            xem{" "}
+            <Link href="/docs/installation#italic" className={LINK}>
+              Installation
+            </Link>
+            .
           </li>
           <li>
             Typeset không lọc HTML. Nội dung người dùng nhập phải lọc trước khi

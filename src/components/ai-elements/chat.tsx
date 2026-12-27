@@ -32,6 +32,26 @@ const START: Turn[] = [
 const REPLY =
   "You can switch at any time. The remaining days on the current plan count toward the new one, so you only pay the difference."
 
+/** memo: chữ đang chạy chỉ vẽ lại câu trả lời cuối, các lượt cũ đứng yên. */
+const ChatTurn = React.memo(function ChatTurn({
+  turn: { id, from, text },
+  streaming,
+}: {
+  turn: Turn
+  streaming: boolean
+}) {
+  return (
+    <MessageScrollerItem messageId={id} scrollAnchor={from === "user"}>
+      <AssistantMessage
+        from={from}
+        status={!text ? "pending" : streaming ? "streaming" : "default"}
+      >
+        {text ? <p>{text}</p> : undefined}
+      </AssistantMessage>
+    </MessageScrollerItem>
+  )
+})
+
 /** Khung chat đủ phần: hội thoại cuộn theo câu trả lời, ô nhập có gửi và dừng. */
 export function ChatDemo() {
   const [turns, setTurns] = React.useState(START)
@@ -74,24 +94,11 @@ export function ChatDemo() {
           <MessageScrollerViewport aria-label="Conversation about plans">
             <MessageScrollerContent className="gap-4xl py-md">
               {turns.map((turn, i) => (
-                <MessageScrollerItem
+                <ChatTurn
                   key={turn.id}
-                  messageId={turn.id}
-                  scrollAnchor={turn.from === "user"}
-                >
-                  <AssistantMessage
-                    from={turn.from}
-                    status={
-                      !turn.text
-                        ? "pending"
-                        : streaming && i === turns.length - 1
-                          ? "streaming"
-                          : "default"
-                    }
-                  >
-                    {turn.text ? <p>{turn.text}</p> : undefined}
-                  </AssistantMessage>
-                </MessageScrollerItem>
+                  turn={turn}
+                  streaming={streaming && i === turns.length - 1}
+                />
               ))}
             </MessageScrollerContent>
           </MessageScrollerViewport>

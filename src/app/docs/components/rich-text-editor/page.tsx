@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 
 import {
   ComparisonList,
@@ -109,7 +110,23 @@ export default function RichTextEditorPage() {
       comparison={<ComparisonList current="rich-text-editor" items={COMPARE} />}
       examples={
         <>
-          <Section level={3} id="default" title="Cơ bản">
+          <Section
+            level={3}
+            id="default"
+            title="Cơ bản"
+            note={
+              <>
+                Nút Italic cần bộ chữ nghiêng của font: xem{" "}
+                <Link
+                  href="/docs/installation#italic"
+                  className="text-brand-secondary underline underline-offset-2"
+                >
+                  Installation
+                </Link>
+                .
+              </>
+            }
+          >
             <RichTextEditorDemo />
           </Section>
           <Section

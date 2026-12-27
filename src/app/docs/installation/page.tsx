@@ -112,6 +112,19 @@ export default function RootLayout({
   )
 }`
 
+const ITALIC_NEXT = `// app/layout.tsx
+import { Inter } from "next/font/google"
+
+const inter = Inter({
+  subsets: ["latin", "vietnamese"],
+  style: ["normal", "italic"],
+  variable: "--font-inter",
+})`
+
+const ITALIC_VITE = `/* src/index.css */
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/inter/wght-italic.css";`
+
 export default function InstallationPage() {
   return (
     <article className="flex max-w-(--paragraph-max-width) flex-col gap-6xl py-7xl">
@@ -224,6 +237,22 @@ export default function InstallationPage() {
           Khối mã dùng font Geist Mono, cài thêm:
         </p>
         <PackageCommand command="shadcn@latest add @healing/font-geist-mono" />
+      </Section>
+
+      <Section
+        id="italic"
+        title="Chữ nghiêng"
+        note="Lệnh init chỉ nạp Inter đứng. Trang có chữ nghiêng (trích dẫn trong bài blog, Typeset, nút Italic của Rich text editor) mà chưa nạp bộ nghiêng thì trình duyệt tự kéo xiên chữ đứng, dáng chữ khác bản thiết kế."
+      >
+        <p className="text-sm text-secondary">
+          Next.js: thêm dòng style vào lời gọi Inter có sẵn trong layout. Font
+          nặng thêm khoảng 60 KB.
+        </p>
+        <CodeBlock code={ITALIC_NEXT} />
+        <p className="text-sm text-secondary">
+          Vite: thêm một dòng nạp ngay dưới dòng của Inter.
+        </p>
+        <CodeBlock code={ITALIC_VITE} />
       </Section>
 
       <Section

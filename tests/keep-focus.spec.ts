@@ -515,6 +515,38 @@ test.describe("nút biến mất", () => {
   })
 })
 
+// Phần trang trình duyệt đang bỏ qua (content-visibility) mà bị hỏi vị trí thì phải tính bố cục ngay: khung chat nghìn tin, hỏi hết
+// mọi nút là mỗi lần bấm khựng gần một giây.
+test("bấm nút không hỏi vị trí của mọi nút trên trang, kể cả lúc nút biến mất", async ({
+  page,
+}) => {
+  await open(page)
+  const asked = await page.evaluateHandle(() => {
+    const seen = { count: 0 }
+    const { getClientRects } = Element.prototype
+    Element.prototype.getClientRects = function () {
+      seen.count += 1
+      return getClientRects.call(this)
+    }
+    return seen
+  })
+  const count = () =>
+    asked.evaluate((seen) => {
+      const { count } = seen
+      seen.count = 0
+      return count
+    })
+  // Trang này có hơn trăm nút đứng trước hai nút đem ra thử.
+  await button(page, "After go").click()
+  expect(await count()).toBeLessThan(10)
+  await press(page, "After go")
+  expect(await count()).toBeLessThan(10)
+  await press(page, "Remove two from files")
+  await expect(button(page, "Remove two from files")).toHaveCount(0)
+  await expect(button(page, "Remove three from files")).toBeFocused()
+  expect(await count()).toBeLessThan(20)
+})
+
 test.describe("những lúc không được chuyển focus", () => {
   test("nơi dùng tự chuyển focus thì giữ chỗ nơi dùng chọn", async ({
     page,

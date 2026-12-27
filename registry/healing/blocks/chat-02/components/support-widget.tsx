@@ -56,6 +56,26 @@ function groupMessages(messages: readonly SupportMessage[]) {
   return groups
 }
 
+/** Các tin đã có. memo: gõ trong ô soạn không vẽ lại cả hội thoại. */
+const SupportMessages = React.memo(function SupportMessages({
+  messages,
+}: {
+  messages: readonly SupportMessage[]
+}) {
+  return groupMessages(messages).map(({ id, from, texts }) => (
+    <MessageScrollerItem key={id}>
+      <BubbleGroup
+        sent={from === "visitor"}
+        aria-label={from === "visitor" ? "You" : "Support"}
+      >
+        {texts.map((item, i) => (
+          <Bubble key={i}>{item}</Bubble>
+        ))}
+      </BubbleGroup>
+    </MessageScrollerItem>
+  ))
+})
+
 export function SupportWidget({
   defaultOpen = false,
 }: {
@@ -149,18 +169,7 @@ export function SupportWidget({
                 aria-label="Conversation with support"
               >
                 <MessageScrollerContent className="gap-2xl p-2xl">
-                  {groupMessages(messages).map(({ id, from, texts }) => (
-                    <MessageScrollerItem key={id}>
-                      <BubbleGroup
-                        sent={from === "visitor"}
-                        aria-label={from === "visitor" ? "You" : "Support"}
-                      >
-                        {texts.map((item, i) => (
-                          <Bubble key={i}>{item}</Bubble>
-                        ))}
-                      </BubbleGroup>
-                    </MessageScrollerItem>
-                  ))}
+                  <SupportMessages messages={messages} />
                   {typing ? (
                     <MessageScrollerItem>
                       <Bubble type="typing" />

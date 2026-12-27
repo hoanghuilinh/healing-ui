@@ -4,6 +4,10 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 27/12/2026
 
+- **Message scroller** tới nơi êm và nhanh trong hội thoại dài: nút về cuối, `scrollToEnd`, `scrollToStart`, `scrollToItem` mất nhiều nhất khoảng 0,75 giây dù cách hàng nghìn tin. Trước đây khung bò chậm rồi nhảy cóc. Trang docs có thêm cách giữ hội thoại nghìn tin luôn nhẹ, và mẫu danh sách ảo cho hàng chục nghìn tin.
+- Bấm nút trên trang rất dài không còn khựng (khung chat 1.000 tin trước đây treo khoảng 0,8 giây ở lần bấm đầu). Có ở mọi nút, link, Checkbox, Switch và dòng của List: cài lại `@healing/tab-stops`.
+- Block `assistant-01`, `assistant-02`, `chat-01`, `chat-02`: gõ phím và chữ đang chạy không còn vẽ lại cả hội thoại.
+- Trang [Installation](https://healing-ui.vercel.app/docs/installation#italic) có mục Chữ nghiêng: lệnh init chỉ nạp Inter đứng, trang có trích dẫn hay nút Italic thì nạp thêm bộ nghiêng.
 - **Viết từ phải sang trái** (tiếng Ả Rập, Do Thái, Ba Tư, Urdu): mọi component và 460 block nay theo chiều đọc của trang. Đặt `dir="rtl"` trên thẻ `html`, bọc ứng dụng trong `DirectionProvider`, cài lại component cùng `@healing/tokens`. Từng bước ở trang [Right to left](https://healing-ui.vercel.app/docs/rtl). Trang viết từ trái sang phải giữ nguyên hình cũ.
   - Soi gương: bố cục, lề, góc bo, mũi tên, thanh từ ít tới nhiều (Slider, Progress, Rating, Steps, Gantt chart…), lịch, phím mũi tên, thao tác vuốt và kéo, phía mở của khung nổi. Khung nổi tự nhận chiều của `DirectionProvider` gần nhất.
   - Hình vẽ trong block cũng lật: mũi tên vẽ tay chỉ đúng vào nút, hoa văn nền và mép cắt chéo đổi bên.

@@ -236,3 +236,10 @@ Mã viết theo chiều đọc ngay từ đầu, không nhờ lệnh cài chuy�
 - Ngày đầu tuần là prop, không đoán theo ngôn ngữ: một ngôn ngữ dùng ở nhiều nước có tuần khác nhau, và Firefox trước 153 không cho biết.
 - `tests/rtl-mirror.spec.ts` tự đo mọi trang docs, block, khung nổi ở hai chiều, không cần thêm ca. Trang docs và block còn được chụp, lật rồi so từng vùng (`tests/drawings.ts`): hình đứng nguyên có chủ ý thì thêm vào `UNSEEN` kèm lý do. Phép đo khung không đọc thứ tự chữ: component có số hay ký hiệu thì xem ảnh. Số mới thì thêm ca vào `/review/locale-numbers`, ô nhận số thì `/review/digits`.
 - Phím mũi tên, vuốt, bố cục sau khi thao tác, chỗ ghi tên riêng nằm ngoài phép đo đó: thêm ca vào `tests/rtl.spec.ts`; tên dài, tin nhắn và chỗ nhận chữ mới thì thêm vào `/review/rtl` (`cases.tsx`, `numbers.tsx`, `titles.tsx`).
+
+## B17. Trang dài, danh sách dài (27/12/2026, Claude tự duyệt theo A13)
+
+- Hàng của danh sách dài dùng `content-visibility: auto` (Message scroller có sẵn). Mã chạy ở mỗi lần bấm, gõ, cuộn không được hỏi vị trí hay kiểu của mọi phần tử trên trang (`getClientRects`, `getBoundingClientRect`, `getComputedStyle` trong vòng lặp): phần tử nằm trong hàng đang bị bỏ qua thì câu hỏi đó buộc trình duyệt dựng cả hàng. Khung 1.000 tin từng treo 0,8 giây ở mỗi lần bấm nút đầu tiên vì vậy. Hỏi từ gần ra xa, thấy là dừng.
+- Cuộn êm tới một nơi trong danh sách mà hàng còn đổi chiều cao: không gọi lại `scrollTo({ behavior: "smooth" })` mỗi khi đích dời, vì trình duyệt chạy lại từ đầu. Tự đặt vị trí từng khung hình như `glide` của Message scroller.
+- Chữ đang chạy, chữ đang gõ chỉ vẽ lại phần của nó: hàng của hội thoại bọc `React.memo` và nhận đúng những gì hàng đó cần (`retry` chỉ đưa cho lượt cuối); ô soạn tự giữ chữ đang gõ, nơi chứa hội thoại chỉ nhận chữ lúc gửi. Có hội thoại mới thì thêm ca vào `tests/chat-renders.spec.ts`.
+- Đo bằng bản production, thêm một lần với máy chậm bốn lần (`Emulation.setCPUThrottlingRate`): server dev chậm hơn thật nhiều lần.

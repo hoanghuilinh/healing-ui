@@ -53,7 +53,8 @@ export function useInbox(initialId: string) {
   const [conversations, setConversations] =
     React.useState<readonly Conversation[]>(CONVERSATIONS)
   const [selectedId, setSelectedId] = React.useState(initialId)
-  const [drafts, setDrafts] = React.useState<Record<string, Draft>>({})
+  // Tin nháp nằm trong ô soạn, ở đây chỉ cất để mở lại: gõ một phím không vẽ lại danh sách và cả hội thoại.
+  const drafts = React.useRef<Record<string, Draft>>({})
 
   const selected = conversations.find((c) => c.id === selectedId)!
   const patch = (id: string, change: (c: Conversation) => Conversation) =>
@@ -85,9 +86,10 @@ export function useInbox(initialId: string) {
   return {
     conversations,
     selected,
-    draft: drafts[selectedId] ?? EMPTY_DRAFT,
-    setDraft: (draft: Draft) =>
-      setDrafts((all) => ({ ...all, [selectedId]: draft })),
+    getDraft: () => drafts.current[selectedId] ?? EMPTY_DRAFT,
+    keepDraft(draft: Draft) {
+      drafts.current[selectedId] = draft
+    },
     open(id: string) {
       setSelectedId(id)
       patch(id, (c) => ({ ...c, unread: 0 }))
@@ -100,10 +102,7 @@ export function useInbox(initialId: string) {
       ])
       setSelectedId(name)
     },
-    send() {
-      add(contentsOf(drafts[selectedId] ?? EMPTY_DRAFT))
-      setDrafts((all) => ({ ...all, [selectedId]: EMPTY_DRAFT }))
-    },
+    send: (draft: Draft) => add(contentsOf(draft)),
     /** Gửi ngay một tin không qua ô soạn: nhãn dán, cuộc gọi. */
     add: (content: MessageContent) => add([content]),
     toggleLove: (messageId: string) =>

@@ -127,6 +127,8 @@ const options: ts.CompilerOptions = {
     "@/components/ui/*": ["./registry/healing/ui/*"],
     "@/lib/*": ["./registry/healing/lib/*"],
     "@/registry/*": ["./registry/*"],
+    // Thư viện mẫu có dùng mà dự án không cài.
+    "@tanstack/react-virtual": ["./scripts/lib/docs/react-virtual.d.ts"],
   },
 }
 

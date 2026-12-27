@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 
 import { Section } from "@/components/DocSection"
 import { PageActions } from "@/components/PageActions"
@@ -83,7 +84,15 @@ export default function TypographyPage() {
         <p className="max-w-(--paragraph-max-width) text-tertiary">
           Cỡ chữ và cao dòng theo collection 6. Typography, gắn 5. Breakpoint
           nên cỡ display đổi theo màn hình: số px bên trái đọc từ trình duyệt.
-          Font theo text style Figma: Inter cho chữ, Geist Mono cho mã.
+          Font theo text style Figma: Inter cho chữ, Geist Mono cho mã. Chữ
+          nghiêng phải nạp thêm, xem{" "}
+          <Link
+            href="/docs/installation#italic"
+            className="text-brand-secondary underline underline-offset-2"
+          >
+            Installation
+          </Link>
+          .
         </p>
         <PageActions />
       </header>

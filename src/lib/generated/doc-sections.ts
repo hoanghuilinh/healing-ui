@@ -198,6 +198,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Installation",
     "href": "/docs/installation",
+    "id": "italic",
+    "title": "Chữ nghiêng"
+  },
+  {
+    "page": "Installation",
+    "href": "/docs/installation",
     "id": "manual",
     "title": "Cài tay"
   },
@@ -7814,6 +7820,18 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/message-scroller",
     "id": "unread",
     "title": "Tin chưa đọc và tin cũ hơn"
+  },
+  {
+    "page": "Message scroller",
+    "href": "/docs/components/message-scroller",
+    "id": "long",
+    "title": "Hội thoại dài"
+  },
+  {
+    "page": "Message scroller",
+    "href": "/docs/components/message-scroller",
+    "id": "virtual",
+    "title": "Hàng chục nghìn tin: danh sách ảo"
   },
   {
     "page": "Meter",

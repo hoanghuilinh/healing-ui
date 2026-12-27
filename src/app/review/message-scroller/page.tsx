@@ -115,6 +115,7 @@ function Thread({
   const [all, setAll] = React.useState(start)
   const [short, setShort] = React.useState(false)
   const [hidden, setHidden] = React.useState(false)
+  const [gone, setGone] = React.useState(false)
   const [follow, setFollow] = React.useState(settings.autoScroll)
   const timer = React.useRef<number>(undefined)
   React.useEffect(() => () => window.clearInterval(timer.current), [])
@@ -177,6 +178,7 @@ function Thread({
           </Control>
           <Control onClick={() => setShort(!short)}>Đổi chiều cao</Control>
           <Control onClick={() => setHidden(!hidden)}>Ẩn hiện</Control>
+          <Control onClick={() => setGone(!gone)}>Gỡ khung</Control>
           <Control onClick={() => setFollow(follow === false)}>
             Bật tắt đi theo
           </Control>
@@ -185,44 +187,124 @@ function Thread({
           hidden={hidden}
           className={short ? "h-60 w-100 max-w-full" : "h-100 w-100 max-w-full"}
         >
-          <MessageScroller className="rounded-lg border border-secondary">
+          {!gone && (
+            <MessageScroller className="rounded-lg border border-secondary">
+              <MessageScrollerViewport
+                aria-label={`Khung ${name}`}
+                className={viewClass}
+              >
+                <MessageScrollerContent
+                  className={cn("gap-xl px-xl", listClass)}
+                >
+                  {loader && (
+                    <MessageScrollerItem>
+                      <Control onClick={() => older(4)}>Tin cũ hơn</Control>
+                    </MessageScrollerItem>
+                  )}
+                  {all.map(({ id, turn, lines }) => (
+                    <MessageScrollerItem
+                      key={id}
+                      messageId={ids ? id : undefined}
+                      scrollAnchor={turn}
+                      data-row={id}
+                      className={turn ? "bg-secondary" : undefined}
+                    >
+                      {Array.from({ length: lines }, (_, i) => (
+                        <p key={i} className="text-sm">
+                          {`${id} dòng ${i + 1}`}
+                        </p>
+                      ))}
+                    </MessageScrollerItem>
+                  ))}
+                </MessageScrollerContent>
+              </MessageScrollerViewport>
+              <MessageScrollerButton direction="start" />
+              {count ? (
+                <Count ids={all.map(({ id }) => id)} />
+              ) : (
+                <Jump label={label} />
+              )}
+            </MessageScroller>
+          )}
+        </div>
+      </MessageScrollerProvider>
+    </section>
+  )
+}
+
+/** Chiều cao thật của một hàng trong danh sách ảo, chỉ biết được khi đã vẽ. */
+const realHeight = (i: number) => 40 + ((i * 37) % 160)
+const GUESS = 96
+
+/**
+ * Danh sách ảo thu nhỏ, làm như các thư viện: chỉ vẽ những hàng quanh chỗ đang thấy, chiều cao đoán trước rồi đo lại, hàng nằm phía
+ * trên đổi chiều cao thì tự dời chỗ cuộn theo.
+ */
+function VirtualThread({ count }: { count: number }) {
+  const view = React.useRef<HTMLDivElement>(null)
+  const [sizes, setSizes] = React.useState<Record<number, number>>({})
+  const [top, setTop] = React.useState(0)
+  const shown: { i: number; y: number }[] = []
+  let height = 0
+  for (let i = 0; i < count; i++) {
+    const size = sizes[i] ?? GUESS
+    if (height + size > top - 100 && height < top + 500)
+      shown.push({ i, y: height })
+    height += size
+  }
+  const measure = (i: number, y: number) => (el: HTMLElement | null) => {
+    if (!el || sizes[i]) return
+    // Lần vẽ đầu, hàng gắn vào trang trước vùng cuộn.
+    const box = view.current
+    if (box && y < box.scrollTop) box.scrollTop += el.offsetHeight - GUESS
+    setSizes((all) => ({ ...all, [i]: el.offsetHeight }))
+  }
+  return (
+    <section data-case="danh sách ảo" aria-label="danh sách ảo">
+      <MessageScrollerProvider>
+        <Edges />
+        <div className="h-100 w-100 max-w-full">
+          <MessageScroller>
             <MessageScrollerViewport
-              aria-label={`Khung ${name}`}
-              className={viewClass}
+              ref={view}
+              aria-label="Khung danh sách ảo"
+              onScroll={() => setTop(view.current!.scrollTop)}
             >
-              <MessageScrollerContent className={cn("gap-xl px-xl", listClass)}>
-                {loader && (
-                  <MessageScrollerItem>
-                    <Control onClick={() => older(4)}>Tin cũ hơn</Control>
-                  </MessageScrollerItem>
-                )}
-                {all.map(({ id, turn, lines }) => (
-                  <MessageScrollerItem
-                    key={id}
-                    messageId={ids ? id : undefined}
-                    scrollAnchor={turn}
-                    data-row={id}
-                    className={turn ? "bg-secondary" : undefined}
-                  >
-                    {Array.from({ length: lines }, (_, i) => (
-                      <p key={i} className="text-sm">
-                        {`${id} dòng ${i + 1}`}
-                      </p>
-                    ))}
-                  </MessageScrollerItem>
-                ))}
+              <MessageScrollerContent>
+                <div className="relative" style={{ height }}>
+                  {shown.map(({ i, y }) => (
+                    <div
+                      key={i}
+                      ref={measure(i, y)}
+                      data-row={i}
+                      className="absolute inset-x-0 top-0 bg-secondary text-sm"
+                      style={{
+                        height: realHeight(i),
+                        transform: `translateY(${y}px)`,
+                      }}
+                    >
+                      {`Hàng ${i}`}
+                    </div>
+                  ))}
+                </div>
               </MessageScrollerContent>
             </MessageScrollerViewport>
-            <MessageScrollerButton direction="start" />
-            {count ? (
-              <Count ids={all.map(({ id }) => id)} />
-            ) : (
-              <Jump label={label} />
-            )}
+            <MessageScrollerButton />
           </MessageScroller>
         </div>
       </MessageScrollerProvider>
     </section>
+  )
+}
+
+function Edges() {
+  const { atStart, atEnd, scrollToEnd, scrollToStart } = useMessageScroller()
+  return (
+    <div className="flex flex-wrap items-center gap-xs text-xs text-tertiary">
+      <output data-edges="">{`${atStart} ${atEnd}`}</output>
+      <Control onClick={() => scrollToStart()}>Về đầu</Control>
+      <Control onClick={() => scrollToEnd()}>Về cuối</Control>
+    </div>
   )
 }
 
@@ -257,6 +339,8 @@ export default function Page() {
       <Thread name="đếm tin" start={SEED} count />
       <Thread name="có đệm" start={SEED} viewClass="scroll-smooth py-4xl" />
       <Thread name="canh giữa" start={SEED} listClass="mx-auto max-w-80" />
+      <Thread name="dài" start={rows(100, 500)} />
+      <VirtualThread count={3000} />
     </div>
   )
 }

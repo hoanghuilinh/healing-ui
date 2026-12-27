@@ -5,7 +5,7 @@ import {
   type ComparisonItem,
 } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
-import { Section } from "@/components/DocSection"
+import { CodeBlock, Section } from "@/components/DocSection"
 import {
   MessageScrollerDemo,
   MessageScrollerQuestionsDemo,
@@ -130,6 +130,124 @@ const messages = [
   </MessageScrollerProvider>
 </div>`
 
+const LONG = `"use client"
+
+import * as React from "react"
+
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Message } from "@/components/ui/message"
+import { MessageScrollerItem } from "@/components/ui/message-scroller"
+
+type ChatMessage = { id: string; sent: boolean; name: string; text: string }
+
+// Một hàng trong MessageScrollerContent. memo: tin không đổi thì React bỏ qua,
+// chữ đang chạy chỉ vẽ lại tin của nó.
+export const ChatRow = React.memo(function ChatRow({
+  message: { id, sent, name, text },
+}: {
+  message: ChatMessage
+}) {
+  return (
+    <MessageScrollerItem messageId={id} scrollAnchor={sent}>
+      <Message sent={sent} name={name}>
+        {text}
+      </Message>
+    </MessageScrollerItem>
+  )
+})
+
+// Ô soạn tự giữ chữ đang gõ: gõ một phím không vẽ lại hội thoại.
+export function Composer({ onSend }: { onSend: (text: string) => void }) {
+  const [text, setText] = React.useState("")
+  return (
+    <form
+      className="flex gap-md"
+      onSubmit={(event) => {
+        event.preventDefault()
+        if (text.trim()) onSend(text)
+        setText("")
+      }}
+    >
+      <Input
+        aria-label="Tin nhắn"
+        value={text}
+        onChange={(event) => setText(event.target.value)}
+      />
+      <Button type="submit">Gửi</Button>
+    </form>
+  )
+}`
+
+const VIRTUAL = `"use client"
+
+import * as React from "react"
+import { useVirtualizer } from "@tanstack/react-virtual"
+
+import { Message } from "@/components/ui/message"
+import {
+  MessageScroller,
+  MessageScrollerButton,
+  MessageScrollerContent,
+  MessageScrollerProvider,
+  MessageScrollerViewport,
+} from "@/components/ui/message-scroller"
+
+type ChatMessage = { id: string; sent: boolean; name: string; text: string }
+
+export function LongChat({ messages }: { messages: ChatMessage[] }) {
+  const viewport = React.useRef<HTMLDivElement>(null)
+  const virtualizer = useVirtualizer({
+    count: messages.length,
+    getScrollElement: () => viewport.current,
+    getItemKey: (index) => messages[index]?.id ?? index,
+    estimateSize: () => 96,
+    gap: 24,
+    overscan: 8,
+    // Tin cũ chen vào trên thì tin đang đọc đứng yên.
+    anchorTo: "end",
+  })
+  const last = messages.at(-1)
+
+  return (
+    <MessageScrollerProvider>
+      <MessageScroller>
+        <MessageScrollerViewport ref={viewport}>
+          {/* Cuộn tới đâu hàng mới gắn vào tới đó: không đọc các hàng ấy lên. */}
+          <MessageScrollerContent aria-live="off">
+            <div
+              className="relative"
+              style={{ height: virtualizer.getTotalSize() }}
+            >
+              {virtualizer.getVirtualItems().map(({ index, key, start }) => {
+                const message = messages[index]
+                return message ? (
+                  <div
+                    key={key}
+                    ref={virtualizer.measureElement}
+                    data-index={index}
+                    className="absolute inset-x-0 top-0"
+                    style={{ transform: \`translateY(\${start}px)\` }}
+                  >
+                    <Message sent={message.sent} name={message.name}>
+                      {message.text}
+                    </Message>
+                  </div>
+                ) : null
+              })}
+            </div>
+          </MessageScrollerContent>
+        </MessageScrollerViewport>
+        <MessageScrollerButton />
+      </MessageScroller>
+      {/* Trình đọc màn hình đọc tin mới ở đây. Tin đang chạy chữ thì chờ xong. */}
+      <p role="status" className="sr-only">
+        {last && !last.sent ? \`\${last.name}: \${last.text}\` : null}
+      </p>
+    </MessageScrollerProvider>
+  )
+}`
+
 const COMPOSITION = `MessageScrollerProvider (initialScroll, autoScroll, scrollPreviousItemPeek)
 ├── MessageScroller
 │   ├── MessageScrollerViewport (region, cuộn)
@@ -230,6 +348,22 @@ export default function MessageScrollerPage() {
           >
             <MessageScrollerUnreadDemo />
           </Section>
+          <Section
+            level={3}
+            id="long"
+            title="Hội thoại dài"
+            note="Hàng ngoài khung được trình duyệt bỏ qua (content-visibility) mà vẫn tìm, chép và đọc được. Phần của nơi dùng: bọc mỗi hàng bằng React.memo, và để chữ đang gõ trong chính ô soạn. Đo trên Chrome với 1.000 tin có khối mã, danh sách và nút: hiện ra trong khoảng nửa giây, sau đó cuộn và chữ đang chạy đủ 60 hình mỗi giây; không có memo thì mỗi chữ mới mất hơn 0,2 giây. Safari vẽ đủ mọi hàng nên nặng hơn: từ vài trăm tin thì tải tin cũ từng trang như ví dụ trên."
+          >
+            <CodeBlock code={LONG} />
+          </Section>
+          <Section
+            level={3}
+            id="virtual"
+            title="Hàng chục nghìn tin: danh sách ảo"
+            note="Đặt danh sách ảo (@tanstack/react-virtual, cài riêng) vào trong khung: mở ở cuối, đi theo tin mới, giữ chỗ đang đọc và nút về cuối vẫn chạy, đã thử với 20.000 tin. Đổi lại, trên trang chỉ có vài chục hàng quanh chỗ đang đọc: Ctrl F không thấy tin ở xa, HTML từ máy chủ không có tin nào, scrollAnchor, scrollToItem và useMessageScrollerVisibility không dùng được (nhảy tới một tin bằng virtualizer.scrollToIndex). Chỉ dùng khi một hội thoại thật sự dài tới mức đó."
+          >
+            <CodeBlock code={VIRTUAL} />
+          </Section>
         </>
       }
       api={[
@@ -261,6 +395,13 @@ export default function MessageScrollerPage() {
           <li>
             Thôi đi theo khi cuộn lên bằng bất kỳ cách nào, khi bôi đen chữ;
             đang giữ chuột thì chờ thả.
+          </li>
+          <li>
+            Cuộn êm do component tự chạy từng khung hình; shadcn dùng cuộn êm
+            của trình duyệt. Trong hội thoại dài, hàng nào lần đầu hiện ra cũng
+            đổi chiều cao và làm chuyển động của trình duyệt bắt đầu lại từ đầu,
+            nên khung bò chậm rồi nhảy cóc. Nơi cần tới ở xa hơn ba khung thì
+            nhảy tới gần rồi chạy êm nốt, không quá 0,75 giây.
           </li>
           <li>
             Không có useMessageScrollerScrollable: atStart, atEnd của

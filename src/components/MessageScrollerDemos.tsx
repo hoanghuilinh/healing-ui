@@ -38,6 +38,25 @@ const SEED: Row[] = Array.from({ length: 8 }, (_, i) => ({
 const REPLY =
   "Here is the plan. First, the order summary moves above the form on small screens. Second, the coupon field collapses into a link. Third, the pay button keeps its sticky position with a safe-area inset. Finally, errors scroll into view and receive focus."
 
+/** memo: chữ đang chạy chỉ vẽ lại hàng của nó, các hàng khác đứng yên. */
+const ChatRow = React.memo(function ChatRow({
+  row: { id, sent, text },
+}: {
+  row: Row
+}) {
+  return (
+    <MessageScrollerItem messageId={id} scrollAnchor={sent}>
+      <Message
+        sent={sent}
+        name={sent ? "You" : "Assistant"}
+        typing={!sent && text === ""}
+      >
+        {text}
+      </Message>
+    </MessageScrollerItem>
+  )
+})
+
 function JumpToFirst() {
   const { scrollToItem } = useMessageScroller()
   return (
@@ -98,19 +117,7 @@ export function MessageScrollerDemo() {
                   </Marker>
                 </MessageScrollerItem>
                 {rows.map((row) => (
-                  <MessageScrollerItem
-                    key={row.id}
-                    messageId={row.id}
-                    scrollAnchor={row.sent}
-                  >
-                    <Message
-                      sent={row.sent}
-                      name={row.sent ? "You" : "Assistant"}
-                      typing={!row.sent && row.text === ""}
-                    >
-                      {row.text}
-                    </Message>
-                  </MessageScrollerItem>
+                  <ChatRow key={row.id} row={row} />
                 ))}
               </MessageScrollerContent>
             </MessageScrollerViewport>
