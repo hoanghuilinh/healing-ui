@@ -1,13 +1,12 @@
-import type { Metadata } from "next"
-
 import { MarksChartNotes, ChartStateNote } from "@/components/ChartDocNotes"
 import { SankeyChartDemo } from "@/components/ChartShapeDemos"
 import { ComparisonList } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { chartCompare, LABEL_ROW, SERVER_TEXT_ROWS } from "@/lib/chart-docs"
+import { docMetadata } from "@/lib/page-metadata"
 
-export const metadata: Metadata = { title: "Sankey chart" }
+export const metadata = docMetadata("/docs/components/sankey-chart")
 
 const PROPS = [
   LABEL_ROW,

@@ -1,13 +1,13 @@
-import type { Metadata } from "next"
 import Link from "next/link"
 
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { PROGRESS_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Progress, type ProgressLabelPosition, type ProgressTone } from "@/registry/healing/ui/progress"
 
-export const metadata: Metadata = { title: "Progress" }
+export const metadata = docMetadata("/docs/components/progress")
 
 const LINK = "text-brand-secondary underline underline-offset-2"
 

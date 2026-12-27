@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import BellIcon from "@healing-icons/react/outline/bell"
 import ChartBarIcon from "@healing-icons/react/outline/chart-bar"
 import GearIcon from "@healing-icons/react/outline/gear"
@@ -9,6 +8,7 @@ import UserIcon from "@healing-icons/react/outline/user"
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { TABS_SHADCN_MAP } from "@/lib/shadcn-map"
 import {
   Tabs,
@@ -21,7 +21,7 @@ import {
   type TabsType,
 } from "@/registry/healing/ui/tabs"
 
-export const metadata: Metadata = { title: "Tabs" }
+export const metadata = docMetadata("/docs/components/tabs")
 
 const ROOT_PROPS = [
   ["value, defaultValue, onValueChange", "tab đang chọn", ""],

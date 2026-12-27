@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import CloudSlashIcon from "@healing-icons/react/outline/cloud-slash"
 import FolderIcon from "@healing-icons/react/outline/folder"
 import LockIcon from "@healing-icons/react/outline/lock"
@@ -9,6 +8,7 @@ import UserPlusIcon from "@healing-icons/react/outline/user-plus"
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { EMPTY_STATE_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Avatar, AvatarFallback } from "@/registry/healing/ui/avatar"
 import { Button } from "@/registry/healing/ui/button"
@@ -27,7 +27,7 @@ import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"
 import { FileTypeIcon } from "@/registry/healing/ui/file-type-icon"
 import { Link } from "@/registry/healing/ui/link"
 
-export const metadata: Metadata = { title: "Empty state" }
+export const metadata = docMetadata("/docs/components/empty-state")
 
 const ROOT_PROPS = [
   ["size", "xs (trong menu, popover) · sm · md · lg: tiêu đề 14, 16, 18, 20; phần đầu cách nút 12, 24, 32, 32; dùng Button cùng size", "sm"],

@@ -1,5 +1,3 @@
-import type { Metadata } from "next"
-
 import {
   AudioPlayerDemo,
   AudioPlayerFileDemo,
@@ -12,9 +10,10 @@ import {
 } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { AUDIO_PLAYER_SHADCN_MAP } from "@/lib/shadcn-map"
 
-export const metadata: Metadata = { title: "Audio player" }
+export const metadata = docMetadata("/docs/components/audio-player")
 
 const PROPS = [
   ["label", "tên trình phát (bắt buộc)", ""],

@@ -1,13 +1,12 @@
-import type { Metadata } from "next"
-
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { CONTEXT_MENU_SHADCN_MAP } from "@/lib/shadcn-map"
 
 import { BasicExample, CheckboxRadioExample, MobileExample, PreviewExample } from "./examples"
 
-export const metadata: Metadata = { title: "Context menu" }
+export const metadata = docMetadata("/docs/components/context-menu")
 
 const ROOT_PROPS = [
   ["size", "sm · md: dòng cao 32 hoặc 36 (Figma Context menu dùng md) · mobile: dòng 44, icon 20, rộng 250 (Figma Mobile context menu)", "sm"],

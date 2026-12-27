@@ -1,12 +1,11 @@
-import type { Metadata } from "next"
-
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { ChatDemo, LayoutDemo, StatesDemo, VariantsDemo } from "@/components/PromptInputDemos"
+import { docMetadata } from "@/lib/page-metadata"
 import { PROMPT_INPUT_SHADCN_MAP } from "@/lib/shadcn-map"
 
-export const metadata: Metadata = { title: "Prompt input" }
+export const metadata = docMetadata("/docs/components/prompt-input")
 
 const ROOT_PROPS = [
   ["layout", "stacked (chữ trên, nút dưới) · inline (một hàng bo tròn, gõ nhiều dòng thì cao dần, nút ở đáy)", "stacked"],

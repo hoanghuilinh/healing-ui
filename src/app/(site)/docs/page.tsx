@@ -1,12 +1,11 @@
-import type { Metadata } from "next"
-
 import Link from "next/link"
 
 import { PageActions } from "@/components/PageActions"
 import { BLOCKS } from "@/lib/blocks"
 import { COMPONENTS } from "@/lib/generated/components"
+import { docMetadata } from "@/lib/page-metadata"
 
-export const metadata: Metadata = { title: "Introduction" }
+export const metadata = docMetadata("/docs")
 
 const LINK = "text-brand-secondary underline underline-offset-4"
 

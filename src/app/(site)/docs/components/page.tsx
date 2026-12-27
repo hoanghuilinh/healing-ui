@@ -1,12 +1,11 @@
-import type { Metadata } from "next"
-
 import Link from "next/link"
 
 import { PageActions } from "@/components/PageActions"
 import { COMPONENTS } from "@/lib/generated/components"
+import { docMetadata } from "@/lib/page-metadata"
 import { DOCS_NAV } from "@/lib/site"
 
-export const metadata: Metadata = { title: "Components" }
+export const metadata = docMetadata("/docs/components")
 
 // Các cụm component của sidebar, bỏ Get Started và Foundations.
 const GROUPS = DOCS_NAV.filter((group) =>

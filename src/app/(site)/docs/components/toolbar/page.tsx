@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import ArchiveIcon from "@healing-icons/react/outline/archive"
 import BulletListIcon from "@healing-icons/react/outline/bullet-list"
 import CodeIcon from "@healing-icons/react/outline/code"
@@ -19,10 +18,11 @@ import UndoIcon from "@healing-icons/react/outline/undo"
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { TOOLBAR_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Toolbar, ToolbarButton, ToolbarGroup, ToolbarSeparator } from "@/registry/healing/ui/toolbar"
 
-export const metadata: Metadata = { title: "Toolbar" }
+export const metadata = docMetadata("/docs/components/toolbar")
 
 const ROOT_PROPS = [
   ["variant", "plain (không khung, thanh trên ô soạn) · floating (thẻ nổi bo 12, viền, bóng lg, đệm 6)", "plain"],

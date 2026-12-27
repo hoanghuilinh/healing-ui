@@ -1,13 +1,12 @@
-import type { Metadata } from "next"
-
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { TimePickerFieldDemo } from "@/components/TimePickerDemos"
+import { docMetadata } from "@/lib/page-metadata"
 import { TIME_PICKER_SHADCN_MAP } from "@/lib/shadcn-map"
 import { TimePicker } from "@/registry/healing/ui/time-picker"
 
-export const metadata: Metadata = { title: "Time picker" }
+export const metadata = docMetadata("/docs/components/time-picker")
 
 const PROPS = [
   ["value, defaultValue, onValueChange", "chuỗi \"HH:mm\" 24 giờ như input type=time; null là chưa có giờ (ô trống, hoặc chữ gõ vào không phải giờ)", "null"],

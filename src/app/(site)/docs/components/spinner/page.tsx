@@ -1,14 +1,13 @@
-import type { Metadata } from "next"
-
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { SPINNER_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Badge } from "@/registry/healing/ui/badge"
 import { Button } from "@/registry/healing/ui/button"
 import { Spinner } from "@/registry/healing/ui/spinner"
 
-export const metadata: Metadata = { title: "Spinner" }
+export const metadata = docMetadata("/docs/components/spinner")
 
 const VARIANTS = ["line-simple", "line-spinner", "dot-circle"] as const
 const SIZES = ["sm", "md", "lg", "xl"] as const

@@ -1,5 +1,3 @@
-import type { Metadata } from "next"
-
 import {
   ComparisonList,
   type ComparisonItem,
@@ -17,9 +15,10 @@ import {
   DatePickerTimesDemo,
 } from "@/components/DatePickerDemos"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { DATE_PICKER_SHADCN_MAP } from "@/lib/shadcn-map"
 
-export const metadata: Metadata = { title: "Date picker" }
+export const metadata = docMetadata("/docs/components/date-picker")
 
 const PROPS = [
   ["mode", "single (một ngày) · range (khoảng ngày)", "single"],

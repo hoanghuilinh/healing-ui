@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import DotsVerticalIcon from "@healing-icons/react/outline/dots-vertical"
 import PencilIcon from "@healing-icons/react/outline/pencil"
 import TrashIcon from "@healing-icons/react/outline/trash"
@@ -6,6 +5,7 @@ import TrashIcon from "@healing-icons/react/outline/trash"
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { CARD_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Avatar, AvatarFallback } from "@/registry/healing/ui/avatar"
 import { Badge } from "@/registry/healing/ui/badge"
@@ -27,7 +27,7 @@ import {
 import { IconButton } from "@/registry/healing/ui/icon-button"
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "@/registry/healing/ui/menu"
 
-export const metadata: Metadata = { title: "Card" }
+export const metadata = docMetadata("/docs/components/card")
 
 const VARIANTS: readonly CardVariant[] = ["outline", "elevated", "filled", "plain", "tinted", "brand"]
 const SIZES: readonly CardSize[] = ["xs", "sm", "md", "lg"]

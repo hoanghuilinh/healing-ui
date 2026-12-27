@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import ArrowRightIcon from "@healing-icons/react/outline/arrow-right"
 import PlusIcon from "@healing-icons/react/outline/plus"
 import TrashIcon from "@healing-icons/react/outline/trash"
@@ -6,11 +5,12 @@ import TrashIcon from "@healing-icons/react/outline/trash"
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { BUTTON_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Button } from "@/registry/healing/ui/button"
 import { buttonVariants } from "@/registry/healing/ui/button-variants"
 
-export const metadata: Metadata = { title: "Button" }
+export const metadata = docMetadata("/docs/components/button")
 
 const ON_SURFACE = [
   ["primary", "Hành động chính; mỗi màn hình một nút."],

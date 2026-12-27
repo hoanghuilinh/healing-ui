@@ -1,13 +1,13 @@
-import type { Metadata } from "next"
 import Link from "next/link"
 
 import { CodeBlock, Section } from "@/components/DocSection"
 import { PageActions } from "@/components/PageActions"
 import { ThemeScope } from "@/components/ThemeScope"
+import { docMetadata } from "@/lib/page-metadata"
 import { Badge } from "@/registry/healing/ui/badge"
 import { Button } from "@/registry/healing/ui/button"
 
-export const metadata: Metadata = { title: "Theming" }
+export const metadata = docMetadata("/docs/theming")
 
 // Trục chủ đề lấy theo docs/ui-rules.md B1 (collection Figma tương ứng).
 const AXES = [

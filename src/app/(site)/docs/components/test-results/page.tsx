@@ -1,5 +1,3 @@
-import type { Metadata } from "next"
-
 import { TestResultsDemo } from "@/components/ai-elements/test-results"
 import {
   ComparisonList,
@@ -8,8 +6,9 @@ import {
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { demoSource } from "@/lib/demo-source"
+import { docMetadata } from "@/lib/page-metadata"
 
-export const metadata: Metadata = { title: "Test results" }
+export const metadata = docMetadata("/docs/components/test-results")
 
 const COMPOSITION = `Trace
 └── TraceCollapsible (tóm tắt)

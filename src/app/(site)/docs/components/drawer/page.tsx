@@ -1,5 +1,3 @@
-import type { Metadata } from "next"
-
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
@@ -14,6 +12,7 @@ import {
   DrawerSnapPointsDemo,
   DrawerStepsDemo,
 } from "@/components/DrawerDemos"
+import { docMetadata } from "@/lib/page-metadata"
 import { DRAWER_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Button } from "@/registry/healing/ui/button"
 import {
@@ -32,7 +31,7 @@ import {
 import { Field, FieldDescription, FieldLabel } from "@/registry/healing/ui/field"
 import { Input } from "@/registry/healing/ui/input"
 
-export const metadata: Metadata = { title: "Drawer" }
+export const metadata = docMetadata("/docs/components/drawer")
 
 const PROPS_ROOT = [
   ["side", "inline-end (cuối dòng: bên phải, ở trang viết từ phải sang trái là bên trái) · inline-start · right · left · bottom · top; vuốt về phía cạnh này để đóng", "inline-end"],

@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import CircleQuestionIcon from "@healing-icons/react/outline/circle-question"
 import CopyIcon from "@healing-icons/react/outline/copy"
 import GearIcon from "@healing-icons/react/outline/gear"
@@ -8,6 +7,7 @@ import TrashIcon from "@healing-icons/react/outline/trash"
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { TOOLTIP_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Button } from "@/registry/healing/ui/button"
 import { ButtonUtility } from "@/registry/healing/ui/button-utility"
@@ -18,7 +18,7 @@ import { Popover, PopoverContent, PopoverDescription, PopoverHeader, PopoverTitl
 import { IconButton } from "@/registry/healing/ui/icon-button"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/registry/healing/ui/tooltip"
 
-export const metadata: Metadata = { title: "Tooltip" }
+export const metadata = docMetadata("/docs/components/tooltip")
 
 const PROVIDER_PROPS = [
   ["delay", "thời gian chờ khi rê chuột (ms); rê từ tooltip này sang tooltip khác trong nhóm thì hiện ngay", "500"],

@@ -1,13 +1,12 @@
-import type { Metadata } from "next"
-
 import { SessionsDemo, WeekPickerDemo } from "@/components/TimeSlotDemos"
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { TIME_SLOT_SHADCN_MAP } from "@/lib/shadcn-map"
 import { TimeSlot, TimeSlotGroup } from "@/registry/healing/ui/time-slot"
 
-export const metadata: Metadata = { title: "Time slot" }
+export const metadata = docMetadata("/docs/components/time-slot")
 
 const GROUP_PROPS = [
   ["type", "wrap (một buổi, ô xuống dòng, tiêu đề Text sm Semibold) · column (một cột ngày, ô xếp dọc rộng Fill)", "wrap"],

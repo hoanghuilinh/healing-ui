@@ -1,5 +1,3 @@
-import type { Metadata } from "next"
-
 import { SparkChartDemo } from "@/components/ChartDemos"
 import { ChartStateNote } from "@/components/ChartDocNotes"
 import { ComparisonList } from "@/components/ComparisonList"
@@ -7,8 +5,9 @@ import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { SparkTable } from "@/components/charts/spark-table"
 import { chartCompare } from "@/lib/chart-docs"
+import { docMetadata } from "@/lib/page-metadata"
 
-export const metadata: Metadata = { title: "Spark chart" }
+export const metadata = docMetadata("/docs/components/spark-chart")
 
 const PROPS = [
   ["data", "number[], từ cũ đến mới (bắt buộc)", ""],

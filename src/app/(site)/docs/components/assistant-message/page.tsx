@@ -1,13 +1,13 @@
-import type { Metadata } from "next"
 import Link from "next/link"
 
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { ConversationDemo, StatesDemo } from "@/components/AssistantMessageDemos"
+import { docMetadata } from "@/lib/page-metadata"
 import { ASSISTANT_MESSAGE_SHADCN_MAP } from "@/lib/shadcn-map"
 
-export const metadata: Metadata = { title: "Assistant message" }
+export const metadata = docMetadata("/docs/components/assistant-message")
 
 const MESSAGE_PROPS = [
   ["from", "user (bong bóng canh phải, rộng tối đa 560) · assistant (chữ trần rộng hết cột)", ""],

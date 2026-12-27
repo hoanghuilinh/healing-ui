@@ -1,13 +1,12 @@
-import type { Metadata } from "next"
-
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { INPUT_OTP_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Field, FieldDescription, FieldError, FieldLabel } from "@/registry/healing/ui/field"
 import { InputOTP, InputOTPGroup, InputOTPSlot, type InputOTPSize } from "@/registry/healing/ui/input-otp"
 
-export const metadata: Metadata = { title: "Input OTP" }
+export const metadata = docMetadata("/docs/components/input-otp")
 
 const SIZES: readonly InputOTPSize[] = ["sm", "md", "lg"]
 

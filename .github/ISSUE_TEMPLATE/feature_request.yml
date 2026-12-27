@@ -1,0 +1,21 @@
+name: Đề nghị (Feature request)
+description: Component mới, kiểu mới, hoặc cách dùng đang thiếu. English is fine.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: Bạn cần làm việc gì (What are you trying to do)
+      description: Nói về việc của người dùng cuối trước, cách làm sau.
+    validations:
+      required: true
+  - type: textarea
+    id: now
+    attributes:
+      label: Đang làm thế nào (What do you do today)
+      description: Component nào gần nhất, vướng ở đâu.
+  - type: textarea
+    id: example
+    attributes:
+      label: Ví dụ (Examples)
+      description: Link hoặc ảnh sản phẩm đã làm tốt việc này.

@@ -1,14 +1,13 @@
-import type { Metadata } from "next"
-
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { TagInputEmailDemo, TagInputMultiLineDemo } from "@/components/TagInputDemos"
+import { docMetadata } from "@/lib/page-metadata"
 import { TAG_INPUT_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Field, FieldDescription, FieldLabel } from "@/registry/healing/ui/field"
 import { TagInput } from "@/registry/healing/ui/tag-input"
 
-export const metadata: Metadata = { title: "Tag input" }
+export const metadata = docMetadata("/docs/components/tag-input")
 
 const PROPS = [
   ["value, defaultValue, onValueChange", "các thẻ (string[])", "[]"],

@@ -1,0 +1,41 @@
+name: Báo lỗi (Bug report)
+description: Component, block, biểu đồ hoặc trang docs chạy sai. English is fine.
+labels: [bug]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Ở đâu (Where)
+      description: Tên component, block hoặc đường dẫn trang docs.
+      placeholder: Date picker, hero-01, /docs/theming
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Làm lại lỗi thế nào (Steps to reproduce)
+      description: Từng bước, kèm đoạn mã ngắn hoặc link dự án nhỏ nếu có.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Mong đợi gì, thấy gì (Expected and actual)
+      description: Kéo ảnh hoặc video vào đây nếu dễ nói hơn.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Trình duyệt, máy (Browser, device)
+      placeholder: Safari 26, iPhone 16
+  - type: dropdown
+    id: stack
+    attributes:
+      label: Dự án dùng gì (Framework)
+      options:
+        - Next.js
+        - Vite
+        - React Router
+        - TanStack Start
+        - Khác (Other)

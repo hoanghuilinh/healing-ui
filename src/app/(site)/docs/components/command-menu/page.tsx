@@ -1,12 +1,11 @@
-import type { Metadata } from "next"
-
 import { CommandMenuDialogDemo, CommandMenuInlineDemo } from "@/components/CommandMenuDemos"
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { COMMAND_MENU_SHADCN_MAP } from "@/lib/shadcn-map"
 
-export const metadata: Metadata = { title: "Command menu" }
+export const metadata = docMetadata("/docs/components/command-menu")
 
 const PROPS = [
   ["items", "mảng mục, phẳng hoặc theo nhóm { label, items }; mục là object có label (chữ để lọc)", ""],

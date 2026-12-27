@@ -1,12 +1,11 @@
-import type { Metadata } from "next"
-
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { RemovableDemo, SettingsDemo, VariantsDemo } from "@/components/ContentLabelDemos"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { CONTENT_LABEL_SHADCN_MAP } from "@/lib/shadcn-map"
 
-export const metadata: Metadata = { title: "Content label" }
+export const metadata = docMetadata("/docs/components/content-label")
 
 const PROPS = [
   ["size", "sm (Text sm, leading 40) · md (Text md, leading 48)", "sm"],

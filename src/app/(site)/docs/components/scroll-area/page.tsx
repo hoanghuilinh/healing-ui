@@ -1,13 +1,12 @@
-import type { Metadata } from "next"
-
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { SCROLL_AREA_SHADCN_MAP } from "@/lib/shadcn-map"
 import { ScrollArea, type ScrollAreaSize } from "@/registry/healing/ui/scroll-area"
 import { Separator } from "@/registry/healing/ui/separator"
 
-export const metadata: Metadata = { title: "Scroll area" }
+export const metadata = docMetadata("/docs/components/scroll-area")
 
 const VERSIONS = Array.from({ length: 40 }, (_, i) => `v1.${40 - i}.0`)
 const SIZES: readonly ScrollAreaSize[] = ["sm", "md", "lg"]

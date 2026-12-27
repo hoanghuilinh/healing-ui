@@ -1,8 +1,7 @@
-import type { Metadata } from "next"
-
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { MENUBAR_SHADCN_MAP } from "@/lib/shadcn-map"
 import {
   Menubar,
@@ -20,7 +19,7 @@ import {
   MenubarTrigger,
 } from "@/registry/healing/ui/menubar"
 
-export const metadata: Metadata = { title: "Menubar" }
+export const metadata = docMetadata("/docs/components/menubar")
 
 const ROOT_PROPS = [
   ["size", "sm (thanh 40, mục 32, Text sm) · md (thanh 48, mục 40, Text md)", "sm"],

@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import Link from "next/link"
 
 import {
@@ -8,9 +7,10 @@ import {
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { DirectionDemo } from "@/components/DirectionDemos"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { DIRECTION_SHADCN_MAP } from "@/lib/shadcn-map"
 
-export const metadata: Metadata = { title: "Direction provider" }
+export const metadata = docMetadata("/docs/components/direction-provider")
 
 const PROPS = [
   [

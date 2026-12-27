@@ -1,16 +1,16 @@
-import type { Metadata } from "next"
 import BulletListIcon from "@healing-icons/react/outline/bullet-list"
 import Grid2Icon from "@healing-icons/react/outline/grid-2"
 
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { SEGMENTED_CONTROL_SHADCN_MAP } from "@/lib/shadcn-map"
 import { CountBadge } from "@/registry/healing/ui/count-badge"
 import { Label } from "@/registry/healing/ui/label"
 import { SegmentedControl, SegmentedControlItem } from "@/registry/healing/ui/segmented-control"
 
-export const metadata: Metadata = { title: "Segmented control" }
+export const metadata = docMetadata("/docs/components/segmented-control")
 
 const PROPS = [
   ["size", "xs · sm · md · lg: cao 32, 36, 40, 44 px như Button, Input cùng size", "xs"],

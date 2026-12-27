@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import Link from "next/link"
 import ChevronLeftIcon from "@healing-icons/react/outline/chevron-left"
 import DotsIcon from "@healing-icons/react/outline/dots"
@@ -11,6 +10,7 @@ import ShareRightIcon from "@healing-icons/react/outline/share-right"
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { APP_BAR_SHADCN_MAP } from "@/lib/shadcn-map"
 import { AppBar, type AppBarProps } from "@/registry/healing/ui/app-bar"
 import { Avatar, AvatarFallback } from "@/registry/healing/ui/avatar"
@@ -20,7 +20,7 @@ import { SegmentedControl, SegmentedControlItem } from "@/registry/healing/ui/se
 
 import { AppBarModalDemo } from "./examples"
 
-export const metadata: Metadata = { title: "App bar" }
+export const metadata = docMetadata("/docs/components/app-bar")
 
 const LINK = "text-brand-secondary underline underline-offset-2"
 

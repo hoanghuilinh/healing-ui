@@ -1,13 +1,12 @@
-import type { Metadata } from "next"
-
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { CodeBlock, Section } from "@/components/DocSection"
 import { HandbookPanels } from "@/components/ResizableDemos"
+import { docMetadata } from "@/lib/page-metadata"
 import { RESIZABLE_SHADCN_MAP } from "@/lib/shadcn-map"
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/registry/healing/ui/resizable"
 
-export const metadata: Metadata = { title: "Resizable" }
+export const metadata = docMetadata("/docs/components/resizable")
 
 const GROUP_PROPS = [
   ["direction", "horizontal (vùng nằm ngang, tay nắm dọc) · vertical", "horizontal"],

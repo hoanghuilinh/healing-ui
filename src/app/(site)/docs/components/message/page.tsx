@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import ArrowTurnLeftIcon from "@healing-icons/react/outline/arrow-turn-left"
 import CopyIcon from "@healing-icons/react/outline/copy"
 import DotsIcon from "@healing-icons/react/outline/dots"
@@ -12,6 +11,7 @@ import { VideoDemo } from "@/components/VideoPlayerDemos"
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { MESSAGE_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Avatar, AvatarFallback, AvatarImage } from "@/registry/healing/ui/avatar"
 import { BubbleReaction, BubbleReactions } from "@/registry/healing/ui/bubble"
@@ -28,7 +28,7 @@ import {
   MessageVideo,
 } from "@/registry/healing/ui/message"
 
-export const metadata: Metadata = { title: "Message" }
+export const metadata = docMetadata("/docs/components/message")
 
 const PROPS = [
   ["name", "tên người gửi (bắt buộc): Text sm Medium, text-secondary; là tên của article", ""],

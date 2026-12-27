@@ -1,5 +1,3 @@
-import type { Metadata } from "next"
-
 import {
   ChartColorDemo,
   ChartComposeDemo,
@@ -11,9 +9,10 @@ import { ComparisonList } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { CHART_GUIDE } from "@/lib/chart-docs"
+import { docMetadata } from "@/lib/page-metadata"
 import { CHART_SHADCN_MAP } from "@/lib/shadcn-map"
 
-export const metadata: Metadata = { title: "Chart" }
+export const metadata = docMetadata("/docs/components/chart")
 
 const CONTAINER = [
   [

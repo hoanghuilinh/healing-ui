@@ -1,11 +1,11 @@
-import type { Metadata } from "next"
 import Link from "next/link"
 
 import { Section } from "@/components/DocSection"
 import { PageActions } from "@/components/PageActions"
 import { TypeSample } from "@/components/TypeSample"
+import { docMetadata } from "@/lib/page-metadata"
 
-export const metadata: Metadata = { title: "Typography" }
+export const metadata = docMetadata("/docs/typography")
 
 const SAMPLE = "Healing UI giúp designer và dev dùng chung một nguồn"
 // Cỡ rất lớn: mẫu ngắn, vừa một dòng cả ở điện thoại. Cỡ còn lại viết cả câu và cho xuống dòng, thấy được cao dòng.

@@ -1,14 +1,13 @@
-import type { Metadata } from "next"
-
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { DESCRIPTION_LIST_SHADCN_MAP } from "@/lib/shadcn-map"
 import { DescriptionList, DescriptionListItem } from "@/registry/healing/ui/description-list"
 
 import { ActionExample } from "./examples"
 
-export const metadata: Metadata = { title: "Description list" }
+export const metadata = docMetadata("/docs/components/description-list")
 
 const PROPS_LIST = [
   ["layout", "horizontal (nhãn cột 160 ở sm, 200 ở md) · vertical (nhãn trên giá trị) · justified (giá trị căn phải) · grid (2 cột từ 768 px, không kẻ)", "horizontal"],

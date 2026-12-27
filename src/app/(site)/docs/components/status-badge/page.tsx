@@ -1,14 +1,13 @@
-import type { Metadata } from "next"
-
 import { BadgeFamilyComparison } from "@/components/BadgeFamilyComparison"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import {
   STATUS_BADGE_STATUSES,
   StatusBadge,
 } from "@/registry/healing/ui/status-badge"
 
-export const metadata: Metadata = { title: "Status badge" }
+export const metadata = docMetadata("/docs/components/status-badge")
 
 const SIZES = ["sm", "md", "lg"] as const
 

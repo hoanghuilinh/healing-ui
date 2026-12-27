@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import DotsIcon from "@healing-icons/react/outline/dots"
 import MagnifierIcon from "@healing-icons/react/outline/magnifier"
 import MinusIcon from "@healing-icons/react/outline/minus"
@@ -8,12 +7,13 @@ import StarIcon from "@healing-icons/react/outline/star"
 
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import {
   IconButtonGroup,
   IconButtonGroupItem,
 } from "@/registry/healing/ui/icon-button-group"
 
-export const metadata: Metadata = { title: "Icon button group" }
+export const metadata = docMetadata("/docs/components/icon-button-group")
 
 const PROPS_GROUP = [
   ["aria-label", "string: tên của nhóm (bắt buộc)", ""],

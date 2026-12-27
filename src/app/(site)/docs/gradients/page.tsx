@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import type { ReactNode } from "react"
 
 import BookmarkIcon from "@healing-icons/react/outline/bookmark"
@@ -7,10 +6,11 @@ import { Section } from "@/components/DocSection"
 import { PageActions } from "@/components/PageActions"
 import { ThemeScope } from "@/components/ThemeScope"
 import gradientTokens from "@/lib/generated/gradient-tokens.json"
+import { docMetadata } from "@/lib/page-metadata"
 import { cn } from "@/registry/healing/lib/utils"
 import { IconButton } from "@/registry/healing/ui/icon-button"
 
-export const metadata: Metadata = { title: "Gradients" }
+export const metadata = docMetadata("/docs/gradients")
 
 type GradientToken = (typeof gradientTokens)[number]
 

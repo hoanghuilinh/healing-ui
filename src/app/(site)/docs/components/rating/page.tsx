@@ -1,13 +1,12 @@
-import type { Metadata } from "next"
-
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { RatingFieldDemo } from "@/components/RatingDemos"
+import { docMetadata } from "@/lib/page-metadata"
 import { RATING_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Rating, RatingInput, RatingScale } from "@/registry/healing/ui/rating"
 
-export const metadata: Metadata = { title: "Rating" }
+export const metadata = docMetadata("/docs/components/rating")
 
 const RATING_PROPS = [
   ["value", "điểm, có thể lẻ (4.3); phần lẻ tô theo phần trăm (bắt buộc)", ""],

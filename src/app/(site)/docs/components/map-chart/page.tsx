@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import Link from "next/link"
 
 import { MarksChartNotes, ChartStateNote } from "@/components/ChartDocNotes"
@@ -12,8 +11,9 @@ import {
   WorldMapChartDemo,
 } from "@/components/MapChartDemos"
 import { chartCompare, LABEL_ROW, SERVER_TEXT_ROWS } from "@/lib/chart-docs"
+import { docMetadata } from "@/lib/page-metadata"
 
-export const metadata: Metadata = { title: "Map chart" }
+export const metadata = docMetadata("/docs/components/map-chart")
 
 const LINK = "text-brand-secondary underline underline-offset-2"
 

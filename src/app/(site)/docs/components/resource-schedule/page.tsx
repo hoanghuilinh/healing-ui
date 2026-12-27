@@ -1,5 +1,3 @@
-import type { Metadata } from "next"
-
 import {
   ComparisonList,
   type ComparisonItem,
@@ -10,9 +8,10 @@ import {
   ResourceScheduleDaysDemo,
   ResourceScheduleDemo,
 } from "@/components/ResourceScheduleDemos"
+import { docMetadata } from "@/lib/page-metadata"
 import { RESOURCE_SCHEDULE_SHADCN_MAP } from "@/lib/shadcn-map"
 
-export const metadata: Metadata = { title: "Resource schedule" }
+export const metadata = docMetadata("/docs/components/resource-schedule")
 
 const ROOT = [
   [

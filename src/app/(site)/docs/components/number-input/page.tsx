@@ -1,13 +1,12 @@
-import type { Metadata } from "next"
-
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { NUMBER_INPUT_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Field, FieldDescription, FieldError, FieldLabel } from "@/registry/healing/ui/field"
 import { NumberInput, type NumberInputSize } from "@/registry/healing/ui/number-input"
 
-export const metadata: Metadata = { title: "Number input" }
+export const metadata = docMetadata("/docs/components/number-input")
 
 const SIZES: readonly NumberInputSize[] = ["xs", "sm", "md", "lg"]
 

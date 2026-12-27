@@ -1,5 +1,3 @@
-import type { Metadata } from "next"
-
 import {
   ComparisonList,
   type ComparisonItem,
@@ -11,9 +9,10 @@ import {
   MessageScrollerQuestionsDemo,
   MessageScrollerUnreadDemo,
 } from "@/components/MessageScrollerDemos"
+import { docMetadata } from "@/lib/page-metadata"
 import { MESSAGE_SCROLLER_SHADCN_MAP } from "@/lib/shadcn-map"
 
-export const metadata: Metadata = { title: "Message scroller" }
+export const metadata = docMetadata("/docs/components/message-scroller")
 
 const PROVIDER = [
   [

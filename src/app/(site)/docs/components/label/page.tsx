@@ -1,8 +1,7 @@
-import type { Metadata } from "next"
-
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { LABEL_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Badge } from "@/registry/healing/ui/badge"
 import { Checkbox } from "@/registry/healing/ui/checkbox"
@@ -11,7 +10,7 @@ import { Input } from "@/registry/healing/ui/input"
 import { Label } from "@/registry/healing/ui/label"
 import { Switch } from "@/registry/healing/ui/switch"
 
-export const metadata: Metadata = { title: "Label" }
+export const metadata = docMetadata("/docs/components/label")
 
 const SIZES = ["sm", "md", "lg"] as const
 

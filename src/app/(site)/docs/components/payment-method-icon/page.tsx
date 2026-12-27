@@ -1,5 +1,3 @@
-import type { Metadata } from "next"
-
 import {
   PaymentMethodIconChoiceDemo,
   PaymentMethodIconCustomDemo,
@@ -11,9 +9,10 @@ import {
 } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { PAYMENT_METHOD_ICON_SHADCN_MAP } from "@/lib/shadcn-map"
 
-export const metadata: Metadata = { title: "Payment method icon" }
+export const metadata = docMetadata("/docs/components/payment-method-icon")
 
 const PROPS = [
   ["method", "card · card-dark; bỏ qua khi có children", "card"],

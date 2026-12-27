@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import Link from "next/link"
 
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
@@ -12,9 +11,10 @@ import {
   SidebarSlimDemo,
   SidebarSurfaceDemo,
 } from "@/components/SidebarDemos"
+import { docMetadata } from "@/lib/page-metadata"
 import { SIDEBAR_SHADCN_MAP } from "@/lib/shadcn-map"
 
-export const metadata: Metadata = { title: "Sidebar" }
+export const metadata = docMetadata("/docs/components/sidebar")
 
 const PROVIDER_PROPS = [
   ["defaultOpen", "mở rộng lúc đầu (không điều khiển)", "true"],

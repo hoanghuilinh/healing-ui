@@ -1,8 +1,7 @@
-import type { Metadata } from "next"
-
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { SELECT_SHADCN_MAP } from "@/lib/shadcn-map"
 
 import {
@@ -17,7 +16,7 @@ import {
   StatesExample,
 } from "./examples"
 
-export const metadata: Metadata = { title: "Select" }
+export const metadata = docMetadata("/docs/components/select")
 
 const ROOT_PROPS = [
   ["size", "xs · sm · md · lg: ô cao 32, 36, 40, 44 như Input; dòng menu 36 (xs, sm), 40, 44", "md"],

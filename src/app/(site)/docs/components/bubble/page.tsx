@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import HeartIcon from "@healing-icons/react/outline/heart"
 import ThumbsUpIcon from "@healing-icons/react/outline/thumbs-up"
 
@@ -6,12 +5,13 @@ import { ReactionPickerDemo, ToggleReaction } from "@/components/BubbleDemos"
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { BUBBLE_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Avatar, AvatarFallback, AvatarImage } from "@/registry/healing/ui/avatar"
 import { AvatarGroup } from "@/registry/healing/ui/avatar-group"
 import { Bubble, BubbleGroup, BubbleReaction, BubbleReactions } from "@/registry/healing/ui/bubble"
 
-export const metadata: Metadata = { title: "Bubble" }
+export const metadata = docMetadata("/docs/components/bubble")
 
 const PROPS = [
   ["type", "text (chữ Text md, đệm 8 và 12) · media (không nền, không đệm, cắt góc nội dung) · typing (ba chấm đang soạn)", "text"],

@@ -1,13 +1,13 @@
-import type { Metadata } from "next"
 import Link from "next/link"
 
 import { CodeBlock, PropsTable, Section } from "@/components/DocSection"
 import { PackageCommand } from "@/components/PackageCommand"
 import { PageActions } from "@/components/PageActions"
 import { INIT_COMMAND } from "@/lib/install"
+import { docMetadata } from "@/lib/page-metadata"
 import { SITE_URL } from "@/lib/site"
 
-export const metadata: Metadata = { title: "Installation" }
+export const metadata = docMetadata("/docs/installation")
 
 const LINK = "text-brand-secondary underline underline-offset-2"
 

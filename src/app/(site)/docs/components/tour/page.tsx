@@ -1,12 +1,11 @@
-import type { Metadata } from "next"
-
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { TourBasicDemo, TourSideDemo, TourSpotlightDemo } from "@/components/TourDemos"
+import { docMetadata } from "@/lib/page-metadata"
 import { TOUR_SHADCN_MAP } from "@/lib/shadcn-map"
 
-export const metadata: Metadata = { title: "Tour" }
+export const metadata = docMetadata("/docs/components/tour")
 
 const TOUR_PROPS = [
   ["steps", "mảng bước { target, title, description?, image?, side? }; target là selector CSS", ""],

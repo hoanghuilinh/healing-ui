@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import FileIcon from "@healing-icons/react/fill/file"
 import FolderIcon from "@healing-icons/react/fill/folder"
 
@@ -6,11 +5,12 @@ import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { CodeBlock, Section } from "@/components/DocSection"
 import { HandbookTree } from "@/components/TreeViewDemos"
+import { docMetadata } from "@/lib/page-metadata"
 import { TREE_VIEW_SHADCN_MAP } from "@/lib/shadcn-map"
 import { CountBadge } from "@/registry/healing/ui/count-badge"
 import { TreeView, TreeViewItem } from "@/registry/healing/ui/tree-view"
 
-export const metadata: Metadata = { title: "Tree view" }
+export const metadata = docMetadata("/docs/components/tree-view")
 
 const TREE_PROPS = [
   ["size", "sm · md: mục cao 32, 36 px", "sm"],

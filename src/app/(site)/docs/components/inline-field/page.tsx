@@ -1,13 +1,12 @@
-import type { Metadata } from "next"
-
 import { InspectorDemo } from "@/components/InlineFieldDemos"
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { INLINE_FIELD_SHADCN_MAP } from "@/lib/shadcn-map"
 import { InlineField, InlineFieldInput, InlineFieldNumber } from "@/registry/healing/ui/inline-field"
 
-export const metadata: Metadata = { title: "Inline field" }
+export const metadata = docMetadata("/docs/components/inline-field")
 
 const FIELD_PROPS = [
   ["label", "nhãn trong ô, là thẻ label thật nối với ô giá trị", ""],

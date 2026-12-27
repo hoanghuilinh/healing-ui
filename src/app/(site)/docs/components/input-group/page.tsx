@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import CircleQuestionIcon from "@healing-icons/react/outline/circle-question"
 import CopyIcon from "@healing-icons/react/outline/copy"
 import CreditCardIcon from "@healing-icons/react/outline/credit-card"
@@ -13,6 +12,7 @@ import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { CounterDemo, CurrencyDemo, PasswordDemo, PhoneDemo, SearchDemo } from "@/components/InputGroupDemos"
 import { SAMPLE } from "@/lib/color-samples"
+import { docMetadata } from "@/lib/page-metadata"
 import { INPUT_GROUP_SHADCN_MAP } from "@/lib/shadcn-map"
 import { ColorInput } from "@/registry/healing/ui/color-input"
 import { Field, FieldDescription, FieldError, FieldLabel } from "@/registry/healing/ui/field"
@@ -27,7 +27,7 @@ import {
 import { Label } from "@/registry/healing/ui/label"
 import { Popover, PopoverContent, PopoverDescription, PopoverTitle, PopoverTrigger } from "@/registry/healing/ui/popover"
 
-export const metadata: Metadata = { title: "Input group" }
+export const metadata = docMetadata("/docs/components/input-group")
 
 const SIZES = ["xs", "sm", "md", "lg"] as const
 const HEIGHT = { xs: 32, sm: 36, md: 40, lg: 44 } as const

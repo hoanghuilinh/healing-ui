@@ -1,13 +1,13 @@
-import type { Metadata } from "next"
 import BellIcon from "@healing-icons/react/outline/bell"
 
 import { BadgeFamilyComparison } from "@/components/BadgeFamilyComparison"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { BADGE_COLORS } from "@/registry/healing/ui/badge-variants"
 import { Dot } from "@/registry/healing/ui/dot"
 
-export const metadata: Metadata = { title: "Dot" }
+export const metadata = docMetadata("/docs/components/dot")
 
 const FIGMA_BASE =
   "https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1046-12310"

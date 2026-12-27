@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import {
   Archivo,
   Bricolage_Grotesque,
@@ -10,10 +9,15 @@ import {
 } from "next/font/google"
 
 import { ThemeCreator } from "@/components/ThemeCreator"
+import { pageMetadata } from "@/lib/page-metadata"
 import { CONTAINER } from "@/lib/site"
 import { cn } from "@/registry/healing/lib/utils"
 
-export const metadata: Metadata = { title: "Create" }
+export const metadata = pageMetadata(
+  "/create",
+  "Create",
+  "Chọn màu, bo góc và font, xem trước ngay trên component thật, rồi chép mã chủ đề vào dự án."
+)
 
 // Font của các bộ data-font, chỉ dùng ở trang này: preload tắt để trình duyệt chỉ tải bộ đang chọn.
 // Onest và TASA Orbiter chưa có chữ Việt trên Google Fonts. Allo không có trên Google Fonts nên không có ở đây.

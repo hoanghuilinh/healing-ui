@@ -1,5 +1,3 @@
-import type { Metadata } from "next"
-
 import { InlineCitationDemo } from "@/components/ai-elements/inline-citation"
 import {
   ComparisonList,
@@ -8,8 +6,9 @@ import {
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { demoSource } from "@/lib/demo-source"
+import { docMetadata } from "@/lib/page-metadata"
 
-export const metadata: Metadata = { title: "Inline citation" }
+export const metadata = docMetadata("/docs/components/inline-citation")
 
 const COMPOSITION = `HoverCard
 ├── HoverCardTrigger (thẻ a, số thứ tự)

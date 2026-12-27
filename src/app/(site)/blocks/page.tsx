@@ -1,12 +1,16 @@
-import type { Metadata } from "next"
 import Link from "next/link"
 
 import { BlockHashRedirect } from "@/components/BlockHashRedirect"
 import { BLOCK_CATEGORIES, BLOCK_GROUPS, BLOCKS } from "@/lib/blocks"
+import { pageMetadata } from "@/lib/page-metadata"
 import { CONTAINER } from "@/lib/site"
 import { cn } from "@/registry/healing/lib/utils"
 
-export const metadata: Metadata = { title: "Blocks" }
+export const metadata = pageMetadata(
+  "/blocks",
+  "Blocks",
+  `${BLOCKS.length} khối giao diện dựng sẵn từ component Healing UI: đăng nhập, dashboard, bảng dữ liệu, chat, bảng giá, blog. Xem ở ba cỡ màn hình, cài bằng một lệnh.`
+)
 
 // Mục lục Blocks (CLAUDE.md A10 giai đoạn 5, A12): chọn nhóm rồi sang /blocks/<nhóm> xem từng block.
 // Không xếp mọi block vào một trang: 460 khung xem làm trang quá nặng.

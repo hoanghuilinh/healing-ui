@@ -1,0 +1,56 @@
+# Góp ý, sửa mã
+
+_Issues and pull requests are welcome in English or Vietnamese._
+
+## Báo lỗi, đề nghị
+
+Mở một [issue](https://github.com/hoanghuilinh/healing-ui/issues/new/choose) và chọn mẫu có sẵn. Lỗi có cách làm lại, tên trình duyệt và một đoạn mã ngắn thì tìm ra nhanh hơn nhiều.
+
+## Sửa mã
+
+Cách tải về và chạy ở máy: xem [README](README.md#chạy-trang-docs-ở-máy). Trước khi viết, đọc hai tệp:
+
+- [`docs/ui-rules.md`](docs/ui-rules.md): quy tắc giao diện, trợ năng, cách viết class.
+- [`CLAUDE.md`](CLAUDE.md): cách làm việc của dự án, cho cả người và trợ lý AI.
+
+Hình dáng và số đo lấy từ Figma, cách dùng giống shadcn. Chỗ nào khác shadcn thì ghi lý do ở mục "Khác shadcn" của trang docs.
+
+| Sửa | Ở đâu |
+| --- | --- |
+| Component | `registry/healing/ui/<tên>.tsx` |
+| Block | `registry/healing/blocks/<tên>/` |
+| Trang docs, ví dụ, bảng prop | `src/app/(site)/docs/components/<tên>/page.tsx` |
+| Test | `tests/<tên>.spec.ts` |
+| Màu, khoảng cách, font | `tokens/*.json`, rồi chạy `pnpm tokens:build` |
+
+Sửa lỗi thì viết trước một ca thử đỏ vì lỗi đó. Đổi điều người dùng component thấy được thì thêm một dòng vào [`CHANGELOG.md`](CHANGELOG.md).
+
+## Trước khi gửi pull request
+
+```bash
+pnpm check:rules
+```
+
+```bash
+pnpm lint
+```
+
+```bash
+pnpm typecheck
+```
+
+Chạy ca thử của một component (đổi `button` thành tên component). Lần đầu cần tải trình duyệt cho Playwright:
+
+```bash
+npx playwright install chromium
+```
+
+```bash
+pnpm build
+```
+
+```bash
+pnpm test:a11y tests/button.spec.ts
+```
+
+Phần còn lại CI chạy: trợ năng ở mọi trang, sáng và tối, ảnh so, cài thử vào một dự án Next.js trống. Ảnh so khác bản gốc vì bạn cố ý đổi hình thì ghi trong pull request, người quản lý repo sẽ cập nhật ảnh gốc.

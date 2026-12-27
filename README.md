@@ -75,19 +75,7 @@ Rồi mở http://localhost:3000. Muốn xem tab Mã ở trang Blocks thì chạ
 
 ## Góp ý, sửa mã
 
-Gặp lỗi hoặc thiếu gì thì mở một [issue](https://github.com/hoanghuilinh/healing-ui/issues). Muốn sửa mã thì đọc `CLAUDE.md` (cách làm việc) và `docs/ui-rules.md` (quy tắc giao diện) trước, rồi chạy ba lệnh này trước khi gửi pull request; phần test còn lại CI sẽ chạy.
-
-```bash
-pnpm check:rules
-```
-
-```bash
-pnpm lint
-```
-
-```bash
-pnpm typecheck
-```
+Gặp lỗi hoặc thiếu gì thì mở một [issue](https://github.com/hoanghuilinh/healing-ui/issues/new/choose). Muốn sửa mã thì đọc [CONTRIBUTING.md](CONTRIBUTING.md): quy tắc, tệp nào ở đâu, lệnh cần chạy trước khi gửi pull request.
 
 ## License
 

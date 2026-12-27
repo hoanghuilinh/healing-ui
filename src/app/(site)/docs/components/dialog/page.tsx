@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import CircleCheckIcon from "@healing-icons/react/fill/circle-check"
 import CircleInfoIcon from "@healing-icons/react/fill/circle-info"
 
@@ -6,6 +5,7 @@ import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { DialogAsideDemo, DialogFooterLeadingDemo, DialogStepsDemo } from "@/components/DialogDemos"
+import { docMetadata } from "@/lib/page-metadata"
 import { DIALOG_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Avatar, AvatarFallback } from "@/registry/healing/ui/avatar"
 import { Button } from "@/registry/healing/ui/button"
@@ -26,7 +26,7 @@ import { Field, FieldLabel } from "@/registry/healing/ui/field"
 import { Input } from "@/registry/healing/ui/input"
 import { Link } from "@/registry/healing/ui/link"
 
-export const metadata: Metadata = { title: "Dialog" }
+export const metadata = docMetadata("/docs/components/dialog")
 
 const SIZES = [
   ["sm", "384"],

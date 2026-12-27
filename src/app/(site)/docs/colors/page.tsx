@@ -1,5 +1,3 @@
-import type { Metadata } from "next"
-
 import BookmarkIcon from "@healing-icons/react/outline/bookmark"
 import Link from "next/link"
 
@@ -8,10 +6,11 @@ import { PageActions } from "@/components/PageActions"
 import { ThemeScope } from "@/components/ThemeScope"
 import colorTokens from "@/lib/generated/color-tokens.json"
 import contrast from "@/lib/generated/contrast.json"
+import { docMetadata } from "@/lib/page-metadata"
 import { IconButton } from "@/registry/healing/ui/icon-button"
 import { Rating } from "@/registry/healing/ui/rating"
 
-export const metadata: Metadata = { title: "Colors" }
+export const metadata = docMetadata("/docs/colors")
 
 type ColorToken = (typeof colorTokens)[number]
 

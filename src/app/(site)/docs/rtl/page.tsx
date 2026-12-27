@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import { Noto_Sans_Arabic, Noto_Sans_Hebrew } from "next/font/google"
 import Link from "next/link"
 
@@ -11,8 +10,9 @@ import {
 import { PackageCommand } from "@/components/PackageCommand"
 import { PageActions } from "@/components/PageActions"
 import { RtlDemo } from "@/components/RtlDemo"
+import { docMetadata } from "@/lib/page-metadata"
 
-export const metadata: Metadata = { title: "Right to left" }
+export const metadata = docMetadata("/docs/rtl")
 
 // Chỉ ví dụ của trang này dùng: Inter không có chữ Ả Rập, chữ Do Thái.
 const arabic = Noto_Sans_Arabic({

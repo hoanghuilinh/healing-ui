@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import BellIcon from "@healing-icons/react/outline/bell"
 import EnvelopeIcon from "@healing-icons/react/outline/envelope"
 import RocketIcon from "@healing-icons/react/outline/rocket"
@@ -8,6 +7,7 @@ import UsersIcon from "@healing-icons/react/outline/users"
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { CHOICE_CARD_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Badge } from "@/registry/healing/ui/badge"
 import { Checkbox } from "@/registry/healing/ui/checkbox"
@@ -18,7 +18,7 @@ import { FieldLegend } from "@/registry/healing/ui/field"
 import { RadioGroup, RadioGroupItem } from "@/registry/healing/ui/radio-group"
 import { Switch } from "@/registry/healing/ui/switch"
 
-export const metadata: Metadata = { title: "Choice card" }
+export const metadata = docMetadata("/docs/components/choice-card")
 
 const PROPS = [
   ["control", "<Checkbox />, <RadioGroupItem value=\"…\" /> hoặc <Switch />", ""],

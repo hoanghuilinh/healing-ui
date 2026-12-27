@@ -1,13 +1,13 @@
 import FileContentIcon from "@healing-icons/react/outline/file-content"
-import type { Metadata } from "next"
 
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { CODE_BLOCK_SHADCN_MAP } from "@/lib/shadcn-map"
 import { CodeBlock, CodeBlockTabs } from "@/registry/healing/ui/code-block"
 
-export const metadata: Metadata = { title: "Code block" }
+export const metadata = docMetadata("/docs/components/code-block")
 
 const SAMPLE = `// Tokens màu
 import { colors } from "@/lib/tokens"

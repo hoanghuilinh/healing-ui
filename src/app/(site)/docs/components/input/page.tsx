@@ -1,14 +1,13 @@
-import type { Metadata } from "next"
-
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { INPUT_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Field, FieldDescription, FieldError, FieldLabel } from "@/registry/healing/ui/field"
 import { Input } from "@/registry/healing/ui/input"
 import { Label } from "@/registry/healing/ui/label"
 
-export const metadata: Metadata = { title: "Input" }
+export const metadata = docMetadata("/docs/components/input")
 
 const SIZES = ["xs", "sm", "md", "lg"] as const
 const HEIGHT = { xs: 32, sm: 36, md: 40, lg: 44 } as const

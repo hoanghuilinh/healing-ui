@@ -1,14 +1,13 @@
-import type { Metadata } from "next"
-
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { TextareaCounterDemo, TextareaSendDemo } from "@/components/TextareaDemos"
+import { docMetadata } from "@/lib/page-metadata"
 import { TEXTAREA_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Field, FieldDescription, FieldError, FieldLabel } from "@/registry/healing/ui/field"
 import { Textarea } from "@/registry/healing/ui/textarea"
 
-export const metadata: Metadata = { title: "Textarea" }
+export const metadata = docMetadata("/docs/components/textarea")
 
 const SIZES = ["sm", "md", "lg"] as const
 const HEIGHT = { sm: 112, md: 128, lg: 144 } as const

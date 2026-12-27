@@ -2,6 +2,7 @@
 //   public/docs/**/*.md                       bản Markdown của từng trang: thêm .md vào cuối đường dẫn trang
 //   public/llms.txt, public/blocks.md         mục lục cho trợ lý AI; mọi block kèm lệnh cài
 //   src/lib/generated/examples/<slug>.json    mã của từng ví dụ, cho nút "Xem mã" (ComponentDoc)
+//   src/lib/generated/intros.json             câu giới thiệu từng trang, cho máy tìm kiếm và thẻ xem trước (src/lib/page-metadata.ts)
 // --if-missing: chỉ chạy khi chưa có (pnpm dev sau khi vừa tải kho về). Sửa ví dụ thì chạy lại để thấy mã mới.
 import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs"
 import { dirname, join, resolve } from "node:path"
@@ -14,9 +15,10 @@ import { absolute, pageMarkdown, type PageMarkdown } from "./lib/docs/markdown.t
 
 const ROOT = resolve(import.meta.dirname, "..")
 const EXAMPLES = join(ROOT, "src/lib/generated/examples")
+const INTROS = join(ROOT, "src/lib/generated/intros.json")
 const PUBLIC = join(ROOT, "public")
 
-if (process.argv.includes("--if-missing") && existsSync(EXAMPLES)) process.exit()
+if (process.argv.includes("--if-missing") && [EXAMPLES, INTROS].every((path) => existsSync(path))) process.exit()
 
 const { SITE_NAME, SITE_URL, SITE_DESCRIPTION, DOCS_NAV, DOCS_PAGES } = load(
   join(ROOT, "src/lib/site.ts")
@@ -62,6 +64,23 @@ function opening(text: string, marks: string) {
   }
   return text.replace(/\.$/, "")
 }
+
+/** Các câu đầu của đoạn mở đầu, trọn câu và không quá 160 chữ cái (câu đầu dài hơn thì vẫn giữ trọn). Chữ trơn, không có dấu Markdown. */
+function intro(summary: string) {
+  let rest = summary
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/`|\*\*|\\(?=<)/g, "")
+  let text = ""
+  while (rest) {
+    const sentence = opening(rest, ".")
+    const longer = `${text} ${sentence}.`.trim()
+    if (text && longer.length > 160) break
+    text = longer
+    rest = rest.slice(sentence.length + 1).trim()
+  }
+  return text
+}
+write(INTROS, `${JSON.stringify(Object.fromEntries([...pages].map(([href, page]) => [href, intro(page.summary)])), null, 2)}\n`)
 
 /** Một câu nói trang này để làm gì, kèm tên khác để tìm cho ra. Mô tả trong registry có danh sách prop sau dấu hai chấm: bỏ, vì trang đã có. */
 const about = (href: string) => {

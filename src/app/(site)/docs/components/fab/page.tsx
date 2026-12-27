@@ -1,12 +1,11 @@
-import type { Metadata } from "next"
-
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { DisabledDemo, PlacementDemo, VariantsDemo } from "@/components/FabDemos"
+import { docMetadata } from "@/lib/page-metadata"
 import { FAB_SHADCN_MAP } from "@/lib/shadcn-map"
 
-export const metadata: Metadata = { title: "FAB" }
+export const metadata = docMetadata("/docs/components/fab")
 
 const PROPS = [
   ["icon", "icon (bắt buộc), tự gắn aria-hidden", ""],

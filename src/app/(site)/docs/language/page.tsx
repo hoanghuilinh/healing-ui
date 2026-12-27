@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import Link from "next/link"
 
 import { CodeBlock, InstallFirst, PropsTable, Section } from "@/components/DocSection"
@@ -6,12 +5,13 @@ import { LabelsExplorer } from "@/components/LabelsExplorer"
 import { LanguageDemo } from "@/components/LanguageDemo"
 import { PackageCommand } from "@/components/PackageCommand"
 import { PageActions } from "@/components/PageActions"
+import { docMetadata } from "@/lib/page-metadata"
 import { LabelsProvider } from "@/registry/healing/lib/labels"
 import { LABELS_VI } from "@/registry/healing/lib/labels-vi"
 import { FileUploadDropzone } from "@/registry/healing/ui/file-upload"
 import { STATUS_BADGE_STATUSES, StatusBadge } from "@/registry/healing/ui/status-badge"
 
-export const metadata: Metadata = { title: "Language" }
+export const metadata = docMetadata("/docs/language")
 
 const LAYOUT = `// app/layout.tsx
 import { LabelsProvider } from "@/lib/labels"

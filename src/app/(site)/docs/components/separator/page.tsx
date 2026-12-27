@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import BulletListIcon from "@healing-icons/react/outline/bullet-list"
 import ChevronDownIcon from "@healing-icons/react/outline/chevron-down"
 import Grid2Icon from "@healing-icons/react/outline/grid-2"
@@ -7,12 +6,13 @@ import PlusIcon from "@healing-icons/react/outline/plus"
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { SEPARATOR_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Button } from "@/registry/healing/ui/button"
 import { IconButton } from "@/registry/healing/ui/icon-button"
 import { Separator } from "@/registry/healing/ui/separator"
 
-export const metadata: Metadata = { title: "Separator" }
+export const metadata = docMetadata("/docs/components/separator")
 
 const TONES = ["default", "subtle", "strong", "brand"] as const
 

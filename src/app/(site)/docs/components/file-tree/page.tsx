@@ -1,5 +1,3 @@
-import type { Metadata } from "next"
-
 import { FileTreeDemo } from "@/components/ai-elements/file-tree"
 import {
   ComparisonList,
@@ -8,8 +6,9 @@ import {
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { demoSource } from "@/lib/demo-source"
+import { docMetadata } from "@/lib/page-metadata"
 
-export const metadata: Metadata = { title: "File tree" }
+export const metadata = docMetadata("/docs/components/file-tree")
 
 const COMPOSITION = `TreeView
 └── TreeViewItem (thư mục, icon FolderIcon)

@@ -11,6 +11,8 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 - Mã cài về qua được bộ luật ESLint của create-t3-app. Trước đây chỉ cài một Button là `next build` của dự án đó dừng.
 - Trang [Installation](https://healing-ui.vercel.app/docs/installation) thêm mục [React Router](https://healing-ui.vercel.app/docs/installation#react-router) và mục [Chữ nghiêng](https://healing-ui.vercel.app/docs/installation#italic): lệnh init chỉ nạp Inter đứng, trang có trích dẫn hay nút Italic thì nạp thêm bộ nghiêng.
 - Website: trang xem từng [block](https://healing-ui.vercel.app/blocks) nhẹ hơn khoảng năm lần, trang nhóm block mở nhanh hơn trên điện thoại.
+- Website: chia sẻ link một trang docs thì hiện tên và câu giới thiệu của chính trang đó.
+- Có hướng dẫn [góp mã](https://github.com/hoanghuilinh/healing-ui/blob/main/CONTRIBUTING.md), mẫu báo lỗi và mẫu đề xuất trên GitHub.
 - **Viết từ phải sang trái** (tiếng Ả Rập, Do Thái, Ba Tư, Urdu): mọi component và 460 block nay theo chiều đọc của trang. Đặt `dir="rtl"` trên thẻ `html`, bọc ứng dụng trong `DirectionProvider`, cài lại component cùng `@healing/tokens`. Từng bước ở trang [Right to left](https://healing-ui.vercel.app/docs/rtl). Trang viết từ trái sang phải giữ nguyên hình cũ.
   - Soi gương: bố cục, lề, góc bo, mũi tên, thanh từ ít tới nhiều (Slider, Progress, Rating, Steps, Gantt chart…), lịch, phím mũi tên, thao tác vuốt và kéo, phía mở của khung nổi. Khung nổi tự nhận chiều của `DirectionProvider` gần nhất.
   - Hình vẽ trong block cũng lật: mũi tên vẽ tay chỉ đúng vào nút, hoa văn nền và mép cắt chéo đổi bên.

@@ -1,5 +1,3 @@
-import type { Metadata } from "next"
-
 import { TerminalDemo, TerminalError } from "@/components/ai-elements/terminal"
 import {
   ComparisonList,
@@ -8,8 +6,9 @@ import {
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { demoSource } from "@/lib/demo-source"
+import { docMetadata } from "@/lib/page-metadata"
 
-export const metadata: Metadata = { title: "Terminal" }
+export const metadata = docMetadata("/docs/components/terminal")
 
 const COMPOSITION = `Trace
 └── TraceCollapsible

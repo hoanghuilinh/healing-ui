@@ -1,5 +1,3 @@
-import type { Metadata } from "next"
-
 import {
   BulletChartDemo,
   BulletChartListDemo,
@@ -9,8 +7,9 @@ import { ComparisonList } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { chartCompare, SERVER_TEXT_ROWS } from "@/lib/chart-docs"
+import { docMetadata } from "@/lib/page-metadata"
 
-export const metadata: Metadata = { title: "Bullet chart" }
+export const metadata = docMetadata("/docs/components/bullet-chart")
 
 const PROPS = [
   ["label", "tên chỉ số, hiện trên thanh (bắt buộc)", ""],

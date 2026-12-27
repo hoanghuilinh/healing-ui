@@ -1,13 +1,12 @@
-import type { Metadata } from "next"
-
 import { TrackerDemo, TrackerDeployDemo } from "@/components/ChartBarDemos"
 import { MarksChartNotes, ChartStateNote } from "@/components/ChartDocNotes"
 import { ComparisonList } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { chartCompare, LABEL_ROW } from "@/lib/chart-docs"
+import { docMetadata } from "@/lib/page-metadata"
 
-export const metadata: Metadata = { title: "Tracker" }
+export const metadata = docMetadata("/docs/components/tracker")
 
 const PROPS = [
   LABEL_ROW,

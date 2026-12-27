@@ -1,13 +1,12 @@
-import type { Metadata } from "next"
-
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { PAGINATION_SHADCN_MAP } from "@/lib/shadcn-map"
 
 import { AdvancedExample, CardExample, CompactExample, GroupExample, MinimalExample, PageExample } from "./examples"
 
-export const metadata: Metadata = { title: "Pagination" }
+export const metadata = docMetadata("/docs/components/pagination")
 
 const ROOT_PROPS = [
   ["size", "cỡ ô số và nút icon: 2xs (28) · xs (32) · sm (36)", "xs"],

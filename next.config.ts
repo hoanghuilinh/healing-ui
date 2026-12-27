@@ -14,6 +14,8 @@ const MOVED = [
 ]
 
 const nextConfig: NextConfig = {
+  // Nâng Next là việc có người quyết: không để máy chủ dev nhắc nâng cấp, tự chèn lời nhắc đó vào AGENTS.md.
+  experimental: { agentUpgrade: false },
   async redirects() {
     return MOVED.map((slug) => ({
       source: `/docs/${slug}`,

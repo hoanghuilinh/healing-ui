@@ -1,5 +1,3 @@
-import type { Metadata } from "next"
-
 import {
   ComparisonList,
   type ComparisonItem,
@@ -7,9 +5,10 @@ import {
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { TraceDemo, TraceNested, TraceStates } from "@/components/TraceDemos"
+import { docMetadata } from "@/lib/page-metadata"
 import { TRACE_SHADCN_MAP } from "@/lib/shadcn-map"
 
-export const metadata: Metadata = { title: "Trace" }
+export const metadata = docMetadata("/docs/components/trace")
 
 const LINE = [
   ["status", "không đặt (đã xong) · running · error · pending", "đã xong"],

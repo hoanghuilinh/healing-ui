@@ -1,13 +1,12 @@
-import type { Metadata } from "next"
-
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { DemoAvatar, StaticNotification, StaticSnackbar, StaticToast, ToastPromiseDemo, ToastTriggers } from "@/components/ToastDemos"
+import { docMetadata } from "@/lib/page-metadata"
 import { TOAST_SHADCN_MAP } from "@/lib/shadcn-map"
 import type { ToastIntent, ToastVariant } from "@/registry/healing/ui/toast"
 
-export const metadata: Metadata = { title: "Toast" }
+export const metadata = docMetadata("/docs/components/toast")
 
 const PROPS_TOAST = [
   ["title (tham số 1)", "nội dung chính", ""],

@@ -1,8 +1,7 @@
-import type { Metadata } from "next"
-
 import { BadgeFamilyComparison } from "@/components/BadgeFamilyComparison"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { BadgeGroup } from "@/registry/healing/ui/badge-group"
 import {
   BADGE_GROUP_COLORS,
@@ -11,7 +10,7 @@ import {
   type BadgeGroupType,
 } from "@/registry/healing/ui/badge-group-variants"
 
-export const metadata: Metadata = { title: "Badge group" }
+export const metadata = docMetadata("/docs/components/badge-group")
 
 const PROPS = [
   ["label", "ReactNode: chữ của Badge bên trong (bắt buộc)", "không có"],

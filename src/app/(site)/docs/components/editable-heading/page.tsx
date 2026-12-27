@@ -1,13 +1,12 @@
-import type { Metadata } from "next"
-
 import { TaskTitleDemo } from "@/components/EditableHeadingDemos"
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { EDITABLE_HEADING_SHADCN_MAP } from "@/lib/shadcn-map"
 import { EditableHeading } from "@/registry/healing/ui/editable-heading"
 
-export const metadata: Metadata = { title: "Editable heading" }
+export const metadata = docMetadata("/docs/components/editable-heading")
 
 const PROPS = [
   ["size", "h1 (Display sm, tiêu đề trang) · h2 (Display xs, panel, drawer) · h3 (Text xl, khối, thẻ)", "h1"],

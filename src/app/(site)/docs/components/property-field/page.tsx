@@ -1,14 +1,14 @@
-import type { Metadata } from "next"
 import CircleCheckIcon from "@healing-icons/react/outline/circle-check"
 
 import { TaskPropertiesDemo } from "@/components/PropertyFieldDemos"
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { PROPERTY_FIELD_SHADCN_MAP } from "@/lib/shadcn-map"
 import { PropertyField, PropertyFieldValue } from "@/registry/healing/ui/property-field"
 
-export const metadata: Metadata = { title: "Property field" }
+export const metadata = docMetadata("/docs/components/property-field")
 
 const FIELD_PROPS = [
   ["label", "nhãn thuộc tính, cũng là phần đầu tên đọc của ô giá trị (Status In progress); cắt một dòng", ""],
