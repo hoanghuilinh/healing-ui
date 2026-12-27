@@ -56,3 +56,10 @@ Nguồn: `apps/v4/registry/bases/base/ui` của shadcn (không đổi từ 25/11
 ## Khi bị khoá (26/12/2026, Claude tự duyệt theo A13)
 
 - `MessageAction` nhận `disabled`: mờ 50%, trỏ hay nhấn vào không đổi màu. Figma không vẽ trạng thái này: theo luật "disabled mờ 50% cả component" của Readme.
+
+## Đọc theo ngôn ngữ của tin (27/12/2026, Claude tự duyệt theo A13)
+
+- Câu trong tin, câu trích, tên người gửi, tiêu đề và mô tả của thẻ liên kết mang `dir="auto"`: trình duyệt chọn chiều theo chữ cái đầu. Khung, nút, giờ gửi theo trang. Dùng chung cho Bubble và Assistant message.
+- Khác shadcn: shadcn để tin theo chiều của trang. Lý do: trong một cuộc trò chuyện mỗi người viết một thứ tiếng, Apple khuyên canh đoạn văn theo ngôn ngữ của nó, không theo giao diện; GitHub đặt `dir="auto"` ở từng đoạn Markdown.
+- Chỉ chữ truyền thẳng được bọc. Phần tử của nơi dùng (đoạn Markdown) thì nơi dùng tự đặt, cách làm ở `/docs/rtl#own`.
+- Tin không có chữ cái nào ("+84 912…") thì đọc từ trái sang phải và đứng ở bên trái khung.

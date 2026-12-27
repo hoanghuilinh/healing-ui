@@ -7,7 +7,8 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 - **Viết từ phải sang trái** (tiếng Ả Rập, Do Thái, Ba Tư, Urdu): mọi component và 460 block nay theo chiều đọc của trang. Đặt `dir="rtl"` trên thẻ `html`, bọc ứng dụng trong `DirectionProvider`, cài lại component cùng `@healing/tokens`. Từng bước ở trang [Right to left](https://healing-ui.vercel.app/docs/rtl). Trang viết từ trái sang phải giữ nguyên hình cũ.
   - Soi gương: bố cục, lề, góc bo, mũi tên, thanh từ ít tới nhiều (Slider, Progress, Rating, Steps, Gantt chart…), lịch, phím mũi tên, thao tác vuốt và kéo, phía mở của khung nổi. Khung nổi tự nhận chiều từ `DirectionProvider`.
   - Giữ từ trái sang phải: biểu đồ có trục, bản đồ, Audio player, Video player, Code block, vùng chọn màu.
-  - Số và mã giữ thứ tự như đã viết: +5, 99+, số điện thoại, số thẻ, mã một lần, giờ phút, phím tắt, @tên. Tên tệp, tên người, email quá dài thì cắt ở cuối tên, không mất phần đầu.
+  - Số và mã giữ thứ tự như đã viết: +5, 99+, 24 °C, số điện thoại, số thẻ, mã một lần, giờ phút, phím tắt, @tên. Tên tệp, tên người, email quá dài thì cắt ở cuối tên, không mất phần đầu.
+  - **Bubble**, **Message**, **Assistant message**, **Prompt input**: mỗi tin đọc và canh theo ngôn ngữ của chính nó. Trang tiếng Việt cũng được lợi: tin tiếng Ả Rập, Do Thái trước đây canh trái, dấu chấm cuối câu nhảy về đầu câu.
   - **Drawer**: `side` có thêm `inline-start`, `inline-end`; mặc định là `inline-end` (bên phải, ở trang rtl là bên trái). `left`, `right` vẫn là cạnh thật của màn hình.
   - **Toast**: không đặt `position` thì ở trang rtl hiện tại góc dưới bên trái.
   - Dự án bật `"rtl": true` trong `components.json` cài về vẫn đúng: lệnh cài của shadcn có viết lại class thì hình cũng không đổi.

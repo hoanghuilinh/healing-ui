@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
@@ -82,6 +83,7 @@ export default function AssistantMessagePage() {
           <li>Hàng hành động luôn hiện, là role=&quot;toolbar&quot;: Tab vào nút đầu, ← → đi giữa các nút (hết hàng thì quay vòng), Home, End tới hai đầu, Tab lần nữa là rời hàng.</li>
           <li>Lỗi có icon và chữ (role alert), nút Retry có tên rõ.</li>
           <li>Đổi phiên bản: nhóm &quot;Response versions&quot;, đọc &quot;Response 2 of 3&quot; khi đổi; nút đầu, cuối bị khoá.</li>
+          <li>Câu truyền thẳng vào đọc và canh theo ngôn ngữ của chính nó, mỗi đoạn một chiều. Nội dung Markdown thì đặt <code>dir=&quot;auto&quot;</code> ở từng đoạn, xem <Link href="/docs/rtl#own" className="text-brand-secondary underline underline-offset-2">Right to left</Link>.</li>
         </>
       }
       comparison={<ComparisonList current="assistant-message" items={COMPARE} />}

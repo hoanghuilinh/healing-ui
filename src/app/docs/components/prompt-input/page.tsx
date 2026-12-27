@@ -98,6 +98,7 @@ export default function PromptInputPage() {
           <li>Nút icon có tên: Attach file, Voice input, Send message, Stop generating, Stop voice input.</li>
           <li>Nút gửi khoá khi ô rỗng hoặc đang nghe. Khi đang trả lời, nút Dừng vẫn focus được; vùng kết quả nên là aria-live=polite, không cướp focus.</li>
           <li>listening: báo statusText qua aria-live=polite.</li>
+          <li>Chữ đang gõ đọc và canh theo ngôn ngữ của nó (tiếng Ả Rập từ phải sang trái), không theo trang; ô còn trống thì con trỏ đứng ở đầu dòng của trang.</li>
           <li>Focus: viền border-brand 2 px và vòng focus ở mọi style. glass phụ thuộc nền phía sau; gray không viền (nhận diện bằng chữ gợi ý và nút).</li>
         </>
       }

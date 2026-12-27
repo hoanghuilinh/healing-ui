@@ -44,3 +44,7 @@ Nguồn: `apps/v4/registry/bases/base/ui` của shadcn (không đổi từ 25/11
 ## Khi bị khoá (26/12/2026, Claude tự duyệt theo A13)
 
 - `BubbleReaction` và ô của `BubbleReactionPicker` nhận `disabled`: mờ 50%, trỏ hay nhấn vào không đổi màu. Figma không vẽ trạng thái này: theo luật "disabled mờ 50% cả component" của Readme.
+
+## Đọc theo ngôn ngữ của tin (27/12/2026, Claude tự duyệt theo A13)
+
+- Câu trong tin mang `dir="auto"`, lý do và giới hạn ở `message.md`. Tên người gửi của `BubbleGroup` cũng vậy.

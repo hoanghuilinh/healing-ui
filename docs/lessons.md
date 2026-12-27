@@ -652,5 +652,9 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **CSS dùng để đo phải có trước khi trang tải.** Chèn style sau khi trang chạy thì component đã đo theo cỡ cũ. `addInitScript` với `document.adoptedStyleSheets`.
 - **Chạy lại một phép đỏ thì gọi bằng tên bài.** Gọi theo số dòng mà bài nằm trong vòng lặp thì là mấy trăm bài.
 - **Số trong báo cáo lấy từ nhật ký đã chạy xong.** Báo 137 trên 168 trang khớp trong lúc còn đang đếm, số đúng là 132.
+- **Đọc mắt không tìm hết được chỗ in chữ.** Lượt đầu sửa 21 chỗ hiện "5+" thay cho "+5" và báo là đã đủ. Một phép quét cây cú pháp ra thêm khoảng 60 chỗ, bài test và phép quét thứ hai thêm khoảng 20. Lỗi cùng kiểu thì viết luật kiểm trước, sửa sau.
+- **Hai thứ mang cùng một chữ thì đánh dấu cái cũ.** Toast cũ và toast mới đều ghi "Saving…", test đếm ngay khi toast mới chưa kịp hiện nên xanh ở máy mình, đỏ trên CI. Gắn `data-old` cho cái cũ trước khi bấm, đợi cái mới, rồi đợi cái cũ đi.
+- **Tên ca thử lặp lại trong một trang thì bấm nhầm.** Hai mục cùng có ca `menu`, test mở nhầm menu của mục kia. Tìm ca trong đúng vùng của nó.
+- **Ô nhập trống có `dir="auto"` thì là trái sang phải, dù trang là phải sang trái.** Thử cả lúc chưa có chữ, không chỉ lúc đã gõ.
 - **Component chạy ở trình duyệt mà nhận chữ qua prop thì bản Markdown của docs mất chữ đó.** Trình sinh Markdown chỉ đi tiếp vào `children`. Thêm một nhánh cho component đó trong `scripts/lib/docs/markdown.ts`; `docs-machine.spec.ts` canh việc này, chỉ khi đã chạy `docs-build` ở cùng commit.
 - **Đo một lần khi trang đang rộng, một lần sau khi kéo hẹp thì ra lỗi mà mở mới từng cỡ không thấy.** Message scroller lệch 24 px ở 390 px; lần đầu bị coi là lỗi của test, thật ra là lỗi nhỏ của component.

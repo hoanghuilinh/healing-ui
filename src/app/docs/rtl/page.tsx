@@ -154,6 +154,11 @@ const STAYS = [
     "",
   ],
   [
+    "Tin nhắn",
+    "Bubble, Message, Assistant message, Prompt input đọc và canh theo ngôn ngữ của chính tin đó, không theo trang.",
+    "",
+  ],
+  [
     "Biểu đồ có trục",
     "Area, Bar, Line, Scatter, Heatmap, Radar, Sankey, Treemap, bản đồ. Tiêu đề, chú thích và tooltip theo trang.",
     "",
@@ -191,6 +196,21 @@ export function OrderLink({ name, change }: { name: string; change: string }) {
       <bdi>{change}</bdi>
       <ArrowRightIcon className="size-4 rtl:-scale-x-100" />
     </a>
+  )
+}`
+
+const TYPED = `import { AssistantMessage } from "@/components/ui/assistant-message"
+
+// Mỗi đoạn đọc và canh theo ngôn ngữ của chính nó
+export function Answer({ paragraphs }: { paragraphs: string[] }) {
+  return (
+    <AssistantMessage from="assistant">
+      {paragraphs.map((text) => (
+        <p key={text} dir="auto">
+          {text}
+        </p>
+      ))}
+    </AssistantMessage>
   )
 }`
 
@@ -374,6 +394,28 @@ export default function RightToLeftPage() {
               Direction provider
             </Link>
             .
+          </li>
+        </ul>
+        <h3 className="text-md font-semibold">Chữ do người dùng gõ</h3>
+        <p className="text-sm text-tertiary">
+          Có thể khác ngôn ngữ của trang: tin tiếng Anh trong trang tiếng Ả Rập
+          vẫn phải đọc từ trái sang phải. Thêm <C>dir=&quot;auto&quot;</C> thì
+          trình duyệt tự chọn chiều theo chữ cái đầu tiên.
+        </p>
+        <CodeBlock code={TYPED} />
+        <ul className={LIST}>
+          <li>
+            Câu truyền thẳng vào Bubble, Message, Assistant message thì không
+            cần: component tự lo. Nội dung Markdown thì đặt ở từng đoạn, tiêu đề
+            và danh sách.
+          </li>
+          <li>
+            Chỉ đặt ở thẻ chứa chữ. Đặt ở khung có component bên trong thì cả
+            khung đổi chiều theo chữ.
+          </li>
+          <li>
+            Tên trên một dòng: thêm <C>truncate</C>, và{" "}
+            <C>text-left rtl:text-right</C> để tên đứng ở đầu dòng của trang.
           </li>
         </ul>
       </Section>
