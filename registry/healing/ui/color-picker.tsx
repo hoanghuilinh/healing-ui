@@ -41,6 +41,7 @@ import { asWritten } from "@/registry/healing/lib/inline-text"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonRoot } from "@/registry/healing/ui/button-root"
+import { COLOR_CHECKER, ColorSwatch } from "@/registry/healing/ui/color-swatch"
 
 // Color picker theo Figma Color picker 12423:52680, Color swatch, .Color swatch handle (docs/mapping/color-picker.md).
 // shadcn chưa có. Tự dựng, không thêm thư viện màu: vùng màu (bão hoà × độ sáng), thanh hue, thanh độ trong,
@@ -149,38 +150,6 @@ function ColorSwatchAction({
 const pct = (n: number) => `${Math.round(n * 100)}%`
 
 const noopSubscribe = () => () => undefined
-
-/** Nền ô cờ cho màu trong suốt: trắng và đen 10%, giống nhau ở giao diện sáng, tối (Figma) và tương phản cao để màu nhìn không bị lệch. */
-const CHECKER =
-  "bg-(--color-white) bg-[repeating-conic-gradient(color-mix(in_srgb,var(--color-black)_10%,transparent)_0_25%,transparent_0_50%)] bg-size-[8px_8px]"
-
-/**
- * Ô màu (Figma Color swatch): tròn, viền trong alpha-black-10 để màu sáng vẫn thấy mép; nền ô cờ khi trong suốt.
- * color nhận mọi giá trị của background: mã màu, biến CSS, gradient.
- */
-function ColorSwatch({
-  color,
-  className,
-  ...props
-}: React.ComponentProps<"span"> & { color: string }) {
-  return (
-    <span
-      data-slot="color-swatch"
-      aria-hidden
-      className={cn(
-        // Tương phản cao: giữ nguyên màu của ô (màu là nội dung), chỉ đổi viền sang màu hệ thống.
-        "forced-color-adjust-none forced-colors:after:inset-ring-[CanvasText]",
-        "relative inline-block size-5 shrink-0 overflow-hidden rounded-full",
-        CHECKER,
-        "after:absolute after:inset-0 after:rounded-full after:inset-ring after:inset-ring-(--color-alpha-black-10) after:content-['']",
-        className
-      )}
-      {...props}
-    >
-      <span className="absolute inset-0" style={{ background: color }} />
-    </span>
-  )
-}
 
 /** Tay nắm (Figma .Color swatch handle): tròn 20, viền trắng 2, bóng, giữa là màu đang chọn. */
 function ColorHandle({
@@ -1036,7 +1005,7 @@ function ColorPicker({
       }
       className={cn(
         "relative h-3 min-w-0 flex-1 cursor-pointer touch-none rounded-full forced-color-adjust-none",
-        CHECKER,
+        COLOR_CHECKER,
         FOCUS
       )}
     >
@@ -1157,7 +1126,7 @@ function ColorPicker({
             data-slot="color-picker-preview"
             className={cn(
               "relative flex h-32 items-center justify-center overflow-hidden rounded-xl text-lg font-semibold forced-color-adjust-none",
-              CHECKER,
+              COLOR_CHECKER,
               !bare && "-mx-xl -mt-xl",
               inkOn(hex) === "black" ? "text-black" : "text-white"
             )}
@@ -1322,7 +1291,7 @@ function ColorPicker({
 
 export {
   alongBar,
-  CHECKER as COLOR_CHECKER,
+  COLOR_CHECKER,
   ColorCodeInput,
   ColorHandle,
   ColorNumberInput,

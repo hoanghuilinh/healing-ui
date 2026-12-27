@@ -390,6 +390,31 @@
       ]
     },
     {
+      "name": "choice-size",
+      "type": "registry:lib",
+      "title": "Choice size",
+      "description": "Cỡ mặc định cho ô chọn nằm bên trong. Checkbox, Checkbox group, Radio group, Table dùng.",
+      "files": [
+        {
+          "path": "registry/healing/lib/choice-size.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "chart-text",
+      "type": "registry:lib",
+      "title": "Chart text",
+      "description": "Chữ có sẵn trong biểu đồ và cách viết số theo ngôn ngữ: số đủ, số gọn, phần trăm. Mọi biểu đồ, Bar list, Bullet chart và Chart card dùng.",
+      "files": [
+        {
+          "path": "registry/healing/lib/chart-text.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "registryDependencies": ["@healing/labels"]
+    },
+    {
       "name": "color",
       "type": "registry:lib",
       "title": "Color",
@@ -515,11 +540,7 @@
       "type": "registry:ui",
       "title": "Close button",
       "description": "Nút X đóng Dialog, Drawer, Toast, Alert, Popover: size 5xs đến xl (16 đến 48 px), variant base, dark-background, overlay, overlay-light; accessibleLabel mặc định Close.",
-      "dependencies": [
-        "@base-ui/react",
-        "@healing-icons/react",
-        "class-variance-authority"
-      ],
+      "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -625,7 +646,7 @@
       "type": "registry:ui",
       "title": "Popover",
       "description": "Lớp nổi gắn với nút mở: PopoverContent (side, align, arrow), PopoverHeader (tiêu đề, nút X), PopoverDescription, PopoverFooter, PopoverClose.",
-      "dependencies": ["@base-ui/react", "@healing-icons/react"],
+      "dependencies": ["@base-ui/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -778,7 +799,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/field",
-        "@healing/field-scope"
+        "@healing/field-scope",
+        "@healing/choice-size"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/radio-group",
       "files": [
@@ -1104,9 +1126,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/labels",
-        "@healing/checkbox",
-        "@healing/radio-group",
-        "@healing/inline-text"
+        "@healing/inline-text",
+        "@healing/choice-size"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/table",
       "files": [
@@ -1260,7 +1281,6 @@
       "type": "registry:ui",
       "title": "Button utility",
       "description": "Nút icon nhỏ cho thanh công cụ, hàng bảng, trình soạn thảo: ButtonUtility (size 4xs, 3xs, 2xs, xs: 20 đến 32 px; hierarchy secondary, tertiary, elevated; accessibleLabel bắt buộc, tự có tooltip).",
-      "dependencies": ["@base-ui/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -1687,7 +1707,7 @@
       "type": "registry:ui",
       "title": "Direction provider",
       "description": "Báo hướng chữ ltr, rtl cho component Base UI bên trong (phím mũi tên, phía mở lớp nổi); useDirection đọc hướng.",
-      "registryDependencies": ["@healing/utils", "@healing/rtl"],
+      "registryDependencies": ["@healing/rtl"],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/direction-provider",
       "files": [
         {
@@ -1911,7 +1931,8 @@
         "@healing/labels",
         "@healing/button-utility",
         "@healing/scroll-focus",
-        "@healing/scroll-row"
+        "@healing/scroll-row",
+        "@healing/chart-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/chart",
       "files": [
@@ -1989,7 +2010,8 @@
         "@healing/tokens",
         "@healing/chart",
         "@healing/chart-base",
-        "@healing/inline-text"
+        "@healing/inline-text",
+        "@healing/chart-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/chart",
       "files": [
@@ -2008,7 +2030,8 @@
       "registryDependencies": [
         "@healing/tokens",
         "@healing/cartesian-frame",
-        "@healing/chart-base"
+        "@healing/chart-base",
+        "@healing/chart-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/area-chart",
       "files": [
@@ -2027,7 +2050,8 @@
       "registryDependencies": [
         "@healing/tokens",
         "@healing/cartesian-frame",
-        "@healing/chart-base"
+        "@healing/chart-base",
+        "@healing/chart-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/line-chart",
       "files": [
@@ -2048,7 +2072,8 @@
         "@healing/tokens",
         "@healing/cartesian-frame",
         "@healing/chart",
-        "@healing/chart-base"
+        "@healing/chart-base",
+        "@healing/chart-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/bar-chart",
       "files": [
@@ -2067,7 +2092,8 @@
       "registryDependencies": [
         "@healing/tokens",
         "@healing/cartesian-frame",
-        "@healing/chart-base"
+        "@healing/chart-base",
+        "@healing/chart-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/combo-chart",
       "files": [
@@ -2087,7 +2113,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/chart",
-        "@healing/chart-base"
+        "@healing/chart-base",
+        "@healing/chart-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/donut-chart",
       "files": [
@@ -2121,7 +2148,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/cartesian-frame",
-        "@healing/chart-base"
+        "@healing/chart-base",
+        "@healing/chart-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/waterfall-chart",
       "files": [
@@ -2141,7 +2169,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/cartesian-frame",
-        "@healing/chart-base"
+        "@healing/chart-base",
+        "@healing/chart-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/histogram",
       "files": [
@@ -2160,7 +2189,8 @@
       "registryDependencies": [
         "@healing/tokens",
         "@healing/cartesian-frame",
-        "@healing/chart-base"
+        "@healing/chart-base",
+        "@healing/chart-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/box-plot",
       "files": [
@@ -2180,7 +2210,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/cartesian-frame",
-        "@healing/chart-base"
+        "@healing/chart-base",
+        "@healing/chart-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/candlestick-chart",
       "files": [
@@ -2200,7 +2231,8 @@
         "@healing/tokens",
         "@healing/chart-base",
         "@healing/chart-marks",
-        "@healing/inline-text"
+        "@healing/inline-text",
+        "@healing/chart-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/scatter-chart",
       "files": [
@@ -2220,7 +2252,8 @@
         "@healing/tokens",
         "@healing/inline-text",
         "@healing/chart-base",
-        "@healing/chart-marks"
+        "@healing/chart-marks",
+        "@healing/chart-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/radar-chart",
       "files": [
@@ -2239,7 +2272,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/chart-base",
-        "@healing/chart-marks"
+        "@healing/chart-marks",
+        "@healing/chart-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/activity-gauge",
       "files": [
@@ -2260,7 +2294,8 @@
         "@healing/inline-text",
         "@healing/chart-base",
         "@healing/chart-marks",
-        "@healing/time"
+        "@healing/time",
+        "@healing/chart-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/heatmap",
       "files": [
@@ -2279,7 +2314,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/chart-base",
-        "@healing/chart-marks"
+        "@healing/chart-marks",
+        "@healing/chart-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/treemap",
       "files": [
@@ -2299,7 +2335,8 @@
         "@healing/tokens",
         "@healing/chart-base",
         "@healing/chart-marks",
-        "@healing/inline-text"
+        "@healing/inline-text",
+        "@healing/chart-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/funnel-chart",
       "files": [
@@ -2318,7 +2355,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/chart-base",
-        "@healing/chart-marks"
+        "@healing/chart-marks",
+        "@healing/chart-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/sankey-chart",
       "files": [
@@ -2337,7 +2375,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/chart-base",
-        "@healing/chart-marks"
+        "@healing/chart-marks",
+        "@healing/chart-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/map-chart",
       "files": [
@@ -2379,7 +2418,8 @@
         "@healing/tokens",
         "@healing/chart-base",
         "@healing/chart-marks",
-        "@healing/vietnam-map-base"
+        "@healing/vietnam-map-base",
+        "@healing/chart-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/map-chart",
       "files": [
@@ -2403,7 +2443,8 @@
         "@healing/tokens",
         "@healing/chart-base",
         "@healing/chart-marks",
-        "@healing/vietnam-map-base"
+        "@healing/vietnam-map-base",
+        "@healing/chart-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/map-chart",
       "files": [
@@ -2423,8 +2464,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/inline-text",
-        "@healing/chart-base",
-        "@healing/button"
+        "@healing/button",
+        "@healing/chart-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/bar-list",
       "files": [
@@ -2443,7 +2484,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/chart-base",
-        "@healing/chart-marks"
+        "@healing/chart-marks",
+        "@healing/chart-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/category-bar",
       "files": [
@@ -2461,8 +2503,8 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/chart-base",
-        "@healing/inline-text"
+        "@healing/inline-text",
+        "@healing/chart-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/bullet-chart",
       "files": [
@@ -2495,7 +2537,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/chart-base",
-        "@healing/chart-marks"
+        "@healing/chart-marks",
+        "@healing/chart-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/tracker",
       "files": [
@@ -2517,11 +2560,11 @@
         "@healing/badge",
         "@healing/button",
         "@healing/card",
-        "@healing/chart-base",
         "@healing/empty-state",
         "@healing/featured-icon",
         "@healing/skeleton",
-        "@healing/inline-text"
+        "@healing/inline-text",
+        "@healing/chart-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/chart-card",
       "files": [
@@ -2628,7 +2671,8 @@
         "@healing/field-scope",
         "@healing/button",
         "@healing/digits",
-        "@healing/inline-text"
+        "@healing/inline-text",
+        "@healing/color-swatch"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/color-picker",
       "files": [
@@ -2652,7 +2696,8 @@
         "@healing/color-picker",
         "@healing/input-group",
         "@healing/field-scope",
-        "@healing/rtl"
+        "@healing/rtl",
+        "@healing/color-swatch"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/input-group#color-input",
       "files": [
@@ -2667,7 +2712,7 @@
       "type": "registry:ui",
       "title": "Toggle",
       "description": "Nút giữ trạng thái nhấn (aria-pressed): size xs, sm, md, lg như Button; bật nền bg-active; chỉ có icon thì nút vuông, accessibleLabel và tooltip; iconLeading, iconTrailing.",
-      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "dependencies": ["@base-ui/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -2716,7 +2761,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/field-scope",
-        "@healing/tab-stops"
+        "@healing/tab-stops",
+        "@healing/choice-size"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/checkbox",
       "files": [
@@ -2731,12 +2777,12 @@
       "type": "registry:ui",
       "title": "Checkbox group",
       "description": "Nhóm ô chọn nhiều giữ giá trị mảng: orientation (dọc, ngang, responsive), size sm, md, invalid, disabled cả nhóm, ô Chọn tất cả (allValues, Checkbox parent).",
-      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "dependencies": ["@base-ui/react"],
       "registryDependencies": [
-        "@healing/utils",
         "@healing/tokens",
         "@healing/checkbox",
-        "@healing/field"
+        "@healing/field",
+        "@healing/choice-size"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/checkbox-group",
       "files": [
@@ -6049,7 +6095,6 @@
         "@healing/input",
         "@healing/link",
         "@healing/password-input",
-        "@healing/separator",
         "@healing/social-button",
         "@healing/requirement-list",
         "@healing/tabs"
@@ -6612,7 +6657,6 @@
         "@healing/link",
         "@healing/password-input",
         "@healing/requirement-list",
-        "@healing/separator",
         "@healing/social-button",
         "@healing/checkbox",
         "@healing/tabs"
@@ -7577,7 +7621,8 @@
         "@healing/color",
         "@healing/color-picker",
         "@healing/field-scope",
-        "@healing/rtl"
+        "@healing/rtl",
+        "@healing/color-swatch"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/color-picker#dropdown",
       "files": [
@@ -7622,7 +7667,8 @@
         "@healing/link",
         "@healing/select",
         "@healing/media-query",
-        "@healing/rtl"
+        "@healing/rtl",
+        "@healing/color-swatch"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/color-picker#gradient",
       "files": [
@@ -7649,7 +7695,8 @@
         "@healing/fill-view",
         "@healing/link",
         "@healing/select",
-        "@healing/field-scope"
+        "@healing/field-scope",
+        "@healing/color-swatch"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/color-picker#image",
       "files": [
@@ -7718,7 +7765,7 @@
       "type": "registry:ui",
       "title": "Audio player",
       "description": "Trình phát âm thanh trên thẻ audio gốc: nút phát, dạng sóng theo Figma Audio waveform (hoặc thanh trượt), thời gian, tốc độ, tắt tiếng; AudioWaveform, getAudioPeaks.",
-      "dependencies": ["@base-ui/react", "@healing-icons/react"],
+      "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -7937,7 +7984,7 @@
       "type": "registry:ui",
       "title": "FAB",
       "description": "Floating action button: Fab (icon, chữ extended tuỳ chọn; size sm, md, lg; kind brand, secondary).",
-      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "dependencies": ["class-variance-authority"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -7958,7 +8005,6 @@
       "type": "registry:ui",
       "title": "Social button",
       "description": "Nút đăng nhập bằng mạng xã hội: SocialButton (social, theme brand, color, gray; size md, lg; iconOnly), SocialButtonGroup (layout buttons, icons), SocialLogo.",
-      "dependencies": ["@base-ui/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -8021,6 +8067,20 @@
       ]
     },
     {
+      "name": "color-swatch",
+      "type": "registry:ui",
+      "title": "Color swatch",
+      "description": "Ô màu tròn, nền ô cờ khi màu trong suốt; nhận mã màu, biến CSS, gradient. Dùng được trong Server Component.",
+      "docs": "Docs: https://healing-ui.vercel.app/docs/components/color-swatch-group",
+      "files": [
+        {
+          "path": "registry/healing/ui/color-swatch.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": ["@healing/utils"]
+    },
+    {
       "name": "color-swatch-group",
       "type": "registry:ui",
       "title": "Color swatch group",
@@ -8029,10 +8089,10 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/color-picker",
         "@healing/label",
         "@healing/field-scope",
-        "@healing/inline-text"
+        "@healing/inline-text",
+        "@healing/color-swatch"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/color-swatch-group",
       "files": [
@@ -8098,10 +8158,10 @@
         "@healing/color",
         "@healing/button-utility",
         "@healing/color-picker",
-        "@healing/select",
         "@healing/field-scope",
         "@healing/rtl",
-        "@healing/inline-text"
+        "@healing/inline-text",
+        "@healing/color-swatch"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/inline-field",
       "files": [
@@ -8418,7 +8478,6 @@
       "type": "registry:ui",
       "title": "Icon button",
       "description": "Nút chỉ có icon: 12 hierarchy, tone danger, 6 size, chấm và số đếm, loading, tooltip từ accessibleLabel.",
-      "dependencies": ["@base-ui/react", "class-variance-authority"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -8461,7 +8520,6 @@
       "type": "registry:ui",
       "title": "Icon button group",
       "description": "Viên bo tròn gom 1 đến 3 Icon button: 5 hierarchy, ngang hoặc dọc.",
-      "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -13908,7 +13966,6 @@
         "@healing/input-group",
         "@healing/rating",
         "@healing/select",
-        "@healing/social-button",
         "@healing/field"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-16",
@@ -13968,7 +14025,6 @@
         "@healing/input-group",
         "@healing/rating",
         "@healing/select",
-        "@healing/social-button",
         "@healing/field"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-17",
@@ -14028,7 +14084,6 @@
         "@healing/input-group",
         "@healing/rating",
         "@healing/select",
-        "@healing/social-button",
         "@healing/field"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-18",
@@ -16374,7 +16429,6 @@
         "@healing/dialog",
         "@healing/drawer",
         "@healing/empty-state",
-        "@healing/featured-icon",
         "@healing/field",
         "@healing/input",
         "@healing/input-group",
@@ -16521,7 +16575,6 @@
         "@healing/date-picker",
         "@healing/drawer",
         "@healing/empty-state",
-        "@healing/featured-icon",
         "@healing/field",
         "@healing/icon-button",
         "@healing/input",
@@ -16684,7 +16737,6 @@
         "@healing/date-picker",
         "@healing/drawer",
         "@healing/empty-state",
-        "@healing/featured-icon",
         "@healing/input",
         "@healing/input-group",
         "@healing/kbd",
@@ -16833,7 +16885,6 @@
         "@healing/date-picker",
         "@healing/drawer",
         "@healing/empty-state",
-        "@healing/featured-icon",
         "@healing/field",
         "@healing/file-type-icon",
         "@healing/file-upload",
@@ -16983,7 +17034,6 @@
       "description": "Bảng dữ liệu sửa ngay tại ô, đi bằng phím như bảng tính: tên và giá gõ thẳng (có kiểm tra giá), nhóm hàng chọn trong danh sách, nhãn chọn nhiều, tồn kho trong hộp nhỏ; thêm, nhân bản, xoá hàng, Undo và Redo từng lần sửa (Ctrl hoặc ⌘ + Z), xuất CSV.",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
-        "@healing/utils",
         "@healing/tokens",
         "@healing/avatar",
         "@healing/badge",
@@ -18305,7 +18355,6 @@
       "description": "Khung hỗ trợ khách: nút nổi góc dưới phải mở khung chat không chặn trang, câu hỏi gợi ý, trả lời có hiệu ứng đang gõ, số tin mới hiện trên nút khi khung đang đóng.",
       "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
-        "@healing/utils",
         "@healing/tokens",
         "@healing/avatar",
         "@healing/avatar-group",

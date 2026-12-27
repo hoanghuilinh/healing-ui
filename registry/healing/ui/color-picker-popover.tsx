@@ -10,7 +10,8 @@ import { asWritten, ONE_LINE } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { usePortalDir } from "@/registry/healing/lib/rtl"
 import { cn } from "@/registry/healing/lib/utils"
-import { ColorPicker, ColorSwatch, PICKER_FIT_SCREEN, type ColorPickerProps } from "@/registry/healing/ui/color-picker"
+import { ColorPicker, type ColorPickerProps, PICKER_FIT_SCREEN } from "@/registry/healing/ui/color-picker"
+import { ColorSwatch } from "@/registry/healing/ui/color-swatch"
 
 // Color picker dropdown theo Figma Color picker dropdown 12424:15898 (docs/mapping/color-picker.md).
 // Là khung chứa của ColorPicker: nút mở + popover.

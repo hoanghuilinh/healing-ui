@@ -8,7 +8,7 @@ import CircleWarningIcon from "@healing-icons/react/outline/circle-warning"
 import { FieldPart, FieldSide, useFieldGroup } from "@/registry/healing/lib/field-scope"
 import { asWritten } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
-import { ColorSwatch } from "@/registry/healing/ui/color-picker"
+import { ColorSwatch } from "@/registry/healing/ui/color-swatch"
 import { labelVariants } from "@/registry/healing/ui/label"
 
 // Figma Color swatch group (18862:8404), bảng ánh xạ docs/mapping/color-swatch-group.md.

@@ -15,9 +15,10 @@ import { check as registryDeps } from "./lib/check/registry-deps.ts"
 import { check as registryFiles } from "./lib/check/registry-files.ts"
 import { check as registryNames } from "./lib/check/registry-names.ts"
 import { check as reviewSpecs } from "./lib/check/review-specs.ts"
+import { check as sourceImports } from "./lib/check/source-imports.ts"
 
 const ROOT = process.cwd()
-const CHECKS: Check[] = [classes, direction, docsProps, grepRules, hoverOnly, iconImports, labels, ownProps, registryDeps, registryFiles, registryNames, reviewSpecs]
+const CHECKS: Check[] = [classes, direction, docsProps, grepRules, hoverOnly, iconImports, labels, ownProps, registryDeps, registryFiles, registryNames, reviewSpecs, sourceImports]
 
 let failures = 0
 const report = (line: string) => {

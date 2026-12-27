@@ -8,6 +8,7 @@ import {
   useChartWidth,
 } from "recharts"
 
+import { useChartText } from "@/registry/healing/lib/chart-text"
 import { cn } from "@/registry/healing/lib/utils"
 import {
   cartesianLayers,
@@ -26,10 +27,9 @@ import {
   type CartesianChartProps,
 } from "@/registry/healing/ui/cartesian-frame"
 import {
-  chartTextWidth,
-  useChartText,
-  niceAxis,
   type ChartConfig,
+  chartTextWidth,
+  niceAxis,
 } from "@/registry/healing/ui/chart-base"
 
 // Histogram theo Figma 17070:3379 (docs/mapping/chart.md).

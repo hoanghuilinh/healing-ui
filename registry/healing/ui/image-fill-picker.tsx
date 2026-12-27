@@ -5,6 +5,7 @@ import { Slider as SliderPrimitive } from "@base-ui/react/slider"
 import ArrowRotateClockwiseIcon from "@healing-icons/react/outline/arrow-rotate-clockwise"
 import CloudUploadIcon from "@healing-icons/react/outline/cloud-upload"
 
+import { FieldSide } from "@/registry/healing/lib/field-scope"
 import {
   IMAGE_ADJUSTMENTS,
   type ImageAdjustment,
@@ -12,17 +13,16 @@ import {
   type ImageFit,
   type ImageRotation,
 } from "@/registry/healing/lib/fill"
-import { FieldSide } from "@/registry/healing/lib/field-scope"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
 import { ButtonUtility } from "@/registry/healing/ui/button-utility"
 import {
-  COLOR_CHECKER,
   DRAG_AREA,
   type PickerFormProps,
   PickerFrame,
 } from "@/registry/healing/ui/color-picker"
+import { COLOR_CHECKER } from "@/registry/healing/ui/color-swatch"
 import { FillView } from "@/registry/healing/ui/fill-view"
 import { Link } from "@/registry/healing/ui/link"
 import {

@@ -3856,6 +3856,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Lỗi"
   },
   {
+    "page": "Color swatch group",
+    "href": "/docs/components/color-swatch-group",
+    "id": "swatch",
+    "title": "Ô màu đứng riêng"
+  },
+  {
     "page": "Combo chart",
     "href": "/docs/components/combo-chart",
     "id": "installation",

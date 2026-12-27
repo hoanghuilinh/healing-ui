@@ -2,7 +2,7 @@
 
 import { CheckboxGroup as CheckboxGroupPrimitive } from "@base-ui/react/checkbox-group"
 
-import { CheckboxSizeContext } from "@/registry/healing/ui/checkbox"
+import { CheckboxSizeContext } from "@/registry/healing/lib/choice-size"
 import { choiceGroupVariants, FieldChoices } from "@/registry/healing/ui/field"
 
 // Checkbox group theo Figma Checkbox group 17010:1050 (docs/mapping/checkbox-group.md).

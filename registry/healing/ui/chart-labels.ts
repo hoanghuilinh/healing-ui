@@ -145,5 +145,5 @@ const CHART_LABELS_JA = {
 // Chữ có sẵn của mọi biểu đồ bằng tiếng Việt, tiếng Nhật.
 // LABELS_VI, LABELS_JA đã gồm sẵn: biểu đồ chạy ở trình duyệt tự theo LabelsProvider. Biểu đồ dựng bằng HTML, SVG chạy được ở
 // Server Component nên không đọc được LabelsProvider, truyền thẳng: <BarList locale="vi-VN" labels={CHART_LABELS_VI} />.
-// Đổi một chữ: labels={{ ...CHART_LABELS_VI, total: "Doanh thu" }}. Khoá trùng CHART_LABELS trong chart-base.tsx.
+// Đổi một chữ: labels={{ ...CHART_LABELS_VI, total: "Doanh thu" }}. Khoá trùng CHART_LABELS trong lib/chart-text.ts.
 export { CHART_LABELS_JA, CHART_LABELS_VI }

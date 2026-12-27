@@ -12,6 +12,7 @@ import {
   YAxis,
 } from "recharts"
 
+import { useChartText } from "@/registry/healing/lib/chart-text"
 import { cn } from "@/registry/healing/lib/utils"
 import {
   axisDomain,
@@ -33,12 +34,7 @@ import {
   type TickProps,
 } from "@/registry/healing/ui/cartesian-frame"
 import { ChartTooltip, ChartTooltipContent } from "@/registry/healing/ui/chart"
-import {
-  chartColor,
-  rowText,
-  useChartText,
-  niceAxis,
-} from "@/registry/healing/ui/chart-base"
+import { chartColor, niceAxis, rowText } from "@/registry/healing/ui/chart-base"
 
 // Bar chart theo Figma 17050:9018 (docs/mapping/chart.md).
 

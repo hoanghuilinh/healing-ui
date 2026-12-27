@@ -2,6 +2,7 @@
 
 import { Area, ComposedChart, LabelList, Line, ReferenceArea } from "recharts"
 
+import { useChartText } from "@/registry/healing/lib/chart-text"
 import {
   activeDot,
   axisValues,
@@ -20,12 +21,7 @@ import {
   type Curve,
   type Datum,
 } from "@/registry/healing/ui/cartesian-frame"
-import {
-  chartColor,
-  rowText,
-  useChartText,
-  niceAxis,
-} from "@/registry/healing/ui/chart-base"
+import { chartColor, niceAxis, rowText } from "@/registry/healing/ui/chart-base"
 
 // Line chart theo Figma 17050:7631 (docs/mapping/chart.md).
 

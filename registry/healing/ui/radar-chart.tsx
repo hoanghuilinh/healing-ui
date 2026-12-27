@@ -1,18 +1,20 @@
 import * as React from "react"
 
+import {
+  chartText,
+  type ChartTextProps,
+} from "@/registry/healing/lib/chart-text"
 import { ONE_LINE } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 import {
   CHART_LEGEND_BESIDE,
+  chartColor,
+  type ChartConfig,
   ChartDataTable,
   ChartLegendList,
-  chartColor,
-  chartText,
   chartTextWidth,
   niceAxis,
   rowText,
-  type ChartConfig,
-  type ChartTextProps,
 } from "@/registry/healing/ui/chart-base"
 import { ChartMarks } from "@/registry/healing/ui/chart-marks"
 
