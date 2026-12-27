@@ -2,7 +2,7 @@ import { expect, test, type Locator, type Page } from "@playwright/test"
 
 import { BLOCK_VIEW_PAGES } from "../src/lib/blocks"
 import { DOCS_PAGES } from "../src/lib/site"
-import { drawing, redrawn } from "./drawings"
+import { drawing, openTall, redrawn } from "./drawings"
 import { hydrated } from "./hydrated"
 import { measure, mirrored, shuffled, steady, still } from "./mirror"
 import { eachPopup, POPUP_PAGES } from "./open-popups"
@@ -25,8 +25,10 @@ const PHYSICAL_SIDE = ["Từ trái", "side left", "side right"]
 /** Đo và chụp trang ở hai chiều, hai cỡ màn hình. `turn` đổi chiều: lần đầu sang phải sang trái, lần sau đổi về. */
 async function compare(page: Page, root: Locator, turn: () => Promise<void>) {
   for (const [i, width] of WIDTHS.entries()) {
-    await page.setViewportSize({ width, height: 900 })
-    const first = { parts: await steady(page, root), shot: await drawing(root) }
+    const first = {
+      parts: await openTall(page, root, width),
+      shot: await drawing(root),
+    }
     if (i > 0) await expectOrder(root, width)
     await turn()
     const second = {

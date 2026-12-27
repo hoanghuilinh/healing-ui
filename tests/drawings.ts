@@ -1,6 +1,6 @@
-import { type Locator, type Page } from "@playwright/test"
+import { expect, type Locator, type Page } from "@playwright/test"
 
-import { KEEP } from "./mirror"
+import { KEEP, steady } from "./mirror"
 
 // Hình vẽ (mũi tên vẽ tay, hoa văn nền, mép cắt chéo) không có số đo để so như ở mirror.ts: chụp trang ở hai chiều, lật ngang một ảnh rồi
 // so. Hình chỉ sang nút ở bên phải phải chỉ sang bên trái ở trang viết từ phải sang trái.
@@ -19,7 +19,7 @@ const UNSEEN = [
   // Vòng và cung tròn chạy theo chiều kim đồng hồ, trong block là hình bắt đầu ở 12 giờ (-rotate-90).
   'svg[class*="animate-spin"], [data-slot=progress-ring], [data-slot=meter] svg, [data-slot=activity-gauge] svg, svg[class*="-rotate-90"]',
   // Phím, chip nguồn, nét gạch dưới ở giữa câu chữ: đi theo từ đứng cạnh. Hình đặt cạnh câu (absolute) thì phải lật.
-  ':is(p, h1, h2, h3) > :not([class*="absolute"])',
+  ':is(p, h1, h2, h3) > :not([class~=absolute], [class*="tablet:absolute"], [class*="desktop:absolute"])',
   // Biểu đồ nhỏ trong bảng: thời gian đi từ trái sang phải.
   "[data-slot=spark-chart]",
   // Tin nhắn ngoài khung nhìn: trình duyệt để trống tới khi cuộn tới, vẽ kịp lúc chụp hay không là tuỳ máy.
@@ -41,9 +41,31 @@ const STYLE = `
   }
 `
 
-/** Ảnh của khung, chỉ còn hình và mảng màu. */
-export const drawing = (root: Locator) =>
-  root.screenshot({ style: STYLE, animations: "disabled" })
+/**
+ * Mở cửa sổ rộng `width`, cao đủ cho cả khung, và đo khung. Chụp phần dài hơn cửa sổ thì Chrome thu cửa sổ về 1 × 1 trong chốc lát: trên
+ * máy chậm, khung chat, biểu đồ kịp dàn lại theo cỡ đó và ảnh ra sai.
+ */
+export async function openTall(page: Page, root: Locator, width: number) {
+  let height = 900
+  let parts: Awaited<ReturnType<typeof steady>> = []
+  // Vừa ngay ở lần thứ hai, cả với khung cao theo cửa sổ (min-h-svh).
+  for (let i = 0; i < 3; i++) {
+    await page.setViewportSize({ width, height })
+    parts = await steady(page, root)
+    const tall = Math.ceil((await root.boundingBox())!.height)
+    if (tall <= height) break
+    height = tall
+  }
+  return parts
+}
+
+/** Ảnh của khung, chỉ còn hình và mảng màu. Cửa sổ phải cao đủ (openTall). */
+export async function drawing(root: Locator) {
+  const { height } = (await root.boundingBox())!
+  const room = root.page().viewportSize()!.height
+  expect(height, "khung cao hơn cửa sổ").toBeLessThanOrEqual(room)
+  return root.screenshot({ style: STYLE, animations: "disabled" })
+}
 
 /**
  * So ảnh trang viết từ trái sang phải (lật ngang) với ảnh trang viết từ phải sang trái. Trả về từng vùng khác nhau: rỗng là đúng hình soi

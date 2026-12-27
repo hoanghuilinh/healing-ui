@@ -282,12 +282,16 @@ function createScroller(settings: Settings) {
    * lúc đang ở mép trên; trình duyệt đã dời chỗ cuộn rồi thì thôi, nên không giành chỗ với người đang cuộn.
    */
   function keep() {
-    if (goal || tracking()) return
+    if (goal || tracking() || !view!.clientHeight) return
     const grown = drift()
     const moved = view!.scrollTop - placedAt
-    if (Math.abs(moved) >= Math.abs(moved - grown)) return
-    put(view!.scrollTop + grown)
+    // Nội dung ngắn lại (xoay ngang điện thoại) tới mức chỗ cũ không còn: trình duyệt kéo xuống cuối, đưa về hàng đang đọc.
+    const cut = placedAt > max() + 1 && atBottom() && !edges.get().atEnd
+    if (!cut && Math.abs(moved) >= Math.abs(moved - grown)) return
+    put((cut ? placedAt : view!.scrollTop) + grown)
     placedAt = lastTop
+    // Hàng đó nay nằm ở đoạn cuối: đang thấy đáy như người tự cuộn tới.
+    if (cut) following = atBottom()
   }
 
   function go(
@@ -509,8 +513,13 @@ function createScroller(settings: Settings) {
       measure()
     },
     scrolled() {
-      if (!view) return
+      if (!view?.clientHeight) return
       const top = view.scrollTop
+      // Nội dung ngắn lại, chỗ cũ không còn nên trình duyệt kéo xuống cuối: không phải người đọc cuộn. Khung đo lại ở update.
+      if (lastTop > max() + 1 && atBottom()) {
+        lastTop = top
+        return
+      }
       // Trình duyệt tự dời chỗ cuộn để hàng đang đọc đứng yên (xoay ngang điện thoại, ảnh hiện ra phía trên): không phải người
       // đọc cuộn, nơi đang nhắm và việc đi theo mép cuối vẫn còn.
       const grown = list ? drift() : 0
