@@ -195,8 +195,9 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     jsx: '<TimePicker aria-label="Giờ" defaultValue="09:30" />',
   },
   "color-picker": {
-    name: "ColorPicker, ColorSwatch",
-    jsx: '<><ColorPicker defaultValue="#2970FF" swatches={["#16A34A"]} /><ColorSwatch color="#2970FF" /></>',
+    // ColorSwatch nằm ở tệp riêng; chỗ nhập cũ này vẫn phải chạy.
+    name: "ColorPicker, ColorSwatch as PickerSwatch",
+    jsx: '<><ColorPicker defaultValue="#2970FF" swatches={["#16A34A"]} /><PickerSwatch color="#2970FF" /></>',
   },
   "color-input": {
     name: "ColorInput",
@@ -443,6 +444,14 @@ const packs = ["labels-vi", "labels-ja"]
 
 if (!existsSync(join(PUBLIC_R, "button.json"))) {
   console.error("registry-smoke: thiếu public/r: chạy pnpm build trước")
+  process.exit(1)
+}
+
+// Hai mẫu nhập cùng một tên thì trang thử không build được: báo ngay, đừng đợi cài xong.
+const names = Object.values(SAMPLES).flatMap(({ name }) => name.split(",").map((part) => part.split(" as ").at(-1)!.trim()))
+const twice = names.filter((name, i) => names.indexOf(name) !== i)
+if (twice.length) {
+  console.error(`registry-smoke: hai mẫu cùng nhập ${twice.join(", ")}: đặt tên khác bằng "as"`)
   process.exit(1)
 }
 
