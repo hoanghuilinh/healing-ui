@@ -123,6 +123,8 @@ function createScroller(settings: Settings) {
   let bottom = 0
   let lastTop = 0
   let height = 0
+  // Vừa lăn chuột, bấm phím để cuộn lên: hẹn giờ chờ trình duyệt bắt đầu cuộn.
+  let leaving = 0
   let mutation: MutationObserver | undefined
   let disconnect: (() => void) | undefined
 
@@ -139,8 +141,8 @@ function createScroller(settings: Settings) {
 
   /** Đang đi theo mép cuối. */
   const tracking = () => following && settings.autoScroll
-  /** Đang giữ chuột (sắp bôi đen chữ, kéo thanh cuộn) thì chờ thả: chữ không chạy khỏi con trỏ. */
-  const holding = () => tracking() && view!.matches(":active")
+  /** Đang giữ chuột (sắp bôi đen chữ, kéo thanh cuộn) thì chờ thả: chữ không chạy khỏi con trỏ. Vừa lăn chuột lên cũng vậy. */
+  const holding = () => tracking() && (leaving > 0 || view!.matches(":active"))
 
   /** Tới ngay, kể cả khi nơi dùng đặt scroll-behavior: smooth lên khung. */
   const put = (top: number) => {
@@ -585,8 +587,17 @@ function createScroller(settings: Settings) {
         connect()
       }
     },
-    /** Người đọc lăn chuột, chạm, bấm phím giữa lúc đang cuộn tới một nơi thì dừng ngay tại đó. */
-    release() {
+    /** Người đọc lăn chuột, chạm, bấm phím giữa lúc đang cuộn tới một nơi thì dừng ngay tại đó. up: cú lăn, phím đó cuộn lên. */
+    release(up = false) {
+      // Cú cuộn êm của trình duyệt bắt đầu bằng vài px. Chữ đang chạy mà kéo về cuối đúng lúc đó thì Firefox bỏ luôn cú cuộn,
+      // người đọc không rời đi được: chờ một nhịp, không ai cuộn đi thì mới đi theo tiếp.
+      if (up) {
+        window.clearTimeout(leaving)
+        leaving = window.setTimeout(() => {
+          leaving = 0
+          settle()
+        }, 200)
+      }
       if (!view || !goal || goal.state === "held") return
       goal = null
       put(view.scrollTop)
@@ -614,7 +625,8 @@ function createScroller(settings: Settings) {
         following = top >= end - EDGE || (following && top > lastTop)
         lastTop = top
       }
-      // Hàng vừa hiện ra đổi chiều cao mà khung chưa kịp đo lại (Firefox): về đúng nơi đang nhắm rồi mới báo tin nào đang thấy.
+      // Nội dung vừa đổi chiều cao mà khung chưa kịp đo lại (Firefox báo cuộn trước): về đúng nơi đang nhắm rồi mới báo tin nào
+      // đang thấy.
       if (goal) settle()
       else measure()
     },
@@ -765,11 +777,14 @@ function MessageScrollerViewport({
         onScroll?.(e)
       }}
       onWheel={(e) => {
-        scroller.release()
+        scroller.release(e.deltaY < 0)
         onWheel?.(e)
       }}
       onKeyDown={(e) => {
-        scroller.release()
+        scroller.release(
+          ["ArrowUp", "PageUp", "Home"].includes(e.key) ||
+            (e.key === " " && e.shiftKey)
+        )
         onKeyDown?.(e)
       }}
       onPointerDown={(e) => {
@@ -836,10 +851,11 @@ function MessageScrollerItem({
       data-message-id={messageId}
       data-scroll-anchor={scrollAnchor || undefined}
       className={cn(
-        "min-w-0 shrink-0 [overflow-clip-margin:1rem]",
-        // Hàng ở xa không phải vẽ. Cách này cắt phần tràn ra ngoài hàng (vòng focus, bóng), overflow-clip-margin chừa lại
-        // 16 px. Safari chưa có overflow-clip-margin nên vẽ đủ mọi hàng.
-        "supports-[overflow-clip-margin:1rem]:[contain-intrinsic-size:auto_10rem] supports-[overflow-clip-margin:1rem]:[content-visibility:auto]",
+        "min-w-0 shrink-0 [contain-intrinsic-size:auto_10rem] [overflow-clip-margin:1rem]",
+        // Chrome, Edge: hàng ở xa không phải vẽ, hội thoại nghìn tin mở nhanh gấp đôi. Cách này cắt phần tràn ra ngoài hàng (vòng
+        // focus, bóng), overflow-clip-margin chừa lại 16 px. Firefox, Safari thì vẽ đủ mọi hàng: hai trình duyệt đó chờ hàng lộ
+        // ra mới vẽ, nên cuộn ngược lên là mỗi hàng lại đổi chiều cao, đẩy chỗ đang đọc đi.
+        "supports-[(overflow-clip-margin:1rem)_and_(not_(-moz-appearance:none))_and_(not_(font:-apple-system-body))]:[content-visibility:auto]",
         className
       )}
       {...props}

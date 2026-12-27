@@ -414,6 +414,117 @@ for (const [name, leave] of Object.entries(LEAVE))
     await press(frame, "Dừng")
   })
 
+// Firefox huỷ cú cuộn êm vừa bắt đầu khi có mã đặt lại chỗ cuộn. Giả lại: có sự kiện lăn hay bấm phím, trang mới nhích 1 px thì chữ
+// mới tới; khung không được kéo về cuối.
+for (const [name, up] of [
+  ["lăn chuột lên", { wheel: -100 }],
+  ["phím mũi tên lên", { key: "ArrowUp" }],
+  ["phím PageUp", { key: "PageUp" }],
+  ["phím Home", { key: "Home" }],
+  ["phím Shift+Space", { key: " ", shiftKey: true }],
+] as const)
+  test(`vừa bắt đầu cuộn lên (${name}) mà chữ mới tới thì không bị kéo về; không ai cuộn đi thì lát sau đi theo tiếp`, async ({
+    page,
+  }) => {
+    const frame = await open(page)
+    const start = (nudge: number) =>
+      frame.evaluate(
+        async (el, [up, nudge]) => {
+          const view = el.querySelector("[role=region]")!
+          const frames = async (n: number) => {
+            for (let i = 0; i < n; i++) await new Promise(requestAnimationFrame)
+          }
+          view.dispatchEvent(
+            "wheel" in up
+              ? new WheelEvent("wheel", { deltaY: up.wheel, bubbles: true })
+              : new KeyboardEvent("keydown", { ...up, bubbles: true })
+          )
+          view.scrollTop -= nudge
+          const top = view.scrollTop
+          await frames(1)
+          ;[...el.querySelectorAll("button")]
+            .find((b) => b.textContent === "Thêm dòng")!
+            .click()
+          await frames(3)
+          return view.scrollTop - top
+        },
+        [up, nudge] as const
+      )
+    expect(await start(1)).toBe(0)
+    // Nút về cuối chưa hiện: chưa biết người đọc có đi thật không.
+    await expect(frame.locator("[data-edges]")).toHaveText("false true")
+    // Hết nhịp mà vẫn ở đó (cú lăn cuộn một khối mã bên trong chẳng hạn) thì đi theo tiếp.
+    await expect.poll(() => left(frame)).toBeLessThanOrEqual(1)
+    // Đi thật thì thôi đi theo.
+    await start(1)
+    const { top } = await place(frame)
+    await scrollTo(frame, top - 30)
+    await expect(frame.locator("[data-edges]")).toHaveText("false false")
+    await page.waitForTimeout(400)
+    await hit(frame, "Thêm dòng")
+    await page.waitForTimeout(200)
+    expect((await place(frame)).top).toBe(top - 30)
+  })
+
+test("lăn lên liên tục thì nhịp chờ tính từ cú lăn cuối", async ({ page }) => {
+  const frame = await open(page)
+  await expect(async () => {
+    await scrollTo(frame, 1e6)
+    await expect.poll(() => left(frame)).toBeLessThanOrEqual(1)
+    const [pulled, late] = await frame.evaluate(async (el) => {
+      const view = el.querySelector("[role=region]")!
+      const wheel = () =>
+        view.dispatchEvent(
+          new WheelEvent("wheel", { deltaY: -100, bubbles: true })
+        )
+      const until = async (time: number) => {
+        while (performance.now() < time)
+          await new Promise(requestAnimationFrame)
+      }
+      const start = performance.now()
+      wheel()
+      await until(start + 140)
+      const again = performance.now()
+      wheel()
+      view.scrollTop -= 1
+      const top = view.scrollTop
+      // Cú lăn đầu đã hết nhịp, cú sau thì chưa.
+      await until(start + 240)
+      ;[...el.querySelectorAll("button")]
+        .find((b) => b.textContent === "Thêm dòng")!
+        .click()
+      for (let i = 0; i < 2; i++) await new Promise(requestAnimationFrame)
+      return [view.scrollTop - top, performance.now() - again]
+    })
+    // Máy đang bận nên đo muộn quá thì đo lại.
+    expect(late).toBeLessThan(190)
+    expect(pulled).toBe(0)
+  }).toPass()
+})
+
+test("lăn chuột xuống lúc đang ở cuối thì vẫn đi theo chữ mới ngay", async ({
+  page,
+}) => {
+  const frame = await open(page)
+  const seen = await frame.evaluate(async (el) => {
+    const view = el.querySelector("[role=region]")!
+    const add = [...el.querySelectorAll("button")].find(
+      (b) => b.textContent === "Thêm dòng"
+    )!
+    const seen: number[] = []
+    for (let i = 0; i < 4; i++) {
+      view.dispatchEvent(
+        new WheelEvent("wheel", { deltaY: 100, bubbles: true })
+      )
+      add.click()
+      for (let j = 0; j < 2; j++) await new Promise(requestAnimationFrame)
+      seen.push(view.scrollHeight - view.clientHeight - view.scrollTop)
+    }
+    return seen
+  })
+  expect(Math.max(...seen)).toBeLessThanOrEqual(1)
+})
+
 test("đang giữ chuột thì chữ không chạy khỏi con trỏ, thả ra thì đi theo tiếp", async ({
   page,
 }) => {
@@ -995,7 +1106,6 @@ test("nút đang có focus mà chữ mất đi hay trở lại thì focus vẫn 
   page,
 }) => {
   const frame = await open(page, "đếm tin")
-  await drawAll(page)
   const button = frame.locator("[data-direction=end]")
   const { top } = await place(frame)
   await scrollTo(frame, 0)
@@ -1171,7 +1281,11 @@ test("chạy êm thì vào nhanh rồi chậm dần: nửa đầu nhanh hơn h�
 }) => {
   const frame = await open(page, "dài")
   const { seen, times } = await trip(frame, "Về đầu")
-  const start = seen.findLastIndex((rest) => rest >= 1190)
+  // Có máy tới khung hình đầu đã chạy được một đoạn: tính từ khung hình đó.
+  const start = Math.max(
+    0,
+    seen.findLastIndex((rest) => rest >= 1190)
+  )
   const end = seen.findIndex((rest) => rest <= 1)
   const middle = (times[start]! + times[end]!) / 2
   const half = times.findIndex((time) => time >= middle)
@@ -1221,13 +1335,13 @@ test("vuốt chưa dừng hẳn mà bấm về cuối: quán tính còn lại kh
 for (const [between, by, grows] of [
   [true, 5000, false],
   [false, 5000, false],
-  // Firefox vẽ hàng vừa lộ ra ngay trong khung hình đó, nên nội dung đổi chiều cao trước khi có sự kiện cuộn.
+  // Nội dung dài ra ngay trong khung hình đó: khung đo lại trước khi có sự kiện cuộn.
   [false, 5000, true],
   [true, 200, false],
 ] as const)
   test(`đang cuộn tới một nơi mà bị chen ngang (tìm trong trang, chuyển focus) thì thôi, đứng yên ở chỗ mới, ${
     between ? "chen giữa hai khung hình" : "chen ngay trong khung hình"
-  }, ${by === 200 ? "cách nửa khung" : "cách xa"}${grows ? ", hàng vừa lộ ra đổi chiều cao" : ""}`, async ({
+  }, ${by === 200 ? "cách nửa khung" : "cách xa"}${grows ? ", nội dung dài ra cùng lúc" : ""}`, async ({
     page,
   }) => {
     const frame = await open(page, "dài")

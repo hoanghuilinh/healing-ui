@@ -233,6 +233,32 @@ test("nhảy giữa các câu hỏi: ô chọn đi theo chỗ đang đọc, ch�
   await expect(picker).toBeFocused()
 })
 
+test("cuộn ngược lên từng nấc: chữ đang đọc xuống đúng một nấc, hàng vừa lộ ra không đẩy đi", async ({
+  page,
+}) => {
+  await page.goto(URL)
+  await page.waitForLoadState("networkidle")
+  const view = section(page, "questions").getByRole("region")
+  await show(view)
+  const steps = await view.evaluate(async (el) => {
+    const rows = [...el.querySelectorAll("[data-message-id]")]
+    const tops = () => rows.map((row) => row.getBoundingClientRect().top)
+    const steps: number[] = []
+    while (el.scrollTop > 40) {
+      const before = tops()
+      const seen = before.findIndex(
+        (top) => top >= el.getBoundingClientRect().top
+      )
+      el.scrollTop -= 40
+      for (let i = 0; i < 4; i++) await new Promise(requestAnimationFrame)
+      steps.push(Math.round(tops()[seen]! - before[seen]!))
+    }
+    return steps
+  })
+  expect(steps.length).toBeGreaterThan(8)
+  expect(steps).toEqual(steps.map(() => 40))
+})
+
 test("tin chưa đọc: mở ở tin đầu tiên, nút về cuối đếm đúng số tin còn lại", async ({
   page,
 }) => {
@@ -291,7 +317,7 @@ test("tin chưa đọc: mở ở tin đầu tiên, nút về cuối đếm đún
   await expect(jump).toHaveAccessibleName("Scroll to end")
 })
 
-test("tin chưa đọc: hàng phía trên vừa đổi chiều cao mà trình duyệt báo cuộn trước khi khung đo lại (Firefox) thì tin chưa thấy không thành đã đọc", async ({
+test("tin chưa đọc: hàng phía trên vừa đổi chiều cao mà trình duyệt báo cuộn trước khi khung đo lại thì tin chưa thấy không thành đã đọc", async ({
   page,
 }) => {
   await page.goto(URL)
@@ -303,7 +329,8 @@ test("tin chưa đọc: hàng phía trên vừa đổi chiều cao mà trình du
   await expect.poll(() => rowTop(view, "n10")).toBe(64)
   const before = (await jump.textContent())!
   expect(before).toMatch(/^\d+ new messages$/)
-  for (const height of ["400px", ""]) {
+  // Ngắn lại không quá phần còn cuộn được bên dưới: quá nữa thì trình duyệt kéo về cuối, là chuyện khác.
+  for (const height of ["180px", ""]) {
     await view.evaluate(async (el, height) => {
       el.style.overflowAnchor = "none"
       el.querySelector<HTMLElement>("[data-message-id]")!.style.minHeight =
@@ -321,10 +348,6 @@ test("đổi cỡ khung: tin đang nhắm tới vẫn cách đỉnh 64, dù trì
 }) => {
   await page.goto(URL)
   await page.waitForLoadState("networkidle")
-  // Hàng ở xa cũng phải đổi chiều cao thật khi khung hẹp lại.
-  await page.addStyleTag({
-    content: "[data-message-id]{content-visibility:visible!important}",
-  })
   const view = page.getByRole("region", { name: "Team lunch" })
   await show(view)
   await expect.poll(() => rowTop(view, "n10")).toBe(64)
