@@ -1,7 +1,7 @@
 "use client"
 
 import { Dialog } from "@base-ui/react/dialog"
-import { MagnifierIcon } from "@healing-icons/react"
+import MagnifierIcon from "@healing-icons/react/outline/magnifier"
 import { useRouter } from "next/navigation"
 import {
   useEffect,
@@ -23,23 +23,38 @@ import { Kbd } from "@/registry/healing/ui/kbd"
 // Mục trong trang chỉ vẽ chừng này: gõ "a" khớp khoảng 1.900 mục, vẽ hết thì mỗi phím bấm đều khựng.
 const MAX_SECTIONS = 30
 
+let sectionsLoad: Promise<readonly SearchItem[]> | undefined
+/**
+ * Danh sách mục trong trang: tải khi rê hay focus vào nút, hoặc khi mở bằng phím. Chưa tới thì đã tìm được trang; tải hỏng (mất mạng,
+ * website vừa lên bản mới) thì vẫn tìm được trang, lần mở sau tải lại.
+ */
+const loadSections = () =>
+  (sectionsLoad ??= import("@/lib/search-sections").then(
+    (m) => m.SECTION_ITEMS,
+    () => {
+      sectionsLoad = undefined
+      return []
+    }
+  ))
+
 /** extra: mục ngoài mục lục docs (trang Charts, nhóm Blocks), truyền từ server để không kéo dữ liệu block vào client. */
 export function SiteSearch({ extra = [] }: { extra?: readonly SearchItem[] }) {
   const router = useRouter()
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState("")
   const [active, setActive] = useState(0)
+  const [sections, setSections] = useState<readonly SearchItem[]>()
   const inputRef = useRef<HTMLInputElement>(null)
   const listRef = useRef<HTMLDivElement>(null)
   const id = useId()
 
   // Trang luôn hiện đủ; mục trong trang (searchDocs xếp cuối) chỉ lấy phần đầu, phần còn lại báo bằng số.
   const { hits, hidden } = useMemo(() => {
-    const all = searchDocs(query, [...SEARCH_ITEMS, ...extra])
+    const all = searchDocs(query, [...SEARCH_ITEMS, ...extra], sections)
     const first = all.findIndex((h) => h.page)
     const end = first < 0 ? all.length : Math.min(all.length, first + MAX_SECTIONS)
     return { hits: all.slice(0, end), hidden: all.length - end }
-  }, [query, extra])
+  }, [query, extra, sections])
   const groups = useMemo(() => {
     const m = new Map<string, SearchHit[]>()
     for (const h of hits) m.set(h.group, [...(m.get(h.group) ?? []), h])
@@ -66,6 +81,10 @@ export function SiteSearch({ extra = [] }: { extra?: readonly SearchItem[] }) {
     window.addEventListener("keydown", onKey)
     return () => window.removeEventListener("keydown", onKey)
   }, [])
+
+  useEffect(() => {
+    if (open) void loadSections().then(setSections)
+  }, [open])
 
   useEffect(() => {
     if (!current) return
@@ -113,6 +132,8 @@ export function SiteSearch({ extra = [] }: { extra?: readonly SearchItem[] }) {
           "hover:bg-primary-hover focus-visible:shadow-focus-ring focus-visible:outline-none"
         )}
         aria-keyshortcuts="Meta+K Control+K"
+        onPointerEnter={loadSections}
+        onFocus={loadSections}
       >
         <MagnifierIcon aria-hidden className="size-4" />
         <span className="max-desktop:sr-only">Tìm component…</span>
@@ -165,7 +186,7 @@ export function SiteSearch({ extra = [] }: { extra?: readonly SearchItem[] }) {
             >
               {groups.length === 0 && (
                 <p role="status" className="px-md py-xl text-center text-sm text-tertiary">
-                  Không thấy “{query}”.
+                  {sections ? `Không thấy “${query}”.` : "Đang tìm…"}
                 </p>
               )}
               {/* id theo số thứ tự: tên nhóm có dấu cách thì aria-labelledby hiểu thành nhiều id. */}
