@@ -1,12 +1,11 @@
-import type { Metadata } from "next"
-
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { ASPECT_RATIO_SHADCN_MAP } from "@/lib/shadcn-map"
 import { AspectRatio } from "@/registry/healing/ui/aspect-ratio"
 
-export const metadata: Metadata = { title: "Aspect ratio" }
+export const metadata = docMetadata("/docs/components/aspect-ratio")
 
 // Sáu tỉ lệ của Figma (property ratio).
 const RATIOS = [

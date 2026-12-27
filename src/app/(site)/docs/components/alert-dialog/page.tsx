@@ -1,10 +1,10 @@
-import type { Metadata } from "next"
 import FloppyDiskIcon from "@healing-icons/react/outline/floppy-disk"
 import TrashIcon from "@healing-icons/react/outline/trash"
 
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { ALERT_DIALOG_SHADCN_MAP } from "@/lib/shadcn-map"
 import {
   AlertDialog,
@@ -20,7 +20,7 @@ import {
 } from "@/registry/healing/ui/alert-dialog"
 import { Button } from "@/registry/healing/ui/button"
 
-export const metadata: Metadata = { title: "Alert dialog" }
+export const metadata = docMetadata("/docs/components/alert-dialog")
 
 const PROPS_CONTENT = [
   ["alignment", "horizontal (icon bên trái, nút canh phải) · vertical (căn giữa, nút xếp dọc rộng hết, nút chính trên) · mobile-stacked, mobile-inline (Figma Mobile dialog: rộng 361, bo 26, chữ căn trái; nút xếp dọc hoặc chia đôi)", "horizontal"],

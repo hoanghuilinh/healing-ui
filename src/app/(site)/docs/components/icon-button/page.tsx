@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import BellIcon from "@healing-icons/react/outline/bell"
 import DotsIcon from "@healing-icons/react/outline/dots"
 import GearIcon from "@healing-icons/react/outline/gear"
@@ -8,9 +7,10 @@ import TrashIcon from "@healing-icons/react/outline/trash"
 
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { IconButton } from "@/registry/healing/ui/icon-button"
 
-export const metadata: Metadata = { title: "Icon button" }
+export const metadata = docMetadata("/docs/components/icon-button")
 
 const HIERARCHIES = [
   "primary",

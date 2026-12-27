@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import FlagIcon from "@healing-icons/react/outline/flag"
 import RocketIcon from "@healing-icons/react/outline/rocket"
 import UserIcon from "@healing-icons/react/outline/user"
@@ -7,13 +6,14 @@ import UsersPlusIcon from "@healing-icons/react/outline/users-plus"
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { STEPS_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Button } from "@/registry/healing/ui/button"
 import { Field, FieldLabel } from "@/registry/healing/ui/field"
 import { Input } from "@/registry/healing/ui/input"
 import { Step, Steps } from "@/registry/healing/ui/steps"
 
-export const metadata: Metadata = { title: "Steps" }
+export const metadata = docMetadata("/docs/components/steps")
 
 const ITEMS = [
   ["Thông tin của bạn", "Tên và email"],

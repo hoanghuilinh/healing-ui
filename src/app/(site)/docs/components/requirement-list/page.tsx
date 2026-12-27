@@ -1,13 +1,12 @@
-import type { Metadata } from "next"
-
 import { PasswordRequirementsDemo } from "@/components/RequirementListDemos"
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { REQUIREMENT_LIST_SHADCN_MAP } from "@/lib/shadcn-map"
 import { RequirementItem, RequirementList } from "@/registry/healing/ui/requirement-list"
 
-export const metadata: Metadata = { title: "Requirement list" }
+export const metadata = docMetadata("/docs/components/requirement-list")
 
 const LIST_PROPS = [
   ["size", "sm (Text xs, cách dòng 4) đi với ô xs, sm · md (Text sm, cách dòng 6) đi với ô md, lg", "sm"],

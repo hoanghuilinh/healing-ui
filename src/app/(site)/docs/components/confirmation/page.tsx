@@ -1,5 +1,3 @@
-import type { Metadata } from "next"
-
 import { ConfirmationDemo } from "@/components/ai-elements/confirmation"
 import {
   ComparisonList,
@@ -8,8 +6,9 @@ import {
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { demoSource } from "@/lib/demo-source"
+import { docMetadata } from "@/lib/page-metadata"
 
-export const metadata: Metadata = { title: "Confirmation" }
+export const metadata = docMetadata("/docs/components/confirmation")
 
 const COMPOSITION = `group (tên là câu hỏi)
 ├── icon công cụ

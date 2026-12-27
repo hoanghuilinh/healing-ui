@@ -1,15 +1,15 @@
-import type { Metadata } from "next"
 import CalendarIcon from "@healing-icons/react/outline/calendar"
 
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { HOVER_CARD_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Avatar, AvatarFallback } from "@/registry/healing/ui/avatar"
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/registry/healing/ui/hover-card"
 import { Link } from "@/registry/healing/ui/link"
 
-export const metadata: Metadata = { title: "Hover card" }
+export const metadata = docMetadata("/docs/components/hover-card")
 
 const ROOT_PROPS = [
   ["open, defaultOpen, onOpenChange", "mở (điều khiển hoặc không)", ""],

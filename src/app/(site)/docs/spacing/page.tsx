@@ -1,10 +1,9 @@
-import type { Metadata } from "next"
-
 import { Section, StackedTable } from "@/components/DocSection"
 import { PageActions } from "@/components/PageActions"
 import { readCssTokens, resolveToken, type CssToken } from "@/lib/css-tokens"
+import { docMetadata } from "@/lib/page-metadata"
 
-export const metadata: Metadata = { title: "Spacing" }
+export const metadata = docMetadata("/docs/spacing")
 
 // Đọc thẳng từ file token lúc build: đổi biến trong Figma, chạy tokens:build là trang đổi theo.
 const PRIMITIVES = readCssTokens("primitives.css")

@@ -1,5 +1,3 @@
-import type { Metadata } from "next"
-
 import {
   ComparisonList,
   type ComparisonItem,
@@ -13,9 +11,10 @@ import {
   DateInputTimeDemo,
 } from "@/components/DateInputDemos"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { DATE_INPUT_SHADCN_MAP } from "@/lib/shadcn-map"
 
-export const metadata: Metadata = { title: "Date input" }
+export const metadata = docMetadata("/docs/components/date-input")
 
 const PROPS = [
   ["mode", "single (một ngày) · range (hai ô từ, đến)", "single"],

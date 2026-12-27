@@ -4,6 +4,7 @@
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
 
+import type { Metadata } from "next"
 import Link from "next/link"
 import ArrowRightIcon from "@healing-icons/react/outline/arrow-right"
 import BookOpenIcon from "@healing-icons/react/outline/book-open"
@@ -68,6 +69,9 @@ function getHomeData() {
 
 const CARD_LINK =
   "group flex items-center justify-between gap-md rounded-xl border border-secondary bg-primary px-xl py-lg text-md font-semibold text-primary outline-none hover:bg-primary-hover focus-visible:shadow-focus-ring"
+
+/** Tên và câu giới thiệu: src/app/layout.tsx. */
+export const metadata: Metadata = { alternates: { canonical: "/" } }
 
 export default function HomePage() {
   const { stable, foundations, brandCount } = getHomeData()

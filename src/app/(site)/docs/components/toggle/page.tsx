@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import BookmarkIcon from "@healing-icons/react/outline/bookmark"
 import ChevronDownIcon from "@healing-icons/react/outline/chevron-down"
 import GridIcon from "@healing-icons/react/outline/grid"
@@ -10,10 +9,11 @@ import TextUnderlineIcon from "@healing-icons/react/outline/text-underline"
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { TOGGLE_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Toggle } from "@/registry/healing/ui/toggle"
 
-export const metadata: Metadata = { title: "Toggle" }
+export const metadata = docMetadata("/docs/components/toggle")
 
 const SIZES = ["xs", "sm", "md", "lg"] as const
 

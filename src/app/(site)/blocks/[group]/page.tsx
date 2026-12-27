@@ -7,6 +7,7 @@ import ArrowRightIcon from "@healing-icons/react/outline/arrow-right"
 import { BlockDisplay } from "@/components/BlockDisplay"
 import { InstallFirst } from "@/components/DocSection"
 import { BLOCK_GROUPS } from "@/lib/blocks"
+import { pageMetadata } from "@/lib/page-metadata"
 import { CONTAINER } from "@/lib/site"
 import { cn } from "@/registry/healing/lib/utils"
 
@@ -19,9 +20,13 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { group } = await params
-  return {
-    title: `${BLOCK_GROUPS.find(({ slug }) => slug === group)?.title ?? ""} blocks`,
-  }
+  const found = BLOCK_GROUPS.find(({ slug }) => slug === group)
+  if (!found) return {}
+  return pageMetadata(
+    `/blocks/${group}`,
+    `${found.title} blocks`,
+    `${found.blocks.length} block ${found.title} dựng từ component Healing UI. Mỗi block xem được ở ba cỡ màn hình, có mã và lệnh cài.`
+  )
 }
 
 const LINK =

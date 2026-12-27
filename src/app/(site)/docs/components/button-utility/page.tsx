@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import BulletListIcon from "@healing-icons/react/outline/bullet-list"
 import CopyIcon from "@healing-icons/react/outline/copy"
 import DotsIcon from "@healing-icons/react/outline/dots"
@@ -13,10 +12,11 @@ import TrashIcon from "@healing-icons/react/outline/trash"
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { BUTTON_UTILITY_SHADCN_MAP } from "@/lib/shadcn-map"
 import { ButtonUtility } from "@/registry/healing/ui/button-utility"
 
-export const metadata: Metadata = { title: "Button utility" }
+export const metadata = docMetadata("/docs/components/button-utility")
 
 const SIZES = ["4xs", "3xs", "2xs", "xs"] as const
 const HIERARCHIES = ["secondary", "tertiary", "elevated"] as const

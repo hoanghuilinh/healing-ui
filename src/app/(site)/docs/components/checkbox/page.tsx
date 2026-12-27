@@ -1,9 +1,8 @@
-import type { Metadata } from "next"
-
 import { SelectAllGroupDemo } from "@/components/CheckboxGroupDemos"
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { CHECKBOX_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Checkbox } from "@/registry/healing/ui/checkbox"
 import { CheckboxGroup } from "@/registry/healing/ui/checkbox-group"
@@ -18,7 +17,7 @@ import {
   FieldLegend,
 } from "@/registry/healing/ui/field"
 
-export const metadata: Metadata = { title: "Checkbox" }
+export const metadata = docMetadata("/docs/components/checkbox")
 
 const SIZES = ["sm", "md", "lg"] as const
 // Mô tả cùng cỡ với nhãn (Figma Checkbox text=true: Text sm, md, lg) = size md, lg, xl của Field.

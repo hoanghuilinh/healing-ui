@@ -1,12 +1,11 @@
-import type { Metadata } from "next"
-
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { FilterDemo, StatesDemo } from "@/components/SearchBarDemos"
+import { docMetadata } from "@/lib/page-metadata"
 import { SEARCH_BAR_SHADCN_MAP } from "@/lib/shadcn-map"
 
-export const metadata: Metadata = { title: "Search bar" }
+export const metadata = docMetadata("/docs/components/search-bar")
 
 const PROPS = [
   ["platform", "ios (cao 36, bo 10, nút Cancel) · android (cao 56, bo tròn, mũi tên quay lại)", "ios"],

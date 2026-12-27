@@ -1,5 +1,3 @@
-import type { Metadata } from "next"
-
 import {
   AxisChartNotes,
   AxisTicksNote,
@@ -10,8 +8,9 @@ import { ComparisonList } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { AXIS_ROWS, chartCompare, LABEL_ROW, TEXT_ROWS } from "@/lib/chart-docs"
+import { docMetadata } from "@/lib/page-metadata"
 
-export const metadata: Metadata = { title: "Histogram" }
+export const metadata = docMetadata("/docs/components/histogram")
 
 const PROPS = [
   LABEL_ROW,

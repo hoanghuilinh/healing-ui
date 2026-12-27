@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import BoltIcon from "@healing-icons/react/outline/bolt"
 import HeartIcon from "@healing-icons/react/outline/heart"
 import StarIcon from "@healing-icons/react/outline/star"
@@ -6,12 +5,13 @@ import StarIcon from "@healing-icons/react/outline/star"
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { CHIP_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Avatar, AvatarImage } from "@/registry/healing/ui/avatar"
 import { DropdownChipDemo, SuggestionChipDemo } from "@/components/ChipDemos"
 import { Chip, ChipGroup, type ChipSize, type ChipType } from "@/registry/healing/ui/chip"
 
-export const metadata: Metadata = { title: "Chip" }
+export const metadata = docMetadata("/docs/components/chip")
 
 const SIZES: readonly ChipSize[] = ["3xs", "xs", "sm", "md"]
 const TYPES: readonly ChipType[] = ["gray", "white", "solid"]

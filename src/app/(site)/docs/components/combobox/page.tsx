@@ -1,8 +1,7 @@
-import type { Metadata } from "next"
-
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { COMBOBOX_SHADCN_MAP } from "@/lib/shadcn-map"
 
 import {
@@ -18,7 +17,7 @@ import {
   TriggerRenderExample,
 } from "./examples"
 
-export const metadata: Metadata = { title: "Combobox" }
+export const metadata = docMetadata("/docs/components/combobox")
 
 const ROOT_PROPS = [
   ["size", "xs · sm · md · lg: ô cao 32, 36, 40, 44 như Input, Select; chip cao 20 (xs, sm) hoặc 24; dòng menu 36, 40, 44", "md"],

@@ -1,9 +1,9 @@
-import type { Metadata } from "next"
 import BellIcon from "@healing-icons/react/outline/bell"
 
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { SWITCH_SHADCN_MAP } from "@/lib/shadcn-map"
 import {
   Field,
@@ -15,7 +15,7 @@ import {
 } from "@/registry/healing/ui/field"
 import { Switch } from "@/registry/healing/ui/switch"
 
-export const metadata: Metadata = { title: "Switch" }
+export const metadata = docMetadata("/docs/components/switch")
 
 const SIZES = ["sm", "md", "lg"] as const
 const VARIANTS = ["default", "ultra", "glossy"] as const

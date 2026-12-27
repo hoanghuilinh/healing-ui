@@ -1,5 +1,3 @@
-import type { Metadata } from "next"
-
 import {
   CalendarEventsDemo,
   CalendarMultipleDemo,
@@ -15,9 +13,10 @@ import {
 } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { CALENDAR_SHADCN_MAP } from "@/lib/shadcn-map"
 
-export const metadata: Metadata = { title: "Calendar" }
+export const metadata = docMetadata("/docs/components/calendar")
 
 const PROPS = [
   [

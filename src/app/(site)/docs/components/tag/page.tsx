@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import HashtagIcon from "@healing-icons/react/outline/hashtag"
 import TagIcon from "@healing-icons/react/outline/tag"
 
@@ -6,12 +5,13 @@ import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { RemovableTags } from "@/components/TagDemos"
+import { docMetadata } from "@/lib/page-metadata"
 import { TAG_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Avatar, AvatarFallback } from "@/registry/healing/ui/avatar"
 import { Dot } from "@/registry/healing/ui/dot"
 import { Tag, TagGroup, type TagSize } from "@/registry/healing/ui/tag"
 
-export const metadata: Metadata = { title: "Tag" }
+export const metadata = docMetadata("/docs/components/tag")
 
 const PROPS_TAG = [
   ["children", "chữ nhãn; dài thì cắt ba chấm (tối đa 160 ở sm, 200 ở md, lg), đủ chữ ở title", ""],

@@ -1,5 +1,3 @@
-import type { Metadata } from "next"
-
 import {
   ComparisonList,
   type ComparisonItem,
@@ -10,9 +8,10 @@ import {
   GanttChartCollapsedDemo,
   GanttChartDemo,
 } from "@/components/GanttChartDemos"
+import { docMetadata } from "@/lib/page-metadata"
 import { GANTT_CHART_SHADCN_MAP } from "@/lib/shadcn-map"
 
-export const metadata: Metadata = { title: "Gantt chart" }
+export const metadata = docMetadata("/docs/components/gantt-chart")
 
 const ROOT = [
   [

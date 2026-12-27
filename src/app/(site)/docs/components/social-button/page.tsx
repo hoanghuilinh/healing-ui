@@ -1,12 +1,11 @@
-import type { Metadata } from "next"
-
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { SignInDemo, SizesDemo, ThemesDemo } from "@/components/SocialButtonDemos"
+import { docMetadata } from "@/lib/page-metadata"
 import { SOCIAL_BUTTON_SHADCN_MAP } from "@/lib/shadcn-map"
 
-export const metadata: Metadata = { title: "Social button" }
+export const metadata = docMetadata("/docs/components/social-button")
 
 const BUTTON_PROPS = [
   ["social", "google · facebook · github · apple · figma · dribbble · x", ""],

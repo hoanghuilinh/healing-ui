@@ -1,5 +1,3 @@
-import type { Metadata } from "next"
-
 import {
   FileTypeIconFormatsDemo,
   FileTypeIconGlyphDemo,
@@ -12,9 +10,10 @@ import {
 } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { FILE_TYPE_ICON_SHADCN_MAP } from "@/lib/shadcn-map"
 
-export const metadata: Metadata = { title: "File type icon" }
+export const metadata = docMetadata("/docs/components/file-type-icon")
 
 const PROPS = [
   ["format", "đuôi hoặc tên tệp; nhãn tối đa 4 chữ", ""],

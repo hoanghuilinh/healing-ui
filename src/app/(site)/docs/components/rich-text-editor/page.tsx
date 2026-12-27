@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import Link from "next/link"
 
 import {
@@ -14,9 +13,10 @@ import {
   RichTextEditorFormDemo,
   RichTextEditorStatesDemo,
 } from "@/components/RichTextEditorDemos"
+import { docMetadata } from "@/lib/page-metadata"
 import { RICH_TEXT_EDITOR_SHADCN_MAP } from "@/lib/shadcn-map"
 
-export const metadata: Metadata = { title: "Rich text editor" }
+export const metadata = docMetadata("/docs/components/rich-text-editor")
 
 const PROPS = [
   ["value · defaultValue", "nội dung HTML", '""'],

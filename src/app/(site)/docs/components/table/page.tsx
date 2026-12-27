@@ -1,10 +1,10 @@
-import type { Metadata } from "next"
 import Link from "next/link"
 
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { TableLeadActionDemo, TableSelectableDemo } from "@/components/TableDemos"
+import { docMetadata } from "@/lib/page-metadata"
 import { TABLE_SHADCN_MAP } from "@/lib/shadcn-map"
 import {
   Table,
@@ -18,7 +18,7 @@ import {
   type TableSize,
 } from "@/registry/healing/ui/table"
 
-export const metadata: Metadata = { title: "Table" }
+export const metadata = docMetadata("/docs/components/table")
 
 const LINK = "text-brand-secondary underline underline-offset-2"
 

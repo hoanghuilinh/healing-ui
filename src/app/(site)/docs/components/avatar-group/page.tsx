@@ -1,13 +1,12 @@
-import type { Metadata } from "next"
-
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { AVATAR_GROUP_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Avatar, AvatarFallback, AvatarImage } from "@/registry/healing/ui/avatar"
 import { AvatarGroup, AvatarGroupAdd, AvatarGroupCount, type AvatarGroupSize } from "@/registry/healing/ui/avatar-group"
 
-export const metadata: Metadata = { title: "Avatar group" }
+export const metadata = docMetadata("/docs/components/avatar-group")
 
 const PEOPLE = [
   { name: "An", initials: "AN", src: "/examples/avatar-1.svg" },

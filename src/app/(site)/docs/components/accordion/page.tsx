@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import BellIcon from "@healing-icons/react/outline/bell"
 import GearIcon from "@healing-icons/react/outline/gear"
 import LockIcon from "@healing-icons/react/outline/lock"
@@ -6,6 +5,7 @@ import LockIcon from "@healing-icons/react/outline/lock"
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { ACCORDION_SHADCN_MAP } from "@/lib/shadcn-map"
 import {
   Accordion,
@@ -17,7 +17,7 @@ import {
 } from "@/registry/healing/ui/accordion"
 import { Link } from "@/registry/healing/ui/link"
 
-export const metadata: Metadata = { title: "Accordion" }
+export const metadata = docMetadata("/docs/components/accordion")
 
 const TYPES: readonly AccordionType[] = ["divider", "card", "filled"]
 const SIZES: readonly AccordionSize[] = ["sm", "md", "lg"]

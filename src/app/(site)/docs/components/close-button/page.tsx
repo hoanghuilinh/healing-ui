@@ -1,11 +1,10 @@
-import type { Metadata } from "next"
-
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { CloseButton } from "@/registry/healing/ui/close-button"
 
-export const metadata: Metadata = { title: "Close button" }
+export const metadata = docMetadata("/docs/components/close-button")
 
 const SIZES = ["5xs", "4xs", "3xs", "2xs", "xs", "sm", "md", "lg", "xl"] as const
 

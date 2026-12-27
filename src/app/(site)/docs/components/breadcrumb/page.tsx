@@ -1,13 +1,12 @@
-import type { Metadata } from "next"
-
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { BREADCRUMB_SHADCN_MAP } from "@/lib/shadcn-map"
 
 import { BasicExample, DropdownExample, EllipsisExample, ResponsiveExample } from "./examples"
 
-export const metadata: Metadata = { title: "Breadcrumb" }
+export const metadata = docMetadata("/docs/components/breadcrumb")
 
 const ROOT_PROPS = [
   ["type", "text · text-with-line (kẻ trên dưới, đầu trang) · button (mục có nền khi rê chuột)", "text"],

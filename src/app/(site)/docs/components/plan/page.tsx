@@ -1,5 +1,3 @@
-import type { Metadata } from "next"
-
 import { PlanDemo, PlanRunning } from "@/components/ai-elements/plan"
 import {
   ComparisonList,
@@ -8,8 +6,9 @@ import {
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { demoSource } from "@/lib/demo-source"
+import { docMetadata } from "@/lib/page-metadata"
 
-export const metadata: Metadata = { title: "Plan" }
+export const metadata = docMetadata("/docs/components/plan")
 
 const COMPOSITION = `Trace
 └── TraceCollapsible defaultOpen

@@ -1,5 +1,3 @@
-import type { Metadata } from "next"
-
 import {
   ComparisonList,
   type ComparisonItem,
@@ -10,9 +8,10 @@ import {
   TimeSlotPickerBookingDemo,
   TimeSlotPickerDemo,
 } from "@/components/TimeSlotPickerDemos"
+import { docMetadata } from "@/lib/page-metadata"
 import { TIME_SLOT_PICKER_SHADCN_MAP } from "@/lib/shadcn-map"
 
-export const metadata: Metadata = { title: "Time slot picker" }
+export const metadata = docMetadata("/docs/components/time-slot-picker")
 
 const ROOT = [
   ["slots", "{ start: Date, disabled?: boolean }[]; giờ kín vẫn hiện", ""],

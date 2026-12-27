@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import NextLink from "next/link"
 import ArrowUpRightIcon from "@healing-icons/react/outline/arrow-up-right"
 import ChevronRightIcon from "@healing-icons/react/outline/chevron-right"
@@ -7,10 +6,11 @@ import PencilIcon from "@healing-icons/react/outline/pencil"
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { LINK_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Link } from "@/registry/healing/ui/link"
 
-export const metadata: Metadata = { title: "Link" }
+export const metadata = docMetadata("/docs/components/link")
 
 const LINK_PROPS = [
   ["href", "đích của liên kết; có href là thẻ a. Không có href (và không có render) là button type=\"button\" có hình Link", "không có"],

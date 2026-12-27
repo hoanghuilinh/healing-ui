@@ -1,12 +1,11 @@
-import type { Metadata } from "next"
-
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { SKELETON_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Skeleton, SkeletonText } from "@/registry/healing/ui/skeleton"
 
-export const metadata: Metadata = { title: "Skeleton" }
+export const metadata = docMetadata("/docs/components/skeleton")
 
 const SHAPES = ["line", "circle", "square", "pill", "rectangle"] as const
 const SIZES = ["sm", "md", "lg"] as const

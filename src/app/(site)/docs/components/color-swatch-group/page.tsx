@@ -1,14 +1,13 @@
-import type { Metadata } from "next"
-
 import { LabelColorDemo } from "@/components/ColorSwatchGroupDemos"
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { COLOR_SWATCH_GROUP_SHADCN_MAP } from "@/lib/shadcn-map"
 import { LABEL_COLORS } from "@/lib/swatch-colors"
 import { ColorSwatchGroup, ColorSwatchGroupItem } from "@/registry/healing/ui/color-swatch-group"
 
-export const metadata: Metadata = { title: "Color swatch group" }
+export const metadata = docMetadata("/docs/components/color-swatch-group")
 
 const GROUP_PROPS = [
   ["size", "sm (ô 20) · md (24) · lg (28); khe 8, tự xuống dòng", "sm"],

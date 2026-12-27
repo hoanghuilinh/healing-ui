@@ -1,14 +1,13 @@
-import type { Metadata } from "next"
-
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { FormRadioDemo } from "@/components/RadioGroupDemos"
+import { docMetadata } from "@/lib/page-metadata"
 import { RADIO_GROUP_SHADCN_MAP } from "@/lib/shadcn-map"
 import { FieldContent, FieldDescription, FieldError, FieldItem, FieldLabel, FieldLegend } from "@/registry/healing/ui/field"
 import { RadioGroup, RadioGroupItem } from "@/registry/healing/ui/radio-group"
 
-export const metadata: Metadata = { title: "Radio group" }
+export const metadata = docMetadata("/docs/components/radio-group")
 
 const ITEMS = [
   ["day", "Hằng ngày"],

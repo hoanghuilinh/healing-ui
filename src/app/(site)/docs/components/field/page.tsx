@@ -1,8 +1,7 @@
-import type { Metadata } from "next"
-
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { FIELD_SHADCN_MAP } from "@/lib/shadcn-map"
 import {
   Field,
@@ -18,7 +17,7 @@ import { Checkbox } from "@/registry/healing/ui/checkbox"
 import { Input } from "@/registry/healing/ui/input"
 import { FieldFormDemo } from "@/components/FieldDemos"
 
-export const metadata: Metadata = { title: "Field" }
+export const metadata = docMetadata("/docs/components/field")
 
 const SIZES = [
   ["sm", "xs", "sm"],

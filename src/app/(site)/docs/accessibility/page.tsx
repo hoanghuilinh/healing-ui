@@ -1,11 +1,11 @@
-import type { Metadata } from "next"
 import Link from "next/link"
 
 import { CodeBlock, PropsTable, Section } from "@/components/DocSection"
 import { HighContrastDemo } from "@/components/HighContrastDemo"
 import { PageActions } from "@/components/PageActions"
+import { docMetadata } from "@/lib/page-metadata"
 
-export const metadata: Metadata = { title: "Accessibility" }
+export const metadata = docMetadata("/docs/accessibility")
 
 const C = ({ children }: { children: string }) => (
   <code className="font-mono text-primary">{children}</code>

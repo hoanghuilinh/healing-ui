@@ -1,14 +1,13 @@
-import type { Metadata } from "next"
-
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { FileReplaceDemo, FileUploadDemo } from "@/components/FileUploadDemos"
+import { docMetadata } from "@/lib/page-metadata"
 import { FILE_UPLOAD_SHADCN_MAP } from "@/lib/shadcn-map"
 import { FileTypeIcon } from "@/registry/healing/ui/file-type-icon"
 import { FileUploadDropzone, FileUploadItem, FileUploadList } from "@/registry/healing/ui/file-upload"
 
-export const metadata: Metadata = { title: "File upload" }
+export const metadata = docMetadata("/docs/components/file-upload")
 
 const PROPS_DROPZONE = [
   ["size", "sm (một hàng cao 64, khung hẹp) · md (cao 124, canh giữa)", "md"],

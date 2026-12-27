@@ -1,5 +1,3 @@
-import type { Metadata } from "next"
-
 import { MarksChartNotes, ChartStateNote } from "@/components/ChartDocNotes"
 import {
   FunnelChartDemo,
@@ -9,8 +7,9 @@ import { ComparisonList } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { chartCompare, LABEL_ROW, SERVER_TEXT_ROWS } from "@/lib/chart-docs"
+import { docMetadata } from "@/lib/page-metadata"
 
-export const metadata: Metadata = { title: "Funnel chart" }
+export const metadata = docMetadata("/docs/components/funnel-chart")
 
 const PROPS = [
   LABEL_ROW,

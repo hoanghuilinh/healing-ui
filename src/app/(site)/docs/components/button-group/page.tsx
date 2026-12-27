@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import ArrowLeftIcon from "@healing-icons/react/outline/arrow-left"
 import ArrowRightIcon from "@healing-icons/react/outline/arrow-right"
 import ChevronDownIcon from "@healing-icons/react/outline/chevron-down"
@@ -9,6 +8,7 @@ import ShareRightIcon from "@healing-icons/react/outline/share-right"
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { BUTTON_GROUP_SHADCN_MAP } from "@/lib/shadcn-map"
 import { ButtonGroup, ButtonGroupItem } from "@/registry/healing/ui/button-group"
 import { Dot } from "@/registry/healing/ui/dot"
@@ -16,7 +16,7 @@ import { Menu, MenuContent, MenuItem, MenuTrigger } from "@/registry/healing/ui/
 
 import { PressedExample, StepperExample } from "./examples"
 
-export const metadata: Metadata = { title: "Button group" }
+export const metadata = docMetadata("/docs/components/button-group")
 
 const PROPS = [
   ["size", "sm · md: cao 36, 40 px; mọi mục theo nhóm", "sm"],

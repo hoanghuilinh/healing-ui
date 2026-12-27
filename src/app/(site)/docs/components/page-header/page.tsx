@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import ArrowLeftIcon from "@healing-icons/react/outline/arrow-left"
 import DotsVerticalIcon from "@healing-icons/react/outline/dots-vertical"
 import MagnifierIcon from "@healing-icons/react/outline/magnifier"
@@ -7,6 +6,7 @@ import PlusIcon from "@healing-icons/react/outline/plus"
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { PAGE_HEADER_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Avatar, AvatarBadge, AvatarFallback, AvatarImage } from "@/registry/healing/ui/avatar"
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/registry/healing/ui/breadcrumb"
@@ -19,7 +19,7 @@ import { Menu, MenuContent, MenuItem, MenuTrigger } from "@/registry/healing/ui/
 import { PageHeader, SectionHeader } from "@/registry/healing/ui/page-header"
 import { Tabs, TabsList, TabsTrigger } from "@/registry/healing/ui/tabs"
 
-export const metadata: Metadata = { title: "Page header" }
+export const metadata = docMetadata("/docs/components/page-header")
 
 const PROPS_PAGE = [
   ["title", "tiêu đề trang (h1, Text xl Semibold)", ""],

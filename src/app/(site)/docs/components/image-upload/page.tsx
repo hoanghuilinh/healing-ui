@@ -1,12 +1,11 @@
-import type { Metadata } from "next"
-
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { CompanyLogoDemo, ProfilePhotoDemo, StatusDemo } from "@/components/ImageUploadDemos"
+import { docMetadata } from "@/lib/page-metadata"
 import { IMAGE_UPLOAD_SHADCN_MAP } from "@/lib/shadcn-map"
 
-export const metadata: Metadata = { title: "Image upload" }
+export const metadata = docMetadata("/docs/components/image-upload")
 
 const PROPS = [
   ["alignment", "vertical (ảnh căn đầu khối chữ) · horizontal (căn giữa dọc)", "vertical"],

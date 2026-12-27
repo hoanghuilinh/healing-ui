@@ -1,13 +1,12 @@
-import type { Metadata } from "next"
-
 import { MarksChartNotes, ChartStateNote } from "@/components/ChartDocNotes"
 import { ScatterChartDemo } from "@/components/ChartShapeDemos"
 import { ComparisonList } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { chartCompare, LABEL_ROW } from "@/lib/chart-docs"
+import { docMetadata } from "@/lib/page-metadata"
 
-export const metadata: Metadata = { title: "Scatter chart" }
+export const metadata = docMetadata("/docs/components/scatter-chart")
 
 const PROPS = [
   LABEL_ROW,

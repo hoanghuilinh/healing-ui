@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import CircleCheckIcon from "@healing-icons/react/outline/circle-check"
 import CircleInfoIcon from "@healing-icons/react/outline/circle-info"
 import RocketIcon from "@healing-icons/react/outline/rocket"
@@ -9,9 +8,10 @@ import CircleCheckFillIcon from "@healing-icons/react/fill/circle-check"
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { FeaturedIcon, type FeaturedIconColor, type FeaturedIconType } from "@/registry/healing/ui/featured-icon"
 
-export const metadata: Metadata = { title: "Featured icon" }
+export const metadata = docMetadata("/docs/components/featured-icon")
 
 const SIZES = ["xs", "sm", "md", "lg", "xl", "2xl"] as const
 const TYPES: readonly FeaturedIconType[] = ["soft", "solid", "modern", "modern-neue", "gradient", "halo", "outline"]

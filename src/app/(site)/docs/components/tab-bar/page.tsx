@@ -1,12 +1,11 @@
-import type { Metadata } from "next"
-
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { TabBarDemo } from "@/components/TabBarDemos"
+import { docMetadata } from "@/lib/page-metadata"
 import { TAB_BAR_SHADCN_MAP } from "@/lib/shadcn-map"
 
-export const metadata: Metadata = { title: "Tab bar" }
+export const metadata = docMetadata("/docs/components/tab-bar")
 
 const PROPS = [
   ["aria-label", "tên vùng điều hướng (bắt buộc), ví dụ Điều hướng chính", ""],

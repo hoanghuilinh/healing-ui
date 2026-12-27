@@ -283,13 +283,13 @@ const addSections = (src: string, page: string, href: string) => {
     if (id && title) sections.push({ page, href, id, title })
   }
 }
-// Trang mở đầu và Foundations (Theming, Language, Accessibility…), tên trang lấy ở metadata.
+// Trang mở đầu và Foundations (Theming, Language, Accessibility…), tên trang lấy ở mục lục.
+const nav = readFileSync("src/lib/site.ts", "utf8")
 for (const slug of readdirSync("src/app/(site)/docs").sort()) {
   const file = `src/app/(site)/docs/${slug}/page.tsx`
   if (slug === "components" || !existsSync(file)) continue
-  const src = readFileSync(file, "utf8")
-  const page = src.match(/metadata: Metadata = \{\s*title: "([^"]+)"/)?.[1]
-  if (page) addSections(src, page, `/docs/${slug}`)
+  const page = nav.match(new RegExp(`href: "/docs/${slug}",\\s*label: "([^"]+)"`))?.[1]
+  if (page) addSections(readFileSync(file, "utf8"), page, `/docs/${slug}`)
 }
 for (const e of withPage.filter((x) => x.hasPage)) {
   const src = readFileSync(`src/app/(site)/docs/components/${e.slug}/page.tsx`, "utf8")

@@ -1,12 +1,11 @@
-import type { Metadata } from "next"
-
 import { Section } from "@/components/DocSection"
 import { PageActions } from "@/components/PageActions"
 import { ThemeScope } from "@/components/ThemeScope"
 import effectTokens from "@/lib/generated/effect-tokens.json"
+import { docMetadata } from "@/lib/page-metadata"
 import { cn } from "@/registry/healing/lib/utils"
 
-export const metadata: Metadata = { title: "Shadows" }
+export const metadata = docMetadata("/docs/shadows")
 
 type EffectToken = (typeof effectTokens)[number]
 

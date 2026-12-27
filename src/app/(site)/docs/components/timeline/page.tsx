@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import CircleCheckIcon from "@healing-icons/react/outline/circle-check"
 import CreditCardIcon from "@healing-icons/react/outline/credit-card"
 import BoxAlertIcon from "@healing-icons/react/outline/box-alert"
@@ -8,12 +7,13 @@ import TruckIcon from "@healing-icons/react/outline/truck"
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { TIMELINE_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Avatar, AvatarFallback } from "@/registry/healing/ui/avatar"
 import { Badge } from "@/registry/healing/ui/badge"
 import { Timeline, TimelineItem, TimelineMarker } from "@/registry/healing/ui/timeline"
 
-export const metadata: Metadata = { title: "Timeline" }
+export const metadata = docMetadata("/docs/components/timeline")
 
 const TIMELINE_PROPS = [
   ["orientation", "vertical · horizontal", "vertical"],

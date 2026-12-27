@@ -1,12 +1,12 @@
-import type { Metadata } from "next"
 import BellIcon from "@healing-icons/react/outline/bell"
 
 import { BadgeFamilyComparison } from "@/components/BadgeFamilyComparison"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { CountBadge } from "@/registry/healing/ui/count-badge"
 
-export const metadata: Metadata = { title: "Count badge" }
+export const metadata = docMetadata("/docs/components/count-badge")
 
 const SIZES = ["sm", "md", "lg"] as const
 const COLORS = ["error", "brand", "gray"] as const

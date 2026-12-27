@@ -1,5 +1,3 @@
-import type { Metadata } from "next"
-
 import {
   AttachmentPreviewDemo,
   AttachmentPromptDemo,
@@ -9,9 +7,10 @@ import {
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { ATTACHMENT_SHADCN_MAP } from "@/lib/shadcn-map"
 
-export const metadata: Metadata = { title: "Attachment" }
+export const metadata = docMetadata("/docs/components/attachment")
 
 const PROPS = [
   ["name", "tên tệp (cắt bằng dấu ba chấm, rộng tối đa 280; alt của ảnh)", ""],

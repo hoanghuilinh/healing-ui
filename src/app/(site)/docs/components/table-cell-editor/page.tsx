@@ -1,5 +1,3 @@
-import type { Metadata } from "next"
-
 import {
   ComparisonList,
   type ComparisonItem,
@@ -12,10 +10,11 @@ import {
   PlainTableDemo,
   VariantDemo,
 } from "@/components/TableCellEditorDemos"
+import { docMetadata } from "@/lib/page-metadata"
 import { TABLE_CELL_EDITOR_SHADCN_MAP } from "@/lib/shadcn-map"
 import type { TableSize } from "@/registry/healing/ui/table"
 
-export const metadata: Metadata = { title: "Table cell editor" }
+export const metadata = docMetadata("/docs/components/table-cell-editor")
 
 const SIZES: readonly TableSize[] = ["xs", "sm", "md"]
 

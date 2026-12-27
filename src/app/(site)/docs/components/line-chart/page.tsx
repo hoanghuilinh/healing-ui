@@ -1,5 +1,3 @@
-import type { Metadata } from "next"
-
 import {
   LineChartDemo,
   LineChartLabelsDemo,
@@ -14,9 +12,10 @@ import { ComparisonList } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { chartCompare, SERIES_ROWS } from "@/lib/chart-docs"
+import { docMetadata } from "@/lib/page-metadata"
 import { CHART_PREBUILT_SHADCN_MAP } from "@/lib/shadcn-map"
 
-export const metadata: Metadata = { title: "Line chart" }
+export const metadata = docMetadata("/docs/components/line-chart")
 
 const PROPS = [
   ...SERIES_ROWS,

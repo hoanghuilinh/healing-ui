@@ -1,5 +1,3 @@
-import type { Metadata } from "next"
-
 import { BarChartDemo, BarChartHorizontalDemo } from "@/components/ChartDemos"
 import {
   AxisChartNotes,
@@ -10,9 +8,10 @@ import { ComparisonList } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { chartCompare, SERIES_ROWS } from "@/lib/chart-docs"
+import { docMetadata } from "@/lib/page-metadata"
 import { CHART_PREBUILT_SHADCN_MAP } from "@/lib/shadcn-map"
 
-export const metadata: Metadata = { title: "Bar chart" }
+export const metadata = docMetadata("/docs/components/bar-chart")
 
 const PROPS = [
   ...SERIES_ROWS,

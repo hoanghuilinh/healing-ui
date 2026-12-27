@@ -1,11 +1,10 @@
-import type { Metadata } from "next"
-
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { SkipLink } from "@/registry/healing/ui/skip-link"
 
-export const metadata: Metadata = { title: "Skip link" }
+export const metadata = docMetadata("/docs/components/skip-link")
 
 const PROPS = [
   ["href", "đích bắt đầu bằng #; bấm thì focus chuyển vào phần tử đó (tự thêm tabindex=-1 nếu cần)", "\"#main\""],

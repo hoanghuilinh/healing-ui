@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import BellIcon from "@healing-icons/react/outline/bell"
 import ChevronRightIcon from "@healing-icons/react/outline/chevron-right"
 import GearIcon from "@healing-icons/react/outline/gear"
@@ -12,6 +11,7 @@ import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { ListSwipeDemo } from "@/components/ListDemos"
+import { docMetadata } from "@/lib/page-metadata"
 import { LIST_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Avatar, AvatarFallback } from "@/registry/healing/ui/avatar"
 import { Badge } from "@/registry/healing/ui/badge"
@@ -29,7 +29,7 @@ import {
   ListItemValue,
 } from "@/registry/healing/ui/list"
 
-export const metadata: Metadata = { title: "List" }
+export const metadata = docMetadata("/docs/components/list")
 
 const PROPS_LIST = [["size", "sm (dòng 40, chữ sm, icon 16) · md (dòng 48, chữ md, icon 20) · cell (dòng 44 kiểu iOS Settings, đặt trong ListGroup)", "sm"]] as const
 const PROPS_ITEM = [

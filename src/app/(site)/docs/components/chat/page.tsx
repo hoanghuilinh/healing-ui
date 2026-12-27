@@ -1,5 +1,3 @@
-import type { Metadata } from "next"
-
 import { ChatDemo } from "@/components/ai-elements/chat"
 import {
   ComparisonList,
@@ -8,8 +6,9 @@ import {
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { demoSource } from "@/lib/demo-source"
+import { docMetadata } from "@/lib/page-metadata"
 
-export const metadata: Metadata = { title: "Chat" }
+export const metadata = docMetadata("/docs/components/chat")
 
 const COMPOSITION = `khung cao cố định, xếp dọc
 ├── MessageScrollerProvider · MessageScroller

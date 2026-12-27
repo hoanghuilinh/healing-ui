@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import Link from "next/link"
 
 import {
@@ -9,10 +8,15 @@ import {
 } from "@/components/DocSection"
 import { PackageCommand } from "@/components/PackageCommand"
 import { TypesetDemo } from "@/components/TypesetDemo"
+import { pageMetadata } from "@/lib/page-metadata"
 import { CONTAINER } from "@/lib/site"
 import { cn } from "@/registry/healing/lib/utils"
 
-export const metadata: Metadata = { title: "Typeset" }
+export const metadata = pageMetadata(
+  "/typeset",
+  "Typeset",
+  "Bọc HTML thường (Markdown, CMS, trình soạn văn bản) để có ngay kiểu chữ và khoảng cách của Healing UI."
+)
 
 const USAGE = `import { Typeset } from "@/components/ui/typeset"
 

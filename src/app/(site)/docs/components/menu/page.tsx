@@ -1,8 +1,7 @@
-import type { Metadata } from "next"
-
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { MENU_SHADCN_MAP } from "@/lib/shadcn-map"
 
 import {
@@ -17,7 +16,7 @@ import {
   SwitchExample,
 } from "./examples"
 
-export const metadata: Metadata = { title: "Menu" }
+export const metadata = docMetadata("/docs/components/menu")
 
 const ROOT_PROPS = [
   ["size", "sm · md: dòng cao 32 hoặc 36 (chữ cùng Text sm Semibold) · mobile: dòng 44, icon 20, khung lề ngang 16, rộng tối thiểu 250 (Figma Mobile dropdown menu item)", "sm"],

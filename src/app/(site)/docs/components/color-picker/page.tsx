@@ -1,5 +1,3 @@
-import type { Metadata } from "next"
-
 import { ColorPickerDemo, ColorPickerModalDemo, ColorPickerPaletteDemo, ColorPickerPopoverDemo } from "@/components/ColorDemos"
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
@@ -13,10 +11,11 @@ import {
   SwatchSetsDemo,
 } from "@/components/FillDemos"
 import { COLOR_PICKER_USAGE, SAMPLE } from "@/lib/color-samples"
+import { docMetadata } from "@/lib/page-metadata"
 import { COLOR_PICKER_SHADCN_MAP } from "@/lib/shadcn-map"
 import { ColorPicker } from "@/registry/healing/ui/color-picker"
 
-export const metadata: Metadata = { title: "Color picker" }
+export const metadata = docMetadata("/docs/components/color-picker")
 
 const PROPS = [
   ["value, defaultValue, onValueChange", "mã \"#RRGGBB\", có độ trong thì \"#RRGGBBAA\" (chữ hoa)", SAMPLE.brand],

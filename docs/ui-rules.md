@@ -257,6 +257,12 @@ Mã viết theo chiều đọc ngay từ đầu, không nhờ lệnh cài chuy�
 - **Next gom mã phía trình duyệt theo route.** Một route nhập 460 block thì mở block nào cũng tải mã của cả 460 (4 MB, gần 1 MB khi nén); `import()` và `next/dynamic` trong Server Component không tách được (đo với Next 16.4.6 và 16.5.3). Vì vậy mỗi block một route, sinh bởi `scripts/block-views.ts`: build lâu thêm 8 giây, trang xem còn 135 đến 558 kB nén, một nửa số trang dưới 204 kB (hai trang nặng nhất là dashboard có Recharts).
 - **Layout gốc và `src/app/not-found.tsx` có mặt trong mọi trang.** Ở đó chỉ để HTML tĩnh: thanh trên đặt trong trang 404 làm trang xem block nặng thêm 40 đến 120 kB. Khung của website nằm ở layout của nhóm `(site)`.
 - **Thứ chỉ cần khi bấm thì tải lúc bấm**: mã nguồn của block, danh sách mục của ô tìm. Bắt đầu tải từ lúc rê hoặc focus vào nút. Đủ ba trạng thái đang tải, hỏng, thử lại; nút Thử lại biến mất thì focus ở lại trong khung.
-- **Không bọc `<Suspense>` từng mục của một trang tĩnh dài** để chia nhỏ việc: React đưa các phần lớn xuống cuối HTML rồi dùng script dời về chỗ. Trang Hero (44 khung) nghẽn từ 2 giây thành 10 đến 12 giây ở máy điện thoại giả lập, và tắt JavaScript thì trang trống.
+- **Không bọc `<Suspense>` từng mục của một trang tĩnh dài** để chia nhỏ việc: React đưa các phần lớn xuống cuối HTML rồi dùng script dời về chỗ. Trang Hero (44 khung) nghẽn từ 2 giây thành 10 đến 12 giây ở máy điện thoại giả lập, và không có JavaScript thì các phần đó không hiện ra (nội dung nằm trong thẻ ẩn).
 - **Không hỏi `contentDocument` của iframe `loading="lazy"` chưa tải**: trình duyệt dựng ngay một trang trắng cho nó. Chờ khung tới gần màn hình (`IntersectionObserver`) hoặc sự kiện `load`.
 - Đo bằng Lighthouse trên bản production, máy rảnh, ít nhất ba lần. Trang nhóm nặng nhất (Hero) đạt 72, 73 điểm ở cấu hình điện thoại (trước là 48 đến 51), 100 ở máy tính.
+
+## B20. Mô tả của từng trang (27/12/2026, Claude tự duyệt theo A13)
+
+- Dán link vào tin nhắn hay tìm trên mạng thì người ta đọc tên trang và một câu giới thiệu trước khi mở. Trang docs viết `export const metadata = docMetadata("<đường dẫn>")` (`src/lib/page-metadata.ts`): tên lấy ở `DOCS_NAV`, câu giới thiệu là các câu đầu (tới 160 chữ cái) trong đoạn mở đầu của chính trang đó, do `scripts/docs-build.ts` rút ra. Trang khác dùng `pageMetadata(đường dẫn, tên, câu giới thiệu)`.
+- Vì vậy câu đầu của trang phải tự đứng được: component là gì, dùng khi nào. Chuyện riêng của Figma, của code để ở câu sau.
+- `tests/metadata.spec.ts` đọc HTML của mọi trang: tên và câu giới thiệu không trùng nhau, không còn dấu Markdown, có ảnh chia sẻ và đường dẫn chuẩn (canonical).

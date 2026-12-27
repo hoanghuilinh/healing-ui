@@ -1,12 +1,11 @@
-import type { Metadata } from "next"
-
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { VideoDemo } from "@/components/VideoPlayerDemos"
+import { docMetadata } from "@/lib/page-metadata"
 import { VIDEO_PLAYER_SHADCN_MAP } from "@/lib/shadcn-map"
 
-export const metadata: Metadata = { title: "Video player" }
+export const metadata = docMetadata("/docs/components/video-player")
 
 const PROPS = [
   ["label", "tên nhóm điều khiển (bắt buộc), ví dụ tiêu đề video", ""],

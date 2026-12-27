@@ -1,13 +1,12 @@
-import type { Metadata } from "next"
-
 import { DeltaBarCostDemo, DeltaBarDemo } from "@/components/ChartBarDemos"
 import { ChartStateNote } from "@/components/ChartDocNotes"
 import { ComparisonList } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { chartCompare } from "@/lib/chart-docs"
+import { docMetadata } from "@/lib/page-metadata"
 
-export const metadata: Metadata = { title: "Delta bar" }
+export const metadata = docMetadata("/docs/components/delta-bar")
 
 const PROPS = [
   ["value", "chênh lệch có dấu (bắt buộc)", ""],

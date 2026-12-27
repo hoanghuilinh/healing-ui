@@ -52,6 +52,7 @@ next-env.d.ts
 /public/blocks.md
 /public/llms.txt
 /src/lib/generated/examples/
+/src/lib/generated/intros.json
 
 # trang xem riêng của từng block (sinh bởi scripts/block-views.ts trong pnpm dev, pnpm build)
 /src/app/view/

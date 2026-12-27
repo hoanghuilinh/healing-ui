@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import BookIcon from "@healing-icons/react/outline/book"
 import ChartBarIcon from "@healing-icons/react/outline/chart-bar"
 import CodeIcon from "@healing-icons/react/outline/code"
@@ -16,6 +15,7 @@ import {
 } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { NAVIGATION_MENU_SHADCN_MAP } from "@/lib/shadcn-map"
 import { CountBadge } from "@/registry/healing/ui/count-badge"
 import { Link } from "@/registry/healing/ui/link"
@@ -28,7 +28,7 @@ import {
   NavigationMenuTrigger,
 } from "@/registry/healing/ui/navigation-menu"
 
-export const metadata: Metadata = { title: "Navigation menu" }
+export const metadata = docMetadata("/docs/components/navigation-menu")
 
 const ROOT_PROPS = [
   [

@@ -1,13 +1,12 @@
-import type { Metadata } from "next"
-
 import { AxisChartNotes, ChartStateNote } from "@/components/ChartDocNotes"
 import { CandlestickChartDemo } from "@/components/ChartStatDemos"
 import { ComparisonList } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { AXIS_ROWS, chartCompare, LABEL_ROW, TEXT_ROWS } from "@/lib/chart-docs"
+import { docMetadata } from "@/lib/page-metadata"
 
-export const metadata: Metadata = { title: "Candlestick chart" }
+export const metadata = docMetadata("/docs/components/candlestick-chart")
 
 const PROPS = [
   LABEL_ROW,

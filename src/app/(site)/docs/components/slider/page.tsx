@@ -1,13 +1,12 @@
-import type { Metadata } from "next"
-
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { SLIDER_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Field, FieldDescription, FieldLabel } from "@/registry/healing/ui/field"
 import { Slider, type SliderTone } from "@/registry/healing/ui/slider"
 
-export const metadata: Metadata = { title: "Slider" }
+export const metadata = docMetadata("/docs/components/slider")
 
 const PROPS = [
   ["value / defaultValue", "số (một núm) hoặc mảng hai số (khoảng, hai núm); mảng rỗng là cả dải từ min tới max", "min"],

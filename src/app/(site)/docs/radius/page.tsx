@@ -1,10 +1,9 @@
-import type { Metadata } from "next"
-
 import { Section } from "@/components/DocSection"
 import { PageActions } from "@/components/PageActions"
 import { readCssTokens } from "@/lib/css-tokens"
+import { docMetadata } from "@/lib/page-metadata"
 
-export const metadata: Metadata = { title: "Radius" }
+export const metadata = docMetadata("/docs/radius")
 
 // Đọc thẳng từ file token lúc build (radius.css sinh từ Figma 4.2 Radius, hai mode).
 const DEFAULT = readCssTokens("radius.css", '[data-radius="default"]')

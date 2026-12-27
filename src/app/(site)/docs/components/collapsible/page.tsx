@@ -1,14 +1,14 @@
-import type { Metadata } from "next"
 import ChevronDownIcon from "@healing-icons/react/outline/chevron-down"
 
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { COLLAPSIBLE_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Button } from "@/registry/healing/ui/button"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/registry/healing/ui/collapsible"
 
-export const metadata: Metadata = { title: "Collapsible" }
+export const metadata = docMetadata("/docs/components/collapsible")
 
 const ROOT_PROPS = [
   ["defaultOpen", "boolean: mở sẵn (không điều khiển)", "false"],

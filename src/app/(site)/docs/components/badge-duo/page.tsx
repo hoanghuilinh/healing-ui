@@ -1,11 +1,10 @@
-import type { Metadata } from "next"
-
 import { BadgeFamilyComparison } from "@/components/BadgeFamilyComparison"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { BADGE_DUO_COLORS, BadgeDuo } from "@/registry/healing/ui/badge-duo"
 
-export const metadata: Metadata = { title: "Badge duo" }
+export const metadata = docMetadata("/docs/components/badge-duo")
 
 const PROPS = [
   ["label", "Phần trái, có màu, hiển thị viết hoa (bắt buộc)", ""],

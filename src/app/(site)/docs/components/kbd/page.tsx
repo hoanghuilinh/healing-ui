@@ -1,15 +1,15 @@
-import type { Metadata } from "next"
 import MagnifierIcon from "@healing-icons/react/outline/magnifier"
 
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { KBD_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Button } from "@/registry/healing/ui/button"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/registry/healing/ui/input-group"
 import { Kbd, KbdGroup } from "@/registry/healing/ui/kbd"
 
-export const metadata: Metadata = { title: "Kbd" }
+export const metadata = docMetadata("/docs/components/kbd")
 
 const KBD_PROPS = [
   ["size", "sm · md: cao 20, 24 px; Text xs, sm Medium. Trong KbdGroup lấy size của nhóm", "sm"],

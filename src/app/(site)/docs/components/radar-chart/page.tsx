@@ -1,5 +1,3 @@
-import type { Metadata } from "next"
-
 import { MarksChartNotes, ChartStateNote } from "@/components/ChartDocNotes"
 import {
   RadarChartDemo,
@@ -9,9 +7,10 @@ import { ComparisonList } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { chartCompare, LABEL_ROW, SERVER_TEXT_ROWS } from "@/lib/chart-docs"
+import { docMetadata } from "@/lib/page-metadata"
 import { CHART_PREBUILT_SHADCN_MAP } from "@/lib/shadcn-map"
 
-export const metadata: Metadata = { title: "Radar chart" }
+export const metadata = docMetadata("/docs/components/radar-chart")
 
 const PROPS = [
   LABEL_ROW,

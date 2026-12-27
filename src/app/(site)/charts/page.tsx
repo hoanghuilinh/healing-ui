@@ -1,5 +1,4 @@
 import type { ReactNode } from "react"
-import type { Metadata } from "next"
 import Link from "next/link"
 
 import { ChartExample } from "@/components/ChartExample"
@@ -40,10 +39,15 @@ import { MapProvinces } from "@/components/charts/map-provinces"
 import { MapVietnam } from "@/components/charts/map-vietnam"
 import { CHART_GUIDE } from "@/lib/chart-docs"
 import { demoSource } from "@/lib/demo-source"
+import { pageMetadata } from "@/lib/page-metadata"
 import { CONTAINER } from "@/lib/site"
 import { cn } from "@/registry/healing/lib/utils"
 
-export const metadata: Metadata = { title: "Charts" }
+export const metadata = pageMetadata(
+  "/charts",
+  "Charts",
+  "Biểu đồ mẫu xếp theo câu hỏi cần trả lời: thay đổi theo thời gian, so sánh, tỉ trọng, phân bố, dòng chảy, địa lý. Mỗi mẫu có mã và lệnh cài."
+)
 
 type Example = { slug: string; title: string; chart: ReactNode }
 

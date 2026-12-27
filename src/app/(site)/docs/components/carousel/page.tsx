@@ -1,8 +1,7 @@
-import type { Metadata } from "next"
-
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { CAROUSEL_SHADCN_MAP } from "@/lib/shadcn-map"
 import {
   Carousel,
@@ -14,7 +13,7 @@ import {
   CarouselPrevious,
 } from "@/registry/healing/ui/carousel"
 
-export const metadata: Metadata = { title: "Carousel" }
+export const metadata = docMetadata("/docs/components/carousel")
 
 const ROOT_PROPS = [
   ["aria-label", "tên vùng (bắt buộc), ví dụ \"Ảnh sản phẩm\"", ""],

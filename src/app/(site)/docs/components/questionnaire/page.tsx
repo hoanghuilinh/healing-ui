@@ -1,5 +1,3 @@
-import type { Metadata } from "next"
-
 import {
   ComparisonList,
   type ComparisonItem,
@@ -7,9 +5,10 @@ import {
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { QuestionnaireDemo } from "@/components/QuestionnaireDemos"
+import { docMetadata } from "@/lib/page-metadata"
 import { QUESTIONNAIRE_SHADCN_MAP } from "@/lib/shadcn-map"
 
-export const metadata: Metadata = { title: "Questionnaire" }
+export const metadata = docMetadata("/docs/components/questionnaire")
 
 const ROOT = [
   [

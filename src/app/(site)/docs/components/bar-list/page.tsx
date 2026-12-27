@@ -1,5 +1,3 @@
-import type { Metadata } from "next"
-
 import { BarListSelectDemo } from "@/components/BarListSelectDemo"
 import { BarListDemo, BarListLinkDemo } from "@/components/ChartBarDemos"
 import { ChartStateNote } from "@/components/ChartDocNotes"
@@ -7,8 +5,9 @@ import { ComparisonList } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { chartCompare, LABEL_ROW, SERVER_TEXT_ROWS } from "@/lib/chart-docs"
+import { docMetadata } from "@/lib/page-metadata"
 
-export const metadata: Metadata = { title: "Bar list" }
+export const metadata = docMetadata("/docs/components/bar-list")
 
 const PROPS = [
   LABEL_ROW,

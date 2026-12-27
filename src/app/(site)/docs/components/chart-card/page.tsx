@@ -1,11 +1,10 @@
-import type { Metadata } from "next"
-
 import { ChartCardDemo, ChartCardStateDemo } from "@/components/ChartDemos"
 import { ChartStateNote } from "@/components/ChartDocNotes"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 
-export const metadata: Metadata = { title: "Chart card" }
+export const metadata = docMetadata("/docs/components/chart-card")
 
 const PROPS = [
   ["title · level", "tiêu đề (bắt buộc) · cấp heading 2 đến 6", "· 3"],

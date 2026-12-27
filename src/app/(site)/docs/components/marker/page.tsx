@@ -1,5 +1,3 @@
-import type { Metadata } from "next"
-
 import {
   ComparisonList,
   type ComparisonItem,
@@ -11,9 +9,10 @@ import {
   MarkerStatusDemo,
   MarkerVariantsDemo,
 } from "@/components/MarkerDemos"
+import { docMetadata } from "@/lib/page-metadata"
 import { MARKER_SHADCN_MAP } from "@/lib/shadcn-map"
 
-export const metadata: Metadata = { title: "Marker" }
+export const metadata = docMetadata("/docs/components/marker")
 
 const ROOT = [
   [

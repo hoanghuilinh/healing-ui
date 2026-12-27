@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import Link from "next/link"
 // Badge icon của Figma (status top) là icon fill.
 import PinTack2Icon from "@healing-icons/react/fill/pin-tack-2"
@@ -9,10 +8,11 @@ import XmarkIcon from "@healing-icons/react/fill/xmark"
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { AVATAR_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Avatar, AvatarBadge, AvatarFallback, AvatarImage } from "@/registry/healing/ui/avatar"
 
-export const metadata: Metadata = { title: "Avatar" }
+export const metadata = docMetadata("/docs/components/avatar")
 
 const SIZES = ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", "3xl", "4xl", "5xl", "6xl"] as const
 const COLORS = ["gray", "brand", "sky", "blue", "indigo", "purple", "pink", "orange"] as const

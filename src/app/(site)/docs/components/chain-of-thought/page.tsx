@@ -1,5 +1,3 @@
-import type { Metadata } from "next"
-
 import { ChainOfThoughtDemo } from "@/components/ai-elements/chain-of-thought"
 import {
   ComparisonList,
@@ -8,8 +6,9 @@ import {
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { demoSource } from "@/lib/demo-source"
+import { docMetadata } from "@/lib/page-metadata"
 
-export const metadata: Metadata = { title: "Chain of thought" }
+export const metadata = docMetadata("/docs/components/chain-of-thought")
 
 const COMPOSITION = `Trace
 └── TraceCollapsible (tóm tắt)

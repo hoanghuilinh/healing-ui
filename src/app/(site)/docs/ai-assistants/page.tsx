@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import Link from "next/link"
 
 import { DocList } from "@/components/ComponentDoc"
@@ -6,10 +5,11 @@ import { CodeBlock, PropsTable, Section } from "@/components/DocSection"
 import { PackageCommand } from "@/components/PackageCommand"
 import { PageActions } from "@/components/PageActions"
 import { ShadcnMap } from "@/components/ShadcnMap"
+import { docMetadata } from "@/lib/page-metadata"
 import { SHADCN_HABITS } from "@/lib/shadcn-habits"
 import { SITE_URL } from "@/lib/site"
 
-export const metadata: Metadata = { title: "AI assistants" }
+export const metadata = docMetadata("/docs/ai-assistants")
 
 const LINK = "text-brand-secondary underline underline-offset-2"
 

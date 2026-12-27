@@ -1,5 +1,3 @@
-import type { Metadata } from "next"
-
 import { ContextDemo } from "@/components/ai-elements/context"
 import {
   ComparisonList,
@@ -8,8 +6,9 @@ import {
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
 import { demoSource } from "@/lib/demo-source"
+import { docMetadata } from "@/lib/page-metadata"
 
-export const metadata: Metadata = { title: "Context" }
+export const metadata = docMetadata("/docs/components/context")
 
 const COMPOSITION = `Popover
 ├── PopoverTrigger · Button (vòng Progress, chữ phần trăm)

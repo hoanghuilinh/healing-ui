@@ -1,4 +1,3 @@
-import type { Metadata } from "next"
 import ChartBarIcon from "@healing-icons/react/outline/chart-bar"
 import CircleQuestionIcon from "@healing-icons/react/outline/circle-question"
 import ClockIcon from "@healing-icons/react/outline/clock"
@@ -9,6 +8,7 @@ import UsersIcon from "@healing-icons/react/outline/users"
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
+import { docMetadata } from "@/lib/page-metadata"
 import { METRIC_SHADCN_MAP } from "@/lib/shadcn-map"
 import { ButtonUtility } from "@/registry/healing/ui/button-utility"
 import { CountBadge } from "@/registry/healing/ui/count-badge"
@@ -16,7 +16,7 @@ import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"
 import { Metric, MetricTrend } from "@/registry/healing/ui/metric"
 import { Popover, PopoverContent, PopoverDescription, PopoverTitle, PopoverTrigger } from "@/registry/healing/ui/popover"
 
-export const metadata: Metadata = { title: "Metric" }
+export const metadata = docMetadata("/docs/components/metric")
 
 const METRIC_PROPS = [
   ["label", "nhãn số liệu, cắt một dòng (bắt buộc)", ""],
