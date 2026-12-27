@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { MagnifierIcon } from "@healing-icons/react"
+import MagnifierIcon from "@healing-icons/react/outline/magnifier"
 
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"

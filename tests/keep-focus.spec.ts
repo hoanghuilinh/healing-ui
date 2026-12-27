@@ -310,6 +310,18 @@ test.describe("nút biến mất", () => {
     await expect(button(page, "Before off canvas")).toBeFocused()
   })
 
+  test("nút đứng sát trước bị khoá cùng lúc: bỏ qua nó, về điểm dừng trước nữa", async ({
+    page,
+  }) => {
+    await open(page)
+    await press(page, "Send reply")
+    await expect(button(page, "Discard reply")).toHaveJSProperty(
+      "disabled",
+      true
+    )
+    await expect(page.getByLabel("Reply", { exact: true })).toBeFocused()
+  })
+
   test("Tag, Badge, Chip: gỡ bằng Enter hay Delete", async ({ page }) => {
     await open(page)
     await press(page, "Remove tag one", "Delete")

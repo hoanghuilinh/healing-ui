@@ -21,7 +21,7 @@ const PROPS = [
   ["removeLabel", "tên nút gỡ", '"Remove " + title'],
 ] as const
 
-const CODE = `import { BellIcon } from "@healing-icons/react"
+const CODE = `import BellIcon from "@healing-icons/react/outline/bell"
 import { ContentLabel } from "@/components/ui/content-label"
 import { FeaturedIcon } from "@/components/ui/featured-icon"
 import { Switch } from "@/components/ui/switch"

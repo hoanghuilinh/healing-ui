@@ -2,7 +2,8 @@
 
 import * as React from "react"
 import { Accordion } from "@base-ui/react/accordion"
-import { CircleMinusIcon, CirclePlusIcon } from "@healing-icons/react"
+import CircleMinusIcon from "@healing-icons/react/outline/circle-minus"
+import CirclePlusIcon from "@healing-icons/react/outline/circle-plus"
 
 import { cn } from "@/registry/healing/lib/utils"
 

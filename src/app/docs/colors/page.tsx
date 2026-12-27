@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 
-import { BookmarkIcon } from "@healing-icons/react"
+import BookmarkIcon from "@healing-icons/react/outline/bookmark"
 import Link from "next/link"
 
 import { Section } from "@/components/DocSection"

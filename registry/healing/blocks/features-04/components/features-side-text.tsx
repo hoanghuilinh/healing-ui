@@ -1,5 +1,5 @@
 import * as React from "react"
-import { ChartBarIcon } from "@healing-icons/react"
+import ChartBarIcon from "@healing-icons/react/outline/chart-bar"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"

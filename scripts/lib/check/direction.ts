@@ -270,7 +270,7 @@ export const check: Check = {
           ts.isIdentifier(node) &&
           TURNS.test(node.text) &&
           !KEEP_ICONS.has(name) &&
-          !ts.isImportSpecifier(node.parent) &&
+          !ts.isImportClause(node.parent) &&
           !ts.isJsxOpeningLikeElement(node.parent) &&
           !ts.isJsxClosingElement(node.parent)
         ) {

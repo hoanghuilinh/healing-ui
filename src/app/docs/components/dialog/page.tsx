@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
-import { CircleCheckIcon, CircleInfoIcon } from "@healing-icons/react/fill"
+import CircleCheckIcon from "@healing-icons/react/fill/circle-check"
+import CircleInfoIcon from "@healing-icons/react/fill/circle-info"
 
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"

@@ -1,6 +1,6 @@
 "use client"
 
-import { HouseIcon } from "@healing-icons/react"
+import HouseIcon from "@healing-icons/react/outline/house"
 
 import {
   Breadcrumb,

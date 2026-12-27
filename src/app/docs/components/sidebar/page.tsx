@@ -62,7 +62,7 @@ const TRIGGER_PROPS = [
   ["icon", "mặc định layout-sidebar", ""],
 ] as const
 
-const CODE = `import { HouseIcon } from "@healing-icons/react"
+const CODE = `import HouseIcon from "@healing-icons/react/outline/house"
 import {
   Sidebar,
   SidebarContent,

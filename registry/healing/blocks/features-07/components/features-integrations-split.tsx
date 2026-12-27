@@ -1,15 +1,13 @@
 import * as React from "react"
-import {
-  BoltIcon,
-  CalendarIcon,
-  ChatBubbleIcon,
-  CirclePlayIcon,
-  DatabaseIcon,
-  FolderCloudIcon,
-  InboxIcon,
-  NotebookIcon,
-  CheckListIcon,
-} from "@healing-icons/react"
+import BoltIcon from "@healing-icons/react/outline/bolt"
+import CalendarIcon from "@healing-icons/react/outline/calendar"
+import ChatBubbleIcon from "@healing-icons/react/outline/chat-bubble"
+import CirclePlayIcon from "@healing-icons/react/outline/circle-play"
+import DatabaseIcon from "@healing-icons/react/outline/database"
+import FolderCloudIcon from "@healing-icons/react/outline/folder-cloud"
+import InboxIcon from "@healing-icons/react/outline/inbox"
+import NotebookIcon from "@healing-icons/react/outline/notebook"
+import CheckListIcon from "@healing-icons/react/outline/check-list"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { Badge } from "@/registry/healing/ui/badge"

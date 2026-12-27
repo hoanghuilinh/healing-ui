@@ -1,12 +1,10 @@
 "use client"
 
 import * as React from "react"
-import {
-  ArrowTurnLeftIcon,
-  CheckIcon,
-  CopyIcon,
-  ThumbsUpIcon,
-} from "@healing-icons/react"
+import ArrowTurnLeftIcon from "@healing-icons/react/outline/arrow-turn-left"
+import CheckIcon from "@healing-icons/react/outline/check"
+import CopyIcon from "@healing-icons/react/outline/copy"
+import ThumbsUpIcon from "@healing-icons/react/outline/thumbs-up"
 
 import { firstName } from "@/registry/healing/blocks/chat-01/components/names"
 import { PersonAvatar } from "@/registry/healing/blocks/chat-01/components/person-avatar"

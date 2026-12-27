@@ -3,7 +3,7 @@
 import * as React from "react"
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
 
-import { ChevronLeftIcon } from "@healing-icons/react"
+import ChevronLeftIcon from "@healing-icons/react/outline/chevron-left"
 
 import { asWritten } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"

@@ -1,14 +1,12 @@
 "use client"
 
 import * as React from "react"
-import {
-  FolderIcon,
-  GearIcon,
-  HouseIcon,
-  LinkIcon,
-  PlusIcon,
-  UsersIcon,
-} from "@healing-icons/react"
+import FolderIcon from "@healing-icons/react/outline/folder"
+import GearIcon from "@healing-icons/react/outline/gear"
+import HouseIcon from "@healing-icons/react/outline/house"
+import LinkIcon from "@healing-icons/react/outline/link"
+import PlusIcon from "@healing-icons/react/outline/plus"
+import UsersIcon from "@healing-icons/react/outline/users"
 
 import { LabelsProvider } from "@/registry/healing/lib/labels"
 import { LABELS_VI } from "@/registry/healing/lib/labels-vi"

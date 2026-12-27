@@ -1,12 +1,10 @@
 "use client"
 
 import * as React from "react"
-import {
-  ChevronDownIcon,
-  MsgSmileIcon,
-  PaperPlaneIcon,
-  XmarkIcon,
-} from "@healing-icons/react"
+import ChevronDownIcon from "@healing-icons/react/outline/chevron-down"
+import MsgSmileIcon from "@healing-icons/react/outline/msg-smile"
+import PaperPlaneIcon from "@healing-icons/react/outline/paper-plane"
+import XmarkIcon from "@healing-icons/react/outline/xmark"
 
 import {
   SUGGESTIONS,

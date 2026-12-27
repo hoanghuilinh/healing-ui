@@ -31,7 +31,7 @@ const CONTENT = [
   ["children", "chữ của marker; separator thì ôm chữ, canh giữa", ""],
 ] as const
 
-const CODE = `import { CheckIcon } from "@healing-icons/react"
+const CODE = `import CheckIcon from "@healing-icons/react/outline/check"
 import { Marker, MarkerContent, MarkerIcon } from "@/components/ui/marker"
 
 <Marker>

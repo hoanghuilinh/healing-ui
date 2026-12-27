@@ -1,5 +1,6 @@
 import * as React from "react"
-import { BellIcon, CircleQuestionIcon } from "@healing-icons/react"
+import BellIcon from "@healing-icons/react/outline/bell"
+import CircleQuestionIcon from "@healing-icons/react/outline/circle-question"
 
 import { AccountAvatar } from "@/registry/healing/blocks/sidebar-01/components/account-avatar"
 import { AppSearchField } from "@/registry/healing/blocks/sidebar-01/components/app-search"

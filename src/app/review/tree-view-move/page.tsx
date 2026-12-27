@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { TrashIcon } from "@healing-icons/react"
+import TrashIcon from "@healing-icons/react/outline/trash"
 
 import {
   moveTreeItem,

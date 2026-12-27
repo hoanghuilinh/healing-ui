@@ -1,6 +1,8 @@
 "use client"
 
-import { CheckIcon, CopyIcon, FileContentIcon } from "@healing-icons/react"
+import CheckIcon from "@healing-icons/react/outline/check"
+import CopyIcon from "@healing-icons/react/outline/copy"
+import FileContentIcon from "@healing-icons/react/outline/file-content"
 import { usePathname } from "next/navigation"
 
 import { CopyStatus, useCopy } from "@/components/CopyButton"

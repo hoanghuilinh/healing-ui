@@ -1,7 +1,9 @@
 "use client"
 
 import * as React from "react"
-import { LocationIcon, MsgsIcon, PhoneIcon } from "@healing-icons/react"
+import LocationIcon from "@healing-icons/react/outline/location"
+import MsgsIcon from "@healing-icons/react/outline/msgs"
+import PhoneIcon from "@healing-icons/react/outline/phone"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"

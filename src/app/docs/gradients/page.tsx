@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import type { ReactNode } from "react"
 
-import { BookmarkIcon } from "@healing-icons/react"
+import BookmarkIcon from "@healing-icons/react/outline/bookmark"
 
 import { Section } from "@/components/DocSection"
 import { PageActions } from "@/components/PageActions"

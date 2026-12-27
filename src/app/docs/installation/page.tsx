@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Installation" }
 const LINK = "text-brand-secondary underline underline-offset-2"
 
 const FIRST_PAGE = `// app/page.tsx
-import { PlusIcon } from "@healing-icons/react"
+import PlusIcon from "@healing-icons/react/outline/plus"
 
 import { Button } from "@/components/ui/button"
 
@@ -125,6 +125,10 @@ const ITALIC_VITE = `/* src/index.css */
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/inter/wght-italic.css";`
 
+const ICONS = `import CheckIcon from "@healing-icons/react/outline/check"
+import CreditCardIcon from "@healing-icons/react/outline/credit-card"
+import CircleCheckFillIcon from "@healing-icons/react/fill/circle-check"`
+
 export default function InstallationPage() {
   return (
     <article className="flex max-w-(--paragraph-max-width) flex-col gap-6xl py-7xl">
@@ -151,7 +155,7 @@ export default function InstallationPage() {
             level={3}
             id="init"
             title="2. Cài Healing UI"
-            note="Không hỏi câu nào."
+            note="Không hỏi câu nào. Dự án tạo bằng create-t3-app cũng dùng lệnh này."
           >
             <PackageCommand command={INIT_COMMAND} />
           </Section>
@@ -197,6 +201,11 @@ export default function InstallationPage() {
             .
           </li>
           <li>
+            Màu có sẵn của Tailwind (white, gray, blue…) đã tắt để mọi màu đi
+            qua token: class cũ không còn sinh CSS, còn nằm trong @apply thì
+            build dừng. Đổi sang token, ví dụ bg-primary, text-tertiary.
+          </li>
+          <li>
             Thay chúng bằng bản cùng tên của Healing UI. Prop nào đổi thì xem
             mục Khác shadcn ở trang của component đó.
           </li>
@@ -240,6 +249,50 @@ export default function InstallationPage() {
       </Section>
 
       <Section
+        id="react-router"
+        title="React Router"
+        note="Dự án tạo bằng create-react-router đã có Tailwind CSS v4 và alias ~/. Chạy cùng lệnh init, rồi sửa hai chỗ của trang mẫu."
+      >
+        <ul className="flex list-disc flex-col gap-sm pl-3xl text-sm text-secondary">
+          <li>
+            app/app.css: xoá khối html, body. Khối này tô nền bằng màu có sẵn
+            của Tailwind, Healing UI đã tắt các màu đó nên build dừng. Nền trang
+            đã có trong phần lệnh init thêm vào.
+          </li>
+          <li>
+            app/root.tsx: xoá phần links nạp Inter từ Google Fonts. Lệnh init đã
+            cài Inter vào dự án.
+          </li>
+        </ul>
+        <p className="text-sm text-secondary">
+          Khối mã cần thêm Geist Mono như với Vite. Block có cả trang thì trang
+          nằm trong app/routes: khai báo đường dẫn cho nó ở app/routes.ts.
+        </p>
+      </Section>
+
+      <Section
+        id="icons"
+        title="Icon"
+        note={
+          <>
+            Component dùng bộ{" "}
+            <a href="https://healing-icons.vercel.app" className={LINK}>
+              Healing Icons
+            </a>
+            , cài kèm sẵn. Mỗi icon nhập từ đường dẫn riêng: kiểu icon, rồi tên
+            viết thường.
+          </>
+        }
+      >
+        <CodeBlock code={ICONS} />
+        <p className="text-sm text-secondary">
+          Đừng nhập chung từ gốc của gói. Next.js 15 (webpack) sẽ báo lỗi khi
+          build nếu file đó là Server Component; máy chủ dev của Next.js và Vite
+          phải nạp cả bộ hơn 3.000 icon nên mở trang lâu hơn.
+        </p>
+      </Section>
+
+      <Section
         id="italic"
         title="Chữ nghiêng"
         note="Lệnh init chỉ nạp Inter đứng. Trang có chữ nghiêng (trích dẫn trong bài blog, Typeset, nút Italic của Rich text editor) mà chưa nạp bộ nghiêng thì trình duyệt tự kéo xiên chữ đứng, dáng chữ khác bản thiết kế."
@@ -250,7 +303,7 @@ export default function InstallationPage() {
         </p>
         <CodeBlock code={ITALIC_NEXT} />
         <p className="text-sm text-secondary">
-          Vite: thêm một dòng nạp ngay dưới dòng của Inter.
+          Vite, React Router: thêm một dòng nạp ngay dưới dòng của Inter.
         </p>
         <CodeBlock code={ITALIC_VITE} />
       </Section>
@@ -284,6 +337,11 @@ export default function InstallationPage() {
         <p className="text-sm text-secondary">
           Ghi đè cả token và component mà nó cần: commit phần bạn đã sửa trước,
           để so lại bằng git.
+        </p>
+        <p className="text-sm text-secondary">
+          Vite, React Router: khi thêm component, CLI có thể hỏi ghi đè một file
+          bạn chưa sửa. Chọn y; bản mới chỉ khác dòng &quot;use client&quot;,
+          không có tác dụng ở hai loại dự án này.
         </p>
       </Section>
 

@@ -193,7 +193,7 @@ export const H = () => <i className="before:opacity-0 hover:before:opacity-100" 
   {
     name: "direction: class cứng trái phải, icon chỉ hướng chưa lật, chữ in thẳng (canh giữa, cạnh vật lý, icon có rtl: ở mình hay ở thẻ bọc thì không tính)",
     file: "registry/healing/ui/_selftest.tsx",
-    content: `import { ArrowRightIcon, ChevronLeftIcon, PlusIcon } from "@healing-icons/react"
+    content: `import ArrowRightIcon from "@healing-icons/react/outline/arrow-right"
 export const A = () => <i className="pl-md hover:-ml-xs tablet:text-right" />
 export const B = () => <i className="absolute left-0 rounded-tl-lg border-r-2" />
 export const C = () => <i className="absolute left-1/2 -translate-x-1/2" />
@@ -250,7 +250,7 @@ export const AA = () => <i className="rounded-[1px_2px_3px_4px] rtl:-scale-x-100
         return `_selftest.tsx:${line}  [direction]  chữ in thẳng, trang phải sang trái đảo "+5" thành "5+": ${text} (`
       }),
     ],
-    reject: ["_selftest.tsx:21  [direction]", "_selftest.tsx:22  [direction]", "_selftest.tsx:23  [direction]", "_selftest.tsx:25  [direction]", "_selftest.tsx:26  [direction]", "_selftest.tsx:28  [direction]", "_selftest.tsx:12  [direction]", "_selftest.tsx:13  [direction]", "_selftest.tsx:16  [direction]", "_selftest.tsx:4  [direction]", "_selftest.tsx:5  [direction]", "_selftest.tsx:7  [direction]", "_selftest.tsx:8  [direction]", "KEEP thừa"],
+    reject: ["_selftest.tsx:1  [direction]", "_selftest.tsx:21  [direction]", "_selftest.tsx:22  [direction]", "_selftest.tsx:23  [direction]", "_selftest.tsx:25  [direction]", "_selftest.tsx:26  [direction]", "_selftest.tsx:28  [direction]", "_selftest.tsx:12  [direction]", "_selftest.tsx:13  [direction]", "_selftest.tsx:16  [direction]", "_selftest.tsx:4  [direction]", "_selftest.tsx:5  [direction]", "_selftest.tsx:7  [direction]", "_selftest.tsx:8  [direction]", "KEEP thừa"],
   },
   {
     name: "direction: hình vẽ có hướng, hình đã lật sẵn của block",
@@ -316,6 +316,37 @@ export const E = () => <LinePattern className="absolute" />
     file: "registry/healing/ui/dot.tsx",
     prepend: 'const LABELS = { _selftest: "x" }\nexport const _t = () => useLabels("dots", LABELS)\n',
     expect: ['nhóm chữ "dots" phải trùng tên file: "dot"', "labels-vi.ts  [labels]  thiếu dot._selftest", "labels-ja.ts  [labels]  thiếu dot._selftest"],
+  },
+  {
+    name: "icon-imports: nhập cả bộ (cả trong mã mẫu), tên không có thật, nhầm tên (tên kèm kiểu icon, import type thì được)",
+    file: "src/components/_selftest.tsx",
+    content: `import { CheckIcon } from "@healing-icons/react"
+import { CheckIcon as B } from "@healing-icons/react/fill"
+import HomeIcon from "@healing-icons/react/outline/home"
+import TrashIcon from "@healing-icons/react/outline/check"
+import CheckIcon from "@healing-icons/react/outline/check"
+import CheckFillIcon from "@healing-icons/react/fill/check"
+import type { IconProps } from "@healing-icons/react"
+export const sample = \`import { CheckIcon } from "@healing-icons/react"\`
+export const all = () => import("@healing-icons/react")
+import {
+  MinusIcon,
+} from "@healing-icons/react"
+import * as icons from "@healing-icons/react/fill-duo"
+import Icon from "@healing-icons/react/line/check"
+`,
+    expect: [
+      '_selftest.tsx:1  [icon-imports]  nhập cả bộ icon: import { CheckIcon } from "@healing-icons/react"',
+      '_selftest.tsx:2  [icon-imports]  nhập cả bộ icon: import { CheckIcon as B } from "@healing-icons/react/fill"',
+      "_selftest.tsx:3  [icon-imports]  không có icon này trong gói đang cài: outline/home",
+      "_selftest.tsx:4  [icon-imports]  outline/check là CheckIcon, không phải TrashIcon",
+      "_selftest.tsx:8  [icon-imports]  nhập cả bộ icon",
+      "_selftest.tsx:9  [icon-imports]  nhập cả bộ icon",
+      "_selftest.tsx:10  [icon-imports]  nhập cả bộ icon: import { MinusIcon, } from",
+      "_selftest.tsx:13  [icon-imports]  nhập cả bộ icon: import * as icons from",
+      "_selftest.tsx:14  [icon-imports]  không có icon này trong gói đang cài: line/check",
+    ],
+    reject: ["_selftest.tsx:5  [icon-imports]", "_selftest.tsx:6  [icon-imports]", "_selftest.tsx:7  [icon-imports]"],
   },
   {
     name: "own-props: component mất ref, sự kiện của mình, hoặc nuốt sự kiện của nơi dùng",

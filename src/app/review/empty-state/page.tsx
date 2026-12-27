@@ -1,4 +1,5 @@
-import { MagnifierIcon, PlusIcon } from "@healing-icons/react"
+import MagnifierIcon from "@healing-icons/react/outline/magnifier"
+import PlusIcon from "@healing-icons/react/outline/plus"
 
 import { Button } from "@/registry/healing/ui/button"
 import {

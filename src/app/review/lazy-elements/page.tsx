@@ -1,15 +1,13 @@
 "use client"
 
 import * as React from "react"
-import {
-  ChevronRightIcon,
-  GlobeIcon,
-  HouseIcon,
-  PencilIcon,
-  PinTackIcon,
-  TrashIcon,
-  UsersIcon,
-} from "@healing-icons/react"
+import ChevronRightIcon from "@healing-icons/react/outline/chevron-right"
+import GlobeIcon from "@healing-icons/react/outline/globe"
+import HouseIcon from "@healing-icons/react/outline/house"
+import PencilIcon from "@healing-icons/react/outline/pencil"
+import PinTackIcon from "@healing-icons/react/outline/pin-tack"
+import TrashIcon from "@healing-icons/react/outline/trash"
+import UsersIcon from "@healing-icons/react/outline/users"
 
 import { Attachment, Attachments } from "@/registry/healing/ui/attachment"
 import { Bubble, BubbleGroup } from "@/registry/healing/ui/bubble"

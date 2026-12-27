@@ -2,7 +2,8 @@
 
 import * as React from "react"
 import { Tabs as TabsPrimitive } from "@base-ui/react/tabs"
-import { ChevronLeftIcon, ChevronRightIcon } from "@healing-icons/react"
+import ChevronLeftIcon from "@healing-icons/react/outline/chevron-left"
+import ChevronRightIcon from "@healing-icons/react/outline/chevron-right"
 
 import {
   asWritten,

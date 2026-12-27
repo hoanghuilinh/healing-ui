@@ -1,4 +1,7 @@
-import { PinTack2Icon, PlusIcon, StarIcon, XmarkIcon } from "@healing-icons/react/fill"
+import PinTack2Icon from "@healing-icons/react/fill/pin-tack-2"
+import PlusIcon from "@healing-icons/react/fill/plus"
+import StarIcon from "@healing-icons/react/fill/star"
+import XmarkIcon from "@healing-icons/react/fill/xmark"
 
 import { AvatarBadge } from "@/registry/healing/ui/avatar"
 

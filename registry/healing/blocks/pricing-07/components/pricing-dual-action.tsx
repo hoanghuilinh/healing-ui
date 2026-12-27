@@ -1,5 +1,5 @@
 import * as React from "react"
-import { CircleCheckIcon } from "@healing-icons/react"
+import CircleCheckIcon from "@healing-icons/react/outline/circle-check"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { Badge } from "@/registry/healing/ui/badge"

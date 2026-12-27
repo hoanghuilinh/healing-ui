@@ -1,22 +1,20 @@
 import * as React from "react"
-import {
-  BoltIcon,
-  CalendarIcon,
-  ChartBarIcon,
-  ChatBubbleIcon,
-  ClipboardListIcon,
-  CodeIcon,
-  CreditCardIcon,
-  DatabaseIcon,
-  EnvelopeIcon,
-  FolderCloudIcon,
-  InboxIcon,
-  NotebookIcon,
-  PenNibIcon,
-  PhoneIcon,
-  CheckListIcon,
-  VideoIcon,
-} from "@healing-icons/react"
+import BoltIcon from "@healing-icons/react/outline/bolt"
+import CalendarIcon from "@healing-icons/react/outline/calendar"
+import ChartBarIcon from "@healing-icons/react/outline/chart-bar"
+import ChatBubbleIcon from "@healing-icons/react/outline/chat-bubble"
+import ClipboardListIcon from "@healing-icons/react/outline/clipboard-list"
+import CodeIcon from "@healing-icons/react/outline/code"
+import CreditCardIcon from "@healing-icons/react/outline/credit-card"
+import DatabaseIcon from "@healing-icons/react/outline/database"
+import EnvelopeIcon from "@healing-icons/react/outline/envelope"
+import FolderCloudIcon from "@healing-icons/react/outline/folder-cloud"
+import InboxIcon from "@healing-icons/react/outline/inbox"
+import NotebookIcon from "@healing-icons/react/outline/notebook"
+import PenNibIcon from "@healing-icons/react/outline/pen-nib"
+import PhoneIcon from "@healing-icons/react/outline/phone"
+import CheckListIcon from "@healing-icons/react/outline/check-list"
+import VideoIcon from "@healing-icons/react/outline/video"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"

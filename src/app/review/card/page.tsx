@@ -1,4 +1,4 @@
-import { DotsVerticalIcon } from "@healing-icons/react"
+import DotsVerticalIcon from "@healing-icons/react/outline/dots-vertical"
 
 import { Button } from "@/registry/healing/ui/button"
 import {

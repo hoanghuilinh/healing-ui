@@ -2,7 +2,7 @@ import * as React from "react"
 
 import { Button } from "@/registry/healing/ui/button"
 
-import { CheckIcon } from "@healing-icons/react"
+import CheckIcon from "@healing-icons/react/outline/check"
 
 import { cn } from "@/registry/healing/lib/utils"
 

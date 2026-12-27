@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { PlusIcon } from "@healing-icons/react"
+import PlusIcon from "@healing-icons/react/outline/plus"
 
 import { SAMPLE, SAVED_COLORS } from "@/lib/color-samples"
 import { Avatar, AvatarFallback } from "@/registry/healing/ui/avatar"

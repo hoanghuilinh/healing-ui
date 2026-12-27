@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
-import { FileIcon, FolderIcon } from "@healing-icons/react/fill"
+import FileIcon from "@healing-icons/react/fill/file"
+import FolderIcon from "@healing-icons/react/fill/folder"
 
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"

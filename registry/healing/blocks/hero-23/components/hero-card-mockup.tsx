@@ -1,7 +1,8 @@
 "use client"
 
 import * as React from "react"
-import { CheckIcon, CirclePlayIcon } from "@healing-icons/react"
+import CheckIcon from "@healing-icons/react/outline/check"
+import CirclePlayIcon from "@healing-icons/react/outline/circle-play"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { BadgeGroup } from "@/registry/healing/ui/badge-group"

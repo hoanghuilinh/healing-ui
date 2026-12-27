@@ -3,23 +3,21 @@
 import * as React from "react"
 import { mergeProps } from "@base-ui/react/merge-props"
 import { Toolbar as ToolbarPrimitive } from "@base-ui/react/toolbar"
-import {
-  ImageIcon,
-  LinkIcon,
-  OrderedListIcon,
-  QuoteIcon,
-  RedoIcon,
-  TextAlignCenterIcon,
-  TextAlignLeftIcon,
-  TextAlignRightIcon,
-  TextBoldIcon,
-  TextIcon,
-  TextItalicIcon,
-  TextStrikethroughIcon,
-  TextUnderlineIcon,
-  UndoIcon,
-  UnorderedListIcon,
-} from "@healing-icons/react"
+import ImageIcon from "@healing-icons/react/outline/image"
+import LinkIcon from "@healing-icons/react/outline/link"
+import OrderedListIcon from "@healing-icons/react/outline/ordered-list"
+import QuoteIcon from "@healing-icons/react/outline/quote"
+import RedoIcon from "@healing-icons/react/outline/redo"
+import TextAlignCenterIcon from "@healing-icons/react/outline/text-align-center"
+import TextAlignLeftIcon from "@healing-icons/react/outline/text-align-left"
+import TextAlignRightIcon from "@healing-icons/react/outline/text-align-right"
+import TextBoldIcon from "@healing-icons/react/outline/text-bold"
+import TextIcon from "@healing-icons/react/outline/text"
+import TextItalicIcon from "@healing-icons/react/outline/text-italic"
+import TextStrikethroughIcon from "@healing-icons/react/outline/text-strikethrough"
+import TextUnderlineIcon from "@healing-icons/react/outline/text-underline"
+import UndoIcon from "@healing-icons/react/outline/undo"
+import UnorderedListIcon from "@healing-icons/react/outline/unordered-list"
 import Image from "@tiptap/extension-image"
 import TextAlign from "@tiptap/extension-text-align"
 import { Color, TextStyle } from "@tiptap/extension-text-style"

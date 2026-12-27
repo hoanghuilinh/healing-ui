@@ -1,6 +1,9 @@
 "use client"
 
-import { CircleCheckIcon, CircleInfoIcon, CircleWarningIcon, TriangleWarningIcon } from "@healing-icons/react/fill"
+import CircleCheckIcon from "@healing-icons/react/fill/circle-check"
+import CircleInfoIcon from "@healing-icons/react/fill/circle-info"
+import CircleWarningIcon from "@healing-icons/react/fill/circle-warning"
+import TriangleWarningIcon from "@healing-icons/react/fill/triangle-warning"
 
 import { Button } from "@/registry/healing/ui/button"
 import { Checkbox } from "@/registry/healing/ui/checkbox"

@@ -2,8 +2,10 @@
 
 import * as React from "react"
 import { Input as InputPrimitive } from "@base-ui/react/input"
-import { ArrowLeftIcon, MagnifierIcon, MicrophoneIcon } from "@healing-icons/react"
-import { CircleXmarkIcon } from "@healing-icons/react/fill"
+import ArrowLeftIcon from "@healing-icons/react/outline/arrow-left"
+import MagnifierIcon from "@healing-icons/react/outline/magnifier"
+import MicrophoneIcon from "@healing-icons/react/outline/microphone"
+import CircleXmarkIcon from "@healing-icons/react/fill/circle-xmark"
 
 import { FieldSide, useFieldDisabled } from "@/registry/healing/lib/field-scope"
 import { useLabels } from "@/registry/healing/lib/labels"

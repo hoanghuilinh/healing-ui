@@ -1,11 +1,9 @@
 "use client"
 
-import {
-  EnvelopeIcon,
-  FlagCheckeredIcon,
-  KeyIcon,
-  LockIcon,
-} from "@healing-icons/react"
+import EnvelopeIcon from "@healing-icons/react/outline/envelope"
+import FlagCheckeredIcon from "@healing-icons/react/outline/flag-checkered"
+import KeyIcon from "@healing-icons/react/outline/key"
+import LockIcon from "@healing-icons/react/outline/lock"
 
 import {
   FORGOT_PASSWORD_STEPS,

@@ -1,5 +1,6 @@
 import type * as React from "react"
-import { TrashIcon, UserIcon } from "@healing-icons/react"
+import TrashIcon from "@healing-icons/react/outline/trash"
+import UserIcon from "@healing-icons/react/outline/user"
 
 import {
   AlertDialog,

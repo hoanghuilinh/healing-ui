@@ -1,6 +1,7 @@
 "use client"
 
-import { PinTack2Icon, TrashIcon } from "@healing-icons/react"
+import PinTack2Icon from "@healing-icons/react/outline/pin-tack-2"
+import TrashIcon from "@healing-icons/react/outline/trash"
 
 import { Button } from "@/registry/healing/ui/button"
 import { ColorPicker } from "@/registry/healing/ui/color-picker"

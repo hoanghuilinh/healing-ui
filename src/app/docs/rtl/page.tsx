@@ -192,7 +192,7 @@ export function DeliveryDate() {
   )
 }`
 
-const OWN = `import { ArrowRightIcon } from "@healing-icons/react"
+const OWN = `import ArrowRightIcon from "@healing-icons/react/outline/arrow-right"
 
 // ps, pe, text-start thay cho pl, pr, text-left: không cần class rtl: nào khác
 export function OrderLink({ name, change }: { name: string; change: string }) {

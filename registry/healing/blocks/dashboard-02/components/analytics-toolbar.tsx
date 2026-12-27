@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { MegaphoneIcon } from "@healing-icons/react"
+import MegaphoneIcon from "@healing-icons/react/outline/megaphone"
 
 import {
   CHANNEL_NAMES,

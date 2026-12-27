@@ -1,4 +1,5 @@
-import { ExportIcon, PlusIcon } from "@healing-icons/react"
+import ExportIcon from "@healing-icons/react/outline/export"
+import PlusIcon from "@healing-icons/react/outline/plus"
 
 import { AppShell } from "@/registry/healing/blocks/app-shell-01/components/app-shell"
 import { ChannelChart } from "@/registry/healing/blocks/dashboard-01/components/channel-chart"

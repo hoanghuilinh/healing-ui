@@ -1,5 +1,6 @@
 import * as React from "react"
-import { ArrowRightIcon, BoltIcon } from "@healing-icons/react"
+import ArrowRightIcon from "@healing-icons/react/outline/arrow-right"
+import BoltIcon from "@healing-icons/react/outline/bolt"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"

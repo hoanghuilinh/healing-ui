@@ -1,10 +1,8 @@
 import * as React from "react"
-import {
-  ArrowsOppositeDirectionXIcon,
-  BanIcon,
-  FileContentIcon,
-  HeartIcon,
-} from "@healing-icons/react"
+import ArrowsOppositeDirectionXIcon from "@healing-icons/react/outline/arrows-opposite-direction-x"
+import BanIcon from "@healing-icons/react/outline/ban"
+import FileContentIcon from "@healing-icons/react/outline/file-content"
+import HeartIcon from "@healing-icons/react/outline/heart"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"

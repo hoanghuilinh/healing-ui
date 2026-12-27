@@ -1,16 +1,14 @@
 import type { Metadata } from "next"
-import {
-  BulletListIcon,
-  CopyIcon,
-  DotsIcon,
-  DownloadIcon,
-  MinusIcon,
-  PencilIcon,
-  PlusIcon,
-  ShareRightIcon,
-  TextBoldIcon,
-  TrashIcon,
-} from "@healing-icons/react"
+import BulletListIcon from "@healing-icons/react/outline/bullet-list"
+import CopyIcon from "@healing-icons/react/outline/copy"
+import DotsIcon from "@healing-icons/react/outline/dots"
+import DownloadIcon from "@healing-icons/react/outline/download"
+import MinusIcon from "@healing-icons/react/outline/minus"
+import PencilIcon from "@healing-icons/react/outline/pencil"
+import PlusIcon from "@healing-icons/react/outline/plus"
+import ShareRightIcon from "@healing-icons/react/outline/share-right"
+import TextBoldIcon from "@healing-icons/react/outline/text-bold"
+import TrashIcon from "@healing-icons/react/outline/trash"
 
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
@@ -33,7 +31,8 @@ const PROPS = [
   ["disabled", "boolean: khoá, mờ 50%", "false"],
 ] as const
 
-const CODE = `import { CopyIcon, TrashIcon } from "@healing-icons/react"
+const CODE = `import CopyIcon from "@healing-icons/react/outline/copy"
+import TrashIcon from "@healing-icons/react/outline/trash"
 import { ButtonUtility } from "@/components/ui/button-utility"
 
 <ButtonUtility

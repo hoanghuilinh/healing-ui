@@ -2,7 +2,8 @@
 
 import * as React from "react"
 import { Slider as SliderPrimitive } from "@base-ui/react/slider"
-import { ArrowRotateClockwiseIcon, CloudUploadIcon } from "@healing-icons/react"
+import ArrowRotateClockwiseIcon from "@healing-icons/react/outline/arrow-rotate-clockwise"
+import CloudUploadIcon from "@healing-icons/react/outline/cloud-upload"
 
 import {
   IMAGE_ADJUSTMENTS,

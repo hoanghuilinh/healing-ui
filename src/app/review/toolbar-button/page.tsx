@@ -1,6 +1,6 @@
 "use client"
 
-import { TextBoldIcon } from "@healing-icons/react"
+import TextBoldIcon from "@healing-icons/react/outline/text-bold"
 
 import { Toolbar, ToolbarButton } from "@/registry/healing/ui/toolbar"
 

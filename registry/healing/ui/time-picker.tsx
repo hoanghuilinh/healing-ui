@@ -3,7 +3,8 @@
 import * as React from "react"
 import * as ReactDOM from "react-dom"
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
-import { ChevronDownIcon, ClockIcon } from "@healing-icons/react"
+import ChevronDownIcon from "@healing-icons/react/outline/chevron-down"
+import ClockIcon from "@healing-icons/react/outline/clock"
 
 import { plainDigits } from "@/registry/healing/lib/digits"
 import { FieldOwner, FieldSide } from "@/registry/healing/lib/field-scope"

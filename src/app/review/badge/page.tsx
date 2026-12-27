@@ -1,11 +1,9 @@
 "use client"
 
-import {
-  ArrowRightIcon,
-  ArrowUpIcon,
-  GlobeIcon,
-  UserIcon,
-} from "@healing-icons/react"
+import ArrowRightIcon from "@healing-icons/react/outline/arrow-right"
+import ArrowUpIcon from "@healing-icons/react/outline/arrow-up"
+import GlobeIcon from "@healing-icons/react/outline/globe"
+import UserIcon from "@healing-icons/react/outline/user"
 
 import { Badge } from "@/registry/healing/ui/badge"
 import type {

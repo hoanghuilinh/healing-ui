@@ -1,4 +1,4 @@
-import { UsersIcon } from "@healing-icons/react"
+import UsersIcon from "@healing-icons/react/outline/users"
 
 import { initials } from "@/registry/healing/blocks/chat-01/components/names"
 import {

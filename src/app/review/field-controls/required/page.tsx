@@ -1,7 +1,8 @@
 "use client"
 
 import * as React from "react"
-import { TextAlignCenterIcon, TextAlignLeftIcon } from "@healing-icons/react"
+import TextAlignCenterIcon from "@healing-icons/react/outline/text-align-center"
+import TextAlignLeftIcon from "@healing-icons/react/outline/text-align-left"
 
 import { Calendar, type DateRange } from "@/registry/healing/ui/calendar"
 import { Checkbox } from "@/registry/healing/ui/checkbox"

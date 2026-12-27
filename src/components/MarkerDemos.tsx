@@ -1,9 +1,7 @@
-import {
-  CheckIcon,
-  FileIcon,
-  PencilIcon,
-  RefreshIcon,
-} from "@healing-icons/react"
+import CheckIcon from "@healing-icons/react/outline/check"
+import FileIcon from "@healing-icons/react/outline/file"
+import PencilIcon from "@healing-icons/react/outline/pencil"
+import RefreshIcon from "@healing-icons/react/outline/refresh"
 
 import { Marker, MarkerContent, MarkerIcon } from "@/registry/healing/ui/marker"
 import { SpinnerGraphic } from "@/registry/healing/ui/spinner"

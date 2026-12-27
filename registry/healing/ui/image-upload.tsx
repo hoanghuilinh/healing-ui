@@ -1,8 +1,8 @@
 "use client"
 
 import * as React from "react"
-import { CircleWarningIcon } from "@healing-icons/react"
-import { Upload4Icon } from "@healing-icons/react/fill"
+import CircleWarningIcon from "@healing-icons/react/outline/circle-warning"
+import Upload4Icon from "@healing-icons/react/fill/upload-4"
 
 import { FieldOwner } from "@/registry/healing/lib/field-scope"
 import { asWritten } from "@/registry/healing/lib/inline-text"

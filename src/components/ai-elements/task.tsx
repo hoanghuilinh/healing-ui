@@ -1,4 +1,6 @@
-import { FileIcon, MagnifierIcon, PenIcon } from "@healing-icons/react"
+import FileIcon from "@healing-icons/react/outline/file"
+import MagnifierIcon from "@healing-icons/react/outline/magnifier"
+import PenIcon from "@healing-icons/react/outline/pen"
 import { SpinnerGraphic } from "@/registry/healing/ui/spinner"
 import {
   Trace,

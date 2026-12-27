@@ -1,10 +1,8 @@
 import * as React from "react"
-import {
-  BoltIcon,
-  CircleChartLineIcon,
-  CloudDownloadIcon,
-  Sparkle2Icon,
-} from "@healing-icons/react"
+import BoltIcon from "@healing-icons/react/outline/bolt"
+import CircleChartLineIcon from "@healing-icons/react/outline/circle-chart-line"
+import CloudDownloadIcon from "@healing-icons/react/outline/cloud-download"
+import Sparkle2Icon from "@healing-icons/react/outline/sparkle-2"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"

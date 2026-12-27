@@ -3,7 +3,7 @@
 import * as React from "react"
 import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
-import { LayoutSidebarIcon } from "@healing-icons/react"
+import LayoutSidebarIcon from "@healing-icons/react/outline/layout-sidebar"
 
 import { isLinkElement, toElement } from "@/registry/healing/lib/element"
 import {

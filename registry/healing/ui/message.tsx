@@ -1,13 +1,12 @@
 "use client"
 
 import * as React from "react"
-import {
-  CheckDoubleIcon,
-  CheckIcon,
-  CircleWarningIcon,
-  LinkIcon,
-} from "@healing-icons/react"
-import { MediaPauseIcon, MediaPlayIcon } from "@healing-icons/react/fill"
+import CheckDoubleIcon from "@healing-icons/react/outline/check-double"
+import CheckIcon from "@healing-icons/react/outline/check"
+import CircleWarningIcon from "@healing-icons/react/outline/circle-warning"
+import LinkIcon from "@healing-icons/react/outline/link"
+import MediaPauseIcon from "@healing-icons/react/fill/media-pause"
+import MediaPlayIcon from "@healing-icons/react/fill/media-play"
 
 import { InlineText, OWN_NAME } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"

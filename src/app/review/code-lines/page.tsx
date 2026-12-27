@@ -1,6 +1,7 @@
 "use client"
 
-import { FileContentIcon, RefreshIcon } from "@healing-icons/react"
+import FileContentIcon from "@healing-icons/react/outline/file-content"
+import RefreshIcon from "@healing-icons/react/outline/refresh"
 import * as React from "react"
 
 import { Button } from "@/registry/healing/ui/button"

@@ -1,13 +1,11 @@
 import type { Metadata } from "next"
-import {
-  CircleQuestionIcon,
-  CopyIcon,
-  CreditCardIcon,
-  EnvelopeIcon,
-  GlobeIcon,
-  MagnifierIcon,
-  PaperPlaneIcon,
-} from "@healing-icons/react"
+import CircleQuestionIcon from "@healing-icons/react/outline/circle-question"
+import CopyIcon from "@healing-icons/react/outline/copy"
+import CreditCardIcon from "@healing-icons/react/outline/credit-card"
+import EnvelopeIcon from "@healing-icons/react/outline/envelope"
+import GlobeIcon from "@healing-icons/react/outline/globe"
+import MagnifierIcon from "@healing-icons/react/outline/magnifier"
+import PaperPlaneIcon from "@healing-icons/react/outline/paper-plane"
 
 import { ColorInputFieldDemo } from "@/components/ColorDemos"
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
@@ -79,7 +77,7 @@ const COLOR_INPUT_PROPS = [
   ["ref", "ô gõ mã màu, để form đưa focus về khi báo lỗi", ""],
 ] as const
 
-const CODE = `import { MagnifierIcon } from "@healing-icons/react"
+const CODE = `import MagnifierIcon from "@healing-icons/react/outline/magnifier"
 import {
   InputGroup,
   InputGroupAddon,

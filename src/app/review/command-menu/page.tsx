@@ -1,19 +1,17 @@
 "use client"
 
-import {
-  ArrowRightIcon,
-  BoltSpeedIcon,
-  CircleQuestionIcon,
-  FilePlusIcon,
-  FolderIcon,
-  FolderPlusIcon,
-  Layers2Icon,
-  MagnifierIcon,
-  PlusIcon,
-  UserIcon,
-  UserPlusIcon,
-  UsersIcon,
-} from "@healing-icons/react"
+import ArrowRightIcon from "@healing-icons/react/outline/arrow-right"
+import BoltSpeedIcon from "@healing-icons/react/outline/bolt-speed"
+import CircleQuestionIcon from "@healing-icons/react/outline/circle-question"
+import FilePlusIcon from "@healing-icons/react/outline/file-plus"
+import FolderIcon from "@healing-icons/react/outline/folder"
+import FolderPlusIcon from "@healing-icons/react/outline/folder-plus"
+import Layers2Icon from "@healing-icons/react/outline/layers-2"
+import MagnifierIcon from "@healing-icons/react/outline/magnifier"
+import PlusIcon from "@healing-icons/react/outline/plus"
+import UserIcon from "@healing-icons/react/outline/user"
+import UserPlusIcon from "@healing-icons/react/outline/user-plus"
+import UsersIcon from "@healing-icons/react/outline/users"
 
 import { Button } from "@/registry/healing/ui/button"
 import {

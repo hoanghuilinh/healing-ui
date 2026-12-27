@@ -1,10 +1,8 @@
 import * as React from "react"
-import {
-  BoltIcon,
-  ChartBarIcon,
-  ChatBubbleIcon,
-  InboxIcon,
-} from "@healing-icons/react"
+import BoltIcon from "@healing-icons/react/outline/bolt"
+import ChartBarIcon from "@healing-icons/react/outline/chart-bar"
+import ChatBubbleIcon from "@healing-icons/react/outline/chat-bubble"
+import InboxIcon from "@healing-icons/react/outline/inbox"
 
 import {
   ActivityGauge,

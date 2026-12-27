@@ -38,7 +38,8 @@ const OTHER = [
   ["TraceCollapsibleTrigger", "bọc TraceLine thành nút, tự thêm mũi tên", ""],
 ] as const
 
-const CODE = `import { MagnifierIcon, SquareTerminalIcon } from "@healing-icons/react"
+const CODE = `import MagnifierIcon from "@healing-icons/react/outline/magnifier"
+import SquareTerminalIcon from "@healing-icons/react/outline/square-terminal"
 import { CodeBlock } from "@/components/ui/code-block"
 import {
   Trace,

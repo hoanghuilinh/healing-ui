@@ -32,7 +32,7 @@ Sửa file này trước, rồi mới code. Tách từ `docs/archive/healing-ui-
 
 - Hex, `oklch()` viết tay, class màu Tailwind có sẵn (`text-blue-600`), `style={{ color }}`, viết `dark:` cho màu (token tự đổi).
 - Làm nhạt chữ bằng `opacity-*`. Muốn chữ nhạt thì dùng token `text-tertiary` (`--color-text-tertiary`, alias shadcn `--muted-foreground`) đã đạt 4.5:1.
-- Import icon từ bất kỳ đâu ngoài `@healing-icons/react`. `shadcn add` tự chèn `lucide-react`: đổi ngay.
+- Import icon từ bất kỳ đâu ngoài `@healing-icons/react`. `shadcn add` tự chèn `lucide-react`: đổi ngay. Mỗi icon một dòng, từ đường dẫn riêng của nó (B18).
 - Chép component ra bản thứ hai để có biến thể mới. Thêm variant vào `cva` trong file gốc.
 - Mọi ngoại lệ phải ghi vào file này kèm lý do.
 - Ngoại lệ (11/12/2026, Button): `data-disabled:opacity-50` cho cả nút disabled (WCAG không đòi tương phản cho phần tử disabled; theo Figma). Icon trên nút nền đậm `opacity-60` (hover, active 70) theo Figma: icon đi kèm chữ nên chỉ trang trí, chữ vẫn đạt 4.5:1.
@@ -101,7 +101,7 @@ Figma là chuẩn cho tên component, property, giá trị (AI Guide spec 6 mụ
 - Kiểm tra ở 375px: nhiều tab tràn ngang thì gộp bằng SegmentedControl; bảng dùng `StackedTable` (`PropsTable`, `ShadcnMap`, `LabelsTable` đã dùng sẵn), màn hẹp thì mỗi hàng xếp dọc. Không để bảng cuộn ngang: cột cuối nằm khuất mà không có dấu hiệu gì.
 - Cách cài viết ở một nơi: trang Installation, lệnh lấy từ `INIT_COMMAND` (`src/lib/install.ts`). Đổi cách cài thì tự làm theo trang đó trên một dự án mới trước, và `scripts/registry-smoke.ts` đi đúng các bước ấy.
 - Đoạn code mẫu (`usage`, `<CodeBlock code>`) chép vào dự án là chạy được. `pnpm docs:samples` biên dịch từng đoạn với component trong registry (CI chạy mỗi PR); `--write` định dạng lại theo Prettier. Cấu hình TypeScript lấy từ `registry/tsconfig.json` như mã trong registry: lấy phần tử mảng theo chỉ số thì xử lý trường hợp không có. Cách viết (26/12/2026, Claude tự duyệt theo A13):
-  - Đủ import: gói ngoài trước (`react`, `next`, `@healing-icons/react`), rồi tới `@/…`. Tên nào có trong đoạn cũng được import hoặc khai báo trong đoạn, kể cả dữ liệu mẫu.
+  - Đủ import: gói ngoài trước (`react`, `next`, `@healing-icons/react/…`), rồi tới `@/…`. Tên nào có trong đoạn cũng được import hoặc khai báo trong đoạn, kể cả dữ liệu mẫu.
   - Có state hay ref thì viết trọn component, mở đầu bằng `"use client"`. Việc của riêng ứng dụng (gửi, xoá) viết `console.log("…")`.
   - Nhiều tệp trong một đoạn: `// handbook.tsx` ở đầu mỗi tệp.
   - `usage` là cách dùng ngắn nhất; cách dùng nâng cao đặt cạnh ví dụ của nó trong phần Examples.
@@ -243,3 +243,11 @@ Mã viết theo chiều đọc ngay từ đầu, không nhờ lệnh cài chuy�
 - Cuộn êm tới một nơi trong danh sách mà hàng còn đổi chiều cao: không gọi lại `scrollTo({ behavior: "smooth" })` mỗi khi đích dời, vì trình duyệt chạy lại từ đầu. Tự đặt vị trí từng khung hình như `glide` của Message scroller.
 - Chữ đang chạy, chữ đang gõ chỉ vẽ lại phần của nó: hàng của hội thoại bọc `React.memo` và nhận đúng những gì hàng đó cần (`retry` chỉ đưa cho lượt cuối); ô soạn tự giữ chữ đang gõ, nơi chứa hội thoại chỉ nhận chữ lúc gửi. Có hội thoại mới thì thêm ca vào `tests/chat-renders.spec.ts`.
 - Đo bằng bản production, thêm một lần với máy chậm bốn lần (`Emulation.setCPUThrottlingRate`): server dev chậm hơn thật nhiều lần.
+
+## B18. Mã chạy được trong dự án của người khác (27/12/2026, Claude tự duyệt theo A13)
+
+- **Icon: mỗi icon một dòng, từ đường dẫn riêng**: `import CheckIcon from "@healing-icons/react/outline/check"`. Không nhập chung từ `@healing-icons/react` hay từ cả một kiểu (`…/fill`). Đo với dự án nhỏ có hai tệp phía máy chủ dùng icon, Next 15.5 (webpack): nhập từ gốc thì build dừng; nhập từ `…/outline` thì build được nhưng mỗi trang tải 4.163 kB JavaScript, đường dẫn riêng thì 361 kB. Next 16 (Turbopack) gói gọn cả hai cách, còn máy chủ dev thì vẫn hơn: trang đầu 1,6 giây thay vì 6,7. Vite 8 (dự án có hơn 30 tệp nhập icon): trang đầu 0,9 giây thay vì 1,9, trình duyệt tải 7,4 MB mã dev thay vì 31,7. shadcn không gặp chuyện này vì Next đã khai báo sẵn `lucide-react`.
+- Gói icon khai báo chung một kiểu cho mọi đường dẫn nên TypeScript không báo khi viết sai tên. `check:rules` (module `icon-imports`) đối chiếu với gói đang cài, cả trong mã mẫu của docs. Hai icon cùng tên ở hai kiểu thì thêm kiểu vào tên: `CircleCheckFillIcon`, `MediaStopOutlineIcon`.
+- **ESLint nghiêm**: create-t3-app chạy `recommendedTypeChecked` và `stylisticTypeChecked` ngay trong `next build`. `eslint.config.mjs` áp đúng bộ đó cho `registry/healing`, nên `pnpm lint` báo trước.
+- Không ghi chú tắt luật ESLint trong registry, trừ `react-hooks/exhaustive-deps`: dự án không có plugin của luật đó thì chính dòng ghi chú thành lỗi. Ảnh do nơi dùng đưa vào thì bọc `<img>` trong `<picture className="contents">` thay cho tắt `@next/next/no-img-element`.
+- Đổi cách cài, thêm gói hay đổi cách import thì cài thử lại vào cả bốn mẫu: create-next-app, create-t3-app (Next 15, webpack), create-vite, create-react-router. Build cả với block, vì trang của block chạy phía máy chủ.

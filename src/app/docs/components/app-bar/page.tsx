@@ -1,6 +1,12 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { ChevronLeftIcon, DotsIcon, HeartIcon, MagnifierIcon, Menu2Icon, PlusIcon, ShareRightIcon } from "@healing-icons/react"
+import ChevronLeftIcon from "@healing-icons/react/outline/chevron-left"
+import DotsIcon from "@healing-icons/react/outline/dots"
+import HeartIcon from "@healing-icons/react/outline/heart"
+import MagnifierIcon from "@healing-icons/react/outline/magnifier"
+import Menu2Icon from "@healing-icons/react/outline/menu-2"
+import PlusIcon from "@healing-icons/react/outline/plus"
+import ShareRightIcon from "@healing-icons/react/outline/share-right"
 
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
@@ -32,7 +38,8 @@ const PROPS = [
   ["titleAs", "h1 · h2 · div, hoặc component nhận className: trong Drawer truyền DrawerTitle", "h1"],
 ] as const
 
-const CODE = `import { ChevronLeftIcon, PlusIcon } from "@healing-icons/react"
+const CODE = `import ChevronLeftIcon from "@healing-icons/react/outline/chevron-left"
+import PlusIcon from "@healing-icons/react/outline/plus"
 import { AppBar } from "@/components/ui/app-bar"
 import { IconButton } from "@/components/ui/icon-button"
 

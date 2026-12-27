@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { ArrowDownIcon } from "@healing-icons/react"
+import ArrowDownIcon from "@healing-icons/react/outline/arrow-down"
 
 import { useLabels } from "@/registry/healing/lib/labels"
 import { smoothScroll } from "@/registry/healing/lib/media-query"

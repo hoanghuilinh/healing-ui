@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { CircleCheckIcon } from "@healing-icons/react"
+import CircleCheckIcon from "@healing-icons/react/outline/circle-check"
 
 import { TaskPropertiesDemo } from "@/components/PropertyFieldDemos"
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
@@ -24,7 +24,7 @@ const VALUE_PROPS = [
 ] as const
 const INPUT_PROPS = [["...props", "như thẻ input; placeholder mặc định Empty", ""]] as const
 
-const CODE = `import { CircleCheckIcon } from "@healing-icons/react"
+const CODE = `import CircleCheckIcon from "@healing-icons/react/outline/circle-check"
 import { Badge } from "@/components/ui/badge"
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "@/components/ui/menu"
 import {

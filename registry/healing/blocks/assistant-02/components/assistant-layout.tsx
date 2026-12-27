@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { flushSync } from "react-dom"
-import { Sparkle3Icon } from "@healing-icons/react"
+import Sparkle3Icon from "@healing-icons/react/outline/sparkle-3"
 
 import { hasHover } from "@/registry/healing/blocks/assistant-01/components/has-hover"
 import { useAssistant } from "@/registry/healing/blocks/assistant-01/components/use-assistant"

@@ -1,22 +1,20 @@
 import type { Metadata } from "next"
-import {
-  ArchiveIcon,
-  BulletListIcon,
-  CodeIcon,
-  DownloadIcon,
-  LinkIcon,
-  OrderedListIcon,
-  QuoteIcon,
-  RedoIcon,
-  TextAlignCenterIcon,
-  TextAlignLeftIcon,
-  TextAlignRightIcon,
-  TextBoldIcon,
-  TextItalicIcon,
-  TextUnderlineIcon,
-  TrashIcon,
-  UndoIcon,
-} from "@healing-icons/react"
+import ArchiveIcon from "@healing-icons/react/outline/archive"
+import BulletListIcon from "@healing-icons/react/outline/bullet-list"
+import CodeIcon from "@healing-icons/react/outline/code"
+import DownloadIcon from "@healing-icons/react/outline/download"
+import LinkIcon from "@healing-icons/react/outline/link"
+import OrderedListIcon from "@healing-icons/react/outline/ordered-list"
+import QuoteIcon from "@healing-icons/react/outline/quote"
+import RedoIcon from "@healing-icons/react/outline/redo"
+import TextAlignCenterIcon from "@healing-icons/react/outline/text-align-center"
+import TextAlignLeftIcon from "@healing-icons/react/outline/text-align-left"
+import TextAlignRightIcon from "@healing-icons/react/outline/text-align-right"
+import TextBoldIcon from "@healing-icons/react/outline/text-bold"
+import TextItalicIcon from "@healing-icons/react/outline/text-italic"
+import TextUnderlineIcon from "@healing-icons/react/outline/text-underline"
+import TrashIcon from "@healing-icons/react/outline/trash"
+import UndoIcon from "@healing-icons/react/outline/undo"
 
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
@@ -48,7 +46,9 @@ const BULK = [
   ["Xoá", <TrashIcon key="i" />],
 ] as const
 
-const CODE = `import { LinkIcon, TextBoldIcon, TextItalicIcon } from "@healing-icons/react"
+const CODE = `import LinkIcon from "@healing-icons/react/outline/link"
+import TextBoldIcon from "@healing-icons/react/outline/text-bold"
+import TextItalicIcon from "@healing-icons/react/outline/text-italic"
 import {
   Toolbar,
   ToolbarButton,

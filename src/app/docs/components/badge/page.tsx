@@ -1,11 +1,9 @@
 import type { Metadata } from "next"
-import {
-  ArrowRightIcon,
-  ArrowUpIcon,
-  GlobeIcon,
-  StarIcon,
-  UserIcon,
-} from "@healing-icons/react"
+import ArrowRightIcon from "@healing-icons/react/outline/arrow-right"
+import ArrowUpIcon from "@healing-icons/react/outline/arrow-up"
+import GlobeIcon from "@healing-icons/react/outline/globe"
+import StarIcon from "@healing-icons/react/outline/star"
+import UserIcon from "@healing-icons/react/outline/user"
 
 import { BadgeRemoveDemo } from "@/components/BadgeRemoveDemo"
 import { BadgeFamilyComparison } from "@/components/BadgeFamilyComparison"
@@ -42,7 +40,8 @@ const PROPS = [
   ["accessibleLabel", "string: bắt buộc khi chỉ có icon", "không có"],
 ] as const
 
-const CODE = `import { ArrowUpIcon, StarIcon } from "@healing-icons/react"
+const CODE = `import ArrowUpIcon from "@healing-icons/react/outline/arrow-up"
+import StarIcon from "@healing-icons/react/outline/star"
 import { Badge } from "@/components/ui/badge"
 
 <Badge color="success" dot>

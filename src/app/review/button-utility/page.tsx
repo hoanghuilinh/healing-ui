@@ -1,6 +1,6 @@
 "use client"
 
-import { PlusIcon } from "@healing-icons/react"
+import PlusIcon from "@healing-icons/react/outline/plus"
 
 import { ButtonUtility, type ButtonUtilityHierarchy, type ButtonUtilitySize } from "@/registry/healing/ui/button-utility"
 

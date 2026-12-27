@@ -1,6 +1,8 @@
 import type { Metadata } from "next"
 import NextLink from "next/link"
-import { ArrowUpRightIcon, ChevronRightIcon, PencilIcon } from "@healing-icons/react"
+import ArrowUpRightIcon from "@healing-icons/react/outline/arrow-up-right"
+import ChevronRightIcon from "@healing-icons/react/outline/chevron-right"
+import PencilIcon from "@healing-icons/react/outline/pencil"
 
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"

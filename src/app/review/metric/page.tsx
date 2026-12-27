@@ -1,6 +1,6 @@
 "use client"
 
-import { ChartLineIcon } from "@healing-icons/react"
+import ChartLineIcon from "@healing-icons/react/outline/chart-line"
 
 import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"
 import { Metric, MetricTrend } from "@/registry/healing/ui/metric"

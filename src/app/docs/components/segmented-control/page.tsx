@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
-import { BulletListIcon, Grid2Icon } from "@healing-icons/react"
+import BulletListIcon from "@healing-icons/react/outline/bullet-list"
+import Grid2Icon from "@healing-icons/react/outline/grid-2"
 
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"

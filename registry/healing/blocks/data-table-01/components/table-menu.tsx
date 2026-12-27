@@ -1,4 +1,5 @@
-import { DotsVerticalIcon, RefreshIcon } from "@healing-icons/react"
+import DotsVerticalIcon from "@healing-icons/react/outline/dots-vertical"
+import RefreshIcon from "@healing-icons/react/outline/refresh"
 
 import { PAGE_SIZES } from "@/registry/healing/blocks/data-table-01/components/table-pagination"
 import type { DataTableState } from "@/registry/healing/blocks/data-table-01/components/use-data-table"

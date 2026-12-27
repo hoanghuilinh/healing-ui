@@ -1,5 +1,8 @@
 import type { Metadata } from "next"
-import { FlagIcon, RocketIcon, UserIcon, UsersPlusIcon } from "@healing-icons/react"
+import FlagIcon from "@healing-icons/react/outline/flag"
+import RocketIcon from "@healing-icons/react/outline/rocket"
+import UserIcon from "@healing-icons/react/outline/user"
+import UsersPlusIcon from "@healing-icons/react/outline/users-plus"
 
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"

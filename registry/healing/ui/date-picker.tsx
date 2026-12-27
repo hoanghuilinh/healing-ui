@@ -2,7 +2,8 @@
 
 import * as React from "react"
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
-import { CalendarIcon, ClockIcon } from "@healing-icons/react"
+import CalendarIcon from "@healing-icons/react/outline/calendar"
+import ClockIcon from "@healing-icons/react/outline/clock"
 
 import { FieldOwner, type FieldLink } from "@/registry/healing/lib/field-scope"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"

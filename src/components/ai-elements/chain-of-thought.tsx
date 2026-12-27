@@ -1,9 +1,7 @@
-import {
-  CheckListIcon,
-  GlobeIcon,
-  MagnifierIcon,
-  SquareTerminalIcon,
-} from "@healing-icons/react"
+import CheckListIcon from "@healing-icons/react/outline/check-list"
+import GlobeIcon from "@healing-icons/react/outline/globe"
+import MagnifierIcon from "@healing-icons/react/outline/magnifier"
+import SquareTerminalIcon from "@healing-icons/react/outline/square-terminal"
 import { Badge } from "@/registry/healing/ui/badge"
 import { CodeBlock } from "@/registry/healing/ui/code-block"
 import {

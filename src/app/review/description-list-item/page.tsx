@@ -1,6 +1,6 @@
 "use client"
 
-import { CopyIcon } from "@healing-icons/react"
+import CopyIcon from "@healing-icons/react/outline/copy"
 
 import { ButtonUtility } from "@/registry/healing/ui/button-utility"
 import { DescriptionList, DescriptionListItem, type DescriptionListLayout, type DescriptionListSize } from "@/registry/healing/ui/description-list"

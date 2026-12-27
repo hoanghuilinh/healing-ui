@@ -1,7 +1,12 @@
 "use client"
 
 import * as React from "react"
-import { CalendarIcon, CircleCheckIcon, FlagIcon, TagIcon, UserIcon, PlusIcon } from "@healing-icons/react"
+import CalendarIcon from "@healing-icons/react/outline/calendar"
+import CircleCheckIcon from "@healing-icons/react/outline/circle-check"
+import FlagIcon from "@healing-icons/react/outline/flag"
+import TagIcon from "@healing-icons/react/outline/tag"
+import UserIcon from "@healing-icons/react/outline/user"
+import PlusIcon from "@healing-icons/react/outline/plus"
 
 import { Avatar, AvatarFallback } from "@/registry/healing/ui/avatar"
 import { Badge } from "@/registry/healing/ui/badge"

@@ -1,5 +1,9 @@
 import type { Metadata } from "next"
-import { CircleCheckIcon, CreditCardIcon, BoxAlertIcon, PenWritingIcon, TruckIcon } from "@healing-icons/react"
+import CircleCheckIcon from "@healing-icons/react/outline/circle-check"
+import CreditCardIcon from "@healing-icons/react/outline/credit-card"
+import BoxAlertIcon from "@healing-icons/react/outline/box-alert"
+import PenWritingIcon from "@healing-icons/react/outline/pen-writing"
+import TruckIcon from "@healing-icons/react/outline/truck"
 
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"

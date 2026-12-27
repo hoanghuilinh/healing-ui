@@ -1,6 +1,6 @@
 "use client"
 
-import { PlusIcon } from "@healing-icons/react"
+import PlusIcon from "@healing-icons/react/outline/plus"
 
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue, type SelectSize } from "@/registry/healing/ui/select"
 

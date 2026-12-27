@@ -1,5 +1,5 @@
 import * as React from "react"
-import { ExternalLinkIcon } from "@healing-icons/react"
+import ExternalLinkIcon from "@healing-icons/react/outline/external-link"
 
 import { asWritten, SHARE_ROW } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"

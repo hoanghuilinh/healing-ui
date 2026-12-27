@@ -155,7 +155,7 @@ async function passFocusOn(
 
   // Đọc lại từ trang lúc này: chỗ vừa trống có thể đã có nội dung mới (danh sách tải thêm, bước kế tiếp).
   const now = tabbable(scope)
-  const prev = before.find((el) => scope.contains(el) && isStop(el))
+  const prev = before.find(isStop)
   const next = now.slice(prev ? now.indexOf(prev) + 1 : 0).find(isStop)
   const near = [next, prev].filter((el) => el && inView(el))
   // Cùng danh sách, cùng khung với nút vừa mất thì được chọn trước; không có mới tìm ra khung ngoài.

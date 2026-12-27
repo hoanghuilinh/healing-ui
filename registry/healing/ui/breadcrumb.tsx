@@ -3,7 +3,10 @@
 import * as React from "react"
 import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
-import { ChevronExpandYIcon, ChevronLeftIcon, ChevronRightIcon, DotsIcon } from "@healing-icons/react"
+import ChevronExpandYIcon from "@healing-icons/react/outline/chevron-expand-y"
+import ChevronLeftIcon from "@healing-icons/react/outline/chevron-left"
+import ChevronRightIcon from "@healing-icons/react/outline/chevron-right"
+import DotsIcon from "@healing-icons/react/outline/dots"
 
 import { InlineText, ONE_LINE } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"

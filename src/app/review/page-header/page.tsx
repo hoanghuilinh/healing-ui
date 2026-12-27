@@ -1,4 +1,5 @@
-import { ArrowLeftIcon, MagnifierIcon } from "@healing-icons/react"
+import ArrowLeftIcon from "@healing-icons/react/outline/arrow-left"
+import MagnifierIcon from "@healing-icons/react/outline/magnifier"
 
 import {
   Avatar,

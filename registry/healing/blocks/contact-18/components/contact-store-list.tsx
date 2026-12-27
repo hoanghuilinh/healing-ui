@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { MapPinIcon } from "@healing-icons/react"
+import MapPinIcon from "@healing-icons/react/outline/map-pin"
 
 import { cn } from "@/registry/healing/lib/utils"
 

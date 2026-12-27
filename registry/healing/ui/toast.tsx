@@ -1,14 +1,17 @@
 "use client"
 
 import * as React from "react"
-import {
-  CircleCheckIcon as CircleCheckFillIcon,
-  CircleInfoIcon as CircleInfoFillIcon,
-  CircleWarningIcon as CircleWarningFillIcon,
-  Sparkle2Icon as Sparkle2FillIcon,
-  TriangleWarningIcon as TriangleWarningFillIcon,
-} from "@healing-icons/react/fill"
-import { CircleCheckIcon, CircleInfoIcon, CircleWarningIcon, CloudUploadIcon, CubeIcon, XmarkIcon } from "@healing-icons/react"
+import CircleCheckFillIcon from "@healing-icons/react/fill/circle-check"
+import CircleInfoFillIcon from "@healing-icons/react/fill/circle-info"
+import CircleWarningFillIcon from "@healing-icons/react/fill/circle-warning"
+import Sparkle2FillIcon from "@healing-icons/react/fill/sparkle-2"
+import TriangleWarningFillIcon from "@healing-icons/react/fill/triangle-warning"
+import CircleCheckIcon from "@healing-icons/react/outline/circle-check"
+import CircleInfoIcon from "@healing-icons/react/outline/circle-info"
+import CircleWarningIcon from "@healing-icons/react/outline/circle-warning"
+import CloudUploadIcon from "@healing-icons/react/outline/cloud-upload"
+import CubeIcon from "@healing-icons/react/outline/cube"
+import XmarkIcon from "@healing-icons/react/outline/xmark"
 import { Toaster as Sonner, toast as sonnerToast, type ExternalToast, type ToasterProps as SonnerProps } from "sonner"
 
 import { localePercent } from "@/registry/healing/lib/digits"

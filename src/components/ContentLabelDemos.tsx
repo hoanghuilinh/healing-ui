@@ -1,7 +1,10 @@
 "use client"
 
 import * as React from "react"
-import { BellIcon, GlobeIcon, LayersIcon, LockIcon } from "@healing-icons/react"
+import BellIcon from "@healing-icons/react/outline/bell"
+import GlobeIcon from "@healing-icons/react/outline/globe"
+import LayersIcon from "@healing-icons/react/outline/layers"
+import LockIcon from "@healing-icons/react/outline/lock"
 
 import { Badge } from "@/registry/healing/ui/badge"
 import { ContentLabel } from "@/registry/healing/ui/content-label"

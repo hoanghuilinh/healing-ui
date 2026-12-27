@@ -1,6 +1,10 @@
 import type { Metadata } from "next"
-import { CircleCheckIcon, CircleInfoIcon, RocketIcon, SparkleIcon, TriangleWarningIcon } from "@healing-icons/react"
-import { CircleCheckIcon as CircleCheckFillIcon } from "@healing-icons/react/fill"
+import CircleCheckIcon from "@healing-icons/react/outline/circle-check"
+import CircleInfoIcon from "@healing-icons/react/outline/circle-info"
+import RocketIcon from "@healing-icons/react/outline/rocket"
+import SparkleIcon from "@healing-icons/react/outline/sparkle"
+import TriangleWarningIcon from "@healing-icons/react/outline/triangle-warning"
+import CircleCheckFillIcon from "@healing-icons/react/fill/circle-check"
 
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
@@ -35,7 +39,7 @@ const PROPS = [
   ["gradientMask", "type gradient: vòng ngoài mờ dần ở mép", "true"],
 ] as const
 
-const CODE = `import { TriangleWarningIcon } from "@healing-icons/react"
+const CODE = `import TriangleWarningIcon from "@healing-icons/react/outline/triangle-warning"
 import { FeaturedIcon } from "@/components/ui/featured-icon"
 
 <FeaturedIcon color="warning">

@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { UserIcon } from "@healing-icons/react"
+import UserIcon from "@healing-icons/react/outline/user"
 
 import { Dot } from "@/registry/healing/ui/dot"
 import { Field, FieldLabel } from "@/registry/healing/ui/field"

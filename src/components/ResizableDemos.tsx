@@ -1,7 +1,8 @@
 "use client"
 
 import * as React from "react"
-import { SidebarLeftHideIcon, SidebarLeftShowIcon } from "@healing-icons/react"
+import SidebarLeftHideIcon from "@healing-icons/react/outline/sidebar-left-hide"
+import SidebarLeftShowIcon from "@healing-icons/react/outline/sidebar-left-show"
 
 import { ButtonUtility } from "@/registry/healing/ui/button-utility"
 import {

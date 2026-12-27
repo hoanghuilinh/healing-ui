@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { FileIcon } from "@healing-icons/react"
+import FileIcon from "@healing-icons/react/outline/file"
 
 import { AssistantMessage } from "@/registry/healing/ui/assistant-message"
 import { Attachment } from "@/registry/healing/ui/attachment"

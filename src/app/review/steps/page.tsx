@@ -1,6 +1,8 @@
 "use client"
 
-import { FlagIcon, SparkleIcon, UserIcon } from "@healing-icons/react"
+import FlagIcon from "@healing-icons/react/outline/flag"
+import SparkleIcon from "@healing-icons/react/outline/sparkle"
+import UserIcon from "@healing-icons/react/outline/user"
 
 import { Step, Steps, type StepsIndicator, type StepsLayout, type StepsSize } from "@/registry/healing/ui/steps"
 

@@ -1,16 +1,14 @@
 "use client"
 
 import * as React from "react"
-import {
-  ArrowLeftIcon,
-  ArrowRightIcon,
-  CheckIcon,
-  ChevronDownIcon,
-  CubeIcon,
-  PenWritingIcon,
-  RefreshIcon,
-  StarIcon,
-} from "@healing-icons/react"
+import ArrowLeftIcon from "@healing-icons/react/outline/arrow-left"
+import ArrowRightIcon from "@healing-icons/react/outline/arrow-right"
+import CheckIcon from "@healing-icons/react/outline/check"
+import ChevronDownIcon from "@healing-icons/react/outline/chevron-down"
+import CubeIcon from "@healing-icons/react/outline/cube"
+import PenWritingIcon from "@healing-icons/react/outline/pen-writing"
+import RefreshIcon from "@healing-icons/react/outline/refresh"
+import StarIcon from "@healing-icons/react/outline/star"
 
 import { Button } from "@/registry/healing/ui/button"
 import {

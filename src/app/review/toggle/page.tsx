@@ -1,4 +1,4 @@
-import { TextBoldIcon } from "@healing-icons/react"
+import TextBoldIcon from "@healing-icons/react/outline/text-bold"
 
 import { Toggle, type ToggleSize } from "@/registry/healing/ui/toggle"
 

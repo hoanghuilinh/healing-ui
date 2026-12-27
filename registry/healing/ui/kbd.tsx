@@ -1,7 +1,10 @@
 "use client"
 
 import * as React from "react"
-import { ArrowDownIcon, ArrowLeftIcon, ArrowRightIcon, ArrowUpIcon } from "@healing-icons/react"
+import ArrowDownIcon from "@healing-icons/react/outline/arrow-down"
+import ArrowLeftIcon from "@healing-icons/react/outline/arrow-left"
+import ArrowRightIcon from "@healing-icons/react/outline/arrow-right"
+import ArrowUpIcon from "@healing-icons/react/outline/arrow-up"
 import { cva } from "class-variance-authority"
 
 import { useLabels } from "@/registry/healing/lib/labels"

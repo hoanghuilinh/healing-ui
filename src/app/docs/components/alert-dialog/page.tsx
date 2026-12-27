@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
-import { FloppyDiskIcon, TrashIcon } from "@healing-icons/react"
+import FloppyDiskIcon from "@healing-icons/react/outline/floppy-disk"
+import TrashIcon from "@healing-icons/react/outline/trash"
 
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"

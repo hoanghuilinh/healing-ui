@@ -1,5 +1,12 @@
 import type { Metadata } from "next"
-import { BellIcon, ChevronRightIcon, GearIcon, GlobeIcon, LockIcon, PencilIcon, TrashIcon, UserIcon } from "@healing-icons/react"
+import BellIcon from "@healing-icons/react/outline/bell"
+import ChevronRightIcon from "@healing-icons/react/outline/chevron-right"
+import GearIcon from "@healing-icons/react/outline/gear"
+import GlobeIcon from "@healing-icons/react/outline/globe"
+import LockIcon from "@healing-icons/react/outline/lock"
+import PencilIcon from "@healing-icons/react/outline/pencil"
+import TrashIcon from "@healing-icons/react/outline/trash"
+import UserIcon from "@healing-icons/react/outline/user"
 
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
@@ -42,7 +49,8 @@ const PROPS_PARTS = [
   ["ListItemActions", "phần cuối: chevron, Icon button, Switch, Badge", ""],
 ] as const
 
-const CODE = `import { ChevronRightIcon, GlobeIcon } from "@healing-icons/react"
+const CODE = `import ChevronRightIcon from "@healing-icons/react/outline/chevron-right"
+import GlobeIcon from "@healing-icons/react/outline/globe"
 import {
   List,
   ListItem,

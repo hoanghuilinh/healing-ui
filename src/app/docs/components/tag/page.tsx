@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
-import { HashtagIcon, TagIcon } from "@healing-icons/react"
+import HashtagIcon from "@healing-icons/react/outline/hashtag"
+import TagIcon from "@healing-icons/react/outline/tag"
 
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"

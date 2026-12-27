@@ -1,7 +1,11 @@
 "use client"
 
 import * as React from "react"
-import { BellIcon, ChatBubbleIcon, HouseIcon, MagnifierIcon, PlusIcon } from "@healing-icons/react"
+import BellIcon from "@healing-icons/react/outline/bell"
+import ChatBubbleIcon from "@healing-icons/react/outline/chat-bubble"
+import HouseIcon from "@healing-icons/react/outline/house"
+import MagnifierIcon from "@healing-icons/react/outline/magnifier"
+import PlusIcon from "@healing-icons/react/outline/plus"
 
 import { Fab } from "@/registry/healing/ui/fab"
 import { TabBar, TabBarItem, type TabBarProps } from "@/registry/healing/ui/tab-bar"

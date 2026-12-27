@@ -1,13 +1,11 @@
 "use client"
 
 import * as React from "react"
-import {
-  ArrowRotateAnticlockwiseIcon,
-  CheckIcon,
-  CopyIcon,
-  ThumbsDownIcon,
-  ThumbsUpIcon,
-} from "@healing-icons/react"
+import ArrowRotateAnticlockwiseIcon from "@healing-icons/react/outline/arrow-rotate-anticlockwise"
+import CheckIcon from "@healing-icons/react/outline/check"
+import CopyIcon from "@healing-icons/react/outline/copy"
+import ThumbsDownIcon from "@healing-icons/react/outline/thumbs-down"
+import ThumbsUpIcon from "@healing-icons/react/outline/thumbs-up"
 
 import type { Turn } from "@/registry/healing/blocks/assistant-01/components/use-assistant"
 import { cn } from "@/registry/healing/lib/utils"

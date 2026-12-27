@@ -1,13 +1,11 @@
 "use client"
 
 import * as React from "react"
-import {
-  ArrowDownIcon,
-  ArrowUpIcon,
-  ChartColumnIcon,
-  MagnifierSlashIcon,
-  TriangleWarningIcon,
-} from "@healing-icons/react"
+import ArrowDownIcon from "@healing-icons/react/outline/arrow-down"
+import ArrowUpIcon from "@healing-icons/react/outline/arrow-up"
+import ChartColumnIcon from "@healing-icons/react/outline/chart-column"
+import MagnifierSlashIcon from "@healing-icons/react/outline/magnifier-slash"
+import TriangleWarningIcon from "@healing-icons/react/outline/triangle-warning"
 
 import { asWritten } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"

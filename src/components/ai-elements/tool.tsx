@@ -1,4 +1,5 @@
-import { SquareTerminalIcon, WrenchIcon } from "@healing-icons/react"
+import SquareTerminalIcon from "@healing-icons/react/outline/square-terminal"
+import WrenchIcon from "@healing-icons/react/outline/wrench"
 import { CodeBlock } from "@/registry/healing/ui/code-block"
 import {
   Trace,

@@ -1,5 +1,6 @@
 import * as React from "react"
-import { ArrowRightIcon, AsteriskIcon } from "@healing-icons/react"
+import ArrowRightIcon from "@healing-icons/react/outline/arrow-right"
+import AsteriskIcon from "@healing-icons/react/outline/asterisk"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { LaptopMockup } from "@/registry/healing/blocks/features-11/components/laptop-mockup"
@@ -324,6 +325,7 @@ const UPDATES = [
   },
 ]
 
+// Video mẫu chỉ có trên website Healing UI: thay src, poster bằng video của bạn.
 function Video() {
   return (
     <VideoPlayer

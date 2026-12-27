@@ -1,4 +1,7 @@
-import { CloneIcon, CreditCardIcon, EyeIcon, MagnifierIcon } from "@healing-icons/react"
+import CloneIcon from "@healing-icons/react/outline/clone"
+import CreditCardIcon from "@healing-icons/react/outline/credit-card"
+import EyeIcon from "@healing-icons/react/outline/eye"
+import MagnifierIcon from "@healing-icons/react/outline/magnifier"
 
 import {
   InputGroup,

@@ -1,6 +1,10 @@
 "use client"
 
-import { CopyIcon, FaceSmileIcon, RefreshAnticlockwiseIcon, SparkleIcon, ThumbsUpIcon } from "@healing-icons/react"
+import CopyIcon from "@healing-icons/react/outline/copy"
+import FaceSmileIcon from "@healing-icons/react/outline/face-smile"
+import RefreshAnticlockwiseIcon from "@healing-icons/react/outline/refresh-anticlockwise"
+import SparkleIcon from "@healing-icons/react/outline/sparkle"
+import ThumbsUpIcon from "@healing-icons/react/outline/thumbs-up"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/registry/healing/ui/avatar"
 import { BubbleReaction, BubbleReactions } from "@/registry/healing/ui/bubble"

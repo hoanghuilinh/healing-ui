@@ -1,4 +1,4 @@
-import { AsteriskIcon } from "@healing-icons/react"
+import AsteriskIcon from "@healing-icons/react/outline/asterisk"
 
 import { HOME_PATH } from "@/registry/healing/blocks/sidebar-01/components/nav-items"
 import { cn } from "@/registry/healing/lib/utils"

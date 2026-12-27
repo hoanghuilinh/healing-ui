@@ -1,6 +1,6 @@
 "use client"
 
-import { ThumbsUpIcon } from "@healing-icons/react"
+import ThumbsUpIcon from "@healing-icons/react/outline/thumbs-up"
 
 import { Bubble, BubbleReaction } from "@/registry/healing/ui/bubble"
 

@@ -1,4 +1,4 @@
-import { ChevronExpandYIcon } from "@healing-icons/react"
+import ChevronExpandYIcon from "@healing-icons/react/outline/chevron-expand-y"
 
 import type {
   DataTableState,

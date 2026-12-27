@@ -1,6 +1,7 @@
 "use client"
 
-import { CookieIcon, Sparkle3Icon } from "@healing-icons/react"
+import CookieIcon from "@healing-icons/react/outline/cookie"
+import Sparkle3Icon from "@healing-icons/react/outline/sparkle-3"
 
 import { PromoBanner } from "@/registry/healing/blocks/promo-banner-01/components/promo-banner"
 import { Button } from "@/registry/healing/ui/button"

@@ -1,16 +1,14 @@
 "use client"
 
-import {
-  BellIcon,
-  ChartColumnIcon,
-  ChartPieIcon,
-  CircleQuestionIcon,
-  DotsVerticalIcon,
-  GearIcon,
-  House2Icon,
-  LayoutSidebarIcon,
-  MagnifierIcon,
-} from "@healing-icons/react"
+import BellIcon from "@healing-icons/react/outline/bell"
+import ChartColumnIcon from "@healing-icons/react/outline/chart-column"
+import ChartPieIcon from "@healing-icons/react/outline/chart-pie"
+import CircleQuestionIcon from "@healing-icons/react/outline/circle-question"
+import DotsVerticalIcon from "@healing-icons/react/outline/dots-vertical"
+import GearIcon from "@healing-icons/react/outline/gear"
+import House2Icon from "@healing-icons/react/outline/house-2"
+import LayoutSidebarIcon from "@healing-icons/react/outline/layout-sidebar"
+import MagnifierIcon from "@healing-icons/react/outline/magnifier"
 
 import type { PageAction } from "@/registry/healing/blocks/app-shell-01/components/page-actions"
 import { useSearchTrigger } from "@/registry/healing/blocks/sidebar-01/components/app-search"

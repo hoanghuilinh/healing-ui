@@ -1,4 +1,4 @@
-import { FileContentIcon } from "@healing-icons/react"
+import FileContentIcon from "@healing-icons/react/outline/file-content"
 import type { Metadata } from "next"
 
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"

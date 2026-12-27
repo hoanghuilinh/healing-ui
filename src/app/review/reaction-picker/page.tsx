@@ -1,6 +1,11 @@
 "use client"
 
-import { FaceLaughingIcon, FaceSadIcon, FireIcon, HeartIcon, PartyIcon, ThumbsUpIcon } from "@healing-icons/react"
+import FaceLaughingIcon from "@healing-icons/react/outline/face-laughing"
+import FaceSadIcon from "@healing-icons/react/outline/face-sad"
+import FireIcon from "@healing-icons/react/outline/fire"
+import HeartIcon from "@healing-icons/react/outline/heart"
+import PartyIcon from "@healing-icons/react/outline/party"
+import ThumbsUpIcon from "@healing-icons/react/outline/thumbs-up"
 
 import { BubbleReactionPicker, BubbleReactionPickerItem } from "@/registry/healing/ui/bubble"
 

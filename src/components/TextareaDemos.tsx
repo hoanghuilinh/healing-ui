@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { PaperPlaneIcon } from "@healing-icons/react"
+import PaperPlaneIcon from "@healing-icons/react/outline/paper-plane"
 
 import { Field, FieldDescription, FieldError, FieldLabel } from "@/registry/healing/ui/field"
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupText, InputGroupTextarea } from "@/registry/healing/ui/input-group"

@@ -3,7 +3,9 @@
 import * as React from "react"
 import { useDirection } from "@base-ui/react/direction-provider"
 import { Drawer as DrawerPrimitive } from "@base-ui/react/drawer"
-import { CheckIcon, ChevronLeftIcon, ChevronRightIcon } from "@healing-icons/react"
+import CheckIcon from "@healing-icons/react/outline/check"
+import ChevronLeftIcon from "@healing-icons/react/outline/chevron-left"
+import ChevronRightIcon from "@healing-icons/react/outline/chevron-right"
 
 import { asWritten, InlineText } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"

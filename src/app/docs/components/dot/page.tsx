@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { BellIcon } from "@healing-icons/react"
+import BellIcon from "@healing-icons/react/outline/bell"
 
 import { BadgeFamilyComparison } from "@/components/BadgeFamilyComparison"
 import { ComponentDoc } from "@/components/ComponentDoc"

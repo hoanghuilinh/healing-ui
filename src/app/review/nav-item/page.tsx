@@ -1,6 +1,7 @@
 "use client"
 
-import { ChevronDownIcon, PlusIcon } from "@healing-icons/react"
+import ChevronDownIcon from "@healing-icons/react/outline/chevron-down"
+import PlusIcon from "@healing-icons/react/outline/plus"
 
 import { SidebarMenuBadge, SidebarMenuButton, SidebarProvider } from "@/registry/healing/ui/sidebar"
 

@@ -1,10 +1,8 @@
-import {
-  EnvelopeIcon,
-  GlobeIcon,
-  HandshakeIcon,
-  MagnifierIcon,
-  Users2Icon,
-} from "@healing-icons/react"
+import EnvelopeIcon from "@healing-icons/react/outline/envelope"
+import GlobeIcon from "@healing-icons/react/outline/globe"
+import HandshakeIcon from "@healing-icons/react/outline/handshake"
+import MagnifierIcon from "@healing-icons/react/outline/magnifier"
+import Users2Icon from "@healing-icons/react/outline/users-2"
 
 import { BarList, type BarListProps } from "@/registry/healing/ui/bar-list"
 import {

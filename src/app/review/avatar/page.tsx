@@ -1,4 +1,4 @@
-import { BadgeCheckIcon } from "@healing-icons/react/fill"
+import BadgeCheckIcon from "@healing-icons/react/fill/badge-check"
 
 import {
   Avatar,

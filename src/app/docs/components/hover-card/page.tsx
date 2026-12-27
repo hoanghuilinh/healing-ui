@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { CalendarIcon } from "@healing-icons/react"
+import CalendarIcon from "@healing-icons/react/outline/calendar"
 
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"

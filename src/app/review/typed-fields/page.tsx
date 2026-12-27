@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { MagnifierIcon } from "@healing-icons/react"
+import MagnifierIcon from "@healing-icons/react/outline/magnifier"
 
 import { SAMPLE } from "@/lib/color-samples"
 import { ColorInput } from "@/registry/healing/ui/color-input"

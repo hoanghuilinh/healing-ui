@@ -2,7 +2,9 @@
 
 import * as React from "react"
 import { createPortal } from "react-dom"
-import { CircleQuestionIcon, DotsIcon, TrashIcon } from "@healing-icons/react"
+import CircleQuestionIcon from "@healing-icons/react/outline/circle-question"
+import DotsIcon from "@healing-icons/react/outline/dots"
+import TrashIcon from "@healing-icons/react/outline/trash"
 
 import { Button } from "@/registry/healing/ui/button"
 import {

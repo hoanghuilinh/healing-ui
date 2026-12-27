@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { Tabs } from "@base-ui/react/tabs"
-import { ArrowRightIcon } from "@healing-icons/react"
+import ArrowRightIcon from "@healing-icons/react/outline/arrow-right"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { Link } from "@/registry/healing/ui/link"

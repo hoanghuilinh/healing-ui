@@ -1,5 +1,10 @@
 import type { Metadata } from "next"
-import { ArrowLeftIcon, ArrowRightIcon, ChevronDownIcon, CopyIcon, PencilIcon, ShareRightIcon } from "@healing-icons/react"
+import ArrowLeftIcon from "@healing-icons/react/outline/arrow-left"
+import ArrowRightIcon from "@healing-icons/react/outline/arrow-right"
+import ChevronDownIcon from "@healing-icons/react/outline/chevron-down"
+import CopyIcon from "@healing-icons/react/outline/copy"
+import PencilIcon from "@healing-icons/react/outline/pencil"
+import ShareRightIcon from "@healing-icons/react/outline/share-right"
 
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"

@@ -1,13 +1,11 @@
 import type { Metadata } from "next"
-import {
-  GridIcon,
-  TextAlignCenterIcon,
-  TextAlignLeftIcon,
-  TextAlignRightIcon,
-  TextBoldIcon,
-  TextItalicIcon,
-  TextUnderlineIcon,
-} from "@healing-icons/react"
+import GridIcon from "@healing-icons/react/outline/grid"
+import TextAlignCenterIcon from "@healing-icons/react/outline/text-align-center"
+import TextAlignLeftIcon from "@healing-icons/react/outline/text-align-left"
+import TextAlignRightIcon from "@healing-icons/react/outline/text-align-right"
+import TextBoldIcon from "@healing-icons/react/outline/text-bold"
+import TextItalicIcon from "@healing-icons/react/outline/text-italic"
+import TextUnderlineIcon from "@healing-icons/react/outline/text-underline"
 
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
@@ -39,11 +37,9 @@ const ITEM_PROPS = [
   ["disabled", "boolean: khoá một nút", "false"],
 ] as const
 
-const CODE = `import {
-  TextAlignCenterIcon,
-  TextAlignLeftIcon,
-  TextAlignRightIcon,
-} from "@healing-icons/react"
+const CODE = `import TextAlignCenterIcon from "@healing-icons/react/outline/text-align-center"
+import TextAlignLeftIcon from "@healing-icons/react/outline/text-align-left"
+import TextAlignRightIcon from "@healing-icons/react/outline/text-align-right"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 
 <ToggleGroup aria-label="Căn lề" defaultValue={["left"]}>

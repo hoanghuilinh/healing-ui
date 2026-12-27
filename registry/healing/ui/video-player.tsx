@@ -1,18 +1,16 @@
 "use client"
 
 import * as React from "react"
-import {
-  AirplayIcon,
-  ArrowsExpandDiagonalIcon,
-  ArrowsReduceDiagonalIcon,
-  ClosedCaptionsIcon,
-  MediaPauseIcon,
-  MediaPlayIcon,
-  VolumeDownIcon,
-  VolumeUpIcon,
-  VolumeXmarkIcon,
-} from "@healing-icons/react/fill"
-import { ClosedCaptionsIcon as ClosedCaptionsOutlineIcon } from "@healing-icons/react"
+import AirplayIcon from "@healing-icons/react/fill/airplay"
+import ArrowsExpandDiagonalIcon from "@healing-icons/react/fill/arrows-expand-diagonal"
+import ArrowsReduceDiagonalIcon from "@healing-icons/react/fill/arrows-reduce-diagonal"
+import ClosedCaptionsIcon from "@healing-icons/react/fill/closed-captions"
+import MediaPauseIcon from "@healing-icons/react/fill/media-pause"
+import MediaPlayIcon from "@healing-icons/react/fill/media-play"
+import VolumeDownIcon from "@healing-icons/react/fill/volume-down"
+import VolumeUpIcon from "@healing-icons/react/fill/volume-up"
+import VolumeXmarkIcon from "@healing-icons/react/fill/volume-xmark"
+import ClosedCaptionsOutlineIcon from "@healing-icons/react/outline/closed-captions"
 
 import { localeDigits, localePercent, withLocaleDigits } from "@/registry/healing/lib/digits"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"

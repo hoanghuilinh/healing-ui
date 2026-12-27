@@ -1,6 +1,6 @@
 "use client"
 
-import { ArrowsExpandDiagonalIcon } from "@healing-icons/react"
+import ArrowsExpandDiagonalIcon from "@healing-icons/react/outline/arrows-expand-diagonal"
 
 import { CodeBlock, CodeBlockTabs } from "@/registry/healing/ui/code-block"
 import { IconButton } from "@/registry/healing/ui/icon-button"

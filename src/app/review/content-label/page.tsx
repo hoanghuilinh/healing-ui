@@ -1,6 +1,6 @@
 "use client"
 
-import { PlusIcon } from "@healing-icons/react"
+import PlusIcon from "@healing-icons/react/outline/plus"
 
 import { ContentLabel } from "@/registry/healing/ui/content-label"
 import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"

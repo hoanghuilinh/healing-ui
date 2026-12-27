@@ -1,9 +1,7 @@
-import {
-  ExportIcon,
-  MagnifierIcon,
-  PlusIcon,
-  UserPlusIcon,
-} from "@healing-icons/react"
+import ExportIcon from "@healing-icons/react/outline/export"
+import MagnifierIcon from "@healing-icons/react/outline/magnifier"
+import PlusIcon from "@healing-icons/react/outline/plus"
+import UserPlusIcon from "@healing-icons/react/outline/user-plus"
 
 import { AppShell } from "@/registry/healing/blocks/app-shell-01/components/app-shell"
 import { Button } from "@/registry/healing/ui/button"

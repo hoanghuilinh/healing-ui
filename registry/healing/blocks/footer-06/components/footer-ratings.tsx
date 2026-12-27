@@ -1,6 +1,6 @@
 import * as React from "react"
-import { AsteriskIcon } from "@healing-icons/react"
-import { StarIcon } from "@healing-icons/react/fill"
+import AsteriskIcon from "@healing-icons/react/outline/asterisk"
+import StarIcon from "@healing-icons/react/fill/star"
 
 import { FooterWreath } from "@/registry/healing/blocks/footer-06/components/footer-wreath"
 import { cn } from "@/registry/healing/lib/utils"

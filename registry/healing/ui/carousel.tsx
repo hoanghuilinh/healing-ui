@@ -1,14 +1,12 @@
 "use client"
 
 import * as React from "react"
-import {
-  ChevronDownIcon,
-  ChevronLeftIcon,
-  ChevronRightIcon,
-  ChevronUpIcon,
-  MediaPauseIcon,
-  MediaPlayIcon,
-} from "@healing-icons/react"
+import ChevronDownIcon from "@healing-icons/react/outline/chevron-down"
+import ChevronLeftIcon from "@healing-icons/react/outline/chevron-left"
+import ChevronRightIcon from "@healing-icons/react/outline/chevron-right"
+import ChevronUpIcon from "@healing-icons/react/outline/chevron-up"
+import MediaPauseIcon from "@healing-icons/react/outline/media-pause"
+import MediaPlayIcon from "@healing-icons/react/outline/media-play"
 
 import { useLabels } from "@/registry/healing/lib/labels"
 import { smoothScroll, useReducedMotion } from "@/registry/healing/lib/media-query"

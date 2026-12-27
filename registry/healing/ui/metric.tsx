@@ -1,13 +1,11 @@
 import * as React from "react"
-import {
-  ArrowDownIcon,
-  ArrowDownRightIcon,
-  ArrowRightIcon,
-  ArrowTrendDownIcon,
-  ArrowTrendUpIcon,
-  ArrowUpIcon,
-  ArrowUpRightIcon,
-} from "@healing-icons/react"
+import ArrowDownIcon from "@healing-icons/react/outline/arrow-down"
+import ArrowDownRightIcon from "@healing-icons/react/outline/arrow-down-right"
+import ArrowRightIcon from "@healing-icons/react/outline/arrow-right"
+import ArrowTrendDownIcon from "@healing-icons/react/outline/arrow-trend-down"
+import ArrowTrendUpIcon from "@healing-icons/react/outline/arrow-trend-up"
+import ArrowUpIcon from "@healing-icons/react/outline/arrow-up"
+import ArrowUpRightIcon from "@healing-icons/react/outline/arrow-up-right"
 
 import { asWritten } from "@/registry/healing/lib/inline-text"
 import { LabelText } from "@/registry/healing/lib/labels"

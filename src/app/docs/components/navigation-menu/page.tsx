@@ -1,16 +1,14 @@
 import type { Metadata } from "next"
-import {
-  BookIcon,
-  ChartBarIcon,
-  CodeIcon,
-  CubeIcon,
-  FolderIcon,
-  HelpChatIcon,
-  HouseIcon,
-  LayersIcon,
-  RocketIcon,
-  UsersIcon,
-} from "@healing-icons/react"
+import BookIcon from "@healing-icons/react/outline/book"
+import ChartBarIcon from "@healing-icons/react/outline/chart-bar"
+import CodeIcon from "@healing-icons/react/outline/code"
+import CubeIcon from "@healing-icons/react/outline/cube"
+import FolderIcon from "@healing-icons/react/outline/folder"
+import HelpChatIcon from "@healing-icons/react/outline/help-chat"
+import HouseIcon from "@healing-icons/react/outline/house"
+import LayersIcon from "@healing-icons/react/outline/layers"
+import RocketIcon from "@healing-icons/react/outline/rocket"
+import UsersIcon from "@healing-icons/react/outline/users"
 
 import {
   ComparisonList,
@@ -91,7 +89,7 @@ const LINK_PROPS = [
   ["closeOnClick", "đóng panel khi bấm", "false"],
 ] as const
 
-const CODE = `import { ChartBarIcon } from "@healing-icons/react"
+const CODE = `import ChartBarIcon from "@healing-icons/react/outline/chart-bar"
 import {
   NavigationMenu,
   NavigationMenuContent,

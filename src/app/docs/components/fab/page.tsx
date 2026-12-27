@@ -17,7 +17,7 @@ const PROPS = [
   ["disabled, onClick…", "như Button", ""],
 ] as const
 
-const CODE = `import { PencilIcon } from "@healing-icons/react"
+const CODE = `import PencilIcon from "@healing-icons/react/outline/pencil"
 import { Fab } from "@/components/ui/fab"
 
 <Fab className="fixed end-4xl bottom-4xl" icon={<PencilIcon />}>

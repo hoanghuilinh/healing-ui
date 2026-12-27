@@ -1,11 +1,9 @@
-import {
-  TextAlignCenterIcon,
-  TextAlignLeftIcon,
-  TextAlignRightIcon,
-  TextBoldIcon,
-  TextItalicIcon,
-  TextUnderlineIcon,
-} from "@healing-icons/react"
+import TextAlignCenterIcon from "@healing-icons/react/outline/text-align-center"
+import TextAlignLeftIcon from "@healing-icons/react/outline/text-align-left"
+import TextAlignRightIcon from "@healing-icons/react/outline/text-align-right"
+import TextBoldIcon from "@healing-icons/react/outline/text-bold"
+import TextItalicIcon from "@healing-icons/react/outline/text-italic"
+import TextUnderlineIcon from "@healing-icons/react/outline/text-underline"
 
 import type { ToggleSize } from "@/registry/healing/ui/toggle"
 import { ToggleGroup, ToggleGroupItem } from "@/registry/healing/ui/toggle-group"

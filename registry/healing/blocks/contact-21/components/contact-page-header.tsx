@@ -8,7 +8,7 @@ import { ContactServicesForm } from "@/registry/healing/blocks/contact-10/compon
 import { MapMockup } from "@/registry/healing/blocks/contact-14/components/contact-channels-map"
 import { ContactWorldMapBody } from "@/registry/healing/blocks/contact-20/components/contact-world-map"
 import { Link } from "@/registry/healing/ui/link"
-import { LocationIcon } from "@healing-icons/react"
+import LocationIcon from "@healing-icons/react/outline/location"
 import { HeaderSection } from "@/registry/healing/blocks/header-03/components/header-section-header-03"
 
 // Block contact-21 đến 23 (Figma Contact page header 1457:244929): đầu trang Liên hệ = Header section (h1, actions none) và phần

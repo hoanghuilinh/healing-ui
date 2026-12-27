@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { XmarkIcon } from "@healing-icons/react"
+import XmarkIcon from "@healing-icons/react/outline/xmark"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { Badge } from "@/registry/healing/ui/badge"

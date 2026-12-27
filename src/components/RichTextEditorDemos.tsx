@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { SparkleIcon } from "@healing-icons/react"
+import SparkleIcon from "@healing-icons/react/outline/sparkle"
 
 import { Button } from "@/registry/healing/ui/button"
 import {

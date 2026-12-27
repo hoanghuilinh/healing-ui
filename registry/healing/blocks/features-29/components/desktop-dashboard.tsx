@@ -1,24 +1,22 @@
-import {
-  ArrowUpIcon,
-  ChartPieIcon,
-  ChevronDownIcon,
-  CopyIcon,
-  CurrencyDollarIcon,
-  EyeIcon,
-  FiltersIcon,
-  FolderIcon,
-  GearIcon,
-  Grid2x2Icon,
-  HouseIcon,
-  LifeRingIcon,
-  MagnifierIcon,
-  ShareUpRightIcon,
-  SparkleIcon,
-  TaskIcon,
-  UserIcon,
-  UsersIcon,
-  Window2Icon,
-} from "@healing-icons/react"
+import ArrowUpIcon from "@healing-icons/react/outline/arrow-up"
+import ChartPieIcon from "@healing-icons/react/outline/chart-pie"
+import ChevronDownIcon from "@healing-icons/react/outline/chevron-down"
+import CopyIcon from "@healing-icons/react/outline/copy"
+import CurrencyDollarIcon from "@healing-icons/react/outline/currency-dollar"
+import EyeIcon from "@healing-icons/react/outline/eye"
+import FiltersIcon from "@healing-icons/react/outline/filters"
+import FolderIcon from "@healing-icons/react/outline/folder"
+import GearIcon from "@healing-icons/react/outline/gear"
+import Grid2x2Icon from "@healing-icons/react/outline/grid-2x2"
+import HouseIcon from "@healing-icons/react/outline/house"
+import LifeRingIcon from "@healing-icons/react/outline/life-ring"
+import MagnifierIcon from "@healing-icons/react/outline/magnifier"
+import ShareUpRightIcon from "@healing-icons/react/outline/share-up-right"
+import SparkleIcon from "@healing-icons/react/outline/sparkle"
+import TaskIcon from "@healing-icons/react/outline/task"
+import UserIcon from "@healing-icons/react/outline/user"
+import UsersIcon from "@healing-icons/react/outline/users"
+import Window2Icon from "@healing-icons/react/outline/window-2"
 
 import { cn } from "@/registry/healing/lib/utils"
 

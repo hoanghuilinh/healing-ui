@@ -1,5 +1,5 @@
-import { ImageIcon } from "@healing-icons/react"
-import { MediaPlayIcon } from "@healing-icons/react/fill"
+import ImageIcon from "@healing-icons/react/outline/image"
+import MediaPlayIcon from "@healing-icons/react/fill/media-play"
 
 import type { MediaItem } from "@/registry/healing/blocks/chat-01/components/conversations"
 import { cn } from "@/registry/healing/lib/utils"

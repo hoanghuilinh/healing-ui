@@ -2,12 +2,10 @@
 
 import * as React from "react"
 import { useRender } from "@base-ui/react/use-render"
-import {
-  FileIcon,
-  ImageIcon,
-  RefreshIcon,
-  XmarkIcon,
-} from "@healing-icons/react"
+import FileIcon from "@healing-icons/react/outline/file"
+import ImageIcon from "@healing-icons/react/outline/image"
+import RefreshIcon from "@healing-icons/react/outline/refresh"
+import XmarkIcon from "@healing-icons/react/outline/xmark"
 
 import { isLinkElement } from "@/registry/healing/lib/element"
 import { localePercent } from "@/registry/healing/lib/digits"

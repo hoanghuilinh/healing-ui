@@ -1,12 +1,10 @@
 "use client"
 
 import * as React from "react"
-import {
-  CheckListIcon,
-  CircleCheckIcon,
-  CircleDashedIcon,
-  ClockIcon,
-} from "@healing-icons/react"
+import CheckListIcon from "@healing-icons/react/outline/check-list"
+import CircleCheckIcon from "@healing-icons/react/outline/circle-check"
+import CircleDashedIcon from "@healing-icons/react/outline/circle-dashed"
+import ClockIcon from "@healing-icons/react/outline/clock"
 import { Button } from "@/registry/healing/ui/button"
 import { SpinnerGraphic } from "@/registry/healing/ui/spinner"
 import {

@@ -1,6 +1,6 @@
 "use client"
 
-import { PlusIcon } from "@healing-icons/react"
+import PlusIcon from "@healing-icons/react/outline/plus"
 
 import { REVIEW_PICKER } from "@/lib/color-samples"
 import { ColorPicker } from "@/registry/healing/ui/color-picker"

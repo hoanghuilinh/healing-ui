@@ -1,6 +1,6 @@
 "use client"
 
-import { ImageIcon } from "@healing-icons/react"
+import ImageIcon from "@healing-icons/react/outline/image"
 
 import {
   Carousel,

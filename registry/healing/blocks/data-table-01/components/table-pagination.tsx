@@ -1,7 +1,8 @@
 "use client"
 
 import * as React from "react"
-import { ChevronLeftIcon, ChevronRightIcon } from "@healing-icons/react"
+import ChevronLeftIcon from "@healing-icons/react/outline/chevron-left"
+import ChevronRightIcon from "@healing-icons/react/outline/chevron-right"
 
 import { pageLinks } from "@/registry/healing/blocks/data-table-01/components/page-links"
 import type { DataTableState } from "@/registry/healing/blocks/data-table-01/components/use-data-table"

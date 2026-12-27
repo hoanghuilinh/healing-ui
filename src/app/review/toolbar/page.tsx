@@ -1,7 +1,11 @@
 "use client"
 
-import { LinkIcon, TextAlignCenter2Icon, TextAlignLeft2Icon, TextBoldIcon, TextItalicIcon } from "@healing-icons/react"
-import { TextUnderlineIcon } from "@healing-icons/react/fill"
+import LinkIcon from "@healing-icons/react/outline/link"
+import TextAlignCenter2Icon from "@healing-icons/react/outline/text-align-center-2"
+import TextAlignLeft2Icon from "@healing-icons/react/outline/text-align-left-2"
+import TextBoldIcon from "@healing-icons/react/outline/text-bold"
+import TextItalicIcon from "@healing-icons/react/outline/text-italic"
+import TextUnderlineIcon from "@healing-icons/react/fill/text-underline"
 
 import { Toolbar, ToolbarButton } from "@/registry/healing/ui/toolbar"
 

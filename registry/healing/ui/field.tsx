@@ -4,12 +4,10 @@ import * as React from "react"
 import { Field as FieldPrimitive } from "@base-ui/react/field"
 import { Fieldset as FieldsetPrimitive } from "@base-ui/react/fieldset"
 import { useRender } from "@base-ui/react/use-render"
-import {
-  CircleCheckIcon,
-  CircleInfoIcon,
-  CircleWarningIcon,
-  TriangleWarningIcon,
-} from "@healing-icons/react"
+import CircleCheckIcon from "@healing-icons/react/outline/circle-check"
+import CircleInfoIcon from "@healing-icons/react/outline/circle-info"
+import CircleWarningIcon from "@healing-icons/react/outline/circle-warning"
+import TriangleWarningIcon from "@healing-icons/react/outline/triangle-warning"
 import { cva } from "class-variance-authority"
 
 import {

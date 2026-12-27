@@ -1,7 +1,10 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 // Badge icon của Figma (status top) là icon fill.
-import { PinTack2Icon, PlusIcon, StarIcon, XmarkIcon } from "@healing-icons/react/fill"
+import PinTack2Icon from "@healing-icons/react/fill/pin-tack-2"
+import PlusIcon from "@healing-icons/react/fill/plus"
+import StarIcon from "@healing-icons/react/fill/star"
+import XmarkIcon from "@healing-icons/react/fill/xmark"
 
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"

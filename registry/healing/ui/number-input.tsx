@@ -1,7 +1,10 @@
 "use client"
 
 import { NumberField as NumberFieldPrimitive } from "@base-ui/react/number-field"
-import { ChevronDownIcon, ChevronUpIcon, MinusIcon, PlusIcon } from "@healing-icons/react"
+import ChevronDownIcon from "@healing-icons/react/outline/chevron-down"
+import ChevronUpIcon from "@healing-icons/react/outline/chevron-up"
+import MinusIcon from "@healing-icons/react/outline/minus"
+import PlusIcon from "@healing-icons/react/outline/plus"
 
 import { FieldSide } from "@/registry/healing/lib/field-scope"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"

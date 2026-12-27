@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
-import { HeartIcon, ThumbsUpIcon } from "@healing-icons/react"
+import HeartIcon from "@healing-icons/react/outline/heart"
+import ThumbsUpIcon from "@healing-icons/react/outline/thumbs-up"
 
 import { ReactionPickerDemo, ToggleReaction } from "@/components/BubbleDemos"
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
@@ -41,7 +42,7 @@ const PICKER_PROPS = [
   ["BubbleReactionPickerItem: selected", "mình đã thả: nền bg-brand-primary; aria-pressed", "false"],
 ] as const
 
-const CODE = `import { ThumbsUpIcon } from "@healing-icons/react"
+const CODE = `import ThumbsUpIcon from "@healing-icons/react/outline/thumbs-up"
 import {
   Bubble,
   BubbleGroup,

@@ -1,5 +1,5 @@
 import * as React from "react"
-import { CirclePlayIcon } from "@healing-icons/react"
+import CirclePlayIcon from "@healing-icons/react/outline/circle-play"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"

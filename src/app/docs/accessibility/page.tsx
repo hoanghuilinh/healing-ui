@@ -164,7 +164,7 @@ const CLASSES: [string, React.ReactNode][] = [
   ],
 ]
 
-const OPTION = `import { CheckIcon } from "@healing-icons/react"
+const OPTION = `import CheckIcon from "@healing-icons/react/outline/check"
 
 function PlanOption({ name, selected }: { name: string; selected: boolean }) {
   return (
@@ -179,7 +179,7 @@ function PlanOption({ name, selected }: { name: string; selected: boolean }) {
   )
 }`
 
-const REVEAL = `import { TrashIcon } from "@healing-icons/react"
+const REVEAL = `import TrashIcon from "@healing-icons/react/outline/trash"
 import { ButtonUtility } from "@/components/ui/button-utility"
 
 <li className="group flex items-center justify-between">
@@ -191,7 +191,7 @@ import { ButtonUtility } from "@/components/ui/button-utility"
   />
 </li>`
 
-const ROW = `import { FolderIcon } from "@healing-icons/react"
+const ROW = `import FolderIcon from "@healing-icons/react/outline/folder"
 import { Badge } from "@/components/ui/badge"
 import { InlineText, ONE_LINE } from "@/lib/inline-text"
 

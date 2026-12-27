@@ -1,13 +1,11 @@
 "use client"
 
 import * as React from "react"
-import {
-  CircleInfoIcon,
-  CopyIcon,
-  FolderIcon,
-  GearIcon,
-  TrashIcon,
-} from "@healing-icons/react"
+import CircleInfoIcon from "@healing-icons/react/outline/circle-info"
+import CopyIcon from "@healing-icons/react/outline/copy"
+import FolderIcon from "@healing-icons/react/outline/folder"
+import GearIcon from "@healing-icons/react/outline/gear"
+import TrashIcon from "@healing-icons/react/outline/trash"
 
 import {
   AlertDialog,

@@ -1,19 +1,17 @@
 "use client"
 
 import * as React from "react"
-import {
-  ArrowRightIcon,
-  BellIcon,
-  CheckIcon,
-  ChevronDownIcon,
-  ChevronRightIcon,
-  CopyIcon,
-  FolderIcon,
-  GearIcon,
-  GlobeIcon,
-  HouseIcon,
-  PlusIcon,
-} from "@healing-icons/react"
+import ArrowRightIcon from "@healing-icons/react/outline/arrow-right"
+import BellIcon from "@healing-icons/react/outline/bell"
+import CheckIcon from "@healing-icons/react/outline/check"
+import ChevronDownIcon from "@healing-icons/react/outline/chevron-down"
+import ChevronRightIcon from "@healing-icons/react/outline/chevron-right"
+import CopyIcon from "@healing-icons/react/outline/copy"
+import FolderIcon from "@healing-icons/react/outline/folder"
+import GearIcon from "@healing-icons/react/outline/gear"
+import GlobeIcon from "@healing-icons/react/outline/globe"
+import HouseIcon from "@healing-icons/react/outline/house"
+import PlusIcon from "@healing-icons/react/outline/plus"
 
 import {
   Accordion,

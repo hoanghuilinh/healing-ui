@@ -1,21 +1,19 @@
 "use client"
 
 import * as React from "react"
-import {
-  BellIcon,
-  ChevronDownIcon,
-  CopyIcon,
-  DotsVerticalIcon,
-  DownloadIcon,
-  EnvelopeIcon,
-  ExitDoorIcon,
-  PencilIcon,
-  ShareRightIcon,
-  TrashIcon,
-  UserIcon,
-  UserSettingsIcon,
-  UsersIcon,
-} from "@healing-icons/react"
+import BellIcon from "@healing-icons/react/outline/bell"
+import ChevronDownIcon from "@healing-icons/react/outline/chevron-down"
+import CopyIcon from "@healing-icons/react/outline/copy"
+import DotsVerticalIcon from "@healing-icons/react/outline/dots-vertical"
+import DownloadIcon from "@healing-icons/react/outline/download"
+import EnvelopeIcon from "@healing-icons/react/outline/envelope"
+import ExitDoorIcon from "@healing-icons/react/outline/exit-door"
+import PencilIcon from "@healing-icons/react/outline/pencil"
+import ShareRightIcon from "@healing-icons/react/outline/share-right"
+import TrashIcon from "@healing-icons/react/outline/trash"
+import UserIcon from "@healing-icons/react/outline/user"
+import UserSettingsIcon from "@healing-icons/react/outline/user-settings"
+import UsersIcon from "@healing-icons/react/outline/users"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/registry/healing/ui/avatar"
 import { Button } from "@/registry/healing/ui/button"

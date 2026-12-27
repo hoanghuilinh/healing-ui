@@ -1,6 +1,6 @@
 "use client"
 
-import { FolderIcon } from "@healing-icons/react/fill"
+import FolderIcon from "@healing-icons/react/fill/folder"
 
 import { TreeView, TreeViewItem } from "@/registry/healing/ui/tree-view"
 

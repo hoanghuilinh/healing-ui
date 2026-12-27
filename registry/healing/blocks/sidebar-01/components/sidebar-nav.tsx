@@ -1,7 +1,8 @@
 "use client"
 
 import * as React from "react"
-import { ChevronDownIcon, ShareUpRightIcon } from "@healing-icons/react"
+import ChevronDownIcon from "@healing-icons/react/outline/chevron-down"
+import ShareUpRightIcon from "@healing-icons/react/outline/share-up-right"
 
 import type {
   SidebarNavItem,

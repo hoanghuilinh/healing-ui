@@ -1,4 +1,7 @@
-import { ArrowLeftIcon, ArrowRightIcon, MinusIcon, PlusIcon } from "@healing-icons/react"
+import ArrowLeftIcon from "@healing-icons/react/outline/arrow-left"
+import ArrowRightIcon from "@healing-icons/react/outline/arrow-right"
+import MinusIcon from "@healing-icons/react/outline/minus"
+import PlusIcon from "@healing-icons/react/outline/plus"
 
 import { ButtonGroup, ButtonGroupItem, ButtonGroupText } from "@/registry/healing/ui/button-group"
 

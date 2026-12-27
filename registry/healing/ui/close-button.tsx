@@ -1,6 +1,6 @@
 "use client"
 
-import { XmarkIcon } from "@healing-icons/react"
+import XmarkIcon from "@healing-icons/react/outline/xmark"
 
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"

@@ -1,15 +1,13 @@
 import type * as React from "react"
-import {
-  ArrowTurnLeftIcon,
-  BellIcon,
-  CopyIcon,
-  HouseIcon,
-  PlusIcon,
-  TextBoldIcon,
-  ThumbsUpIcon,
-  TrashIcon,
-  UserIcon,
-} from "@healing-icons/react"
+import ArrowTurnLeftIcon from "@healing-icons/react/outline/arrow-turn-left"
+import BellIcon from "@healing-icons/react/outline/bell"
+import CopyIcon from "@healing-icons/react/outline/copy"
+import HouseIcon from "@healing-icons/react/outline/house"
+import PlusIcon from "@healing-icons/react/outline/plus"
+import TextBoldIcon from "@healing-icons/react/outline/text-bold"
+import ThumbsUpIcon from "@healing-icons/react/outline/thumbs-up"
+import TrashIcon from "@healing-icons/react/outline/trash"
+import UserIcon from "@healing-icons/react/outline/user"
 
 import {
   Accordion,

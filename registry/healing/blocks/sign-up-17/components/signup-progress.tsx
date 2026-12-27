@@ -1,13 +1,11 @@
 "use client"
 
 import * as React from "react"
-import {
-  FlagIcon,
-  KeyIcon,
-  SparkleIcon,
-  UserIcon,
-  UsersPlusIcon,
-} from "@healing-icons/react"
+import FlagIcon from "@healing-icons/react/outline/flag"
+import KeyIcon from "@healing-icons/react/outline/key"
+import SparkleIcon from "@healing-icons/react/outline/sparkle"
+import UserIcon from "@healing-icons/react/outline/user"
+import UsersPlusIcon from "@healing-icons/react/outline/users-plus"
 
 import {
   Logomark,

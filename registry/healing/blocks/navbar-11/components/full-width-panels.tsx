@@ -1,24 +1,22 @@
 "use client"
 
 import * as React from "react"
-import {
-  BookIcon,
-  BookOpenIcon,
-  ChevronRightIcon,
-  CircleCheckIcon,
-  CircleDollarIcon,
-  CirclePlayIcon,
-  CurrencyDollarIcon,
-  Flag6Icon,
-  FolderIcon,
-  MessageSmileIcon,
-  MsgIcon,
-  MsgsIcon,
-  Sparkle2Icon,
-  SquareCodeIcon,
-  UsersIcon,
-} from "@healing-icons/react"
-import { MediaPlayIcon } from "@healing-icons/react/fill"
+import BookIcon from "@healing-icons/react/outline/book"
+import BookOpenIcon from "@healing-icons/react/outline/book-open"
+import ChevronRightIcon from "@healing-icons/react/outline/chevron-right"
+import CircleCheckIcon from "@healing-icons/react/outline/circle-check"
+import CircleDollarIcon from "@healing-icons/react/outline/circle-dollar"
+import CirclePlayIcon from "@healing-icons/react/outline/circle-play"
+import CurrencyDollarIcon from "@healing-icons/react/outline/currency-dollar"
+import Flag6Icon from "@healing-icons/react/outline/flag-6"
+import FolderIcon from "@healing-icons/react/outline/folder"
+import MessageSmileIcon from "@healing-icons/react/outline/message-smile"
+import MsgIcon from "@healing-icons/react/outline/msg"
+import MsgsIcon from "@healing-icons/react/outline/msgs"
+import Sparkle2Icon from "@healing-icons/react/outline/sparkle-2"
+import SquareCodeIcon from "@healing-icons/react/outline/square-code"
+import UsersIcon from "@healing-icons/react/outline/users"
+import MediaPlayIcon from "@healing-icons/react/fill/media-play"
 
 import { cn } from "@/registry/healing/lib/utils"
 import {

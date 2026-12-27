@@ -1,6 +1,6 @@
 "use client"
 
-import { CircleInfoIcon } from "@healing-icons/react/fill"
+import CircleInfoIcon from "@healing-icons/react/fill/circle-info"
 
 import { Badge } from "@/registry/healing/ui/badge"
 import { Button } from "@/registry/healing/ui/button"

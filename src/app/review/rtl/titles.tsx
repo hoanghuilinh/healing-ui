@@ -1,7 +1,9 @@
 "use client"
 
 import * as React from "react"
-import { FileIcon, HouseIcon, PlusIcon } from "@healing-icons/react"
+import FileIcon from "@healing-icons/react/outline/file"
+import HouseIcon from "@healing-icons/react/outline/house"
+import PlusIcon from "@healing-icons/react/outline/plus"
 
 import { SAMPLE } from "@/lib/color-samples"
 import {

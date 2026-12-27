@@ -1,5 +1,7 @@
 import type { Metadata } from "next"
-import { ArrowRightIcon, PlusIcon, TrashIcon } from "@healing-icons/react"
+import ArrowRightIcon from "@healing-icons/react/outline/arrow-right"
+import PlusIcon from "@healing-icons/react/outline/plus"
+import TrashIcon from "@healing-icons/react/outline/trash"
 
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
@@ -49,7 +51,7 @@ const PROPS = [
 ] as const
 
 const CODE = `import { Button } from "@/components/ui/button"
-import { TrashIcon } from "@healing-icons/react"
+import TrashIcon from "@healing-icons/react/outline/trash"
 
 <Button hierarchy="secondary" tone="danger" iconLeading={<TrashIcon />}>
   Delete project

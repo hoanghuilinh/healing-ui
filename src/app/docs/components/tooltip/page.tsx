@@ -1,5 +1,9 @@
 import type { Metadata } from "next"
-import { CircleQuestionIcon, CopyIcon, GearIcon, PenIcon, TrashIcon } from "@healing-icons/react"
+import CircleQuestionIcon from "@healing-icons/react/outline/circle-question"
+import CopyIcon from "@healing-icons/react/outline/copy"
+import GearIcon from "@healing-icons/react/outline/gear"
+import PenIcon from "@healing-icons/react/outline/pen"
+import TrashIcon from "@healing-icons/react/outline/trash"
 
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
@@ -39,7 +43,7 @@ const CONTENT_PROPS = [
   ["container", "nơi gắn tooltip vào trang; cần khi trigger nằm trong phần tử đang ở toàn màn hình", "body"],
 ] as const
 
-const CODE = `import { TrashIcon } from "@healing-icons/react"
+const CODE = `import TrashIcon from "@healing-icons/react/outline/trash"
 import { Button } from "@/components/ui/button"
 import { IconButton } from "@/components/ui/icon-button"
 import {

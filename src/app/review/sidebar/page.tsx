@@ -1,4 +1,5 @@
-import { HouseIcon, InboxIcon } from "@healing-icons/react"
+import HouseIcon from "@healing-icons/react/outline/house"
+import InboxIcon from "@healing-icons/react/outline/inbox"
 
 import { Avatar, AvatarFallback } from "@/registry/healing/ui/avatar"
 import { Badge } from "@/registry/healing/ui/badge"

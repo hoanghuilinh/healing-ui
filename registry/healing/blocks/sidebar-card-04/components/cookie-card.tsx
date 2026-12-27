@@ -1,4 +1,4 @@
-import { CookieIcon } from "@healing-icons/react"
+import CookieIcon from "@healing-icons/react/outline/cookie"
 
 import {
   FeaturedCard,

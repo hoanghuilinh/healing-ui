@@ -1,6 +1,6 @@
 "use client"
 
-import { CubeIcon } from "@healing-icons/react"
+import CubeIcon from "@healing-icons/react/outline/cube"
 
 import {
   NavigationMenu,

@@ -1,17 +1,15 @@
 "use client"
 
 import * as React from "react"
-import {
-  AsteriskIcon,
-  BookIcon,
-  ChevronDownIcon,
-  CirclePlayIcon,
-  LifeRingIcon,
-  MenuIcon,
-  Sparkle2Icon,
-  SquareCodeIcon,
-  XmarkIcon,
-} from "@healing-icons/react"
+import AsteriskIcon from "@healing-icons/react/outline/asterisk"
+import BookIcon from "@healing-icons/react/outline/book"
+import ChevronDownIcon from "@healing-icons/react/outline/chevron-down"
+import CirclePlayIcon from "@healing-icons/react/outline/circle-play"
+import LifeRingIcon from "@healing-icons/react/outline/life-ring"
+import MenuIcon from "@healing-icons/react/outline/menu"
+import Sparkle2Icon from "@healing-icons/react/outline/sparkle-2"
+import SquareCodeIcon from "@healing-icons/react/outline/square-code"
+import XmarkIcon from "@healing-icons/react/outline/xmark"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"

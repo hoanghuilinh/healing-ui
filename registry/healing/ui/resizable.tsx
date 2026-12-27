@@ -1,19 +1,17 @@
 "use client"
 
 import * as React from "react"
-import {
-  ArrowDownIcon,
-  ArrowLeftIcon,
-  ArrowRightIcon,
-  ArrowRotateAnticlockwiseIcon,
-  ArrowUpIcon,
-  LayoutBottomIcon,
-  LayoutTopIcon,
-  SidebarLeftHideIcon,
-  SidebarLeftShowIcon,
-  SidebarRightHideIcon,
-  SidebarRightShowIcon,
-} from "@healing-icons/react"
+import ArrowDownIcon from "@healing-icons/react/outline/arrow-down"
+import ArrowLeftIcon from "@healing-icons/react/outline/arrow-left"
+import ArrowRightIcon from "@healing-icons/react/outline/arrow-right"
+import ArrowRotateAnticlockwiseIcon from "@healing-icons/react/outline/arrow-rotate-anticlockwise"
+import ArrowUpIcon from "@healing-icons/react/outline/arrow-up"
+import LayoutBottomIcon from "@healing-icons/react/outline/layout-bottom"
+import LayoutTopIcon from "@healing-icons/react/outline/layout-top"
+import SidebarLeftHideIcon from "@healing-icons/react/outline/sidebar-left-hide"
+import SidebarLeftShowIcon from "@healing-icons/react/outline/sidebar-left-show"
+import SidebarRightHideIcon from "@healing-icons/react/outline/sidebar-right-hide"
+import SidebarRightShowIcon from "@healing-icons/react/outline/sidebar-right-show"
 
 import { localePercent } from "@/registry/healing/lib/digits"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"

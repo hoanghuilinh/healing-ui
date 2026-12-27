@@ -1,28 +1,26 @@
 "use client"
 
 import * as React from "react"
-import {
-  BoltIcon,
-  BookIcon,
-  BookOpenIcon,
-  ChartActivityIcon,
-  ChartAreaIcon,
-  ChartBarTrendUpIcon,
-  ChatBubbleIcon,
-  ChevronRightIcon,
-  CircleCheckIcon,
-  CircleDollarIcon,
-  CirclePlayIcon,
-  CubeIcon,
-  LayersIcon,
-  LifeRingIcon,
-  MessageIcon,
-  MonitorIcon,
-  PodcastIcon,
-  Sparkle2Icon,
-  SquareCodeIcon,
-  UsersIcon,
-} from "@healing-icons/react"
+import BoltIcon from "@healing-icons/react/outline/bolt"
+import BookIcon from "@healing-icons/react/outline/book"
+import BookOpenIcon from "@healing-icons/react/outline/book-open"
+import ChartActivityIcon from "@healing-icons/react/outline/chart-activity"
+import ChartAreaIcon from "@healing-icons/react/outline/chart-area"
+import ChartBarTrendUpIcon from "@healing-icons/react/outline/chart-bar-trend-up"
+import ChatBubbleIcon from "@healing-icons/react/outline/chat-bubble"
+import ChevronRightIcon from "@healing-icons/react/outline/chevron-right"
+import CircleCheckIcon from "@healing-icons/react/outline/circle-check"
+import CircleDollarIcon from "@healing-icons/react/outline/circle-dollar"
+import CirclePlayIcon from "@healing-icons/react/outline/circle-play"
+import CubeIcon from "@healing-icons/react/outline/cube"
+import LayersIcon from "@healing-icons/react/outline/layers"
+import LifeRingIcon from "@healing-icons/react/outline/life-ring"
+import MessageIcon from "@healing-icons/react/outline/message"
+import MonitorIcon from "@healing-icons/react/outline/monitor"
+import PodcastIcon from "@healing-icons/react/outline/podcast"
+import Sparkle2Icon from "@healing-icons/react/outline/sparkle-2"
+import SquareCodeIcon from "@healing-icons/react/outline/square-code"
+import UsersIcon from "@healing-icons/react/outline/users"
 
 import { cn } from "@/registry/healing/lib/utils"
 import {

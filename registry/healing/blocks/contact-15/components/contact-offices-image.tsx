@@ -1,5 +1,5 @@
 import * as React from "react"
-import { LocationIcon } from "@healing-icons/react"
+import LocationIcon from "@healing-icons/react/outline/location"
 
 import { cn } from "@/registry/healing/lib/utils"
 

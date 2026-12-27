@@ -1,4 +1,4 @@
-import { AsteriskIcon } from "@healing-icons/react"
+import AsteriskIcon from "@healing-icons/react/outline/asterisk"
 
 import { AuthForm } from "@/registry/healing/blocks/log-in-01/components/auth-form"
 import { Link } from "@/registry/healing/ui/link"

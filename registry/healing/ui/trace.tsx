@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { ChevronRightIcon } from "@healing-icons/react"
+import ChevronRightIcon from "@healing-icons/react/outline/chevron-right"
 
 import { asWritten, SHARE_ROW } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"

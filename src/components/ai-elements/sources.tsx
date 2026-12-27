@@ -1,4 +1,5 @@
-import { GlobeIcon, LinkIcon } from "@healing-icons/react"
+import GlobeIcon from "@healing-icons/react/outline/globe"
+import LinkIcon from "@healing-icons/react/outline/link"
 import {
   Trace,
   TraceCollapsible,

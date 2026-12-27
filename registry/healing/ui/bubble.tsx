@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { Toolbar as ToolbarPrimitive } from "@base-ui/react/toolbar"
-import { PlusIcon } from "@healing-icons/react"
+import PlusIcon from "@healing-icons/react/outline/plus"
 
 import { localeDigits } from "@/registry/healing/lib/digits"
 import { asWritten, InlineText } from "@/registry/healing/lib/inline-text"

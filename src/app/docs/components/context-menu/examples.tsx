@@ -1,7 +1,12 @@
 "use client"
 
 import * as React from "react"
-import { CopyIcon, DotsIcon, DownloadIcon, PencilIcon, ShareRightIcon, TrashIcon } from "@healing-icons/react"
+import CopyIcon from "@healing-icons/react/outline/copy"
+import DotsIcon from "@healing-icons/react/outline/dots"
+import DownloadIcon from "@healing-icons/react/outline/download"
+import PencilIcon from "@healing-icons/react/outline/pencil"
+import ShareRightIcon from "@healing-icons/react/outline/share-right"
+import TrashIcon from "@healing-icons/react/outline/trash"
 
 import {
   ContextMenu,

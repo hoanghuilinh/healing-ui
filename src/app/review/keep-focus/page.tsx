@@ -2,7 +2,8 @@
 
 import * as React from "react"
 import { useRouter } from "next/navigation"
-import { DotsIcon, TrashIcon } from "@healing-icons/react"
+import DotsIcon from "@healing-icons/react/outline/dots"
+import TrashIcon from "@healing-icons/react/outline/trash"
 
 import { Alert } from "@/registry/healing/ui/alert"
 import {
@@ -887,6 +888,28 @@ function HidesItself() {
   )
 }
 
+/** Gửi xong thì nút gửi nhường chỗ cho một dòng chữ, nút bên cạnh bị khoá theo. */
+function LocksNeighbour() {
+  const [sent, setSent] = React.useState(false)
+  return (
+    <Case id="locks neighbour">
+      <Input aria-label="Reply" defaultValue="Thanks" />
+      <div className="flex items-center gap-md">
+        <Button size="sm" hierarchy="secondary" disabled={sent}>
+          Discard reply
+        </Button>
+        {sent ? (
+          <p>Reply sent</p>
+        ) : (
+          <Button size="sm" onClick={() => setSent(true)}>
+            Send reply
+          </Button>
+        )}
+      </div>
+    </Case>
+  )
+}
+
 /** Điểm dừng kế nằm ngoài mép màn hình (thanh bên đang trượt ra ngoài), điểm dừng trước thì nhìn thấy. */
 function OffCanvas() {
   const [shown, setShown] = React.useState(true)
@@ -1114,6 +1137,7 @@ export default function KeepFocusReview() {
       <SecondPress />
       <SlowRow />
       <HidesItself />
+      <LocksNeighbour />
       <OffCanvas />
       <LocksInPopover />
       <InlineRef />

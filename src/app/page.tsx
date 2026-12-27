@@ -5,12 +5,10 @@ import { readFileSync } from "node:fs"
 import { join } from "node:path"
 
 import Link from "next/link"
-import {
-  ArrowRightIcon,
-  BookOpenIcon,
-  LayersIcon,
-  ColorPaletteIcon,
-} from "@healing-icons/react"
+import ArrowRightIcon from "@healing-icons/react/outline/arrow-right"
+import BookOpenIcon from "@healing-icons/react/outline/book-open"
+import LayersIcon from "@healing-icons/react/outline/layers"
+import ColorPaletteIcon from "@healing-icons/react/outline/color-palette"
 
 import { CONTAINER, DOCS_NAV, SITE_NAME } from "@/lib/site"
 import { cn } from "@/registry/healing/lib/utils"

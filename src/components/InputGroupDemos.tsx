@@ -1,7 +1,11 @@
 "use client"
 
 import { useRef, useState } from "react"
-import { CircleXmarkIcon, EyeIcon, EyeSlashIcon, LockIcon, MagnifierIcon } from "@healing-icons/react"
+import CircleXmarkIcon from "@healing-icons/react/outline/circle-xmark"
+import EyeIcon from "@healing-icons/react/outline/eye"
+import EyeSlashIcon from "@healing-icons/react/outline/eye-slash"
+import LockIcon from "@healing-icons/react/outline/lock"
+import MagnifierIcon from "@healing-icons/react/outline/magnifier"
 
 import { Field, FieldDescription, FieldLabel } from "@/registry/healing/ui/field"
 import {

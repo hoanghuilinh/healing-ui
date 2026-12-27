@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { ShopIcon } from "@healing-icons/react"
+import ShopIcon from "@healing-icons/react/outline/shop"
 
 import {
   lastDays,

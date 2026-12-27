@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { BellIcon } from "@healing-icons/react"
+import BellIcon from "@healing-icons/react/outline/bell"
 
 import { BadgeFamilyComparison } from "@/components/BadgeFamilyComparison"
 import { ComponentDoc } from "@/components/ComponentDoc"
@@ -21,7 +21,7 @@ const PROPS = [
   ["ring", "true: viền tách 2 px màu nền (Figma: showRing)", "false"],
 ] as const
 
-const CODE = `import { BellIcon } from "@healing-icons/react"
+const CODE = `import BellIcon from "@healing-icons/react/outline/bell"
 import { CountBadge } from "@/components/ui/count-badge"
 
 <CountBadge count={3} />

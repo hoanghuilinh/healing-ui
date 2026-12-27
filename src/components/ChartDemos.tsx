@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { DotsVerticalIcon } from "@healing-icons/react"
+import DotsVerticalIcon from "@healing-icons/react/outline/dots-vertical"
 import {
   Bar,
   BarChart as RechartsBarChart,

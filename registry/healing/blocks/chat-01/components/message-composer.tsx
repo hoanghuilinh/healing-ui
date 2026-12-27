@@ -1,11 +1,9 @@
 "use client"
 
 import * as React from "react"
-import {
-  FaceGrinIcon,
-  Paperclip2Icon,
-  WaveformLinesIcon,
-} from "@healing-icons/react"
+import FaceGrinIcon from "@healing-icons/react/outline/face-grin"
+import Paperclip2Icon from "@healing-icons/react/outline/paperclip-2"
+import WaveformLinesIcon from "@healing-icons/react/outline/waveform-lines"
 
 import {
   pickFiles,

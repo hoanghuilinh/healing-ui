@@ -1,6 +1,6 @@
 "use client"
 
-import { FileImageIcon } from "@healing-icons/react"
+import FileImageIcon from "@healing-icons/react/outline/file-image"
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/registry/healing/ui/avatar"
 import {

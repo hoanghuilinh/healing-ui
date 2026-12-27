@@ -1,7 +1,12 @@
 "use client"
 
 import * as React from "react"
-import { ArrowDownIcon, ArrowRotateAnticlockwiseIcon, CheckIcon, LayoutTopIcon, UsersIcon, XmarkIcon } from "@healing-icons/react"
+import ArrowDownIcon from "@healing-icons/react/outline/arrow-down"
+import ArrowRotateAnticlockwiseIcon from "@healing-icons/react/outline/arrow-rotate-anticlockwise"
+import CheckIcon from "@healing-icons/react/outline/check"
+import LayoutTopIcon from "@healing-icons/react/outline/layout-top"
+import UsersIcon from "@healing-icons/react/outline/users"
+import XmarkIcon from "@healing-icons/react/outline/xmark"
 
 import { SettingsRow as Row } from "@/registry/healing/blocks/settings-01/components/settings-row"
 import { Badge } from "@/registry/healing/ui/badge"

@@ -1,6 +1,6 @@
 "use client"
 
-import { BellIcon } from "@healing-icons/react"
+import BellIcon from "@healing-icons/react/outline/bell"
 
 import {
   AccountButton,

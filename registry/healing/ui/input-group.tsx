@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { Input as InputPrimitive } from "@base-ui/react/input"
-import { CircleWarningIcon } from "@healing-icons/react"
+import CircleWarningIcon from "@healing-icons/react/outline/circle-warning"
 import { cva } from "class-variance-authority"
 
 import { FieldSide, FieldZone, useFieldDisabled } from "@/registry/healing/lib/field-scope"

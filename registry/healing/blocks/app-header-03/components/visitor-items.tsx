@@ -1,25 +1,23 @@
-import {
-  BellIcon,
-  BookOpenIcon,
-  CalendarIcon,
-  ChartColumnIcon,
-  ChartTrendUpIcon,
-  ChatBubbleIcon,
-  CompassIcon,
-  CreditCardIcon,
-  EnvelopeIcon,
-  FileContentIcon,
-  LayersIcon,
-  LifeRingIcon,
-  MobileIcon,
-  RectLayoutGridIcon,
-  SparkleIcon,
-  StarIcon,
-  TrophyIcon,
-  UsersIcon,
-  VideoIcon,
-  WindowIcon,
-} from "@healing-icons/react"
+import BellIcon from "@healing-icons/react/outline/bell"
+import BookOpenIcon from "@healing-icons/react/outline/book-open"
+import CalendarIcon from "@healing-icons/react/outline/calendar"
+import ChartColumnIcon from "@healing-icons/react/outline/chart-column"
+import ChartTrendUpIcon from "@healing-icons/react/outline/chart-trend-up"
+import ChatBubbleIcon from "@healing-icons/react/outline/chat-bubble"
+import CompassIcon from "@healing-icons/react/outline/compass"
+import CreditCardIcon from "@healing-icons/react/outline/credit-card"
+import EnvelopeIcon from "@healing-icons/react/outline/envelope"
+import FileContentIcon from "@healing-icons/react/outline/file-content"
+import LayersIcon from "@healing-icons/react/outline/layers"
+import LifeRingIcon from "@healing-icons/react/outline/life-ring"
+import MobileIcon from "@healing-icons/react/outline/mobile"
+import RectLayoutGridIcon from "@healing-icons/react/outline/rect-layout-grid"
+import SparkleIcon from "@healing-icons/react/outline/sparkle"
+import StarIcon from "@healing-icons/react/outline/star"
+import TrophyIcon from "@healing-icons/react/outline/trophy"
+import UsersIcon from "@healing-icons/react/outline/users"
+import VideoIcon from "@healing-icons/react/outline/video"
+import WindowIcon from "@healing-icons/react/outline/window"
 
 import {
   HOME_PATH,

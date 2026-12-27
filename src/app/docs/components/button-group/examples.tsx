@@ -1,7 +1,9 @@
 "use client"
 
 import * as React from "react"
-import { MinusIcon, PlusIcon, TextBoldIcon } from "@healing-icons/react"
+import MinusIcon from "@healing-icons/react/outline/minus"
+import PlusIcon from "@healing-icons/react/outline/plus"
+import TextBoldIcon from "@healing-icons/react/outline/text-bold"
 
 import { ButtonGroup, ButtonGroupItem, ButtonGroupText } from "@/registry/healing/ui/button-group"
 

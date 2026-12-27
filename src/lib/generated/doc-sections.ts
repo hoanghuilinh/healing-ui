@@ -198,6 +198,18 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Installation",
     "href": "/docs/installation",
+    "id": "react-router",
+    "title": "React Router"
+  },
+  {
+    "page": "Installation",
+    "href": "/docs/installation",
+    "id": "icons",
+    "title": "Icon"
+  },
+  {
+    "page": "Installation",
+    "href": "/docs/installation",
     "id": "italic",
     "title": "Chữ nghiêng"
   },

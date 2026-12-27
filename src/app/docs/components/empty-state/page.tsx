@@ -1,5 +1,10 @@
 import type { Metadata } from "next"
-import { CloudSlashIcon, FolderIcon, LockIcon, MagnifierIcon, PlusIcon, UserPlusIcon } from "@healing-icons/react"
+import CloudSlashIcon from "@healing-icons/react/outline/cloud-slash"
+import FolderIcon from "@healing-icons/react/outline/folder"
+import LockIcon from "@healing-icons/react/outline/lock"
+import MagnifierIcon from "@healing-icons/react/outline/magnifier"
+import PlusIcon from "@healing-icons/react/outline/plus"
+import UserPlusIcon from "@healing-icons/react/outline/user-plus"
 
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
@@ -37,7 +42,7 @@ const PART_PROPS = [
   ["EmptyStateContent", "hàng nút: nút phụ trước, nút chính sau, khe 12; dưới 768 px xếp dọc, nút chính trên", "không có"],
 ] as const
 
-const CODE = `import { FolderIcon } from "@healing-icons/react"
+const CODE = `import FolderIcon from "@healing-icons/react/outline/folder"
 import { Button } from "@/components/ui/button"
 import {
   EmptyState,

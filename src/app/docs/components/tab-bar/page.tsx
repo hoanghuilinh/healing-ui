@@ -26,7 +26,9 @@ const PROPS_ITEM = [
   ["render, href…", "đổi thẻ (Link của Next); mọi thuộc tính của a", "a"],
 ] as const
 
-const CODE = `import { ChatBubbleIcon, HouseIcon, MagnifierIcon } from "@healing-icons/react"
+const CODE = `import ChatBubbleIcon from "@healing-icons/react/outline/chat-bubble"
+import HouseIcon from "@healing-icons/react/outline/house"
+import MagnifierIcon from "@healing-icons/react/outline/magnifier"
 import { TabBar, TabBarItem } from "@/components/ui/tab-bar"
 
 <TabBar aria-label="Điều hướng chính" platform="ios">

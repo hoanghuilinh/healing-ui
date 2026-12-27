@@ -1,5 +1,5 @@
 import * as React from "react"
-import { CloudUploadIcon } from "@healing-icons/react"
+import CloudUploadIcon from "@healing-icons/react/outline/cloud-upload"
 
 import { Button } from "@/registry/healing/ui/button"
 

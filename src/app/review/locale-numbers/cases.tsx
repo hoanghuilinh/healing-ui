@@ -1,7 +1,8 @@
 "use client"
 
 import * as React from "react"
-import { HouseIcon, ThumbsUpIcon } from "@healing-icons/react"
+import HouseIcon from "@healing-icons/react/outline/house"
+import ThumbsUpIcon from "@healing-icons/react/outline/thumbs-up"
 
 import { SAMPLE } from "@/lib/color-samples"
 import { AssistantMessageBranch } from "@/registry/healing/ui/assistant-message"

@@ -1,6 +1,7 @@
 "use client"
 
-import { CheckIcon, CopyIcon } from "@healing-icons/react"
+import CheckIcon from "@healing-icons/react/outline/check"
+import CopyIcon from "@healing-icons/react/outline/copy"
 import { useEffect, useRef, useState } from "react"
 
 import { IconButton } from "@/registry/healing/ui/icon-button"

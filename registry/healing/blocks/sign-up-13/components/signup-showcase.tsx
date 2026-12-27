@@ -1,12 +1,10 @@
 "use client"
 
 import * as React from "react"
-import {
-  AsteriskIcon,
-  ChevronLeftIcon,
-  ChevronRightIcon,
-  EnvelopeIcon,
-} from "@healing-icons/react"
+import AsteriskIcon from "@healing-icons/react/outline/asterisk"
+import ChevronLeftIcon from "@healing-icons/react/outline/chevron-left"
+import ChevronRightIcon from "@healing-icons/react/outline/chevron-right"
+import EnvelopeIcon from "@healing-icons/react/outline/envelope"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { IphoneMockup } from "@/registry/healing/blocks/features-39/components/iphone-mockup"

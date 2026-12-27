@@ -6,7 +6,7 @@ import {
 import { Link } from "@/registry/healing/ui/link"
 import { VideoPlayer } from "@/registry/healing/ui/video-player"
 
-// Figma .Nav featured card type=image: Video player sm 216 × 121,5 bo 8. Thay src, poster bằng video của sản phẩm.
+// Figma .Nav featured card type=image: Video player sm 216 × 121,5 bo 8. Video mẫu chỉ có trên website Healing UI: thay src, poster bằng video của bạn.
 export function ReleaseCard() {
   return (
     <FeaturedCard

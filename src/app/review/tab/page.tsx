@@ -1,4 +1,4 @@
-import { PlusIcon } from "@healing-icons/react"
+import PlusIcon from "@healing-icons/react/outline/plus"
 
 import { Tabs, TabsBadge, TabsList, TabsTrigger, type TabsSize, type TabsType } from "@/registry/healing/ui/tabs"
 

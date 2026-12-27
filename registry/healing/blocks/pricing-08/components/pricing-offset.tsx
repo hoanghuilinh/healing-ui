@@ -1,5 +1,7 @@
 import * as React from "react"
-import { BoltIcon, CircleCheckIcon, LayersIcon } from "@healing-icons/react"
+import BoltIcon from "@healing-icons/react/outline/bolt"
+import CircleCheckIcon from "@healing-icons/react/outline/circle-check"
+import LayersIcon from "@healing-icons/react/outline/layers"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"

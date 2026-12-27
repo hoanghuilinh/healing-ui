@@ -1,4 +1,4 @@
-import { ChevronRightIcon } from "@healing-icons/react"
+import ChevronRightIcon from "@healing-icons/react/outline/chevron-right"
 
 import { Link } from "@/registry/healing/ui/link"
 

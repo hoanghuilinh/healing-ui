@@ -1,7 +1,8 @@
 "use client"
 
 import * as React from "react"
-import { ArrowUpRightIcon, FlipHorizontalIcon } from "@healing-icons/react"
+import ArrowUpRightIcon from "@healing-icons/react/outline/arrow-up-right"
+import FlipHorizontalIcon from "@healing-icons/react/outline/flip-horizontal"
 
 import { CodeBlock } from "@/components/DocSection"
 import type { Block } from "@/lib/blocks"

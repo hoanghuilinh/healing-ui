@@ -1,9 +1,7 @@
-import {
-  CircleCheckIcon,
-  FileIcon,
-  MagnifierIcon,
-  SquareTerminalIcon,
-} from "@healing-icons/react"
+import CircleCheckIcon from "@healing-icons/react/outline/circle-check"
+import FileIcon from "@healing-icons/react/outline/file"
+import MagnifierIcon from "@healing-icons/react/outline/magnifier"
+import SquareTerminalIcon from "@healing-icons/react/outline/square-terminal"
 
 import { CodeBlock } from "@/registry/healing/ui/code-block"
 import { SpinnerGraphic } from "@/registry/healing/ui/spinner"

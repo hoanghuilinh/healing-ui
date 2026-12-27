@@ -1,15 +1,13 @@
 "use client"
 
 import * as React from "react"
-import {
-  BookOpenIcon,
-  ChevronExpandYIcon,
-  DotsVerticalIcon,
-  GearIcon,
-  PlusIcon,
-  RectLogoutIcon,
-  UserIcon,
-} from "@healing-icons/react"
+import BookOpenIcon from "@healing-icons/react/outline/book-open"
+import ChevronExpandYIcon from "@healing-icons/react/outline/chevron-expand-y"
+import DotsVerticalIcon from "@healing-icons/react/outline/dots-vertical"
+import GearIcon from "@healing-icons/react/outline/gear"
+import PlusIcon from "@healing-icons/react/outline/plus"
+import RectLogoutIcon from "@healing-icons/react/outline/rect-logout"
+import UserIcon from "@healing-icons/react/outline/user"
 
 import { useAccount } from "@/registry/healing/blocks/sidebar-01/components/use-account"
 import { OWN_NAME } from "@/registry/healing/lib/inline-text"

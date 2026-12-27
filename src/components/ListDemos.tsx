@@ -1,7 +1,10 @@
 "use client"
 
 import * as React from "react"
-import { DotsIcon, EnvelopeOpenCheckIcon, PinTackIcon, TrashIcon } from "@healing-icons/react"
+import DotsIcon from "@healing-icons/react/outline/dots"
+import EnvelopeOpenCheckIcon from "@healing-icons/react/outline/envelope-open-check"
+import PinTackIcon from "@healing-icons/react/outline/pin-tack"
+import TrashIcon from "@healing-icons/react/outline/trash"
 
 import {
   List,

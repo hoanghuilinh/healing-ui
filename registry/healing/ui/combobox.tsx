@@ -2,7 +2,11 @@
 
 import * as React from "react"
 import { Combobox as ComboboxPrimitive } from "@base-ui/react/combobox"
-import { CheckIcon, ChevronDownIcon, CircleWarningIcon, MagnifierIcon, XmarkIcon } from "@healing-icons/react"
+import CheckIcon from "@healing-icons/react/outline/check"
+import ChevronDownIcon from "@healing-icons/react/outline/chevron-down"
+import CircleWarningIcon from "@healing-icons/react/outline/circle-warning"
+import MagnifierIcon from "@healing-icons/react/outline/magnifier"
+import XmarkIcon from "@healing-icons/react/outline/xmark"
 
 import { localeSigned } from "@/registry/healing/lib/digits"
 import { toElement } from "@/registry/healing/lib/element"

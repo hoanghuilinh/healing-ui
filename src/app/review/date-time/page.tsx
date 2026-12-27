@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { Form } from "@base-ui/react/form"
-import { CircleQuestionIcon } from "@healing-icons/react"
+import CircleQuestionIcon from "@healing-icons/react/outline/circle-question"
 
 import { LabelsProvider } from "@/registry/healing/lib/labels"
 import { LABELS_JA } from "@/registry/healing/lib/labels-ja"

@@ -1,5 +1,7 @@
 import type { Metadata } from "next"
-import { DotsVerticalIcon, PencilIcon, TrashIcon } from "@healing-icons/react"
+import DotsVerticalIcon from "@healing-icons/react/outline/dots-vertical"
+import PencilIcon from "@healing-icons/react/outline/pencil"
+import TrashIcon from "@healing-icons/react/outline/trash"
 
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"

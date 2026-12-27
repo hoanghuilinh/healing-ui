@@ -2,7 +2,8 @@
 
 import * as React from "react"
 import { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox"
-import { CheckIcon, MinusIcon } from "@healing-icons/react"
+import CheckIcon from "@healing-icons/react/outline/check"
+import MinusIcon from "@healing-icons/react/outline/minus"
 import { cva } from "class-variance-authority"
 
 import { FieldPart, FieldScopeContext, FieldSide } from "@/registry/healing/lib/field-scope"

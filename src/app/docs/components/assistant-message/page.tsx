@@ -30,7 +30,7 @@ const OTHER_PROPS = [
   ["AssistantMessageAction", "Button utility xs tertiary (icon, accessibleLabel)", ""],
 ] as const
 
-const CODE = `import { CopyIcon } from "@healing-icons/react"
+const CODE = `import CopyIcon from "@healing-icons/react/outline/copy"
 import {
   AssistantConversation,
   AssistantMessage,

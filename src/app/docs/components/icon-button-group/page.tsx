@@ -1,12 +1,10 @@
 import type { Metadata } from "next"
-import {
-  DotsIcon,
-  MagnifierIcon,
-  MinusIcon,
-  PlusIcon,
-  ShareUpRightIcon,
-  StarIcon,
-} from "@healing-icons/react"
+import DotsIcon from "@healing-icons/react/outline/dots"
+import MagnifierIcon from "@healing-icons/react/outline/magnifier"
+import MinusIcon from "@healing-icons/react/outline/minus"
+import PlusIcon from "@healing-icons/react/outline/plus"
+import ShareUpRightIcon from "@healing-icons/react/outline/share-up-right"
+import StarIcon from "@healing-icons/react/outline/star"
 
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
@@ -40,7 +38,9 @@ const CODE = `import {
   IconButtonGroup,
   IconButtonGroupItem,
 } from "@/components/ui/icon-button-group"
-import { DotsIcon, MagnifierIcon, PlusIcon } from "@healing-icons/react"
+import DotsIcon from "@healing-icons/react/outline/dots"
+import MagnifierIcon from "@healing-icons/react/outline/magnifier"
+import PlusIcon from "@healing-icons/react/outline/plus"
 
 <IconButtonGroup aria-label="Page actions">
   <IconButtonGroupItem icon={<MagnifierIcon />} accessibleLabel="Search" />

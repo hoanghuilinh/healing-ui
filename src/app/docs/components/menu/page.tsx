@@ -58,7 +58,9 @@ const PART_PROPS = [
   ["MenuSub, MenuSubTrigger, MenuSubContent", "menu con: dòng mở có chevron phải, menu con mở bên phải", "không có"],
 ] as const
 
-const CODE = `import { CopyIcon, PencilIcon, TrashIcon } from "@healing-icons/react"
+const CODE = `import CopyIcon from "@healing-icons/react/outline/copy"
+import PencilIcon from "@healing-icons/react/outline/pencil"
+import TrashIcon from "@healing-icons/react/outline/trash"
 import { Button } from "@/components/ui/button"
 import {
   Menu,

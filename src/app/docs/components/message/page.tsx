@@ -1,5 +1,11 @@
 import type { Metadata } from "next"
-import { ArrowTurnLeftIcon, CopyIcon, DotsIcon, FacePlusIcon, FileContentIcon, HeartIcon, ThumbsUpIcon } from "@healing-icons/react"
+import ArrowTurnLeftIcon from "@healing-icons/react/outline/arrow-turn-left"
+import CopyIcon from "@healing-icons/react/outline/copy"
+import DotsIcon from "@healing-icons/react/outline/dots"
+import FacePlusIcon from "@healing-icons/react/outline/face-plus"
+import FileContentIcon from "@healing-icons/react/outline/file-content"
+import HeartIcon from "@healing-icons/react/outline/heart"
+import ThumbsUpIcon from "@healing-icons/react/outline/thumbs-up"
 
 import { AudioDemo } from "@/components/MessageDemos"
 import { VideoDemo } from "@/components/VideoPlayerDemos"
@@ -48,7 +54,7 @@ const PART_PROPS = [
   ["MessageLink", "đường dẫn Text md text-brand-secondary", ""],
 ] as const
 
-const CODE = `import { ArrowTurnLeftIcon } from "@healing-icons/react"
+const CODE = `import ArrowTurnLeftIcon from "@healing-icons/react/outline/arrow-turn-left"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import {
   Message,

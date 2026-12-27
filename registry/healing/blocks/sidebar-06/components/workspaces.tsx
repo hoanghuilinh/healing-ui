@@ -1,6 +1,7 @@
 "use client"
 
-import { ChevronExpandYIcon, PlusIcon } from "@healing-icons/react"
+import ChevronExpandYIcon from "@healing-icons/react/outline/chevron-expand-y"
+import PlusIcon from "@healing-icons/react/outline/plus"
 
 import { BrandLink } from "@/registry/healing/blocks/sidebar-01/components/brand-link"
 import { OWN_NAME } from "@/registry/healing/lib/inline-text"

@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { MagnifierIcon } from "@healing-icons/react"
+import MagnifierIcon from "@healing-icons/react/outline/magnifier"
 
 import {
   FOOTER_ITEMS,

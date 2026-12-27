@@ -1,6 +1,6 @@
 // Khối dùng chung cho trang docs component: mục có tiêu đề, khối code, bảng props.
 
-import { ChevronRightIcon } from "@healing-icons/react"
+import ChevronRightIcon from "@healing-icons/react/outline/chevron-right"
 import Link from "next/link"
 
 import { CopyButton } from "@/components/CopyButton"

@@ -1,6 +1,7 @@
 "use client"
 
-import { GlobeIcon, TagIcon } from "@healing-icons/react"
+import GlobeIcon from "@healing-icons/react/outline/globe"
+import TagIcon from "@healing-icons/react/outline/tag"
 
 import { Avatar, AvatarImage } from "@/registry/healing/ui/avatar"
 import { Dot } from "@/registry/healing/ui/dot"

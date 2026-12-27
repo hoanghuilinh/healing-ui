@@ -2,11 +2,9 @@
 
 import * as React from "react"
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
-import {
-  ArrowsOppositeDirectionXIcon,
-  MinusIcon,
-  PlusIcon,
-} from "@healing-icons/react"
+import ArrowsOppositeDirectionXIcon from "@healing-icons/react/outline/arrows-opposite-direction-x"
+import MinusIcon from "@healing-icons/react/outline/minus"
+import PlusIcon from "@healing-icons/react/outline/plus"
 
 import { BLACK, clamp, normalizeHex } from "@/registry/healing/lib/color"
 import {

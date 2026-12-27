@@ -1,13 +1,11 @@
 import type { Metadata } from "next"
-import {
-  BookmarkIcon,
-  ChevronDownIcon,
-  GridIcon,
-  PinIcon,
-  TextBoldIcon,
-  TextItalicIcon,
-  TextUnderlineIcon,
-} from "@healing-icons/react"
+import BookmarkIcon from "@healing-icons/react/outline/bookmark"
+import ChevronDownIcon from "@healing-icons/react/outline/chevron-down"
+import GridIcon from "@healing-icons/react/outline/grid"
+import PinIcon from "@healing-icons/react/outline/pin"
+import TextBoldIcon from "@healing-icons/react/outline/text-bold"
+import TextItalicIcon from "@healing-icons/react/outline/text-italic"
+import TextUnderlineIcon from "@healing-icons/react/outline/text-underline"
 
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
@@ -32,7 +30,8 @@ const PROPS = [
   ["value", "chuỗi định danh khi nằm trong Toggle group", "không có"],
 ] as const
 
-const CODE = `import { PinIcon, TextBoldIcon } from "@healing-icons/react"
+const CODE = `import PinIcon from "@healing-icons/react/outline/pin"
+import TextBoldIcon from "@healing-icons/react/outline/text-bold"
 import { Toggle } from "@/components/ui/toggle"
 
 <Toggle icon={<TextBoldIcon />} accessibleLabel="In đậm" />

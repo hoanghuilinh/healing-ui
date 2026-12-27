@@ -1,5 +1,5 @@
 import * as React from "react"
-import { XmarkIcon } from "@healing-icons/react"
+import XmarkIcon from "@healing-icons/react/outline/xmark"
 
 import { asWritten, ONE_LINE } from "@/registry/healing/lib/inline-text"
 import { LabelText } from "@/registry/healing/lib/labels"

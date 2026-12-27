@@ -1,5 +1,5 @@
 import type { ComponentProps } from "react"
-import { ArrowRightIcon } from "@healing-icons/react"
+import ArrowRightIcon from "@healing-icons/react/outline/arrow-right"
 
 import { asWritten } from "@/registry/healing/lib/inline-text"
 import { Button } from "@/registry/healing/ui/button"

@@ -1,5 +1,5 @@
 import * as React from "react"
-import { MediaPlayIcon } from "@healing-icons/react/fill"
+import MediaPlayIcon from "@healing-icons/react/fill/media-play"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { buttonVariants } from "@/registry/healing/ui/button-variants"

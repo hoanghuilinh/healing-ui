@@ -1,12 +1,10 @@
 import type { Metadata } from "next"
-import {
-  BellIcon,
-  DotsIcon,
-  GearIcon,
-  PenIcon,
-  PlusIcon,
-  TrashIcon,
-} from "@healing-icons/react"
+import BellIcon from "@healing-icons/react/outline/bell"
+import DotsIcon from "@healing-icons/react/outline/dots"
+import GearIcon from "@healing-icons/react/outline/gear"
+import PenIcon from "@healing-icons/react/outline/pen"
+import PlusIcon from "@healing-icons/react/outline/plus"
+import TrashIcon from "@healing-icons/react/outline/trash"
 
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
@@ -54,7 +52,8 @@ const PROPS = [
 ] as const
 
 const CODE = `import { IconButton } from "@/components/ui/icon-button"
-import { BellIcon, TrashIcon } from "@healing-icons/react"
+import BellIcon from "@healing-icons/react/outline/bell"
+import TrashIcon from "@healing-icons/react/outline/trash"
 
 <IconButton
   icon={<TrashIcon />}

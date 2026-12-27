@@ -1,20 +1,18 @@
 "use client"
 
 import * as React from "react"
-import {
-  BellIcon,
-  CalendarIcon,
-  ChartBarIcon,
-  ChatBubbleIcon,
-  ChevronDownIcon,
-  FolderIcon,
-  GearIcon,
-  HouseIcon,
-  InboxIcon,
-  PlusIcon,
-  StarIcon,
-  UsersIcon,
-} from "@healing-icons/react"
+import BellIcon from "@healing-icons/react/outline/bell"
+import CalendarIcon from "@healing-icons/react/outline/calendar"
+import ChartBarIcon from "@healing-icons/react/outline/chart-bar"
+import ChatBubbleIcon from "@healing-icons/react/outline/chat-bubble"
+import ChevronDownIcon from "@healing-icons/react/outline/chevron-down"
+import FolderIcon from "@healing-icons/react/outline/folder"
+import GearIcon from "@healing-icons/react/outline/gear"
+import HouseIcon from "@healing-icons/react/outline/house"
+import InboxIcon from "@healing-icons/react/outline/inbox"
+import PlusIcon from "@healing-icons/react/outline/plus"
+import StarIcon from "@healing-icons/react/outline/star"
+import UsersIcon from "@healing-icons/react/outline/users"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/registry/healing/ui/collapsible"

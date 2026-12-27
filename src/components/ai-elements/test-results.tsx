@@ -1,9 +1,7 @@
-import {
-  CircleCheckIcon,
-  CircleDashedIcon,
-  CircleXmarkIcon,
-  FlaskIcon,
-} from "@healing-icons/react"
+import CircleCheckIcon from "@healing-icons/react/outline/circle-check"
+import CircleDashedIcon from "@healing-icons/react/outline/circle-dashed"
+import CircleXmarkIcon from "@healing-icons/react/outline/circle-xmark"
+import FlaskIcon from "@healing-icons/react/outline/flask"
 import { CodeBlock } from "@/registry/healing/ui/code-block"
 import {
   Trace,

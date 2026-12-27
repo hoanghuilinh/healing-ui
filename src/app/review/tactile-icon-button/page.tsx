@@ -1,6 +1,6 @@
 "use client"
 
-import { PlusIcon } from "@healing-icons/react"
+import PlusIcon from "@healing-icons/react/outline/plus"
 
 import type { TactileTone } from "@/registry/healing/ui/button-variants"
 import { IconButton } from "@/registry/healing/ui/icon-button"

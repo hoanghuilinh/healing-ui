@@ -1,6 +1,6 @@
 "use client"
 
-import { ChevronRightIcon } from "@healing-icons/react"
+import ChevronRightIcon from "@healing-icons/react/outline/chevron-right"
 
 import { IconButton } from "@/registry/healing/ui/icon-button"
 import {

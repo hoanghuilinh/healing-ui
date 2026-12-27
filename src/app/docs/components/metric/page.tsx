@@ -1,5 +1,10 @@
 import type { Metadata } from "next"
-import { ChartBarIcon, CircleQuestionIcon, ClockIcon, CurrencyDollarIcon, DotsVerticalIcon, UsersIcon } from "@healing-icons/react"
+import ChartBarIcon from "@healing-icons/react/outline/chart-bar"
+import CircleQuestionIcon from "@healing-icons/react/outline/circle-question"
+import ClockIcon from "@healing-icons/react/outline/clock"
+import CurrencyDollarIcon from "@healing-icons/react/outline/currency-dollar"
+import DotsVerticalIcon from "@healing-icons/react/outline/dots-vertical"
+import UsersIcon from "@healing-icons/react/outline/users"
 
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"

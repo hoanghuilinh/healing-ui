@@ -1,5 +1,8 @@
 import type { Metadata } from "next"
-import { ArrowLeftIcon, DotsVerticalIcon, MagnifierIcon, PlusIcon } from "@healing-icons/react"
+import ArrowLeftIcon from "@healing-icons/react/outline/arrow-left"
+import DotsVerticalIcon from "@healing-icons/react/outline/dots-vertical"
+import MagnifierIcon from "@healing-icons/react/outline/magnifier"
+import PlusIcon from "@healing-icons/react/outline/plus"
 
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
