@@ -5,8 +5,9 @@ import { SiteSearch } from "@/components/SiteSearch"
 import { ThemeToggle } from "@/components/ThemeToggle"
 import { BLOCK_GROUPS } from "@/lib/blocks"
 import type { SearchItem } from "@/lib/search"
-import { CONTAINER, SITE_NAME, TOP_NAV } from "@/lib/site"
+import { CONTAINER, REPO_URL, SITE_NAME, TOP_NAV } from "@/lib/site"
 import { cn } from "@/registry/healing/lib/utils"
+import { SOCIAL_LOGO_MONO } from "@/registry/healing/ui/social-logos"
 
 const SEARCH_EXTRA: SearchItem[] = [
   { label: "Charts", href: "/charts", group: "Trang", aliases: ["Chart examples"], keywords: ["biểu đồ mẫu"] },
@@ -38,9 +39,10 @@ export function SiteHeader() {
         </Link>
         <nav
           aria-label="Chính"
-          className="order-last -m-xs w-full overflow-x-auto p-xs text-sm desktop:order-none desktop:w-auto"
+          // Màn hẹp: hàng này cuộn ngang tới sát mép màn hình, nên từ 375 px là đủ chỗ cho cả sáu link.
+          className="-m-xs overflow-x-auto p-xs text-sm max-desktop:order-last max-desktop:-mx-(--container-padding) max-desktop:w-[calc(100%+2*var(--container-padding))] max-desktop:px-(--container-padding)"
         >
-          <ul className="flex items-center gap-xl">
+          <ul className="flex items-center gap-lg tablet:gap-xl">
             {TOP_NAV.map((i) => (
               <li key={i.href}>
                 <Link
@@ -53,8 +55,20 @@ export function SiteHeader() {
             ))}
           </ul>
         </nav>
-        <div className="ml-auto flex items-center gap-md">
+        <div className="ms-auto flex items-center gap-md">
           <SiteSearch extra={SEARCH_EXTRA} />
+          <a
+            href={REPO_URL}
+            aria-label="Mã nguồn trên GitHub"
+            className="inline-flex size-9 items-center justify-center rounded-md border border-border text-foreground hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+          >
+            {/* Vẽ thẳng đường nét ở máy chủ: SocialLogo là component phía trình duyệt, kéo theo logo của mọi hãng. */}
+            <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4.5">
+              {SOCIAL_LOGO_MONO.github.map((path) => (
+                <path key={path.d} d={path.d} fill="currentColor" fillRule="evenodd" clipRule="evenodd" />
+              ))}
+            </svg>
+          </a>
           <ThemeToggle />
         </div>
       </div>

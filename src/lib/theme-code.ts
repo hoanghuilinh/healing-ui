@@ -13,6 +13,19 @@ export const BRANDS = {
   violet: "Violet",
   rose: "Rose",
 }
+/** Màu nền nút chính của từng brand (--color-brand-solid): ô chọn màu ở trang chủ và trang Create. */
+export const BRAND_SOLID: Record<keyof typeof BRANDS, string> = {
+  blue: "var(--color-blue-600)",
+  orange: "var(--color-orange-700)",
+  amber: "var(--color-amber-400)",
+  yellow: "var(--color-yellow-400)",
+  lime: "var(--color-lime-400)",
+  green: "var(--color-green-700)",
+  emerald: "var(--color-emerald-700)",
+  cyan: "var(--color-cyan-700)",
+  violet: "var(--color-violet-600)",
+  rose: "var(--color-rose-600)",
+}
 export const NEUTRALS = {
   neutral: "Neutral",
   stone: "Stone",

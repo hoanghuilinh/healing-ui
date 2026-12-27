@@ -6,7 +6,12 @@ import { PAGES } from "./pages"
 // HTML từ máy chủ phải đúng bố cục ngay từ khung hình đầu. Component chọn bố cục, số cột, chỗ đứng bằng JavaScript thì điện thoại
 // vẽ bản desktop trước rồi mới nhảy sang bản hẹp, nội dung bên dưới trôi đi đúng lúc người dùng sắp bấm. Mở mỗi trang hai lần:
 // một lần chặn mọi tệp script (đúng hình trước khi JavaScript chạy), một lần bình thường, rồi so chỗ của từng phần.
-const DOCS = PAGES.filter((p) => /^\/docs\/(components|ai-elements)\//.test(p))
+const DOCS = PAGES.filter((p) =>
+  /^\/$|^\/docs\/(components|ai-elements)\//.test(p)
+)
+/** Vùng có component thật: phần Examples của trang docs, khung mẫu của trang chủ. */
+const live = (path: string) =>
+  `section[aria-labelledby=${path === "/" ? "showcase" : "examples"}]`
 
 /** Phần chỉ trình duyệt mới biết. Khung bao quanh vẫn được đo, nên phần này không được làm khung cao thêm hay đổi chỗ. */
 const LATE = [
@@ -49,37 +54,40 @@ async function boxes(page: Page, path: string, scripts: boolean) {
   if (scripts) {
     await page.waitForLoadState("networkidle")
     // Phần chưa gắn vẫn là HTML của máy chủ: đo lúc đó thì hai lần luôn giống nhau.
-    await hydrated(page, "section[aria-labelledby=examples] [data-slot]")
+    await hydrated(page, `${live(path)} [data-slot]`)
   }
   await page.evaluate(() => document.fonts.ready)
-  return page.evaluate((late) => {
-    const root = document.querySelector("section[aria-labelledby=examples]")!
-    const origin = root.getBoundingClientRect()
-    const count: Record<string, number> = {}
-    const out: Record<string, Box> = {}
-    for (const el of root.querySelectorAll<HTMLElement>("[data-slot]")) {
-      const r = el.getBoundingClientRect()
-      if (!el.checkVisibility() || !r.width || !r.height || el.matches(late))
-        continue
-      const [x, y] = [r.left - origin.left, r.top - origin.top]
-      let [left, top] = [0, 0]
-      for (let a = el.parentElement; a && a !== root; a = a.parentElement) {
-        left += a.scrollLeft
-        top += a.scrollTop
+  return page.evaluate(
+    ({ late, area }) => {
+      const root = document.querySelector(area)!
+      const origin = root.getBoundingClientRect()
+      const count: Record<string, number> = {}
+      const out: Record<string, Box> = {}
+      for (const el of root.querySelectorAll<HTMLElement>("[data-slot]")) {
+        const r = el.getBoundingClientRect()
+        if (!el.checkVisibility() || !r.width || !r.height || el.matches(late))
+          continue
+        const [x, y] = [r.left - origin.left, r.top - origin.top]
+        let [left, top] = [0, 0]
+        for (let a = el.parentElement; a && a !== root; a = a.parentElement) {
+          left += a.scrollLeft
+          top += a.scrollTop
+        }
+        const slot = el.dataset.slot!
+        const key = `${slot} ${(count[slot] = (count[slot] ?? 0) + 1)}`
+        out[key] = {
+          seen: [x, y],
+          inner: [x + left, y + top],
+          size: [r.width, r.height],
+          moving: el
+            .getAnimations()
+            .some((animation) => animation.timeline === document.timeline),
+        }
       }
-      const slot = el.dataset.slot!
-      const key = `${slot} ${(count[slot] = (count[slot] ?? 0) + 1)}`
-      out[key] = {
-        seen: [x, y],
-        inner: [x + left, y + top],
-        size: [r.width, r.height],
-        moving: el
-          .getAnimations()
-          .some((animation) => animation.timeline === document.timeline),
-      }
-    }
-    return out
-  }, LATE)
+      return out
+    },
+    { late: LATE, area: live(path) }
+  )
 }
 
 const near = (a: number[], b: number[]) =>

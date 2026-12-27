@@ -26,7 +26,7 @@ const OWN_SIGN = ["search-bar-input", "command-menu-input", "skip-link"]
 
 // Các trang có ví dụ sống của component. Trang /view là các component đó ghép lại: kiểm một phần tử mỗi loại.
 export const DOCS = PAGES.filter((p) =>
-  /^\/docs\/(components|ai-elements)\/|^\/(charts|typeset|create)$/.test(p)
+  /^\/docs\/(components|ai-elements)\/|^\/(charts|typeset|create)?$/.test(p)
 )
 export const VIEWS = PAGES.filter((p) => p.startsWith("/view/"))
 
