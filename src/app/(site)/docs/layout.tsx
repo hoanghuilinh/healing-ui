@@ -19,10 +19,12 @@ export default function DocsLayout({
       )}
     >
       <DocsBar />
-      <aside className="overflow-y-auto max-desktop:hidden noscript:max-desktop:block noscript:max-desktop:max-h-80 noscript:max-desktop:border-b noscript:max-desktop:border-secondary noscript:max-desktop:py-xl desktop:sticky desktop:top-0 desktop:h-svh desktop:w-56 desktop:shrink-0 desktop:border-r desktop:border-secondary desktop:py-7xl desktop:pr-xl">
+      <aside className="overflow-y-auto max-desktop:hidden desktop:sticky desktop:top-0 desktop:h-svh desktop:w-56 desktop:shrink-0 desktop:border-r desktop:border-secondary desktop:py-7xl desktop:pr-xl noscript:max-desktop:block noscript:max-desktop:max-h-80 noscript:max-desktop:border-b noscript:max-desktop:border-secondary noscript:max-desktop:py-xl">
         <DocsNav />
       </aside>
-      <div className="group/docs isolate min-w-0 flex-1">
+      {/* Màn hẹp: nội dung xếp lớp riêng để không ví dụ nào đè lên thanh dính. Màn rộng không có thanh thì không tách: cả nội dung
+          sang một lớp vẽ trong suốt là chữ mất làm mịn theo điểm ảnh con ở màn 1x. */}
+      <div className="group/docs min-w-0 flex-1 max-desktop:isolate">
         {children}
         <DocsPager />
       </div>

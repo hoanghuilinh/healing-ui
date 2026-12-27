@@ -65,9 +65,10 @@ const BARS = [
   [66, 32],
 ]
 
+// Như biểu đồ thật: giữ từ trái sang phải ở trang viết từ phải sang trái.
 export function ChartsGlimpse() {
   return (
-    <div aria-hidden="true" className={cn(FRAME, "items-end gap-md")}>
+    <div aria-hidden="true" dir="ltr" className={cn(FRAME, "items-end gap-md")}>
       {BARS.map(([first, second], i) => (
         <div
           key={i}
