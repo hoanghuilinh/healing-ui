@@ -30,6 +30,19 @@ export default defineConfig({
         launchOptions: { ...LAUNCH, args: ["--font-render-hinting=none"] },
       },
     },
+    // Cùng bộ test, chạy trên bộ máy của Safari và trên Firefox. Màn hình 1x như Chrome để các phép đo từng điểm ảnh dùng chung.
+    {
+      name: "webkit",
+      testIgnore: OWN_COMMAND,
+      fullyParallel: true,
+      use: { ...devices["Desktop Safari"], deviceScaleFactor: 1, launchOptions: {} },
+    },
+    {
+      name: "firefox",
+      testIgnore: OWN_COMMAND,
+      fullyParallel: true,
+      use: { ...devices["Desktop Firefox"], launchOptions: {} },
+    },
   ],
   webServer: {
     command: `pnpm start --port ${PORT}`,

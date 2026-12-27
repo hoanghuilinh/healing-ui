@@ -1,0 +1,64 @@
+name: Thử iPhone giả lập
+
+# Nhánh thử: xem máy macOS của GitHub có lái được Safari thật trong iPhone giả lập không. Gỡ khỏi nhánh trước khi mở PR.
+on:
+  push:
+    branches: [claude/other-browsers]
+
+concurrency:
+  group: thu-iphone
+  cancel-in-progress: true
+
+jobs:
+  iphone:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Có sẵn gì
+        run: |
+          sw_vers
+          xcodebuild -version
+          xcrun simctl list runtimes
+          xcrun simctl list devices available | grep -i iphone
+          ls /Applications | grep -i xcode
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Mở iPhone
+        run: |
+          UDID=$(xcrun simctl list devices available -j | node -e '
+            const d = JSON.parse(require("fs").readFileSync(0, "utf8")).devices
+            const all = Object.entries(d).filter(([k]) => k.includes("iOS")).sort(([a], [b]) => a.localeCompare(b, "en", { numeric: true }))
+              .flatMap(([k, v]) => v.filter((x) => /^iPhone \d+( Pro)?$/.test(x.name)).map((x) => ({ ...x, k })))
+            const last = all.at(-1)
+            console.error(last)
+            console.log(last.udid)')
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+          defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          open -a Simulator || true
+      - name: Lái Safari
+        run: |
+          (pnpm start --port 3100 > may-chu.log 2>&1 &)
+          until curl -sf -o /dev/null http://localhost:3100/; do sleep 1; done
+          sudo safaridriver --enable || true
+          (safaridriver -p 4444 > lai.log 2>&1 &)
+          sleep 3
+          xcrun simctl openurl "$UDID" http://localhost:3100/
+          sleep 8
+          mkdir -p anh-iphone
+          xcrun simctl io "$UDID" screenshot anh-iphone/mo-thang.png
+          node tests/ios/thu-iphone.mjs http://localhost:3100 "$UDID" anh-iphone || true
+          cat lai.log | tail -20
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: anh-iphone
+          path: anh-iphone/
+          retention-days: 7

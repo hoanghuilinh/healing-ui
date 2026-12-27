@@ -1,10 +1,13 @@
 name: Chuẩn bị máy
-description: pnpm, Node và thư viện. site true thì build trang docs và cài Chromium để chạy Playwright.
+description: pnpm, Node và thư viện. site true thì build trang docs và cài trình duyệt để chạy Playwright.
 
 inputs:
   site:
-    description: Build trang docs và cài Chromium
+    description: Build trang docs và cài trình duyệt
     default: "false"
+  browser:
+    description: Trình duyệt Playwright cài kèm (chromium, webkit, firefox)
+    default: chromium
 
 runs:
   using: composite
@@ -20,5 +23,5 @@ runs:
       run: pnpm build
       shell: bash
     - if: inputs.site == 'true'
-      run: pnpm exec playwright install --with-deps chromium
+      run: pnpm exec playwright install --with-deps ${{ inputs.browser }}
       shell: bash
