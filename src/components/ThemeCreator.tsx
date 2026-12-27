@@ -9,6 +9,7 @@ import { ThemePreview } from "@/components/ThemePreview"
 import { INIT_COMMAND } from "@/lib/install"
 import {
   AXES,
+  BRAND_SOLID,
   BRANDS,
   changed,
   DEFAULTS,
@@ -43,20 +44,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/registry/healing/ui/select"
-
-// Màu ô là màu nền nút chính của từng brand (--color-brand-solid) và bậc 500 của từng neutral.
-const SOLID: Record<string, string> = {
-  blue: "var(--color-blue-600)",
-  orange: "var(--color-orange-700)",
-  amber: "var(--color-amber-400)",
-  yellow: "var(--color-yellow-400)",
-  lime: "var(--color-lime-400)",
-  green: "var(--color-green-700)",
-  emerald: "var(--color-emerald-700)",
-  cyan: "var(--color-cyan-700)",
-  violet: "var(--color-violet-600)",
-  rose: "var(--color-rose-600)",
-}
 
 // Lựa chọn nằm trong đường link (?brand=violet&radius=ultra-rounded): tải lại hay gửi link vẫn giữ.
 const EVENT = "hui:create-change"
@@ -117,7 +104,7 @@ export function ThemeCreator() {
               key={value}
               value={value}
               name={name}
-              color={SOLID[value]}
+              color={BRAND_SOLID[value as keyof typeof BRAND_SOLID]}
             />
           ))}
         </ColorSwatchGroup>

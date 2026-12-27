@@ -4,6 +4,11 @@ export const SITE_URL = "https://healing-ui.vercel.app"
 export const SITE_DESCRIPTION =
   "Thư viện component dựng từ [HL] Design System, dùng chung cho dev và designer."
 
+/** Mã nguồn và file Figma: thanh trên, chân trang, trang chủ. */
+export const REPO_URL = "https://github.com/hoanghuilinh/healing-ui"
+export const FIGMA_URL =
+  "https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/-HL--Design-System"
+
 /** Khung nội dung chung của docs site. Giai đoạn 1 đổi padding theo mốc breakpoint của Figma. */
 // Khung trang theo token 5. Breakpoint của Figma. Không dùng class max-w cỡ áo: tên spacing token (--spacing-6xl) chiếm các class đó.
 export const CONTAINER =

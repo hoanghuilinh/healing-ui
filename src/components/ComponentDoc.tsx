@@ -244,6 +244,7 @@ export async function ComponentDoc({
 
       <nav
         aria-label="Trên trang này"
+        data-page-toc=""
         className="sticky top-0 hidden h-svh w-44 shrink-0 py-7xl text-sm min-[80rem]:block"
       >
         <p className="mb-md text-xs font-semibold text-tertiary">Trên trang này</p>

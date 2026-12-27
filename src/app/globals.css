@@ -11,4 +11,11 @@
   [data-site] :focus-visible:not([data-slot]) {
     @apply rounded-xs outline-2 outline-offset-2 outline-ring outline-solid;
   }
+
+  /* Thanh mục lục của docs (DocsBar) dính ở đầu màn hình: nhảy tới một mục, hay Tab ngược lên một ô, thì chừa chỗ cho thanh. */
+  html:has([data-docs-bar]) {
+    @variant max-desktop {
+      scroll-padding-top: --spacing(12);
+    }
+  }
 }

@@ -4,10 +4,12 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- `claude/final-polish`: khung chat dài chạy êm (nút về cuối không bò, bấm nút không khựng, gõ phím không vẽ lại cả hội thoại), mẫu danh sách ảo cho hàng chục nghìn tin, hướng dẫn nạp chữ nghiêng cho người cài về.
+- `claude/home-page` (#465): trang chủ mới có component chạy thật, docs trên điện thoại có nút Mục lục và Trên trang này, link trang trước và trang kế, chân trang.
 
 ## Chuỗi đã xong
 
+- 27/12/2026: #464 mỗi trang của website có câu giới thiệu riêng khi chia sẻ link; Next 16.5.3, ESLint, Playwright, Prettier bản mới (build nhanh hơn, ít bộ nhớ hơn); hướng dẫn góp mã, mẫu báo lỗi và đề xuất.
+- 27/12/2026: #463 khung chat dài chạy êm (nút về cuối không bò, bấm nút không khựng, gõ phím không vẽ lại cả hội thoại), mẫu danh sách ảo; mỗi icon nhập từ đường dẫn riêng, cài được vào create-t3-app và React Router; website nhẹ hơn (mỗi block một route, mã nguồn tải khi mở tab Mã); trang 404 riêng.
 - 27/12/2026: #462 mọi component và 460 block chạy đúng ở trang viết từ phải sang trái (tiếng Ả Rập, Do Thái, Ba Tư, Urdu); số, mã, tên giữ đúng thứ tự; tin nhắn đọc theo ngôn ngữ của nó; chữ số theo ngôn ngữ; trang docs Right to left; test soi gương đo và chụp mọi trang docs, block.
 - 27/12/2026: #461 làm nốt phần Figma đã vẽ: Page header có ảnh bìa, ô tìm, canh giữa; nút thay tệp của File upload; chú thích biểu đồ cuộn ngang; Navigation menu dạng gạch chân; 23 block (6 kiểu thanh bên, 13 thẻ nổi bật, 4 kiểu thanh đầu ứng dụng), App shell, Dashboard, Settings dùng chung các phần đó; Figma CS-350.
 - 26/12/2026: #460 đủ chức năng như shadcn: Drawer nhiều nấc cao và không chặn trang, Toast đi theo một việc đang chạy, Slider dọc, Calendar có số tuần và nội dung riêng trong ô ngày, Code block có tên tệp và dòng thêm, bớt, nổi bật, Attachment có đang tải lên, tải hỏng, mở xem trước; Figma CS-349.

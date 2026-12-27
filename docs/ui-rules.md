@@ -266,3 +266,14 @@ Mã viết theo chiều đọc ngay từ đầu, không nhờ lệnh cài chuy�
 - Dán link vào tin nhắn hay tìm trên mạng thì người ta đọc tên trang và một câu giới thiệu trước khi mở. Trang docs viết `export const metadata = docMetadata("<đường dẫn>")` (`src/lib/page-metadata.ts`): tên lấy ở `DOCS_NAV`, câu giới thiệu là các câu đầu (tới 160 chữ cái) trong đoạn mở đầu của chính trang đó, do `scripts/docs-build.ts` rút ra. Trang khác dùng `pageMetadata(đường dẫn, tên, câu giới thiệu)`.
 - Vì vậy câu đầu của trang phải tự đứng được: component là gì, dùng khi nào. Chuyện riêng của Figma, của code để ở câu sau.
 - `tests/metadata.spec.ts` đọc HTML của mọi trang: tên và câu giới thiệu không trùng nhau, không còn dấu Markdown, có ảnh chia sẻ và đường dẫn chuẩn (canonical).
+
+## B21. Trang chủ và khung website (27/12/2026, Claude tự duyệt theo A13)
+
+- **Trang chủ cho xem component chạy thật**, không dùng ảnh chụp. Khung mẫu (`src/components/home/Showcase.tsx`) chỉ chứa component không mở lớp nổi: lớp nổi vẽ ở cuối trang, ngoài khung đang đổi màu. Không đưa Recharts vào trang chủ: biểu đồ ở đó dùng Spark chart, Bar list, Tracker.
+- Số đếm (component, block, biểu đồ, màu thương hiệu) đọc từ dữ liệu lúc build, không gõ tay. Tên người, số liệu là mẫu; câu trả lời của trợ lý trong khung mẫu tự nói nó là câu mẫu.
+- **Bọc từng phần lớn của trang tĩnh trong `<Activity>`**: HTML giữ nguyên, còn React gắn sự kiện mỗi phần trong một nhịp riêng nên máy chậm vẫn nhận chạm và cuộn ở giữa. Khác với `<Suspense>` (B19), Activity không dời nội dung xuống cuối HTML. Đo ở cấu hình điện thoại: trang Button từ 93, 91, 92 lên 95, 95, 92; trang Select từ 88, 86, 86 lên 90, 90, 90 (được ít: cùng một bản đo ba lần đã lệch 2 đến 3 điểm). Trang nhóm block và trang Charts không khá hơn nên không bọc.
+- **Màn hẹp: mục lục và danh sách mục nằm sau hai nút trên thanh dính** (`DocsBar`), không đặt một khung cuộn riêng trước nội dung. Mã của hai ngăn (`DocsPanels`) tải khi người đọc bắt đầu cuộn, chạm hoặc focus vào nút; để chung thì trang docs nào cũng nặng thêm 21 kB nén.
+- **Có thanh dính ở đầu màn hình thì đặt `scroll-padding-top` bằng chiều cao của thanh** (`globals.css`), để tiêu đề vừa nhảy tới và phần tử vừa Tab ngược lên không nằm dưới thanh. Nút nằm trên chính thanh đó thì bù lại bằng `-scroll-mt-12 scroll-mb-12`: nếu không, trình duyệt coi nút là đang bị che và tự cuộn trang đi nửa màn hình.
+- Chọn một mục trong danh sách thì focus không trở về nút: đi tiếp bằng phím Tab từ chính mục đó. Đóng bằng Escape thì focus về nút, trang đứng yên.
+- Tắt JavaScript: `noscript:` (biến thể có sẵn của Tailwind) hiện mục lục ở đầu trang và giấu thanh có nút.
+- Test: `tests/home.spec.ts`, `tests/docs-bar.spec.ts`.
