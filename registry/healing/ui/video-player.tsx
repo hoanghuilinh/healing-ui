@@ -57,14 +57,37 @@ const LIFT: Record<VideoPlayerSize, string> = {
 /** Một hình chứa khoảng 18 dòng phụ đề (chuẩn WebVTT: mỗi dòng cao 5,33% hình). */
 const CUE_LINES = 18
 
+/** Chỗ ghi trong tệp phụ đề của những câu đã bị placeCue đổi chỗ. */
+const authored = new WeakMap<TextTrackCue, Pick<VTTCue, "line" | "snapToLines" | "lineAlign">>()
+
 /** Phụ đề viết dọc, hoặc đặt ở nửa trên để né chữ có sẵn trong phim: thanh điều khiển không che, nâng lên lại đẩy nó ra khỏi hình. */
 const isClearOfBar = (cue: TextTrackCue) => {
-  const { line, snapToLines, vertical } = cue as VTTCue
-  if (vertical) return true
+  const { line, snapToLines } = authored.get(cue) ?? (cue as VTTCue)
+  if ((cue as VTTCue).vertical) return true
   if (typeof line !== "number") return false
   // Không theo dòng thì line là phần trăm chiều cao; theo dòng thì số âm đếm từ dưới lên.
   if (!snapToLines) return line < 50
   return (line < 0 ? line + CUE_LINES : line) < CUE_LINES / 2
+}
+
+/** Chrome, Safari: cả khung phụ đề dời được bằng CSS. Firefox thì không. */
+const canMoveCaptions = () => CSS.supports("selector(::-webkit-media-text-track-container)")
+
+/**
+ * Firefox: đặt lại chỗ từng câu ở đáy hình, cách đáy hoặc cách thanh điều khiển 3% chiều cao. lift là phần trăm chiều cao thanh đang
+ * chiếm; thanh ẩn thì để trống, câu có chỗ ghi sẵn trong tệp về lại chỗ đó.
+ */
+function placeCue(cue: VTTCue, lift?: number) {
+  const own = authored.get(cue) ?? { line: cue.line, snapToLines: cue.snapToLines, lineAlign: cue.lineAlign }
+  authored.set(cue, own)
+  if (isClearOfBar(cue)) return
+  const next =
+    lift === undefined && own.line !== "auto"
+      ? own
+      : // Firefox (tới bản 162) hiểu ngược hai giá trị canh: center mới là đáy câu nằm ở line. Bản sau có sửa thì câu chỉ thấp xuống nửa
+        // chiều cao của nó, vẫn trong phần lề 3%.
+        { line: Math.max(0, 97 - (lift ?? 0)), snapToLines: false, lineAlign: "center" as const }
+  if (cue.line !== next.line || cue.snapToLines !== next.snapToLines) Object.assign(cue, next)
 }
 
 /** Đang phát mà không ai động tới trong khoảng này (ms) thì thanh điều khiển tự ẩn. */
@@ -482,6 +505,29 @@ function VideoPlayer({
   const bar: VideoPlayerSize = fullscreen ? "lg" : size
   const idle = playing && !awake
 
+  React.useEffect(() => {
+    const v = videoRef.current
+    if (!v || !captions || canMoveCaptions()) return
+    const place = () => {
+      const covered = showActionsBar && (!idle || rootRef.current!.matches(":has(:focus-visible)"))
+      const lift = parseFloat(getComputedStyle(v).getPropertyValue("--video-lift"))
+      for (const track of captionTracks(v))
+        if (track.mode === "showing")
+          for (const cue of Array.from(track.cues ?? []))
+            placeCue(cue as VTTCue, covered ? (lift / v.clientHeight) * 100 : undefined)
+    }
+    // Chạy ngay một lượt khi bắt đầu theo dõi.
+    const resize = new ResizeObserver(place)
+    resize.observe(v)
+    // Phụ đề phát theo luồng: câu mới thêm chưa có chỗ.
+    const tracks = captionTracks(v)
+    for (const track of tracks) track.addEventListener("cuechange", place)
+    return () => {
+      resize.disconnect()
+      for (const track of tracks) track.removeEventListener("cuechange", place)
+    }
+  }, [captions, idle, bar, showActionsBar])
+
   function toggle() {
     const v = videoRef.current
     if (!v) return
@@ -603,14 +649,13 @@ function VideoPlayer({
           "size-full object-cover [&::-webkit-media-text-track-container]:transition-transform [&::-webkit-media-text-track-container]:duration-200 motion-reduce:[&::-webkit-media-text-track-container]:transition-none [&::cue]:font-sans",
           // Toàn màn hình: thấy trọn hình, màn không phải 16:9 thì chừa dải đen.
           fullscreen && "object-contain",
+          LIFT[bar],
           !cueClear && [
             "[&::-webkit-media-text-track-container]:-translate-y-[3%]",
-            showActionsBar && [
-              LIFT[bar],
-              idle
+            showActionsBar &&
+              (idle
                 ? "group-has-focus-visible/video:[&::-webkit-media-text-track-container]:-translate-y-(--video-lift)"
-                : "[&::-webkit-media-text-track-container]:-translate-y-(--video-lift)",
-            ],
+                : "[&::-webkit-media-text-track-container]:-translate-y-(--video-lift)"),
           ]
         )}
         onClick={(e) => {

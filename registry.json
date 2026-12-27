@@ -302,6 +302,18 @@
       ]
     },
     {
+      "name": "hold-pointer",
+      "type": "registry:lib",
+      "title": "Hold pointer",
+      "description": "Giữ con trỏ khi nhấn vào thanh trượt để kéo ra ngoài thanh vẫn theo tay, kể cả chuột ở Firefox. Slider, Slider field, Image fill picker dùng.",
+      "files": [
+        {
+          "path": "registry/healing/lib/hold-pointer.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "tab-stops",
       "type": "registry:lib",
       "title": "Tab stops",
@@ -2954,7 +2966,8 @@
         "@healing/tokens",
         "@healing/labels",
         "@healing/field-scope",
-        "@healing/inline-text"
+        "@healing/inline-text",
+        "@healing/hold-pointer"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/slider",
       "files": [
@@ -2977,7 +2990,8 @@
         "@healing/labels",
         "@healing/field-scope",
         "@healing/inline-text",
-        "@healing/digits"
+        "@healing/digits",
+        "@healing/hold-pointer"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/slider-field",
       "files": [
@@ -7696,7 +7710,8 @@
         "@healing/link",
         "@healing/select",
         "@healing/field-scope",
-        "@healing/color-swatch"
+        "@healing/color-swatch",
+        "@healing/hold-pointer"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/color-picker#image",
       "files": [

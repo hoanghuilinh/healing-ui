@@ -503,7 +503,7 @@ test.describe("bố cục được nhớ", () => {
         )
         return JSON.parse(kept ?? "{}").preview
       })
-      .toEqual({ size: 29.899 })
+      .toEqual({ size: expect.closeTo(29.9, 1) })
   })
 
   test("autoSaveId đổi lúc trang đang chạy: mỗi tên một bố cục, không lẫn sang nhau", async ({

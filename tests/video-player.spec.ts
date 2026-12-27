@@ -1,5 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 
+import { firefoxMouse } from "./firefox-mouse"
+
 // Video player (docs/mapping/video-player.md): số đo theo Figma; phát, dừng, phím tắt; ảnh và giờ khi trỏ, kéo trên thanh
 // tiến độ; đoạn đã tải; thanh điều khiển tự ẩn; toàn màn hình; phụ đề không bị thanh điều khiển che.
 
@@ -305,6 +307,8 @@ test("ảnh xem trước tính bằng hàm; cỡ lớn 160 × 90; thiếu ảnh,
   page,
 }) => {
   const hover = async (name: string, seconds: number) => {
+    // Trang trước để chuột đúng chỗ sắp trỏ thì trình duyệt không báo gì: đưa ra góc đã.
+    await page.mouse.move(0, 0)
     const own = await open(page, CASES, name)
     const seek = await track(own)
     await page.mouse.move(seek.x(seconds), seek.y)
@@ -366,6 +370,7 @@ test("khung xem trước không ra ngoài khung hình, vạch vẫn đứng ở 
 test("nhấn và kéo trên thanh tiến độ: hình theo đúng con trỏ, kéo ra ngoài vẫn theo", async ({
   page,
 }) => {
+  await firefoxMouse(page)
   const own = await open(page, DOCS, SAMPLE)
   const seek = await track(own)
   // Vùng nhấn cao 32 như hàng nút, dù rãnh chỉ 4.
@@ -385,11 +390,16 @@ test("nhấn và kéo trên thanh tiến độ: hình theo đúng con trỏ, ké
   expect(await now(own)).toBeCloseTo(7.62, 1)
   // Kéo thanh không phải bấm vào hình.
   expect(await playing(own)).toBe(false)
+  // Thả rồi thì rê chuột qua thanh chỉ xem trước, không tua.
+  await page.mouse.move(seek.x(2.4), seek.y)
+  await expect(part(own, "preview-time")).toHaveText("00:0200:12")
+  expect(await now(own)).toBeCloseTo(7.62, 1)
 })
 
 test("giữ yên trên thanh tiến độ lúc đang phát: núm đứng ở con trỏ, thả ra thì phát từ chỗ đó", async ({
   page,
 }) => {
+  await firefoxMouse(page)
   const own = await open(page, DOCS, SAMPLE)
   await bigPlay(own).click()
   await expect.poll(() => now(own)).toBeGreaterThan(0)
@@ -818,13 +828,21 @@ test("phụ đề ghi rõ chỗ ở nửa dưới vẫn được nâng lên trê
     ["Dòng cuối", { line: -1 }],
     ["Dòng thứ 17", { line: 16 }],
     ["Cách mép trên 90%", { snapToLines: false, line: 90 }],
+    ["Dòng một\nDòng hai\nDòng ba của cùng một câu", {}],
   ] as const) {
     await onlyCue(own, text, place)
-    if (place.line === 0) continue
+    if ("line" in place && place.line === 0) continue
     const raised = await captionRows(page, own, "bottom")
     expect(raised, text).not.toBeNull()
     expect(raised!.last, text).toBeLessThanOrEqual(buttons)
   }
+  // Thanh ẩn thì câu về đúng chỗ ghi trong tệp, không xuống đáy hình.
+  await onlyCue(own, "Cách mép trên 75%", { snapToLines: false, line: 75 })
+  await hideBar(page, own)
+  const back = await captionRows(page, own, "bottom")
+  expect(back).not.toBeNull()
+  expect(back!.first / box.height).toBeGreaterThan(0.7)
+  expect(back!.last / box.height).toBeLessThan(0.85)
 })
 
 test("núm tua và núm âm lượng nằm gọn trong rãnh ở hai đầu, không chạm chữ số thời gian", async ({

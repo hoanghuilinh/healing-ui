@@ -6,6 +6,7 @@ import { Slider as SliderPrimitive } from "@base-ui/react/slider"
 
 import { plainDigits } from "@/registry/healing/lib/digits"
 import { FieldSide, useFieldDisabled } from "@/registry/healing/lib/field-scope"
+import { holdPointer } from "@/registry/healing/lib/hold-pointer"
 import { asWritten } from "@/registry/healing/lib/inline-text"
 import { useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
@@ -139,6 +140,7 @@ function SliderField({
       >
         <SliderPrimitive.Control
           data-slot="slider-field-control"
+          onPointerDown={holdPointer}
           // Trong Drawer: vuốt ở đây là kéo núm, không phải kéo ngăn. Thiếu dòng này thì núm dừng giữa chừng.
           data-base-ui-swipe-ignore=""
           className={cn(
