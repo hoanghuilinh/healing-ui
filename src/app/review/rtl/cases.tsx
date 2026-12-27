@@ -1,0 +1,131 @@
+"use client"
+
+import * as React from "react"
+import { FileIcon } from "@healing-icons/react"
+
+import { Attachment } from "@/registry/healing/ui/attachment"
+import { Avatar, AvatarFallback } from "@/registry/healing/ui/avatar"
+import { DirectionProvider } from "@/registry/healing/ui/direction"
+import { FileUploadItem } from "@/registry/healing/ui/file-upload"
+import {
+  Menu,
+  MenuAccountItem,
+  MenuContent,
+  MenuRadioGroup,
+  MenuTrigger,
+} from "@/registry/healing/ui/menu"
+import { MessageFile, MessageImage } from "@/registry/healing/ui/message"
+import { ResourceSchedule } from "@/registry/healing/ui/resource-schedule"
+import { TreeView, TreeViewItem } from "@/registry/healing/ui/tree-view"
+import { Button } from "@/registry/healing/ui/button"
+
+/** Tên ngắn (thấy được chỗ đứng) và tên dài (thấy được phần bị cắt), viết bằng chữ của chiều kia. */
+const NAMES = {
+  ltr: {
+    short: "تقرير.pdf",
+    long: "التقرير السنوي النهائي لجميع الأقسام مع الملاحق والجداول التفصيلية.pdf",
+  },
+  rtl: {
+    short: "report.pdf",
+    long: "annual-report-of-all-departments-with-appendix-and-tables.pdf",
+  },
+}
+
+const DAY = new Date(2026, 9, 8)
+
+function Case({ id, children }: { id: string; children: React.ReactNode }) {
+  return (
+    <div data-case={id} className="w-64 min-w-0">
+      {children}
+    </div>
+  )
+}
+
+export function NameCases() {
+  return (["ltr", "rtl"] as const).map((dir) => (
+    <DirectionProvider key={dir} direction={dir}>
+      <section
+        aria-label={`Tên riêng, ${dir}`}
+        dir={dir}
+        className="flex flex-col gap-2xl"
+      >
+        {(["short", "long"] as const).map((length) => {
+          const name = NAMES[dir][length]
+          return (
+            <div
+              key={length}
+              data-length={length}
+              className="flex flex-wrap gap-2xl"
+            >
+              <Case id="attachment">
+                <Attachment name={name} size="1 MB" />
+              </Case>
+              <Case id="file-upload">
+                <ul>
+                  <FileUploadItem name={name} size="1 MB" status="complete" />
+                </ul>
+              </Case>
+              <Case id="message-file">
+                <MessageFile
+                  icon={<FileIcon />}
+                  fileName={name}
+                  fileSize="1 MB"
+                />
+              </Case>
+              <Case id="message-image">
+                <MessageImage fileName={name} fileSize="1 MB">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- ảnh mẫu tĩnh */}
+                  <img src="/examples/landscape.svg" alt="" />
+                </MessageImage>
+              </Case>
+              <Case id="tree">
+                <TreeView aria-label={`Tệp, ${dir}, ${length}`}>
+                  <TreeViewItem value="file" label={name} icon={<FileIcon />} />
+                </TreeView>
+              </Case>
+              <Case id="menu">
+                <Menu>
+                  <MenuTrigger
+                    render={
+                      <Button size="sm" hierarchy="secondary">
+                        {`Tài khoản, ${dir}, ${length}`}
+                      </Button>
+                    }
+                  />
+                  <MenuContent className="w-64">
+                    <MenuRadioGroup value="a">
+                      <MenuAccountItem
+                        value="a"
+                        avatar={
+                          <Avatar size="sm">
+                            <AvatarFallback>AR</AvatarFallback>
+                          </Avatar>
+                        }
+                        name={name}
+                        email={name}
+                      />
+                    </MenuRadioGroup>
+                  </MenuContent>
+                </Menu>
+              </Case>
+            </div>
+          )
+        })}
+        <div data-case="resource" className="w-[56rem] max-w-full">
+          <ResourceSchedule
+            date={DAY}
+            now={DAY}
+            startHour={9}
+            endHour={12}
+            events={[]}
+            resources={(["short", "long"] as const).map((length) => ({
+              id: length,
+              name: NAMES[dir][length],
+              description: NAMES[dir][length],
+            }))}
+          />
+        </div>
+      </section>
+    </DirectionProvider>
+  ))
+}

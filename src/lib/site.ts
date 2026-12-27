@@ -97,6 +97,8 @@ export const DOCS_NAV: readonly NavGroup[] = [
           "rtl",
           "phải sang trái",
           "hướng chữ",
+          "chiều viết",
+          "chiều đọc",
           "tiếng ả rập",
           "tiếng do thái",
           "arabic",
@@ -150,6 +152,7 @@ export const DOCS_NAV: readonly NavGroup[] = [
         href: "/docs/typography",
         label: "Typography",
         keywords: [
+          "chữ",
           "kiểu chữ",
           "cỡ chữ",
           "phông chữ",

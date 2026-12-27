@@ -3,7 +3,7 @@ import { expect, test, type Locator, type Page } from "@playwright/test"
 import { BLOCK_VIEW_PAGES } from "../src/lib/blocks"
 import { DOCS_PAGES } from "../src/lib/site"
 import { hydrated } from "./hydrated"
-import { measure, mirrored, shuffled } from "./mirror"
+import { measure, mirrored, shuffled, steady, still } from "./mirror"
 import { eachPopup, POPUP_PAGES } from "./open-popups"
 
 // Trang viết từ phải sang trái (tiếng Ả Rập, tiếng Do Thái) là hình soi gương của trang viết từ trái sang phải: chỗ đứng, lề, viền, góc bo,
@@ -19,30 +19,6 @@ const WIDTHS = [1280, 390]
 
 /** Ví dụ chọn đích danh cạnh trái hay phải: khung nổi đứng nguyên cạnh đó ở mọi trang. */
 const PHYSICAL_SIDE = ["Từ trái", "side left", "side right"]
-
-/** Chuyển động tắt hẳn, dòng ngoài màn hình cũng được dựng: số đo chỉ còn phụ thuộc bố cục. Đặt trước khi trang tải. */
-const still = (page: Page) =>
-  page.addInitScript(() => {
-    const sheet = new CSSStyleSheet()
-    sheet.replaceSync(
-      "*,*::before,*::after{transition:none!important;animation-duration:1ms!important;animation-delay:0s!important}" +
-        "*{content-visibility:visible!important}"
-    )
-    document.adoptedStyleSheets = [sheet]
-  })
-
-/** Đo tới khi hai lần liền nhau như nhau: biểu đồ, hàng cuộn dựng lại sau khi đổi chiều hay đổi cỡ màn hình. */
-async function steady(page: Page, root: Locator) {
-  let last = await measure(root)
-  await expect(async () => {
-    await page.waitForTimeout(100)
-    const now = await measure(root)
-    const same = JSON.stringify(now) === JSON.stringify(last)
-    last = now
-    expect(same, "trang còn đang dựng").toBe(true)
-  }).toPass({ intervals: [0], timeout: 15_000 })
-  return last
-}
 
 /** Đo trang ở hai chiều, hai cỡ màn hình. `turn` đổi chiều: lần đầu sang phải sang trái, lần sau đổi về. */
 async function compare(page: Page, root: Locator, turn: () => Promise<void>) {

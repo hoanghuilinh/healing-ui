@@ -1,4 +1,4 @@
-import { type Locator } from "@playwright/test"
+import { expect, type Locator, type Page } from "@playwright/test"
 
 type Sides = [left: number, right: number]
 
@@ -206,6 +206,30 @@ export async function measure(
     }
     return parts
   }, anchor)
+}
+
+/** Chuyển động tắt hẳn, dòng ngoài màn hình cũng được dựng: số đo chỉ còn phụ thuộc bố cục. Đặt trước khi trang tải. */
+export const still = (page: Page) =>
+  page.addInitScript(() => {
+    const sheet = new CSSStyleSheet()
+    sheet.replaceSync(
+      "*,*::before,*::after{transition:none!important;animation-duration:1ms!important;animation-delay:0s!important}" +
+        "*{content-visibility:visible!important}"
+    )
+    document.adoptedStyleSheets = [sheet]
+  })
+
+/** Đo tới khi hai lần liền nhau như nhau: biểu đồ, hàng cuộn dựng lại sau khi đổi chiều hay đổi cỡ màn hình. */
+export async function steady(page: Page, root: Locator) {
+  let last = await measure(root)
+  await expect(async () => {
+    await page.waitForTimeout(100)
+    const now = await measure(root)
+    const same = JSON.stringify(now) === JSON.stringify(last)
+    last = now
+    expect(same, "trang còn đang dựng").toBe(true)
+  }).toPass({ intervals: [0], timeout: 15_000 })
+  return last
 }
 
 /** Icon chỉ hướng: phải lật. Icon khác đứng nguyên. */

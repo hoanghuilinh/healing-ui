@@ -142,6 +142,8 @@ const PROVIDER = [
   ["locale", "mã ngôn ngữ BCP 47 cho số, ngày, giờ: vi-VN, ja-JP, en-GB", "bên ngoài, rồi en-US"],
 ] as const
 
+const SUPPORTED = `Intl.DateTimeFormat.supportedLocalesOf("km")`
+
 const LATIN = `import { LabelsProvider } from "@/lib/labels"
 
 // Tên tháng tiếng Ả Rập, chữ số 0 đến 9: 72% thay cho ٧٢٪
@@ -227,15 +229,18 @@ export default function LanguagePage() {
         <ul className="flex list-disc flex-col gap-xs pl-xl text-sm text-secondary">
           <li>Ô nhập ngày, giờ, số luôn viết 0 đến 9; gõ bằng chữ số khác vẫn nhận.</li>
           <li>Số nằm trong câu của bộ chữ tới dưới dạng số thường. Muốn viết theo ngôn ngữ thì đổi trong bộ chữ, bằng localeDigits ở cuối trang.</li>
-          <li>
-            Chrome chỉ có dữ liệu của khoảng 60 ngôn ngữ. Với tiếng Khmer, Lào, Miến Điện, Nepal, Armenia, Georgia… thì tên tháng và chữ số trên Chrome về ngôn ngữ của trình duyệt. Kiểm bằng{" "}
-            <code className="font-mono text-primary">Intl.DateTimeFormat.supportedLocalesOf(&quot;km&quot;)</code>: mảng rỗng là không có, khi đó thêm{" "}
-            <a href="https://formatjs.github.io/docs/polyfills/intl-datetimeformat/" className={LINK}>
-              bản vá của FormatJS
-            </a>
-            .
-          </li>
         </ul>
+        <p className="text-sm text-secondary">
+          Chrome chỉ có dữ liệu của khoảng 60 ngôn ngữ. Với tiếng Khmer, Lào, Miến Điện, Nepal, Armenia, Georgia… thì tên tháng và chữ số trên Chrome về ngôn ngữ của trình duyệt. Hỏi trình duyệt bằng:
+        </p>
+        <CodeBlock code={SUPPORTED} />
+        <p className="text-sm text-secondary">
+          Mảng rỗng là không có dữ liệu, khi đó thêm{" "}
+          <a href="https://formatjs.github.io/docs/polyfills/intl-datetimeformat/" className={LINK}>
+            bản vá của FormatJS
+          </a>
+          .
+        </p>
       </Section>
 
       <Section id="routes" title="Nhiều ngôn ngữ trong một ứng dụng" note="Chọn bộ chữ theo đường dẫn, cookie hoặc thư viện dịch đang dùng (next-intl, i18next): chỉ cần biết ngôn ngữ hiện tại.">

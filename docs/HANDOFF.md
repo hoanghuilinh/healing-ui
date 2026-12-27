@@ -187,7 +187,7 @@ Linh chuyển sang tài khoản Claude khác vì tài khoản cũ hết token. M
     - Khung nổi tự mang `dir` từ `DirectionProvider`. Variant `rtl:` trong tokens theo `dir` gần nhất, thay bản của Tailwind.
     - Số component tự viết (phần trăm, số đếm, số bước, giờ phát) theo `locale` của `LabelsProvider`. Ô nhập nhận chữ số Ả Rập, Ba Tư, toàn khổ, vẫn viết và trả về 0 đến 9. `weekStartsOn` nhận 0 đến 6, không đoán theo ngôn ngữ.
     - Chrome 158 chỉ có dữ liệu của 64 ngôn ngữ, Node có 246: số đứng một mình giữ chữ máy chủ viết (`suppressHydrationWarning`), lịch và biểu đồ để React dựng lại. Trang Language nói rõ và chỉ tới bản vá của FormatJS (chưa thử với component của mình).
-    - Canh lâu dài: luật `direction` trong `check:rules`; `tests/rtl-mirror.spec.ts` đo mọi trang docs, block, khung nổi ở hai chiều; `tests/digits.spec.ts`, `tests/locale-numbers.spec.ts`.
+    - Canh lâu dài: luật `direction` trong `check:rules`; `tests/rtl-mirror.spec.ts` đo mọi trang docs, block, khung nổi ở hai chiều; `tests/rtl.spec.ts` thử phím, vuốt, khung nổi, tên dài, bố cục sau khi thao tác; `tests/digits.spec.ts`, `tests/locale-numbers.spec.ts`.
     - Trang docs có nút "Phải sang trái" ở mục Examples, khung xem block cũng có; `/view/<block>?dir=rtl` mở thẳng.
     - Còn lại: bộ chữ tiếng Ả Rập, Do Thái (cần người biết tiếng soát), lưới lịch Ba Tư và lịch Hồi giáo. Chưa thử trên Safari, Firefox và bàn phím Ả Rập thật.
 536. Khớp nốt với Figma: phần đã vẽ mà code chưa có (27/12/2026, Claude tự duyệt theo A13). Chi tiết ở `docs/mapping/page-header.md`, `file-upload.md`, `chart.md`, `sidebar.md`, `navigation-menu.md`, `icon-button.md`; quy tắc ở `docs/ui-rules.md` mục B15; Figma CS-350, góp ý FB-202 đến FB-212. Không thêm thư viện nào. Quyết định:

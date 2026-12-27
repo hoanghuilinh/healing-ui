@@ -231,3 +231,4 @@ Mã viết theo chiều đọc ngay từ đầu, không nhờ lệnh cài chuy�
 - Phím, con trỏ, cuộn: `flowKey`, `isRtl` của `lib/rtl`. Khung nổi: `usePortalDir()` trên Portal. Mặc định của `side` là `inline-start` hoặc `inline-end`; người dùng ghi `left`, `right` thì là cạnh thật.
 - Ngày đầu tuần là prop, không đoán theo ngôn ngữ: một ngôn ngữ dùng ở nhiều nước có tuần khác nhau, và Firefox trước 153 không cho biết.
 - `tests/rtl-mirror.spec.ts` tự đo mọi trang docs, block, khung nổi ở hai chiều, không cần thêm ca. Nó chỉ so khung, không đọc thứ tự chữ: component có số hay ký hiệu thì xem ảnh. Số mới thì thêm ca vào `/review/locale-numbers`, ô nhận số thì `/review/digits`.
+- Phím mũi tên, vuốt, bố cục sau khi thao tác, chỗ ghi tên riêng nằm ngoài phép đo đó: thêm ca vào `tests/rtl.spec.ts`, tên dài và số thì thêm vào `/review/rtl`.
