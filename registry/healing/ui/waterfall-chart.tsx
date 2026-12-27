@@ -2,6 +2,7 @@
 
 import { Bar, BarChart as RechartsBarChart } from "recharts"
 
+import { useChartText } from "@/registry/healing/lib/chart-text"
 import { cn } from "@/registry/healing/lib/utils"
 import {
   cartesianLayers,
@@ -17,11 +18,10 @@ import {
   type CartesianChartProps,
 } from "@/registry/healing/ui/cartesian-frame"
 import {
-  chartSigned,
-  useChartText,
-  niceAxis,
   type ChartConfig,
+  chartSigned,
   type ChartTooltipRow,
+  niceAxis,
 } from "@/registry/healing/ui/chart-base"
 
 // Waterfall chart theo Figma 17070:3062 (docs/mapping/chart.md).

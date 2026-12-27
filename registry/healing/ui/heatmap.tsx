@@ -1,5 +1,9 @@
 import * as React from "react"
 
+import {
+  chartText,
+  type ChartTextProps,
+} from "@/registry/healing/lib/chart-text"
 import { ONE_LINE } from "@/registry/healing/lib/inline-text"
 import { dateLocale, type WeekStart } from "@/registry/healing/lib/time"
 import { cn } from "@/registry/healing/lib/utils"
@@ -7,10 +11,8 @@ import {
   CHART_DIVERGING,
   CHART_SEQUENTIAL,
   ChartDataTable,
-  ChartScaleLegend,
   chartScale,
-  chartText,
-  type ChartTextProps,
+  ChartScaleLegend,
 } from "@/registry/healing/ui/chart-base"
 import { ChartMarks } from "@/registry/healing/ui/chart-marks"
 

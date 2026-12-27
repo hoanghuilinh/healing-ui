@@ -1,11 +1,11 @@
 import * as React from "react"
 
-import { asWritten } from "@/registry/healing/lib/inline-text"
-import { cn } from "@/registry/healing/lib/utils"
 import {
   chartText,
   type ChartTextProps,
-} from "@/registry/healing/ui/chart-base"
+} from "@/registry/healing/lib/chart-text"
+import { asWritten } from "@/registry/healing/lib/inline-text"
+import { cn } from "@/registry/healing/lib/utils"
 
 // Bullet chart theo Figma 17066:92 (docs/mapping/chart.md).
 // role="meter" đọc giá trị và mục tiêu; không có hook nên chạy được trong Server Component, kể cả trong hàng bảng.

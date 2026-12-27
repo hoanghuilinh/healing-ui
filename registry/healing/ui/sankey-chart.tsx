@@ -1,12 +1,11 @@
 import * as React from "react"
 
-import { cn } from "@/registry/healing/lib/utils"
 import {
-  ChartDataTable,
-  chartHue,
   chartText,
   type ChartTextProps,
-} from "@/registry/healing/ui/chart-base"
+} from "@/registry/healing/lib/chart-text"
+import { cn } from "@/registry/healing/lib/utils"
+import { ChartDataTable, chartHue } from "@/registry/healing/ui/chart-base"
 import { ChartMarks } from "@/registry/healing/ui/chart-marks"
 
 // Sankey chart theo Figma 17074:2873 (docs/mapping/chart.md).

@@ -1,11 +1,11 @@
 import * as React from "react"
 
-import { cn } from "@/registry/healing/lib/utils"
 import {
-  ChartDataTable,
   chartText,
   type ChartTextProps,
-} from "@/registry/healing/ui/chart-base"
+} from "@/registry/healing/lib/chart-text"
+import { cn } from "@/registry/healing/lib/utils"
+import { ChartDataTable } from "@/registry/healing/ui/chart-base"
 import { ChartMarks } from "@/registry/healing/ui/chart-marks"
 import {
   VIETNAM_FRAME,

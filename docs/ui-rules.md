@@ -277,3 +277,9 @@ Mã viết theo chiều đọc ngay từ đầu, không nhờ lệnh cài chuy�
 - Chọn một mục trong danh sách thì focus không trở về nút: đi tiếp bằng phím Tab từ chính mục đó. Đóng bằng Escape thì focus về nút, trang đứng yên.
 - Tắt JavaScript: `noscript:` (biến thể có sẵn của Tailwind) hiện mục lục ở đầu trang và giấu thanh có nút.
 - Test: `tests/home.spec.ts`, `tests/docs-bar.spec.ts`.
+
+## B22. Cài component nhỏ không kéo theo component lớn (27/12/2026, Claude tự duyệt theo A13)
+
+- **Phần nhỏ mà nhiều nơi cùng cần thì nằm ở tệp riêng, mục registry riêng**: ô màu (`ui/color-swatch`), chữ và cách viết số của biểu đồ (`lib/chart-text`), cỡ mặc định cho ô chọn (`lib/choice-size`). Để chung trong component lớn thì ai cài component nhỏ cũng nhận cả component lớn: Bullet chart từng kéo theo 20 mục (có Tooltip, Icon button, Kbd), nay 6; Table từ 11 còn 6; Color swatch group từ 13 còn 7.
+- Tệp cũ xuất lại tên vừa dời đi, nên mã của người đã cài không phải sửa. Trong `registry/healing/ui` và `lib` thì nhập từ tệp khai báo, không nhập qua tệp xuất lại: `check:rules` (module `source-imports`) chặn. Block nhập như người dùng nên không theo luật này.
+- `registry.json` không khai báo thừa: `check:rules` (module `registry-deps`) báo cả thứ khai báo mà mã không nhập. Ngoại lệ ghi rõ trong module đó, ví dụ Checkbox group mang theo Checkbox vì thiếu nó thì nhóm không dùng được.

@@ -1,12 +1,12 @@
 import * as React from "react"
 
-import { asWritten } from "@/registry/healing/lib/inline-text"
-import { cn } from "@/registry/healing/lib/utils"
 import {
-  ChartDataTable,
   chartText,
   type ChartTextProps,
-} from "@/registry/healing/ui/chart-base"
+} from "@/registry/healing/lib/chart-text"
+import { asWritten } from "@/registry/healing/lib/inline-text"
+import { cn } from "@/registry/healing/lib/utils"
+import { ChartDataTable } from "@/registry/healing/ui/chart-base"
 import { ChartMarks } from "@/registry/healing/ui/chart-marks"
 
 // Funnel chart theo Figma 17065:3240 (docs/mapping/chart.md).

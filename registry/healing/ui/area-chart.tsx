@@ -3,6 +3,7 @@
 import * as React from "react"
 import { Area, AreaChart as RechartsAreaChart, LabelList } from "recharts"
 
+import { useChartText } from "@/registry/healing/lib/chart-text"
 import {
   activeDot,
   axisValues,
@@ -19,11 +20,7 @@ import {
   type Comparison,
   type Curve,
 } from "@/registry/healing/ui/cartesian-frame"
-import {
-  chartColor,
-  useChartText,
-  niceAxis,
-} from "@/registry/healing/ui/chart-base"
+import { chartColor, niceAxis } from "@/registry/healing/ui/chart-base"
 
 // Area chart theo Figma 17050:7392 (docs/mapping/chart.md).
 

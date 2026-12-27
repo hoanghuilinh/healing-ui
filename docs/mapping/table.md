@@ -26,6 +26,7 @@
 
 - Khung cuộn là role region có tabIndex và mang tên của bảng (aria-labelledby hoặc aria-label): bảng rộng cuộn được bằng phím.
 - striped: hàng đang chọn giữ nền bg-selected, hàng sọc đang rê chuột đậm thêm một nấc (bg-secondary-hover). Figma vẽ hai trạng thái này ở kiểu divider, để nguyên thì nền sọc che mất.
+- Checkbox, Radio đặt trong ô tự nhận cỡ theo `size` của bảng qua context ở `lib/choice-size` (27/12/2026). Bảng không nhập hai component đó, nên cài Table không kéo chúng theo.
 - Viền khung vẽ ở lớp ::after: nền hàng chọn, sọc, chân bảng không che viền (bài học Input group).
 
 ## Lên Stable (17/12/2026)

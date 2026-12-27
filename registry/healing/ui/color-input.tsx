@@ -8,7 +8,8 @@ import { useFieldDisabled } from "@/registry/healing/lib/field-scope"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { usePortalDir } from "@/registry/healing/lib/rtl"
 import { cn } from "@/registry/healing/lib/utils"
-import { ColorPicker, ColorSwatch, PICKER_FIT_SCREEN, type ColorPickerProps } from "@/registry/healing/ui/color-picker"
+import { ColorPicker, type ColorPickerProps, PICKER_FIT_SCREEN } from "@/registry/healing/ui/color-picker"
+import { ColorSwatch } from "@/registry/healing/ui/color-swatch"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/registry/healing/ui/input-group"
 
 // Color input theo Figma Color input 18559:306955 (docs/mapping/color-input.md).

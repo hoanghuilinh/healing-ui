@@ -77,17 +77,25 @@ function collect(node: ts.Expression | undefined, path: string, known: Constants
   }
 }
 
+/** Hằng nhập từ tệp khác (chart-base dùng CHART_LABELS của chart-text): chữ được đọc ở nơi khai báo. */
+function imports(source: ts.SourceFile, name: string) {
+  return source.statements.some((s) => {
+    const named = ts.isImportDeclaration(s) ? s.importClause?.namedBindings : undefined
+    return !!named && ts.isNamedImports(named) && named.elements.some((e) => e.name.text === name)
+  })
+}
+
 /** Đọc LABELS của một component qua các lời gọi useLabels("tên", LABELS) và <LabelText component="tên">. */
 function readComponent(source: ts.SourceFile, file: string, out: Labels, report: (message: string) => void) {
   const known = constants(source)
   const name = basename(file).replace(/\.tsx?$/, "")
-  const group = name === "chart-base" ? "chart" : name
+  const group = name === "chart-text" || name === "chart-base" ? "chart" : name
   const own = known.has("LABELS") ? "LABELS" : "CHART_LABELS"
   const add = (used: string, labels: string, at: ts.Node) => {
     const line = source.getLineAndCharacterOfPosition(at.getStart()).line + 1
     if (used !== group) report(`${file}:${line}  [labels]  nhóm chữ "${used}" phải trùng tên file: "${group}"`)
-    if (!known.has(labels)) report(`${file}:${line}  [labels]  không tìm thấy hằng ${labels} trong file`)
-    else collect(known.get(labels), group, known, out)
+    if (known.has(labels)) collect(known.get(labels), group, known, out)
+    else if (!imports(source, labels)) report(`${file}:${line}  [labels]  không tìm thấy hằng ${labels} trong file`)
   }
   each(source, (n) => {
     if (ts.isCallExpression(n) && n.expression.getText() === "useLabels") {

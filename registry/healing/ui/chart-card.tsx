@@ -7,15 +7,15 @@ import ChartColumnIcon from "@healing-icons/react/outline/chart-column"
 import MagnifierSlashIcon from "@healing-icons/react/outline/magnifier-slash"
 import TriangleWarningIcon from "@healing-icons/react/outline/triangle-warning"
 
+import {
+  type ChartTextProps,
+  useChartText,
+} from "@/registry/healing/lib/chart-text"
 import { asWritten } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 import { Badge } from "@/registry/healing/ui/badge"
 import { Button } from "@/registry/healing/ui/button"
 import { Card, CardDescription, CardTitle } from "@/registry/healing/ui/card"
-import {
-  useChartText,
-  type ChartTextProps,
-} from "@/registry/healing/ui/chart-base"
 import {
   EmptyState,
   EmptyStateContent,

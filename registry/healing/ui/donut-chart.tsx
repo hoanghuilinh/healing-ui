@@ -3,21 +3,23 @@
 import * as React from "react"
 import { Pie, PieChart as RechartsPieChart, Sector } from "recharts"
 
+import {
+  type ChartTextProps,
+  useChartText,
+} from "@/registry/healing/lib/chart-text"
 import { cn } from "@/registry/healing/lib/utils"
 import {
   ChartContainer,
-  ChartDataTable,
-  ChartLegendList,
   ChartTooltip,
   ChartTooltipContent,
-  chartColor,
-  type ChartConfig,
 } from "@/registry/healing/ui/chart"
 import {
   CHART_LEGEND_BESIDE,
   ChartCenter,
-  useChartText,
-  type ChartTextProps,
+  chartColor,
+  type ChartConfig,
+  ChartDataTable,
+  ChartLegendList,
 } from "@/registry/healing/ui/chart-base"
 
 // Donut chart theo Figma 1084:114 (docs/mapping/chart.md).

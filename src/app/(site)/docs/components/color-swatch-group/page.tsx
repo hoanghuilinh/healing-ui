@@ -5,6 +5,7 @@ import { Section } from "@/components/DocSection"
 import { docMetadata } from "@/lib/page-metadata"
 import { COLOR_SWATCH_GROUP_SHADCN_MAP } from "@/lib/shadcn-map"
 import { LABEL_COLORS } from "@/lib/swatch-colors"
+import { ColorSwatch } from "@/registry/healing/ui/color-swatch"
 import { ColorSwatchGroup, ColorSwatchGroupItem } from "@/registry/healing/ui/color-swatch-group"
 
 export const metadata = docMetadata("/docs/components/color-swatch-group")
@@ -49,6 +50,11 @@ export function LabelColor() {
     </ColorSwatchGroup>
   )
 }`
+
+const SWATCH_PROPS = [
+  ["color", "màu của ô: biến CSS, mã màu hoặc gradient (mọi giá trị của background); màu trong suốt hiện nền ô cờ", ""],
+  ["className", "đổi cỡ bằng size-…; mặc định 20", ""],
+] as const
 
 const COMPOSITION = `ColorSwatchGroup (radiogroup: size, label, hint, invalid, value)
 ├── nhãn
@@ -109,11 +115,28 @@ export default function ColorSwatchGroupPage() {
               {LABEL_COLORS.map(item)}
             </ColorSwatchGroup>
           </Section>
+
+          <Section
+            level={3}
+            id="swatch"
+            title="Ô màu đứng riêng"
+            note="Chỉ cần một ô màu, không cần chọn (tên nhãn, dòng trong bảng): cài @healing/color-swatch và dùng ColorSwatch. Ô chỉ để nhìn nên luôn có chữ đi kèm."
+          >
+            <ul className="flex flex-col gap-lg text-sm text-secondary">
+              {LABEL_COLORS.slice(0, 3).map((c) => (
+                <li key={c.value} className="flex items-center gap-md">
+                  <ColorSwatch color={`var(--color-utility-${c.value}-600)`} className="size-4" />
+                  {c.name}
+                </li>
+              ))}
+            </ul>
+          </Section>
         </>
       }
       api={[
         { name: "ColorSwatchGroup", rows: GROUP_PROPS },
         { name: "ColorSwatchGroupItem", rows: ITEM_PROPS },
+        { name: "ColorSwatch", rows: SWATCH_PROPS },
       ]}
       shadcnMap={COLOR_SWATCH_GROUP_SHADCN_MAP}
       shadcnDiff={

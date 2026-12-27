@@ -6,6 +6,7 @@ import CheckIcon from "@healing-icons/react/outline/check"
 import MinusIcon from "@healing-icons/react/outline/minus"
 import { cva } from "class-variance-authority"
 
+import { CheckboxSizeContext } from "@/registry/healing/lib/choice-size"
 import { FieldPart, FieldScopeContext, FieldSide } from "@/registry/healing/lib/field-scope"
 import { useKeepFocus } from "@/registry/healing/lib/tab-stops"
 import { cn } from "@/registry/healing/lib/utils"
@@ -54,9 +55,6 @@ const checkboxVariants = cva(
 
 // Nét icon theo Figma (1,67 · 2 · 2,4 px trên icon 12 · 14 · 16 px), đổi sang đơn vị viewBox 18 của @healing-icons.
 const STROKE = { sm: 2.5, md: 2.57, lg: 2.7 } as const
-
-/** Cỡ mặc định cho các Checkbox bên trong (CheckboxGroup đặt). Prop size của từng ô vẫn ưu tiên hơn. */
-const CheckboxSizeContext = React.createContext<"sm" | "md" | "lg" | undefined>(undefined)
 
 type CheckboxProps = Omit<CheckboxPrimitive.Root.Props, "className"> & {
   className?: string
