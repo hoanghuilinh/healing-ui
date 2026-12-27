@@ -3,8 +3,10 @@
 import * as React from "react"
 import { FileIcon } from "@healing-icons/react"
 
+import { AssistantMessage } from "@/registry/healing/ui/assistant-message"
 import { Attachment } from "@/registry/healing/ui/attachment"
 import { Avatar, AvatarFallback } from "@/registry/healing/ui/avatar"
+import { Bubble } from "@/registry/healing/ui/bubble"
 import { DirectionProvider } from "@/registry/healing/ui/direction"
 import { FileUploadItem } from "@/registry/healing/ui/file-upload"
 import {
@@ -14,7 +16,16 @@ import {
   MenuRadioGroup,
   MenuTrigger,
 } from "@/registry/healing/ui/menu"
-import { MessageFile, MessageImage } from "@/registry/healing/ui/message"
+import {
+  Message,
+  MessageFile,
+  MessageImage,
+  MessageReply,
+} from "@/registry/healing/ui/message"
+import {
+  PromptInput,
+  PromptInputTextarea,
+} from "@/registry/healing/ui/prompt-input"
 import { ResourceSchedule } from "@/registry/healing/ui/resource-schedule"
 import { TreeView, TreeViewItem } from "@/registry/healing/ui/tree-view"
 import { Button } from "@/registry/healing/ui/button"
@@ -64,6 +75,9 @@ export function NameCases() {
                 <ul>
                   <FileUploadItem name={name} size="1 MB" status="complete" />
                 </ul>
+              </Case>
+              <Case id="message">
+                <Message name={name}>OK</Message>
               </Case>
               <Case id="message-file">
                 <MessageFile
@@ -125,6 +139,44 @@ export function NameCases() {
             }))}
           />
         </div>
+      </section>
+    </DirectionProvider>
+  ))
+}
+
+/** Tin nhắn hai câu viết bằng chữ của chiều kia, đủ dài để xuống dòng. */
+const CHAT = {
+  ltr: "مرحبا، كيف الحال اليوم؟ نلتقي غدا في المكتب بعد الغداء.",
+  rtl: "Hello, how are you today? See you at the office after lunch.",
+}
+
+export function ChatCases() {
+  return (["ltr", "rtl"] as const).map((dir) => (
+    <DirectionProvider key={dir} direction={dir}>
+      <section
+        aria-label={`Tin nhắn, ${dir}`}
+        dir={dir}
+        className="flex flex-wrap gap-2xl"
+      >
+        <Case id="bubble">
+          <Bubble>{CHAT[dir]}</Bubble>
+        </Case>
+        <Case id="message">
+          <Message name="Olivia">
+            <MessageReply>{CHAT[dir]}</MessageReply>
+            {CHAT[dir]}
+          </Message>
+        </Case>
+        <Case id="assistant-message">
+          <AssistantMessage from="user">{`${CHAT[dir]}\n${
+            CHAT[dir === "ltr" ? "rtl" : "ltr"]
+          }`}</AssistantMessage>
+        </Case>
+        <Case id="prompt-input">
+          <PromptInput defaultValue={CHAT[dir]}>
+            <PromptInputTextarea aria-label={`Lời nhắn, ${dir}`} />
+          </PromptInput>
+        </Case>
       </section>
     </DirectionProvider>
   ))

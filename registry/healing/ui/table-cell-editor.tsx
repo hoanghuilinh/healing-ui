@@ -548,7 +548,7 @@ function TableCellInput({
   const shown =
     value === "" ? (
       <span className="font-normal text-placeholder">
-        {placeholder ?? (
+        {asWritten(placeholder) ?? (
           <>
             <span className="sr-only">{labels.empty}</span>
             {"\u00a0"}

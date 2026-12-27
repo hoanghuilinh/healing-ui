@@ -6,6 +6,7 @@ import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group"
 import { CircleWarningIcon } from "@healing-icons/react"
 
 import { FieldPart, FieldSide, useFieldGroup } from "@/registry/healing/lib/field-scope"
+import { asWritten } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 import { ColorSwatch } from "@/registry/healing/ui/color-picker"
 import { labelVariants } from "@/registry/healing/ui/label"
@@ -39,7 +40,7 @@ function ColorSwatchGroup({ size = "sm", label, hint, invalid = false, className
       <div data-slot="color-swatch-group" data-size={size} data-invalid={invalid || undefined} className={cn("flex min-w-0 flex-col gap-xl", className)}>
         {label != null && (
           <span id={labelId} className={cn(labelVariants({ size: "sm" }), "w-fit")}>
-            {label}
+            {asWritten(label)}
           </span>
         )}
         <FieldSide auto="entry">
@@ -61,7 +62,7 @@ function ColorSwatchGroup({ size = "sm", label, hint, invalid = false, className
                 <CircleWarningIcon className="size-4" />
               </span>
             )}
-            <span>{hint}</span>
+            <span>{asWritten(hint)}</span>
           </p>
         )}
       </div>

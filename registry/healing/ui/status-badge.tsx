@@ -2,7 +2,7 @@ import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { BanIcon, CircleXmarkIcon } from "@healing-icons/react"
 
-import { ONE_LINE } from "@/registry/healing/lib/inline-text"
+import { asWritten, ONE_LINE } from "@/registry/healing/lib/inline-text"
 import { LabelText } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
@@ -156,7 +156,7 @@ function StatusBadge({
         )}
       </span>
       <span className={ONE_LINE}>
-        {children ?? (
+        {asWritten(children) ?? (
           <LabelText component="status-badge" name={status}>
             {LABELS[status]}
           </LabelText>

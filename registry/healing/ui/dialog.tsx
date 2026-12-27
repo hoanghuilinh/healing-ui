@@ -5,6 +5,7 @@ import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
 
 import { ChevronLeftIcon } from "@healing-icons/react"
 
+import { asWritten } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { usePortalDir } from "@/registry/healing/lib/rtl"
 import { useScrollFocus } from "@/registry/healing/lib/scroll-focus"
@@ -261,23 +262,27 @@ function DialogHeader({
   )
 }
 
-function DialogTitle({ className, ...props }: DialogPrimitive.Title.Props) {
+function DialogTitle({ className, children, ...props }: DialogPrimitive.Title.Props) {
   return (
     <DialogPrimitive.Title
       data-slot="dialog-title"
       className={cn("max-w-full text-md font-semibold text-primary", className)}
       {...props}
-    />
+    >
+      {asWritten(children)}
+    </DialogPrimitive.Title>
   )
 }
 
-function DialogDescription({ className, ...props }: DialogPrimitive.Description.Props) {
+function DialogDescription({ className, children, ...props }: DialogPrimitive.Description.Props) {
   return (
     <DialogPrimitive.Description
       data-slot="dialog-description"
       className={cn("max-w-full text-sm text-tertiary", className)}
       {...props}
-    />
+    >
+      {asWritten(children)}
+    </DialogPrimitive.Description>
   )
 }
 

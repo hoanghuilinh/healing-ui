@@ -344,7 +344,10 @@ function ResourceSchedule({
                         CHIP[e.color ?? "brand"]
                       )}
                     >
-                      <span className="max-w-full truncate font-semibold">
+                      <span
+                        dir="auto"
+                        className="max-w-full truncate font-semibold"
+                      >
                         {e.title}
                         <span className="sr-only">{r.name},</span>
                       </span>

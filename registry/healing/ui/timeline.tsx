@@ -2,6 +2,7 @@
 
 import * as React from "react"
 
+import { asWritten } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
@@ -179,8 +180,8 @@ function TimelineItem({
     >
       {vertical && (start !== undefined || duration !== undefined) && (
         <div className={cn("flex w-16 shrink-0 flex-col items-end text-end", t.pad)}>
-          {start !== undefined && <span className={cn("font-medium text-secondary tabular-nums", t.title)}>{start}</span>}
-          {duration !== undefined && <span className={cn("text-tertiary", t.time)}>{duration}</span>}
+          {start !== undefined && <span className={cn("font-medium text-secondary tabular-nums", t.title)}>{asWritten(start)}</span>}
+          {duration !== undefined && <span className={cn("text-tertiary", t.time)}>{asWritten(duration)}</span>}
         </div>
       )}
       <div aria-hidden className={cn("flex items-center gap-xs", vertical ? "flex-col" : "flex-row")}>
@@ -201,7 +202,7 @@ function TimelineItem({
         )}
       >
         <div className="flex flex-wrap items-baseline gap-x-md gap-y-xxs">
-          <span className={cn("min-w-0 font-semibold text-primary", t.title)}>{title}</span>
+          <span className={cn("min-w-0 font-semibold text-primary", t.title)}>{asWritten(title)}</span>
           {statusText && !badge && <span className="sr-only">({statusText})</span>}
           {badge}
           {time !== undefined && (
@@ -213,7 +214,7 @@ function TimelineItem({
             </time>
           )}
         </div>
-        {description && <p className={cn("text-tertiary", t.desc)}>{description}</p>}
+        {description && <p className={cn("text-tertiary", t.desc)}>{asWritten(description)}</p>}
         {children && <div className="pt-md">{children}</div>}
       </div>
     </li>

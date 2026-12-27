@@ -5,6 +5,7 @@ import { Toolbar as ToolbarPrimitive } from "@base-ui/react/toolbar"
 import { PlusIcon } from "@healing-icons/react"
 
 import { localeDigits } from "@/registry/healing/lib/digits"
+import { asWritten, InlineText } from "@/registry/healing/lib/inline-text"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonRoot } from "@/registry/healing/ui/button-root"
@@ -85,7 +86,7 @@ function Bubble({ type = "text", sent: sentProp, position = "single", time, reac
             CORNER[side][position]
           )}
         >
-          {children}
+          <InlineText dir="auto">{children}</InlineText>
           {time != null ? (
             <span data-slot="bubble-time" className={cn("self-stretch text-end text-xs", sent && type === "text" ? "text-primary-on-brand" : "text-tertiary")}>
               {time}
@@ -132,7 +133,7 @@ function BubbleGroup({ sent = false, name, avatar, status, className, children, 
       >
         {name != null ? (
           <div id={nameId} data-slot="bubble-group-name" className={cn("text-xs font-medium text-tertiary", inset)}>
-            {name}
+            {asWritten(name)}
           </div>
         ) : null}
         <div className={cn("flex max-w-full items-end gap-md", sent && "self-end")}>

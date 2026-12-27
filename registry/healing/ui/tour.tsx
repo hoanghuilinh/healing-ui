@@ -3,6 +3,7 @@
 import * as React from "react"
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
 
+import { asWritten } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { smoothScroll } from "@/registry/healing/lib/media-query"
 import { usePortalDir } from "@/registry/healing/lib/rtl"
@@ -251,7 +252,7 @@ function Tour({
             ) : null}
             <div data-slot="tour-header" className="flex items-center gap-md">
               <PopoverPrimitive.Title data-slot="tour-title" className="min-w-0 flex-1 text-sm font-semibold text-primary">
-                {current.title}
+                {asWritten(current.title)}
               </PopoverPrimitive.Title>
               {showClose ? (
                 <PopoverPrimitive.Close
@@ -262,7 +263,7 @@ function Tour({
             </div>
             {current.description ? (
               <PopoverPrimitive.Description data-slot="tour-description" className="text-sm text-tertiary">
-                {current.description}
+                {asWritten(current.description)}
               </PopoverPrimitive.Description>
             ) : null}
             <div data-slot="tour-footer" className="flex items-center gap-md">

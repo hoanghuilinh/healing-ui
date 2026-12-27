@@ -19,6 +19,7 @@ import {
   type DotItemDotProps,
 } from "recharts"
 
+import { asWritten } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 import {
   ChartContainer,
@@ -351,7 +352,7 @@ function ActiveCategoryLabel() {
     >
       <div className="flex justify-center">
         <span className="truncate rounded-full bg-quaternary px-sm py-xxs text-xs text-primary forced-edge">
-          {active.label}
+          {asWritten(active.label)}
         </span>
       </div>
     </foreignObject>
@@ -429,7 +430,7 @@ function AnnotationChip({
     >
       <div className={cn("flex", flip && "justify-end")}>
         <span className="truncate rounded-xs border border-secondary bg-primary px-[5px] py-px text-xs font-medium text-secondary">
-          {label}
+          {asWritten(label)}
         </span>
       </div>
     </foreignObject>
@@ -724,7 +725,7 @@ function CartesianFrame({
           </ChartContainer>
           {xAxisLabel && (
             <span className="block text-center text-sm font-medium text-secondary">
-              {xAxisLabel}
+              {asWritten(xAxisLabel)}
             </span>
           )}
         </div>

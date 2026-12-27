@@ -1,5 +1,6 @@
 import * as React from "react"
 
+import { asWritten } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Figma: Page header (1239:122640) và Section header (1214:38). Bảng ánh xạ: docs/mapping/page-header.md.
@@ -79,11 +80,11 @@ function PageHeader({
       )}
     >
       <Title data-slot="page-header-title" className="text-xl font-semibold text-primary">
-        {title}
+        {asWritten(title)}
       </Title>
       {description != null ? (
         <p data-slot="page-header-description" className="text-md text-tertiary">
-          {description}
+          {asWritten(description)}
         </p>
       ) : null}
     </div>
@@ -252,11 +253,11 @@ function SectionHeader({
               data-slot="section-header-title"
               className={cn("font-semibold text-primary", size === "md" ? "text-lg tablet:text-xl" : "text-md")}
             >
-              {title}
+              {asWritten(title)}
             </Title>
             {description != null ? (
               <p data-slot="section-header-description" className="text-sm text-tertiary">
-                {description}
+                {asWritten(description)}
               </p>
             ) : null}
           </div>

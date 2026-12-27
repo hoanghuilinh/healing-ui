@@ -294,7 +294,7 @@ function ListSwipeAction({ icon, label, tone = "gray", className, ...props }: Li
       {...props}
     >
       {icon}
-      <span>{label}</span>
+      <span>{asWritten(label)}</span>
     </ButtonRoot>
   )
 }
@@ -336,7 +336,7 @@ function ListItemContent({ className, ...props }: React.ComponentProps<"span">) 
   )
 }
 
-function ListItemTitle({ className, ...props }: React.ComponentProps<"span">) {
+function ListItemTitle({ className, children, ...props }: React.ComponentProps<"span">) {
   const { size } = React.useContext(ListContext)
   return (
     <span
@@ -348,7 +348,9 @@ function ListItemTitle({ className, ...props }: React.ComponentProps<"span">) {
         className,
       )}
       {...props}
-    />
+    >
+      {asWritten(children)}
+    </span>
   )
 }
 
@@ -414,7 +416,7 @@ function ListGroup({ title, footer, className, children, ...props }: ListGroupPr
     <div data-slot="list-group" className={cn("flex w-full flex-col gap-sm", className)} {...props}>
       {title != null ? (
         <div id={titleId} data-slot="list-group-title" className="px-xl text-sm font-medium text-tertiary">
-          {title}
+          {asWritten(title)}
         </div>
       ) : null}
       <ListGroupContext.Provider value={{ labelledBy: title != null ? titleId : undefined, describedBy: footer != null ? footerId : undefined }}>
@@ -422,7 +424,7 @@ function ListGroup({ title, footer, className, children, ...props }: ListGroupPr
       </ListGroupContext.Provider>
       {footer != null ? (
         <div id={footerId} data-slot="list-group-footer" className="px-xl text-xs text-tertiary">
-          {footer}
+          {asWritten(footer)}
         </div>
       ) : null}
     </div>

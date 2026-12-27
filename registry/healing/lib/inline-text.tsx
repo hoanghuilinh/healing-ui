@@ -41,6 +41,8 @@ const isText = (node: React.ReactNode) =>
 
 // Số có dấu rồi tới đơn vị hay chữ viết cách (-50.000 đ, +3 more): chỉ giữ phần số, đơn vị đứng như ở số không dấu.
 const SIGNED = /^([+±−-]\S*\d\S*)(\s.*[\p{L}\p{Sc}].*)$/su
+// Nhiệt độ viết cách (24 °C): ký hiệu độ đi liền chữ C, để rời nhau thì thành "C°".
+const DEGREES = /^\S*\d\S*\s°\p{L}$/u
 // Có chữ cái: chỉ xét chữ liền một từ (@olivia, #general, /pricing), câu theo chiều của trang. Không có chữ cái: số điện thoại, số
 // thẻ, tỉ lệ viết cách (16 / 9); số tiền và khoảng (10:30 – 11:30) theo thứ tự tự nhiên của ngôn ngữ.
 const WORDS = /\p{L}.*\s|\s.*\p{L}/su
@@ -57,6 +59,7 @@ function asWritten(node: React.ReactNode, dir?: "ltr"): React.ReactNode {
   if (!parts.length || !parts.every(isText)) return node
   const text = parts.join("")
   if (dir) return <bdi dir={dir}>{text}</bdi>
+  if (DEGREES.test(text)) return <bdi>{text}</bdi>
   const signed = SIGNED.exec(text)
   if (signed)
     return (
@@ -84,10 +87,12 @@ function splitLeading(children: React.ReactNode) {
 
 /**
  * Chữ đứng lẫn với icon, Dot, Badge trong một hàng flex: các mẩu chữ liền nhau của children thành một span co lại được, phần tử
- * khác giữ nguyên. Mặc định chữ dài xuống dòng; className={ONE_LINE} thì có dấu ba chấm.
+ * khác giữ nguyên. Mặc định chữ dài xuống dòng; className={ONE_LINE} thì có dấu ba chấm. dir="auto" cho chữ người dùng gõ (tin nhắn):
+ * đọc và canh theo ngôn ngữ của chính nó.
  */
 function InlineText({
   className = "min-w-0",
+  dir,
   children,
   ...props
 }: React.ComponentProps<"span">) {
@@ -100,8 +105,8 @@ function InlineText({
   }
   return parts.map((part, i) =>
     typeof part === "string" && part.trim() ? (
-      <span key={`text-${i}`} className={cn(className)} {...props}>
-        {asWritten(part)}
+      <span key={`text-${i}`} dir={dir} className={cn(className)} {...props}>
+        {dir ? part : asWritten(part)}
       </span>
     ) : (
       part

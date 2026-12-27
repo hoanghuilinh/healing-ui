@@ -4,6 +4,7 @@ import * as React from "react"
 import { Avatar as AvatarPrimitive } from "@base-ui/react/avatar"
 import { cva } from "class-variance-authority"
 
+import { asWritten } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
@@ -197,7 +198,7 @@ function AvatarFallback({ className, children, placeholder = "person", ...props 
           {PLACEHOLDER[placeholder]}
         </svg>
       ) : (
-        initials
+        asWritten(initials)
       )}
     </AvatarPrimitive.Fallback>
   )

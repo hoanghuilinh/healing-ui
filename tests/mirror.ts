@@ -159,7 +159,14 @@ export async function measure(
             kid.tagName === "BR" ||
             /^(inline|none)$/.test(getComputedStyle(kid).display)
         )
-      if (!contents && (words || inline) && !el.querySelector(".sr-only")) {
+      // Chữ người dùng gõ (tin nhắn, tên riêng) canh theo ngôn ngữ của chính nó, không theo trang.
+      const own = s.textAlign === "start" && el.closest("[dir=auto]")
+      if (
+        !contents &&
+        !own &&
+        (words || inline) &&
+        !el.querySelector(".sr-only")
+      ) {
         const range = document.createRange()
         range.selectNodeContents(el)
         const lines = [...range.getClientRects()].filter((r) => r.width > 0)

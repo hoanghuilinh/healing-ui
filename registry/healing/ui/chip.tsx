@@ -389,10 +389,12 @@ function DropdownChip({
             {icon}
           </span>
         )}
-        <span className={cn(SHARE_ROW, "truncate font-medium text-secondary group-data-disabled/chip:text-disabled")}>{label}</span>
+        <span className={cn(SHARE_ROW, "truncate font-medium text-secondary group-data-disabled/chip:text-disabled")}>
+          {asWritten(label)}
+        </span>
         {value != null && (
           <span className={cn(SHARE_ROW, "truncate font-semibold text-brand-secondary group-data-disabled/chip:text-disabled")}>
-            {value}
+            {asWritten(value)}
           </span>
         )}
         {count != null && count > 0 && (

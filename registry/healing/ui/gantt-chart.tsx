@@ -3,7 +3,11 @@
 import * as React from "react"
 import { ChevronDownIcon } from "@healing-icons/react"
 
-import { InlineText, ONE_LINE } from "@/registry/healing/lib/inline-text"
+import {
+  InlineText,
+  ONE_LINE,
+  OWN_NAME,
+} from "@/registry/healing/lib/inline-text"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { useScrollFocus } from "@/registry/healing/lib/scroll-focus"
 import { dateLocale, type WeekStart } from "@/registry/healing/lib/time"
@@ -306,11 +310,19 @@ function GanttChart({
                         !isOpen && "-rotate-90 rtl:rotate-90"
                       )}
                     />
-                    <span className="truncate">{t.name}</span>
+                    <span dir="auto" className="truncate">
+                      {t.name}
+                    </span>
                   </button>
                 ) : (
                   <>
-                    <span className="min-w-0 flex-1 truncate text-sm text-secondary">
+                    <span
+                      dir="auto"
+                      className={cn(
+                        OWN_NAME,
+                        "min-w-0 flex-1 text-sm text-secondary"
+                      )}
+                    >
                       {t.name}
                     </span>
                     {t.assignee ? (
@@ -384,7 +396,9 @@ function GanttChart({
                         )}
                       />
                     </span>
-                    <span className={ONE_LINE}>{t.name}</span>
+                    <span dir="auto" className={ONE_LINE}>
+                      {t.name}
+                    </span>
                     <span className="sr-only">, {range(span)}</span>
                   </span>
                 ) : null}
@@ -409,7 +423,10 @@ function GanttChart({
                       )}
                     />
                     {/* Thanh quá ngắn thì không vẽ tên: một, hai chữ cái không đọc ra gì, tên đủ nằm ở cột đầu. */}
-                    <span className="truncate opacity-0 @[44px]:opacity-100">
+                    <span
+                      dir="auto"
+                      className="truncate opacity-0 @[44px]:opacity-100"
+                    >
                       {t.name}
                       <span className="sr-only">, {range(span)}</span>
                     </span>

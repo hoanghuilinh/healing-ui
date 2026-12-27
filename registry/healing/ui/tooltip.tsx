@@ -4,6 +4,7 @@ import * as React from "react"
 import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip"
 import { cva, type VariantProps } from "class-variance-authority"
 
+import { asWritten } from "@/registry/healing/lib/inline-text"
 import { usePortalDir } from "@/registry/healing/lib/rtl"
 import { cn } from "@/registry/healing/lib/utils"
 import { Kbd } from "@/registry/healing/ui/kbd"
@@ -111,10 +112,10 @@ function TooltipContent({
   ...props
 }: TooltipContentProps) {
   const dir = usePortalDir()
-  const label =
+  const content =
     shortcut != null ? (
       <span data-slot="tooltip-label" className="flex items-center gap-md">
-        <span className="min-w-0 flex-1">{children}</span>
+        <span className="min-w-0 flex-1">{asWritten(children)}</span>
         {/* Chip Figma: cao 18, viền 1 px cùng màu chữ, padding 4; -1 px trên dưới để dòng nhãn giữ cao 16 như Figma. */}
         <Kbd
           data-slot="tooltip-shortcut"
@@ -124,7 +125,7 @@ function TooltipContent({
         </Kbd>
       </span>
     ) : (
-      children
+      asWritten(children)
     )
   return (
     <TooltipPrimitive.Portal dir={dir} container={container}>
@@ -142,13 +143,13 @@ function TooltipContent({
           className={cn(tooltipContentVariants({ variant }), description != null && "w-80 py-xl", className)}
           {...props}
         >
-          {label}
+          {content}
           {description != null ? (
             <span
               data-slot="tooltip-description"
               className={cn("font-medium", variant === "stroke" && "text-tertiary")}
             >
-              {description}
+              {asWritten(description)}
             </span>
           ) : null}
           {arrow ? <TooltipArrow variant={variant} /> : null}

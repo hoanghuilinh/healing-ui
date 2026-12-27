@@ -308,13 +308,15 @@ function MenuGroup({ className, ...props }: MenuPrimitive.Group.Props) {
 }
 
 /** Tên nhóm (Menu header subheading): Text xs Semibold text-brand-secondary, thẳng chữ dòng (lùi 16). */
-function MenuLabel({ className, ...props }: MenuPrimitive.GroupLabel.Props) {
+function MenuLabel({ className, children, ...props }: MenuPrimitive.GroupLabel.Props) {
   return (
     <MenuPrimitive.GroupLabel
       data-slot="menu-label"
       className={cn("px-2xl pt-sm pb-xxs text-xs font-semibold text-brand-secondary", className)}
       {...props}
-    />
+    >
+      {asWritten(children)}
+    </MenuPrimitive.GroupLabel>
   )
 }
 

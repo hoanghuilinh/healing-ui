@@ -69,13 +69,19 @@ function TraceIcon({ className, ...props }: React.ComponentProps<"span">) {
 }
 
 /** Tiêu đề một dòng: hết chỗ mới cắt bằng dấu ba chấm. */
-function TraceTitle({ className, ...props }: React.ComponentProps<"span">) {
+function TraceTitle({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<"span">) {
   return (
     <span
       data-slot="trace-title"
       className={cn(SHARE_ROW, "truncate", className)}
       {...props}
-    />
+    >
+      {asWritten(children)}
+    </span>
   )
 }
 

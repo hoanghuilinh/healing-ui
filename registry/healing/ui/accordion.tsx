@@ -4,6 +4,7 @@ import * as React from "react"
 import { Accordion as AccordionPrimitive } from "@base-ui/react/accordion"
 import { ChevronDownIcon } from "@healing-icons/react"
 
+import { asWritten } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Accordion theo Figma Accordion 18842:532 (nhóm) và Accordion item 15669:185 (mục), docs/mapping/accordion.md.
@@ -106,7 +107,7 @@ function AccordionTrigger({ className, icon, headingLevel = 3, children, ...prop
             {icon}
           </span>
         )}
-        <span className="min-w-0 flex-1">{children}</span>
+        <span className="min-w-0 flex-1">{asWritten(children)}</span>
         <span aria-hidden data-slot="accordion-chevron" className="flex h-[1lh] items-center text-fg-quaternary">
           <ChevronDownIcon className="transition-transform duration-200 motion-reduce:transition-none group-data-panel-open/accordion-trigger:rotate-180" />
         </span>

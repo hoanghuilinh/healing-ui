@@ -167,10 +167,10 @@ function PickerPopoverParts({
           {/* Figma select: chỉ có mã màu, không chấm màu. */}
           {isSelect ? null : <ColorSwatch color={swatch} className="size-4" />}
           {trigger === "button" ? (
-            <span className={cn(ONE_LINE, "px-xxs")}>{label}</span>
+            <span className={cn(ONE_LINE, "px-xxs")}>{asWritten(label)}</span>
           ) : trigger === "link" ? (
             <span className="flex min-w-0 items-center gap-xs">
-              <span className={ONE_LINE}>{label}</span>
+              <span className={ONE_LINE}>{asWritten(label)}</span>
               <ChevronDownIcon aria-hidden className="size-3 text-fg-quaternary" />
             </span>
           ) : (
@@ -192,7 +192,7 @@ function PickerPopoverParts({
           {/* Nhãn như Label sm (Figma Label: sm Medium text-secondary); bấm nhãn thì focus nút. Trong Field đã có nhãn của Field. */}
           {ownLabel ? (
             <label id={labelId} htmlFor={triggerId} className="text-sm font-medium text-secondary">
-              {label}
+              {asWritten(label)}
             </label>
           ) : null}
           {button}

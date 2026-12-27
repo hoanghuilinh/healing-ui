@@ -122,7 +122,9 @@ export function AssistantTurns({
                       className="outline-none"
                     >
                       {answer.text ? (
-                        <p className="whitespace-pre-line">{answer.text}</p>
+                        <p dir="auto" className="whitespace-pre-line">
+                          {answer.text}
+                        </p>
                       ) : null}
                       {answer.status === "stopped" ? (
                         <p className="text-sm text-tertiary">

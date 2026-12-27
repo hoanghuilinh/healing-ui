@@ -14,7 +14,7 @@ import {
 
 import { FieldOwner } from "@/registry/healing/lib/field-scope"
 import { localePercent } from "@/registry/healing/lib/digits"
-import { OWN_NAME } from "@/registry/healing/lib/inline-text"
+import { asWritten, OWN_NAME } from "@/registry/healing/lib/inline-text"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
@@ -169,7 +169,7 @@ function FileUploadDropzone({
                 </span>{" "}
                 <span>{dragText ?? labels.drag}</span>
               </span>
-              {hint && <span className="text-xs text-tertiary group-data-disabled/dropzone:text-disabled">{hint}</span>}
+              {hint && <span className="text-xs text-tertiary group-data-disabled/dropzone:text-disabled">{asWritten(hint)}</span>}
             </span>
           </ButtonRoot>
           {input}

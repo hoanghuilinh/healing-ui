@@ -5,7 +5,11 @@ import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 import { ArrowLeftIcon, ArrowRightIcon, DoubleChevronLeftIcon, DoubleChevronRightIcon } from "@healing-icons/react"
 
-import { ONE_LINE, SHARE_ROW } from "@/registry/healing/lib/inline-text"
+import {
+  asWritten,
+  ONE_LINE,
+  SHARE_ROW,
+} from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
@@ -242,7 +246,7 @@ function Step({
       <>
         {dir === "prev" ? icon : null}
         {/* Chữ có lề 2 mỗi bên như Button (Figma text padding). */}
-        <span className={cn(ONE_LINE, "px-xxs")}>{children ?? defaultText}</span>
+        <span className={cn(ONE_LINE, "px-xxs")}>{asWritten(children) ?? defaultText}</span>
         {dir === "next" ? icon : null}
       </>
     )

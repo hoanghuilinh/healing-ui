@@ -176,7 +176,7 @@ export const H = () => <i className="before:opacity-0 hover:before:opacity-100" 
     reject: ["_selftest.tsx:5  [hover-only]", "_selftest.tsx:6  [hover-only]", "_selftest.tsx:7  [hover-only]", "_selftest.tsx:8  [hover-only]", "_selftest.tsx:9  [hover-only]"],
   },
   {
-    name: "direction: class cứng trái phải, icon chỉ hướng chưa lật (canh giữa, cạnh vật lý, icon có rtl: ở mình hay ở thẻ bọc thì không tính)",
+    name: "direction: class cứng trái phải, icon chỉ hướng chưa lật, chữ in thẳng (canh giữa, cạnh vật lý, icon có rtl: ở mình hay ở thẻ bọc thì không tính)",
     file: "registry/healing/ui/_selftest.tsx",
     content: `import { ArrowRightIcon, ChevronLeftIcon, PlusIcon } from "@healing-icons/react"
 export const A = () => <i className="pl-md hover:-ml-xs tablet:text-right" />
@@ -195,6 +195,12 @@ export const M = () => <i className="-translate-x-1/2" />
 export const N = () => <i className="origin-top-left hover:origin-right space-x-md cursor-e-resize" />
 export const O = () => <i className="start-0 tablet:-translate-x-1/2 rtl:tablet:translate-x-1/2 tablet:origin-[0_0] rtl:tablet:origin-top-right origin-top -translate-1/2" />
 export const P = () => <i className="top-1/2 left-1/2 -translate-1/2" />
+export const Q = ({ title, ...props }) => <i><b>{title}</b><p data-slot="x-description" {...props} /></i>
+export const R = ({ items, label }) => <ul>{items.map((item) => <li>{item.name ?? label}</li>)}</ul>
+export const S = ({ children }) => <span>{children}</span>
+export const T = ({ title, name, children }) => <i><b>{asWritten(title)}</b><b dir="auto">{name}</b><bdi>{name}</bdi><InlineText>{title}</InlineText><div>{children}</div></i>
+export const U = ({ items }) => <ul dir="auto">{items.map((item) => <li>{item.name}</li>)}</ul>
+export const V = ({ label, value }) => <i><b className="sr-only"><i>{label}</i></b><b className="[unicode-bidi:plaintext]">{value}</b></i>
 `,
     expect: [
       "_selftest.tsx:2  [direction]  class cứng trái phải: pl-md (dùng ps-md)",
@@ -216,8 +222,12 @@ export const P = () => <i className="top-1/2 left-1/2 -translate-1/2" />
       "_selftest.tsx:15  [direction]  space-x-md: lệnh cài của shadcn thêm bản đảo",
       "_selftest.tsx:15  [direction]  cursor-e-resize: lệnh cài của shadcn thêm bản đảo",
       "_selftest.tsx:17  [direction]  -translate-1/2 đi với left-1/2: lệnh cài của shadcn không thêm bản rtl: cho class này, viết -translate-x-1/2 -translate-y-1/2",
+      ...["18 title", "18 {...props}", "19 item.name", "19 label", "20 children"].map((at) => {
+        const [line, text] = at.split(" ")
+        return `_selftest.tsx:${line}  [direction]  chữ in thẳng, trang phải sang trái đảo "+5" thành "5+": ${text} (`
+      }),
     ],
-    reject: ["_selftest.tsx:12  [direction]", "_selftest.tsx:13  [direction]", "_selftest.tsx:16  [direction]", "_selftest.tsx:4  [direction]", "_selftest.tsx:5  [direction]", "_selftest.tsx:7  [direction]", "_selftest.tsx:8  [direction]", "KEEP thừa"],
+    reject: ["_selftest.tsx:21  [direction]", "_selftest.tsx:22  [direction]", "_selftest.tsx:23  [direction]", "_selftest.tsx:12  [direction]", "_selftest.tsx:13  [direction]", "_selftest.tsx:16  [direction]", "_selftest.tsx:4  [direction]", "_selftest.tsx:5  [direction]", "_selftest.tsx:7  [direction]", "_selftest.tsx:8  [direction]", "KEEP thừa"],
   },
   {
     name: "registry-files: file phát hành chưa có trong registry.json",

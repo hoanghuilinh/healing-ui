@@ -174,7 +174,7 @@ function SliderField({
             />
           </SliderPrimitive.Track>
           <span id={labelId} data-slot="slider-field-label" className="min-w-0 flex-1 truncate text-secondary">
-            {label}
+            {asWritten(label)}
           </span>
           {editing ? (
             <input

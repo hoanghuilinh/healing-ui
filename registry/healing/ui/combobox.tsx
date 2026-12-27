@@ -652,13 +652,15 @@ function ComboboxGroup({ className, ...props }: ComboboxPrimitive.Group.Props) {
 }
 
 /** Tên nhóm: Text xs Semibold text-tertiary. */
-function ComboboxLabel({ className, ...props }: ComboboxPrimitive.GroupLabel.Props) {
+function ComboboxLabel({ className, children, ...props }: ComboboxPrimitive.GroupLabel.Props) {
   return (
     <ComboboxPrimitive.GroupLabel
       data-slot="combobox-label"
       className={cn("px-md pt-md pb-xs text-xs font-semibold text-tertiary", className)}
       {...props}
-    />
+    >
+      {asWritten(children)}
+    </ComboboxPrimitive.GroupLabel>
   )
 }
 

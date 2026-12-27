@@ -5,6 +5,7 @@ import { ArrowUpIcon, MediaStopIcon as MediaStopOutlineIcon, MicrophoneIcon, Pap
 import { MediaStopIcon } from "@healing-icons/react/fill"
 
 import { rowsStyle, useFieldSizing } from "@/registry/healing/lib/field-sizing"
+import { asWritten } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { IconButton, type IconButtonProps } from "@/registry/healing/ui/icon-button"
@@ -168,7 +169,7 @@ function PromptInput({
         </div>
         {hint ? (
           <p data-slot="prompt-input-hint" className="text-sm text-tertiary">
-            {hint}
+            {asWritten(hint)}
           </p>
         ) : null}
         {listening ? (
@@ -189,6 +190,7 @@ function PromptInputTextarea({ className, placeholder, onKeyDown, onChange, rows
   const box = useFieldSizing(ref)
   const { layout, size, value, setValue, disabled, listening, statusText, formRef } = usePromptInput()
   const rows = rowsProp ?? (layout === "stacked" ? 2 : 1)
+  const shown = listening ? "" : value
   return (
     <textarea
       ref={box}
@@ -197,7 +199,7 @@ function PromptInputTextarea({ className, placeholder, onKeyDown, onChange, rows
       rows={rows}
       style={rowsStyle(rows, style)}
       placeholder={listening ? statusText : (placeholder ?? labels.placeholder)}
-      value={listening ? "" : value}
+      value={shown}
       readOnly={listening}
       disabled={disabled}
       onChange={(e) => {
@@ -216,6 +218,9 @@ function PromptInputTextarea({ className, placeholder, onKeyDown, onChange, rows
       className={cn(
         "block max-h-60 w-full min-w-0 resize-none bg-transparent px-xs text-primary outline-none field-sizing-content",
         listening ? "placeholder:text-tertiary" : "placeholder:text-placeholder",
+        // Mỗi đoạn đọc và canh theo ngôn ngữ đang gõ; ô còn trống thì con trỏ đứng ở đầu ô của trang.
+        "[unicode-bidi:plaintext] placeholder:[unicode-bidi:plaintext]",
+        !shown && "text-left rtl:text-right",
         size === "md" ? "text-md" : "text-lg",
         layout === "stacked" ? "min-h-[calc(var(--rows)*1lh)]" : "min-h-[calc(var(--rows)*1lh+--spacing(3))] flex-1 py-sm",
         className

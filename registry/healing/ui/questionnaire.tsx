@@ -4,6 +4,7 @@ import * as React from "react"
 import { flushSync } from "react-dom"
 
 import { plainDigits } from "@/registry/healing/lib/digits"
+import { asWritten } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button, type ButtonProps } from "@/registry/healing/ui/button"
@@ -316,6 +317,7 @@ type QuestionnaireTitleProps = Omit<React.ComponentProps<"h3">, "id"> & {
 function QuestionnaireTitle({
   level = 3,
   className,
+  children,
   ...props
 }: QuestionnaireTitleProps) {
   const { titleId } = useRequired(ItemContext, "QuestionnaireTitle")
@@ -330,13 +332,16 @@ function QuestionnaireTitle({
         className
       )}
       {...props}
-    />
+    >
+      {asWritten(children)}
+    </Tag>
   )
 }
 
 /** Giải thích thêm dưới câu hỏi. */
 function QuestionnaireDescription({
   className,
+  children,
   ...props
 }: Omit<React.ComponentProps<"p">, "id">) {
   const { descriptionId } = useRequired(ItemContext, "QuestionnaireDescription")
@@ -346,7 +351,9 @@ function QuestionnaireDescription({
       data-slot="questionnaire-description"
       className={cn("text-sm text-pretty text-tertiary", className)}
       {...props}
-    />
+    >
+      {asWritten(children)}
+    </p>
   )
 }
 

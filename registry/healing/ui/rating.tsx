@@ -15,6 +15,7 @@ import { cva } from "class-variance-authority"
 
 import { FieldPart, FieldSide, useFieldDisabled, useFieldGroup } from "@/registry/healing/lib/field-scope"
 import { localeDigits } from "@/registry/healing/lib/digits"
+import { asWritten } from "@/registry/healing/lib/inline-text"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { RIM, RIM_GRADIENT } from "@/registry/healing/ui/button-variants"
@@ -359,12 +360,12 @@ function RatingScale({
                   )}
                   aria-invalid={invalid || undefined}
                 >
-                  {o.label}
+                  {asWritten(o.label)}
                 </RadioPrimitive.Root>
               </FieldPart>
               {showCaptions && o.caption && (
                 <span aria-hidden className="text-xs font-medium text-secondary">
-                  {o.caption}
+                  {asWritten(o.caption)}
                 </span>
               )}
             </span>
@@ -373,8 +374,8 @@ function RatingScale({
       </FieldSide>
       {hasLabels && (
         <div id={`${id}-labels`} className={cn("flex justify-between gap-xl text-tertiary", s.labels)}>
-          <span>{labelStart}</span>
-          <span className="text-end">{labelEnd}</span>
+          <span>{asWritten(labelStart)}</span>
+          <span className="text-end">{asWritten(labelEnd)}</span>
         </div>
       )}
     </div>

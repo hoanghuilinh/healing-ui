@@ -4,7 +4,7 @@ import * as React from "react"
 import { ClockIcon } from "@healing-icons/react"
 
 import { localeDigits } from "@/registry/healing/lib/digits"
-import { InlineText } from "@/registry/healing/lib/inline-text"
+import { asWritten, InlineText } from "@/registry/healing/lib/inline-text"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { dateLocale, type WeekStart } from "@/registry/healing/lib/time"
 import { ANY_DAY, useNow, useToday } from "@/registry/healing/lib/today"
@@ -329,10 +329,12 @@ function DayPlanner({
                   <div className="flex items-start gap-md">
                     <div className="flex min-w-0 flex-1 flex-col gap-xxs">
                       <h3 className="text-sm font-semibold text-primary">
-                        {e.title}
+                        {asWritten(e.title)}
                       </h3>
                       {e.description ? (
-                        <p className="text-xs text-tertiary">{e.description}</p>
+                        <p className="text-xs text-tertiary">
+                          {asWritten(e.description)}
+                        </p>
                       ) : null}
                     </div>
                     {eventActions ? (
@@ -354,7 +356,7 @@ function DayPlanner({
                   </div>
                   {e.note ? (
                     <p className="rounded-md bg-secondary px-lg py-md text-xs text-secondary forced-edge">
-                      {e.note}
+                      {asWritten(e.note)}
                     </p>
                   ) : null}
                 </div>

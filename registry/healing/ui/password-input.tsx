@@ -3,6 +3,7 @@
 import * as React from "react"
 import { CheckIcon, EyeIcon, EyeSlashIcon, XmarkIcon } from "@healing-icons/react"
 
+import { asWritten } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import {
@@ -178,7 +179,7 @@ function PasswordStrength({
         ))}
       </div>
       <p className="flex gap-xs text-sm text-tertiary">
-        <span>{label}</span>
+        <span>{asWritten(label)}</span>
         <span className="font-semibold text-secondary">{levelText[strength]}</span>
       </p>
       <span className="sr-only" aria-live="polite">

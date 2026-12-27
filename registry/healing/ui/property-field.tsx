@@ -3,7 +3,7 @@
 import * as React from "react"
 import { ChevronDownIcon } from "@healing-icons/react"
 
-import { InlineText } from "@/registry/healing/lib/inline-text"
+import { asWritten, InlineText } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonRoot } from "@/registry/healing/ui/button-root"
@@ -44,7 +44,7 @@ function PropertyField({ label, icon, action, className, children, ...props }: P
             </span>
           )}
           <span id={labelId} className="min-w-0 flex-1 truncate text-sm text-tertiary">
-            {label}
+            {asWritten(label)}
           </span>
           {action}
         </div>

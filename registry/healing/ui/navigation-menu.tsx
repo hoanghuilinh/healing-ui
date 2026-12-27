@@ -5,7 +5,11 @@ import { NavigationMenu as NavigationMenuPrimitive } from "@base-ui/react/naviga
 import { ChevronDownIcon } from "@healing-icons/react"
 import { cva } from "class-variance-authority"
 
-import { InlineText, ONE_LINE } from "@/registry/healing/lib/inline-text"
+import {
+  asWritten,
+  InlineText,
+  ONE_LINE,
+} from "@/registry/healing/lib/inline-text"
 import { smoothScroll } from "@/registry/healing/lib/media-query"
 import { usePortalDir } from "@/registry/healing/lib/rtl"
 import { showInRow, useRowEdges } from "@/registry/healing/lib/scroll-row"
@@ -334,9 +338,9 @@ function NavigationMenuLink({
     >
       {icon}
       <span className="flex min-w-0 flex-col gap-xs">
-        <span className="font-semibold">{children}</span>
+        <span className="font-semibold">{asWritten(children)}</span>
         {description ? (
-          <span className="text-tertiary">{description}</span>
+          <span className="text-tertiary">{asWritten(description)}</span>
         ) : null}
       </span>
     </NavigationMenuPrimitive.Link>

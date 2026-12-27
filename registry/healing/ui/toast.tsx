@@ -13,7 +13,7 @@ import { Toaster as Sonner, toast as sonnerToast, type ExternalToast, type Toast
 
 import { localePercent } from "@/registry/healing/lib/digits"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
-import { SHARE_ROW } from "@/registry/healing/lib/inline-text"
+import { asWritten, SHARE_ROW } from "@/registry/healing/lib/inline-text"
 import { usePortalDir } from "@/registry/healing/lib/rtl"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonRoot } from "@/registry/healing/ui/button-root"
@@ -196,11 +196,11 @@ function ToastView({
         <div className="flex min-w-0 flex-1 flex-col gap-lg">
           <div className="flex flex-col gap-xs">
             <p data-slot="toast-title" className={cn(s.title, l.text)}>
-              {title}
+              {asWritten(title)}
             </p>
             {description ? (
               <p data-slot="toast-description" className={cn("text-sm", l.desc)}>
-                {description}
+                {asWritten(description)}
               </p>
             ) : null}
           </div>
@@ -219,7 +219,7 @@ function ToastView({
       ) : (
         <>
           <p data-slot="toast-title" className={cn("min-w-0 flex-1", s.title, l.text)}>
-            {title}
+            {asWritten(title)}
           </p>
           {action ? <ActionLink action={action} size={s.link} onDark={l.onDark} soft={variant === "light"} /> : null}
         </>
@@ -446,12 +446,12 @@ function NotificationView({
   const text = (
     <div className="flex flex-col gap-xs pe-5xl text-sm">
       <p data-slot="notification-title" className="flex flex-wrap items-baseline gap-x-md">
-        <span className="line-clamp-2 min-w-0 font-semibold text-primary">{title}</span>
+        <span className="line-clamp-2 min-w-0 font-semibold text-primary">{asWritten(title)}</span>
         {time != null ? <span className="min-w-0 text-quaternary">{time}</span> : null}
       </p>
       {description != null ? (
         <p data-slot="notification-description" className="text-secondary">
-          {description}
+          {asWritten(description)}
         </p>
       ) : null}
     </div>
@@ -601,17 +601,17 @@ function SnackbarView({ message, action, onClose, closeLabel, className, ...prop
       {/* Đệm ở thẻ bọc: đặt cùng chỗ với line-clamp thì dòng thứ ba ló ra trong phần đệm dưới. */}
       <div className="min-w-0 flex-1 py-[14px]">
         <p data-slot="snackbar-message" className="line-clamp-2 text-sm text-primary-on-inverse">
-          {message}
+          {asWritten(message)}
         </p>
       </div>
       {action ? (
         action.href ? (
           <a href={action.href} onClick={action.onClick} className={cn(SNACKBAR_BUTTON, "px-xl")}>
-            {action.label}
+            {asWritten(action.label)}
           </a>
         ) : (
           <ButtonRoot onClick={action.onClick} className={cn(SNACKBAR_BUTTON, "px-xl")}>
-            {action.label}
+            {asWritten(action.label)}
           </ButtonRoot>
         )
       ) : null}

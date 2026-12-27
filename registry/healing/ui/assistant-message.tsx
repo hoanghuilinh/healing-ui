@@ -5,6 +5,7 @@ import { ChevronLeftIcon, ChevronRightIcon, CircleWarningIcon } from "@healing-i
 import { Sparkle2Icon } from "@healing-icons/react/fill"
 
 import { withLocaleDigits } from "@/registry/healing/lib/digits"
+import { InlineText } from "@/registry/healing/lib/inline-text"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { toolbarKeys } from "@/registry/healing/lib/tab-stops"
 import { cn } from "@/registry/healing/lib/utils"
@@ -113,7 +114,10 @@ function AssistantMessage({
             user ? "max-w-[min(100%,560px)] rounded-4xl bg-secondary forced-edge px-2xl py-xl break-words whitespace-pre-wrap" : "w-full"
           )}
         >
-          {children}
+          {/* Mỗi đoạn người dùng gõ đọc theo ngôn ngữ của đoạn đó. */}
+          <InlineText dir="auto" className="min-w-0 [unicode-bidi:plaintext]">
+            {children}
+          </InlineText>
         </div>
       )}
       {user && status === "pending" ? <p className="text-xs text-tertiary">{sendingText ?? labels.sending}</p> : null}

@@ -9,7 +9,7 @@ import {
 } from "@healing-icons/react"
 import { MediaPauseIcon, MediaPlayIcon } from "@healing-icons/react/fill"
 
-import { OWN_NAME } from "@/registry/healing/lib/inline-text"
+import { InlineText, OWN_NAME } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { toolbarKeys } from "@/registry/healing/lib/tab-stops"
 import { cn } from "@/registry/healing/lib/utils"
@@ -165,7 +165,11 @@ function Message({
         >
           <span
             id={nameId}
-            className="min-w-0 flex-1 truncate text-sm font-medium text-secondary"
+            dir="auto"
+            className={cn(
+              OWN_NAME,
+              "min-w-0 flex-1 text-sm font-medium text-secondary"
+            )}
           >
             {name}
           </span>
@@ -224,7 +228,7 @@ function Message({
                   ]
               )}
             >
-              {children}
+              <InlineText dir="auto">{children}</InlineText>
             </div>
           )}
           {hasActions ? (
@@ -261,6 +265,7 @@ function Message({
 /** Trích tin được trả lời trong khung (Figma type message-reply): viền trái 3 px border-brand, Text sm, text-tertiary; nền ngược với khung (tin nhận bg-primary, tin gửi bg-secondary). */
 function MessageReply({
   className,
+  children,
   ...props
 }: React.ComponentProps<"blockquote">) {
   return (
@@ -273,7 +278,11 @@ function MessageReply({
         className
       )}
       {...props}
-    />
+    >
+      <InlineText dir="auto" className="block">
+        {children}
+      </InlineText>
+    </blockquote>
   )
 }
 
@@ -545,9 +554,13 @@ function MessageLinkCard({
         <LinkIcon />
       </span>
       <span className="flex min-w-0 flex-1 flex-col">
-        <span className="truncate font-medium text-secondary">{title}</span>
+        <span dir="auto" className={cn(OWN_NAME, "font-medium text-secondary")}>
+          {title}
+        </span>
         {description != null ? (
-          <span className="truncate text-tertiary">{description}</span>
+          <span dir="auto" className={cn(OWN_NAME, "text-tertiary")}>
+            {description}
+          </span>
         ) : null}
       </span>
     </div>

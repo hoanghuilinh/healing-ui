@@ -19,6 +19,7 @@ import {
   pickFiles,
   type Draft,
 } from "@/registry/healing/blocks/chat-01/components/picked-files"
+import { OWN_NAME } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
 import { SuggestionChip } from "@/registry/healing/ui/chip"
@@ -65,7 +66,13 @@ export function AssistantChat() {
       {started ? (
         <>
           <header className="flex h-14 shrink-0 items-center gap-xl border-b border-secondary px-2xl">
-            <h1 className="min-w-0 flex-1 truncate text-sm font-semibold text-primary">
+            <h1
+              dir="auto"
+              className={cn(
+                OWN_NAME,
+                "min-w-0 flex-1 text-sm font-semibold text-primary"
+              )}
+            >
               {first.prompt}
             </h1>
             <Button

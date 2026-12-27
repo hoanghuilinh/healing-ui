@@ -1,5 +1,6 @@
 import * as React from "react"
 
+import { asWritten } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 import {
   ChartAxisLabel,
@@ -284,7 +285,7 @@ function ScatterChart({
               className="block text-center text-sm font-medium text-secondary"
               style={{ paddingLeft: showYAxis ? yAxisWidth : 0 }}
             >
-              {xAxisLabel}
+              {asWritten(xAxisLabel)}
             </span>
           )}
         </div>

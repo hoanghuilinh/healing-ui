@@ -269,7 +269,7 @@ function TableCaption({
       {/* Bảng rộng hơn khung: chú thích đứng yên trong phần đang thấy, không trôi theo bảng khi cuộn ngang. Canh giữa: neo
           đầu dòng vào giữa khung cuộn rồi lùi nửa bề rộng; lề âm để không bị chặn ở mép cuối của bảng. */}
       <span className="sticky inset-x-md inline-block max-w-[calc(100cqi-4rem)] group-[.text-center]/caption:start-1/2 group-[.text-center]/caption:-me-[100%] group-[.text-center]/caption:block group-[.text-center]/caption:w-fit group-[.text-center]/caption:-translate-x-1/2 rtl:group-[.text-center]/caption:translate-x-1/2">
-        {children}
+        {asWritten(children)}
       </span>
     </caption>
   )

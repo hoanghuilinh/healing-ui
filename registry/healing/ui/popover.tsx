@@ -3,6 +3,7 @@
 import * as React from "react"
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
 
+import { asWritten } from "@/registry/healing/lib/inline-text"
 import { usePortalDir } from "@/registry/healing/lib/rtl"
 import { cn } from "@/registry/healing/lib/utils"
 import { CloseButton } from "@/registry/healing/ui/close-button"
@@ -97,24 +98,28 @@ function PopoverHeader({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 /** Tiêu đề: Text sm Semibold text-primary; là tên của khung (aria-labelledby). */
-function PopoverTitle({ className, ...props }: PopoverPrimitive.Title.Props) {
+function PopoverTitle({ className, children, ...props }: PopoverPrimitive.Title.Props) {
   return (
     <PopoverPrimitive.Title
       data-slot="popover-title"
       className={cn("min-w-0 flex-1 text-sm font-semibold text-primary", className)}
       {...props}
-    />
+    >
+      {asWritten(children)}
+    </PopoverPrimitive.Title>
   )
 }
 
 /** Mô tả: Text sm text-tertiary; nối aria-describedby. */
-function PopoverDescription({ className, ...props }: PopoverPrimitive.Description.Props) {
+function PopoverDescription({ className, children, ...props }: PopoverPrimitive.Description.Props) {
   return (
     <PopoverPrimitive.Description
       data-slot="popover-description"
       className={cn("text-sm text-tertiary", className)}
       {...props}
-    />
+    >
+      {asWritten(children)}
+    </PopoverPrimitive.Description>
   )
 }
 

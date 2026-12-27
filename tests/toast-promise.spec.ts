@@ -112,6 +112,11 @@ test("id tự đặt dùng lại được ngay khi toast cũ đang đóng, đón
   page,
 }) => {
   const toast = toasts(page)
+  // Toast cũ và toast mới có lúc mang cùng chữ, mà toast mới hiện ra chậm một khung hình: đánh dấu toast cũ để đợi
+  // được đúng lúc toast mới tới và đúng lúc toast cũ rời trang.
+  const old = page.locator("[data-old]")
+  const fresh = toast.and(page.locator(":not([data-old])"))
+  const markOld = () => toast.evaluate((el) => el.setAttribute("data-old", ""))
   const closing: Record<string, () => Promise<void>> = {
     "nút X": () =>
       toast.getByRole("button", { name: "Close notification" }).click(),
@@ -128,8 +133,8 @@ test("id tự đặt dùng lại được ngay khi toast cũ đang đóng, đón
     "toast.dismiss()": () => press(page, "Dismiss all"),
   }
   const startsAgain = async (way: string) => {
-    await expect(toast.filter({ hasText: "Saving…" }), way).toHaveCount(1)
-    await expect(toast, way).toHaveCount(1)
+    await expect(fresh, way).toHaveText("Saving…")
+    await expect(old, `${way}: toast cũ rời trang`).toHaveCount(0)
     await page.clock.fastForward(1000)
     await expect(toast, `${way}: toast mới còn đó`).toHaveCount(1)
     await expect(toast, way).toHaveText("Saving…")
@@ -139,6 +144,7 @@ test("id tự đặt dùng lại được ngay khi toast cũ đang đóng, đón
   for (const [way, close] of Object.entries(closing)) {
     await press(page, "Finish")
     await expect(toast).toHaveText("Saved 3")
+    await markOld()
     await page.mouse.move(0, 0)
     await pressWhileLeaving(page, "Save with one id")
     await close()
@@ -146,9 +152,11 @@ test("id tự đặt dùng lại được ngay khi toast cũ đang đóng, đón
   }
   // Sớm hơn nữa: ngay khung hình kế, toast cũ chưa kịp mờ.
   for (const way of ["Dismiss that id", "Dismiss all"]) {
+    await markOld()
     await press(page, `${way}, save again`)
     await startsAgain(`${way}, khung hình kế`)
   }
+  await markOld()
   await page.evaluate(() => {
     const again = [...document.querySelectorAll("button")].find(
       (el) => el.textContent === "Save with one id"

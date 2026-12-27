@@ -3,6 +3,7 @@
 import * as React from "react"
 import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip"
 
+import { asWritten } from "@/registry/healing/lib/inline-text"
 import { flowKey, usePortalDir } from "@/registry/healing/lib/rtl"
 import { cn } from "@/registry/healing/lib/utils"
 import {
@@ -255,7 +256,7 @@ function ChartMarks({
                     data-slot="chart-tooltip"
                     className="max-w-80 rounded-md bg-inverse-solid px-xl py-md text-xs font-semibold text-primary-on-inverse shadow-lg"
                   >
-                    {mark.heading}
+                    {asWritten(mark.heading)}
                   </div>
                 )}
               </TooltipPrimitive.Popup>

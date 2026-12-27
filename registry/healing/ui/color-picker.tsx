@@ -35,6 +35,7 @@ import {
   FieldPart,
   FieldSide,
 } from "@/registry/healing/lib/field-scope"
+import { asWritten } from "@/registry/healing/lib/inline-text"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonRoot } from "@/registry/healing/ui/button-root"
@@ -678,7 +679,7 @@ function ColorSwatchRow({
             id={titleId}
             className="min-w-0 flex-1 text-sm font-semibold text-secondary"
           >
-            {title}
+            {asWritten(title)}
           </div>
           {action}
         </div>

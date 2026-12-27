@@ -6,7 +6,11 @@ import { useRender } from "@base-ui/react/use-render"
 import { LayoutSidebarIcon } from "@healing-icons/react"
 
 import { isLinkElement, toElement } from "@/registry/healing/lib/element"
-import { InlineText, ONE_LINE } from "@/registry/healing/lib/inline-text"
+import {
+  asWritten,
+  InlineText,
+  ONE_LINE,
+} from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { useMediaQuery } from "@/registry/healing/lib/media-query"
 import { useKeepFocus } from "@/registry/healing/lib/tab-stops"
@@ -402,7 +406,7 @@ function SidebarGroupLabel({ className, action, children, ...props }: SidebarGro
       )}
       {...props}
     >
-      <span className="min-w-0 flex-1 truncate">{children}</span>
+      <span className="min-w-0 flex-1 truncate">{asWritten(children)}</span>
       {action}
     </div>
   )
@@ -581,7 +585,7 @@ function SidebarRailButton({
             ) : (
               icon
             )}
-            <span className={cn("w-full truncate text-center", hideLabel && "sr-only")}>{children}</span>
+            <span className={cn("w-full truncate text-center", hideLabel && "sr-only")}>{asWritten(children)}</span>
           </>
         ),
       },

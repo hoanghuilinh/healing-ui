@@ -112,11 +112,56 @@ const KEEP: Record<string, string[]> = {
 /** Icon giữ hướng: phím mũi tên trên bàn phím, chiều tăng giảm của số liệu, cạnh trái phải thật của bảng chia cột. */
 const KEEP_ICONS = new Set(["kbd.tsx", "metric.tsx", "resizable.tsx"])
 
-const classText = (element: ts.JsxOpeningLikeElement) =>
-  element.attributes.properties
-    .filter((p) => ts.isJsxAttribute(p) && p.name.getText() === "className")
-    .map((p) => p.getText())
-    .join(" ")
+const attribute = (element: ts.JsxOpeningLikeElement, name: string) =>
+  element.attributes.properties.find((p) => ts.isJsxAttribute(p) && p.name.getText() === name)
+const classText = (element: ts.JsxOpeningLikeElement) => attribute(element, "className")?.getText() ?? ""
+
+/** Chữ ngắn nơi dùng đưa vào: prop, trường của dữ liệu có tên này, children của thẻ span và của phần có data-slot kết thúc như thế. */
+const TEXT =
+  /^(title|subtitle|label|labelStart|labelEnd|name|description|message|heading|caption|comparison|note|hint|placeholder|unit|subtext|value|valueText|statusText|low|high|footer)$/
+const TEXT_SLOT = /-(title|subtitle|label|name|description|message|caption|value|legend)"?$/
+/** In thẳng ra thẻ của trình duyệt, của Base UI (Title), của ButtonRoot thì phải tự giữ thứ tự; component khác đã tự lo. */
+const PLAIN_TAG = /^[a-z]|\.|^(Tag|Title|Heading|ButtonRoot|LinkRoot)$/
+const OTHER_TAG = /^(bdi|code|option|pre|style|text|textarea|title|tspan)$/
+/** Chữ do component tự viết theo ngôn ngữ (ngày, giờ), hay hình vẽ (nhãn đuôi tệp). */
+const KEEP_TEXT: Record<string, string[]> = {
+  // Icon, logo, cảm xúc.
+  "avatar.tsx": ["children"],
+  "bubble.tsx": ["children"],
+  "featured-icon.tsx": ["children"],
+  "payment-method-icon.tsx": ["children"],
+  "event-calendar.tsx": ["label", "title"],
+  "file-type-icon.tsx": ["label"],
+  "time-picker.tsx": ["o.label"],
+}
+
+/**
+ * Chữ in thẳng ({title}, {item.label}) mà không qua asWritten, InlineText, dir hay bdi: ở trang viết từ phải sang trái "+5" thành
+ * "5+", "@olivia" thành "olivia@".
+ */
+function rawText(element: ts.JsxOpeningLikeElement): string[] {
+  const tag = element.tagName.getText()
+  if (!PLAIN_TAG.test(tag) || OTHER_TAG.test(tag)) return []
+  const open = ts.isJsxOpeningElement(element) ? element.parent : element
+  // Lên tới hết component: hàm nằm trong lời gọi (items.map((item) => …)) thì đi tiếp ra ngoài.
+  for (let p: ts.Node = open; p && !(ts.isFunctionLike(p) && !ts.isCallExpression(p.parent)); p = p.parent) {
+    const around = ts.isJsxElement(p) ? p.openingElement : ts.isJsxSelfClosingElement(p) ? p : undefined
+    if (around && (attribute(around, "dir") || /sr-only|unicode-bidi:plaintext/.test(classText(around)))) return []
+  }
+  const slot = TEXT_SLOT.test(attribute(element, "data-slot")?.getText() ?? "")
+  if (!ts.isJsxElement(open)) return slot && element.attributes.properties.some(ts.isJsxSpreadAttribute) ? ["{...props}"] : []
+  return open.children.flatMap((child) => {
+    if (!ts.isJsxExpression(child) || !child.expression) return []
+    const value = child.expression
+    const parts = ts.isBinaryExpression(value) && value.operatorToken.kind === ts.SyntaxKind.QuestionQuestionToken ? [value.left, value.right] : [value]
+    return parts
+      .filter((part) => {
+        const name = ts.isIdentifier(part) ? part.text : ts.isPropertyAccessExpression(part) ? part.name.text : ""
+        return TEXT.test(name) || ((slot || tag === "span") && name === "children")
+      })
+      .map((part) => part.getText())
+  })
+}
 
 /** Thẻ JSX gần nhất bọc icon: thẻ cha, hoặc thẻ nhận icon qua prop (icon={<ArrowLeftIcon />}). */
 function holder(node: ts.Node): ts.JsxOpeningLikeElement | undefined {
@@ -133,7 +178,7 @@ export const check: Check = {
   run(root, report) {
     const files: string[] = []
     for (const dir of ROOTS) walk(join(root, dir), files)
-    const unused = new Set(Object.entries(KEEP).flatMap(([name, list]) => list.map((utility) => `${name} ${utility}`)))
+    const unused = new Set([...Object.entries(KEEP), ...Object.entries(KEEP_TEXT)].flatMap(([name, list]) => list.map((kept) => `${name} ${kept}`)))
     for (const file of files) {
       const name = basename(file)
       if (!/\.tsx?$/.test(name) || file.includes("/generated/")) continue
@@ -185,6 +230,10 @@ export const check: Check = {
             else say(node, `class cứng trái phải: ${token} (dùng ${utility.replace(side[0], side[1])})`)
           }
         }
+        if (file.includes("/registry/healing/ui/") && ts.isJsxOpeningLikeElement(node))
+          for (const text of rawText(node))
+            if (KEEP_TEXT[name]?.includes(text)) unused.delete(`${name} ${text}`)
+            else say(node, `chữ in thẳng, trang phải sang trái đảo "+5" thành "5+": ${text} (viết asWritten(…) của lib/inline-text; tên người dùng nhập thì dir="auto")`)
         if (ts.isJsxOpeningLikeElement(node) && TURNS.test(node.tagName.getText())) {
           const outside = holder(node)
           if (!/\brtl:/.test(classText(node)) && !(outside && /\brtl:/.test(classText(outside))))

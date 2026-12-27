@@ -150,7 +150,7 @@ function MetricTrend({
             onBrand ? "text-tertiary-on-brand" : "text-tertiary"
           )}
         >
-          {comparison}
+          {asWritten(comparison)}
         </span>
       )}
     </span>
@@ -286,7 +286,7 @@ function Metric({
                 onBrand ? "text-tertiary-on-brand" : "text-tertiary"
               )}
             >
-              {label}
+              {asWritten(label)}
             </span>
             {labelAside}
           </div>
@@ -301,7 +301,7 @@ function Metric({
               onBrand ? "text-primary-on-brand" : "text-primary"
             )}
           >
-            {value}
+            {asWritten(value)}
           </span>
           {unit && (
             <span
@@ -311,7 +311,7 @@ function Metric({
                 onBrand ? "text-tertiary-on-brand" : "text-tertiary"
               )}
             >
-              {unit}
+              {asWritten(unit)}
             </span>
           )}
         </div>

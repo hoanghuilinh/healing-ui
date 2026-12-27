@@ -20,6 +20,7 @@ import {
   useFieldGroup,
   type FieldScope,
 } from "@/registry/healing/lib/field-scope"
+import { asWritten } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 import { Label, type LabelProps } from "@/registry/healing/ui/label"
 
@@ -345,7 +346,7 @@ function FieldDescription({
       {...props}
     >
       {showIcon && <HintIcon icon={t.Icon} className={onBrand ? "text-tertiary-on-brand" : t.icon} />}
-      <span className="min-w-0">{children}</span>
+      <span className="min-w-0">{asWritten(children)}</span>
       {aside != null && (
         <HintAside className={ctx.invalid ? "text-error-primary" : undefined}>{aside}</HintAside>
       )}
@@ -366,7 +367,7 @@ type FieldErrorProps = Omit<FieldPrimitive.Error.Props, "className"> & {
 function HintAside({ className, children }: { className?: string; children: React.ReactNode }) {
   return (
     <span data-slot="field-description-aside" className={cn("ms-auto shrink-0 ps-md tabular-nums", className)}>
-      {children}
+      {asWritten(children)}
     </span>
   )
 }
@@ -415,7 +416,7 @@ function ErrorLine({ render, icon, aside, children, ...props }: ErrorLineProps) 
       children: (
         <>
           {icon && <HintIcon icon={CircleWarningIcon} className="text-fg-error-secondary" />}
-          <span className="min-w-0">{children}</span>
+          <span className="min-w-0">{asWritten(children)}</span>
           {aside != null && <HintAside>{aside}</HintAside>}
         </>
       ),
@@ -462,7 +463,7 @@ type FieldLegendProps = Omit<FieldsetPrimitive.Legend.Props, "className"> & {
   variant?: "legend" | "label"
 }
 
-function FieldLegend({ className, variant = "legend", ...props }: FieldLegendProps) {
+function FieldLegend({ className, variant = "legend", children, ...props }: FieldLegendProps) {
   return (
     <FieldsetPrimitive.Legend
       data-slot="field-legend"
@@ -472,7 +473,9 @@ function FieldLegend({ className, variant = "legend", ...props }: FieldLegendPro
         className
       )}
       {...props}
-    />
+    >
+      {asWritten(children)}
+    </FieldsetPrimitive.Legend>
   )
 }
 

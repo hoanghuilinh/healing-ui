@@ -10,6 +10,7 @@ import {
   TriangleWarningIcon as TriangleWarningFillIcon,
 } from "@healing-icons/react/fill"
 
+import { asWritten } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { CloseButton } from "@/registry/healing/ui/close-button"
@@ -315,20 +316,26 @@ function AlertText({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-function AlertTitle({ className, ...props }: React.ComponentProps<"p">) {
+function AlertTitle({ className, children, ...props }: React.ComponentProps<"p">) {
   const banner = React.useContext(LayoutContext) === "banner"
   return (
     <p
       data-slot="alert-title"
       className={cn("text-sm", banner ? "font-medium" : "font-semibold text-secondary", className)}
       {...props}
-    />
+    >
+      {asWritten(children)}
+    </p>
   )
 }
 
-function AlertDescription({ className, ...props }: React.ComponentProps<"div">) {
+function AlertDescription({ className, children, ...props }: React.ComponentProps<"div">) {
   const banner = React.useContext(LayoutContext) === "banner"
-  return <div data-slot="alert-description" className={cn("text-sm", !banner && "text-tertiary", className)} {...props} />
+  return (
+    <div data-slot="alert-description" className={cn("text-sm", !banner && "text-tertiary", className)} {...props}>
+      {asWritten(children)}
+    </div>
+  )
 }
 
 /** Hàng Link (Link sm gray cho phụ, color cho chính) cách 12. full-width: nằm bên phải. */

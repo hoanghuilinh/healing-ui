@@ -319,13 +319,15 @@ function SelectGroup({ className, ...props }: SelectPrimitive.Group.Props) {
 }
 
 /** Tên nhóm: Text xs Semibold text-tertiary, lùi như dòng menu. */
-function SelectLabel({ className, ...props }: SelectPrimitive.GroupLabel.Props) {
+function SelectLabel({ className, children, ...props }: SelectPrimitive.GroupLabel.Props) {
   return (
     <SelectPrimitive.GroupLabel
       data-slot="select-label"
       className={cn("px-md pt-md pb-xs text-xs font-semibold text-tertiary", className)}
       {...props}
-    />
+    >
+      {asWritten(children)}
+    </SelectPrimitive.GroupLabel>
   )
 }
 

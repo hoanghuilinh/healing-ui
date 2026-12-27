@@ -14,7 +14,7 @@ import {
   MinusIcon,
 } from "@healing-icons/react"
 
-import { OWN_NAME } from "@/registry/healing/lib/inline-text"
+import { asWritten, OWN_NAME } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { flowKey, isRtl, usePortalDir } from "@/registry/healing/lib/rtl"
 import { focusIsFree } from "@/registry/healing/lib/tab-stops"
@@ -777,7 +777,7 @@ function TreeViewItem({
           )}
           {trailing && (
             <span id={`${id}-trailing`} className="shrink-0 text-tertiary">
-              {trailing}
+              {asWritten(trailing)}
             </span>
           )}
         </span>

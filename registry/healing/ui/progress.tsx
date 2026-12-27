@@ -4,6 +4,7 @@ import * as React from "react"
 import { Progress as ProgressPrimitive } from "@base-ui/react/progress"
 
 import { localePercent } from "@/registry/healing/lib/digits"
+import { asWritten } from "@/registry/healing/lib/inline-text"
 import { useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
@@ -144,7 +145,7 @@ function Bar({
   )
   const labelEl = label ? (
     <ProgressPrimitive.Label id={labelId} data-slot="progress-label" className={cn("min-w-0 flex-1 font-medium text-primary", text)}>
-      {label}
+      {asWritten(label)}
     </ProgressPrimitive.Label>
   ) : null
 
@@ -252,7 +253,7 @@ function Circle({
   )
   const labelEl = label ? (
     <ProgressPrimitive.Label id={labelId} data-slot="progress-label" className={cn("font-medium text-tertiary", c.label)}>
-      {label}
+      {asWritten(label)}
     </ProgressPrimitive.Label>
   ) : null
   const number = (

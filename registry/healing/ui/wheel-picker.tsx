@@ -7,7 +7,7 @@ import {
   FieldOwner,
   useFieldDisabled,
 } from "@/registry/healing/lib/field-scope"
-import { SHARE_ROW } from "@/registry/healing/lib/inline-text"
+import { asWritten, SHARE_ROW } from "@/registry/healing/lib/inline-text"
 import { reducedMotion } from "@/registry/healing/lib/media-query"
 import { cn } from "@/registry/healing/lib/utils"
 
@@ -360,6 +360,7 @@ function WheelPickerColumn({
               key={i}
               aria-hidden={i !== near || undefined}
               // Hàng lân cận là trang trí (Figma A11y): chữ vẽ bằng ::before nên không thành nội dung, không bị đo tương phản.
+              // Mỗi giá trị đọc theo chiều của chính nó: "+07:00" không thành "07:00+" ở trang viết từ phải sang trái.
               data-label={i === near ? undefined : (options[i]?.label ?? "")}
               style={
                 { "--fade": fade(Math.abs(i - at)) } as React.CSSProperties
@@ -369,11 +370,13 @@ function WheelPickerColumn({
                 ALIGN[align],
                 i === near
                   ? "text-lg font-medium"
-                  : "text-md before:max-w-full before:truncate before:content-[attr(data-label)]"
+                  : "text-md before:max-w-full before:truncate before:content-[attr(data-label)] before:[unicode-bidi:plaintext]"
               )}
             >
               {i === near ? (
-                <span className="max-w-full truncate">{options[i]?.label}</span>
+                <span className="max-w-full truncate [unicode-bidi:plaintext]">
+                  {options[i]?.label}
+                </span>
               ) : null}
             </div>
           ))}
@@ -408,7 +411,7 @@ function WheelPickerLabel({
     >
       <div className="h-16" />
       <div className="flex h-8 items-center text-lg font-medium whitespace-nowrap text-primary">
-        {children}
+        {asWritten(children)}
       </div>
       <div className="h-16" />
     </div>

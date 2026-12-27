@@ -11,7 +11,7 @@ import {
 
 import { isLinkElement } from "@/registry/healing/lib/element"
 import { localePercent } from "@/registry/healing/lib/digits"
-import { OWN_NAME } from "@/registry/healing/lib/inline-text"
+import { asWritten, OWN_NAME } from "@/registry/healing/lib/inline-text"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonRoot } from "@/registry/healing/ui/button-root"
@@ -304,7 +304,7 @@ function Attachment({
               >
                 <SpinnerGraphic size="inline" className="h-lh" />
                 <span className="min-w-0">
-                  {statusText ?? labels.uploading}
+                  {asWritten(statusText ?? labels.uploading)}
                 </span>
               </span>
             )
@@ -316,7 +316,7 @@ function Attachment({
             >
               {/* Nhiều tệp cùng tải: lời báo đọc riêng một mình phải nói rõ tệp nào. */}
               <span className="sr-only">{name}: </span>
-              {statusText ?? labels.error}
+              {asWritten(statusText ?? labels.error)}
             </span>
           ) : size != null ? (
             <span data-slot="attachment-size" className="text-xs text-tertiary">

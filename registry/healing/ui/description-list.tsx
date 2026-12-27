@@ -96,7 +96,7 @@ function DescriptionListItem({ className, label, children, emphasis = false, act
           layout === "justified" && ["shrink-0", LABEL_MAX[size]]
         )}
       >
-        {label}
+        {asWritten(label)}
       </dt>
       <dd
         data-slot="description-list-value"

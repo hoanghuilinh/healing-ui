@@ -1,7 +1,11 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 
-import { ONE_LINE, SHARE_ROW } from "@/registry/healing/lib/inline-text"
+import {
+  asWritten,
+  ONE_LINE,
+  SHARE_ROW,
+} from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Figma: Badge duo (13866:11440). Bảng ánh xạ: docs/mapping/badge-duo.md.
@@ -51,7 +55,7 @@ function BadgeDuo({ className, color, label, value, ...props }: BadgeDuoProps) {
       <span
         className={cn(SHARE_ROW, ONE_LINE, "px-md py-xxs uppercase", LABEL[c])}
       >
-        {label}
+        {asWritten(label)}
       </span>
       <span
         className={cn(
@@ -60,7 +64,7 @@ function BadgeDuo({ className, color, label, value, ...props }: BadgeDuoProps) {
           "bg-primary px-md py-xxs font-mono text-utility-neutral-700"
         )}
       >
-        {value}
+        {asWritten(value)}
       </span>
     </span>
   )

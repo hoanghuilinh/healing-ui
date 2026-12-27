@@ -5,7 +5,7 @@ import { useDirection } from "@base-ui/react/direction-provider"
 import { Drawer as DrawerPrimitive } from "@base-ui/react/drawer"
 import { CheckIcon, ChevronLeftIcon, ChevronRightIcon } from "@healing-icons/react"
 
-import { InlineText } from "@/registry/healing/lib/inline-text"
+import { asWritten, InlineText } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { usePortalDir } from "@/registry/healing/lib/rtl"
 import { useScrollFocus } from "@/registry/healing/lib/scroll-focus"
@@ -737,7 +737,7 @@ type DrawerTitleProps = DrawerPrimitive.Title.Props & {
 }
 
 /** Tiêu đề là h2 (Figma: Text lg Medium), Drawer nối aria-labelledby. */
-function DrawerTitle({ className, badge, id, ...props }: DrawerTitleProps) {
+function DrawerTitle({ className, badge, id, children, ...props }: DrawerTitleProps) {
   const panel = React.useContext(PanelContext)
   const titleId = React.useContext(TitleIdContext)
   const setTitleId = titleId?.set
@@ -753,25 +753,40 @@ function DrawerTitle({ className, badge, id, ...props }: DrawerTitleProps) {
     badge != null && "min-w-0 flex-1",
     className
   )
-  const title = panel ? (
-    <h2 data-slot="drawer-title" id={id ?? titleId?.id} className={cls} {...(props as React.ComponentProps<"h2">)} />
+  const text = asWritten(children)
+  const titleEl = panel ? (
+    <h2 data-slot="drawer-title" id={id ?? titleId?.id} className={cls} {...(props as React.ComponentProps<"h2">)}>
+      {text}
+    </h2>
   ) : (
-    <DrawerPrimitive.Title data-slot="drawer-title" id={id ?? titleId?.id} className={cls} {...props} />
+    <DrawerPrimitive.Title data-slot="drawer-title" id={id ?? titleId?.id} className={cls} {...props}>
+      {text}
+    </DrawerPrimitive.Title>
   )
-  if (badge == null) return title
+  if (badge == null) return titleEl
   return (
     <div className="flex min-w-0 items-center gap-md">
-      {title}
+      {titleEl}
       {badge}
     </div>
   )
 }
 
-function DrawerDescription({ className, ...props }: DrawerPrimitive.Description.Props) {
+function DrawerDescription({ className, children, ...props }: DrawerPrimitive.Description.Props) {
   const panel = React.useContext(PanelContext)
   const cls = cn("text-sm text-tertiary", className)
-  if (panel) return <p data-slot="drawer-description" className={cls} {...(props as React.ComponentProps<"p">)} />
-  return <DrawerPrimitive.Description data-slot="drawer-description" className={cls} {...props} />
+  const text = asWritten(children)
+  if (panel)
+    return (
+      <p data-slot="drawer-description" className={cls} {...(props as React.ComponentProps<"p">)}>
+        {text}
+      </p>
+    )
+  return (
+    <DrawerPrimitive.Description data-slot="drawer-description" className={cls} {...props}>
+      {text}
+    </DrawerPrimitive.Description>
+  )
 }
 
 /**
@@ -911,12 +926,12 @@ function DrawerActionGroup({
         <div className="flex flex-col items-center gap-xxs px-2xl py-xl text-center shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b">
           {title != null ? (
             <DrawerPrimitive.Title data-slot="drawer-action-title" id={titleId} className="max-w-full text-sm font-medium text-tertiary">
-              {title}
+              {asWritten(title)}
             </DrawerPrimitive.Title>
           ) : null}
           {description != null ? (
             <DrawerPrimitive.Description data-slot="drawer-action-description" className="max-w-full text-xs text-tertiary">
-              {description}
+              {asWritten(description)}
             </DrawerPrimitive.Description>
           ) : null}
         </div>
@@ -985,7 +1000,7 @@ function DrawerActionItem({
         layout === "stacked" ? "group-has-[>span>svg]/label:ps-7" : "max-w-1/2 shrink-0 pe-xs text-end"
       )}
     >
-      {description}
+      {asWritten(description)}
     </span>
   )
   return (

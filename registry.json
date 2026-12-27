@@ -458,7 +458,11 @@
       "title": "Label",
       "description": "Nhãn của trường và lựa chọn: 3 size, dấu * bắt buộc, chữ phụ, Badge, nền on-brand.",
       "dependencies": ["class-variance-authority"],
-      "registryDependencies": ["@healing/utils", "@healing/tokens"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/inline-text"
+      ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/label",
       "files": [
         {
@@ -559,7 +563,8 @@
         "@healing/tokens",
         "@healing/labels",
         "@healing/close-button",
-        "@healing/featured-icon"
+        "@healing/featured-icon",
+        "@healing/inline-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/alert",
       "files": [
@@ -604,7 +609,8 @@
         "@healing/close-button",
         "@healing/button-utility",
         "@healing/visible-area",
-        "@healing/rtl"
+        "@healing/rtl",
+        "@healing/inline-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/dialog",
       "files": [
@@ -624,7 +630,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/close-button",
-        "@healing/rtl"
+        "@healing/rtl",
+        "@healing/inline-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/popover",
       "files": [
@@ -644,7 +651,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/digits",
-        "@healing/labels"
+        "@healing/labels",
+        "@healing/inline-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/progress",
       "files": [
@@ -664,7 +672,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/kbd",
-        "@healing/rtl"
+        "@healing/rtl",
+        "@healing/inline-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/tooltip",
       "files": [
@@ -787,7 +796,8 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/labels"
+        "@healing/labels",
+        "@healing/inline-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/spinner",
       "files": [
@@ -811,7 +821,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/label",
-        "@healing/field-scope"
+        "@healing/field-scope",
+        "@healing/inline-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/field",
       "files": [
@@ -893,7 +904,8 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/labels"
+        "@healing/labels",
+        "@healing/inline-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/avatar",
       "files": [
@@ -1050,7 +1062,8 @@
         "@healing/tokens",
         "@healing/labels",
         "@healing/button",
-        "@healing/icon-button"
+        "@healing/icon-button",
+        "@healing/inline-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/code-block",
       "files": [
@@ -1070,7 +1083,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/labels",
-        "@healing/digits"
+        "@healing/digits",
+        "@healing/inline-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/steps",
       "files": [
@@ -1186,7 +1200,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/labels",
-        "@healing/input-group"
+        "@healing/input-group",
+        "@healing/inline-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/password-input",
       "files": [
@@ -1448,7 +1463,8 @@
         "@healing/labels",
         "@healing/button",
         "@healing/field-scope",
-        "@healing/digits"
+        "@healing/digits",
+        "@healing/inline-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/rating",
       "files": [
@@ -1486,7 +1502,8 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/labels"
+        "@healing/labels",
+        "@healing/inline-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/timeline",
       "files": [
@@ -1582,7 +1599,8 @@
         "@healing/close-button",
         "@healing/media-query",
         "@healing/tab-stops",
-        "@healing/rtl"
+        "@healing/rtl",
+        "@healing/inline-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/tour",
       "files": [
@@ -1652,7 +1670,8 @@
         "@healing/time",
         "@healing/today",
         "@healing/rtl",
-        "@healing/digits"
+        "@healing/digits",
+        "@healing/inline-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/calendar",
       "files": [
@@ -1730,7 +1749,8 @@
         "@healing/input",
         "@healing/kbd",
         "@healing/radio-group",
-        "@healing/digits"
+        "@healing/digits",
+        "@healing/inline-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/questionnaire",
       "files": [
@@ -1928,7 +1948,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/chart-base",
-        "@healing/rtl"
+        "@healing/rtl",
+        "@healing/inline-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/chart",
       "files": [
@@ -1967,7 +1988,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/chart",
-        "@healing/chart-base"
+        "@healing/chart-base",
+        "@healing/inline-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/chart",
       "files": [
@@ -2177,7 +2199,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/chart-base",
-        "@healing/chart-marks"
+        "@healing/chart-marks",
+        "@healing/inline-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/scatter-chart",
       "files": [
@@ -2275,7 +2298,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/chart-base",
-        "@healing/chart-marks"
+        "@healing/chart-marks",
+        "@healing/inline-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/funnel-chart",
       "files": [
@@ -2437,7 +2461,8 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/chart-base"
+        "@healing/chart-base",
+        "@healing/inline-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/bullet-chart",
       "files": [
@@ -2495,7 +2520,8 @@
         "@healing/chart-base",
         "@healing/empty-state",
         "@healing/featured-icon",
-        "@healing/skeleton"
+        "@healing/skeleton",
+        "@healing/inline-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/chart-card",
       "files": [
@@ -2601,7 +2627,8 @@
         "@healing/color",
         "@healing/field-scope",
         "@healing/button",
-        "@healing/digits"
+        "@healing/digits",
+        "@healing/inline-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/color-picker",
       "files": [
@@ -2792,7 +2819,11 @@
       "title": "Separator",
       "description": "Đường phân cách ngang, dọc, 4 tone; có children thì thành đường có chữ hoặc nút ở giữa (gộp Divider).",
       "dependencies": ["@base-ui/react"],
-      "registryDependencies": ["@healing/utils", "@healing/tokens"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/inline-text"
+      ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/separator",
       "files": [
         {
@@ -2836,7 +2867,11 @@
       "title": "Accordion",
       "description": "Nhóm mục mở, đóng (Base UI Accordion, APG Accordion): type divider, card, filled; size sm, md, lg; AccordionTrigger có icon đầu và headingLevel; nội dung trượt chiều cao.",
       "dependencies": ["@base-ui/react", "@healing-icons/react"],
-      "registryDependencies": ["@healing/utils", "@healing/tokens"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/inline-text"
+      ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/accordion",
       "files": [
         {
@@ -2850,7 +2885,11 @@
       "type": "registry:ui",
       "title": "Card",
       "description": "Khung thẻ: variant outline, elevated, filled, plain, tinted, brand; size xs đến lg; selected, interactive; CardHeader (divider), CardHeading, CardTitle, CardDescription, CardAction, CardContent, CardFooter.",
-      "registryDependencies": ["@healing/utils", "@healing/tokens"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/inline-text"
+      ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/card",
       "files": [
         {
@@ -3960,7 +3999,8 @@
         "@healing/tokens",
         "@healing/close-button",
         "@healing/dot",
-        "@healing/link"
+        "@healing/link",
+        "@healing/inline-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/sidebar-card#sidebar-card-05",
       "files": [
@@ -7727,7 +7767,11 @@
       "type": "registry:ui",
       "title": "Page header",
       "description": "Đầu trang và đầu khối theo Figma Page header, Section header: PageHeader (h1; breadcrumb, avatar, actions), SectionHeader (h2; size sm, md; actions, menu, tabs).",
-      "registryDependencies": ["@healing/utils", "@healing/tokens"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/inline-text"
+      ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/page-header",
       "files": [
         {
@@ -7741,7 +7785,11 @@
       "type": "registry:ui",
       "title": "App bar",
       "description": "Thanh đầu màn hình di động theo Figma Navigation bar (iOS) và Top app bar (Android): AppBar (platform, variant, material, title, titleAs, subtitle, leading, trailing, accessory, modal).",
-      "registryDependencies": ["@healing/utils", "@healing/tokens"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/inline-text"
+      ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/app-bar",
       "files": [
         {
@@ -7762,7 +7810,8 @@
         "@healing/count-badge",
         "@healing/dot",
         "@healing/digits",
-        "@healing/labels"
+        "@healing/labels",
+        "@healing/inline-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/tab-bar",
       "files": [
@@ -7829,7 +7878,8 @@
         "@healing/button",
         "@healing/button-utility",
         "@healing/tab-stops",
-        "@healing/digits"
+        "@healing/digits",
+        "@healing/inline-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/assistant-message",
       "files": [
@@ -7850,7 +7900,8 @@
         "@healing/tokens",
         "@healing/labels",
         "@healing/icon-button",
-        "@healing/field-sizing"
+        "@healing/field-sizing",
+        "@healing/inline-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/prompt-input",
       "files": [
@@ -7939,7 +7990,8 @@
         "@healing/labels",
         "@healing/avatar",
         "@healing/button",
-        "@healing/field-scope"
+        "@healing/field-scope",
+        "@healing/inline-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/image-upload",
       "files": [
@@ -7957,7 +8009,8 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/close-button"
+        "@healing/close-button",
+        "@healing/inline-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/content-label",
       "files": [
@@ -7978,7 +8031,8 @@
         "@healing/tokens",
         "@healing/color-picker",
         "@healing/label",
-        "@healing/field-scope"
+        "@healing/field-scope",
+        "@healing/inline-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/color-swatch-group",
       "files": [
@@ -7999,7 +8053,8 @@
         "@healing/tokens",
         "@healing/labels",
         "@healing/button",
-        "@healing/field-scope"
+        "@healing/field-scope",
+        "@healing/inline-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/time-slot",
       "files": [
@@ -8085,7 +8140,8 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/labels"
+        "@healing/labels",
+        "@healing/inline-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/requirement-list",
       "files": [
@@ -8128,7 +8184,8 @@
         "@healing/labels",
         "@healing/icon-button",
         "@healing/button",
-        "@healing/digits"
+        "@healing/digits",
+        "@healing/inline-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/bubble",
       "files": [
@@ -8284,7 +8341,11 @@
       "type": "registry:ui",
       "title": "Empty state",
       "description": "Trạng thái trống (chưa có dữ liệu, không có kết quả, lỗi tải, không có quyền): EmptyState (size xs, sm, md, lg; align center, left), EmptyStateHeader, EmptyStateMedia, EmptyStatePattern (nền hoa văn), EmptyStateTitle, EmptyStateDescription, EmptyStateContent.",
-      "registryDependencies": ["@healing/utils", "@healing/tokens"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/inline-text"
+      ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/empty-state",
       "files": [
         {
@@ -18165,7 +18226,8 @@
         "@healing/menu",
         "@healing/message-scroller",
         "@healing/popover",
-        "@healing/tab-stops"
+        "@healing/tab-stops",
+        "@healing/inline-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/chat#chat-01",
       "files": [
@@ -18291,7 +18353,8 @@
         "@healing/menu",
         "@healing/message",
         "@healing/textarea",
-        "@healing/tab-stops"
+        "@healing/tab-stops",
+        "@healing/inline-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/chat#chat-03",
       "files": [
@@ -18341,7 +18404,8 @@
         "@healing/chip",
         "@healing/message-scroller",
         "@healing/prompt-input",
-        "@healing/toggle"
+        "@healing/toggle",
+        "@healing/inline-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/assistant#assistant-01",
       "files": [

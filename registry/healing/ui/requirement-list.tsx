@@ -3,6 +3,7 @@
 import * as React from "react"
 import { CircleCheckIcon, MinusIcon, XmarkIcon } from "@healing-icons/react"
 
+import { asWritten } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
@@ -68,7 +69,7 @@ function RequirementItem({ status = "pending", statusLabel, className, children,
         {s.icon}
       </span>
       <span className="min-w-0">
-        {children}
+        {asWritten(children)}
         <span className="sr-only">, {statusLabel ?? labels[status]}</span>
       </span>
     </li>

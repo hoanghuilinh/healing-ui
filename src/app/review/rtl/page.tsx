@@ -2,9 +2,10 @@ import { ArrowRightIcon } from "@healing-icons/react"
 
 import { asWritten } from "@/registry/healing/lib/inline-text"
 
-import { NameCases } from "./cases"
+import { ChatCases, NameCases } from "./cases"
+import { NumberCases } from "./numbers"
 
-// Trang thử của tests/rtl.spec.ts: tên dài đọc theo chiều của chính nó, số và mã giữ thứ tự, icon theo dir gần nhất khi hai chiều lồng nhau.
+// Trang thử của tests/rtl.spec.ts: tên dài và tin nhắn đọc theo chiều của chính nó, số và mã giữ thứ tự, icon theo dir gần nhất khi hai chiều lồng nhau.
 
 const TEXTS = [
   "+5",
@@ -23,6 +24,8 @@ const TEXTS = [
   "10:30",
   "$10",
   "72%",
+  "°C",
+  "24 °C",
   "10:30 – 11:30",
   "Team plan",
 ]
@@ -38,6 +41,8 @@ export default function RtlReview() {
   return (
     <div className="flex flex-col gap-6xl p-6xl">
       <NameCases />
+
+      <ChatCases />
 
       <section aria-label="Số và mã" dir="rtl">
         <table className="text-sm">
@@ -57,6 +62,8 @@ export default function RtlReview() {
           </tbody>
         </table>
       </section>
+
+      <NumberCases />
 
       <section aria-label="Hai chiều lồng nhau" className={BOX}>
         <Arrow />

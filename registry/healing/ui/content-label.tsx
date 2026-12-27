@@ -1,5 +1,6 @@
 import * as React from "react"
 
+import { asWritten, OWN_NAME } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 import { CloseButton } from "@/registry/healing/ui/close-button"
 
@@ -66,15 +67,15 @@ function ContentLabel({
       )}
       <div className={cn("flex min-w-0 flex-1 flex-col", TEXT[size])}>
         <div className="flex min-w-0 items-center gap-xs">
-          <span data-slot="content-label-title" className="min-w-0 truncate font-semibold text-primary">
+          <span data-slot="content-label-title" dir="auto" className={cn(OWN_NAME, "min-w-0 font-semibold text-primary")}>
             {title}
           </span>
-          {subtext != null && <span className="shrink-0 text-tertiary">{subtext}</span>}
+          {subtext != null && <span className="shrink-0 text-tertiary">{asWritten(subtext)}</span>}
           {badge}
         </div>
         {description != null && (
           <p data-slot="content-label-description" className="text-tertiary">
-            {description}
+            {asWritten(description)}
           </p>
         )}
       </div>

@@ -1,7 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 
 import { hydrated } from "./hydrated"
-import { mirrored, steady, still } from "./mirror"
+import { mirrored, shuffled, steady, still } from "./mirror"
 import { settled } from "./settled"
 
 // Trang viết từ phải sang trái (tiếng Ả Rập, tiếng Do Thái): phím, cử chỉ, khung nổi, tên dài, số và mã, bố cục sau khi thao tác. Chỗ đứng
@@ -98,6 +98,7 @@ test.describe("trang thử", () => {
       for (const id of [
         "attachment",
         "file-upload",
+        "message",
         "message-file",
         "message-image",
         "tree",
@@ -127,6 +128,68 @@ test.describe("trang thử", () => {
       }
     })
   }
+
+  for (const dir of ["ltr", "rtl"] as const)
+    test(`tin nhắn đọc và canh theo ngôn ngữ của chính nó (${dir})`, async ({
+      page,
+    }) => {
+      const chat = page.getByRole("region", { name: `Tin nhắn, ${dir}` })
+      /** Từng đoạn chữ có dấu chấm cuối câu: chữ đầu nằm sát mép nào, dấu chấm đứng bên nào của chữ cuối. */
+      const read = (root: Locator) =>
+        root.evaluate((root) => {
+          const found: string[] = []
+          const nodes = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
+          for (let node = nodes.nextNode(); node; node = nodes.nextNode()) {
+            let from = 0
+            for (const text of node.nodeValue!.split("\n")) {
+              const start = from
+              from += text.length + 1
+              if (!text.endsWith(".")) continue
+              const letter = (at: number) => {
+                const range = document.createRange()
+                range.setStart(node!, start + at)
+                range.setEnd(node!, start + at + 1)
+                return range.getBoundingClientRect()
+              }
+              const line = node.parentElement!.getBoundingClientRect()
+              const first = letter(0)
+              const edge =
+                first.left - line.left < 2
+                  ? "trái"
+                  : line.right - first.right < 2
+                    ? "phải"
+                    : "giữa"
+              const [last, stop] = [-2, -1].map((i) => letter(text.length + i))
+              const side = stop!.left > last!.left ? "phải" : "trái"
+              found.push(`bắt đầu ở mép ${edge}, dấu chấm ở bên ${side}`)
+            }
+          }
+          return found
+        })
+      const LATIN = "bắt đầu ở mép trái, dấu chấm ở bên phải"
+      const ARABIC = "bắt đầu ở mép phải, dấu chấm ở bên trái"
+      const [other, own] = dir === "ltr" ? [ARABIC, LATIN] : [LATIN, ARABIC]
+      const part = (id: string) => chat.locator(`[data-case=${id}]`)
+      expect(await read(part("bubble"))).toEqual([other])
+      // Câu trích và tin trả lời.
+      expect(await read(part("message"))).toEqual([other, other])
+      // Hai đoạn hai ngôn ngữ trong một tin.
+      expect(await read(part("assistant-message"))).toEqual([other, own])
+      // Chữ trong ô soạn không đo từng chữ được: đọc và canh theo chữ gõ vào, còn trống thì con trỏ ở đầu ô của trang.
+      const field = part("prompt-input").getByRole("textbox")
+      await expect(field).toHaveCSS("unicode-bidi", "plaintext")
+      await expect(field).toHaveCSS("text-align", "start")
+      await field.fill("")
+      await expect(field).toHaveCSS(
+        "text-align",
+        dir === "ltr" ? "left" : "right"
+      )
+      expect(
+        await field.evaluate(
+          (el) => getComputedStyle(el, "::placeholder").unicodeBidi
+        )
+      ).toBe("plaintext")
+    })
 
   test("số và mã giữ thứ tự, đơn vị và câu theo chiều của trang", async ({
     page,
@@ -174,9 +237,86 @@ test.describe("trang thử", () => {
       ["10:30", "10:30", "10:30"],
       ["$10", "$10", "$10"],
       ["72%", "72%", "72%"],
+      ["°C", "°C", "C°"],
+      ["24 °C", "24 °C", "C° 24"],
       ["10:30 – 11:30", "11:30 – 10:30", "11:30 – 10:30"],
       ["Team plan", "Team plan", "Team plan"],
     ])
+  })
+
+  test("số có dấu giữ thứ tự ở mọi chỗ component nhận chữ", async ({
+    page,
+  }) => {
+    // Phép đo có nhìn ra chữ sai thứ tự: cột để nguyên cho trình duyệt xếp.
+    expect(
+      await shuffled(page.getByRole("region", { name: "Số và mã" }))
+    ).toContain("+5")
+    const cases = page
+      .getByRole("region", { name: "Số trong component" })
+      .locator("> [data-case]")
+    const names = await cases.evaluateAll((all) =>
+      all.map((el) => (el as HTMLElement).dataset.case!)
+    )
+    expect(names.length).toBeGreaterThan(100)
+    const wrong: string[] = []
+    for (const [i, name] of names.entries())
+      for (const text of await shuffled(cases.nth(i)))
+        wrong.push(`${name}: ${text}`)
+    expect(wrong).toEqual([])
+    // Giá trị đứng cạnh trong vòng chọn vẽ bằng ::before, không đo từng chữ được: phải tự đọc theo chiều của chính nó.
+    expect(
+      await cases
+        .nth(names.indexOf("wheel-picker"))
+        .locator('[data-label^="+"]')
+        .evaluateAll((all) =>
+          all.map((el) => getComputedStyle(el, "::before").unicodeBidi)
+        )
+    ).toEqual(["plaintext", "plaintext"])
+  })
+
+  test("số có dấu giữ thứ tự trong khung nổi", async ({ page }) => {
+    test.slow()
+    const wrong: string[] = []
+    const part = (name: string) =>
+      page
+        .getByRole("region", { name: "Số trong component" })
+        .locator(`> [data-case="${name}"]`)
+    const check = async (name: string, popup: Locator, text: string) => {
+      await settled(popup)
+      await expect(popup.getByText(text).first(), name).toBeVisible()
+      for (const bad of await shuffled(popup)) wrong.push(`${name}: ${bad}`)
+    }
+    for (const [name, text] of [
+      ["select", "+2"],
+      ["combobox", "+2"],
+      ["menu", "+2"],
+      ["select-label", "#general"],
+      ["combobox-label", "#general"],
+      ["menu-label", "#general"],
+      ["popover", "#general"],
+      ["dialog", "#general"],
+      ["drawer", "#general"],
+      ["drawer-actions", "#general"],
+      ["tour", "#general"],
+      ["navigation-menu", "#general"],
+    ] as const) {
+      await part(name).locator("button, [role=combobox]").first().click()
+      const popup = page.locator(
+        "[data-base-ui-portal] :is([role=listbox], [role=dialog], [role=menu], [data-slot=navigation-menu-popup]):visible"
+      )
+      await check(name, popup.first(), text)
+      await page.keyboard.press("Escape")
+      await expect(popup).toHaveCount(0)
+    }
+    await part("tooltip").getByRole("button").hover()
+    await check("tooltip", page.locator("[data-slot=tooltip-content]"), "+5")
+    await part("tracker").locator("[data-mark]").hover()
+    await check(
+      "tracker",
+      page.locator("[data-base-ui-portal] [data-slot=chart-tooltip]"),
+      "+5"
+    )
+    expect(wrong).toEqual([])
   })
 
   test("hai chiều lồng nhau: icon theo dir gần nhất", async ({ page }) => {
@@ -363,6 +503,24 @@ test.describe("phím mũi tên đi theo chiều nhìn thấy", () => {
     }
   })
 
+  test("Tracker chạy từ phải sang trái: ← là ô kế tiếp", async ({ page }) => {
+    await open(page, "tracker")
+    const marks = page.locator("[data-slot=chart-marks]").first()
+    const spoken = marks.locator("[aria-live]")
+    const at = () =>
+      marks
+        .locator("[data-active]")
+        .evaluate((el) => el.getBoundingClientRect().x)
+    await marks.focus()
+    const first = await spoken.textContent()
+    const from = await at()
+    await page.keyboard.press("ArrowLeft")
+    await expect(spoken).not.toHaveText(first!)
+    expect(await at()).toBeLessThan(from)
+    await page.keyboard.press("ArrowRight")
+    await expect(spoken).toHaveText(first!)
+  })
+
   test("Heatmap giữ chiều trái sang phải: → vẫn là cột bên phải", async ({
     page,
   }) => {
@@ -436,6 +594,50 @@ test("Sidebar chỉ có icon: tooltip mở về phía nội dung", async ({ page
     else expect(to!.x + to!.width).toBeLessThanOrEqual(from!.x)
   }
 })
+
+test("Sidebar trên điện thoại: ngăn kéo ở mép phải, nút đóng bên trái nó", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await open(page, "/view/sidebar-01")
+  await page.getByRole("button", { name: "Open menu" }).click()
+  const drawer = page.getByRole("dialog")
+  await settled(drawer)
+  const [box, close] = [
+    await drawer.boundingBox(),
+    await page.getByRole("button", { name: "Close menu" }).boundingBox(),
+  ]
+  expect(box!.x + box!.width).toBe(390)
+  expect(close!.x + close!.width).toBeLessThanOrEqual(box!.x)
+})
+
+for (const [block, cards] of [
+  ["testimonial-14", "testimonials"],
+  ["testimonial-16", "case studies"],
+  ["team-08", "team members"],
+  ["team-12", "team members"],
+])
+  test(`${block}: nút mũi tên cuộn tới thẻ kế tiếp ở bên trái`, async ({
+    page,
+  }) => {
+    // Khung hẹp: còn đủ chỗ cuộn trọn một thẻ.
+    await page.setViewportSize({ width: 800, height: 900 })
+    await open(page, `/view/${block}`)
+    const row = page.locator("#block ul").first()
+    const card = (n: number) => row.locator("> li").nth(n)
+    const right = async (n: number) => {
+      const box = (await card(n).boundingBox())!
+      return Math.round(box.x + box.width)
+    }
+    const start = await right(0)
+    expect(await right(1)).toBeLessThan(start)
+    const button = (name: string) =>
+      page.getByRole("button", { name: `${name} ${cards}` }).first()
+    await button("Next").click()
+    await expect.poll(() => right(1)).toBe(start)
+    await button("Previous").click()
+    await expect.poll(() => right(0)).toBe(start)
+  })
 
 /** Thao tác giống nhau ở hai chiều: bố cục sau đó vẫn phải là hình soi gương. */
 const ACTIONS: [

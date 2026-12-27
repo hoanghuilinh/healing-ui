@@ -9,7 +9,7 @@ import {
 } from "@healing-icons/react"
 
 import { localeDigits, localeSigned } from "@/registry/healing/lib/digits"
-import { asWritten } from "@/registry/healing/lib/inline-text"
+import { asWritten, OWN_NAME } from "@/registry/healing/lib/inline-text"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import {
   dateLocale,
@@ -470,7 +470,10 @@ function EventCalendar({
             )}
           />
         ) : null}
-        <span className="min-w-0 flex-1 truncate text-start font-semibold">
+        <span
+          dir="auto"
+          className={cn(OWN_NAME, "min-w-0 flex-1 font-semibold")}
+        >
           {e.title}
         </span>
         {e.allDay ? null : (
@@ -512,11 +515,17 @@ function EventCalendar({
             className={cn("h-9.5 w-1 shrink-0 rounded-full", BAR[color])}
           />
           <span className="flex min-w-0 flex-1 flex-col gap-xxs">
-            <span className="truncate text-sm font-medium text-primary">
+            <span
+              dir="auto"
+              className={cn(OWN_NAME, "text-sm font-medium text-primary")}
+            >
               {e.title}
             </span>
             {e.description ? (
-              <span className="truncate text-xs text-tertiary">
+              <span
+                dir="auto"
+                className={cn(OWN_NAME, "text-xs text-tertiary")}
+              >
                 {e.description}
               </span>
             ) : null}
@@ -560,8 +569,10 @@ function EventCalendar({
         <span className="flex min-w-0 items-start gap-xxs">
           {/* Nhiều sự kiện cùng giờ, ô còn quá hẹp: một dòng có dấu ba chấm, không bẻ tên thành từng mẩu vài chữ cái. */}
           <span
+            dir="auto"
             className={cn(
-              "min-w-0 flex-1 truncate font-semibold",
+              OWN_NAME,
+              "min-w-0 flex-1 font-semibold",
               lines > 1 &&
                 "@[48px]:line-clamp-(--ec-lines) @[48px]:whitespace-normal"
             )}

@@ -11,6 +11,7 @@ import {
 
 import { localeDigits } from "@/registry/healing/lib/digits"
 import { FieldOwner } from "@/registry/healing/lib/field-scope"
+import { asWritten } from "@/registry/healing/lib/inline-text"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { flowKey } from "@/registry/healing/lib/rtl"
 import {
@@ -867,7 +868,7 @@ function Calendar(props: CalendarProps) {
                                           : "text-tertiary"
                                       )}
                                     >
-                                      {content}
+                                      {asWritten(content)}
                                     </span>
                                   </>
                                 ) : (

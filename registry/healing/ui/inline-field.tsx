@@ -93,7 +93,7 @@ function InlineField({ label, size = "xs", disabled: disabledProp, className, on
           data-slot="inline-field-label"
           className="min-w-0 truncate text-tertiary"
         >
-          {label}
+          {asWritten(label)}
         </label>
         {/* Nhãn dài thì nhãn có dấu ba chấm: giá trị giữ ít nhất 2/5 ô, mã màu luôn đủ. */}
         <div
