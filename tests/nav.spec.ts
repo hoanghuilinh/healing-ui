@@ -1,9 +1,10 @@
 import { readdirSync, statSync } from "node:fs"
 import { join } from "node:path"
 
+import AxeBuilder from "@axe-core/playwright"
 import { expect, test } from "@playwright/test"
 
-import { PAGES } from "./pages"
+import { PAGES, THEMES } from "./pages"
 
 // Route tĩnh dưới src/app/(site)/docs (thư mục có page.tsx), bỏ route động [x] và nhóm (x).
 function docsRoutes(dir = "src/app/(site)/docs", base = "/docs"): string[] {
@@ -41,6 +42,18 @@ test("đường dẫn không có thật: trang 404 tiếng Việt, dẫn về c�
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Không tìm thấy trang")
     await expect(page.getByRole("main")).toHaveCount(1)
   }
+  // Trang này không có trong danh sách chung (tests/pages.ts) nên quét axe và bề rộng nhỏ nhất ngay ở đây.
+  for (const colorScheme of THEMES) {
+    await page.emulateMedia({ colorScheme })
+    await expect(page.locator("html")).toHaveClass(new RegExp(colorScheme))
+    const { violations } = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+      .analyze()
+    expect(violations, colorScheme).toEqual([])
+  }
+  await page.setViewportSize({ width: 320, height: 640 })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+
   await page.getByRole("main").getByRole("link", { name: "Xem tài liệu" }).click()
   await expect(page).toHaveURL(/\/docs$/)
 })

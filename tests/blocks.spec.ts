@@ -105,13 +105,15 @@ test("blocks: khung xem đổi bề ngang iframe, tab Mã hiện mã từng file
     .toBe(768)
 
   await viewer.getByRole("tab", { name: "Mã" }).click()
-  await expect(
-    openPanel(viewer).locator("pre").first()
-  ).toContainText("export default function Page()")
+  const code = openPanel(viewer).locator("pre").first()
+  await expect(code).toContainText("export default function Page()")
+  // Đường dẫn import như lúc cài về, không phải đường dẫn trong repo này: chép tay cũng chạy.
+  await expect(code).toContainText('from "@/components/auth-form"')
   await viewer.getByRole("button", { name: "components/auth-form.tsx" }).click()
-  await expect(
-    openPanel(viewer).locator("pre").first()
-  ).toContainText("export function AuthForm")
+  await expect(code).toContainText("export function AuthForm")
+  await expect(code).toContainText('from "@/lib/utils"')
+  await expect(code).toContainText('from "@/components/ui/button"')
+  await expect(code).not.toContainText("@/registry/")
   await expect(
     viewer.getByText("shadcn@latest add @healing/log-in-01")
   ).toBeVisible()
@@ -217,7 +219,7 @@ test("blocks: khung xem cao theo block thấp, block cả màn hình giữ 900",
 })
 
 // Mạng chậm: khung đầu tải xong trước khi React gắn onLoad thì sự kiện load đã qua. Hỏi contentDocument của khung chưa tải thì trình
-// duyệt phải dựng ngay một trang trắng cho nó: trang có 44 khung khựng thêm nửa giây trên điện thoại.
+// duyệt phải dựng ngay một trang trắng cho nó: trang có 44 khung khựng thêm vài trăm mili giây trên điện thoại.
 test("blocks: khung tải xong trước khi trang chạy mã vẫn co theo block, khung ở xa chưa bị hỏi tới", async ({
   page,
 }) => {

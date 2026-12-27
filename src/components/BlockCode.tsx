@@ -13,9 +13,16 @@ type BlockFile = { path: string; code: string }
 
 const read = new Map<string, Promise<readonly BlockFile[]>>()
 
+/** Đổi import trong mã sang đường dẫn ở dự án của người cài, như lệnh cài của shadcn, để chép tay cũng chạy. */
+const inProject = (code: string) =>
+  code
+    .replace(/@\/registry\/healing\/blocks\/[^/]+\//g, "@/")
+    .replaceAll("@/registry/healing/ui/", "@/components/ui/")
+    .replaceAll("@/registry/healing/", "@/")
+
 /**
- * Mã các tệp của block, lấy từ tệp registry /r/<tên>.json (đúng mã mà lệnh cài chép về) khi có người muốn xem. Không kèm sẵn vào
- * trang: riêng nhóm Hero đã là 2 MB mã. Tải hỏng thì quên đi, lần gọi sau tải lại.
+ * Mã các tệp của block, lấy từ tệp registry /r/<tên>.json (tệp mà lệnh cài đọc) khi có người muốn xem. Không kèm sẵn vào trang:
+ * riêng nhóm Hero đã là 2 MB mã. Tải hỏng thì quên đi, lần gọi sau tải lại.
  */
 export function readBlock(name: string) {
   const known = read.get(name)
@@ -28,7 +35,7 @@ export function readBlock(name: string) {
     // Hiện đường dẫn trong block (page.tsx, components/…), kể cả tệp dùng chung từ block khác.
     return item.files.map(({ path, content }) => ({
       path: path.replace(/^registry\/healing\/blocks\/[^/]+\//, ""),
-      code: content,
+      code: inProject(content),
     }))
   })
   files.catch(() => read.delete(name))

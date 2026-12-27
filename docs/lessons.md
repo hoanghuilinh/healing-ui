@@ -680,3 +680,4 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **Cách làm nghe hợp lý vẫn phải đo.** Bọc `<Suspense>` từng khung để trang bớt khựng: số đo tăng năm lần, vì React dời phần lớn xuống cuối HTML. Bỏ ngay.
 - **Trang 404 nằm trong mọi trang.** Đặt thanh trên vào `not-found.tsx` thì trang nào cũng tải lại đúng phần mã vừa tách ra. Test đếm mã tải về bắt được, mắt nhìn thì không.
 - **Một lần đo không phải là số đo.** Trang chủ ra 54 điểm khi máy đang bận, đo lại lúc rảnh thì 91, 92.
+- **Mã cho người ngoài chép phải là mã chạy được ở dự án của họ.** Tab Mã của block hiện import từ `@/registry/healing/…` là đường dẫn trong repo này, chép tay thì lỗi ngay dòng đầu. Nay đổi sang đường dẫn như lúc cài (`@/components/ui/…`), đối chiếu với một dự án đã cài thật.
