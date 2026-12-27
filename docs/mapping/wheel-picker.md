@@ -50,3 +50,7 @@ Claude tự duyệt theo A13. Trước đây cột nhảy từng hàng; dùng tr
 ## Trang viết từ phải sang trái (27/12/2026, Claude tự duyệt theo A13)
 
 - Cột xếp theo trang, vì đa số cột là chữ (tháng, buổi). Hai cột giờ và phút phải đọc 09:30: nơi dùng bọc chúng trong một thẻ `dir="ltr"`, ví dụ trong docs làm sẵn.
+
+## Kéo trên Safari (27/12/2026, Claude tự duyệt theo A13)
+
+- Kéo cột không bôi đen chữ xung quanh (`holdPointer` của `lib/hold-pointer`, lý do ở `docs/ui-rules.md` mục B23).

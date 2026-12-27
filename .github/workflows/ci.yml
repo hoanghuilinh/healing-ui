@@ -54,6 +54,23 @@ jobs:
       # Bốn nhân của máy CI.
       - run: pnpm test:a11y --workers=4 --shard=${{ matrix.shard }}/6
 
+  # Cùng bộ test trên bộ máy của Safari (WebKit) và trên Firefox, trừ các bài quét mọi trang (pages.yml).
+  browsers:
+    name: ${{ matrix.browser }} (${{ matrix.shard }}/3)
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [webkit, firefox]
+        shard: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          site: "true"
+          browser: ${{ matrix.browser }}
+      - run: pnpm test:${{ matrix.browser }} --workers=4 --shard=${{ matrix.shard }}/3
+
   visual:
     name: Ảnh so
     runs-on: ubuntu-latest
@@ -89,7 +106,7 @@ jobs:
 
   check:
     if: always()
-    needs: [static, behavior, visual, shots]
+    needs: [static, behavior, browsers, visual, shots]
     runs-on: ubuntu-latest
     steps:
       - name: Mọi job đều xanh

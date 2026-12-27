@@ -1,8 +1,13 @@
 import { defineConfig, devices } from "@playwright/test"
 
 const PORT = 3100
+const specs = (...names: string[]) => names.map((name) => `**/${name}.spec.ts`)
 // Có lệnh riêng: pnpm test:visual, pnpm test:shots.
-const OWN_COMMAND = ["**/visual.spec.ts", "**/shots.spec.ts"]
+const OWN_COMMAND = specs("visual", "shots")
+// axe đọc cây phần tử nên kết quả không tuỳ trình duyệt: chạy trên Chrome là đủ.
+const AXE = specs("a11y", "a11y-open")
+// Quét từng trang của cả website, mỗi trình duyệt hơn 40 phút trên máy 4 nhân: Safari, Firefox chỉ quét khi cần (.github/workflows/pages.yml).
+const PAGES = specs("first-paint", "focus-visible", "forced-colors", "reflow", "rtl-mirror")
 
 const LAUNCH = process.env.PW_CHROMIUM_PATH ? { executablePath: process.env.PW_CHROMIUM_PATH } : {}
 
@@ -30,19 +35,29 @@ export default defineConfig({
         launchOptions: { ...LAUNCH, args: ["--font-render-hinting=none"] },
       },
     },
-    // Cùng bộ test, chạy trên bộ máy của Safari và trên Firefox. Màn hình 1x như Chrome để các phép đo từng điểm ảnh dùng chung.
-    {
-      name: "webkit",
-      testIgnore: OWN_COMMAND,
-      fullyParallel: true,
-      use: { ...devices["Desktop Safari"], deviceScaleFactor: 1, launchOptions: {} },
-    },
-    {
-      name: "firefox",
-      testIgnore: OWN_COMMAND,
-      fullyParallel: true,
-      use: { ...devices["Desktop Firefox"], launchOptions: {} },
-    },
+    // Cùng bộ test, chạy trên WebKit (bộ máy của Safari) và Firefox. Màn hình 1x như Chrome để các phép đo từng điểm ảnh dùng chung.
+    // Ca mang nhãn @chromium cần thứ chỉ Chrome có: giả ngón tay, bộ gõ, hất chuột bằng CDP, hoặc một tính năng riêng của nó.
+    ...(["webkit", "firefox"] as const).flatMap((name) => {
+      const shared = {
+        fullyParallel: true,
+        grepInvert: /@chromium/,
+        use: {
+          ...devices[name === "webkit" ? "Desktop Safari" : "Desktop Firefox"],
+          deviceScaleFactor: 1,
+          launchOptions: {},
+        },
+      }
+      return [
+        { ...shared, name, testIgnore: [...OWN_COMMAND, ...AXE, ...PAGES] },
+        {
+          ...shared,
+          name: `${name}-pages`,
+          testMatch: PAGES,
+          // Playwright chưa giả được chế độ tương phản cao trong WebKit.
+          testIgnore: name === "webkit" ? specs("forced-colors") : [],
+        },
+      ]
+    }),
   ],
   webServer: {
     command: `pnpm start --port ${PORT}`,

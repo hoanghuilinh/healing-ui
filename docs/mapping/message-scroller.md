@@ -36,7 +36,7 @@ Lỗi đã sửa:
 - Tải tin cũ khi đang ở đầu hội thoại: hàng đang đọc bị đẩy đi (đo: 48 px thành 888 px). Trình duyệt chỉ tự giữ chỗ khi không đứng ở mép trên, và Safari trước bản 27 không tự giữ ở đâu cả. Nay component tự giữ, so hàng đang đọc đã dời bao nhiêu với chỗ cuộn đã dời bao nhiêu nên không giành với trình duyệt có tự giữ.
 - Kéo thanh cuộn hoặc tìm trong trang lúc chữ đang chạy: bị kéo về cuối, vì trước đây chỉ lăn chuột, vuốt, phím mới tính là người đọc cuộn. Nay xét hướng cuộn, không xét thiết bị.
 - Nhấn giữ chuột để bôi đen lúc chữ đang chạy: chữ chạy khỏi con trỏ. Nay chờ thả; đã bôi đen thì thôi đi theo tới khi về cuối lại.
-- Nút, liên kết nằm sát mép một hàng: vòng focus mất cạnh trên và cạnh dưới, vì `content-visibility` cắt mọi thứ tràn ra ngoài hàng. Nay chừa 16 px bằng `overflow-clip-margin`. Safari chưa có thuộc tính này nên ở đó không dùng `content-visibility`, vẽ đủ mọi hàng.
+- Nút, liên kết nằm sát mép một hàng: vòng focus mất cạnh trên và cạnh dưới, vì `content-visibility` cắt mọi thứ tràn ra ngoài hàng. Nay chừa 16 px bằng `overflow-clip-margin`. Safari chưa có thuộc tính này nên ở đó vẽ đủ mọi hàng; từ 27/12/2026 Firefox cũng vậy, vì lý do khác (mục Firefox, Safari).
 
 Quyết định:
 
@@ -54,14 +54,23 @@ Quyết định:
 
 Giới hạn: hàng ẩn bằng display: none nằm giữa danh sách làm sai phép tìm hàng đang thấy; ẩn thì bỏ hẳn hàng đó. Chưa thử trên iPhone thật.
 
-## Đổi cỡ khung (27/12/2026, Claude tự duyệt theo A13)
+## Giữ dòng đang đọc khi nội dung dàn lại (27/12/2026, Claude tự duyệt theo A13)
 
-- Mở ở một tin giữa chừng rồi cửa sổ đổi bề rộng: trình duyệt tự cuộn để giữ dòng đang đọc, component tưởng người dùng cuộn nên bỏ đích, tin cần xem trôi khỏi chỗ. Nay một cú cuộn đúng bằng khoảng các hàng phía trên dài ra thì tính là của trình duyệt.
-- Mới thấy trong Chromium (có `overflow-anchor`); Safari trước bản 27 không tự cuộn nên không gặp.
-- Nội dung ngắn lại nhiều (khung rộng ra, chữ xuống ít dòng hơn) tới mức chỗ cuộn cũ không còn: trình duyệt kéo về cuối, component tưởng người đọc tự cuộn tới cuối, từ đó đi theo tin mới. Gặp ở mọi trình duyệt khi vừa nhảy tới một tin hay đang bôi đen chữ ở tin cuối, và ở Safari trước bản 27 khi đang đọc giữa chừng. Nay chỗ cũ nằm quá đáy mà khung đang ở đáy thì biết là trình duyệt kéo, không phải người đọc: đưa về hàng đang đọc; đang ở cuối thì vẫn ở cuối; hàng đang đọc nay nằm trong đoạn cuối thì tính là đang ở cuối.
+- **Giữ đúng dòng, không chỉ đúng hàng.** Đang đọc giữa một câu trả lời dài mấy màn hình mà khung đổi bề rộng (xoay điện thoại, kéo Resizable, đóng thanh bên) hoặc ảnh phía trên hiện ra: `lib/reading-spot` nhớ chữ đang nằm ở mép trên khung cùng khoảng cách tới mép, nội dung dàn lại xong thì đưa chữ đó về đúng chỗ. Luôn so với khoảng cách ban đầu nên kéo dần cả trăm nấc cũng không cộng dồn sai số.
+- Trình duyệt tự giữ chỗ (`overflow-anchor`: Chrome, Firefox, Safari 27) là chưa đủ, vì chỉ giữ theo cả đoạn. Đo ở một câu trả lời dài toàn chữ thường, khung rộng ra rồi hẹp lại: Chrome lệch 600 rồi 1.224 px, Firefox và WebKit lệch 504 rồi 960 px. Ảnh hiện ra ở đầu chính câu đang đọc thì Chrome và WebKit để dòng trôi theo. Vì vậy ở trình duyệt nào cũng so lại; chỗ nào trình duyệt đã giữ đúng thì không làm gì thêm.
+- Phần dính ở mép, phần nằm đè (nút hiện khi rê chuột) không lấy làm mốc; biểu đồ và khối tự cuộn thì lấy cả khối. Khung bị thu nhỏ, phóng to bằng `transform`, `zoom` vẫn tính đúng. Khối mã dài hàng nghìn dòng thì tìm nhị phân: một sự kiện cuộn tốn 0,3 đến 0,4 ms.
+- Mở ở một tin giữa chừng rồi cửa sổ đổi bề rộng: trình duyệt tự cuộn để giữ dòng đang đọc, trước đây component tưởng người dùng cuộn nên bỏ đích, tin cần xem trôi khỏi chỗ. Đang chạy êm tới một nơi mà khung đổi bề rộng thì vẫn chạy tới nơi.
+- Nội dung ngắn lại nhiều (khung rộng ra, chữ xuống ít dòng hơn) tới mức chỗ cuộn cũ không còn: trình duyệt kéo về cuối, trước đây component tưởng người đọc tự cuộn tới cuối và đi theo tin mới. Nay chỗ cũ nằm quá đáy mà khung đang ở đáy thì biết là trình duyệt kéo: đưa về dòng đang đọc; đang ở cuối thì vẫn ở cuối; dòng đang đọc nay nằm trong đoạn cuối thì tính là đang ở cuối.
 - Trình duyệt báo "cuộn" trước hay sau khi khung đo lại là tuỳ trang (có mã nào vừa đo bố cục hay không), nên phép nhận ra nằm ở cả hai chỗ: `keep` và `scrolled`. Kéo quá đáy rồi nảy lại trên iPhone không bị nhận nhầm.
 - Khung bị ẩn (`display: none`) đúng lúc còn đang trôi: sự kiện cuộn cuối cùng tới khi khung không còn cỡ, mọi số đo là 0, component tưởng đang ở cuối nên lúc hiện lại thì nhảy xuống cuối. Nay khung ẩn thì bỏ qua sự kiện đó.
-- Giới hạn: ở Safari trước bản 27, chỗ đang đọc tính theo mép trên của cả hàng. Đang đọc giữa một câu trả lời dài mấy màn hình mà xoay ngang thì đúng câu trả lời đó nhưng lệch dòng (390 đến 1280 px với câu dài 640 chữ). Chromium giữ gần đúng dòng, lệch nhiều nhất 20 px. Cả mục này đo trong Chromium, Safari cũ thì giả lập bằng cách tắt `overflow-anchor`; chưa thử trên Safari và Firefox thật.
+- Giới hạn: nơi dùng tự đặt `scrollTop` đúng khung hình mà bề rộng đổi thì component thắng; muốn đi nơi khác lúc đó thì gọi `scrollToItem`. Tin mà mọi thứ bên trong nằm trong `display: contents` thì chỉ giữ theo hàng.
+- Đã thử: Chromium 158, Firefox 162, WebKitGTK 2.52.6 và 2.54.5 (cùng bộ máy với Safari; bản sau có `overflow-anchor` như Safari 27). Chưa thử trên Safari, iPhone thật.
+
+## Firefox, Safari (27/12/2026, Claude tự duyệt theo A13)
+
+- **Chỉ Chrome, Edge bỏ qua hàng ở xa** (`content-visibility`). Firefox và Safari chờ hàng lộ ra mới vẽ, nên lúc cuộn ngược mỗi tin dài lại đẩy chỗ đang đọc đi. Hai trình duyệt đó vẽ đủ mọi hàng, nhận ra bằng `@supports`: Firefox có `-moz-appearance`, Safari có `font: -apple-system-body` và chưa có `overflow-clip-margin` ([caniuse](https://caniuse.com/mdn-css_properties_overflow-clip-margin)). Firefox 162 hiện 200 tin nặng trong 0,33 giây, 1.000 tin trong 1,3 giây.
+- **Lăn chuột lên, bấm PageUp giữa lúc chữ đang chạy**: chờ 200 ms rồi mới đi theo tiếp. Cú cuộn êm của trình duyệt bắt đầu bằng vài px; đúng lúc đó mà kéo về cuối thì Firefox bỏ luôn cú cuộn, người đọc không rời được đoạn cuối (thử 60 lần với chữ mới mỗi 40 ms: trước 14 lần bị kéo lại, nay không lần nào).
+- Nội dung vừa đổi chiều cao mà trình duyệt báo cuộn trước khi khung đo lại (gặp trên Firefox): về đúng nơi đang nhắm rồi mới tính tin nào đã thấy, nếu không tin chưa đọc thành đã đọc.
 
 ## Hội thoại dài (27/12/2026, Claude tự duyệt theo A13)
 
@@ -88,4 +97,4 @@ Quyết định:
 - Danh sách ảo để ngoài component, như shadcn: trang docs có mẫu dùng `@tanstack/react-virtual` đã chạy thử với 20.000 tin (thêm tin, tin dài ra, chen 50 tin cũ, nhảy tới tin 5.000, về cuối; cả chiều phải sang trái). Khác mẫu của shadcn: `anchorTo: "end"` để tin cũ chen vào mà chỗ đang đọc đứng yên, và `aria-live="off"` cùng một dòng `role="status"`, vì cuộn tới đâu hàng mới gắn vào tới đó thì vùng `log` sẽ đọc lên cả tin cũ.
 - `React.memo` cho hàng là việc của nơi dùng, vì chỉ nơi dùng biết tin nào đổi. Block trợ lý, chat và các mẫu trong docs đều làm sẵn; `tests/chat-renders.spec.ts` đếm số hàng bị vẽ lại.
 
-Giới hạn: Safari chưa có `overflow-clip-margin` nên vẽ đủ mọi hàng ([caniuse](https://caniuse.com/mdn-css_properties_overflow-clip-margin)); giả lập trong Chromium thì 1.000 tin hiện ra sau 1,2 giây, cuộn 95% khung hình trong 28 ms. Từ vài trăm tin thì tải tin cũ từng trang. Quán tính vuốt mới giả lập, chưa thử trên iPhone, Android thật.
+Giới hạn: Firefox, Safari vẽ đủ mọi hàng (mục Firefox, Safari). Giả lập trong Chromium thì 1.000 tin hiện ra sau 1,2 giây, cuộn 95% khung hình trong 28 ms; Firefox 162 thật: 1,3 giây. Từ vài trăm tin thì tải tin cũ từng trang. Quán tính vuốt mới giả lập, chưa thử trên iPhone, Android thật.

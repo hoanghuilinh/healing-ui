@@ -21,3 +21,8 @@ So ảnh Audio waveform với code: cao 34, vạch đã phát fg-brand-primary_a
 ## Chữ số theo ngôn ngữ (27/12/2026, Claude tự duyệt theo A13)
 
 - Giờ phát, tốc độ theo `LabelsProvider`: ٠:٤٢, 1,5× (tiếng Việt, dấu phẩy thập phân). Hàng nút và thanh tua giữ chiều trái sang phải ở trang rtl (Material, Microsoft đều giữ).
+
+## Tua tới cuối, máy không có loa (27/12/2026, Claude tự duyệt theo A13)
+
+- Đang dừng mà tua tới cuối thì đứng ở cuối. Firefox báo `ended` cả lúc đang dừng nên trước đây núm nhảy về đầu.
+- Máy không có loa: Firefox báo lỗi rồi vẫn chạy tiếp, nút nay là nút dừng.

@@ -122,6 +122,27 @@ const CASES: Case[] = [
     reject: ["_selftest.tsx:5  [Ẩn thanh cuộn"],
   },
   {
+    name: "grep-rules: giữ con trỏ tự viết, thanh trượt Base UI thiếu holdPointer",
+    file: "registry/healing/ui/_selftest.tsx",
+    content:
+      'import { Slider } from "@base-ui/react/slider"\nexport const a = (e) => e.currentTarget.setPointerCapture(e.pointerId)\nexport const b = <Slider.Control />\n',
+    expect: ["_selftest.tsx:1  [Thanh trượt của Base UI", "_selftest.tsx:2  [Giữ con trỏ tự viết"],
+  },
+  {
+    name: "grep-rules: thanh trượt Base UI có holdPointer thì được",
+    file: "registry/healing/ui/_selftest.tsx",
+    content: 'import { Slider } from "@base-ui/react/slider"\nexport const a = <Slider.Control onPointerDown={holdPointer} />\n',
+    expect: [],
+    reject: ["[Thanh trượt của Base UI"],
+  },
+  {
+    name: "grep-rules: test chờ mạng im, test đọc bộ nhớ tạm bằng quyền của Chrome",
+    file: "tests/_selftest.ts",
+    content:
+      'export const a = (page) => page.goto("/", { waitUntil: "networkidle" })\nexport const b = (context) => context.grantPermissions(["clipboard-read"])\nexport const c = () => navigator.clipboard.readText()\n',
+    expect: ["_selftest.ts:1  [Test chờ mạng im", "_selftest.ts:2  [Test đọc bộ nhớ tạm", "_selftest.ts:3  [Test đọc bộ nhớ tạm"],
+  },
+  {
     name: "grep-rules: tắt luật ESLint mà dự án của người dùng có thể không có",
     file: "registry/healing/ui/_selftest.tsx",
     content:

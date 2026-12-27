@@ -40,3 +40,7 @@ Slider field Stable, Claude tự duyệt theo A13. Trang so 10 hàng (4 size × 
 
 - Trong Field: nhóm mang nhãn, ô số và thanh trượt giữ tên riêng, form nhận số. Field khoá thì bấm vào số không mở ô gõ.
 - Ô số đọc được chữ số, dấu thập phân ٫ và dấu trừ − của bàn phím tiếng Ả Rập, Ba Tư (27/12/2026).
+
+## Kéo trên Firefox, Safari (27/12/2026, Claude tự duyệt theo A13)
+
+- Thanh trong ô tự giữ con trỏ lúc kéo như Slider (`holdPointer` của `lib/hold-pointer`, lý do ở `docs/ui-rules.md` mục B23).

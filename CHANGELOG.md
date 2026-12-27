@@ -11,6 +11,17 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 - Mã cài về qua được bộ luật ESLint của create-t3-app. Trước đây chỉ cài một Button là `next build` của dự án đó dừng.
 - Trang [Installation](https://healing-ui.vercel.app/docs/installation) thêm mục [React Router](https://healing-ui.vercel.app/docs/installation#react-router) và mục [Chữ nghiêng](https://healing-ui.vercel.app/docs/installation#italic): lệnh init chỉ nạp Inter đứng, trang có trích dẫn hay nút Italic thì nạp thêm bộ nghiêng.
 - **Table**, **Bar list**, **Bullet chart**, **Chart card**, **Color swatch group** cài về gọn hơn: không còn kéo theo những component mà chúng không dùng (Bullet chart từ 20 mục kèm theo còn 6, Table từ 11 còn 6). Thêm `@healing/color-swatch`: ô màu đứng riêng. Mã đã cài vẫn chạy như cũ.
+- **Firefox và Safari**: mọi thay đổi nay được chạy thử trên cả Firefox và WebKit (bộ máy của Safari). Các lỗi tìm ra đã sửa, cài lại component là có:
+  - **Message scroller**: đang đọc giữa một câu trả lời dài mà khung đổi bề rộng (xoay điện thoại, kéo Resizable) hoặc ảnh phía trên hiện ra thì dòng đang đọc đứng yên. Có ở mọi trình duyệt, kể cả Chrome. Trên Firefox: cuộn ngược không giật, lăn chuột lên lúc chữ đang chạy không bị kéo về cuối.
+  - **Slider**, **Slider field**, **Image fill picker**, thanh tua của **Video player** và **Audio player** trên Firefox: kéo ngang qua khung nhúng (iframe) không đứng lại, nút nằm cạnh không sáng lên, bấm vào thanh tua thì đồng hồ vẫn chạy.
+  - Các thanh trượt đó, **Color picker**, **Wheel picker**, **Resizable** trên Safari: kéo không bôi đen chữ xung quanh.
+  - **Number input**, **Inline field**, **Tag input**, **Date input**, **Color input**, **Color picker** trên Safari: đang gõ dở trong khung nổi mà bấm Esc thì chữ gõ dở bỏ đi, không ghi thành giá trị.
+  - **Video player** trên Firefox: phụ đề nằm trên thanh điều khiển, không bị che.
+  - **Audio player** trên Firefox: tua tới cuối lúc đang dừng thì đứng ở cuối; máy không có loa vẫn có nút dừng.
+  - **Input OTP** trên Firefox: dán được mã viết bằng chữ số Ả Rập, chữ số toàn khổ.
+  - **Calendar**, **Date picker** trên Firefox, Safari: ngày tới bằng phím mũi tên luôn hiện trọn, không nằm dưới chân khung.
+  - **Table** trên Firefox: chú thích canh giữa của bảng rộng không bị đẩy ra ngoài mép.
+  - Bấm nút bằng chuột rồi gõ phím ngay trên nút đó: nút biến mất thì focus vẫn sang chỗ kế bên (`@healing/tab-stops`).
 - Website: trang xem từng [block](https://healing-ui.vercel.app/blocks) nhẹ hơn khoảng năm lần, trang nhóm block mở nhanh hơn trên điện thoại.
 - Website: chia sẻ link một trang docs thì hiện tên và câu giới thiệu của chính trang đó.
 - Website: [trang chủ](https://healing-ui.vercel.app) mới có component bấm thử được, đổi được mười màu thương hiệu. Đọc docs trên điện thoại có nút Mục lục, nút Trên trang này, và link sang trang kế ở cuối mỗi trang.

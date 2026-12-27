@@ -69,3 +69,7 @@ Hai phần shadcn có mà Healing còn thiếu, hình theo lịch sẵn có. Fig
 - Tên tháng, năm luôn là dương lịch (`dateLocale` trong `lib/time`): "fa-IR" theo mặc định của Intl đọc tháng Mehr 1405 trên đầu các ô của tháng 10/2026. Lịch Thái, Nhật chỉ đếm năm khác nên giữ cách viết của ngôn ngữ. Lưới ngày theo lịch Ba Tư hay Hồi giáo chưa có.
 - `weekStartsOn` nhận mọi ngày: tuần ở Ai Cập, Iran bắt đầu Thứ bảy. Không tự suy từ `locale`: hàm của trình duyệt (`getWeekInfo`) chưa có ở mọi bản đang hỗ trợ (Firefox từ 153, Safari từ 17), và một ngôn ngữ dùng ở nhiều nước (tiếng Ả Rập: Ai Cập Thứ bảy, Ả Rập Xê Út Chủ nhật, Maroc Thứ hai).
 - Áp dụng cho cả Date picker, Event calendar, Day planner, Time slot picker, Resource schedule, Gantt chart, Calendar heatmap.
+
+## Ngày tới bằng bàn phím luôn hiện trọn (27/12/2026, Claude tự duyệt theo A13)
+
+- Firefox và Safari không cuộn tới phần tử đã lộ một phần, nên ở màn hình thấp ngày của hàng cuối nằm dưới chân của Date picker. Nay ngày vừa nhận focus tự cuộn vào hẳn vùng thấy được; Chrome vốn đã làm vậy.

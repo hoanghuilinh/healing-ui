@@ -34,3 +34,7 @@ Claude tự duyệt theo A13. Trang so Figma và code (2 hướng × 4 trạng t
 ## Cuộn bằng phím (24/12/2026, Claude tự duyệt theo A13)
 
 - Vùng bị kéo nhỏ hơn nội dung và bên trong chỉ có chữ thì nhận focus để cuộn bằng phím (`useScrollFocus`), viền focus vẽ trong khung.
+
+## Kéo trên Safari (27/12/2026, Claude tự duyệt theo A13)
+
+- Kéo tay nắm không bôi đen chữ của hai vùng (`holdPointer` của `lib/hold-pointer`, lý do ở `docs/ui-rules.md` mục B23). Trước đó lần nhấn sau thành kéo thả đoạn chữ vừa bôi đen, tay nắm đứng yên.

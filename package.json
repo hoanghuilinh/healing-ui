@@ -29,6 +29,8 @@
     "git:resolve-handoff": "node --experimental-strip-types scripts/git/resolve-handoff.ts",
     "git:resolve-union": "node --experimental-strip-types scripts/git/resolve-union.ts",
     "test:a11y": "playwright test --project=behavior --trace off",
+    "test:webkit": "playwright test --project=webkit --trace off",
+    "test:firefox": "playwright test --project=firefox --trace off",
     "check": "pnpm check:rules && pnpm registry:validate && pnpm docs:samples && pnpm figma:links && pnpm mapping:build && pnpm tokens:build && pnpm tokens:contrast && pnpm lint && pnpm typecheck && pnpm build && pnpm test:a11y && pnpm test:visual",
     "test:shots": "playwright test tests/shots.spec.ts --trace off",
     "test:visual": "playwright test tests/visual.spec.ts --trace off",

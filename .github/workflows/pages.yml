@@ -1,0 +1,32 @@
+name: Quét mọi trang trên Safari, Firefox
+
+# Chạy tay (tab Actions, Run workflow) trước khi ra bản mới, sau khi nâng Base UI, Next, Tailwind hay sửa thứ mọi trang đều dùng.
+# Tràn ngang, viền focus, bản soi gương, lần vẽ đầu của từng trang; mỗi PR đã quét những thứ này trên Chrome.
+on:
+  workflow_dispatch:
+  # Tạm: chạy thử ngay trên nhánh này, gỡ trước khi merge.
+  push:
+    branches: [claude/other-browsers]
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pages:
+    name: ${{ matrix.browser }} (${{ matrix.shard }}/4)
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [webkit, firefox]
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          site: "true"
+          browser: ${{ matrix.browser }}
+      - run: >-
+          pnpm exec playwright test --project=${{ matrix.browser }}-pages --trace off
+          --workers=4 --shard=${{ matrix.shard }}/4

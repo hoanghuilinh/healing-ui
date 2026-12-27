@@ -181,6 +181,38 @@ export const RULES: Rule[] = [
     pattern: /\b(isValidElement|cloneElement)(<.*>)?\((?!child\b)/,
   },
   {
+    // Safari bôi đen chữ khi kéo từ phần tử user-select: none (WebKit bug 208682), chuột của Firefox mang số 0. holdPointer lo cả hai.
+    // List, Tree view chờ kéo xa vài px mới tính là kéo nên giữ cách riêng.
+    name: "Giữ con trỏ tự viết (dùng holdPointer của lib/hold-pointer)",
+    roots: ["registry/healing", "src"],
+    ext: /\.tsx?$/,
+    pattern: /\bsetPointerCapture\b/,
+    except: ["registry/healing/lib/hold-pointer.ts", "registry/healing/lib/tree-drag.ts", "registry/healing/ui/list.tsx"],
+  },
+  {
+    // Base UI bỏ qua con trỏ số 0 nên trên Firefox thanh không giữ con trỏ: kéo ngang qua iframe thì giá trị đứng lại (27/12/2026).
+    name: "Thanh trượt của Base UI không giữ con trỏ trên Firefox (thêm onPointerDown={holdPointer})",
+    roots: ["registry/healing", "src"],
+    ext: /\.tsx$/,
+    pattern: /["']@base-ui\/react\/slider["']/,
+    unless: /\bonPointerDown=\{holdPointer\}/,
+  },
+  {
+    // Mạng im chưa phải là bấm được: React gắn sự kiện sau đó một nhịp, máy chậm mà bấm sớm thì nút không trả lời.
+    name: "Test chờ mạng im rồi bấm (dùng ready của tests/hydrated)",
+    roots: ["tests"],
+    ext: /\.ts$/,
+    pattern: /["']networkidle["']/,
+    except: "tests/hydrated.ts",
+  },
+  {
+    name: "Test đọc bộ nhớ tạm bằng cách chỉ Chrome cho (dùng allowCopy, pasted, copyText của tests/clipboard)",
+    roots: ["tests"],
+    ext: /\.ts$/,
+    pattern: /\bclipboard\.read|\bgrantPermissions\(|["']clipboard-(read|write)["']/,
+    except: "tests/clipboard.ts",
+  },
+  {
     name: "lucide-react (chỉ dùng @healing-icons/react)",
     roots: ["registry", "src", "package.json"],
     ext: /./,
