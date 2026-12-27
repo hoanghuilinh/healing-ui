@@ -283,9 +283,14 @@ for (const path of EXAMPLE_PAGES) {
     await page.clock.setFixedTime(new Date("2026-12-22T03:00:00Z"))
     await open(page, "light", path)
     await page.waitForLoadState("networkidle")
-    await expect(
-      page.locator('section[aria-labelledby="examples"]')
-    ).toHaveScreenshot(`${name}-examples.png`, OPTS)
+    const examples = page.locator('section[aria-labelledby="examples"]')
+    // Hàng tin ở xa được trình duyệt bỏ qua (content-visibility). Phần chụp cao hơn cửa sổ thì Chrome phóng cửa sổ ngay
+    // lúc chụp, hàng tin chưa kịp vẽ, ảnh ra khung chat trống: mở cửa sổ cao bằng cả trang trước khi chụp.
+    if (await examples.locator('[class*="content-visibility:auto"]').count()) {
+      const height = await page.evaluate(() => document.documentElement.scrollHeight)
+      await page.setViewportSize({ width: 1280, height })
+    }
+    await expect(examples).toHaveScreenshot(`${name}-examples.png`, OPTS)
   })
 }
 
