@@ -1,7 +1,12 @@
 "use client"
 
 import * as React from "react"
-import { CopyIcon, DotsIcon, PenIcon, RefreshIcon, ThumbsDownIcon, ThumbsUpIcon } from "@healing-icons/react"
+import CopyIcon from "@healing-icons/react/outline/copy"
+import DotsIcon from "@healing-icons/react/outline/dots"
+import PenIcon from "@healing-icons/react/outline/pen"
+import RefreshIcon from "@healing-icons/react/outline/refresh"
+import ThumbsDownIcon from "@healing-icons/react/outline/thumbs-down"
+import ThumbsUpIcon from "@healing-icons/react/outline/thumbs-up"
 
 import {
   AssistantConversation,

@@ -33,6 +33,7 @@ import {
   ChartTooltipFrame,
   chartColor,
   chartTextWidth,
+  rowText,
   useChartText,
   type ChartConfig,
   type ChartLegendItem,
@@ -135,7 +136,6 @@ const OWN: Record<
   labels: true,
 }
 
-const rowText = (value: unknown) => (value == null ? "" : String(value))
 const rowNumber = (row: Datum, key: string) => {
   const value = row[key]
   return typeof value === "number" ? value : null
@@ -928,7 +928,6 @@ export {
   noShape,
   PlotLayer,
   rowNumber,
-  rowText,
   SideTick,
   TICK,
   useActiveLabel,

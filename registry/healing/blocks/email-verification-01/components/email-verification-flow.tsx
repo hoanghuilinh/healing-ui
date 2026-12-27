@@ -1,7 +1,9 @@
 "use client"
 
 import * as React from "react"
-import { ArrowLeftIcon, EnvelopeIcon, FlagCheckeredIcon } from "@healing-icons/react"
+import ArrowLeftIcon from "@healing-icons/react/outline/arrow-left"
+import EnvelopeIcon from "@healing-icons/react/outline/envelope"
+import FlagCheckeredIcon from "@healing-icons/react/outline/flag-checkered"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
@@ -23,7 +25,7 @@ const stepInUrl = () => {
   return STEPS.find((item) => String(item) === step) ?? 1
 }
 
-const noSubscribe = () => () => {}
+const noSubscribe = () => () => undefined
 
 export function EmailVerificationFlow({ email = "you@example.com", className, ...props }: React.ComponentProps<"div"> & { email?: string }) {
   // HTML của máy chủ luôn là bước 1, nên trang có nội dung trước khi JavaScript chạy; ?step= đọc ngay sau đó.

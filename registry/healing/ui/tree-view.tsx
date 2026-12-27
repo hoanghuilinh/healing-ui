@@ -3,16 +3,14 @@
 import * as React from "react"
 import { createPortal } from "react-dom"
 import { Menu as MenuPrimitive } from "@base-ui/react/menu"
-import {
-  ArrowDownIcon,
-  ArrowUpIcon,
-  CheckIcon,
-  ChevronRightIcon,
-  GridDotsIcon,
-  IndentDecreaseIcon,
-  IndentIncreaseIcon,
-  MinusIcon,
-} from "@healing-icons/react"
+import ArrowDownIcon from "@healing-icons/react/outline/arrow-down"
+import ArrowUpIcon from "@healing-icons/react/outline/arrow-up"
+import CheckIcon from "@healing-icons/react/outline/check"
+import ChevronRightIcon from "@healing-icons/react/outline/chevron-right"
+import GridDotsIcon from "@healing-icons/react/outline/grid-dots"
+import IndentDecreaseIcon from "@healing-icons/react/outline/indent-decrease"
+import IndentIncreaseIcon from "@healing-icons/react/outline/indent-increase"
+import MinusIcon from "@healing-icons/react/outline/minus"
 
 import { asWritten, OWN_NAME } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
@@ -656,7 +654,7 @@ function TreeViewItem({
       aria-expanded={isParent ? open : undefined}
       aria-selected={tree.mode === "single" ? on : undefined}
       aria-checked={tree.mode === "multiple" ? (mixed ? "mixed" : on) : undefined}
-      aria-disabled={disabled || undefined}
+      aria-disabled={disabled ? true : undefined}
       tabIndex={tree.focused === value ? 0 : -1}
       className={cn(
         "relative outline-none data-dragging:*:opacity-50",

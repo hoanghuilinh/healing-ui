@@ -2,7 +2,8 @@
 
 import * as React from "react"
 import { Menu as MenuPrimitive } from "@base-ui/react/menu"
-import { CheckIcon, ChevronRightIcon } from "@healing-icons/react"
+import CheckIcon from "@healing-icons/react/outline/check"
+import ChevronRightIcon from "@healing-icons/react/outline/chevron-right"
 
 import {
   asWritten,

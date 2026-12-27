@@ -1,7 +1,8 @@
 "use client"
 
 import * as React from "react"
-import { CircleWarningIcon, XmarkIcon } from "@healing-icons/react"
+import CircleWarningIcon from "@healing-icons/react/outline/circle-warning"
+import XmarkIcon from "@healing-icons/react/outline/xmark"
 
 import { localeDigits } from "@/registry/healing/lib/digits"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"

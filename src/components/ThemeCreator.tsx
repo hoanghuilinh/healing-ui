@@ -1,7 +1,7 @@
 "use client"
 
 import { useSyncExternalStore } from "react"
-import { ArrowRotateAnticlockwiseIcon } from "@healing-icons/react"
+import ArrowRotateAnticlockwiseIcon from "@healing-icons/react/outline/arrow-rotate-anticlockwise"
 
 import { CodeBlock } from "@/components/DocSection"
 import { PackageCommand } from "@/components/PackageCommand"

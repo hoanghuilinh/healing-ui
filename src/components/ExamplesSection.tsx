@@ -1,6 +1,6 @@
 "use client"
 
-import { FlipHorizontalIcon } from "@healing-icons/react"
+import FlipHorizontalIcon from "@healing-icons/react/outline/flip-horizontal"
 import { createContext, use, useState, type ReactNode } from "react"
 
 import { DirectionProvider } from "@/registry/healing/ui/direction"

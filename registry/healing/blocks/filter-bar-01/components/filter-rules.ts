@@ -58,7 +58,7 @@ export function matchesRules(
   rules: readonly FilterRule[]
 ) {
   return rules.filter(isComplete).every(({ field, operator, values }) => {
-    const cell = [row[field as string]].flat().map(String)
+    const cell = [row[field!]].flat().map(String)
     const value = values[0]!.trim()
     const amount = Number(plainDigits(value).replace(/,/g, ""))
     const contains = (text: string) =>

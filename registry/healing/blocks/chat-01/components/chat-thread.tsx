@@ -1,13 +1,11 @@
 "use client"
 
 import * as React from "react"
-import {
-  ChevronLeftIcon,
-  EnvelopeNotificationIcon,
-  HeartIcon,
-  PhoneIcon,
-  VideoIcon,
-} from "@healing-icons/react"
+import ChevronLeftIcon from "@healing-icons/react/outline/chevron-left"
+import EnvelopeNotificationIcon from "@healing-icons/react/outline/envelope-notification"
+import HeartIcon from "@healing-icons/react/outline/heart"
+import PhoneIcon from "@healing-icons/react/outline/phone"
+import VideoIcon from "@healing-icons/react/outline/video"
 
 import type {
   ChatMessage,

@@ -10,7 +10,7 @@ import {
 } from "@/registry/healing/ui/field"
 import { Input } from "@/registry/healing/ui/input"
 
-import { CheckIcon } from "@healing-icons/react"
+import CheckIcon from "@healing-icons/react/outline/check"
 
 import { cn } from "@/registry/healing/lib/utils"
 

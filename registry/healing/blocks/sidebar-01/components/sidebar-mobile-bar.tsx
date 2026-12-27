@@ -1,7 +1,7 @@
 "use client"
 
 import type { ReactNode } from "react"
-import { MenuLeftIcon } from "@healing-icons/react"
+import MenuLeftIcon from "@healing-icons/react/outline/menu-left"
 
 import { BrandLink } from "@/registry/healing/blocks/sidebar-01/components/brand-link"
 import { cn } from "@/registry/healing/lib/utils"

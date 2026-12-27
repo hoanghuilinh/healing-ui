@@ -1,7 +1,8 @@
 "use client"
 
 import * as React from "react"
-import { ArrowDownIcon, ArrowUpRightIcon } from "@healing-icons/react"
+import ArrowDownIcon from "@healing-icons/react/outline/arrow-down"
+import ArrowUpRightIcon from "@healing-icons/react/outline/arrow-up-right"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"

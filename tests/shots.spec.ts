@@ -17,6 +17,10 @@ for (const path of PAGES) {
     await page.emulateMedia({ colorScheme: THEMES[0], reducedMotion: "reduce" })
     await page.setViewportSize({ width: WIDTHS[0], height: 900 })
     await page.goto(path)
+    // Hàng tin ở xa được trình duyệt bỏ qua (content-visibility), chụp cả trang sẽ ra khung chat trống: vẽ đủ mọi hàng.
+    await page.addStyleTag({
+      content: '[class*="content-visibility:auto"]{content-visibility:visible!important}',
+    })
     const base = path === "/" ? "home" : path.slice(1).replaceAll("/", "-")
     for (const width of WIDTHS) {
       await page.setViewportSize({ width, height: 900 })

@@ -1,7 +1,10 @@
 "use client"
 
 import { NumberField as NumberFieldPrimitive } from "@base-ui/react/number-field"
-import { ChevronDownIcon, ChevronUpIcon, MinusIcon, PlusIcon } from "@healing-icons/react"
+import ChevronDownIcon from "@healing-icons/react/outline/chevron-down"
+import ChevronUpIcon from "@healing-icons/react/outline/chevron-up"
+import MinusIcon from "@healing-icons/react/outline/minus"
+import PlusIcon from "@healing-icons/react/outline/plus"
 
 import { FieldSide } from "@/registry/healing/lib/field-scope"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
@@ -105,7 +108,7 @@ function NumberInput({
     <NumberFieldPrimitive.Input
       data-slot="number-input-control"
       placeholder={placeholder}
-      aria-invalid={invalid || undefined}
+      aria-invalid={invalid ? true : undefined}
       aria-roledescription={labels.field}
       aria-label={label}
       aria-describedby={describedBy}
@@ -116,7 +119,7 @@ function NumberInput({
         "w-full min-w-0 flex-1 bg-transparent outline-none placeholder:text-placeholder disabled:cursor-not-allowed",
         TEXT[size],
         horizontal ? "px-md text-center" : PAD[size],
-        inputProps?.className as string | undefined
+        inputProps?.className
       )}
     />
   )
@@ -125,7 +128,7 @@ function NumberInput({
       <NumberFieldPrimitive.Root data-slot="number-input" data-size={size} data-controls={controls} locale={locale ?? sharedLocale} {...props}>
         <NumberFieldPrimitive.Group
           data-slot="number-input-group"
-          data-invalid={invalid || undefined}
+          data-invalid={invalid ? true : undefined}
           className={cn(FRAME, HEIGHT[size], className)}
         >
           {horizontal ? (

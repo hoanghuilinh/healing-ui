@@ -11,7 +11,6 @@ import {
   MARGIN,
   noShape,
   PlotLayer,
-  rowText,
   usePlotScale,
   useSeries,
   type CartesianChartProps,
@@ -19,6 +18,7 @@ import {
 } from "@/registry/healing/ui/cartesian-frame"
 import {
   chartColor,
+  rowText,
   useChartText,
   niceAxis,
   type ChartTooltipRow,

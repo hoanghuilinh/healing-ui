@@ -1,7 +1,10 @@
 "use client"
 
 import * as React from "react"
-import { CalendarIcon, PenIcon, SparkleIcon, UserIcon } from "@healing-icons/react"
+import CalendarIcon from "@healing-icons/react/outline/calendar"
+import PenIcon from "@healing-icons/react/outline/pen"
+import SparkleIcon from "@healing-icons/react/outline/sparkle"
+import UserIcon from "@healing-icons/react/outline/user"
 
 import { DropdownChip, SuggestionChip, type ChipSize } from "@/registry/healing/ui/chip"
 import { Menu, MenuCheckboxItem, MenuContent, MenuRadioGroup, MenuRadioItem, MenuTrigger } from "@/registry/healing/ui/menu"

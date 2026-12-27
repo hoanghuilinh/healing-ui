@@ -2,13 +2,11 @@
 
 import * as React from "react"
 import { flushSync } from "react-dom"
-import {
-  BookOpenIcon,
-  ImageIcon,
-  PenIcon,
-  PenWritingIcon,
-  TextAlignLeftIcon,
-} from "@healing-icons/react"
+import BookOpenIcon from "@healing-icons/react/outline/book-open"
+import ImageIcon from "@healing-icons/react/outline/image"
+import PenIcon from "@healing-icons/react/outline/pen"
+import PenWritingIcon from "@healing-icons/react/outline/pen-writing"
+import TextAlignLeftIcon from "@healing-icons/react/outline/text-align-left"
 
 import { AssistantGreeting } from "@/registry/healing/blocks/assistant-01/components/assistant-greeting"
 import { AssistantPrompt } from "@/registry/healing/blocks/assistant-01/components/assistant-prompt"

@@ -1,6 +1,8 @@
 "use client"
 
-import { MonitorIcon, MoonIcon, SunIcon } from "@healing-icons/react"
+import MonitorIcon from "@healing-icons/react/outline/monitor"
+import MoonIcon from "@healing-icons/react/outline/moon"
+import SunIcon from "@healing-icons/react/outline/sun"
 import { useTheme } from "next-themes"
 import { useSyncExternalStore } from "react"
 

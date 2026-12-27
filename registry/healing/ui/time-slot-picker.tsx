@@ -163,7 +163,7 @@ function TimeSlotPicker({
     props: Pick<React.ComponentProps<typeof TimeSlotGroup>, "type" | "label">
   ) => {
     const selected = list.find(
-      (s) => value && s.start.getTime() === value.getTime()
+      (s) => s.start.getTime() === value?.getTime()
     )
     return (
       <TimeSlotGroup

@@ -13,6 +13,22 @@ const open = async (page: Page, name: string, width = 1280, height = 900) => {
 }
 
 const expectNoViolations = async (page: Page) => {
+  // Khung còn đang hiện dần thì chữ nhạt hơn thật, axe báo nhầm độ tương phản. Vòng quay chờ chạy mãi thì không đợi.
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          document.querySelectorAll("[data-starting-style]").length +
+          document
+            .getAnimations()
+            .filter(
+              (a) =>
+                a.playState === "running" &&
+                a.effect?.getComputedTiming().endTime !== Infinity
+            ).length
+      )
+    )
+    .toBe(0)
   const { violations } = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
     .analyze()
@@ -410,11 +426,18 @@ test("assistant-01: mất mạng thì báo lỗi, Retry trả lời lại và gi
   context,
 }) => {
   await open(page, "assistant-01")
-  await context.setOffline(true)
   const prompt = page.getByRole("textbox")
+  // Có sẵn một lượt trước đó: focus phải về lượt vừa bấm, không phải lượt đầu.
+  await prompt.fill("Explain design tokens")
+  await prompt.press("Enter")
+  await expect(page.getByText("Let's start with")).toBeVisible()
+  await page.getByRole("button", { name: "Stop" }).click()
+  await context.setOffline(true)
   await prompt.fill("Summarize my notes")
   await prompt.press("Enter")
-  const answer = page.getByRole("article", { name: "Assistant said" })
+  const answers = page.getByRole("article", { name: "Assistant said" })
+  await expect(answers).toHaveCount(2)
+  const answer = answers.last()
   await expect(answer.getByRole("alert")).toBeVisible()
   await context.setOffline(false)
   await answer.getByRole("button", { name: "Retry" }).click()

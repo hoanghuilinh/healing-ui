@@ -69,7 +69,8 @@ registry/healing/
   lib/            utils.ts (cn) và logic dùng chung của component
 src/
   app/            docs site: route, layout, sitemap, robots
-  app/docs/       trang tài liệu từng component và foundations
+  app/(site)/     các trang có thanh trên của website; docs/ là trang tài liệu từng component và foundations
+  app/view/       trang xem riêng của từng block, sinh bởi pnpm blocks:views, không commit
   components/     component chỉ dùng cho docs site, PascalCase.tsx (ComponentPreview.tsx)
   lib/            logic docs site, kebab-case.ts (site.ts có hằng CONTAINER)
 tokens/           JSON token xuất từ Figma (chuẩn DTCG), có commit
@@ -117,6 +118,7 @@ pnpm mapping:build     # bảng mapping -> src/lib/generated/components.ts (side
 pnpm registry:build    # shadcn build -> public/r/*.json (pnpm build chạy sẵn); check:rules dừng nếu registry.json thiếu file
 pnpm registry:validate # registry.json đúng định dạng của shadcn (CI chạy)
 pnpm registry:smoke    # sau build: tạo dự án Next trống, cài theo đúng trang Installation (init base.json, rồi mọi component), so CSS với token, build (CI chạy)
+pnpm blocks:views      # mỗi block một route xem riêng ở src/app/view; pnpm dev và pnpm build tự chạy, không commit kết quả
 pnpm docs:build        # trang docs -> bản Markdown, llms.txt, blocks.md và mã của từng ví dụ; pnpm dev và pnpm build tự chạy, không commit kết quả
 pnpm docs:samples      # biên dịch mọi đoạn code mẫu trong docs với component trong registry (CI chạy); --write định dạng lại
 pnpm review:figma|shots|build <tên> # trang duyệt Figma và code (scripts/review/README.md)

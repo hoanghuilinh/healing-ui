@@ -1,9 +1,7 @@
-import {
-  ChartLineIcon,
-  DotsVerticalIcon,
-  DownloadIcon,
-  TrashIcon,
-} from "@healing-icons/react"
+import ChartLineIcon from "@healing-icons/react/outline/chart-line"
+import DotsVerticalIcon from "@healing-icons/react/outline/dots-vertical"
+import DownloadIcon from "@healing-icons/react/outline/download"
+import TrashIcon from "@healing-icons/react/outline/trash"
 
 import {
   ButtonUtility,

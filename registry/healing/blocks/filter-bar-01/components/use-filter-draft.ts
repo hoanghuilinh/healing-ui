@@ -23,26 +23,26 @@ export function useFilterDraft(
     open,
     draft,
     addedId,
-    onOpenChange(next: boolean) {
+    onOpenChange: (next: boolean) => {
       if (next) {
         setDraft(rules)
         setAddedId(undefined)
       }
       setOpen(next)
     },
-    add() {
+    add: () => {
       const next = addRule(draft)
       setDraft(next)
       setAddedId(next.at(-1)?.id)
     },
-    change(rule: FilterRule) {
+    change: (rule: FilterRule) => {
       setDraft(draft.map((r) => (r.id === rule.id ? rule : r)))
     },
-    remove(id: number) {
+    remove: (id: number) => {
       setDraft(draft.filter((r) => r.id !== id))
     },
     /** Ghi các điều kiện đã điền đủ rồi đóng. */
-    apply() {
+    apply: () => {
       onRulesChange(draft.filter(isComplete))
       setOpen(false)
     },

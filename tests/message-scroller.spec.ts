@@ -115,6 +115,54 @@ test("message scroller: gửi liên tiếp thì tin nào cũng neo đúng chỗ,
   ).toEqual(["false"])
 })
 
+// Khung vừa vào màn thì mọi hàng mới có chiều cao thật, nội dung ngắn lại hẳn, trình duyệt kéo khung xuống đáy: trúng ngay lúc tin
+// vừa gửi đang chờ hoặc đang chạy tới chỗ của nó.
+test("message scroller: tin vừa gửi đi một mạch lên chỗ của nó, không nháy tới nơi rồi lùi lại", async ({
+  page,
+}) => {
+  for (const frames of [0, 1, 2, 3, 4]) {
+    await page.goto(URL)
+    await page.waitForLoadState("networkidle")
+    const seen = await page
+      .getByRole("button", { name: "Send a message" })
+      .evaluate(async (button, frames) => {
+        const painted = () =>
+          new Promise((resolve) =>
+            requestAnimationFrame(() => {
+              const after = new MessageChannel()
+              after.port1.onmessage = resolve
+              after.port2.postMessage(0)
+            })
+          )
+        const view = document.querySelector(
+          '[aria-label="Checkout conversation"]'
+        )!
+        button.scrollIntoView({ behavior: "instant", block: "end" })
+        for (let i = 0; i < frames; i++) await painted()
+        ;(button as HTMLButtonElement).click()
+        const tops: number[] = []
+        const start = performance.now()
+        while (performance.now() - start < 1000) {
+          await painted()
+          const row = view.querySelector('[data-message-id="m9"]')
+          if (row)
+            tops.push(
+              Math.round(
+                row.getBoundingClientRect().top -
+                  view.getBoundingClientRect().top
+              )
+            )
+        }
+        return tops
+      }, frames)
+    const path = `sau ${frames} khung hình: ${seen}`
+    expect(seen.at(-1), path).toBe(64)
+    expect(new Set(seen).size, path).toBeGreaterThan(6)
+    for (const [i, top] of seen.slice(1).entries())
+      expect(top, path).toBeLessThanOrEqual(seen[i]!)
+  }
+})
+
 test("message scroller: tắt chuyển động thì cuộn nhảy thẳng", async ({
   page,
 }) => {

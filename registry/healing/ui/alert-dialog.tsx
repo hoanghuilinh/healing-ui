@@ -2,7 +2,10 @@
 
 import * as React from "react"
 import { AlertDialog as AlertDialogPrimitive } from "@base-ui/react/alert-dialog"
-import { CircleCheckIcon, CircleInfoIcon, CircleWarningIcon, TriangleWarningIcon } from "@healing-icons/react/fill"
+import CircleCheckIcon from "@healing-icons/react/fill/circle-check"
+import CircleInfoIcon from "@healing-icons/react/fill/circle-info"
+import CircleWarningIcon from "@healing-icons/react/fill/circle-warning"
+import TriangleWarningIcon from "@healing-icons/react/fill/triangle-warning"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"

@@ -2,18 +2,16 @@
 
 import * as React from "react"
 import { flushSync } from "react-dom"
-import {
-  ArmchairIcon,
-  BoxArchiveIcon,
-  BoxIcon,
-  DeskLampIcon,
-  DownloadIcon,
-  DuplicateIcon,
-  PillowIcon,
-  PlantIcon,
-  PlusIcon,
-  TrashIcon,
-} from "@healing-icons/react"
+import ArmchairIcon from "@healing-icons/react/outline/armchair"
+import BoxArchiveIcon from "@healing-icons/react/outline/box-archive"
+import BoxIcon from "@healing-icons/react/outline/box"
+import DeskLampIcon from "@healing-icons/react/outline/desk-lamp"
+import DownloadIcon from "@healing-icons/react/outline/download"
+import DuplicateIcon from "@healing-icons/react/outline/duplicate"
+import PillowIcon from "@healing-icons/react/outline/pillow"
+import PlantIcon from "@healing-icons/react/outline/plant"
+import PlusIcon from "@healing-icons/react/outline/plus"
+import TrashIcon from "@healing-icons/react/outline/trash"
 
 import { exportCsv } from "@/registry/healing/blocks/data-table-01/components/export-csv"
 import { LEAD_COLUMN } from "@/registry/healing/blocks/data-table-01/components/lead-cell"

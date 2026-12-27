@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { MagnifierIcon } from "@healing-icons/react"
+import MagnifierIcon from "@healing-icons/react/outline/magnifier"
 
 import {
   FOOTER_ITEMS,
@@ -61,7 +61,7 @@ function matches(page: Page, query: string) {
     .includes(query.trim().toLowerCase())
 }
 
-const OpenSearchContext = React.createContext<() => void>(() => {})
+const OpenSearchContext = React.createContext<() => void>(() => undefined)
 
 const ALL_ITEMS = [...NAV_ITEMS, ...FOOTER_ITEMS]
 

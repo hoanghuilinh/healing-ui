@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { SquareTerminalIcon } from "@healing-icons/react"
+import SquareTerminalIcon from "@healing-icons/react/outline/square-terminal"
 import { Button } from "@/registry/healing/ui/button"
 import {
   Trace,

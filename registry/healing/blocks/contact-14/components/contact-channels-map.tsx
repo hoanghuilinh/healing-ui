@@ -1,5 +1,7 @@
 import * as React from "react"
-import { EnvelopeIcon, MapPinIcon, PhoneIcon } from "@healing-icons/react"
+import EnvelopeIcon from "@healing-icons/react/outline/envelope"
+import MapPinIcon from "@healing-icons/react/outline/map-pin"
+import PhoneIcon from "@healing-icons/react/outline/phone"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"

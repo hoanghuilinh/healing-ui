@@ -1,4 +1,4 @@
-import { BookIcon } from "@healing-icons/react"
+import BookIcon from "@healing-icons/react/outline/book"
 import {
   Trace,
   TraceCollapsible,

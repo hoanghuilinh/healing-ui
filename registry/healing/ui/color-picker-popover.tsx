@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
-import { ChevronDownIcon } from "@healing-icons/react"
+import ChevronDownIcon from "@healing-icons/react/outline/chevron-down"
 
 import { DEFAULT_COLOR, normalizeHex } from "@/registry/healing/lib/color"
 import { FieldOwner, type FieldLink } from "@/registry/healing/lib/field-scope"

@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { ChevronRightIcon } from "@healing-icons/react"
+import ChevronRightIcon from "@healing-icons/react/outline/chevron-right"
 
 import { InvoiceStatusBadge } from "@/registry/healing/blocks/dashboard-01/components/invoice-status-badge"
 import {

@@ -1,8 +1,6 @@
-import {
-  AiAgentsIcon,
-  MagnifierIcon,
-  SquareTerminalIcon,
-} from "@healing-icons/react"
+import AiAgentsIcon from "@healing-icons/react/outline/ai-agents"
+import MagnifierIcon from "@healing-icons/react/outline/magnifier"
+import SquareTerminalIcon from "@healing-icons/react/outline/square-terminal"
 import { Badge } from "@/registry/healing/ui/badge"
 import {
   Trace,

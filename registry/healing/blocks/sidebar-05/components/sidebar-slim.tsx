@@ -1,6 +1,6 @@
 "use client"
 
-import { MagnifierIcon } from "@healing-icons/react"
+import MagnifierIcon from "@healing-icons/react/outline/magnifier"
 
 import { AccountAvatar } from "@/registry/healing/blocks/sidebar-01/components/account-avatar"
 import { AccountCard } from "@/registry/healing/blocks/sidebar-01/components/account-card"

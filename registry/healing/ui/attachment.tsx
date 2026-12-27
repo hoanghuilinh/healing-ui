@@ -2,12 +2,10 @@
 
 import * as React from "react"
 import { useRender } from "@base-ui/react/use-render"
-import {
-  FileIcon,
-  ImageIcon,
-  RefreshIcon,
-  XmarkIcon,
-} from "@healing-icons/react"
+import FileIcon from "@healing-icons/react/outline/file"
+import ImageIcon from "@healing-icons/react/outline/image"
+import RefreshIcon from "@healing-icons/react/outline/refresh"
+import XmarkIcon from "@healing-icons/react/outline/xmark"
 
 import { isLinkElement } from "@/registry/healing/lib/element"
 import { localePercent } from "@/registry/healing/lib/digits"
@@ -191,14 +189,16 @@ function Attachment({
       {...props}
     >
       {shown ? (
-        // eslint-disable-next-line @next/next/no-img-element -- ảnh người dùng vừa chọn (blob URL), không qua next/image
-        <img
-          ref={picture}
-          src={src}
-          alt={opener || failed ? "" : name}
-          onError={() => setBroken(src)}
-          className={cn("object-cover", frame)}
-        />
+        // Ảnh người dùng vừa chọn (blob URL), không qua next/image.
+        <picture className="contents">
+          <img
+            ref={picture}
+            src={src}
+            alt={opener || failed ? "" : name}
+            onError={() => setBroken(src)}
+            className={cn("object-cover", frame)}
+          />
+        </picture>
       ) : image ? (
         <span
           data-slot="attachment-icon"

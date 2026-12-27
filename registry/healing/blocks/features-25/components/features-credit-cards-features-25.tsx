@@ -1,10 +1,8 @@
 import * as React from "react"
-import {
-  ArrowRightIcon,
-  BoltIcon,
-  ChartBarIcon,
-  InboxIcon,
-} from "@healing-icons/react"
+import ArrowRightIcon from "@healing-icons/react/outline/arrow-right"
+import BoltIcon from "@healing-icons/react/outline/bolt"
+import ChartBarIcon from "@healing-icons/react/outline/chart-bar"
+import InboxIcon from "@healing-icons/react/outline/inbox"
 
 import {
   CreditCardStage,

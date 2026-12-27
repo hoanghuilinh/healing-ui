@@ -2,7 +2,11 @@
 
 import * as React from "react"
 import { Combobox as ComboboxPrimitive } from "@base-ui/react/combobox"
-import { CheckIcon, ChevronDownIcon, CircleWarningIcon, MagnifierIcon, XmarkIcon } from "@healing-icons/react"
+import CheckIcon from "@healing-icons/react/outline/check"
+import ChevronDownIcon from "@healing-icons/react/outline/chevron-down"
+import CircleWarningIcon from "@healing-icons/react/outline/circle-warning"
+import MagnifierIcon from "@healing-icons/react/outline/magnifier"
+import XmarkIcon from "@healing-icons/react/outline/xmark"
 
 import { localeSigned } from "@/registry/healing/lib/digits"
 import { toElement } from "@/registry/healing/lib/element"
@@ -47,18 +51,22 @@ type ComboboxRootContextValue = {
 }
 const ComboboxRootContext = React.createContext<ComboboxRootContextValue>({
   hasTrigger: false,
-  setHasTrigger: () => {},
+  setHasTrigger: () => undefined,
   keyboard: false,
   labelOf: String,
 })
 /** true khi đang ở trong ComboboxContent. */
 const ComboboxPopupContext = React.createContext(false)
 
+/** Một phần tử của items: chuỗi, { value, label } hoặc nhóm { items }. */
+type Listed = { value?: unknown; label?: unknown; items?: Listed[] } | null | undefined
+
 // Nhãn của một giá trị, cùng cách Base UI tìm: itemToStringLabel, value.label, rồi items có cùng value.
 function resolveLabel(value: unknown, items: unknown, itemToStringLabel?: (value: never) => string): string {
   if (itemToStringLabel && value != null) return itemToStringLabel(value as never)
   if (value !== null && typeof value === "object" && "label" in value) return String(value.label)
-  const flat = (Array.isArray(items) ? items : []).flatMap((item) => (Array.isArray(item?.items) ? item.items : [item]))
+  const listed = (Array.isArray(items) ? items : []) as Listed[]
+  const flat = listed.flatMap((item) => (Array.isArray(item?.items) ? item.items : [item]))
   return String(flat.find((item) => item?.value === value)?.label ?? value)
 }
 

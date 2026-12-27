@@ -10,7 +10,7 @@ import { openPanel } from "./open-panel"
 // đủ mục bắt buộc, đúng thứ tự, mục lục bên phải khớp các mục trên trang.
 
 // Playwright chạy từ gốc repo.
-const DIR = join(process.cwd(), "src/app/docs/components")
+const DIR = join(process.cwd(), "src/app/(site)/docs/components")
 const SLUGS = readdirSync(DIR, { withFileTypes: true })
   .filter((d) => d.isDirectory())
   .map((d) => d.name)

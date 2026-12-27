@@ -1,5 +1,5 @@
 import * as React from "react"
-import { BadgeCheckIcon } from "@healing-icons/react/fill"
+import BadgeCheckIcon from "@healing-icons/react/fill/badge-check"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { Avatar, AvatarFallback } from "@/registry/healing/ui/avatar"

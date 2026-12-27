@@ -1,11 +1,9 @@
 "use client"
 
 import * as React from "react"
-import {
-  ArrowLeftIcon,
-  ArrowRightIcon,
-  MagnifierIcon,
-} from "@healing-icons/react"
+import ArrowLeftIcon from "@healing-icons/react/outline/arrow-left"
+import ArrowRightIcon from "@healing-icons/react/outline/arrow-right"
+import MagnifierIcon from "@healing-icons/react/outline/magnifier"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { Badge } from "@/registry/healing/ui/badge"
@@ -115,7 +113,7 @@ function SearchForm({ onSearch }: { onSearch?: (query: string) => void }) {
       onSubmit={(event) => {
         event.preventDefault()
         const data = new FormData(event.currentTarget)
-        onSearch?.(String(data.get("q") ?? ""))
+        onSearch?.(data.get("q") as string)
       }}
     >
       <InputGroup size="lg" className="flex-1">

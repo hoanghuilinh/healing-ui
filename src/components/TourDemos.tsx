@@ -1,7 +1,9 @@
 "use client"
 
 import * as React from "react"
-import { DownloadIcon, FilterIcon, MagnifierIcon } from "@healing-icons/react"
+import DownloadIcon from "@healing-icons/react/outline/download"
+import FilterIcon from "@healing-icons/react/outline/filter"
+import MagnifierIcon from "@healing-icons/react/outline/magnifier"
 
 import { Button } from "@/registry/healing/ui/button"
 import { Tour, type TourSide, type TourStep } from "@/registry/healing/ui/tour"

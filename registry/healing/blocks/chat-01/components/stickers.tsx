@@ -1,11 +1,9 @@
 import * as React from "react"
-import {
-  FaceLaughingIcon,
-  FireIcon,
-  HeartIcon,
-  PartyIcon,
-  ThumbsUpIcon,
-} from "@healing-icons/react/fill-duo"
+import FaceLaughingIcon from "@healing-icons/react/fill-duo/face-laughing"
+import FireIcon from "@healing-icons/react/fill-duo/fire"
+import HeartIcon from "@healing-icons/react/fill-duo/heart"
+import PartyIcon from "@healing-icons/react/fill-duo/party"
+import ThumbsUpIcon from "@healing-icons/react/fill-duo/thumbs-up"
 
 import {
   STICKERS,

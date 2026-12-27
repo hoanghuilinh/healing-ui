@@ -1,5 +1,4 @@
 import { COMPONENTS } from "./generated/components"
-import { DOC_SECTIONS } from "./generated/doc-sections"
 import { DOCS_NAV } from "./site"
 
 export type SearchItem = {
@@ -34,18 +33,6 @@ export const SEARCH_ITEMS: readonly SearchItem[] = DOCS_NAV.flatMap((g) =>
   }))
 )
 
-export const SECTIONS_GROUP = "Mục trong trang"
-
-/** Tiêu đề mục trong trang docs (sinh bởi pnpm mapping:build); chỉ tìm khi đã gõ chữ. */
-export const SECTION_ITEMS: readonly SearchItem[] = DOC_SECTIONS.map((d) => ({
-  label: d.title,
-  href: `${d.href}#${d.id}`,
-  group: SECTIONS_GROUP,
-  aliases: [],
-  keywords: [],
-  page: d.page,
-}))
-
 /** Chữ thường, gộp khoảng trắng và gạch nối, giữ nguyên dấu. */
 const lower = (s: string) =>
   s.normalize("NFC").toLowerCase().replace(/[\s_-]+/g, " ").trim()
@@ -64,12 +51,12 @@ const LOOSE = 100
  * Mục trong trang luôn xếp sau các trang: tiêu đề khớp nguyên 10, bắt đầu 11, chứa 12; mỗi chữ gõ là đầu một chữ trong
  * "trang + tiêu đề" 13 (gõ "button access" ra Accessibility của Button). Cùng hạng thì giữ thứ tự mục lục.
  * Gõ có dấu thì chỗ khớp cả dấu đứng trước: "chữ" ra "kiểu chữ", rồi mới tới "chủ đề".
- * Từ khoá rỗng: trả về toàn bộ mục lục, không kèm mục trong trang.
+ * Từ khoá rỗng: trả về toàn bộ mục lục, không kèm mục trong trang (sections: SECTION_ITEMS của ./search-sections).
  */
 export function searchDocs(
   query: string,
   items: readonly SearchItem[] = SEARCH_ITEMS,
-  sections: readonly SearchItem[] = SECTION_ITEMS
+  sections: readonly SearchItem[] = []
 ): SearchHit[] {
   const q = normalize(query)
   if (!q) return [...items]

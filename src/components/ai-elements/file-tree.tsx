@@ -1,7 +1,8 @@
 "use client"
 
 import * as React from "react"
-import { FileIcon, FolderIcon } from "@healing-icons/react"
+import FileIcon from "@healing-icons/react/outline/file"
+import FolderIcon from "@healing-icons/react/outline/folder"
 import { Badge } from "@/registry/healing/ui/badge"
 import { TreeView, TreeViewItem } from "@/registry/healing/ui/tree-view"
 

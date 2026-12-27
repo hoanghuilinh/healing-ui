@@ -1,10 +1,8 @@
-import {
-  PhoneCallIncomingIcon,
-  PhoneCallOutgoingIcon,
-  PhoneSlashIcon,
-  VideoIcon,
-  VideoOffIcon,
-} from "@healing-icons/react"
+import PhoneCallIncomingIcon from "@healing-icons/react/outline/phone-call-incoming"
+import PhoneCallOutgoingIcon from "@healing-icons/react/outline/phone-call-outgoing"
+import PhoneSlashIcon from "@healing-icons/react/outline/phone-slash"
+import VideoIcon from "@healing-icons/react/outline/video"
+import VideoOffIcon from "@healing-icons/react/outline/video-off"
 
 import { Button } from "@/registry/healing/ui/button"
 import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"

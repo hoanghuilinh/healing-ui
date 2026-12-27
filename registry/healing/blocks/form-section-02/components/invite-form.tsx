@@ -1,7 +1,8 @@
 "use client"
 
 import * as React from "react"
-import { PlusIcon, TrashIcon } from "@healing-icons/react"
+import PlusIcon from "@healing-icons/react/outline/plus"
+import TrashIcon from "@healing-icons/react/outline/trash"
 
 import { SectionFooter } from "@/registry/healing/blocks/form-section-01/components/section-footer"
 import { SectionLabel } from "@/registry/healing/blocks/form-section-01/components/section-label"

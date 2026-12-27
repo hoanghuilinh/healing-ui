@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { CheckIcon } from "@healing-icons/react"
+import CheckIcon from "@healing-icons/react/outline/check"
 
 const PLANS = [
   { name: "Starter", detail: "3 projects, 1 seat" },

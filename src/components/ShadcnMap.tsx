@@ -2,7 +2,7 @@
 // Mỗi dòng: cách viết shadcn, cách viết Healing UI, ghi chú (lý do khác, hoặc component thay thế).
 // Dữ liệu từng component để ở src/lib/shadcn-map.ts để trang docs và trang duyệt dùng chung.
 
-import { ArrowRightIcon } from "@healing-icons/react"
+import ArrowRightIcon from "@healing-icons/react/outline/arrow-right"
 
 import { StackedTable } from "@/components/DocSection"
 import type { ShadcnMapRow } from "@/lib/shadcn-map"

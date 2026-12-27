@@ -15,7 +15,6 @@ import {
   SideTick,
   useSeries,
   type CartesianChartProps,
-  type Datum,
 } from "@/registry/healing/ui/cartesian-frame"
 import {
   chartColor,
@@ -106,7 +105,7 @@ function ComboChart(props: ComboChartProps) {
       slot="combo-chart"
     >
       <RechartsBarChart
-        data={data as Datum[]}
+        data={data}
         margin={MARGIN}
         barCategoryGap="10%"
         barGap={2}

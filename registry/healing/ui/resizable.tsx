@@ -1,19 +1,17 @@
 "use client"
 
 import * as React from "react"
-import {
-  ArrowDownIcon,
-  ArrowLeftIcon,
-  ArrowRightIcon,
-  ArrowRotateAnticlockwiseIcon,
-  ArrowUpIcon,
-  LayoutBottomIcon,
-  LayoutTopIcon,
-  SidebarLeftHideIcon,
-  SidebarLeftShowIcon,
-  SidebarRightHideIcon,
-  SidebarRightShowIcon,
-} from "@healing-icons/react"
+import ArrowDownIcon from "@healing-icons/react/outline/arrow-down"
+import ArrowLeftIcon from "@healing-icons/react/outline/arrow-left"
+import ArrowRightIcon from "@healing-icons/react/outline/arrow-right"
+import ArrowRotateAnticlockwiseIcon from "@healing-icons/react/outline/arrow-rotate-anticlockwise"
+import ArrowUpIcon from "@healing-icons/react/outline/arrow-up"
+import LayoutBottomIcon from "@healing-icons/react/outline/layout-bottom"
+import LayoutTopIcon from "@healing-icons/react/outline/layout-top"
+import SidebarLeftHideIcon from "@healing-icons/react/outline/sidebar-left-hide"
+import SidebarLeftShowIcon from "@healing-icons/react/outline/sidebar-left-show"
+import SidebarRightHideIcon from "@healing-icons/react/outline/sidebar-right-hide"
+import SidebarRightShowIcon from "@healing-icons/react/outline/sidebar-right-show"
 
 import { localePercent } from "@/registry/healing/lib/digits"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
@@ -125,6 +123,15 @@ function look(group: HTMLElement, vertical: boolean): View {
 const seen = (next: View) => (last: View | null) => (JSON.stringify(last) === JSON.stringify(next) ? last : next)
 
 const percentOf = (px: number, free: number) => (px / free) * 100
+
+/** Vùng do nơi dùng đóng mở: báo trạng thái đã nhớ để nơi dùng theo. */
+function tellRestored(panels: readonly Panel[], restored: ResizableLayout, done: () => void) {
+  panels.forEach((panel, i) => {
+    const was = restored[panel.name ?? String(i)]?.collapsed
+    if (panel.collapsed !== undefined && was !== undefined && was !== panel.collapsed) panel.tell?.(was)
+  })
+  done()
+}
 
 type ResizablePanelGroupProps = React.ComponentProps<"div"> & {
   /** horizontal (mặc định): các vùng nằm ngang, tay nắm là đường dọc · vertical: xếp dọc, tay nắm ngang. */
@@ -251,18 +258,12 @@ function ResizablePanelGroup({
   }
   const text = JSON.stringify(layout)
   const stored = React.useRef<string | null>(null)
-  // eslint-disable-next-line react-hooks/exhaustive-deps -- restored về undefined ngay, nên không lặp
+  // restored về undefined ngay, nên không lặp.
   React.useLayoutEffect(() => {
     if (view && stored.current === null) stored.current = text
     if (!restored) return
-    // Vùng do nơi dùng đóng mở: báo trạng thái đã nhớ để nơi dùng theo.
-    panels.forEach((panel, i) => {
-      const was = restored[panel.name ?? String(i)]?.collapsed
-      if (panel.collapsed !== undefined && was !== undefined && was !== panel.collapsed) panel.tell?.(was)
-    })
     stored.current = null
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setRestored(undefined)
+    tellRestored(panels, restored, () => setRestored(undefined))
   })
   React.useEffect(() => {
     if (held || stored.current === null || stored.current === text) return

@@ -1,9 +1,7 @@
 import * as React from "react"
-import {
-  ArrowRotateAnticlockwiseIcon,
-  CheckIcon,
-  XmarkIcon,
-} from "@healing-icons/react"
+import ArrowRotateAnticlockwiseIcon from "@healing-icons/react/outline/arrow-rotate-anticlockwise"
+import CheckIcon from "@healing-icons/react/outline/check"
+import XmarkIcon from "@healing-icons/react/outline/xmark"
 
 import type { InvoiceStatus } from "@/registry/healing/blocks/dashboard-01/components/invoices"
 import { Badge, type BadgeColor } from "@/registry/healing/ui/badge"

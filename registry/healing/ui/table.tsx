@@ -1,11 +1,9 @@
 "use client"
 
 import * as React from "react"
-import {
-  ArrowDownIcon,
-  ArrowUpIcon,
-  ChevronExpandYIcon,
-} from "@healing-icons/react"
+import ArrowDownIcon from "@healing-icons/react/outline/arrow-down"
+import ArrowUpIcon from "@healing-icons/react/outline/arrow-up"
+import ChevronExpandYIcon from "@healing-icons/react/outline/chevron-expand-y"
 
 import { asWritten } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
@@ -141,7 +139,7 @@ function TableRow({ className, selected, ...props }: TableRowProps) {
   return (
     <tr
       data-slot="table-row"
-      data-selected={selected || undefined}
+      data-selected={selected ? true : undefined}
       aria-selected={selected}
       className={cn(
         "transition-colors data-selected:bg-selected [tbody_&]:hover:bg-secondary [tbody_&]:data-selected:hover:bg-selected",

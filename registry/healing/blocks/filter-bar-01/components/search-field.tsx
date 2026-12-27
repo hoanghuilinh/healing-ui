@@ -1,7 +1,8 @@
 "use client"
 
 import * as React from "react"
-import { CircleXmarkIcon, MagnifierIcon } from "@healing-icons/react"
+import CircleXmarkIcon from "@healing-icons/react/outline/circle-xmark"
+import MagnifierIcon from "@healing-icons/react/outline/magnifier"
 
 import {
   InputGroup,

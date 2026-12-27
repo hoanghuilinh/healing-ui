@@ -1,13 +1,11 @@
-import {
-  CalendarIcon,
-  ChartColumnIcon,
-  ChartPieIcon,
-  CheckboxCheckedIcon,
-  ChevronRightIcon,
-  FileContentIcon,
-  GridLayoutRowsIcon,
-  UsersIcon,
-} from "@healing-icons/react"
+import CalendarIcon from "@healing-icons/react/outline/calendar"
+import ChartColumnIcon from "@healing-icons/react/outline/chart-column"
+import ChartPieIcon from "@healing-icons/react/outline/chart-pie"
+import CheckboxCheckedIcon from "@healing-icons/react/outline/checkbox-checked"
+import ChevronRightIcon from "@healing-icons/react/outline/chevron-right"
+import FileContentIcon from "@healing-icons/react/outline/file-content"
+import GridLayoutRowsIcon from "@healing-icons/react/outline/grid-layout-rows"
+import UsersIcon from "@healing-icons/react/outline/users"
 
 import type { SidebarNavLink } from "@/registry/healing/blocks/sidebar-01/components/nav-items"
 import type { NavSection } from "@/registry/healing/blocks/sidebar-04/components/sidebar-subheadings"

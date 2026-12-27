@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { Field as FieldPrimitive } from "@base-ui/react/field"
-import { ChevronDownIcon } from "@healing-icons/react"
+import ChevronDownIcon from "@healing-icons/react/outline/chevron-down"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { FieldSide } from "@/registry/healing/lib/field-scope"

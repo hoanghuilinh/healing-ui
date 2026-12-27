@@ -1,7 +1,8 @@
 "use client"
 
 import * as React from "react"
-import { BarsFilterIcon, PlusIcon } from "@healing-icons/react"
+import BarsFilterIcon from "@healing-icons/react/outline/bars-filter"
+import PlusIcon from "@healing-icons/react/outline/plus"
 
 import { FilterRuleFields } from "@/registry/healing/blocks/filter-bar-01/components/filter-rule-fields"
 import {

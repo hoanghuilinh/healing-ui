@@ -1,16 +1,14 @@
 "use client"
 
 import * as React from "react"
-import {
-  BellIcon,
-  CreditCardIcon,
-  FilePlusIcon,
-  FolderIcon,
-  GearIcon,
-  MoonIcon,
-  UserIcon,
-  UserPlusIcon,
-} from "@healing-icons/react"
+import BellIcon from "@healing-icons/react/outline/bell"
+import CreditCardIcon from "@healing-icons/react/outline/credit-card"
+import FilePlusIcon from "@healing-icons/react/outline/file-plus"
+import FolderIcon from "@healing-icons/react/outline/folder"
+import GearIcon from "@healing-icons/react/outline/gear"
+import MoonIcon from "@healing-icons/react/outline/moon"
+import UserIcon from "@healing-icons/react/outline/user"
+import UserPlusIcon from "@healing-icons/react/outline/user-plus"
 
 import { Button } from "@/registry/healing/ui/button"
 import {

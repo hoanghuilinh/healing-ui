@@ -1,12 +1,10 @@
 "use client"
 
 import * as React from "react"
-import {
-  ChatBubbleSmileIcon,
-  EnvelopeIcon,
-  LocationIcon,
-  PhoneIcon,
-} from "@healing-icons/react"
+import ChatBubbleSmileIcon from "@healing-icons/react/outline/chat-bubble-smile"
+import EnvelopeIcon from "@healing-icons/react/outline/envelope"
+import LocationIcon from "@healing-icons/react/outline/location"
+import PhoneIcon from "@healing-icons/react/outline/phone"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"

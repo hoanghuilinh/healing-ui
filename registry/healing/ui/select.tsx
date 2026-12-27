@@ -2,7 +2,9 @@
 
 import * as React from "react"
 import { Select as SelectPrimitive } from "@base-ui/react/select"
-import { CheckIcon, ChevronDownIcon, CircleWarningIcon } from "@healing-icons/react"
+import CheckIcon from "@healing-icons/react/outline/check"
+import ChevronDownIcon from "@healing-icons/react/outline/chevron-down"
+import CircleWarningIcon from "@healing-icons/react/outline/circle-warning"
 import { cva } from "class-variance-authority"
 
 import { FieldSide } from "@/registry/healing/lib/field-scope"

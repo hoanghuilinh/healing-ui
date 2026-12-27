@@ -1,4 +1,5 @@
-import { DatabaseIcon, PlusIcon } from "@healing-icons/react"
+import DatabaseIcon from "@healing-icons/react/outline/database"
+import PlusIcon from "@healing-icons/react/outline/plus"
 
 import { AppShell } from "@/registry/healing/blocks/app-shell-01/components/app-shell"
 import { Button } from "@/registry/healing/ui/button"

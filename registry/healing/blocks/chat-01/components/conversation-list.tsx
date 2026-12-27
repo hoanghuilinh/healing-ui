@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { MsgPlusIcon } from "@healing-icons/react"
+import MsgPlusIcon from "@healing-icons/react/outline/msg-plus"
 
 import { ConversationItem } from "@/registry/healing/blocks/chat-01/components/conversation-item"
 import {

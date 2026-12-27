@@ -3,7 +3,9 @@
 import * as React from "react"
 import { useDirection } from "@base-ui/react/direction-provider"
 import { Drawer as DrawerPrimitive } from "@base-ui/react/drawer"
-import { CheckIcon, ChevronLeftIcon, ChevronRightIcon } from "@healing-icons/react"
+import CheckIcon from "@healing-icons/react/outline/check"
+import ChevronLeftIcon from "@healing-icons/react/outline/chevron-left"
+import ChevronRightIcon from "@healing-icons/react/outline/chevron-right"
 
 import { asWritten, InlineText } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
@@ -489,7 +491,7 @@ function DrawerContent({
               // cùng màu với trang nên kẻ mép trên.
               sheet && "rounded-t-3xl pb-[max(var(--drawer-lift),var(--drawer-hidden,0px)+env(safe-area-inset-bottom))]",
               sheet && (modal ? "forced-colors:border-t" : "border-t"),
-              sheet && (steps || detent === "large") && "h-[calc(100dvh-69px)]",
+              sheet && (!!steps || detent === "large") && "h-[calc(100dvh-69px)]",
               // Action sheet: thẻ và nút Huỷ cách nhau 8, cách mép 8; rộng tối đa 480 trên màn lớn.
               actionSheet && "max-w-[480px] gap-md px-md pb-[max(var(--drawer-lift)+var(--spacing-md),env(safe-area-inset-bottom))]",
               className,

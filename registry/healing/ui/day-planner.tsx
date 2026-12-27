@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { ClockIcon } from "@healing-icons/react"
+import ClockIcon from "@healing-icons/react/outline/clock"
 
 import { localeDigits } from "@/registry/healing/lib/digits"
 import { asWritten, InlineText } from "@/registry/healing/lib/inline-text"

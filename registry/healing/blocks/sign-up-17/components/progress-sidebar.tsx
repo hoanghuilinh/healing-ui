@@ -1,5 +1,6 @@
 import type * as React from "react"
-import { AsteriskIcon, EnvelopeIcon } from "@healing-icons/react"
+import AsteriskIcon from "@healing-icons/react/outline/asterisk"
+import EnvelopeIcon from "@healing-icons/react/outline/envelope"
 
 import { cn } from "@/registry/healing/lib/utils"
 

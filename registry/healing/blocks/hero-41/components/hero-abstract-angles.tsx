@@ -1,5 +1,5 @@
 import * as React from "react"
-import { CirclePlayIcon } from "@healing-icons/react"
+import CirclePlayIcon from "@healing-icons/react/outline/circle-play"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { BadgeGroup } from "@/registry/healing/ui/badge-group"
@@ -42,6 +42,7 @@ function Media({ type }: { type: HeroAbstractAnglesType }) {
       </div>
     )
   }
+  // Video mẫu chỉ có trên website Healing UI: thay src, poster bằng video của bạn.
   return (
     <VideoPlayer
       size="lg"

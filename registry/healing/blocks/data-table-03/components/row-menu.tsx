@@ -1,5 +1,5 @@
 import * as React from "react"
-import { DotsVerticalIcon } from "@healing-icons/react"
+import DotsVerticalIcon from "@healing-icons/react/outline/dots-vertical"
 
 import { ButtonUtility } from "@/registry/healing/ui/button-utility"
 import { Menu, MenuContent, MenuTrigger } from "@/registry/healing/ui/menu"

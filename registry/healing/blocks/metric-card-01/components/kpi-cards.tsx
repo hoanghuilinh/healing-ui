@@ -1,9 +1,7 @@
-import {
-  CartShoppingIcon,
-  CircleDollarIcon,
-  PercentageIcon,
-  UsersIcon,
-} from "@healing-icons/react"
+import CartShoppingIcon from "@healing-icons/react/outline/cart-shopping"
+import CircleDollarIcon from "@healing-icons/react/outline/circle-dollar"
+import PercentageIcon from "@healing-icons/react/outline/percentage"
+import UsersIcon from "@healing-icons/react/outline/users"
 
 import { MetricCard } from "@/registry/healing/blocks/metric-card-01/components/metric-card"
 import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"

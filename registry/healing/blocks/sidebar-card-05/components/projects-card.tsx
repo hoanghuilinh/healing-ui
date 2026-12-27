@@ -1,4 +1,5 @@
-import { ArrowRightIcon, ChevronRightIcon } from "@healing-icons/react"
+import ArrowRightIcon from "@healing-icons/react/outline/arrow-right"
+import ChevronRightIcon from "@healing-icons/react/outline/chevron-right"
 
 import { FeaturedCard } from "@/registry/healing/blocks/sidebar-card-01/components/featured-card"
 import { OWN_NAME } from "@/registry/healing/lib/inline-text"

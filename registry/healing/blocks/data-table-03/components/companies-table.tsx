@@ -1,13 +1,11 @@
 "use client"
 
 import * as React from "react"
-import {
-  ArrowUpRightIcon,
-  DownloadIcon,
-  PencilIcon,
-  PlusIcon,
-  TrashIcon,
-} from "@healing-icons/react"
+import ArrowUpRightIcon from "@healing-icons/react/outline/arrow-up-right"
+import DownloadIcon from "@healing-icons/react/outline/download"
+import PencilIcon from "@healing-icons/react/outline/pencil"
+import PlusIcon from "@healing-icons/react/outline/plus"
+import TrashIcon from "@healing-icons/react/outline/trash"
 
 import { DataTable } from "@/registry/healing/blocks/data-table-01/components/data-table"
 import { exportCsv } from "@/registry/healing/blocks/data-table-01/components/export-csv"

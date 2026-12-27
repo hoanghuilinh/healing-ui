@@ -24,7 +24,7 @@ function FillView({ fill, alt, className, style, ...props }: FillViewProps) {
     <span
       data-slot="fill-view"
       role={alt ? "img" : undefined}
-      aria-label={alt || undefined}
+      aria-label={alt === "" ? undefined : alt}
       aria-hidden={alt ? undefined : true}
       className={cn(
         // Khung đo (container) để ảnh xoay 90 độ đổi được chiều rộng và cao. Tương phản cao: giữ màu, vì màu là nội dung.

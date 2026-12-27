@@ -16,7 +16,7 @@ const OTHER_WAY: Record<string, string> = {
 
 /** Phím vừa bấm, đọc theo chiều chữ: "ArrowRight" là đi tiếp theo dòng, nên ở chỗ viết từ phải sang trái đó là phím ←. */
 export const flowKey = (event: React.KeyboardEvent) =>
-  (isRtl(event.currentTarget) && OTHER_WAY[event.key]) || event.key
+  (isRtl(event.currentTarget) ? OTHER_WAY[event.key] : undefined) ?? event.key
 
 /** Có DirectionProvider nào nói rõ chiều chữ không: useDirection của Base UI trả về "ltr" cả khi không có provider. */
 export const DirectionIsSet = React.createContext(false)

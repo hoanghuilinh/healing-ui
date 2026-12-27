@@ -1,12 +1,10 @@
 "use client"
 
 import * as React from "react"
-import {
-  ArrowLeftIcon,
-  ArrowRightIcon,
-  MagnifierIcon,
-  PlusIcon,
-} from "@healing-icons/react"
+import ArrowLeftIcon from "@healing-icons/react/outline/arrow-left"
+import ArrowRightIcon from "@healing-icons/react/outline/arrow-right"
+import MagnifierIcon from "@healing-icons/react/outline/magnifier"
+import PlusIcon from "@healing-icons/react/outline/plus"
 
 import { localeDigits, localeSigned } from "@/registry/healing/lib/digits"
 import { asWritten, OWN_NAME } from "@/registry/healing/lib/inline-text"

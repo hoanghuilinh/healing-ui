@@ -1,12 +1,10 @@
 "use client"
 
 import * as React from "react"
-import {
-  ArrowUpRightIcon,
-  LinkIcon,
-  PlusIcon,
-  TrashIcon,
-} from "@healing-icons/react"
+import ArrowUpRightIcon from "@healing-icons/react/outline/arrow-up-right"
+import LinkIcon from "@healing-icons/react/outline/link"
+import PlusIcon from "@healing-icons/react/outline/plus"
+import TrashIcon from "@healing-icons/react/outline/trash"
 
 import {
   SelectionAction,

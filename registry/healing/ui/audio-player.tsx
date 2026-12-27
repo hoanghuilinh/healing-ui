@@ -1,12 +1,10 @@
 "use client"
 
 import * as React from "react"
-import {
-  MediaPauseIcon,
-  MediaPlayIcon,
-  VolumeUpIcon,
-  VolumeXmarkIcon,
-} from "@healing-icons/react/fill"
+import MediaPauseIcon from "@healing-icons/react/fill/media-pause"
+import MediaPlayIcon from "@healing-icons/react/fill/media-play"
+import VolumeUpIcon from "@healing-icons/react/fill/volume-up"
+import VolumeXmarkIcon from "@healing-icons/react/fill/volume-xmark"
 
 import { localeDigits, withLocaleDigits } from "@/registry/healing/lib/digits"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"

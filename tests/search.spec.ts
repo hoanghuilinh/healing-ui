@@ -2,11 +2,14 @@ import AxeBuilder from "@axe-core/playwright"
 import { expect, test } from "@playwright/test"
 
 import { DOC_SECTIONS } from "../src/lib/generated/doc-sections"
-import { normalize, searchDocs } from "../src/lib/search"
+import { normalize, SEARCH_ITEMS, searchDocs as searchIn } from "../src/lib/search"
+import { SECTION_ITEMS } from "../src/lib/search-sections"
 import { DOCS_NAV } from "../src/lib/site"
 import { THEMES } from "./pages"
 
 // Search Cmd+K (giai đoạn 3b): tìm theo tên và alias của bảng mapping.
+
+const searchDocs = (query: string) => searchIn(query, SEARCH_ITEMS, SECTION_ITEMS)
 
 test("searchDocs: alias, bỏ dấu, thứ tự", () => {
   const modal = searchDocs("modal")
@@ -141,6 +144,35 @@ test("hộp tìm: mục trong trang chỉ vẽ 30 dòng, báo số còn lại; g
   await box.fill("button access")
   await expect(page.getByRole("option", { name: "Accessibility Button", exact: true })).toBeVisible()
   await expect(more).toHaveText("")
+})
+
+// Danh sách mục nặng 227 kB: trang nào cũng phải tải mà chưa chắc có ai tìm.
+test("hộp tìm: danh sách mục chỉ tải khi sắp mở; tải hỏng thì vẫn tìm được trang", async ({ page }) => {
+  // Tiêu đề chữ thường ASCII: tệp JavaScript có thể viết chữ có dấu thành mã.
+  const title = DOC_SECTIONS.find((s) => /^[ -~]{18,}$/.test(s.title))!.title
+  const carriers: string[] = []
+  page.on("response", async (response) => {
+    if (!/\.js(\?|$)/.test(response.url())) return
+    if ((await response.text().catch(() => "")).includes(title)) carriers.push(response.url())
+  })
+  await page.goto("/docs")
+  await page.waitForLoadState("networkidle")
+  expect(carriers).toEqual([])
+  await page.route(/\.js(\?|$)/, (route) => route.abort())
+  await page.keyboard.press("Control+k")
+  const box = page.getByRole("combobox", { name: "Tên component hoặc tên khác" })
+  await box.fill("button access")
+  await expect(page.getByText("Không thấy “button access”.")).toBeVisible()
+  await box.fill("hộp thoại")
+  await expect(page.getByRole("option", { name: /^Dialog/ })).toBeVisible()
+  // Mở lại thì tải lại.
+  await page.unroute(/\.js(\?|$)/)
+  await page.keyboard.press("Escape")
+  await expect(box).toBeHidden()
+  await page.keyboard.press("Control+k")
+  await box.fill("button access")
+  await expect(page.getByRole("option", { name: "Accessibility Button", exact: true })).toBeVisible()
+  expect(carriers).toHaveLength(1)
 })
 
 // Nút chép trên khối code (CodeBlock): chép đúng nội dung, đổi tên đọc, báo aria-live.

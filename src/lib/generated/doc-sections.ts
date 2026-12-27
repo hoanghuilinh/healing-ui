@@ -1,4 +1,4 @@
-// File sinh ra bởi scripts/mapping-build.ts từ các trang src/app/docs/**/page.tsx. Không sửa tay.
+// File sinh ra bởi scripts/mapping-build.ts từ các trang src/app/(site)/docs/**/page.tsx. Không sửa tay.
 
 export type DocSection = { page: string; href: string; id: string; title: string }
 
@@ -194,6 +194,24 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/installation",
     "id": "vite",
     "title": "Vite"
+  },
+  {
+    "page": "Installation",
+    "href": "/docs/installation",
+    "id": "react-router",
+    "title": "React Router"
+  },
+  {
+    "page": "Installation",
+    "href": "/docs/installation",
+    "id": "icons",
+    "title": "Icon"
+  },
+  {
+    "page": "Installation",
+    "href": "/docs/installation",
+    "id": "italic",
+    "title": "Chữ nghiêng"
   },
   {
     "page": "Installation",
@@ -7814,6 +7832,18 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/message-scroller",
     "id": "unread",
     "title": "Tin chưa đọc và tin cũ hơn"
+  },
+  {
+    "page": "Message scroller",
+    "href": "/docs/components/message-scroller",
+    "id": "long",
+    "title": "Hội thoại dài"
+  },
+  {
+    "page": "Message scroller",
+    "href": "/docs/components/message-scroller",
+    "id": "virtual",
+    "title": "Hàng chục nghìn tin: danh sách ảo"
   },
   {
     "page": "Meter",

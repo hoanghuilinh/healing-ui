@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { ArrowDownIcon } from "@healing-icons/react"
+import ArrowDownIcon from "@healing-icons/react/outline/arrow-down"
 
 import { useLabels } from "@/registry/healing/lib/labels"
 import { smoothScroll } from "@/registry/healing/lib/media-query"
@@ -64,6 +64,8 @@ type Goal = {
   behavior: ScrollBehavior
   /** waiting: hàng mới gắn vào, qua khung hình đầu mới có chiều cao thật · moving: đang cuộn · held: đã tới. */
   state: "waiting" | "moving" | "held"
+  /** Đang chạy êm thì còn cách bao xa ở khung hình này. */
+  ahead?: number
 }
 
 const EDGES: ScrollEdges = { atEnd: true, atStart: true, heading: null }
@@ -83,7 +85,7 @@ function createStore<T>(first: T, same: (a: T, b: T) => boolean) {
       value = next
       listeners.forEach((listener) => listener())
     },
-    subscribe(listener: () => void) {
+    subscribe: (listener: () => void) => {
       listeners.add(listener)
       return () => void listeners.delete(listener)
     },
@@ -122,13 +124,15 @@ function createScroller(settings: Settings) {
   let lastTop = 0
   let height = 0
   let mutation: MutationObserver | undefined
-  let disconnect = () => {}
+  let disconnect: (() => void) | undefined
 
   const isRow = (row: HTMLElement) => row.parentElement === list
   /** Mép trên của hàng trong vùng cuộn. */
   const topOfRow = (row: HTMLElement) => list!.offsetTop + row.offsetTop
   const max = () => view!.scrollHeight - view!.clientHeight
   const atBottom = () => max() - view!.scrollTop <= EDGE
+  /** Nội dung ngắn lại, chỗ cũ không còn nên trình duyệt kéo xuống cuối: không phải người đọc cuộn. */
+  const pulled = () => lastTop > max() + 1 && atBottom()
 
   /** Đang đi theo mép cuối. */
   const tracking = () => following && settings.autoScroll
@@ -197,9 +201,13 @@ function createScroller(settings: Settings) {
     // Vạch đọc nằm dưới đỉnh một chút; gần cuối thì hạ dần xuống đáy, để lượt cuối dù ngắn cũng có lúc là lượt đang đọc.
     const line = Math.max(settings.peek, view!.clientHeight - (max() - top))
     // Vừa nhảy tới một hàng thì lượt của hàng đó là lượt đang đọc, dù nằm ở đâu trên màn.
+    const target =
+      goal && typeof goal.to !== "string"
+        ? turnAt(topOfRow(goal.to))
+        : undefined
     const current =
-      (goal && typeof goal.to !== "string" && turnAt(topOfRow(goal.to))) ||
-      turnAt(top + line + 1) ||
+      target ??
+      turnAt(top + line + 1) ??
       seen.find((row) => isTurn(row) && row.dataset.messageId)
     return {
       currentAnchorId: current?.dataset.messageId ?? null,
@@ -235,11 +243,16 @@ function createScroller(settings: Settings) {
     }, 100)
   }
 
-  /** Bị chen ngang (tìm trong trang, chuyển focus) thì không bao giờ tới: lâu quá là thôi. */
+  /** Lâu quá mà chưa tới: đang chạy dở (sang thẻ khác, khung hình ngừng chạy) thì tới thẳng, còn không tới được thì thôi. */
   function expire() {
-    const current = goal
+    const current = goal!
     window.setTimeout(() => {
       if (goal !== current) return
+      if (current.ahead) {
+        current.ahead = 0
+        settle()
+        return
+      }
       goal = null
       measure()
     }, 1500)
@@ -265,14 +278,71 @@ function createScroller(settings: Settings) {
     return place ? topOfRow(place.row) - place.top : 0
   }
 
+  /** Hàng vẫn nằm đúng chỗ trên màn như lần đo trước. */
+  const isStill = ({ row, top }: (typeof places)[number]) =>
+    isRow(row) &&
+    Math.abs(topOfRow(row) - top - (view!.scrollTop - placedAt)) <= 1
+
+  /**
+   * Đang chạy êm mà chỗ cuộn nhảy hẳn đi nơi khác (tìm trong trang, chuyển focus, nơi dùng tự cuộn): theo nơi đó. Lệch ít là quán
+   * tính của cú vuốt trước lúc bấm nút, còn danh sách ảo thì tự chỉnh chỗ cuộn liên tục: không tính.
+   */
+  const jumped = () =>
+    goal?.ahead !== undefined &&
+    Math.abs(view!.scrollTop - lastTop) > view!.clientHeight / 4 &&
+    places[0]?.row.dataset.slot === "message-scroller-item"
+
+  /**
+   * Chạy êm tới nơi đang nhắm, tự đặt vị trí từng khung hình. Không giao cho cuộn êm của trình duyệt: hàng ở xa lúc hiện ra mới
+   * có chiều cao thật nên nơi phải tới cứ xê dịch, mà mỗi lần gọi lại là trình duyệt chạy lại từ đầu, hội thoại dài thì bò mãi
+   * không tới. Xa hơn ba khung thì nhảy tới gần rồi mới chạy: hàng nghìn tin ở giữa không phải vẽ.
+   */
+  function glide(to: Goal) {
+    const far = view!.clientHeight * 3
+    const way = Math.min(Math.max(topOf(to) - view!.scrollTop, -far), far)
+    // Lâu như cuộn êm của Chrome: đường càng dài càng lâu, nhiều nhất 0,75 giây. Vào nhanh, chậm dần tới nơi.
+    const time = Math.min(Math.sqrt(Math.abs(way)), 45) * (1000 / 60)
+    let start = 0
+    to.ahead = way
+    lastTop = view!.scrollTop
+    const step = (now: number) => {
+      if (goal !== to) return
+      // Khung vừa bị gỡ, lúc gắn lại thì chạy từ đầu.
+      if (!view) {
+        to.ahead = undefined
+        return
+      }
+      start ||= now
+      const left = Math.max(0, 1 - (now - start) / time)
+      // Vừa bị chen ngang ngay trong khung hình này thì không ghi đè: sự kiện scroll tới ở khung hình sau sẽ dừng hẳn.
+      const cut = jumped()
+      if (!cut) {
+        to.ahead = way * left ** 2
+        put(topOf(to) - to.ahead)
+      }
+      if (cut || left) requestAnimationFrame(step)
+      measure()
+    }
+    requestAnimationFrame(step)
+  }
+
   /** Cuộn tiếp tới nơi đang nhắm, hoặc đi theo mép cuối. */
   function settle() {
     if (!view?.clientHeight) return
     if (goal) {
       if (goal.state === "held") put(topOf(goal))
-      else if (goal.state === "moving" && !arrived())
-        view.scrollTo({ top: topOf(goal), behavior: goal.behavior })
-      lastTop = view.scrollTop
+      else if (goal.state === "moving") {
+        // Hàng vừa đổi chiều cao: giữ đúng quãng đường còn lại của khung hình này, không để lọt một khung hình lạc chỗ.
+        if (goal.ahead !== undefined) {
+          if (!jumped()) put(topOf(goal) - goal.ahead)
+        } else if (!arrived()) {
+          if (goal.behavior === "smooth") glide(goal)
+          else {
+            view.scrollTo({ top: topOf(goal), behavior: goal.behavior })
+            lastTop = view.scrollTop
+          }
+        }
+      }
     } else if (tracking() && !holding()) put(max())
     measure()
   }
@@ -357,6 +427,9 @@ function createScroller(settings: Settings) {
       edges.get().atEnd &&
       (!goal || goal.state === "held")
     height = view.clientHeight
+    // Đang chạy êm, hàng vừa hiện ra đổi chiều cao thì trình duyệt tự dời chỗ cuộn: không phải bị chen ngang.
+    if (goal?.ahead !== undefined && (pulled() || places.some(isStill)))
+      lastTop = view.scrollTop
     // Khoảng đệm nằm dưới cùng nên chỗ bắt đầu của nó là chỗ hết nội dung, tính cả đệm đặt trên vùng cuộn.
     const under = parseFloat(getComputedStyle(view).paddingBottom) || 0
     const content = spacer.offsetTop + under
@@ -370,6 +443,8 @@ function createScroller(settings: Settings) {
       spacer.style.height = `${room}px`
       if (cut) put(lastTop)
     }
+    // Lượt vừa gửi còn chờ để chạy: các hàng đang thấy đứng yên.
+    if (goal?.state === "waiting") put(placedAt + drift())
     keep()
     if (stay) {
       goal = null
@@ -414,9 +489,10 @@ function createScroller(settings: Settings) {
     requestAnimationFrame(() =>
       requestAnimationFrame(() => {
         if (goal !== next) return
+        update()
         next.state = "moving"
         expire()
-        update()
+        settle()
       })
     )
   }
@@ -444,8 +520,8 @@ function createScroller(settings: Settings) {
   }
 
   function connect() {
-    disconnect()
-    disconnect = () => {}
+    disconnect?.()
+    disconnect = undefined
     if (!view || !list) return
     // Trước khi trang chạy, khung xếp ngược (flex-col-reverse) để mở sẵn ở tin cuối: vị trí cuộn là số âm tính từ đáy.
     const up = -view.scrollTop
@@ -504,7 +580,7 @@ function createScroller(settings: Settings) {
         connect()
       }
     },
-    /** Người đọc lăn chuột, chạm, bấm phím giữa lúc đang cuộn tới một nơi thì dừng ngay: Chrome cứ chạy nốt cú cuộn êm. */
+    /** Người đọc lăn chuột, chạm, bấm phím giữa lúc đang cuộn tới một nơi thì dừng ngay tại đó. */
     release() {
       if (!view || !goal || goal.state === "held") return
       goal = null
@@ -515,8 +591,8 @@ function createScroller(settings: Settings) {
     scrolled() {
       if (!view?.clientHeight) return
       const top = view.scrollTop
-      // Nội dung ngắn lại, chỗ cũ không còn nên trình duyệt kéo xuống cuối: không phải người đọc cuộn. Khung đo lại ở update.
-      if (lastTop > max() + 1 && atBottom()) {
+      // Khung đo lại ở update.
+      if (pulled()) {
         lastTop = top
         return
       }
@@ -524,7 +600,7 @@ function createScroller(settings: Settings) {
       // đọc cuộn, nơi đang nhắm và việc đi theo mép cuối vẫn còn.
       const grown = list ? drift() : 0
       const kept = grown !== 0 && Math.abs(top - placedAt - grown) <= 1
-      if (kept || (goal && goal.state !== "held")) lastTop = top
+      if (kept || (goal && goal.state !== "held" && !jumped())) lastTop = top
       else if (Math.abs(top - lastTop) > 1) {
         goal = null
         // Tới cuối là đi theo tin mới, cuộn lên là thôi; lăn chuột, vuốt, phím, kéo thanh cuộn, tìm trong trang đều như nhau.
@@ -539,25 +615,25 @@ function createScroller(settings: Settings) {
     lifted() {
       requestAnimationFrame(settle)
     },
-    scrollToEnd(behavior?: ScrollBehavior) {
+    scrollToEnd: (behavior?: ScrollBehavior) => {
       flush()
       if (view) go("end", { behavior })
     },
-    scrollToStart(behavior?: ScrollBehavior) {
+    scrollToStart: (behavior?: ScrollBehavior) => {
       flush()
       if (view) go("start", { behavior })
     },
-    scrollToItem(
+    scrollToItem: (
       messageId: string,
       options?: ScrollBehavior | ScrollToItemOptions
-    ) {
+    ) => {
       flush()
       const row = rowOf(messageId)
       if (!view || !row) return false
       go(row, typeof options === "string" ? { behavior: options } : options)
       return true
     },
-    subscribeReading(listener: () => void) {
+    subscribeReading: (listener: () => void) => {
       const stop = reading.subscribe(listener)
       measure()
       return stop

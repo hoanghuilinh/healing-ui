@@ -1,7 +1,8 @@
 "use client"
 
 import * as React from "react"
-import { CheckIcon, CirclePlayIcon } from "@healing-icons/react"
+import CheckIcon from "@healing-icons/react/outline/check"
+import CirclePlayIcon from "@healing-icons/react/outline/circle-play"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { BadgeGroup } from "@/registry/healing/ui/badge-group"
@@ -408,7 +409,7 @@ function CardStage({
         ) : null}
         {cards.map((card, index) => (
           <React.Fragment key={index}>
-            {shadow && shadow.at === index ? (
+            {shadow?.at === index ? (
               <span
                 className={cn(
                   "absolute top-0 left-0 h-[190px] w-[316px] origin-[0_0] rounded-2xl bg-(--color-neutral-900) blur-[32px]",

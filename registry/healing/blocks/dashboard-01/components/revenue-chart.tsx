@@ -18,6 +18,7 @@ const money = new Intl.NumberFormat("en-US", {
   currency: "USD",
   maximumFractionDigits: 0,
 })
+const dollars = (value: number) => money.format(value)
 
 const PERIODS = [
   {
@@ -43,14 +44,14 @@ const PERIODS = [
 /** Doanh thu theo kênh bán (Figma Chart card, Area chart default). */
 export function RevenueChart() {
   return (
-    <PeriodChartCard title="Revenue" periods={PERIODS} format={money.format}>
+    <PeriodChartCard title="Revenue" periods={PERIODS} format={dollars}>
       {(period) => (
         <AreaChart
           label={`Revenue by sales channel, ${period.description.toLowerCase()}`}
           data={period.rows}
           index="date"
           config={REVENUE_SERIES}
-          valueFormatter={money.format}
+          valueFormatter={dollars}
         />
       )}
     </PeriodChartCard>

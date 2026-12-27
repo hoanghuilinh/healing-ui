@@ -2,7 +2,8 @@
 
 import * as React from "react"
 import { Tabs as TabsPrimitive } from "@base-ui/react/tabs"
-import { CheckIcon, CopyIcon } from "@healing-icons/react"
+import CheckIcon from "@healing-icons/react/outline/check"
+import CopyIcon from "@healing-icons/react/outline/copy"
 
 import { InlineText } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"

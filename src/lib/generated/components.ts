@@ -8,7 +8,7 @@ export type ComponentEntry = {
   keywords: readonly string[]
   category: string
   group: "components" | "charts" | "ai"
-  /** Có trang docs (src/app/docs/components/<slug>). Không có thì sidebar ghi "Coming soon". */
+  /** Có trang docs (src/app/(site)/docs/components/<slug>). Không có thì sidebar ghi "Coming soon". */
   hasPage: boolean
 }
 

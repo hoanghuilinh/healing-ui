@@ -1,7 +1,9 @@
 "use client"
 
 import * as React from "react"
-import { CircleCheckIcon, MinusIcon, XmarkIcon } from "@healing-icons/react"
+import CircleCheckIcon from "@healing-icons/react/outline/circle-check"
+import MinusIcon from "@healing-icons/react/outline/minus"
+import XmarkIcon from "@healing-icons/react/outline/xmark"
 
 import { asWritten } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"

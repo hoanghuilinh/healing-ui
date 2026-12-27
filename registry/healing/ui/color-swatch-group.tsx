@@ -3,7 +3,7 @@
 import * as React from "react"
 import { Radio as RadioPrimitive } from "@base-ui/react/radio"
 import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group"
-import { CircleWarningIcon } from "@healing-icons/react"
+import CircleWarningIcon from "@healing-icons/react/outline/circle-warning"
 
 import { FieldPart, FieldSide, useFieldGroup } from "@/registry/healing/lib/field-scope"
 import { asWritten } from "@/registry/healing/lib/inline-text"

@@ -86,9 +86,9 @@ function Progress({
       {...props}
     >
       {shape === "bar" ? (
-        <Bar value={v} percent={percent} size={(size as ProgressBarSize) ?? "sm"} tone={tone} label={label} labelId={labelId} position={labelPosition} />
+        <Bar value={v} percent={percent} size={(size as ProgressBarSize | undefined) ?? "sm"} tone={tone} label={label} labelId={labelId} position={labelPosition} />
       ) : (
-        <Circle value={v} percent={percent} size={(size as ProgressCircleSize) ?? "3xs"} tone={tone} label={label} labelId={labelId} half={shape === "half-circle"} />
+        <Circle value={v} percent={percent} size={size ?? "3xs"} tone={tone} label={label} labelId={labelId} half={shape === "half-circle"} />
       )}
     </ProgressPrimitive.Root>
   )

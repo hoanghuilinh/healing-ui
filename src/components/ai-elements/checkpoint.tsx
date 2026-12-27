@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { BookmarkIcon } from "@healing-icons/react"
+import BookmarkIcon from "@healing-icons/react/outline/bookmark"
 import { AssistantMessage } from "@/registry/healing/ui/assistant-message"
 import { Button } from "@/registry/healing/ui/button"
 import { Marker, MarkerContent, MarkerIcon } from "@/registry/healing/ui/marker"

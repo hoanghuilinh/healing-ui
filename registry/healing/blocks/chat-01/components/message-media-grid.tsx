@@ -1,5 +1,5 @@
-import { ImageIcon } from "@healing-icons/react"
-import { MediaPlayIcon } from "@healing-icons/react/fill"
+import ImageIcon from "@healing-icons/react/outline/image"
+import MediaPlayIcon from "@healing-icons/react/fill/media-play"
 
 import type { MediaItem } from "@/registry/healing/blocks/chat-01/components/conversations"
 import { cn } from "@/registry/healing/lib/utils"
@@ -39,8 +39,12 @@ export function MediaThumbnail({
       />
     )
   }
-  // eslint-disable-next-line @next/next/no-img-element -- ảnh người dùng vừa chọn là blob URL, không qua next/image
-  return <img src={item.src} alt={item.alt} className={fill} />
+  // Ảnh người dùng vừa chọn là blob URL, không qua next/image.
+  return (
+    <picture className="contents">
+      <img src={item.src} alt={item.alt} className={fill} />
+    </picture>
+  )
 }
 
 const FRAME: Record<number, string> = {

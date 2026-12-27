@@ -10,6 +10,7 @@ import {
   ChartTooltipFrame,
   chartColor,
   chartNumber,
+  rowText,
   type ChartConfig,
   type ChartDataTableProps,
   type ChartLegendItem,
@@ -80,7 +81,7 @@ function ChartContainer({
             "[&_.recharts-surface]:rounded-sm [&_.recharts-surface]:outline-none [&_.recharts-surface:focus-visible]:shadow-focus-ring",
             className
           )}
-          style={{ ...colors, ...style } as React.CSSProperties}
+          style={{ ...colors, ...style }}
           {...props}
         >
           {/* Recharts gọi Math.random(): Next (Cache Components) cần Suspense mới dựng được trang tĩnh. Khung đã có cỡ sẵn. */}
@@ -160,7 +161,7 @@ type ChartTooltipContentProps = Omit<React.ComponentProps<"div">, "color"> & {
 
 function keyOf(item: TooltipItem, nameKey?: string) {
   const named = nameKey ? item.payload?.[nameKey] : undefined
-  return String(named ?? item.dataKey ?? item.name ?? "value")
+  return rowText(named ?? item.dataKey ?? item.name ?? "value")
 }
 
 /** Khung tooltip (Figma: rộng tối thiểu 200, tiêu đề, đường kẻ, mỗi chuỗi một dòng). */
@@ -199,7 +200,7 @@ function ChartTooltipContent({
         const key = keyOf(item, nameKey)
         const Icon = config[key]?.icon
         return {
-          label: config[key]?.label ?? String(item.name ?? key),
+          label: config[key]?.label ?? rowText(item.name ?? key),
           value:
             typeof item.value === "number"
               ? valueFormatter(item.value, key)
@@ -207,7 +208,7 @@ function ChartTooltipContent({
                 ? item.value
                     .map((v) => valueFormatter(Number(v), key))
                     .join(" – ")
-                : String(item.value ?? ""),
+                : rowText(item.value),
           color: hideIndicator
             ? undefined
             : key in config

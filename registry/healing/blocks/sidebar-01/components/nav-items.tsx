@@ -1,33 +1,31 @@
 import type { ReactNode } from "react"
-import {
-  ArchiveIcon,
-  BellIcon,
-  BookmarkIcon,
-  ChartColumnIcon,
-  ChartLineIcon,
-  ChartPieIcon,
-  ChartTrendUpIcon,
-  CheckboxCheckedIcon,
-  ClockRotateClockwiseIcon,
-  ExportIcon,
-  FocusIcon,
-  FolderIcon,
-  GearIcon,
-  GridLayoutRowsIcon,
-  House2Icon,
-  InboxIcon,
-  LifeRingIcon,
-  MsgsIcon,
-  NotificationIcon,
-  RectLayoutGridIcon,
-  SquareUserIcon,
-  StarIcon,
-  TogglesIcon,
-  UserGroupIcon,
-  UserIcon,
-  UserPlusIcon,
-  UsersIcon,
-} from "@healing-icons/react"
+import ArchiveIcon from "@healing-icons/react/outline/archive"
+import BellIcon from "@healing-icons/react/outline/bell"
+import BookmarkIcon from "@healing-icons/react/outline/bookmark"
+import ChartColumnIcon from "@healing-icons/react/outline/chart-column"
+import ChartLineIcon from "@healing-icons/react/outline/chart-line"
+import ChartPieIcon from "@healing-icons/react/outline/chart-pie"
+import ChartTrendUpIcon from "@healing-icons/react/outline/chart-trend-up"
+import CheckboxCheckedIcon from "@healing-icons/react/outline/checkbox-checked"
+import ClockRotateClockwiseIcon from "@healing-icons/react/outline/clock-rotate-clockwise"
+import ExportIcon from "@healing-icons/react/outline/export"
+import FocusIcon from "@healing-icons/react/outline/focus"
+import FolderIcon from "@healing-icons/react/outline/folder"
+import GearIcon from "@healing-icons/react/outline/gear"
+import GridLayoutRowsIcon from "@healing-icons/react/outline/grid-layout-rows"
+import House2Icon from "@healing-icons/react/outline/house-2"
+import InboxIcon from "@healing-icons/react/outline/inbox"
+import LifeRingIcon from "@healing-icons/react/outline/life-ring"
+import MsgsIcon from "@healing-icons/react/outline/msgs"
+import NotificationIcon from "@healing-icons/react/outline/notification"
+import RectLayoutGridIcon from "@healing-icons/react/outline/rect-layout-grid"
+import SquareUserIcon from "@healing-icons/react/outline/square-user"
+import StarIcon from "@healing-icons/react/outline/star"
+import TogglesIcon from "@healing-icons/react/outline/toggles"
+import UserGroupIcon from "@healing-icons/react/outline/user-group"
+import UserIcon from "@healing-icons/react/outline/user"
+import UserPlusIcon from "@healing-icons/react/outline/user-plus"
+import UsersIcon from "@healing-icons/react/outline/users"
 
 import { Badge } from "@/registry/healing/ui/badge"
 

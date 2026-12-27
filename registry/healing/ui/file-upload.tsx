@@ -2,15 +2,13 @@
 
 import * as React from "react"
 import { mergeProps } from "@base-ui/react/merge-props"
-import {
-  RefreshIcon,
-  CircleCheckIcon,
-  CircleXmarkIcon,
-  CloudUploadIcon,
-  FileIcon,
-  TrashIcon,
-  XmarkIcon,
-} from "@healing-icons/react"
+import RefreshIcon from "@healing-icons/react/outline/refresh"
+import CircleCheckIcon from "@healing-icons/react/outline/circle-check"
+import CircleXmarkIcon from "@healing-icons/react/outline/circle-xmark"
+import CloudUploadIcon from "@healing-icons/react/outline/cloud-upload"
+import FileIcon from "@healing-icons/react/outline/file"
+import TrashIcon from "@healing-icons/react/outline/trash"
+import XmarkIcon from "@healing-icons/react/outline/xmark"
 
 import { FieldOwner } from "@/registry/healing/lib/field-scope"
 import { localePercent } from "@/registry/healing/lib/digits"
@@ -110,7 +108,7 @@ function FileUploadDropzone({
             data-slot="file-upload-dropzone"
             data-size={size}
             data-dragover={dragover || undefined}
-            data-invalid={invalid || fieldInvalid || undefined}
+            data-invalid={invalid || fieldInvalid ? true : undefined}
             disabled={disabled}
             className={cn(
               "group/dropzone flex w-full cursor-pointer rounded-xl bg-primary text-start",
@@ -320,7 +318,7 @@ function FileUploadItem({
           </span>
         )}
       </span>
-      {(onReplace || onRemove) && (
+      {(onReplace ?? onRemove) && (
         <span className="ms-xs flex shrink-0 gap-xs">
           {onReplace && (
             <>

@@ -1,7 +1,8 @@
 "use client"
 
 import * as React from "react"
-import { AlertWarningIcon, CheckIcon } from "@healing-icons/react"
+import AlertWarningIcon from "@healing-icons/react/outline/alert-warning"
+import CheckIcon from "@healing-icons/react/outline/check"
 
 import { localeDigits } from "@/registry/healing/lib/digits"
 import { asWritten } from "@/registry/healing/lib/inline-text"

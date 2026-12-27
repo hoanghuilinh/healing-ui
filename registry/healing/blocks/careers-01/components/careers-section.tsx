@@ -1,5 +1,6 @@
 import * as React from "react"
-import { ClockIcon, LocationIcon } from "@healing-icons/react"
+import ClockIcon from "@healing-icons/react/outline/clock"
+import LocationIcon from "@healing-icons/react/outline/location"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { Badge } from "@/registry/healing/ui/badge"

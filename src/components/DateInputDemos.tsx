@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { CircleQuestionIcon } from "@healing-icons/react"
+import CircleQuestionIcon from "@healing-icons/react/outline/circle-question"
 
 import type { DateRange } from "@/registry/healing/ui/calendar"
 import { DateInput } from "@/registry/healing/ui/date-input"

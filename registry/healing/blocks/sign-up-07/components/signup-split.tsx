@@ -1,7 +1,8 @@
 "use client"
 
 import * as React from "react"
-import { AsteriskIcon, EnvelopeIcon } from "@healing-icons/react"
+import AsteriskIcon from "@healing-icons/react/outline/asterisk"
+import EnvelopeIcon from "@healing-icons/react/outline/envelope"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { QuoteImage } from "@/registry/healing/blocks/cta-20/components/quote-image"

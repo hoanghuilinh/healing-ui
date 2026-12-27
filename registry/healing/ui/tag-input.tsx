@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { Input as InputPrimitive } from "@base-ui/react/input"
-import { CircleWarningIcon } from "@healing-icons/react"
+import CircleWarningIcon from "@healing-icons/react/outline/circle-warning"
 
 import { FieldOwner, FieldSide, FieldZone, type FieldLink } from "@/registry/healing/lib/field-scope"
 import { useLabels } from "@/registry/healing/lib/labels"
@@ -241,7 +241,7 @@ function TagInput({
         disabled={disabled}
         // Bắt buộc là phải có thẻ, không phải ô gõ phải có chữ.
         required={required && !linked && tags.length === 0}
-        aria-required={required || undefined}
+        aria-required={required ? true : undefined}
         {...(invalid && { "aria-invalid": true })}
         placeholder={variant === "inner" && tags.length > 0 ? undefined : placeholder}
         className={cn(

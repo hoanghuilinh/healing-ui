@@ -1,4 +1,4 @@
-import { MsgsIcon } from "@healing-icons/react"
+import MsgsIcon from "@healing-icons/react/outline/msgs"
 
 import { FeaturedCard } from "@/registry/healing/blocks/sidebar-card-01/components/featured-card"
 import { Badge } from "@/registry/healing/ui/badge"

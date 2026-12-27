@@ -1,6 +1,7 @@
 "use client"
 
-import { BellIcon, BoltLightningIcon } from "@healing-icons/react"
+import BellIcon from "@healing-icons/react/outline/bell"
+import BoltLightningIcon from "@healing-icons/react/outline/bolt-lightning"
 
 import { HeaderIconLink } from "@/registry/healing/blocks/app-header-01/components/header-actions"
 import { HeaderRow } from "@/registry/healing/blocks/app-header-01/components/header-row"

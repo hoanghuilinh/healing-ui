@@ -5,16 +5,28 @@ const isShown = (el: Element) =>
   el.getClientRects().length > 0 &&
   getComputedStyle(el).visibility === "visible"
 
+/** Thẻ có thể là điểm dừng của phím Tab. audio, video không có controls thì Chrome vẫn báo tabIndex 0 dù không nhận focus được. */
+const TABBABLE =
+  "a[href], area[href], button, input, select, textarea, summary, iframe, object, audio[controls], video[controls], [tabindex]"
+
+const tabbable = (box: Element, selector = TABBABLE) => [
+  ...box.querySelectorAll<HTMLElement>(selector),
+]
+
+/**
+ * Phím Tab dừng được ở phần tử này và đang nhìn thấy nó. Hỏi có đang hiện không sau cùng: phần tử nằm trong đoạn trình duyệt
+ * đang bỏ qua (content-visibility) thì câu hỏi đó bắt trình duyệt tính bố cục cả đoạn.
+ */
+const isStop = (el: HTMLElement) =>
+  el.tabIndex >= 0 &&
+  // Thẻ a không có href vẫn báo tabIndex 0 dù không nhận focus được.
+  !el.matches(":disabled, a:not([href], [tabindex])") &&
+  !el.closest("[inert], [aria-hidden=true]") &&
+  isShown(el)
+
 /** Các phần tử trong khung mà phím Tab dừng được và đang nhìn thấy, theo thứ tự trên trang. */
-export const tabStops = (box: Element, selector = "*") =>
-  [...box.querySelectorAll<HTMLElement>(selector)].filter(
-    (el) =>
-      el.tabIndex >= 0 &&
-      // Thẻ a không có href vẫn báo tabIndex 0 dù không nhận focus được.
-      !el.matches(":disabled, a:not([href], [tabindex])") &&
-      isShown(el) &&
-      !el.closest("[inert], [aria-hidden=true]")
-  )
+export const tabStops = (box: Element, selector?: string) =>
+  tabbable(box, selector).filter(isStop)
 
 /** Phần tử tự dùng phím mũi tên: ô nhập, thanh trượt, nhóm chọn (Toggle group, Segmented control). */
 const OWN_ARROWS =
@@ -91,14 +103,17 @@ export function focusIsFree() {
   )
 }
 
-/** Lúc nút được bấm: trang đang mở và các điểm dừng đứng trước nút, trong cùng khung nổi hay trên trang. */
-const pressOf = (button: HTMLElement) => ({
-  path: location.pathname,
-  before: tabStops(popupOf(button) ?? document.body).filter(
-    (el) =>
-      button.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_PRECEDING
-  ),
-})
+/**
+ * Lúc nút được bấm: trang đang mở và các phần tử đứng trước nút, trong cùng khung nổi hay trên trang, gần nút nhất đứng đầu.
+ * Lần bấm nào cũng chạy nên chỉ bỏ những phần tử đang ẩn nằm sát trước nút (sắp hiện ra khi bấm), không hỏi hết cả trang: khung
+ * chat nghìn tin mà hỏi hết thì bấm nút nào cũng khựng.
+ */
+function pressOf(button: HTMLElement) {
+  const all = tabbable(popupOf(button) ?? document.body)
+  const before = all.slice(0, Math.max(0, all.indexOf(button))).reverse()
+  const near = before.findIndex(isStop)
+  return { path: location.pathname, before: near < 0 ? [] : before.slice(near) }
+}
 
 let ring = false
 
@@ -126,8 +141,8 @@ async function passFocusOn(
   for (let el = button.parentElement; el; el = el.parentElement) frames.push(el)
 
   // Chờ React gỡ xong phần tử, rồi chờ Base UI trả focus của menu, hộp thoại vừa đóng (nếu có).
-  await null
-  await null
+  await Promise.resolve()
+  await Promise.resolve()
   // Nút vẫn đang hiện: chỉ là ref được gắn lại (ref viết thẳng là một hàm mới sau mỗi lần vẽ).
   if (isShown(button) || location.pathname !== path) return
   const active = document.activeElement
@@ -139,9 +154,9 @@ async function passFocusOn(
   if (active !== button && !onFrame && !focusIsFree()) return
 
   // Đọc lại từ trang lúc này: chỗ vừa trống có thể đã có nội dung mới (danh sách tải thêm, bước kế tiếp).
-  const stops = tabStops(scope)
-  const prev = [...before].reverse().find((el) => stops.includes(el))
-  const next = stops[prev ? stops.indexOf(prev) + 1 : 0]
+  const now = tabbable(scope)
+  const prev = before.find(isStop)
+  const next = now.slice(prev ? now.indexOf(prev) + 1 : 0).find(isStop)
   const near = [next, prev].filter((el) => el && inView(el))
   // Cùng danh sách, cùng khung với nút vừa mất thì được chọn trước; không có mới tìm ra khung ngoài.
   const target = frames

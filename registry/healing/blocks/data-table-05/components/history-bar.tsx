@@ -1,7 +1,8 @@
 "use client"
 
 import * as React from "react"
-import { RedoIcon, UndoIcon } from "@healing-icons/react"
+import RedoIcon from "@healing-icons/react/outline/redo"
+import UndoIcon from "@healing-icons/react/outline/undo"
 
 import { ButtonUtility } from "@/registry/healing/ui/button-utility"
 import { useIsApple } from "@/registry/healing/ui/kbd"

@@ -1,6 +1,6 @@
 "use client"
 
-import { DotsIcon } from "@healing-icons/react"
+import DotsIcon from "@healing-icons/react/outline/dots"
 
 import { Avatar, AvatarImage } from "@/registry/healing/ui/avatar"
 import {

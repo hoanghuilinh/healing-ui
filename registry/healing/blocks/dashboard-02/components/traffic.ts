@@ -313,7 +313,7 @@ export function findTraffic({ page, dates, rules }: TrafficFilters): Traffic {
       metric(
         "Bounce rate",
         (when) => sum(when, "bounces") / sum(when, "visitors"),
-        percent.format,
+        (value) => percent.format(value),
         true
       ),
       metric(

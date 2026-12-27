@@ -1,4 +1,4 @@
-import { CircleXmarkIcon } from "@healing-icons/react"
+import CircleXmarkIcon from "@healing-icons/react/outline/circle-xmark"
 import { CodeBlock } from "@/registry/healing/ui/code-block"
 import {
   Trace,

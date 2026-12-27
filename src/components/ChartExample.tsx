@@ -1,7 +1,7 @@
 "use client"
 
 import type { ReactNode } from "react"
-import { Code2Icon } from "@healing-icons/react"
+import Code2Icon from "@healing-icons/react/outline/code-2"
 
 import { CodeBlock } from "@/components/DocSection"
 import { PackageCommand } from "@/components/PackageCommand"

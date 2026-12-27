@@ -4,12 +4,10 @@ import * as React from "react"
 import { Field as FieldPrimitive } from "@base-ui/react/field"
 import { Fieldset as FieldsetPrimitive } from "@base-ui/react/fieldset"
 import { useRender } from "@base-ui/react/use-render"
-import {
-  CircleCheckIcon,
-  CircleInfoIcon,
-  CircleWarningIcon,
-  TriangleWarningIcon,
-} from "@healing-icons/react"
+import CircleCheckIcon from "@healing-icons/react/outline/circle-check"
+import CircleInfoIcon from "@healing-icons/react/outline/circle-info"
+import CircleWarningIcon from "@healing-icons/react/outline/circle-warning"
+import TriangleWarningIcon from "@healing-icons/react/outline/triangle-warning"
 import { cva } from "class-variance-authority"
 
 import {
@@ -53,9 +51,9 @@ type FieldCtx = {
 const FieldContext = React.createContext<FieldCtx>({
   size: "md",
   errorCount: 0,
-  setErrorCount: () => {},
+  setErrorCount: () => undefined,
   groups: 0,
-  setGroupState: () => {},
+  setGroupState: () => undefined,
 })
 
 /** FieldSet bên ngoài đang khoá. */
@@ -151,7 +149,7 @@ function Field({
   size = "md",
   name: nameProp,
   invalid: invalidProp,
-  disabled: disabledProp,
+  disabled: disabledProp = false,
   ...props
 }: FieldProps) {
   const [errorCount, setErrorCount] = React.useState(0)
@@ -159,7 +157,7 @@ function Field({
   const name = nameProp ?? group.name
   const invalid = invalidProp ?? group.invalid
   const inFieldSet = React.useContext(FieldSetContext)
-  const disabled = useFieldDisabled(disabledProp || group.disabled || inFieldSet)
+  const disabled = useFieldDisabled(disabledProp || !!group.disabled || inFieldSet)
   const { groups, scope } = useScope("field", disabled)
   const ctx = React.useMemo(
     () => ({ inRoot: true, invalid, size, errorCount, setErrorCount, groups, setGroupState }),

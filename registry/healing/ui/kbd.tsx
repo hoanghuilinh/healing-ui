@@ -1,7 +1,10 @@
 "use client"
 
 import * as React from "react"
-import { ArrowDownIcon, ArrowLeftIcon, ArrowRightIcon, ArrowUpIcon } from "@healing-icons/react"
+import ArrowDownIcon from "@healing-icons/react/outline/arrow-down"
+import ArrowLeftIcon from "@healing-icons/react/outline/arrow-left"
+import ArrowRightIcon from "@healing-icons/react/outline/arrow-right"
+import ArrowUpIcon from "@healing-icons/react/outline/arrow-up"
 import { cva } from "class-variance-authority"
 
 import { useLabels } from "@/registry/healing/lib/labels"
@@ -77,7 +80,7 @@ function withKeyNames(node: React.ReactNode, names: Record<string, string>): Rea
   })
 }
 
-const noop = () => () => {}
+const noop = () => () => undefined
 // Máy Apple ghi ⌘, còn lại Ctrl. Trước khi hydrate ghi ⌘ (giống shadcn, nút Search của docs site).
 const isApple = () => /Mac|iPhone|iPad/.test(navigator.userAgent)
 

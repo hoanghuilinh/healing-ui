@@ -124,7 +124,7 @@ function IconButton({
   dot = false,
   count,
   loading = false,
-  disabled,
+  disabled = false,
   focusableWhenDisabled,
   type = "button",
   tooltip = true,

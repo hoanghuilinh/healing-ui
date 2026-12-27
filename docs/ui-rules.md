@@ -32,7 +32,7 @@ Sửa file này trước, rồi mới code. Tách từ `docs/archive/healing-ui-
 
 - Hex, `oklch()` viết tay, class màu Tailwind có sẵn (`text-blue-600`), `style={{ color }}`, viết `dark:` cho màu (token tự đổi).
 - Làm nhạt chữ bằng `opacity-*`. Muốn chữ nhạt thì dùng token `text-tertiary` (`--color-text-tertiary`, alias shadcn `--muted-foreground`) đã đạt 4.5:1.
-- Import icon từ bất kỳ đâu ngoài `@healing-icons/react`. `shadcn add` tự chèn `lucide-react`: đổi ngay.
+- Import icon từ bất kỳ đâu ngoài `@healing-icons/react`. `shadcn add` tự chèn `lucide-react`: đổi ngay. Mỗi icon một dòng, từ đường dẫn riêng của nó (B18).
 - Chép component ra bản thứ hai để có biến thể mới. Thêm variant vào `cva` trong file gốc.
 - Mọi ngoại lệ phải ghi vào file này kèm lý do.
 - Ngoại lệ (11/12/2026, Button): `data-disabled:opacity-50` cho cả nút disabled (WCAG không đòi tương phản cho phần tử disabled; theo Figma). Icon trên nút nền đậm `opacity-60` (hover, active 70) theo Figma: icon đi kèm chữ nên chỉ trang trí, chữ vẫn đạt 4.5:1.
@@ -64,7 +64,7 @@ Figma là chuẩn cho tên component, property, giá trị (AI Guide spec 6 mụ
 - Vùng chạm tối thiểu 24x24px (khuyến nghị 44x44px trên cảm ứng). Hình nhỏ hơn thì mở rộng vùng bấm bằng lớp `after`, riêng màn cảm ứng rộng thêm bằng `pointer-coarse:after:` (mẫu: Message action, Help icon); hai vùng cạnh nhau không đè lên nhau.
 - Tiêu đề trong docs không nhảy cấp. Khung code, bảng cuộn được thì có `tabIndex={0}`.
 - Tôn trọng `prefers-reduced-motion`. Trong JavaScript dùng `smoothScroll()`, `reducedMotion()`, `useReducedMotion()` của `lib/media-query`, không tự gọi `matchMedia` hay viết `behavior: "smooth"` (check:rules chặn).
-- Component nhập liệu nhiều phần dùng `lib/field-scope` (25/12/2026): `FieldOwner` cho component giữ giá trị (nút mở lịch, bảng màu), `FieldSide` cho ô gõ, `FieldPart` cho phần có tên riêng, `useFieldDisabled` để khoá theo Field và FieldSet. Component mới thêm một ô vào `src/app/review/field-controls/cases.tsx` và một dòng vào `tests/field-controls.spec.ts`: test tự kiểm tên, gợi ý, bấm nhãn, giá trị gửi, khoá, lỗi, bắt buộc.
+- Component nhập liệu nhiều phần dùng `lib/field-scope` (25/12/2026): `FieldOwner` cho component giữ giá trị (nút mở lịch, bảng màu), `FieldSide` cho ô gõ, `FieldPart` cho phần có tên riêng, `useFieldDisabled` để khoá theo Field và FieldSet. Component mới thêm một ô vào `src/app/(site)/review/field-controls/cases.tsx` và một dòng vào `tests/field-controls.spec.ts`: test tự kiểm tên, gợi ý, bấm nhãn, giá trị gửi, khoá, lỗi, bắt buộc.
 - `aria-label`, `aria-describedby` đặt lên component phải tới phần người dùng chạm vào, không nằm ở `div` bọc ngoài (TypeScript không báo).
 - Đọc phần tử người dùng đưa vào (`render`, `icon`, `control`) thì qua `lib/element` (25/12/2026): `toElement`, `withDefaults`, `isLinkElement`. Phần tử tạo ở Server Component có lúc nằm trong vỏ "lazy", gọi thẳng `isValidElement`, `cloneElement` là sai tuỳ lần build (check:rules chặn). `React.Children.map`, `forEach`, `toArray` đã tự mở vỏ.
 - Nút mà chữ trên nút là giá trị (ngày, màu): tên đọc gồm cả nhãn và giá trị. Thẻ label hoặc `aria-label` trên nút thay mất chữ của nút.
@@ -101,7 +101,7 @@ Figma là chuẩn cho tên component, property, giá trị (AI Guide spec 6 mụ
 - Kiểm tra ở 375px: nhiều tab tràn ngang thì gộp bằng SegmentedControl; bảng dùng `StackedTable` (`PropsTable`, `ShadcnMap`, `LabelsTable` đã dùng sẵn), màn hẹp thì mỗi hàng xếp dọc. Không để bảng cuộn ngang: cột cuối nằm khuất mà không có dấu hiệu gì.
 - Cách cài viết ở một nơi: trang Installation, lệnh lấy từ `INIT_COMMAND` (`src/lib/install.ts`). Đổi cách cài thì tự làm theo trang đó trên một dự án mới trước, và `scripts/registry-smoke.ts` đi đúng các bước ấy.
 - Đoạn code mẫu (`usage`, `<CodeBlock code>`) chép vào dự án là chạy được. `pnpm docs:samples` biên dịch từng đoạn với component trong registry (CI chạy mỗi PR); `--write` định dạng lại theo Prettier. Cấu hình TypeScript lấy từ `registry/tsconfig.json` như mã trong registry: lấy phần tử mảng theo chỉ số thì xử lý trường hợp không có. Cách viết (26/12/2026, Claude tự duyệt theo A13):
-  - Đủ import: gói ngoài trước (`react`, `next`, `@healing-icons/react`), rồi tới `@/…`. Tên nào có trong đoạn cũng được import hoặc khai báo trong đoạn, kể cả dữ liệu mẫu.
+  - Đủ import: gói ngoài trước (`react`, `next`, `@healing-icons/react/…`), rồi tới `@/…`. Tên nào có trong đoạn cũng được import hoặc khai báo trong đoạn, kể cả dữ liệu mẫu.
   - Có state hay ref thì viết trọn component, mở đầu bằng `"use client"`. Việc của riêng ứng dụng (gửi, xoá) viết `console.log("…")`.
   - Nhiều tệp trong một đoạn: `// handbook.tsx` ở đầu mỗi tệp.
   - `usage` là cách dùng ngắn nhất; cách dùng nâng cao đặt cạnh ví dụ của nó trong phần Examples.
@@ -199,7 +199,7 @@ Component nhận `disabled` thì phải trông khoá, và trỏ hay nhấn vào 
 - Dòng khoá trong menu, danh sách: chuột trỏ vào không có nền, mũi tên tới thì vẫn có nền để biết đang đứng ở đâu. Không dùng `pointer-events-none`: mất con trỏ `not-allowed` và mất chỗ nói lý do khoá.
 - Con trỏ là `not-allowed` trên cả mặt khung khoá, không chỉ trên ô nhập: icon, chữ đặt cạnh ô (addon) cũng phải theo, kể cả khi chỉ ô bên trong bị khoá.
 - `text-disabled` trùng màu `text-quaternary` ở giao diện sáng: chỉ đổi màu chữ thì không ai thấy là khoá.
-- Component mới nhận `disabled` thì thêm một ca vào `src/app/review/locked/cases.tsx`. `tests/locked.spec.ts` tự so bản khoá với bản thường: trông khác, trỏ, nhấn, giữ ngón tay không đổi, đang giữ focus hay nằm trong Toolbar vẫn trông như đã khoá, không chữ nào mờ hai lần, không chỗ nào trong khung còn con trỏ bàn tay hay gõ chữ.
+- Component mới nhận `disabled` thì thêm một ca vào `src/app/(site)/review/locked/cases.tsx`. `tests/locked.spec.ts` tự so bản khoá với bản thường: trông khác, trỏ, nhấn, giữ ngón tay không đổi, đang giữ focus hay nằm trong Toolbar vẫn trông như đã khoá, không chữ nào mờ hai lần, không chỗ nào trong khung còn con trỏ bàn tay hay gõ chữ.
 
 ## B15. Thanh cố định, hàng cuộn, khung ứng dụng (26/12/2026, Claude tự duyệt theo A13)
 
@@ -236,3 +236,27 @@ Mã viết theo chiều đọc ngay từ đầu, không nhờ lệnh cài chuy�
 - Ngày đầu tuần là prop, không đoán theo ngôn ngữ: một ngôn ngữ dùng ở nhiều nước có tuần khác nhau, và Firefox trước 153 không cho biết.
 - `tests/rtl-mirror.spec.ts` tự đo mọi trang docs, block, khung nổi ở hai chiều, không cần thêm ca. Trang docs và block còn được chụp, lật rồi so từng vùng (`tests/drawings.ts`): hình đứng nguyên có chủ ý thì thêm vào `UNSEEN` kèm lý do. Phép đo khung không đọc thứ tự chữ: component có số hay ký hiệu thì xem ảnh. Số mới thì thêm ca vào `/review/locale-numbers`, ô nhận số thì `/review/digits`.
 - Phím mũi tên, vuốt, bố cục sau khi thao tác, chỗ ghi tên riêng nằm ngoài phép đo đó: thêm ca vào `tests/rtl.spec.ts`; tên dài, tin nhắn và chỗ nhận chữ mới thì thêm vào `/review/rtl` (`cases.tsx`, `numbers.tsx`, `titles.tsx`).
+
+## B17. Trang dài, danh sách dài (27/12/2026, Claude tự duyệt theo A13)
+
+- Hàng của danh sách dài dùng `content-visibility: auto` (Message scroller có sẵn). Mã chạy ở mỗi lần bấm, gõ, cuộn không được hỏi vị trí hay kiểu của mọi phần tử trên trang (`getClientRects`, `getBoundingClientRect`, `getComputedStyle` trong vòng lặp): phần tử nằm trong hàng đang bị bỏ qua thì câu hỏi đó buộc trình duyệt dựng cả hàng. Khung 1.000 tin từng treo 0,8 giây ở mỗi lần bấm nút đầu tiên vì vậy. Hỏi từ gần ra xa, thấy là dừng.
+- Cuộn êm tới một nơi trong danh sách mà hàng còn đổi chiều cao: không gọi lại `scrollTo({ behavior: "smooth" })` mỗi khi đích dời, vì trình duyệt chạy lại từ đầu. Tự đặt vị trí từng khung hình như `glide` của Message scroller.
+- Chữ đang chạy, chữ đang gõ chỉ vẽ lại phần của nó: hàng của hội thoại bọc `React.memo` và nhận đúng những gì hàng đó cần (`retry` chỉ đưa cho lượt cuối); ô soạn tự giữ chữ đang gõ, nơi chứa hội thoại chỉ nhận chữ lúc gửi. Có hội thoại mới thì thêm ca vào `tests/chat-renders.spec.ts`.
+- Đo bằng bản production, thêm một lần với máy chậm bốn lần (`Emulation.setCPUThrottlingRate`): server dev chậm hơn thật nhiều lần.
+
+## B18. Mã chạy được trong dự án của người khác (27/12/2026, Claude tự duyệt theo A13)
+
+- **Icon: mỗi icon một dòng, từ đường dẫn riêng**: `import CheckIcon from "@healing-icons/react/outline/check"`. Không nhập chung từ `@healing-icons/react` hay từ cả một kiểu (`…/fill`). Đo với dự án nhỏ có hai tệp phía máy chủ dùng icon, Next 15.5 (webpack): nhập từ gốc thì build dừng; nhập từ `…/outline` thì build được nhưng mỗi trang tải 4.163 kB JavaScript, đường dẫn riêng thì 361 kB. Next 16 (Turbopack) gói gọn cả hai cách, còn máy chủ dev thì vẫn hơn: trang đầu 1,6 giây thay vì 6,7. Vite 8 (dự án có hơn 30 tệp nhập icon): trang đầu 0,9 giây thay vì 1,9, trình duyệt tải 7,4 MB mã dev thay vì 31,7. shadcn không gặp chuyện này vì Next đã khai báo sẵn `lucide-react`.
+- Gói icon khai báo chung một kiểu cho mọi đường dẫn nên TypeScript không báo khi viết sai tên. `check:rules` (module `icon-imports`) đối chiếu với gói đang cài, cả trong mã mẫu của docs. Hai icon cùng tên ở hai kiểu thì thêm kiểu vào tên: `CircleCheckFillIcon`, `MediaStopOutlineIcon`.
+- **ESLint nghiêm**: create-t3-app chạy `recommendedTypeChecked` và `stylisticTypeChecked` ngay trong `next build`. `eslint.config.mjs` áp đúng bộ đó cho `registry/healing`, nên `pnpm lint` báo trước.
+- Không ghi chú tắt luật ESLint trong registry, trừ `react-hooks/exhaustive-deps`: dự án không có plugin của luật đó thì chính dòng ghi chú thành lỗi. Ảnh do nơi dùng đưa vào thì bọc `<img>` trong `<picture className="contents">` thay cho tắt `@next/next/no-img-element`.
+- Đổi cách cài, thêm gói hay đổi cách import thì cài thử lại vào cả bốn mẫu: create-next-app, create-t3-app (Next 15, webpack), create-vite, create-react-router. Build cả với block, vì trang của block chạy phía máy chủ.
+
+## B19. Website nhẹ (27/12/2026, Claude tự duyệt theo A13)
+
+- **Next gom mã phía trình duyệt theo route.** Một route nhập 460 block thì mở block nào cũng tải mã của cả 460 (4 MB, gần 1 MB khi nén); `import()` và `next/dynamic` trong Server Component không tách được (đo với Next 16.4.6 và 16.5.3). Vì vậy mỗi block một route, sinh bởi `scripts/block-views.ts`: build lâu thêm 8 giây, trang xem còn 135 đến 558 kB nén, một nửa số trang dưới 204 kB (hai trang nặng nhất là dashboard có Recharts).
+- **Layout gốc và `src/app/not-found.tsx` có mặt trong mọi trang.** Ở đó chỉ để HTML tĩnh: thanh trên đặt trong trang 404 làm trang xem block nặng thêm 40 đến 120 kB. Khung của website nằm ở layout của nhóm `(site)`.
+- **Thứ chỉ cần khi bấm thì tải lúc bấm**: mã nguồn của block, danh sách mục của ô tìm. Bắt đầu tải từ lúc rê hoặc focus vào nút. Đủ ba trạng thái đang tải, hỏng, thử lại; nút Thử lại biến mất thì focus ở lại trong khung.
+- **Không bọc `<Suspense>` từng mục của một trang tĩnh dài** để chia nhỏ việc: React đưa các phần lớn xuống cuối HTML rồi dùng script dời về chỗ. Trang Hero (44 khung) nghẽn từ 2 giây thành 10 đến 12 giây ở máy điện thoại giả lập, và tắt JavaScript thì trang trống.
+- **Không hỏi `contentDocument` của iframe `loading="lazy"` chưa tải**: trình duyệt dựng ngay một trang trắng cho nó. Chờ khung tới gần màn hình (`IntersectionObserver`) hoặc sự kiện `load`.
+- Đo bằng Lighthouse trên bản production, máy rảnh, ít nhất ba lần. Trang nhóm nặng nhất (Hero) đạt 72, 73 điểm ở cấu hình điện thoại (trước là 48 đến 51), 100 ở máy tính.

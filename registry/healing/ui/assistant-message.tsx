@@ -1,8 +1,10 @@
 "use client"
 
 import * as React from "react"
-import { ChevronLeftIcon, ChevronRightIcon, CircleWarningIcon } from "@healing-icons/react"
-import { Sparkle2Icon } from "@healing-icons/react/fill"
+import ChevronLeftIcon from "@healing-icons/react/outline/chevron-left"
+import ChevronRightIcon from "@healing-icons/react/outline/chevron-right"
+import CircleWarningIcon from "@healing-icons/react/outline/circle-warning"
+import Sparkle2Icon from "@healing-icons/react/fill/sparkle-2"
 
 import { withLocaleDigits } from "@/registry/healing/lib/digits"
 import { InlineText } from "@/registry/healing/lib/inline-text"
@@ -90,7 +92,7 @@ function AssistantMessage({
   const thinking = !user && status === "pending"
   // Trình đọc màn hình chờ hết câu, không đọc từng chữ.
   const busy = thinking || status === "streaming"
-  const toolbar = status === "default" && (branch || actions)
+  const toolbar = status === "default" && (!!branch || !!actions)
   return (
     <article
       data-slot="assistant-message"

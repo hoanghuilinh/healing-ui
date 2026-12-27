@@ -127,7 +127,7 @@ function SliderField({
         // Chữ mờ 50% khi tắt (WCAG miễn tương phản cho thành phần bị tắt); aria-disabled cho trình đọc và axe biết.
         aria-disabled={disabled || undefined}
         value={value}
-        onValueChange={(v) => commit(v as number)}
+        onValueChange={commit}
         min={min}
         max={fixed ? min + 1 : max}
         step={step}

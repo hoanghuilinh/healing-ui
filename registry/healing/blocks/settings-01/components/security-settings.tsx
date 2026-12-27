@@ -1,7 +1,8 @@
 "use client"
 
 import * as React from "react"
-import { LaptopIcon, MobileIcon } from "@healing-icons/react"
+import LaptopIcon from "@healing-icons/react/outline/laptop"
+import MobileIcon from "@healing-icons/react/outline/mobile"
 
 import { SettingsRow as Row } from "@/registry/healing/blocks/settings-01/components/settings-row"
 import { Button } from "@/registry/healing/ui/button"

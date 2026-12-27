@@ -1,12 +1,10 @@
-import {
-  ArrowUpIcon,
-  CopyIcon,
-  CurrencyDollarIcon,
-  EyeIcon,
-  FiltersIcon,
-  MenuIcon,
-  ShareUpRightIcon,
-} from "@healing-icons/react"
+import ArrowUpIcon from "@healing-icons/react/outline/arrow-up"
+import CopyIcon from "@healing-icons/react/outline/copy"
+import CurrencyDollarIcon from "@healing-icons/react/outline/currency-dollar"
+import EyeIcon from "@healing-icons/react/outline/eye"
+import FiltersIcon from "@healing-icons/react/outline/filters"
+import MenuIcon from "@healing-icons/react/outline/menu"
+import ShareUpRightIcon from "@healing-icons/react/outline/share-up-right"
 
 // Màn hình mẫu đặt trong khung iPhone (Figma để ảnh "REPLACE FILL": một dashboard doanh thu). Dựng bằng HTML thu nhỏ để
 // theo theme sáng, tối và không cần file ảnh; thay bằng <img> ảnh chụp app thật khi dùng. Chỉ là hình minh hoạ (khung đã aria-hidden).

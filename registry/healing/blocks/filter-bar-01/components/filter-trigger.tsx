@@ -1,4 +1,5 @@
-import { BarsFilterIcon, ChevronDownIcon } from "@healing-icons/react"
+import BarsFilterIcon from "@healing-icons/react/outline/bars-filter"
+import ChevronDownIcon from "@healing-icons/react/outline/chevron-down"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { Badge } from "@/registry/healing/ui/badge"

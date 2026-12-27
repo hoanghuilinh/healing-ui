@@ -175,7 +175,9 @@ const parts = (node: ts.JsxElement) =>
       !(ts.isJsxExpression(c) && !c.expression)
   )
 
-const style = await prettier.resolveConfig(join(ROOT, "src/app/page.tsx"))
+const style = await prettier.resolveConfig(
+  join(ROOT, "src/app/(site)/page.tsx")
+)
 
 /** Mã của một ví dụ: phần tử <Section> đã nạp bằng load(). */
 export async function exampleCode(section: El): Promise<string> {

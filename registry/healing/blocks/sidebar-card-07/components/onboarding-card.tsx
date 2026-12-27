@@ -1,4 +1,5 @@
-import { CircleCheckIcon, CircleDashedIcon } from "@healing-icons/react"
+import CircleCheckIcon from "@healing-icons/react/outline/circle-check"
+import CircleDashedIcon from "@healing-icons/react/outline/circle-dashed"
 
 import { FeaturedCard } from "@/registry/healing/blocks/sidebar-card-01/components/featured-card"
 import { Button } from "@/registry/healing/ui/button"

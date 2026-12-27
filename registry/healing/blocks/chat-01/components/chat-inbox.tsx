@@ -11,6 +11,10 @@ import {
 import { ConversationList } from "@/registry/healing/blocks/chat-01/components/conversation-list"
 import { firstName } from "@/registry/healing/blocks/chat-01/components/names"
 import { MessageComposer } from "@/registry/healing/blocks/chat-01/components/message-composer"
+import {
+  EMPTY_DRAFT,
+  type Draft,
+} from "@/registry/healing/blocks/chat-01/components/picked-files"
 import { useInbox } from "@/registry/healing/blocks/chat-01/components/use-inbox"
 import { cn } from "@/registry/healing/lib/utils"
 import {
@@ -94,7 +98,7 @@ export function ChatInbox() {
   )
 }
 
-/** Gửi xong thì cuộn về tin mới nhất, kể cả khi người đọc đang xem tin cũ. */
+/** Giữ tin nháp của cuộc trò chuyện đang mở. Gửi xong thì cuộn về tin mới nhất, kể cả khi người đọc đang xem tin cũ. */
 function Composer({
   inputRef,
   to,
@@ -105,6 +109,11 @@ function Composer({
   inbox: ReturnType<typeof useInbox>
 }) {
   const { scrollToEnd } = useMessageScroller()
+  const [draft, setDraft] = React.useState(inbox.getDraft)
+  const change = (next: Draft) => {
+    setDraft(next)
+    inbox.keepDraft(next)
+  }
   const send = (run: () => void) => {
     flushSync(run)
     scrollToEnd()
@@ -114,9 +123,14 @@ function Composer({
       <MessageComposer
         ref={inputRef}
         to={to}
-        draft={inbox.draft}
-        onDraftChange={inbox.setDraft}
-        onSend={() => send(inbox.send)}
+        draft={draft}
+        onDraftChange={change}
+        onSend={() =>
+          send(() => {
+            inbox.send(draft)
+            change(EMPTY_DRAFT)
+          })
+        }
         onSticker={(sticker) =>
           send(() => inbox.add({ type: "sticker", sticker }))
         }

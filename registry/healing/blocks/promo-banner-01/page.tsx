@@ -1,4 +1,4 @@
-import { EnvelopeIcon } from "@healing-icons/react"
+import EnvelopeIcon from "@healing-icons/react/outline/envelope"
 
 import { PromoBanner } from "@/registry/healing/blocks/promo-banner-01/components/promo-banner"
 import { SubscribeForm } from "@/registry/healing/blocks/promo-banner-01/components/subscribe-form"

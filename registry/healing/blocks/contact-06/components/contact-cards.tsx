@@ -1,10 +1,8 @@
 import * as React from "react"
-import {
-  ChatBubbleSmileIcon,
-  LocationIcon,
-  MsgsIcon,
-  PhoneIcon,
-} from "@healing-icons/react"
+import ChatBubbleSmileIcon from "@healing-icons/react/outline/chat-bubble-smile"
+import LocationIcon from "@healing-icons/react/outline/location"
+import MsgsIcon from "@healing-icons/react/outline/msgs"
+import PhoneIcon from "@healing-icons/react/outline/phone"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"

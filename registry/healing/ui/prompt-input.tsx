@@ -1,8 +1,11 @@
 "use client"
 
 import * as React from "react"
-import { ArrowUpIcon, MediaStopIcon as MediaStopOutlineIcon, MicrophoneIcon, PaperclipIcon } from "@healing-icons/react"
-import { MediaStopIcon } from "@healing-icons/react/fill"
+import ArrowUpIcon from "@healing-icons/react/outline/arrow-up"
+import MediaStopOutlineIcon from "@healing-icons/react/outline/media-stop"
+import MicrophoneIcon from "@healing-icons/react/outline/microphone"
+import PaperclipIcon from "@healing-icons/react/outline/paperclip"
+import MediaStopIcon from "@healing-icons/react/fill/media-stop"
 
 import { rowsStyle, useFieldSizing } from "@/registry/healing/lib/field-sizing"
 import { asWritten } from "@/registry/healing/lib/inline-text"
@@ -309,7 +312,7 @@ function PromptInputSubmit({
   onStop,
   accessibleLabel,
   stopLabel,
-  disabled,
+  disabled = false,
   onClick,
   ...props
 }: PromptInputSubmitProps) {

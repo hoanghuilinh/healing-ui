@@ -9,6 +9,7 @@ import {
   chartColor,
   chartText,
   niceAxis,
+  rowText,
   type ChartConfig,
   type ChartTextProps,
 } from "@/registry/healing/ui/chart-base"
@@ -106,14 +107,14 @@ function ScatterChart({
     const [px, py] = [row[x], row[y]]
     if (typeof px !== "number" || typeof py !== "number") return []
     const amount = size ? row[size] : undefined
-    const group = category ? String(row[category] ?? "") : undefined
+    const group = category ? rowText(row[category]) : undefined
     return [
       {
         id: String(i),
         x: px,
         y: py,
         size: typeof amount === "number" ? Math.max(amount, 0) : undefined,
-        name: name ? String(row[name] ?? "") : undefined,
+        name: name ? rowText(row[name]) : undefined,
         key: group,
         group: group == null ? undefined : (config[group]?.label ?? group),
         color:

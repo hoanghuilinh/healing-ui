@@ -62,3 +62,30 @@ Giới hạn: hàng ẩn bằng display: none nằm giữa danh sách làm sai p
 - Trình duyệt báo "cuộn" trước hay sau khi khung đo lại là tuỳ trang (có mã nào vừa đo bố cục hay không), nên phép nhận ra nằm ở cả hai chỗ: `keep` và `scrolled`. Kéo quá đáy rồi nảy lại trên iPhone không bị nhận nhầm.
 - Khung bị ẩn (`display: none`) đúng lúc còn đang trôi: sự kiện cuộn cuối cùng tới khi khung không còn cỡ, mọi số đo là 0, component tưởng đang ở cuối nên lúc hiện lại thì nhảy xuống cuối. Nay khung ẩn thì bỏ qua sự kiện đó.
 - Giới hạn: ở Safari trước bản 27, chỗ đang đọc tính theo mép trên của cả hàng. Đang đọc giữa một câu trả lời dài mấy màn hình mà xoay ngang thì đúng câu trả lời đó nhưng lệch dòng (390 đến 1280 px với câu dài 640 chữ). Chromium giữ gần đúng dòng, lệch nhiều nhất 20 px. Cả mục này đo trong Chromium, Safari cũ thì giả lập bằng cách tắt `overflow-anchor`; chưa thử trên Safari và Firefox thật.
+
+## Hội thoại dài (27/12/2026, Claude tự duyệt theo A13)
+
+Đo trên bản production trong Chromium 158, tin nặng: tiêu đề, danh sách, liên kết, khối mã, ba nút mỗi tin.
+
+| Việc | 200 tin | 1.000 tin | Máy chậm bốn lần, 1.000 tin |
+|---|---|---|---|
+| Hiện ra lần đầu | 0,14 giây | 0,53 giây | 2,2 giây |
+| Cuộn, 95% khung hình trong | 18 ms | 18 ms | 32 ms |
+| Chữ đang chạy, hàng có `React.memo` | 17 ms | 17 ms | 23 ms |
+| Chữ đang chạy, không có `React.memo` | 47 ms | 217 ms | 966 ms |
+
+Lỗi đã sửa:
+
+- Nút về cuối, `scrollToStart`, `scrollToItem` khi nơi tới ở xa: khung bò chậm rồi nhảy cóc (50 tin nặng: 1,5 giây đi được một phần ba đường; danh sách ảo có lần không tới nơi). Hàng lần đầu hiện ra mới có chiều cao thật nên đích cứ xê dịch, mà mỗi lần gọi lại cuộn êm là Chrome chạy lại từ vận tốc 0. Nay component tự đặt vị trí từng khung hình (`glide`), đích dời thì vẫn chạy tiếp. Xa hơn ba khung thì nhảy tới gần rồi chạy nốt, lâu nhất 0,75 giây: 50 hay 1.000 tin đều tới sau khoảng 0,7 giây, khung hình lâu nhất 18 ms.
+- Bấm bất kỳ nút nào trong khung chat dài: trang treo 0,7 đến 0,85 giây ở lần bấm đầu (1.000 tin). Nguyên nhân nằm ở mã giữ focus của `lib/tab-stops`: lần bấm nào cũng hỏi vị trí của mọi nút trên trang, buộc Chrome dựng cả những hàng đang bỏ qua. Nay chỉ hỏi từ nút ngược lên tới điểm dừng đầu tiên đang thấy.
+
+Quyết định:
+
+- shadcn dùng cuộn êm của trình duyệt (đọc mã `@shadcn/react` 0.3.1). Khác vì lỗi thứ nhất.
+- Đang chạy êm mà chỗ cuộn nhảy hơn một phần tư khung thì coi là người đọc hay trình duyệt đi nơi khác (tìm trong trang, chuyển focus): dừng, theo nơi đó. Lệch ít là quán tính của cú vuốt trước lúc bấm nút: chạy tiếp. Danh sách ảo tự chỉnh chỗ cuộn liên tục nên không xét.
+- Khung hình ngừng chạy (sang thẻ khác của trình duyệt) quá 1,5 giây thì tới thẳng nơi cần tới.
+- Quãng còn lại lưu cùng đích và đặt lại trước khi vẽ mỗi khi hàng đổi chiều cao, để không lọt một khung hình lạc chỗ. Lượt vừa gửi còn chờ đo thì các hàng đang thấy đứng yên.
+- Danh sách ảo để ngoài component, như shadcn: trang docs có mẫu dùng `@tanstack/react-virtual` đã chạy thử với 20.000 tin (thêm tin, tin dài ra, chen 50 tin cũ, nhảy tới tin 5.000, về cuối; cả chiều phải sang trái). Khác mẫu của shadcn: `anchorTo: "end"` để tin cũ chen vào mà chỗ đang đọc đứng yên, và `aria-live="off"` cùng một dòng `role="status"`, vì cuộn tới đâu hàng mới gắn vào tới đó thì vùng `log` sẽ đọc lên cả tin cũ.
+- `React.memo` cho hàng là việc của nơi dùng, vì chỉ nơi dùng biết tin nào đổi. Block trợ lý, chat và các mẫu trong docs đều làm sẵn; `tests/chat-renders.spec.ts` đếm số hàng bị vẽ lại.
+
+Giới hạn: Safari chưa có `overflow-clip-margin` nên vẽ đủ mọi hàng ([caniuse](https://caniuse.com/mdn-css_properties_overflow-clip-margin)); giả lập trong Chromium thì 1.000 tin hiện ra sau 1,2 giây, cuộn 95% khung hình trong 28 ms. Từ vài trăm tin thì tải tin cũ từng trang. Quán tính vuốt mới giả lập, chưa thử trên iPhone, Android thật.

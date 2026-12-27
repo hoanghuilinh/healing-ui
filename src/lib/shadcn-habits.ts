@@ -25,8 +25,8 @@ export const SHADCN_HABITS: readonly ShadcnMapRow[] = [
   ],
   [
     'import { Plus } from "lucide-react"',
-    'import { PlusIcon } from "@healing-icons/react"',
-    "Bộ icon của Figma, tên kết thúc bằng Icon.",
+    'import PlusIcon from "@healing-icons/react/outline/plus"',
+    "Bộ icon của Figma: mỗi icon một dòng import, tên kết thúc bằng Icon.",
   ],
   [
     "bg-primary text-primary-foreground",

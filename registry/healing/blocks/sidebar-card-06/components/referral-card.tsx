@@ -1,7 +1,9 @@
 "use client"
 
 import * as React from "react"
-import { CheckIcon, CopyIcon, LinkIcon } from "@healing-icons/react"
+import CheckIcon from "@healing-icons/react/outline/check"
+import CopyIcon from "@healing-icons/react/outline/copy"
+import LinkIcon from "@healing-icons/react/outline/link"
 
 import { FeaturedCard } from "@/registry/healing/blocks/sidebar-card-01/components/featured-card"
 import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"

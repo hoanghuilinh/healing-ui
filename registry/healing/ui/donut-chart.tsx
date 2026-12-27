@@ -161,7 +161,7 @@ function DonutChart({
                 />
               )}
               <Pie
-                data={data as { key: string; value: number }[]}
+                data={data}
                 dataKey="value"
                 nameKey="key"
                 innerRadius={donut ? "75%" : 0}

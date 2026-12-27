@@ -1,7 +1,9 @@
 "use client"
 
 import * as React from "react"
-import { CopyIcon, LinkIcon, PaperPlaneIcon } from "@healing-icons/react"
+import CopyIcon from "@healing-icons/react/outline/copy"
+import LinkIcon from "@healing-icons/react/outline/link"
+import PaperPlaneIcon from "@healing-icons/react/outline/paper-plane"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { Avatar, AvatarFallback } from "@/registry/healing/ui/avatar"

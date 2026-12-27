@@ -60,12 +60,12 @@ export function useSupportChat(defaultOpen: boolean) {
     messages,
     unread,
     typing: pending > 0,
-    setOpen(next: boolean) {
+    setOpen: (next: boolean) => {
       openRef.current = next
       setOpen(next)
       if (next) setUnread(0)
     },
-    send(text: string) {
+    send: (text: string) => {
       add("visitor", text)
       setPending((n) => n + 1)
       const id = window.setTimeout(() => {

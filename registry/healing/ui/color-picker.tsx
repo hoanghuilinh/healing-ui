@@ -4,7 +4,9 @@ import * as React from "react"
 import { mergeProps } from "@base-ui/react/merge-props"
 import { Radio } from "@base-ui/react/radio"
 import { RadioGroup } from "@base-ui/react/radio-group"
-import { ChevronDownIcon, EyeDropperIcon, PlusIcon } from "@healing-icons/react"
+import ChevronDownIcon from "@healing-icons/react/outline/chevron-down"
+import EyeDropperIcon from "@healing-icons/react/outline/eye-dropper"
+import PlusIcon from "@healing-icons/react/outline/plus"
 
 import {
   AREA_GRADIENT,
@@ -146,7 +148,7 @@ function ColorSwatchAction({
 
 const pct = (n: number) => `${Math.round(n * 100)}%`
 
-const noopSubscribe = () => () => {}
+const noopSubscribe = () => () => undefined
 
 /** Nền ô cờ cho màu trong suốt: trắng và đen 10%, giống nhau ở giao diện sáng, tối (Figma) và tương phản cao để màu nhìn không bị lệch. */
 const CHECKER =

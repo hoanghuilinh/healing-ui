@@ -1,8 +1,12 @@
 "use client"
 
 import * as React from "react"
-import { BellIcon, CheckIcon, FolderIcon, SortVerticalIcon, ImageIcon } from "@healing-icons/react"
-import { CircleInfoIcon } from "@healing-icons/react/fill"
+import BellIcon from "@healing-icons/react/outline/bell"
+import CheckIcon from "@healing-icons/react/outline/check"
+import FolderIcon from "@healing-icons/react/outline/folder"
+import SortVerticalIcon from "@healing-icons/react/outline/sort-vertical"
+import ImageIcon from "@healing-icons/react/outline/image"
+import CircleInfoIcon from "@healing-icons/react/fill/circle-info"
 
 import { smoothScroll, useMediaQuery } from "@/registry/healing/lib/media-query"
 import { cn } from "@/registry/healing/lib/utils"

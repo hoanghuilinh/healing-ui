@@ -1,8 +1,8 @@
 "use client"
 
 import * as React from "react"
-import { AsteriskIcon } from "@healing-icons/react"
-import { StarIcon } from "@healing-icons/react/fill"
+import AsteriskIcon from "@healing-icons/react/outline/asterisk"
+import StarIcon from "@healing-icons/react/fill/star"
 
 import { NewsletterWreath } from "@/registry/healing/blocks/footer-13/components/newsletter-wreath"
 import { cn } from "@/registry/healing/lib/utils"

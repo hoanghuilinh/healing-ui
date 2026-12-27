@@ -1,13 +1,11 @@
 "use client"
 
 import * as React from "react"
-import {
-  ArrowRotateAnticlockwiseIcon,
-  CheckIcon,
-  CopyIcon,
-  ThumbsDownIcon,
-  ThumbsUpIcon,
-} from "@healing-icons/react"
+import ArrowRotateAnticlockwiseIcon from "@healing-icons/react/outline/arrow-rotate-anticlockwise"
+import CheckIcon from "@healing-icons/react/outline/check"
+import CopyIcon from "@healing-icons/react/outline/copy"
+import ThumbsDownIcon from "@healing-icons/react/outline/thumbs-down"
+import ThumbsUpIcon from "@healing-icons/react/outline/thumbs-up"
 
 import type { Turn } from "@/registry/healing/blocks/assistant-01/components/use-assistant"
 import { cn } from "@/registry/healing/lib/utils"
@@ -75,65 +73,16 @@ export function AssistantTurns({
           )}
         >
           <MessageScrollerContent className="gap-4xl py-3xl">
-            {turns.map(({ id, prompt, files, answer }) => {
-              const last = id === turns.at(-1)?.id
+            {turns.map((turn, i) => {
+              const last = i === turns.length - 1
               return (
-                <React.Fragment key={id}>
-                  <MessageScrollerItem
-                    messageId={`prompt-${id}`}
-                    scrollAnchor
-                    className={column}
-                  >
-                    <AssistantMessage from="user">
-                      {files.length > 0 ? (
-                        <Attachments>
-                          {files.map((file) => (
-                            <Attachment
-                              key={file.url}
-                              type={file.kind === "image" ? "image" : "file"}
-                              name={file.name}
-                              size={file.size}
-                              src={file.url}
-                              href={file.url}
-                              target="_blank"
-                            />
-                          ))}
-                        </Attachments>
-                      ) : null}
-                      {prompt}
-                    </AssistantMessage>
-                  </MessageScrollerItem>
-                  <MessageScrollerItem
-                    messageId={`answer-${id}`}
-                    className={column}
-                  >
-                    <AssistantMessage
-                      ref={last ? lastAnswer : undefined}
-                      tabIndex={-1}
-                      from="assistant"
-                      status={STATUS[answer.status]}
-                      onRetry={last ? retry : undefined}
-                      actions={
-                        <AnswerActions
-                          text={answer.text}
-                          onRetry={last ? retry : undefined}
-                        />
-                      }
-                      className="outline-none"
-                    >
-                      {answer.text ? (
-                        <p dir="auto" className="whitespace-pre-line">
-                          {answer.text}
-                        </p>
-                      ) : null}
-                      {answer.status === "stopped" ? (
-                        <p className="text-sm text-tertiary">
-                          You stopped this answer.
-                        </p>
-                      ) : null}
-                    </AssistantMessage>
-                  </MessageScrollerItem>
-                </React.Fragment>
+                <AssistantTurn
+                  key={turn.id}
+                  turn={turn}
+                  column={column}
+                  answerRef={last ? lastAnswer : undefined}
+                  onRetry={last ? retry : undefined}
+                />
               )
             })}
           </MessageScrollerContent>
@@ -147,6 +96,71 @@ export function AssistantTurns({
     </>
   )
 }
+
+type AssistantTurnProps = {
+  turn: Turn
+  column: string
+  /** Chỉ câu trả lời cuối có: nơi nhận focus, và hàm trả lời lại. */
+  answerRef?: React.Ref<HTMLElement>
+  onRetry?: () => void
+}
+
+/** Câu hỏi và câu trả lời của một lượt. memo: chữ đang chạy chỉ vẽ lại lượt của nó, hội thoại dài mấy cũng nhẹ như nhau. */
+const AssistantTurn = React.memo(function AssistantTurn({
+  turn: { id, prompt, files, answer },
+  column,
+  answerRef,
+  onRetry,
+}: AssistantTurnProps) {
+  return (
+    <>
+      <MessageScrollerItem
+        messageId={`prompt-${id}`}
+        scrollAnchor
+        className={column}
+      >
+        <AssistantMessage from="user">
+          {files.length > 0 ? (
+            <Attachments>
+              {files.map((file) => (
+                <Attachment
+                  key={file.url}
+                  type={file.kind === "image" ? "image" : "file"}
+                  name={file.name}
+                  size={file.size}
+                  src={file.url}
+                  href={file.url}
+                  target="_blank"
+                />
+              ))}
+            </Attachments>
+          ) : null}
+          {prompt}
+        </AssistantMessage>
+      </MessageScrollerItem>
+      <MessageScrollerItem messageId={`answer-${id}`} className={column}>
+        <AssistantMessage
+          ref={answerRef}
+          tabIndex={-1}
+          from="assistant"
+          status={STATUS[answer.status]}
+          onRetry={onRetry}
+          actions={<AnswerActions text={answer.text} onRetry={onRetry} />}
+          className="outline-none"
+        >
+          {answer.text ? (
+            <p dir="auto" className="whitespace-pre-line">
+              {answer.text}
+            </p>
+          ) : null}
+          {answer.status === "stopped" ? (
+            <p className="text-sm text-tertiary">You stopped this answer.</p>
+          ) : null}
+        </AssistantMessage>
+      </MessageScrollerItem>
+    </>
+  )
+})
 
 /** Sao chép, đánh giá, trả lời lại. Gửi đánh giá về máy chủ của bạn trong onClick. */
 function AnswerActions({

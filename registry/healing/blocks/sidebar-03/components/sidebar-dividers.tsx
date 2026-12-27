@@ -1,10 +1,8 @@
-import {
-  ChartColumnIcon,
-  ChartPieIcon,
-  FolderIcon,
-  GridLayoutRowsIcon,
-  House2Icon,
-} from "@healing-icons/react"
+import ChartColumnIcon from "@healing-icons/react/outline/chart-column"
+import ChartPieIcon from "@healing-icons/react/outline/chart-pie"
+import FolderIcon from "@healing-icons/react/outline/folder"
+import GridLayoutRowsIcon from "@healing-icons/react/outline/grid-layout-rows"
+import House2Icon from "@healing-icons/react/outline/house-2"
 
 import { AccountCard } from "@/registry/healing/blocks/sidebar-01/components/account-card"
 import { AppSearchField } from "@/registry/healing/blocks/sidebar-01/components/app-search"

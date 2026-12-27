@@ -57,7 +57,7 @@ function Button({
   loading = false,
   loadingLabel,
   showLoadingText = true,
-  disabled,
+  disabled = false,
   focusableWhenDisabled,
   type = "button",
   children,

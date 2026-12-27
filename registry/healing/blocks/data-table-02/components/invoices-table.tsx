@@ -1,7 +1,9 @@
 "use client"
 
 import * as React from "react"
-import { DownloadIcon, PlusIcon, TrashIcon } from "@healing-icons/react"
+import DownloadIcon from "@healing-icons/react/outline/download"
+import PlusIcon from "@healing-icons/react/outline/plus"
+import TrashIcon from "@healing-icons/react/outline/trash"
 
 import {
   SelectionAction,

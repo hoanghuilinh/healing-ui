@@ -12,7 +12,7 @@ import {
 // Thẻ biểu đồ chọn được kỳ (Figma Chart card có Segmented control): đổi kỳ thì mô tả, tổng, mức đổi và biểu đồ đổi theo. Tổng cộng
 // từ chính các dòng đang vẽ nên không bao giờ lệch với biểu đồ.
 
-export type PeriodRow = { date: string } & { [series: string]: string | number }
+export type PeriodRow = { date: string } & Record<string, string | number>
 
 export type Period = {
   /** Chữ trên Segmented control. */

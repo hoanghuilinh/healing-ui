@@ -9,7 +9,7 @@ const ROOTS = [
   "registry/healing/ui",
   "registry/healing/lib",
   "registry/healing/blocks",
-  "src/app/docs/components",
+  "src/app/(site)/docs/components",
   "src/components",
 ]
 /** Trong src/components chỉ xét ví dụ của trang docs: phần còn lại là giao diện website, viết từ trái sang phải. */
@@ -270,7 +270,7 @@ export const check: Check = {
           ts.isIdentifier(node) &&
           TURNS.test(node.text) &&
           !KEEP_ICONS.has(name) &&
-          !ts.isImportSpecifier(node.parent) &&
+          !ts.isImportClause(node.parent) &&
           !ts.isJsxOpeningLikeElement(node.parent) &&
           !ts.isJsxClosingElement(node.parent)
         ) {

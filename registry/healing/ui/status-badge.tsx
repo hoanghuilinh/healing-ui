@@ -1,6 +1,7 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
-import { BanIcon, CircleXmarkIcon } from "@healing-icons/react"
+import BanIcon from "@healing-icons/react/outline/ban"
+import CircleXmarkIcon from "@healing-icons/react/outline/circle-xmark"
 
 import { asWritten, ONE_LINE } from "@/registry/healing/lib/inline-text"
 import { LabelText } from "@/registry/healing/lib/labels"

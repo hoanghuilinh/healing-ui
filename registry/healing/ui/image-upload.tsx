@@ -1,8 +1,8 @@
 "use client"
 
 import * as React from "react"
-import { CircleWarningIcon } from "@healing-icons/react"
-import { Upload4Icon } from "@healing-icons/react/fill"
+import CircleWarningIcon from "@healing-icons/react/outline/circle-warning"
+import Upload4Icon from "@healing-icons/react/fill/upload-4"
 
 import { FieldOwner } from "@/registry/healing/lib/field-scope"
 import { asWritten } from "@/registry/healing/lib/inline-text"
@@ -69,7 +69,7 @@ function ImageUpload({
   const titleId = `${id}-title`
   const errorId = `${id}-error`
   const uploadId = `${id}-upload`
-  const named = title != null || props["aria-label"] || props["aria-labelledby"]
+  const named = title != null || !!props["aria-label"] || !!props["aria-labelledby"]
   return (
     <div
       // Tiêu đề (hoặc tên tự đặt) là tên của nhóm: nút chỉ ghi Upload, Remove, phải biết là của ảnh nào.

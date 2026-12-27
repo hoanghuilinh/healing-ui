@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { flushSync } from "react-dom"
-import { CircleWarningIcon } from "@healing-icons/react"
+import CircleWarningIcon from "@healing-icons/react/outline/circle-warning"
 
 import { asWritten } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"

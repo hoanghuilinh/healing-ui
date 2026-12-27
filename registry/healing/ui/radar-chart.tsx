@@ -10,6 +10,7 @@ import {
   chartText,
   chartTextWidth,
   niceAxis,
+  rowText,
   type ChartConfig,
   type ChartTextProps,
 } from "@/registry/healing/ui/chart-base"
@@ -113,7 +114,7 @@ function RadarChart({
       0,
       ...data.map((row, i) => {
         const { y } = at(i, 1)
-        const width = (chartTextWidth(String(row[index] ?? "")) * 14) / 12
+        const width = (chartTextWidth(rowText(row[index])) * 14) / 12
         return upright(i) || width <= wrap
           ? 0
           : Math.ceil((y - low) * 84 + 12 * y + (y + 1) * 20 - 32)
@@ -151,7 +152,7 @@ function RadarChart({
             showTooltip
               ? data.map((row, i) => ({
                   id: String(i),
-                  heading: String(row[index] ?? ""),
+                  heading: rowText(row[index]),
                   rows: keys.map((key) => ({
                     label: config[key]?.label ?? key,
                     value: show(row, key),
@@ -249,7 +250,7 @@ function RadarChart({
                     transform: `translate(${(p.x - 1) * 50}%, ${(p.y - 1) * 50}%)`,
                   }}
                 >
-                  {String(row[index] ?? "")}
+                  {rowText(row[index])}
                 </span>
                 {[...keys]
                   .reverse()
@@ -308,7 +309,7 @@ function RadarChart({
           ...keys.map((key) => config[key]?.label ?? key),
         ]}
         rows={data.map((row) => [
-          String(row[index] ?? ""),
+          rowText(row[index]),
           ...keys.map((key) => show(row, key)),
         ])}
       />

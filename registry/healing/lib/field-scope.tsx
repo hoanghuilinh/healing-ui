@@ -96,7 +96,7 @@ function FieldSide({
   const scope = React.useContext(FieldScopeContext)
   const disabled = !!scope?.disabled
   const side = React.useMemo<FieldScope>(
-    () => ({ kind: "side", disabled, addGroup: () => () => {} }),
+    () => ({ kind: "side", disabled, addGroup: () => () => undefined }),
     [disabled]
   )
   if (!scope || (auto && !APART[auto].includes(scope.kind))) return children
@@ -181,20 +181,21 @@ type FieldOwnerProps = FieldAttributes & {
   children: (link: FieldLink) => React.ReactElement
 }
 
+/** Nhãn nằm ở bất cứ đâu trên trang: chỉ biết được bằng cách đọc trang đã vẽ, server không biết. */
+function readLabels(id: string, done: (ids: string) => void) {
+  const button = document.getElementById(id)
+  if (!(button instanceof HTMLButtonElement) || !button.labels.length) return
+  const ids = Array.from(
+    button.labels,
+    (found, index) => (found.id ||= `${id}-label-${index}`)
+  )
+  done(ids.join(" "))
+}
+
 /** id của các thẻ label trỏ tới một nút: trình duyệt lấy chữ của nhãn làm tên nút, mất chữ trên nút tức là giá trị đang chọn. */
 function useNativeLabel(id: string) {
   const [label, setLabel] = React.useState<string>()
-  React.useLayoutEffect(() => {
-    const button = document.getElementById(id)
-    if (!(button instanceof HTMLButtonElement) || !button.labels.length) return
-    const ids = Array.from(
-      button.labels,
-      (found, index) => (found.id ||= `${id}-label-${index}`)
-    )
-    // Nhãn nằm ở bất cứ đâu trên trang: chỉ biết được bằng cách đọc trang đã vẽ, server không biết.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setLabel(ids.join(" "))
-  }, [id])
+  React.useLayoutEffect(() => readLabels(id, setLabel), [id])
   return label
 }
 
@@ -278,7 +279,7 @@ function FieldOwner({
   return (
     <FieldPrimitive.Control
       {...given}
-      ref={ref as React.Ref<HTMLElement>}
+      ref={ref}
       value={value === undefined ? undefined : value || draft}
       name={name}
       required={required}
@@ -347,9 +348,7 @@ function Linked({
     "aria-describedby": control["aria-describedby"],
     "aria-invalid": control["aria-invalid"],
   }
-  // children là hàm vẽ: ref chỉ được gắn vào thẻ và đọc trong sự kiện, không đọc lúc vẽ.
-  // eslint-disable-next-line react-hooks/refs
-  return children({
+  const link: FieldLink = {
     linked: true,
     disabled,
     invalid: !!names["aria-invalid"],
@@ -416,7 +415,15 @@ function Linked({
           } as React.KeyboardEvent<HTMLInputElement>)
       },
     },
-  })
+  }
+  return <Draw link={link}>{children}</Draw>
+}
+
+function Draw({
+  link,
+  children,
+}: Pick<FieldOwnerProps, "children"> & { link: FieldLink }) {
+  return children(link)
 }
 
 export {

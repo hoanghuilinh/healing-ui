@@ -2,7 +2,9 @@
 
 import * as React from "react"
 import { flushSync } from "react-dom"
-import { BoltIcon, ChevronDownIcon, Paperclip2Icon } from "@healing-icons/react"
+import BoltIcon from "@healing-icons/react/outline/bolt"
+import ChevronDownIcon from "@healing-icons/react/outline/chevron-down"
+import Paperclip2Icon from "@healing-icons/react/outline/paperclip-2"
 
 import {
   pickFiles,

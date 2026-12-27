@@ -1,7 +1,8 @@
 "use client"
 
 import type { ReactNode } from "react"
-import { ChevronDownIcon, MagnifierIcon } from "@healing-icons/react"
+import ChevronDownIcon from "@healing-icons/react/outline/chevron-down"
+import MagnifierIcon from "@healing-icons/react/outline/magnifier"
 
 import {
   ACCOUNT_MENU,

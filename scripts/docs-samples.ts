@@ -59,7 +59,7 @@ function samples(page: string): Sample[] {
 /** JSON, CSS và lệnh cài không phải đoạn code TypeScript. */
 const isCode = (s: Sample) => /^\s*(import|<|"use client"|export|const|function)/m.test(s.code) && !/^\s*@import|^\s*\{\s*$/.test(s.code)
 
-const shown = [...pages("src/app/docs"), "src/app/typeset/page.tsx"]
+const shown = [...pages("src/app/(site)/docs"), "src/app/(site)/typeset/page.tsx"]
   .filter((p) => only.length === 0 || only.some((slug) => p.includes(`/${slug}/`)))
   .flatMap(samples)
   .filter(isCode)
@@ -82,7 +82,7 @@ const created = Object.keys(FONTS).flatMap((font) =>
 )
 
 /** Mã của từng ví dụ, rút từ trang docs và các tệp demo: phần người đọc mở ra bằng nút "Xem mã". */
-const examples = (await docsExamples(only)).map(({ slug, id, code }): Sample => ({ page: `src/app/docs/components/${slug}/page.tsx`, name: `ví dụ ${id}`, line: 1, code }))
+const examples = (await docsExamples(only)).map(({ slug, id, code }): Sample => ({ page: `src/app/(site)/docs/components/${slug}/page.tsx`, name: `ví dụ ${id}`, line: 1, code }))
 
 // Đoạn sai cố ý, lần nào cũng kiểm kèm: công cụ không báo đúng lỗi thì chính công cụ hỏng.
 const BUTTON = 'import { Button } from "@/components/ui/button"\n\n'
@@ -127,6 +127,8 @@ const options: ts.CompilerOptions = {
     "@/components/ui/*": ["./registry/healing/ui/*"],
     "@/lib/*": ["./registry/healing/lib/*"],
     "@/registry/*": ["./registry/*"],
+    // Thư viện mẫu có dùng mà dự án không cài.
+    "@tanstack/react-virtual": ["./scripts/lib/docs/react-virtual.d.ts"],
   },
 }
 
@@ -135,7 +137,7 @@ const asStatements = (lines: string[]) => lines.join("\n").replace(/^(?=<[A-Za-z
 /** export {}: đoạn không có import vẫn là một module, tên trong đoạn này không lẫn sang đoạn khác. */
 const asModule = (lines: string[]) => `${asStatements(lines)}\nexport {}\n`
 
-const style = await prettier.resolveConfig(path.join(ROOT, "src/app/page.tsx"))
+const style = await prettier.resolveConfig(path.join(ROOT, "src/app/(site)/page.tsx"))
 /** Đoạn sau khi định dạng, từng tệp một; dấu chấm phẩy trước JSX chỉ để đọc được, không hiện cho người xem. */
 async function formatted(sample: Sample) {
   const parts = await Promise.all(split(sample).map((part) => prettier.format(asStatements(part.lines), { ...style, filepath: part.file })))
@@ -145,7 +147,7 @@ async function formatted(sample: Sample) {
 const files = new Map<string, { sample: Sample; line: number; text: string }>()
 all.forEach((sample, i) => {
   for (const part of split(sample))
-    files.set(path.join(ROOT, `src/app/docs/__sample-${i}`, part.file), { sample, line: part.line, text: asModule(part.lines) })
+    files.set(path.join(ROOT, `src/app/(site)/docs/__sample-${i}`, part.file), { sample, line: part.line, text: asModule(part.lines) })
 })
 
 const host = ts.createCompilerHost(options)

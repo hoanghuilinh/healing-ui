@@ -25,7 +25,6 @@ import {
   HALO,
   MARGIN,
   rowNumber,
-  rowText,
   SideTick,
   TICK,
   useSeries,
@@ -36,6 +35,7 @@ import {
 import { ChartTooltip, ChartTooltipContent } from "@/registry/healing/ui/chart"
 import {
   chartColor,
+  rowText,
   useChartText,
   niceAxis,
 } from "@/registry/healing/ui/chart-base"
@@ -254,7 +254,7 @@ function BarChart(props: BarChartProps) {
       slot="bar-chart"
     >
       <RechartsBarChart
-        data={data as Datum[]}
+        data={data}
         // Figma "horizontal" là cột nằm ngang; Recharts gọi là layout="vertical".
         layout={horizontal ? "vertical" : "horizontal"}
         margin={

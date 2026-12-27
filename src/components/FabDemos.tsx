@@ -1,6 +1,7 @@
 "use client"
 
-import { PencilIcon, PlusIcon } from "@healing-icons/react"
+import PencilIcon from "@healing-icons/react/outline/pencil"
+import PlusIcon from "@healing-icons/react/outline/plus"
 
 import { Fab } from "@/registry/healing/ui/fab"
 

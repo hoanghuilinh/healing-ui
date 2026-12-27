@@ -3,7 +3,10 @@
 import * as React from "react"
 import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
-import { ArrowLeftIcon, ArrowRightIcon, DoubleChevronLeftIcon, DoubleChevronRightIcon } from "@healing-icons/react"
+import ArrowLeftIcon from "@healing-icons/react/outline/arrow-left"
+import ArrowRightIcon from "@healing-icons/react/outline/arrow-right"
+import DoubleChevronLeftIcon from "@healing-icons/react/outline/double-chevron-left"
+import DoubleChevronRightIcon from "@healing-icons/react/outline/double-chevron-right"
 
 import {
   asWritten,

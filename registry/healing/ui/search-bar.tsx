@@ -2,8 +2,10 @@
 
 import * as React from "react"
 import { Input as InputPrimitive } from "@base-ui/react/input"
-import { ArrowLeftIcon, MagnifierIcon, MicrophoneIcon } from "@healing-icons/react"
-import { CircleXmarkIcon } from "@healing-icons/react/fill"
+import ArrowLeftIcon from "@healing-icons/react/outline/arrow-left"
+import MagnifierIcon from "@healing-icons/react/outline/magnifier"
+import MicrophoneIcon from "@healing-icons/react/outline/microphone"
+import CircleXmarkIcon from "@healing-icons/react/fill/circle-xmark"
 
 import { FieldSide, useFieldDisabled } from "@/registry/healing/lib/field-scope"
 import { useLabels } from "@/registry/healing/lib/labels"
@@ -121,7 +123,7 @@ function SearchBar({
         className
       )}
       onBlur={(e) => {
-        if (!rootRef.current?.contains(e.relatedTarget as Node | null)) setActive(false)
+        if (!rootRef.current?.contains(e.relatedTarget)) setActive(false)
       }}
     >
       <div data-slot="search-bar-field" className={cn("flex min-w-0 flex-1 items-center bg-tertiary text-fg-quaternary forced-edge", disabled && "opacity-50", FIELD[platform])}>

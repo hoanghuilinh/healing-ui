@@ -1,9 +1,7 @@
 import * as React from "react"
-import {
-  PhoneIcon,
-  PhoneSlashIcon,
-  PhoneVolumeIcon,
-} from "@healing-icons/react"
+import PhoneIcon from "@healing-icons/react/outline/phone"
+import PhoneSlashIcon from "@healing-icons/react/outline/phone-slash"
+import PhoneVolumeIcon from "@healing-icons/react/outline/phone-volume"
 
 import type { Preview } from "@/registry/healing/blocks/chat-01/components/conversations"
 import { OWN_NAME } from "@/registry/healing/lib/inline-text"
