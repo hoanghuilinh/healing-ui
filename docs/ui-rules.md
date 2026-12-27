@@ -64,7 +64,7 @@ Figma là chuẩn cho tên component, property, giá trị (AI Guide spec 6 mụ
 - Vùng chạm tối thiểu 24x24px (khuyến nghị 44x44px trên cảm ứng). Hình nhỏ hơn thì mở rộng vùng bấm bằng lớp `after`, riêng màn cảm ứng rộng thêm bằng `pointer-coarse:after:` (mẫu: Message action, Help icon); hai vùng cạnh nhau không đè lên nhau.
 - Tiêu đề trong docs không nhảy cấp. Khung code, bảng cuộn được thì có `tabIndex={0}`.
 - Tôn trọng `prefers-reduced-motion`. Trong JavaScript dùng `smoothScroll()`, `reducedMotion()`, `useReducedMotion()` của `lib/media-query`, không tự gọi `matchMedia` hay viết `behavior: "smooth"` (check:rules chặn).
-- Component nhập liệu nhiều phần dùng `lib/field-scope` (25/12/2026): `FieldOwner` cho component giữ giá trị (nút mở lịch, bảng màu), `FieldSide` cho ô gõ, `FieldPart` cho phần có tên riêng, `useFieldDisabled` để khoá theo Field và FieldSet. Component mới thêm một ô vào `src/app/review/field-controls/cases.tsx` và một dòng vào `tests/field-controls.spec.ts`: test tự kiểm tên, gợi ý, bấm nhãn, giá trị gửi, khoá, lỗi, bắt buộc.
+- Component nhập liệu nhiều phần dùng `lib/field-scope` (25/12/2026): `FieldOwner` cho component giữ giá trị (nút mở lịch, bảng màu), `FieldSide` cho ô gõ, `FieldPart` cho phần có tên riêng, `useFieldDisabled` để khoá theo Field và FieldSet. Component mới thêm một ô vào `src/app/(site)/review/field-controls/cases.tsx` và một dòng vào `tests/field-controls.spec.ts`: test tự kiểm tên, gợi ý, bấm nhãn, giá trị gửi, khoá, lỗi, bắt buộc.
 - `aria-label`, `aria-describedby` đặt lên component phải tới phần người dùng chạm vào, không nằm ở `div` bọc ngoài (TypeScript không báo).
 - Đọc phần tử người dùng đưa vào (`render`, `icon`, `control`) thì qua `lib/element` (25/12/2026): `toElement`, `withDefaults`, `isLinkElement`. Phần tử tạo ở Server Component có lúc nằm trong vỏ "lazy", gọi thẳng `isValidElement`, `cloneElement` là sai tuỳ lần build (check:rules chặn). `React.Children.map`, `forEach`, `toArray` đã tự mở vỏ.
 - Nút mà chữ trên nút là giá trị (ngày, màu): tên đọc gồm cả nhãn và giá trị. Thẻ label hoặc `aria-label` trên nút thay mất chữ của nút.
@@ -199,7 +199,7 @@ Component nhận `disabled` thì phải trông khoá, và trỏ hay nhấn vào 
 - Dòng khoá trong menu, danh sách: chuột trỏ vào không có nền, mũi tên tới thì vẫn có nền để biết đang đứng ở đâu. Không dùng `pointer-events-none`: mất con trỏ `not-allowed` và mất chỗ nói lý do khoá.
 - Con trỏ là `not-allowed` trên cả mặt khung khoá, không chỉ trên ô nhập: icon, chữ đặt cạnh ô (addon) cũng phải theo, kể cả khi chỉ ô bên trong bị khoá.
 - `text-disabled` trùng màu `text-quaternary` ở giao diện sáng: chỉ đổi màu chữ thì không ai thấy là khoá.
-- Component mới nhận `disabled` thì thêm một ca vào `src/app/review/locked/cases.tsx`. `tests/locked.spec.ts` tự so bản khoá với bản thường: trông khác, trỏ, nhấn, giữ ngón tay không đổi, đang giữ focus hay nằm trong Toolbar vẫn trông như đã khoá, không chữ nào mờ hai lần, không chỗ nào trong khung còn con trỏ bàn tay hay gõ chữ.
+- Component mới nhận `disabled` thì thêm một ca vào `src/app/(site)/review/locked/cases.tsx`. `tests/locked.spec.ts` tự so bản khoá với bản thường: trông khác, trỏ, nhấn, giữ ngón tay không đổi, đang giữ focus hay nằm trong Toolbar vẫn trông như đã khoá, không chữ nào mờ hai lần, không chỗ nào trong khung còn con trỏ bàn tay hay gõ chữ.
 
 ## B15. Thanh cố định, hàng cuộn, khung ứng dụng (26/12/2026, Claude tự duyệt theo A13)
 
@@ -251,3 +251,12 @@ Mã viết theo chiều đọc ngay từ đầu, không nhờ lệnh cài chuy�
 - **ESLint nghiêm**: create-t3-app chạy `recommendedTypeChecked` và `stylisticTypeChecked` ngay trong `next build`. `eslint.config.mjs` áp đúng bộ đó cho `registry/healing`, nên `pnpm lint` báo trước.
 - Không ghi chú tắt luật ESLint trong registry, trừ `react-hooks/exhaustive-deps`: dự án không có plugin của luật đó thì chính dòng ghi chú thành lỗi. Ảnh do nơi dùng đưa vào thì bọc `<img>` trong `<picture className="contents">` thay cho tắt `@next/next/no-img-element`.
 - Đổi cách cài, thêm gói hay đổi cách import thì cài thử lại vào cả bốn mẫu: create-next-app, create-t3-app (Next 15, webpack), create-vite, create-react-router. Build cả với block, vì trang của block chạy phía máy chủ.
+
+## B19. Website nhẹ (27/12/2026, Claude tự duyệt theo A13)
+
+- **Next gom mã phía trình duyệt theo route.** Một route nhập 460 block thì mở block nào cũng tải mã của cả 460 (4 MB, gần 1 MB khi nén); `import()` và `next/dynamic` trong Server Component không tách được (đo với Next 16.4.6 và 16.5.3). Vì vậy mỗi block một route, sinh bởi `scripts/block-views.ts`: build lâu thêm 8 giây, trang xem còn 135 đến 558 kB nén, một nửa số trang dưới 204 kB (hai trang nặng nhất là dashboard có Recharts).
+- **Layout gốc và `src/app/not-found.tsx` có mặt trong mọi trang.** Ở đó chỉ để HTML tĩnh: thanh trên đặt trong trang 404 làm trang xem block nặng thêm 40 đến 120 kB. Khung của website nằm ở layout của nhóm `(site)`.
+- **Thứ chỉ cần khi bấm thì tải lúc bấm**: mã nguồn của block, danh sách mục của ô tìm. Bắt đầu tải từ lúc rê hoặc focus vào nút. Đủ ba trạng thái đang tải, hỏng, thử lại; nút Thử lại biến mất thì focus ở lại trong khung.
+- **Không bọc `<Suspense>` từng mục của một trang tĩnh dài** để chia nhỏ việc: React đưa các phần lớn xuống cuối HTML rồi dùng script dời về chỗ. Trang Hero (44 khung) nghẽn từ 2 giây thành 10 đến 12 giây ở máy điện thoại giả lập, và tắt JavaScript thì trang trống.
+- **Không hỏi `contentDocument` của iframe `loading="lazy"` chưa tải**: trình duyệt dựng ngay một trang trắng cho nó. Chờ khung tới gần màn hình (`IntersectionObserver`) hoặc sự kiện `load`.
+- Đo bằng Lighthouse trên bản production, máy rảnh, ít nhất ba lần. Trang nhóm nặng nhất (Hero) đạt 72, 73 điểm ở cấu hình điện thoại (trước là 48 đến 51), 100 ở máy tính.

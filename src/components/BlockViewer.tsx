@@ -44,31 +44,34 @@ function useFittedFrame(rtl: boolean) {
   const observer = React.useRef<ResizeObserver>(null)
   const watch = React.useCallback(() => {
     const frame = ref.current
-    const block = frame?.contentDocument?.getElementById("block")
+    const page = frame?.contentDocument
+    const block = page?.getElementById("block")
     observer.current?.disconnect()
-    if (!frame || !block) return
+    if (!frame || !page || !block) return
+    // Đổi thẳng trong khung, không tải lại: block giữ nguyên chỗ đang xem, nút Quay lại của trình duyệt không thêm bước.
+    if (rtl) page.documentElement.setAttribute("dir", "rtl")
+    else page.documentElement.removeAttribute("dir")
     observer.current = new ResizeObserver(() => fitFrame(frame))
     observer.current.observe(block)
-  }, [])
-  React.useEffect(() => {
-    // Iframe có thể tải xong trước khi React gắn onLoad.
-    watch()
-    return () => observer.current?.disconnect()
-  }, [watch])
-  // Đổi thẳng trong khung, không tải lại: block giữ nguyên chỗ đang xem, nút Quay lại của trình duyệt không thêm bước.
-  const turn = React.useCallback(() => {
-    const page = ref.current?.contentDocument?.documentElement
-    if (rtl) page?.setAttribute("dir", "rtl")
-    else page?.removeAttribute("dir")
   }, [rtl])
-  React.useEffect(turn, [turn])
-  return {
-    ref,
-    onLoad: () => {
-      turn()
-      watch()
-    },
-  }
+  React.useEffect(() => {
+    // Iframe có thể tải xong trước khi React gắn onLoad. Chỉ hỏi khi khung tới gần màn hình: hỏi contentDocument của khung chưa tải
+    // (loading="lazy") thì trình duyệt phải dựng ngay một trang trắng, trang Hero có tới 44 khung.
+    const near = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return
+        near.disconnect()
+        watch()
+      },
+      { rootMargin: "1000px 0px" }
+    )
+    if (ref.current) near.observe(ref.current)
+    return () => {
+      near.disconnect()
+      observer.current?.disconnect()
+    }
+  }, [watch])
+  return { ref, onLoad: watch }
 }
 
 type BlockViewerProps = {

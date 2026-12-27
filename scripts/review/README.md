@@ -9,7 +9,7 @@ Mỗi component có một file mô tả hàng `scripts/review/<tên>.json`, dùn
 
 ## Các bước (Claude làm)
 
-1. Viết `scripts/review/<tên>.json` và trang `src/app/review/<tên>/page.tsx` dựng các hàng từ file đó (xem `review/badge`).
+1. Viết `scripts/review/<tên>.json` và trang `src/app/(site)/review/<tên>/page.tsx` dựng các hàng từ file đó (xem `review/badge`).
 2. Figma: `pnpm review:figma <tên>` in đoạn mã; chạy bằng `use_figma`. Kết quả trả về id từng hàng. Set lớn hay báo hết 60 giây dù đã chạy xong: đừng chạy lại, lấy id bằng `pnpm review:figma <tên> --read`.
 3. Chụp từng hàng bằng `get_screenshot` (cỡ gốc), tải về `review-out/<tên>/f/<id>.png`. Xoá khung tạm sau khi chụp: `pnpm review:figma <tên> --remove`.
 4. `pnpm build`, rồi `pnpm review:shots <tên>`: ảnh code vào `review-out/<tên>/c/`.

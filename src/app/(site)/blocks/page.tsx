@@ -9,7 +9,7 @@ import { cn } from "@/registry/healing/lib/utils"
 export const metadata: Metadata = { title: "Blocks" }
 
 // Mục lục Blocks (CLAUDE.md A10 giai đoạn 5, A12): chọn nhóm rồi sang /blocks/<nhóm> xem từng block.
-// Không xếp mọi block vào một trang: gần 400 khung xem và mã nguồn làm trang quá nặng.
+// Không xếp mọi block vào một trang: 460 khung xem làm trang quá nặng.
 export default function BlocksPage() {
   return (
     <div className={cn(CONTAINER, "flex flex-col gap-6xl py-6xl")}>

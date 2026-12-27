@@ -63,13 +63,13 @@ git clone https://github.com/hoanghuilinh/healing-ui.git
 cd healing-ui && pnpm install && pnpm dev
 ```
 
-Rồi mở http://localhost:3000.
+Rồi mở http://localhost:3000. Muốn xem tab Mã ở trang Blocks thì chạy thêm `pnpm registry:build` một lần.
 
 | Thư mục | Nội dung |
 | --- | --- |
 | `registry/healing/ui`, `registry/healing/blocks` | Component và block, chính là mã được cài vào dự án của bạn |
 | `registry/healing/lib`, `registry/healing/tokens` | Hàm dùng chung; token CSS sinh từ `tokens/*.json` |
-| `src/app/docs` | Trang docs |
+| `src/app/(site)` | Các trang của website: docs, blocks, charts |
 | `tests` | Test hành vi, trợ năng, ảnh so (Playwright) |
 | `scripts` | Sinh token, bản Markdown của docs, kiểm quy tắc |
 

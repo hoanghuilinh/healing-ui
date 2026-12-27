@@ -677,3 +677,6 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **Một dự án mới chưa đại diện cho mọi dự án.** Cài vào create-next-app xanh hết, vào create-t3-app thì `next build` dừng hai lần: ESLint nghiêm chạy trong build, và webpack không nhận gói icon nhập chung. Lần cài thử với một nút cũng chưa đủ: block chạy phía máy chủ mới lộ lỗi thứ hai.
 - **Ghi chú tắt luật ESLint là lỗi ở dự án không có luật đó.** Sửa mã cho hết báo, đừng tắt.
 - **Phép phá không ai bắt được có khi là mã thừa.** Hai lớp cùng chặn một việc thì phá lớp này, lớp kia che. Bỏ một lớp rồi phá lại mới biết test có giữ việc đó không.
+- **Cách làm nghe hợp lý vẫn phải đo.** Bọc `<Suspense>` từng khung để trang bớt khựng: số đo tăng năm lần, vì React dời phần lớn xuống cuối HTML. Bỏ ngay.
+- **Trang 404 nằm trong mọi trang.** Đặt thanh trên vào `not-found.tsx` thì trang nào cũng tải lại đúng phần mã vừa tách ra. Test đếm mã tải về bắt được, mắt nhìn thì không.
+- **Một lần đo không phải là số đo.** Trang chủ ra 54 điểm khi máy đang bận, đo lại lúc rảnh thì 91, 92.

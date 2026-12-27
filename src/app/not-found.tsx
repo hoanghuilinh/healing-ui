@@ -1,44 +1,48 @@
+/* eslint-disable @next/next/no-html-link-for-pages */
 import type { Metadata } from "next"
-import Link from "next/link"
 
-import { SiteFrame } from "@/components/SiteFrame"
-import { CONTAINER } from "@/lib/site"
+import { CONTAINER, SITE_NAME } from "@/lib/site"
 import { cn } from "@/registry/healing/lib/utils"
 import { buttonVariants } from "@/registry/healing/ui/button-variants"
 
 export const metadata: Metadata = { title: "Không tìm thấy trang" }
 
-// Đường dẫn không có thật. Next chỉ đọc tệp này ở gốc src/app, ngoài nhóm (site), nên trang tự gọi khung của website.
+// Trang cho đường dẫn không có thật. Next kèm nội dung tệp này vào mọi trang (phòng khi trang gọi notFound), nên ở đây chỉ có HTML và
+// link thường: dùng SiteHeader, next/link hay next/image thì trang nào, kể cả trang xem block, cũng phải tải mã của chúng.
 export default function NotFound() {
   return (
-    <SiteFrame>
+    <main id="main" data-site="" className="outline-none">
       <div
-        className={cn(CONTAINER, "flex flex-col items-start gap-3xl py-7xl")}
+        className={cn(CONTAINER, "flex flex-col items-start gap-6xl py-7xl")}
       >
+        <a href="/" className="flex items-center gap-md font-semibold">
+          <picture className="contents">
+            <img src="/logo.svg" alt="" width={24} height={24} />
+          </picture>
+          {SITE_NAME}
+        </a>
         <div className="flex flex-col gap-md">
           <h1 className="text-display-sm font-semibold">
             Không tìm thấy trang
           </h1>
           <p className="max-w-(--paragraph-max-width) text-tertiary">
             Đường dẫn này không có trên website: trang đã đổi tên hoặc link bị
-            thiếu chữ. Bạn thử ô tìm ở thanh trên, hoặc mở một trang dưới đây.
+            thiếu chữ. Mở một trang dưới đây rồi tìm tiếp bằng ô tìm ở thanh
+            trên.
           </p>
         </div>
         <div className="flex flex-wrap gap-md">
-          <Link href="/docs" className={buttonVariants()}>
+          <a href="/docs" className={buttonVariants()}>
             Xem tài liệu
-          </Link>
-          <Link
+          </a>
+          <a
             href="/blocks"
             className={buttonVariants({ hierarchy: "secondary" })}
           >
             Xem blocks
-          </Link>
-          <Link href="/" className={buttonVariants({ hierarchy: "tertiary" })}>
-            Về trang chủ
-          </Link>
+          </a>
         </div>
       </div>
-    </SiteFrame>
+    </main>
   )
 }

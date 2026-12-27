@@ -1,5 +1,11 @@
 import { readFileSync } from "node:fs"
-import { expect, test, type Locator, type Page } from "@playwright/test"
+import {
+  expect,
+  test,
+  type Locator,
+  type Page,
+  type Response,
+} from "@playwright/test"
 
 import { BLOCK_GROUPS, BLOCK_VIEW_PAGES, BLOCKS } from "../src/lib/blocks"
 import { openPanel } from "./open-panel"
@@ -42,7 +48,12 @@ test("blocks: mỗi trang xem block có đúng một main, có nội dung ngay t
   for (let i = 0; i < BLOCK_VIEW_PAGES.length; i += 20) {
     await Promise.all(
       BLOCK_VIEW_PAGES.slice(i, i + 20).map(async (path) => {
-        const html = await (await request.get(path)).text()
+        const response = await request.get(path)
+        if (response.status() !== 200) {
+          wrong.push(`${path}: ${response.status()}`)
+          return
+        }
+        const html = await response.text()
         const body = html.replace(/<script[\s\S]*?<\/script>/g, "")
         const mains = body.match(/<main\b/g)?.length ?? 0
         if (mains !== 1) wrong.push(`${path}: ${mains} main`)
@@ -106,6 +117,80 @@ test("blocks: khung xem đổi bề ngang iframe, tab Mã hiện mã từng file
   ).toBeVisible()
 })
 
+// Nhóm Hero có 2 MB mã: kèm sẵn vào trang thì máy tính bảng, điện thoại phải đọc hết dù không ai mở tab Mã.
+test("blocks: trang nhóm không kèm mã, tab Mã tải khi mở, hỏng thì thử lại được", async ({
+  page,
+}) => {
+  const html = await (await page.request.get("/blocks/log-in")).text()
+  expect(html).toContain("log-in-01")
+  expect(html).not.toContain("export default function")
+
+  let broken = true
+  let loads = 0
+  await page.route("**/r/log-in-01.json", async (route) => {
+    loads++
+    if (broken) await route.abort()
+    else await route.continue()
+  })
+  await page.goto("/blocks/log-in")
+  await page.waitForLoadState("networkidle")
+  expect(loads).toBe(0)
+  const viewer = page.locator("[data-block=log-in-01]")
+  await viewer.getByRole("tab", { name: "Mã" }).click()
+  const panel = viewer.getByRole("tabpanel", { name: "Mã" })
+  await expect(panel.getByRole("status").first()).toHaveText(
+    /^Không tải được mã của block này\./
+  )
+  const again = panel.getByRole("button", { name: "Thử lại" })
+  // Hỏng lần nữa: nút còn nguyên, vẫn đang focus để bấm tiếp.
+  await again.focus()
+  await page.keyboard.press("Enter")
+  await expect.poll(() => loads).toBeGreaterThan(1)
+  await expect(again).toBeFocused()
+
+  broken = false
+  await page.keyboard.press("Enter")
+  await expect(panel.locator("pre")).toContainText(
+    "export default function Page()"
+  )
+  // Nút đã đi: focus ở lại trong khung mã, Tab kế là tệp đầu.
+  await expect(again).toHaveCount(0)
+  await page.keyboard.press("Tab")
+  await expect(panel.getByRole("button", { name: "page.tsx" })).toBeFocused()
+
+  // Mở lại tab không tải lần nữa.
+  const before = loads
+  await viewer.getByRole("tab", { name: "Xem trước" }).click()
+  await viewer.getByRole("tab", { name: "Mã" }).click()
+  await expect(panel.locator("pre")).toBeVisible()
+  expect(loads).toBe(before)
+})
+
+// Mỗi block một route (scripts/block-views.ts). Gộp mọi block vào một route thì mở block nào cũng tải mã của cả 460.
+test("blocks: trang xem một block không tải mã của block khác, không tải thanh trên của website", async ({
+  page,
+}) => {
+  const code = async (path: string, ...words: string[]) => {
+    const files: Promise<string>[] = []
+    const keep = (response: Response) => {
+      if (response.request().resourceType() === "script")
+        files.push(response.text())
+    }
+    page.on("response", keep)
+    await page.goto(path)
+    await page.waitForLoadState("networkidle")
+    page.off("response", keep)
+    const all = (await Promise.all(files)).join("\n")
+    return words.filter((word) => all.includes(word))
+  }
+  // Chữ chỉ có trong mã của hộp chat, trong ô tìm của website.
+  const chat = "conversation-item"
+  const search = "Tên component hoặc tên khác"
+  expect(await code("/view/chat-01", chat, search)).toEqual([chat])
+  expect(await code("/view/log-in-01", chat, search)).toEqual([])
+  expect(await code("/blocks", chat, search)).toEqual([search])
+})
+
 test("blocks: khung xem cao theo block thấp, block cả màn hình giữ 900", async ({
   page,
 }) => {
@@ -129,6 +214,56 @@ test("blocks: khung xem cao theo block thấp, block cả màn hình giữ 900",
     .poll(async () => (await frame("log-in-01").contentFrame().getByRole("main").count()))
     .toBe(1)
   await expect.poll(() => height("log-in-01")).toBe(900)
+})
+
+// Mạng chậm: khung đầu tải xong trước khi React gắn onLoad thì sự kiện load đã qua. Hỏi contentDocument của khung chưa tải thì trình
+// duyệt phải dựng ngay một trang trắng cho nó: trang có 44 khung khựng thêm nửa giây trên điện thoại.
+test("blocks: khung tải xong trước khi trang chạy mã vẫn co theo block, khung ở xa chưa bị hỏi tới", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 800, height: 800 })
+  await page.addInitScript(() => {
+    if (window !== window.top) return
+    const asked: string[] = []
+    Object.assign(window, { asked })
+    const frame = HTMLIFrameElement.prototype
+    const own = Object.getOwnPropertyDescriptor(frame, "contentDocument")!
+    Object.defineProperty(frame, "contentDocument", {
+      ...own,
+      get(this: HTMLIFrameElement) {
+        asked.push(this.getAttribute("src")!)
+        return own.get!.call(this)
+      },
+    })
+  })
+  let run = () => {}
+  const ready = new Promise<void>((resolve) => (run = resolve))
+  await page.route("**/_next/static/**/*.js", async (route) => {
+    if (route.request().frame() === page.mainFrame()) await ready
+    await route.continue()
+  })
+  await page.goto("/blocks/inline-cta", { waitUntil: "commit" })
+  const inside = () =>
+    page.frames().find((frame) => frame.url().endsWith("/view/inline-cta-01"))
+  await expect.poll(() => Boolean(inside())).toBe(true)
+  await inside()!.waitForLoadState("load")
+  const viewers = page.locator("[data-slot=block-viewer]")
+  const frame = viewers.first().locator("iframe")
+  const height = async () => Math.round((await frame.boundingBox())!.height)
+  expect(await height()).toBe(900)
+
+  run()
+  const block = Math.ceil(
+    (await inside()!.locator("#block").boundingBox())!.height
+  )
+  expect(block).toBeLessThan(900)
+  await expect.poll(height).toBe(block)
+  const last = await viewers.last().getAttribute("data-block")
+  const asked = await page.evaluate(
+    () => (window as unknown as { asked: string[] }).asked
+  )
+  expect(asked).toContain("/view/inline-cta-01")
+  expect(asked).not.toContain(`/view/${last}`)
 })
 
 test("block log-in-01: số đo Figma, đổi tab Sign up, Log in", async ({

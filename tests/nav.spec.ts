@@ -31,6 +31,20 @@ test("đường dẫn cũ của trang component chuyển sang /docs/components/<
   await expect(page).toHaveURL(/\/docs\/components\/badge$/)
 })
 
+test("đường dẫn không có thật: trang 404 tiếng Việt, dẫn về các trang chính", async ({
+  page,
+}) => {
+  for (const path of ["/khong-co", "/docs/components/khong-co", "/blocks/khong-co", "/view/khong-co"]) {
+    const response = await page.goto(path)
+    expect(response!.status(), path).toBe(404)
+    await expect(page, path).toHaveTitle(/^Không tìm thấy trang/)
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Không tìm thấy trang")
+    await expect(page.getByRole("main")).toHaveCount(1)
+  }
+  await page.getByRole("main").getByRole("link", { name: "Xem tài liệu" }).click()
+  await expect(page).toHaveURL(/\/docs$/)
+})
+
 // Từ 22/12/2026 mọi component trong bảng mapping đều có trang: không mục nào còn là chữ "Coming soon".
 test("mọi component trong sidebar là link tới trang", async ({ page }) => {
   await page.goto("/docs/components")

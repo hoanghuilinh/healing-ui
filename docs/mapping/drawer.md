@@ -74,7 +74,7 @@ Claude tự duyệt theo A13. Figma Bottom sheet 18103:549, Bottom sheet with ov
 - Màn thấp (điện thoại nằm ngang) luôn giữ 256 px cho nội dung: chân khi đó nằm sau bàn phím nhưng ô đang gõ vẫn thấy đủ.
 - Trên màn hình chạm Base UI chặn hành vi mặc định của lần chạm vào ô chữ rồi tự focus, nên Combobox (mở bằng `mousedown`) không mở; Drawer phát lại `mousedown` để chạm một lần là mở.
 - Dialog chưa có phần này (Base UI chỉ cung cấp cho Drawer): form dài trên điện thoại nên dùng Drawer.
-- Chỗ tham khảo: trang thử `src/app/review/drawer-keyboard`, test `tests/drawer-keyboard.spec.ts` (bàn phím giả bằng `visualViewport`).
+- Chỗ tham khảo: trang thử `src/app/(site)/review/drawer-keyboard`, test `tests/drawer-keyboard.spec.ts` (bàn phím giả bằng `visualViewport`).
 
 ## Kéo bằng ngón tay (24/12/2026)
 
