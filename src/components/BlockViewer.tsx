@@ -4,7 +4,7 @@ import * as React from "react"
 import ArrowUpRightIcon from "@healing-icons/react/outline/arrow-up-right"
 import FlipHorizontalIcon from "@healing-icons/react/outline/flip-horizontal"
 
-import { CodeBlock } from "@/components/DocSection"
+import { BlockCode, readBlock } from "@/components/BlockCode"
 import type { Block } from "@/lib/blocks"
 import { cn } from "@/registry/healing/lib/utils"
 import { Link } from "@/registry/healing/ui/link"
@@ -13,7 +13,7 @@ import { Toggle } from "@/registry/healing/ui/toggle"
 import { ToggleGroup, ToggleGroupItem } from "@/registry/healing/ui/toggle-group"
 
 // Khung xem một block như shadcn Blocks: tab Xem trước (iframe /view/<tên>, đổi bề ngang Desktop, Tablet, Mobile, đổi chiều chữ)
-// và Mã (từng file của block); lệnh cài ở dưới (PackageCommand do trang truyền vào).
+// và Mã (từng tệp của block, tải khi mở); lệnh cài ở dưới (PackageCommand do trang truyền vào).
 
 const VIEWPORTS = {
   desktop: { label: "Desktop", width: "100%" },
@@ -21,8 +21,6 @@ const VIEWPORTS = {
   mobile: { label: "Mobile", width: "393px" },
 } as const
 type Viewport = keyof typeof VIEWPORTS
-
-export type BlockFile = { path: string; code: string }
 
 const FRAME_MIN = 320
 const FRAME_MAX = 900
@@ -75,16 +73,13 @@ function useFittedFrame(rtl: boolean) {
 
 type BlockViewerProps = {
   block: Block
-  files: readonly BlockFile[]
   /** Chiều cao block ở cỡ Desktop, đo sẵn (pnpm blocks:heights): khung đúng cỡ ngay từ đầu. Không có: 900. */
   height?: number
   install: React.ReactNode
 }
 
-export function BlockViewer({ block, files, height = FRAME_MAX, install }: BlockViewerProps) {
+export function BlockViewer({ block, height = FRAME_MAX, install }: BlockViewerProps) {
   const [viewport, setViewport] = React.useState<Viewport>("desktop")
-  const [file, setFile] = React.useState(files[0]?.path ?? "")
-  const current = files.find((f) => f.path === file) ?? files[0]
   const headingId = `${block.name}-title`
   const [rtl, setRtl] = React.useState(false)
   const frame = useFittedFrame(rtl)
@@ -102,7 +97,10 @@ export function BlockViewer({ block, files, height = FRAME_MAX, install }: Block
           </div>
           <TabsList type="track-compact" size="sm" aria-label={`${block.title}: xem`} className="w-auto">
             <TabsTrigger value="preview">Xem trước</TabsTrigger>
-            <TabsTrigger value="code">Mã</TabsTrigger>
+            {/* Trỏ hay đi tới tab là tải trước, bấm vào thường đã có mã. */}
+            <TabsTrigger value="code" onPointerEnter={() => void readBlock(block.name)} onFocus={() => void readBlock(block.name)}>
+              Mã
+            </TabsTrigger>
           </TabsList>
           <ToggleGroup
             value={[viewport]}
@@ -136,18 +134,7 @@ export function BlockViewer({ block, files, height = FRAME_MAX, install }: Block
           </div>
         </TabsContent>
         <TabsContent value="code">
-          <div className="flex flex-col gap-md">
-            {files.length > 1 ? (
-              <ToggleGroup value={[current.path]} onValueChange={(v) => v[0] && setFile(v[0])} aria-label="File">
-                {files.map((f) => (
-                  <ToggleGroupItem key={f.path} value={f.path} className="font-mono">
-                    {f.path}
-                  </ToggleGroupItem>
-                ))}
-              </ToggleGroup>
-            ) : null}
-            {current ? <CodeBlock code={current.code} /> : null}
-          </div>
+          <BlockCode name={block.name} />
         </TabsContent>
       </Tabs>
       {install}

@@ -5,8 +5,8 @@ import { expect, test } from "@playwright/test"
 
 import { PAGES } from "./pages"
 
-// Route tĩnh dưới src/app/docs (thư mục có page.tsx), bỏ route động [x] và nhóm (x).
-function docsRoutes(dir = "src/app/docs", base = "/docs"): string[] {
+// Route tĩnh dưới src/app/(site)/docs (thư mục có page.tsx), bỏ route động [x] và nhóm (x).
+function docsRoutes(dir = "src/app/(site)/docs", base = "/docs"): string[] {
   const out: string[] = []
   for (const name of readdirSync(dir)) {
     const p = join(dir, name)

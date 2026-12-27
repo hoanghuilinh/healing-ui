@@ -9,7 +9,7 @@ const ROOTS = [
   "registry/healing/ui",
   "registry/healing/lib",
   "registry/healing/blocks",
-  "src/app/docs/components",
+  "src/app/(site)/docs/components",
   "src/components",
 ]
 /** Trong src/components chỉ xét ví dụ của trang docs: phần còn lại là giao diện website, viết từ trái sang phải. */

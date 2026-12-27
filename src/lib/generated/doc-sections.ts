@@ -1,4 +1,4 @@
-// File sinh ra bởi scripts/mapping-build.ts từ các trang src/app/docs/**/page.tsx. Không sửa tay.
+// File sinh ra bởi scripts/mapping-build.ts từ các trang src/app/(site)/docs/**/page.tsx. Không sửa tay.
 
 export type DocSection = { page: string; href: string; id: string; title: string }
 

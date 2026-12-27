@@ -47,7 +47,7 @@ const CASES: Case[] = [
   },
   {
     name: "grep-rules: thẻ main thứ hai trong trang review",
-    file: "src/app/review/_selftest.tsx",
+    file: "src/app/(site)/review/_selftest.tsx",
     content: "export default function Page() {\n  return <main />\n}\n",
     expect: ["_selftest.tsx:2  [Thẻ main thứ hai (layout đã có main, dùng div)]"],
   },

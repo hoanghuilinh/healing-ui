@@ -3,7 +3,7 @@ import { expect, test, type Page } from "@playwright/test"
 import { hydrated } from "./hydrated"
 
 // Số do component tự viết theo ngôn ngữ của LabelsProvider: phần trăm, số đếm, số bước, giờ phát. Tiếng Anh, Việt giữ 0 đến 9.
-// Trang thử: src/app/review/locale-numbers, mỗi ngôn ngữ một section[data-locale].
+// Trang thử: src/app/(site)/review/locale-numbers, mỗi ngôn ngữ một section[data-locale].
 
 const WRITTEN: Record<string, Record<string, string>> = {
   // Tiếng Pháp có khoảng trắng (không ngắt dòng) trước dấu phần trăm.

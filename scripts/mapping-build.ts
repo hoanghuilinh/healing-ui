@@ -238,7 +238,7 @@ const withPage = entries.map((e) => ({
   keywords: e.keywords,
   category: e.category,
   group: e.group,
-  hasPage: existsSync(`src/app/docs/components/${e.slug}/page.tsx`),
+  hasPage: existsSync(`src/app/(site)/docs/components/${e.slug}/page.tsx`),
 }))
 
 const body = `// File sinh ra bởi scripts/mapping-build.ts từ ${SRC}. Không sửa tay: sửa bảng rồi chạy pnpm mapping:build.
@@ -251,7 +251,7 @@ export type ComponentEntry = {
   keywords: readonly string[]
   category: string
   group: "components" | "charts" | "ai"
-  /** Có trang docs (src/app/docs/components/<slug>). Không có thì sidebar ghi "Coming soon". */
+  /** Có trang docs (src/app/(site)/docs/components/<slug>). Không có thì sidebar ghi "Coming soon". */
   hasPage: boolean
 }
 
@@ -284,15 +284,15 @@ const addSections = (src: string, page: string, href: string) => {
   }
 }
 // Trang mở đầu và Foundations (Theming, Language, Accessibility…), tên trang lấy ở metadata.
-for (const slug of readdirSync("src/app/docs").sort()) {
-  const file = `src/app/docs/${slug}/page.tsx`
+for (const slug of readdirSync("src/app/(site)/docs").sort()) {
+  const file = `src/app/(site)/docs/${slug}/page.tsx`
   if (slug === "components" || !existsSync(file)) continue
   const src = readFileSync(file, "utf8")
   const page = src.match(/metadata: Metadata = \{\s*title: "([^"]+)"/)?.[1]
   if (page) addSections(src, page, `/docs/${slug}`)
 }
 for (const e of withPage.filter((x) => x.hasPage)) {
-  const src = readFileSync(`src/app/docs/components/${e.slug}/page.tsx`, "utf8")
+  const src = readFileSync(`src/app/(site)/docs/components/${e.slug}/page.tsx`, "utf8")
   const href = `/docs/components/${e.slug}`
   for (const t of TEMPLATE) {
     const prop = OPTIONAL[t.id]
@@ -303,7 +303,7 @@ for (const e of withPage.filter((x) => x.hasPage)) {
 }
 writeFileSync(
   SECTIONS_OUT,
-  `// File sinh ra bởi scripts/mapping-build.ts từ các trang src/app/docs/**/page.tsx. Không sửa tay.
+  `// File sinh ra bởi scripts/mapping-build.ts từ các trang src/app/(site)/docs/**/page.tsx. Không sửa tay.
 
 export type DocSection = { page: string; href: string; id: string; title: string }
 

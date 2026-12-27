@@ -5,7 +5,10 @@ import { join, resolve } from "node:path"
 import { FRAGMENT, isEl, load, ORIGIN, type El } from "./load.ts"
 import { exampleCode } from "./snippet.ts"
 
-const PAGES = resolve(import.meta.dirname, "../../../src/app/docs/components")
+const PAGES = resolve(
+  import.meta.dirname,
+  "../../../src/app/(site)/docs/components"
+)
 
 /** Con của một phần tử, bỏ lớp Fragment và chỗ trống. */
 export const children = (node: unknown): unknown[] =>

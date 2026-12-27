@@ -88,7 +88,7 @@ export const RULES: Rule[] = [
   {
     // layout.tsx đã bọc mọi trang trong <main id="main">: trang có hai main thì trình đọc màn hình nhảy nhầm chỗ, id trỏ sai.
     name: "Thẻ main thứ hai (layout đã có main, dùng div)",
-    roots: ["src/app/review"],
+    roots: ["src/app/(site)/review"],
     ext: /\.tsx$/,
     pattern: /<main\b/,
   },
@@ -192,7 +192,7 @@ export const RULES: Rule[] = [
     // Lý do quyết định ghi ở docs/mapping/<tên>.md (23/12/2026: 194 dòng loại này từng đi theo component về dự án người dùng).
     // "CLAUDE.md, AGENTS.md" là file hướng dẫn trong dự án của người đọc (trang AI assistants), không phải của repo này.
     name: "Ghi chú nội bộ (chuyển sang docs/mapping)",
-    roots: ["registry/healing", "registry.json", "src/app/docs"],
+    roots: ["registry/healing", "registry.json", "src/app/(site)/docs"],
     ext: /\.(tsx?|css|json)$/,
     pattern:
       /\b(FB|CS)-\d|\bCLAUDE\.md(?!, AGENTS\.md)|\bHANDOFF|FIGMA_FEEDBACK|\bClaude (tự duyệt|đề xuất|quyết)|(?<!Hoàng )\bLinh (duyệt|quyết|chọn|chốt)|[Cc]hờ Linh|check:rules|\(A\d+[a-z]?\)|luật A\d|[Bb]ảng mapping/,

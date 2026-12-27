@@ -2,10 +2,7 @@ import type { Metadata } from "next"
 import { Geist_Mono, Inter } from "next/font/google"
 
 import "./globals.css"
-import { SiteChrome, SiteMain } from "@/components/SiteChrome"
-import { SiteHeader } from "@/components/SiteHeader"
 import { ThemeProvider } from "@/components/ThemeProvider"
-import { SkipLink } from "@/registry/healing/ui/skip-link"
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site"
 
 // Font theo text style Figma (bộ mặc định data-font="inter"): Inter cho display, body; Geist Mono cho code.
@@ -47,13 +44,7 @@ export default function RootLayout({
   return (
     <html lang="vi" suppressHydrationWarning className={`${inter.variable} ${interItalic.variable} ${geistMono.variable} antialiased`}>
       <body>
-        <ThemeProvider>
-          <SiteChrome>
-            <SkipLink>Bỏ qua tới nội dung chính</SkipLink>
-            <SiteHeader />
-          </SiteChrome>
-          <SiteMain>{children}</SiteMain>
-        </ThemeProvider>
+        <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
   )

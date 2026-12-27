@@ -44,7 +44,7 @@ for (const [slug, page] of codes)
 
 const pages = new Map<string, PageMarkdown>()
 for (const href of DOCS_PAGES) {
-  const page = await pageMarkdown(join(ROOT, "src/app", href, "page.tsx"), href)
+  const page = await pageMarkdown(join(ROOT, "src/app/(site)", href, "page.tsx"), href)
   for (const [id, code] of codes.get(href.replace("/docs/components/", "")) ?? [])
     if (!page.markdown.includes(code)) throw new Error(`${href}: ví dụ "${id}" không có nút "Xem mã" (ComponentDoc không thấy Section đó)`)
   pages.set(href, page)

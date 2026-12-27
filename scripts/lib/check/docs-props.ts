@@ -8,7 +8,7 @@ import ts from "typescript"
 import { each, parse, UI } from "../labels.ts"
 import type { Check } from "./common.ts"
 
-const DOCS = "src/app/docs/components"
+const DOCS = "src/app/(site)/docs/components"
 const CHART_TABLES = "src/lib/chart-docs.ts"
 const IGNORED = new Set(["className"])
 
