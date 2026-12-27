@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Card (docs/mapping/card.md): padding, bo góc theo size; header, footer dọc ít hơn 4; selected viền 2 px; heading.
 
 const PAGE = "/docs/components/card"
@@ -7,7 +9,7 @@ const section = (page: import("@playwright/test").Page, id: string) => page.loca
 
 test("card: đo theo Figma", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const m = await section(page, "size")
     .locator("[data-slot=card]")
     .evaluateAll((els) =>
@@ -30,7 +32,7 @@ test("card: đo theo Figma", async ({ page }) => {
 
 test("card: bấm được cả thẻ, hành động riêng vẫn bấm được", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const card = section(page, "interactive").locator("[data-slot=card]").first()
   await card.scrollIntoViewIfNeeded()
   const box = (await card.boundingBox())!
@@ -53,14 +55,14 @@ test("card: header avatar, nút xuống dòng dưới tablet, menu góc", async 
   }
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   let b = await box()
-  expect(b.heading.left - b.avatar.right).toBe(8)
+  expect(Math.round(b.heading.left - b.avatar.right)).toBe(8)
   expect(b.buttons.top).toBe(b.menu.top)
-  expect(b.menu.left - b.buttons.right).toBe(16)
+  expect(Math.round(b.menu.left - b.buttons.right)).toBe(16)
   await page.setViewportSize({ width: 375, height: 900 })
   b = await box()
-  expect(b.buttons.top - b.heading.bottom).toBeGreaterThanOrEqual(16)
+  expect(Math.round(b.buttons.top - b.heading.bottom)).toBeGreaterThanOrEqual(16)
   expect(b.menu.top).toBeLessThan(b.heading.bottom)
   const corner = await section(page, "corner-action").evaluate((s) => {
     const c = s.querySelector("[data-slot=card]")!.getBoundingClientRect()

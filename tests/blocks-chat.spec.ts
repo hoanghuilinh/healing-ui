@@ -1,6 +1,8 @@
 import AxeBuilder from "@axe-core/playwright"
 import { expect, test, type Page } from "@playwright/test"
 
+import { allowCopy, pasted } from "./clipboard"
+import { ready } from "./hydrated"
 import { settled } from "./settled"
 
 // Block trò chuyện dựng từ các set Message call (18388:4079), Message media grid (18388:4099), Message action (9206:602532),
@@ -9,7 +11,7 @@ import { settled } from "./settled"
 const open = async (page: Page, name: string, width = 1280, height = 900) => {
   await page.setViewportSize({ width, height })
   await page.goto(`/view/${name}`)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
 }
 
 const expectNoViolations = async (page: Page) => {
@@ -184,6 +186,7 @@ test("chat-01: bấm ô +3 mở trình xem đúng ảnh thứ tư, đóng thì t
   await expect(
     dialog.getByRole("img", { name: "Product demo table with four phones" })
   ).toBeInViewport()
+  await settled(dialog)
   await expectNoViolations(page)
   await dialog.getByRole("button", { name: "Next slide" }).click()
   await expect(dialog.getByText("Audience during the questions")).toBeVisible()
@@ -340,7 +343,7 @@ test("chat-03: thả tim, sao chép, đánh dấu đã xong", async ({
   page,
   context,
 }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"])
+  await allowCopy(context)
   await open(page, "chat-03")
   const message = page.getByRole("article", { name: "Phoenix Baker" }).last()
   const actions = message.getByRole("toolbar")
@@ -355,7 +358,7 @@ test("chat-03: thả tim, sao chép, đánh dấu đã xong", async ({
 
   await actions.getByRole("button", { name: "Copy text" }).click()
   await expect(page.getByText("Copied", { exact: true })).toBeAttached()
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+  expect(await pasted(page)).toBe(
     "It's Baker & Sons Studio Ltd. The address stays the same."
   )
 
@@ -512,12 +515,18 @@ test("assistant-02: gợi ý gửi luôn, đóng bảng rồi mở lại hội t
 })
 
 test.describe("màn cảm ứng", () => {
-  test.use({ hasTouch: true, isMobile: true })
+  // Đặt cỡ màn ngay từ đầu: trang đã giả làm điện thoại (isMobile) mà đổi cỡ thì Playwright chờ Firefox mãi.
+  test.use({
+    hasTouch: true,
+    isMobile: true,
+    viewport: { width: 393, height: 760 },
+  })
 
   test("chat-02: chạm câu gợi ý thì không vào ô nhập, bàn phím không che câu trả lời", async ({
     page,
   }) => {
-    await open(page, "chat-02", 393, 760)
+    await page.goto("/view/chat-02")
+    await ready(page)
     await page.getByRole("button", { name: "Where is my order?" }).tap()
     await expect(
       page.getByRole("region", { name: "Conversation with support" })
@@ -527,7 +536,8 @@ test.describe("màn cảm ứng", () => {
   test("assistant-02: ngăn kéo mở ra không vào ô nhập, chạm gợi ý thì focus về câu trả lời", async ({
     page,
   }) => {
-    await open(page, "assistant-02", 393, 760)
+    await page.goto("/view/assistant-02")
+    await ready(page)
     await expect(
       page.getByRole("complementary", { name: "Assistant" })
     ).toHaveCount(0)

@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Chip (docs/mapping/chip.md): cao theo size Figma, bo tròn, chọn có aria-pressed, dấu check, chữ 600;
 // nhóm chọn một tắt chip cũ, mũi tên đi giữa các chip.
 
@@ -7,7 +9,7 @@ const PAGE = "/docs/components/chip"
 
 test("chip: cỡ, chọn nhiều, dấu check", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const heights: Record<string, number> = { "3xs": 24, xs: 32, sm: 36, md: 40 }
   for (const [size, h] of Object.entries(heights)) {
     const chip = page.getByRole("group", { name: `Danh mục, cỡ ${size}` }).getByRole("button").first()
@@ -33,7 +35,7 @@ test("chip: cỡ, chọn nhiều, dấu check", async ({ page }) => {
 
 test("chip: nhóm chọn một, phím", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const group = page.getByRole("group", { name: "Danh mục", exact: true })
   const all = group.getByRole("button", { name: "Tất cả" })
   const ui = group.getByRole("button", { name: "Giao diện" })
@@ -48,7 +50,7 @@ test("chip: nhóm chọn một, phím", async ({ page }) => {
 
 test("suggestion chip, dropdown chip: button thường, mở menu, chọn, xoá", async ({ page }) => {
   await page.goto("/docs/components/chip")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const sug = page.getByRole("group", { name: "Gợi ý (xs, gray)" }).getByRole("button", { name: "Tóm tắt tài liệu này" })
   expect(await sug.getAttribute("aria-pressed")).toBeNull()
   await sug.click()
@@ -67,7 +69,7 @@ test("suggestion chip, dropdown chip: button thường, mở menu, chọn, xoá"
 
 test("chip: đã chọn mà khoá bỏ màu brand; icon nút xoá 12", async ({ page }) => {
   await page.goto("/review/chip")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   // Hàng chip-states: chip cuối là gray, đã chọn, khoá. Figma: nền, viền disabled_subtle, chữ disabled.
   const chips = page.locator("#chip-states [data-slot=chip]")
   const off = chips.nth(3)
@@ -87,7 +89,7 @@ test("chip: đã chọn mà khoá bỏ màu brand; icon nút xoá 12", async ({ 
 test("chip group cuộn ngang: bấm chip nằm khuất một phần thì hàng cuộn cho thấy đủ chip đó, có lề hai bên", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 })
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const row = page.getByRole("group", { name: "Danh mục, cuộn ngang" })
   await row.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }))
   // Chip bị mép phải của hàng cắt ngang.

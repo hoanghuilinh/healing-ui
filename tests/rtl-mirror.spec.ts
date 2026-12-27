@@ -3,7 +3,7 @@ import { expect, test, type Locator, type Page } from "@playwright/test"
 import { BLOCK_VIEW_PAGES } from "../src/lib/blocks"
 import { DOCS_PAGES } from "../src/lib/site"
 import { drawing, openTall, redrawn } from "./drawings"
-import { hydrated } from "./hydrated"
+import { hydrated, ready } from "./hydrated"
 import { measure, mirrored, shuffled, steady, still } from "./mirror"
 import { eachPopup, POPUP_PAGES } from "./open-popups"
 
@@ -60,7 +60,7 @@ for (const path of COMPONENT_PAGES) {
     await page.emulateMedia({ reducedMotion: "reduce" })
     await still(page)
     await page.goto(path)
-    await page.waitForLoadState("networkidle")
+    await ready(page)
     await hydrated(page, "[data-examples-direction]")
     const toggle = page.getByRole("button", { name: "Phải sang trái" })
     // Đổi bằng phím: con trỏ chuột nằm lại thì phần tử ở dưới nó sáng lên trong một ảnh.
@@ -75,7 +75,7 @@ for (const path of BLOCK_VIEW_PAGES) {
     await page.emulateMedia({ reducedMotion: "reduce" })
     await still(page)
     await page.goto(path)
-    await page.waitForLoadState("networkidle")
+    await ready(page)
     await hydrated(page, "#block *:not(svg *)")
     await compare(page, page.locator("#block"), () =>
       page.evaluate(() => {

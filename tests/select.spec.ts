@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test"
 
 import { background, token } from "./colors"
+import { ready } from "./hydrated"
 
 // Hành vi Select: tên từ FieldLabel, mở bằng phím, chọn bằng Enter, Esc trả focus, menu dưới ô cách 4 rộng bằng ô,
 // cỡ ô 32 đến 44, lỗi theo Field, chỉ đọc không đổi được. Số đo: docs/mapping/select.md.
@@ -8,7 +9,7 @@ const PAGE = "/docs/components/select"
 
 test("select: tên từ FieldLabel, mở bằng mũi tên, Enter chọn, focus về ô", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const cb = page.getByRole("combobox", { name: "Trái cây" })
   await expect(cb).toHaveAccessibleDescription(/Chọn một giá trị/)
   await cb.focus()
@@ -25,7 +26,7 @@ test("select: tên từ FieldLabel, mở bằng mũi tên, Enter chọn, focus v
 
 test("select: menu dưới ô cách 4, rộng bằng ô; dòng đã chọn aria-selected; Esc đóng", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const cb = page.getByRole("combobox", { name: "size md" })
   await cb.click()
   const popup = page.locator("[data-slot=select-content]")
@@ -46,7 +47,7 @@ test("select: menu dưới ô cách 4, rộng bằng ô; dòng đã chọn aria-
 
 test("select: 4 cỡ cao 32, 36, 40, 44", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   for (const [size, h] of [["xs", 32], ["sm", 36], ["md", 40], ["lg", 44]] as const) {
     const cb = page.getByRole("combobox", { name: `size ${size}` })
     expect(await cb.evaluate((el) => (el as HTMLElement).offsetHeight)).toBe(h)
@@ -55,7 +56,7 @@ test("select: 4 cỡ cao 32, 36, 40, 44", async ({ page }) => {
 
 test("select: Field lỗi thì aria-invalid và hiện icon; chỉ đọc mở xem được, không đổi được", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const invalid = page.getByRole("combobox", { name: "Lỗi" })
   await expect(invalid).toHaveAttribute("aria-invalid", "true")
   await expect(invalid.locator("[data-slot=select-error-icon]")).toBeVisible()
@@ -67,7 +68,7 @@ test("select: Field lỗi thì aria-invalid và hiện icon; chỉ đọc mở x
 
 test("select variant inline, compact: cỡ theo Figma, mở chọn", async ({ page }) => {
   await page.goto("/docs/components/select")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const inline = page.getByRole("combobox", { name: "Sắp xếp theo: Mới nhất" }).first()
   expect((await inline.boundingBox())!.height).toBe(20)
   expect(await inline.evaluate((el) => getComputedStyle(el).boxShadow)).toBe("none")
@@ -89,7 +90,7 @@ test("select variant inline, compact: cỡ theo Figma, mở chọn", async ({ pa
 
 test("select inline Stable: chevron 16 (sm) · 20 (md), mở thì chevron quay lên giữ màu, vòng focus góc vuông", async ({ page }) => {
   await page.goto("/docs/components/select")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const chev = (name: string) => page.getByRole("combobox", { name }).first().locator("[data-slot=select-icon] svg")
   expect((await chev("Sắp xếp theo: Mới nhất").boundingBox())!.width).toBe(16)
   expect((await chev("Doanh thu 30 ngày qua").boundingBox())!.width).toBe(20)
@@ -106,7 +107,7 @@ test("select inline Stable: chevron 16 (sm) · 20 (md), mở thì chevron quay l
 
 test("select compact Stable: đã chọn thì icon fg-primary, mở thì chevron quay lên", async ({ page }) => {
   await page.goto("/docs/components/select")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const lang = page.getByRole("combobox", { name: "Ngôn ngữ (md)" })
   const icon = lang.locator("> svg")
   const primary = await page.evaluate(() => {
@@ -125,7 +126,7 @@ test("select compact Stable: đã chọn thì icon fg-primary, mở thì chevron
 
 test("select: chữ dài hơn ô kết thúc bằng dấu ba chấm, không cắt ngang chữ", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   // text-overflow chỉ vẽ "…" cho khối chữ, không cho hàng flex.
   const value = page.getByRole("combobox", { name: "Trái cây" }).locator("[data-slot=select-value]")
   await expect(value).toHaveCSS("display", "block")
@@ -136,7 +137,7 @@ test("select: chữ dài hơn ô kết thúc bằng dấu ba chấm, không cắ
 
 test("select: dòng đang chọn giữ nền khi phím mũi tên đã sang dòng khác", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   await page.getByRole("combobox", { name: "Trái cây" }).focus()
   await page.keyboard.press("ArrowDown")
   const list = page.getByRole("listbox")

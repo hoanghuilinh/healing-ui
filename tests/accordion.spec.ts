@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test"
 
 import { background } from "./colors"
+import { ready } from "./hydrated"
 
 // Accordion (docs/mapping/accordion.md): heading chứa button, mở đóng bằng chuột và Enter, đo padding theo Figma.
 
@@ -10,7 +11,7 @@ const section = (page: import("@playwright/test").Page, id: string) => page.loca
 test("accordion: heading, mở một mục, phím", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" })
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const s = section(page, "type")
   const first = s.locator("[data-type=divider]")
   await expect(first.getByRole("heading", { level: 3, name: "Bao lâu thì nhận được hàng?" })).toBeVisible()
@@ -29,7 +30,7 @@ test("accordion: heading, mở một mục, phím", async ({ page }) => {
 
 test("accordion: đo theo Figma", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const m = await section(page, "size")
     .locator("[data-slot=accordion-item]")
     .evaluateAll((els) =>
@@ -82,7 +83,7 @@ for (const [path, scope] of [
 ]) {
   test(`khung xếp trượt chiều cao, chỉ cắt trong lúc trượt: ${path}`, async ({ page }) => {
     await page.goto(path)
-    await page.waitForLoadState("networkidle")
+    await ready(page)
     const root = page.locator(scope).first()
     const closed = root.locator("button[aria-expanded=false]").first()
     await closed.evaluate((el) => el.setAttribute("data-test", "xep"))
@@ -111,7 +112,7 @@ for (const [path, scope] of [
 
 test("accordion: thẻ của mục bị khoá không đổi nền khi trỏ, thẻ mở được thì có đổi", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const type = section(page, "type")
   for (const kind of ["card", "filled"]) {
     const item = type.locator(`[data-type=${kind}] [data-slot=accordion-item]`).last()

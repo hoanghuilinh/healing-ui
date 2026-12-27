@@ -1,9 +1,10 @@
 import { expect, test, type Locator } from "@playwright/test"
 
 import { token } from "./colors"
-import { hydrated } from "./hydrated"
+import { hydrated, ready } from "./hydrated"
 import { recordRowScrolls } from "./row-scrolls"
 import { settled } from "./settled"
+import { standOn } from "./stand-on"
 
 // Hành vi Navigation menu: mục active có aria-current, cao 32 (app) và 28 (website), nút mở panel có aria-expanded,
 // panel có thẻ liên kết rộng 320, Esc đóng và trả focus. Số đo: docs/mapping/navigation-menu.md.
@@ -11,7 +12,7 @@ const PAGE = "/docs/components/navigation-menu"
 
 test("navigation-menu: cỡ mục, active, mở panel bằng phím, Esc đóng", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const app = page.getByRole("navigation", { name: "Ứng dụng" })
   const active = app.getByRole("link", { name: "Tổng quan" })
   await expect(active).toHaveAttribute("aria-current", "page")
@@ -37,7 +38,7 @@ test("navigation-menu: cỡ mục, active, mở panel bằng phím, Esc đóng",
 
 test("navigation-menu: chữ đệm 2, mũi tên 16, icon thẻ đậm khi hover (Figma)", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const app = page.getByRole("navigation", { name: "Ứng dụng" })
   const trigger = app.getByRole("button", { name: "Sản phẩm" })
   // Figma Nav button: Text padding 0 2; mũi tên chevron 16 (icon trước chữ 20).
@@ -150,7 +151,9 @@ test("navigation-menu line: hàng dài hơn khung thì cuộn ngang, trang hiệ
   expect(await hidden("Overview")).toBeGreaterThan(100)
   expect(await page.evaluate(() => [scrollX, scrollY])).toEqual([0, 0])
   // Trang đổi từ nơi khác: hàng trượt theo.
-  await page.getByRole("button", { name: "Go to Overview" }).click()
+  // Bấm bằng phím: vừa bấm chuột vào nút thì Shift Tab của Safari đứng yên ở nút đó, trang trống cũng vậy.
+  await standOn(page.getByRole("button", { name: "Go to Overview" }))
+  await page.keyboard.press("Enter")
   await expect(row.getByRole("link", { name: "Overview" })).toHaveAttribute("aria-current", "page")
   await expect.poll(() => hidden("Overview")).toBeLessThan(1)
   await expect(page.locator("html")).toHaveAttribute("data-scrolls", /smooth$/)

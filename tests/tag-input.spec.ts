@@ -1,11 +1,14 @@
 import { expect, test } from "@playwright/test"
 
+import { copyText } from "./clipboard"
+import { ready } from "./hydrated"
+
 // Tag input: Enter, dấu phẩy, dán, Backspace, mũi tên qua nút xoá, báo aria-live, validate.
 const PAGE = "/docs/components/tag-input"
 
 test("tag input: thêm, xoá bằng phím", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const input = page.getByRole("textbox", { name: "Nhãn", exact: true })
   const field = page.locator("[data-slot=field]").first()
   const tags = field.locator("[data-slot=tag]")
@@ -38,17 +41,16 @@ test("tag input: thêm, xoá bằng phím", async ({ page }) => {
   await expect(input).toBeFocused()
 })
 
-test("tag input: dán danh sách, thẻ sai, cao ô", async ({ page, context }) => {
+test("tag input: dán danh sách, thẻ sai, cao ô", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const email = page.getByRole("textbox", { name: "Mời thành viên" })
   await expect(page.getByRole("button", { name: "Remove an@healing, invalid value" })).toBeVisible()
   await expect(email).toHaveAttribute("aria-invalid", "true")
   await page.getByRole("button", { name: "Remove an@healing, invalid value" }).click()
   await expect(email).not.toHaveAttribute("aria-invalid", "true")
-  await context.grantPermissions(["clipboard-read", "clipboard-write"])
   await email.focus()
-  await page.evaluate(() => navigator.clipboard.writeText("a@b.vn, c@d.vn"))
+  await copyText(page, "a@b.vn, c@d.vn")
   await page.keyboard.press("ControlOrMeta+V")
   await expect(page.locator("[data-slot=field]").filter({ has: email }).locator("[data-slot=tag]")).toHaveCount(4)
   const box = (s: string) => page.getByRole("textbox", { name: `Nhãn (${s})` }).locator("xpath=ancestor::*[@data-slot='tag-input']")
@@ -58,7 +60,7 @@ test("tag input: dán danh sách, thẻ sai, cao ô", async ({ page, context }) 
 
 test("tag input multi-line: ô cao 128, kéo giãn dọc, bộ đếm theo số thẻ", async ({ page }) => {
   await page.goto("/docs/components/tag-input")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const sec = page.locator('section[aria-labelledby="multi-line"]')
   const box = sec.locator("[data-slot=tag-input]")
   await expect(box).toHaveAttribute("data-layout", "multi-line")
@@ -79,7 +81,7 @@ test("tag input multi-line: ô cao 128, kéo giãn dọc, bộ đếm theo số 
 
 test("tag input: cỡ thẻ, chữ gõ, đệm và icon lỗi theo Figma", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   // Figma single-line: thẻ 20 (xs, sm), 24 (md, lg); đệm phải 8 (xs), 12 (sm, md, lg); thẻ cách chữ 6.
   for (const [s, tagH, pr] of [["xs", 20, "8px"], ["sm", 20, "12px"], ["md", 24, "12px"], ["lg", 24, "12px"]] as const) {
     const input = page.getByRole("textbox", { name: `Nhãn (${s})` })

@@ -1,4 +1,6 @@
 import { expect, test } from "@playwright/test"
+import { allowCopy, pasted } from "./clipboard"
+import { ready } from "./hydrated"
 import { openPanel } from "./open-panel"
 
 // Code block (docs/mapping/code-block.md): số dòng aria-hidden, bo góc theo Figma, tô cú pháp, nút chép báo
@@ -7,9 +9,9 @@ import { openPanel } from "./open-panel"
 const PAGE = "/docs/components/code-block"
 
 test("code block: horizontal, vertical, tô màu, chép", async ({ page, context }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"])
+  await allowCopy(context)
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const block = page.locator("[data-slot=code-block][data-variant=horizontal]").first()
   await expect(block.locator("[data-slot=code-block-line-numbers]")).toHaveAttribute("aria-hidden", "true")
   await expect(block.locator("[data-line]")).toHaveCount(8)
@@ -28,12 +30,12 @@ test("code block: horizontal, vertical, tô màu, chép", async ({ page, context
   await block.getByRole("button", { name: "Copy code" }).click()
   await expect(block.getByRole("button", { name: "Copied" })).toBeVisible()
   await expect(block.getByRole("status")).toHaveText("Copied to clipboard")
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('label: "Healing UI"')
+  expect(await pasted(page)).toContain('label: "Healing UI"')
 })
 
 test("code block: tab và thu gọn", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const tabs = page.getByRole("tablist", { name: "Lệnh cài Code block" })
   await expect(tabs.getByRole("tab")).toHaveCount(4)
   await tabs.getByRole("tab", { name: "pnpm", exact: true }).focus()
@@ -52,7 +54,7 @@ test("code block: tab và thu gọn", async ({ page }) => {
 
 test("code block: số đo theo Figma (nút nổi góc, Show more đè che mờ)", async ({ page }) => {
   await page.goto("/review/code-block")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const block = page.locator("#horizontal [data-slot=code-block]")
   const b = (await block.boundingBox())!
   const copy = (await block.getByRole("button", { name: "Copy code" }).boundingBox())!

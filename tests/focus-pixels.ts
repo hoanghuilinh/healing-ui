@@ -1,5 +1,6 @@
 import type { Page } from "@playwright/test"
 
+import { ready } from "./hydrated"
 import { PAGES } from "./pages"
 
 // WCAG 2.4.7: phần tử đang focus bằng bàn phím phải nhìn ra được. axe không kiểm việc này, và nhìn class cũng không đủ:
@@ -299,7 +300,7 @@ export async function open(page: Page, path: string) {
   await page.emulateMedia({ reducedMotion: "reduce" })
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto(path)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   // Tắt chuyển động để ảnh sau khi focus là ảnh cuối; ẩn tooltip vì nó hiện theo focus, dễ bị tính nhầm là viền.
   await page.addStyleTag({
     content: `*, *::before, *::after { transition: none !important; animation: none !important; caret-color: transparent !important }

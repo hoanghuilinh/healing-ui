@@ -109,7 +109,10 @@ for (const width of [390, 1360])
       // Tháng 12/2026: năm tuần, 31 ngày như khung vẽ sẵn, không có sự kiện nào.
       if (scripts) await open(page, new Date(2026, 11, 16, 12))
       else await page.goto(REVIEW)
-      await page.evaluate(() => document.fonts.ready)
+      // Hỏi từng lần: trang tắt JavaScript thì document.fonts.ready của Firefox không bao giờ xong.
+      await expect
+        .poll(() => page.evaluate(() => document.fonts.status))
+        .toBe("loaded")
       const boxes = await page.evaluate(() =>
         [
           ...document.querySelectorAll<HTMLElement>(

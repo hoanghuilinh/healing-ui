@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Tab bar (docs/mapping/tab-bar.md): đo theo Figma; nav có tên; aria-current; số đếm đọc kèm ngữ cảnh.
 
 const PAGE = "/docs/components/tab-bar"
@@ -7,7 +9,7 @@ const section = (page: import("@playwright/test").Page, id: string) => page.loca
 
 test("tab-bar: đo theo Figma", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const ios = section(page, "ios").getByRole("navigation", { name: "Điều hướng iOS plain" })
   const item = ios.getByRole("link").first()
   expect(Math.round((await item.boundingBox())!.height)).toBe(50)
@@ -31,7 +33,7 @@ test("tab-bar: đo theo Figma", async ({ page }) => {
 
 test("tab-bar: nav, aria-current, số đếm có ngữ cảnh, đổi mục", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const nav = section(page, "ios").getByRole("navigation", { name: "Điều hướng iOS plain" })
   await expect(nav.getByRole("listitem")).toHaveCount(4)
   await expect(nav.getByRole("link", { name: "Trang chủ" })).toHaveAttribute("aria-current", "page")

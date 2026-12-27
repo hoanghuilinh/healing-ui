@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Hành vi Switch (docs/mapping/switch.md): role switch, Space bật tắt, bấm nhãn bật tắt; rãnh và núm theo Figma
 // (sm 36 × 20 núm 16, md 44 × 24 núm 20, lg 52 × 28 núm 24; ultra rộng thêm 4, núm 24, 30, 35); lỗi bật nền error-solid.
 
@@ -7,7 +9,7 @@ const PAGE = "/docs/components/switch"
 
 test("switch: role switch, Space bật tắt, bấm nhãn bật tắt", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const sw = page.getByRole("switch", { name: "Chế độ tối" })
   await expect(sw).toHaveAttribute("aria-checked", "false")
   await sw.focus()
@@ -19,7 +21,7 @@ test("switch: role switch, Space bật tắt, bấm nhãn bật tắt", async ({
 
 test("switch: kích thước rãnh, núm theo size và variant; bật thì núm sát phải", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const rows = await page.locator('section[aria-labelledby="variant"] [data-slot=switch]').evaluateAll((els) =>
     els.map((e) => {
       const r = e.getBoundingClientRect()
@@ -42,7 +44,7 @@ test("switch: kích thước rãnh, núm theo size và variant; bật thì núm 
 
 test("switch: lỗi bật nền error-solid, tắt viền border-error; khoá mờ 50%", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const color = (v: string) =>
     page.evaluate((x) => {
       const p = document.createElement("p")

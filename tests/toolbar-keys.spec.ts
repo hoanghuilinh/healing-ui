@@ -1,11 +1,13 @@
 import { expect, test, type Page } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // role="toolbar" hứa với người dùng trình đọc màn hình là đi được bằng phím mũi tên. MessageActions, AssistantMessageActions nhận nút,
 // Toggle, nút mở menu, link do nơi dùng đặt vào: toolbarKeys của lib/tab-stops lo phím cho cả hàng.
 
 async function open(page: Page) {
   await page.goto("/review/toolbar-keys")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
 }
 const focused = (page: Page) =>
   page.evaluate(() => {

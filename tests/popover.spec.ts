@@ -1,12 +1,14 @@
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Hành vi Popover: mở bằng bấm, tên và mô tả, focus vào khung, Esc đóng và trả focus, nút X và Huỷ đóng,
 // rộng 320, mũi tên. Số đo: docs/mapping/popover.md.
 const PAGE = "/docs/components/popover"
 
 test("popover: mở, có tên, Esc đóng và trả focus về nút", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const trigger = page.locator("#basic ~ * button, section:has(#basic) button").filter({ hasText: "Chia sẻ" }).first()
   await trigger.click()
   await expect(trigger).toHaveAttribute("aria-expanded", "true")
@@ -21,7 +23,7 @@ test("popover: mở, có tên, Esc đóng và trả focus về nút", async ({ p
 
 test("popover: nút X tên Close và nút Huỷ đóng khung", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const trigger = page.locator("section:has(#basic) button").filter({ hasText: "Chia sẻ" }).first()
   await trigger.click()
   const dialog = page.getByRole("dialog", { name: "Chia sẻ bản thiết kế" })
@@ -34,7 +36,7 @@ test("popover: nút X tên Close và nút Huỷ đóng khung", async ({ page }) 
 
 test("popover: có ô nhập thì focus vào ô khi mở bằng phím", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const trigger = page.locator("section:has(#form) button").filter({ hasText: "Đổi tên" }).first()
   await trigger.focus()
   await page.keyboard.press("Enter")
@@ -45,7 +47,7 @@ test("popover: có ô nhập thì focus vào ô khi mở bằng phím", async ({
 
 test("popover: arrow hiện và nằm trên mép khung theo side", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   await page.locator("section:has(#arrow) button").filter({ hasText: "side bottom" }).click()
   const dialog = page.getByRole("dialog")
   const arrow = dialog.locator("[data-slot=popover-arrow]")

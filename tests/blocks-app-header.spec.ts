@@ -323,8 +323,8 @@ test("app-header: màn hình rộng ra khi ngăn kéo đang mở thì ngăn kéo
   // Trang không còn bị khoá: bấm và cuộn được.
   await main(page).getByRole("link", { name: "Projects" }).click()
   await expect(title(page)).toHaveText("Healing UI")
-  await page.mouse.move(640, 600)
   await page.setViewportSize({ width: 1280, height: 400 })
+  await page.mouse.move(640, 300)
   await page.mouse.wheel(0, 200)
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0)
 })

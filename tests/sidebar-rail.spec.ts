@@ -1,10 +1,11 @@
 import { expect, test } from "@playwright/test"
 
 import { background, token } from "./colors"
+import { ready } from "./hydrated"
 
 test("Sidebar rail: số đo Figma Nav item (vertical), chọn mục", async ({ page }) => {
   await page.goto("/docs/components/sidebar")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const full = page.getByRole("navigation", { name: "Rail nền trắng" })
   const home = full.getByRole("button", { name: "Trang chủ" })
   expect(Math.round((await home.boundingBox())!.height)).toBe(56)
@@ -33,7 +34,7 @@ for (const theme of ["light", "dark"] as const)
   test(`Sidebar rail (${theme}): trỏ vào mục đang chọn thì vẫn giữ nền đang chọn`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: theme })
     await page.goto("/docs/components/sidebar")
-    await page.waitForLoadState("networkidle")
+    await ready(page)
     const full = page.getByRole("navigation", { name: "Rail nền trắng" }).getByRole("button", { name: "Trang chủ" })
     const selected = await token(page, "--color-bg-tertiary")
     expect(await background(full)).toBe(selected)

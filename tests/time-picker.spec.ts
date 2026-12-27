@@ -2,13 +2,15 @@ import { expect, test, type Page } from "@playwright/test"
 
 import { readTime } from "../registry/healing/lib/time"
 
+import { ready } from "./hydrated"
+
 // Time picker: ô gõ được (combobox mở hộp thoại). Gõ thẳng, menu cột Giờ, Phút, Buổi, câu lỗi khi gõ sai, gửi form.
 const PAGE = "/docs/components/time-picker"
 const LAB = "/review/date-time"
 
 const open = async (page: Page, url: string) => {
   await page.goto(url)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
 }
 const field = (page: Page) => page.getByRole("combobox", { name: "Giờ hẹn" })
 const menuOf = (page: Page) => page.getByRole("dialog", { name: "Choose time" })

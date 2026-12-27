@@ -7,7 +7,8 @@ import {
   type WeekStart,
 } from "../registry/healing/lib/time"
 
-import { hydrated } from "./hydrated"
+import { copyText } from "./clipboard"
+import { ready } from "./hydrated"
 
 // Chữ số của ngôn ngữ khác: ô nào tự đọc số cũng nhận chữ số của bàn phím tiếng Ả Rập, Ba Tư, Nhật; lịch và giờ viết một kiểu
 // chữ số theo locale; tên tháng là của đúng các ô ngày đang vẽ; tuần bắt đầu từ ngày nào cũng được.
@@ -21,14 +22,12 @@ const write = (text: string, digits: string) =>
 
 async function open(page: Page, path = "/review/digits") {
   await page.goto(path)
-  await page.waitForLoadState("networkidle")
-  await hydrated(page)
+  await ready(page)
   return (name: string) => page.locator(`[data-case="${name}"]`)
 }
 
 async function paste(page: Page, text: string) {
-  await page.context().grantPermissions(["clipboard-read", "clipboard-write"])
-  await page.evaluate((t) => navigator.clipboard.writeText(t), text)
+  await copyText(page, text)
   await page.keyboard.press("ControlOrMeta+v")
 }
 
@@ -179,7 +178,7 @@ test("digits: danh sách giờ và bộ câu hỏi nghe phím số của bàn ph
   await expect(plan.getByRole("radio", { name: "Business" })).toBeChecked()
 })
 
-test("digits: mã một lần nhận chữ số gõ, dán, ghép bằng bộ gõ; thiếu số thì form chưa gửi", async ({
+test("digits: mã một lần nhận chữ số gõ, dán; thiếu số thì form chưa gửi", async ({
   page,
 }) => {
   test.slow()
@@ -216,17 +215,6 @@ test("digits: mã một lần nhận chữ số gõ, dán, ghép bằng bộ gõ
     await expect(at("code").locator("output")).toHaveText("5678")
     await clear()
   }
-  // Bộ gõ tiếng Nhật: chữ số toàn khổ ghép xong mới vào ô.
-  await slots.first().focus()
-  const cdp = await page.context().newCDPSession(page)
-  await cdp.send("Input.imeSetComposition", {
-    text: "９",
-    selectionStart: 1,
-    selectionEnd: 1,
-  })
-  await cdp.send("Input.insertText", { text: "９" })
-  await expect(slots.first()).toHaveValue("9")
-  await expect(at("code").locator("output")).toHaveText("9")
 
   await slotsOf("code letters").first().focus()
   await paste(page, "A٣b４")
@@ -247,6 +235,26 @@ test("digits: mã một lần nhận chữ số gõ, dán, ghép bằng bộ gõ
   await send.click()
   await expect(form).toHaveAttribute("data-sent", "1234")
 })
+
+// Chỉ Chrome cho giả bộ gõ (CDP).
+test(
+  "digits: mã một lần, bộ gõ tiếng Nhật ghép chữ số toàn khổ xong mới vào ô",
+  { tag: "@chromium" },
+  async ({ page }) => {
+    const at = await open(page)
+    const first = at("code").locator("[data-slot=input-otp-slot]").first()
+    await first.focus()
+    const cdp = await page.context().newCDPSession(page)
+    await cdp.send("Input.imeSetComposition", {
+      text: "９",
+      selectionStart: 1,
+      selectionEnd: 1,
+    })
+    await cdp.send("Input.insertText", { text: "９" })
+    await expect(first).toHaveValue("9")
+    await expect(at("code").locator("output")).toHaveText("9")
+  }
+)
 
 test("digits: ô số trang của bảng", async ({ page }) => {
   const [url, change] = ["/view/data-table-01", "Page number"]

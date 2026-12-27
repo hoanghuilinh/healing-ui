@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Time slot picker: cột ngày ở desktop (cột 160 ở 848, khe 12), một lựa chọn trên cả picker, dải tuần ở mobile.
 
 test("time slot picker: desktop cột ngày, một lựa chọn", async ({ page }) => {
@@ -62,7 +64,7 @@ test("time slot picker: đặt trong cột hẹp trên màn rộng thì dùng d�
 }) => {
   await page.setViewportSize({ width: 1360, height: 900 })
   await page.goto("/review/narrow-calendar")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const picker = page.getByRole("group", { name: "Visit" })
   await expect(picker.getByRole("radiogroup")).toHaveCount(3)
   await expect(

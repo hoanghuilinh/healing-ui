@@ -6,7 +6,9 @@ import {
   treeTicks,
   type TreeMove,
 } from "../registry/healing/lib/tree"
+import { ready } from "./hydrated"
 import { settled } from "./settled"
+import { standOn } from "./stand-on"
 
 // Chuyển chỗ một mục của Tree view: kéo tay kéo, Alt cùng phím mũi tên, menu của tay kéo (WCAG 2.5.7), và dữ liệu cây ở lib/tree.
 const PAGE = "/review/tree-view-move"
@@ -123,7 +125,7 @@ const START = ["A", ".A1", ".A2", "B", "C", ".C1", "D", "E"]
 
 async function open(page: Page, name = "Cây chính") {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   return treeOf(page, name)
 }
 
@@ -615,7 +617,9 @@ test("mục giữ điểm Tab bị xoá từ bên ngoài: focus ở yên, vẫn 
   const tree = await open(page)
   await itemOf(tree, "E").focus()
   const remove = page.getByRole("button", { name: "Xoá E" })
-  await remove.click()
+  // Bấm bằng phím: vừa bấm chuột vào nút thì Shift Tab của Safari đứng yên ở nút đó, trang trống cũng vậy.
+  await standOn(remove)
+  await page.keyboard.press("Enter")
   await expect(itemOf(tree, "E")).toHaveCount(0)
   await expect(remove).toBeFocused()
   await page.keyboard.press("Shift+Tab")
@@ -666,7 +670,7 @@ test("menu của tay kéo: màn rộng thì mở bên phải, màn hẹp thì m�
   }
 })
 
-test.describe("màn hình chạm", () => {
+test.describe("màn hình chạm", { tag: "@chromium" }, () => {
   test.use({ hasTouch: true, isMobile: true })
   test("tay kéo luôn hiện; chạm thì mở menu, kéo thì chuyển mục và trang không cuộn", async ({
     page,

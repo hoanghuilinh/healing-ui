@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test"
 
 import { typedText } from "./cut-text"
+import { ready } from "./hydrated"
 
 // Safari trên iPhone phóng to cả trang khi chạm vào ô có chữ dưới 16 px, và không tự thu lại. Một quy tắc trong tokens nâng chữ của
 // mọi ô gõ được lên 16/24 trên máy cảm ứng; component giữ nguyên chiều cao. tests/reflow.spec.ts kiểm cùng điều này ở mọi trang.
@@ -10,7 +11,7 @@ const PHONE = { hasTouch: true, isMobile: true, viewport: VIEWPORT }
 
 async function open(page: Page) {
   await page.goto(PATH)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
 }
 
 /** Chiều cao từng component trong hai cột, trừ hai ô viết bằng thẻ input không có chiều cao riêng (theo tên phần). */
@@ -80,7 +81,7 @@ test.describe("máy cảm ứng", () => {
     })
     const desk = await mouse.newPage()
     await desk.goto(new URL(PATH, page.url()).href)
-    await desk.waitForLoadState("networkidle")
+    await ready(desk)
     expect(
       await desk.evaluate(() => matchMedia("(hover: hover)").matches)
     ).toBe(true)

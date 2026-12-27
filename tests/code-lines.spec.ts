@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
+import { allowCopy, copyText, pasted } from "./clipboard"
 import { background, token } from "./colors"
 import { hydrated } from "./hydrated"
 import { openPanel } from "./open-panel"
@@ -374,10 +375,9 @@ for (const theme of ["light", "dark"] as const)
 
 test("bôi đen rồi chép được đúng mã, không dính số dòng và dấu", async ({
   page,
-  context,
 }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"])
   for (const name of ["diff", "wrap", "start line", "small plain"]) {
+    await copyText(page, "chưa chép")
     const pre = box(page, name).locator("pre")
     await pre.scrollIntoViewIfNeeded()
     const text = await pre.evaluate((el) => {
@@ -385,11 +385,8 @@ test("bôi đen rồi chép được đúng mã, không dính số dòng và d�
       return el.textContent
     })
     expect(text.split("\n").length, name).toBeGreaterThan(3)
-    await page.evaluate(() => navigator.clipboard.writeText(""))
     await page.keyboard.press("ControlOrMeta+c")
-    await expect
-      .poll(() => page.evaluate(() => navigator.clipboard.readText()), name)
-      .toBe(text)
+    await expect.poll(() => pasted(page), name).toBe(text)
   }
 })
 
@@ -397,8 +394,8 @@ test("nút chép: mã sau khi sửa, không có dòng đã bớt", async ({
   page,
   context,
 }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"])
-  const read = () => page.evaluate(() => navigator.clipboard.readText())
+  await allowCopy(context)
+  const read = () => pasted(page)
   const diff = box(page, "diff")
   const code = await diff.locator("code").innerText()
   await diff.getByRole("button", { name: "Copy code" }).click()

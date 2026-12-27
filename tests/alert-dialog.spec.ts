@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Alert dialog (docs/mapping/alert-dialog.md): role alertdialog, focus vào nút Huỷ, bấm ngoài không đóng, Esc đóng;
 // không có nút X; horizontal icon bên trái cách chữ 16, padding 20; vertical căn giữa, nút chính trên cùng.
 
@@ -8,7 +10,7 @@ const PAGE = "/docs/components/alert-dialog"
 test("alert-dialog: alertdialog có tên, focus nút Huỷ, bấm ngoài không đóng, Esc đóng", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 })
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const trigger = page.locator('section[aria-labelledby="basic"]').getByRole("button", { name: "Xoá dự án" })
   await trigger.click()
   const dialog = page.getByRole("alertdialog", { name: 'Xoá dự án "Marketing site"?' })
@@ -25,7 +27,7 @@ test("alert-dialog: alertdialog có tên, focus nút Huỷ, bấm ngoài không 
 test("alert-dialog: horizontal icon trái cách chữ 16; vertical căn giữa, nút chính trên", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 })
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   await page.locator('section[aria-labelledby="basic"]').getByRole("button", { name: "Xoá dự án" }).click()
   let dialog = page.getByRole("alertdialog")
   await page.waitForTimeout(300)
@@ -55,7 +57,7 @@ test("alert-dialog: horizontal icon trái cách chữ 16; vertical căn giữa, 
 test("alert dialog mobile: rộng 361, bo 26, lề 16, tiêu đề Text md; stacked nút chính trên; inline chia đôi, focus Cancel", async ({ page }) => {
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/docs/components/alert-dialog")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   await page.getByRole("button", { name: "Mobile stacked" }).click()
   const d = page.getByRole("alertdialog", { name: "Bật thông báo?" })
   await expect(d).toBeVisible()

@@ -6,6 +6,7 @@ import {
   type Page,
 } from "@playwright/test"
 
+import { ready } from "./hydrated"
 import { settled } from "./settled"
 
 /**
@@ -22,7 +23,7 @@ const LONG = 180_000
 async function open(page: Page) {
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto("/review/locked")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   // Đo ngay màu cuối, không phải chờ từng hiệu ứng chuyển màu.
   await page.addStyleTag({
     content:
@@ -43,7 +44,8 @@ const look = (box: Locator, only: "all" | "ink" = "all") =>
         chữ: s.color,
         mờ: s.opacity,
         gạch: s.textDecorationLine,
-        "con trỏ": s.cursor,
+        // Mũi tên thường: nút khoá thì Firefox ghi auto, chỗ khác ghi default.
+        "con trỏ": s.cursor === "auto" ? "default" : s.cursor,
       }
       const edge = {
         hiện: s.display,
@@ -471,45 +473,49 @@ async function held(cdp: CDPSession, control: Locator, box: Locator) {
   return down
 }
 
-test("Khoá trên máy cảm ứng: giữ ngón tay trên nút không đổi gì", async ({
-  page,
-}) => {
-  test.setTimeout(LONG)
-  await open(page)
-  const cdp = await page.context().newCDPSession(page)
-  await cdp.send("Emulation.setTouchEmulationEnabled", { enabled: true })
-  await cdp.send("DOM.enable")
-  await cdp.send("CSS.enable")
-  expect(await page.evaluate(() => matchMedia("(hover: none)").matches)).toBe(
-    true
-  )
-  const wrong: string[] = []
-  let measured = 0
-  let lively = 0
-  for (const name of await cases(page)) {
-    const twin = await lockedPart(page.locator(`[data-free="${name}"]`))
-    const [free] = await controlsOf(twin)
-    if (free && (await held(cdp, free, twin))) lively++
-    const box = await lockedPart(page.locator(`[data-locked="${name}"]`))
-    for (const [i, control] of (await controlsOf(box)).slice(0, 6).entries()) {
-      const label = `${name}, nút ${i + 1}, giữ ngón tay`
-      const down = await held(cdp, control, box)
-      if (down) wrong.push(`${label}: ${down}`)
-      if (await lockSoftly(control)) {
+test(
+  "Khoá trên máy cảm ứng: giữ ngón tay trên nút không đổi gì",
+  { tag: "@chromium" },
+  async ({ page }) => {
+    test.setTimeout(LONG)
+    await open(page)
+    const cdp = await page.context().newCDPSession(page)
+    await cdp.send("Emulation.setTouchEmulationEnabled", { enabled: true })
+    await cdp.send("DOM.enable")
+    await cdp.send("CSS.enable")
+    expect(await page.evaluate(() => matchMedia("(hover: none)").matches)).toBe(
+      true
+    )
+    const wrong: string[] = []
+    let measured = 0
+    let lively = 0
+    for (const name of await cases(page)) {
+      const twin = await lockedPart(page.locator(`[data-free="${name}"]`))
+      const [free] = await controlsOf(twin)
+      if (free && (await held(cdp, free, twin))) lively++
+      const box = await lockedPart(page.locator(`[data-locked="${name}"]`))
+      for (const [i, control] of (await controlsOf(box))
+        .slice(0, 6)
+        .entries()) {
+        const label = `${name}, nút ${i + 1}, giữ ngón tay`
         const down = await held(cdp, control, box)
-        if (down) wrong.push(`${label} (Tab vẫn tới được): ${down}`)
+        if (down) wrong.push(`${label}: ${down}`)
+        if (await lockSoftly(control)) {
+          const down = await held(cdp, control, box)
+          if (down) wrong.push(`${label} (Tab vẫn tới được): ${down}`)
+        }
+        measured++
       }
-      measured++
     }
+    expect(measured).toBeGreaterThan(120)
+    // Phép đo có tác dụng: nhiều nút chưa khoá đổi màu khi giữ.
+    expect(lively).toBeGreaterThan(20)
+    await eachPopup(page, async (name, pairs) => {
+      for (const [i, [, locked]] of pairs.entries()) {
+        const down = await held(cdp, locked, locked)
+        if (down) wrong.push(`${name}, cặp ${i + 1}, giữ ngón tay: ${down}`)
+      }
+    })
+    expect(wrong).toEqual([])
   }
-  expect(measured).toBeGreaterThan(120)
-  // Phép đo có tác dụng: nhiều nút chưa khoá đổi màu khi giữ.
-  expect(lively).toBeGreaterThan(20)
-  await eachPopup(page, async (name, pairs) => {
-    for (const [i, [, locked]] of pairs.entries()) {
-      const down = await held(cdp, locked, locked)
-      if (down) wrong.push(`${name}, cặp ${i + 1}, giữ ngón tay: ${down}`)
-    }
-  })
-  expect(wrong).toEqual([])
-})
+)

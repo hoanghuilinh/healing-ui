@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test"
 
+import { ready } from "./hydrated"
 import { settled } from "./settled"
 import {
   expectVisible,
@@ -17,7 +18,7 @@ test.beforeEach(({ page }) => fakeKeyboard(page))
 
 async function openDrawer(page: Page, name: string) {
   await page.goto("/review/drawer-keyboard")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   await page.getByRole("button", { name, exact: true }).tap()
   const drawer = page.getByRole("dialog", { name })
   await settled(drawer)
@@ -145,7 +146,7 @@ test("block trợ lý AI, bộ lọc: ô nhập và nút trong ngăn kéo nằm 
   page,
 }) => {
   await page.goto("/view/assistant-02")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   await page.getByRole("button", { name: "Ask AI" }).tap()
   const assistant = page.getByRole("dialog", { name: "Assistant" })
   await settled(assistant)
@@ -157,7 +158,7 @@ test("block trợ lý AI, bộ lọc: ô nhập và nút trong ngăn kéo nằm 
   await expectVisible(assistant.getByRole("button", { name: "Send" }))
 
   await page.goto("/view/filter-bar-04")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   await page.getByRole("button", { name: /^Filters/ }).tap()
   const filters = page.getByRole("dialog", { name: "Filters" })
   await settled(filters)

@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Table (docs/mapping/table.md): cao ô theo size Figma, tiêu đề th scope col, sắp xếp có aria-sort, chọn hàng có
 // aria-selected và nền bg-selected, chọn tất cả lưng chừng, khung cuộn có tên.
 
@@ -7,7 +9,7 @@ const PAGE = "/docs/components/table"
 
 test("table: cỡ, tiêu đề, khung cuộn", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const heights: Record<string, [number, number]> = { xs: [32, 48], sm: [40, 64], md: [44, 72] }
   for (const [size, [head, cell]] of Object.entries(heights)) {
     const table = page.getByRole("table", { name: `Hoá đơn, cỡ ${size}` })
@@ -31,7 +33,7 @@ test("table: cỡ, tiêu đề, khung cuộn", async ({ page }) => {
 
 test("table: chọn hàng và sắp xếp", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const table = page.getByRole("table", { name: "Thành viên nhóm" })
   const all = table.getByRole("checkbox", { name: "Chọn tất cả" })
   await expect(all).toHaveAttribute("aria-checked", "mixed")
@@ -56,7 +58,7 @@ test("table: chọn hàng và sắp xếp", async ({ page }) => {
 
 test("table: vùng cuộn cùng tên với bảng; hàng chọn thắng nền sọc, rê chuột thì đậm thêm; tiêu đề cột canh phải ngang hàng các cột khác", async ({ page }) => {
   await page.goto("/view/data-table-02")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   // Bảng lấy tên từ tiêu đề của thẻ (aria-labelledby) thì vùng cuộn cũng vậy.
   await expect(page.getByRole("region", { name: "Invoices", exact: true })).toHaveAttribute("tabindex", "0")
   const color = (token: string) =>
@@ -90,7 +92,7 @@ test("table: vùng cuộn cùng tên với bảng; hàng chọn thắng nền s�
 
 test("table: số đo theo Figma (checkbox 20 cách chữ 12, kẻ dưới phía trong, nền tiêu đề divider)", async ({ page }) => {
   await page.goto("/review/table")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const row = page.locator("#text tr").last()
   const box = await row.locator("[role=checkbox]").boundingBox()
   expect(box!.width).toBe(20)
@@ -101,12 +103,12 @@ test("table: số đo theo Figma (checkbox 20 cách chữ 12, kẻ dưới phía
   expect(shadow).toContain("inset")
 
   await page.goto("/review/table-head")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const th = page.locator("#h-check th").last()
   expect((await th.boundingBox())!.height).toBe(44)
 
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const head = page.getByRole("table", { name: "Hoá đơn", exact: true }).getByRole("columnheader").first()
   const bg = await head.evaluate((el) => getComputedStyle(el).backgroundColor)
   expect(bg).not.toBe("rgba(0, 0, 0, 0)")
@@ -114,7 +116,7 @@ test("table: số đo theo Figma (checkbox 20 cách chữ 12, kẻ dưới phía
 
 test("table: lead action radio md 20 (chọn một hàng), Switch sm 36 × 20", async ({ page }) => {
   await page.goto("/docs/components/table")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const table = page.getByRole("table", { name: "Gói dịch vụ" })
   const radios = page.getByRole("radio", { name: /Chọn gói/ })
   const box = await radios.first().boundingBox()
@@ -129,7 +131,7 @@ test("table: lead action radio md 20 (chọn một hàng), Switch sm 36 × 20", 
 test("table: chú thích của bảng rộng nằm giữa phần đang thấy, đứng yên khi cuộn ngang, dài thì xuống dòng", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 900 })
   await page.goto("/review/long-text/wide")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   for (const kind of ["sentence", "word"]) {
     const scroller = page.locator(`[data-case="${kind}/table"] [data-slot=table-scroll]`)
     await expect.poll(() => scroller.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeGreaterThan(200)

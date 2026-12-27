@@ -1,6 +1,7 @@
 import { expect, test, type Locator } from "@playwright/test"
 
 import { token } from "./colors"
+import { ready } from "./hydrated"
 
 // Tree view theo APG: một điểm Tab, mũi tên, mở thu, về cha, Home End, gõ chữ, chọn, chọn nhiều. Chuyển chỗ: tests/tree-move.spec.ts.
 const PAGE = "/docs/components/tree-view"
@@ -8,7 +9,7 @@ const LAB = "/review/tree-view-move"
 
 test("tree view: phím theo APG", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const tree = page.getByRole("tree", { name: "Tệp dự án", exact: true })
   const item = (name: string) => tree.getByRole("treeitem", { name, exact: true })
   // Tab vào cây: tới mục đã chọn, sau đó chỉ một mục có tabindex 0.
@@ -44,7 +45,7 @@ test("tree view: phím theo APG", async ({ page }) => {
 
 test("tree view: chọn nhiều, nhánh theo các mục bên trong", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const tree = page.getByRole("tree", { name: "Danh mục" })
   // Tên của nhánh chỉ có nhãn và số đếm, không kéo theo tên các mục con.
   const item = (name: string) => tree.getByRole("treeitem", { name, exact: true })
@@ -80,7 +81,7 @@ test("tree view: chọn nhiều, nhánh theo các mục bên trong", async ({ pa
 
 test("tree view: cascade nhận dữ liệu cây, tắt được, mục khoá giữ riêng", async ({ page }) => {
   await page.goto(LAB)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const checked = (tree: Locator) =>
     tree.getByRole("treeitem").evaluateAll((els) => els.map((el) => `${el.getAttribute("data-value")} ${el.getAttribute("aria-checked")}`))
   const press = (tree: Locator, value: string) => tree.locator(`[data-value="${value}"] > [data-slot=tree-view-row] [data-slot=tree-view-box]`).click()
@@ -98,7 +99,7 @@ test("tree view: cascade nhận dữ liệu cây, tắt được, mục khoá gi
 
 test("tree view: bấm chevron chỉ mở, thu; nút ở cuối hàng làm việc của nó", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const tree = page.getByRole("tree", { name: "Tệp dự án", exact: true })
   const lib = tree.locator("[data-value=lib]")
   await lib.locator("[data-slot=tree-view-arrow]").first().click()
@@ -109,7 +110,7 @@ test("tree view: bấm chevron chỉ mở, thu; nút ở cuối hàng làm việ
   await expect(lib).toHaveAttribute("aria-selected", "true")
 
   await page.goto(LAB)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const branch = page.getByRole("tree", { name: "Có nút" }).getByRole("treeitem")
   const button = branch.getByRole("button", { name: "Xoá" })
   await button.click()
@@ -123,7 +124,7 @@ test("tree view: bấm chevron chỉ mở, thu; nút ở cuối hàng làm việ
 
 test("tree view: số đo theo Figma (bo 6, icon cách chữ)", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   // Figma .Tree view item: bo 6; icon cách chữ 6 (sm), 8 (md).
   const gap = (name: string) =>
     page
@@ -139,7 +140,7 @@ test("tree view: số đo theo Figma (bo 6, icon cách chữ)", async ({ page })
 
 test("tree view: mỗi cấp lùi 24, đường nối liền nét từ chevron của nhánh tới mục cuối (Figma)", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   for (const [name, height, bend] of [["Tệp dự án", 32, 10], ["Tệp dự án (md)", 36, 12]] as const) {
     const rows = await page.getByRole("tree", { name, exact: true }).evaluate((tree) => {
       const left = tree.getBoundingClientRect().left

@@ -1,6 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 
 import { DOCS, open, weakFocus } from "./focus-pixels"
+import { ready } from "./hydrated"
 import { settled } from "./settled"
 
 // Windows "Contrast themes" (forced-colors): trình duyệt bỏ box-shadow và gradient, thay màu nền, màu chữ bằng vài màu hệ
@@ -339,7 +340,7 @@ for (const [page_, id, show, slot, highlights] of LAYERS)
   test(`tương phản cao: khung nổi của ${page_} có viền`, async ({ page }) => {
     await forcedColors(page)
     await page.goto(`/docs/components/${page_}`)
-    await page.waitForLoadState("networkidle")
+    await ready(page)
     await show(page.locator(`section[aria-labelledby=${id}]`))
     const layer = page.locator(`[data-slot=${slot}]`)
     await settled(layer)
@@ -377,7 +378,7 @@ for (const [page_, id, target] of HOVERS)
   }) => {
     await forcedColors(page)
     await page.goto(`/docs/components/${page_}`)
-    await page.waitForLoadState("networkidle")
+    await ready(page)
     const el = page.locator(`section[aria-labelledby=${id}]`).locator(target)
     const highlight = await system(page, "Highlight")
     const edge = () => el.evaluate((node) => getComputedStyle(node).outline)
@@ -445,7 +446,7 @@ test("tương phản cao: mỗi cạnh chỉ có một nét (Avatar vuông, hàn
   await forcedColors(page)
 
   await page.goto("/docs/components/avatar")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   // Hàng đủ 11 cỡ, chỉ có chữ viết tắt: ảnh tải xong thì hàng khác đổi giữa chừng.
   const squares = page
     .locator("section[aria-labelledby=size]")
@@ -458,7 +459,7 @@ test("tương phản cao: mỗi cạnh chỉ có một nét (Avatar vuông, hàn
   }
 
   await page.goto("/review/tabs")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   for (const type of ["line", "line-filled-brand"]) {
     const list = page.getByRole("tablist", { name: `Scroll ${type} md` })
     const tab = list.getByRole("tab").nth(1)
@@ -469,7 +470,7 @@ test("tương phản cao: mỗi cạnh chỉ có một nét (Avatar vuông, hàn
   }
 
   await page.goto("/view/pricing-15")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const band = page.getByText("Most popular plan", { exact: true })
   const { x, y, height } = await place(band)
   const middle = y + height / 2

@@ -2,6 +2,8 @@ import { expect, test, type ElementHandle, type Page } from "@playwright/test"
 
 import { DOCS_PAGES } from "../src/lib/site"
 
+import { ready } from "./hydrated"
+
 /**
  * Bốn luật khi rê chuột, kiểm trên mọi ví dụ của mọi trang component:
  * 1. Phần tử bị khoá hoặc chỉ đọc không đổi gì: Figma không có trạng thái trỏ cho hai trạng thái này.
@@ -133,7 +135,7 @@ async function away(page: Page, el: Element_) {
 async function open(page: Page, path: string) {
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto(path)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   // Đo ngay màu cuối, không phải chờ từng hiệu ứng chuyển màu.
   await page.addStyleTag({
     content:

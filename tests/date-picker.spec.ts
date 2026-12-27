@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
+import { ready } from "./hydrated"
 import { settled } from "./settled"
 
 // Date picker: cỡ lịch nổi theo Figma (.Date picker menu single-date 328 × 504, dual-dates 808 × 452),
@@ -10,13 +11,13 @@ const LAB = "/review/date-time"
 /** Mở trang, chờ React gắn xong sự kiện rồi mới bấm. */
 async function openPage(page: Page) {
   await page.goto(URL)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
 }
 
 /** Khu thử trong trang review, theo tên. */
 async function lab(page: Page, name: string) {
   await page.goto(LAB)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   return page.getByRole("region", { name, exact: true })
 }
 
@@ -247,9 +248,10 @@ test("date picker: lịch canh mép phải nút như Figma, trong Field canh mé
       (await trigger.boundingBox())!,
       (await content.boundingBox())!,
     ]
+    // Cộng 0: Firefox trả -0.
     return {
-      left: Math.round(panel.x - button.x),
-      right: Math.round(panel.x + panel.width - button.x - button.width),
+      left: Math.round(panel.x - button.x) + 0,
+      right: Math.round(panel.x + panel.width - button.x - button.width) + 0,
     }
   }
   const toolbar = await lab(page, "Date picker edges")

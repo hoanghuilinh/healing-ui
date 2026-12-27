@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Avatar group (docs/mapping/avatar-group.md): cỡ Avatar và độ chồng theo Figma, ô +N,
 // nút thêm có tên và tooltip, bản compact (khung pill, số đếm là chữ).
 
@@ -7,7 +9,7 @@ const PAGE = "/docs/components/avatar-group"
 
 test("avatar group: cỡ, độ chồng, ô +N, nút thêm", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   for (const [size, px, overlap] of [
     ["sm", 24, 4],
     ["md", 32, 8],
@@ -41,7 +43,7 @@ test("avatar group: cỡ, độ chồng, ô +N, nút thêm", async ({ page }) =>
 
 test("avatar group: compact", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   for (const [size, h, avatar] of [
     ["sm", 28, 24],
     ["md", 36, 32],

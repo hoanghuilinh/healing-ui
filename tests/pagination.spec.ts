@@ -1,12 +1,14 @@
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Pagination (docs/mapping/pagination.md): cỡ ô theo Figma, aria-current, đổi trang, nút khoá ở trang đầu, cuối, bản mobile.
 
 const PAGE = "/docs/components/pagination"
 
 test("pagination: cỡ ô, trang hiện tại, đổi trang", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const nav = page.getByRole("navigation", { name: "Pagination", exact: true })
   const one = nav.getByRole("button", { name: "Page 1", exact: true })
   await expect(one).toHaveAttribute("aria-current", "page")
@@ -32,7 +34,7 @@ test("pagination: cỡ ô, trang hiện tại, đổi trang", async ({ page }) =
 
 test("pagination: bản gọn range, mobile", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const range = page.getByRole("navigation", { name: "Pagination (gọn, phạm vi)" })
   await expect(range.locator("[data-slot=pagination-details]")).toHaveText("1–50 of 100")
   await range.getByRole("button", { name: "Next page" }).click()
@@ -48,7 +50,7 @@ test("pagination: bản gọn range, mobile", async ({ page }) => {
 
 test("pagination: nhóm nút liền, nâng cao", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const group = page.getByRole("navigation", { name: "Pagination (nhóm nút)" })
   const content = group.locator("[data-slot=pagination-content]")
   await expect(content).toHaveAttribute("data-variant", "group")
@@ -75,11 +77,11 @@ test("pagination: nhóm nút liền, nâng cao", async ({ page }) => {
 
 test("pagination: hover ô hiện tại, chữ phạm vi Regular", async ({ page }) => {
   await page.goto("/review/pagination")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   // Chữ phạm vi bản gọn: Regular (Figma Text sm/Regular).
   await expect(page.locator("#compact [data-slot=pagination-details]").first()).toHaveCSS("font-weight", "400")
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const brand = page.getByRole("navigation", { name: "Pagination (brand)" }).getByRole("button", { name: "Page 1", exact: true })
   const before = await brand.evaluate((e) => getComputedStyle(e).backgroundColor)
   await brand.hover()

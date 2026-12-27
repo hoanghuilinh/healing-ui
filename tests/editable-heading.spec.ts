@@ -1,8 +1,10 @@
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 test("Editable heading: số đo Figma, Enter lưu, Esc huỷ, không lưu rỗng", async ({ page }) => {
   await page.goto("/docs/components/editable-heading")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const geo = (name: string) =>
     page.getByRole("textbox", { name }).evaluate((el) => {
       const cs = getComputedStyle(el)

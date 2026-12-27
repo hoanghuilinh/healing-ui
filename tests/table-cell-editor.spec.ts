@@ -1,5 +1,8 @@
 import { expect, test, type Page } from "@playwright/test"
 
+import { copyText } from "./clipboard"
+import { ready } from "./hydrated"
+
 // Table cell editor (docs/mapping/table-cell-editor.md): bảng là một điểm dừng Tab và đi bằng phím theo mẫu Grid của APG;
 // sửa bằng Enter, F2, gõ thẳng; Enter lưu, Esc huỷ (không đóng hộp thoại), Tab sang ô kế; chép, dán; kiểm lỗi; số đo Figma.
 
@@ -22,7 +25,7 @@ const at = (page: Page) =>
 
 async function open(page: Page, path: string) {
   await page.goto(path)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
 }
 
 /** Bấm lần lượt từng phím, trả về chỗ đứng sau mỗi phím. */
@@ -274,8 +277,6 @@ test("table cell input: chưa hợp lệ thì ở lại chế độ sửa và đ
 })
 
 test.describe("table cell input: chép và dán", () => {
-  test.use({ permissions: ["clipboard-read", "clipboard-write"] })
-
   test("chép cả giá trị, dán vào ô khác, dán chữ chưa hợp lệ thì mở ô", async ({
     page,
   }) => {
@@ -290,7 +291,7 @@ test.describe("table cell input: chép và dán", () => {
         .getByRole("button", { name: "Hàng 5" })
     ).toHaveCount(2)
 
-    await page.evaluate(() => navigator.clipboard.writeText("  hai\n dòng "))
+    await copyText(page, "  hai\n dòng ")
     await cell(page, "Ghi chú 6").focus()
     await page.keyboard.press("ControlOrMeta+v")
     await expect(cell(page, "hai dòng")).toBeFocused()
@@ -381,6 +382,10 @@ test("table cell editor: mũi tên không mở Select, Combobox; Enter, Alt + m�
 
   await page.keyboard.press("ArrowRight")
   await expect(skills).toBeFocused()
+  // Ô ở giữa màn hình: đủ chỗ cho hộp chọn mở xuống dưới.
+  await skills.evaluate((el) =>
+    el.scrollIntoView({ block: "center", behavior: "instant" })
+  )
   await page.keyboard.press("F2")
   await page.getByRole("option", { name: "Kiểm thử" }).click()
   await expect(page.getByText("Đã lưu kỹ năng của Nguyễn An.")).toBeVisible()

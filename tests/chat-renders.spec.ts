@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
 import { watchRenders } from "./renders"
 
 // Hội thoại dài vẫn nhẹ: gõ một phím, chạy thêm một chữ thì các tin cũ không bị vẽ lại. Không canh thì chậm dần theo số tin mà nhìn
@@ -12,7 +13,7 @@ test("assistant-01: chữ đang chạy chỉ vẽ lại lượt cuối, gõ câu
 }) => {
   const renders = await watchRenders(page, SLOT)
   await page.goto("/view/assistant-01")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const prompt = page.getByRole("textbox")
   const rows = page.locator(`[data-slot=${SLOT}]`)
   for (const [i, question] of ["Analyze it", "Again", "Once more"].entries()) {
@@ -43,7 +44,7 @@ test("chat-01, chat-02: gõ trong ô soạn không vẽ lại hội thoại", as
     ["chat-02", "Message support"],
   ] as const) {
     await page.goto(`/view/${name}`)
-    await page.waitForLoadState("networkidle")
+    await ready(page)
     await expect(page.locator(`[data-slot=${SLOT}]`).first()).toBeAttached()
     await page.getByRole("textbox", { name: box }).focus()
     await renders.take()
@@ -70,14 +71,14 @@ test("docs Message scroller, mẫu Chat: chữ đang chạy chỉ vẽ lại hà
   }
 
   await page.goto("/docs/components/message-scroller")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   await page.getByRole("button", { name: "Send a message" }).click()
   // Hàng thứ hai là vạch ngày trên cùng, viết thẳng trong khung.
   const scroller = await reply("Here is the plan.", "receive focus.")
   expect(Math.max(...scroller), String(scroller)).toBeLessThanOrEqual(2)
 
   await page.goto("/docs/components/chat")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const prompt = page.getByPlaceholder("Ask about plans")
   await prompt.fill("Can we switch later?")
   await prompt.press("Enter")

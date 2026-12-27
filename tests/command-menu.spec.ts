@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Command menu (docs/mapping/command-menu.md): ô tìm là combobox điều khiển listbox, lọc khi gõ, mục đầu trỏ sẵn,
 // Enter chạy lệnh, hết kết quả báo trống; hộp thoại mở bằng nút, Esc đóng, trả focus.
 
@@ -7,7 +9,7 @@ const PAGE = "/docs/components/command-menu"
 
 test("command menu: lọc, phím, chạy lệnh", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const input = page.getByRole("combobox", { name: "Tìm lệnh", exact: true })
   await expect(input).toHaveAttribute("aria-controls", /.+/)
   const list = page.locator(`#${await input.getAttribute("aria-controls")}`)
@@ -37,7 +39,7 @@ test("command menu: lọc, phím, chạy lệnh", async ({ page }) => {
 
 test("command menu: hộp thoại", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const open = page.getByRole("button", { name: "Mở bảng lệnh" })
   await open.click()
   const dialog = page.getByRole("dialog", { name: "Commands" })
@@ -64,7 +66,7 @@ test("command menu: hộp thoại", async ({ page }) => {
 
 test("command menu: số đo theo Figma (ô tìm 56, mục cách 4, kẻ nhóm không thêm cao)", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const input = page.getByRole("combobox", { name: "Tìm lệnh", exact: true })
   const group = input.locator("xpath=..")
   expect((await group.boundingBox())!.height).toBe(56)

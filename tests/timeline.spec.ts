@@ -1,11 +1,13 @@
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Timeline: ol, li, aria-current, mốc cuối không có đường nối, cỡ điểm đánh dấu, cột giờ.
 const PAGE = "/docs/components/timeline"
 
 test("timeline: cấu trúc và trạng thái", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const list = page.locator("ol[data-slot=timeline]").first()
   await expect(list.locator("> li")).toHaveCount(4)
   await expect(list.locator("> li[aria-current=step]")).toContainText("Đang giao")
@@ -21,14 +23,14 @@ test("timeline: cấu trúc và trạng thái", async ({ page }) => {
 
 test("timeline: ngang, mốc rộng 220", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const h = page.locator("ol[data-orientation=horizontal]")
   expect((await h.locator("> li").first().boundingBox())?.width).toBe(220)
 })
 
 test("timeline: chiều cao mốc dọc khớp Figma (sm 64, md 74)", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const sm = page.locator("ol[data-slot=timeline][data-orientation=vertical]").first()
   const md = page.locator("ol[data-slot=timeline][data-orientation=vertical]").nth(1)
   const h = async (l: typeof sm) => (await l.locator("> li").first().boundingBox())?.height

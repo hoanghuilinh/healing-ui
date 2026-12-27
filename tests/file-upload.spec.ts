@@ -1,6 +1,6 @@
 import { expect, test, type Locator } from "@playwright/test"
 
-import { hydrated } from "./hydrated"
+import { hydrated, ready } from "./hydrated"
 
 // File upload (docs/mapping/file-upload.md): vùng thả là button mở hộp chọn tệp, cao theo size; chọn tệp thêm dòng;
 // dòng lỗi có role alert, nút có tên kèm tên tệp.
@@ -9,7 +9,7 @@ const PAGE = "/docs/components/file-upload"
 
 test("file upload: vùng thả, chọn tệp", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const drop = page.getByRole("button", { name: /Attachments Click to upload/ })
   await expect(drop).toBeVisible()
   expect((await drop.boundingBox())!.height).toBe(124)
@@ -32,7 +32,7 @@ test("file upload: vùng thả, chọn tệp", async ({ page }) => {
 
 test("file upload: dòng tệp, lỗi, thử lại, xoá", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const list = page.getByRole("list", { name: "Selected files" }).first()
   const err = list.getByRole("listitem").filter({ hasText: "contract.docx" })
   // Nhiều tệp cùng tải: lời báo đọc riêng một mình vẫn nói được tệp nào.
@@ -49,7 +49,7 @@ test("file upload: dòng tệp, lỗi, thử lại, xoá", async ({ page }) => {
 
 test("file upload: số đo dòng tệp theo Figma", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const statusList = page.getByRole("list", { name: "File statuses" })
   const row = statusList.locator("[data-slot=file-upload-item][data-status=uploading]").first()
   // Icon cách chữ 8px (Figma Content gap 8); thanh tiến độ md cao 8; nhãn % cao 20.

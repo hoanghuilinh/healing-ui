@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Empty state (docs/mapping/empty-state.md): chữ, khoảng cách theo Figma; hàng nút xếp dọc trên mobile, nút chính trên.
 
 const PAGE = "/docs/components/empty-state"
@@ -7,7 +9,7 @@ const section = (page: import("@playwright/test").Page, id: string) => page.loca
 
 test("empty state: cỡ chữ, khoảng cách theo size", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const measure = (id: string, i = 0) =>
     section(page, id).locator("[data-slot=empty-state]").nth(i).evaluate((root) => {
       const media = root.querySelector("[data-slot=empty-state-media]")!.getBoundingClientRect()
@@ -36,7 +38,7 @@ test("empty state: cỡ chữ, khoảng cách theo size", async ({ page }) => {
 test("empty state: mobile xếp dọc, nút chính trên", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 })
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const sec = section(page, "basic")
   const primary = await sec.getByRole("button", { name: "Tạo dự án" }).boundingBox()
   const secondary = await sec.getByRole("button", { name: "Tìm hiểu thêm" }).boundingBox()
@@ -47,7 +49,7 @@ test("empty state: mobile xếp dọc, nút chính trên", async ({ page }) => {
 test("empty state: nền hoa văn đúng số đo Figma ở ba cỡ, icon đúng tâm, nét đứt khép kín", async ({ page }) => {
   await page.setViewportSize({ width: 1700, height: 900 })
   await page.goto("/review/empty-state")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const roots = page.locator("#pattern [data-slot=empty-state]")
   await expect(roots).toHaveCount(3)
   const read = await roots.evaluateAll((els) =>
@@ -56,12 +58,14 @@ test("empty state: nền hoa văn đúng số đo Figma ở ba cỡ, icon đúng
       const icon = root.querySelector("[data-slot=featured-icon]")!.getBoundingClientRect()
       const title = root.querySelector("[data-slot=empty-state-title]")!.getBoundingClientRect()
       // Đường kính gồm cả nét 1 px, như số đo của Figma (nét nằm trong hình).
-      const circles = [...root.querySelectorAll("[data-slot=empty-state-pattern] circle")].map((c) => c.getBoundingClientRect())
+      const rings = [...root.querySelectorAll<SVGCircleElement>("[data-slot=empty-state-pattern] circle")]
+      const circles = rings.map((c) => c.getBoundingClientRect())
       const lines = root.querySelector("[data-slot=empty-state-pattern] path")!.getAttribute("d")
       const outer = root.querySelector("[data-slot=empty-state-pattern] circle")!
       return {
         box: [box.width, box.height],
-        rings: circles.map((c) => Math.round(c.width) + 1),
+        // getBBox không tính nét; getBoundingClientRect của Firefox thì có.
+        rings: rings.map((c) => Math.round(c.getBBox().width * c.getScreenCTM()!.a) + 1),
         centered: [...circles, icon].every((c) => Math.abs(c.x + c.width / 2 - (box.x + box.width / 2)) < 0.6 && Math.abs(c.y + c.height / 2 - (box.y + box.height / 2)) < 0.6),
         toTitle: Math.round(title.top - box.bottom),
         lines,
@@ -79,7 +83,7 @@ test("empty state: nền hoa văn đúng số đo Figma ở ba cỡ, icon đúng
 test("empty state: hình đầu rộng hơn khung thì thu lại trong khung, trang không cuộn ngang", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 })
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const root = section(page, "media").locator("[data-slot=empty-state]").nth(1)
   const [media, header] = await root.evaluate((el) =>
     ["empty-state-media", "empty-state-header"].map((s) => el.querySelector(`[data-slot=${s}]`)!.getBoundingClientRect().width)

@@ -1,6 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 import { background } from "./colors"
 import { hydrated } from "./hydrated"
+import { standOn } from "./stand-on"
 
 // Attachment lúc đang tải lên, tải hỏng, mở xem trước. Trang thử: /review/attachment-states.
 
@@ -227,7 +228,9 @@ test("attachment: tên nút theo trạng thái; thử lại bằng bàn phím th
   await expect(
     flow.getByRole("button", { name: "Remove report.pdf" })
   ).toBeVisible()
-  await flow.getByRole("button", { name: "Retry upload of report.pdf" }).focus()
+  await standOn(
+    flow.getByRole("button", { name: "Retry upload of report.pdf" })
+  )
   await page.keyboard.press("Enter")
   await expect(
     flow.getByRole("button", { name: "Cancel upload of report.pdf" })

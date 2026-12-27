@@ -1,6 +1,7 @@
 import AxeBuilder from "@axe-core/playwright"
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
 import { idProblems } from "./ids"
 import { PAGES, THEMES } from "./pages"
 
@@ -40,7 +41,7 @@ for (const path of PAGES) {
       await page.goto(path)
       await expect(page.locator("html")).toHaveClass(new RegExp(theme))
       // Base UI Field gắn aria-labelledby sau hydrate (docs/lessons.md): chờ trang tải xong mới quét, trang nặng mới không lỗi ngẫu nhiên.
-      await page.waitForLoadState("networkidle")
+      await ready(page)
       // options() ghi đè cả runOnly, nên phải gọi trước withTags (gọi sau thì axe chạy mọi luật, kể cả best-practice).
       const results = await new AxeBuilder({ page })
         .options(blocks ? { iframes: false } : {})

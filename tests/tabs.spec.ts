@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test"
 
 import { background, textColor, token } from "./colors"
+import { ready } from "./hydrated"
 import { openPanel } from "./open-panel"
 
 // Tabs (docs/mapping/tabs.md): role tablist, mũi tên đổi tab và panel, bỏ qua tab tắt; đo theo Figma
@@ -11,7 +12,7 @@ const section = (page: import("@playwright/test").Page, id: string) => page.loca
 
 test("tabs: đo size và type", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const heights = await section(page, "size")
     .getByRole("tablist")
     .evaluateAll((els) => els.map((e) => (e.querySelector("[role=tab]") as HTMLElement).offsetHeight))
@@ -31,7 +32,7 @@ test("tabs: đo size và type", async ({ page }) => {
 
 test("tabs: phím, panel, tab tắt, dọc", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const basic = section(page, "basic")
   await basic.getByRole("tab", { name: "Tổng quan" }).focus()
   await page.keyboard.press("ArrowRight")
@@ -51,7 +52,7 @@ test("tabs: phím, panel, tab tắt, dọc", async ({ page }) => {
 
 test("tabs: cuộn ngang có nút cuộn, tab chọn bằng phím cuộn vào khung", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const s = section(page, "scroll")
   const list = s.getByRole("tablist")
   const left = s.getByRole("button", { name: "Scroll left" })
@@ -75,7 +76,7 @@ test("tabs: cuộn ngang có nút cuộn, tab chọn bằng phím cuộn vào kh
 test("tabs: dưới 768 px hàng tab đổi thành Select, đổi ô là đổi panel", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 800 })
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const s = section(page, "mobile")
   await expect(s.getByRole("tablist")).toBeHidden()
   const box = s.getByRole("combobox", { name: "Dự án" })
@@ -93,7 +94,7 @@ test("tabs: dưới 768 px hàng tab đổi thành Select, đổi ô là đổi 
 
 test("tab Stable: disabled mờ 50%, chỉ icon vuông 36 (line đệm 10), số đếm xám ở line-filled-gray, line-outline khi chọn", async ({ page }) => {
   await page.goto("/review/tab")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const disabled = page.locator("#disabled [data-slot=tabs-trigger]").first()
   await expect(disabled).toHaveCSS("opacity", "0.5")
   const icons = page.locator("#icon-only [data-slot=tabs-trigger]")
@@ -111,7 +112,7 @@ test("tab Stable: disabled mờ 50%, chỉ icon vuông 36 (line đệm 10), số
 
 test("tab divider Stable: vạch 1 px border-secondary, khung rộng 9, cao theo cỡ", async ({ page }) => {
   await page.goto("/review/tab-divider")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   for (const [id, h] of [["sm", 16], ["md", 20], ["lg", 24]] as const) {
     const sep = page.locator(`#${id} [data-slot=tabs-separator]`)
     const b = (await sep.boundingBox())!
@@ -134,7 +135,7 @@ test("tabs: hàng dài hơn khung cuộn ngang trong hàng (không cần scrollB
   await page.emulateMedia({ reducedMotion: "reduce" })
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   // Đủ chỗ: hàng không phải khung cuộn, vòng focus nằm ngoài tab như Figma.
   const list = section(page, "type").getByRole("tablist").nth(3)
   const last = list.getByRole("tab").last()
@@ -176,7 +177,7 @@ for (const theme of ["light", "dark"] as const)
   test(`tabs (${theme}): trỏ vào tab đang chọn thì vẫn giữ nền, chữ của tab đang chọn`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: theme })
     await page.goto(PAGE)
-    await page.waitForLoadState("networkidle")
+    await ready(page)
     const color = (name: string) => (name === NONE ? "rgba(0, 0, 0, 0)" : token(page, name))
     for (const item of SELECTED) {
       const tab = section(page, "type").getByRole("tablist", { name: `Tabs ${item.type}`, exact: true }).getByRole("tab", { selected: true })
@@ -192,7 +193,7 @@ for (const theme of ["light", "dark"] as const)
 
 test("tabs: nút cuộn không làm hàng cao thêm, nằm trong rãnh ở track; bấm một lần tới hết phần còn ngắn", async ({ page }) => {
   await page.goto("/review/tabs")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const rows = page.locator("#scroll [data-slot=tabs-scroll]")
   await expect(rows).toHaveCount(15)
   await expect(page.locator("#scroll").getByRole("button", { name: "Scroll right" })).toHaveCount(15)
@@ -241,7 +242,7 @@ test("tabs: nút cuộn không làm hàng cao thêm, nằm trong rãnh ở track
 
 test("tabs line: chữ cách mép trên đúng 4 px như Figma, cả ba cỡ; nút cuộn canh giữa theo chữ", async ({ page }) => {
   await page.goto("/review/tabs")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   for (const [size, line] of [["sm", 20], ["md", 20], ["lg", 24]] as const) {
     const row = page.locator("#scroll [data-slot=tabs-scroll]", { has: page.getByRole("tablist", { name: `Scroll line ${size}`, exact: true }) })
     const measured = await row.evaluate((el) => {
@@ -259,7 +260,7 @@ test("tabs line: chữ cách mép trên đúng 4 px như Figma, cả ba cỡ; n�
 
 test("tabs: đi bằng phím mũi tên trong hàng cuộn, tab đang focus luôn nằm trọn trong khung", async ({ page }) => {
   await page.goto("/review/tabs")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   for (const name of ["Scroll line md", "Scroll track md", "Scroll track-compact lg"]) {
     const list = page.getByRole("tablist", { name })
     await list.getByRole("tab").first().focus()

@@ -1,8 +1,10 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 test("Wheel picker: spinbutton, phím, bấm hàng lân cận", async ({ page }) => {
   await page.goto("/docs/components/wheel-picker")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const time = page.getByRole("group", { name: "Time" })
   expect((await time.boundingBox())!.height).toBe(176)
   const hour = time.getByRole("spinbutton", { name: "Hour" })
@@ -27,7 +29,7 @@ test("Wheel picker: spinbutton, phím, bấm hàng lân cận", async ({ page })
 
 test("Wheel picker: lăn chuột đổi từng nấc, trang không cuộn theo; chỉ kéo bằng nút chính", async ({ page }) => {
   await page.goto("/docs/components/wheel-picker")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const hour = page.getByRole("group", { name: "Time" }).getByRole("spinbutton", { name: "Hour" })
   await hour.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }))
   const scrollY = await page.evaluate(() => window.scrollY)
@@ -63,7 +65,7 @@ test("Wheel picker: lăn chuột đổi từng nấc, trang không cuộn theo; 
 /** Cột Minute (00 đến 59, đang 30) của mẫu Time, nằm giữa màn hình; tâm cột để kéo. */
 async function minuteColumn(page: Page) {
   await page.goto("/docs/components/wheel-picker")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const wheel = page.getByRole("group", { name: "Time" })
   const minute = wheel.getByRole("spinbutton", { name: "Minute" })
   await minute.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }))
@@ -95,7 +97,7 @@ async function still(column: Locator) {
   await expect(column.locator("div:not([aria-hidden]):not(:has(div))")).toHaveText((await column.getAttribute("aria-valuetext"))!)
 }
 
-test("Wheel picker: cột đi theo tay từng px, hất tay thì trôi tiếp rồi dừng đúng hàng", async ({ page }) => {
+test("Wheel picker: cột đi theo tay từng px", async ({ page }) => {
   const { minute, x, y } = await minuteColumn(page)
   await page.mouse.move(x, y)
   await page.mouse.down()
@@ -111,7 +113,18 @@ test("Wheel picker: cột đi theo tay từng px, hất tay thì trôi tiếp r�
   await page.mouse.move(x, y - 10)
   await expect.poll(up).toBe(6)
   await expect(minute).toHaveAttribute("aria-valuetext", "30")
+  // Cột tính đà theo 100 ms cuối: đứng tay lâu hơn thế rồi buông thì cột không trôi.
+  await page.waitForTimeout(120)
+  await page.mouse.up()
+  await still(minute)
+  await expect(minute).toHaveAttribute("aria-valuetext", "30")
+})
 
+test("Wheel picker: hất tay thì cột trôi tiếp rồi dừng đúng hàng", { tag: "@chromium" }, async ({ page }) => {
+  const { minute, x, y } = await minuteColumn(page)
+  await page.mouse.move(x, y)
+  await page.mouse.down()
+  await page.mouse.move(x, y - 10, { steps: 2 })
   await flick(page, x, y - 10, y - 80)
   await expect.poll(async () => Number(await minute.getAttribute("aria-valuetext"))).toBeGreaterThan(36)
   await still(minute)

@@ -1,5 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 
+import { ready } from "./hydrated"
 import { takeNext } from "./taken-key"
 
 // Block ứng dụng dựng từ set Figma: Metric card (19005:4107), Activity feed (1254:128631), Filter bar (12232:376165), Section
@@ -47,7 +48,7 @@ test("block metric-card: menu ba chấm có tên theo số liệu, Esc trả foc
   page,
 }) => {
   await page.goto("/view/metric-card-01")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const trigger = page.getByRole("button", { name: "Orders options" })
   await trigger.focus()
   await page.keyboard.press("Enter")
@@ -176,7 +177,7 @@ const filters = (page: Page) =>
 const openView = async (page: Page, name: string, width = 1280) => {
   await page.setViewportSize({ width, height: 900 })
   await page.goto(`/view/${name}`)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
 }
 
 test("block filter-bar-01: ⌘K vào ô tìm, gõ là lọc, đếm lại; bỏ lọc trả focus về số kết quả", async ({
@@ -500,16 +501,20 @@ test("block form-section-01: phím Tab ở hàng nút cuối đi theo thứ tự
     }
     return names
   }
-  await openView(page, "form-section-01", 1440)
-  expect(await order("Preview")).toEqual([
+  const across = [
     "Preview",
     "Duplicate",
     "Archive",
     "Learn more about events",
     "Cancel",
     "Save changes",
-  ])
+  ]
+  await openView(page, "form-section-01", 1440)
+  expect(await order("Preview")).toEqual(across)
   await openView(page, "form-section-01", 393)
+  // Safari, Firefox chưa có reading-flow: vẫn đi hết các nút, theo thứ tự trong mã.
+  if (!(await page.evaluate(() => CSS.supports("reading-flow", "flex-visual"))))
+    return expect(await order("Preview")).toEqual(across)
   expect(await order("Save changes")).toEqual([
     "Save changes",
     "Cancel",
@@ -761,6 +766,7 @@ test("block app-shell-01: điện thoại có App bar, Tab bar; hành động c�
 
 test("khung ứng dụng trên điện thoại: Tab bar dính đáy không che phần tử đang focus, màn thấp thì không dính", async ({
   page,
+  browserName,
 }) => {
   await openView(page, "dashboard-02", 393)
   await page.setViewportSize({ width: 393, height: 600 })
@@ -773,13 +779,14 @@ test("khung ứng dụng trên điện thoại: Tab bar dính đáy không che p
   let stops = 0
   while (!(await last.evaluate((el) => el === document.activeElement))) {
     await page.keyboard.press("Tab")
-    const hidden = await tabBar(page).evaluate((bar) => {
+    // Safari, Firefox chỉ cuộn khi phần tử khuất hẳn, còn thấy một phần thì để yên (WCAG 2.4.11 cho phép).
+    const hidden = await tabBar(page).evaluate((bar, whole) => {
       const el = document.activeElement!
       if (bar.contains(el)) return ""
-      const under =
-        el.getBoundingClientRect().bottom - bar.getBoundingClientRect().top
+      const { top, bottom } = el.getBoundingClientRect()
+      const under = (whole ? bottom : top + 1) - bar.getBoundingClientRect().top
       return under > 0.5 ? el.outerHTML.slice(0, 120) : ""
-    })
+    }, browserName === "chromium")
     expect(hidden).toBe("")
     expect(++stops).toBeLessThan(60)
   }

@@ -1,12 +1,14 @@
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Aspect ratio (docs/mapping/aspect-ratio.md): sáu tỉ lệ Figma đúng chiều cao, bo 12, ảnh phủ kín, rounded none.
 
 const PAGE = "/docs/components/aspect-ratio"
 
 test("aspect ratio: tỉ lệ, bo góc, ảnh phủ kín", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const boxes = page.locator("[data-slot=aspect-ratio]")
   await expect(boxes).toHaveCount(8)
   const ratios = [2.39, 2, 16 / 9, 3 / 2, 2 / 3, 1]
@@ -25,7 +27,7 @@ test("aspect ratio: tỉ lệ, bo góc, ảnh phủ kín", async ({ page }) => {
 
 test("aspect ratio: viền ảnh border-image phía ngoài như Figma, none thì bỏ", async ({ page }) => {
   await page.goto("/review/aspect-ratio")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const box = page.locator("#ratios [data-slot=aspect-ratio]").first()
   const shadow = await box.evaluate((el) => getComputedStyle(el).boxShadow)
   // Viền 1 px phía ngoài (không inset), không chiếm chỗ: khung vẫn rộng 239, cao 100.

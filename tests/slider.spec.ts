@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Slider (docs/mapping/slider.md): kích thước rãnh, núm theo Figma; tên từ Field và thumbLabels; phím; bấm rãnh.
 
 const PAGE = "/docs/components/slider"
@@ -7,7 +9,7 @@ const section = (page: import("@playwright/test").Page, id: string) => page.loca
 
 test("slider: đo theo Figma", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const m = await section(page, "size")
     .locator("[data-slot=slider]")
     .evaluateAll((els) =>
@@ -32,7 +34,7 @@ test("slider: đo theo Figma", async ({ page }) => {
 
 test("slider: nhãn giá trị cách núm đúng như Figma, khung chừa vừa đủ chỗ", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const measure = (slider: import("@playwright/test").Locator) =>
     slider.evaluate((e) => {
       const thumb = e.querySelector("[data-slot=slider-thumb]")!.getBoundingClientRect()
@@ -49,7 +51,7 @@ test("slider: nhãn giá trị cách núm đúng như Figma, khung chừa vừa 
 
 test("slider: tên, phím, bấm rãnh", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const vol = section(page, "field").getByRole("slider", { name: "Âm lượng" })
   await expect(vol).toHaveAttribute("aria-valuenow", "60")
   await vol.focus()

@@ -1,5 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 
+import { ready } from "./hydrated"
 import { safariFocus } from "./safari-focus"
 
 // Message scroller, ba ví dụ của trang tài liệu: mở ở cuối, nút về cuối hiện khi cuộn lên, neo tin mới gần đỉnh, stream không
@@ -75,7 +76,7 @@ test("message scroller: gửi liên tiếp thì tin nào cũng neo đúng chỗ,
   page,
 }) => {
   await page.goto(URL)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const vp = page.getByRole("region", { name: "Checkout conversation" })
   const send = page.getByRole("button", { name: "Send a message" })
   // Ghi lại nút về cuối có lúc nào bật lên không.
@@ -133,7 +134,7 @@ test("message scroller: tin vừa gửi đi một mạch lên chỗ của nó, k
 }) => {
   for (const frames of [0, 1, 2, 3, 4]) {
     await page.goto(URL)
-    await page.waitForLoadState("networkidle")
+    await ready(page)
     const seen = await page
       .getByRole("button", { name: "Send a message" })
       .evaluate(async (button, frames) => {
@@ -179,7 +180,7 @@ test("message scroller: tắt chuyển động thì cuộn nhảy thẳng", asyn
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" })
   await page.goto(URL)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const vp = page.getByRole("region", { name: "Checkout conversation" })
   await vp.scrollIntoViewIfNeeded()
   const top = await vp.evaluate(async (el) => {
@@ -198,7 +199,7 @@ test("nhảy giữa các câu hỏi: ô chọn đi theo chỗ đang đọc, ch�
   page,
 }) => {
   await page.goto(URL)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const example = section(page, "questions")
   const view = example.getByRole("region", { name: "Weekend in Da Nang" })
   const picker = example.getByRole("combobox", { name: "Go to question" })
@@ -237,7 +238,7 @@ test("cuộn ngược lên từng nấc: chữ đang đọc xuống đúng một
   page,
 }) => {
   await page.goto(URL)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const view = section(page, "questions").getByRole("region")
   await show(view)
   const steps = await view.evaluate(async (el) => {
@@ -263,7 +264,7 @@ test("tin chưa đọc: mở ở tin đầu tiên, nút về cuối đếm đún
   page,
 }) => {
   await page.goto(URL)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const example = section(page, "unread")
   const view = example.getByRole("region", { name: "Team lunch" })
   const receive = example.getByRole("button", { name: "Receive a message" })
@@ -321,7 +322,7 @@ test("tin chưa đọc: hàng phía trên vừa đổi chiều cao mà trình du
   page,
 }) => {
   await page.goto(URL)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const example = section(page, "unread")
   const view = example.getByRole("region", { name: "Team lunch" })
   const jump = example.locator("[data-slot=message-scroller-button]")
@@ -347,7 +348,7 @@ test("đổi cỡ khung: tin đang nhắm tới vẫn cách đỉnh 64, dù trì
   page,
 }) => {
   await page.goto(URL)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const view = page.getByRole("region", { name: "Team lunch" })
   await show(view)
   await expect.poll(() => rowTop(view, "n10")).toBe(64)
@@ -390,7 +391,7 @@ test("Safari: chạm nút về cuối thì focus về vùng cuộn khi nút ẩn
 }) => {
   await safariFocus(page)
   await page.goto(URL)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const example = section(page, "unread")
   const jump = example.locator("[data-slot=message-scroller-button]")
   await expect(jump).toHaveAttribute("data-active", "true")
@@ -405,7 +406,7 @@ test("tải tin cũ hơn: hàng đang đọc đứng yên, hết tin cũ thì fo
   page,
 }) => {
   await page.goto(URL)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const example = section(page, "unread")
   const view = example.getByRole("region", { name: "Team lunch" })
   const load = example.getByRole("button", { name: "Load earlier messages" })

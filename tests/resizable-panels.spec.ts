@@ -10,6 +10,7 @@ import {
   type ResizableLayout,
   type ResizableSize,
 } from "../registry/healing/lib/resizable-layout"
+import { ready } from "./hydrated"
 import { settled } from "./settled"
 
 // Resizable: cỡ px, bố cục được nhớ, menu của tay nắm (WCAG 2.5.7), khung hẹp, RTL, lồng nhau. Phím, kéo cơ bản ở resizable.spec.ts.
@@ -34,7 +35,7 @@ const sizes = (page: Page, name: string, side: "width" | "height" = "width") =>
 
 async function open(page: Page, path = PAGE) {
   await page.goto(path)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
 }
 
 /** Phần tử đang giữ focus: vai trò, và có hiện vòng focus không. */
@@ -86,7 +87,8 @@ for (const javaScriptEnabled of [false, true])
     test("cỡ đúng ngay từ đầu, trước và sau khi trang chạy như nhau", async ({
       page,
     }) => {
-      await open(page)
+      if (javaScriptEnabled) await open(page)
+      else await page.goto(PAGE)
       if (javaScriptEnabled)
         await expect(handle(page, "px 1")).toHaveAttribute(
           "aria-valuenow",
@@ -461,7 +463,7 @@ test.describe("bố cục được nhớ", () => {
       )
       .not.toBeNull()
     await page.reload()
-    await page.waitForLoadState("networkidle")
+    await ready(page)
     expect(await sizes(page, "nhớ")).toEqual([300, 522])
     expect(await sizes(page, "nhớ, không id")).toEqual([329, 493])
     expect(await commits(page, "nhớ")).toEqual([])
@@ -471,7 +473,7 @@ test.describe("bố cục được nhớ", () => {
     await toggle.click()
     await expect.poll(async () => (await commits(page, "nhớ")).length).toBe(1)
     await page.reload()
-    await page.waitForLoadState("networkidle")
+    await ready(page)
     await expect.poll(() => sizes(page, "nhớ")).toEqual([0, 822])
     await toggle.click()
     await expect.poll(() => sizes(page, "nhớ")).toEqual([300, 522])
@@ -495,7 +497,7 @@ test.describe("bố cục được nhớ", () => {
     await toggle.click()
     await handle(page, "tự viết 1").press("ArrowRight")
     await page.reload()
-    await page.waitForLoadState("networkidle")
+    await ready(page)
     await expect
       .poll(async () => {
         const kept = await page.evaluate(() =>
@@ -817,7 +819,7 @@ test("trang tài liệu: hai nhóm lồng nhau nhớ riêng bố cục sau khi t
   await expect(files).toHaveAttribute("aria-valuenow", "30")
   await expect(code).toHaveAttribute("aria-valuenow", "100")
   await page.reload()
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   await expect(files).toHaveAttribute("aria-valuenow", "30")
   await expect(code).toHaveAttribute("aria-valuenow", "100")
   const saved = page.locator("section[aria-labelledby=saved]")
@@ -835,7 +837,7 @@ test("vùng đang giữ focus bị ẩn: focus sang tay nắm cạnh nó", async
   await expect(handle(page, "px 1")).toBeFocused()
 })
 
-test.describe("chạm", () => {
+test.describe("chạm", { tag: "@chromium" }, () => {
   test.use({ hasTouch: true, isMobile: true })
 
   test("chạm một cái mở menu ngay; kéo bị trình duyệt ngắt giữa chừng thì vẫn xong việc", async ({

@@ -1,10 +1,12 @@
 import { expect, test, type Page } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Mẫu AI Elements có tương tác: kiểm hành vi của phần ghép (phần component đã có test riêng).
 
 async function open(page: Page, slug: string) {
   await page.goto(`/docs/components/${slug}`)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   return page.locator('section[aria-labelledby="examples"]')
 }
 

@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Hành vi Close button (docs/mapping/close-button.md): cạnh, padding, icon theo 9 size của Figma; tên đọc mặc định "Close";
 // base icon fg-quaternary; khoá mờ 50%; PopoverClose dùng CloseButton 3xs và vẫn đóng khung.
 
@@ -7,7 +9,7 @@ const PAGE = "/docs/components/close-button"
 
 test("close-button: cạnh, padding, icon theo size", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const rows = await page.locator('section[aria-labelledby="size"] [data-slot=close-button]').evaluateAll((els) =>
     els.map((e) => {
       const r = e.getBoundingClientRect()
@@ -27,7 +29,7 @@ test("close-button: cạnh, padding, icon theo size", async ({ page }) => {
 
 test("close-button: tên đọc, phím, khoá", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const base = page.getByRole("button", { name: "Close (base)" })
   await expect(base).toBeVisible()
   await expect(base.locator("svg")).toHaveAttribute("aria-hidden", "true")

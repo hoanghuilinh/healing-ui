@@ -1,11 +1,11 @@
 import { expect, test } from "@playwright/test"
 
-import { hydrated } from "./hydrated"
+import { hydrated, ready } from "./hydrated"
 import { safariFocus } from "./safari-focus"
 
 test("Search bar: số đo Figma, Cancel, mũi tên, nút xoá", async ({ page }) => {
   await page.goto("/docs/components/search-bar")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const ios = page.getByRole("search", { name: "Tìm trái cây (ios)" })
   const field = ios.locator("[data-slot=search-bar-field]")
   expect((await field.boundingBox())!.height).toBe(36)

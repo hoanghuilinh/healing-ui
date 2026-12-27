@@ -1,11 +1,13 @@
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Resizable: separator đủ aria, phím đổi kích thước, Home End, Enter thu gọn và khôi phục, kéo chuột.
 const PAGE = "/docs/components/resizable"
 
 test("resizable: phím và kéo", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const handle = page.getByRole("separator", { name: "Đổi rộng danh sách" })
   await expect(handle).toHaveAttribute("aria-valuenow", "35")
   await expect(handle).toHaveAttribute("aria-orientation", "vertical")
@@ -37,7 +39,7 @@ test("resizable: phím và kéo", async ({ page }) => {
 
 test("resizable: dọc", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const handle = page.getByRole("separator", { name: "Đổi cao trình soạn" })
   await expect(handle).toHaveAttribute("aria-orientation", "horizontal")
   await handle.focus()
@@ -47,7 +49,7 @@ test("resizable: dọc", async ({ page }) => {
 
 test("resizable Stable: đường 1 px ở px 12 của vùng 24, tay nắm 9 × 27 ở px 8; focus có vòng focus (Figma Resizable handle)", async ({ page }) => {
   await page.goto("/docs/components/resizable")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const handle = page.locator("[data-slot=resizable-handle][aria-orientation=vertical]").first()
   const hb = (await handle.boundingBox())!
   const line = (await handle.locator("span").first().boundingBox())!
@@ -67,7 +69,7 @@ test("resizable Stable: đường 1 px ở px 12 của vùng 24, tay nắm 9 × 
 
 test("resizable: nội dung cao hơn vùng thì vùng nhận focus để cuộn bằng phím", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const handle = page.getByRole("separator", { name: "Đổi cao trình soạn" })
   const code = page.locator("[data-slot=resizable-panel]").filter({ hasText: "Trình soạn code" })
   await expect(code).not.toHaveAttribute("tabindex")

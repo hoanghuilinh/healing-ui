@@ -23,3 +23,12 @@ export async function hydrated(page: Page, parts = "[data-slot]") {
       )
   )
 }
+
+/**
+ * Chờ trang tải xong và React nối xong vào mọi phần của nó: gọi sau page.goto, trước khi bấm, gõ, rê chuột hay đọc thuộc tính.
+ * Chỉ chờ mạng yên thì máy chậm vẫn có lúc bấm vào trang chưa chạy.
+ */
+export async function ready(page: Page) {
+  await page.waitForLoadState("networkidle")
+  await hydrated(page)
+}

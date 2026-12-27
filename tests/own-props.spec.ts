@@ -1,5 +1,7 @@
 import { expect, test, type Page } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Nơi dùng truyền ref, sự kiện, style vào component: component vẫn chạy đủ, ref trỏ đúng phần tử, sự kiện của nơi dùng được gọi
 // và chặn được bằng preventDefault() (trang /review/own-props). Luật own-props của check:rules bắt lỗi này lúc viết mã.
 
@@ -38,7 +40,7 @@ const stop = (page: Page, name: string) =>
 test.beforeEach(async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto("/review/own-props")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   // Máy bận thì React gắn sự kiện muộn hơn lúc mạng yên.
   await page.waitForFunction(() => "lab" in window)
 })
@@ -452,7 +454,7 @@ test("own props: DrawerTitle có id riêng vẫn đặt tên cho khung và danh 
   page,
 }) => {
   await page.goto("/review/own-props")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   await expect(
     page.getByRole("complementary", { name: "Details" })
   ).toBeVisible()
@@ -469,7 +471,7 @@ test("own props: Toaster có ref của nơi dùng vẫn mở chồng khi focus b
   page,
 }) => {
   await page.goto("/review/own-props")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   await at(page, "toaster")
     .getByRole("button", { name: "Show toasts" })
     .press("Enter")

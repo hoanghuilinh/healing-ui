@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Skeleton (docs/mapping/skeleton.md): cỡ đo từ Figma, aria-hidden, dòng SkeletonText cao đúng line-height.
 
 const PAGE = "/docs/components/skeleton"
@@ -7,7 +9,7 @@ const section = (page: import("@playwright/test").Page, id: string) => page.loca
 
 test("skeleton: cỡ theo Figma và aria-hidden", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const sizes = await section(page, "size")
     .locator("[data-slot=skeleton]")
     .evaluateAll((els) => els.map((e) => [Math.round(e.getBoundingClientRect().width), Math.round(e.getBoundingClientRect().height), getComputedStyle(e).borderTopLeftRadius, e.getAttribute("aria-hidden")]))
@@ -23,7 +25,7 @@ test("skeleton: cỡ theo Figma và aria-hidden", async ({ page }) => {
 
 test("skeleton text: dòng cao theo line-height, dòng cuối 60%", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const m = await section(page, "text")
     .locator("[data-slot=skeleton-text]")
     .evaluateAll((els) =>
@@ -41,7 +43,7 @@ test("skeleton text: dòng cao theo line-height, dòng cuối 60%", async ({ pag
 test("skeleton: mẫu ghép sẵn đúng cỡ Figma Skeleton pattern", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto("/docs/components/skeleton")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const sizes = await page.locator("[data-slot=skeleton-patterns] [data-pattern]").evaluateAll((els) =>
     Object.fromEntries(els.map((e) => [e.getAttribute("data-pattern"), [Math.round(e.getBoundingClientRect().width), Math.round(e.getBoundingClientRect().height)]]))
   )

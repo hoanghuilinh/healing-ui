@@ -1,5 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Message scroller, những tình huống khó, trên trang /review/message-scroller: khung cao 400 px, hàng rN chẵn là câu hỏi.
 
 const URL = "/review/message-scroller"
@@ -28,7 +30,7 @@ const show = (frame: Locator) =>
 
 async function open(page: Page, name = "mặc định") {
   await page.goto(URL)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   await show(at(page, name))
   return at(page, name)
 }
@@ -221,7 +223,7 @@ test("người đọc cuộn trước khi trang chạy xong thì không bị ké
 
 test("mỗi kiểu mở đứng đúng chỗ", async ({ page }) => {
   await page.goto(URL)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const edges = (name: string) => at(page, name).locator("[data-edges]")
   const current = (name: string) => at(page, name).locator("[data-current]")
   await expect(edges("mặc định")).toHaveText("false true")
@@ -262,7 +264,7 @@ for (const native of [true, false])
     page,
   }) => {
     await page.goto(URL)
-    await page.waitForLoadState("networkidle")
+    await ready(page)
     if (!native) await oldSafari(page)
     for (const name of ["mặc định", "nút tải", "không id"]) {
       const frame = at(page, name)
@@ -1626,7 +1628,7 @@ test("đang cuộn về cuối mà bấm vào khung thì dừng tại đó, th�
   expect(after.left).toBeGreaterThan(100)
 })
 
-test.describe("chạm", () => {
+test.describe("chạm", { tag: "@chromium" }, () => {
   test.use({ hasTouch: true, isMobile: true })
 
   test("đang cuộn tới đầu mà vuốt thì thôi, chữ đang chạy cũng không kéo đi tiếp", async ({

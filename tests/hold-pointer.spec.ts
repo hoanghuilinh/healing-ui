@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test"
 
 import { firefoxMouse } from "./firefox-mouse"
+import { ready } from "./hydrated"
 
 // lib/hold-pointer: nhấn vào thanh trượt là giữ con trỏ. Base UI tự giữ, trừ con trỏ mang số 0, mà chuột ở Firefox mang đúng số đó: kéo
 // ngang qua khung nhúng (iframe) thì giá trị đứng lại, và nút nằm cạnh tưởng chuột đang trỏ vào nó nên bật tooltip. Chrome vẫn gửi chuột
@@ -24,7 +25,7 @@ for (const [name, path, control] of [
   }) => {
     await firefoxMouse(page)
     await page.goto(path)
-    await page.waitForLoadState("networkidle")
+    await ready(page)
     const own = page.locator(control).first()
     await own.evaluate((el) =>
       el.scrollIntoView({ block: "center", behavior: "instant" })
@@ -89,7 +90,7 @@ for (const [path, parts] of [
     page,
   }) => {
     await page.goto(`/docs/components/${path}`)
-    await page.waitForLoadState("networkidle")
+    await ready(page)
     // Chrome không gửi hai sự kiện này lúc kéo thanh trượt: gửi thử, xem có bị chặn không.
     const allowed = () =>
       page.evaluate(() =>

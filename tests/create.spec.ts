@@ -1,10 +1,12 @@
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Trang Create: đổi lựa chọn thì bản xem trước, mã và đường link cùng đổi; link mở lại đúng; giá trị lạ bị bỏ qua.
 
 test("create: chọn màu, bo góc, font rồi về mặc định", async ({ page }) => {
   await page.goto("/create")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const preview = page.locator("[data-create-preview]")
   const code = page.locator("pre").last()
   await expect(code).not.toContainText("data-brand")
@@ -43,7 +45,7 @@ test("create: mở từ link giữ lựa chọn, bỏ giá trị lạ", async ({
 
 test("create: màu nút xem trước đúng với ô màu đã chọn", async ({ page }) => {
   await page.goto("/create")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const group = page.getByRole("radiogroup", { name: "Màu thương hiệu" })
   for (const radio of await group.getByRole("radio").all()) {
     await radio.click()

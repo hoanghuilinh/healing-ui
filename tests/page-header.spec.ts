@@ -1,6 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 
 import { background, token } from "./colors"
+import { ready } from "./hydrated"
 
 // Page header (docs/mapping/page-header.md): đo theo Figma Page header, Section header; nút xuống dưới chữ ở màn hẹp.
 // Ảnh bìa, ô tìm, xếp giữa: trang thử /review/page-header.
@@ -10,7 +11,7 @@ const section = (page: import("@playwright/test").Page, id: string) => page.loca
 
 test("page-header: đo theo Figma", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const ph = section(page, "page").locator("[data-slot=page-header]")
   const t = ph.first().locator("[data-slot=page-header-title]")
   await expect(t).toHaveCSS("font-size", "20px")
@@ -32,7 +33,7 @@ test("page-header: đo theo Figma", async ({ page }) => {
 test("page-header: màn hẹp nút xuống dưới chữ", async ({ page }) => {
   await page.setViewportSize({ width: 393, height: 900 })
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const ph = section(page, "page").locator("[data-slot=page-header]").first()
   const text = (await ph.locator("[data-slot=page-header-text]").boundingBox())!
   const act = (await ph.locator("[data-slot=page-header-actions]").boundingBox())!
@@ -50,10 +51,10 @@ const slot = (root: Locator, name: string) => root.locator(`[data-slot=page-head
 /** Breadcrumb trên màn rộng, link quay lại trên màn hẹp. */
 const back = (root: Locator) => root.locator("nav, a").filter({ visible: true }).first()
 
-test("ảnh bìa trên máy tính: số đo theo Figma", async ({ page }) => {
+test("ảnh bìa trên máy tính: số đo theo Figma", async ({ page, browserName }) => {
   await page.setViewportSize({ width: 1440, height: 1000 })
   await page.goto(REVIEW)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
 
   for (const name of ["banner", "banner centered", "banner avatar", "banner avatar centered"]) {
     const root = kind(page, name)
@@ -70,7 +71,8 @@ test("ảnh bìa trên máy tính: số đo theo Figma", async ({ page }) => {
       const at = (d: number) => el.contains(document.elementFromPoint(x + d, y + d))
       return [at(1), at(8)]
     })
-    expect(corner, name).toEqual([false, true])
+    // Safari vẽ đúng góc bo nhưng elementFromPoint ở phần bị cắt vẫn trả về ảnh.
+    expect(corner, name).toEqual([browserName === "webkit", true])
     // Phần dưới rộng tối đa 1280, lề 20.
     const content = await box(slot(root, "content"))
     expect(content, name).toMatchObject({ x: 100, width: 1240, y: cover.bottom })
@@ -121,7 +123,7 @@ test("ảnh bìa trên máy tính: số đo theo Figma", async ({ page }) => {
 test("ảnh bìa trên điện thoại: ảnh hồ sơ về 96, link quay lại nằm cùng hàng ảnh", async ({ page }) => {
   await page.setViewportSize({ width: 393, height: 900 })
   await page.goto(REVIEW)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
 
   const left = kind(page, "banner avatar")
   const cover = await box(slot(left, "cover"))
@@ -152,7 +154,7 @@ test("ảnh bìa trên điện thoại: ảnh hồ sơ về 96, link quay lại 
 test("ảnh hồ sơ 6xl trên điện thoại: vành, bo góc, bóng, cỡ chữ, dấu xác minh y như 5xl", async ({ page }) => {
   await page.setViewportSize({ width: 393, height: 900 })
   await page.goto(REVIEW)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const look = (avatar: Locator) =>
     avatar.evaluate((el) => {
       const { width, height, x, y } = el.getBoundingClientRect()
@@ -162,7 +164,7 @@ test("ảnh hồ sơ 6xl trên điện thoại: vành, bo góc, bóng, cỡ ch�
       return {
         ...{ width, height, padding, borderRadius, fontSize, lineHeight, boxShadow, inner },
         shadow: getComputedStyle(el, "::after").boxShadow,
-        badge: badge && [badge.x - x, badge.y - y, badge.width, badge.height],
+        badge: badge && [badge.x - x, badge.y - y, badge.width, badge.height].map((n) => n.toFixed(2)),
       }
     })
   const same = page.locator('[data-case="photos 5xl"] [data-slot=avatar]')
@@ -180,7 +182,7 @@ test("ảnh bìa là khối màu: phủ kín khung; tắt kẻ dưới; đệm d
   ] as const) {
     await page.setViewportSize({ width, height: 900 })
     await page.goto(REVIEW)
-    await page.waitForLoadState("networkidle")
+    await ready(page)
     for (const [name, pad] of Object.entries(bottom))
       await expect(slot(kind(page, name), "content"), `${name} ${width}`).toHaveCSS("padding-bottom", `${pad}px`)
     const bare = kind(page, "banner bare")
@@ -195,7 +197,7 @@ test("ảnh bìa màn 320, 360: link dài không đè lên ảnh bìa, không ch
   for (const width of [320, 360]) {
     await page.setViewportSize({ width, height: 900 })
     await page.goto(REVIEW)
-    await page.waitForLoadState("networkidle")
+    await ready(page)
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
     for (const name of ["banner avatar", "banner avatar centered", "banner avatar rtl", "banner avatar centered rtl"]) {
       const root = kind(page, name)
@@ -211,7 +213,7 @@ test("ảnh bìa màn 320, 360: link dài không đè lên ảnh bìa, không ch
 test("ảnh bìa màn hẹp: link rất dài xuống dòng cạnh ảnh, ảnh đứng yên; tiêu đề ngắn vẫn nằm dưới ảnh", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 900 })
   await page.goto(REVIEW)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   for (const [name, x] of [
     ["banner avatar long link", 16],
     ["banner avatar centered long link", 112],
@@ -239,7 +241,7 @@ test("ảnh bìa màn hẹp: link rất dài xuống dòng cạnh ảnh, ảnh �
 
 test("xếp giữa không có ảnh bìa: breadcrumb, ảnh, chữ, nút, ô tìm theo cột", async ({ page }) => {
   await page.goto(REVIEW)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const root = kind(page, "centered avatar")
   const frame = await box(root)
   const column = [
@@ -259,7 +261,7 @@ test("xếp giữa không có ảnh bìa: breadcrumb, ảnh, chữ, nút, ô tì
 test("viết từ phải sang trái: ảnh hồ sơ sang phải, chữ bên trái ảnh", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 })
   await page.goto(REVIEW)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const root = kind(page, "banner avatar rtl")
   const photo = await box(slot(root, "avatar"))
   expect(photo.right).toBe(1340)

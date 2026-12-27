@@ -1,7 +1,7 @@
 import { expect, test, type Locator } from "@playwright/test"
 
 import { background, token } from "./colors"
-import { hydrated } from "./hydrated"
+import { hydrated, ready } from "./hydrated"
 
 // Combobox (docs/mapping/combobox.md): cỡ ô theo Figma, gõ để lọc, chọn bằng phím, menu cách 6 px rộng bằng ô,
 // chọn nhiều có chip xoá bằng nút X và Backspace.
@@ -11,7 +11,7 @@ const section = (page: import("@playwright/test").Page, id: string) => page.loca
 
 test("combobox: cỡ ô, lọc, chọn bằng phím, menu dưới ô", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const heights = await section(page, "sizes")
     .locator("[data-slot=combobox-input-group]")
     .evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().height)))
@@ -52,7 +52,7 @@ test("combobox: cỡ ô, lọc, chọn bằng phím, menu dưới ô", async ({ 
 
 test("combobox: chọn nhiều, chip có tên nút X, Backspace", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const sec = section(page, "multiple")
   const chips = sec.locator("[data-slot=combobox-chip]")
   await expect(chips).toHaveCount(2)
@@ -89,7 +89,7 @@ test("combobox: chọn nhiều, chip xuống dòng thì icon vẫn đứng giữ
 
 test("combobox: chọn nhiều, Escape giữ lựa chọn, xoá chữ khi đóng; ô trống thì trả Escape ra ngoài", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const sec = section(page, "multiple")
   const chips = sec.locator("[data-slot=combobox-chip]")
   const input = sec.getByRole("combobox", { name: "Người nhận" })
@@ -120,7 +120,7 @@ test("combobox: chọn nhiều, Escape giữ lựa chọn, xoá chữ khi đóng
 
 test("combobox trong Dialog: chọn được, Escape đi từng bước rồi mới đóng hộp thoại", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   await page.getByRole("button", { name: "Chia sẻ dự án" }).click()
   const dialog = page.getByRole("dialog", { name: "Chia sẻ dự án" })
   const chips = dialog.locator("[data-slot=combobox-chip]")
@@ -144,7 +144,7 @@ test("combobox trong Dialog: chọn được, Escape đi từng bước rồi m�
 
 test("combobox trigger: cỡ như Select, bảng có ô tìm cách ô 4 px, tên hộp thoại theo nhãn", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const heights = await section(page, "sizes")
     .locator("[data-slot=combobox-trigger]")
     .evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().height)))
@@ -169,7 +169,7 @@ test("combobox trigger: cỡ như Select, bảng có ô tìm cách ô 4 px, tên
 
 test("combobox trigger: Áp dụng mới đổi, Huỷ và Esc bỏ nháp, chọn nhiều không đóng bảng", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const trigger = section(page, "trigger").getByRole("combobox", { name: "Quốc gia" })
   const dialog = page.getByRole("dialog", { name: "Quốc gia" })
   await trigger.press("Enter")
@@ -199,7 +199,7 @@ test("combobox trigger: Áp dụng mới đổi, Huỷ và Esc bỏ nháp, chọ
 
 test("combobox trigger: phím mũi tên có viền focus, chuột thì không; không có kết quả thì xoá chữ tìm được", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   await section(page, "trigger").getByRole("combobox", { name: "Quốc gia" }).click()
   const dialog = page.getByRole("dialog", { name: "Quốc gia" })
   const search = dialog.getByPlaceholder("Tìm quốc gia")
@@ -219,7 +219,7 @@ test("combobox trigger: phím mũi tên có viền focus, chuột thì không; k
 
 test("combobox trigger: chọn một thì đóng ngay; render Button giữ hình nút", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const owner = section(page, "trigger").getByRole("combobox", { name: "Người phụ trách" })
   await expect(owner).toHaveText("Chọn một người")
   await owner.click()
@@ -242,7 +242,7 @@ test("combobox trigger: chọn một thì đóng ngay; render Button giữ hình
 
 test("combobox chọn một: Escape giữ giá trị và đóng được Dialog; xoá hết chữ mới bỏ chọn", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const open = page.getByRole("button", { name: "Chia sẻ dự án" })
   const dialog = page.getByRole("dialog", { name: "Chia sẻ dự án" })
   const input = dialog.getByRole("combobox", { name: "Dự án", exact: true })
@@ -304,7 +304,7 @@ test("combobox: gợi ý đang chọn giữ nền khi phím mũi tên đã sang 
 
 test("combobox: danh sách đang mở mà bấm Tab, Shift Tab thì đóng, focus không rơi vào phần trang đang bị ẩn", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const input = section(page, "basic").getByRole("combobox", { name: "Thành phố" })
   for (const key of ["Tab", "Shift+Tab"]) {
     await input.focus()

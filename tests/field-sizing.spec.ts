@@ -1,5 +1,7 @@
 import { expect, test, type Page } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Safari trước 26.2 và Firefox trước 152 chưa có field-sizing: component tự đo để ô vẫn cao theo chữ.
 // Test giả làm trình duyệt đó, rồi so chiều cao từng ô với trình duyệt đã có.
 
@@ -22,7 +24,7 @@ async function open(page: Page, old: boolean) {
       document.adoptedStyleSheets.push(sheet)
     })
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   await page.evaluate(() => document.fonts.ready)
 }
 
@@ -96,8 +98,8 @@ async function walk(page: Page) {
       )
       .flatMap(({ rule, base }) =>
         rule instanceof CSSFontFaceRule &&
-        rule.style.getPropertyValue("font-family") === '"Geist Mono"' &&
-        rule.style.getPropertyValue("unicode-range").startsWith("U+0-FF")
+        /^"?Geist Mono"?$/.test(rule.style.getPropertyValue("font-family")) &&
+        /^U\+0-FF/i.test(rule.style.getPropertyValue("unicode-range"))
           ? new URL(
               rule.style.getPropertyValue("src").match(/url\("(.+?)"\)/)![1]!,
               base!
@@ -168,7 +170,9 @@ test("trình duyệt cũ: kéo góc ô rồi thì giữ cỡ người dùng ch�
   const from = (await note.boundingBox())!
   await page.mouse.move(from.x + from.width - 4, from.y + from.height - 4)
   await page.mouse.down()
-  await page.mouse.move(from.x + from.width - 4, from.y + from.height + 56)
+  await page.mouse.move(from.x + from.width - 4, from.y + from.height + 56, {
+    steps: 4,
+  })
   await page.mouse.up()
   const dragged = (await note.boundingBox())!.height
   expect(dragged).toBeGreaterThan(from.height + 40)

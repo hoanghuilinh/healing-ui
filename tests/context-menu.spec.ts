@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test"
 
+import { ready } from "./hydrated"
 import { settled } from "./settled"
 
 // Hành vi Context menu (docs/mapping/context-menu.md): chuột phải mở tại con trỏ, khung như Menu, Shift+F10 mở bằng phím,
@@ -9,7 +10,7 @@ const PAGE = "/docs/components/context-menu"
 
 test("context-menu: chuột phải mở menu tại con trỏ, dòng md cao 36, Esc đóng", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const area = page.locator('section[aria-labelledby="basic"] [data-slot=context-menu-trigger]')
   await area.scrollIntoViewIfNeeded()
   const box = (await area.boundingBox())!
@@ -30,13 +31,22 @@ test("context-menu: chuột phải mở menu tại con trỏ, dòng md cao 36, E
   await expect(menu).toBeHidden()
 })
 
-test("context-menu: focus vùng rồi Shift+F10 mở; ↓ đi dòng; checkbox đổi aria-checked", async ({ page }) => {
+const checkboxes = (page: Page) =>
+  page.locator('section[aria-labelledby="checkbox-radio"] [data-slot=context-menu-trigger]')
+
+// Phím bấm từ Playwright tới thẳng trang; chỉ Chrome mới đổi Shift+F10 thành lệnh mở menu ở đường đó.
+test("context-menu: focus vùng rồi Shift+F10 mở", { tag: "@chromium" }, async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
-  const area = page.locator('section[aria-labelledby="checkbox-radio"] [data-slot=context-menu-trigger]')
-  await area.focus()
+  await ready(page)
+  await checkboxes(page).focus()
   await page.keyboard.press("Shift+F10")
   await expect(page.getByRole("menu")).toBeVisible()
+})
+
+test("context-menu: checkbox đổi aria-checked", async ({ page }) => {
+  await page.goto(PAGE)
+  await ready(page)
+  await checkboxes(page).click({ button: "right" })
   const ruler = page.getByRole("menuitemcheckbox", { name: "Thước" })
   await expect(ruler).toHaveAttribute("aria-checked", "false")
   await ruler.click()
@@ -46,7 +56,7 @@ test("context-menu: focus vùng rồi Shift+F10 mở; ↓ đi dòng; checkbox đ
 
 test("context menu mobile: rộng 250, lề ngang 16, dòng 44, icon 20, chữ Text sm", async ({ page }) => {
   await page.goto("/docs/components/context-menu")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   await page.getByText("Nhấn giữ (hoặc chuột phải) vào ảnh", { exact: true }).click({ button: "right" })
   const menu = page.getByRole("menu")
   await expect(menu).toBeVisible()
@@ -78,7 +88,7 @@ async function frames(page: Page) {
 test("context menu có thẻ xem trước: thẻ 250 × 160 trên menu cách 8, trang phía sau có lớp phủ; Esc trả focus", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 720 })
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   await preview(page, 0).click({ button: "right" })
   const { card, menu } = await frames(page)
   // Figma Mobile context menu 18266:338.
@@ -117,7 +127,7 @@ test("context menu có thẻ xem trước: thẻ 250 × 160 trên menu cách 8, 
 
 test("context menu nền kính: chữ vẫn đủ 4,5:1 khi phía sau là ảnh đen hoặc trắng", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   for (const theme of ["light", "dark"] as const) {
     await page.emulateMedia({ colorScheme: theme })
     await preview(page, 1).click({ button: "right" })
@@ -161,7 +171,7 @@ test("context menu nền kính: chữ vẫn đủ 4,5:1 khi phía sau là ảnh 
 test("menu cỡ mobile có viền mảnh quanh khung, cả ở chế độ tương phản cao", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "dark" })
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   await page.getByRole("button", { name: "Lệnh của ảnh solid" }).click()
   const menu = page.getByRole("menu")
   await settled(menu)
@@ -171,13 +181,13 @@ test("menu cỡ mobile có viền mảnh quanh khung, cả ở chế độ tươ
   await expect(menu).toHaveCSS("border-top-width", "1px")
 })
 
-test.describe("màn cảm ứng", () => {
+test.describe("màn cảm ứng", { tag: "@chromium" }, () => {
   test.use({ hasTouch: true, isMobile: true, viewport: { width: 393, height: 740 } })
 
   test("context menu: nhấn giữ nửa giây mở thẻ và menu trong màn hình; chạm ra ngoài thì đóng", async ({ page }) => {
     await page.clock.install()
     await page.goto(PAGE)
-    await page.waitForLoadState("networkidle")
+    await ready(page)
     const photo = preview(page, 1)
     await photo.evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" }))
     const b = (await photo.boundingBox())!

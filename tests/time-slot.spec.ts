@@ -1,8 +1,10 @@
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 test("Time slot: số đo Figma, radio, giờ kín, một ô chọn trên cả picker", async ({ page }) => {
   await page.goto("/docs/components/time-slot")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const geo = (group: string, name: string) =>
     page
       .getByRole("radiogroup", { name: group })

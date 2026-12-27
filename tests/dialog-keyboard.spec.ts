@@ -1,5 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 
+import { ready } from "./hydrated"
 import { settled } from "./settled"
 import {
   expectVisible,
@@ -17,7 +18,7 @@ test.beforeEach(({ page }) => fakeKeyboard(page))
 
 async function openDialog(page: Page, trigger: string, name = trigger) {
   await page.goto("/review/dialog-keyboard")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   await page.getByRole("button", { name: trigger, exact: true }).tap()
   const dialog = page.getByRole(
     /^Delete/.test(name) ? "alertdialog" : "dialog",
@@ -29,7 +30,7 @@ async function openDialog(page: Page, trigger: string, name = trigger) {
   return dialog
 }
 
-/** Cả khung nằm trong khoảng còn thấy, chừa ít nhất 12 ở mép trên và mép dưới. */
+/** Cả khung nằm trong khoảng còn thấy, chừa ít nhất 12 ở mép trên và mép dưới (Safari đặt khung ở nửa px). */
 async function expectInside(frame: Locator) {
   await expect
     .poll(() =>
@@ -37,7 +38,7 @@ async function expectInside(frame: Locator) {
         const { offsetTop, height } = window.visualViewport!
         const box = element.getBoundingClientRect()
         return (
-          box.top >= offsetTop + 12 && box.bottom <= offsetTop + height - 12
+          box.top >= offsetTop + 11.5 && box.bottom <= offsetTop + height - 11.5
         )
       })
     )
@@ -202,7 +203,7 @@ test("Date picker, Color picker dạng hộp thoại: ô gõ nằm trên bàn ph
   page,
 }) => {
   await page.goto("/review/dialog-keyboard")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   await page.locator("[data-slot=date-picker-trigger]").tap()
   const picker = page.getByRole("dialog", { name: "Choose date" })
   await settled(picker)
@@ -240,7 +241,7 @@ test("ô tìm kiếm của trang docs: kết quả cuối nằm trên bàn phím
   page,
 }) => {
   await page.goto("/review/dialog-keyboard")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   await page.getByRole("button", { name: /Tìm component/ }).tap()
   const search = page.getByRole("dialog", { name: "Tìm trong tài liệu" })
   await settled(search)
@@ -277,7 +278,7 @@ test.describe("điện thoại nằm ngang", () => {
     page,
   }) => {
     await page.goto("/review/dialog-keyboard")
-    await page.waitForLoadState("networkidle")
+    await ready(page)
     await page.locator("[data-slot=date-picker-trigger]").tap()
     const picker = page.getByRole("dialog", { name: "Choose date" })
     await settled(picker)
@@ -319,7 +320,7 @@ test.describe("phóng to 400%", () => {
       page,
     }) => {
       await page.goto("/review/dialog-keyboard")
-      await page.waitForLoadState("networkidle")
+      await ready(page)
       await page.getByRole("button", { name, exact: true }).click()
       const dialog = page.getByRole("dialog", { name })
       await settled(dialog)

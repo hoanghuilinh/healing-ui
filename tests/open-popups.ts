@@ -1,5 +1,6 @@
 import { expect, type Locator, type Page } from "@playwright/test"
 
+import { ready } from "./hydrated"
 import { settled } from "./settled"
 
 /** Các trang component có khung nổi trong phần Examples. Trang mới có khung nổi thì thêm tên vào đây. */
@@ -54,7 +55,7 @@ export async function eachPopup(
   prepare?: () => Promise<void>
 ) {
   await page.goto(`/docs/components/${name}`)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   await prepare?.()
 
   const popups = page.locator(POPUP).filter({ visible: true })

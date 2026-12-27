@@ -1,11 +1,13 @@
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Hành vi Hover card: focus bằng phím hiện thẻ, Esc đóng, khung rộng 320 bo 12; liên kết vẫn có href.
 const PAGE = "/docs/components/hover-card"
 
 test("hover-card: focus hiện thẻ, Esc đóng, khung 320", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const link = page.getByRole("link", { name: "@hoanglinh" })
   await expect(link).toHaveAttribute("href", "#profile")
   await link.focus()
@@ -22,7 +24,7 @@ test("hover-card: focus hiện thẻ, Esc đóng, khung 320", async ({ page }) =
 
 test("hover-card: rê chuột mở sau khoảng chờ", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   await page.getByRole("link", { name: "@hoanglinh" }).hover()
   const card = page.locator("[data-slot=hover-card-content]")
   await page.waitForTimeout(250)

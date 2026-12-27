@@ -226,7 +226,8 @@ test("rtl là hình soi gương của ltr, mũi tên cũng lật", async ({ page
               start ? frame.right - right : left - frame.left,
               top - frame.top,
               width,
-            ].map(Math.round)
+              // Cộng 0: Firefox trả -0.
+            ].map((n) => Math.round(n) + 0)
           })
         })
       )

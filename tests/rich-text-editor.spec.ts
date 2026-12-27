@@ -1,11 +1,13 @@
 import { expect, test, type Page } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Rich text editor: số đo Figma, nối Field, định dạng, liên kết, thanh nổi, bàn phím, form, khoá.
 
 const open = async (page: Page, width = 1440) => {
   await page.setViewportSize({ width, height: 900 })
   await page.goto("/docs/components/rich-text-editor")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   await expect(page.getByRole("textbox", { name: "Description" })).toBeVisible()
 }
 const editorOf = (page: Page, name: string) => {

@@ -1,11 +1,13 @@
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 const section = (page: import("@playwright/test").Page, id: string) =>
   page.locator(`section[aria-labelledby="${id}"]`)
 
 test("carousel dọc: ↓ chuyển slide, nút lên xuống", async ({ page }) => {
   await page.goto("/docs/components/carousel")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const root = section(page, "vertical").locator("[data-slot=carousel]")
   await expect(root).toHaveAttribute("data-orientation", "vertical")
   const vp = root.locator("[data-slot=carousel-content]")
@@ -21,7 +23,7 @@ test("carousel dọc: ↓ chuyển slide, nút lên xuống", async ({ page }) =
 test("carousel tự chạy: chuyển sau thời gian, dừng bằng nút, aria-live off khi chạy", async ({ page }) => {
   await page.clock.install()
   await page.goto("/docs/components/carousel")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const root = section(page, "autoplay").locator("[data-slot=carousel]")
   await root.scrollIntoViewIfNeeded()
   await page.mouse.move(0, 0)
@@ -42,7 +44,7 @@ test("carousel tự chạy: chuyển sau thời gian, dừng bằng nút, aria-l
 test("carousel tự chạy: giảm chuyển động thì không chạy", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" })
   await page.goto("/docs/components/carousel")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const root = section(page, "autoplay").locator("[data-slot=carousel]")
   await expect(root.getByRole("button", { name: "Start slide rotation" })).toBeVisible()
 })

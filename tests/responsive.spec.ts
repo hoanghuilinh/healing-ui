@@ -1,5 +1,7 @@
 import { expect, test, type Page } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Bố cục đổi theo cỡ màn hình mà tài liệu hứa: đo ở cả hai cỡ, không chỉ chụp ảnh
 // (bài học breakpoint sm:, 16/12/2026). Checkbox group, Radio group ở field-responsive.spec.ts.
 const NARROW = { width: 375, height: 800 }
@@ -11,7 +13,7 @@ async function open(page: Page, slug: string, size: typeof NARROW) {
   await page.emulateMedia({ reducedMotion: "reduce" })
   await page.setViewportSize(size)
   await page.goto(`/docs/components/${slug}`)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
 }
 
 test("field: responsive theo bề rộng FieldGroup (28rem), không theo màn hình", async ({ page }) => {

@@ -1,8 +1,10 @@
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 test("Image upload: số đo Figma, chọn tệp, lỗi, gỡ ảnh", async ({ page }) => {
   await page.goto("/docs/components/image-upload")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const status = page.locator("section[aria-labelledby=status] [data-slot=image-upload]")
   const first = status.first()
   const avatar = (await first.locator("[data-slot=avatar]").boundingBox())!

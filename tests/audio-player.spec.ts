@@ -1,10 +1,12 @@
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Audio player: tên, thanh tua, phát dừng, một trình phát một lúc, tốc độ, dạng sóng co theo khung.
 
 test("audio player: tên, số đo, tua bằng phím", async ({ page }) => {
   await page.goto("/docs/components/audio-player")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const player = page.getByRole("group", { name: "Weekly update" })
   await expect(player.locator("[data-slot=audio-waveform]")).toHaveCSS(
     "height",
@@ -32,7 +34,7 @@ test("audio player: phát, dừng, phát trình khác thì dừng, tốc độ, 
   page,
 }) => {
   await page.goto("/docs/components/audio-player")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const first = page.getByRole("group", { name: "Weekly update" })
   const second = page.getByRole("group", { name: "Podcast episode" })
   await first.getByRole("button", { name: "Play", exact: true }).click()
@@ -64,7 +66,7 @@ test("audio player: đọc sóng từ tệp, tệp sai báo lỗi, khung hẹp k
 }) => {
   await page.setViewportSize({ width: 375, height: 800 })
   await page.goto("/docs/components/audio-player")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const input = page.locator('main input[type="file"]')
   await input.setInputFiles({
     name: "notes.mp3",
@@ -93,7 +95,7 @@ test("audio player: đổi tệp khi đang phát thì dừng, giữ tốc độ 
   page,
 }) => {
   await page.goto("/docs/components/audio-player")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const player = page.getByRole("group", { name: "Weekly update" })
   const audio = player.locator("audio")
   await player.getByRole("button", { name: "Playback speed 1×" }).click()
@@ -119,7 +121,7 @@ test("audio player: tua tới cuối lúc đang dừng thì đứng ở cuối d
   page,
 }) => {
   await page.goto("/docs/components/audio-player")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const player = page.getByRole("group", { name: "Weekly update" })
   const audio = player.locator("audio")
   const seek = player.getByRole("slider", { name: "Seek" })

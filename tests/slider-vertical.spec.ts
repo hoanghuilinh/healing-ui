@@ -160,7 +160,7 @@ test("khoá, và không có khoảng để chọn", async ({ page }) => {
   expect(await share(at(page, "empty"))).toBeCloseTo(0, 0)
 })
 
-test.describe("màn cảm ứng", () => {
+test.describe("màn cảm ứng", { tag: "@chromium" }, () => {
   test.use({ hasTouch: true, viewport: { width: 390, height: 500 } })
 
   test("vuốt dọc trên thanh là kéo núm, trang đứng yên", async ({ page }) => {

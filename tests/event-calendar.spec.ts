@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test"
 
-import { hydrated } from "./hydrated"
+import { hydrated, ready } from "./hydrated"
 
 // Event calendar: ô tháng theo Figma (183×157 ở 1280), chip, +N more, agenda, bố cục mobile.
 
@@ -49,7 +49,7 @@ test("event calendar: bấm ngày của tháng kế bên bằng phím thì sang 
 }) => {
   await page.setViewportSize({ width: 1440, height: 1100 })
   await page.goto("/docs/components/event-calendar")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const cal = page.locator('[data-slot="event-calendar"]').first()
   const outside = cal.locator("td[data-outside] > button")
   // Tuần chung của hai tháng: cuối lưới tháng này, đầu lưới tháng kia.
@@ -181,7 +181,7 @@ test("event calendar: đặt trong cột hẹp trên màn rộng thì dùng bả
 }) => {
   await page.setViewportSize({ width: 1360, height: 900 })
   await page.goto("/review/narrow-calendar")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const column = (name: string) =>
     page.getByRole("region", { name, exact: true })
 
@@ -221,7 +221,7 @@ test("event calendar: nhãn giờ tròn nhường chỗ cho giờ hiện tại",
 }) => {
   await page.setViewportSize({ width: 1360, height: 900 })
   await page.goto("/review/narrow-calendar")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   for (const name of ["week", "day", "wide week"]) {
     const grid = page
       .getByRole("region", { name, exact: true })

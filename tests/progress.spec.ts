@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Progress (docs/mapping/progress.md): role progressbar và giá trị; đo theo Figma (rãnh 4, 8; đoạn tô theo
 // giá trị; phần trăm rộng 40; vòng 20, 64, 160; bong bóng giữa đầu đoạn tô).
 
@@ -8,7 +10,7 @@ const section = (page: import("@playwright/test").Page, id: string) => page.loca
 
 test("progress: aria và đo thanh", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const bar = page.getByRole("progressbar", { name: "Đang tải lên, cỡ md" })
   await expect(bar).toHaveAttribute("aria-valuenow", "60")
   await expect(bar).toHaveAttribute("aria-valuetext", "60%")
@@ -35,7 +37,7 @@ test("progress: aria và đo thanh", async ({ page }) => {
 
 test("progress: vòng theo size", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const sizes = await section(page, "circle")
     .locator("[data-slot=progress-ring]")
     .evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().width)))

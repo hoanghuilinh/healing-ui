@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Steps (docs/mapping/steps.md): ol có tên, aria-current step, chữ ẩn trạng thái, cỡ icon theo Figma,
 // horizontal xếp ngang từ 768 px và dọc trên điện thoại, đường nối brand khi đã qua.
 
@@ -8,7 +10,7 @@ const PAGE = "/docs/components/steps"
 test("steps: cấu trúc, trạng thái, cỡ", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const list = page.getByRole("list", { name: "Đăng ký, ngang" })
   const items = list.getByRole("listitem")
   await expect(items).toHaveCount(4)
@@ -34,7 +36,7 @@ test("steps: cấu trúc, trạng thái, cỡ", async ({ page }) => {
 test("steps: horizontal xếp dọc trên điện thoại", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 })
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const items = page.getByRole("list", { name: "Đăng ký, ngang" }).getByRole("listitem")
   const a = (await items.nth(0).boundingBox())!
   const b = (await items.nth(1).boundingBox())!
@@ -43,7 +45,7 @@ test("steps: horizontal xếp dọc trên điện thoại", async ({ page }) => 
 
 test("steps: số đo theo Figma (khung 1008, minimal không nối, inline nối 144)", async ({ page }) => {
   await page.goto("/review/steps")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   // horizontal: khung bước tối đa 1008, canh giữa trong 1296.
   const ol = page.locator("#ic-icon [data-slot=steps]").first()
   const box = (await ol.boundingBox())!
@@ -69,7 +71,7 @@ test("steps: số đo theo Figma (khung 1008, minimal không nối, inline nối
 test("steps inline: khung hẹp thì mọi đường nối ngắn lại đều nhau, tiêu đề vẫn một dòng", async ({ page }) => {
   await page.setViewportSize({ width: 1024, height: 900 })
   await page.goto("/docs/components/steps")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const steps = page.locator('section[aria-labelledby="inline"] [data-slot=steps]').first()
   const widths = await steps.locator("[data-slot=step-connector]").evaluateAll((els) => els.map((e) => e.getBoundingClientRect().width))
   expect(Math.max(...widths) - Math.min(...widths)).toBeLessThan(1)

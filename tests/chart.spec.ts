@@ -1,12 +1,14 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Biểu đồ có trục (Recharts) và Chart card: số đo Figma, tooltip chuột và bàn phím, chú thích bật tắt, mốc trục tròn,
 // khung hẹp, làm nổi một chuỗi, nhãn theo valueFormatter, chữ theo ngôn ngữ. Biểu đồ HTML, SVG ở chart-marks.spec.ts.
 
 const open = async (page: Page, slug: string, width = 1440) => {
   await page.setViewportSize({ width, height: 900 })
   await page.goto(`/docs/components/${slug}`)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
 }
 const chart = (page: Page, slot: string, n = 0) =>
   page.locator(`[data-slot="${slot}"]`).nth(n)
@@ -385,7 +387,7 @@ test("candlestick chart: khối lượng thiếu, trống, tắt trục, cách v
 }) => {
   await page.setViewportSize({ width: 1024, height: 900 })
   await page.goto("/review/candlestick-chart")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const at = (name: string) =>
     page.getByRole("region", { name, exact: true }).getByRole("figure")
 
@@ -618,7 +620,7 @@ test("biểu đồ có trục: chú thích ở điểm cuối lật sang trái �
   page,
 }) => {
   await page.goto("/review/long-text/wide")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   for (const kind of ["sentence", "word"]) {
     const root = page.locator(`[data-case="${kind}/area-chart"]`)
     const chip = root.locator("[data-slot=chart-annotation] span")

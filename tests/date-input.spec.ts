@@ -1,5 +1,8 @@
 import { expect, test, type Page } from "@playwright/test"
 
+import { copyText } from "./clipboard"
+import { ready } from "./hydrated"
+
 // Date input: cỡ như Input (Figma xs 32 · sm 36 · md 40 · lg 44), tự chèn "/", câu lỗi, khoảng ngày, ngày kèm giờ, gửi form.
 
 const URL = "/docs/components/date-input"
@@ -7,7 +10,7 @@ const LAB = "/review/date-time"
 
 const lab = async (page: Page, name: string) => {
   await page.goto(LAB)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   return page.getByRole("region", { name, exact: true })
 }
 
@@ -83,7 +86,7 @@ test("date input: showTime có ô giờ, giá trị gồm cả ngày và giờ; 
   page,
 }) => {
   await page.goto(URL)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const demo = page.locator("section[aria-labelledby=time]")
   const day = demo.getByRole("textbox", { name: "Meeting starts" })
   const time = demo.getByRole("textbox", { name: "Time" })
@@ -187,7 +190,6 @@ test("date input: nơi dùng xoá value về undefined thì ô trống theo", as
 test("date input: dán hoặc gõ ngày viết kiểu khác vẫn đọc được; năm 0026 và ngày không có là lỗi", async ({
   page,
 }) => {
-  await page.context().grantPermissions(["clipboard-read", "clipboard-write"])
   const root = await lab(page, "Controlled")
   const day = root.getByRole("textbox", { name: "Day", exact: true })
   for (const [text, shown] of [
@@ -198,7 +200,7 @@ test("date input: dán hoặc gõ ngày viết kiểu khác vẫn đọc đượ
     ["１０／０８／２０２６", "10/08/2026"],
   ]) {
     await day.fill("")
-    await page.evaluate((t) => navigator.clipboard.writeText(t), text)
+    await copyText(page, text)
     await day.press("ControlOrMeta+v")
     await day.press("Tab")
     await expect(day, text).toHaveValue(shown)
@@ -218,24 +220,27 @@ test("date input: dán hoặc gõ ngày viết kiểu khác vẫn đọc đượ
   await expect(root.locator("output")).toContainText("Tue Feb 29 2028 |")
 })
 
-test("date input: bộ gõ tiếng Nhật ghép chữ xong mới đọc ngày", async ({
-  page,
-}) => {
-  const root = await lab(page, "Controlled")
-  const day = root.getByRole("textbox", { name: "Day", exact: true })
-  await day.click()
-  const cdp = await page.context().newCDPSession(page)
-  for (const text of ["１", "１０", "１００８", "１００８２０２６"])
-    await cdp.send("Input.imeSetComposition", {
-      text,
-      selectionStart: text.length,
-      selectionEnd: text.length,
-    })
-  await expect(day).toHaveValue("１００８２０２６")
-  await cdp.send("Input.insertText", { text: "１００８２０２６" })
-  await expect(day).toHaveValue("10/08/2026")
-  await expect(root.locator("output")).toContainText("Thu Oct 08 2026 |")
-})
+// Chỉ Chrome cho giả bộ gõ (CDP).
+test(
+  "date input: bộ gõ tiếng Nhật ghép chữ xong mới đọc ngày",
+  { tag: "@chromium" },
+  async ({ page }) => {
+    const root = await lab(page, "Controlled")
+    const day = root.getByRole("textbox", { name: "Day", exact: true })
+    await day.click()
+    const cdp = await page.context().newCDPSession(page)
+    for (const text of ["１", "１０", "１００８", "１００８２０２６"])
+      await cdp.send("Input.imeSetComposition", {
+        text,
+        selectionStart: text.length,
+        selectionEnd: text.length,
+      })
+    await expect(day).toHaveValue("１００８２０２６")
+    await cdp.send("Input.insertText", { text: "１００８２０２６" })
+    await expect(day).toHaveValue("10/08/2026")
+    await expect(root.locator("output")).toContainText("Thu Oct 08 2026 |")
+  }
+)
 
 test("date input: chữ gợi ý và câu lỗi theo ngôn ngữ", async ({ page }) => {
   for (const [region, name, typed, pattern, wrongDate, timeName, wrongTime] of [

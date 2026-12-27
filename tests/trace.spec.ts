@@ -1,10 +1,12 @@
 import { expect, test, type Locator } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Trace: mở ra bằng bàn phím, màu theo status, câu dài cắt nhưng phần phụ còn nguyên.
 
 test("trace: Enter, Space mở và đóng, focus ở lại", async ({ page }) => {
   await page.goto("/docs/components/trace")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const trigger = page.getByRole("button", { name: /Ran pnpm test cache/ })
   await expect(trigger).toHaveAttribute("aria-expanded", "true")
   const output = page.getByText(/^Test Files\s+1 passed/)

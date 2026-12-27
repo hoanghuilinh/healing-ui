@@ -1,10 +1,12 @@
 import { expect, test, type Page } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Questionnaire: câu bắt buộc, chọn một và chữ tự nhập loại trừ nhau, chọn nhiều, bỏ qua, quay lại giữ câu trả lời, phím số.
 
 async function open(page: Page, nth = 0) {
   await page.goto("/docs/components/questionnaire")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   return page
     .locator(`section[aria-labelledby="${nth ? "shortcuts" : "demo"}"]`)
     .first()
@@ -122,7 +124,7 @@ test("questionnaire: câu hỏi tải về sau thì chưa có nút nào, tải x
   page,
 }) => {
   await page.goto("/review/questionnaire")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const form = page.getByRole("form", { name: "Khảo sát" })
   await expect(form).toBeAttached()
   await expect(form.getByRole("button")).toHaveCount(0)

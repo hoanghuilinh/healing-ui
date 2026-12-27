@@ -5,6 +5,8 @@ import { DOC_SECTIONS } from "../src/lib/generated/doc-sections"
 import { normalize, SEARCH_ITEMS, searchDocs as searchIn } from "../src/lib/search"
 import { SECTION_ITEMS } from "../src/lib/search-sections"
 import { DOCS_NAV } from "../src/lib/site"
+import { allowCopy, pasted } from "./clipboard"
+import { ready } from "./hydrated"
 import { THEMES } from "./pages"
 
 // Search Cmd+K (giai đoạn 3b): tìm theo tên và alias của bảng mapping.
@@ -81,7 +83,7 @@ test("searchDocs: gõ có dấu thì chỗ khớp cả dấu đứng trước, g
 
 test("Ctrl+K mở hộp tìm, mũi tên và Enter mở trang", async ({ page }) => {
   await page.goto("/docs")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   await page.keyboard.press("Control+k")
   const box = page.getByRole("combobox", { name: "Tên component hoặc tên khác" })
   await expect(box).toBeFocused()
@@ -120,7 +122,7 @@ for (const theme of THEMES) {
   test(`axe: hộp tìm đang mở (${theme})`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: theme })
     await page.goto("/docs")
-    await page.waitForLoadState("networkidle")
+    await ready(page)
     await page.keyboard.press("Control+k")
     await page.getByRole("combobox").fill("a")
     const results = await new AxeBuilder({ page })
@@ -133,7 +135,7 @@ for (const theme of THEMES) {
 // Gõ một chữ khớp gần 2.000 mục: vẽ hết thì mỗi phím bấm đều khựng (và axe quá 30 giây trên CI).
 test("hộp tìm: mục trong trang chỉ vẽ 30 dòng, báo số còn lại; gõ rõ hơn thì hết báo", async ({ page }) => {
   await page.goto("/docs")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   await page.keyboard.press("Control+k")
   const box = page.getByRole("combobox", { name: "Tên component hoặc tên khác" })
   await box.fill("a")
@@ -156,7 +158,7 @@ test("hộp tìm: danh sách mục chỉ tải khi sắp mở; tải hỏng thì
     if ((await response.text().catch(() => "")).includes(title)) carriers.push(response.url())
   })
   await page.goto("/docs")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   expect(carriers).toEqual([])
   await page.route(/\.js(\?|$)/, (route) => route.abort())
   await page.keyboard.press("Control+k")
@@ -177,19 +179,19 @@ test("hộp tìm: danh sách mục chỉ tải khi sắp mở; tải hỏng thì
 
 // Nút chép trên khối code (CodeBlock): chép đúng nội dung, đổi tên đọc, báo aria-live.
 test("CodeBlock: nút Chép code", async ({ page, context }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"])
+  await allowCopy(context)
   await page.goto("/docs/components/button")
   const section = page.locator('section[aria-labelledby="usage"]')
   const code = (await section.locator("pre").first().textContent()) ?? ""
   await section.getByRole("button", { name: "Chép code" }).first().click()
   await expect(section.getByRole("button", { name: "Đã chép" })).toBeVisible()
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(code)
+  expect(await pasted(page)).toBe(code)
   await expect(page.getByRole("status").filter({ hasText: "Đã chép vào bộ nhớ tạm" })).toHaveCount(1)
 })
 
 test("nhóm Blocks và trang Create tìm được; mũi tên theo thứ tự đang hiện", async ({ page }) => {
   await page.goto("/docs")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   await page.keyboard.press("Control+k")
   const box = page.getByRole("combobox", { name: "Tên component hoặc tên khác" })
   await box.fill("ca")

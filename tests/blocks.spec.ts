@@ -8,6 +8,8 @@ import {
 } from "@playwright/test"
 
 import { BLOCK_GROUPS, BLOCK_VIEW_PAGES, BLOCKS } from "../src/lib/blocks"
+import { allowCopy, pasted } from "./clipboard"
+import { ready } from "./hydrated"
 import { openPanel } from "./open-panel"
 
 // Blocks: mục lục /blocks, trang nhóm /blocks/<nhóm> (khung xem: đổi bề ngang, tab Mã) và block log-in-01 ở trang riêng /view/log-in-01.
@@ -34,7 +36,8 @@ test("blocks: mục lục dẫn tới mọi nhóm, trang nhóm có đủ block v
     .getByRole("link")
     .last()
     .click()
-  await expect(page).not.toHaveURL(/\/blocks\/hero$/)
+  // Trang Hero có 44 khung xem: Firefox trên máy chậm mất hơn 5 giây mới sang được trang kế.
+  await expect(page).not.toHaveURL(/\/blocks\/hero$/, { timeout: 15_000 })
 })
 
 // Block cả trang (đăng nhập, lỗi 404, khung ứng dụng) tự có main; block một phần trang thì trang xem bọc main. Thêm block mà quên
@@ -135,7 +138,7 @@ test("blocks: trang nhóm không kèm mã, tab Mã tải khi mở, hỏng thì t
     else await route.continue()
   })
   await page.goto("/blocks/log-in")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   expect(loads).toBe(0)
   const viewer = page.locator("[data-block=log-in-01]")
   await viewer.getByRole("tab", { name: "Mã" }).click()
@@ -180,7 +183,7 @@ test("blocks: trang xem một block không tải mã của block khác, không t
     }
     page.on("response", keep)
     await page.goto(path)
-    await page.waitForLoadState("networkidle")
+    await ready(page)
     page.off("response", keep)
     const all = (await Promise.all(files)).join("\n")
     return words.filter((word) => all.includes(word))
@@ -248,7 +251,10 @@ test("blocks: khung tải xong trước khi trang chạy mã vẫn co theo block
   const inside = () =>
     page.frames().find((frame) => frame.url().endsWith("/view/inline-cta-01"))
   await expect.poll(() => Boolean(inside())).toBe(true)
-  await inside()!.waitForLoadState("load")
+  // Playwright không phải lúc nào cũng báo sự kiện load của khung trong WebKit: hỏi thẳng trang bên trong.
+  await expect
+    .poll(() => inside()!.evaluate(() => document.readyState))
+    .toBe("complete")
   const viewers = page.locator("[data-slot=block-viewer]")
   const frame = viewers.first().locator("iframe")
   const height = async () => Math.round((await frame.boundingBox())!.height)
@@ -358,7 +364,7 @@ test("block forgot-password-02: cột tiến trình, chấm và form đi cùng m
 }) => {
   await page.setViewportSize({ width: 1440, height: 960 })
   await page.goto("/view/forgot-password-02")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const steps = page.getByRole("list", { name: "Password reset steps" })
   const dots = page.getByText(/^Step \d of \d$/)
   const y = async (target: typeof steps) =>
@@ -389,7 +395,7 @@ test("block forgot-password-02: cột tiến trình, chấm và form đi cùng m
 
   await page.setViewportSize({ width: 393, height: 812 })
   await page.goto("/view/forgot-password-02?step=3")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   await expect(rail).toBeHidden()
   await expect(dots).toHaveText("Step 3 of 4")
   // Đáy trang đệm 48, chấm cao 8.
@@ -415,7 +421,7 @@ test("block nhiều bước: ?step= mở đúng bước, số lạ thì mở bư
   for (const [name, first, third] of flows) {
     for (const step of ["2.5", "9", "03", "x"]) {
       await page.goto(`/view/${name}?step=${step}`)
-      await page.waitForLoadState("networkidle")
+      await ready(page)
       await expect(h1, `${name} ?step=${step}`).toHaveText(first)
     }
     await page.goto(`/view/${name}?step=3`)
@@ -1889,8 +1895,9 @@ test("block blog-08: số đo Figma, đầu trang brand, Load more hiện thêm 
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/blog-08")
   const root = page.locator("[data-slot=blog-load-more]")
-  // Figma 2096: tiêu đề "How collaboration makes us better designers" trong Figma xuống 2 dòng (thẻ 429), code vừa 1 dòng (401).
-  expect(Math.round((await root.boundingBox())!.height)).toBe(2068)
+  // Tiêu đề "How collaboration makes us better designers" vừa khít một dòng (thẻ 401) ở Chrome, Safari; ở Figma và Firefox chữ rộng
+  // hơn vài phần px nên xuống hai dòng (thẻ 429, cả khối 2096).
+  expect([2068, 2096]).toContain(Math.round((await root.boundingBox())!.height))
   const first = (await root.getByRole("article").first().boundingBox())!
   expect([Math.round(first.width), Math.round(first.height)]).toEqual([
     392, 401,
@@ -2287,7 +2294,7 @@ test("block blog-post-01: số đo Figma từng khối thân bài, h1 duy nhất
   page,
   context,
 }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"])
+  await allowCopy(context)
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/blog-post-01")
   const root = page.locator("[data-slot=blog-post-large-image]")
@@ -2309,7 +2316,7 @@ test("block blog-post-01: số đo Figma từng khối thân bài, h1 duy nhất
   ])
   await root.getByRole("button", { name: "Copy link" }).click()
   await expect(root.getByRole("button", { name: "Copied" })).toBeVisible()
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(
+  expect(await pasted(page)).toContain(
     "/view/blog-post-01"
   )
   for (const name of ["Share on X", "Share on Facebook", "Share on LinkedIn"])

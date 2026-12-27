@@ -1,6 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 
 import { background, token } from "./colors"
+import { ready } from "./hydrated"
 
 // Trang /review/empty-data vẽ mọi component nhận danh sách lúc chưa có gì, có một phần tử, toàn số 0, ô trống: đang tải, tài khoản
 // mới, lọc không ra kết quả. Không component nào được hỏng, và hình vẽ ra vẫn phải đúng nghĩa.
@@ -21,7 +22,7 @@ async function open(page: Page, width = 1280) {
   const slow = { timeout: 20_000 }
   await page.setViewportSize({ width, height: 900 })
   await page.goto("/review/empty-data")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   await expect(
     page.locator(".recharts-responsive-container:has(.recharts-surface)")
   ).not.toHaveCount(0, slow)
@@ -82,49 +83,56 @@ test("không component nào hỏng khi chưa có dữ liệu", async ({ page }) 
   expect(found).toEqual([])
 })
 
-test("bấm phím ở mọi điểm dừng cũng không hỏng", async ({ page }) => {
-  test.setTimeout(150_000)
-  const found = errors(page)
-  await open(page)
-  const names = await page
-    .locator("[data-case]")
-    .evaluateAll((all) => all.map((el) => (el as HTMLElement).dataset.case!))
-  let stops = 0
-  for (const name of names) {
-    const all = page.locator(`[data-case="${name}"]`)
-    const count = await all.evaluate((el) => {
-      const inside = [
-        ...el.querySelectorAll<HTMLElement>(
-          "a[href],button,input,select,[tabindex]"
-        ),
-      ].filter(
-        (x) =>
-          x.tabIndex >= 0 &&
-          !x.matches(":disabled") &&
-          x.getClientRects().length > 0
-      )
-      inside.forEach((x, i) => (x.dataset.stop = String(i)))
-      return inside.length
-    })
-    for (let i = 0; i < count; i++) {
-      // Phím trước có thể đã làm nút này biến mất. Tìm và focus trong cùng một lượt: tách làm hai thì nút mất ở giữa, test đợi tới hết giờ.
-      const reached = await all.evaluate((el, i) => {
-        const stop = el.querySelector<HTMLElement>(`[data-stop="${i}"]`)
-        stop?.focus()
-        return stop !== null
-      }, i)
-      if (!reached) continue
-      stops++
-      for (const key of ["ArrowDown", "ArrowLeft", "Home", "End", "Enter"])
-        await page.keyboard.press(key)
-      expect(await broken(page), name).toEqual([])
-      await page.keyboard.press("Escape")
-      await page.keyboard.press("Escape")
+// Mỗi phím là một lượt qua lại với trình duyệt nên gộp cả thì quá giờ trên Safari: chia đều các ca, chạy song song.
+const PARTS = 4
+
+for (let part = 0; part < PARTS; part++) {
+  test(`bấm phím ở mọi điểm dừng cũng không hỏng (${part + 1}/${PARTS})`, async ({
+    page,
+  }) => {
+    test.setTimeout(150_000)
+    const found = errors(page)
+    await open(page)
+    const names = await page
+      .locator("[data-case]")
+      .evaluateAll((all) => all.map((el) => (el as HTMLElement).dataset.case!))
+    let stops = 0
+    for (const name of names.filter((_, index) => index % PARTS === part)) {
+      const all = page.locator(`[data-case="${name}"]`)
+      const count = await all.evaluate((el) => {
+        const inside = [
+          ...el.querySelectorAll<HTMLElement>(
+            "a[href],button,input,select,[tabindex]"
+          ),
+        ].filter(
+          (x) =>
+            x.tabIndex >= 0 &&
+            !x.matches(":disabled") &&
+            x.getClientRects().length > 0
+        )
+        inside.forEach((x, i) => (x.dataset.stop = String(i)))
+        return inside.length
+      })
+      for (let i = 0; i < count; i++) {
+        // Phím trước có thể đã làm nút này biến mất. Tìm và focus trong cùng một lượt: tách làm hai thì nút mất ở giữa, test đợi tới hết giờ.
+        const reached = await all.evaluate((el, i) => {
+          const stop = el.querySelector<HTMLElement>(`[data-stop="${i}"]`)
+          stop?.focus()
+          return stop !== null
+        }, i)
+        if (!reached) continue
+        stops++
+        for (const key of ["ArrowDown", "ArrowLeft", "Home", "End", "Enter"])
+          await page.keyboard.press(key)
+        expect(await broken(page), name).toEqual([])
+        await page.keyboard.press("Escape")
+        await page.keyboard.press("Escape")
+      }
     }
-  }
-  expect(stops).toBeGreaterThan(200)
-  expect(found).toEqual([])
-})
+    expect(stops).toBeGreaterThan(200 / PARTS)
+    expect(found).toEqual([])
+  })
+}
 
 test.describe("biểu đồ có trục", () => {
   const ticks = (el: Locator) => el.locator(".recharts-yAxis-tick-labels text")
