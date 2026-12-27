@@ -184,7 +184,7 @@ Linh chuyển sang tài khoản Claude khác vì tài khoản cũ hết token. M
     - Khung mẫu không dùng component mở lớp nổi (lớp nổi vẽ ngoài khung nên không đổi màu theo) và không dùng Recharts (riêng nó đã 118 kB nén). Điện thoại giữ ba thẻ.
     - Màn hẹp hơn 1024 px: mục lục docs mở bằng nút trên một thanh dính, thay cho khung cao 320 px đứng trước nội dung của mọi trang. Cạnh đó là nút mở danh sách mục của trang, trước đây chỉ màn từ 1280 px mới có. shadcn cũng để mục lục sau một nút trên thanh luôn dính ở đầu màn hình.
     - Cuối mỗi trang docs có link sang trang trước, trang kế. Mọi trang của website có chân trang; thanh trên có link GitHub.
-    - Lighthouse cấu hình điện thoại, bản production, ba lần: trang chủ 87, 91, 88; `/docs` 91, 91, 89; trang Button 91, 92, 92. Trang docs nặng thêm 1 đến 2 kB nén.
+    - Lighthouse cấu hình điện thoại, bản production, ba lần: trang chủ 87, 91, 88; `/docs` 91, 91, 89; trang Button 91, 92, 92. Trang docs nặng thêm 1 đến 2 kB JavaScript nén và khoảng 3 kB HTML nén.
 539. Mô tả riêng cho từng trang, nâng gói, hướng dẫn góp mã (27/12/2026, Claude tự duyệt theo A13). Quy tắc ở `docs/ui-rules.md` mục B20. Không thêm thư viện nào, không đổi component, không đổi Figma. Quyết định:
     - Mỗi trang có tên và câu giới thiệu của chính nó khi chia sẻ link hay hiện ở kết quả tìm kiếm (`src/lib/page-metadata.ts`). Câu lấy từ đoạn mở đầu của trang lúc build, không gõ tay lần hai. `tests/metadata.spec.ts` chặn hai trang trùng tên, trùng câu, thiếu đường dẫn chuẩn.
     - Nâng gói nhỏ: Next 16.5.3, ESLint 10.17, Playwright 1.66.1, Prettier 3.10.3. Build từ đầu trên cùng một máy: 101 giây còn 76, đỉnh bộ nhớ từ gần 5 GB còn 2,8 GB. Giữ TypeScript 5.9 và `@types/node` 24 (CI chạy Node 24).
