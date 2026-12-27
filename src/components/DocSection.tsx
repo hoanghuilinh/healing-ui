@@ -1,5 +1,6 @@
 // Khối dùng chung cho trang docs component: mục có tiêu đề, khối code, bảng props.
 
+import { Activity } from "react"
 import ChevronRightIcon from "@healing-icons/react/outline/chevron-right"
 import Link from "next/link"
 
@@ -33,13 +34,14 @@ export function Section({
 }) {
   const H = level === 2 ? "h2" : "h3"
   return (
-    <section className={cn(STACK, "scroll-mt-xl")} aria-labelledby={id}>
+    <section className={STACK} aria-labelledby={id}>
       <div className="flex flex-col gap-xs">
         <H
           id={id}
-          className={
-            level === 2 ? "text-lg font-semibold" : "text-md font-semibold"
-          }
+          className={cn(
+            "scroll-mt-xl font-semibold",
+            level === 2 ? "text-lg" : "text-md"
+          )}
         >
           {title}
           {count !== undefined && (
@@ -51,12 +53,15 @@ export function Section({
         </H>
         {note ? <p className="text-sm text-tertiary">{note}</p> : null}
       </div>
-      {level === 3 ? (
-        <ExampleBody className={STACK}>{children}</ExampleBody>
-      ) : (
-        children
-      )}
-      {code && <ExampleCode title={title} code={code} />}
+      {/* Trang có hàng chục ví dụ: Activity để React gắn sự kiện từng mục một, không khoá cả trang trong một nhịp dài. */}
+      <Activity>
+        {level === 3 ? (
+          <ExampleBody className={STACK}>{children}</ExampleBody>
+        ) : (
+          children
+        )}
+        {code && <ExampleCode title={title} code={code} />}
+      </Activity>
     </section>
   )
 }
