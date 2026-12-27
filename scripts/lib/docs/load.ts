@@ -106,7 +106,8 @@ export function load(file: string): Record<string, unknown> {
     if (id === "next/image") return { __esModule: true, default: "img" }
     if (id === "next/font/google") return FONTS
     // Câu giới thiệu của trang do chính bước này sinh ra (docs-build.ts), lúc này chưa có.
-    if (id === "@/lib/page-metadata") return { docMetadata: () => ({}), pageMetadata: () => ({}) }
+    if (id === "@/lib/page-metadata")
+      return { docMetadata: () => ({}), pageMetadata: () => ({}) }
     const source = sourceFile(file, id)
     if (source?.endsWith(".json"))
       return JSON.parse(readFileSync(source, "utf8"))

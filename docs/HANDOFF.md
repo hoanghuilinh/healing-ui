@@ -657,7 +657,7 @@ Linh chuyển sang tài khoản Claude khác vì tài khoản cũ hết token. M
 Cập nhật 13/12/2026 (phiên 8): đổi hướng sang thư viện độc lập, kế hoạch 5 giai đoạn (CLAUDE.md v02).
 
 - **Giai đoạn 0 xong:** [hoanghuilinh/healing-ui#1](https://github.com/hoanghuilinh/healing-ui/pull/1) đã merge; Vercel đã nối, production deploy chạy (Linh xác nhận bằng ảnh). CI GitHub Actions xanh.
-  - Next 16.4.6 (shadcn CLI 4.24.1, `-t next -b base`, style `base-nova`), React 19.3, Base UI 1.10 (nâng 23/12/2026), Tailwind 4, `cn` (gói `cn` của shadcn), `@healing-icons/react` 1.0.13 (nâng 26/12/2026), next-themes; không có Lucide.
+  - Next 16.5.3 (nâng 27/12/2026; shadcn CLI 4.24.1, `-t next -b base`, style `base-nova`), React 19.3, Base UI 1.10 (nâng 23/12/2026), Tailwind 4, `cn` (gói `cn` của shadcn), `@healing-icons/react` 1.0.13 (nâng 26/12/2026), next-themes; không có Lucide.
   - Docs site `/`, `/docs`, nút đổi theme. Font tạm là font hệ thống; `globals.css` vẫn là màu mặc định shadcn (Giai đoạn 1 thay).
   - Môi trường cloud riêng `healing-ui` (cho phép `ui.shadcn.com`).
 - **Figma:** trang mới 📘 Code sync (19399:25) theo dõi hai chiều code và Figma (Nhật ký CS-001 đến CS-007, Việc đang mở, Hộp thư Figma → Code, Đồng bộ, Trạng thái code). Phiên bản "Code sync 11/12/2026: sau đợt chuẩn bị xuất token" lưu trước khi thêm trang. Spec 0, spec 6 mục 34, Changelog đã cập nhật.
