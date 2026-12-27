@@ -19,6 +19,17 @@ const rowTop = (view: Locator, id: string) =>
     )
   }, id)
 
+/** Đưa khung vào màn. Hàng vừa lộ ra mới có chiều cao thật nên chờ chiều cao đứng yên. */
+const show = (view: Locator) =>
+  view.evaluate(async (el) => {
+    el.scrollIntoView({ block: "center", behavior: "instant" })
+    for (let height = 0, same = 0; same < 6;) {
+      await new Promise(requestAnimationFrame)
+      same = el.scrollHeight === height ? same + 1 : 0
+      height = el.scrollHeight
+    }
+  })
+
 test("message scroller: mở ở cuối, nút về cuối, scrollToItem", async ({
   page,
 }) => {
@@ -196,12 +207,12 @@ test("nhảy giữa các câu hỏi: ô chọn đi theo chỗ đang đọc, ch�
 
   // Cuộn từ dưới lên: qua đủ năm câu, không bỏ câu nào.
   const seen = [(await picker.textContent())!]
-  for (let top = await view.evaluate((el) => el.scrollTop); top > 0;) {
-    top = Math.max(0, top - 40)
-    await view.evaluate(async (el, top) => {
-      el.scrollTop = top
+  for (let top = 1; top > 0;) {
+    top = await view.evaluate(async (el) => {
+      el.scrollTop -= 40
       for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame)
-    }, top)
+      return el.scrollTop
+    })
     const now = (await picker.textContent())!
     if (seen.at(-1) !== now) seen.push(now)
   }
@@ -231,9 +242,7 @@ test("tin chưa đọc: mở ở tin đầu tiên, nút về cuối đếm đún
   const view = example.getByRole("region", { name: "Team lunch" })
   const receive = example.getByRole("button", { name: "Receive a message" })
   const jump = example.locator("[data-slot=message-scroller-button]")
-  await view.evaluate((el) =>
-    el.scrollIntoView({ block: "center", behavior: "instant" })
-  )
+  await show(view)
   await expect.poll(() => rowTop(view, "n10")).toBe(64)
   await expect(
     example.getByText("New messages", { exact: true })
@@ -282,15 +291,42 @@ test("tin chưa đọc: mở ở tin đầu tiên, nút về cuối đếm đún
   await expect(jump).toHaveAccessibleName("Scroll to end")
 })
 
+test("tin chưa đọc: hàng phía trên vừa đổi chiều cao mà trình duyệt báo cuộn trước khi khung đo lại (Firefox) thì tin chưa thấy không thành đã đọc", async ({
+  page,
+}) => {
+  await page.goto(URL)
+  await page.waitForLoadState("networkidle")
+  const example = section(page, "unread")
+  const view = example.getByRole("region", { name: "Team lunch" })
+  const jump = example.locator("[data-slot=message-scroller-button]")
+  await show(view)
+  await expect.poll(() => rowTop(view, "n10")).toBe(64)
+  const before = (await jump.textContent())!
+  expect(before).toMatch(/^\d+ new messages$/)
+  for (const height of ["400px", ""]) {
+    await view.evaluate(async (el, height) => {
+      el.style.overflowAnchor = "none"
+      el.querySelector<HTMLElement>("[data-message-id]")!.style.minHeight =
+        height
+      el.dispatchEvent(new Event("scroll"))
+      for (let i = 0; i < 5; i++) await new Promise(requestAnimationFrame)
+    }, height)
+    expect(await rowTop(view, "n10")).toBe(64)
+    await expect(jump).toHaveText(before)
+  }
+})
+
 test("đổi cỡ khung: tin đang nhắm tới vẫn cách đỉnh 64, dù trình duyệt đã tự dời chỗ cuộn", async ({
   page,
 }) => {
   await page.goto(URL)
   await page.waitForLoadState("networkidle")
+  // Hàng ở xa cũng phải đổi chiều cao thật khi khung hẹp lại.
+  await page.addStyleTag({
+    content: "[data-message-id]{content-visibility:visible!important}",
+  })
   const view = page.getByRole("region", { name: "Team lunch" })
-  await view.evaluate((el) =>
-    el.scrollIntoView({ block: "center", behavior: "instant" })
-  )
+  await show(view)
   await expect.poll(() => rowTop(view, "n10")).toBe(64)
   // Đứng yên một nhịp mới tính là đã tới nơi.
   await page.waitForTimeout(400)

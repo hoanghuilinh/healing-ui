@@ -62,7 +62,10 @@ const PLAIN_DIGITS: PlainDigitProps = {
     event.stopPropagation()
     const clipboardData = new DataTransfer()
     clipboardData.setData("text/plain", plain)
-    event.target.dispatchEvent(new ClipboardEvent("paste", { clipboardData, bubbles: true, cancelable: true }))
+    const again = new ClipboardEvent("paste", { bubbles: true, cancelable: true })
+    // Gán thẳng: Firefox bỏ qua clipboardData đưa vào lúc tạo sự kiện.
+    Object.defineProperty(again, "clipboardData", { value: clipboardData })
+    event.target.dispatchEvent(again)
   },
 }
 function toPlain(target: EventTarget) {

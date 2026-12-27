@@ -198,6 +198,8 @@ function AudioPlayer({
   const labels = useLabels("audio-player", LABELS, labelsProp)
   const locale = useLocale()
   const audioRef = React.useRef<HTMLAudioElement>(null)
+  /** Hết bài vì đã phát tới cuối. Tua tới cuối lúc đang dừng thì Firefox cũng báo ended, nhưng chỗ vừa chọn phải đứng yên. */
+  const ran = React.useRef(false)
   React.useImperativeHandle(ref, () => audioRef.current!, [])
   const [playing, setPlaying] = React.useState(false)
   const [time, setTime] = React.useState(0)
@@ -280,20 +282,26 @@ function AudioPlayer({
         onPlay={(e) => {
           if (current && current !== e.currentTarget) current.pause()
           current = e.currentTarget
+          ran.current = true
           setPlaying(true)
           onPlay?.(e)
         }}
         onPause={(e) => {
+          if (!e.currentTarget.ended) ran.current = false
           setPlaying(false)
           onPause?.(e)
         }}
         onEnded={(e) => {
           setPlaying(false)
-          seek(0)
+          if (ran.current) seek(0)
+          ran.current = false
           onEnded?.(e)
         }}
         onTimeUpdate={(e) => {
-          setTime(e.currentTarget.currentTime)
+          const { currentTime, paused, ended } = e.currentTarget
+          setTime(currentTime)
+          // Máy không có loa: Firefox báo error rồi vẫn chạy tiếp, nút phải là nút dừng.
+          setPlaying(!paused && !ended)
           onTimeUpdate?.(e)
         }}
         onDurationChange={(e) => {
@@ -307,6 +315,7 @@ function AudioPlayer({
         }}
         onEmptied={(e) => {
           // Đổi src khi đang phát: trình duyệt dừng mà không báo pause.
+          ran.current = false
           setPlaying(false)
           setTime(0)
           setLoaded(0)

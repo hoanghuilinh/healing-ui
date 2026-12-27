@@ -510,6 +510,32 @@ for (const native of [true, false])
     expect(await film(frame, "r120", "Trả lời lại")).toEqual([94])
   })
 
+test("câu trả lời ngắn lại mà trình duyệt báo cuộn trước khi khung đo lại (Firefox): chỗ đang đọc vẫn đứng yên", async ({
+  page,
+}) => {
+  const frame = await open(page)
+  await press(frame, "Gửi")
+  await expect.poll(() => rowTop(frame, "r120")).toBe(64)
+  await page.waitForTimeout(300)
+  await press(frame, "Thêm đoạn")
+  await press(frame, "Thêm đoạn")
+  await scrollTo(frame, (await place(frame)).top - 30)
+  expect(await rowTop(frame, "r120")).toBe(94)
+  const lost = await frame.evaluate(async (el) => {
+    const view = el.querySelector("[role=region]")!
+    const before = view.scrollTop
+    ;[...el.querySelectorAll("button")]
+      .find((b) => b.textContent === "Trả lời lại")!
+      .click()
+    while (view.scrollTop === before) await Promise.resolve()
+    view.dispatchEvent(new Event("scroll"))
+    for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame)
+    return true
+  })
+  expect(lost).toBe(true)
+  expect(await rowTop(frame, "r120")).toBe(94)
+})
+
 test("câu hỏi dài hơn khung chỉ chiếm nửa trên, thấy ngay câu trả lời", async ({
   page,
 }) => {
@@ -969,6 +995,7 @@ test("nút đang có focus mà chữ mất đi hay trở lại thì focus vẫn 
   page,
 }) => {
   const frame = await open(page, "đếm tin")
+  await drawAll(page)
   const button = frame.locator("[data-direction=end]")
   const { top } = await place(frame)
   await scrollTo(frame, 0)
@@ -1191,17 +1218,23 @@ test("vuốt chưa dừng hẳn mà bấm về cuối: quán tính còn lại kh
   expect(seen.at(-1), String(seen)).toBeLessThanOrEqual(1)
 })
 
-for (const [between, by] of [
-  [true, 5000],
-  [false, 5000],
-  [true, 200],
+for (const [between, by, grows] of [
+  [true, 5000, false],
+  [false, 5000, false],
+  // Firefox vẽ hàng vừa lộ ra ngay trong khung hình đó, nên nội dung đổi chiều cao trước khi có sự kiện cuộn.
+  [false, 5000, true],
+  [true, 200, false],
 ] as const)
   test(`đang cuộn tới một nơi mà bị chen ngang (tìm trong trang, chuyển focus) thì thôi, đứng yên ở chỗ mới, ${
     between ? "chen giữa hai khung hình" : "chen ngay trong khung hình"
-  }, ${by === 200 ? "cách nửa khung" : "cách xa"}`, async ({ page }) => {
+  }, ${by === 200 ? "cách nửa khung" : "cách xa"}${grows ? ", hàng vừa lộ ra đổi chiều cao" : ""}`, async ({
+    page,
+  }) => {
     const frame = await open(page, "dài")
+    // Các hàng khác đứng yên, chỉ một hàng ở cuối đổi chiều cao.
+    if (grows) await drawAll(page)
     const cutAt = await frame.evaluate(
-      async (el, [between, by]) => {
+      async (el, [between, by, grows]) => {
         const view = el.querySelector("[role=region]")!
         // Vòng lặp này chạy từ trước khi bấm nên ở mỗi khung hình nó tới lượt trước component.
         const running = new Promise<number>((resolve) => {
@@ -1212,6 +1245,10 @@ for (const [between, by] of [
               const cut = () => {
                 const top = view.scrollTop + by
                 view.scrollTo({ top, behavior: "instant" })
+                if (grows) {
+                  const rows = el.querySelectorAll<HTMLElement>("[data-row]")
+                  rows[rows.length - 1]!.style.minHeight = "300px"
+                }
                 resolve(top)
               }
               if (between) setTimeout(cut)
@@ -1227,7 +1264,7 @@ for (const [between, by] of [
         for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame)
         return top
       },
-      [between, by] as const
+      [between, by, grows] as const
     )
     const row = await firstSeen(frame)
     const top = await rowTop(frame, row)

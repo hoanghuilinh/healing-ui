@@ -131,8 +131,11 @@ function createScroller(settings: Settings) {
   const topOfRow = (row: HTMLElement) => list!.offsetTop + row.offsetTop
   const max = () => view!.scrollHeight - view!.clientHeight
   const atBottom = () => max() - view!.scrollTop <= EDGE
-  /** Nội dung ngắn lại, chỗ cũ không còn nên trình duyệt kéo xuống cuối: không phải người đọc cuộn. */
-  const pulled = () => lastTop > max() + 1 && atBottom()
+  /**
+   * Nội dung ngắn lại, chỗ cũ không còn nên trình duyệt kéo xuống cuối: không phải người đọc cuộn. So với lần đo trước chứ không
+   * với sự kiện trước: Firefox, Safari báo "cuộn" cả khi khung chưa kịp đo lại.
+   */
+  const pulled = () => placedAt > max() + 1 && atBottom()
 
   /** Đang đi theo mép cuối. */
   const tracking = () => following && settings.autoScroll
@@ -314,13 +317,15 @@ function createScroller(settings: Settings) {
       }
       start ||= now
       const left = Math.max(0, 1 - (now - start) / time)
-      // Vừa bị chen ngang ngay trong khung hình này thì không ghi đè: sự kiện scroll tới ở khung hình sau sẽ dừng hẳn.
-      const cut = jumped()
-      if (!cut) {
-        to.ahead = way * left ** 2
-        put(topOf(to) - to.ahead)
+      // Chỗ cuộn vừa nhảy ngay trong khung hình này: chưa ghi đè. Cũng chưa đo lại, để update so với lần đo trước mà biết là
+      // trình duyệt tự dời; còn bị chen ngang thì sự kiện scroll tới ở khung hình sau sẽ dừng hẳn.
+      if (jumped()) {
+        requestAnimationFrame(step)
+        return
       }
-      if (cut || left) requestAnimationFrame(step)
+      to.ahead = way * left ** 2
+      put(topOf(to) - to.ahead)
+      if (left) requestAnimationFrame(step)
       measure()
     }
     requestAnimationFrame(step)
@@ -356,7 +361,7 @@ function createScroller(settings: Settings) {
     const grown = drift()
     const moved = view!.scrollTop - placedAt
     // Nội dung ngắn lại (xoay ngang điện thoại) tới mức chỗ cũ không còn: trình duyệt kéo xuống cuối, đưa về hàng đang đọc.
-    const cut = placedAt > max() + 1 && atBottom() && !edges.get().atEnd
+    const cut = pulled() && !edges.get().atEnd
     if (!cut && Math.abs(moved) >= Math.abs(moved - grown)) return
     put((cut ? placedAt : view!.scrollTop) + grown)
     placedAt = lastTop
@@ -427,8 +432,8 @@ function createScroller(settings: Settings) {
       edges.get().atEnd &&
       (!goal || goal.state === "held")
     height = view.clientHeight
-    // Đang chạy êm, hàng vừa hiện ra đổi chiều cao thì trình duyệt tự dời chỗ cuộn: không phải bị chen ngang.
-    if (goal?.ahead !== undefined && (pulled() || places.some(isStill)))
+    // Trình duyệt vừa tự dời chỗ cuộn, vì nội dung ngắn lại hoặc đang chạy êm thì hàng vừa hiện ra đổi chiều cao: không phải ai cuộn.
+    if (pulled() || (goal?.ahead !== undefined && places.some(isStill)))
       lastTop = view.scrollTop
     // Khoảng đệm nằm dưới cùng nên chỗ bắt đầu của nó là chỗ hết nội dung, tính cả đệm đặt trên vùng cuộn.
     const under = parseFloat(getComputedStyle(view).paddingBottom) || 0
@@ -439,9 +444,9 @@ function createScroller(settings: Settings) {
         : 0
     if (room !== spacer.offsetHeight) {
       // Câu trả lời vừa ngắn lại (trả lời lại từ đầu) kéo chỗ cuộn lên theo: trả về chỗ cũ khi khoảng đệm đã đủ.
-      const cut = atBottom() && view.scrollTop < lastTop
+      const cut = atBottom() && view.scrollTop < placedAt
       spacer.style.height = `${room}px`
-      if (cut) put(lastTop)
+      if (cut) put(placedAt)
     }
     // Lượt vừa gửi còn chờ để chạy: các hàng đang thấy đứng yên.
     if (goal?.state === "waiting") put(placedAt + drift())
@@ -609,7 +614,9 @@ function createScroller(settings: Settings) {
         following = top >= end - EDGE || (following && top > lastTop)
         lastTop = top
       }
-      measure()
+      // Hàng vừa hiện ra đổi chiều cao mà khung chưa kịp đo lại (Firefox): về đúng nơi đang nhắm rồi mới báo tin nào đang thấy.
+      if (goal) settle()
+      else measure()
     },
     /** Thả chuột: nội dung dài ra trong lúc giữ thì đi theo tiếp. */
     lifted() {

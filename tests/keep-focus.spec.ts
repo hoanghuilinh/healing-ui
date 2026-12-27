@@ -527,6 +527,76 @@ test.describe("nút biến mất", () => {
   })
 })
 
+// Bộ test chạy trên Chrome là chính, nên giả lại hai chỗ Firefox, Safari làm khác.
+test.describe("trình duyệt khác Chrome", () => {
+  test("không hiện viền focus khi gõ phím sau lúc dùng chuột (Firefox): phím gõ ngay trên nút vẫn tính là đang dùng bàn phím", async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      const { matches } = Element.prototype
+      Element.prototype.matches = function (selector: string) {
+        return selector !== ":focus-visible" && matches.call(this, selector)
+      }
+    })
+    await open(page)
+    const twice = button(page, "Lock on second press")
+    await twice.click()
+    await expect(page.locator("[id='second press'] output")).toHaveText("1")
+    await page.keyboard.press("Enter")
+    await expect(twice).toBeDisabled()
+    await expect(twice).toBeFocused()
+
+    await button(page, "Own delete one").click()
+    await expect(button(page, "Cancel")).toBeFocused()
+    await page.keyboard.press("Tab")
+    await page.keyboard.press("Enter")
+    await expect(button(page, "Own delete one")).toHaveCount(0)
+    await expect(button(page, "Shared delete two")).toBeFocused()
+
+    await press(page, "Remove one from files")
+    await expect(button(page, "Remove two from files")).toBeFocused()
+    // Dùng chuột trở lại thì để yên như trình duyệt.
+    await button(page, "Close notice").click()
+    await expect(button(page, "Close notice")).toHaveCount(0)
+    expect(await focused(page)).toBe("")
+  })
+
+  test("không báo blur khi phần tử đang focus bị gỡ (Firefox, Safari): khung nổi hết dòng thì focus đứng ở chính khung", async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      let removing = false
+      const { removeChild } = Node.prototype
+      Node.prototype.removeChild = function <T extends Node>(child: T): T {
+        removing = true
+        try {
+          return removeChild.call(this, child) as T
+        } finally {
+          removing = false
+        }
+      }
+      for (const type of ["blur", "focusout"])
+        addEventListener(
+          type,
+          (event) => {
+            if (removing) event.stopImmediatePropagation()
+          },
+          true
+        )
+    })
+    await open(page)
+    await press(page, "Open list")
+    for (const name of ["one", "two", "three"]) {
+      await expect(button(page, `Remove ${name} here`)).toBeFocused()
+      await page.keyboard.press("Enter")
+      await expect(button(page, `Remove ${name} here`)).toHaveCount(0)
+    }
+    await expect(page.getByRole("dialog")).toBeFocused()
+    await page.keyboard.press("Escape")
+    await expect(button(page, "Open list")).toBeFocused()
+  })
+})
+
 // Phần trang trình duyệt đang bỏ qua (content-visibility) mà bị hỏi vị trí thì phải tính bố cục ngay: khung chat nghìn tin, hỏi hết
 // mọi nút là mỗi lần bấm khựng gần một giây.
 test("bấm nút không hỏi vị trí của mọi nút trên trang, kể cả lúc nút biến mất", async ({

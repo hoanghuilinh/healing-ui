@@ -183,6 +183,14 @@ test("digits: mã một lần nhận chữ số gõ, dán, ghép bằng bộ gõ
   page,
 }) => {
   test.slow()
+  // Firefox bỏ qua clipboardData đưa vào lúc tạo sự kiện dán.
+  await page.addInitScript(() => {
+    window.ClipboardEvent = class extends ClipboardEvent {
+      constructor(type: string, init?: ClipboardEventInit) {
+        super(type, { ...init, clipboardData: undefined })
+      }
+    }
+  })
   const at = await open(page)
   const slotsOf = (name: string) =>
     at(name).locator("[data-slot=input-otp-slot]")

@@ -113,3 +113,40 @@ test("audio player: đổi tệp khi đang phát thì dừng, giữ tốc độ 
   )
   await expect(audio).toHaveJSProperty("playbackRate", 1.25)
 })
+
+// Bộ test chạy trên Chrome là chính, nên giả lại hai chỗ Firefox báo khác.
+test("audio player: tua tới cuối lúc đang dừng thì đứng ở cuối dù có ended, phát hết bài thì về đầu, có error mà vẫn chạy thì vẫn là nút dừng", async ({
+  page,
+}) => {
+  await page.goto("/docs/components/audio-player")
+  await page.waitForLoadState("networkidle")
+  const player = page.getByRole("group", { name: "Weekly update" })
+  const audio = player.locator("audio")
+  const seek = player.getByRole("slider", { name: "Seek" })
+  const play = player.getByRole("button", { name: "Play", exact: true })
+  const pause = player.getByRole("button", { name: "Pause" })
+
+  const seekToEnd = async () => {
+    await seek.focus()
+    await page.keyboard.press("End")
+    await expect(seek).toHaveAttribute("aria-valuetext", "0:14 of 0:14")
+    await audio.evaluate((a) => void a.dispatchEvent(new Event("ended")))
+    await expect(audio).toHaveJSProperty("currentTime", 14)
+    await expect(seek).toHaveAttribute("aria-valuetext", "0:14 of 0:14")
+    await page.keyboard.press("Home")
+  }
+  await seekToEnd()
+  await play.click()
+  await pause.click()
+  await seekToEnd()
+
+  await play.click()
+  await audio.evaluate((a) => void a.dispatchEvent(new Event("error")))
+  await expect(pause).toBeVisible()
+  await audio.evaluate((a: HTMLAudioElement) => {
+    a.currentTime = 13.7
+  })
+  await expect(play).toBeVisible()
+  await expect(seek).toHaveAttribute("aria-valuetext", "0:00 of 0:14")
+  await expect(audio).toHaveJSProperty("currentTime", 0)
+})

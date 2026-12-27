@@ -33,7 +33,10 @@ test("input otp: gõ, dán, xoá, tên", async ({ page }) => {
     const el = document.activeElement as HTMLInputElement
     const data = new DataTransfer()
     data.setData("text/plain", "654321")
-    el.dispatchEvent(new ClipboardEvent("paste", { clipboardData: data, bubbles: true, cancelable: true }))
+    // Gán thẳng: Firefox bỏ qua clipboardData đưa vào lúc tạo sự kiện.
+    const paste = new ClipboardEvent("paste", { bubbles: true, cancelable: true })
+    Object.defineProperty(paste, "clipboardData", { value: data })
+    el.dispatchEvent(paste)
   })
   await expect(slots.nth(5)).toHaveValue("1")
   await expect(slots.nth(0)).toHaveValue("6")

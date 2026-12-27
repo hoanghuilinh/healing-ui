@@ -69,43 +69,51 @@ test("date picker: nút ở giữa màn điện thoại thì cả bảng vẫn n
   }
 })
 
-test("date picker: màn thấp thì lịch cuộn, chân bảng đứng yên và không che ngày đang focus", async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 844, height: 390 })
-  await openPage(page)
-  const content = page.locator('[data-slot="date-picker-content"]')
-  // Thả xuống (một ngày, khoảng ngày), hộp thoại (một ngày, khoảng ngày).
-  for (const index of [0, 1, 4, 5]) {
-    await page.locator('[data-slot="date-picker-trigger"]').nth(index).click()
-    await settled(content)
-    const box = (await content.boundingBox())!
-    expect(box.y).toBeGreaterThan(0)
-    expect(box.y + box.height).toBeLessThan(390)
-
-    const apply = content.getByRole("button", { name: "Apply" })
-    const at = async () => (await apply.boundingBox())!.y
-    const before = await at()
-    expect(before).toBeLessThan(box.y + box.height)
-    // Đi hết cả tháng: ngày nào cũng nằm trên chân bảng.
-    await page.keyboard.press("PageDown")
-    for (let row = 0; row < 7; row++) {
-      await page.keyboard.press("ArrowDown")
-      const gap = await content.evaluate((el) => {
-        const day = document.activeElement as HTMLElement
-        const footer = el.querySelector(".sticky")!
-        return (
-          footer.getBoundingClientRect().top -
-          day.getBoundingClientRect().bottom
-        )
+for (const scrolls of [true, false])
+  test(`date picker: màn thấp thì lịch cuộn, chân bảng đứng yên và không che ngày đang focus${scrolls ? "" : ", trình duyệt không tự cuộn khi còn thấy một phần (Firefox, Safari)"}`, async ({
+    page,
+  }) => {
+    if (!scrolls)
+      await page.addInitScript(() => {
+        const { focus } = HTMLElement.prototype
+        HTMLElement.prototype.focus = function (options) {
+          focus.call(this, { ...options, preventScroll: true })
+        }
       })
-      expect(gap, `khung ${index}, hàng ${row}`).toBeGreaterThanOrEqual(0)
+    await page.setViewportSize({ width: 844, height: 390 })
+    await openPage(page)
+    const content = page.locator('[data-slot="date-picker-content"]')
+    // Thả xuống (một ngày, khoảng ngày), hộp thoại (một ngày, khoảng ngày).
+    for (const index of [0, 1, 4, 5]) {
+      await page.locator('[data-slot="date-picker-trigger"]').nth(index).click()
+      await settled(content)
+      const box = (await content.boundingBox())!
+      expect(box.y).toBeGreaterThan(0)
+      expect(box.y + box.height).toBeLessThan(390)
+
+      const apply = content.getByRole("button", { name: "Apply" })
+      const at = async () => (await apply.boundingBox())!.y
+      const before = await at()
+      expect(before).toBeLessThan(box.y + box.height)
+      // Đi hết cả tháng: ngày nào cũng nằm trên chân bảng.
+      await page.keyboard.press("PageDown")
+      for (let row = 0; row < 7; row++) {
+        await page.keyboard.press("ArrowDown")
+        const gap = await content.evaluate((el) => {
+          const day = document.activeElement as HTMLElement
+          const footer = el.querySelector(".sticky")!
+          return (
+            footer.getBoundingClientRect().top -
+            day.getBoundingClientRect().bottom
+          )
+        })
+        expect(gap, `khung ${index}, hàng ${row}`).toBeGreaterThanOrEqual(0)
+      }
+      expect(await at()).toBe(before)
+      await page.keyboard.press("Escape")
+      await expect(content).toHaveCount(0)
     }
-    expect(await at()).toBe(before)
-    await page.keyboard.press("Escape")
-    await expect(content).toHaveCount(0)
-  }
-})
+  })
 
 test("date picker: phóng to 400% thì chân bảng cuộn cùng lịch, không che mất lịch", async ({
   page,
