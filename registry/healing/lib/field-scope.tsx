@@ -419,6 +419,15 @@ function Linked({
   return <Draw link={link}>{children}</Draw>
 }
 
+/**
+ * Ô mất focus vì khung nổi chứa nó đang đóng (Esc), không phải vì người dùng rời ô: bỏ chữ đang gõ dở, đừng ghi.
+ * Chỉ Safari có lần mất focus này: ở đó Base UI bỏ focus khỏi ô nhập ngay lúc khung bắt đầu đóng. Trình duyệt khác gỡ ô
+ * cùng với khung, không báo gì.
+ */
+const leftByClosing = ({ type, target }: Event) =>
+  type === "focusout" &&
+  (target as Element).closest("[data-ending-style]") !== null
+
 function Draw({
   link,
   children,
@@ -433,6 +442,7 @@ export {
   FieldScopeContext,
   FieldSide,
   FieldZone,
+  leftByClosing,
   useFieldDisabled,
   useFieldGroup,
 }

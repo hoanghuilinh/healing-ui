@@ -67,3 +67,56 @@ for (const [name, path, control] of [
     await page.mouse.move(box.x + box.width * 0.3, y, { steps: 4 })
     expect(await value()).toBe(last)
   })
+
+// Safari bắt đầu bôi đen từ cả phần tử có user-select: none (Chrome, Firefox thì không): kéo thanh trượt là chữ quanh đó bị bôi đen.
+for (const [path, parts] of [
+  ["slider", ["slider-control"]],
+  ["slider-field", ["slider-field-control"]],
+  [
+    "color-picker",
+    [
+      "color-picker-area",
+      "color-picker-hue",
+      "color-picker-alpha",
+      "image-fill-picker-slider",
+    ],
+  ],
+  // Nhấn sát mép trái: khoảng trống cạnh các cột cũng kéo được.
+  ["wheel-picker", ["wheel-picker-column", "wheel-picker"]],
+  ["resizable", ["resizable-handle"]],
+] as const)
+  test(`${path}: kéo qua chữ trên trang thì chữ không bị bôi đen, thả ra thì bôi đen được như thường`, async ({
+    page,
+  }) => {
+    await page.goto(`/docs/components/${path}`)
+    await page.waitForLoadState("networkidle")
+    // Chrome không gửi hai sự kiện này lúc kéo thanh trượt: gửi thử, xem có bị chặn không.
+    const allowed = () =>
+      page.evaluate(() =>
+        ["selectstart", "dragstart"].map((type) =>
+          document.body.dispatchEvent(
+            new Event(type, { bubbles: true, cancelable: true })
+          )
+        )
+      )
+    for (const part of parts) {
+      const own = page.locator(`[data-slot=${part}]`).first()
+      await own.evaluate((el) =>
+        el.scrollIntoView({ block: "center", behavior: "instant" })
+      )
+      const box = (await own.boundingBox())!
+      const x = box.x + (part === "wheel-picker" ? 4 : box.width / 2)
+      const y = box.y + box.height / 2
+      await page.mouse.move(x, y)
+      // Nút phải là mở menu của trình duyệt: có khi không bao giờ thấy nhả.
+      await page.mouse.down({ button: "right" })
+      expect(await allowed(), part).toEqual([true, true])
+      await page.mouse.up({ button: "right" })
+      await page.mouse.down()
+      await page.mouse.move(x + 60, y + 200, { steps: 6 })
+      expect(await allowed(), part).toEqual([false, false])
+      await page.mouse.up()
+      expect(await page.evaluate(() => String(getSelection())), part).toBe("")
+      expect(await allowed(), part).toEqual([true, true])
+    }
+  })

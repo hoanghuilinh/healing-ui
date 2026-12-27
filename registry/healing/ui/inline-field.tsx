@@ -10,7 +10,7 @@ import MinusIcon from "@healing-icons/react/outline/minus"
 import PlusIcon from "@healing-icons/react/outline/plus"
 
 import { DEFAULT_COLOR, normalizeHex } from "@/registry/healing/lib/color"
-import { FieldOwner, FieldPart, useFieldDisabled, useFieldGroup } from "@/registry/healing/lib/field-scope"
+import { FieldOwner, FieldPart, leftByClosing, useFieldDisabled, useFieldGroup } from "@/registry/healing/lib/field-scope"
 import { asWritten } from "@/registry/healing/lib/inline-text"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { usePortalDir } from "@/registry/healing/lib/rtl"
@@ -143,6 +143,8 @@ function InlineFieldNumber({
   incrementLabel,
   disabled: disabledProp,
   locale,
+  onValueChange,
+  onValueCommitted,
   ...props
 }: InlineFieldNumberProps) {
   const labels = useLabels("inline-field", LABELS)
@@ -155,6 +157,13 @@ function InlineFieldNumber({
       disabled={disabled || disabledProp}
       locale={locale ?? sharedLocale}
       className={cn("flex min-w-0 flex-1 items-center justify-end", GAP[size], className)}
+      onValueChange={(next, details) => {
+        if (leftByClosing(details.event)) details.cancel()
+        else onValueChange?.(next, details)
+      }}
+      onValueCommitted={(next, details) => {
+        if (!leftByClosing(details.event)) onValueCommitted?.(next, details)
+      }}
       {...props}
     >
       <NumberFieldPrimitive.Input

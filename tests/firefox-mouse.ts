@@ -24,7 +24,8 @@ export async function firefoxMouse(page: Pick<Page, "addInitScript">) {
       "releasePointerCapture",
       "hasPointerCapture",
     ] as const) {
-      const own = Element.prototype[name]
+      const own: (this: Element, id: number) => unknown =
+        Element.prototype[name]
       Object.assign(Element.prototype, {
         [name](this: Element, id: number) {
           return own.call(this, id || mouse)

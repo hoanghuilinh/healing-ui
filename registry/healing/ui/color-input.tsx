@@ -4,7 +4,7 @@ import * as React from "react"
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
 
 import { BLACK, DEFAULT_COLOR, normalizeHex } from "@/registry/healing/lib/color"
-import { useFieldDisabled } from "@/registry/healing/lib/field-scope"
+import { leftByClosing, useFieldDisabled } from "@/registry/healing/lib/field-scope"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { usePortalDir } from "@/registry/healing/lib/rtl"
 import { cn } from "@/registry/healing/lib/utils"
@@ -91,7 +91,7 @@ function ColorInput({
     onValueChange?.(next)
   }
 
-  const onBlur = () => {
+  const save = () => {
     if (draft === null) return
     const next = normalizeHex(draft.startsWith("#") ? draft : `#${draft}`)
     if (next) {
@@ -163,9 +163,11 @@ function ColorInput({
           setDraft(e.target.value)
           setDraftInvalid(false)
         }}
-        onBlur={onBlur}
+        onBlur={(e) => {
+          if (!leftByClosing(e.nativeEvent)) save()
+        }}
         onKeyDown={(e) => {
-          if (e.key === "Enter") onBlur()
+          if (e.key === "Enter") save()
         }}
         // Trang viết từ phải sang trái: dấu # vẫn đứng trước mã, mã nằm cạnh ô màu.
         className="ps-sm! uppercase tabular-nums rtl:text-right rtl:[unicode-bidi:plaintext] rtl:placeholder:[unicode-bidi:plaintext]"

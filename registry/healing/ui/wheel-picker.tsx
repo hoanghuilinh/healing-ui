@@ -7,6 +7,7 @@ import {
   FieldOwner,
   useFieldDisabled,
 } from "@/registry/healing/lib/field-scope"
+import { holdPointer } from "@/registry/healing/lib/hold-pointer"
 import { asWritten, SHARE_ROW } from "@/registry/healing/lib/inline-text"
 import { reducedMotion } from "@/registry/healing/lib/media-query"
 import { cn } from "@/registry/healing/lib/utils"
@@ -315,7 +316,7 @@ function WheelPickerColumn({
           moved: false,
           trail: [],
         }
-        e.currentTarget.setPointerCapture(e.pointerId)
+        holdPointer(e)
       }}
       onPointerMove={(e) => {
         onPointerMove?.(e)

@@ -1607,7 +1607,8 @@
         "@healing/scroll-focus",
         "@healing/menu",
         "@healing/tab-stops",
-        "@healing/digits"
+        "@healing/digits",
+        "@healing/hold-pointer"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/resizable",
       "files": [
@@ -2684,7 +2685,8 @@
         "@healing/button",
         "@healing/digits",
         "@healing/inline-text",
-        "@healing/color-swatch"
+        "@healing/color-swatch",
+        "@healing/hold-pointer"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/color-picker",
       "files": [
@@ -7916,7 +7918,8 @@
         "@healing/tokens",
         "@healing/inline-text",
         "@healing/field-scope",
-        "@healing/media-query"
+        "@healing/media-query",
+        "@healing/hold-pointer"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/wheel-picker",
       "files": [

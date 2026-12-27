@@ -4,7 +4,11 @@ import * as React from "react"
 import CalendarIcon from "@healing-icons/react/outline/calendar"
 
 import { plainDigits } from "@/registry/healing/lib/digits"
-import { FieldOwner, FieldSide } from "@/registry/healing/lib/field-scope"
+import {
+  FieldOwner,
+  FieldSide,
+  leftByClosing,
+} from "@/registry/healing/lib/field-scope"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import {
   formatTime,
@@ -455,7 +459,8 @@ function DateInput(props: DateInputProps) {
             // Phần nằm ngoài khung (lịch mở từ nút trong children) cũng không tính.
             if (
               document.activeElement === e.target ||
-              !frame.contains(e.target)
+              !frame.contains(e.target) ||
+              leftByClosing(e.nativeEvent)
             )
               return
             settle(e.target, !frame.contains(e.relatedTarget))
