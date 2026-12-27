@@ -225,6 +225,7 @@ Mã viết theo chiều đọc ngay từ đầu, không nhờ lệnh cài chuy�
 - Icon chỉ hướng mang `rtl:-scale-x-100` ngay tại chỗ dùng: mũi tên, chevron, gửi, hoàn tác, thụt lề, danh sách gạch đầu dòng, thanh bên, mở nơi khác. Không lật: dấu kiểm, đồng hồ, kính lúp, danh sách đánh số, xu hướng, logo, nút phát.
 - `start-*`, `ms-*` tính theo `dir` của chính phần tử, và `rtl:` không khớp với phần tử tự mang `dir="ltr"`. Phần cần giữ trái sang phải (số thẻ, hình máy trong block) đặt `dir="ltr"` ở lớp trong; lớp ngoài nhận `className` và theo trang.
 - `justify-start` theo chiều đọc. Component bám cạnh thật của màn hình (Drawer `side="right"`) dùng `[justify-content:right]`.
+- Section có hình trang trí tràn mép thì cắt bằng `overflow-clip` (`cta-15`, `team-14`). Với `overflow-hidden`, đổi chiều chữ lúc trang đang mở thì Chrome 158 vẽ cả section lệch sang bên, dù số đo vẫn đúng.
 - Giữ trái sang phải: biểu đồ có trục, bản đồ, trình phát, mã nguồn, vùng chọn màu. Tiêu đề, chú thích, tooltip của chúng vẫn theo trang.
 - Chữ nơi dùng đưa vào (tiêu đề, mô tả, nhãn, giá trị, ghi chú…) đều có thể mang số, dấu, ký hiệu (+5%, 99+, @tên, 24 °C, số điện thoại): qua `asWritten`, đứng cạnh icon thì `InlineText` của `lib/inline-text`. `check:rules` chặn chữ in thẳng; chỗ chỉ chứa icon hoặc chữ component tự viết thì ghi vào `KEEP_TEXT`.
 - Tên riêng trên một dòng (tệp, người, email, việc, sự kiện, dự án): `dir="auto"` cùng `truncate`; ô rộng hết hàng thì `OWN_NAME`.

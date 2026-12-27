@@ -7,6 +7,7 @@ import { Button } from "@/registry/healing/ui/button"
 // tiêu đề Display md, mô tả Text xl, cách 32 hai nút xl "Read our principles", "We’re hiring!"), phải là cụm 5 ảnh đặt tự do 588x496.
 // Mobile: đầu trang (tiêu đề Display sm, mô tả Text lg, nút xếp dọc full rộng, nút chính lên trên), cách 64 cụm ảnh 361x488 căn giữa, có ảnh
 // tràn ra ngoài khung (section cắt phần tràn). Ảnh là ô nền bg-tertiary, chỉ để trang trí (aria-hidden); thay bằng ảnh thật.
+// Cắt bằng overflow-clip: với overflow-hidden, đổi chiều chữ lúc trang đang mở thì Chrome vẽ cả section lệch sang bên.
 
 // Vị trí 5 ảnh của cụm (Figma Contents, mobile 361x488, desktop 588x496): trái, trên, rộng, cao.
 const COLLAGE = [
@@ -40,7 +41,7 @@ export function TeamCollageSplit({
       aria-labelledby={props["aria-label"] ? undefined : headingId}
       data-slot="team-collage-split"
       className={cn(
-        "overflow-hidden bg-primary py-8xl tablet:py-10xl",
+        "overflow-clip bg-primary py-8xl tablet:py-10xl",
         className
       )}
       {...props}

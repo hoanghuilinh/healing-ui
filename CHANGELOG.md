@@ -24,7 +24,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
   - **Date input** tiếng Ả Rập có lại dấu ngăn giữa ngày, tháng, năm.
 - **Message scroller** không còn tự nhảy xuống cuối hội thoại trong ba trường hợp:
   - Nội dung ngắn lại nhiều (xoay ngang điện thoại, đóng thanh bên, một đoạn dài thu gọn): hàng đang đọc, tin vừa nhảy tới vẫn ở đúng chỗ.
-  - Chuyển sang tab khác lúc khung còn đang trôi, rồi quay lại.
+  - Khung bị ẩn lúc còn đang trôi (chuyển sang tab khác trong trang), rồi hiện lại.
   - Bôi đen chữ ở tin cuối, rồi nội dung ngắn lại.
 - **Map chart**: tệp dữ liệu của hai bản đồ Việt Nam cài về nay còn phần ghi nguồn mà giấy phép CC BY 3.0 IGO buộc giữ. Trước đây lệnh cài của shadcn bỏ mất vì nó đứng ở đầu tệp. Đã cài thì cài lại `vietnam-map-chart`, `vietnam-province-map-chart`.
   - Ghi chú chỉ cách thay dữ liệu mẫu ở các block (`assistant-01`, `chat-01`, `chat-03`, `dashboard-01`, `data-table-05`…) cũng tới được tệp của bạn.
