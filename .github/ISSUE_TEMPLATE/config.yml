@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Tài liệu (Docs)
+    url: https://healing-ui.vercel.app/docs
+    about: Cách cài, cách dùng, bảng prop và ví dụ của từng component.
