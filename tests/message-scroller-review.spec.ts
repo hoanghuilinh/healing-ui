@@ -926,44 +926,473 @@ test("bôi đen chữ ở cuối rồi nội dung ngắn lại: vẫn không b�
   await expect(frame.getByText("r119 dòng 6")).toBeInViewport({ ratio: 1 })
 })
 
-test("đang đọc giữa một câu trả lời dài mà khung rộng ra: trình duyệt giữ đúng dòng thì khung không kéo lệch", async ({
+/** Một đoạn văn dài, chữ nào cũng có số riêng để biết chữ nào đang nằm ở mép trên. tag: mỗi chữ một thẻ. */
+const words = (from: number, to: number, tag = "", between = " ") =>
+  Array.from({ length: to - from }, (_, i) =>
+    tag ? `<${tag}>chữ${from + i}</${tag}>` : `chữ${from + i}`
+  ).join(between)
+
+const CODE = Array.from(
+  { length: 700 },
+  (_, i) => `<div>${words(i * 9, i * 9 + 9, "b")}</div>`
+)
+/** Trình duyệt tự giữ thì giữ theo thẻ hoặc cả đoạn văn; mốc của mình thì phải là đúng chữ, dù câu trả lời viết kiểu nào. */
+const ANSWERS = {
+  "chữ trơn": `<p>${words(0, 600)}</p>`,
+  "mỗi chữ một thẻ": `<p>${words(0, 600, "b")}</p>`,
+  "khoảng trắng bị gộp": `<p>${words(0, 600, "", "\n              ")}</p>`,
+  "ảnh đại diện nằm dưới cùng, bên cạnh": `<div style="display:flex"><i style="flex:none;align-self:end;width:32px;height:32px"></i><p>${words(0, 600)}</p></div>`,
+  "đầu bảng dính ở mép trên": `<div style="position:sticky;top:0;height:20px">Tên</div><p>${words(0, 600)}</p>`,
+  "liên kết phủ cả tin": `<div style="position:relative"><i style="position:absolute;inset:0"></i><p>${words(0, 600)}</p></div>`,
+  "nhiều đoạn, có ghi chú xen giữa": Array.from(
+    { length: 60 },
+    (_, i) =>
+      `<p style="margin:0 0 24px">${words(i * 10, i * 10 + 10)}</p><!-- -->`
+  ).join("\n"),
+  "mép trên rơi vào khoảng trống giữa hai đoạn": `<p style="margin:0 0 900px">${words(0, 200)}</p><p>${words(200, 400)}</p><p>${words(400, 600)}</p>`,
+  "khối mã 700 dòng": `<div>${CODE.join("\n")}</div>`,
+  "biểu đồ vẽ lại nét khi đổi cỡ": `<p>${words(0, 300)}</p><svg data-block="" style="display:block;height:1500px"><path d="M0 0h9v1500z"/></svg>`,
+}
+
+/** Chữ đang đọc cách mép trên bao nhiêu px, lúc đầu và bây giờ. */
+type Reader = Window & { gap: () => number; first: number }
+
+/** Đứng đọc giữa tin r111 có nội dung này, khung rộng 340. part: đã đọc tới đâu. */
+const readInside = (frame: Locator, html: string, part: number) =>
+  view(frame).evaluate(
+    async (el, { html, part }) => {
+      const reader = window as unknown as Reader
+      const row = el.querySelector<HTMLElement>("[data-row=r111]")!
+      const edge = () => el.getBoundingClientRect().top
+      /** Khung của mọi chữ khớp với mẫu, theo thứ tự trong bài. Tìm lại mỗi lần: câu trả lời có thể vừa được vẽ lại. */
+      function* boxes(pattern: RegExp) {
+        const texts = document.createTreeWalker(row, NodeFilter.SHOW_TEXT)
+        while (texts.nextNode()) {
+          for (const {
+            index,
+            0: name,
+          } of texts.currentNode.nodeValue!.matchAll(pattern)) {
+            const range = document.createRange()
+            range.setStart(texts.currentNode, index)
+            range.setEnd(texts.currentNode, index + 1)
+            yield { name, box: range.getBoundingClientRect() }
+          }
+        }
+      }
+      const frames = async () => {
+        for (let i = 0; i < 6; i++) await new Promise(requestAnimationFrame)
+      }
+      row.innerHTML = html
+      el.parentElement!.parentElement!.style.cssText =
+        "max-width:none;width:340px"
+      await frames()
+      el.scrollBy({
+        top: row.getBoundingClientRect().top - edge() + part * row.offsetHeight,
+        behavior: "instant",
+      })
+      await frames()
+      const block = () => row.querySelector("[data-block]")!
+      const cut = block()?.getBoundingClientRect()
+      let read = () => block().getBoundingClientRect()
+      if (!cut || cut.top >= edge()) {
+        for (const { name, box } of boxes(/chữ\d+/g)) {
+          if (box.bottom <= edge() + 1) continue
+          read = () =>
+            boxes(new RegExp(`${name}(?!\\d)`, "g")).next().value!.box
+          break
+        }
+      }
+      reader.gap = () => read().top - edge()
+      reader.first = reader.gap()
+    },
+    { html, part }
+  )
+
+/**
+ * Làm một việc rồi đo, sau khi vẽ xong từng khung hình, chữ đang đọc lệch xa nhất bao nhiêu px. early: mã khác trên trang vừa đo bố
+ * cục, trình duyệt báo "cuộn" trước khi khung kịp đo lại. off: trình duyệt tự giữ chỗ nhưng lệch chừng này px. cut: nội dung ngắn
+ * lại quá chỗ đang cuộn.
+ */
+const shifted = (
+  frame: Locator,
+  act: {
+    width?: number
+    height?: number
+    early?: boolean
+    off?: number
+    more?: string
+    redraw?: boolean
+    press?: string
+  }
+) =>
+  view(frame).evaluate(async (el, act) => {
+    const { gap, first } = window as unknown as Reader
+    const row = el.querySelector<HTMLElement>("[data-row=r111]")!
+    if (!act.early) await new Promise(requestAnimationFrame)
+    const place = el.scrollTop
+    if (act.redraw) row.innerHTML = row.innerHTML
+    if (act.more) row.insertAdjacentHTML("beforeend", act.more)
+    if (act.height)
+      el.parentElement!.parentElement!.style.height = `${act.height}px`
+    if (act.width) {
+      el.parentElement!.parentElement!.style.width = `${act.width}px`
+      row
+        .querySelector("path")
+        ?.setAttribute("d", `M0 ${act.width}h9v${1500 - act.width}z`)
+    }
+    if (act.press)
+      [...el.closest("[data-case]")!.querySelectorAll("button")]
+        .find((b) => b.textContent === act.press)!
+        .click()
+    const cut = place > el.scrollHeight - el.clientHeight + 1
+    if (act.off) el.scrollTop += gap() - first + act.off
+    if (act.early) el.dispatchEvent(new Event("scroll"))
+    let far = 0
+    for (let i = 0; i < 8; i++) {
+      if (i || act.early) await new Promise(requestAnimationFrame)
+      // Tin này tới sau khi khung hình đã vẽ xong.
+      await new Promise((resolve) => {
+        const after = new MessageChannel()
+        after.port1.onmessage = resolve
+        after.port2.postMessage(0)
+      })
+      far = Math.max(far, Math.abs(gap() - first))
+    }
+    return { far, cut }
+  }, act)
+
+/**
+ * Chữ tới thêm ở dưới, cả trang dời đi một quãng lẻ (phép trừ ra vài phần trăm nghìn px): khung gọi lệnh cuộn mấy lần. Phải là
+ * không lần nào: lệnh cuộn làm đứt cú cuộn êm người đọc đang chạy.
+ */
+const extraScrolls = (frame: Locator) =>
+  view(frame).evaluate(async (el) => {
+    let count = 0
+    const scrollTo = el.scrollTo.bind(el)
+    el.scrollTo = (...args: unknown[]) => {
+      count++
+      scrollTo(...(args as [ScrollToOptions]))
+    }
+    for (let i = 0; i < 9; i++) {
+      el.closest<HTMLElement>("section")!.style.marginTop = `${i * 37.7}px`
+      el.querySelector("[data-row=r111]")!.insertAdjacentHTML(
+        "beforeend",
+        "<p>Thêm một dòng</p>"
+      )
+      for (let i = 0; i < 2; i++) await new Promise(requestAnimationFrame)
+    }
+    Reflect.deleteProperty(el, "scrollTo")
+    return count
+  })
+
+for (const [browser, early, names] of [
+  ["tự giữ", false, ["chữ trơn", "mỗi chữ một thẻ", "liên kết phủ cả tin"]],
+  ["tự giữ", true, ["chữ trơn"]],
+  ["tự giữ nhưng lệch một dòng", false, ["chữ trơn"]],
+  ["tự giữ nhưng lệch một dòng", true, ["chữ trơn"]],
+  ["không tự giữ", false, Object.keys(ANSWERS)],
+  ["không tự giữ", true, ["chữ trơn"]],
+] as [string, boolean, (keyof typeof ANSWERS)[]][])
+  test(`đang đọc giữa một câu trả lời dài mà khung rộng ra rồi hẹp lại (xoay điện thoại), trình duyệt ${browser}, ${early ? "báo cuộn trước" : "đo lại trước"}: vẫn đúng dòng đó`, async ({
+    page,
+  }) => {
+    const frame = await open(page)
+    await (browser === "tự giữ" ? drawAll(page) : oldSafari(page))
+    const off = browser.endsWith("lệch một dòng") ? 24 : 0
+    for (const name of names)
+      for (const part of [0.3, 0.6]) {
+        const what = `${name}, đọc tới ${part}`
+        await readInside(frame, ANSWERS[name], part)
+        const wide = await shifted(frame, { width: 760, early, off })
+        expect(wide.far, `${what}, rộng ra`).toBeLessThanOrEqual(1)
+        // Đọc quá nửa bài thì lúc rộng ra chỗ cuộn cũ không còn: trình duyệt kéo xuống cuối.
+        if (name === "chữ trơn") expect(wide.cut, what).toBe(part === 0.6)
+        const back = await shifted(frame, { width: 340, early, off })
+        expect(back.far, `${what}, hẹp lại`).toBeLessThanOrEqual(1)
+      }
+    // Không thành đi theo tin mới.
+    await expect(frame.locator("[data-edges]")).toHaveText("false false")
+    expect((await shifted(frame, { press: "Nhận tin" })).far).toBeLessThan(1)
+  })
+
+test("đang đọc giữa một câu trả lời dài mà kéo tay nắm cho khung đổi bề rộng dần: sai số làm tròn không cộng dồn", async ({
   page,
 }) => {
   const frame = await open(page)
   await drawAll(page)
-  const moved = await view(frame).evaluate(async (el) => {
-    const box = el.parentElement!.parentElement!
-    const row = el.querySelector<HTMLElement>("[data-row=r111]")!
-    // Mỗi chữ một thẻ, để hỏi được chữ nào đang nằm ở mép trên.
-    const words = Array.from({ length: 600 }, (_, i) => `<b>chữ${i}</b>`)
-    row.innerHTML = `<p>${words.join(" ")}</p>`
-    box.style.cssText = "max-width:none;width:340px"
-    const frames = async () => {
-      for (let i = 0; i < 10; i++) await new Promise(requestAnimationFrame)
+  await readInside(
+    frame,
+    `<p style="line-height:21.7px">${words(0, 600)}</p>`,
+    0.4
+  )
+  const far: number[] = []
+  for (const way of [1, -1])
+    for (let step = 1; step <= 40; step++) {
+      const width = way > 0 ? 340 + step * 7 : 620 - step * 7
+      far.push(
+        await view(frame).evaluate(async (el, width) => {
+          const { gap, first } = window as unknown as Reader
+          el.parentElement!.parentElement!.style.width = `${width}px`
+          for (let i = 0; i < 2; i++) await new Promise(requestAnimationFrame)
+          return Math.abs(gap() - first)
+        }, width)
+      )
     }
-    const edge = () => el.getBoundingClientRect().top
+  expect(Math.max(...far)).toBeLessThanOrEqual(1)
+})
+
+test("đang đọc giữa một câu trả lời dài, trình duyệt không tự giữ: chữ tới thêm ở dưới, câu trả lời được vẽ lại, khối mã bên trong tự cuộn đều không làm khung nhúc nhích", async ({
+  page,
+}) => {
+  const frame = await open(page)
+  await oldSafari(page)
+  await readInside(frame, ANSWERS["chữ trơn"], 0.5)
+  const more = `<p>${words(600, 900)}</p>`
+  for (const act of [
+    { more },
+    { redraw: true, more },
+    { press: "Nhận tin" },
+    { redraw: true },
+    { press: "Nhận tin" },
+  ])
+    expect((await shifted(frame, act)).far, JSON.stringify(act)).toBe(0)
+
+  expect(await extraScrolls(frame)).toBe(0)
+
+  const code = `<pre data-block="" style="height:900px;overflow-y:auto">${CODE.join("")}</pre>`
+  await readInside(frame, code, 0.4)
+  await frame.locator("[data-block]").evaluate((el) => el.scrollBy(0, 700))
+  expect((await shifted(frame, { press: "Nhận tin" })).far).toBe(0)
+})
+
+test("nhích rất chậm, mỗi khung hình 1 px (đoạn cuối của cú vuốt): tin mới tới không kéo ngược lại", async ({
+  page,
+}) => {
+  const frame = await open(page)
+  await readInside(frame, ANSWERS["chữ trơn"], 0.5)
+  for (const step of [1, -1]) {
+    const { top } = await place(frame)
+    await view(frame).evaluate(async (el, step) => {
+      for (let i = 0; i < 40; i++) {
+        el.scrollBy({ top: step, behavior: "instant" })
+        await new Promise(requestAnimationFrame)
+      }
+    }, step)
+    await hit(frame, "Nhận tin")
+    expect((await place(frame)).top - top).toBe(step * 40)
+  }
+})
+
+test("cả khung bị thu nhỏ, phóng to (bản xem trước): vẫn giữ đúng dòng, không gọi thừa lệnh cuộn nào", async ({
+  page,
+}) => {
+  const frame = await open(page)
+  await oldSafari(page)
+  for (const css of ["transform:scale(0.8)", "zoom:1.1"]) {
+    await frame.evaluate((el, css) => {
+      el.style.cssText = css
+    }, css)
+    await readInside(frame, `<i></i>${ANSWERS["chữ trơn"]}`, 0.5)
+    for (const height of [200, 0]) {
+      await frame.locator("[data-row=r111] > i").evaluate((el, height) => {
+        el.style.cssText = `display:block;height:${height}px`
+      }, height)
+      const { far } = await shifted(frame, {})
+      expect(far, `${css}, ảnh cao ${height}`).toBeLessThanOrEqual(1)
+    }
+    expect(await extraScrolls(frame), css).toBe(0)
+  }
+  // Khung cao số lẻ thì không phải bị thu phóng.
+  await frame.evaluate((el) => {
+    el.style.cssText = ""
+  })
+  await readInside(frame, ANSWERS["biểu đồ vẽ lại nét khi đổi cỡ"], 0.8)
+  for (const height of [400.4, 400.6, 399.5])
+    expect((await shifted(frame, { height })).far, `${height}`).toBeLessThan(1)
+})
+
+// Chrome, Safari 27 cũng có lúc không tự giữ khi phần dài ra nằm ngay trong câu trả lời đang đọc.
+for (const native of [true, false])
+  test(`ảnh ở đầu câu trả lời đang đọc hiện ra rồi đổi cỡ, trình duyệt ${native ? "có" : "không có"} overflow-anchor: vẫn đúng dòng đó`, async ({
+    page,
+  }) => {
+    const frame = await open(page)
+    await (native ? drawAll(page) : oldSafari(page))
+    await readInside(frame, `<i></i>${ANSWERS["chữ trơn"]}`, 0.5)
+    const { top } = await place(frame)
+    for (const height of [200, 0, 90]) {
+      await frame.locator("[data-row=r111] > i").evaluate((el, height) => {
+        el.style.cssText = `display:block;height:${height}px`
+      }, height)
+      expect((await shifted(frame, {})).far, `cao ${height}`).toBeLessThan(1)
+      expect((await place(frame)).top - top).toBeCloseTo(height, -0.5)
+    }
+  })
+
+test("đang thấy đỉnh của câu trả lời thì ảnh hiện ra ở đó đẩy chữ xuống, không trôi mất lên trên", async ({
+  page,
+}) => {
+  const frame = await open(page)
+  await oldSafari(page)
+  await readInside(frame, `<i></i>${ANSWERS["chữ trơn"]}`, 0)
+  expect(await rowTop(frame, "r111")).toBe(0)
+  await frame.locator("[data-row=r111] > i").evaluate((el) => {
+    el.style.cssText = "display:block;height:200px"
+  })
+  await place(frame)
+  expect(await rowTop(frame, "r111")).toBe(0)
+})
+
+test("chữ của câu trả lời đang đọc bị rút ngắn tại chỗ (trả lời lại): không lỗi, vẫn theo dõi tiếp", async ({
+  page,
+}) => {
+  const errors: string[] = []
+  page.on("pageerror", (error) => errors.push(error.message))
+  const frame = await open(page)
+  await readInside(frame, ANSWERS["chữ trơn"], 0.5)
+  const before = await place(frame)
+  await frame.locator("[data-row=r111] p").evaluate((el) => {
+    ;(el.firstChild as Text).data = "Đang trả lời lại"
+  })
+  const after = await place(frame)
+  // Dòng cũ không còn: khung đứng yên, hết chỗ thì dừng ở cuối.
+  expect(after.top).toBe(Math.min(before.top, after.top + after.left))
+  await press(frame, "Về cuối")
+  await expect(frame.locator("[data-edges]")).toHaveText("false true")
+  await press(frame, "Nhận tin")
+  await expect(frame.getByText("r120 dòng 3")).toBeInViewport({ ratio: 1 })
+  expect(errors).toEqual([])
+})
+
+test("danh sách ảo đổi bề rộng: phần thư viện tự chỉnh chỗ cuộn vẫn còn", async ({
+  page,
+}) => {
+  const frame = await open(page, "danh sách ảo")
+  await oldSafari(page)
+  const moved = await view(frame).evaluate(async (el) => {
+    const frames = async () => {
+      for (let i = 0; i < 6; i++) await new Promise(requestAnimationFrame)
+    }
+    // Nút tải tin cũ nằm trên danh sách, chữ xuống dòng nên cao lên cùng lúc.
+    const button = document.createElement("div")
+    button.style.cssText = "flex:none;height:40px"
+    el.querySelector("[role=log]")!.prepend(button)
     await frames()
-    el.scrollBy({
-      top: row.getBoundingClientRect().top - edge() + 0.6 * row.offsetHeight,
+    el.scrollTo({ top: 3000, behavior: "instant" })
+    await frames()
+    const before = el.scrollTop
+    button.style.height = "140px"
+    el.parentElement!.parentElement!.style.width = "300px"
+    el.scrollTop += 37
+    await frames()
+    return el.scrollTop - before
+  })
+  expect(moved).toBe(137)
+})
+
+test("danh sách ảo xếp hàng từ trên xuống như thường: thư viện đã dời chỗ cuộn thì khung không dời thêm lần nữa", async ({
+  page,
+}) => {
+  const frame = await open(page)
+  await oldSafari(page)
+  const moved = await view(frame).evaluate(async (el) => {
+    const frames = async () => {
+      for (let i = 0; i < 6; i++) await new Promise(requestAnimationFrame)
+    }
+    const rows = document.createElement("div")
+    rows.innerHTML = "<p>Một tin</p>".repeat(200)
+    el.querySelector("[role=log]")!.prepend(rows)
+    await frames()
+    el.scrollTo({ top: 1000, behavior: "instant" })
+    await frames()
+    const before = el.scrollTop
+    const first = rows.firstElementChild as HTMLElement
+    let height = first.offsetHeight
+    new ResizeObserver(() => {
+      el.scrollTop += first.offsetHeight - height
+      height = first.offsetHeight
+    }).observe(first)
+    await frames()
+    first.style.height = `${height + 100}px`
+    await frames()
+    return el.scrollTop - before
+  })
+  expect(moved).toBe(100)
+})
+
+test("chỉ Chrome, Edge bỏ qua việc vẽ hàng ở xa", async ({
+  page,
+  browserName,
+}) => {
+  const frame = await open(page)
+  await expect(frame.locator("[data-row=r100]")).toHaveCSS(
+    "content-visibility",
+    browserName === "chromium" ? "auto" : "visible"
+  )
+})
+
+test("hàng và danh sách chỉ rộng bằng chữ, chữ đang chạy: vẫn cuộn đi được", async ({
+  page,
+}) => {
+  const frame = await open(page)
+  await oldSafari(page)
+  const moved = await view(frame).evaluate(async (el) => {
+    const list = el.querySelector<HTMLElement>("[role=log]")!
+    const row = el.querySelector<HTMLElement>("[data-row=r111]")!
+    list.style.cssText = "width:fit-content;max-width:none"
+    row.innerHTML = `${"<p>Một dòng</p>".repeat(60)}<p style="white-space:nowrap">Chữ</p>`
+    const frames = async (count: number) => {
+      for (let i = 0; i < count; i++) await new Promise(requestAnimationFrame)
+    }
+    await frames(4)
+    el.scrollTo({
+      top: list.offsetTop + row.offsetTop + 400,
       behavior: "instant",
     })
-    await frames()
-    const word = [...row.querySelectorAll("b")].find(
-      (b) => b.getBoundingClientRect().top >= edge()
-    )!
-    const before = [word.getBoundingClientRect().top - edge(), el.scrollTop]
-    box.style.width = "760px"
-    await frames()
-    const cut = before[1]! > el.scrollHeight - el.clientHeight + 1
-    return [
-      cut,
-      Math.abs(word.getBoundingClientRect().top - edge() - before[0]!),
-    ]
+    await frames(4)
+    const before = [el.scrollTop, list.clientWidth]
+    for (let i = 0; i < 20; i++) {
+      row.lastElementChild!.append(" đang chạy")
+      el.scrollBy({ top: 10, behavior: "instant" })
+      await frames(1)
+    }
+    await frames(4)
+    return [el.scrollTop - before[0]!, list.clientWidth - before[1]!]
   })
-  expect(moved[0]).toBe(true)
-  // Chữ đứng đầu dòng này có thể thành giữa dòng kia: lệch không quá một dòng.
-  expect(moved[1]).toBeLessThanOrEqual(24)
+  expect(moved[1]).toBeGreaterThan(200)
+  expect(moved[0]).toBe(200)
 })
+
+for (const early of [false, true])
+  test(`đang chạy êm tới một nơi mà khung đổi bề rộng, trình duyệt tự giữ dòng chữ đang ở đó rồi ${early ? "báo cuộn trước" : "đo lại trước"}: vẫn chạy tới nơi`, async ({
+    page,
+  }) => {
+    const frame = await open(page)
+    await oldSafari(page)
+    await readInside(frame, ANSWERS["chữ trơn"], 0.9)
+    for (const [name, width, end] of [
+      ["Về đầu", 760, "true false"],
+      ["Về cuối", 340, "false true"],
+    ] as const) {
+      await hit(frame, name)
+      const moved = await view(frame).evaluate(
+        async (el, { width, early }) => {
+          const { gap } = window as unknown as Reader
+          for (let i = 0; i < 8; i++) await new Promise(requestAnimationFrame)
+          // Giữa hai khung hình thì sự kiện cuộn tới trước lượt đo lại.
+          if (early) await new Promise((resolve) => setTimeout(resolve))
+          const [top, before] = [el.scrollTop, gap()]
+          el.parentElement!.parentElement!.style.width = `${width}px`
+          el.scrollTop += gap() - before
+          return (el.scrollTop - top) / el.clientHeight
+        },
+        { width, early }
+      )
+      // Dời xa hơn một phần tư khung thì mới giống bị chen ngang.
+      expect(Math.abs(moved), name).toBeGreaterThan(0.3)
+      await expect(frame.locator("[data-edges]"), name).toHaveText(end)
+    }
+  })
 
 test("kéo quá đáy cho nảy lại (iPhone) rồi cuộn lên ngay: không bị kéo về cuối", async ({
   page,
