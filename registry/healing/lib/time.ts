@@ -210,7 +210,7 @@ export function useTimeText({
       const bad = !typed && draft.trim() !== ""
       if (!bad) setDraft(null)
       setWrong(bad)
-      if (typed !== (value || null)) onChange(typed)
+      if (typed !== (value === "" ? null : value)) onChange(typed)
       return { value: typed, wrong: bad }
     },
   }

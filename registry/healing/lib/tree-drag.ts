@@ -28,11 +28,13 @@ export function placeOf(el: HTMLElement) {
   )
   const index = siblings.indexOf(el)
   const parent = list.closest<HTMLElement>(ITEM)
+  const prev: HTMLElement | undefined = siblings[index - 1]
+  const next: HTMLElement | undefined = siblings[index + 1]
   return {
     index,
     count: siblings.length,
-    prev: siblings[index - 1] as HTMLElement | undefined,
-    next: siblings[index + 1] as HTMLElement | undefined,
+    prev,
+    next,
     parent,
     /** Khác đi khi và chỉ khi mục sang chỗ khác. */
     key: `${index} ${parent ? valueOf(parent) : ""}`,

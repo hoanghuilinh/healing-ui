@@ -191,14 +191,16 @@ function Attachment({
       {...props}
     >
       {shown ? (
-        // eslint-disable-next-line @next/next/no-img-element -- ảnh người dùng vừa chọn (blob URL), không qua next/image
-        <img
-          ref={picture}
-          src={src}
-          alt={opener || failed ? "" : name}
-          onError={() => setBroken(src)}
-          className={cn("object-cover", frame)}
-        />
+        // Ảnh người dùng vừa chọn (blob URL), không qua next/image.
+        <picture className="contents">
+          <img
+            ref={picture}
+            src={src}
+            alt={opener || failed ? "" : name}
+            onError={() => setBroken(src)}
+            className={cn("object-cover", frame)}
+          />
+        </picture>
       ) : image ? (
         <span
           data-slot="attachment-icon"

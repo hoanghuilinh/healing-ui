@@ -88,7 +88,7 @@ export function useDataTable<Row>({
   return {
     columns,
     visibleColumns: columns.filter(({ id }) => !hiddenColumns.includes(id)),
-    setColumnVisible(id: string, visible: boolean) {
+    setColumnVisible: (id: string, visible: boolean) => {
       setHiddenColumns((hidden) =>
         visible ? hidden.filter((other) => other !== id) : [...hidden, id]
       )
@@ -97,7 +97,7 @@ export function useDataTable<Row>({
     sort,
     setSort: changeSort,
     /** Bấm tên cột: sắp tăng dần, bấm lần nữa thì đảo chiều. */
-    sortColumn(id: string) {
+    sortColumn: (id: string) => {
       const flip = sort.id === id && sort.direction === "ascending"
       changeSort({ id, direction: flip ? "descending" : "ascending" })
     },
@@ -111,7 +111,7 @@ export function useDataTable<Row>({
     pages,
     setPage,
     pageSize,
-    setPageSize(size: number) {
+    setPageSize: (size: number) => {
       setPageSize(size)
       // Giữ hàng đầu của trang đang xem trong tầm mắt.
       setPage(Math.floor(start / size) + 1)
@@ -123,7 +123,7 @@ export function useDataTable<Row>({
     isSelected: (row: Row) => selectedIds.has(getId(row)),
     select,
     /** Đổi một hàng; range (giữ Shift): đổi mọi hàng từ hàng vừa đổi trước đó tới hàng này. */
-    toggle(row: Row, on: boolean, range = false) {
+    toggle: (row: Row, on: boolean, range = false) => {
       const to = pageRows.indexOf(row)
       const from = range
         ? pageRows.findIndex((other) => getId(other) === anchor)

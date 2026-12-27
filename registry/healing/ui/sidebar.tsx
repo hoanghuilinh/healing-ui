@@ -148,7 +148,7 @@ function SidebarProvider({
     <SidebarContext.Provider value={value}>
       <div
         data-slot="sidebar-wrapper"
-        style={vars as React.CSSProperties}
+        style={vars}
         className={cn("group/sidebar-wrapper flex min-h-svh w-full", className)}
         {...props}
       >

@@ -93,7 +93,7 @@ function Link({
   const newTab = target === "_blank"
   const own: Record<string, unknown> = {
     "data-slot": "link",
-    "data-disabled": disabled || undefined,
+    "data-disabled": disabled ? true : undefined,
     className: cn(linkVariants({ size, hierarchy }), className),
     // render là Link của Next thì href của nó vẫn còn: khoá thì chặn luôn thao tác bấm.
     onClick: disabled ? (event: React.MouseEvent) => event.preventDefault() : onClick,

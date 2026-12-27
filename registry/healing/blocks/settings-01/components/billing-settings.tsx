@@ -47,11 +47,13 @@ const STATUS: Record<Status, { label: string; color: "success" | "gray" | "error
   failed: { label: "Failed", color: "error", icon: <XmarkIcon /> },
 }
 
+/** Dữ liệu mẫu: một hoá đơn đã hoàn tiền, một hoá đơn lỗi. */
+const statusAt = (i: number): Status => (i === 4 ? "refunded" : i === 6 ? "failed" : "paid")
 const MONTHS = ["Nov", "Oct", "Sep", "Aug", "Jul", "Jun", "May", "Apr", "Mar", "Feb"]
 const INVOICES = MONTHS.map((m, i) => ({
   id: `INV-2026-${String(11 - i).padStart(2, "0")}`,
   date: `${m} 1, 2026`,
-  status: (i === 4 ? "refunded" : i === 6 ? "failed" : "paid") as Status,
+  status: statusAt(i),
   amount: "$10.00",
 }))
 

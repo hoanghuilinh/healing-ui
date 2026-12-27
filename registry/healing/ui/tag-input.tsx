@@ -241,7 +241,7 @@ function TagInput({
         disabled={disabled}
         // Bắt buộc là phải có thẻ, không phải ô gõ phải có chữ.
         required={required && !linked && tags.length === 0}
-        aria-required={required || undefined}
+        aria-required={required ? true : undefined}
         {...(invalid && { "aria-invalid": true })}
         placeholder={variant === "inner" && tags.length > 0 ? undefined : placeholder}
         className={cn(

@@ -77,7 +77,7 @@ function withKeyNames(node: React.ReactNode, names: Record<string, string>): Rea
   })
 }
 
-const noop = () => () => {}
+const noop = () => () => undefined
 // Máy Apple ghi ⌘, còn lại Ctrl. Trước khi hydrate ghi ⌘ (giống shadcn, nút Search của docs site).
 const isApple = () => /Mac|iPhone|iPad/.test(navigator.userAgent)
 

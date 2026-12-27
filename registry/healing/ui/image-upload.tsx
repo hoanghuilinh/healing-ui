@@ -69,7 +69,7 @@ function ImageUpload({
   const titleId = `${id}-title`
   const errorId = `${id}-error`
   const uploadId = `${id}-upload`
-  const named = title != null || props["aria-label"] || props["aria-labelledby"]
+  const named = title != null || !!props["aria-label"] || !!props["aria-labelledby"]
   return (
     <div
       // Tiêu đề (hoặc tên tự đặt) là tên của nhóm: nút chỉ ghi Upload, Remove, phải biết là của ảnh nào.

@@ -318,7 +318,7 @@ function Carousel({
         }}
         onBlurCapture={(e) => {
           onBlurCapture?.(e)
-          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocused(false)
+          if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false)
         }}
         className={cn("group/carousel relative grid grid-cols-1 gap-y-2xl", className)}
         {...props}

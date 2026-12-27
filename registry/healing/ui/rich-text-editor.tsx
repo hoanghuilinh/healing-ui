@@ -779,7 +779,7 @@ function RichTextEditor({
   )
 }
 
-const noopSubscribe = () => () => {}
+const noopSubscribe = () => () => undefined
 /** false ở server và lúc hydrate, true ngay sau đó. */
 const useMounted = () =>
   React.useSyncExternalStore(
@@ -941,9 +941,11 @@ function EditorRoot({
     editor.commands.setContent(value, { emitUpdate: false })
   }, [editor, value])
 
-  React.useImperativeHandle(ref, () => editor?.view.dom as HTMLElement, [
-    editor,
-  ])
+  React.useImperativeHandle<HTMLElement | null, HTMLElement | null>(
+    ref,
+    () => editor?.view.dom ?? null,
+    [editor]
+  )
 
   const context = React.useMemo(
     () => ({ editor, disabled: !editable, onImageUpload }),

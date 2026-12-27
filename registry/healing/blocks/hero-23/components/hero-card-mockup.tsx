@@ -408,7 +408,7 @@ function CardStage({
         ) : null}
         {cards.map((card, index) => (
           <React.Fragment key={index}>
-            {shadow && shadow.at === index ? (
+            {shadow?.at === index ? (
               <span
                 className={cn(
                   "absolute top-0 left-0 h-[190px] w-[316px] origin-[0_0] rounded-2xl bg-(--color-neutral-900) blur-[32px]",

@@ -272,7 +272,7 @@ function TimePicker({
   const [inner, setInner] = React.useState(defaultValue)
   const value = valueProp !== undefined ? valueProp : inner
   const [innerOpen, setInnerOpen] = React.useState(defaultOpen)
-  const open = openProp !== undefined ? openProp : innerOpen
+  const open = openProp ?? innerOpen
   const change = (next: string | null) => {
     if (valueProp === undefined) setInner(next)
     onValueChange?.(next)
@@ -467,10 +467,7 @@ function TimePicker({
                     readOnly={readOnly}
                     required={required}
                     aria-invalid={
-                      invalid ||
-                      field.wrong ||
-                      typed["aria-invalid"] ||
-                      undefined
+                      invalid || field.wrong || typed["aria-invalid"]
                     }
                     className="cursor-[inherit] text-ellipsis tabular-nums"
                     onChange={(e) => edit(e.target.value)}

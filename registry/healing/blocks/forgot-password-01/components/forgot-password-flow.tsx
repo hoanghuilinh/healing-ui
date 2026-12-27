@@ -36,7 +36,7 @@ const stepInUrl = () => {
   return STEPS.find((item) => String(item) === step) ?? 1
 }
 
-const noSubscribe = () => () => {}
+const noSubscribe = () => () => undefined
 
 /**
  * Bước đang mở. HTML của máy chủ luôn là bước 1, nên trang có nội dung trước khi JavaScript chạy; ?step= (link trong email

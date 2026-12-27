@@ -144,15 +144,17 @@ function VideoThumbnail({ address, width, onError }: { address: string; width: n
       className="relative block overflow-hidden rounded-md bg-(--color-black) shadow-xl ring-2 ring-(--color-fg-white) after:absolute after:inset-0 after:rounded-[inherit] after:border-(length:--border-width-hairline) after:border-(--color-alpha-black-10)"
       style={{ width, height }}
     >
-      {/* eslint-disable-next-line @next/next/no-img-element -- ảnh ghép của nơi dùng, cắt theo ô nên không qua next/image */}
-      <img
-        alt=""
-        src={src}
-        draggable={false}
-        onError={onError}
-        className={scale ? "absolute top-1/2 left-1/2 max-w-[none] origin-[0_0]" : "size-full object-cover"}
-        style={scale ? { transform: `scale(${scale}) translate(${-x - w / 2}px, ${-y - h / 2}px)` } : undefined}
-      />
+      {/* Ảnh ghép của nơi dùng, cắt theo ô nên không qua next/image. */}
+      <picture className="contents">
+        <img
+          alt=""
+          src={src}
+          draggable={false}
+          onError={onError}
+          className={scale ? "absolute top-1/2 left-1/2 max-w-[none] origin-[0_0]" : "size-full object-cover"}
+          style={scale ? { transform: `scale(${scale}) translate(${-x - w / 2}px, ${-y - h / 2}px)` } : undefined}
+        />
+      </picture>
     </span>
   )
 }
@@ -409,7 +411,7 @@ function VideoPlayer({
   const labels = useLabels("video-player", LABELS, labelsProp)
   const locale = useLocale()
   const rootRef = React.useRef<HTMLDivElement>(null)
-  const videoRef = React.useRef<HTMLVideoElement>(null)
+  const videoRef = React.useRef<SafariVideo>(null)
   const barRef = React.useRef<HTMLDivElement>(null)
   const playRef = React.useRef<HTMLButtonElement>(null)
   const sheetRef = React.useRef<HTMLTrackElement>(null)
@@ -435,7 +437,7 @@ function VideoPlayer({
   const [can, setCan] = React.useState({ airplay: false, fullscreen: true, volume: true })
 
   React.useEffect(() => {
-    const v = videoRef.current as SafariVideo | null
+    const v = videoRef.current
     if (!v) return
     // iPhone, iPad: âm lượng chỉ chỉnh bằng nút của máy, gán volume không đổi gì.
     const probe = document.createElement("video")
@@ -485,7 +487,7 @@ function VideoPlayer({
   function toggle() {
     const v = videoRef.current
     if (!v) return
-    if (v.paused || v.ended) void v.play()?.catch(() => {})
+    if (v.paused || v.ended) void v.play()?.catch(() => undefined)
     else v.pause()
   }
   function toggleMute() {
@@ -498,9 +500,9 @@ function VideoPlayer({
     const root = rootRef.current
     if (!root) return
     if (document.fullscreenElement === root) void document.exitFullscreen()
-    else if (root.requestFullscreen) void root.requestFullscreen().catch(() => {})
+    else if (root.requestFullscreen) void root.requestFullscreen().catch(() => undefined)
     // iPhone chỉ cho mở toàn màn hình bằng trình phát của máy.
-    else (videoRef.current as SafariVideo | null)?.webkitEnterFullscreen?.()
+    else videoRef.current?.webkitEnterFullscreen?.()
   }
   function toggleCaptions() {
     const v = videoRef.current
@@ -770,7 +772,7 @@ function VideoPlayer({
             {can.airplay && bar === "lg" ? (
               <VideoActionButton
                 label={labels.airplay}
-                onClick={() => (videoRef.current as SafariVideo | null)?.webkitShowPlaybackTargetPicker?.()}
+                onClick={() => videoRef.current?.webkitShowPlaybackTargetPicker?.()}
               >
                 <AirplayIcon aria-hidden />
               </VideoActionButton>

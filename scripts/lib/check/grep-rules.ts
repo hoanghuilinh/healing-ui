@@ -198,6 +198,14 @@ export const RULES: Rule[] = [
       /\b(FB|CS)-\d|\bCLAUDE\.md(?!, AGENTS\.md)|\bHANDOFF|FIGMA_FEEDBACK|\bClaude (tự duyệt|đề xuất|quyết)|(?<!Hoàng )\bLinh (duyệt|quyết|chọn|chốt)|[Cc]hờ Linh|check:rules|\(A\d+[a-z]?\)|luật A\d|[Bb]ảng mapping/,
   },
   {
+    // ESLint báo LỖI khi ghi chú tắt một luật mà dự án không có: luật mới của react-hooks (Next 15, T3 dùng bản 5), luật của Next ở
+    // dự án Vite. create-t3-app chạy ESLint trong `next build` nên họ không build được (27/12/2026). exhaustive-deps có ở mọi bản.
+    name: "Tắt luật ESLint mà dự án của người dùng có thể không có (sửa mã, không ghi chú tắt)",
+    roots: ["registry/healing"],
+    ext: /\.tsx?$/,
+    pattern: /eslint-disable(?!-next-line react-hooks\/exhaustive-deps\b)/,
+  },
+  {
     name: "Dấu gạch ngang dài",
     roots: [
       "registry",

@@ -141,7 +141,7 @@ function TableRow({ className, selected, ...props }: TableRowProps) {
   return (
     <tr
       data-slot="table-row"
-      data-selected={selected || undefined}
+      data-selected={selected ? true : undefined}
       aria-selected={selected}
       className={cn(
         "transition-colors data-selected:bg-selected [tbody_&]:hover:bg-secondary [tbody_&]:data-selected:hover:bg-selected",

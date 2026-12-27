@@ -251,7 +251,7 @@ function ListItem({
       className={cn("relative overflow-hidden", itemProps?.className)}
       onBlur={(e) => {
         itemProps?.onBlur?.(e)
-        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) swipe.setOffset(0)
+        if (!e.currentTarget.contains(e.relatedTarget)) swipe.setOffset(0)
       }}
       onKeyDown={(e) => {
         itemProps?.onKeyDown?.(e)

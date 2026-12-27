@@ -14,7 +14,6 @@ import {
   loneDot,
   MARGIN,
   rowNumber,
-  rowText,
   useSeries,
   type CartesianChartProps,
   type Comparison,
@@ -23,6 +22,7 @@ import {
 } from "@/registry/healing/ui/cartesian-frame"
 import {
   chartColor,
+  rowText,
   useChartText,
   niceAxis,
 } from "@/registry/healing/ui/chart-base"
@@ -85,7 +85,7 @@ function LineChart(props: LineChartProps) {
       slot="line-chart"
     >
       <ComposedChart
-        data={data as Datum[]}
+        data={data}
         margin={MARGIN}
         accessibilityLayer
         aria-label={label}

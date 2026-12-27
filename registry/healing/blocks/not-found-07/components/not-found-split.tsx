@@ -115,7 +115,7 @@ function SearchForm({ onSearch }: { onSearch?: (query: string) => void }) {
       onSubmit={(event) => {
         event.preventDefault()
         const data = new FormData(event.currentTarget)
-        onSearch?.(String(data.get("q") ?? ""))
+        onSearch?.(data.get("q") as string)
       }}
     >
       <InputGroup size="lg" className="flex-1">

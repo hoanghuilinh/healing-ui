@@ -12,7 +12,7 @@ import { Link } from "@/registry/healing/ui/link"
 
 type Close = (done?: () => void) => void
 
-const CloseContext = React.createContext<Close>(() => {})
+const CloseContext = React.createContext<Close>(() => undefined)
 
 type FeaturedCardProps = {
   title: string

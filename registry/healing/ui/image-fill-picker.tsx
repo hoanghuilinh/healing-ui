@@ -294,9 +294,7 @@ function ImageFillPicker({
             }))}
             value={value?.fit ?? "fill"}
             disabled={!value}
-            onValueChange={(next) =>
-              value && change({ ...value, fit: next as ImageFit })
-            }
+            onValueChange={(next) => value && change({ ...value, fit: next! })}
           >
             {/* Figma Menu type=button-link: chữ Semibold text-tertiary, mũi tên 12 cách chữ 4. */}
             <SelectTrigger

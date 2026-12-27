@@ -146,7 +146,7 @@ function ColorSwatchAction({
 
 const pct = (n: number) => `${Math.round(n * 100)}%`
 
-const noopSubscribe = () => () => {}
+const noopSubscribe = () => () => undefined
 
 /** Nền ô cờ cho màu trong suốt: trắng và đen 10%, giống nhau ở giao diện sáng, tối (Figma) và tương phản cao để màu nhìn không bị lệch. */
 const CHECKER =

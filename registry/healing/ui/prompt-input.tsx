@@ -309,7 +309,7 @@ function PromptInputSubmit({
   onStop,
   accessibleLabel,
   stopLabel,
-  disabled,
+  disabled = false,
   onClick,
   ...props
 }: PromptInputSubmitProps) {

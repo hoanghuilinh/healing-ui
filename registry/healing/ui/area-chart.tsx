@@ -18,7 +18,6 @@ import {
   type CartesianChartProps,
   type Comparison,
   type Curve,
-  type Datum,
 } from "@/registry/healing/ui/cartesian-frame"
 import {
   chartColor,
@@ -93,7 +92,7 @@ function AreaChart(props: AreaChartProps) {
       slot="area-chart"
     >
       <RechartsAreaChart
-        data={data as Datum[]}
+        data={data}
         margin={MARGIN}
         stackOffset={type === "percent" ? "expand" : undefined}
         accessibilityLayer

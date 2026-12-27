@@ -96,7 +96,7 @@ function SpinnerGraphic({
     >
       {variant === "dot-circle" ? (
         (() => {
-          const [dotR, dotW] = inline ? [r, stroke] : DOTS[size as Exclude<SpinnerSize, "inline">]
+          const [dotR, dotW] = inline ? [r, stroke] : DOTS[size]
           // Khoảng chấm co giãn theo cỡ như Figma (8 px ở md 48); làm tròn thành số chấm nguyên để chia đều
           // vòng, không có chấm vắt qua mép mặt nạ.
           const dots = Math.round((2 * Math.PI * dotR) / (inline ? 4 : (8 * box) / 48))

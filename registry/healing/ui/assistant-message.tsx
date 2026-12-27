@@ -90,7 +90,7 @@ function AssistantMessage({
   const thinking = !user && status === "pending"
   // Trình đọc màn hình chờ hết câu, không đọc từng chữ.
   const busy = thinking || status === "streaming"
-  const toolbar = status === "default" && (branch || actions)
+  const toolbar = status === "default" && (!!branch || !!actions)
   return (
     <article
       data-slot="assistant-message"

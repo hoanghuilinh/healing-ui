@@ -512,7 +512,7 @@ function GradientPicker({
             size="sm"
             items={TYPES.map((t) => ({ value: t, label: labels[t] }))}
             value={type}
-            onValueChange={(next) => change({ type: next as GradientType })}
+            onValueChange={(next) => change({ type: next! })}
           >
             {/* Figma Menu type=button-link: chữ Semibold text-tertiary, mũi tên 12 cách chữ 4. */}
             <SelectTrigger

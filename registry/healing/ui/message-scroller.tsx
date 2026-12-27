@@ -85,7 +85,7 @@ function createStore<T>(first: T, same: (a: T, b: T) => boolean) {
       value = next
       listeners.forEach((listener) => listener())
     },
-    subscribe(listener: () => void) {
+    subscribe: (listener: () => void) => {
       listeners.add(listener)
       return () => void listeners.delete(listener)
     },
@@ -124,7 +124,7 @@ function createScroller(settings: Settings) {
   let lastTop = 0
   let height = 0
   let mutation: MutationObserver | undefined
-  let disconnect = () => {}
+  let disconnect: (() => void) | undefined
 
   const isRow = (row: HTMLElement) => row.parentElement === list
   /** Mép trên của hàng trong vùng cuộn. */
@@ -201,9 +201,13 @@ function createScroller(settings: Settings) {
     // Vạch đọc nằm dưới đỉnh một chút; gần cuối thì hạ dần xuống đáy, để lượt cuối dù ngắn cũng có lúc là lượt đang đọc.
     const line = Math.max(settings.peek, view!.clientHeight - (max() - top))
     // Vừa nhảy tới một hàng thì lượt của hàng đó là lượt đang đọc, dù nằm ở đâu trên màn.
+    const target =
+      goal && typeof goal.to !== "string"
+        ? turnAt(topOfRow(goal.to))
+        : undefined
     const current =
-      (goal && typeof goal.to !== "string" && turnAt(topOfRow(goal.to))) ||
-      turnAt(top + line + 1) ||
+      target ??
+      turnAt(top + line + 1) ??
       seen.find((row) => isTurn(row) && row.dataset.messageId)
     return {
       currentAnchorId: current?.dataset.messageId ?? null,
@@ -516,8 +520,8 @@ function createScroller(settings: Settings) {
   }
 
   function connect() {
-    disconnect()
-    disconnect = () => {}
+    disconnect?.()
+    disconnect = undefined
     if (!view || !list) return
     // Trước khi trang chạy, khung xếp ngược (flex-col-reverse) để mở sẵn ở tin cuối: vị trí cuộn là số âm tính từ đáy.
     const up = -view.scrollTop
@@ -611,25 +615,25 @@ function createScroller(settings: Settings) {
     lifted() {
       requestAnimationFrame(settle)
     },
-    scrollToEnd(behavior?: ScrollBehavior) {
+    scrollToEnd: (behavior?: ScrollBehavior) => {
       flush()
       if (view) go("end", { behavior })
     },
-    scrollToStart(behavior?: ScrollBehavior) {
+    scrollToStart: (behavior?: ScrollBehavior) => {
       flush()
       if (view) go("start", { behavior })
     },
-    scrollToItem(
+    scrollToItem: (
       messageId: string,
       options?: ScrollBehavior | ScrollToItemOptions
-    ) {
+    ) => {
       flush()
       const row = rowOf(messageId)
       if (!view || !row) return false
       go(row, typeof options === "string" ? { behavior: options } : options)
       return true
     },
-    subscribeReading(listener: () => void) {
+    subscribeReading: (listener: () => void) => {
       const stop = reading.subscribe(listener)
       measure()
       return stop

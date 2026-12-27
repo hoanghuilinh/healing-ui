@@ -392,7 +392,7 @@ function QuestionnaireChoices({
   ) : (
     <RadioGroup
       {...shared}
-      aria-required={question.required || undefined}
+      aria-required={question.required ? true : undefined}
       value={answer.choices[0] ?? null}
       // Chọn một: đáp án có sẵn và chữ tự nhập loại trừ nhau.
       onValueChange={(value) =>

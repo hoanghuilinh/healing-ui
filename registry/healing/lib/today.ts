@@ -33,7 +33,7 @@ function subscribe(redraw: () => void) {
 }
 
 const unknown = () => null
-const never = () => () => {}
+const never = () => () => undefined
 
 /** `read` trả về mili giây và chỉ đổi khi cần vẽ lại. Có `given` thì dùng nó, không xem đồng hồ. */
 function useClock(read: () => number, given?: number) {

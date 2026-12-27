@@ -840,7 +840,7 @@ function DatePicker(props: DatePickerProps) {
         label: timeLabel(t.value),
       }))}
       value={time ?? null}
-      onValueChange={(v) => setTime(v as string)}
+      onValueChange={(v) => setTime(v!)}
     >
       <SelectTrigger aria-label={labels.time} className="w-70 max-w-full">
         <ClockIcon aria-hidden="true" className="size-4 text-fg-quaternary" />

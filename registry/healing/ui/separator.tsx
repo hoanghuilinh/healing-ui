@@ -93,7 +93,7 @@ function Separator({
         className
       )}
       style={typeof style === "function" ? undefined : style}
-      {...(divProps as React.ComponentProps<"div">)}
+      {...divProps}
     >
       {variant === "line" && align === "center" && line}
       <span data-slot="separator-content" className="flex shrink-0 items-center gap-md">

@@ -126,6 +126,15 @@ const seen = (next: View) => (last: View | null) => (JSON.stringify(last) === JS
 
 const percentOf = (px: number, free: number) => (px / free) * 100
 
+/** Vùng do nơi dùng đóng mở: báo trạng thái đã nhớ để nơi dùng theo. */
+function tellRestored(panels: readonly Panel[], restored: ResizableLayout, done: () => void) {
+  panels.forEach((panel, i) => {
+    const was = restored[panel.name ?? String(i)]?.collapsed
+    if (panel.collapsed !== undefined && was !== undefined && was !== panel.collapsed) panel.tell?.(was)
+  })
+  done()
+}
+
 type ResizablePanelGroupProps = React.ComponentProps<"div"> & {
   /** horizontal (mặc định): các vùng nằm ngang, tay nắm là đường dọc · vertical: xếp dọc, tay nắm ngang. */
   direction?: Direction
@@ -251,18 +260,12 @@ function ResizablePanelGroup({
   }
   const text = JSON.stringify(layout)
   const stored = React.useRef<string | null>(null)
-  // eslint-disable-next-line react-hooks/exhaustive-deps -- restored về undefined ngay, nên không lặp
+  // restored về undefined ngay, nên không lặp.
   React.useLayoutEffect(() => {
     if (view && stored.current === null) stored.current = text
     if (!restored) return
-    // Vùng do nơi dùng đóng mở: báo trạng thái đã nhớ để nơi dùng theo.
-    panels.forEach((panel, i) => {
-      const was = restored[panel.name ?? String(i)]?.collapsed
-      if (panel.collapsed !== undefined && was !== undefined && was !== panel.collapsed) panel.tell?.(was)
-    })
     stored.current = null
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setRestored(undefined)
+    tellRestored(panels, restored, () => setRestored(undefined))
   })
   React.useEffect(() => {
     if (held || stored.current === null || stored.current === text) return

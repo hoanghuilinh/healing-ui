@@ -493,8 +493,7 @@ function DateInput(props: DateInputProps) {
                 invalid ||
                 !!firstProblem ||
                 lastProblem === labels.endBeforeStart ||
-                (!lastProblem && typed["aria-invalid"]) ||
-                undefined
+                (lastProblem ? undefined : typed["aria-invalid"])
               }
               // Có ô thứ hai: ô đầu rộng vừa chữ. htmlSize là bề rộng ở trình duyệt chưa có field-sizing.
               htmlSize={range || showTime ? 11 : undefined}
@@ -530,8 +529,7 @@ function DateInput(props: DateInputProps) {
                   aria-invalid={
                     invalid ||
                     !!lastProblem ||
-                    (!firstProblem && typed["aria-invalid"]) ||
-                    undefined
+                    (firstProblem ? undefined : typed["aria-invalid"])
                   }
                   className="ps-0!"
                 />

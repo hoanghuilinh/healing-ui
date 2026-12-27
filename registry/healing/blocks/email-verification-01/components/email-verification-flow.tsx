@@ -23,7 +23,7 @@ const stepInUrl = () => {
   return STEPS.find((item) => String(item) === step) ?? 1
 }
 
-const noSubscribe = () => () => {}
+const noSubscribe = () => () => undefined
 
 export function EmailVerificationFlow({ email = "you@example.com", className, ...props }: React.ComponentProps<"div"> & { email?: string }) {
   // HTML của máy chủ luôn là bước 1, nên trang có nội dung trước khi JavaScript chạy; ?step= đọc ngay sau đó.

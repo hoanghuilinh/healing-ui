@@ -110,7 +110,7 @@ function FileUploadDropzone({
             data-slot="file-upload-dropzone"
             data-size={size}
             data-dragover={dragover || undefined}
-            data-invalid={invalid || fieldInvalid || undefined}
+            data-invalid={invalid || fieldInvalid ? true : undefined}
             disabled={disabled}
             className={cn(
               "group/dropzone flex w-full cursor-pointer rounded-xl bg-primary text-start",
@@ -320,7 +320,7 @@ function FileUploadItem({
           </span>
         )}
       </span>
-      {(onReplace || onRemove) && (
+      {(onReplace ?? onRemove) && (
         <span className="ms-xs flex shrink-0 gap-xs">
           {onReplace && (
             <>

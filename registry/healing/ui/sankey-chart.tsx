@@ -54,8 +54,9 @@ function layout(
   )
   // Cột của nút: xa nhất tính từ nút đầu. Chặn số vòng để dữ liệu có vòng lặp không treo trang.
   const column = new Map(nodes.map((node) => [node.id, 0]))
-  for (let pass = 0; pass < nodes.length; pass++) {
-    let moved = false
+  let moved = true
+  for (let pass = 0; moved && pass < nodes.length; pass++) {
+    moved = false
     for (const { source, target } of flows) {
       const next = (column.get(source) ?? 0) + 1
       if (next > (column.get(target) ?? 0) && next < nodes.length) {
@@ -63,7 +64,6 @@ function layout(
         moved = true
       }
     }
-    if (!moved) break
   }
   const last = Math.max(0, ...column.values())
   const sum = (list: readonly SankeyLink[]) =>

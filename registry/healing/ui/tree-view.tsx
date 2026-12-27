@@ -656,7 +656,7 @@ function TreeViewItem({
       aria-expanded={isParent ? open : undefined}
       aria-selected={tree.mode === "single" ? on : undefined}
       aria-checked={tree.mode === "multiple" ? (mixed ? "mixed" : on) : undefined}
-      aria-disabled={disabled || undefined}
+      aria-disabled={disabled ? true : undefined}
       tabIndex={tree.focused === value ? 0 : -1}
       className={cn(
         "relative outline-none data-dragging:*:opacity-50",

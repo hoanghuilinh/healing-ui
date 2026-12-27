@@ -185,7 +185,7 @@ function InlineFieldSelectTrigger({ className, placeholder, ...props }: Omit<Sel
       aria-labelledby={`${labelId} ${valueId}`}
       className={cn(
         "flex min-w-0 flex-1 items-center justify-end gap-sm text-primary outline-none data-disabled:cursor-not-allowed",
-        className as string | undefined,
+        className,
       )}
       {...props}
     >

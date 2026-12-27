@@ -251,6 +251,10 @@ function niceAxis(
   return [low, high]
 }
 
+/** Chữ của một ô dữ liệu (tên mục, nhãn trục); ô trống là chuỗi rỗng. */
+const rowText = (value: unknown) =>
+  value == null ? "" : `${value as string | number}`
+
 /** Bề rộng ước tính (px) của chữ 12 px, nhỉnh hơn bề rộng thật vài px. Đủ để biết nhãn có vừa chỗ không. */
 const chartTextWidth = (text: string) =>
   [...text].reduce(
@@ -686,6 +690,7 @@ export {
   chartText,
   chartTextWidth,
   niceAxis,
+  rowText,
   useChartText,
 }
 export type {

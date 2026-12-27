@@ -141,8 +141,8 @@ async function passFocusOn(
   for (let el = button.parentElement; el; el = el.parentElement) frames.push(el)
 
   // Chờ React gỡ xong phần tử, rồi chờ Base UI trả focus của menu, hộp thoại vừa đóng (nếu có).
-  await null
-  await null
+  await Promise.resolve()
+  await Promise.resolve()
   // Nút vẫn đang hiện: chỉ là ref được gắn lại (ref viết thẳng là một hàm mới sau mỗi lần vẽ).
   if (isShown(button) || location.pathname !== path) return
   const active = document.activeElement

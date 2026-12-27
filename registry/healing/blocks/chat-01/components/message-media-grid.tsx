@@ -39,8 +39,12 @@ export function MediaThumbnail({
       />
     )
   }
-  // eslint-disable-next-line @next/next/no-img-element -- ảnh người dùng vừa chọn là blob URL, không qua next/image
-  return <img src={item.src} alt={item.alt} className={fill} />
+  // Ảnh người dùng vừa chọn là blob URL, không qua next/image.
+  return (
+    <picture className="contents">
+      <img src={item.src} alt={item.alt} className={fill} />
+    </picture>
+  )
 }
 
 const FRAME: Record<number, string> = {

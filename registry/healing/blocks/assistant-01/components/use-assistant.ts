@@ -64,21 +64,21 @@ export function useAssistant(stream: StreamAnswer = streamAnswer) {
   return {
     turns,
     busy: ["pending", "streaming"].includes(turns.at(-1)?.answer.status ?? ""),
-    ask({ text, files }: Draft) {
+    ask: ({ text, files }: Draft) => {
       const id = turns.length
       const answer: Answer = { text: "", status: "pending" }
       setTurns((all) => [...all, { id, prompt: text, files, answer }])
       void run(id, text)
     },
     /** Trả lời lại câu cuối, sau lỗi hoặc khi chưa ưng. */
-    retry() {
+    retry: () => {
       const last = turns.at(-1)
       if (!last) return
       setAnswer(last.id, { text: "", status: "pending" })
       void run(last.id, last.prompt)
     },
     stop: () => running.current?.abort(),
-    reset() {
+    reset: () => {
       running.current?.abort()
       for (const { files } of turns)
         for (const { url } of files) URL.revokeObjectURL(url)

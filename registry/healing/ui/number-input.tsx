@@ -105,7 +105,7 @@ function NumberInput({
     <NumberFieldPrimitive.Input
       data-slot="number-input-control"
       placeholder={placeholder}
-      aria-invalid={invalid || undefined}
+      aria-invalid={invalid ? true : undefined}
       aria-roledescription={labels.field}
       aria-label={label}
       aria-describedby={describedBy}
@@ -116,7 +116,7 @@ function NumberInput({
         "w-full min-w-0 flex-1 bg-transparent outline-none placeholder:text-placeholder disabled:cursor-not-allowed",
         TEXT[size],
         horizontal ? "px-md text-center" : PAD[size],
-        inputProps?.className as string | undefined
+        inputProps?.className
       )}
     />
   )
@@ -125,7 +125,7 @@ function NumberInput({
       <NumberFieldPrimitive.Root data-slot="number-input" data-size={size} data-controls={controls} locale={locale ?? sharedLocale} {...props}>
         <NumberFieldPrimitive.Group
           data-slot="number-input-group"
-          data-invalid={invalid || undefined}
+          data-invalid={invalid ? true : undefined}
           className={cn(FRAME, HEIGHT[size], className)}
         >
           {horizontal ? (

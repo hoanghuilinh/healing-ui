@@ -65,7 +65,7 @@ export default function Page() {
       <PeriodChartCard
         title="Traffic by channel"
         periods={traffic.periods}
-        format={number.format}
+        format={(value) => number.format(value)}
         onClearFilters={clear}
       >
         {({ label, rows }) => (

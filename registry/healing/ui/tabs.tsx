@@ -50,7 +50,7 @@ type TabsProps = Omit<TabsPrimitive.Root.Props, "className"> & { className?: str
 function Tabs({ className, orientation = "horizontal", onValueChange, ref, ...props }: TabsProps) {
   // Ghi lại tab đang chọn (kể cả lựa chọn tự động lúc đầu) cho TabsSelect hiển thị.
   const [inner, setInner] = React.useState<unknown>(props.value ?? props.defaultValue ?? null)
-  const value = props.value !== undefined ? props.value : inner
+  const value: unknown = props.value !== undefined ? props.value : inner
   const rootRef = React.useRef<HTMLDivElement>(null)
   React.useImperativeHandle(ref, () => rootRef.current!, [])
   // TabsSelect đổi tab bằng cách bấm đúng TabsTrigger: Base UI vẫn giữ trạng thái (có điều khiển hay không).

@@ -489,7 +489,7 @@ function DrawerContent({
               // cùng màu với trang nên kẻ mép trên.
               sheet && "rounded-t-3xl pb-[max(var(--drawer-lift),var(--drawer-hidden,0px)+env(safe-area-inset-bottom))]",
               sheet && (modal ? "forced-colors:border-t" : "border-t"),
-              sheet && (steps || detent === "large") && "h-[calc(100dvh-69px)]",
+              sheet && (!!steps || detent === "large") && "h-[calc(100dvh-69px)]",
               // Action sheet: thẻ và nút Huỷ cách nhau 8, cách mép 8; rộng tối đa 480 trên màn lớn.
               actionSheet && "max-w-[480px] gap-md px-md pb-[max(var(--drawer-lift)+var(--spacing-md),env(safe-area-inset-bottom))]",
               className,

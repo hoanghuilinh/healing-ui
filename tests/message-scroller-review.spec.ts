@@ -1084,7 +1084,7 @@ test.describe("chạm", () => {
   })
 })
 
-/** Bấm nút rồi ghi quãng đường còn lại sau khi vẽ xong từng khung hình, trong 1,4 giây. nudge: chỗ cuộn bị dời thêm ở mỗi khung hình. */
+/** Bấm nút rồi ghi quãng đường còn lại, và giờ, sau khi vẽ xong từng khung hình, trong 1,4 giây. nudge: chỗ cuộn bị dời thêm ở mỗi khung hình. */
 const trip = (frame: Locator, button: "Về đầu" | "Về cuối", nudge = 0) =>
   frame.evaluate(
     async (el, { button, nudge }) => {
@@ -1097,13 +1097,15 @@ const trip = (frame: Locator, button: "Về đầu" | "Về cuối", nudge = 0) 
         )
       const from = rest()
       const seen: number[] = []
+      const times: number[] = []
       const start = performance.now()
       ;[...el.querySelectorAll("button")]
         .find((b) => b.textContent === button)!
         .click()
       while (performance.now() - start < 1400) {
         await new Promise((resolve) =>
-          requestAnimationFrame(() => {
+          requestAnimationFrame((now) => {
+            times.push(now)
             const after = new MessageChannel()
             after.port1.onmessage = resolve
             after.port2.postMessage(0)
@@ -1112,7 +1114,7 @@ const trip = (frame: Locator, button: "Về đầu" | "Về cuối", nudge = 0) 
         seen.push(rest())
         if (nudge && seen.length < 8) view.scrollTop += nudge
       }
-      return { from, seen }
+      return { from, seen, times }
     },
     { button, nudge }
   )
@@ -1137,6 +1139,49 @@ for (const name of ["dài", "danh sách ảo"])
     }
   })
 
+test("chạy êm thì vào nhanh rồi chậm dần: nửa đầu nhanh hơn hẳn nửa sau", async ({
+  page,
+}) => {
+  const frame = await open(page, "dài")
+  const { seen, times } = await trip(frame, "Về đầu")
+  const start = seen.findLastIndex((rest) => rest >= 1190)
+  const end = seen.findIndex((rest) => rest <= 1)
+  const middle = (times[start]! + times[end]!) / 2
+  const half = times.findIndex((time) => time >= middle)
+  const speed = (a: number, b: number) =>
+    (seen[a]! - seen[b]!) / (times[b]! - times[a]!)
+  expect(speed(start, half), String(seen)).toBeGreaterThan(
+    1.5 * speed(half, end)
+  )
+})
+
+test("nơi dùng tự đổi chỗ cuộn rồi gọi lệnh ngay sau đó, sự kiện scroll chưa kịp tới: vẫn chạy tới nơi", async ({
+  page,
+}) => {
+  const frame = await open(page, "dài")
+  await frame.evaluate((el) => {
+    el.querySelector("[role=region]")!.scrollTop = 0
+    ;[...el.querySelectorAll("button")]
+      .find((b) => b.textContent === "Về cuối")!
+      .click()
+  })
+  await expect.poll(() => left(frame)).toBeLessThanOrEqual(1)
+})
+
+test("lượt vừa gửi thế chỗ một hàng cao bằng nó: danh sách không đổi chiều cao, lượt vẫn lên gần đỉnh", async ({
+  page,
+}) => {
+  const frame = await open(page)
+  await frame.evaluate((el) => {
+    const last = [...el.querySelectorAll<HTMLElement>("[data-row]")].at(-1)!
+    const sent = last.cloneNode(true) as HTMLElement
+    sent.dataset.row = sent.dataset.messageId = "vừa gửi"
+    sent.toggleAttribute("data-scroll-anchor", true)
+    last.replaceWith(sent)
+  })
+  await expect.poll(() => rowTop(frame, "vừa gửi")).toBe(64)
+})
+
 test("vuốt chưa dừng hẳn mà bấm về cuối: quán tính còn lại không làm hỏng, vẫn tới cuối", async ({
   page,
 }) => {
@@ -1146,35 +1191,44 @@ test("vuốt chưa dừng hẳn mà bấm về cuối: quán tính còn lại kh
   expect(seen.at(-1), String(seen)).toBeLessThanOrEqual(1)
 })
 
-for (const between of [true, false])
+for (const [between, by] of [
+  [true, 5000],
+  [false, 5000],
+  [true, 200],
+] as const)
   test(`đang cuộn tới một nơi mà bị chen ngang (tìm trong trang, chuyển focus) thì thôi, đứng yên ở chỗ mới, ${
     between ? "chen giữa hai khung hình" : "chen ngay trong khung hình"
-  }`, async ({ page }) => {
+  }, ${by === 200 ? "cách nửa khung" : "cách xa"}`, async ({ page }) => {
     const frame = await open(page, "dài")
-    await frame.evaluate(async (el, between) => {
-      const view = el.querySelector("[role=region]")!
-      // Vòng lặp này chạy từ trước khi bấm nên ở mỗi khung hình nó tới lượt trước component.
-      const running = new Promise<void>((resolve) => {
-        const step = () => {
-          const { scrollTop } = view
-          if (scrollTop === 0 || scrollTop > 1000) requestAnimationFrame(step)
-          else {
-            const cut = () => {
-              view.scrollTo({ top: 5000, behavior: "instant" })
-              resolve()
+    const cutAt = await frame.evaluate(
+      async (el, [between, by]) => {
+        const view = el.querySelector("[role=region]")!
+        // Vòng lặp này chạy từ trước khi bấm nên ở mỗi khung hình nó tới lượt trước component.
+        const running = new Promise<number>((resolve) => {
+          const step = () => {
+            const { scrollTop } = view
+            if (scrollTop === 0 || scrollTop > 1000) requestAnimationFrame(step)
+            else {
+              const cut = () => {
+                const top = view.scrollTop + by
+                view.scrollTo({ top, behavior: "instant" })
+                resolve(top)
+              }
+              if (between) setTimeout(cut)
+              else cut()
             }
-            if (between) setTimeout(cut)
-            else cut()
           }
-        }
-        requestAnimationFrame(step)
-      })
-      ;[...el.querySelectorAll("button")]
-        .find((b) => b.textContent === "Về đầu")!
-        .click()
-      await running
-      for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame)
-    }, between)
+          requestAnimationFrame(step)
+        })
+        ;[...el.querySelectorAll("button")]
+          .find((b) => b.textContent === "Về đầu")!
+          .click()
+        const top = await running
+        for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame)
+        return top
+      },
+      [between, by] as const
+    )
     const row = await firstSeen(frame)
     const top = await rowTop(frame, row)
     await page.waitForTimeout(700)
@@ -1182,7 +1236,8 @@ for (const between of [true, false])
     await page.waitForTimeout(700)
     expect(await firstSeen(frame)).toBe(row)
     expect(Math.abs((await rowTop(frame, row)) - top)).toBeLessThanOrEqual(1)
-    expect((await place(frame)).top).toBeGreaterThan(3000)
+    // Hàng vừa hiện ra đổi chiều cao thì trình duyệt dời chỗ cuộn theo một ít.
+    expect((await place(frame)).top).toBeGreaterThan(cutAt * 0.6)
   })
 
 test("đang chạy êm mà người đọc sang thẻ khác (khung hình ngừng chạy): lúc quay lại đã ở đúng chỗ", async ({

@@ -121,7 +121,7 @@ function SearchBar({
         className
       )}
       onBlur={(e) => {
-        if (!rootRef.current?.contains(e.relatedTarget as Node | null)) setActive(false)
+        if (!rootRef.current?.contains(e.relatedTarget)) setActive(false)
       }}
     >
       <div data-slot="search-bar-field" className={cn("flex min-w-0 flex-1 items-center bg-tertiary text-fg-quaternary forced-edge", disabled && "opacity-50", FIELD[platform])}>

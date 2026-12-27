@@ -122,6 +122,14 @@ const CASES: Case[] = [
     reject: ["_selftest.tsx:5  [Ẩn thanh cuộn"],
   },
   {
+    name: "grep-rules: tắt luật ESLint mà dự án của người dùng có thể không có",
+    file: "registry/healing/ui/_selftest.tsx",
+    content:
+      "// eslint-disable-next-line @next/next/no-img-element\nexport const a = 1\n// eslint-disable-next-line react-hooks/exhaustive-deps\nexport const b = 2\n/* eslint-disable */\n",
+    expect: ["_selftest.tsx:1  [Tắt luật ESLint", "_selftest.tsx:5  [Tắt luật ESLint"],
+    reject: ["_selftest.tsx:3  [Tắt luật ESLint"],
+  },
+  {
     name: "grep-rules: ghi chú nội bộ trong mã phát hành (tên người trong nội dung mẫu không tính)",
     file: "registry/healing/ui/dot.tsx",
     prepend: '// Viền đậm hơn (FB-12, Linh duyệt).\nexport const _selftest = "Hoàng Linh duyệt đơn"\n',

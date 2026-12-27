@@ -31,7 +31,7 @@ const wait = (ms: number, signal: AbortSignal) =>
       "abort",
       () => {
         window.clearTimeout(id)
-        reject(signal.reason)
+        reject(signal.reason as Error)
       },
       { once: true }
     )

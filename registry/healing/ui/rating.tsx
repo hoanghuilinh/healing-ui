@@ -190,7 +190,7 @@ function RatingInput({
   const disabled = useFieldDisabled(disabledProp)
   const interactive = !disabled && !readOnly
   // Khoá giữa lúc đang trỏ thì cũng thôi hiện thử.
-  const shown = (interactive && hover) || current
+  const shown = (interactive ? hover : null) ?? current
   useFieldGroup()
 
   return (
@@ -205,7 +205,7 @@ function RatingInput({
         }}
         disabled={disabled}
         readOnly={readOnly}
-        aria-invalid={invalid || undefined}
+        aria-invalid={invalid ? true : undefined}
         className={cn(ratingInputVariants({ size }), className)}
         onMouseLeave={(e) => {
           onMouseLeave?.(e)
@@ -221,7 +221,7 @@ function RatingInput({
               <RadioPrimitive.Root
                 value={String(n)}
                 aria-label={(getItemLabel ?? labels.star)(n)}
-                aria-invalid={invalid || undefined}
+                aria-invalid={invalid ? true : undefined}
                 onMouseEnter={interactive ? () => setHover(n) : undefined}
                 className={cn(
                   "group/star relative inline-flex cursor-pointer items-center justify-center p-xxs outline-none",
@@ -329,7 +329,7 @@ function RatingScale({
       <FieldSide auto="entry">
         <RadioGroupPrimitive
           aria-describedby={hasLabels ? `${id}-labels` : undefined}
-          aria-invalid={invalid || undefined}
+          aria-invalid={invalid ? true : undefined}
           className={cn("flex flex-wrap", faces ? "gap-md" : "gap-xs")}
           {...props}
         >
@@ -358,7 +358,7 @@ function RatingScale({
                     "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:hover:bg-primary data-disabled:data-checked:hover:bg-brand-solid",
                     "data-readonly:cursor-default data-readonly:hover:bg-primary data-readonly:data-checked:hover:bg-brand-solid"
                   )}
-                  aria-invalid={invalid || undefined}
+                  aria-invalid={invalid ? true : undefined}
                 >
                   {asWritten(o.label)}
                 </RadioPrimitive.Root>
