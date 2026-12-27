@@ -310,7 +310,7 @@ test.describe("nút biến mất", () => {
     await expect(button(page, "Before off canvas")).toBeFocused()
   })
 
-  test("nút đứng sát trước bị khoá cùng lúc: bỏ qua nó, về điểm dừng trước nữa", async ({
+  test("nút đứng sát trước bị khoá cùng lúc: không nhận focus được nên bỏ qua, sang điểm dừng kế", async ({
     page,
   }) => {
     await open(page)
@@ -319,7 +319,7 @@ test.describe("nút biến mất", () => {
       "disabled",
       true
     )
-    await expect(page.getByLabel("Reply", { exact: true })).toBeFocused()
+    await expect(button(page, "After locks neighbour")).toBeFocused()
   })
 
   test("Tag, Badge, Chip: gỡ bằng Enter hay Delete", async ({ page }) => {
