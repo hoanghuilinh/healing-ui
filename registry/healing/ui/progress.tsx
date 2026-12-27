@@ -3,6 +3,8 @@
 import * as React from "react"
 import { Progress as ProgressPrimitive } from "@base-ui/react/progress"
 
+import { localePercent } from "@/registry/healing/lib/digits"
+import { useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Figma: Progress (1085:57382) và Progress (circle) (1084:2717), gộp thành một component với shape.
@@ -31,7 +33,7 @@ const TONE_STROKE: Record<ProgressTone, string> = {
   error: "stroke-(--color-fg-error-primary)",
 }
 
-type ProgressProps = Omit<ProgressPrimitive.Root.Props, "className" | "children" | "value"> & {
+type ProgressProps = Omit<ProgressPrimitive.Root.Props, "className" | "children" | "locale" | "value"> & {
   className?: string
   /** 0 đến 100; null là chưa xác định (dùng Spinner thì tốt hơn). */
   value: number | null
@@ -45,6 +47,8 @@ type ProgressProps = Omit<ProgressPrimitive.Root.Props, "className" | "children"
   label?: React.ReactNode
   /** Chỉ bar: none · right · top · bottom · top-floating · bottom-floating (bong bóng theo đầu đoạn tô). Mặc định none. */
   labelPosition?: ProgressLabelPosition
+  /** Cách viết phần trăm. Mặc định theo LabelsProvider, không có thì "en-US". */
+  locale?: string
 }
 
 /**
@@ -60,36 +64,38 @@ function Progress({
   labelPosition = "none",
   className,
   value,
+  locale: localeProp,
   ...props
 }: ProgressProps) {
+  const locale = useLocale(localeProp)
   const v = value == null ? null : Math.min(100, Math.max(0, value))
+  const percent = v == null ? "" : localePercent(v, locale)
   // id tự đặt để tên đọc có sẵn trong HTML từ máy chủ: Base UI chỉ nối nhãn khi trang đã chạy JavaScript.
   const labelId = React.useId()
   return (
     <ProgressPrimitive.Root
+      suppressHydrationWarning
       data-slot="progress"
       data-shape={shape}
       data-tone={tone}
       value={v}
-      getAriaValueText={(_, val) => (val == null ? "" : pct(val))}
+      getAriaValueText={() => percent}
       aria-labelledby={label ? labelId : undefined}
       className={cn(shape === "bar" ? "w-full" : "w-fit", className)}
       {...props}
     >
       {shape === "bar" ? (
-        <Bar value={v} size={(size as ProgressBarSize) ?? "sm"} tone={tone} label={label} labelId={labelId} position={labelPosition} />
+        <Bar value={v} percent={percent} size={(size as ProgressBarSize) ?? "sm"} tone={tone} label={label} labelId={labelId} position={labelPosition} />
       ) : (
-        <Circle value={v} size={(size as ProgressCircleSize) ?? "3xs"} tone={tone} label={label} labelId={labelId} half={shape === "half-circle"} />
+        <Circle value={v} percent={percent} size={(size as ProgressCircleSize) ?? "3xs"} tone={tone} label={label} labelId={labelId} half={shape === "half-circle"} />
       )}
     </ProgressPrimitive.Root>
   )
 }
 
-// Chữ phần trăm "60%" (hiển thị và aria-valuetext), không phụ thuộc locale của Intl.
-const pct = (v: number | null) => (v == null ? "" : `${Math.round(v)}%`)
-
 function Bar({
   value,
+  percent: written,
   size,
   tone,
   label,
@@ -97,6 +103,7 @@ function Bar({
   position,
 }: {
   value: number | null
+  percent: string
   size: ProgressBarSize
   tone: ProgressTone
   label: React.ReactNode
@@ -105,8 +112,8 @@ function Bar({
 }) {
   const text = size === "md" ? "text-sm" : "text-xs"
   const percent = (
-    <span aria-hidden data-slot="progress-value" className={cn("font-medium text-secondary tabular-nums", text)}>
-      {pct(value)}
+    <span aria-hidden suppressHydrationWarning data-slot="progress-value" className={cn("font-medium text-secondary tabular-nums", text)}>
+      {written}
     </span>
   )
   const floating = position === "top-floating" || position === "bottom-floating"
@@ -122,6 +129,7 @@ function Bar({
       {floating && value != null && (
         <span
           aria-hidden
+          suppressHydrationWarning
           data-slot="progress-bubble"
           style={{ insetInlineStart: `${value}%` }}
           className={cn(
@@ -129,7 +137,7 @@ function Bar({
             position === "top-floating" ? "bottom-[calc(100%+10px)]" : "top-[calc(100%+10px)]"
           )}
         >
-          {pct(value)}
+          {written}
         </span>
       )}
     </ProgressPrimitive.Track>
@@ -186,6 +194,7 @@ const CIRCLE: Record<ProgressCircleSize, { box: number; ring: number; stroke: nu
 
 function Circle({
   value,
+  percent,
   size,
   tone,
   label,
@@ -193,6 +202,7 @@ function Circle({
   half,
 }: {
   value: number | null
+  percent: string
   size: ProgressCircleSize
   tone: ProgressTone
   label: React.ReactNode
@@ -246,8 +256,8 @@ function Circle({
     </ProgressPrimitive.Label>
   ) : null
   const number = (
-    <span aria-hidden data-slot="progress-value" className={cn("font-semibold text-primary tabular-nums", c.number)}>
-      {pct(value)}
+    <span aria-hidden suppressHydrationWarning data-slot="progress-value" className={cn("font-semibold text-primary tabular-nums", c.number)}>
+      {percent}
     </span>
   )
 

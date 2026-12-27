@@ -391,6 +391,7 @@ export default function InputGroupPage() {
           <li>InputGroupButton là Button hoặc Icon button của Healing (truyền icon và accessibleLabel), cỡ tự theo nhóm; shadcn dùng prop size xs, icon-xs.</li>
           <li>Lỗi hiện icon circle-warning cuối ô như Figma (trừ ô mật khẩu); shadcn chỉ đổi màu viền.</li>
           <li>Focus của khung hiện cả khi bấm chuột (như Input), viền 2px border-brand.</li>
+          <li>Ô số điện thoại, số thẻ, địa chỉ web, tên có @ ở trang viết từ phải sang trái: đặt dir=&quot;ltr&quot; trên InputGroup để mã vùng, https:// và @ đứng trước như khi viết.</li>
         </>
       }
       shadcnMap={INPUT_GROUP_SHADCN_MAP}

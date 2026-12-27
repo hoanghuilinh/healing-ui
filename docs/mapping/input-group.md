@@ -37,3 +37,8 @@
 ## Lên Stable (17/12/2026)
 
 Trang so Figma và code 2 hàng (8 type, md, placeholder và có giá trị): https://claude.ai/artifact/XUt4abbdSAQjxZp9xFPiKC. Khớp 6/8; payment-input (Figma logo Mastercard, code icon credit-card vì chưa có bộ logo thanh toán) và phone-number (Figma cờ, code dropdown mã vùng, mục 14) là lệch đã chốt. Claude tự duyệt theo A13.
+
+## Trang viết từ phải sang trái (27/12/2026, Claude tự duyệt theo A13)
+
+- Số điện thoại, số thẻ, địa chỉ web, tên có @: cả khung đặt `dir="ltr"`, theo hướng dẫn của Wikimedia Codex (giữ mã vùng ở chỗ cũ, giữ nguyên cách viết địa chỉ). Không tự đoán theo nội dung: khung không biết phần đầu là mã vùng hay đơn vị tiền.
+- Ô rời kiểu tel, email, url, number có luật chung trong tokens (`typedNumbers`): chữ giữ thứ tự, đứng ở đầu dòng của trang.

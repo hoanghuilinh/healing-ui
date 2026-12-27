@@ -111,7 +111,7 @@ function GridPattern() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute top-1/2 left-1/2 -z-10 size-[480px] -translate-1/2 bg-[linear-gradient(to_right,var(--color-border-secondary)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-border-secondary)_1px,transparent_1px)] [mask-image:radial-gradient(closest-side,black,transparent)] bg-size-[32px_32px] tablet:size-[768px] tablet:bg-size-[48px_48px]"
+      className="pointer-events-none absolute top-1/2 left-1/2 -z-10 size-[480px] -translate-x-1/2 -translate-y-1/2 bg-[linear-gradient(to_right,var(--color-border-secondary)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-border-secondary)_1px,transparent_1px)] [mask-image:radial-gradient(closest-side,black,transparent)] bg-size-[32px_32px] tablet:size-[768px] tablet:bg-size-[48px_48px]"
     />
   )
 }

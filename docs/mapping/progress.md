@@ -24,7 +24,7 @@
 ## Khác (có lý do)
 
 - Không xuất ProgressTrack, ProgressIndicator, ProgressLabel, ProgressValue như shadcn: bố cục nhãn của Figma có 6 kiểu cố định, gói sẵn đỡ sai khoảng cách. Cần bố cục khác thì đề xuất thêm phần con.
-- Phần trăm tự viết "60%" (không theo Intl) để giống Figma ở mọi locale.
+- Phần trăm theo `locale` (LabelsProvider hoặc prop) từ 27/12/2026: tiếng Anh, Việt, Nhật vẫn là "60%" như Figma, tiếng Đức "60 %", tiếng Ả Rập "٦٠٪". Trước đó viết cứng "60%", đứng cạnh Meter và lịch đã theo ngôn ngữ thì lệch.
 
 ## Lên Stable (17/12/2026)
 

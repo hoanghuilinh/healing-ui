@@ -350,7 +350,7 @@ export function HeroSplit({
                 aria-label="Play video"
                 className={cn(
                   buttonVariants({ hierarchy: "overlay", size: null }),
-                  "absolute top-1/2 left-1/2 size-16 -translate-1/2 rounded-full [&>svg]:size-5"
+                  "absolute top-1/2 left-1/2 size-16 -translate-x-1/2 -translate-y-1/2 rounded-full [&>svg]:size-5"
                 )}
               >
                 <MediaPlayIcon aria-hidden />

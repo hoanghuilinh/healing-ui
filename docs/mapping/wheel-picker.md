@@ -46,3 +46,7 @@ Claude tự duyệt theo A13. Trước đây cột nhảy từng hàng; dùng tr
 ## Trong Field (25/12/2026, Claude tự duyệt theo A13)
 
 - Nhóm cột mang nhãn, gợi ý của Field; từng cột giữ tên riêng (Hour, Minute). `name` đặt trên từng `WheelPickerColumn`, vì nghĩa của các cột (giờ, phút, năm) do nơi dùng quyết.
+
+## Trang viết từ phải sang trái (27/12/2026, Claude tự duyệt theo A13)
+
+- Cột xếp theo trang, vì đa số cột là chữ (tháng, buổi). Hai cột giờ và phút phải đọc 09:30: nơi dùng bọc chúng trong một thẻ `dir="ltr"`, ví dụ trong docs làm sẵn.

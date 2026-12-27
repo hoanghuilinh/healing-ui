@@ -213,3 +213,21 @@ Component nhận `disabled` thì phải trông khoá, và trỏ hay nhấn vào 
 - Block có thanh bên hay thanh đầu dùng chung phần của `sidebar-01`: dữ liệu mẫu, ô tìm, thẻ tài khoản, địa chỉ trang. Không chép thành bản thứ hai. Phím tắt đã vẽ thì phải chạy, liên kết phải có địa chỉ.
 - Danh sách prop riêng viết tay (để khỏi rơi xuống thẻ HTML) là `Record<Exclude<keyof Props, …>, true>`, không phải `Set` chữ: quên một tên thì TypeScript báo. Mẫu: `OWN` trong `cartesian-frame.tsx`.
 - Hằng số xuất ra từ tệp `"use client"` không phải là giá trị thật ở Server Component. Hằng số dùng chung đặt trong tệp không có `"use client"`.
+
+## B16. Viết từ phải sang trái, chữ số theo ngôn ngữ (27/12/2026, Claude tự duyệt theo A13)
+
+Mã viết theo chiều đọc ngay từ đầu, không nhờ lệnh cài chuyển hộ như shadcn: website, block và người cài đều chạy cùng một mã. Trang docs cho người dùng: `/docs/rtl`.
+
+- Class theo chiều đọc: `ps`, `pe`, `ms`, `me`, `start`, `end`, `text-start`, `border-s`, `rounded-s`. `check:rules` (module `direction`) chặn class trái phải; chỗ thật sự theo màn hình thì ghi vào `KEEP` hoặc `PICTURES` của module đó kèm lý do.
+- Class có dấu theo chiều ngang cần bản `rtl:` cùng tệp: dịch ngang, xoay 90 độ, `origin-[0_0]`, `bg-linear-to-r`, đường kẻ vẽ bằng bóng ở một bên. Bóng đổ mờ là ánh sáng, không lật.
+- Lệnh cài của shadcn viết lại class khi dự án có `"rtl": true`. Class nó chuyển sai thì không dùng: `origin-top-left`, `space-x-*`, `divide-x-*` có số, `cursor-e-resize`, và `left-1/2` đi với `-translate-1/2` (viết `-translate-x-1/2 -translate-y-1/2`).
+- Icon chỉ hướng mang `rtl:-scale-x-100` ngay tại chỗ dùng: mũi tên, chevron, gửi, hoàn tác, thụt lề, danh sách gạch đầu dòng, thanh bên, mở nơi khác. Không lật: dấu kiểm, đồng hồ, kính lúp, danh sách đánh số, xu hướng, logo, nút phát.
+- `start-*`, `ms-*` tính theo `dir` của chính phần tử, và `rtl:` không khớp với phần tử tự mang `dir="ltr"`. Phần cần giữ trái sang phải (số thẻ, hình máy trong block) đặt `dir="ltr"` ở lớp trong; lớp ngoài nhận `className` và theo trang.
+- `justify-start` theo chiều đọc. Component bám cạnh thật của màn hình (Drawer `side="right"`) dùng `[justify-content:right]`.
+- Giữ trái sang phải: biểu đồ có trục, bản đồ, trình phát, mã nguồn, vùng chọn màu. Tiêu đề, chú thích, tooltip của chúng vẫn theo trang.
+- Chữ nơi dùng đưa vào mà có số, dấu, ký hiệu (+5%, 99+, @tên, số điện thoại): `asWritten` của `lib/inline-text`. Tên riêng có thể dài (tệp, người, email): `dir="auto"` cùng `OWN_NAME`.
+- Số component tự viết: `localeDigits`, `localePercent`, `localeSigned` của `lib/digits`; phần tử chứa số mang `suppressHydrationWarning`, vì Chrome thiếu dữ liệu của nhiều ngôn ngữ mà máy chủ có. Dấu này chỉ hợp với số đứng một mình; chỗ mà thứ tự phần tử theo ngôn ngữ (tháng trước hay năm trước) thì để React dựng lại. Số trong câu của bộ chữ do bộ chữ tự viết.
+- Ô tự đọc số: `plainDigits` trước khi lọc, vì `\d` chỉ là 0 đến 9. Tên tháng, năm đứng cạnh lưới dương lịch: `dateLocale` của `lib/time`.
+- Phím, con trỏ, cuộn: `flowKey`, `isRtl` của `lib/rtl`. Khung nổi: `usePortalDir()` trên Portal. Mặc định của `side` là `inline-start` hoặc `inline-end`; người dùng ghi `left`, `right` thì là cạnh thật.
+- Ngày đầu tuần là prop, không đoán theo ngôn ngữ: một ngôn ngữ dùng ở nhiều nước có tuần khác nhau, và Firefox trước 153 không cho biết.
+- `tests/rtl-mirror.spec.ts` tự đo mọi trang docs, block, khung nổi ở hai chiều, không cần thêm ca. Nó chỉ so khung, không đọc thứ tự chữ: component có số hay ký hiệu thì xem ảnh. Số mới thì thêm ca vào `/review/locale-numbers`, ô nhận số thì `/review/digits`.

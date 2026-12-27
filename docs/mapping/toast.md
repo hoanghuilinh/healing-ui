@@ -84,3 +84,7 @@ Nguồn: `apps/v4/registry/bases/base/ui` của shadcn (không đổi từ 25/11
 - Máy chủ trả 4xx, 5xx là hỏng (như sonner): `fetch` không báo lỗi trong trường hợp này. Hàm ném lỗi trước khi kịp trả promise cũng là hỏng.
 - Người dùng đóng toast lúc đang chạy: kết quả vẫn hiện bằng toast mới. Họ đóng vì đã đọc xong câu "đang chạy", không phải vì không cần biết kết quả.
 - Sửa kèm: id do `toast()` tự sinh giờ dùng được để thay nội dung (`const id = toast.loading(…)`, rồi `toast.success(…, { id })`). Trước đây chỉ id tự đặt mới thay được, dùng id trả về thì hiện thêm một toast thứ hai còn toast đầu ở lại.
+
+## Trang viết từ phải sang trái (27/12/2026, Claude tự duyệt theo A13)
+
+- Không đặt `position` thì toast ở góc cuối dòng: `bottom-right`, ở trang rtl là `bottom-left`. Sonner và shadcn giữ `bottom-right` ở mọi trang. Giá trị tự đặt là góc thật của màn hình.

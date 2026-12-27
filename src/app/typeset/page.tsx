@@ -1,6 +1,11 @@
 import type { Metadata } from "next"
 
-import { CodeBlock, PropsTable, Section } from "@/components/DocSection"
+import {
+  CodeBlock,
+  InstallFirst,
+  PropsTable,
+  Section,
+} from "@/components/DocSection"
 import { PackageCommand } from "@/components/PackageCommand"
 import { TypesetDemo } from "@/components/TypesetDemo"
 import { CONTAINER } from "@/lib/site"
@@ -48,6 +53,7 @@ export default function TypesetPage() {
       </Section>
       <Section id="installation" title="Installation">
         <PackageCommand command="shadcn@latest add @healing/typeset" />
+        <InstallFirst />
       </Section>
       <Section id="usage" title="Usage">
         <CodeBlock code={USAGE} />

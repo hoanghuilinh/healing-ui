@@ -15,7 +15,8 @@ import {
   SidebarRightShowIcon,
 } from "@healing-icons/react"
 
-import { useLabels } from "@/registry/healing/lib/labels"
+import { localePercent } from "@/registry/healing/lib/digits"
+import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import {
   amount,
   atHome,
@@ -429,6 +430,7 @@ function ResizableHandle({
 }: ResizableHandleProps) {
   const { vertical, view, at, read, change, held, hold } = useGroup()
   const labels = useLabels("resizable", LABELS, ownLabels)
+  const locale = useLocale()
   const own = React.useRef<HTMLDivElement>(null)
   React.useImperativeHandle(ref, () => own.current!, [])
   const handleId = React.useId()
@@ -599,7 +601,7 @@ function ResizableHandle({
           by={by}
           turn={turn}
           labels={labels}
-          status={`${percent(at.px[index])}%`}
+          status={localePercent(percent(at.px[index]) ?? 0, locale)}
         />
       )}
     </>

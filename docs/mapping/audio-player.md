@@ -17,3 +17,7 @@ Quyết định: dùng thẻ audio gốc, không thêm thư viện (wavesurfer.j
 ## Lên Stable (22/12/2026)
 
 So ảnh Audio waveform với code: cao 34, vạch đã phát fg-brand-primary_alt. Phần khác (nút, thời gian) không có trong Figma. Ví dụ chọn tệp dùng File upload.
+
+## Chữ số theo ngôn ngữ (27/12/2026, Claude tự duyệt theo A13)
+
+- Giờ phát, tốc độ theo `LabelsProvider`: ٠:٤٢, 1,5× (tiếng Việt, dấu phẩy thập phân). Hàng nút và thanh tua giữ chiều trái sang phải ở trang rtl (Material, Microsoft đều giữ).

@@ -25,13 +25,17 @@ import {
   PALETTE_STEPS,
   rgbToHsva,
 } from "@/registry/healing/lib/color"
-import { plainDigits } from "@/registry/healing/lib/digits"
+import {
+  localeDigits,
+  localePercent,
+  plainDigits,
+} from "@/registry/healing/lib/digits"
 import {
   FieldOwner,
   FieldPart,
   FieldSide,
 } from "@/registry/healing/lib/field-scope"
-import { useLabels } from "@/registry/healing/lib/labels"
+import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonRoot } from "@/registry/healing/ui/button-root"
 
@@ -839,6 +843,9 @@ function ColorPicker({
   ...props
 }: ColorPickerProps) {
   const labels = useLabels("color-picker", LABELS, labelsProp)
+  const locale = useLocale()
+  const hueText = (hue: number) => `${localeDigits(Math.round(hue), locale)}°`
+  const percentText = (share: number) => localePercent(share * 100, locale)
   // Kiểu nhỏ nhất không đủ chỗ cho ô % (Figma cũng không vẽ).
   const alpha = alphaProp && variant !== "swatches-sm"
   const alphaLabelId = React.useId()
@@ -934,7 +941,8 @@ function ColorPicker({
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={Math.round(hsva.s * 100)}
-      aria-valuetext={labels.areaText(pct(hsva.s), pct(hsva.v))}
+      suppressHydrationWarning
+      aria-valuetext={labels.areaText(percentText(hsva.s), percentText(hsva.v))}
       data-slot="color-picker-area"
       {...DRAG_AREA}
       onPointerDown={dragArea}
@@ -978,7 +986,8 @@ function ColorPicker({
       aria-valuemin={0}
       aria-valuemax={360}
       aria-valuenow={Math.round(hsva.h)}
-      aria-valuetext={`${Math.round(hsva.h)}°`}
+      suppressHydrationWarning
+      aria-valuetext={hueText(hsva.h)}
       data-slot="color-picker-hue"
       {...DRAG_AREA}
       onPointerDown={dragHue}
@@ -1012,7 +1021,8 @@ function ColorPicker({
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={Math.round(hsva.a * 100)}
-      aria-valuetext={pct(hsva.a)}
+      suppressHydrationWarning
+      aria-valuetext={percentText(hsva.a)}
       data-slot="color-picker-alpha"
       {...DRAG_AREA}
       onPointerDown={dragAlpha}
@@ -1106,9 +1116,11 @@ function ColorPicker({
           {/* Chừa sẵn chỗ của "100%" (chữ ẩn, đúng theo font đang dùng): số đổi không làm thanh co lại giữa lúc kéo. */}
           <span
             aria-hidden
-            className="shrink-0 text-end text-sm text-primary tabular-nums before:invisible before:block before:h-0 before:content-['100%']"
+            suppressHydrationWarning
+            data-longest={percentText(1)}
+            className="shrink-0 text-end text-sm text-primary tabular-nums before:invisible before:block before:h-0 before:content-[attr(data-longest)]"
           >
-            {variant === "hue" ? `${Math.round(hsva.h)}°` : pct(hsva.a)}
+            {variant === "hue" ? hueText(hsva.h) : percentText(hsva.a)}
           </span>
         </div>
       )

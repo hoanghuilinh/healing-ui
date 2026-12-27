@@ -58,3 +58,7 @@ Claude tự duyệt theo A13. Trang so Figma và code (5 hàng, 36 mẫu): https
 ## Khoảng cách nhãn tới núm (26/12/2026, Claude tự duyệt theo A13)
 
 - Đo lại với Figma (.Control handle): chữ dưới núm cách 8, bong bóng cách 10 và cao 28. Code để lệch 1 đến 2 vì vị trí tính từ mép trong của viền núm: chữ cách 10, bong bóng cách 8 và cao 30. Đã sửa, có test.
+
+## Chiều riêng của thanh (27/12/2026, Claude tự duyệt theo A13)
+
+- `dir="ltr"` cho thanh tua, âm lượng trong trang rtl. Base UI đọc phím và con trỏ từ `DirectionProvider`, còn CSS đọc `dir`: prop này đặt cả hai, nên hình và thao tác luôn cùng chiều.

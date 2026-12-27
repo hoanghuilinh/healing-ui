@@ -3,7 +3,8 @@
 import * as React from "react"
 import { CircleWarningIcon, XmarkIcon } from "@healing-icons/react"
 
-import { useLabels } from "@/registry/healing/lib/labels"
+import { localeDigits } from "@/registry/healing/lib/digits"
+import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonRoot } from "@/registry/healing/ui/button-root"
 
@@ -69,6 +70,7 @@ function Tag({
   ...props
 }: TagProps) {
   const labels = useLabels("tag", LABELS)
+  const locale = useLocale()
   const s = SIZE[size]
   const text = typeof children === "string" ? children : undefined
   const hasAction = onRemove != null || count != null
@@ -121,6 +123,7 @@ function Tag({
       </span>
       {count != null ? (
         <span
+          suppressHydrationWarning
           data-slot="tag-count"
           className={cn(
             "flex shrink-0 forced-edge items-center justify-center bg-tertiary text-xs font-medium",
@@ -128,7 +131,7 @@ function Tag({
             s.action,
           )}
         >
-          {count}
+          {localeDigits(count, locale)}
         </span>
       ) : null}
       {onRemove != null ? (

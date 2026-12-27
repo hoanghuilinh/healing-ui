@@ -32,7 +32,8 @@ const SIDES: [RegExp, string][] = [
 ]
 /**
  * Dự án bật "rtl": true trong components.json thì lệnh cài của shadcn viết lại class của mọi registry: left-0 thành start-0, thêm rtl:
- * vào translate-x. Mã ở đây viết sao cho cách chuyển đó không đổi gì; bốn loại class này thì hỏng, nên không dùng.
+ * vào translate-x. Mã ở đây viết sao cho cách chuyển đó không đổi gì; các loại class này thì hỏng, nên không dùng. Canh giữa bằng
+ * left-1/2 -translate-1/2 cũng hỏng (left thành start mà translate không có bản rtl:), luật nằm ở chỗ đọc từng chuỗi class.
  */
 const SPOILED: [RegExp, string][] = [
   [/^origin-(top|bottom)-(left|right)!?$/, "lệnh cài của shadcn đổi thành origin-top-start, Tailwind không có class đó: viết origin-[0_0], origin-[100%_0]…"],
@@ -176,6 +177,8 @@ export const check: Check = {
             if (want && !variants.includes("rtl")) signed.push({ node, token, variants, utility, want })
             const spoiled = SPOILED.find(([from]) => from.test(utility))
             if (spoiled && !variants.includes("rtl")) say(node, `${token}: ${spoiled[1]}`)
+            if (middle && /^-?translate-1\/2$/.test(utility))
+              say(node, `${token} đi với left-1/2: lệnh cài của shadcn không thêm bản rtl: cho class này, viết ${token.replace("translate-", "translate-x-")} ${token.replace("translate-", "translate-y-")}`)
             const side = SIDES.find(([from]) => from.test(utility))
             if (!side) continue
             if (KEEP[name]?.includes(utility)) unused.delete(`${name} ${utility}`)

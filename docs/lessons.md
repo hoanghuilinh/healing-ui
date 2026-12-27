@@ -638,3 +638,19 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **`scrollIntoView` cuộn được cả khung `overflow: hidden`.** Test "cuộn tới được mục cuối" vẫn xanh khi khung đã cấm cuộn. Muốn biết người dùng cuộn được thì dùng `page.mouse.wheel`.
 - **`toBeVisible()` xanh cả khi khung còn đang trượt vào.** Ngăn kéo mở được một nửa thì chuột của test đứng ngoài màn, con lăn không cuộn gì; máy ở nhà nhanh nên không lộ, CI đỏ. Trước khi đo hay dùng chuột trong khung nổi: `await settled(khung)`. Câu kiểm "trỏ vào mà màu không đổi" cũng vậy: hỏi lúc màu đang chuyển thì luôn xanh.
 - **Phím tắt nghe trên cả trang phải xem `event.defaultPrevented`.** Ctrl+B của thanh bên chạy cả lúc đang in đậm chữ trong ô soạn thảo, lỗi có sẵn trong mẫu của shadcn. Chỉ lộ ra khi một phép phá "không làm đỏ test nào" được đem ra thử bằng tay.
+
+## 27/12/2026: viết từ phải sang trái
+
+- **Đọc diff không thay được so từng điểm ảnh.** Lệnh cài của shadcn viết lại 161 tệp của mình; đọc hết và kết luận vô hại. So ảnh hai bản thì nút phát của `hero-06` lệch 64 px và lưới nền của ba trang 404 lệch cả hình. Công cụ nào người dùng sẽ chạy lên mã của mình thì chạy thử thật rồi so ảnh.
+- **Lượt đối chứng phải chạm vào thứ có thật.** Đối chứng của công cụ so ảnh thêm CSS cho `[data-slot=button]`, trang thử không có phần tử đó nên ra "0 khác" và suýt được hiểu là công cụ hỏng. Đổi sang `svg` thì 4 trên 4 trang báo khác.
+- **Công cụ đọc lỗi quá sớm thì báo không có lỗi.** `networkidle` chưa phải lúc React chạy xong: đợi 0,3 giây rồi đếm lỗi hydrate thì 0 trên 5 trang, đợi tới khi mọi `[data-slot]` có React thì 4 trên 5.
+- **Máy chủ và trình duyệt không có cùng dữ liệu ngôn ngữ.** Node có 246 ngôn ngữ, Chrome 158 có 64. Chữ do `Intl` viết sẵn trong HTML có thể khác chữ trình duyệt viết, React báo lỗi #418 và dựng lại cả trang. Thử component có số, ngày bằng một ngôn ngữ Chrome không có (`ne-NP`).
+- **Thử số, ngày bằng ngôn ngữ có đủ thứ lạ.** `ar-EG` có chữ số riêng, dấu phẩy riêng và ký tự ẩn báo hướng chữ ngay trong dấu ngăn ngày (nên lọc theo dấu `/` là mất); `fa-IR` mặc định dùng lịch Ba Tư. Đặt vài component cạnh nhau trong một khung mới thấy chỗ ٢٠٢٦ chỗ 72%.
+- **Phép đo khung không đọc được chữ.** Soi gương từng khung xanh hết mà "+5" vẫn hiện thành "5+", số điện thoại đảo cụm. Cần một phép quét riêng cho thứ tự chữ số và ký hiệu. Trang đang đóng khung nổi thì cũng không ai đo khung nổi: mở từng cái ra.
+- **Hai bản của cùng một trình duyệt gửi sự kiện khác thứ tự.** Đổi cỡ cửa sổ: bản headless shell (CI dùng) gửi `scroll` trước ResizeObserver, bản đầy đủ thì ngược lại. Test đầu tiên của Message scroller xanh cả khi đã bỏ phần sửa. Test phụ thuộc thứ tự sự kiện thì tự tạo thứ tự đó trong một `evaluate`.
+- **Chrome trên CI không cho ghi bộ nhớ tạm khi chưa xin quyền.** `page.context().grantPermissions(["clipboard-read", "clipboard-write"])` trước khi thử dán.
+- **CSS dùng để đo phải có trước khi trang tải.** Chèn style sau khi trang chạy thì component đã đo theo cỡ cũ. `addInitScript` với `document.adoptedStyleSheets`.
+- **Chạy lại một phép đỏ thì gọi bằng tên bài.** Gọi theo số dòng mà bài nằm trong vòng lặp thì là mấy trăm bài.
+- **Số trong báo cáo lấy từ nhật ký đã chạy xong.** Báo 137 trên 168 trang khớp trong lúc còn đang đếm, số đúng là 132.
+- **Component chạy ở trình duyệt mà nhận chữ qua prop thì bản Markdown của docs mất chữ đó.** Trình sinh Markdown chỉ đi tiếp vào `children`. Thêm một nhánh cho component đó trong `scripts/lib/docs/markdown.ts`; `docs-machine.spec.ts` canh việc này, chỉ khi đã chạy `docs-build` ở cùng commit.
+- **Đo một lần khi trang đang rộng, một lần sau khi kéo hẹp thì ra lỗi mà mở mới từng cỡ không thấy.** Message scroller lệch 24 px ở 390 px; lần đầu bị coi là lỗi của test, thật ra là lỗi nhỏ của component.

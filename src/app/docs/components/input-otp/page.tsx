@@ -136,6 +136,7 @@ export default function InputOTPPage() {
           <li>Dựng trên Base UI OTPField thay cho thư viện input-otp của shadcn: không thêm thư viện, mỗi ô là một input thật.</li>
           <li>InputOTPSlot nhận index để đặt tên ô (shadcn cũng dùng index); không truyền children thì tự vẽ đủ ô.</li>
           <li>Thêm size (sm, md, lg) và invalid theo Figma.</li>
+          <li>Ở trang viết từ phải sang trái, hàng ô đứng ở đầu dòng bên phải nhưng chữ số vẫn đọc từ trái sang phải, đúng như mã trong tin nhắn. Ví dụ rtl của shadcn cho chữ số chạy từ phải sang trái.</li>
         </>
       }
       shadcnMap={INPUT_OTP_SHADCN_MAP}

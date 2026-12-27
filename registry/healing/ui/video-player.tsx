@@ -14,7 +14,8 @@ import {
 } from "@healing-icons/react/fill"
 import { ClosedCaptionsIcon as ClosedCaptionsOutlineIcon } from "@healing-icons/react"
 
-import { useLabels } from "@/registry/healing/lib/labels"
+import { localeDigits, localePercent, withLocaleDigits } from "@/registry/healing/lib/digits"
+import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { buttonVariants } from "@/registry/healing/ui/button-variants"
 import { Slider } from "@/registry/healing/ui/slider"
@@ -82,12 +83,13 @@ const SPEEDS = [1, 1.25, 1.5, 2, 0.5] as const
 
 const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max)
 
-function formatTime(seconds: number) {
+/** Giây thành 01:05 hoặc 1:01:05, bằng chữ số của locale. */
+function formatTime(seconds: number, locale = "en-US") {
   const s = Number.isFinite(seconds) ? Math.max(0, Math.floor(seconds)) : 0
   const h = Math.floor(s / 3600)
   const m = Math.floor((s % 3600) / 60)
   const pad = (n: number) => String(n).padStart(2, "0")
-  return h > 0 ? `${h}:${pad(m)}:${pad(s % 60)}` : `${pad(m)}:${pad(s % 60)}`
+  return withLocaleDigits(h > 0 ? `${h}:${pad(m)}:${pad(s % 60)}` : `${pad(m)}:${pad(s % 60)}`, locale)
 }
 
 /** Khung trình phát khi đang toàn màn hình: lúc đó chỉ thứ nằm trong khung mới hiện, nên tooltip mở ở đây thay vì cuối trang. */
@@ -182,6 +184,7 @@ function VideoSeek({
   onPreview: () => void
   onSeek: (seconds: number) => void
 }) {
+  const locale = useLocale()
   const ownRef = React.useRef<HTMLDivElement>(null)
   const [loaded, setLoaded] = React.useState(0)
   const [sheet, setSheet] = React.useState<{ of?: VideoThumbnails; list: { start: number; address: string }[] }>({ list: [] })
@@ -301,7 +304,7 @@ function VideoSeek({
         step={1}
         largeStep={5}
         value={Math.min(time, duration)}
-        getValueText={() => `${formatTime(time)} / ${formatTime(duration)}`}
+        getValueText={() => `${formatTime(time, locale)} / ${formatTime(duration, locale)}`}
         onValueChange={(value, { reason }) => {
           // Con trỏ: tính ở trên, đúng tới từng px thay vì nhảy từng giây. Ở đây chỉ còn phím và công cụ hỗ trợ.
           if (reason !== "drag" && reason !== "track-press") onSeek(value as number)
@@ -323,9 +326,9 @@ function VideoSeek({
               data-slot="video-preview-time"
               className="flex h-4 items-center gap-xs rounded-xs bg-overlay-control px-xs text-xs font-semibold whitespace-nowrap tabular-nums backdrop-blur-lg forced-edge"
             >
-              {formatTime(at.seconds)}
+              {formatTime(at.seconds, locale)}
               <span className="h-3 w-px bg-(--color-fg-white) opacity-30 forced-colors:bg-[CanvasText]" />
-              <span className="opacity-85">{formatTime(duration)}</span>
+              <span className="opacity-85">{formatTime(duration, locale)}</span>
             </span>
           </span>
         </div>
@@ -404,6 +407,7 @@ function VideoPlayer({
   ...props
 }: VideoPlayerProps) {
   const labels = useLabels("video-player", LABELS, labelsProp)
+  const locale = useLocale()
   const rootRef = React.useRef<HTMLDivElement>(null)
   const videoRef = React.useRef<HTMLVideoElement>(null)
   const barRef = React.useRef<HTMLDivElement>(null)
@@ -715,7 +719,7 @@ function VideoPlayer({
                   max={1}
                   step={0.05}
                   value={muted ? 0 : volume}
-                  getValueText={(_, v) => `${Math.round(v * 100)}%`}
+                  getValueText={(_, v) => localePercent(v * 100, locale)}
                   onValueChange={(v) => {
                     const el = videoRef.current
                     if (!el) return
@@ -729,8 +733,8 @@ function VideoPlayer({
               <span className="flex-1" />
             ) : (
               <div data-slot="video-progress" className={cn("flex min-w-0 flex-1 items-center gap-md", bar === "lg" ? "px-md @max-lg:px-xs" : "px-xs")}>
-                <span data-slot="video-time" className="shrink-0 text-xs font-semibold tabular-nums">
-                  {formatTime(time)}
+                <span suppressHydrationWarning data-slot="video-time" className="shrink-0 text-xs font-semibold tabular-nums">
+                  {formatTime(time, locale)}
                 </span>
                 <VideoSeek
                   videoRef={videoRef}
@@ -748,14 +752,14 @@ function VideoPlayer({
                   }}
                   onSeek={seek}
                 />
-                <span data-slot="video-remaining" className="shrink-0 text-xs font-semibold tabular-nums @max-xs:hidden">
-                  -{formatTime(remaining)}
+                <span suppressHydrationWarning data-slot="video-remaining" className="shrink-0 text-xs font-semibold tabular-nums @max-xs:hidden">
+                  -{formatTime(remaining, locale)}
                 </span>
               </div>
             )}
             {bar === "lg" ? (
-              <VideoActionButton label={`${labels.speed} ${speed}×`} onClick={cycleSpeed}>
-                <span aria-hidden>{speed}×</span>
+              <VideoActionButton suppressHydrationWarning label={`${labels.speed} ${localeDigits(speed, locale)}×`} onClick={cycleSpeed}>
+                <span aria-hidden suppressHydrationWarning>{localeDigits(speed, locale)}×</span>
               </VideoActionButton>
             ) : null}
             {hasCaptions && bar !== "sm" ? (

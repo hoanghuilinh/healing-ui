@@ -13,8 +13,9 @@ import {
 } from "@healing-icons/react"
 
 import { FieldOwner } from "@/registry/healing/lib/field-scope"
+import { localePercent } from "@/registry/healing/lib/digits"
 import { OWN_NAME } from "@/registry/healing/lib/inline-text"
-import { useLabels } from "@/registry/healing/lib/labels"
+import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
 import { ButtonRoot } from "@/registry/healing/ui/button-root"
@@ -251,6 +252,7 @@ function FileUploadItem({
   const picker = React.useRef<HTMLInputElement>(null)
   const value = Math.min(100, Math.max(0, progress))
   const labels = useLabels("file-upload", LABELS)
+  const locale = useLocale()
   const text = statusText ?? labels[status]
   const StatusIcon = status === "uploading" ? CloudUploadIcon : status === "complete" ? CircleCheckIcon : CircleXmarkIcon
   return (
@@ -303,7 +305,7 @@ function FileUploadItem({
               <StatusIcon aria-hidden="true" />
               {/* Nhiều tệp cùng tải: lời báo lỗi đọc riêng một mình phải nói rõ tệp nào. */}
               {status === "error" && <span className="sr-only">{name}: </span>}
-              <span className="min-w-0">{type === "fill" && status === "uploading" ? `${Math.round(value)}%` : text}</span>
+              <span suppressHydrationWarning className="min-w-0">{type === "fill" && status === "uploading" ? localePercent(value, locale) : text}</span>
             </span>
           </span>
         </span>

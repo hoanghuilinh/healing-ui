@@ -91,6 +91,20 @@ export const DOCS_NAV: readonly NavGroup[] = [
         ],
       },
       {
+        href: "/docs/rtl",
+        label: "Right to left",
+        keywords: [
+          "rtl",
+          "phải sang trái",
+          "hướng chữ",
+          "tiếng ả rập",
+          "tiếng do thái",
+          "arabic",
+          "hebrew",
+          "direction",
+        ],
+      },
+      {
         href: "/docs/accessibility",
         label: "Accessibility",
         keywords: [

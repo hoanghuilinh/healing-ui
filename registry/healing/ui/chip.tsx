@@ -8,8 +8,9 @@ import { CheckIcon, ChevronDownIcon } from "@healing-icons/react"
 import { cva } from "class-variance-authority"
 
 import { FieldOwner } from "@/registry/healing/lib/field-scope"
+import { localeDigits } from "@/registry/healing/lib/digits"
 import { asWritten, SHARE_ROW } from "@/registry/healing/lib/inline-text"
-import { useLabels } from "@/registry/healing/lib/labels"
+import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { smoothScroll } from "@/registry/healing/lib/media-query"
 import { cn } from "@/registry/healing/lib/utils"
 import { Badge } from "@/registry/healing/ui/badge"
@@ -126,6 +127,7 @@ type ChipProps = Omit<TogglePrimitive.Props, "className" | "type"> & {
  */
 function Chip({ className, size, type, icon, avatar, showCheck = true, count, children, ...props }: ChipProps) {
   const group = React.useContext(ChipGroupContext)
+  const locale = useLocale()
   const s = size ?? group.size ?? "xs"
   const t = type ?? group.type ?? "gray"
   return (
@@ -156,7 +158,7 @@ function Chip({ className, size, type, icon, avatar, showCheck = true, count, ch
       <span className="min-w-0 truncate">{asWritten(children)}</span>
       {count != null && (
         <Badge data-slot="chip-count" size="sm" type="soft" color="gray">
-          {count}
+          {typeof count === "number" ? <span suppressHydrationWarning>{localeDigits(count, locale)}</span> : count}
         </Badge>
       )}
     </TogglePrimitive>
@@ -350,6 +352,7 @@ function DropdownChip({
   ...props
 }: DropdownChipProps) {
   const labels = useLabels("chip", LABELS)
+  const locale = useLocale()
   const group = React.useContext(ChipGroupContext)
   const s = size ?? group.size ?? "xs"
   const on = selected ?? (value != null || (count != null && count > 0))
@@ -394,7 +397,7 @@ function DropdownChip({
         )}
         {count != null && count > 0 && (
           <Badge data-slot="chip-count" size="sm" type="strong" color="brand">
-            {count}
+            <span suppressHydrationWarning>{localeDigits(count, locale)}</span>
           </Badge>
         )}
         {!clear && (

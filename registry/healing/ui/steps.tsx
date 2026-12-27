@@ -3,7 +3,8 @@
 import * as React from "react"
 import { AlertWarningIcon, CheckIcon } from "@healing-icons/react"
 
-import { useLabels } from "@/registry/healing/lib/labels"
+import { localeDigits } from "@/registry/healing/lib/digits"
+import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
 const LABELS = {
@@ -200,6 +201,7 @@ function StepIndicator({
   icon?: React.ReactNode
 }) {
   const { indicator, size } = React.useContext(StepsContext)
+  const locale = useLocale()
   const md = size === "md"
 
   if (indicator === "icon") {
@@ -228,6 +230,7 @@ function StepIndicator({
   return (
     <span
       aria-hidden="true"
+      suppressHydrationWarning
       data-slot="step-indicator"
       className={cn(
         "flex shrink-0 items-center justify-center rounded-full font-semibold",
@@ -250,7 +253,7 @@ function StepIndicator({
       ) : status === "error" ? (
         <AlertWarningIcon className={glyph} />
       ) : indicator === "number" ? (
-        index + 1
+        localeDigits(index + 1, locale)
       ) : (
         <span
           className={cn(

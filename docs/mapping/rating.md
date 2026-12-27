@@ -54,3 +54,7 @@ Claude tự duyệt theo A13. Trang so Figma và code: Rating https://claude.ai/
 
 - Trong Field, nhãn là tên của nhóm sao. Bấm nhãn đưa focus tới sao đang chọn; trước đó bấm nhãn là chọn sao đầu tiên và mất điểm đã chấm.
 - Field khoá thì sao không đổi màu khi rê chuột. Field lỗi thì viền sao rỗng đổi sang border-error.
+
+## Chữ số theo ngôn ngữ (27/12/2026, Claude tự duyệt theo A13)
+
+- Ô số của `RatingScale` hiện chữ số của ngôn ngữ, giá trị gửi đi vẫn là 0 đến 9. `numberOptions(from, to, locale)` nhận thêm ngôn ngữ, bỏ trống thì như cũ.

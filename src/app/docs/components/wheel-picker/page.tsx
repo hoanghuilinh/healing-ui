@@ -114,6 +114,7 @@ export default function WheelPickerPage() {
         <>
           <li>Figma type (time-12h, date-time, duration, date, month-year) là cách ghép cột; code ghép WheelPickerColumn theo nhu cầu, docs có mẫu.</li>
           <li>Cột giữ bề ngang theo chữ dài nhất để không nhảy khi đổi giá trị (Figma ôm chữ đang hiện).</li>
+          <li>Ở trang viết từ phải sang trái, các cột xếp theo trang. Cột giờ và phút bọc trong một thẻ có dir=&quot;ltr&quot; để đọc đúng 09:30 (xem mã của ví dụ Giờ 12h).</li>
         </>
       }
     />

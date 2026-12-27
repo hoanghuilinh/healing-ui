@@ -194,6 +194,7 @@ export const L = () => <i className="shadow-[1px_2px_3px_red] start-1/2 -transla
 export const M = () => <i className="-translate-x-1/2" />
 export const N = () => <i className="origin-top-left hover:origin-right space-x-md cursor-e-resize" />
 export const O = () => <i className="start-0 tablet:-translate-x-1/2 rtl:tablet:translate-x-1/2 tablet:origin-[0_0] rtl:tablet:origin-top-right origin-top -translate-1/2" />
+export const P = () => <i className="top-1/2 left-1/2 -translate-1/2" />
 `,
     expect: [
       "_selftest.tsx:2  [direction]  class cứng trái phải: pl-md (dùng ps-md)",
@@ -214,6 +215,7 @@ export const O = () => <i className="start-0 tablet:-translate-x-1/2 rtl:tablet:
       "_selftest.tsx:15  [direction]  hover:origin-right: lệnh cài của shadcn đổi thành origin-start",
       "_selftest.tsx:15  [direction]  space-x-md: lệnh cài của shadcn thêm bản đảo",
       "_selftest.tsx:15  [direction]  cursor-e-resize: lệnh cài của shadcn thêm bản đảo",
+      "_selftest.tsx:17  [direction]  -translate-1/2 đi với left-1/2: lệnh cài của shadcn không thêm bản rtl: cho class này, viết -translate-x-1/2 -translate-y-1/2",
     ],
     reject: ["_selftest.tsx:12  [direction]", "_selftest.tsx:13  [direction]", "_selftest.tsx:16  [direction]", "_selftest.tsx:4  [direction]", "_selftest.tsx:5  [direction]", "_selftest.tsx:7  [direction]", "_selftest.tsx:8  [direction]", "KEEP thừa"],
   },

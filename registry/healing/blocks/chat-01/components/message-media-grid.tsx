@@ -111,7 +111,7 @@ export function MessageMediaGrid({ items, onOpen }: MessageMediaGridProps) {
             {item.kind === "video" && !more ? (
               <span
                 aria-hidden
-                className="absolute top-1/2 left-1/2 flex size-8 -translate-1/2 items-center justify-center rounded-full bg-overlay-control text-fg-white [&_svg]:size-4"
+                className="absolute top-1/2 left-1/2 flex size-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-overlay-control text-fg-white [&_svg]:size-4"
               >
                 <MediaPlayIcon />
               </span>

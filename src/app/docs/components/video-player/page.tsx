@@ -20,7 +20,7 @@ const PROPS = [
 ] as const
 const PARTS = [
   ["VideoActionButton", "nút 32 trên nền tối: label (tên và tooltip), shortcut (phím tắt trong tooltip)", ""],
-  ["formatTime(seconds)", "định dạng 00:00 hoặc 1:00:00", ""],
+  ["formatTime(seconds, locale?)", "định dạng 00:00 hoặc 1:00:00; locale đổi chữ số, ví dụ ar-EG", ""],
 ] as const
 
 const CODE = `import { VideoPlayer } from "@/components/ui/video-player"
@@ -100,7 +100,12 @@ export default function VideoPlayerPage() {
         { name: "Phần con khác", rows: PARTS },
       ]}
       shadcnMap={VIDEO_PLAYER_SHADCN_MAP}
-      shadcnDiff={<li>shadcn không có. Riêng Healing theo Figma.</li>}
+      shadcnDiff={
+        <>
+          <li>shadcn không có. Riêng Healing theo Figma.</li>
+          <li>Ở trang viết từ phải sang trái, thanh điều khiển vẫn chạy từ trái sang phải như mọi trình phát; phụ đề theo ngôn ngữ của nó.</li>
+        </>
+      }
       figmaDiff={
         <>
           <li>Figma playing là trạng thái, không phải prop: code tự đổi theo video.</li>

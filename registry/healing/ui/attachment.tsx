@@ -10,8 +10,9 @@ import {
 } from "@healing-icons/react"
 
 import { isLinkElement } from "@/registry/healing/lib/element"
+import { localePercent } from "@/registry/healing/lib/digits"
 import { OWN_NAME } from "@/registry/healing/lib/inline-text"
-import { useLabels } from "@/registry/healing/lib/labels"
+import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonRoot } from "@/registry/healing/ui/button-root"
 import { ButtonUtility } from "@/registry/healing/ui/button-utility"
@@ -119,6 +120,7 @@ function Attachment({
   ...props
 }: AttachmentProps) {
   const labels = useLabels("attachment", LABELS)
+  const locale = useLocale()
   const image = type === "image"
   const uploading = status === "uploading"
   const failed = status === "error"
@@ -287,10 +289,12 @@ function Attachment({
                 {/* Chừa sẵn chỗ cho "100%": số dài ra thì thanh không ngắn lại. */}
                 <span
                   aria-hidden
+                  suppressHydrationWarning
                   data-slot="attachment-percent"
-                  className="text-end text-xs font-medium text-secondary tabular-nums before:invisible before:block before:h-0 before:content-['100%']"
+                  data-longest={localePercent(100, locale)}
+                  className="text-end text-xs font-medium text-secondary tabular-nums before:invisible before:block before:h-0 before:content-[attr(data-longest)]"
                 >
-                  {Math.round(percent)}%
+                  {localePercent(percent, locale)}
                 </span>
               </span>
             ) : (

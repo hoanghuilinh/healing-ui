@@ -11,7 +11,8 @@ import {
 import { CircleCheckIcon, CircleInfoIcon, CircleWarningIcon, CloudUploadIcon, CubeIcon, XmarkIcon } from "@healing-icons/react"
 import { Toaster as Sonner, toast as sonnerToast, type ExternalToast, type ToasterProps as SonnerProps } from "sonner"
 
-import { useLabels } from "@/registry/healing/lib/labels"
+import { localePercent } from "@/registry/healing/lib/digits"
+import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { SHARE_ROW } from "@/registry/healing/lib/inline-text"
 import { usePortalDir } from "@/registry/healing/lib/rtl"
 import { cn } from "@/registry/healing/lib/utils"
@@ -433,6 +434,7 @@ function NotificationView({
   ...props
 }: NotificationViewProps) {
   const labels = useLabels("toast", LABELS)
+  const locale = useLocale()
   const hasProgress = progress != null
   const iconIntent: NotificationIntent | undefined = intent ?? (hasProgress && !avatar && image == null ? "gray" : undefined)
   const outline = iconIntent != null && iconIntent !== "gray" && !avatar
@@ -457,8 +459,8 @@ function NotificationView({
   const bar = hasProgress ? (
     <div data-slot="notification-progress" className="flex flex-col gap-md">
       <Progress value={progress} size="md" aria-label={progressLabel ?? labels.progress} />
-      <span aria-hidden className="self-end text-sm font-medium text-secondary tabular-nums">
-        {progressText ?? `${Math.round(progress)}%`}
+      <span aria-hidden suppressHydrationWarning className="self-end text-sm font-medium text-secondary tabular-nums">
+        {progressText ?? localePercent(progress, locale)}
       </span>
     </div>
   ) : null

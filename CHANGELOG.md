@@ -2,6 +2,26 @@
 
 Thay đổi của component phát hành qua registry `@healing` (cài bằng `npx shadcn add @healing/<tên>`). Component Stable: mọi thay đổi sau đều ghi ở đây (docs/components-plan.md F3).
 
+## 27/12/2026
+
+- **Viết từ phải sang trái** (tiếng Ả Rập, Do Thái, Ba Tư, Urdu): mọi component và 460 block nay theo chiều đọc của trang. Đặt `dir="rtl"` trên thẻ `html`, bọc ứng dụng trong `DirectionProvider`, cài lại component cùng `@healing/tokens`. Từng bước ở trang [Right to left](https://healing-ui.vercel.app/docs/rtl). Trang viết từ trái sang phải giữ nguyên hình cũ.
+  - Soi gương: bố cục, lề, góc bo, mũi tên, thanh từ ít tới nhiều (Slider, Progress, Rating, Steps, Gantt chart…), lịch, phím mũi tên, thao tác vuốt và kéo, phía mở của khung nổi. Khung nổi tự nhận chiều từ `DirectionProvider`.
+  - Giữ từ trái sang phải: biểu đồ có trục, bản đồ, Audio player, Video player, Code block, vùng chọn màu.
+  - Số và mã giữ thứ tự như đã viết: +5, 99+, số điện thoại, số thẻ, mã một lần, giờ phút, phím tắt, @tên. Tên tệp, tên người, email quá dài thì cắt ở cuối tên, không mất phần đầu.
+  - **Drawer**: `side` có thêm `inline-start`, `inline-end`; mặc định là `inline-end` (bên phải, ở trang rtl là bên trái). `left`, `right` vẫn là cạnh thật của màn hình.
+  - **Toast**: không đặt `position` thì ở trang rtl hiện tại góc dưới bên trái.
+  - Dự án bật `"rtl": true` trong `components.json` cài về vẫn đúng: lệnh cài của shadcn có viết lại class thì hình cũng không đổi.
+  - Khi cập nhật, cần để ý: menu con và tooltip của Sidebar có `data-side="inline-end"` thay cho `right`. CSS của bạn chọn theo `data-[side=right]` thì đổi theo.
+- **Chữ số theo ngôn ngữ**: số do component tự viết nay theo `locale` của `LabelsProvider`, như lịch và Meter đã làm. ar-EG: ٧٢٪, de-DE: 72 %; tiếng Anh, Việt, Nhật như cũ.
+  - Có ở Progress, Count badge, Chip, Tag, Steps, Rating, Combobox, Tab bar, Bubble, Assistant message, Attachment, File upload, Toast, Audio player, Video player, Color picker, Resizable, Event calendar. **Progress** có thêm prop `locale`.
+  - Ngôn ngữ mà Chrome không có dữ liệu (Khmer, Lào, Nepal…): xem trang [Language](https://healing-ui.vercel.app/docs/language#locale).
+- **Bàn phím có chữ số khác** (٠١٢, ۰۱۲, ０１２): Input OTP, Date input, Time picker, Slider field, Color picker, Questionnaire nhận cả ba kiểu. Trước đây gõ gì cũng mất. Giá trị trả về vẫn là 0 đến 9.
+- **Calendar**, **Date picker**, **Event calendar**, **Day planner**, **Time slot picker**, **Resource schedule**, **Gantt chart**, **Heatmap** (dạng lịch):
+  - `weekStartsOn` nhận 0 (Chủ nhật) đến 6 (Thứ bảy), trước đây chỉ 0 và 1. **Date picker** có thêm prop này; This week, Last week tính theo.
+  - Số ngày viết cùng kiểu chữ số với tháng và năm. Tên tháng luôn là của dương lịch: trước đây fa-IR hiện tên tháng Ba Tư trên lưới ngày dương lịch.
+  - **Date input** tiếng Ả Rập có lại dấu ngăn giữa ngày, tháng, năm.
+- **Message scroller**: vừa mở mà đổi cỡ cửa sổ thì tin được đưa tới vẫn ở đúng chỗ.
+
 ## 26/12/2026
 
 - **Cài bằng một lệnh**: `npx shadcn@latest init https://healing-ui.vercel.app/r/base.json` cài token, font Inter, registry `@healing` và nối chúng vào `globals.css`. Dùng cho dự án Next.js mới, dự án đã có shadcn và Vite: xem trang [Installation](https://healing-ui.vercel.app/docs/installation).

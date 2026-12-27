@@ -53,3 +53,8 @@ Quyết định:
 - atStart là true trước lần đo đầu tiên. Muốn tự tải tin cũ khi cuộn tới đầu thì xem tin đầu tiên có nằm trong visibleMessageIds, hoặc dùng nút như ví dụ.
 
 Giới hạn: hàng ẩn bằng display: none nằm giữa danh sách làm sai phép tìm hàng đang thấy; ẩn thì bỏ hẳn hàng đó. Chưa thử trên iPhone thật.
+
+## Đổi cỡ khung lúc vừa mở (27/12/2026, Claude tự duyệt theo A13)
+
+- Mở ở một tin giữa chừng rồi cửa sổ đổi bề rộng: trình duyệt tự cuộn để giữ dòng đang đọc, component tưởng người dùng cuộn nên bỏ đích, tin cần xem trôi khỏi chỗ. Nay một cú cuộn đúng bằng khoảng các hàng phía trên dài ra thì tính là của trình duyệt.
+- Mới thấy trong Chromium (có `overflow-anchor`); Safari trước bản 27 không tự cuộn nên không gặp.

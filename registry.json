@@ -195,7 +195,8 @@
           "path": "registry/healing/lib/labels.tsx",
           "type": "registry:lib"
         }
-      ]
+      ],
+      "registryDependencies": ["@healing/digits"]
     },
     {
       "name": "labels-vi",
@@ -266,7 +267,7 @@
       "name": "digits",
       "type": "registry:lib",
       "title": "Digits",
-      "description": "Chữ số gõ từ bàn phím khác (Ả Rập, Ba Tư, chữ số toàn khổ của bộ gõ tiếng Nhật) thành 0 đến 9.",
+      "description": "Chữ số theo ngôn ngữ: số component viết ra dùng chữ số của trang (٢٠٢٦, ٧٢٪), chữ số gõ từ bàn phím Ả Rập, Ba Tư hoặc toàn khổ đổi về 0 đến 9.",
       "files": [
         {
           "path": "registry/healing/lib/digits.ts",
@@ -639,7 +640,12 @@
       "title": "Progress",
       "description": "Tiến độ xác định của một việc (Base UI Progress, role progressbar; lượng đã dùng trên hạn mức thì dùng Meter): shape bar, circle, half-circle; size; tone brand, neutral, success, warning, error; label và labelPosition right, top, bottom, top-floating, bottom-floating.",
       "dependencies": ["@base-ui/react"],
-      "registryDependencies": ["@healing/utils", "@healing/tokens"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/digits",
+        "@healing/labels"
+      ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/progress",
       "files": [
         {
@@ -1063,7 +1069,8 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/labels"
+        "@healing/labels",
+        "@healing/digits"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/steps",
       "files": [
@@ -1158,7 +1165,8 @@
         "@healing/close-button",
         "@healing/field-scope",
         "@healing/media-query",
-        "@healing/button"
+        "@healing/button",
+        "@healing/digits"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/chip",
       "files": [
@@ -1202,7 +1210,8 @@
         "@healing/icon-button",
         "@healing/progress",
         "@healing/field-scope",
-        "@healing/inline-text"
+        "@healing/inline-text",
+        "@healing/digits"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/file-upload",
       "files": [
@@ -1438,7 +1447,8 @@
         "@healing/tokens",
         "@healing/labels",
         "@healing/button",
-        "@healing/field-scope"
+        "@healing/field-scope",
+        "@healing/digits"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/rating",
       "files": [
@@ -1547,7 +1557,8 @@
         "@healing/resizable-layout",
         "@healing/scroll-focus",
         "@healing/menu",
-        "@healing/tab-stops"
+        "@healing/tab-stops",
+        "@healing/digits"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/resizable",
       "files": [
@@ -7673,7 +7684,8 @@
         "@healing/tokens",
         "@healing/labels",
         "@healing/icon-button",
-        "@healing/slider"
+        "@healing/slider",
+        "@healing/digits"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/audio-player",
       "files": [
@@ -7699,7 +7711,8 @@
         "@healing/element",
         "@healing/progress",
         "@healing/spinner",
-        "@healing/inline-text"
+        "@healing/inline-text",
+        "@healing/digits"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/attachment",
       "files": [
@@ -7747,7 +7760,9 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/count-badge",
-        "@healing/dot"
+        "@healing/dot",
+        "@healing/digits",
+        "@healing/labels"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/tab-bar",
       "files": [
@@ -7769,7 +7784,8 @@
         "@healing/labels",
         "@healing/button",
         "@healing/slider",
-        "@healing/tooltip"
+        "@healing/tooltip",
+        "@healing/digits"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/video-player",
       "files": [
@@ -7812,7 +7828,8 @@
         "@healing/labels",
         "@healing/button",
         "@healing/button-utility",
-        "@healing/tab-stops"
+        "@healing/tab-stops",
+        "@healing/digits"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/assistant-message",
       "files": [
@@ -8110,7 +8127,8 @@
         "@healing/tokens",
         "@healing/labels",
         "@healing/icon-button",
-        "@healing/button"
+        "@healing/button",
+        "@healing/digits"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/bubble",
       "files": [
@@ -8160,7 +8178,8 @@
         "@healing/progress",
         "@healing/button",
         "@healing/spinner",
-        "@healing/rtl"
+        "@healing/rtl",
+        "@healing/digits"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/toast",
       "files": [
@@ -8206,7 +8225,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/labels",
-        "@healing/button"
+        "@healing/button",
+        "@healing/digits"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/tag",
       "files": [
@@ -8290,7 +8310,8 @@
         "@healing/select",
         "@healing/field-scope",
         "@healing/element",
-        "@healing/rtl"
+        "@healing/rtl",
+        "@healing/digits"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/combobox",
       "files": [
@@ -8415,7 +8436,11 @@
       "title": "Count badge",
       "description": "Số đếm dạng viên tròn: 3 size, error · brand · gray, solid · soft, viền tách, tự đổi số lớn thành 99+.",
       "dependencies": ["class-variance-authority"],
-      "registryDependencies": ["@healing/utils", "@healing/tokens"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/labels"
+      ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/count-badge",
       "files": [
         {

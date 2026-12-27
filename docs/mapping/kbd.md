@@ -28,3 +28,8 @@
 | chữ phím | `children` |
 | nhiều Kbd cạnh nhau | `KbdGroup` |
 | (không có) | `mod` |
+
+## Trang viết từ phải sang trái (27/12/2026, Claude tự duyệt theo A13)
+
+- Tổ hợp phím đọc từ trái sang phải ở mọi ngôn ngữ (⌘K, Ctrl+K), như khi đứng trong câu chữ thường. Bản shadcn đảo thứ tự phím theo trang. Chưa thấy hướng dẫn nào của Apple hay Material nói riêng về phím tắt.
+- `dir="ltr"` nằm ở lớp trong của `Kbd` và `KbdGroup`, để `ms-auto`, `ps-*` của nơi dùng vẫn theo trang.

@@ -8,7 +8,8 @@ import {
   VolumeXmarkIcon,
 } from "@healing-icons/react/fill"
 
-import { useLabels } from "@/registry/healing/lib/labels"
+import { localeDigits, withLocaleDigits } from "@/registry/healing/lib/digits"
+import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { IconButton } from "@/registry/healing/ui/icon-button"
 import { Slider } from "@/registry/healing/ui/slider"
@@ -22,12 +23,15 @@ const SPEEDS = [1, 1.25, 1.5, 2, 0.5] as const
 /** Vạch 2 và khe 2 (Figma Audio waveform). */
 const PITCH = 4
 
-function formatTime(seconds: number) {
+function formatTime(seconds: number, locale: string) {
   const s = Number.isFinite(seconds) ? Math.max(0, Math.floor(seconds)) : 0
   const h = Math.floor(s / 3600)
   const m = Math.floor((s % 3600) / 60)
   const pad = (n: number) => String(n).padStart(2, "0")
-  return h > 0 ? `${h}:${pad(m)}:${pad(s % 60)}` : `${m}:${pad(s % 60)}`
+  return withLocaleDigits(
+    h > 0 ? `${h}:${pad(m)}:${pad(s % 60)}` : `${m}:${pad(s % 60)}`,
+    locale
+  )
 }
 
 /** Gộp hoặc giãn peaks về đúng số vạch: lấy đỉnh lớn nhất của mỗi đoạn. */
@@ -194,6 +198,7 @@ function AudioPlayer({
   ...props
 }: AudioPlayerProps) {
   const labels = useLabels("audio-player", LABELS, labelsProp)
+  const locale = useLocale()
   const audioRef = React.useRef<HTMLAudioElement>(null)
   React.useImperativeHandle(ref, () => audioRef.current!, [])
   const [playing, setPlaying] = React.useState(false)
@@ -246,8 +251,12 @@ function AudioPlayer({
   }
 
   const at = Math.min(time, duration || time)
-  const valueText = labels.position(formatTime(at), formatTime(duration))
+  const valueText = labels.position(
+    formatTime(at, locale),
+    formatTime(duration, locale)
+  )
   const small = size === "sm"
+  const rate = `${localeDigits(speed, locale)}×`
 
   return (
     <div
@@ -332,6 +341,7 @@ function AudioPlayer({
           />
           <input
             type="range"
+            suppressHydrationWarning
             min={0}
             max={duration || 1}
             step={0.1}
@@ -372,6 +382,7 @@ function AudioPlayer({
       )}
 
       <span
+        suppressHydrationWarning
         data-slot="audio-time"
         className={cn(
           "shrink-0 text-tertiary tabular-nums",
@@ -379,20 +390,21 @@ function AudioPlayer({
         )}
       >
         {/* Chưa phát: thời lượng; đang phát hoặc đã tua: thời gian hiện tại. */}
-        {formatTime(at > 0 ? at : duration)}
+        {formatTime(at > 0 ? at : duration, locale)}
       </span>
 
       {showSpeed ? (
         <button
           type="button"
-          aria-label={`${labels.speed} ${speed}×`}
+          suppressHydrationWarning
+          aria-label={`${labels.speed} ${rate}`}
           onClick={cycleSpeed}
           className={cn(
             "inline-flex h-7 min-w-11 shrink-0 cursor-pointer items-center justify-center rounded-md px-sm text-xs font-semibold text-tertiary tabular-nums outline-none",
             "bg-secondary forced-edge hover:bg-secondary-hover hover:text-tertiary-hover focus-visible:shadow-focus-ring"
           )}
         >
-          {speed}×
+          {rate}
         </button>
       ) : null}
       {showMute ? (

@@ -116,6 +116,7 @@ export default function TimePickerPage() {
         <>
           <li>Figma vẽ ô lúc mở menu chỉ có viền brand. Bấm chuột mở menu thì con trỏ gõ còn trong ô, nên code hiện thêm vòng focus như lúc đang gõ.</li>
           <li>Tiếng Nhật, Trung, Hàn ở kiểu 12h: buổi đứng trước giờ (午後 09:30), cột buổi cũng đứng đầu menu. Figma chỉ vẽ kiểu tiếng Anh.</li>
+          <li>Ở trang viết từ phải sang trái, cột giờ vẫn đứng bên trái cột phút như khi đọc 09:30; cột buổi theo trang.</li>
           <li>Figma không có size lg như Select: code giữ xs, sm, md.</li>
         </>
       }

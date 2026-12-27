@@ -4,7 +4,8 @@ import * as React from "react"
 import { ChevronLeftIcon, ChevronRightIcon, CircleWarningIcon } from "@healing-icons/react"
 import { Sparkle2Icon } from "@healing-icons/react/fill"
 
-import { useLabels } from "@/registry/healing/lib/labels"
+import { withLocaleDigits } from "@/registry/healing/lib/digits"
+import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { toolbarKeys } from "@/registry/healing/lib/tab-stops"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
@@ -189,6 +190,7 @@ function AssistantMessageBranch({
   ...props
 }: AssistantMessageBranchProps) {
   const labels = useLabels("assistant-message", LABELS)
+  const locale = useLocale()
   return (
     <div
       role="group"
@@ -199,8 +201,8 @@ function AssistantMessageBranch({
     >
       <ButtonUtility size="xs" hierarchy="tertiary" icon={<ChevronLeftIcon className="rtl:-scale-x-100" />} accessibleLabel={previousLabel ?? labels.previous} disabled={current <= 1} onClick={onPrevious} />
       <span className="text-sm text-tertiary tabular-nums">
-        <span aria-hidden>
-          {current}/{count}
+        <span aria-hidden suppressHydrationWarning>
+          {withLocaleDigits(`${current}/${count}`, locale)}
         </span>
         <span className="sr-only" aria-live="polite">
           {(formatLabel ?? labels.version)(current, count)}

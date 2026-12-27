@@ -4,6 +4,7 @@ import * as React from "react"
 import { Combobox as ComboboxPrimitive } from "@base-ui/react/combobox"
 import { CheckIcon, ChevronDownIcon, CircleWarningIcon, MagnifierIcon, XmarkIcon } from "@healing-icons/react"
 
+import { localeSigned } from "@/registry/healing/lib/digits"
 import { toElement } from "@/registry/healing/lib/element"
 import { FieldSide } from "@/registry/healing/lib/field-scope"
 import {
@@ -11,7 +12,7 @@ import {
   InlineText,
   splitLeading,
 } from "@/registry/healing/lib/inline-text"
-import { useLabels } from "@/registry/healing/lib/labels"
+import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { usePortalDir } from "@/registry/healing/lib/rtl"
 import { cn } from "@/registry/healing/lib/utils"
 import { checkboxVariants } from "@/registry/healing/ui/checkbox"
@@ -126,6 +127,7 @@ type ComboboxValueProps = ComboboxPrimitive.Value.Props & {
  */
 function ComboboxValue({ max, ...props }: ComboboxValueProps) {
   const { labelOf } = React.useContext(ComboboxRootContext)
+  const locale = useLocale()
   if (max === undefined || props.children != null) return <ComboboxPrimitive.Value {...props} />
   return (
     <ComboboxPrimitive.Value>
@@ -139,7 +141,7 @@ function ComboboxValue({ max, ...props }: ComboboxValueProps) {
             {rest.length > 0 ? (
               <>
                 <span aria-hidden="true" className="shrink-0 font-normal text-tertiary">
-                  {asWritten(`+${rest.length}`)}
+                  <bdi suppressHydrationWarning>{localeSigned(rest.length, locale)}</bdi>
                 </span>
                 <span className="sr-only">, {rest.join(", ")}</span>
               </>

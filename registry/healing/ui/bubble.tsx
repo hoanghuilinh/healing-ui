@@ -4,7 +4,8 @@ import * as React from "react"
 import { Toolbar as ToolbarPrimitive } from "@base-ui/react/toolbar"
 import { PlusIcon } from "@healing-icons/react"
 
-import { useLabels } from "@/registry/healing/lib/labels"
+import { localeDigits } from "@/registry/healing/lib/digits"
+import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonRoot } from "@/registry/healing/ui/button-root"
 import { IconButton } from "@/registry/healing/ui/icon-button"
@@ -177,9 +178,12 @@ type BubbleReactionProps = Omit<React.ComponentProps<"button">, "children"> & {
 }
 
 /** Nút cảm xúc (Figma Reaction button): viên tròn đệm 8 và 4, viền 1 px, cao 24; bấm để thả hoặc bỏ. */
-function BubbleReaction({ selected = false, count, accessibleLabel, className, children, ...props }: BubbleReactionProps) {
+function BubbleReaction({ selected = false, count: people, accessibleLabel, className, children, ...props }: BubbleReactionProps) {
+  const locale = useLocale()
+  const count = people == null ? undefined : localeDigits(people, locale)
   return (
     <ButtonRoot
+      suppressHydrationWarning
       data-slot="bubble-reaction"
       aria-pressed={selected}
       aria-label={count != null ? `${accessibleLabel}, ${count}` : accessibleLabel}
@@ -197,7 +201,11 @@ function BubbleReaction({ selected = false, count, accessibleLabel, className, c
       <span aria-hidden className="flex">
         {children}
       </span>
-      {count != null ? <span aria-hidden>{count}</span> : null}
+      {count != null ? (
+        <span aria-hidden suppressHydrationWarning>
+          {count}
+        </span>
+      ) : null}
     </ButtonRoot>
   )
 }

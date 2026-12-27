@@ -284,6 +284,7 @@ export default function DrawerPage() {
           <li>shadcn có hai component: Sheet (Dialog đặt ở cạnh) và Drawer (Base UI Drawer, vuốt để đóng). Healing gộp thành một Drawer trên Base UI Drawer: mọi cạnh đều vuốt được.</li>
           <li>snapPoints: tay nắm là nút bấm được, ở shadcn chỉ để trang trí nên muốn đổi nấc phải kéo. Chỉ dùng cho side bottom, như Bottom sheet trong Figma.</li>
           <li>Thêm size, type floating theo Figma; DrawerBody cuộn riêng giữa header, footer.</li>
+          <li>side nhận thêm inline-start, inline-end: mở ở đầu hoặc cuối dòng, tự đổi cạnh ở trang viết từ phải sang trái.</li>
         </>
       }
       shadcnMap={DRAWER_SHADCN_MAP}

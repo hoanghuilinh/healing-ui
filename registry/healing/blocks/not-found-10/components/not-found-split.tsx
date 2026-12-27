@@ -102,7 +102,7 @@ function CirclesPattern() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute top-1/2 left-1/2 -z-10 size-[768px] -translate-1/2 bg-[repeating-radial-gradient(circle,transparent_0_47px,var(--color-border-secondary)_47px_48px)] [mask-image:radial-gradient(closest-side,black,transparent)]"
+      className="pointer-events-none absolute top-1/2 left-1/2 -z-10 size-[768px] -translate-x-1/2 -translate-y-1/2 bg-[repeating-radial-gradient(circle,transparent_0_47px,var(--color-border-secondary)_47px_48px)] [mask-image:radial-gradient(closest-side,black,transparent)]"
     />
   )
 }

@@ -14,6 +14,7 @@ import {
 import { cva } from "class-variance-authority"
 
 import { FieldPart, FieldSide, useFieldDisabled, useFieldGroup } from "@/registry/healing/lib/field-scope"
+import { localeDigits } from "@/registry/healing/lib/digits"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { RIM, RIM_GRADIENT } from "@/registry/healing/ui/button-variants"
@@ -279,9 +280,9 @@ function faceOptions(labels: FaceLabels): ScaleOption[] {
 /** Năm mặt cảm xúc với chữ tiếng Anh. options="faces" (hoặc truyền đúng hằng này) thì chữ theo LabelsProvider. */
 const FACE_OPTIONS: ScaleOption[] = faceOptions(LABELS)
 
-/** Thang số liên tiếp, ví dụ numberOptions(0, 10) cho NPS. */
-function numberOptions(from: number, to: number): ScaleOption[] {
-  return Array.from({ length: to - from + 1 }, (_, i) => ({ value: String(from + i), label: String(from + i) }))
+/** Thang số liên tiếp, ví dụ numberOptions(0, 10) cho NPS. locale: chữ số hiện trong ô, giá trị luôn là 0 đến 9. */
+function numberOptions(from: number, to: number, locale = "en-US"): ScaleOption[] {
+  return Array.from({ length: to - from + 1 }, (_, i) => ({ value: String(from + i), label: localeDigits(from + i, locale) }))
 }
 
 type RatingScaleProps = Omit<RadioGroupPrimitive.Props, "className" | "render"> & {
@@ -310,6 +311,7 @@ function RatingScale({
   ...props
 }: RatingScaleProps) {
   const labels = useLabels("rating", LABELS)
+  const locale = useLocale()
   const s = SCALE[size]
   const id = React.useId()
   const faces = optionsProp === "faces" || optionsProp === FACE_OPTIONS
@@ -318,7 +320,7 @@ function RatingScale({
       ? faceOptions(labels)
       : Array.isArray(optionsProp)
         ? optionsProp
-        : numberOptions(optionsProp.from, optionsProp.to)
+        : numberOptions(optionsProp.from, optionsProp.to, locale)
   const hasLabels = labelStart !== undefined || labelEnd !== undefined
   useFieldGroup()
   return (
@@ -334,6 +336,7 @@ function RatingScale({
             <span key={o.value} className="inline-flex flex-col items-center gap-xs">
               <FieldPart>
                 <RadioPrimitive.Root
+                  suppressHydrationWarning
                   value={o.value}
                   aria-label={o.caption}
                   className={cn(
