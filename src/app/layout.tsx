@@ -13,9 +13,16 @@ import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site"
 // Geist Mono chưa có subset vietnamese trên Google Fonts: dấu tiếng Việt trong code rơi về font mono hệ thống.
 const inter = Inter({
   subsets: ["latin", "vietnamese"],
-  style: ["normal", "italic"],
   variable: "--font-inter",
   display: "swap",
+})
+// Chữ nghiêng cùng tên font Inter, khai báo riêng để không tải trước: 62 kB mà chỉ vài trang có trích dẫn, bài viết mới dùng.
+const interItalic = Inter({
+  subsets: ["latin", "vietnamese"],
+  style: "italic",
+  variable: "--font-inter-italic",
+  display: "swap",
+  preload: false,
 })
 const geistMono = Geist_Mono({
   subsets: ["latin", "latin-ext"],
@@ -38,7 +45,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="vi" suppressHydrationWarning className={`${inter.variable} ${geistMono.variable} antialiased`}>
+    <html lang="vi" suppressHydrationWarning className={`${inter.variable} ${interItalic.variable} ${geistMono.variable} antialiased`}>
       <body>
         <ThemeProvider>
           <SiteChrome>
