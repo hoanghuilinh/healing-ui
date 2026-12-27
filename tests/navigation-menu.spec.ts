@@ -46,6 +46,8 @@ test("navigation-menu: chữ đệm 2, mũi tên 16, icon thẻ đậm khi hover
   await trigger.click()
   const card = page.getByRole("link", { name: /Phân tích/ })
   await expect(card).toBeVisible()
+  // Khung còn đang mở thì Playwright cuộn trang để thử lại, khung hết chỗ liền lật lên trên và chuột rơi ra ngoài thẻ.
+  await settled(card)
   const icon = card.locator("svg").first()
   const before = await icon.evaluate((el) => getComputedStyle(el).color)
   await card.hover()
