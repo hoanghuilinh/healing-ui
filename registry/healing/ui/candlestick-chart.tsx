@@ -2,6 +2,8 @@
 
 import { Bar, BarChart as RechartsBarChart, Rectangle } from "recharts"
 
+import { useChartText } from "@/registry/healing/lib/chart-text"
+import { cn } from "@/registry/healing/lib/utils"
 import {
   cartesianLayers,
   CartesianFrame,
@@ -17,13 +19,11 @@ import {
   useSeries,
   type CartesianChartProps,
 } from "@/registry/healing/ui/cartesian-frame"
-import { cn } from "@/registry/healing/lib/utils"
 import {
-  chartSigned,
-  useChartText,
-  niceAxis,
   type ChartConfig,
+  chartSigned,
   type ChartTooltipRow,
+  niceAxis,
 } from "@/registry/healing/ui/chart-base"
 
 // Candlestick chart theo Figma 17073:3229 (docs/mapping/chart.md).

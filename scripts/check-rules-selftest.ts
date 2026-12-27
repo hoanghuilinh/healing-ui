@@ -3,7 +3,7 @@
 // Mọi file thử được xoá hoặc hoàn lại kể cả khi lỗi giữa chừng.
 // Lúc viết luật mới: thêm một chữ trong tên bài để chỉ chạy bài đó, ví dụ node scripts/check-rules-selftest.ts direction.
 import { execFileSync } from "node:child_process"
-import { readFileSync, rmSync, writeFileSync } from "node:fs"
+import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 
 const ROOT = process.cwd()
@@ -23,7 +23,7 @@ function runCheck(): { code: number; out: string } {
   }
 }
 
-/** content: tạo file mới rồi xoá; prepend, append: chèn vào đầu, cuối một file có sẵn rồi hoàn lại. reject: dòng không được báo (báo nhầm). */
+/** content: cả nội dung file (file mới thì xoá sau khi thử, file có sẵn thì hoàn lại); prepend, append: chèn vào đầu, cuối một file có sẵn rồi hoàn lại. reject: dòng không được báo (báo nhầm). */
 type Case = { name: string; file: string; content?: string; prepend?: string; append?: string; expect: string[]; reject?: string[] }
 
 const CASES: Case[] = [
@@ -306,6 +306,36 @@ export const E = () => <LinePattern className="absolute" />
     expect: ['registry.json dot  [registry-deps]  thiếu "registryDependencies": kbd'],
   },
   {
+    name: "registry-deps: khai báo thứ mà mã không còn nhập (gói npm, mục khác)",
+    file: "registry/healing/ui/color-swatch-group.tsx",
+    content: "export {}\n",
+    expect: [
+      'registry.json color-swatch-group  [registry-deps]  thừa "dependencies": @base-ui/react',
+      'registry.json color-swatch-group  [registry-deps]  thừa "registryDependencies": color-swatch',
+    ],
+    // Mục cố ý mang theo ô chọn, gói đi kèm của Tiptap.
+    reject: ["registry.json checkbox-group", "registry.json rich-text-editor"],
+  },
+  {
+    name: "source-imports: nhập qua tệp chỉ xuất lại, kể cả đổi tên và nhiều dòng (nhập từ nơi khai báo thì được)",
+    file: "registry/healing/ui/dot.tsx",
+    prepend: `import { chartText } from "@/registry/healing/ui/chart-base"
+import type { ChartConfig as Config } from "@/registry/healing/ui/chart"
+import {
+  ChartTooltip,
+  type ChartSwatch,
+} from "@/registry/healing/ui/chart"
+import { useChartText } from "@/registry/healing/lib/chart-text"
+import { niceAxis } from "@/registry/healing/ui/chart-base"
+`,
+    expect: [
+      "registry/healing/ui/dot.tsx:1  [source-imports]  chartText khai báo ở lib/chart-text, đang nhập qua ui/chart-base",
+      "registry/healing/ui/dot.tsx:2  [source-imports]  ChartConfig khai báo ở ui/chart-base, đang nhập qua ui/chart",
+      "registry/healing/ui/dot.tsx:3  [source-imports]  ChartSwatch khai báo ở ui/chart-base, đang nhập qua ui/chart",
+    ],
+    reject: ["ChartTooltip khai báo", "useChartText khai báo", "niceAxis khai báo"],
+  },
+  {
     name: "labels: chữ tiếng Việt trong component",
     file: "registry/healing/ui/dot.tsx",
     prepend: 'export const _selftest = "Đang tải"\n',
@@ -422,8 +452,8 @@ if (cases.length === 0) fail(`không có bài nào tên chứa "${only}"`)
 
 for (const c of cases) {
   const path = join(ROOT, c.file)
-  const before = c.prepend || c.append ? readFileSync(path, "utf8") : null
-  writeFileSync(path, before === null ? (c.content ?? "") : `${c.prepend ?? ""}${before}${c.append ?? ""}`)
+  const before = existsSync(path) ? readFileSync(path, "utf8") : null
+  writeFileSync(path, c.content ?? `${c.prepend ?? ""}${before ?? ""}${c.append ?? ""}`)
   try {
     const r = runCheck()
     console.log(`${c.name}: exit ${r.code}`)

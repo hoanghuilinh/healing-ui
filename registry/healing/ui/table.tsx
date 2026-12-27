@@ -5,11 +5,10 @@ import ArrowDownIcon from "@healing-icons/react/outline/arrow-down"
 import ArrowUpIcon from "@healing-icons/react/outline/arrow-up"
 import ChevronExpandYIcon from "@healing-icons/react/outline/chevron-expand-y"
 
+import { CheckboxSizeContext, RadioSizeContext } from "@/registry/healing/lib/choice-size"
 import { asWritten } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
-import { CheckboxSizeContext } from "@/registry/healing/ui/checkbox"
-import { RadioSizeContext } from "@/registry/healing/ui/radio-group"
 
 const LABELS = { table: "Table" }
 

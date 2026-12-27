@@ -6,8 +6,9 @@ Claude tự duyệt theo A13 (22/12/2026, mở rộng 23/12/2026); Linh duyệt 
 
 | Tệp | Vai trò | Recharts |
 |---|---|---|
-| `chart-base` | Màu, chú thích, khung tooltip, bảng số liệu, mốc trục, chữ và cách viết số | Không, chạy ở Server Component |
-| `chart-labels` | Chữ có sẵn bằng tiếng Việt, tiếng Nhật; tiếng Anh nằm sẵn trong `chart-base` | Không |
+| `chart-base` | Màu, chú thích, khung tooltip, bảng số liệu, mốc trục | Không, chạy ở Server Component |
+| `chart-text` (lib) | Chữ có sẵn, cách viết số và ngày. Bar list, Bullet chart, Chart card chỉ cần tệp này nên không cài `chart-base`; `chart-base` xuất lại mọi tên của nó | Không, chạy ở Server Component |
+| `chart-labels` | Chữ có sẵn bằng tiếng Việt, tiếng Nhật; tiếng Anh nằm sẵn trong `chart-text` | Không |
 | `chart-marks` | Tooltip, phím mũi tên cho biểu đồ dựng bằng HTML, SVG | Không |
 | `chart` | API shadcn Chart để tự ghép với Recharts; xuất lại các tên của `chart-base` | Có |
 | `cartesian-frame` | Trục, lưới, tooltip, đường mục tiêu của biểu đồ có trục X danh mục | Có |

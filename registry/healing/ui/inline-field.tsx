@@ -16,7 +16,8 @@ import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { usePortalDir } from "@/registry/healing/lib/rtl"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonUtility } from "@/registry/healing/ui/button-utility"
-import { ColorPicker, ColorSwatch, PICKER_FIT_SCREEN, type ColorPickerProps } from "@/registry/healing/ui/color-picker"
+import { ColorPicker, type ColorPickerProps, PICKER_FIT_SCREEN } from "@/registry/healing/ui/color-picker"
+import { ColorSwatch } from "@/registry/healing/ui/color-swatch"
 
 // Figma Inline field (18559:307692), bảng ánh xạ docs/mapping/inline-field.md.
 // Ô một dòng cho panel thuộc tính: nhãn trong ô bên trái (label thật), giá trị bên phải căn phải.

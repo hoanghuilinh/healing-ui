@@ -26,13 +26,11 @@ import { cn } from "@/registry/healing/lib/utils"
 import { ButtonUtility } from "@/registry/healing/ui/button-utility"
 import {
   alongBar,
-  COLOR_CHECKER,
   ColorCodeInput,
   ColorHandle,
   ColorNumberInput,
   ColorPicker,
   type ColorPickerProps,
-  ColorSwatch,
   ColorSwatchRow,
   DRAG_AREA,
   followPointer,
@@ -41,6 +39,7 @@ import {
   type PickerFormProps,
   PickerFrame,
 } from "@/registry/healing/ui/color-picker"
+import { COLOR_CHECKER, ColorSwatch } from "@/registry/healing/ui/color-swatch"
 import { Link } from "@/registry/healing/ui/link"
 import {
   Select,

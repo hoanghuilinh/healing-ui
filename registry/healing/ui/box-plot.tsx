@@ -3,6 +3,7 @@
 import * as React from "react"
 import { Bar, BarChart as RechartsBarChart } from "recharts"
 
+import { useChartText } from "@/registry/healing/lib/chart-text"
 import {
   cartesianLayers,
   CartesianFrame,
@@ -18,10 +19,9 @@ import {
 } from "@/registry/healing/ui/cartesian-frame"
 import {
   chartColor,
-  rowText,
-  useChartText,
-  niceAxis,
   type ChartTooltipRow,
+  niceAxis,
+  rowText,
 } from "@/registry/healing/ui/chart-base"
 
 // Box plot theo Figma 17070:3706 (docs/mapping/chart.md).

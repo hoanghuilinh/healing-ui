@@ -19,6 +19,11 @@ import {
   type DotItemDotProps,
 } from "recharts"
 
+import {
+  type ChartText,
+  type ChartTextProps,
+  useChartText,
+} from "@/registry/healing/lib/chart-text"
 import { asWritten } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 import {
@@ -28,19 +33,16 @@ import {
 } from "@/registry/healing/ui/chart"
 import {
   ChartAxisLabel,
-  ChartDataTable,
-  ChartLegendList,
-  ChartTooltipFrame,
   chartColor,
-  chartTextWidth,
-  rowText,
-  useChartText,
   type ChartConfig,
+  ChartDataTable,
   type ChartLegendItem,
+  ChartLegendList,
   type ChartSwatch,
-  type ChartText,
-  type ChartTextProps,
+  chartTextWidth,
+  ChartTooltipFrame,
   type ChartTooltipRow,
+  rowText,
 } from "@/registry/healing/ui/chart-base"
 
 // Khung chung của biểu đồ có trục X danh mục dựng bằng Recharts: area, line, bar, combo, histogram, waterfall, box plot,

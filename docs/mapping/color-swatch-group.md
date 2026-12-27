@@ -21,4 +21,5 @@
 | showLabel, .Label | `label` | tên radiogroup (aria-labelledby) |
 | showHint, .Hint text | `hint` | aria-describedby |
 | slot swatches, Color swatch | `ColorSwatchGroupItem` | Base UI Radio; `color`, `name` (tên màu) |
+| Color swatch đứng riêng | `ColorSwatch` (`ui/color-swatch`) | chỉ để nhìn, cài riêng được; Color picker xuất lại cùng tên |
 | Color swatch `selected` | radio checked | |

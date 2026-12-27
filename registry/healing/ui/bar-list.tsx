@@ -1,13 +1,13 @@
 import * as React from "react"
 import ExternalLinkIcon from "@healing-icons/react/outline/external-link"
 
-import { asWritten, SHARE_ROW } from "@/registry/healing/lib/inline-text"
-import { cn } from "@/registry/healing/lib/utils"
-import { ButtonRoot } from "@/registry/healing/ui/button-root"
 import {
   chartText,
   type ChartTextProps,
-} from "@/registry/healing/ui/chart-base"
+} from "@/registry/healing/lib/chart-text"
+import { asWritten, SHARE_ROW } from "@/registry/healing/lib/inline-text"
+import { cn } from "@/registry/healing/lib/utils"
+import { ButtonRoot } from "@/registry/healing/ui/button-root"
 
 // Bar list theo Figma 17056:315, hàng 17056:448 (docs/mapping/chart.md).
 // Tên prop theo Tremor BarList. Là danh sách thật (ul, li), không có hook nên chạy được trong Server Component.

@@ -290,6 +290,7 @@ const SAMPLES: Record<string, { name: string; jsx: string }> = {
     name: "ContentLabel",
     jsx: '<ContentLabel title="Thông báo" description="Nhận email khi có bình luận mới." />',
   },
+  "color-swatch": { name: "ColorSwatch", jsx: '<ColorSwatch color="var(--color-utility-blue-600)" />' },
   "color-swatch-group": {
     name: "ColorSwatchGroup, ColorSwatchGroupItem",
     jsx: '<ColorSwatchGroup label="Màu" defaultValue="b"><ColorSwatchGroupItem value="b" name="Blue" color="var(--color-utility-blue-600)" /></ColorSwatchGroup>',

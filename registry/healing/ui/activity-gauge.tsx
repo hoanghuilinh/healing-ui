@@ -1,15 +1,17 @@
 import * as React from "react"
 
+import {
+  chartText,
+  type ChartTextProps,
+} from "@/registry/healing/lib/chart-text"
 import { cn } from "@/registry/healing/lib/utils"
 import {
   CHART_LEGEND_BESIDE,
   ChartCenter,
+  chartColor,
+  type ChartConfig,
   ChartDataTable,
   ChartLegendList,
-  chartColor,
-  chartText,
-  type ChartConfig,
-  type ChartTextProps,
 } from "@/registry/healing/ui/chart-base"
 import { ChartMarks } from "@/registry/healing/ui/chart-marks"
 

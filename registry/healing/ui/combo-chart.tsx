@@ -2,6 +2,7 @@
 
 import { Bar, Line, BarChart as RechartsBarChart, YAxis } from "recharts"
 
+import { useChartText } from "@/registry/healing/lib/chart-text"
 import {
   activeDot,
   axisDomain,
@@ -18,9 +19,8 @@ import {
 } from "@/registry/healing/ui/cartesian-frame"
 import {
   chartColor,
-  useChartText,
-  niceAxis,
   type ChartSwatch,
+  niceAxis,
 } from "@/registry/healing/ui/chart-base"
 
 // Combo chart theo Figma 17050:9987 (docs/mapping/chart.md).

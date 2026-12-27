@@ -5,6 +5,7 @@ import { Radio as RadioPrimitive } from "@base-ui/react/radio"
 import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group"
 import { cva } from "class-variance-authority"
 
+import { RadioSizeContext } from "@/registry/healing/lib/choice-size"
 import { FieldPart, FieldScopeContext } from "@/registry/healing/lib/field-scope"
 import { cn } from "@/registry/healing/lib/utils"
 import { FieldChoices } from "@/registry/healing/ui/field"
@@ -48,9 +49,6 @@ const radioGroupItemVariants = cva(
     defaultVariants: { size: "sm" },
   }
 )
-
-/** Cỡ mặc định cho các RadioGroupItem bên trong (RadioGroup đặt). Prop size của từng mục vẫn ưu tiên hơn. */
-const RadioSizeContext = React.createContext<"sm" | "md" | "lg" | undefined>(undefined)
 
 type RadioGroupProps = Omit<RadioGroupPrimitive.Props, "className" | "render"> & {
   className?: string
