@@ -1,6 +1,8 @@
 // Hàm màu dùng chung cho Color picker và Color input.
 // Mã hex nằm riêng ở đây vì là dữ liệu màu người dùng chọn; giao diện luôn dùng token.
 
+import { plainDigits } from "@/registry/healing/lib/digits"
+
 export type Hsva = { h: number; s: number; v: number; a: number }
 
 /** Màu mặc định của Color picker, Color input (Figma value). */
@@ -15,7 +17,7 @@ export const clamp = (n: number, min = 0, max = 1) => Math.min(Math.max(n, min),
 
 /** Chuẩn hoá mã màu 3, 4, 6 hoặc 8 số (có hoặc không #) thành chữ hoa có #; sai thì null. */
 export function normalizeHex(input: string): string | null {
-  let hex = input.trim().replace(/^#/, "")
+  let hex = plainDigits(input).trim().replace(/^#/, "")
   if (/^[0-9a-f]{3,4}$/i.test(hex)) hex = hex.split("").map((c) => c + c).join("")
   if (!/^([0-9a-f]{6}|[0-9a-f]{8})$/i.test(hex)) return null
   hex = hex.toUpperCase()

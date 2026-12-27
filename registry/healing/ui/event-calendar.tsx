@@ -8,9 +8,14 @@ import {
   PlusIcon,
 } from "@healing-icons/react"
 
+import { localeDigits } from "@/registry/healing/lib/digits"
 import { asWritten } from "@/registry/healing/lib/inline-text"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
-import { weekOfYear } from "@/registry/healing/lib/time"
+import {
+  dateLocale,
+  weekOfYear,
+  type WeekStart,
+} from "@/registry/healing/lib/time"
 import {
   ANY_DAY,
   readToday,
@@ -240,8 +245,8 @@ type EventCalendarProps = {
   /** Hôm nay (để demo, test). Mặc định ngày trên máy người xem, qua nửa đêm thì đổi. */
   today?: Date
   locale?: string
-  /** 1 Thứ hai (mặc định, như Figma) · 0 Chủ nhật. */
-  weekStartsOn?: 0 | 1
+  /** Ngày đầu tuần: 1 Thứ hai (mặc định, như Figma) · 0 Chủ nhật · 6 Thứ bảy. */
+  weekStartsOn?: WeekStart
   /** Giờ hiện tại cho vạch giờ ở week, day (demo, test); mặc định giờ máy, tự cập nhật. */
   now?: Date
   /** Giờ cuộn tới khi mở week, day. Mặc định 8. */
@@ -274,7 +279,7 @@ function EventCalendar({
   className,
 }: EventCalendarProps) {
   const labels = useLabels("event-calendar", LABELS)
-  const locale = useLocale(localeProp)
+  const locale = dateLocale(useLocale(localeProp))
   const now = useNow(nowProp)
   const today = useToday(todayProp)
   const gridRef = React.useRef<HTMLDivElement>(null)
@@ -671,7 +676,7 @@ function EventCalendar({
                         blank && "invisible"
                       )}
                     >
-                      {d.getDate()}
+                      {localeDigits(d.getDate(), locale)}
                     </span>
                   </>
                 )
@@ -873,7 +878,7 @@ function EventCalendar({
         {monthTag(d)}
       </span>
       <span className="px-md pt-xxs pb-xs text-lg font-bold text-brand-secondary">
-        {d.getDate()}
+        {localeDigits(d.getDate(), locale)}
       </span>
     </span>
   )
@@ -1090,7 +1095,7 @@ function EventCalendar({
                               "desktop:@[640px]/calendar:forced-highlight desktop:@[640px]/calendar:bg-brand-solid desktop:@[640px]/calendar:text-on-brand-solid desktop:@[640px]/calendar:hover:bg-brand-solid-hover"
                           )}
                         >
-                          {d.getDate()}
+                          {localeDigits(d.getDate(), locale)}
                         </button>
                         {/* Desktop: tối đa 3 chip, còn lại "+N more" mở danh sách cả ngày. */}
                         {list.length ? (

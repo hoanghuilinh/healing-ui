@@ -36,8 +36,16 @@ const ROOT = [
     "ngày coi là hôm nay (demo, test)",
     "ngày trên máy người xem, qua nửa đêm thì đổi",
   ],
-  ["locale", "định dạng thứ, giờ (Intl)", "theo LabelsProvider, rồi en-US"],
-  ["weekStartsOn", "1 Thứ hai · 0 Chủ nhật, cho dải tuần mobile", "1"],
+  [
+    "locale",
+    "định dạng thứ, giờ, chữ số (Intl)",
+    "theo LabelsProvider, rồi en-US",
+  ],
+  [
+    "weekStartsOn",
+    "ngày đầu của dải tuần trên điện thoại: 0 Chủ nhật · 1 Thứ hai · … · 6 Thứ bảy",
+    "1",
+  ],
 ] as const
 
 const CODE = `"use client"

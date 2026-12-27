@@ -27,4 +27,6 @@ Claude tự duyệt theo A13.
 - Câu lỗi đặt bằng `setCustomValidity`. Field của Base UI chỉ xét ô được gắn sau cùng, nên ô thứ hai mang cả lỗi của ô đầu.
 - `value` về undefined thì ô xoá trắng (trước đây ô giữ ngày cũ khi nơi dùng bắt đầu bằng undefined).
 - Dán hoặc trình duyệt điền cả ngày: "3/5/2026", "2026-03-05" đều đọc được; chữ số toàn khổ của bộ gõ tiếng Nhật cũng vậy.
+- Chữ số của bàn phím tiếng Ả Rập, Ba Tư (27/12/2026): đổi về 0 đến 9 trước khi lọc (`plainDigits` trong `lib/digits`), trước đây gõ vào thì mất. Ô luôn viết 0 đến 9 để đọc lại được, kể cả khi `locale` viết ngày bằng chữ số khác.
+- Dấu ngăn lấy từ Intl sau khi bỏ ký tự ẩn: ngày tiếng Ả Rập có dấu U+200F đứng trước "/", trước 27/12/2026 ô hiện 08102026.
 - Có giờ hoặc chọn khoảng: hai ô là một nhóm, nhóm mang tên và gợi ý của Field, từng ô có tên riêng (Time, Start date, End date). Khoảng ngày không nhận `id` cho một ô: dùng Field hoặc `aria-label`.

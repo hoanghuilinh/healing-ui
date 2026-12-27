@@ -5,6 +5,7 @@ import * as ReactDOM from "react-dom"
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
 import { ChevronDownIcon, ClockIcon } from "@healing-icons/react"
 
+import { plainDigits } from "@/registry/healing/lib/digits"
 import { FieldOwner, FieldSide } from "@/registry/healing/lib/field-scope"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { usePortalDir } from "@/registry/healing/lib/rtl"
@@ -157,7 +158,7 @@ function TimeColumn({
       !event.metaKey &&
       !event.altKey
     ) {
-      typeahead(event.key.toLowerCase(), event.timeStamp)
+      typeahead(plainDigits(event.key).toLowerCase(), event.timeStamp)
       return
     }
     switch (event.key) {

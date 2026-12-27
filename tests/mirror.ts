@@ -36,12 +36,12 @@ export async function measure(
     // Phần không có chỗ đứng để soi: phần ẩn, bẫy focus và ô ẩn của Base UI, khung tooltip của Recharts.
     const OUT =
       "option, optgroup, track, source, script, style, .sr-only, [data-base-ui-focus-guard], [data-example-code], " +
-      "input[aria-hidden=true], span[role=presentation], .recharts-tooltip-wrapper"
-    // Phần giữ trái phải ở mọi trang: mã nguồn, trình phát, hình minh hoạ, biểu đồ, vùng màu, nhãn trên biểu đồ tròn, ghim bản đồ.
+      "input[aria-hidden=true], span[role=presentation], span[aria-owns][style*=clip-path], .recharts-tooltip-wrapper"
+    // Phần giữ trái phải ở mọi trang: mã nguồn, trình phát, hình minh hoạ, biểu đồ, bản đồ, vùng màu, nhãn trên biểu đồ tròn.
     const KEEP =
       "[dir=ltr], .recharts-responsive-container, [data-slot=color-picker-area], [data-slot=color-picker-hue], [data-slot=color-picker-alpha], " +
       "[data-slot=gradient-picker-area], [data-slot=gradient-picker-bar], [data-slot=fill-view], [data-slot=donut-chart] .relative, " +
-      "[data-slot=file-type-icon], .group\\/pin"
+      "[data-slot=file-type-icon], [data-slot=iphone-mockup]"
     const parts: Part[] = []
     const px = (value: string) =>
       Math.round((parseFloat(value) || 0) * 100) / 100
@@ -261,8 +261,12 @@ export function mirrored(ltr: Part[], rtl: Part[]): string[] {
       const other = b.edges[edge]
       if (!other || !same(sides, other)) say(edge, sides, other)
     }
-    if (a.text && b.text && !same(a.text, b.text, 2.5))
-      say("chữ", a.text, b.text)
+    // Dòng chữ đứng sai bên thì cả hai khoảng trống cùng lệch. Lệch một bên: dấu câu sang dòng khác làm dòng rộng hẹp hơn.
+    if (a.text && b.text) {
+      const [left, right] = kept ? a.text : [a.text[1], a.text[0]]
+      if (!near(left, b.text[0], 2.5) && !near(right, b.text[1], 2.5))
+        say("chữ", a.text, b.text)
+    }
     if (a.icon && a.turn && b.turn && !kept) {
       const [m11 = 1, m12 = 0, m21 = 0, m22 = 1] = a.turn
       const fixed = path.some((frame) => FIXED_ICON.test(frame.name))
@@ -286,14 +290,15 @@ export function mirrored(ltr: Part[], rtl: Part[]): string[] {
 export function shuffled(root: Locator): Promise<string[]> {
   return root.evaluate((root) => {
     const bad = new Set<string>()
-    // Ký hiệu ở đầu hay cuối một từ. Dấu câu và ngoặc của câu văn, dấu tiền, đơn vị theo sau giá (/mth) theo thứ tự tự nhiên.
-    const token = (text: string) => {
+    // Từ có ký hiệu ở đầu ("+3", "@olivia"); chữ chỉ có một từ thì cả ký hiệu ở cuối ("99+"), còn trong câu "200+ integrations" theo
+    // chiều của câu. Dấu câu và ngoặc, dấu tiền, đơn vị theo sau giá (/mth) theo thứ tự tự nhiên.
+    const token = (text: string, alone: boolean) => {
       const word = text
         .replace(/[.,:;!?…"'“”‘’()[\]]+$/u, "")
         .replace(/^["'“”‘’()[\]]+/u, "")
-      return /^[^\p{L}\p{M}\p{N}\p{Sc}]|[^\p{L}\p{M}\p{N}\p{Sc}%]$/u.test(
-        word
-      ) && /[\p{L}\p{N}]/u.test(word)
+      return (/^[^\p{L}\p{M}\p{N}\p{Sc}]/u.test(word) ||
+        (alone && /[^\p{L}\p{M}\p{N}\p{Sc}%]$/u.test(word))) &&
+        /[\p{L}\p{N}]/u.test(word)
         ? word
         : ""
     }
@@ -333,7 +338,7 @@ export function shuffled(root: Locator): Promise<string[]> {
         continue
       }
       for (const { 0: word, index } of text.matchAll(/\S+/g)) {
-        const inner = token(word)
+        const inner = token(word, word === text.trim())
         if (!inner || /^\/\p{L}/u.test(inner) || /\p{Sc}/u.test(inner)) continue
         if (!inOrder(index + word.indexOf(inner), inner.length)) bad.add(inner)
       }
@@ -345,7 +350,7 @@ export function shuffled(root: Locator): Promise<string[]> {
       if (!seen(field) || !text) continue
       const word = text.trim()
       if (/\p{L}.*\s|\s.*\p{L}/u.test(word)) continue
-      if (!digits.test(word) && !token(word)) continue
+      if (!digits.test(word) && !token(word, true)) continue
       const own = getComputedStyle(field)
       const shown = field.value ? own : getComputedStyle(field, "::placeholder")
       if (own.direction === "rtl" && shown.unicodeBidi !== "plaintext")

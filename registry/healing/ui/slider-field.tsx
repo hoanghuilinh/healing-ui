@@ -4,6 +4,7 @@ import * as React from "react"
 import { flushSync } from "react-dom"
 import { Slider as SliderPrimitive } from "@base-ui/react/slider"
 
+import { plainDigits } from "@/registry/healing/lib/digits"
 import { FieldSide, useFieldDisabled } from "@/registry/healing/lib/field-scope"
 import { asWritten } from "@/registry/healing/lib/inline-text"
 import { useLocale } from "@/registry/healing/lib/labels"
@@ -110,7 +111,7 @@ function SliderField({
   const finishEditing = (save: boolean) => {
     if (save) {
       // Chấp nhận dấu phẩy thập phân và bỏ ký tự không phải số (%, px...).
-      const n = Number.parseFloat(draft.replace(",", ".").replace(/[^\d.-]/g, ""))
+      const n = Number.parseFloat(plainDigits(draft).replace(",", ".").replace(/[^\d.-]/g, ""))
       if (Number.isFinite(n)) commit(clampStep(n, min, max, step))
     }
     setEditing(false)

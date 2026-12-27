@@ -235,7 +235,8 @@
           "path": "registry/healing/lib/time.ts",
           "type": "registry:lib"
         }
-      ]
+      ],
+      "registryDependencies": ["@healing/digits"]
     },
     {
       "name": "today",
@@ -257,6 +258,18 @@
       "files": [
         {
           "path": "registry/healing/lib/scroll-focus.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "digits",
+      "type": "registry:lib",
+      "title": "Digits",
+      "description": "Chữ số gõ từ bàn phím khác (Ả Rập, Ba Tư, chữ số toàn khổ của bộ gõ tiếng Nhật) thành 0 đến 9.",
+      "files": [
+        {
+          "path": "registry/healing/lib/digits.ts",
           "type": "registry:lib"
         }
       ]
@@ -385,7 +398,8 @@
           "path": "registry/healing/lib/color.ts",
           "type": "registry:lib"
         }
-      ]
+      ],
+      "registryDependencies": ["@healing/digits"]
     },
     {
       "name": "fill",
@@ -985,7 +999,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/labels",
-        "@healing/field-scope"
+        "@healing/field-scope",
+        "@healing/digits"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/input-otp",
       "files": [
@@ -1600,7 +1615,8 @@
         "@healing/time",
         "@healing/input-group",
         "@healing/field-scope",
-        "@healing/rtl"
+        "@healing/rtl",
+        "@healing/digits"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/time-picker",
       "files": [
@@ -1624,7 +1640,8 @@
         "@healing/field-scope",
         "@healing/time",
         "@healing/today",
-        "@healing/rtl"
+        "@healing/rtl",
+        "@healing/digits"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/calendar",
       "files": [
@@ -1701,7 +1718,8 @@
         "@healing/field",
         "@healing/input",
         "@healing/kbd",
-        "@healing/radio-group"
+        "@healing/radio-group",
+        "@healing/digits"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/questionnaire",
       "files": [
@@ -1767,7 +1785,8 @@
         "@healing/segmented-control",
         "@healing/today",
         "@healing/time",
-        "@healing/inline-text"
+        "@healing/inline-text",
+        "@healing/digits"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/event-calendar",
       "files": [
@@ -1790,7 +1809,8 @@
         "@healing/time-slot",
         "@healing/field-scope",
         "@healing/time",
-        "@healing/today"
+        "@healing/today",
+        "@healing/digits"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/time-slot-picker",
       "files": [
@@ -1810,7 +1830,9 @@
         "@healing/tokens",
         "@healing/inline-text",
         "@healing/labels",
-        "@healing/today"
+        "@healing/today",
+        "@healing/time",
+        "@healing/digits"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/day-planner",
       "files": [
@@ -1833,7 +1855,9 @@
         "@healing/labels",
         "@healing/scroll-focus",
         "@healing/today",
-        "@healing/button"
+        "@healing/button",
+        "@healing/time",
+        "@healing/digits"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/resource-schedule",
       "files": [
@@ -2201,7 +2225,8 @@
         "@healing/tokens",
         "@healing/inline-text",
         "@healing/chart-base",
-        "@healing/chart-marks"
+        "@healing/chart-marks",
+        "@healing/time"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/heatmap",
       "files": [
@@ -2480,7 +2505,8 @@
         "@healing/inline-text",
         "@healing/labels",
         "@healing/scroll-focus",
-        "@healing/today"
+        "@healing/today",
+        "@healing/time"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/gantt-chart",
       "files": [
@@ -2503,7 +2529,8 @@
         "@healing/time",
         "@healing/calendar",
         "@healing/input-group",
-        "@healing/field-scope"
+        "@healing/field-scope",
+        "@healing/digits"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/date-input",
       "files": [
@@ -2562,7 +2589,8 @@
         "@healing/labels",
         "@healing/color",
         "@healing/field-scope",
-        "@healing/button"
+        "@healing/button",
+        "@healing/digits"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/color-picker",
       "files": [
@@ -2852,7 +2880,8 @@
         "@healing/tokens",
         "@healing/labels",
         "@healing/field-scope",
-        "@healing/inline-text"
+        "@healing/inline-text",
+        "@healing/digits"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/slider-field",
       "files": [
@@ -3064,7 +3093,8 @@
         "@healing/skeleton",
         "@healing/skip-link",
         "@healing/tab-bar",
-        "@healing/inline-text"
+        "@healing/inline-text",
+        "@healing/digits"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/dashboard#dashboard-02",
       "files": [
@@ -16272,7 +16302,8 @@
         "@healing/table",
         "@healing/toast",
         "@healing/toolbar",
-        "@healing/tab-stops"
+        "@healing/tab-stops",
+        "@healing/digits"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/data-table#data-table-01",
       "files": [
@@ -16417,7 +16448,8 @@
         "@healing/skeleton",
         "@healing/table",
         "@healing/toast",
-        "@healing/toolbar"
+        "@healing/toolbar",
+        "@healing/digits"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/data-table#data-table-02",
       "files": [
@@ -16578,7 +16610,8 @@
         "@healing/separator",
         "@healing/skeleton",
         "@healing/table",
-        "@healing/toast"
+        "@healing/toast",
+        "@healing/digits"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/data-table#data-table-03",
       "files": [
@@ -16729,7 +16762,8 @@
         "@healing/skeleton",
         "@healing/table",
         "@healing/toast",
-        "@healing/toolbar"
+        "@healing/toolbar",
+        "@healing/digits"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/data-table#data-table-04",
       "files": [
@@ -16882,7 +16916,8 @@
         "@healing/table",
         "@healing/table-cell-editor",
         "@healing/toast",
-        "@healing/tooltip"
+        "@healing/tooltip",
+        "@healing/digits"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/data-table#data-table-05",
       "files": [
@@ -17412,7 +17447,8 @@
         "@healing/link",
         "@healing/popover",
         "@healing/select",
-        "@healing/table"
+        "@healing/table",
+        "@healing/digits"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/filter-bar#filter-bar-01",
       "files": [
@@ -17490,7 +17526,8 @@
         "@healing/input-group",
         "@healing/kbd",
         "@healing/link",
-        "@healing/table"
+        "@healing/table",
+        "@healing/digits"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/filter-bar#filter-bar-02",
       "files": [
@@ -17546,7 +17583,8 @@
         "@healing/input-group",
         "@healing/link",
         "@healing/select",
-        "@healing/table"
+        "@healing/table",
+        "@healing/digits"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/filter-bar#filter-bar-03",
       "files": [
@@ -17614,7 +17652,8 @@
         "@healing/input-group",
         "@healing/link",
         "@healing/select",
-        "@healing/table"
+        "@healing/table",
+        "@healing/digits"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/filter-bar#filter-bar-04",
       "files": [
@@ -17685,7 +17724,8 @@
         "@healing/kbd",
         "@healing/link",
         "@healing/select",
-        "@healing/table"
+        "@healing/table",
+        "@healing/digits"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/filter-bar#filter-bar-05",
       "files": [
@@ -17775,7 +17815,8 @@
         "@healing/link",
         "@healing/popover",
         "@healing/select",
-        "@healing/table"
+        "@healing/table",
+        "@healing/digits"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/filter-bar#filter-bar-06",
       "files": [
@@ -17856,7 +17897,8 @@
         "@healing/link",
         "@healing/select",
         "@healing/table",
-        "@healing/tabs"
+        "@healing/tabs",
+        "@healing/digits"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/filter-bar#filter-bar-07",
       "files": [
@@ -17929,7 +17971,8 @@
         "@healing/link",
         "@healing/select",
         "@healing/table",
-        "@healing/tabs"
+        "@healing/tabs",
+        "@healing/digits"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/filter-bar#filter-bar-08",
       "files": [

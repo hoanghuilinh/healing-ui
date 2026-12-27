@@ -25,6 +25,7 @@ import {
   PALETTE_STEPS,
   rgbToHsva,
 } from "@/registry/healing/lib/color"
+import { plainDigits } from "@/registry/healing/lib/digits"
 import {
   FieldOwner,
   FieldPart,
@@ -435,6 +436,9 @@ const CHANNEL_MAX: Record<"rgb" | "hsl", [number, number, number]> = {
   hsl: [360, 100, 100],
 }
 
+const threeDigits = (typed: string) =>
+  plainDigits(typed).replace(/\D/g, "").slice(0, 3)
+
 /**
  * Ô số: gõ tự do, Enter hoặc rời ô thì kiểm và áp dụng; ↑ ↓ tăng giảm 1 (Shift 10). suffix hiện sau số khi không gõ ("100%").
  */
@@ -472,9 +476,12 @@ function ColorNumberInput({
       inputMode="numeric"
       autoComplete="off"
       value={draft ?? (typing ? String(value) : `${value}${suffix}`)}
-      onChange={(e) =>
-        setDraft(e.target.value.replace(/[^0-9]/g, "").slice(0, 3))
-      }
+      onChange={(e) => {
+        // Bộ gõ (tiếng Nhật) đang ghép chữ thì để nguyên, ghép xong mới lọc.
+        const { isComposing } = e.nativeEvent as InputEvent
+        setDraft(isComposing ? e.target.value : threeDigits(e.target.value))
+      }}
+      onCompositionEnd={(e) => setDraft(threeDigits(e.currentTarget.value))}
       onFocus={() => setTyping(true)}
       onBlur={() => {
         setTyping(false)

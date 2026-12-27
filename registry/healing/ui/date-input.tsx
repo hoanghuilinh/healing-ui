@@ -3,6 +3,7 @@
 import * as React from "react"
 import { CalendarIcon } from "@healing-icons/react"
 
+import { plainDigits } from "@/registry/healing/lib/digits"
 import { FieldOwner, FieldSide } from "@/registry/healing/lib/field-scope"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import {
@@ -67,7 +68,10 @@ function datePattern(locale: string) {
   const order = parts
     .map((p) => p.type)
     .filter((t): t is DatePart => t === "day" || t === "month" || t === "year")
-  const literal = parts.find((p) => p.type === "literal")?.value.trim()
+  // Tiếng Ả Rập có ký tự ẩn báo hướng chữ đứng trước dấu ngăn.
+  const literal = parts
+    .find((p) => p.type === "literal")
+    ?.value.replace(/[\s\p{Cf}]/gu, "")
   return { order, separator: literal ? literal[0] : "/" }
 }
 
@@ -115,10 +119,9 @@ function parseDateText(s: string, locale = "en-US"): Date | null {
 
 /** Giữ số, tự chèn dấu ngăn khi đủ một phần (gõ 10082026 thành 10/08/2026); gõ 1/ thì thành 01/. */
 function maskDateText(typed: string, prev: string, locale: string) {
+  const raw = plainDigits(typed)
   // Đang xoá thì để nguyên cho người dùng xoá tiếp.
-  if (typed.length < prev.length) return typed
-  // NFKC: chữ số toàn khổ của bộ gõ tiếng Nhật thành chữ số thường.
-  const raw = typed.normalize("NFKC")
+  if (typed.length < prev.length) return raw
   // Dán hoặc trình duyệt điền cả ngày một lúc: "3/5/2026", "2026-03-05T09:30".
   const whole = parseDateText(
     (raw.match(/\d+/g) ?? []).slice(0, 3).join("/"),

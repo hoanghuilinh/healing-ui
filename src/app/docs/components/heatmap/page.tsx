@@ -37,7 +37,7 @@ const PROPS_2 = [
 const PROPS_3 = [
   ["data", '{ date: "YYYY-MM-DD", value }[] (bắt buộc)', ""],
   ["from · to", "ngày đầu, ngày cuối", "theo data"],
-  ["weekStartsOn", "hàng đầu là 0 Chủ nhật · 1 thứ Hai", "0"],
+  ["weekStartsOn", "hàng đầu là 0 Chủ nhật · 1 Thứ hai · … · 6 Thứ bảy", "0"],
 ] as const
 
 const CODE = `import { CalendarHeatmap, Heatmap } from "@/components/ui/heatmap"

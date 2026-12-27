@@ -2,8 +2,10 @@
 
 import * as React from "react"
 import { DirectionProvider } from "@base-ui/react/direction-provider"
+import { mergeProps } from "@base-ui/react/merge-props"
 import { OTPField as OTPFieldPrimitive } from "@base-ui/react/otp-field"
 
+import { plainDigits } from "@/registry/healing/lib/digits"
 import { FieldSide } from "@/registry/healing/lib/field-scope"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
@@ -44,6 +46,31 @@ const SLOT: Record<InputOTPSize, string> = {
 const GAP: Record<InputOTPSize, string> = { sm: "gap-md", md: "gap-xl", lg: "gap-xl" }
 const SEPARATOR: Record<InputOTPSize, string> = { sm: "w-3.5 text-display-sm", md: "w-7 text-display-xl", lg: "w-7 text-display-xl" }
 
+type PlainDigitProps = Pick<React.ComponentProps<"div">, "onChangeCapture" | "onCompositionEndCapture" | "onPasteCapture">
+
+// Base UI chỉ nhận \d, nên chữ số của bàn phím tiếng Ả Rập, bộ gõ tiếng Nhật đổi về 0 đến 9 trước khi Base UI đọc ô.
+const PLAIN_DIGITS: PlainDigitProps = {
+  onChangeCapture: (event) => {
+    if (!(event.nativeEvent as InputEvent).isComposing) toPlain(event.target)
+  },
+  onCompositionEndCapture: (event) => toPlain(event.target),
+  onPasteCapture: (event) => {
+    const text = event.clipboardData.getData("text/plain")
+    const plain = plainDigits(text)
+    if (plain === text) return
+    event.preventDefault()
+    event.stopPropagation()
+    const clipboardData = new DataTransfer()
+    clipboardData.setData("text/plain", plain)
+    event.target.dispatchEvent(new ClipboardEvent("paste", { clipboardData, bubbles: true, cancelable: true }))
+  },
+}
+function toPlain(target: EventTarget) {
+  const slot = target as HTMLInputElement
+  const plain = plainDigits(slot.value)
+  if (plain !== slot.value) slot.value = plain
+}
+
 type InputOTPProps = Omit<OTPFieldPrimitive.Root.Props, "className"> & {
   className?: string
   /** sm · md · lg: ô 46, 80, 96 px. Mặc định md. */
@@ -63,6 +90,12 @@ function InputOTP({
   children,
   ...props
 }: InputOTPProps) {
+  const { onChangeCapture, onCompositionEndCapture, onPasteCapture } = props
+  const plainDigitProps: PlainDigitProps = mergeProps<"div">(PLAIN_DIGITS, {
+    onChangeCapture,
+    onCompositionEndCapture,
+    onPasteCapture,
+  })
   const labels = useLabels("input-otp", LABELS)
   const slotLabel = slotLabelProp ?? labels.slot
   const value = React.useMemo(() => ({ size, length, invalid: !!invalid, slotLabel }), [size, length, invalid, slotLabel])
@@ -108,6 +141,7 @@ function InputOTP({
               className
             )}
             {...props}
+            {...(props.validationType !== "none" && plainDigitProps)}
           >
             {auto}
           </OTPFieldPrimitive.Root>

@@ -42,7 +42,7 @@ const PROPS = [
   ["placeholder", "chữ khi chưa chọn", '"Select date" · "Select dates"'],
   [
     "presets",
-    "range: cột khoảng định sẵn, dưới 1024 là Select, trong sheet là hàng chip; false hoặc mảng rỗng thì ẩn, mảng { label, range(today) } thay danh sách",
+    "range: cột khoảng định sẵn, dưới 1024 là Select, trong sheet là hàng chip; false hoặc mảng rỗng thì ẩn, mảng { label, range(today, weekStartsOn) } thay danh sách",
     "true; presentation sheet: false",
   ],
   [
@@ -60,6 +60,11 @@ const PROPS = [
     "dayContent, showWeekNumber",
     "nội dung riêng dưới số ngày (giá từng đêm), cột số tuần: như Calendar",
     "",
+  ],
+  [
+    "weekStartsOn",
+    "ngày đầu tuần của lịch, của This week và Last week: 0 Chủ nhật · 1 Thứ hai · … · 6 Thứ bảy",
+    "1",
   ],
   [
     "isDateDisabled",

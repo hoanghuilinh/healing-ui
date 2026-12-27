@@ -59,7 +59,7 @@ const PROPS = [
   ],
   [
     "showWeekNumber",
-    "thêm cột số tuần. Tuần bắt đầu Thứ hai đánh số theo ISO 8601, bắt đầu Chủ nhật theo kiểu Mỹ (tuần có ngày 1/1 là tuần 1)",
+    "thêm cột số tuần. Tuần bắt đầu Thứ hai đánh số theo ISO 8601; bắt đầu ngày khác thì tuần có ngày 1/1 là tuần 1 (Mỹ, Ai Cập)",
     "false",
   ],
   [
@@ -82,10 +82,14 @@ const PROPS = [
     'hàm (period: "month" | "year"): bấm tháng hoặc năm trên đầu lịch thì mở bộ chọn của bạn (Wheel picker trên điện thoại) thay danh sách có sẵn',
     "",
   ],
-  ["weekStartsOn", "1 Thứ hai · 0 Chủ nhật", "1"],
+  [
+    "weekStartsOn",
+    "ngày đầu tuần, số như Date.getDay(): 0 Chủ nhật · 1 Thứ hai · 6 Thứ bảy (Ai Cập, Iran)",
+    "1",
+  ],
   [
     "locale",
-    "chuỗi Intl cho tên tháng, thứ, thứ tự năm tháng, tên đọc của ô",
+    'chuỗi Intl cho tên tháng, thứ, chữ số, thứ tự năm tháng, tên đọc của ô; tháng luôn là dương lịch. "ar-EG-u-nu-latn": tiếng Ả Rập với chữ số 0 đến 9',
     "theo LabelsProvider, rồi en-US",
   ],
   [

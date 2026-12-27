@@ -84,7 +84,7 @@ for (const path of BLOCK_VIEW_PAGES) {
     await still(page)
     await page.goto(path)
     await page.waitForLoadState("networkidle")
-    await hydrated(page, "#block *")
+    await hydrated(page, "#block *:not(svg *)")
     await compare(page, page.locator("#block"), () =>
       page.evaluate(() => {
         const { documentElement: html } = document

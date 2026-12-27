@@ -1,6 +1,8 @@
 // Điều kiện lọc dùng chung cho Filter menu, Filter drawer và thanh lọc nâng cao: kiểu dữ liệu và phép so, không có giao diện.
 // Dùng cho bảng của bạn: khai lại các trường (xem ORDER_FIELDS trong orders.ts); lọc ở máy chủ thì gửi rules đi thay cho matchesRules.
 
+import { plainDigits } from "@/registry/healing/lib/digits"
+
 export type FilterField = {
   /** Tên cột của dòng dữ liệu. */
   id: string
@@ -58,7 +60,7 @@ export function matchesRules(
   return rules.filter(isComplete).every(({ field, operator, values }) => {
     const cell = [row[field as string]].flat().map(String)
     const value = values[0]!.trim()
-    const amount = Number(value.replace(/,/g, ""))
+    const amount = Number(plainDigits(value).replace(/,/g, ""))
     const contains = (text: string) =>
       text.toLowerCase().includes(value.toLowerCase())
     const chosen = (text: string) => values.includes(text)

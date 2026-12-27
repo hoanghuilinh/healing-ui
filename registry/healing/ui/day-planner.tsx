@@ -3,8 +3,10 @@
 import * as React from "react"
 import { ClockIcon } from "@healing-icons/react"
 
+import { localeDigits } from "@/registry/healing/lib/digits"
 import { InlineText } from "@/registry/healing/lib/inline-text"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
+import { dateLocale, type WeekStart } from "@/registry/healing/lib/time"
 import { ANY_DAY, useNow, useToday } from "@/registry/healing/lib/today"
 import { cn } from "@/registry/healing/lib/utils"
 
@@ -68,7 +70,8 @@ type DayPlannerProps = {
   /** Giờ hiện tại để tô nhãn giờ (Figma state=current); mặc định giờ máy. */
   now?: Date
   locale?: string
-  weekStartsOn?: 0 | 1
+  /** Ngày đầu tuần: 1 Thứ hai (mặc định, như Figma) · 0 Chủ nhật · 6 Thứ bảy. */
+  weekStartsOn?: WeekStart
   className?: string
 }
 
@@ -112,7 +115,7 @@ function DayPlanner({
   className,
 }: DayPlannerProps) {
   const labels = useLabels("day-planner", LABELS)
-  const locale = useLocale(localeProp)
+  const locale = dateLocale(useLocale(localeProp))
   const today = useToday(todayProp)
   const now = useNow(nowProp)
   const [dateState, setDateState] = React.useState(defaultDate ?? today)
@@ -250,7 +253,7 @@ function DayPlanner({
                   blank && "invisible"
                 )}
               >
-                {d.getDate()}
+                {localeDigits(d.getDate(), locale)}
               </span>
               <span
                 aria-hidden

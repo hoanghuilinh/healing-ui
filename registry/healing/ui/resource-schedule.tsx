@@ -2,6 +2,7 @@
 
 import * as React from "react"
 
+import { localeDigits } from "@/registry/healing/lib/digits"
 import {
   InlineText,
   ONE_LINE,
@@ -9,6 +10,7 @@ import {
 } from "@/registry/healing/lib/inline-text"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { useScrollFocus } from "@/registry/healing/lib/scroll-focus"
+import { dateLocale, type WeekStart } from "@/registry/healing/lib/time"
 import { useNow, useToday } from "@/registry/healing/lib/today"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonRoot } from "@/registry/healing/ui/button-root"
@@ -71,7 +73,8 @@ type ResourceScheduleProps = {
   /** Hôm nay (để demo, test). Mặc định ngày của now, rồi ngày trên máy người xem. */
   today?: Date
   locale?: string
-  weekStartsOn?: 0 | 1
+  /** Ngày đầu tuần: 1 Thứ hai (mặc định, như Figma) · 0 Chủ nhật · 6 Thứ bảy. */
+  weekStartsOn?: WeekStart
   className?: string
 }
 
@@ -126,7 +129,7 @@ function ResourceSchedule({
   const labels = useLabels("resource-schedule", LABELS)
   const frame = React.useRef<HTMLDivElement>(null)
   const tabIndex = useScrollFocus(frame)
-  const locale = useLocale(localeProp)
+  const locale = dateLocale(useLocale(localeProp))
   const now = useNow(nowProp)
   const today = useToday(todayProp ?? nowProp)
 
@@ -187,7 +190,7 @@ function ResourceSchedule({
     ) : (
       <>
         <span aria-hidden>
-          {fmt.weekday.format(c)} {c.getDate()}
+          {fmt.weekday.format(c)} {localeDigits(c.getDate(), locale)}
         </span>
         <span className="sr-only">{fmt.full.format(c)}</span>
       </>

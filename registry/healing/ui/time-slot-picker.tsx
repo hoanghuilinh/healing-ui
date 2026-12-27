@@ -2,9 +2,14 @@
 
 import * as React from "react"
 
+import { localeDigits } from "@/registry/healing/lib/digits"
 import { FieldOwner, firstStop } from "@/registry/healing/lib/field-scope"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
-import { isoDateText } from "@/registry/healing/lib/time"
+import {
+  dateLocale,
+  isoDateText,
+  type WeekStart,
+} from "@/registry/healing/lib/time"
 import { ANY_DAY, useToday } from "@/registry/healing/lib/today"
 import { cn } from "@/registry/healing/lib/utils"
 import { TimeSlot, TimeSlotGroup } from "@/registry/healing/ui/time-slot"
@@ -37,8 +42,8 @@ type TimeSlotPickerProps = {
   /** Hôm nay (để demo, test). Mặc định ngày trên máy người xem, qua nửa đêm thì đổi. */
   today?: Date
   locale?: string
-  /** 1 Thứ hai (mặc định) · 0 Chủ nhật, cho dải tuần mobile. */
-  weekStartsOn?: 0 | 1
+  /** Ngày đầu tuần: 1 Thứ hai (mặc định) · 0 Chủ nhật · 6 Thứ bảy, cho dải tuần mobile. */
+  weekStartsOn?: WeekStart
   /** Kích thước ô: xs 32 (mặc định, như Figma) · 2xs 28. */
   size?: "2xs" | "xs"
   disabled?: boolean
@@ -96,7 +101,7 @@ function TimeSlotPicker({
   ...aria
 }: TimeSlotPickerProps) {
   const labels = useLabels("time-slot-picker", LABELS)
-  const locale = useLocale(localeProp)
+  const locale = dateLocale(useLocale(localeProp))
   const today = useToday(todayProp)
   const [valueInner, setValueInner] = React.useState(defaultValue)
   const value = valueProp === undefined ? valueInner : valueProp
@@ -194,7 +199,7 @@ function TimeSlotPicker({
         blank && "invisible"
       )}
     >
-      {d.getDate()}
+      {localeDigits(d.getDate(), locale)}
     </span>
   )
 

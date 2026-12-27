@@ -16,7 +16,7 @@ const PROPS = [
   ["size", "sm · md · lg: ô 46, 80, 96 px, chữ Display sm, lg, xl", "md"],
   ["value, defaultValue, onValueChange", "chuỗi mã", ""],
   ["onValueComplete", "gọi khi đủ ô (tự gửi mã)", ""],
-  ["validationType", "numeric (mặc định) · alpha · alphanumeric · none", "numeric"],
+  ["validationType", "numeric (mặc định) · alpha · alphanumeric · none. Chữ số của bàn phím tiếng Ả Rập, Ba Tư, Nhật đổi thành 0 đến 9; none thì giữ nguyên", "numeric"],
   ["invalid", "viền và chữ lỗi, aria-invalid; trong Field invalid thì tự có", "false"],
   ["mask", "ẩn ký tự như mật khẩu (mã PIN)", "false"],
   ["disabled, readOnly, required, name, autoSubmit", "như Base UI OTPField", ""],

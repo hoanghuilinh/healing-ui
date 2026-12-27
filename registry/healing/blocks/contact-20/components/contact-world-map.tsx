@@ -203,7 +203,9 @@ export function ContactWorldMapBody({
 }) {
   return (
     <>
+      {/* Bản đồ không lật ở trang viết từ phải sang trái: ghim đặt theo tọa độ tính từ mép trái. */}
       <div
+        dir="ltr"
         role="group"
         aria-label="Office locations"
         className="relative mx-auto hidden aspect-[1024/488] w-full max-w-[1024px] desktop:block"

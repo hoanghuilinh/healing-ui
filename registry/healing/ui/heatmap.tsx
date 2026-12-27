@@ -1,6 +1,7 @@
 import * as React from "react"
 
 import { ONE_LINE } from "@/registry/healing/lib/inline-text"
+import { dateLocale, type WeekStart } from "@/registry/healing/lib/time"
 import { cn } from "@/registry/healing/lib/utils"
 import {
   CHART_DIVERGING,
@@ -200,8 +201,8 @@ type CalendarHeatmapProps = SharedProps & {
   /** Ngày đầu, ngày cuối (YYYY-MM-DD). Mặc định theo data. */
   from?: string
   to?: string
-  /** 0 (mặc định): Chủ nhật ở hàng trên cùng, như Figma · 1: thứ Hai. */
-  weekStartsOn?: 0 | 1
+  /** Hàng trên cùng: 0 Chủ nhật (mặc định, như Figma) · 1 Thứ hai · 6 Thứ bảy. */
+  weekStartsOn?: WeekStart
 }
 
 const DAY = 86_400_000
@@ -233,7 +234,7 @@ function CalendarHeatmap({
   const end = to ? utc(to) : Math.max(...values.keys())
   const color = chartScale([...values.values()], "sequential", domain)
   const dates = (options: Intl.DateTimeFormatOptions) => {
-    const intl = new Intl.DateTimeFormat(locale, {
+    const intl = new Intl.DateTimeFormat(dateLocale(locale), {
       ...options,
       timeZone: "UTC",
     })
@@ -291,7 +292,8 @@ function CalendarHeatmap({
               }))
             : []
         }
-        className="flex max-w-full gap-sm"
+        // self-start: figure rộng hơn lưới thì lưới vẫn đứng đầu dòng của trang.
+        className="flex max-w-full gap-sm self-start"
       >
         {showLabels && (
           <div className="flex shrink-0 flex-col gap-xxs pt-2xl">

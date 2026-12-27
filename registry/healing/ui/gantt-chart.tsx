@@ -6,6 +6,7 @@ import { ChevronDownIcon } from "@healing-icons/react"
 import { InlineText, ONE_LINE } from "@/registry/healing/lib/inline-text"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { useScrollFocus } from "@/registry/healing/lib/scroll-focus"
+import { dateLocale, type WeekStart } from "@/registry/healing/lib/time"
 import { ANY_DAY, useToday } from "@/registry/healing/lib/today"
 import { cn } from "@/registry/healing/lib/utils"
 
@@ -62,7 +63,8 @@ type GanttChartProps = {
   /** Ngày của đường hôm nay (để demo, test). Mặc định ngày trên máy người xem, qua nửa đêm thì đổi. */
   today?: Date
   locale?: string
-  weekStartsOn?: 0 | 1
+  /** Ngày đầu tuần: 1 Thứ hai (mặc định, như Figma) · 0 Chủ nhật · 6 Thứ bảy. */
+  weekStartsOn?: WeekStart
   className?: string
 }
 
@@ -149,7 +151,7 @@ function GanttChart({
   const labels = useLabels("gantt-chart", LABELS)
   const frame = React.useRef<HTMLDivElement>(null)
   const tabIndex = useScrollFocus(frame)
-  const locale = useLocale(localeProp)
+  const locale = dateLocale(useLocale(localeProp))
   const id = React.useId()
   const today = useToday(todayProp)
 
