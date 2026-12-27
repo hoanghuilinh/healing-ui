@@ -234,6 +234,50 @@ test("tin chưa đọc: mở ở tin đầu tiên, nút về cuối đếm đún
   await expect(jump).toHaveAccessibleName("Scroll to end")
 })
 
+test("đổi cỡ khung: tin đang nhắm tới vẫn cách đỉnh 64, dù trình duyệt đã tự dời chỗ cuộn", async ({
+  page,
+}) => {
+  await page.goto(URL)
+  await page.waitForLoadState("networkidle")
+  const view = page.getByRole("region", { name: "Team lunch" })
+  await view.evaluate((el) =>
+    el.scrollIntoView({ block: "center", behavior: "instant" })
+  )
+  await expect.poll(() => rowTop(view, "n10")).toBe(64)
+  // Đứng yên một nhịp mới tính là đã tới nơi.
+  await page.waitForTimeout(400)
+
+  /**
+   * Đổi bề rộng khung như lúc xoay ngang điện thoại: chữ xuống dòng khác, trình duyệt dời chỗ cuộn để hàng trên cùng đứng yên và
+   * báo "cuộn" trước khi component kịp tính lại. `extra`: người đọc cũng vuốt thêm đúng lúc đó.
+   */
+  const resize = (width: string, extra = 0) =>
+    view.evaluate(
+      async (el, [width, extra]) => {
+        el.style.overflowAnchor = "none"
+        const rows = [...el.querySelectorAll<HTMLElement>("[data-message-id]")]
+        const first = rows.find(
+          (r) => r.offsetTop + r.offsetHeight > el.scrollTop
+        )!
+        const before = first.offsetTop
+        el.closest<HTMLElement>(".w-full")!.style.width = width
+        const grown = first.offsetTop - before
+        el.scrollTop += grown + extra
+        el.dispatchEvent(new Event("scroll"))
+        for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame)
+        return grown
+      },
+      [width, extra] as const
+    )
+  expect(await resize("280px")).toBeGreaterThan(0)
+  expect(await rowTop(view, "n10")).toBe(64)
+  expect(await resize("")).toBeLessThan(0)
+  expect(await rowTop(view, "n10")).toBe(64)
+
+  await resize("280px", 40)
+  expect(await rowTop(view, "n10")).not.toBe(64)
+})
+
 test("Safari: chạm nút về cuối thì focus về vùng cuộn khi nút ẩn", async ({
   page,
 }) => {

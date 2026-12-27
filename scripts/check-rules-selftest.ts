@@ -187,10 +187,13 @@ export const E = () => <ArrowRightIcon className="size-4" />
 export const F = () => <ArrowRightIcon className="size-4 rtl:-scale-x-100" />
 export const G = () => <b className="rtl:[&_svg]:-scale-x-100"><ChevronLeftIcon /></b>
 export const H = [{ icon: ChevronLeftIcon }, { icon: PlusIcon }]
-export const I = () => <i className="hover:shadow-[inset_2px_0_0_red] -translate-x-4 origin-top-left" />
+export const I = () => <i className="hover:shadow-[inset_2px_0_0_red] -translate-x-4 origin-[0_0]" />
 export const J = () => <i className="rtl:rotate-90 tablet:-rotate-90 rotate-90" />
 export const K = () => <i className="shadow-[inset_-3px_0_0_red] rtl:shadow-[inset_3px_0_0_red] translate-x-2 rtl:-translate-x-2" />
-export const L = () => <i className="shadow-[1px_2px_3px_red] -translate-x-1/2 rtl:text-right" />
+export const L = () => <i className="shadow-[1px_2px_3px_red] start-1/2 -translate-x-1/2 rtl:text-right" />
+export const M = () => <i className="-translate-x-1/2" />
+export const N = () => <i className="origin-top-left hover:origin-right space-x-md cursor-e-resize" />
+export const O = () => <i className="start-0 tablet:-translate-x-1/2 rtl:tablet:translate-x-1/2 tablet:origin-[0_0] rtl:tablet:origin-top-right origin-top -translate-1/2" />
 `,
     expect: [
       "_selftest.tsx:2  [direction]  class cứng trái phải: pl-md (dùng ps-md)",
@@ -203,11 +206,16 @@ export const L = () => <i className="shadow-[1px_2px_3px_red] -translate-x-1/2 r
       "_selftest.tsx:9  [direction]  icon chỉ hướng truyền như component: ChevronLeftIcon",
       "_selftest.tsx:10  [direction]  class theo chiều ngang chưa có bản soi gương: hover:shadow-[inset_2px_0_0_red] (thêm rtl:shadow-[inset_-2px_0_0_red])",
       "_selftest.tsx:10  [direction]  class theo chiều ngang chưa có bản soi gương: -translate-x-4 (thêm rtl:translate-x-4)",
-      "_selftest.tsx:10  [direction]  class theo chiều ngang chưa có bản soi gương: origin-top-left (thêm rtl:origin-top-right)",
+      "_selftest.tsx:10  [direction]  class theo chiều ngang chưa có bản soi gương: origin-[0_0] (thêm rtl:origin-top-right)",
       "_selftest.tsx:11  [direction]  class theo chiều ngang chưa có bản soi gương: tablet:-rotate-90 (thêm rtl:rotate-90)",
       "_selftest.tsx:11  [direction]  class theo chiều ngang chưa có bản soi gương: rotate-90 (thêm rtl:-rotate-90)",
+      "_selftest.tsx:14  [direction]  class theo chiều ngang chưa có bản soi gương: -translate-x-1/2 (thêm rtl:translate-x-1/2)",
+      "_selftest.tsx:15  [direction]  origin-top-left: lệnh cài của shadcn đổi thành origin-top-start",
+      "_selftest.tsx:15  [direction]  hover:origin-right: lệnh cài của shadcn đổi thành origin-start",
+      "_selftest.tsx:15  [direction]  space-x-md: lệnh cài của shadcn thêm bản đảo",
+      "_selftest.tsx:15  [direction]  cursor-e-resize: lệnh cài của shadcn thêm bản đảo",
     ],
-    reject: ["_selftest.tsx:12  [direction]", "_selftest.tsx:13  [direction]", "_selftest.tsx:4  [direction]", "_selftest.tsx:5  [direction]", "_selftest.tsx:7  [direction]", "_selftest.tsx:8  [direction]", "KEEP thừa"],
+    reject: ["_selftest.tsx:12  [direction]", "_selftest.tsx:13  [direction]", "_selftest.tsx:16  [direction]", "_selftest.tsx:4  [direction]", "_selftest.tsx:5  [direction]", "_selftest.tsx:7  [direction]", "_selftest.tsx:8  [direction]", "KEEP thừa"],
   },
   {
     name: "registry-files: file phát hành chưa có trong registry.json",

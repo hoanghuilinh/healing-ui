@@ -589,7 +589,9 @@ export function BlogPostFeatured({
                 viewBox="0 0 201.9 141.289"
                 preserveAspectRatio="none"
                 focusable="false"
-                className="absolute top-[762px] left-[-42px] h-[199px] w-[287px] origin-top-left -rotate-[141deg] text-fg-primary"
+                // Trái là trái thật của hình: cả lớp đã lật một lần ở khung ngoài.
+                style={{ left: -42 }}
+                className="absolute top-[762px] h-[199px] w-[287px] origin-[0_0] -rotate-[141deg] text-fg-primary"
               >
                 <path d={ARROW} fill="currentColor" />
               </svg>

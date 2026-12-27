@@ -235,6 +235,13 @@ function NavigationMenuTrigger({
   )
 }
 
+// Panel mới trượt vào từ phía của mục vừa trỏ tới. Base UI báo trái, phải thật của màn hình nên không đổi theo chiều viết. Để ngoài cn():
+// dự án bật rtl trong components.json thì lệnh cài của shadcn đảo mọi translate-x viết trong className.
+const SLIDE = [
+  "data-starting-style:data-[activation-direction=left]:-translate-x-1/2 data-starting-style:data-[activation-direction=right]:translate-x-1/2",
+  "data-ending-style:data-[activation-direction=left]:translate-x-1/2 data-ending-style:data-[activation-direction=right]:-translate-x-1/2",
+]
+
 /** Nội dung panel của một mục (Figma Menu: đệm 8, các Nav menu item cách 2). */
 function NavigationMenuContent({
   className,
@@ -247,8 +254,7 @@ function NavigationMenuContent({
         className={cn(
           "flex w-max max-w-[calc(100vw-2rem)] flex-col gap-xxs p-md",
           "transition-[opacity,translate] duration-300 data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none",
-          "data-starting-style:data-[activation-direction=left]:-translate-x-1/2 data-starting-style:data-[activation-direction=right]:translate-x-1/2",
-          "data-ending-style:data-[activation-direction=left]:translate-x-1/2 data-ending-style:data-[activation-direction=right]:-translate-x-1/2",
+          SLIDE,
           className
         )}
         {...props}

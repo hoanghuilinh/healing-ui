@@ -204,7 +204,9 @@ function DragPreview({ at, children }: { at: PointerEvent; children: React.React
       dir={dir}
       aria-hidden="true"
       data-slot="tree-view-preview"
-      className="pointer-events-none fixed top-0 left-0 z-50 flex max-w-60 items-center gap-sm rounded-sm bg-primary px-md py-sm text-sm font-semibold text-primary shadow-lg ring ring-(--color-border-secondary-alt)"
+      className="pointer-events-none fixed top-0 z-50 flex max-w-60 items-center gap-sm rounded-sm bg-primary px-md py-sm text-sm font-semibold text-primary shadow-lg ring ring-(--color-border-secondary-alt)"
+      // Dịch theo con trỏ, tính từ mép trái màn hình ở cả hai chiều viết.
+      style={{ left: 0 }}
     >
       {children}
     </div>,

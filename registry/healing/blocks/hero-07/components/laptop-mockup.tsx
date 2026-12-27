@@ -32,12 +32,12 @@ export function LaptopMockup({
     >
       <div
         dir="ltr"
-        className="absolute top-0 left-0 h-[449px] w-[768px] origin-top-left scale-(--mockup-scale)"
+        className="absolute top-0 left-0 h-[449px] w-[768px] origin-[0_0] scale-(--mockup-scale)"
       >
         <div className="absolute top-0 left-[62px] h-[410px] w-[649px] rounded-t-[22px] bg-(--color-black) ring-2 ring-utility-neutral-300">
           <span className="absolute top-[7px] left-[321px] size-1 rounded-full bg-utility-neutral-700" />
           <div className="absolute top-[14px] left-[14px] h-[388px] w-[621px] overflow-hidden bg-primary">
-            <div className="h-[800px] w-[1200px] origin-top-left scale-[0.5175]">
+            <div className="h-[800px] w-[1200px] origin-[0_0] scale-[0.5175]">
               {screen}
             </div>
           </div>

@@ -185,7 +185,7 @@ function ColorHandle({
     <span
       data-slot="color-picker-handle"
       className={cn(
-        "absolute size-5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-(--color-white) p-xxs shadow-md forced-colors:outline-1 forced-colors:outline-[CanvasText] forced-colors:outline-solid",
+        "absolute size-5 -translate-1/2 rounded-full bg-(--color-white) p-xxs shadow-md forced-colors:outline-1 forced-colors:outline-[CanvasText] forced-colors:outline-solid",
         className
       )}
       {...props}

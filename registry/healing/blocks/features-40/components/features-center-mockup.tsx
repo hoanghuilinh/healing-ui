@@ -84,7 +84,7 @@ function DefaultMedia({ variant }: { variant: FeaturesCenterMockupVariant }) {
       <div className="absolute top-0 left-1/2 hidden h-[558px] w-[1240px] -translate-x-1/2 desktop:block">
         <ScreenPlain className="absolute start-[285px] top-0 w-[768px] [--mockup-scale:0.64]" />
         <div className="absolute start-[165px] top-8xl h-[497px] w-[244px]">
-          <IphoneMockup className="w-[314px] origin-top-left scale-[0.7771] desktop:w-[314px] rtl:origin-top-right">
+          <IphoneMockup className="w-[314px] origin-[0_0] scale-[0.7771] desktop:w-[314px] rtl:origin-top-right">
             <MockupDashboard />
           </IphoneMockup>
         </div>

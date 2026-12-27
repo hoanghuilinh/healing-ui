@@ -41,7 +41,7 @@ export async function measure(
     const KEEP =
       "[dir=ltr], .recharts-responsive-container, [data-slot=color-picker-area], [data-slot=color-picker-hue], [data-slot=color-picker-alpha], " +
       "[data-slot=gradient-picker-area], [data-slot=gradient-picker-bar], [data-slot=fill-view], [data-slot=donut-chart] .relative, " +
-      "[data-slot=file-type-icon], [data-slot=iphone-mockup]"
+      "[data-slot=file-type-icon]"
     const parts: Part[] = []
     const px = (value: string) =>
       Math.round((parseFloat(value) || 0) * 100) / 100

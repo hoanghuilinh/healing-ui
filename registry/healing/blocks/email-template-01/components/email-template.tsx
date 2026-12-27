@@ -391,7 +391,7 @@ function Body({ type }: { type: EmailTemplateType }) {
                 className="absolute h-[497px] w-[244px]"
                 style={{ insetInlineStart: pos.start, top: pos.top }}
               >
-                <IphoneMockup className="w-[314px] origin-top-left scale-[0.7771] desktop:w-[314px] rtl:origin-top-right">
+                <IphoneMockup className="w-[314px] origin-[0_0] scale-[0.7771] desktop:w-[314px] rtl:origin-top-right">
                   <MockupDashboard />
                 </IphoneMockup>
               </div>

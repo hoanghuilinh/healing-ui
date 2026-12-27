@@ -411,7 +411,7 @@ function CardStage({
             {shadow && shadow.at === index ? (
               <span
                 className={cn(
-                  "absolute top-0 left-0 h-[190px] w-[316px] origin-top-left rounded-2xl bg-(--color-neutral-900) blur-[32px]",
+                  "absolute top-0 left-0 h-[190px] w-[316px] origin-[0_0] rounded-2xl bg-(--color-neutral-900) blur-[32px]",
                   shadow.opacity
                 )}
                 style={{ transform: transform(shadow.card) }}
@@ -421,7 +421,7 @@ function CardStage({
               theme={card[0]}
               cardholder={card[3]}
               className={cn(
-                "absolute top-0 left-0 origin-top-left",
+                "absolute top-0 left-0 origin-[0_0]",
                 lift && "shadow-xs"
               )}
               style={{ transform: transform(card) }}

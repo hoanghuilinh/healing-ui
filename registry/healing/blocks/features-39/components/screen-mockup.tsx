@@ -33,7 +33,7 @@ export function ScreenMockup({
     >
       <div
         dir="ltr"
-        className="absolute top-0 left-0 h-[816px] w-[1216px] origin-top-left scale-(--mockup-scale) rounded-5xl bg-primary p-xs shadow-xl ring-1 ring-(--color-border-secondary-alt)"
+        className="absolute top-0 left-0 h-[816px] w-[1216px] origin-[0_0] scale-(--mockup-scale) rounded-5xl bg-primary p-xs shadow-xl ring-1 ring-(--color-border-secondary-alt)"
       >
         <div className="rounded-[28px] bg-primary p-xs shadow-[inset_0_0_4px_var(--color-alpha-black-10)]">
           <div className="h-[800px] w-[1200px] overflow-hidden rounded-4xl bg-utility-neutral-50 ring-2 ring-utility-neutral-200">
@@ -62,7 +62,7 @@ export function ScreenPlain({
     >
       <div
         dir="ltr"
-        className="absolute top-0 left-0 h-[800px] w-[1200px] origin-top-left scale-(--mockup-scale) overflow-hidden rounded-[16px] bg-primary shadow-3xl ring-1 ring-(--color-border-secondary)"
+        className="absolute top-0 left-0 h-[800px] w-[1200px] origin-[0_0] scale-(--mockup-scale) overflow-hidden rounded-[16px] bg-primary shadow-3xl ring-1 ring-(--color-border-secondary)"
       >
         {screen}
       </div>

@@ -27,6 +27,7 @@ async function open(page: Page, path = "/review/digits") {
 }
 
 async function paste(page: Page, text: string) {
+  await page.context().grantPermissions(["clipboard-read", "clipboard-write"])
   await page.evaluate((t) => navigator.clipboard.writeText(t), text)
   await page.keyboard.press("ControlOrMeta+v")
 }

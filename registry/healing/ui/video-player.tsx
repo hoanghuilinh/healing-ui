@@ -148,7 +148,7 @@ function VideoThumbnail({ address, width, onError }: { address: string; width: n
         src={src}
         draggable={false}
         onError={onError}
-        className={scale ? "absolute top-1/2 left-1/2 max-w-[none] origin-top-left" : "size-full object-cover"}
+        className={scale ? "absolute top-1/2 left-1/2 max-w-[none] origin-[0_0]" : "size-full object-cover"}
         style={scale ? { transform: `scale(${scale}) translate(${-x - w / 2}px, ${-y - h / 2}px)` } : undefined}
       />
     </span>

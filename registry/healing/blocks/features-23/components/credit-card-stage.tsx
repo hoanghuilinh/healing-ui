@@ -155,7 +155,7 @@ export function CreditCardStage({
             "--card-d": toCss(card.desktop, !card.shadow),
           } as React.CSSProperties
           const position =
-            "absolute top-0 left-0 origin-top-left [transform:var(--card-m)] desktop:[transform:var(--card-d)]"
+            "absolute top-0 left-0 origin-[0_0] [transform:var(--card-m)] desktop:[transform:var(--card-d)]"
           return card.shadow ? (
             <div
               key={i}
