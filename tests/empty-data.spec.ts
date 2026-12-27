@@ -394,8 +394,12 @@ test.describe("biểu đồ HTML và SVG", () => {
       exact: true,
     })
     const spare = await month.evaluate((el) => {
-      const clip = el.parentElement!.parentElement!.getBoundingClientRect()
-      return clip.right - el.getBoundingClientRect().right
+      let clip = el.parentElement!
+      while (getComputedStyle(clip).overflowX !== "clip")
+        clip = clip.parentElement!
+      return (
+        clip.getBoundingClientRect().right - el.getBoundingClientRect().right
+      )
     })
     expect(spare).toBeGreaterThanOrEqual(0)
   })

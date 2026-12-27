@@ -28,7 +28,7 @@ test("description list: cấu trúc, số đo, layout", async ({ page }) => {
   const j = lists.nth(1)
   const total = j.locator("[data-emphasis]")
   await expect(total.locator("dd")).toHaveCSS("font-weight", "600")
-  await expect(total.locator("dd")).toHaveCSS("text-align", "right")
+  await expect(total.locator("dd")).toHaveCSS("text-align", "end")
   await expect(total.locator("dt")).toHaveCSS("font-weight", "600")
 
   // Vertical: nhãn trên giá trị cách 2 px.
