@@ -9,6 +9,7 @@ import {
   TriangleWarningIcon,
 } from "@healing-icons/react"
 
+import { asWritten } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 import { Badge } from "@/registry/healing/ui/badge"
 import { Button } from "@/registry/healing/ui/button"
@@ -162,7 +163,7 @@ function ChartCard({
         {value != null && (
           <div className="flex flex-wrap items-center gap-x-md gap-y-xs">
             <span className="text-display-xs font-semibold text-primary">
-              {value}
+              {asWritten(value)}
             </span>
             {delta && (
               <Badge
@@ -175,7 +176,9 @@ function ChartCard({
               </Badge>
             )}
             {note && (
-              <span className="min-w-0 text-sm text-tertiary">{note}</span>
+              <span className="min-w-0 text-sm text-tertiary">
+                {asWritten(note)}
+              </span>
             )}
           </div>
         )}
@@ -253,7 +256,9 @@ function ChartCard({
           </div>
           {state === "default" && children}
         </div>
-        {footer && <div className="text-xs text-quaternary">{footer}</div>}
+        {footer && (
+          <div className="text-xs text-quaternary">{asWritten(footer)}</div>
+        )}
       </Card>
     </section>
   )

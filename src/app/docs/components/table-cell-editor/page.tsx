@@ -105,7 +105,7 @@ export function Team() {
       <TableHeader>
         <TableRow>
           <TableHead>Tên</TableHead>
-          <TableHead className="text-right">Đơn giá</TableHead>
+          <TableHead className="text-end">Đơn giá</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -118,7 +118,7 @@ export function Team() {
               onValueChange={(name) => update(person.id, { name })}
             />
             <TableCellInput
-              className="text-right tabular-nums"
+              className="text-end tabular-nums"
               value={person.rate}
               format={(rate) => money.format(Number(rate))}
               onValueChange={(rate) => update(person.id, { rate })}

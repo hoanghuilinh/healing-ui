@@ -241,7 +241,7 @@ export function ArticleQuote({
             : "gap-4xl py-md tablet:gap-5xl",
           !center &&
             bar &&
-            "border-l-2 border-(--color-fg-brand-primary-alt) pl-2xl tablet:pl-3xl"
+            "border-s-2 border-(--color-fg-brand-primary-alt) ps-2xl tablet:ps-3xl"
         )}
       >
         <blockquote className="text-display-xs font-medium text-primary italic">
@@ -495,7 +495,7 @@ export function BlogPostStory({
       <header className="flex flex-col gap-8xl py-8xl desktop:grid desktop:grid-cols-2 desktop:gap-0 desktop:py-0">
         <div className="flex desktop:order-last desktop:pt-10xl desktop:pb-8xl">
           <div className="w-full px-2xl tablet:px-3xl desktop:max-w-[576px]">
-            <div className="flex h-full flex-col gap-5xl desktop:justify-between desktop:gap-7xl desktop:pl-5xl">
+            <div className="flex h-full flex-col gap-5xl desktop:justify-between desktop:gap-7xl desktop:ps-5xl">
               <div className="flex flex-col gap-2xl tablet:gap-4xl">
                 <div className="flex flex-col gap-2xl">
                   <LocationIcon

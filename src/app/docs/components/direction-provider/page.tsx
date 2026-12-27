@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 
 import {
   ComparisonList,
@@ -49,7 +50,7 @@ const COMPOSITION = `DirectionProvider (direction)
 const COMPARE: readonly ComparisonItem[] = [
   [
     "direction-provider",
-    "báo hướng chữ cho hành vi (phím mũi tên, phía mở của lớp nổi); không đổi bố cục.",
+    "báo hướng chữ cho phím mũi tên, thao tác kéo và khung nổi; bố cục của trang theo thuộc tính dir của HTML.",
   ],
   [
     "tabs",
@@ -65,9 +66,17 @@ export default function DirectionProviderPage() {
       description={
         <p>
           Báo hướng chữ (trái sang phải hoặc phải sang trái) cho mọi component
-          bên trong, để phím mũi tên và phía mở của lớp nổi đúng với tiếng Ả
-          Rập, Do Thái. Bố cục vẫn theo thuộc tính dir của HTML: đặt cả hai cùng
-          giá trị. Không có hình Figma.
+          bên trong, để phím mũi tên, thao tác kéo và khung nổi đúng với tiếng Ả
+          Rập, Do Thái. Bố cục của trang theo thuộc tính dir của HTML: đặt cả
+          hai cùng giá trị. Cách làm cho cả ứng dụng, font và phần nào đổi chiều
+          ở trang{" "}
+          <Link
+            href="/docs/rtl"
+            className="text-brand-secondary underline underline-offset-2"
+          >
+            Right to left
+          </Link>
+          . Không có hình Figma.
         </p>
       }
       usage={CODE}
@@ -81,6 +90,11 @@ export default function DirectionProviderPage() {
           <li>
             Với rtl, mũi tên phải đi về mục trước (Tabs), giảm giá trị (Slider
             ngang): đúng như người dùng rtl mong đợi.
+          </li>
+          <li>
+            Menu, Popover, Dialog, Drawer nằm ở cuối thẻ body, ngoài vùng có
+            dir: chúng tự nhận chiều của provider gần nhất, không phải truyền
+            thêm.
           </li>
         </>
       }
@@ -103,9 +117,16 @@ export default function DirectionProviderPage() {
       ]}
       shadcnMap={DIRECTION_SHADCN_MAP}
       shadcnDiff={
-        <li>
-          Nhận cả direction (tên của Base UI) và dir (tên shadcn), mặc định ltr.
-        </li>
+        <>
+          <li>
+            Nhận cả direction (tên của Base UI) và dir (tên shadcn), mặc định
+            ltr.
+          </li>
+          <li>
+            Khung nổi tự nhận chiều của provider gần nhất. Tài liệu của shadcn
+            nhắc truyền dir cho từng khung nổi.
+          </li>
+        </>
       }
     />
   )

@@ -52,7 +52,7 @@ const ROOT = [
   ],
   [
     "locale",
-    "định dạng tên tháng, thứ, giờ (Intl)",
+    "tên tháng, thứ, giờ, chữ số (Intl); tháng luôn là dương lịch",
     "theo LabelsProvider, rồi en-US",
   ],
   [
@@ -62,7 +62,7 @@ const ROOT = [
   ],
   ["scrollToHour", "giờ cuộn tới khi mở week, day", "8"],
   ["aside", "cột phải day view desktop, dưới lịch nhỏ (chi tiết sự kiện)", ""],
-  ["weekStartsOn", "1 Thứ hai · 0 Chủ nhật", "1"],
+  ["weekStartsOn", "0 Chủ nhật · 1 Thứ hai · … · 6 Thứ bảy", "1"],
 ] as const
 const EVENT = [
   ["id · title · start", "bắt buộc", ""],

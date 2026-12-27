@@ -178,9 +178,14 @@ for (const dir of ["ltr", "rtl"]) {
   }) => {
     const root = box(page, `tabs ${dir}`)
     const list = root.getByRole("tablist")
+    // Tên nút theo phía mà hàng cuộn tới, nên đổi chỗ cho nhau khi trang viết từ phải sang trái.
+    const [start, end] =
+      dir === "ltr"
+        ? ["Scroll left", "Scroll right"]
+        : ["Scroll right", "Scroll left"]
     const buttons = {
-      back: root.getByRole("button", { name: "Scroll left" }),
-      next: root.getByRole("button", { name: "Scroll right" }),
+      back: root.getByRole("button", { name: start }),
+      next: root.getByRole("button", { name: end }),
     }
     await expect(buttons.back).toBeDisabled()
     await buttons.next.click()

@@ -2,6 +2,8 @@
 
 import * as React from "react"
 
+import { withLocaleDigits } from "@/registry/healing/lib/digits"
+
 // Chữ có sẵn trong component: tên nút chỉ có icon, câu cho trình đọc màn hình, trạng thái trống.
 // Mặc định là tiếng Anh, viết ngay đầu mỗi component. Đổi ngôn ngữ cho cả ứng dụng ở một nơi (app/layout.tsx):
 //   <LabelsProvider locale="vi-VN" labels={LABELS_VI}>{children}</LabelsProvider>
@@ -77,5 +79,10 @@ function LabelText({ component, name, args = [], children }: LabelTextProps) {
   return typeof shared === "string" ? shared : children
 }
 
-export { LabelsProvider, LabelText, useLabels, useLocale }
+/** Số của một component chạy ở Server Component, nơi không gọi được useLocale: 99+ thành ٩٩+ khi LabelsProvider đặt "ar-EG". */
+function LabelDigits({ children }: { children: string | number }) {
+  return withLocaleDigits(String(children), useLocale())
+}
+
+export { LabelDigits, LabelsProvider, LabelText, useLabels, useLocale }
 export type { LabelPack, LabelsProviderProps, LabelTextProps }

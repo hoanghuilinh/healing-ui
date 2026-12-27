@@ -309,7 +309,7 @@ files["dimension.css"] =
     overflow-wrap: break-word;
   }
 }
-${touchText()}`
+${touchText()}${typedNumbers()}`
 }
 
 /**
@@ -339,6 +339,38 @@ function touchText() {
       --line-height-text-sm: ${leading};
       font-size: max(16px, 1em);
       line-height: max(${leading}, 1lh);
+    }
+  }
+}
+`
+}
+
+/**
+ * Ở trang viết từ phải sang trái, ô nhập đảo dấu và các cụm số: gõ -5 thấy "5-", gõ số thẻ thấy bốn cụm ngược thứ tự, gõ tới dấu @ của
+ * email thấy "@olivia". plaintext cho chữ trong ô tự chọn chiều theo chữ cái đầu tiên, không có chữ cái thì từ trái sang phải; chữ vẫn
+ * đứng ở đầu ô như các ô khác. Số điện thoại thì chuẩn HTML đã cho viết từ trái sang phải và canh trái, Safari cũ chưa làm nên ghi lại.
+ */
+function typedNumbers() {
+  const typed = [
+    '[type="number"]',
+    '[type="email"]',
+    '[type="url"]',
+    '[inputmode="numeric"]',
+    '[inputmode="decimal"]',
+  ]
+  return `
+/* Trang viết từ phải sang trái: số, email, đường dẫn gõ vào ô vẫn hiện đúng thứ tự đã gõ. */
+@layer base {
+  input[type="tel"]:not([dir]) {
+    direction: ltr;
+  }
+  input:where(${typed.join(", ")}) {
+    @variant rtl {
+      text-align: right;
+      &,
+      &::placeholder {
+        unicode-bidi: plaintext;
+      }
     }
   }
 }
@@ -734,8 +766,25 @@ function variants() {
     states
       .map(([name, where]) => `@custom-variant data-${name} {\n${where.map((s) => `  &:where(${s})`).join(",\n")} {\n    @slot;\n  }\n}\n`)
       .join("\n") +
-    `\n/* Tối: class .dark (next-themes) hoặc data-theme="dark" trên một khung con. */\n@custom-variant dark (&:is(.dark *, [data-theme="dark"] *));\n\n`
+    `\n/* Tối: class .dark (next-themes) hoặc data-theme="dark" trên một khung con. */\n@custom-variant dark (&:is(.dark *, [data-theme="dark"] *));\n\n` +
+    rtlVariant()
   )
+}
+
+/**
+ * rtl: của Tailwind áp cả vào khung dir="ltr" nằm trong trang viết từ phải sang trái (khối mã, biểu đồ, trình phát video), vì bộ
+ * chọn [dir="rtl"] * không biết khung ở giữa. :dir(rtl) thì đúng, nhưng khi dựng cho trình duyệt cũ hơn Chrome 120 nó bị đổi thành
+ * :lang(ar), :lang(he)…, cũng không biết dir. Nên bớt ra phần nằm trong khung trái sang phải; khung phải sang trái nằm trong khung đó
+ * (tooltip trong biểu đồ) thì lại tính vào.
+ */
+function rtlVariant() {
+  const inside = (...dirs: string[]) => {
+    const path = dirs.map((dir) => `[dir="${dir}"]`).join(" ")
+    return `${path}, ${path} *`
+  }
+  const rtl = `:where(:dir(rtl), ${inside("rtl")})`
+  const ltr = `:where(${inside("rtl", "ltr")}):not(:where(${inside("rtl", "ltr", "rtl")}))`
+  return `/* Viết từ phải sang trái: theo dir gần nhất, nên khung dir="ltr" (khối mã, biểu đồ) trong trang tiếng Ả Rập không bị lật. */\n@custom-variant rtl (&${rtl}:not(${ltr}));\n\n`
 }
 
 /**
@@ -870,11 +919,11 @@ writeFileSync(
 const list = (xs: string[]) => JSON.stringify(xs)
 writeFileSync(
   CN_OUT,
-  `// Sinh bởi pnpm tokens:build. Không sửa tay.
+  `import { createCn } from "cn/config"
+
+// Sinh bởi pnpm tokens:build. Không sửa tay.
 // cn mặc định chỉ biết thang của Tailwind; đây khai báo tên token Healing để cn("p-xs", "p-md") còn "p-md",
 // cn("shadow-xs-skeuomorphic", "shadow-none") còn "shadow-none".
-import { createCn } from "cn/config"
-
 export const TOKEN_SPACING = ${list(spacingNames.map((s) => s.replace("--spacing-", "")))} as const
 export const TOKEN_RADIUS = ${list(radiusNames.map((s) => s.replace("--radius-", "")))} as const
 export const TOKEN_TEXT = ${list(textNames)} as const

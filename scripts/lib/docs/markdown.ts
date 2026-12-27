@@ -133,6 +133,12 @@ class Page {
       this.sections.set(String(id), text)
       return made(text)
     }
+    // Chạy ở trình duyệt vì có nút đổi chiều, nhưng tiêu đề là chữ của trang.
+    if (part === "ExamplesSection")
+      return [
+        { ...node, type: "h2", props: { children: node.props.title } },
+        ...(await this.open(node.props.children)),
+      ]
     // Trạng thái chỉ đáng nói khi component chưa xong.
     if (nameOf(node) === "Badge" && node.props.children === "Stable") return []
     if (part === "TypeSample")

@@ -119,3 +119,7 @@ Làm cùng block sidebar-01 đến 06. Đo từng phần của sáu `type`, cả
 - Bản floating: thẻ luôn rộng 276 (280 trừ 4 lùi mép trái). Figma vẽ 276 khi cột phụ đóng nhưng 280 khi cột mở và ở type workspace; làm theo thì thẻ giật 4 px mỗi lần mở cột.
 - Menu tài khoản không vẽ phím tắt (Figma ghi ⇧⌘P, ⌘,): block chưa có phím đó, vẽ ra mà bấm không chạy thì sai.
 - Vạch báo còn mục khuất, và danh sách giữ ít nhất 160: Figma vẽ hình tĩnh nên không có.
+
+## Trang viết từ phải sang trái (27/12/2026, Claude tự duyệt theo A13)
+
+- Ngăn kéo trên điện thoại mở từ đầu dòng (`inline-start`); tooltip của thanh thu gọn mở về phía nội dung (`inline-end`). `data-side` của tooltip nay là `inline-end` thay cho `right`.

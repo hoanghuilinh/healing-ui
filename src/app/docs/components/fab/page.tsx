@@ -20,7 +20,7 @@ const PROPS = [
 const CODE = `import { PencilIcon } from "@healing-icons/react"
 import { Fab } from "@/components/ui/fab"
 
-<Fab className="fixed right-4xl bottom-4xl" icon={<PencilIcon />}>
+<Fab className="fixed end-4xl bottom-4xl" icon={<PencilIcon />}>
   Soạn thư
 </Fab>`
 

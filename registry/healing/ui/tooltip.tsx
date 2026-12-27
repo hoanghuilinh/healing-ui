@@ -4,6 +4,8 @@ import * as React from "react"
 import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip"
 import { cva, type VariantProps } from "class-variance-authority"
 
+import { asWritten } from "@/registry/healing/lib/inline-text"
+import { usePortalDir } from "@/registry/healing/lib/rtl"
 import { cn } from "@/registry/healing/lib/utils"
 import { Kbd } from "@/registry/healing/ui/kbd"
 
@@ -57,9 +59,9 @@ const ARROW = [
   "data-[side=top]:-bottom-1.5",
   "data-[side=bottom]:-top-1.5 data-[side=bottom]:rotate-180",
   "data-[side=left]:-right-[9px] data-[side=left]:-rotate-90",
-  "data-[side=inline-start]:-right-[9px] data-[side=inline-start]:-rotate-90",
+  "data-[side=inline-start]:-end-[9px] data-[side=inline-start]:-rotate-90 rtl:data-[side=inline-start]:rotate-90",
   "data-[side=right]:-left-[9px] data-[side=right]:rotate-90",
-  "data-[side=inline-end]:-left-[9px] data-[side=inline-end]:rotate-90",
+  "data-[side=inline-end]:-start-[9px] data-[side=inline-end]:rotate-90 rtl:data-[side=inline-end]:-rotate-90",
 ]
 
 function TooltipArrow({ variant }: { variant: TooltipVariant }) {
@@ -109,10 +111,11 @@ function TooltipContent({
   children,
   ...props
 }: TooltipContentProps) {
-  const label =
+  const dir = usePortalDir()
+  const content =
     shortcut != null ? (
       <span data-slot="tooltip-label" className="flex items-center gap-md">
-        <span className="min-w-0 flex-1">{children}</span>
+        <span className="min-w-0 flex-1">{asWritten(children)}</span>
         {/* Chip Figma: cao 18, viền 1 px cùng màu chữ, padding 4; -1 px trên dưới để dòng nhãn giữ cao 16 như Figma. */}
         <Kbd
           data-slot="tooltip-shortcut"
@@ -122,10 +125,10 @@ function TooltipContent({
         </Kbd>
       </span>
     ) : (
-      children
+      asWritten(children)
     )
   return (
-    <TooltipPrimitive.Portal container={container}>
+    <TooltipPrimitive.Portal dir={dir} container={container}>
       <TooltipPrimitive.Positioner
         align={align}
         alignOffset={alignOffset}
@@ -140,13 +143,13 @@ function TooltipContent({
           className={cn(tooltipContentVariants({ variant }), description != null && "w-80 py-xl", className)}
           {...props}
         >
-          {label}
+          {content}
           {description != null ? (
             <span
               data-slot="tooltip-description"
               className={cn("font-medium", variant === "stroke" && "text-tertiary")}
             >
-              {description}
+              {asWritten(description)}
             </span>
           ) : null}
           {arrow ? <TooltipArrow variant={variant} /> : null}

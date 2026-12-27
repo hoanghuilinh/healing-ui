@@ -72,7 +72,7 @@ export default function AspectRatioPage() {
                     <img src="/examples/landscape.svg" alt="" />
                   </AspectRatio>
                   <figcaption className="text-sm text-tertiary">
-                    {label} ({name})
+                    <bdi>{label}</bdi> ({name})
                   </figcaption>
                 </figure>
               ))}

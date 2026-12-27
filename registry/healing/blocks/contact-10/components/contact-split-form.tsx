@@ -151,7 +151,8 @@ export function ContactServicesForm({ className }: { className?: string }) {
         </Field>
         <Field>
           <FieldLabel htmlFor={`${id}-phone`}>Phone number</FieldLabel>
-          <InputGroup size="lg">
+          {/* Số điện thoại đọc từ trái sang phải ở mọi ngôn ngữ, mã nước đứng trước số. */}
+          <InputGroup dir="ltr" size="lg">
             <InputGroupAddon>
               <Select
                 size="lg"

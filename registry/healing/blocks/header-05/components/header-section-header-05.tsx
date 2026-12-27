@@ -113,7 +113,7 @@ function Actions({
   if (actions === "email-capture") {
     return (
       <form
-        className="flex w-full flex-col gap-2xl text-left tablet:w-[448px] tablet:flex-row tablet:items-start"
+        className="flex w-full flex-col gap-2xl text-start tablet:w-[448px] tablet:flex-row tablet:items-start"
         onSubmit={(event) => event.preventDefault()}
       >
         <Field className="flex-1">
@@ -151,7 +151,7 @@ function Actions({
     return (
       <form
         role="search"
-        className={cn("w-full tablet:w-[320px]", center && "text-left")}
+        className={cn("w-full tablet:w-[320px]", center && "text-start")}
         onSubmit={(event) => event.preventDefault()}
       >
         <InputGroup size="lg">

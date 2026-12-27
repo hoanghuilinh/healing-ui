@@ -76,7 +76,10 @@ import {
     status="read"
     actions={
       <MessageActions aria-label="Thao tác với tin">
-        <MessageAction icon={<ArrowTurnLeftIcon />} accessibleLabel="Trả lời" />
+        <MessageAction
+          icon={<ArrowTurnLeftIcon className="rtl:-scale-x-100" />}
+          accessibleLabel="Trả lời"
+        />
       </MessageActions>
     }
   >
@@ -115,7 +118,7 @@ function Actions() {
   return (
     <MessageActions aria-label="Thao tác với tin">
       <MessageAction icon={<FacePlusIcon />} accessibleLabel="Thêm cảm xúc" />
-      <MessageAction icon={<ArrowTurnLeftIcon />} accessibleLabel="Trả lời" />
+      <MessageAction icon={<ArrowTurnLeftIcon className="rtl:-scale-x-100" />} accessibleLabel="Trả lời" />
       <MessageAction icon={<CopyIcon />} accessibleLabel="Sao chép" />
       <MessageAction icon={<DotsIcon />} accessibleLabel="Thêm" />
     </MessageActions>
@@ -143,6 +146,7 @@ export default function MessagePage() {
           <li>MessageActions hiện khi rê chuột, khi Tab vào trong tin, và khi chạm vào tin; chạm lần nữa hoặc chạm chỗ khác thì ẩn. Link, nút, ô nhập trong tin vẫn làm việc của nó. Mỗi nút có tên.</li>
           <li>Cụm thao tác là role=&quot;toolbar&quot;: Tab vào nút đầu, ← → đi giữa các nút (hết hàng thì quay vòng), Home, End tới hai đầu, Tab lần nữa là sang tin kế.</li>
           <li>Đang soạn (typing) là role=&quot;status&quot; tên &quot;Typing&quot;; ba chấm ngừng nháy khi bật giảm chuyển động.</li>
+          <li>Tên người gửi, câu trong tin và câu trích đọc theo ngôn ngữ của chính nó: tin tiếng Ả Rập, Do Thái trong trang tiếng Việt vẫn từ phải sang trái.</li>
         </>
       }
       comparison={<ComparisonList current="message" items={COMPARE} />}

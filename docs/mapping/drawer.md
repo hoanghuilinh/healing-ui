@@ -138,3 +138,8 @@ Figma không thêm biến thể cho nấc: nấc nào cũng là Bottom sheet, h�
 - Không có lớp phủ thì sheet cùng màu với trang: kẻ mép trên `border-secondary_alt`.
 - Sửa kèm (lỗi có từ trước): kéo ngăn ngược hướng đóng thì ngăn nhích theo tay vài px (Base UI), mép màn hình hở ra trang phía sau. Nay nền ngăn nối dài thêm 32 ra ngoài mép.
 - Chưa thử: Safari, điện thoại thật (bàn phím ảo mới giả lập trong Chromium).
+
+## Mở theo chiều đọc (27/12/2026, Claude tự duyệt theo A13)
+
+- `side` thêm `inline-start`, `inline-end`; mặc định đổi từ `right` sang `inline-end`. Trang trái sang phải không đổi gì. `left`, `right` là cạnh thật như Base UI và shadcn.
+- `data-side` trên khung luôn là cạnh thật (`left`, `right`, `top`, `bottom`), nên CSS chọn theo `data-[side=…]` không phải đổi.

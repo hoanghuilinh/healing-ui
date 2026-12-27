@@ -62,3 +62,7 @@ Soft giống hệt Badge soft (không viền), dùng lại bảng màu trong `ba
 ## Không cần sửa Figma
 
 Không có mục `FIGMA_FEEDBACK` cho Count badge. Bước 4 xong: code, trang docs `/docs/count-badge`, test hành vi (kích thước, 99+, ring, màu), so ảnh.
+
+## Chữ số theo ngôn ngữ (27/12/2026, Claude tự duyệt theo A13)
+
+- Số viết bằng chữ số của `LabelsProvider` (ar-EG: ٥, ٩٩+). "99+" giữ thứ tự như đã viết ở trang rtl; mẫu `atLeast` của CLDR cho tiếng Ba Tư cũng viết như vậy. `CountBadge` vẫn là Server Component: phần đổi chữ số là `LabelDigits`, một component con chạy ở trình duyệt.

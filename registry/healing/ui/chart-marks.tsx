@@ -3,6 +3,8 @@
 import * as React from "react"
 import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip"
 
+import { asWritten } from "@/registry/healing/lib/inline-text"
+import { flowKey, usePortalDir } from "@/registry/healing/lib/rtl"
 import { cn } from "@/registry/healing/lib/utils"
 import {
   ChartTooltipFrame,
@@ -74,6 +76,7 @@ function ChartMarks({
   ref,
   ...props
 }: ChartMarksProps) {
+  const dir = usePortalDir()
   const root = React.useRef<HTMLDivElement>(null)
   React.useImperativeHandle(ref, () => root.current!, [])
   const [active, setActive] = React.useState<Active | null>(null)
@@ -153,7 +156,7 @@ function ChartMarks({
       ArrowLeft: -step.right,
       ArrowDown: step.down,
       ArrowUp: -step.down,
-    }[event.key]
+    }[flowKey(event)]
     if (by == null && event.key !== "Home" && event.key !== "End") return
     event.preventDefault()
     const list = marks.filter((item) => shown(root.current, item))
@@ -232,7 +235,7 @@ function ChartMarks({
       </span>
       {mark && (
         <TooltipPrimitive.Root open disableHoverablePopup>
-          <TooltipPrimitive.Portal>
+          <TooltipPrimitive.Portal dir={dir}>
             <TooltipPrimitive.Positioner
               anchor={anchor}
               side={follow ? "right" : "top"}
@@ -253,7 +256,7 @@ function ChartMarks({
                     data-slot="chart-tooltip"
                     className="max-w-80 rounded-md bg-inverse-solid px-xl py-md text-xs font-semibold text-primary-on-inverse shadow-lg"
                   >
-                    {mark.heading}
+                    {asWritten(mark.heading)}
                   </div>
                 )}
               </TooltipPrimitive.Popup>

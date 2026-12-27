@@ -151,7 +151,7 @@ function BlogPostCard({ post }: { post: BlogPost }) {
               <p className="font-semibold">{post.author}</p>
               <time dateTime={post.dateTime}>{post.date}</time>
             </div>
-            <p className="text-right font-semibold">{post.category}</p>
+            <p className="text-end font-semibold">{post.category}</p>
           </div>
         </div>
       </div>
@@ -164,7 +164,7 @@ function BlogPostCard({ post }: { post: BlogPost }) {
           href={post.href}
           size="md"
           className="self-start"
-          iconTrailing={<ArrowUpRightIcon />}
+          iconTrailing={<ArrowUpRightIcon className="rtl:-scale-x-100" />}
         >
           Read post<span className="sr-only">: {post.title}</span>
         </Link>
@@ -181,7 +181,7 @@ function PostArrows() {
   const { canPrevious, canNext, scrollPrevious, scrollNext, labels } =
     useCarousel()
   return (
-    <div className="flex gap-2xl pl-(--inset) tablet:gap-5xl">
+    <div className="flex gap-2xl ps-(--inset) tablet:gap-5xl">
       <button
         type="button"
         aria-label={labels.previous}
@@ -189,7 +189,7 @@ function PostArrows() {
         onClick={() => canPrevious && scrollPrevious()}
         className={ARROW}
       >
-        <ArrowLeftIcon aria-hidden />
+        <ArrowLeftIcon className="rtl:-scale-x-100" aria-hidden />
       </button>
       <button
         type="button"
@@ -198,7 +198,7 @@ function PostArrows() {
         onClick={() => canNext && scrollNext()}
         className={ARROW}
       >
-        <ArrowRightIcon aria-hidden />
+        <ArrowRightIcon className="rtl:-scale-x-100" aria-hidden />
       </button>
     </div>
   )
@@ -259,7 +259,7 @@ export function BlogSectionCarousel({
       <div className="flex flex-col gap-7xl">
         <Carousel
           aria-label="Blog posts"
-          className="gap-y-5xl [--inset:max(16px,calc((100%_-_1280px)/2_+_16px))] tablet:[--inset:max(20px,calc((100%_-_1280px)/2_+_20px))] [&_[data-slot=carousel-content]]:-my-xs [&_[data-slot=carousel-content]]:scroll-pl-(--inset) [&_[data-slot=carousel-content]]:rounded-none [&_[data-slot=carousel-content]]:bg-transparent [&_[data-slot=carousel-content]]:py-xs"
+          className="gap-y-5xl [--inset:max(16px,calc((100%_-_1280px)/2_+_16px))] tablet:[--inset:max(20px,calc((100%_-_1280px)/2_+_20px))] [&_[data-slot=carousel-content]]:-my-xs [&_[data-slot=carousel-content]]:scroll-ps-(--inset) [&_[data-slot=carousel-content]]:rounded-none [&_[data-slot=carousel-content]]:bg-transparent [&_[data-slot=carousel-content]]:py-xs"
         >
           <CarouselContent className="gap-3xl px-(--inset) tablet:gap-5xl">
             {posts.map((p) => (

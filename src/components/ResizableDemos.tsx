@@ -62,7 +62,7 @@ export function HandbookPanels() {
         collapsible
         collapsed={collapsed}
         onCollapsedChange={setCollapsed}
-        className="py-md pl-md"
+        className="py-md ps-md"
       >
         <TreeView
           aria-label="Mục lục sổ tay"
@@ -80,17 +80,23 @@ export function HandbookPanels() {
         </TreeView>
       </ResizablePanel>
       <ResizableHandle aria-label="Đổi rộng mục lục" />
-      <ResizablePanel id="page" minSize="200px" className="py-md pr-xl">
+      <ResizablePanel id="page" minSize="200px" className="py-md pe-xl">
         <div className="flex flex-col gap-md">
           <ButtonUtility
             size="xs"
             hierarchy="tertiary"
-            className="-ml-sm"
+            className="-ms-sm"
             icon={
               collapsed ? (
-                <SidebarLeftShowIcon aria-hidden="true" />
+                <SidebarLeftShowIcon
+                  className="rtl:-scale-x-100"
+                  aria-hidden="true"
+                />
               ) : (
-                <SidebarLeftHideIcon aria-hidden="true" />
+                <SidebarLeftHideIcon
+                  className="rtl:-scale-x-100"
+                  aria-hidden="true"
+                />
               )
             }
             accessibleLabel={collapsed ? "Hiện mục lục" : "Ẩn mục lục"}

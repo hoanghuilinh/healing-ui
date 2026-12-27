@@ -66,10 +66,10 @@ export function CtaIphones({
           </div>
         </div>
         <div className="relative -mx-2xl h-[360px] overflow-hidden bg-tertiary tablet:-mx-3xl desktop:mx-0 desktop:h-[512px] desktop:w-[588px]">
-          <IphoneMockup className="absolute top-[56px] left-[16px] w-[268px] desktop:top-[112px] desktop:left-[48px] desktop:w-[314px]">
+          <IphoneMockup className="absolute start-[16px] top-[56px] w-[268px] desktop:start-[48px] desktop:top-[112px] desktop:w-[314px]">
             {backScreen}
           </IphoneMockup>
-          <IphoneMockup className="absolute top-[24px] left-[109px] w-[268px] desktop:top-[48px] desktop:left-[226px] desktop:w-[314px]">
+          <IphoneMockup className="absolute start-[109px] top-[24px] w-[268px] desktop:start-[226px] desktop:top-[48px] desktop:w-[314px]">
             {screen}
           </IphoneMockup>
         </div>

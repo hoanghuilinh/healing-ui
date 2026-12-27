@@ -1,5 +1,3 @@
-// Tệp vừa chọn hoặc dán vào ô soạn tin. url là blob URL của trình duyệt: khi nối máy chủ, tải tệp lên rồi thay bằng địa chỉ thật.
-
 export type PickedFile = {
   name: string
   size: string
@@ -20,6 +18,7 @@ function kindOf(type: string): PickedFile["kind"] {
   return "file"
 }
 
+// Tệp vừa chọn hoặc dán vào ô soạn tin. url là blob URL của trình duyệt: khi nối máy chủ, tải tệp lên rồi thay bằng địa chỉ thật.
 export function pickFiles(files: Iterable<File>): PickedFile[] {
   return Array.from(files, (file) => ({
     name: file.name,

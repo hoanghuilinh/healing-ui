@@ -35,3 +35,8 @@
 ## So lại với shadcn (26/12/2026, Claude tự duyệt theo A13)
 
 Từ tháng 10/2026 shadcn không còn Conversation, MessageBranch, MessageAction: mẫu Message, Chat của AI Elements ghép từ Message, Bubble, Button, Message scroller. Các tên cũ là của AI SDK Elements (sắp ngừng). Healing giữ component có sẵn theo Figma; bảng trong trang docs đã đổi cột shadcn sang tên hiện tại.
+
+## Đọc theo ngôn ngữ của câu trả lời (27/12/2026, Claude tự duyệt theo A13)
+
+- Chữ truyền thẳng vào mang `dir="auto"` và `unicode-bidi: plaintext`, nên mỗi đoạn trong một câu trả lời có thể một chiều. Lý do và giới hạn ở `message.md`.
+- Block `assistant-01` đặt `dir="auto"` ở từng đoạn `<p>`, vì đó là phần tử của nơi dùng.

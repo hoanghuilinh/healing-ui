@@ -397,7 +397,10 @@ function FeaturedPosts({ mobile }: { mobile: boolean }) {
           </ul>
         </div>
         <div className={cn(mobile && "px-xl")}>
-          <Link href="#blog" iconTrailing={<ChevronRightIcon />}>
+          <Link
+            href="#blog"
+            iconTrailing={<ChevronRightIcon className="rtl:-scale-x-100" />}
+          >
             All blog posts
           </Link>
         </div>

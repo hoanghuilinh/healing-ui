@@ -1,6 +1,7 @@
 import * as React from "react"
 import { cva } from "class-variance-authority"
 
+import { asWritten } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Label theo Figma .Label 17224:2793 (docs/mapping/label.md).
@@ -92,7 +93,7 @@ function Label({
     >
       {/* Dấu * đi liền sau chữ cuối, kể cả khi nhãn dài xuống dòng. */}
       <span className="min-w-0">
-        <span>{children}</span>
+        <span>{asWritten(children)}</span>
         {required && (
           <span
             data-slot="label-required"
@@ -105,7 +106,7 @@ function Label({
       </span>
       {subtext != null && subtext !== false && (
         <span data-slot="label-subtext" className={cn("max-w-full font-normal", SUBTEXT[surface])}>
-          {subtext}
+          {asWritten(subtext)}
         </span>
       )}
       {badge}

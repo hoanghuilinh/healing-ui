@@ -57,7 +57,8 @@ export function ChartCard({ className }: { className?: string }) {
       <p className="text-sm font-semibold text-primary desktop:text-lg">
         Users over time
       </p>
-      <div className="flex min-h-0 flex-1 flex-col gap-md pt-md">
+      {/* Biểu đồ có trục đọc từ trái sang phải ở mọi trang: nhãn tháng phải đứng đúng dưới đường vẽ. */}
+      <div dir="ltr" className="flex min-h-0 flex-1 flex-col gap-md pt-md">
         <div className="flex min-h-0 flex-1 gap-md">
           <div className="flex w-[34px] flex-col justify-between text-end text-xs text-quaternary">
             {TICKS.map((t) => (

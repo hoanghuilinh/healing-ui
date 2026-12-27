@@ -64,7 +64,7 @@ function BlogPostCard({ post }: { post: BlogPost }) {
               >
                 {post.title}
               </a>
-              <ArrowUpRightIcon aria-hidden="true" className="mt-xs size-5 shrink-0 text-fg-quaternary group-hover/post:text-fg-quaternary-hover" />
+              <ArrowUpRightIcon aria-hidden="true" className="mt-xs size-5 shrink-0 text-fg-quaternary group-hover/post:text-fg-quaternary-hover rtl:-scale-x-100" />
             </h3>
             <p className="line-clamp-2 text-md text-tertiary">{post.excerpt}</p>
           </div>

@@ -8,8 +8,9 @@ import { CheckIcon, ChevronDownIcon } from "@healing-icons/react"
 import { cva } from "class-variance-authority"
 
 import { FieldOwner } from "@/registry/healing/lib/field-scope"
-import { SHARE_ROW } from "@/registry/healing/lib/inline-text"
-import { useLabels } from "@/registry/healing/lib/labels"
+import { localeDigits } from "@/registry/healing/lib/digits"
+import { asWritten, SHARE_ROW } from "@/registry/healing/lib/inline-text"
+import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { smoothScroll } from "@/registry/healing/lib/media-query"
 import { cn } from "@/registry/healing/lib/utils"
 import { Badge } from "@/registry/healing/ui/badge"
@@ -126,6 +127,7 @@ type ChipProps = Omit<TogglePrimitive.Props, "className" | "type"> & {
  */
 function Chip({ className, size, type, icon, avatar, showCheck = true, count, children, ...props }: ChipProps) {
   const group = React.useContext(ChipGroupContext)
+  const locale = useLocale()
   const s = size ?? group.size ?? "xs"
   const t = type ?? group.type ?? "gray"
   return (
@@ -153,10 +155,10 @@ function Chip({ className, size, type, icon, avatar, showCheck = true, count, ch
           )}
         </>
       )}
-      <span className="min-w-0 truncate">{children}</span>
+      <span className="min-w-0 truncate">{asWritten(children)}</span>
       {count != null && (
         <Badge data-slot="chip-count" size="sm" type="soft" color="gray">
-          {count}
+          {typeof count === "number" ? <span suppressHydrationWarning>{localeDigits(count, locale)}</span> : count}
         </Badge>
       )}
     </TogglePrimitive>
@@ -294,7 +296,7 @@ function SuggestionChip({ className, size, type, icon, children, ...props }: Sug
           {icon}
         </span>
       )}
-      <span className="min-w-0 truncate">{children}</span>
+      <span className="min-w-0 truncate">{asWritten(children)}</span>
     </ButtonRoot>
   )
 }
@@ -350,6 +352,7 @@ function DropdownChip({
   ...props
 }: DropdownChipProps) {
   const labels = useLabels("chip", LABELS)
+  const locale = useLocale()
   const group = React.useContext(ChipGroupContext)
   const s = size ?? group.size ?? "xs"
   const on = selected ?? (value != null || (count != null && count > 0))
@@ -386,15 +389,17 @@ function DropdownChip({
             {icon}
           </span>
         )}
-        <span className={cn(SHARE_ROW, "truncate font-medium text-secondary group-data-disabled/chip:text-disabled")}>{label}</span>
+        <span className={cn(SHARE_ROW, "truncate font-medium text-secondary group-data-disabled/chip:text-disabled")}>
+          {asWritten(label)}
+        </span>
         {value != null && (
           <span className={cn(SHARE_ROW, "truncate font-semibold text-brand-secondary group-data-disabled/chip:text-disabled")}>
-            {value}
+            {asWritten(value)}
           </span>
         )}
         {count != null && count > 0 && (
           <Badge data-slot="chip-count" size="sm" type="strong" color="brand">
-            {count}
+            <span suppressHydrationWarning>{localeDigits(count, locale)}</span>
           </Badge>
         )}
         {!clear && (

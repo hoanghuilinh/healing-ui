@@ -152,7 +152,7 @@ export default function InputGroupPage() {
               </Row>
               <Row>
                 <Label htmlFor="ic-card">Số thẻ</Label>
-                <InputGroup>
+                <InputGroup dir="ltr">
                   <InputGroupAddon>
                     <CreditCardIcon />
                   </InputGroupAddon>
@@ -175,7 +175,7 @@ export default function InputGroupPage() {
             <div className="flex flex-col gap-xl">
               <Row>
                 <Label htmlFor="tx-url">Website</Label>
-                <InputGroup>
+                <InputGroup dir="ltr">
                   <InputGroupAddon variant="segment">
                     <InputGroupText>https://</InputGroupText>
                   </InputGroupAddon>
@@ -193,7 +193,7 @@ export default function InputGroupPage() {
               </Row>
               <Row>
                 <Label htmlFor="tx-user">Tên người dùng</Label>
-                <InputGroup>
+                <InputGroup dir="ltr">
                   <InputGroupAddon>
                     <InputGroupText>@</InputGroupText>
                   </InputGroupAddon>
@@ -218,7 +218,7 @@ export default function InputGroupPage() {
                 <Label htmlFor="bt-invite">Mời thành viên</Label>
                 <InputGroup>
                   <InputGroupInput id="bt-invite" type="email" placeholder="olivia@untitledui.com" />
-                  <InputGroupButton variant="segment" iconLeading={<PaperPlaneIcon />}>
+                  <InputGroupButton variant="segment" iconLeading={<PaperPlaneIcon className="rtl:-scale-x-100" />}>
                     Gửi
                   </InputGroupButton>
                 </InputGroup>
@@ -292,7 +292,7 @@ export default function InputGroupPage() {
             <div className="flex flex-col gap-xl">
               <Row>
                 <Label htmlFor="st-empty">Chưa nhập</Label>
-                <InputGroup>
+                <InputGroup dir="ltr">
                   <InputGroupAddon variant="segment">
                     <InputGroupText>https://</InputGroupText>
                   </InputGroupAddon>
@@ -301,7 +301,7 @@ export default function InputGroupPage() {
               </Row>
               <Row>
                 <Label htmlFor="st-disabled">Khoá</Label>
-                <InputGroup disabled>
+                <InputGroup dir="ltr" disabled>
                   <InputGroupAddon variant="segment">
                     <InputGroupText>https://</InputGroupText>
                   </InputGroupAddon>
@@ -310,7 +310,7 @@ export default function InputGroupPage() {
               </Row>
               <Row>
                 <Label htmlFor="st-readonly">Chỉ đọc</Label>
-                <InputGroup>
+                <InputGroup dir="ltr">
                   <InputGroupAddon variant="segment">
                     <InputGroupText>https://</InputGroupText>
                   </InputGroupAddon>
@@ -323,7 +323,7 @@ export default function InputGroupPage() {
                   <InputGroupAddon>
                     <EnvelopeIcon />
                   </InputGroupAddon>
-                  <InputGroupInput id="st-invalid" defaultValue="olivia@" />
+                  <InputGroupInput id="st-invalid" type="email" defaultValue="olivia@" />
                 </InputGroup>
                 <FieldError>Email chưa đúng định dạng.</FieldError>
               </Field>
@@ -333,7 +333,7 @@ export default function InputGroupPage() {
           <Section level={3} id="field" title="Trong Field" note="Nhãn, chữ gợi ý, lỗi nối với ô bên trong như Input.">
             <Field className="max-w-80">
               <FieldLabel required>Tên miền</FieldLabel>
-              <InputGroup>
+              <InputGroup dir="ltr">
                 <InputGroupInput required placeholder="cua-hang" />
                 <InputGroupAddon align="inline-end" variant="segment">
                   <InputGroupText>.healing.vn</InputGroupText>
@@ -366,7 +366,7 @@ export default function InputGroupPage() {
                 <InputGroupTextarea id="ta-msg" placeholder="Viết tin nhắn..." />
                 <InputGroupAddon align="block-end" className="justify-between">
                   <InputGroupText>0/280</InputGroupText>
-                  <InputGroupButton hierarchy="primary" iconLeading={<PaperPlaneIcon />}>
+                  <InputGroupButton hierarchy="primary" iconLeading={<PaperPlaneIcon className="rtl:-scale-x-100" />}>
                     Gửi
                   </InputGroupButton>
                 </InputGroupAddon>
@@ -391,6 +391,7 @@ export default function InputGroupPage() {
           <li>InputGroupButton là Button hoặc Icon button của Healing (truyền icon và accessibleLabel), cỡ tự theo nhóm; shadcn dùng prop size xs, icon-xs.</li>
           <li>Lỗi hiện icon circle-warning cuối ô như Figma (trừ ô mật khẩu); shadcn chỉ đổi màu viền.</li>
           <li>Focus của khung hiện cả khi bấm chuột (như Input), viền 2px border-brand.</li>
+          <li>Ô số điện thoại, số thẻ, địa chỉ web, tên có @ ở trang viết từ phải sang trái: đặt dir=&quot;ltr&quot; trên InputGroup để mã vùng, https:// và @ đứng trước như khi viết.</li>
         </>
       }
       shadcnMap={INPUT_GROUP_SHADCN_MAP}

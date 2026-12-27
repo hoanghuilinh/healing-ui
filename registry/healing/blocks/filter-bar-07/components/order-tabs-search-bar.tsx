@@ -66,7 +66,7 @@ export function OrderTabsSearchBar() {
         <div
           role="search"
           aria-label="Orders"
-          className="flex min-w-0 gap-xl max-tablet:w-full tablet:ml-auto"
+          className="flex min-w-0 gap-xl max-tablet:w-full tablet:ms-auto"
         >
           <SearchField
             shortcut

@@ -1,14 +1,5 @@
-// 34 tỉnh, thành: mã, tên và đường viền.
-// Sinh bằng script, không sửa tay.
-// Nguồn: Viet Nam - Subnational Administrative Boundaries (COD-AB), bản 18/02/2026, https://data.humdata.org/dataset/cod-ab-vnm
-// của Cục Đo đạc, Bản đồ và Thông tin địa lý Việt Nam (Bộ Nông nghiệp và Môi trường), FAO và OCHA phát hành.
-// Giấy phép CC BY 3.0 IGO, https://creativecommons.org/licenses/by/3.0/igo/: giữ phần ghi nguồn này khi chép tệp.
-// Khác bản gốc: chiếu Mercator (24.4 px mỗi độ kinh trong khung 360 × 480, đơn vị 1/10 px), giản lược 0.1 px², bỏ đảo
-// nhỏ sát bờ, đảo nhỏ đứng riêng vẽ thành chấm, đặt lại quần đảo Thổ Chu theo điểm A1 của đường cơ sở (bản gốc lệch 28 km về
-// phía tây). Để minh hoạ số liệu, không dùng để xác định địa giới.
-
-/** Mã và tên 34 tỉnh, thành từ 01/07/2025 (Quyết định 19/2025/QĐ-TTg). Dùng được cho cả ô chọn tỉnh. */
 const VIETNAM_PROVINCES: readonly { code: string; name: string }[] = [
+  // Mã và tên 34 tỉnh, thành từ 01/07/2025 (Quyết định 19/2025/QĐ-TTg). Dùng được cho cả ô chọn tỉnh.
   { code: "01", name: "Hà Nội" },
   { code: "04", name: "Cao Bằng" },
   { code: "08", name: "Tuyên Quang" },
@@ -45,7 +36,14 @@ const VIETNAM_PROVINCES: readonly { code: string; name: string }[] = [
   { code: "96", name: "Cà Mau" },
 ]
 
-/** Đường viền từng tỉnh, thành theo mã. */
+// Đường viền từng tỉnh, thành theo mã.
+// Sinh bằng script, không sửa tay.
+// Nguồn: Viet Nam - Subnational Administrative Boundaries (COD-AB), bản 18/02/2026, https://data.humdata.org/dataset/cod-ab-vnm
+// của Cục Đo đạc, Bản đồ và Thông tin địa lý Việt Nam (Bộ Nông nghiệp và Môi trường), FAO và OCHA phát hành.
+// Giấy phép CC BY 3.0 IGO, https://creativecommons.org/licenses/by/3.0/igo/: giữ phần ghi nguồn này khi chép tệp.
+// Khác bản gốc: chiếu Mercator (24.4 px mỗi độ kinh trong khung 360 × 480, đơn vị 1/10 px), giản lược 0.1 px², bỏ đảo
+// nhỏ sát bờ, đảo nhỏ đứng riêng vẽ thành chấm, đặt lại quần đảo Thổ Chu theo điểm A1 của đường cơ sở (bản gốc lệch 28 km về
+// phía tây). Để minh hoạ số liệu, không dùng để xác định địa giới.
 const VIETNAM_PROVINCE_SHAPES: Readonly<Record<string, string>> = {
   "01": "M971 1241l6-1 5-16 5-4-3-5 9 5 9-2 6-6 6-2 1 8 7-3 6-10-7 0-2-6 1-11-12-8-2-10 6-7-10-9 5-6-3-7 3-7 12 3-1-7 10-3 4-11-5-8-7 0-3-5-4 2-2-7-4-2 3-7-1-10-4-2 2-4-2-6 8-4-4-6-2-9-4-1-2-5-6 0-4-8 2-5-6 1-8-3-4 6-6 14-8 9-1 12-8 2-6-5-5 1 3 3-8 6 0 7-24 5-7-1-7-5-3-13-5-16-11-5-9 10-1 8-3 10-9 2-4 8 9 13-1 4-6 12 1 5 7 6 7 0 8-4 2 6 5 1 7 11 8 2 12 7 13-2 0 3-6 3 1 6 6 7-2 9-6 4 8-2 3-7 9 5-1 7 5 1 3 17 5 7-3 5 2 13-3 3 9-1 0 5 10 1z",
   "04": "M1073 763l2-8 7-10 4-2 8 3 11 12 7 4-1 4 5 5 8-5 7 4 7 1 9-3-1-6 5-4 3 2 4-5 7-1 0-11 5-5 0-10 4-8 0-7 5-8 7 8 8 1 8-2 4-6-3-3 6-15 9-9-3-8 6-9 8-3 2-7-4-3-11 0-15-13-1-6-9-1-2 5-8-1-6-13-5-1-4 3-6-6-8-1-3 11-5-1-5 5-9-1-7 5-6-2-5 6-5-3-4 2-13-5 1-7-5-6-1-6-4-4-24-6-29 0-1 13-10-2-6 3-5-2-5 2-3 5-12-17-9-5-3-5-11-3 1-7-15-1-8-5-7 4-6-2-4 2-2-14-9 2-3 10-5 10-2 7-28 6-3 2 0 11-7 1-6 6-1 10-9-2-1 5 15 5 0 3 9 2 15 13 11 6 2 9 6 5-2 9 5 8 4 1 5-6 7-4 6 1-1-4 5-5 6 0 5-6 6 2 10-2 2-5 4 4-1 4 6 5-12 14 6 9 1 6 6 3-2 3 8 10 15 1 8 3 1 3 5-7 7 0 8-6 14-5 1-3 6 6 6 2 1 8 4 1 1 11-6 6 2 12 9 2 5 3z",

@@ -101,8 +101,13 @@ function Kbd({ className, size, mod, children, ...props }: KbdProps) {
   const apple = useIsApple()
   return (
     <kbd data-slot="kbd" data-size={s} className={cn(kbdVariants({ size: s }), className)} {...props}>
-      {mod && (apple ? withKeyNames("⌘", labels) : children != null ? "Ctrl " : "Ctrl")}
-      {withKeyNames(children, labels)}
+      {mod || children != null ? (
+        // Phím tắt đọc từ trái sang phải ở mọi ngôn ngữ (⌘K như Ctrl K). dir đặt ở lớp trong: đặt ở kbd thì lề ms-, me- của nơi dùng đổi bên.
+        <span dir="ltr" className="inline-flex min-w-0 items-center gap-[inherit]">
+          {mod && (apple ? withKeyNames("⌘", labels) : children != null ? "Ctrl " : "Ctrl")}
+          {withKeyNames(children, labels)}
+        </span>
+      ) : null}
     </kbd>
   )
 }
@@ -112,11 +117,11 @@ type KbdGroupProps = React.ComponentProps<"kbd"> & {
   size?: KbdSize
 }
 
-/** Tổ hợp phím: kbd bọc nhiều Kbd, cách 4 px (spacing-xs). */
+/** Tổ hợp phím: kbd bọc nhiều Kbd, cách 4 px (spacing-xs), luôn xếp từ trái sang phải như Ctrl+K viết trong câu. */
 function KbdGroup({ className, size, ...props }: KbdGroupProps) {
   return (
     <KbdSizeContext.Provider value={size}>
-      <kbd data-slot="kbd-group" className={cn("inline-flex items-center gap-xs", className)} {...props} />
+      <kbd data-slot="kbd-group" className={cn("inline-flex items-center gap-xs rtl:flex-row-reverse", className)} {...props} />
     </KbdSizeContext.Provider>
   )
 }

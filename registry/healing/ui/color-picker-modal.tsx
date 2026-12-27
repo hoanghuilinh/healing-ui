@@ -4,6 +4,7 @@ import * as React from "react"
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
 
 import { useLabels } from "@/registry/healing/lib/labels"
+import { usePortalDir } from "@/registry/healing/lib/rtl"
 import { cn } from "@/registry/healing/lib/utils"
 import {
   VISIBLE_CENTER,
@@ -46,6 +47,7 @@ function ColorPickerModal({
   className,
   ...pickerProps
 }: ColorPickerModalProps) {
+  const dir = usePortalDir()
   const labels = useLabels("color-picker-modal", LABELS)
   const popupRef = React.useRef<HTMLDivElement>(null)
   return (
@@ -60,7 +62,7 @@ function ColorPickerModal({
           render={trigger}
         />
       ) : null}
-      <DialogPrimitive.Portal>
+      <DialogPrimitive.Portal dir={dir}>
         <DialogOverlay />
         <DialogViewport>
           <DialogPrimitive.Popup
@@ -83,7 +85,7 @@ function ColorPickerModal({
               {title ?? labels.title}
             </DialogPrimitive.Title>
             <ColorPicker variant={variant} {...pickerProps} />
-            <DialogPrimitive.Close className="absolute top-md right-md z-3 rounded-md bg-primary px-lg py-sm text-sm font-semibold text-secondary shadow-md outline-none not-focus-visible:sr-only focus-visible:shadow-focus-ring">
+            <DialogPrimitive.Close className="absolute end-md top-md z-3 rounded-md bg-primary px-lg py-sm text-sm font-semibold text-secondary shadow-md outline-none not-focus-visible:sr-only focus-visible:shadow-focus-ring">
               {closeLabel ?? labels.close}
             </DialogPrimitive.Close>
           </DialogPrimitive.Popup>

@@ -1,5 +1,3 @@
-// Dữ liệu mẫu của hộp thư. Thay bằng dữ liệu của bạn, giữ nguyên kiểu: dòng xem trước và giờ trong danh sách suy từ tin cuối.
-
 import { firstName } from "@/registry/healing/blocks/chat-01/components/names"
 
 export type MediaItem = {
@@ -65,6 +63,7 @@ const PHOTOS: readonly MediaItem[] = [
   { alt: "Recap of the evening", kind: "video" },
 ]
 
+// Dữ liệu mẫu của hộp thư. Thay bằng dữ liệu của bạn, giữ nguyên kiểu: dòng xem trước và giờ trong danh sách suy từ tin cuối.
 export const CONVERSATIONS: readonly Conversation[] = [
   {
     id: "mai-tran",

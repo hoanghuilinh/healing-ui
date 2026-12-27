@@ -4,8 +4,12 @@ import { ChevronRightIcon } from "@healing-icons/react"
 import Link from "next/link"
 
 import { CopyButton } from "@/components/CopyButton"
+import { ExampleBody } from "@/components/ExamplesSection"
 import { cn } from "@/registry/healing/lib/utils"
 import { buttonVariants } from "@/registry/healing/ui/button-variants"
+
+// Nút, link đặt thẳng trong mục (ví dụ nút mở Dialog) ôm chữ, không giãn hết khung.
+const STACK = "flex flex-col gap-xl [&>a]:self-start [&>button]:self-start"
 
 export function Section({
   id,
@@ -29,11 +33,7 @@ export function Section({
 }) {
   const H = level === 2 ? "h2" : "h3"
   return (
-    // Nút, link đặt thẳng trong mục (ví dụ nút mở Dialog) ôm chữ, không giãn hết khung.
-    <section
-      className="flex scroll-mt-xl flex-col gap-xl [&>a]:self-start [&>button]:self-start"
-      aria-labelledby={id}
-    >
+    <section className={cn(STACK, "scroll-mt-xl")} aria-labelledby={id}>
       <div className="flex flex-col gap-xs">
         <H
           id={id}
@@ -51,7 +51,11 @@ export function Section({
         </H>
         {note ? <p className="text-sm text-tertiary">{note}</p> : null}
       </div>
-      {children}
+      {level === 3 ? (
+        <ExampleBody className={STACK}>{children}</ExampleBody>
+      ) : (
+        children
+      )}
       {code && <ExampleCode title={title} code={code} />}
     </section>
   )
@@ -83,7 +87,7 @@ function ExampleCode({ title, code }: { title: string; code: string }) {
 
 export function CodeBlock({ code }: { code: string }) {
   return (
-    <div className="relative">
+    <div dir="ltr" className="relative">
       <pre
         tabIndex={0}
         className="overflow-auto rounded-lg bg-secondary p-xl pr-5xl font-mono text-sm text-secondary forced-edge"

@@ -154,7 +154,7 @@ function BlogPostCard({ post }: { post: BlogPost }) {
               >
                 {post.title}
               </a>
-              <ArrowUpRightIcon aria-hidden="true" className="mt-xs size-5 shrink-0 text-fg-quaternary group-hover/post:text-fg-quaternary-hover" />
+              <ArrowUpRightIcon aria-hidden="true" className="mt-xs size-5 shrink-0 text-fg-quaternary group-hover/post:text-fg-quaternary-hover rtl:-scale-x-100" />
             </h2>
             <p className="line-clamp-2 text-md text-tertiary">{post.excerpt}</p>
           </div>
@@ -181,7 +181,7 @@ function SubscribeCard() {
   return (
     <div className="flex w-full flex-col gap-4xl rounded-2xl bg-secondary p-4xl inset-ring inset-ring-(--color-border-secondary) tablet:p-5xl">
       <FeaturedIcon type="modern" color="gray" size="xl">
-        <PaperPlaneIcon />
+        <PaperPlaneIcon className="rtl:-scale-x-100" />
       </FeaturedIcon>
       <div className="flex flex-col gap-xs">
         <h2 className="text-xl font-semibold text-primary">Weekly newsletter</h2>

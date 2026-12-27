@@ -4,7 +4,9 @@ import * as React from "react"
 import { ChevronLeftIcon, ChevronRightIcon, CircleWarningIcon } from "@healing-icons/react"
 import { Sparkle2Icon } from "@healing-icons/react/fill"
 
-import { useLabels } from "@/registry/healing/lib/labels"
+import { withLocaleDigits } from "@/registry/healing/lib/digits"
+import { InlineText } from "@/registry/healing/lib/inline-text"
+import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { toolbarKeys } from "@/registry/healing/lib/tab-stops"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
@@ -112,7 +114,10 @@ function AssistantMessage({
             user ? "max-w-[min(100%,560px)] rounded-4xl bg-secondary forced-edge px-2xl py-xl break-words whitespace-pre-wrap" : "w-full"
           )}
         >
-          {children}
+          {/* Mỗi đoạn người dùng gõ đọc theo ngôn ngữ của đoạn đó. */}
+          <InlineText dir="auto" className="min-w-0 [unicode-bidi:plaintext]">
+            {children}
+          </InlineText>
         </div>
       )}
       {user && status === "pending" ? <p className="text-xs text-tertiary">{sendingText ?? labels.sending}</p> : null}
@@ -189,6 +194,7 @@ function AssistantMessageBranch({
   ...props
 }: AssistantMessageBranchProps) {
   const labels = useLabels("assistant-message", LABELS)
+  const locale = useLocale()
   return (
     <div
       role="group"
@@ -197,16 +203,16 @@ function AssistantMessageBranch({
       className={cn("flex items-center gap-xxs", className)}
       {...props}
     >
-      <ButtonUtility size="xs" hierarchy="tertiary" icon={<ChevronLeftIcon />} accessibleLabel={previousLabel ?? labels.previous} disabled={current <= 1} onClick={onPrevious} />
+      <ButtonUtility size="xs" hierarchy="tertiary" icon={<ChevronLeftIcon className="rtl:-scale-x-100" />} accessibleLabel={previousLabel ?? labels.previous} disabled={current <= 1} onClick={onPrevious} />
       <span className="text-sm text-tertiary tabular-nums">
-        <span aria-hidden>
-          {current}/{count}
+        <span aria-hidden suppressHydrationWarning>
+          {withLocaleDigits(`${current}/${count}`, locale)}
         </span>
         <span className="sr-only" aria-live="polite">
           {(formatLabel ?? labels.version)(current, count)}
         </span>
       </span>
-      <ButtonUtility size="xs" hierarchy="tertiary" icon={<ChevronRightIcon />} accessibleLabel={nextLabel ?? labels.next} disabled={current >= count} onClick={onNext} />
+      <ButtonUtility size="xs" hierarchy="tertiary" icon={<ChevronRightIcon className="rtl:-scale-x-100" />} accessibleLabel={nextLabel ?? labels.next} disabled={current >= count} onClick={onNext} />
     </div>
   )
 }

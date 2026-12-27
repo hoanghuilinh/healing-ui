@@ -23,7 +23,7 @@ function Underline() {
       viewBox="0 0 334 8"
       preserveAspectRatio="none"
       fill="none"
-      className="absolute top-[34px] left-0 -z-10 h-2 w-full overflow-visible stroke-[12px] desktop:top-[56px] desktop:stroke-[16px]"
+      className="absolute start-0 top-[34px] -z-10 h-2 w-full overflow-visible stroke-[12px] desktop:top-[56px] desktop:stroke-[16px]"
     >
       <path
         d="M0 0H252.84L72.59 8H334"

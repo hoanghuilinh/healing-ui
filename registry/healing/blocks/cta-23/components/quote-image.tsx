@@ -131,8 +131,8 @@ export function QuoteImage({
             className={cn(
               "mt-3xl flex gap-2xl tablet:absolute tablet:mt-0 tablet:gap-5xl",
               floating
-                ? "tablet:right-3xl tablet:bottom-4xl"
-                : "tablet:right-5xl tablet:bottom-5xl"
+                ? "tablet:end-3xl tablet:bottom-4xl"
+                : "tablet:end-5xl tablet:bottom-5xl"
             )}
           >
             <button
@@ -141,7 +141,7 @@ export function QuoteImage({
               className={ARROW}
               onClick={() => step(-1)}
             >
-              <ArrowLeftIcon />
+              <ArrowLeftIcon className="rtl:-scale-x-100" />
             </button>
             <button
               type="button"
@@ -149,7 +149,7 @@ export function QuoteImage({
               className={ARROW}
               onClick={() => step(1)}
             >
-              <ArrowRightIcon />
+              <ArrowRightIcon className="rtl:-scale-x-100" />
             </button>
           </div>
         </div>

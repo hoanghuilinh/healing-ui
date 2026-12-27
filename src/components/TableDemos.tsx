@@ -49,7 +49,7 @@ export function TableSelectableDemo() {
           <TableHead>Vai trò</TableHead>
           <TableHead>Trạng thái</TableHead>
           <TableHead
-            className="text-right"
+            className="text-end"
             sort={sort}
             onSort={() => setSort((s) => (s === "descending" ? "ascending" : "descending"))}
           >
@@ -81,7 +81,7 @@ export function TableSelectableDemo() {
                   {p.status}
                 </Badge>
               </TableCell>
-              <TableCell className="text-right tabular-nums">{p.tasks}</TableCell>
+              <TableCell className="text-end tabular-nums">{p.tasks}</TableCell>
             </TableRow>
           )
         })}
@@ -110,7 +110,7 @@ export function TableLeadActionDemo() {
             </TableHead>
             <TableHead>Gói</TableHead>
             <TableHead>Chỗ</TableHead>
-            <TableHead className="text-right">Giá mỗi tháng</TableHead>
+            <TableHead className="text-end">Giá mỗi tháng</TableHead>
             <TableHead>Mở bán</TableHead>
           </TableRow>
         </TableHeader>
@@ -122,7 +122,7 @@ export function TableLeadActionDemo() {
               </TableCell>
               <TableCell rowHeader className="font-medium">{p.name}</TableCell>
               <TableCell className="text-tertiary">{p.seats}</TableCell>
-              <TableCell className="text-right tabular-nums">{p.price}</TableCell>
+              <TableCell className="text-end tabular-nums">{p.price}</TableCell>
               <TableCell>
                 <Switch
                   aria-label={`Mở bán gói ${p.name}`}

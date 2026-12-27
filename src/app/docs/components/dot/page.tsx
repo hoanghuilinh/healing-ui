@@ -116,7 +116,7 @@ export default function DotPage() {
                       size={s}
                       color="error"
                       ring
-                      className="absolute top-sm right-sm"
+                      className="absolute top-sm end-sm"
                     />
                     <span className="sr-only">Thông báo mới, size {s}</span>
                   </span>

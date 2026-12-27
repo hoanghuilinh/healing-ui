@@ -1,6 +1,7 @@
 import * as React from "react"
 import { Separator as SeparatorPrimitive } from "@base-ui/react/separator"
 
+import { asWritten } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Separator theo Figma Separator 19170:207, gộp Divider 1252:126874 (docs/mapping/separator.md).
@@ -96,7 +97,7 @@ function Separator({
     >
       {variant === "line" && align === "center" && line}
       <span data-slot="separator-content" className="flex shrink-0 items-center gap-md">
-        {children}
+        {asWritten(children)}
       </span>
       {variant === "line" && line}
     </div>

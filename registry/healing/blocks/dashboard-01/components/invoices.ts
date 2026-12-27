@@ -1,5 +1,3 @@
-// Hoá đơn mẫu, mới nhất trước. Thay bằng dữ liệu thật; phân trang ở máy chủ thì RecentInvoices nhận từng trang.
-
 export type InvoiceStatus = "Paid" | "Refunded" | "Cancelled"
 
 export type Invoice = {
@@ -11,6 +9,7 @@ export type Invoice = {
   amount: number
 }
 
+// Hoá đơn mẫu, mới nhất trước. Thay bằng dữ liệu thật; phân trang ở máy chủ thì RecentInvoices nhận từng trang.
 const SAMPLES: [
   name: string,
   daysAgo: number,

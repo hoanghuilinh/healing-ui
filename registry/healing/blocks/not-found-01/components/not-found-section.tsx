@@ -21,7 +21,7 @@ export function NotFoundSection({ homeHref = "/", className, ...props }: React.C
           <p className="text-lg text-tertiary tablet:text-xl">Sorry, the page you are looking for doesn’t exist or has been moved.</p>
         </div>
         <div className="flex flex-col gap-xl tablet:flex-row">
-          <Button size="xl" hierarchy="secondary" iconLeading={<ArrowLeftIcon aria-hidden />} onClick={() => window.history.back()}>
+          <Button size="xl" hierarchy="secondary" iconLeading={<ArrowLeftIcon className="rtl:-scale-x-100" aria-hidden />} onClick={() => window.history.back()}>
             Go back
           </Button>
           <Button size="xl" render={<a href={homeHref} />}>

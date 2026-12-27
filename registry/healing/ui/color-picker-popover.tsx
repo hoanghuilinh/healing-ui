@@ -6,8 +6,9 @@ import { ChevronDownIcon } from "@healing-icons/react"
 
 import { DEFAULT_COLOR, normalizeHex } from "@/registry/healing/lib/color"
 import { FieldOwner, type FieldLink } from "@/registry/healing/lib/field-scope"
-import { ONE_LINE } from "@/registry/healing/lib/inline-text"
+import { asWritten, ONE_LINE } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
+import { usePortalDir } from "@/registry/healing/lib/rtl"
 import { cn } from "@/registry/healing/lib/utils"
 import { ColorPicker, ColorSwatch, PICKER_FIT_SCREEN, type ColorPickerProps } from "@/registry/healing/ui/color-picker"
 
@@ -69,7 +70,7 @@ const TRIGGER: Record<ColorPickerPopoverTrigger, string> = {
   "swatch-md": "rounded-full data-popup-open:outline-2 data-popup-open:outline-offset-2 data-popup-open:outline-(--color-fg-primary) data-popup-open:outline-solid",
   // Như Button secondary sm: cao 36, đệm 8 · 12, khe 4, chữ sm Semibold text-secondary, viền trong border-primary.
   button: cn(
-    "h-9 gap-xs rounded-md bg-primary py-md pr-xl pl-xl text-sm font-semibold text-secondary shadow-xs-skeuomorphic inset-ring inset-ring-(--color-border-primary)",
+    "h-9 gap-xs rounded-md bg-primary py-md pe-xl ps-xl text-sm font-semibold text-secondary shadow-xs-skeuomorphic inset-ring inset-ring-(--color-border-primary)",
     "hover:bg-primary-hover hover:text-secondary-hover active:bg-(--color-bg-primary-pressed) focus-visible:shadow-focus-ring-shadow-xs-skeuomorphic",
     "data-popup-open:bg-primary-hover data-disabled:hover:bg-primary data-disabled:hover:text-secondary data-disabled:active:bg-primary",
     INVALID,
@@ -79,7 +80,7 @@ const TRIGGER: Record<ColorPickerPopoverTrigger, string> = {
   link: "h-5 gap-sm rounded-xs text-sm font-semibold text-tertiary hover:text-tertiary-hover data-disabled:hover:text-tertiary",
   // Như Select sm: cao 36, đệm 8 · 10 · 8 · 12, khe 8, viền border-control, chữ sm Regular text-primary.
   select: cn(
-    "h-9 w-full gap-md rounded-md bg-primary py-md pr-lg pl-xl text-sm text-primary shadow-xs inset-ring inset-ring-(--color-border-control)",
+    "h-9 w-full gap-md rounded-md bg-primary py-md pe-lg ps-xl text-sm text-primary shadow-xs inset-ring inset-ring-(--color-border-control)",
     "hover:inset-ring-(--color-border-control-hover) focus-visible:inset-ring-2 focus-visible:inset-ring-(--color-border-brand) focus-visible:shadow-focus-ring-shadow-xs",
     "data-popup-open:inset-ring-2 data-popup-open:inset-ring-(--color-border-brand)",
     INVALID,
@@ -119,6 +120,7 @@ function PickerPopoverParts({
   ref,
   children,
 }: Omit<PickerPopoverProps, "id" | "name" | "disabled"> & PickerPopoverOwnProps & { link: FieldLink }) {
+  const dir = usePortalDir()
   const { linked, disabled, input, frame } = link
   const [openState, setOpenState] = React.useState(defaultOpen)
   const open = (openProp ?? openState) && !disabled
@@ -165,15 +167,15 @@ function PickerPopoverParts({
           {/* Figma select: chỉ có mã màu, không chấm màu. */}
           {isSelect ? null : <ColorSwatch color={swatch} className="size-4" />}
           {trigger === "button" ? (
-            <span className={cn(ONE_LINE, "px-xxs")}>{label}</span>
+            <span className={cn(ONE_LINE, "px-xxs")}>{asWritten(label)}</span>
           ) : trigger === "link" ? (
             <span className="flex min-w-0 items-center gap-xs">
-              <span className={ONE_LINE}>{label}</span>
+              <span className={ONE_LINE}>{asWritten(label)}</span>
               <ChevronDownIcon aria-hidden className="size-3 text-fg-quaternary" />
             </span>
           ) : (
-            <span id={valueId} className="min-w-0 flex-1 truncate text-left">
-              {shown}
+            <span id={valueId} className="min-w-0 flex-1 truncate text-start">
+              {asWritten(shown)}
             </span>
           )}
           {trigger === "button" ? <ChevronDownIcon aria-hidden className="size-4 text-fg-quaternary" /> : null}
@@ -190,7 +192,7 @@ function PickerPopoverParts({
           {/* Nhãn như Label sm (Figma Label: sm Medium text-secondary); bấm nhãn thì focus nút. Trong Field đã có nhãn của Field. */}
           {ownLabel ? (
             <label id={labelId} htmlFor={triggerId} className="text-sm font-medium text-secondary">
-              {label}
+              {asWritten(label)}
             </label>
           ) : null}
           {button}
@@ -202,7 +204,7 @@ function PickerPopoverParts({
           {input}
         </>
       )}
-      <PopoverPrimitive.Portal>
+      <PopoverPrimitive.Portal dir={dir}>
         <PopoverPrimitive.Positioner
           side="bottom"
           align={align ?? (isSelect ? "start" : "end")}

@@ -45,7 +45,7 @@ function Logo() {
   return (
     <a
       href="#home"
-      className="absolute top-5xl left-5xl z-10 hidden items-center gap-md rounded-xs outline-none focus-visible:shadow-focus-ring desktop:flex"
+      className="absolute top-5xl start-5xl z-10 hidden items-center gap-md rounded-xs outline-none focus-visible:shadow-focus-ring desktop:flex"
     >
       <Logomark />
       <span className="text-lg font-semibold text-primary">Healing UI</span>
@@ -122,7 +122,7 @@ function Sparkles() {
       aria-hidden="true"
       data-theme="dark"
       viewBox="0 0 80 80"
-      className="size-20"
+      className="size-20 rtl:-scale-x-100"
       fill="none"
     >
       <path
@@ -278,7 +278,7 @@ function QuoteCarousel() {
         <IconButton
           hierarchy="tertiary"
           size="sm"
-          icon={<ChevronLeftIcon />}
+          icon={<ChevronLeftIcon className="rtl:-scale-x-100" />}
           accessibleLabel="Previous testimonial"
           onClick={() => go(index - 1)}
         />
@@ -302,7 +302,7 @@ function QuoteCarousel() {
         <IconButton
           hierarchy="tertiary"
           size="sm"
-          icon={<ChevronRightIcon />}
+          icon={<ChevronRightIcon className="rtl:-scale-x-100" />}
           accessibleLabel="Next testimonial"
           onClick={() => go(index + 1)}
         />
@@ -409,14 +409,14 @@ export function SignUpShowcase({
       <div className={cn(SHELL, "desktop:w-1/2")}>
         <Logo />
         <FormColumn description={false} tight />
-        <HandDrawnArrow className="absolute top-[63.5%] left-[69%] z-10 hidden w-[288px] desktop:block" />
+        <HandDrawnArrow className="absolute top-[63.5%] start-[69%] z-10 hidden w-[288px] desktop:block rtl:-scale-x-100" />
         <Footer />
       </div>
       <div className="relative hidden flex-1 flex-col justify-end overflow-hidden bg-primary-solid desktop:flex">
         {photo}
         <div
           aria-hidden
-          className="absolute inset-0 [background-image:linear-gradient(var(--color-border-overlay)_1px,transparent_1px),linear-gradient(90deg,var(--color-border-overlay)_1px,transparent_1px)] [mask-image:radial-gradient(circle_at_50%_30%,black,transparent_70%)] [background-size:80px_80px] opacity-50"
+          className="absolute inset-0 [background-image:linear-gradient(var(--color-border-overlay)_1px,transparent_1px),linear-gradient(90deg,var(--color-border-overlay)_1px,transparent_1px)] [mask-image:radial-gradient(circle_at_50%_30%,black,transparent_70%)] [background-size:80px_80px] opacity-50 rtl:-scale-x-100"
         />
         <div
           data-theme="dark"

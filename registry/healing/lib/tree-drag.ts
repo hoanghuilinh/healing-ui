@@ -1,3 +1,4 @@
+import { isRtl } from "@/registry/healing/lib/rtl"
 import type { TreeMove } from "@/registry/healing/lib/tree"
 
 // Phần trong của Tree view: đọc cây trên màn hình (role treeitem, aria-level, data-value) và theo một lần kéo bằng chuột,
@@ -122,7 +123,7 @@ function scrollNear(scrollers: Element[], y: number, ms: number) {
 
 /**
  * Chỗ đặt dưới con trỏ. Giữa một hàng: vào trong mục đó. Gần mép hàng: khe giữa hai hàng.
- * Một khe có thể thuộc nhiều cấp (dưới mục cuối của nhánh): giữ cấp của mục đang kéo, kéo sang trái, sang phải mỗi 24 px đổi một cấp.
+ * Một khe có thể thuộc nhiều cấp (dưới mục cuối của nhánh): giữ cấp của mục đang kéo, kéo ngang mỗi 24 px đổi một cấp.
  */
 function findDrop(
   tree: HTMLElement,
@@ -202,10 +203,10 @@ function findDrop(
     if (!allowed(move)) continue
     const indent = 8 + (level - 1) * INDENT
     // Đầu và cuối cây: vạch lùi vào trong 3 px, đủ cho chấm tròn đầu vạch, để không bị khung cuộn cắt hay làm khung dài thêm.
-    const { top, bottom } = near.rect
+    const { top, bottom, left } = near.rect
     return drop(move, {
       top: !above ? top + 3 : next ? bottom : bottom - 5,
-      left: near.rect.left + indent,
+      left: isRtl(tree) ? left : left + indent,
       width: near.rect.width - indent,
       height: 2,
     })
@@ -237,6 +238,8 @@ export function startTreeDrag(
   const startY = press.clientY
   const listening = new AbortController()
   const scrollers = scrollersOf(tree)
+  // Viết từ phải sang trái: kéo sang trái mới là vào sâu thêm.
+  const turn = isRtl(tree) ? -1 : 1
   // Mỗi chỗ chỉ hỏi một lần, không hỏi lại ở từng khung hình.
   const answers = new Map<string, boolean>()
   let x = startX
@@ -259,7 +262,7 @@ export function startTreeDrag(
       tree,
       held,
       scrollers,
-      { x, y, dx: x - startX },
+      { x, y, dx: (x - startX) * turn },
       allowed
     )
     if (JSON.stringify(next) === JSON.stringify(drop)) return

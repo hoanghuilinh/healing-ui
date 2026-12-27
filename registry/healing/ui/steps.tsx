@@ -3,7 +3,9 @@
 import * as React from "react"
 import { AlertWarningIcon, CheckIcon } from "@healing-icons/react"
 
-import { useLabels } from "@/registry/healing/lib/labels"
+import { localeDigits } from "@/registry/healing/lib/digits"
+import { asWritten } from "@/registry/healing/lib/inline-text"
+import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
 const LABELS = {
@@ -200,6 +202,7 @@ function StepIndicator({
   icon?: React.ReactNode
 }) {
   const { indicator, size } = React.useContext(StepsContext)
+  const locale = useLocale()
   const md = size === "md"
 
   if (indicator === "icon") {
@@ -228,6 +231,7 @@ function StepIndicator({
   return (
     <span
       aria-hidden="true"
+      suppressHydrationWarning
       data-slot="step-indicator"
       className={cn(
         "flex shrink-0 items-center justify-center rounded-full font-semibold",
@@ -250,7 +254,7 @@ function StepIndicator({
       ) : status === "error" ? (
         <AlertWarningIcon className={glyph} />
       ) : indicator === "number" ? (
-        index + 1
+        localeDigits(index + 1, locale)
       ) : (
         <span
           className={cn(
@@ -321,7 +325,7 @@ function Step({
         data-slot="step-title"
         className={cn(TITLE[size], TITLE_COLOR[status])}
       >
-        {title}
+        {asWritten(title)}
         {hidden}
       </span>
       {description && (
@@ -329,7 +333,7 @@ function Step({
           data-slot="step-description"
           className={cn(DESCRIPTION[size], DESCRIPTION_COLOR[status])}
         >
-          {description}
+          {asWritten(description)}
         </span>
       )}
       {children && <div className="mt-xl">{children}</div>}
@@ -372,7 +376,7 @@ function Step({
         <span className="flex min-w-0 items-center gap-md">
           <StepIndicator status={status} index={index} icon={icon} />
           <span className={cn("min-w-0", TITLE[size], TITLE_COLOR[status])}>
-            {title}
+            {asWritten(title)}
             {hidden}
           </span>
         </span>

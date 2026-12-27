@@ -1,5 +1,3 @@
-// Dữ liệu mẫu của một yêu cầu hỗ trợ. Thay bằng dữ liệu của bạn, giữ nguyên kiểu.
-
 export type TicketFile = { name: string; size: string; href?: string }
 
 export type TicketMessage = {
@@ -17,6 +15,7 @@ export type TicketMessage = {
   liked?: boolean
 }
 
+// Dữ liệu mẫu của một yêu cầu hỗ trợ. Thay bằng dữ liệu của bạn, giữ nguyên kiểu.
 export const TICKET = {
   number: "#4821",
   subject: "Wrong company name on our invoice",

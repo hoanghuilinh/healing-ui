@@ -62,7 +62,7 @@ export function MobileAppBar({
         <IconButton
           size="lg"
           hierarchy="tertiary"
-          icon={<LayoutSidebarIcon />}
+          icon={<LayoutSidebarIcon className="rtl:-scale-x-100" />}
           accessibleLabel="Open menu"
           aria-expanded={openMobile}
           onClick={toggleSidebar}

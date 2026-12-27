@@ -13,7 +13,9 @@ import {
 } from "@healing-icons/react"
 
 import { FieldOwner } from "@/registry/healing/lib/field-scope"
-import { useLabels } from "@/registry/healing/lib/labels"
+import { localePercent } from "@/registry/healing/lib/digits"
+import { asWritten, OWN_NAME } from "@/registry/healing/lib/inline-text"
+import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
 import { ButtonRoot } from "@/registry/healing/ui/button-root"
@@ -167,7 +169,7 @@ function FileUploadDropzone({
                 </span>{" "}
                 <span>{dragText ?? labels.drag}</span>
               </span>
-              {hint && <span className="text-xs text-tertiary group-data-disabled/dropzone:text-disabled">{hint}</span>}
+              {hint && <span className="text-xs text-tertiary group-data-disabled/dropzone:text-disabled">{asWritten(hint)}</span>}
             </span>
           </ButtonRoot>
           {input}
@@ -250,6 +252,7 @@ function FileUploadItem({
   const picker = React.useRef<HTMLInputElement>(null)
   const value = Math.min(100, Math.max(0, progress))
   const labels = useLabels("file-upload", LABELS)
+  const locale = useLocale()
   const text = statusText ?? labels[status]
   const StatusIcon = status === "uploading" ? CloudUploadIcon : status === "complete" ? CircleCheckIcon : CircleXmarkIcon
   return (
@@ -285,7 +288,9 @@ function FileUploadItem({
       </span>
       <span className={cn("flex min-w-0 flex-1 flex-col", status === "error" ? "gap-sm" : "gap-xs")}>
         <span className="flex flex-col gap-xxs">
-          <span className="truncate text-sm font-medium text-secondary">{name}</span>
+          <span dir="auto" className={cn(OWN_NAME, "text-sm font-medium text-secondary")}>
+            {name}
+          </span>
           {/* Vạch ngăn nằm bên trái trạng thái, ngoài mép khung khi trạng thái đứng đầu dòng: xuống dòng thì vạch tự mất. */}
           <span className="flex flex-wrap items-center gap-x-[17px] overflow-x-clip text-sm text-tertiary">
             {size && <span className="min-w-0">{size}</span>}
@@ -300,7 +305,7 @@ function FileUploadItem({
               <StatusIcon aria-hidden="true" />
               {/* Nhiều tệp cùng tải: lời báo lỗi đọc riêng một mình phải nói rõ tệp nào. */}
               {status === "error" && <span className="sr-only">{name}: </span>}
-              <span className="min-w-0">{type === "fill" && status === "uploading" ? `${Math.round(value)}%` : text}</span>
+              <span suppressHydrationWarning className="min-w-0">{type === "fill" && status === "uploading" ? localePercent(value, locale) : text}</span>
             </span>
           </span>
         </span>

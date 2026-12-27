@@ -161,7 +161,7 @@ export function TestimonialWall({
                         brand ? "text-tertiary-on-brand" : "text-tertiary"
                       )}
                     >
-                      {r.handle}
+                      <bdi>{r.handle}</bdi>
                     </span>
                   </span>
                 </figcaption>

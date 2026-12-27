@@ -107,6 +107,7 @@ export default function BubblePage() {
           <li>BubbleReaction là nút có aria-pressed; tên gồm cảm xúc và số người (ví dụ &quot;Thích, 2&quot;).</li>
           <li>BubbleReactionPicker là role=&quot;toolbar&quot;: Tab vào một lần, ← → đi giữa các cảm xúc, Enter hoặc Space để thả; mỗi ô có tên và aria-pressed.</li>
           <li>Màu không là tín hiệu duy nhất: tin mình và tin người khác còn khác bên canh.</li>
+          <li>Câu trong tin đọc và canh theo ngôn ngữ của chính nó: tin tiếng Ả Rập, Do Thái trong trang tiếng Việt vẫn từ phải sang trái.</li>
         </>
       }
       comparison={<ComparisonList current="bubble" items={COMPARE} />}

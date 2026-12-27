@@ -175,6 +175,7 @@ function SankeyChart({
       {...props}
     >
       <ChartMarks
+        dir="ltr"
         label={label}
         marks={
           showTooltip
@@ -196,7 +197,13 @@ function SankeyChart({
                   .sort((a, b) => a.from - b.from)
                   .map((ribbon) => ({
                     id: ribbon.id,
-                    heading: `${node.label} → ${ribbon.target.label}`,
+                    heading: (
+                      <>
+                        {node.label}{" "}
+                        <span className="inline-block rtl:-scale-x-100">→</span>{" "}
+                        {ribbon.target.label}
+                      </>
+                    ),
                     rows: [
                       {
                         label: names.value,
@@ -262,17 +269,19 @@ function SankeyChart({
                   <span
                     className={cn(
                       "pointer-events-none absolute top-1/2 flex w-max max-w-17 -translate-y-1/2 flex-col text-xs leading-3.5 forced-color-adjust-auto @[480px]:max-w-22",
-                      first ? "right-full pr-md text-right" : "left-full",
+                      first
+                        ? "right-full pr-md text-right"
+                        : "left-full text-left",
                       !first && (node.column === last ? "pl-md" : "pl-sm")
                     )}
                   >
                     {showLabels && (
-                      <span className="font-medium text-secondary">
+                      <span dir="auto" className="font-medium text-secondary">
                         {node.label}
                       </span>
                     )}
                     {showValues && (
-                      <span className="text-tertiary tabular-nums">
+                      <span dir="auto" className="text-tertiary tabular-nums">
                         {format(node.value)}
                       </span>
                     )}

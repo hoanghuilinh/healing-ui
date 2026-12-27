@@ -117,7 +117,7 @@ function ScrollBar({ className, orientation = "vertical", ...props }: ScrollArea
         className={cn(
           "relative shrink-0 rounded-full bg-utility-neutral-500 transition-colors hover:bg-utility-neutral-600 forced-colors:bg-[CanvasText] forced-colors:hover:bg-[Highlight]",
           // Vùng bấm thanh kéo phủ cả bề dày rãnh.
-          "before:absolute before:top-1/2 before:left-1/2 before:size-full before:min-h-6 before:min-w-6 before:-translate-1/2 before:content-['']",
+          "before:absolute before:top-1/2 before:[left:50%] before:size-full before:min-h-6 before:min-w-6 before:-translate-1/2 before:content-['']",
           vertical ? "w-1" : "h-1"
         )}
       />

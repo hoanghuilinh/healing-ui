@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { ONE_LINE } from "@/registry/healing/lib/inline-text"
+import { asWritten, ONE_LINE } from "@/registry/healing/lib/inline-text"
 import { LabelText, useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { ChartLegendRow } from "@/registry/healing/ui/chart-legend-row"
@@ -340,7 +340,7 @@ function ChartTooltipFrame({
     >
       {heading != null && heading !== "" && (
         <div className="border-b border-secondary px-2xl py-md font-medium text-primary last:border-0">
-          {heading}
+          {asWritten(heading)}
         </div>
       )}
       {rows.length > 0 && (
@@ -361,9 +361,11 @@ function ChartTooltipFrame({
                   </span>
                 )
               )}
-              <span className="min-w-0 flex-1 text-secondary">{row.label}</span>
+              <span className="min-w-0 flex-1 text-secondary">
+                {asWritten(row.label)}
+              </span>
               <span className="ps-2xl font-medium text-primary tabular-nums">
-                {row.value}
+                {asWritten(row.value)}
               </span>
             </div>
           ))}
@@ -429,10 +431,10 @@ function ChartLegendList({
         <span className={MARK_LINE}>
           <ChartSwatchMark type={item.swatch} color={item.color} />
         </span>
-        <span className="min-w-0">{item.label}</span>
+        <span className="min-w-0">{asWritten(item.label)}</span>
         {item.value != null && (
           <span className="font-medium text-primary tabular-nums">
-            {item.value}
+            {asWritten(item.value)}
           </span>
         )}
       </>
@@ -530,14 +532,14 @@ function ChartScaleLegend({
             noData.color,
             "forced-colors:border forced-colors:border-[GrayText]"
           )}
-          {noData.label}
+          {asWritten(noData.label)}
         </span>
       )}
       {/* Một nhóm: khung hẹp xuống dòng thì thang màu không tách khỏi hai chữ đầu, cuối. */}
       <span className="flex items-center gap-sm">
-        <span>{low}</span>
+        <span>{asWritten(low)}</span>
         {colors.map((color) => swatch(color))}
-        <span>{high}</span>
+        <span>{asWritten(high)}</span>
       </span>
     </div>
   )
@@ -565,7 +567,7 @@ function ChartAxisLabel({
           side === "left" && "rotate-180"
         )}
       >
-        {children}
+        {asWritten(children)}
       </span>
     </span>
   )
@@ -601,7 +603,7 @@ function ChartCenter({
           )}
           style={{ maxWidth: width + 8 }}
         >
-          {label}
+          {asWritten(label)}
         </span>
       )}
       {value && (
@@ -609,7 +611,7 @@ function ChartCenter({
           className={cn(ONE_LINE, "font-semibold text-primary", valueClassName)}
           style={{ maxWidth: width }}
         >
-          {value}
+          {asWritten(value)}
         </span>
       )}
     </div>

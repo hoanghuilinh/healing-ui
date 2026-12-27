@@ -3,7 +3,7 @@
 import * as React from "react"
 import { ChevronRightIcon } from "@healing-icons/react"
 
-import { SHARE_ROW } from "@/registry/healing/lib/inline-text"
+import { asWritten, SHARE_ROW } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 import {
   Collapsible,
@@ -69,19 +69,26 @@ function TraceIcon({ className, ...props }: React.ComponentProps<"span">) {
 }
 
 /** Tiêu đề một dòng: hết chỗ mới cắt bằng dấu ba chấm. */
-function TraceTitle({ className, ...props }: React.ComponentProps<"span">) {
+function TraceTitle({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<"span">) {
   return (
     <span
       data-slot="trace-title"
       className={cn(SHARE_ROW, "truncate", className)}
       {...props}
-    />
+    >
+      {asWritten(children)}
+    </span>
   )
 }
 
 /** Chữ phụ sau tiêu đề (thời gian, số lượng, tên miền): tiêu đề dài thì vẫn đủ chữ, chỉ cắt khi cả hai cùng dài. */
 function TraceDescription({
   className,
+  children,
   ...props
 }: React.ComponentProps<"span">) {
   return (
@@ -93,7 +100,9 @@ function TraceDescription({
         className
       )}
       {...props}
-    />
+    >
+      {asWritten(children)}
+    </span>
   )
 }
 
@@ -131,7 +140,7 @@ function TraceCollapsibleTrigger({
       {...props}
     >
       {children}
-      <TraceIcon className="text-fg-quaternary transition-transform group-aria-expanded/trace-trigger:rotate-90 motion-reduce:transition-none rtl:-scale-x-100">
+      <TraceIcon className="text-fg-quaternary transition-transform group-aria-expanded/trace-trigger:rotate-90 motion-reduce:transition-none rtl:-scale-x-100 rtl:group-aria-expanded/trace-trigger:-rotate-90">
         <ChevronRightIcon />
       </TraceIcon>
     </CollapsibleTrigger>

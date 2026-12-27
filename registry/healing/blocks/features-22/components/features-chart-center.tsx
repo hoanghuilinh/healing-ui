@@ -127,7 +127,7 @@ export function FeaturesChartCenter({
             className="relative mt-md h-[272px] max-desktop:order-last tablet:mt-0 desktop:order-none desktop:h-auto desktop:self-stretch"
           >
             <LineChartCard className="h-full desktop:h-[384px] desktop:w-[calc(100%+32px)]" />
-            <div className="absolute top-[120px] right-[-64px] size-[192px] rounded-full bg-(--color-alpha-white-90) p-2xl backdrop-blur-sm desktop:top-[272px] desktop:right-[-56px] desktop:size-[232px]">
+            <div className="absolute end-[-64px] top-[120px] size-[192px] rounded-full bg-(--color-alpha-white-90) p-2xl backdrop-blur-sm desktop:end-[-56px] desktop:top-[272px] desktop:size-[232px]">
               <ActivityGauge className="size-full" />
             </div>
           </div>

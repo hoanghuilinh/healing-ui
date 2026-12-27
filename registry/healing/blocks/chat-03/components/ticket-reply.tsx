@@ -14,6 +14,8 @@ import {
   SHORTCUTS,
 } from "@/registry/healing/blocks/chat-03/components/ticket"
 import { focusIsFree } from "@/registry/healing/lib/tab-stops"
+import { OWN_NAME } from "@/registry/healing/lib/inline-text"
+import { cn } from "@/registry/healing/lib/utils"
 import { Attachment, Attachments } from "@/registry/healing/ui/attachment"
 import { Button } from "@/registry/healing/ui/button"
 import { CloseButton } from "@/registry/healing/ui/close-button"
@@ -91,12 +93,14 @@ export function TicketReply({
   return (
     <div className="@container flex flex-col gap-md">
       {quote ? (
-        <div className="flex items-center gap-md rounded-md bg-secondary py-xs ps-xl pe-xs shadow-[inset_3px_0_0_var(--color-border-brand)] forced-colors:border-l-3 forced-colors:border-[Highlight]">
-          <p className="min-w-0 flex-1 truncate text-sm text-tertiary">
-            <span className="font-medium text-secondary">
+        <div className="flex items-center gap-md rounded-md bg-secondary py-xs ps-xl pe-xs shadow-[inset_3px_0_0_var(--color-border-brand)] rtl:shadow-[inset_-3px_0_0_var(--color-border-brand)] forced-colors:border-s-3 forced-colors:border-[Highlight]">
+          <p className="flex min-w-0 flex-1 gap-xs text-sm text-tertiary">
+            <span className="shrink-0 font-medium text-secondary">
               Replying to {quote.from}
             </span>{" "}
-            {quote.text}
+            <span dir="auto" className={cn(OWN_NAME, "min-w-0 flex-1")}>
+              {quote.text}
+            </span>
           </p>
           <CloseButton
             size="3xs"

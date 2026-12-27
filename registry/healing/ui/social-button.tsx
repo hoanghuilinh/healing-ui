@@ -3,7 +3,7 @@
 import * as React from "react"
 
 import { useLabels } from "@/registry/healing/lib/labels"
-import { ONE_LINE } from "@/registry/healing/lib/inline-text"
+import { asWritten, ONE_LINE } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonRoot, type ButtonRootProps } from "@/registry/healing/ui/button-root"
 import { RIM, RIM_GRADIENT } from "@/registry/healing/ui/button-variants"
@@ -124,7 +124,7 @@ function SocialButton({
         className={cn(SIZE[size].logo, theme === "gray" && "text-fg-quaternary")}
         style={solid && brand.logoColor ? { color: brand.logoColor } : undefined}
       />
-      {!iconOnly && <span className={ONE_LINE}>{label}</span>}
+      {!iconOnly && <span className={ONE_LINE}>{asWritten(label)}</span>}
     </ButtonRoot>
   )
 }

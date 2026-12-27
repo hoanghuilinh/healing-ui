@@ -55,20 +55,20 @@ export function MetricsSection({
             <li
               key={metric.label}
               className={cn(
-                "flex items-end justify-between gap-2xl pt-2xl tablet:flex-col tablet:items-start tablet:justify-start tablet:pt-0 tablet:pl-4xl",
+                "flex items-end justify-between gap-2xl pt-2xl tablet:flex-col tablet:items-start tablet:justify-start tablet:pt-0 tablet:ps-4xl",
                 brand
-                  ? "shadow-[inset_0_2px_0_var(--color-border-brand)] forced-colors:border-t-2 forced-colors:border-[Highlight] tablet:shadow-[inset_2px_0_0_var(--color-border-brand)] forced-colors:tablet:border-t-0 forced-colors:tablet:border-l-2"
-                  : "shadow-[inset_0_2px_0_var(--color-fg-brand-primary-alt)] forced-colors:border-t-2 forced-colors:border-[Highlight] tablet:shadow-[inset_2px_0_0_var(--color-fg-brand-primary-alt)] forced-colors:tablet:border-t-0 forced-colors:tablet:border-l-2"
+                  ? "shadow-[inset_0_2px_0_var(--color-border-brand)] forced-colors:border-t-2 forced-colors:border-[Highlight] tablet:shadow-[inset_2px_0_0_var(--color-border-brand)] rtl:tablet:shadow-[inset_-2px_0_0_var(--color-border-brand)] forced-colors:tablet:border-t-0 forced-colors:tablet:border-s-2"
+                  : "shadow-[inset_0_2px_0_var(--color-fg-brand-primary-alt)] forced-colors:border-t-2 forced-colors:border-[Highlight] tablet:shadow-[inset_2px_0_0_var(--color-fg-brand-primary-alt)] rtl:tablet:shadow-[inset_-2px_0_0_var(--color-fg-brand-primary-alt)] forced-colors:tablet:border-t-0 forced-colors:tablet:border-s-2"
               )}
             >
               {/* Nhãn đứng trước số trong mã để trình đọc màn hình đọc "Projects completed, 400+"; số vẫn hiện bên trên. */}
               <div className="flex flex-col-reverse gap-xs">
                 <p className={cn("text-lg font-semibold", brand ? "text-tertiary-on-brand" : "text-primary")}>{metric.label}</p>
                 <p className={cn("text-display-2xl font-semibold tablet:text-display-lg", brand ? "text-primary-on-brand" : "text-brand-tertiary-alt")}>
-                  {metric.value}
+                  <bdi>{metric.value}</bdi>
                 </p>
               </div>
-              <Link size="md" hierarchy={brand ? "white" : "color"} href={metric.href} iconTrailing={<ArrowRightIcon />} className="shrink-0">
+              <Link size="md" hierarchy={brand ? "white" : "color"} href={metric.href} iconTrailing={<ArrowRightIcon className="rtl:-scale-x-100" />} className="shrink-0">
                 {metric.action}
                 <span className="sr-only">: {metric.label.toLowerCase()}</span>
               </Link>

@@ -105,10 +105,10 @@ export default function ButtonUtilityPage() {
           <Section level={3} id="toolbar" title="Thanh công cụ" note="tertiary trong một nhóm có tên; khe 2.">
             <div role="group" aria-label="Định dạng" className="inline-flex w-fit items-center gap-xxs rounded-lg p-xs inset-ring inset-ring-(--color-border-secondary)">
               <ButtonUtility hierarchy="tertiary" icon={<TextBoldIcon />} accessibleLabel="In đậm" />
-              <ButtonUtility hierarchy="tertiary" icon={<BulletListIcon />} accessibleLabel="Danh sách" />
+              <ButtonUtility hierarchy="tertiary" icon={<BulletListIcon className="rtl:-scale-x-100" />} accessibleLabel="Danh sách" />
               <ButtonUtility hierarchy="tertiary" icon={<CopyIcon />} accessibleLabel="Sao chép" />
               <ButtonUtility hierarchy="tertiary" icon={<DownloadIcon />} accessibleLabel="Tải xuống" />
-              <ButtonUtility hierarchy="tertiary" icon={<ShareRightIcon />} accessibleLabel="Chia sẻ" />
+              <ButtonUtility hierarchy="tertiary" icon={<ShareRightIcon className="rtl:-scale-x-100" />} accessibleLabel="Chia sẻ" />
             </div>
           </Section>
 

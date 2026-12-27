@@ -2,6 +2,7 @@
 
 import * as React from "react"
 
+import { asWritten } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Empty state theo Figma Empty state 1182:317 (icon, size, align, tone; showMedia, showActions) và .Empty state actions
@@ -38,7 +39,7 @@ function EmptyState({ size = "sm", align = "center", className, ...props }: Empt
         data-align={align}
         className={cn(
           "flex w-full min-w-0 flex-col",
-          align === "center" ? "items-center text-center" : "items-start text-left",
+          align === "center" ? "items-center text-center" : "items-start text-start",
           ROOT[size],
           className
         )}
@@ -124,19 +125,21 @@ type EmptyStateTitleProps = React.ComponentProps<"h3"> & {
 }
 
 /** Tiêu đề: Semibold text-primary, 14 · 16 · 18 · 20. */
-function EmptyStateTitle({ as: Tag = "h3", className, ...props }: EmptyStateTitleProps) {
+function EmptyStateTitle({ as: Tag = "h3", className, children, ...props }: EmptyStateTitleProps) {
   const { size } = React.useContext(EmptyStateContext)
   return (
     <Tag
       data-slot="empty-state-title"
       className={cn("max-w-full font-semibold text-balance text-primary", TITLE[size], className)}
       {...props}
-    />
+    >
+      {asWritten(children)}
+    </Tag>
   )
 }
 
 /** Mô tả: text-tertiary, 14 (xs, sm, md) hoặc 16 (lg); link bên trong gạch chân. */
-function EmptyStateDescription({ className, ...props }: React.ComponentProps<"p">) {
+function EmptyStateDescription({ className, children, ...props }: React.ComponentProps<"p">) {
   const { size } = React.useContext(EmptyStateContext)
   return (
     <p
@@ -147,7 +150,9 @@ function EmptyStateDescription({ className, ...props }: React.ComponentProps<"p"
         className
       )}
       {...props}
-    />
+    >
+      {asWritten(children)}
+    </p>
   )
 }
 

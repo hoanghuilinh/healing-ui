@@ -82,7 +82,7 @@ export function IconTriggerExample() {
           Sửa
         </MenuItem>
         <MenuItem>
-          <ShareRightIcon />
+          <ShareRightIcon className="rtl:-scale-x-100" />
           Chia sẻ
         </MenuItem>
         <MenuSeparator />
@@ -129,7 +129,7 @@ export function GroupsExample() {
         </MenuGroup>
         <MenuSeparator />
         <MenuItem>
-          <ExitDoorIcon />
+          <ExitDoorIcon className="rtl:-scale-x-100" />
           Đăng xuất
         </MenuItem>
       </MenuContent>
@@ -207,7 +207,7 @@ export function SubmenuExample() {
         </MenuItem>
         <MenuSub>
           <MenuSubTrigger>
-            <ShareRightIcon />
+            <ShareRightIcon className="rtl:-scale-x-100" />
             Chia sẻ
           </MenuSubTrigger>
           <MenuSubContent>
@@ -278,7 +278,7 @@ export function HeaderExample() {
           </MenuItem>
           <MenuSeparator />
           <MenuItem>
-            <ExitDoorIcon />
+            <ExitDoorIcon className="rtl:-scale-x-100" />
             Đăng xuất
           </MenuItem>
         </MenuContent>
@@ -331,7 +331,7 @@ export function AccountExample() {
           </MenuRadioGroup>
           <MenuSeparator />
           <MenuItem>
-            <ExitDoorIcon />
+            <ExitDoorIcon className="rtl:-scale-x-100" />
             Đăng xuất
           </MenuItem>
         </MenuContent>

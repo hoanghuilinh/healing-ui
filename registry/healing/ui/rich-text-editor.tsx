@@ -325,7 +325,7 @@ const TOGGLES = {
   "align-right": align("right", "alignRight", <TextAlignRightIcon />, "R"),
   "bullet-list": {
     label: "bulletList",
-    icon: <UnorderedListIcon />,
+    icon: <UnorderedListIcon className="rtl:-scale-x-100" />,
     keys: "Control+Shift+8 Meta+Shift+8",
     active: (editor) => editor.isActive("bulletList"),
     run: (editor) => editor.chain().focus().toggleBulletList().run(),
@@ -368,6 +368,7 @@ function HistoryButton({ type }: { type: "undo" | "redo" }) {
   const can = useTool((current) => current.can()[type](), false)
   return (
     <ToolbarButton
+      className="rtl:[&_svg]:-scale-x-100"
       icon={type === "undo" ? <UndoIcon /> : <RedoIcon />}
       accessibleLabel={labels[type]}
       aria-keyshortcuts={

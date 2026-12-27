@@ -3,6 +3,8 @@
 import * as React from "react"
 import { flushSync } from "react-dom"
 
+import { plainDigits } from "@/registry/healing/lib/digits"
+import { asWritten } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button, type ButtonProps } from "@/registry/healing/ui/button"
@@ -205,16 +207,17 @@ function Questionnaire({
           // Phím bấm trong khung nổi mở từ câu hỏi (Select, Popover) cũng tới đây.
           if (!event.currentTarget.contains(target)) return
           const typing = target.matches("input, textarea, [contenteditable]")
+          const key = plainDigits(event.key)
           if (
             event.key === "Enter" &&
             target.matches("[role=radio], [role=checkbox]")
           ) {
             event.preventDefault()
             formRef.current?.requestSubmit()
-          } else if (shortcuts && !typing && /^[1-9]$/.test(event.key)) {
+          } else if (shortcuts && !typing && /^[1-9]$/.test(key)) {
             const choice = formRef.current?.querySelectorAll<HTMLElement>(
               "[data-slot=questionnaire-choice] :is([role=radio],[role=checkbox])"
-            )[Number(event.key) - 1]
+            )[Number(key) - 1]
             if (!choice) return
             event.preventDefault()
             choice.focus()
@@ -314,6 +317,7 @@ type QuestionnaireTitleProps = Omit<React.ComponentProps<"h3">, "id"> & {
 function QuestionnaireTitle({
   level = 3,
   className,
+  children,
   ...props
 }: QuestionnaireTitleProps) {
   const { titleId } = useRequired(ItemContext, "QuestionnaireTitle")
@@ -328,13 +332,16 @@ function QuestionnaireTitle({
         className
       )}
       {...props}
-    />
+    >
+      {asWritten(children)}
+    </Tag>
   )
 }
 
 /** Giải thích thêm dưới câu hỏi. */
 function QuestionnaireDescription({
   className,
+  children,
   ...props
 }: Omit<React.ComponentProps<"p">, "id">) {
   const { descriptionId } = useRequired(ItemContext, "QuestionnaireDescription")
@@ -344,7 +351,9 @@ function QuestionnaireDescription({
       data-slot="questionnaire-description"
       className={cn("text-sm text-pretty text-tertiary", className)}
       {...props}
-    />
+    >
+      {asWritten(children)}
+    </p>
   )
 }
 
@@ -529,7 +538,7 @@ function QuestionnairePrevious({ children, className, ...props }: ActionProps) {
     <Button
       size="sm"
       hierarchy="secondary"
-      className={cn("order-1 mr-auto", className)}
+      className={cn("order-1 me-auto", className)}
       {...props}
       type="button"
       onClick={() => go(index - 1)}

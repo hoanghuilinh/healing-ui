@@ -76,15 +76,15 @@ function DefaultMedia({ variant }: { variant: FeaturesCenterMockupVariant }) {
     <div className="relative -mx-2xl h-[360px] overflow-hidden tablet:-mx-3xl desktop:mx-0 desktop:h-[558px] desktop:overflow-visible">
       <div
         aria-hidden="true"
-        className="absolute top-[94px] left-1/2 h-[380px] w-[420px] -translate-x-1/2 rounded-[48%_52%_44%_56%/55%_45%_55%_45%] bg-secondary desktop:hidden"
+        className="absolute top-[94px] left-1/2 h-[380px] w-[420px] -translate-x-1/2 rounded-[48%_52%_44%_56%/55%_45%_55%_45%] bg-secondary desktop:hidden rtl:-scale-x-100"
       />
       <IphoneMockup className="absolute top-px left-1/2 w-[284px] -translate-x-1/2 desktop:hidden">
         <MockupDashboard />
       </IphoneMockup>
       <div className="absolute top-0 left-1/2 hidden h-[558px] w-[1240px] -translate-x-1/2 desktop:block">
-        <ScreenPlain className="absolute top-0 left-[285px] w-[768px] [--mockup-scale:0.64]" />
-        <div className="absolute top-8xl left-[165px] h-[497px] w-[244px]">
-          <IphoneMockup className="w-[314px] origin-top-left scale-[0.7771] desktop:w-[314px]">
+        <ScreenPlain className="absolute start-[285px] top-0 w-[768px] [--mockup-scale:0.64]" />
+        <div className="absolute start-[165px] top-8xl h-[497px] w-[244px]">
+          <IphoneMockup className="w-[314px] origin-[0_0] scale-[0.7771] desktop:w-[314px] rtl:origin-top-right">
             <MockupDashboard />
           </IphoneMockup>
         </div>
@@ -197,7 +197,7 @@ export function FeaturesCenterMockup({
                   href={feature.href ?? "#"}
                   size="md"
                   hierarchy="color"
-                  iconTrailing={<ArrowRightIcon />}
+                  iconTrailing={<ArrowRightIcon className="rtl:-scale-x-100" />}
                   className="w-fit"
                 >
                   Learn more

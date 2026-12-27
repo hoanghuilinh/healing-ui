@@ -93,7 +93,7 @@ export function TableToolbar({
           fields={fields}
           rules={filters.rules}
           onRulesChange={(rules) => onFiltersChange({ rules })}
-          className="ml-auto tablet:hidden"
+          className="ms-auto tablet:hidden"
         />
         <SearchToggle
           label={searchLabel}

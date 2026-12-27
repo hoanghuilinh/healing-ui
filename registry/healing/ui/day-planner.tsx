@@ -3,8 +3,10 @@
 import * as React from "react"
 import { ClockIcon } from "@healing-icons/react"
 
-import { InlineText } from "@/registry/healing/lib/inline-text"
+import { localeDigits } from "@/registry/healing/lib/digits"
+import { asWritten, InlineText } from "@/registry/healing/lib/inline-text"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
+import { dateLocale, type WeekStart } from "@/registry/healing/lib/time"
 import { ANY_DAY, useNow, useToday } from "@/registry/healing/lib/today"
 import { cn } from "@/registry/healing/lib/utils"
 
@@ -68,7 +70,8 @@ type DayPlannerProps = {
   /** Giờ hiện tại để tô nhãn giờ (Figma state=current); mặc định giờ máy. */
   now?: Date
   locale?: string
-  weekStartsOn?: 0 | 1
+  /** Ngày đầu tuần: 1 Thứ hai (mặc định, như Figma) · 0 Chủ nhật · 6 Thứ bảy. */
+  weekStartsOn?: WeekStart
   className?: string
 }
 
@@ -112,7 +115,7 @@ function DayPlanner({
   className,
 }: DayPlannerProps) {
   const labels = useLabels("day-planner", LABELS)
-  const locale = useLocale(localeProp)
+  const locale = dateLocale(useLocale(localeProp))
   const today = useToday(todayProp)
   const now = useNow(nowProp)
   const [dateState, setDateState] = React.useState(defaultDate ?? today)
@@ -235,7 +238,7 @@ function DayPlanner({
                 "flex min-w-0 cursor-pointer flex-col items-center gap-sm p-md outline-none",
                 "hover:bg-primary-hover focus-visible:shadow-focus-ring",
                 i < 6 &&
-                  "shadow-[inset_-1px_0_0_var(--color-border-secondary)] forced-colors:border-r"
+                  "shadow-[inset_-1px_0_0_var(--color-border-secondary)] rtl:shadow-[inset_1px_0_0_var(--color-border-secondary)] forced-colors:border-e"
               )}
             >
               <span className="text-xs font-medium text-quaternary">
@@ -250,7 +253,7 @@ function DayPlanner({
                   blank && "invisible"
                 )}
               >
-                {d.getDate()}
+                {localeDigits(d.getDate(), locale)}
               </span>
               <span
                 aria-hidden
@@ -326,10 +329,12 @@ function DayPlanner({
                   <div className="flex items-start gap-md">
                     <div className="flex min-w-0 flex-1 flex-col gap-xxs">
                       <h3 className="text-sm font-semibold text-primary">
-                        {e.title}
+                        {asWritten(e.title)}
                       </h3>
                       {e.description ? (
-                        <p className="text-xs text-tertiary">{e.description}</p>
+                        <p className="text-xs text-tertiary">
+                          {asWritten(e.description)}
+                        </p>
                       ) : null}
                     </div>
                     {eventActions ? (
@@ -338,7 +343,7 @@ function DayPlanner({
                   </div>
                   <div className="flex flex-col items-start gap-md @min-[320px]:flex-row @min-[320px]:items-center @min-[320px]:justify-between">
                     {e.attendees ? <div>{e.attendees}</div> : null}
-                    <p className="flex items-center gap-xs text-xs text-tertiary @min-[320px]:ml-auto">
+                    <p className="flex items-center gap-xs text-xs text-tertiary @min-[320px]:ms-auto">
                       <ClockIcon
                         aria-hidden
                         className="size-4 shrink-0 text-fg-quaternary"
@@ -351,7 +356,7 @@ function DayPlanner({
                   </div>
                   {e.note ? (
                     <p className="rounded-md bg-secondary px-lg py-md text-xs text-secondary forced-edge">
-                      {e.note}
+                      {asWritten(e.note)}
                     </p>
                   ) : null}
                 </div>

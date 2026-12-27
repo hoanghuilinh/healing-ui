@@ -52,7 +52,7 @@ export function OrderTabsDatesBar() {
           type="track-compact"
           size="md"
           aria-label="Order status"
-          className="w-fit min-w-0 shrink max-tablet:mr-auto max-tablet:max-w-[calc(100%-3rem)]"
+          className="w-fit min-w-0 shrink max-tablet:me-auto max-tablet:max-w-[calc(100%-3rem)]"
         >
           {VIEWS.map((v) => (
             <TabsTrigger key={v} value={v}>
@@ -73,7 +73,7 @@ export function OrderTabsDatesBar() {
             today={TODAY}
             value={dates}
             onValueChange={setDates}
-            className="ml-auto"
+            className="ms-auto"
           />
         </OrderCount>
         <FilterDrawer

@@ -122,7 +122,7 @@ export function FeaturesPhoneCenter({
           <div className="relative -mx-2xl mt-md h-[360px] overflow-hidden max-desktop:order-last tablet:-mx-3xl desktop:order-none desktop:mx-0 desktop:mt-0 desktop:h-[640px] desktop:overflow-visible">
             <div
               aria-hidden="true"
-              className="absolute top-[94px] left-1/2 h-[380px] w-[420px] -translate-x-1/2 rounded-[48%_52%_44%_56%/55%_45%_55%_45%] bg-secondary desktop:top-[80px] desktop:h-[480px] desktop:w-[calc(100%+84px)]"
+              className="absolute top-[94px] left-1/2 h-[380px] w-[420px] -translate-x-1/2 rounded-[48%_52%_44%_56%/55%_45%_55%_45%] bg-secondary desktop:top-[80px] desktop:h-[480px] desktop:w-[calc(100%+84px)] rtl:-scale-x-100"
             />
             <IphoneMockup className="absolute top-px left-1/2 w-[284px] -translate-x-1/2 desktop:top-0 desktop:w-[314px]">
               {phoneScreen}

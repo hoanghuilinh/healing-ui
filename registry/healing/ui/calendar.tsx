@@ -9,12 +9,17 @@ import {
   ChevronRightIcon,
 } from "@healing-icons/react"
 
+import { localeDigits } from "@/registry/healing/lib/digits"
 import { FieldOwner } from "@/registry/healing/lib/field-scope"
+import { asWritten } from "@/registry/healing/lib/inline-text"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
+import { flowKey } from "@/registry/healing/lib/rtl"
 import {
+  dateLocale,
   isoDateText,
   isoRangeText,
   weekOfYear,
+  type WeekStart,
 } from "@/registry/healing/lib/time"
 import { ANY_DAY, readToday, useToday } from "@/registry/healing/lib/today"
 import { cn } from "@/registry/healing/lib/utils"
@@ -70,8 +75,8 @@ type CalendarBaseProps = Omit<
   numberOfMonths?: number
   /** Ngày không chọn được. */
   disabled?: (date: Date) => boolean
-  /** Ngày đầu tuần: 1 Thứ hai (mặc định, như Figma) · 0 Chủ nhật. */
-  weekStartsOn?: 0 | 1
+  /** Ngày đầu tuần: 1 Thứ hai (mặc định, như Figma) · 0 Chủ nhật · 6 Thứ bảy. */
+  weekStartsOn?: WeekStart
   /** Ngày có sự kiện: hiện chấm brand dưới số, trình đọc màn hình nghe thêm "has events". */
   hasEvent?: (date: Date) => boolean
   /**
@@ -190,16 +195,16 @@ const CELL = {
 }
 const WEEKDAY = { md: "h-10 text-sm", sm: "h-8 text-xs" }
 
-// Nền nối khoảng (Figma connector): ô giữa khoảng phủ đầy; đầu khoảng phủ nửa phải, cuối khoảng nửa trái.
+// Nền nối khoảng (Figma connector): ô giữa khoảng phủ đầy; đầu khoảng phủ nửa sau, cuối khoảng nửa trước.
 // Tương phản cao: không còn nền nhạt nên dải là hai nét Highlight chạy trên và dưới từ ngày đầu đến ngày cuối.
 const BAND_LINES = "forced-colors:border-y forced-colors:border-[Highlight]"
 const BAND_FULL = cn("bg-secondary", BAND_LINES)
 const BAND_START = cn(
-  "bg-[linear-gradient(to_right,transparent_50%,var(--color-bg-secondary)_50%)]",
+  "bg-[linear-gradient(to_right,transparent_50%,var(--color-bg-secondary)_50%)] rtl:bg-[linear-gradient(to_left,transparent_50%,var(--color-bg-secondary)_50%)]",
   BAND_LINES
 )
 const BAND_END = cn(
-  "bg-[linear-gradient(to_left,transparent_50%,var(--color-bg-secondary)_50%)]",
+  "bg-[linear-gradient(to_left,transparent_50%,var(--color-bg-secondary)_50%)] rtl:bg-[linear-gradient(to_right,transparent_50%,var(--color-bg-secondary)_50%)]",
   BAND_LINES
 )
 
@@ -229,12 +234,14 @@ function WeekNumber({
   outside,
   tall,
   label,
+  locale,
 }: {
   week: number
   outside: boolean
   /** Các ngày cùng hàng có dòng nội dung. */
   tall: boolean
   label: (week: number) => string
+  locale: string
 }) {
   const look = cn(
     "flex flex-col items-center text-xs font-normal text-quaternary",
@@ -242,12 +249,15 @@ function WeekNumber({
   )
   return outside ? (
     <td role="gridcell" aria-hidden className="p-0">
-      <span data-label={week} className={cn(look, OUTSIDE)} />
+      <span
+        data-label={localeDigits(week, locale)}
+        className={cn(look, OUTSIDE)}
+      />
     </td>
   ) : (
     <th scope="row" aria-label={label(week)} className="p-0">
       <span data-slot="calendar-week-number" className={look}>
-        {week}
+        {localeDigits(week, locale)}
       </span>
     </th>
   )
@@ -362,7 +372,7 @@ function Calendar(props: CalendarProps) {
     ...rest
   } = props
   const labels = useLabels("calendar", LABELS)
-  const locale = useLocale(localeProp)
+  const locale = dateLocale(useLocale(localeProp))
   const id = React.useId()
   const today = useToday(todayProp)
   // Chỉ so theo ngày: nơi dùng có thể truyền ngày kèm giờ.
@@ -452,7 +462,7 @@ function Calendar(props: CalendarProps) {
     event: React.KeyboardEvent<HTMLButtonElement>,
     date: Date
   ) {
-    const k = event.key
+    const k = flowKey(event)
     let next: Date | null = null
     if (k === "ArrowLeft") next = addDays(date, -1)
     else if (k === "ArrowRight") next = addDays(date, 1)
@@ -641,7 +651,7 @@ function Calendar(props: CalendarProps) {
                       <ButtonUtility
                         size={size === "md" ? "xs" : "3xs"}
                         hierarchy="tertiary"
-                        icon={<ChevronLeftIcon />}
+                        icon={<ChevronLeftIcon className="rtl:-scale-x-100" />}
                         accessibleLabel={labels.previous}
                         disabled={locked || atStart}
                         focusableWhenDisabled={!locked}
@@ -666,7 +676,7 @@ function Calendar(props: CalendarProps) {
                       <ButtonUtility
                         size={size === "md" ? "xs" : "3xs"}
                         hierarchy="tertiary"
-                        icon={<ChevronRightIcon />}
+                        icon={<ChevronRightIcon className="rtl:-scale-x-100" />}
                         accessibleLabel={labels.next}
                         disabled={locked || atEnd}
                         focusableWhenDisabled={!locked}
@@ -729,6 +739,7 @@ function Calendar(props: CalendarProps) {
                             )}
                             tall={!!dayContent}
                             label={labels.weekNumber}
+                            locale={locale}
                           />
                         ) : null}
                         {week.map((date, col) => {
@@ -742,7 +753,10 @@ function Calendar(props: CalendarProps) {
                                 className="p-0"
                               >
                                 <span
-                                  data-label={date.getDate()}
+                                  data-label={localeDigits(
+                                    date.getDate(),
+                                    locale
+                                  )}
                                   className={cn(
                                     CELL[size],
                                     "flex flex-col items-center justify-center text-secondary",
@@ -781,12 +795,12 @@ function Calendar(props: CalendarProps) {
                                 BAND_FULL,
                                 rowStart &&
                                   (dayContent
-                                    ? "rounded-l-lg"
-                                    : "rounded-l-full"),
+                                    ? "rounded-s-lg"
+                                    : "rounded-s-full"),
                                 rowEnd &&
                                   (dayContent
-                                    ? "rounded-r-lg"
-                                    : "rounded-r-full")
+                                    ? "rounded-e-lg"
+                                    : "rounded-e-full")
                               )
                             : rangeEnd && sameDay(date, range.from) && !rowEnd
                               ? BAND_START
@@ -842,7 +856,7 @@ function Calendar(props: CalendarProps) {
                                       {hasNode(content) ? `${name}, ` : name}
                                     </span>
                                     <span aria-hidden="true">
-                                      {date.getDate()}
+                                      {localeDigits(date.getDate(), locale)}
                                     </span>
                                     <span
                                       data-slot="calendar-day-content"
@@ -854,11 +868,11 @@ function Calendar(props: CalendarProps) {
                                           : "text-tertiary"
                                       )}
                                     >
-                                      {content}
+                                      {asWritten(content)}
                                     </span>
                                   </>
                                 ) : (
-                                  date.getDate()
+                                  localeDigits(date.getDate(), locale)
                                 )}
                                 {event ? (
                                   <span

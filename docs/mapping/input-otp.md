@@ -31,3 +31,8 @@
 
 Claude tự duyệt theo A13. Trang so Figma và code (4 hàng, 12 mẫu): https://claude.ai/artifact/EwHZBmw3NriBHFiFw3krnq
 - Khớp từng px ở 4 và 6 ô, cả 3 cỡ; lỗi chỉ lệch khử răng cưa góc bo ô sm. Không đổi code.
+
+## Phải sang trái, chữ số của bàn phím khác (27/12/2026, Claude tự duyệt theo A13)
+
+- Mã đọc từ trái sang phải ở mọi ngôn ngữ, như số điện thoại, số thẻ (Apple, Wikimedia Codex, Material đều giữ thứ tự chữ số). Hàng ô vẫn đứng ở đầu dòng của trang, phím mũi tên đi theo thứ tự ô nhìn thấy. Ví dụ `input-otp-rtl` của shadcn xếp ô từ phải sang trái.
+- Base UI chỉ nhận `\d`, nên chữ số tiếng Ả Rập (٠١٢), Ba Tư (۰۱۲), toàn khổ (０１２) gõ, dán hay ghép bằng bộ gõ đều mất. Healing đổi về 0 đến 9 trước khi Base UI đọc ô. `validationType="none"` giữ nguyên chữ gõ vào.

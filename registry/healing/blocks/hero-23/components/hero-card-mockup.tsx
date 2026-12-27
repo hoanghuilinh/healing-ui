@@ -379,7 +379,10 @@ const ACCENTS: Partial<Record<string, string>> = {
   "07m": "top-[90px] left-[-237px] h-[358px] w-[640px] opacity-50",
 }
 
-/** Lớp thẻ của một breakpoint, đặt theo góc trên trái của khung Figma (rộng cố định, căn theo khung code). */
+/**
+ * Lớp thẻ của một breakpoint, đặt theo góc trên trái của khung Figma (rộng cố định, căn theo khung code). Khung ngoài theo chiều
+ * trang, phần hình bên trong giữ chiều trái sang phải.
+ */
 function CardStage({
   layoutKey,
   className,
@@ -393,37 +396,39 @@ function CardStage({
   const lift = layoutKey === "10d" || layoutKey.startsWith("11")
   return (
     <div className={cn("absolute top-0", className)}>
-      {accent ? (
-        <div
-          className={cn(
-            "absolute bg-[radial-gradient(closest-side,var(--color-white),transparent)]",
-            layoutKey.startsWith("05") && "dark:opacity-10",
-            accent
-          )}
-        />
-      ) : null}
-      {cards.map((card, index) => (
-        <React.Fragment key={index}>
-          {shadow && shadow.at === index ? (
-            <span
-              className={cn(
-                "absolute top-0 left-0 h-[190px] w-[316px] origin-top-left rounded-2xl bg-(--color-neutral-900) blur-[32px]",
-                shadow.opacity
-              )}
-              style={{ transform: transform(shadow.card) }}
-            />
-          ) : null}
-          <CreditCard
-            theme={card[0]}
-            cardholder={card[3]}
+      <div dir="ltr" className="absolute inset-0">
+        {accent ? (
+          <div
             className={cn(
-              "absolute top-0 left-0 origin-top-left",
-              lift && "shadow-xs"
+              "absolute bg-[radial-gradient(closest-side,var(--color-white),transparent)]",
+              layoutKey.startsWith("05") && "dark:opacity-10",
+              accent
             )}
-            style={{ transform: transform(card) }}
           />
-        </React.Fragment>
-      ))}
+        ) : null}
+        {cards.map((card, index) => (
+          <React.Fragment key={index}>
+            {shadow && shadow.at === index ? (
+              <span
+                className={cn(
+                  "absolute top-0 left-0 h-[190px] w-[316px] origin-[0_0] rounded-2xl bg-(--color-neutral-900) blur-[32px]",
+                  shadow.opacity
+                )}
+                style={{ transform: transform(shadow.card) }}
+              />
+            ) : null}
+            <CreditCard
+              theme={card[0]}
+              cardholder={card[3]}
+              className={cn(
+                "absolute top-0 left-0 origin-[0_0]",
+                lift && "shadow-xs"
+              )}
+              style={{ transform: transform(card) }}
+            />
+          </React.Fragment>
+        ))}
+      </div>
     </div>
   )
 }
@@ -486,7 +491,7 @@ function Media({ type }: { type: HeroCardMockupType }) {
           className={cn(
             "hidden h-full desktop:block",
             desktopWidth,
-            centerDesktop ? "left-1/2 -translate-x-1/2" : "left-0"
+            centerDesktop ? "left-1/2 -translate-x-1/2" : "start-0"
           )}
         />
       )}

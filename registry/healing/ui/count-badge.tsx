@@ -1,6 +1,7 @@
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 
+import { LabelDigits } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Figma: Count badge (18532:4469). Bảng ánh xạ: docs/mapping/count-badge.md.
@@ -90,11 +91,18 @@ function CountBadge({
 }: CountBadgeProps) {
   return (
     <span
+      suppressHydrationWarning
       data-slot="count-badge"
       className={cn(countBadgeVariants({ size, color, type, ring }), className)}
       {...props}
     >
-      {count > max ? `${max}+` : count}
+      {count > max ? (
+        <bdi suppressHydrationWarning>
+          <LabelDigits>{`${max}+`}</LabelDigits>
+        </bdi>
+      ) : (
+        <LabelDigits>{count}</LabelDigits>
+      )}
     </span>
   )
 }

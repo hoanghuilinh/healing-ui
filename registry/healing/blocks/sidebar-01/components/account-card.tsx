@@ -12,6 +12,7 @@ import {
 } from "@healing-icons/react"
 
 import { useAccount } from "@/registry/healing/blocks/sidebar-01/components/use-account"
+import { OWN_NAME } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 import { Avatar, AvatarFallback } from "@/registry/healing/ui/avatar"
 import { buttonVariants } from "@/registry/healing/ui/button-variants"
@@ -100,7 +101,7 @@ export function AccountMenuItems() {
       </div>
       <div className="pt-xs pb-sm">
         <MenuItem render={<a href="#/signed-out" />}>
-          <RectLogoutIcon className="size-5" />
+          <RectLogoutIcon className="size-5 rtl:-scale-x-100" />
           Sign out
         </MenuItem>
       </div>
@@ -122,7 +123,7 @@ type AccountCardProps = Pick<MenuContentProps, "side"> & {
 export function AccountCard({
   size = "md",
   plain = false,
-  side = "right",
+  side = "inline-end",
   className,
 }: AccountCardProps) {
   const card = React.useRef<HTMLDivElement>(null)
@@ -144,7 +145,13 @@ export function AccountCard({
       </Avatar>
       <div className="min-w-0 flex-1 text-sm">
         <div className="flex items-center gap-xs">
-          <span className="min-w-0 flex-1 truncate font-semibold text-primary">
+          <span
+            dir="auto"
+            className={cn(
+              OWN_NAME,
+              "min-w-0 flex-1 font-semibold text-primary"
+            )}
+          >
             {account.name}
           </span>
           <Menu size="md">
@@ -177,7 +184,9 @@ export function AccountCard({
           </Menu>
         </div>
         {size === "md" ? (
-          <span className="block truncate text-tertiary">{account.email}</span>
+          <span dir="auto" className={cn(OWN_NAME, "block text-tertiary")}>
+            {account.email}
+          </span>
         ) : null}
       </div>
     </div>

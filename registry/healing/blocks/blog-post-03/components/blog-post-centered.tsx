@@ -265,7 +265,7 @@ function ArticleQuote({
             : "gap-4xl py-md tablet:gap-5xl",
           !center &&
             bar &&
-            "border-l-2 border-(--color-fg-brand-primary-alt) pl-2xl tablet:pl-3xl"
+            "border-s-2 border-(--color-fg-brand-primary-alt) ps-2xl tablet:ps-3xl"
         )}
       >
         <blockquote className="text-display-xs font-medium text-primary italic">
@@ -545,7 +545,7 @@ export function BlogPostCentered({
               {description}
             </p>
           </div>
-          <div className="text-left">
+          <div className="text-start">
             <AuthorLabel
               name={author.name}
               detail={<time dateTime={dateTime}>{date}</time>}

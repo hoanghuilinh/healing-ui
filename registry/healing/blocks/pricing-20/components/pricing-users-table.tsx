@@ -122,7 +122,7 @@ function DesktopTable({
         aria-hidden
         className="pointer-events-none absolute inset-y-0 rounded-2xl border-2 border-brand"
         style={{
-          left: `${((highlight + 1) / cols) * 100}%`,
+          insetInlineStart: `${((highlight + 1) / cols) * 100}%`,
           width: `${100 / cols}%`,
         }}
       />

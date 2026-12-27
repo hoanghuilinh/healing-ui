@@ -53,3 +53,12 @@ Quyết định:
 - atStart là true trước lần đo đầu tiên. Muốn tự tải tin cũ khi cuộn tới đầu thì xem tin đầu tiên có nằm trong visibleMessageIds, hoặc dùng nút như ví dụ.
 
 Giới hạn: hàng ẩn bằng display: none nằm giữa danh sách làm sai phép tìm hàng đang thấy; ẩn thì bỏ hẳn hàng đó. Chưa thử trên iPhone thật.
+
+## Đổi cỡ khung (27/12/2026, Claude tự duyệt theo A13)
+
+- Mở ở một tin giữa chừng rồi cửa sổ đổi bề rộng: trình duyệt tự cuộn để giữ dòng đang đọc, component tưởng người dùng cuộn nên bỏ đích, tin cần xem trôi khỏi chỗ. Nay một cú cuộn đúng bằng khoảng các hàng phía trên dài ra thì tính là của trình duyệt.
+- Mới thấy trong Chromium (có `overflow-anchor`); Safari trước bản 27 không tự cuộn nên không gặp.
+- Nội dung ngắn lại nhiều (khung rộng ra, chữ xuống ít dòng hơn) tới mức chỗ cuộn cũ không còn: trình duyệt kéo về cuối, component tưởng người đọc tự cuộn tới cuối, từ đó đi theo tin mới. Gặp ở mọi trình duyệt khi vừa nhảy tới một tin hay đang bôi đen chữ ở tin cuối, và ở Safari trước bản 27 khi đang đọc giữa chừng. Nay chỗ cũ nằm quá đáy mà khung đang ở đáy thì biết là trình duyệt kéo, không phải người đọc: đưa về hàng đang đọc; đang ở cuối thì vẫn ở cuối; hàng đang đọc nay nằm trong đoạn cuối thì tính là đang ở cuối.
+- Trình duyệt báo "cuộn" trước hay sau khi khung đo lại là tuỳ trang (có mã nào vừa đo bố cục hay không), nên phép nhận ra nằm ở cả hai chỗ: `keep` và `scrolled`. Kéo quá đáy rồi nảy lại trên iPhone không bị nhận nhầm.
+- Khung bị ẩn (`display: none`) đúng lúc còn đang trôi: sự kiện cuộn cuối cùng tới khi khung không còn cỡ, mọi số đo là 0, component tưởng đang ở cuối nên lúc hiện lại thì nhảy xuống cuối. Nay khung ẩn thì bỏ qua sự kiện đó.
+- Giới hạn: ở Safari trước bản 27, chỗ đang đọc tính theo mép trên của cả hàng. Đang đọc giữa một câu trả lời dài mấy màn hình mà xoay ngang thì đúng câu trả lời đó nhưng lệch dòng (390 đến 1280 px với câu dài 640 chữ). Chromium giữ gần đúng dòng, lệch nhiều nhất 20 px. Cả mục này đo trong Chromium, Safari cũ thì giả lập bằng cách tắt `overflow-anchor`; chưa thử trên Safari và Firefox thật.

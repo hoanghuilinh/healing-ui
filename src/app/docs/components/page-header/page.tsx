@@ -151,7 +151,7 @@ export default function PageHeaderPage() {
                   titleAs="div"
                   breadcrumb={
                     <Link size="xs" hierarchy="gray" href="#page">
-                      <ArrowLeftIcon aria-hidden />
+                      <ArrowLeftIcon className="rtl:-scale-x-100" aria-hidden />
                       Quay lại Cài đặt
                     </Link>
                   }

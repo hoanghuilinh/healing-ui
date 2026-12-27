@@ -34,7 +34,7 @@ export function SidebarMobileBar({
       <IconButton
         size="sm"
         hierarchy="tertiary"
-        icon={<MenuLeftIcon />}
+        icon={<MenuLeftIcon className="rtl:-scale-x-100" />}
         accessibleLabel="Open menu"
         aria-expanded={openMobile}
         onClick={() => setOpenMobile(true)}

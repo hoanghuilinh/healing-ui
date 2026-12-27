@@ -119,7 +119,7 @@ export default function ContextMenuPage() {
           <Section level={3} id="checkbox-radio" title="Bật tắt, chọn một" note="size sm; ContextMenuCheckboxItem, ContextMenuRadioItem giữ menu mở khi bấm.">
             <CheckboxRadioExample />
           </Section>
-          <Section level={3} id="mobile" title="Mobile (iOS)" note="Figma Mobile context menu: size mobile, khung lề ngang 16, dòng 44 Text sm Semibold, icon 20 đặt cuối dòng (className ml-auto). Nhấn giữ là cử chỉ phụ: mọi lệnh cần có cách khác (nút More).">
+          <Section level={3} id="mobile" title="Mobile (iOS)" note="Figma Mobile context menu: size mobile, khung lề ngang 16, dòng 44 Text sm Semibold, icon 20 đặt cuối dòng (className ms-auto). Nhấn giữ là cử chỉ phụ: mọi lệnh cần có cách khác (nút More).">
             <MobileExample />
           </Section>
           <Section

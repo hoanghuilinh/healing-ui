@@ -12,7 +12,7 @@ Claude tự duyệt theo A13 (21/12/2026). Nguồn: Figma .Date picker calendar 
 | `captionLayout="dropdown"` | Month year selector (hai nút, mở lưới hoặc listbox) | Luôn có: hai Select (listbox) tháng, năm; `onPeriodClick` thì là nút, nơi dùng mở bộ chọn của mình | Figma desktop mở lưới tháng, năm (.Date picker period grid); code dùng listbox như dòng A11y của Figma |
 | `startMonth` · `endMonth` | | `fromYear` · `toYear` | Giới hạn thật: nút tháng khoá ở hai đầu (vẫn giữ focus), phím không đi quá |
 | `disabled` (matcher) | state disabled (chữ mờ) | `disabled: (date) => boolean` | aria-disabled, vẫn nhận focus để đi bằng phím |
-| `weekStartsOn` | Mo đầu tuần | `weekStartsOn` mặc định 1 (Thứ hai) | shadcn mặc định Chủ nhật |
+| `weekStartsOn` | Mo đầu tuần | `weekStartsOn` 0 đến 6, mặc định 1 (Thứ hai) | Số như react-day-picker, date-fns; shadcn mặc định Chủ nhật |
 | `showOutsideDays` | ngày tháng khác hiện mờ 50% (state disabled) | Luôn hiện, mờ, không bấm được | |
 | `buttonVariant` | | (không có) | Nút tháng cố định Button utility tertiary |
 | (không có) | size sm (ô 32) · md (ô 40) | `size` mặc định md | sm: nút tháng, năm đệm 6, cách 2 để "September 2026" vừa 224 px (Figma cùng số đo từ CS-336) |
@@ -20,7 +20,8 @@ Claude tự duyệt theo A13 (21/12/2026). Nguồn: Figma .Date picker calendar 
 | (không có) | hôm nay: nền bg-secondary, viền border-brand | `today` (mặc định ngày trên máy người xem, qua nửa đêm thì đổi) | Prop để demo, test cố định ngày. HTML từ máy chủ chưa biết hôm nay: lịch có tháng truyền vào thì đủ số ngày, chỉ thiếu viền hôm nay; không có thì khung trống đúng cỡ |
 | (không có) | showActiveDot (chấm sự kiện) | `hasEvent: (date) => boolean` | Chấm 5; tên ngày đọc thêm "has events" |
 | `components={{ DayButton }}`, `<CalendarDayButton>` | | `dayContent: (date) => ReactNode` | Một dòng Text xs dưới số ngày; nơi dùng chỉ viết phần thêm vào, nút ngày giữ nguyên trạng thái, phím, tên đọc |
-| `showWeekNumber` | | `showWeekNumber` | Thứ hai: ISO 8601 · Chủ nhật: kiểu Mỹ (tuần có ngày 1/1 là tuần 1) |
+| `showWeekNumber` | | `showWeekNumber` | Thứ hai: ISO 8601 · ngày khác: tuần có ngày 1/1 là tuần 1 (Mỹ, Ai Cập) |
+| `numerals` (react-day-picker) | | theo `locale` | "ar-EG" viết ٢٠٢٦, "ar-EG-u-nu-latn" viết 2026 |
 | `[--cell-size:--spacing(12)]` | ô 40 · 32 | Giống: biến `--cell-size` | Bề rộng tháng bằng cỡ ô nhân số cột |
 | (không có) | header interactive · static | `header` mặc định interactive | static: chỉ tên tháng, md semibold |
 | [A11y] | grid, columnheader có abbr, gridcell aria-selected, aria-current=date; mũi tên, PageUp/Down, Shift, Home/End; một ô tabindex 0 | Giống | Tiêu đề tháng ẩn (aria-live polite) làm tên lưới |
@@ -61,3 +62,10 @@ Hai phần shadcn có mà Healing còn thiếu, hình theo lịch sẵn có. Fig
 - Ngày đang chọn: nội dung theo màu chữ trên nền brand, kể cả chữ nơi dùng tự tô màu (chữ xanh lá trên nền brand không đọc được).
 - Tên đọc: tên ngày, trạng thái, rồi tới nội dung. Vì vậy nút không còn `aria-label` mà ghép từ chữ ẩn và nội dung.
 - Date picker truyền cả hai xuống lịch; khung nổi, hai lịch của khoảng ngày và sheet tự rộng theo.
+
+## Chữ số, tên tháng, ngày đầu tuần theo ngôn ngữ (27/12/2026, Claude tự duyệt theo A13)
+
+- Số ngày, số tuần viết bằng chữ số của `locale` như tên tháng và năm. Trước đây "ar-EG" có năm ٢٠٢٦ cạnh các ngày 1, 2, 3. Dự án muốn 0 đến 9 thì truyền "ar-EG-u-nu-latn".
+- Tên tháng, năm luôn là dương lịch (`dateLocale` trong `lib/time`): "fa-IR" theo mặc định của Intl đọc tháng Mehr 1405 trên đầu các ô của tháng 10/2026. Lịch Thái, Nhật chỉ đếm năm khác nên giữ cách viết của ngôn ngữ. Lưới ngày theo lịch Ba Tư hay Hồi giáo chưa có.
+- `weekStartsOn` nhận mọi ngày: tuần ở Ai Cập, Iran bắt đầu Thứ bảy. Không tự suy từ `locale`: hàm của trình duyệt (`getWeekInfo`) chưa có ở mọi bản đang hỗ trợ (Firefox từ 153, Safari từ 17), và một ngôn ngữ dùng ở nhiều nước (tiếng Ả Rập: Ai Cập Thứ bảy, Ả Rập Xê Út Chủ nhật, Maroc Thứ hai).
+- Áp dụng cho cả Date picker, Event calendar, Day planner, Time slot picker, Resource schedule, Gantt chart, Calendar heatmap.

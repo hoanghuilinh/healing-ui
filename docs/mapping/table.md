@@ -14,7 +14,7 @@
 |---|---|---|---|
 | Table | `Table` | `Table size rowStyle framed` | |
 | (Column) | `TableRow` | `TableRow selected` | Figma dựng theo cột, code theo hàng như HTML. |
-| Table header cell | `TableHead` | `TableHead sort onSort icon` | align=right là className text-right. |
+| Table header cell | `TableHead` | `TableHead sort onSort icon` | align=right là className text-end (text-right cũng được). |
 | .Table header label arrow | (không) | `sort` ascending, descending, none | aria-sort trên th. |
 | Table cell (type) | `TableCell` | `TableCell` + nội dung | 25 type là Badge, Avatar, Progress, nút... đặt trong ô. |
 | Table cell lead action | (Checkbox trong ô) | `Checkbox` trong `TableCell` | |

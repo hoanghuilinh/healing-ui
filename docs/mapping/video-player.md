@@ -53,3 +53,7 @@ Figma: Video player 9264:576771 (size 3, playing 2), Video action 13400:687 (nú
 ## Khi bị khoá (26/12/2026, Claude tự duyệt theo A13)
 
 - `VideoActionButton` nhận `disabled`: mờ 50%, trỏ vào không có nền. Figma không vẽ trạng thái này: theo luật "disabled mờ 50% cả component" của Readme.
+
+## Chữ số theo ngôn ngữ (27/12/2026, Claude tự duyệt theo A13)
+
+- Giờ phát, tốc độ, phần trăm âm lượng theo `LabelsProvider`. `formatTime(seconds, locale)` nhận thêm ngôn ngữ. Thanh điều khiển giữ chiều trái sang phải ở trang rtl.

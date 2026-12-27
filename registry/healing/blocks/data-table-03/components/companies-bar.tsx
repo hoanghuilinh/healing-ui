@@ -102,7 +102,7 @@ export function CompaniesBar({
         </Button>
       ) : null}
       {/* Thẻ hẹp hơn 1024 px thì ô tìm xuống hàng riêng, gõ tìm không làm xô hàng. */}
-      <div className="flex w-full gap-xl @5xl:ml-auto @5xl:w-auto">
+      <div className="flex w-full gap-xl @5xl:ms-auto @5xl:w-auto">
         <SearchField
           shortcut
           placeholder="Search companies"

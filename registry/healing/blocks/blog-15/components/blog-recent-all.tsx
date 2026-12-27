@@ -156,7 +156,7 @@ function BlogPostCard({ post, horizontal }: { post: BlogPost; horizontal?: boole
               <ArrowUpRightIcon
                 aria-hidden="true"
                 className={cn(
-                  "mt-xs size-5 shrink-0 text-fg-quaternary group-hover/post:text-fg-quaternary-hover",
+                  "mt-xs size-5 shrink-0 text-fg-quaternary group-hover/post:text-fg-quaternary-hover rtl:-scale-x-100",
                   horizontal && "desktop:hidden"
                 )}
               />
@@ -183,7 +183,7 @@ function EmailCapture() {
   const [done, setDone] = React.useState(false)
   return (
     <form
-      className="flex w-full flex-col gap-2xl text-left tablet:w-[448px] tablet:flex-row tablet:items-start"
+      className="flex w-full flex-col gap-2xl text-start tablet:w-[448px] tablet:flex-row tablet:items-start"
       onSubmit={(event) => {
         event.preventDefault()
         setDone(true)

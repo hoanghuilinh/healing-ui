@@ -52,7 +52,7 @@ export function ChatInbox() {
         onStart={(name) => showThread(() => inbox.start(name))}
         getComposer={() => composerRef.current}
         className={cn(
-          "w-full border-secondary tablet:w-80 tablet:shrink-0 tablet:border-r desktop:w-90",
+          "w-full border-secondary tablet:w-80 tablet:shrink-0 tablet:border-e desktop:w-90",
           screen === "thread" && "max-tablet:hidden"
         )}
       />

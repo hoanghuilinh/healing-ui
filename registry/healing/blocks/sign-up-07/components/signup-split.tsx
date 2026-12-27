@@ -69,7 +69,7 @@ export function SignUpSplit({
         {!centered ? (
           <a
             href="#home"
-            className="absolute top-5xl left-5xl hidden items-center gap-md rounded-xs outline-none focus-visible:shadow-focus-ring desktop:flex"
+            className="absolute start-5xl top-5xl hidden items-center gap-md rounded-xs outline-none focus-visible:shadow-focus-ring desktop:flex"
           >
             <Logomark />
             <span className="text-lg font-semibold text-primary">
@@ -124,7 +124,7 @@ export function SignUpSplit({
       {variant === "image" ? (
         <div
           data-slot="signup-image"
-          className="hidden flex-1 overflow-hidden rounded-l-[80px] bg-tertiary *:size-full *:object-cover desktop:block"
+          className="hidden flex-1 overflow-hidden rounded-s-[80px] bg-tertiary *:size-full *:object-cover desktop:block"
         >
           {image}
         </div>
@@ -135,13 +135,13 @@ export function SignUpSplit({
         </div>
       ) : null}
       {variant === "quote-image-02" ? (
-        <div className="hidden flex-1 py-4xl pr-4xl desktop:block">
+        <div className="hidden flex-1 py-4xl pe-4xl desktop:block">
           <QuoteImage variant="flush" className="h-full rounded-[20px]" />
         </div>
       ) : null}
       {variant === "mockup" ? (
         <div className="relative hidden flex-1 overflow-hidden bg-tertiary desktop:block">
-          <ScreenMockup className="absolute top-[136px] left-10xl w-[1024px] [--mockup-scale:0.84211]" />
+          <ScreenMockup className="absolute start-10xl top-[136px] w-[1024px] [--mockup-scale:0.84211]" />
         </div>
       ) : null}
       {variant === "mockup-quote" ? (
@@ -150,7 +150,7 @@ export function SignUpSplit({
         </div>
       ) : null}
       {variant === "carousel" ? (
-        <div className="hidden flex-1 py-2xl pr-2xl desktop:flex">
+        <div className="hidden flex-1 py-2xl pe-2xl desktop:flex">
           <div className="flex flex-1 items-center rounded-[20px] bg-brand-section forced-edge">
             <BrandCarousel />
           </div>

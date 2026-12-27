@@ -198,7 +198,7 @@ export function TeamGlassGrid({
                         {m.name}
                         <ArrowUpRightIcon
                           aria-hidden="true"
-                          className="mt-xs size-6 shrink-0 tablet:mt-sm"
+                          className="mt-xs size-6 shrink-0 tablet:mt-sm rtl:-scale-x-100"
                         />
                       </a>
                     </h3>

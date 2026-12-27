@@ -102,7 +102,7 @@ function CirclesPattern() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute top-1/2 left-1/2 -z-10 size-[768px] -translate-1/2 bg-[repeating-radial-gradient(circle,transparent_0_47px,var(--color-border-secondary)_47px_48px)] [mask-image:radial-gradient(closest-side,black,transparent)]"
+      className="pointer-events-none absolute top-1/2 left-1/2 -z-10 size-[768px] -translate-x-1/2 -translate-y-1/2 bg-[repeating-radial-gradient(circle,transparent_0_47px,var(--color-border-secondary)_47px_48px)] [mask-image:radial-gradient(closest-side,black,transparent)]"
     />
   )
 }
@@ -224,7 +224,7 @@ export function NotFoundSplit({
           <Button
             size="xl"
             hierarchy="secondary"
-            iconLeading={<ArrowLeftIcon />}
+            iconLeading={<ArrowLeftIcon className="rtl:-scale-x-100" />}
             onClick={() => window.history.back()}
           >
             Go back
@@ -241,7 +241,7 @@ export function NotFoundSplit({
               <Link
                 href={item.href}
                 size="md"
-                iconTrailing={<ArrowRightIcon />}
+                iconTrailing={<ArrowRightIcon className="rtl:-scale-x-100" />}
               >
                 {item.title}
               </Link>
@@ -291,7 +291,7 @@ export function NotFoundSplit({
       <div
         className={cn(
           "px-2xl tablet:px-3xl desktop:px-0",
-          variant === "icon-search" && "desktop:py-4xl desktop:pr-4xl"
+          variant === "icon-search" && "desktop:py-4xl desktop:pe-4xl"
         )}
       >
         <div

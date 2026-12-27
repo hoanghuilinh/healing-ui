@@ -62,7 +62,11 @@ export function NotificationQueue({
               </span>
             )}
             {it.tail}
-            {it.sub && <span className="block text-tertiary">{it.sub}</span>}
+            {it.sub && (
+              <span className="block text-tertiary">
+                <bdi>{it.sub}</bdi>
+              </span>
+            )}
           </p>
         </li>
       ))}

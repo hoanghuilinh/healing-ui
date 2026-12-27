@@ -304,6 +304,48 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Avatar"
   },
   {
+    "page": "Right to left",
+    "href": "/docs/rtl",
+    "id": "try",
+    "title": "Thử ngay"
+  },
+  {
+    "page": "Right to left",
+    "href": "/docs/rtl",
+    "id": "setup",
+    "title": "Cài đặt"
+  },
+  {
+    "page": "Right to left",
+    "href": "/docs/rtl",
+    "id": "font",
+    "title": "Font chữ"
+  },
+  {
+    "page": "Right to left",
+    "href": "/docs/rtl",
+    "id": "turns",
+    "title": "Phần nào đổi chiều"
+  },
+  {
+    "page": "Right to left",
+    "href": "/docs/rtl",
+    "id": "numbers",
+    "title": "Chữ số, ngày, tuần"
+  },
+  {
+    "page": "Right to left",
+    "href": "/docs/rtl",
+    "id": "own",
+    "title": "Trong component của bạn"
+  },
+  {
+    "page": "Right to left",
+    "href": "/docs/rtl",
+    "id": "shadcn",
+    "title": "So với shadcn"
+  },
+  {
     "page": "Shadows",
     "href": "/docs/shadows",
     "id": "demo",

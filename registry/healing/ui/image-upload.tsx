@@ -5,6 +5,7 @@ import { CircleWarningIcon } from "@healing-icons/react"
 import { Upload4Icon } from "@healing-icons/react/fill"
 
 import { FieldOwner } from "@/registry/healing/lib/field-scope"
+import { asWritten } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { Avatar, AvatarFallback, AvatarImage, type AvatarShape } from "@/registry/healing/ui/avatar"
@@ -86,10 +87,10 @@ function ImageUpload({
       <div className="flex min-w-0 flex-1 flex-col gap-md">
         {title != null && (
           <p id={titleId} className="text-md font-semibold text-primary">
-            {title}
+            {asWritten(title)}
           </p>
         )}
-        {description != null && <p className="text-sm text-tertiary">{description}</p>}
+        {description != null && <p className="text-sm text-tertiary">{asWritten(description)}</p>}
         {error != null && (
           <p id={errorId} role="alert" className="flex items-start gap-sm text-sm text-error-primary">
             <span aria-hidden="true" className="flex h-lh shrink-0 items-center text-fg-error-secondary">

@@ -104,6 +104,7 @@ function WorldMapChart({
       {...props}
     >
       <ChartMarks
+        dir="ltr"
         label={label}
         marks={
           showTooltip

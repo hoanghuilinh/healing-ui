@@ -47,3 +47,9 @@
 ## So lại với shadcn (26/12/2026, Claude tự duyệt theo A13)
 
 Từ tháng 10/2026 shadcn không còn component PromptInput: mẫu Prompt Input của AI Elements ghép từ Input group, Attachment, Dropdown menu. Tên PromptInput, PromptInputToolbar, PromptInputSubmit là của AI SDK Elements (sắp ngừng). Healing giữ component có sẵn theo Figma; bảng trong trang docs đã đổi cột shadcn sang tên hiện tại.
+
+## Đọc theo ngôn ngữ đang gõ (27/12/2026, Claude tự duyệt theo A13)
+
+- Ô soạn dùng `unicode-bidi: plaintext` với `text-align: start`: mỗi đoạn đọc và canh theo chữ đang gõ. Không dùng `dir="auto"`, vì ô trống thì thành trái sang phải dù trang là phải sang trái (đo trên Chrome 158).
+- Ô còn trống: canh theo trang (`text-left rtl:text-right`), con trỏ và chữ gợi ý đứng ở đầu dòng của trang.
+- Khác shadcn: ô nhập của shadcn theo trình duyệt. Input, Textarea thường của Healing UI cũng vậy; chỉ ô soạn tin đổi, vì chữ gõ ở đây trở thành tin nhắn.

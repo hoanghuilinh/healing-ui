@@ -21,9 +21,9 @@ const MARKER = /^((group|peer)(\/[\w-]+)?|dark|recharts-[\w-]+|ProseMirror[\w-]*
 const CLASS_CALL = /^(cn|cva|cx|clsx|twMerge)$/
 /** Bóng trong không nhoè, màu viền hoặc màu icon: đường kẻ. rtl: đi kèm đường kẻ chính, viền logic đã lo cả hai chiều. */
 const HAIRLINE = /^(?!rtl:).*shadow-\[inset_-?[\d.]+(px)?_-?[\d.]+(px)?_0_var\(--color-(border|fg)/
-/** Biến do Base UI đặt lúc chạy. */
-const BASE_UI_VAR =
-  /^--(accordion-panel|collapsible-panel|popup|positioner)-(width|height)$|^--(anchor|available)-(width|height)$|^--transform-origin$|^--drawer-(swipe|keyboard|snap)-[\w-]+$|^--(scroll-area|toast|tabs|active-tab|slider|nested)[\w-]*$/
+/** Biến do Base UI và sonner đặt lúc chạy. */
+const RUNTIME_VAR =
+  /^--(accordion-panel|collapsible-panel|popup|positioner)-(width|height)$|^--(anchor|available)-(width|height)$|^--transform-origin$|^--drawer-(swipe|keyboard|snap)-[\w-]+$|^--(scroll-area|toast|tabs|active-tab|slider|nested)[\w-]*$|^--mobile-offset-(left|right|top|bottom)$/
 
 /** Chữ này chỉ là giá trị (so sánh, khoá tra bảng, biến thể mặc định), không phải class. */
 function isValue(node: ts.Node): boolean {
@@ -125,7 +125,7 @@ export const check: Check = {
       if (!file.includes("registry/healing/")) continue
       text.split("\n").forEach((line, i) => {
         for (const m of line.matchAll(/(?:var\(|[\w\]]-\()(--[\w-]+)(?=[),])/g))
-          if (!vars.has(m[1]) && !BASE_UI_VAR.test(m[1])) report(`${relative(root, file)}:${i + 1}  [classes]  biến không khai báo: ${m[1]}`)
+          if (!vars.has(m[1]) && !RUNTIME_VAR.test(m[1])) report(`${relative(root, file)}:${i + 1}  [classes]  biến không khai báo: ${m[1]}`)
       })
     }
 

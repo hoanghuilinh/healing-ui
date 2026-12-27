@@ -1,5 +1,6 @@
 import * as React from "react"
 
+import { asWritten } from "@/registry/healing/lib/inline-text"
 import { LabelText } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
@@ -198,7 +199,7 @@ function Spinner({
           data-slot="spinner-label"
           className="max-w-80 text-center font-medium text-secondary"
         >
-          {children}
+          {asWritten(children)}
         </span>
       )}
       {hasHiddenName && (

@@ -1,5 +1,7 @@
 import * as React from "react"
 
+import { plainDigits } from "@/registry/healing/lib/digits"
+
 // Giờ trong ngày, dùng chung cho Time picker và Date input: đọc chữ người dùng gõ, viết ra kiểu 12 giờ hoặc 24 giờ.
 // Giá trị lưu luôn là chuỗi "HH:mm" 24 giờ như input type=time: gửi máy chủ, so sánh bằng < và > đều được.
 // Ngày gửi theo form cũng ở đây: Calendar, Date input, Date picker viết cùng một kiểu.
@@ -26,18 +28,41 @@ export function isoRangeText(range?: { from?: Date; to?: Date }) {
     : ""
 }
 
+// Lịch có tháng trùng tháng dương lịch, chỉ đếm năm khác: Thái 2569, Nhật 令和8年.
+const SAME_MONTHS = ["gregory", "iso8601", "buddhist", "japanese", "roc"]
+const dateLocales = new Map<string, string>()
+
+/**
+ * Ngôn ngữ để viết tên tháng, năm bên cạnh các ô ngày dương lịch. fa-IR (và ar-SA ở trình duyệt cũ) mặc định theo lịch có tháng
+ * khác: "مهر ۱۴۰۵" không phải tháng của các ô ngày đang vẽ, nên đổi sang dương lịch; ngôn ngữ và chữ số giữ nguyên.
+ */
+export function dateLocale(locale: string) {
+  let own = dateLocales.get(locale)
+  if (!own) {
+    const { calendar } = new Intl.DateTimeFormat(locale).resolvedOptions()
+    own = SAME_MONTHS.includes(calendar)
+      ? locale
+      : new Intl.Locale(locale, { calendar: "gregory" }).toString()
+    dateLocales.set(locale, own)
+  }
+  return own
+}
+
+/** Ngày đầu tuần, số như getDay(): 0 Chủ nhật (Mỹ, Nhật, Israel), 1 Thứ hai (Việt Nam, châu Âu), 6 Thứ bảy (Ai Cập, Iraq). */
+export type WeekStart = 0 | 1 | 2 | 3 | 4 | 5 | 6
+
 /**
  * Số tuần trong năm của tuần chứa ngày d. Tuần bắt đầu Thứ hai thì theo ISO 8601 (tuần 1 có Thứ năm đầu tiên của năm), bắt đầu
- * Chủ nhật thì kiểu Mỹ (tuần 1 có ngày 1/1).
+ * ngày khác thì như ở Mỹ, Ai Cập (tuần 1 có ngày 1/1).
  */
-export function weekOfYear(d: Date, weekStartsOn: 0 | 1 = 1) {
-  // Ngày quyết định tuần thuộc năm nào: Thứ năm, kiểu Mỹ là Thứ bảy. Đếm theo UTC để không lệch vì giờ mùa hè.
+export function weekOfYear(d: Date, weekStartsOn: WeekStart = 1) {
+  // Ngày quyết định tuần thuộc năm nào: Thứ năm, kiểu kia là ngày cuối tuần. Đếm theo UTC để không lệch vì giờ mùa hè.
   const from = (d.getDay() - weekStartsOn + 7) % 7
   const day = new Date(
     Date.UTC(
       d.getFullYear(),
       d.getMonth(),
-      d.getDate() - from + (weekStartsOn ? 3 : 6)
+      d.getDate() - from + (weekStartsOn === 1 ? 3 : 6)
     )
   )
   const past = day.getTime() - Date.UTC(day.getUTCFullYear(), 0, 1)
@@ -102,8 +127,7 @@ export function readTime(
     current,
   }: { format: TimeFormat; labels?: PeriodLabels; current?: string | null }
 ): string | null {
-  // NFKC: chữ số toàn khổ của bộ gõ tiếng Nhật thành chữ số thường.
-  let rest = text.normalize("NFKC").toLowerCase().trim()
+  let rest = plainDigits(text).toLowerCase().trim()
   const digits = rest.match(/\d+/g)
   if (!digits || digits.length > 3) return null
   let [hour, minute = "0"] = digits

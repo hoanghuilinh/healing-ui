@@ -121,7 +121,7 @@ export function DrawerPanelDemo() {
         )}
       </div>
       {open ? (
-        <DrawerPanel size="sm" className="max-tablet:w-full max-tablet:border-l-0" onClose={() => setOpen(false)} closeLabel="Đóng chi tiết">
+        <DrawerPanel size="sm" className="max-tablet:w-full max-tablet:border-s-0" onClose={() => setOpen(false)} closeLabel="Đóng chi tiết">
           <DrawerHeader>
             <DrawerTitle>Chi tiết</DrawerTitle>
             <DrawerDescription>Đơn hàng số 1024</DrawerDescription>
@@ -339,7 +339,7 @@ export function DrawerSheetListDemo() {
             {step === "menu" ? (
               <DrawerActionGroup key="menu" variant="plain">
                 <DrawerActionItem chevron autoFocus={from === "sort"} description={sortName} onClick={() => setStep("sort")}>
-                  <SortVerticalIcon />
+                  <SortVerticalIcon className="rtl:-scale-x-100" />
                   Sắp xếp
                 </DrawerActionItem>
                 <DrawerActionItem chevron autoFocus={from === "size"} description={sizeName} onClick={() => setStep("size")}>
@@ -441,7 +441,7 @@ export function DrawerNonModalDemo() {
         <FieldLabel>Mã bưu chính</FieldLabel>
         <Input inputMode="numeric" autoComplete="off" />
       </Field>
-      <Drawer modal={false} disablePointerDismissal side={wide ? "right" : "bottom"} snapPoints={["14rem", 1]}>
+      <Drawer modal={false} disablePointerDismissal side={wide ? "inline-end" : "bottom"} snapPoints={["14rem", 1]}>
         <DrawerTrigger render={<Button hierarchy="secondary" />}>Cách điền</DrawerTrigger>
         <DrawerContent size="sm" type={wide ? "default" : "sheet"}>
           <DrawerHeader>

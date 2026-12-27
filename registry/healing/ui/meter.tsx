@@ -3,6 +3,7 @@
 import * as React from "react"
 import { Meter as MeterPrimitive } from "@base-ui/react/meter"
 
+import { asWritten } from "@/registry/healing/lib/inline-text"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
@@ -183,7 +184,7 @@ function Meter({
   if (shape === "bar") {
     const barSize = size === "sm" ? "sm" : "md"
     const text = barSize === "sm" ? "text-xs" : "text-sm"
-    const name = (
+    const nameEl = (
       <MeterPrimitive.Label
         id={labelId}
         data-slot="meter-label"
@@ -193,7 +194,7 @@ function Meter({
             : "sr-only"
         }
       >
-        {label}
+        {asWritten(label)}
       </MeterPrimitive.Label>
     )
     const number = (
@@ -201,7 +202,7 @@ function Meter({
         data-slot="meter-value"
         className={cn("font-medium text-secondary tabular-nums", text)}
       >
-        {(formatted) => valueText ?? formatted}
+        {(formatted) => asWritten(valueText ?? formatted)}
       </MeterPrimitive.Value>
     )
     const track = (
@@ -244,14 +245,14 @@ function Meter({
       >
         {labelPosition === "top" ? (
           <div className="flex items-baseline gap-md">
-            {name}
+            {nameEl}
             {zone && showZoneLabels ? (
               <span
                 aria-hidden
                 data-slot="meter-zone"
                 className={cn("shrink-0 text-tertiary", text)}
               >
-                {zone.label}
+                {asWritten(zone.label)}
               </span>
             ) : null}
             <span className="shrink-0">{number}</span>
@@ -261,7 +262,7 @@ function Meter({
         {labelPosition === "right" ? (
           <span className="flex min-w-10 shrink-0 justify-end">{number}</span>
         ) : null}
-        {labelPosition === "top" ? null : name}
+        {labelPosition === "top" ? null : nameEl}
       </MeterPrimitive.Root>
     )
   }
@@ -449,13 +450,13 @@ function Meter({
           data-slot="meter-label"
           className={cn("font-medium text-tertiary", g.label)}
         >
-          {label}
+          {asWritten(label)}
         </MeterPrimitive.Label>
         <MeterPrimitive.Value
           data-slot="meter-value"
           className={cn("font-semibold text-primary tabular-nums", g.value)}
         >
-          {(formatted) => valueText ?? formatted}
+          {(formatted) => asWritten(valueText ?? formatted)}
         </MeterPrimitive.Value>
       </div>
     </MeterPrimitive.Root>

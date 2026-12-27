@@ -79,7 +79,7 @@ function ChoiceCard({
       {withDefaults(control, { size: size === "md" ? "md" : "sm" })}
     </span>
   )
-  const label = (
+  const labelEl = (
     <FieldLabel
       subtext={subtext}
       badge={layout === "stacked" ? undefined : badge}
@@ -123,7 +123,7 @@ function ChoiceCard({
                 {icon}
               </span>
             )}
-            {label}
+            {labelEl}
           </div>
           {ctrl}
         </div>
@@ -149,7 +149,7 @@ function ChoiceCard({
         </span>
       )}
       <FieldContent className={size === "md" ? "gap-xxs" : "gap-0"}>
-        {label}
+        {labelEl}
         {description && <FieldDescription>{description}</FieldDescription>}
         {extra}
       </FieldContent>

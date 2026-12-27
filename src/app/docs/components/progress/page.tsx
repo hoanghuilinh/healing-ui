@@ -18,6 +18,7 @@ const PROPS = [
   ["tone", "brand · neutral · success · warning · error", "brand"],
   ["label", "chữ nhãn, cũng là tên đọc (không có thì đặt aria-label)", ""],
   ["labelPosition", "chỉ bar: none · right · top · bottom · top-floating · bottom-floating", "none"],
+  ["locale", "cách viết phần trăm, ví dụ ar-EG là ٧٢٪", "theo LabelsProvider, rồi en-US"],
 ] as const
 
 const CODE = `import { Progress } from "@/components/ui/progress"

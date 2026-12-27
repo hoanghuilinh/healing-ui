@@ -476,7 +476,10 @@ function Tutorials({
       >
         <SectionHeading>Tutorials</SectionHeading>
         {allLink && !mobile ? (
-          <Link href="#tutorials" iconTrailing={<ChevronRightIcon />}>
+          <Link
+            href="#tutorials"
+            iconTrailing={<ChevronRightIcon className="rtl:-scale-x-100" />}
+          >
             All video tutorials
           </Link>
         ) : null}
@@ -488,7 +491,10 @@ function Tutorials({
       </div>
       {allLink && mobile ? (
         <div className="px-xl">
-          <Link href="#tutorials" iconTrailing={<ChevronRightIcon />}>
+          <Link
+            href="#tutorials"
+            iconTrailing={<ChevronRightIcon className="rtl:-scale-x-100" />}
+          >
             All video tutorials
           </Link>
         </div>

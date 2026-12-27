@@ -58,11 +58,15 @@ const FILES: FileRow[] = [
 ]
 
 const ACTIONS = [
-  { label: "Download", Icon: DownloadIcon, done: "Downloading" },
-  { label: "Share", Icon: ShareUpRightIcon, done: "Sharing" },
-  { label: "Move", Icon: FolderIcon, done: "Moving" },
-  { label: "Archive", Icon: ArchiveIcon, done: "Archived", removes: true },
-  { label: "Delete", Icon: TrashIcon, done: "Deleted", removes: true },
+  { label: "Download", icon: <DownloadIcon />, done: "Downloading" },
+  {
+    label: "Share",
+    icon: <ShareUpRightIcon className="rtl:-scale-x-100" />,
+    done: "Sharing",
+  },
+  { label: "Move", icon: <FolderIcon />, done: "Moving" },
+  { label: "Archive", icon: <ArchiveIcon />, done: "Archived", removes: true },
+  { label: "Delete", icon: <TrashIcon />, done: "Deleted", removes: true },
 ]
 
 function plural(n: number) {
@@ -192,7 +196,7 @@ export function BulkActionBar() {
         {ACTIONS.map((action) => (
           <SelectionAction
             key={action.label}
-            icon={<action.Icon />}
+            icon={action.icon}
             onClick={() => run(action)}
           >
             {action.label}

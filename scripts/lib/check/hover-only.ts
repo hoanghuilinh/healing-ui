@@ -8,7 +8,7 @@
 import { readFileSync } from "node:fs"
 import { join, relative } from "node:path"
 import ts from "typescript"
-import { type Check, walk } from "./common.ts"
+import { type Check, splitVariants, walk } from "./common.ts"
 
 const DIRS = ["registry/healing", "src"]
 const CLASS_CALL = /^(cn|cva|cx|clsx|twMerge)$/
@@ -28,22 +28,6 @@ const HOVER = /^(group-|peer-|in-|has-)?hover(\/[\w-]+)?$/
 /** Lớp phủ vẽ bằng ::before, ::after chỉ là hiệu ứng, không phải nội dung. */
 const EFFECT = /^(before|after)$/
 const TOUCH = /^\[@media\(hover:none\)\]$|^pointer-coarse$|data-tapped/
-
-/** "group-hover/row:opacity-100" thành [["group-hover/row"], "opacity-100"]; dấu hai chấm trong ngoặc không tách. */
-function split(name: string): [string[], string] {
-  const parts: string[] = []
-  let depth = 0
-  let from = 0
-  for (let i = 0; i < name.length; i++) {
-    if ("[(".includes(name[i])) depth++
-    else if ("])".includes(name[i])) depth--
-    else if (name[i] === ":" && depth === 0) {
-      parts.push(name.slice(from, i))
-      from = i + 1
-    }
-  }
-  return [parts, name.slice(from)]
-}
 
 /** Biểu thức class lớn nhất chứa chữ này: cn("a", x && "b"), ["a", "b"], x ? "a" : "b" là một danh sách. */
 function classList(node: ts.Node): ts.Node {
@@ -87,7 +71,7 @@ export const check: Check = {
 
       for (const names of lists.values()) {
         const all = names.map(({ name, node }) => {
-          const [variants, utility] = split(name)
+          const [variants, utility] = splitVariants(name)
           return { name, node, variants, utility }
         })
         for (const { name, node, variants, utility } of all) {

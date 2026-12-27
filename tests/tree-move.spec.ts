@@ -332,6 +332,67 @@ test("kéo bằng chuột: khe giữa hai hàng, vào trong một mục, đổi 
   await expect(moves(tree)).toHaveText("E before A2, E inside B, E before C")
 })
 
+test("viết từ phải sang trái: Alt cùng ← là vào, kéo sang phải là ra, vạch và menu soi gương", async ({
+  page,
+}) => {
+  const tree = await open(page)
+  /** Vạch đặt so với cây khi kéo E vào giữa A1 và A2; tay kéo ở cuối hàng, bên trái khi viết từ phải sang trái. */
+  const line = async (rtl: boolean) => {
+    const row = (await rowOf(tree, "A2").boundingBox())!
+    const x = rtl ? row.x + 16 : row.x + row.width - 16
+    await carry(page, tree, "E", { x, y: row.y + 3 })
+    const [box, frame] = [
+      (await drop(tree).boundingBox())!,
+      (await tree.boundingBox())!,
+    ]
+    await page.keyboard.press("Escape")
+    await page.mouse.up()
+    return [box.x - frame.x, frame.x + frame.width - box.x - box.width]
+  }
+  const [start, end] = await line(false)
+  await page.evaluate(() => {
+    document.documentElement.dir = "rtl"
+  })
+  expect(await line(true)).toEqual([end, start])
+
+  const e = itemOf(tree, "E")
+  await e.focus()
+  await page.keyboard.press("Alt+ArrowLeft")
+  const inside = ["A", ".A1", ".A2", "B", "C", ".C1", "D", ".E"]
+  await expect.poll(() => shape(tree)).toEqual(inside)
+  await page.keyboard.press("Alt+ArrowRight")
+  await expect.poll(() => shape(tree)).toEqual(START)
+
+  // Menu của tay kéo: mở về bên trái, phím ghi trong menu là phím chạy thật.
+  await rowOf(tree, "E").hover()
+  await gripOf(tree, "E").click()
+  const menu = page.getByRole("menu", { name: "Move E" })
+  await settled(menu)
+  const [list, grip] = [
+    (await menu.boundingBox())!,
+    (await gripOf(tree, "E").boundingBox())!,
+  ]
+  expect(list.x + list.width).toBeLessThanOrEqual(grip.x)
+  const into = menu.getByRole("menuitem", { name: "Move into D" })
+  await expect(into).toHaveAttribute("aria-keyshortcuts", "Alt+ArrowLeft")
+  await expect(into).toContainText("←")
+  await into.click()
+  await expect.poll(() => shape(tree)).toEqual(inside)
+  await expect(page.getByRole("menu")).toHaveCount(0)
+
+  // Dưới mục cuối của D: kéo sang phải một cấp thì ra ngoài.
+  const row = (await rowOf(tree, "E").boundingBox())!
+  const from = await carry(page, tree, "E", {
+    x: row.x + 16,
+    y: row.y + row.height * 0.9,
+  })
+  await expect(drop(tree)).toHaveCount(0)
+  await page.mouse.move(from.x + 24, from.y + 4, { steps: 4 })
+  await expect(drop(tree)).toHaveAttribute("data-position", "after")
+  await page.mouse.up()
+  await expect.poll(() => shape(tree)).toEqual(START)
+})
+
 test("kéo bằng chuột: trước hàng đầu, sau hàng cuối, trước mục liền trên", async ({
   page,
 }) => {

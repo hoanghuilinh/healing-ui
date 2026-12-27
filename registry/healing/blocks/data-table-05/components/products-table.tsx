@@ -32,6 +32,7 @@ import {
   type Product,
 } from "@/registry/healing/blocks/data-table-05/components/products"
 import { useHistory } from "@/registry/healing/blocks/data-table-05/components/use-history"
+import { plainDigits } from "@/registry/healing/lib/digits"
 import { Button } from "@/registry/healing/ui/button"
 import { MenuItem, MenuSeparator } from "@/registry/healing/ui/menu"
 import {
@@ -64,7 +65,8 @@ const money = new Intl.NumberFormat("en-US", {
 })
 
 /** "$1,249.50" và "1249.5" là một: chép giá từ nơi khác vào vẫn đọc được. */
-const parsePrice = (text: string) => Number(text.replace(/[$,\s]/g, "") || NaN)
+const parsePrice = (text: string) =>
+  Number(plainDigits(text).replace(/[$,\s]/g, "") || NaN)
 
 const nameOf = (product: Product) => product.name || "untitled product"
 
@@ -212,7 +214,7 @@ export function ProductsTable() {
                 <TableHead>Category</TableHead>
                 <TableHead>Tags</TableHead>
                 <TableHead>Stock</TableHead>
-                <TableHead className="text-right">Price</TableHead>
+                <TableHead className="text-end">Price</TableHead>
                 <TableHead className="w-0">
                   <span className="sr-only">Actions</span>
                 </TableHead>
@@ -266,7 +268,7 @@ export function ProductsTable() {
                       }
                     />
                     <TableCellInput
-                      className="min-w-26 text-right font-normal tabular-nums"
+                      className="min-w-26 text-end font-normal tabular-nums"
                       value={product.price === null ? "" : `${product.price}`}
                       format={(text) => money.format(Number(text))}
                       placeholder="$0.00"

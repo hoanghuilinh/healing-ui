@@ -6,6 +6,7 @@ import { CircleWarningIcon } from "@healing-icons/react"
 
 import { FieldOwner, FieldSide, FieldZone, type FieldLink } from "@/registry/healing/lib/field-scope"
 import { useLabels } from "@/registry/healing/lib/labels"
+import { flowKey } from "@/registry/healing/lib/rtl"
 import { cn } from "@/registry/healing/lib/utils"
 import { Tag, type TagSize } from "@/registry/healing/ui/tag"
 
@@ -32,10 +33,10 @@ type Size = "xs" | "sm" | "md" | "lg"
 // Máy cảm ứng: chữ gõ là 16/24 (typography.css), hàng thẻ xs, sm chỉ cao 20 nên ô gõ lấn ra 2 px mỗi bên.
 // Tên class phải viết đủ: Tailwind đọc chữ trong tệp, ghép bằng ${…} thì không sinh CSS.
 const BOX: Record<Size, { box: string; tag: TagSize; outerGap: string; text: string; control: string }> = {
-  xs: { box: "min-h-8 gap-sm px-md py-sm has-[[data-slot=tag-input-list]]:py-xs has-[[data-slot=tag-input-list]]:pl-sm", tag: "sm", outerGap: "gap-sm", text: "text-sm", control: "h-5 pointer-coarse:-my-xxs pointer-coarse:h-6" },
-  sm: { box: "min-h-9 gap-sm px-xl py-sm has-[[data-slot=tag-input-list]]:pl-md", tag: "sm", outerGap: "gap-sm", text: "text-sm", control: "h-5 pointer-coarse:-my-xxs pointer-coarse:h-6" },
-  md: { box: "min-h-10 gap-sm px-xl py-md has-[[data-slot=tag-input-list]]:pl-md", tag: "md", outerGap: "gap-md", text: "text-md", control: "h-6" },
-  lg: { box: "min-h-11 gap-sm px-xl py-lg has-[[data-slot=tag-input-list]]:pl-lg", tag: "md", outerGap: "gap-md", text: "text-md", control: "h-6" },
+  xs: { box: "min-h-8 gap-sm px-md py-sm has-[[data-slot=tag-input-list]]:py-xs has-[[data-slot=tag-input-list]]:ps-sm", tag: "sm", outerGap: "gap-sm", text: "text-sm", control: "h-5 pointer-coarse:-my-xxs pointer-coarse:h-6" },
+  sm: { box: "min-h-9 gap-sm px-xl py-sm has-[[data-slot=tag-input-list]]:ps-md", tag: "sm", outerGap: "gap-sm", text: "text-sm", control: "h-5 pointer-coarse:-my-xxs pointer-coarse:h-6" },
+  md: { box: "min-h-10 gap-sm px-xl py-md has-[[data-slot=tag-input-list]]:ps-md", tag: "md", outerGap: "gap-md", text: "text-md", control: "h-6" },
+  lg: { box: "min-h-11 gap-sm px-xl py-lg has-[[data-slot=tag-input-list]]:ps-lg", tag: "md", outerGap: "gap-md", text: "text-md", control: "h-6" },
 }
 
 // Figma layout=multi-line chỉ có size sm, md: xs dùng như sm, lg như md.
@@ -164,7 +165,7 @@ function TagInput({
     } else if (e.key === "Backspace" && text === "" && tags.length) {
       e.preventDefault()
       remove(tags.length - 1)
-    } else if (e.key === "ArrowLeft" && el.selectionStart === 0 && el.selectionEnd === 0 && variant === "inner") {
+    } else if (flowKey(e) === "ArrowLeft" && el.selectionStart === 0 && el.selectionEnd === 0 && variant === "inner") {
       const button = removeButtons().at(-1)
       if (button) {
         e.preventDefault()
@@ -173,14 +174,15 @@ function TagInput({
     }
   }
 
-  // Mũi tên trái phải giữa các nút xoá; phải ở thẻ cuối thì về ô nhập.
+  // Mũi tên ngang đi giữa các nút xoá; đi tiếp ở thẻ cuối thì về ô nhập.
   function handleListKeyDown(e: React.KeyboardEvent<HTMLUListElement>) {
-    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return
+    const key = flowKey(e)
+    if (key !== "ArrowLeft" && key !== "ArrowRight") return
     const buttons = removeButtons()
     const i = buttons.indexOf(e.target as HTMLButtonElement)
     if (i < 0) return
     e.preventDefault()
-    const next = e.key === "ArrowLeft" ? buttons[Math.max(i - 1, 0)] : buttons[i + 1]
+    const next = key === "ArrowLeft" ? buttons[Math.max(i - 1, 0)] : buttons[i + 1]
     if (next) next.focus()
     else inputRef.current?.focus()
   }
@@ -253,7 +255,7 @@ function TagInput({
   )
 
   const trailingNode = trailing && (
-    <div className={cn("ml-auto flex shrink-0 items-center gap-xs", multi && "self-start")}>
+    <div className={cn("ms-auto flex shrink-0 items-center gap-xs", multi && "self-start")}>
       <FieldZone kind="nested">{trailing}</FieldZone>
     </div>
   )

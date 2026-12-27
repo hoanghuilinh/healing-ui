@@ -2,9 +2,15 @@
 
 import * as React from "react"
 
-import { InlineText, ONE_LINE } from "@/registry/healing/lib/inline-text"
+import { localeDigits } from "@/registry/healing/lib/digits"
+import {
+  InlineText,
+  ONE_LINE,
+  OWN_NAME,
+} from "@/registry/healing/lib/inline-text"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { useScrollFocus } from "@/registry/healing/lib/scroll-focus"
+import { dateLocale, type WeekStart } from "@/registry/healing/lib/time"
 import { useNow, useToday } from "@/registry/healing/lib/today"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonRoot } from "@/registry/healing/ui/button-root"
@@ -67,7 +73,8 @@ type ResourceScheduleProps = {
   /** Hôm nay (để demo, test). Mặc định ngày của now, rồi ngày trên máy người xem. */
   today?: Date
   locale?: string
-  weekStartsOn?: 0 | 1
+  /** Ngày đầu tuần: 1 Thứ hai (mặc định, như Figma) · 0 Chủ nhật · 6 Thứ bảy. */
+  weekStartsOn?: WeekStart
   className?: string
 }
 
@@ -122,7 +129,7 @@ function ResourceSchedule({
   const labels = useLabels("resource-schedule", LABELS)
   const frame = React.useRef<HTMLDivElement>(null)
   const tabIndex = useScrollFocus(frame)
-  const locale = useLocale(localeProp)
+  const locale = dateLocale(useLocale(localeProp))
   const now = useNow(nowProp)
   const today = useToday(todayProp ?? nowProp)
 
@@ -183,7 +190,7 @@ function ResourceSchedule({
     ) : (
       <>
         <span aria-hidden>
-          {fmt.weekday.format(c)} {c.getDate()}
+          {fmt.weekday.format(c)} {localeDigits(c.getDate(), locale)}
         </span>
         <span className="sr-only">{fmt.full.format(c)}</span>
       </>
@@ -223,7 +230,7 @@ function ResourceSchedule({
         <div role="row" className="contents">
           <div
             role="columnheader"
-            className="sticky left-0 z-20 flex h-10 min-w-0 items-center bg-secondary px-xl text-xs font-medium text-tertiary shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b"
+            className="sticky start-0 z-20 flex h-10 min-w-0 items-center bg-secondary px-xl text-xs font-medium text-tertiary shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b"
           >
             <InlineText className={ONE_LINE}>
               {resourceLabel ?? labels.resources}
@@ -235,7 +242,7 @@ function ResourceSchedule({
               role="columnheader"
               aria-current={isTodayCol(c) ? "date" : undefined}
               className={cn(
-                "flex h-10 items-center border-l border-secondary bg-secondary px-md text-xs font-medium whitespace-nowrap text-tertiary shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b",
+                "flex h-10 items-center border-s border-secondary bg-secondary px-md text-xs font-medium whitespace-nowrap text-tertiary shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b",
                 isTodayCol(c) && "font-semibold text-brand-secondary"
               )}
             >
@@ -258,7 +265,7 @@ function ResourceSchedule({
               <div
                 role="rowheader"
                 className={cn(
-                  "sticky left-0 z-20 flex h-16 min-w-0 items-center gap-md bg-primary px-xl",
+                  "sticky start-0 z-20 flex h-16 min-w-0 items-center gap-md bg-primary px-xl",
                   "max-desktop:flex-col max-desktop:justify-center max-desktop:gap-xs max-desktop:px-xs",
                   !last &&
                     "shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b"
@@ -266,14 +273,29 @@ function ResourceSchedule({
               >
                 {r.avatar ? <span className="shrink-0">{r.avatar}</span> : null}
                 <span className="flex min-w-0 flex-col max-desktop:max-w-full max-desktop:items-center">
-                  <span className="truncate text-sm font-medium text-primary max-desktop:hidden">
+                  <span
+                    dir="auto"
+                    className={cn(
+                      OWN_NAME,
+                      "text-sm font-medium text-primary max-desktop:hidden"
+                    )}
+                  >
                     {r.name}
                   </span>
-                  <span className="max-w-full truncate text-xs font-medium text-secondary desktop:hidden">
+                  <span
+                    dir="auto"
+                    className="max-w-full truncate text-xs font-medium text-secondary desktop:hidden"
+                  >
                     {r.shortName ?? r.name}
                   </span>
                   {r.description ? (
-                    <span className="truncate text-xs text-tertiary max-desktop:hidden">
+                    <span
+                      dir="auto"
+                      className={cn(
+                        OWN_NAME,
+                        "text-xs text-tertiary max-desktop:hidden"
+                      )}
+                    >
                       {r.description}
                     </span>
                   ) : null}
@@ -298,7 +320,7 @@ function ResourceSchedule({
                     key={c.getTime()}
                     aria-hidden
                     className={cn(
-                      "border-l border-secondary",
+                      "border-s border-secondary",
                       isTodayCol(c) && "bg-secondary-alt"
                     )}
                   />
@@ -313,16 +335,19 @@ function ResourceSchedule({
                       aria-pressed={selectedEventId === e.id}
                       onClick={() => onEventSelect?.(e)}
                       style={{
-                        left: `calc(${a * 100}% + 4px)`,
+                        insetInlineStart: `calc(${a * 100}% + 4px)`,
                         width: `calc(${(b - a) * 100}% - 7px)`,
                       }}
                       className={cn(
-                        "@container absolute inset-y-1.5 flex min-w-0 cursor-pointer flex-col items-start justify-center gap-xxs overflow-hidden rounded-sm px-md text-left text-xs inset-ring outline-none",
+                        "@container absolute inset-y-1.5 flex min-w-0 cursor-pointer flex-col items-start justify-center gap-xxs overflow-hidden rounded-sm px-md text-start text-xs inset-ring outline-none",
                         "transition-colors duration-100 hover:forced-hover focus-visible:z-10 focus-visible:shadow-focus-ring aria-pressed:forced-highlight motion-reduce:transition-none",
                         CHIP[e.color ?? "brand"]
                       )}
                     >
-                      <span className="max-w-full truncate font-semibold">
+                      <span
+                        dir="auto"
+                        className="max-w-full truncate font-semibold"
+                      >
                         {e.title}
                         <span className="sr-only">{r.name},</span>
                       </span>
@@ -341,13 +366,13 @@ function ResourceSchedule({
           <div
             aria-hidden
             data-slot="resource-schedule-now"
-            className="pointer-events-none absolute top-9 bottom-0 z-10 w-2 -translate-x-1/2"
+            className="pointer-events-none absolute top-9 bottom-0 z-10 w-2 -translate-x-1/2 rtl:translate-x-1/2"
             style={{
-              left: `calc(var(--rs-label) + (100% - var(--rs-label)) * ${nowFrac})`,
+              insetInlineStart: `calc(var(--rs-label) + (100% - var(--rs-label)) * ${nowFrac})`,
             }}
           >
-            <span className="absolute top-0 left-0 size-2 rounded-full bg-fg-brand-primary-alt" />
-            <span className="absolute top-1.5 bottom-0 left-[3.5px] w-px bg-fg-brand-primary-alt" />
+            <span className="absolute start-0 top-0 size-2 rounded-full bg-fg-brand-primary-alt" />
+            <span className="absolute start-[3.5px] top-1.5 bottom-0 w-px bg-fg-brand-primary-alt" />
           </div>
         ) : null}
       </div>

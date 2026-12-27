@@ -132,6 +132,7 @@ function VietnamProvinceMapChart({
         )}
       >
         <ChartMarks
+          dir="ltr"
           label={label}
           marks={
             showTooltip

@@ -32,7 +32,7 @@ const PROPS = [
   ["timeFormat", "12h (09:30 AM) · 24h (21:30)", "theo ngôn ngữ"],
   [
     "locale",
-    "thứ tự và dấu khi gõ: en-US 12/23/2026 · vi-VN 23/12/2026 · ja-JP 2026/12/23",
+    "thứ tự và dấu khi gõ: en-US 12/23/2026 · vi-VN 23/12/2026 · ja-JP 2026/12/23. Gõ hay dán chữ số của bàn phím tiếng Ả Rập, Ba Tư, Nhật đều được, ô viết thành 0 đến 9",
     "theo LabelsProvider, rồi en-US",
   ],
   ["size", "xs 32 · sm 36 · md 40 · lg 44 (như Input)", "xs"],

@@ -231,7 +231,7 @@ function ArticleQuote({
             : "gap-4xl py-md tablet:gap-5xl",
           !center &&
             bar &&
-            "border-l-2 border-(--color-fg-brand-primary-alt) pl-2xl tablet:pl-3xl"
+            "border-s-2 border-(--color-fg-brand-primary-alt) ps-2xl tablet:ps-3xl"
         )}
       >
         <blockquote className="text-display-xs font-medium text-primary italic">
@@ -472,7 +472,7 @@ export function BlogPostSplitFramed({
       <header className="flex flex-col gap-8xl py-8xl desktop:grid desktop:min-h-[720px] desktop:grid-cols-2 desktop:gap-0 desktop:py-0">
         <div className="flex desktop:items-end desktop:justify-end desktop:py-10xl">
           <div className="w-full px-2xl tablet:px-3xl desktop:max-w-[576px] desktop:px-5xl">
-            <div className="flex flex-col gap-5xl tablet:gap-7xl desktop:pr-5xl">
+            <div className="flex flex-col gap-5xl tablet:gap-7xl desktop:pe-5xl">
               <div className="flex flex-col gap-2xl tablet:gap-4xl">
                 <div className="flex flex-col gap-xl tablet:gap-2xl">
                   <p className="text-sm font-semibold text-brand-secondary tablet:text-md">

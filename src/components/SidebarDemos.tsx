@@ -117,7 +117,7 @@ export function SidebarDemo() {
               <CollapsibleTrigger render={<SidebarMenuButton />}>
                 <FolderIcon />
                 <span>Dự án</span>
-                <ChevronDownIcon className="ml-auto size-4! transition-transform group-data-panel-open/menu-button:rotate-180 motion-reduce:transition-none" />
+                <ChevronDownIcon className="ms-auto size-4! transition-transform group-data-panel-open/menu-button:rotate-180 motion-reduce:transition-none" />
               </CollapsibleTrigger>
               <CollapsibleContent>
                 <SidebarMenuSub>
@@ -293,7 +293,7 @@ function SurfaceFrame({ surface }: { surface: "gray" | "gray-lighter" }) {
               <CollapsibleTrigger render={<SidebarMenuButton />}>
                 <FolderIcon />
                 <span>Dự án</span>
-                <ChevronDownIcon className="ml-auto size-4! transition-transform group-data-panel-open/menu-button:rotate-180 motion-reduce:transition-none" />
+                <ChevronDownIcon className="ms-auto size-4! transition-transform group-data-panel-open/menu-button:rotate-180 motion-reduce:transition-none" />
               </CollapsibleTrigger>
               <CollapsibleContent>
                 <SidebarMenuSub>

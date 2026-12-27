@@ -70,3 +70,7 @@ Claude tự duyệt theo A13. Figma Menu item 11546:537565 `showTrailing` có Sw
 
 - Dòng khoá: trỏ hay nhấn chuột vào không có nền; đi bằng mũi tên tới thì vẫn có nền để biết đang đứng ở đâu. Context menu, Menubar dùng chung.
 - Khác shadcn: shadcn chặn chuột bằng `pointer-events-none`. Healing giữ con trỏ `not-allowed` và để `title` hay Tooltip nói lý do khoá vẫn hiện được.
+
+## Trang viết từ phải sang trái (27/12/2026, Claude tự duyệt theo A13)
+
+- Menu con mở về phía cuối dòng: `side` mặc định của `MenuSubContent` là `inline-end` (trước là `right`), `data-side` cũng đổi theo. Phím mở menu con là mũi tên chỉ về phía đó.

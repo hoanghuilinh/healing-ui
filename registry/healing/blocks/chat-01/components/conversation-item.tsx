@@ -6,6 +6,7 @@ import {
 } from "@healing-icons/react"
 
 import type { Preview } from "@/registry/healing/blocks/chat-01/components/conversations"
+import { OWN_NAME } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 import { CountBadge } from "@/registry/healing/ui/count-badge"
 
@@ -77,8 +78,10 @@ export function ConversationItem({
       <span aria-hidden className="flex min-w-0 flex-1 flex-col gap-xxs">
         <span className="flex items-center gap-md">
           <span
+            dir="auto"
             className={cn(
-              "min-w-0 flex-1 truncate text-md text-primary",
+              OWN_NAME,
+              "min-w-0 flex-1 text-md text-primary",
               unread > 0 ? "font-semibold" : "font-medium"
             )}
           >
@@ -103,7 +106,9 @@ export function ConversationItem({
             )}
           >
             {icon}
-            <span className="truncate">{preview.text}</span>
+            <span dir="auto" className="truncate">
+              {preview.text}
+            </span>
           </span>
           {unread > 0 ? <CountBadge count={unread} /> : null}
         </span>

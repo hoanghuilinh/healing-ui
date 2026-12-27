@@ -43,14 +43,19 @@ const OPENER =
 const POPUP =
   ":is([role=dialog], [role=alertdialog], [role=menu], [role=listbox])"
 
-/** Mở lần lượt từng khung nổi của một trang component, gọi `check` khi khung đã đứng yên (khung mang `data-scan`), rồi đóng. */
+/**
+ * Mở lần lượt từng khung nổi của một trang component, gọi `check` khi khung đã đứng yên (khung mang `data-scan`), rồi đóng. `prepare`
+ * chạy một lần khi trang đã tải, trước khi mở khung đầu tiên.
+ */
 export async function eachPopup(
   page: Page,
   name: string,
-  check: (popup: Locator, label: string) => Promise<void>
+  check: (popup: Locator, label: string, opener: Locator) => Promise<void>,
+  prepare?: () => Promise<void>
 ) {
   await page.goto(`/docs/components/${name}`)
   await page.waitForLoadState("networkidle")
+  await prepare?.()
 
   const popups = page.locator(POPUP).filter({ visible: true })
   const already = await popups.count()
@@ -69,7 +74,10 @@ export async function eachPopup(
     const isArea =
       (await opener.getAttribute("data-slot")) === "context-menu-trigger"
     const label = `${name}, mục ${i}`
-    await opener.scrollIntoViewIfNeeded()
+    // Nút ở giữa màn hình: khung mở lên hay xuống không phụ thuộc trang đang cuộn tới đâu.
+    await opener.evaluate((el) =>
+      el.scrollIntoView({ block: "center", behavior: "instant" })
+    )
     await opener.click({ button: isArea ? "right" : "left" })
     await expect
       .poll(() => popups.count(), { message: label })
@@ -77,7 +85,7 @@ export async function eachPopup(
     const popup = popups.last()
     await settled(popup)
     await popup.evaluate((el) => el.setAttribute("data-scan", ""))
-    await check(popup, label)
+    await check(popup, label, opener)
     await popup.evaluate((el) => el.removeAttribute("data-scan"))
 
     opened++

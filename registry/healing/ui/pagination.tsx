@@ -5,7 +5,11 @@ import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 import { ArrowLeftIcon, ArrowRightIcon, DoubleChevronLeftIcon, DoubleChevronRightIcon } from "@healing-icons/react"
 
-import { ONE_LINE, SHARE_ROW } from "@/registry/healing/lib/inline-text"
+import {
+  asWritten,
+  ONE_LINE,
+  SHARE_ROW,
+} from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
@@ -81,7 +85,7 @@ function PaginationContent({ variant = "default", className, ...props }: Paginat
           group
             ? [
                 // Viền khung vẽ phía trong, đè lên nền các ô (Figma stroke inside); ô đầu, ô cuối bo theo khung.
-                "relative max-w-full rounded-md after:pointer-events-none after:absolute after:inset-0 after:z-20 after:rounded-md after:inset-ring after:inset-ring-(--color-border-primary) [&>li:first-child>*]:rounded-l-md [&>li:last-child>*]:rounded-r-md",
+                "relative max-w-full rounded-md after:pointer-events-none after:absolute after:inset-0 after:z-20 after:rounded-md after:inset-ring after:inset-ring-(--color-border-primary) [&>li:first-child>*]:rounded-s-md [&>li:last-child>*]:rounded-e-md",
                 // Khung hẹp (như SHARE_ROW): ô Previous, Next nào chữ dài thì hẹp lại, ô số giữ nguyên.
                 "[&>li:has(>[data-slot=pagination-previous],>[data-slot=pagination-next])]:max-w-max [&>li:has(>[data-slot=pagination-previous],>[data-slot=pagination-next])]:min-w-0 [&>li:has(>[data-slot=pagination-previous],>[data-slot=pagination-next])]:flex-1",
               ]
@@ -96,7 +100,7 @@ function PaginationContent({ variant = "default", className, ...props }: Paginat
 
 // Ô trong khung group: cao 36, kẻ phải 1 (vẽ phía trong), nền bg-primary, hover bg-primary-hover; focus nổi lên trên các ô bên cạnh.
 const GROUP_CELL =
-  "relative h-9 bg-primary shadow-[inset_-1px_0_0_var(--color-border-primary)] forced-colors:border-r outline-none hover:bg-primary-hover focus-visible:z-10 focus-visible:shadow-focus-ring"
+  "relative h-9 bg-primary shadow-[inset_-1px_0_0_var(--color-border-primary)] rtl:shadow-[inset_1px_0_0_var(--color-border-primary)] forced-colors:border-e outline-none hover:bg-primary-hover focus-visible:z-10 focus-visible:shadow-focus-ring"
 
 /** Một ô trong danh sách (li). */
 function PaginationItem(props: React.ComponentProps<"li">) {
@@ -242,7 +246,7 @@ function Step({
       <>
         {dir === "prev" ? icon : null}
         {/* Chữ có lề 2 mỗi bên như Button (Figma text padding). */}
-        <span className={cn(ONE_LINE, "px-xxs")}>{children ?? defaultText}</span>
+        <span className={cn(ONE_LINE, "px-xxs")}>{asWritten(children) ?? defaultText}</span>
         {dir === "next" ? icon : null}
       </>
     )
@@ -307,14 +311,14 @@ function Step({
 function PaginationPrevious(props: PaginationStepProps) {
   const labels = useLabels("pagination", LABELS)
   return (
-    <Step dir="prev" slot="pagination-previous" defaultIcon={<ArrowLeftIcon />} defaultText={labels.previous} defaultLabel={labels.previousPage} {...props} />
+    <Step dir="prev" slot="pagination-previous" defaultIcon={<ArrowLeftIcon className="rtl:-scale-x-100" />} defaultText={labels.previous} defaultLabel={labels.previousPage} {...props} />
   )
 }
 
 /** Sang trang sau. Ở trang cuối đặt disabled. */
 function PaginationNext(props: PaginationStepProps) {
   const labels = useLabels("pagination", LABELS)
-  return <Step dir="next" slot="pagination-next" defaultIcon={<ArrowRightIcon />} defaultText={labels.next} defaultLabel={labels.nextPage} {...props} />
+  return <Step dir="next" slot="pagination-next" defaultIcon={<ArrowRightIcon className="rtl:-scale-x-100" />} defaultText={labels.next} defaultLabel={labels.nextPage} {...props} />
 }
 
 type PaginationEdgeProps = Omit<PaginationStepProps, "variant" | "children">
@@ -323,7 +327,7 @@ type PaginationEdgeProps = Omit<PaginationStepProps, "variant" | "children">
 function PaginationFirst(props: PaginationEdgeProps) {
   const labels = useLabels("pagination", LABELS)
   return (
-    <Step dir="prev" variant="icon" slot="pagination-first" defaultIcon={<DoubleChevronLeftIcon />} defaultText="" defaultLabel={labels.firstPage} {...props} />
+    <Step dir="prev" variant="icon" slot="pagination-first" defaultIcon={<DoubleChevronLeftIcon className="rtl:-scale-x-100" />} defaultText="" defaultLabel={labels.firstPage} {...props} />
   )
 }
 
@@ -331,7 +335,7 @@ function PaginationFirst(props: PaginationEdgeProps) {
 function PaginationLast(props: PaginationEdgeProps) {
   const labels = useLabels("pagination", LABELS)
   return (
-    <Step dir="next" variant="icon" slot="pagination-last" defaultIcon={<DoubleChevronRightIcon />} defaultText="" defaultLabel={labels.lastPage} {...props} />
+    <Step dir="next" variant="icon" slot="pagination-last" defaultIcon={<DoubleChevronRightIcon className="rtl:-scale-x-100" />} defaultText="" defaultLabel={labels.lastPage} {...props} />
   )
 }
 

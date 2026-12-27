@@ -118,7 +118,7 @@ export function OrderToolbar() {
           className="tablet:[&_button]:hidden"
         />
         {/* Khung chứa thanh hẹp hơn 1152 px thì cả cụm xuống hàng riêng, mở ô tìm không làm xô hàng. */}
-        <div className="flex w-full flex-wrap items-center gap-xl @6xl:ml-auto @6xl:w-auto">
+        <div className="flex w-full flex-wrap items-center gap-xl @6xl:ms-auto @6xl:w-auto">
           <DatePicker
             mode="range"
             presentation="auto"
@@ -128,7 +128,7 @@ export function OrderToolbar() {
             showPresetName
             value={dates}
             onValueChange={setDates}
-            className="mr-auto @6xl:mr-0"
+            className="me-auto @6xl:me-0"
           />
           <FilterDrawer
             fields={ORDER_FIELDS}

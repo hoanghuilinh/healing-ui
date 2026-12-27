@@ -44,8 +44,8 @@ for (const slug of SLUGS) {
         .evaluate((el, hid) => {
           const clone = el.cloneNode(true) as HTMLElement
           clone.querySelector(`#${hid}`)?.remove()
-          // Mã của ví dụ là mã, không phải lời văn: "todo" ở đó là một giá trị.
-          clone.querySelectorAll("[data-example-code]").forEach((code) => code.remove())
+          // Mã của ví dụ là mã, không phải lời văn: "todo" ở đó là một giá trị. Nút đổi chiều chữ có cả khi mục chưa có ví dụ nào.
+          clone.querySelectorAll("[data-example-code], [data-examples-direction]").forEach((part) => part.remove())
           const media = clone.querySelectorAll("svg, img, button, input, [role]").length
           return { text: (clone.textContent ?? "").trim(), media }
         }, id)

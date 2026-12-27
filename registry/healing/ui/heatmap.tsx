@@ -1,6 +1,7 @@
 import * as React from "react"
 
 import { ONE_LINE } from "@/registry/healing/lib/inline-text"
+import { dateLocale, type WeekStart } from "@/registry/healing/lib/time"
 import { cn } from "@/registry/healing/lib/utils"
 import {
   CHART_DIVERGING,
@@ -106,6 +107,7 @@ function Heatmap({
         />
       )}
       <ChartMarks
+        dir="ltr"
         label={label}
         step={{ right: 1, down: columns.length }}
         marks={
@@ -135,7 +137,9 @@ function Heatmap({
               <span
                 className={cn(LABEL, "flex h-7 min-w-10 items-center pe-md")}
               >
-                <span className={ONE_LINE}>{row}</span>
+                <span dir="auto" className={ONE_LINE}>
+                  {row}
+                </span>
               </span>
             )}
             {cells
@@ -166,6 +170,7 @@ function Heatmap({
             >
               {c % columnLabelStep === 0 && (
                 <span
+                  dir="auto"
                   className={cn(ONE_LINE, "absolute")}
                   // Rộng tối đa bằng số cột đến nhãn kế tiếp; nhãn cuối không vượt mép phải.
                   style={{
@@ -196,8 +201,8 @@ type CalendarHeatmapProps = SharedProps & {
   /** Ngày đầu, ngày cuối (YYYY-MM-DD). Mặc định theo data. */
   from?: string
   to?: string
-  /** 0 (mặc định): Chủ nhật ở hàng trên cùng, như Figma · 1: thứ Hai. */
-  weekStartsOn?: 0 | 1
+  /** Hàng trên cùng: 0 Chủ nhật (mặc định, như Figma) · 1 Thứ hai · 6 Thứ bảy. */
+  weekStartsOn?: WeekStart
 }
 
 const DAY = 86_400_000
@@ -229,7 +234,7 @@ function CalendarHeatmap({
   const end = to ? utc(to) : Math.max(...values.keys())
   const color = chartScale([...values.values()], "sequential", domain)
   const dates = (options: Intl.DateTimeFormatOptions) => {
-    const intl = new Intl.DateTimeFormat(locale, {
+    const intl = new Intl.DateTimeFormat(dateLocale(locale), {
       ...options,
       timeZone: "UTC",
     })
@@ -269,6 +274,7 @@ function CalendarHeatmap({
       {...props}
     >
       <ChartMarks
+        dir="ltr"
         label={label}
         step={{ right: 7, down: 1 }}
         marks={
@@ -286,14 +292,15 @@ function CalendarHeatmap({
               }))
             : []
         }
-        className="flex max-w-full gap-sm"
+        // self-start: figure rộng hơn lưới thì lưới vẫn đứng đầu dòng của trang.
+        className="flex max-w-full gap-sm self-start"
       >
         {showLabels && (
           <div className="flex shrink-0 flex-col gap-xxs pt-2xl">
             {Array.from({ length: 7 }, (_, i) => {
               const day = (i + weekStartsOn) % 7
               return (
-                <span key={i} className={cn(LABEL, "h-3 leading-3")}>
+                <span key={i} dir="auto" className={cn(LABEL, "h-3 leading-3")}>
                   {/* Thứ Hai, Tư, Sáu: cách một hàng để không dính nhau. 04/01/2026 là Chủ nhật. */}
                   {day % 2 === 1 && weekday(Date.UTC(2026, 0, 4 + day))}
                 </span>
@@ -329,7 +336,7 @@ function CalendarHeatmap({
                       "absolute start-0 top-0 leading-3 whitespace-nowrap"
                     )}
                   >
-                    {heading(w)}
+                    <bdi>{heading(w)}</bdi>
                   </span>
                 )}
                 {week.map((day) => (

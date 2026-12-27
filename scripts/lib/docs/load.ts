@@ -72,6 +72,12 @@ const JSX_RUNTIME = {
   jsxDEV: element,
 }
 
+/** Font của Next chỉ có thật lúc build (trang Right to left nạp hai font): ở đây chỉ cần trang chạy qua được. */
+const FONTS = new Proxy(
+  {},
+  { get: () => () => ({ className: "", variable: "", style: {} }) }
+)
+
 export function load(file: string): Record<string, unknown> {
   const known = cache.get(file)
   if (known) return known
@@ -98,6 +104,7 @@ export function load(file: string): Record<string, unknown> {
     if (/^react\/jsx-(dev-)?runtime$/.test(id)) return JSX_RUNTIME
     if (id === "next/link") return { __esModule: true, default: "a" }
     if (id === "next/image") return { __esModule: true, default: "img" }
+    if (id === "next/font/google") return FONTS
     const source = sourceFile(file, id)
     if (source?.endsWith(".json"))
       return JSON.parse(readFileSync(source, "utf8"))

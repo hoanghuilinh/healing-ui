@@ -1,10 +1,11 @@
 {
   // Mã trong thư mục này được chép vào dự án của người dùng, nên phải biên dịch được cả ở dự án có cấu hình chặt hơn trang
-  // docs này: create-vite (biến thừa, erasableSyntaxOnly), create-t3-app (noUncheckedIndexedAccess), React Router (ES2022).
+  // docs này: create-next-app (target ES2017), create-vite (biến thừa, erasableSyntaxOnly), create-t3-app
+  // (noUncheckedIndexedAccess), React Router (lib ES2022).
   // Chạy trong `pnpm typecheck`; trình soạn thảo cũng dùng tệp này cho các tệp trong registry.
   "extends": "../tsconfig.json",
   "compilerOptions": {
-    "target": "ES2022",
+    "target": "ES2017",
     "lib": ["dom", "dom.iterable", "ES2022"],
     "verbatimModuleSyntax": true,
     "erasableSyntaxOnly": true,

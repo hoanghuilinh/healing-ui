@@ -4,6 +4,9 @@ import * as React from "react"
 import { useRender } from "@base-ui/react/use-render"
 import { mergeProps } from "@base-ui/react/merge-props"
 
+import { withLocaleDigits } from "@/registry/healing/lib/digits"
+import { asWritten } from "@/registry/healing/lib/inline-text"
+import { useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { CountBadge } from "@/registry/healing/ui/count-badge"
 import { Dot } from "@/registry/healing/ui/dot"
@@ -138,6 +141,7 @@ function TabBarItem({
   ...props
 }: TabBarItemProps) {
   const bar = React.useContext(TabBarContext)
+  const locale = useLocale()
   const style = itemStyle ?? bar.itemStyle
   const t = tone ?? bar.tone
   const ios = bar.platform === "ios"
@@ -158,15 +162,15 @@ function TabBarItem({
           count={badge}
           size="md"
           aria-hidden
-          className={cn("absolute -top-[5px]", ios ? "left-3.5" : "left-[34px]")}
+          className={cn("absolute -top-[5px]", ios ? "start-3.5" : "start-[34px]")}
         />
       ) : null}
       {dot && badge == null ? (
-        <Dot size="md" color="error" aria-hidden className={cn("absolute -top-px", ios ? "left-[18px]" : "left-[38px]")} />
+        <Dot size="md" color="error" aria-hidden className={cn("absolute -top-px", ios ? "start-[18px]" : "start-[38px]")} />
       ) : null}
     </span>
   )
-  const extra = [badge != null ? (badgeLabel ?? `(${badge})`) : null, dot && badge == null ? dotLabel : null].filter(Boolean)
+  const extra = [badge != null ? (badgeLabel ?? withLocaleDigits(`(${badge})`, locale)) : null, dot && badge == null ? dotLabel : null].filter(Boolean)
   return (
     <li data-slot="tab-bar-item" className="flex min-w-0 flex-1">
       {useRender({
@@ -194,9 +198,9 @@ function TabBarItem({
                   // plain chỉ đổi màu và độ đậm khi chọn: tương phản cao mất màu nên thêm gạch chân.
                   className={cn("max-w-full truncate leading-4", selected && style === "plain" && "forced-colors:underline")}
                 >
-                  {label}
+                  {asWritten(label)}
                 </span>
-                {extra.length ? <span className="sr-only">{` ${extra.join(", ")}`}</span> : null}
+                {extra.length ? <span suppressHydrationWarning className="sr-only">{` ${extra.join(", ")}`}</span> : null}
               </>
             ),
           },

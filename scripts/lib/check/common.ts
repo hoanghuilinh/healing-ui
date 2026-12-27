@@ -11,6 +11,22 @@ export type Check = {
   run: (root: string, report: Report) => void | Promise<void>
 }
 
+/** "group-hover/row:opacity-100" thành [["group-hover/row"], "opacity-100"]; dấu hai chấm trong ngoặc không tách. */
+export function splitVariants(name: string): [string[], string] {
+  const parts: string[] = []
+  let depth = 0
+  let from = 0
+  for (let i = 0; i < name.length; i++) {
+    if ("[(".includes(name[i])) depth++
+    else if ("])".includes(name[i])) depth--
+    else if (name[i] === ":" && depth === 0) {
+      parts.push(name.slice(from, i))
+      from = i + 1
+    }
+  }
+  return [parts, name.slice(from)]
+}
+
 const SKIP = new Set(["node_modules", ".next", ".git", "archive"])
 
 export function walk(path: string, out: string[]) {

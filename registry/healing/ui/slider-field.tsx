@@ -4,7 +4,9 @@ import * as React from "react"
 import { flushSync } from "react-dom"
 import { Slider as SliderPrimitive } from "@base-ui/react/slider"
 
+import { plainDigits } from "@/registry/healing/lib/digits"
 import { FieldSide, useFieldDisabled } from "@/registry/healing/lib/field-scope"
+import { asWritten } from "@/registry/healing/lib/inline-text"
 import { useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
@@ -109,7 +111,7 @@ function SliderField({
   const finishEditing = (save: boolean) => {
     if (save) {
       // Chấp nhận dấu phẩy thập phân và bỏ ký tự không phải số (%, px...).
-      const n = Number.parseFloat(draft.replace(",", ".").replace(/[^\d.-]/g, ""))
+      const n = Number.parseFloat(plainDigits(draft).replace(",", ".").replace(/[^\d.-]/g, ""))
       if (Number.isFinite(n)) commit(clampStep(n, min, max, step))
     }
     setEditing(false)
@@ -172,7 +174,7 @@ function SliderField({
             />
           </SliderPrimitive.Track>
           <span id={labelId} data-slot="slider-field-label" className="min-w-0 flex-1 truncate text-secondary">
-            {label}
+            {asWritten(label)}
           </span>
           {editing ? (
             <input
@@ -198,7 +200,7 @@ function SliderField({
                 thumbRef.current?.focus()
               }}
               onPointerDown={(e) => e.stopPropagation()}
-              className="w-16 min-w-0 bg-transparent text-right font-medium text-primary tabular-nums outline-none pointer-coarse:w-18"
+              className="w-16 min-w-0 bg-transparent text-end font-medium text-primary tabular-nums outline-none rtl:text-left pointer-coarse:w-18"
             />
           ) : (
             // Bấm vào số để gõ (Figma: bấm để gõ số chính xác); chặn pointerdown để giá trị không nhảy theo chỗ bấm.
@@ -209,7 +211,7 @@ function SliderField({
               onClick={startEditing}
               className="shrink-0 cursor-text font-medium text-primary tabular-nums group-data-disabled/slider-field:cursor-not-allowed"
             >
-              {formatter.format(value)}
+              {asWritten(formatter.format(value))}
             </span>
           )}
         </SliderPrimitive.Control>

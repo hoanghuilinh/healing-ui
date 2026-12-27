@@ -93,15 +93,15 @@ function Charts({ split }: { split?: boolean }) {
   if (split) {
     return (
       <div className="relative h-[508px] w-[864px]">
-        <ChartCard className="absolute top-0 left-[64px] h-[460px] w-[800px]" />
-        <GaugeCard className="absolute top-[228px] left-[8px] size-[272px]" />
+        <ChartCard className="absolute start-[64px] top-0 h-[460px] w-[800px]" />
+        <GaugeCard className="absolute start-[8px] top-[228px] size-[272px]" />
       </div>
     )
   }
   return (
     <div className="relative h-[272px] w-[341px] desktop:h-[492px] desktop:w-[800px]">
       <ChartCard className="absolute inset-x-0 top-0 h-[272px] desktop:h-[460px]" />
-      <GaugeCard className="absolute top-[120px] left-[213px] size-[192px] desktop:top-[220px] desktop:left-[624px] desktop:size-[272px]" />
+      <GaugeCard className="absolute start-[213px] top-[120px] size-[192px] desktop:start-[624px] desktop:top-[220px] desktop:size-[272px]" />
     </div>
   )
 }
@@ -178,8 +178,8 @@ export function HeroColorCard({
       <div className="relative mx-auto max-w-[1280px] desktop:px-3xl desktop:pt-5xl">
         {centered ? (
           <>
-            <LinePattern className="absolute top-[426px] -left-[190px] hidden desktop:block" />
-            <LinePattern className="absolute top-[754px] left-[1026px] hidden -scale-x-100 desktop:block" />
+            <LinePattern className="absolute -start-[190px] top-[426px] hidden desktop:block rtl:-scale-x-100" />
+            <LinePattern className="absolute start-[1026px] top-[754px] hidden -scale-x-100 desktop:block rtl:scale-x-100" />
           </>
         ) : null}
         <div
@@ -207,7 +207,7 @@ export function HeroColorCard({
             <div className="relative hidden h-full flex-1 desktop:block">
               <div
                 className={cn(
-                  "absolute left-0",
+                  "absolute start-0",
                   charts ? "top-[66px]" : "top-[64px]"
                 )}
               >

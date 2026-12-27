@@ -10,7 +10,9 @@ import {
 } from "@healing-icons/react"
 
 import { isLinkElement } from "@/registry/healing/lib/element"
-import { useLabels } from "@/registry/healing/lib/labels"
+import { localePercent } from "@/registry/healing/lib/digits"
+import { asWritten, OWN_NAME } from "@/registry/healing/lib/inline-text"
+import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonRoot } from "@/registry/healing/ui/button-root"
 import { ButtonUtility } from "@/registry/healing/ui/button-utility"
@@ -118,6 +120,7 @@ function Attachment({
   ...props
 }: AttachmentProps) {
   const labels = useLabels("attachment", LABELS)
+  const locale = useLocale()
   const image = type === "image"
   const uploading = status === "uploading"
   const failed = status === "error"
@@ -260,13 +263,14 @@ function Attachment({
         <span className="flex min-w-0 flex-1 flex-col">
           <span
             data-slot="attachment-name"
-            className="truncate text-sm font-medium text-primary"
+            dir="auto"
+            className={cn(OWN_NAME, "text-sm font-medium text-primary")}
           >
             {opener && !image ? (
               <Opener
                 render={opener}
                 label={openName}
-                className="block max-w-full truncate text-start after:absolute after:inset-0 after:z-1 after:rounded-xl"
+                className="block max-w-full truncate [text-align:inherit] after:absolute after:inset-0 after:z-1 after:rounded-xl"
               >
                 {name}
               </Opener>
@@ -285,10 +289,12 @@ function Attachment({
                 {/* Chừa sẵn chỗ cho "100%": số dài ra thì thanh không ngắn lại. */}
                 <span
                   aria-hidden
+                  suppressHydrationWarning
                   data-slot="attachment-percent"
-                  className="text-end text-xs font-medium text-secondary tabular-nums before:invisible before:block before:h-0 before:content-['100%']"
+                  data-longest={localePercent(100, locale)}
+                  className="text-end text-xs font-medium text-secondary tabular-nums before:invisible before:block before:h-0 before:content-[attr(data-longest)]"
                 >
-                  {Math.round(percent)}%
+                  {localePercent(percent, locale)}
                 </span>
               </span>
             ) : (
@@ -298,7 +304,7 @@ function Attachment({
               >
                 <SpinnerGraphic size="inline" className="h-lh" />
                 <span className="min-w-0">
-                  {statusText ?? labels.uploading}
+                  {asWritten(statusText ?? labels.uploading)}
                 </span>
               </span>
             )
@@ -310,7 +316,7 @@ function Attachment({
             >
               {/* Nhiều tệp cùng tải: lời báo đọc riêng một mình phải nói rõ tệp nào. */}
               <span className="sr-only">{name}: </span>
-              {statusText ?? labels.error}
+              {asWritten(statusText ?? labels.error)}
             </span>
           ) : size != null ? (
             <span data-slot="attachment-size" className="text-xs text-tertiary">

@@ -4,6 +4,7 @@ import * as React from "react"
 import { flushSync } from "react-dom"
 import { CircleWarningIcon } from "@healing-icons/react"
 
+import { asWritten } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import {
@@ -547,7 +548,7 @@ function TableCellInput({
   const shown =
     value === "" ? (
       <span className="font-normal text-placeholder">
-        {placeholder ?? (
+        {asWritten(placeholder) ?? (
           <>
             <span className="sr-only">{labels.empty}</span>
             {"\u00a0"}
@@ -555,7 +556,7 @@ function TableCellInput({
         )}
       </span>
     ) : (
-      (format?.(value) ?? value)
+      asWritten(format?.(value) ?? value)
     )
   const body = (main: React.ReactNode) => (
     <div className="flex min-w-0 items-center gap-lg">
@@ -568,7 +569,7 @@ function TableCellInput({
             data-slot="table-cell-description"
             className="block truncate font-normal text-tertiary"
           >
-            {description}
+            {asWritten(description)}
           </span>
         ) : null}
       </div>

@@ -121,6 +121,7 @@ function Treemap({
       {...props}
     >
       <ChartMarks
+        dir="ltr"
         label={label}
         marks={
           showTooltip
@@ -146,6 +147,7 @@ function Treemap({
           return (
             <div
               key={item.id}
+              dir="auto"
               data-mark={item.id}
               // Khe 2 px: mỗi ô lùi vào 1.
               className="[container-type:size] absolute rounded-xs border border-transparent bg-clip-padding text-xs leading-3.5 text-primary forced-color-adjust-none"

@@ -111,7 +111,7 @@ function GridPattern() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute top-1/2 left-1/2 -z-10 size-[480px] -translate-1/2 bg-[linear-gradient(to_right,var(--color-border-secondary)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-border-secondary)_1px,transparent_1px)] [mask-image:radial-gradient(closest-side,black,transparent)] bg-size-[32px_32px] tablet:size-[768px] tablet:bg-size-[48px_48px]"
+      className="pointer-events-none absolute top-1/2 left-1/2 -z-10 size-[480px] -translate-x-1/2 -translate-y-1/2 bg-[linear-gradient(to_right,var(--color-border-secondary)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-border-secondary)_1px,transparent_1px)] [mask-image:radial-gradient(closest-side,black,transparent)] bg-size-[32px_32px] tablet:size-[768px] tablet:bg-size-[48px_48px]"
     />
   )
 }
@@ -209,7 +209,7 @@ export function NotFoundCenter({
       <Button
         size="xl"
         hierarchy="secondary"
-        iconLeading={<ArrowLeftIcon />}
+        iconLeading={<ArrowLeftIcon className="rtl:-scale-x-100" />}
         onClick={() => window.history.back()}
       >
         Go back
@@ -305,7 +305,7 @@ export function NotFoundCenter({
         {buttons}
       </div>
       {variant === "cards" ? (
-        <ul className="grid w-full gap-2xl text-left tablet:grid-cols-3 tablet:gap-5xl">
+        <ul className="grid w-full gap-2xl text-start tablet:grid-cols-3 tablet:gap-5xl">
           {resources.map((item) => (
             <li
               key={item.href}
@@ -324,7 +324,7 @@ export function NotFoundCenter({
                 <Link
                   href={item.href}
                   size="md"
-                  iconTrailing={<ArrowRightIcon />}
+                  iconTrailing={<ArrowRightIcon className="rtl:-scale-x-100" />}
                   className="w-fit"
                 >
                   Learn more
@@ -339,7 +339,7 @@ export function NotFoundCenter({
         </ul>
       ) : null}
       {variant === "list" ? (
-        <ul className="w-full divide-y divide-(--color-border-secondary) border-y border-secondary text-left tablet:w-[512px]">
+        <ul className="w-full divide-y divide-(--color-border-secondary) border-y border-secondary text-start tablet:w-[512px]">
           {resources.map((item) => (
             <li key={item.href}>
               <a
@@ -371,7 +371,7 @@ export function NotFoundCenter({
                       {item.description}
                     </span>
                   </span>
-                  <ArrowRightIcon className="mt-xxs size-4xl shrink-0 text-fg-quaternary group-hover:text-fg-quaternary-hover" />
+                  <ArrowRightIcon className="mt-xxs size-4xl shrink-0 text-fg-quaternary group-hover:text-fg-quaternary-hover rtl:-scale-x-100" />
                 </span>
               </a>
             </li>

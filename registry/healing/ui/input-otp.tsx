@@ -1,8 +1,11 @@
 "use client"
 
 import * as React from "react"
+import { DirectionProvider } from "@base-ui/react/direction-provider"
+import { mergeProps } from "@base-ui/react/merge-props"
 import { OTPField as OTPFieldPrimitive } from "@base-ui/react/otp-field"
 
+import { plainDigits } from "@/registry/healing/lib/digits"
 import { FieldSide } from "@/registry/healing/lib/field-scope"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
@@ -12,6 +15,7 @@ import { cn } from "@/registry/healing/lib/utils"
 // theo nhãn, mỗi ô một ký tự, gõ tự sang ô kế, Backspace lùi, dán cả mã tự chia ô, autocomplete one-time-code.
 // Tên phần con như shadcn (InputOTP, InputOTPGroup, InputOTPSlot, InputOTPSeparator); không truyền children thì
 // tự vẽ đủ ô theo length, length 6 có gạch giữa hai nhóm 3 như Figma.
+// Trang viết từ phải sang trái: mã là một con số nên các ô vẫn xếp từ trái sang phải; cả hàng đứng ở đầu dòng của trang.
 
 const LABELS = {
   slot: (n: number, total: number) => `Character ${n} of ${total}`,
@@ -42,6 +46,31 @@ const SLOT: Record<InputOTPSize, string> = {
 const GAP: Record<InputOTPSize, string> = { sm: "gap-md", md: "gap-xl", lg: "gap-xl" }
 const SEPARATOR: Record<InputOTPSize, string> = { sm: "w-3.5 text-display-sm", md: "w-7 text-display-xl", lg: "w-7 text-display-xl" }
 
+type PlainDigitProps = Pick<React.ComponentProps<"div">, "onChangeCapture" | "onCompositionEndCapture" | "onPasteCapture">
+
+// Base UI chỉ nhận \d, nên chữ số của bàn phím tiếng Ả Rập, bộ gõ tiếng Nhật đổi về 0 đến 9 trước khi Base UI đọc ô.
+const PLAIN_DIGITS: PlainDigitProps = {
+  onChangeCapture: (event) => {
+    if (!(event.nativeEvent as InputEvent).isComposing) toPlain(event.target)
+  },
+  onCompositionEndCapture: (event) => toPlain(event.target),
+  onPasteCapture: (event) => {
+    const text = event.clipboardData.getData("text/plain")
+    const plain = plainDigits(text)
+    if (plain === text) return
+    event.preventDefault()
+    event.stopPropagation()
+    const clipboardData = new DataTransfer()
+    clipboardData.setData("text/plain", plain)
+    event.target.dispatchEvent(new ClipboardEvent("paste", { clipboardData, bubbles: true, cancelable: true }))
+  },
+}
+function toPlain(target: EventTarget) {
+  const slot = target as HTMLInputElement
+  const plain = plainDigits(slot.value)
+  if (plain !== slot.value) slot.value = plain
+}
+
 type InputOTPProps = Omit<OTPFieldPrimitive.Root.Props, "className"> & {
   className?: string
   /** sm · md · lg: ô 46, 80, 96 px. Mặc định md. */
@@ -61,6 +90,12 @@ function InputOTP({
   children,
   ...props
 }: InputOTPProps) {
+  const { onChangeCapture, onCompositionEndCapture, onPasteCapture } = props
+  const plainDigitProps: PlainDigitProps = mergeProps<"div">(PLAIN_DIGITS, {
+    onChangeCapture,
+    onCompositionEndCapture,
+    onPasteCapture,
+  })
   const labels = useLabels("input-otp", LABELS)
   const slotLabel = slotLabelProp ?? labels.slot
   const value = React.useMemo(() => ({ size, length, invalid: !!invalid, slotLabel }), [size, length, invalid, slotLabel])
@@ -93,15 +128,24 @@ function InputOTP({
   return (
     <InputOTPContext.Provider value={value}>
       <FieldSide auto="entry">
-        <OTPFieldPrimitive.Root
-          data-slot="input-otp"
-          data-size={size}
-          length={length}
-          className={cn("group/input-otp flex max-w-full min-w-0 items-center", GAP[size], className)}
-          {...props}
-        >
-          {auto}
-        </OTPFieldPrimitive.Root>
+        {/* Phím ← → của Base UI đi theo chiều các ô, không theo chiều của trang. */}
+        <DirectionProvider direction="ltr">
+          <OTPFieldPrimitive.Root
+            data-slot="input-otp"
+            data-size={size}
+            length={length}
+            className={cn(
+              // start (khác flex-start) là đầu dòng của trang dù hàng bị đảo chiều; justify-center của nơi dùng vẫn thắng.
+              "group/input-otp flex max-w-full min-w-0 items-center [justify-content:start] rtl:flex-row-reverse",
+              GAP[size],
+              className
+            )}
+            {...props}
+            {...(props.validationType !== "none" && plainDigitProps)}
+          >
+            {auto}
+          </OTPFieldPrimitive.Root>
+        </DirectionProvider>
       </FieldSide>
     </InputOTPContext.Provider>
   )
@@ -109,7 +153,7 @@ function InputOTP({
 
 function InputOTPGroup({ className, ...props }: React.ComponentProps<"div">) {
   const { size } = React.useContext(InputOTPContext)
-  return <div data-slot="input-otp-group" className={cn("flex min-w-0 items-center", GAP[size], className)} {...props} />
+  return <div dir="ltr" data-slot="input-otp-group" className={cn("flex min-w-0 items-center", GAP[size], className)} {...props} />
 }
 
 type InputOTPSlotProps = Omit<OTPFieldPrimitive.Input.Props, "className"> & {

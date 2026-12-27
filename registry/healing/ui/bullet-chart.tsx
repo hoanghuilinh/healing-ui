@@ -1,5 +1,6 @@
 import * as React from "react"
 
+import { asWritten } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 import {
   chartText,
@@ -78,9 +79,9 @@ function BulletChart({
     >
       {showLabel && (
         <div className="flex justify-between gap-xl text-sm font-medium">
-          <span className="min-w-0 text-secondary">{label}</span>
+          <span className="min-w-0 text-secondary">{asWritten(label)}</span>
           <span className="shrink-0 text-primary tabular-nums">
-            {valueText ?? format(value)}
+            {asWritten(valueText ?? format(value))}
           </span>
         </div>
       )}

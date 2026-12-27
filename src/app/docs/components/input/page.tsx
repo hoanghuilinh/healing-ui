@@ -109,7 +109,7 @@ export default function InputPage() {
               </Row>
               <Field invalid className="max-w-80">
                 <FieldLabel>Lỗi</FieldLabel>
-                <Input id="st-invalid" defaultValue="olivia@" />
+                <Input id="st-invalid" type="email" defaultValue="olivia@" />
                 <FieldError>Email chưa đúng định dạng.</FieldError>
               </Field>
             </div>

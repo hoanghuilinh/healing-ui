@@ -5,8 +5,10 @@ import * as ReactDOM from "react-dom"
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
 import { ChevronDownIcon, ClockIcon } from "@healing-icons/react"
 
+import { plainDigits } from "@/registry/healing/lib/digits"
 import { FieldOwner, FieldSide } from "@/registry/healing/lib/field-scope"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
+import { usePortalDir } from "@/registry/healing/lib/rtl"
 import {
   formatTime,
   parseTime,
@@ -156,7 +158,7 @@ function TimeColumn({
       !event.metaKey &&
       !event.altKey
     ) {
-      typeahead(event.key.toLowerCase(), event.timeStamp)
+      typeahead(plainDigits(event.key).toLowerCase(), event.timeStamp)
       return
     }
     switch (event.key) {
@@ -231,9 +233,9 @@ const FRAME = [
   "[&>[data-slot=input-group-addon]]:cursor-[inherit]",
 ]
 const END: Record<TimePickerSize, string> = {
-  xs: "pr-md",
-  sm: "pr-lg",
-  md: "pr-xl",
+  xs: "pe-md",
+  sm: "pe-lg",
+  md: "pe-xl",
 }
 
 /**
@@ -262,6 +264,7 @@ function TimePicker({
   ref,
   ...names
 }: TimePickerProps) {
+  const dir = usePortalDir()
   const labels = useLabels("time-picker", DEFAULT_LABELS, labelsProp)
   const locale = useLocale()
   const format = formatProp ?? timeFormatOf(locale)
@@ -346,7 +349,13 @@ function TimePicker({
   const setPeriod = (pm: number) =>
     pick(((t?.h ?? 0) % 12) + (pm ? 12 : 0), t?.min ?? 0)
 
-  const divider = <span data-slot="time-picker-divider" aria-hidden />
+  const divider = (
+    <span
+      data-slot="time-picker-divider"
+      aria-hidden
+      className="w-px self-stretch bg-(--color-border-secondary)"
+    />
+  )
   const period =
     format === "12h" ? (
       <TimeColumn
@@ -514,7 +523,7 @@ function TimePicker({
             </InputGroupAddon>
             {input}
           </InputGroup>
-          <PopoverPrimitive.Portal>
+          <PopoverPrimitive.Portal dir={dir}>
             <PopoverPrimitive.Positioner
               anchor={frameRef}
               side="bottom"
@@ -539,29 +548,31 @@ function TimePicker({
                 className={cn(
                   "flex origin-(--transform-origin) rounded-lg bg-primary text-primary shadow-lg inset-ring inset-ring-(--color-border-secondary-alt) outline-none",
                   "transition-[opacity,scale] duration-100 motion-reduce:transition-none",
-                  "data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0",
-                  "*:data-[slot=time-picker-divider]:w-px *:data-[slot=time-picker-divider]:self-stretch *:data-[slot=time-picker-divider]:bg-(--color-border-secondary)"
+                  "data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0"
                 )}
               >
                 {before ? period : null}
                 {before ? divider : null}
-                <TimeColumn
-                  id={`${baseId}-h`}
-                  label={labels.hours}
-                  options={hours}
-                  selected={hourSelected}
-                  onSelect={setHour}
-                  onConfirm={() => setOpen(false)}
-                />
-                {divider}
-                <TimeColumn
-                  id={`${baseId}-m`}
-                  label={labels.minutes}
-                  options={minutes}
-                  selected={t ? t.min : null}
-                  onSelect={setMinute}
-                  onConfirm={() => setOpen(false)}
-                />
+                {/* Giờ đứng bên trái phút ở mọi ngôn ngữ, như 10:30 trong ô; AM, PM đứng theo chiều của trang. */}
+                <div dir="ltr" className="flex">
+                  <TimeColumn
+                    id={`${baseId}-h`}
+                    label={labels.hours}
+                    options={hours}
+                    selected={hourSelected}
+                    onSelect={setHour}
+                    onConfirm={() => setOpen(false)}
+                  />
+                  {divider}
+                  <TimeColumn
+                    id={`${baseId}-m`}
+                    label={labels.minutes}
+                    options={minutes}
+                    selected={t ? t.min : null}
+                    onSelect={setMinute}
+                    onConfirm={() => setOpen(false)}
+                  />
+                </div>
                 {period && !before ? divider : null}
                 {before ? null : period}
               </PopoverPrimitive.Popup>

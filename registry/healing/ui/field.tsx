@@ -20,6 +20,7 @@ import {
   useFieldGroup,
   type FieldScope,
 } from "@/registry/healing/lib/field-scope"
+import { asWritten } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 import { Label, type LabelProps } from "@/registry/healing/ui/label"
 
@@ -345,7 +346,7 @@ function FieldDescription({
       {...props}
     >
       {showIcon && <HintIcon icon={t.Icon} className={onBrand ? "text-tertiary-on-brand" : t.icon} />}
-      <span className="min-w-0">{children}</span>
+      <span className="min-w-0">{asWritten(children)}</span>
       {aside != null && (
         <HintAside className={ctx.invalid ? "text-error-primary" : undefined}>{aside}</HintAside>
       )}
@@ -365,8 +366,8 @@ type FieldErrorProps = Omit<FieldPrimitive.Error.Props, "className"> & {
 /** Phần canh phải của dòng gợi ý hoặc lỗi (bộ đếm ký tự). */
 function HintAside({ className, children }: { className?: string; children: React.ReactNode }) {
   return (
-    <span data-slot="field-description-aside" className={cn("ml-auto shrink-0 pl-md tabular-nums", className)}>
-      {children}
+    <span data-slot="field-description-aside" className={cn("ms-auto shrink-0 ps-md tabular-nums", className)}>
+      {asWritten(children)}
     </span>
   )
 }
@@ -415,7 +416,7 @@ function ErrorLine({ render, icon, aside, children, ...props }: ErrorLineProps) 
       children: (
         <>
           {icon && <HintIcon icon={CircleWarningIcon} className="text-fg-error-secondary" />}
-          <span className="min-w-0">{children}</span>
+          <span className="min-w-0">{asWritten(children)}</span>
           {aside != null && <HintAside>{aside}</HintAside>}
         </>
       ),
@@ -462,7 +463,7 @@ type FieldLegendProps = Omit<FieldsetPrimitive.Legend.Props, "className"> & {
   variant?: "legend" | "label"
 }
 
-function FieldLegend({ className, variant = "legend", ...props }: FieldLegendProps) {
+function FieldLegend({ className, variant = "legend", children, ...props }: FieldLegendProps) {
   return (
     <FieldsetPrimitive.Legend
       data-slot="field-legend"
@@ -472,16 +473,18 @@ function FieldLegend({ className, variant = "legend", ...props }: FieldLegendPro
         className
       )}
       {...props}
-    />
+    >
+      {asWritten(children)}
+    </FieldsetPrimitive.Legend>
   )
 }
 
 // Xếp ngang: nhóm rộng bằng hàng ô như Figma (gợi ý dài thì xuống dòng). Nhãn nhóm, gợi ý, lỗi rộng 0 và
 // min-width 100% để không cộng bề rộng; margin-right âm bằng khoảng cách ngang để không cộng khoảng cách.
 const ROW_FULL =
-  "[&>[data-slot=field-legend]]:w-0 [&>[data-slot=field-legend]]:min-w-full [&>[data-slot=field-legend]]:-mr-2xl [&>[data-slot=field-description]]:w-0 [&>[data-slot=field-description]]:min-w-full [&>[data-slot=field-description]]:-mr-2xl [&>[data-slot=field-error]]:w-0 [&>[data-slot=field-error]]:min-w-full [&>[data-slot=field-error]]:-mr-2xl"
+  "[&>[data-slot=field-legend]]:w-0 [&>[data-slot=field-legend]]:min-w-full [&>[data-slot=field-legend]]:-me-2xl [&>[data-slot=field-description]]:w-0 [&>[data-slot=field-description]]:min-w-full [&>[data-slot=field-description]]:-me-2xl [&>[data-slot=field-error]]:w-0 [&>[data-slot=field-error]]:min-w-full [&>[data-slot=field-error]]:-me-2xl"
 const ROW_FULL_TABLET =
-  "tablet:[&>[data-slot=field-legend]]:w-0 tablet:[&>[data-slot=field-legend]]:min-w-full tablet:[&>[data-slot=field-legend]]:-mr-2xl tablet:[&>[data-slot=field-description]]:w-0 tablet:[&>[data-slot=field-description]]:min-w-full tablet:[&>[data-slot=field-description]]:-mr-2xl tablet:[&>[data-slot=field-error]]:w-0 tablet:[&>[data-slot=field-error]]:min-w-full tablet:[&>[data-slot=field-error]]:-mr-2xl"
+  "tablet:[&>[data-slot=field-legend]]:w-0 tablet:[&>[data-slot=field-legend]]:min-w-full tablet:[&>[data-slot=field-legend]]:-me-2xl tablet:[&>[data-slot=field-description]]:w-0 tablet:[&>[data-slot=field-description]]:min-w-full tablet:[&>[data-slot=field-description]]:-me-2xl tablet:[&>[data-slot=field-error]]:w-0 tablet:[&>[data-slot=field-error]]:min-w-full tablet:[&>[data-slot=field-error]]:-me-2xl"
 
 /** Bố cục nhóm lựa chọn (CheckboxGroup, RadioGroup): Figma dọc cách 12 px, ngang 16 px. */
 const choiceGroupVariants = cva(

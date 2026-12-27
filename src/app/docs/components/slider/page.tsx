@@ -16,6 +16,7 @@ const PROPS = [
   ["size", "sm (rãnh 4, núm 16) · md (rãnh 8, núm 24)", "sm"],
   ["tone", "brand · neutral · overlay (trắng, trên ảnh hoặc video nền tối)", "brand"],
   ["orientation", "horizontal (rộng hết khung) · vertical (giá trị tăng từ dưới lên, cao 160, đổi bằng className, ví dụ h-64)", "horizontal"],
+  ["dir", "ltr · rtl: chiều riêng của thanh. Để trống thì theo trang; đặt ltr cho thanh tua, âm lượng trong trang viết từ phải sang trái", "theo trang"],
   ["thumbStyle", "ring (viền 2) · dot (chấm giữa)", "ring"],
   ["valueLabel", "none · bottom (chữ dưới núm; thanh dọc: bên cạnh núm) · top-floating (bong bóng trên núm; thanh dọc: phía còn lại)", "none"],
   ["ticks", "true: 5 vạch 0, 25, 50, 75, 100%; số: số vạch", "false"],
@@ -180,6 +181,7 @@ export default function SliderPage() {
         <>
           <li>shadcn nhận value luôn là mảng; Healing nhận số cho một núm và mảng cho khoảng (Base UI cũng nhận cả hai).</li>
           <li>Thêm size, tone, thumbStyle, valueLabel, ticks, thumbLabels theo Figma.</li>
+          <li>Prop dir cho thanh có chiều riêng: thanh tua trong trang viết từ phải sang trái đặt ltr, cả hình, phím mũi tên và thao tác kéo cùng theo.</li>
           <li>Tâm núm nằm đúng vị trí giá trị như Figma, nên ở hai đầu núm nhô ra ngoài rãnh nửa núm (8 hoặc 12 px); shadcn giữ núm trong rãnh. Khung chứa cắt phần tràn thì truyền {"thumbAlignment=\"edge\""}.</li>
         </>
       }

@@ -5,8 +5,13 @@ import { NavigationMenu as NavigationMenuPrimitive } from "@base-ui/react/naviga
 import { ChevronDownIcon } from "@healing-icons/react"
 import { cva } from "class-variance-authority"
 
-import { InlineText, ONE_LINE } from "@/registry/healing/lib/inline-text"
+import {
+  asWritten,
+  InlineText,
+  ONE_LINE,
+} from "@/registry/healing/lib/inline-text"
 import { smoothScroll } from "@/registry/healing/lib/media-query"
+import { usePortalDir } from "@/registry/healing/lib/rtl"
 import { showInRow, useRowEdges } from "@/registry/healing/lib/scroll-row"
 import { cn } from "@/registry/healing/lib/utils"
 
@@ -93,6 +98,7 @@ function NavigationMenu({
   children,
   ...props
 }: NavigationMenuProps) {
+  const dir = usePortalDir()
   return (
     <VariantCtx.Provider value={variant}>
       <NavigationMenuPrimitive.Root
@@ -106,7 +112,7 @@ function NavigationMenu({
         {...props}
       >
         {children}
-        <NavigationMenuPrimitive.Portal>
+        <NavigationMenuPrimitive.Portal dir={dir}>
           <NavigationMenuPrimitive.Positioner
             side="bottom"
             align={align}
@@ -233,6 +239,13 @@ function NavigationMenuTrigger({
   )
 }
 
+// Panel mới trượt vào từ phía của mục vừa trỏ tới. Base UI báo trái, phải thật của màn hình nên không đổi theo chiều viết. Để ngoài cn():
+// dự án bật rtl trong components.json thì lệnh cài của shadcn đảo mọi translate-x viết trong className.
+const SLIDE = [
+  "data-starting-style:data-[activation-direction=left]:-translate-x-1/2 data-starting-style:data-[activation-direction=right]:translate-x-1/2",
+  "data-ending-style:data-[activation-direction=left]:translate-x-1/2 data-ending-style:data-[activation-direction=right]:-translate-x-1/2",
+]
+
 /** Nội dung panel của một mục (Figma Menu: đệm 8, các Nav menu item cách 2). */
 function NavigationMenuContent({
   className,
@@ -245,8 +258,7 @@ function NavigationMenuContent({
         className={cn(
           "flex w-max max-w-[calc(100vw-2rem)] flex-col gap-xxs p-md",
           "transition-[opacity,translate] duration-300 data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none",
-          "data-starting-style:data-[activation-direction=left]:-translate-x-1/2 data-starting-style:data-[activation-direction=right]:translate-x-1/2",
-          "data-ending-style:data-[activation-direction=left]:translate-x-1/2 data-ending-style:data-[activation-direction=right]:-translate-x-1/2",
+          SLIDE,
           className
         )}
         {...props}
@@ -326,9 +338,9 @@ function NavigationMenuLink({
     >
       {icon}
       <span className="flex min-w-0 flex-col gap-xs">
-        <span className="font-semibold">{children}</span>
+        <span className="font-semibold">{asWritten(children)}</span>
         {description ? (
-          <span className="text-tertiary">{description}</span>
+          <span className="text-tertiary">{asWritten(description)}</span>
         ) : null}
       </span>
     </NavigationMenuPrimitive.Link>

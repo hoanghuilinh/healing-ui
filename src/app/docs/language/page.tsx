@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 
-import { CodeBlock, PropsTable, Section } from "@/components/DocSection"
+import { CodeBlock, InstallFirst, PropsTable, Section } from "@/components/DocSection"
 import { LabelsExplorer } from "@/components/LabelsExplorer"
 import { LanguageDemo } from "@/components/LanguageDemo"
 import { PackageCommand } from "@/components/PackageCommand"
@@ -142,10 +142,27 @@ const PROVIDER = [
   ["locale", "mã ngôn ngữ BCP 47 cho số, ngày, giờ: vi-VN, ja-JP, en-GB", "bên ngoài, rồi en-US"],
 ] as const
 
+const SUPPORTED = `Intl.DateTimeFormat.supportedLocalesOf("km")`
+
+const LATIN = `import { LabelsProvider } from "@/lib/labels"
+
+// Tên tháng tiếng Ả Rập, chữ số 0 đến 9: 72% thay cho ٧٢٪
+export function LatinDigits({ children }: { children: React.ReactNode }) {
+  return <LabelsProvider locale="ar-EG-u-nu-latn">{children}</LabelsProvider>
+}`
+
 const HOOKS = [
   ["useLabels(component, defaults, own?)", "hook: chữ của một component theo thứ tự ưu tiên ở trên; own là prop labels của component", "object"],
   ["useLocale(own?)", "hook: mã ngôn ngữ đang dùng", "en-US"],
   ["LabelText", "component: một chữ trong Server Component, nơi không gọi được hook; component, name, args, children là chữ tiếng Anh", "chữ"],
+  ["LabelDigits", "component: một số trong Server Component, viết bằng chữ số của ngôn ngữ đang dùng; children là số, hoặc chữ có số như 99+", "chữ"],
+] as const
+
+const DIGITS = [
+  ["localeDigits(value, locale)", "Số bằng chữ số của ngôn ngữ, không tách hàng nghìn: 25 là ٢٥ (ar-EG), 1.5 là 1,5 (vi-VN).", ""],
+  ["localePercent(value, locale)", "Phần trăm, value từ 0 đến 100: 72% (vi-VN), 72 % (de-DE), ٧٢٪ (ar-EG).", ""],
+  ["localeSigned(value, locale)", "Số luôn có dấu: +5, +٥.", ""],
+  ["plainDigits(text)", "Ngược lại: chữ số gõ từ bàn phím khác (٢٥, ۲۵, ２５) thành 25, dùng trước khi đọc số trong ô nhập.", ""],
 ] as const
 
 const LINK = "text-brand-secondary underline underline-offset-2"
@@ -171,6 +188,7 @@ export default function LanguagePage() {
 
       <Section id="setup" title="Cài đặt" note="Component cài qua shadcn đã kèm lib/labels.tsx. Thêm bộ chữ cần dùng (tiếng Nhật: @healing/labels-ja), rồi bọc ứng dụng trong LabelsProvider.">
         <PackageCommand command="shadcn@latest add @healing/labels-vi" />
+        <InstallFirst />
         <CodeBlock code={LAYOUT} />
         <ul className="flex list-disc flex-col gap-xs pl-xl text-sm text-secondary">
           <li>Đặt lang trên thẻ html cùng ngôn ngữ, để trình đọc màn hình phát âm đúng.</li>
@@ -204,6 +222,25 @@ export default function LanguagePage() {
 
       <Section id="locale" title="Chỉ đổi cách viết số, ngày">
         <CodeBlock code={LOCALE} />
+        <p className="text-sm text-secondary">
+          Số do component tự viết cũng theo locale: phần trăm của Progress, số trên Count badge, số bước, giờ phát. Ngôn ngữ có chữ số riêng (Ả Rập, Ba Tư, Bengal, Marathi) mà sản phẩm vẫn dùng 0 đến 9 thì thêm -u-nu-latn:
+        </p>
+        <CodeBlock code={LATIN} />
+        <ul className="flex list-disc flex-col gap-xs pl-xl text-sm text-secondary">
+          <li>Ô nhập ngày, giờ, số luôn viết 0 đến 9; gõ bằng chữ số khác vẫn nhận.</li>
+          <li>Số nằm trong câu của bộ chữ tới dưới dạng số thường. Muốn viết theo ngôn ngữ thì đổi trong bộ chữ, bằng localeDigits ở cuối trang.</li>
+        </ul>
+        <p className="text-sm text-secondary">
+          Chrome chỉ có dữ liệu của khoảng 60 ngôn ngữ. Với tiếng Khmer, Lào, Miến Điện, Nepal, Armenia, Georgia… thì tên tháng và chữ số trên Chrome về ngôn ngữ của trình duyệt. Hỏi trình duyệt bằng:
+        </p>
+        <CodeBlock code={SUPPORTED} />
+        <p className="text-sm text-secondary">
+          Mảng rỗng là không có dữ liệu, khi đó thêm{" "}
+          <a href="https://formatjs.github.io/docs/polyfills/intl-datetimeformat/" className={LINK}>
+            bản vá của FormatJS
+          </a>
+          .
+        </p>
       </Section>
 
       <Section id="routes" title="Nhiều ngôn ngữ trong một ứng dụng" note="Chọn bộ chữ theo đường dẫn, cookie hoặc thư viện dịch đang dùng (next-intl, i18next): chỉ cần biết ngôn ngữ hiện tại.">
@@ -238,6 +275,8 @@ export default function LanguagePage() {
         <PropsTable caption="Props của LabelsProvider" rows={PROVIDER} />
         <h3 className="font-mono text-md font-semibold">lib/labels</h3>
         <PropsTable caption="Hook và component của lib/labels" rows={HOOKS} />
+        <h3 className="font-mono text-md font-semibold">lib/digits</h3>
+        <PropsTable caption="Hàm viết và đọc số của lib/digits" rows={DIGITS} heads={["Hàm", "Tác dụng"]} />
       </Section>
     </div>
   )

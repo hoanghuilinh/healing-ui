@@ -105,6 +105,7 @@ const dot = ({ x, y, size }) => {
 }
 const path = (list, points) => list.flat().map(outline).join("") + points.map(dot).join("")
 
+// Đứng sau câu lệnh đầu tiên: lệnh cài của shadcn bỏ mọi chú thích đứng trước nó, mất luôn phần ghi nguồn.
 const NOTE = `// Sinh bằng script, không sửa tay.
 // Nguồn: Viet Nam - Subnational Administrative Boundaries (COD-AB), bản ${VERSION}, https://data.humdata.org/dataset/cod-ab-vnm
 // của Cục Đo đạc, Bản đồ và Thông tin địa lý Việt Nam (Bộ Nông nghiệp và Môi trường), FAO và OCHA phát hành.
@@ -115,11 +116,9 @@ const NOTE = `// Sinh bằng script, không sửa tay.
 `
 writeFileSync(
   join(OUT, "vietnam-map-data.ts"),
-  `// Đường viền Việt Nam, dùng chung cho hai bản đồ.
-${NOTE}// Hoàng Sa và Trường Sa quá nhỏ ở tỉ lệ này nên vietnam-map-base vẽ bằng ký hiệu và tên, luôn hiện.
-
-/** Đất liền và đảo. */
-const VIETNAM_LAND =
+  `const VIETNAM_LAND =
+  // Đất liền và đảo, dùng chung cho hai bản đồ.
+${NOTE.replace(/^\/\//gm, "  //")}  // Hoàng Sa và Trường Sa quá nhỏ ở tỉ lệ này nên vietnam-map-base vẽ bằng ký hiệu và tên, luôn hiện.
   "${path(country, dots)}"
 
 export { VIETNAM_LAND }
@@ -127,15 +126,13 @@ export { VIETNAM_LAND }
 )
 writeFileSync(
   join(OUT, "vietnam-province-data.ts"),
-  `// 34 tỉnh, thành: mã, tên và đường viền.
-${NOTE}
-/** Mã và tên 34 tỉnh, thành từ 01/07/2025 (Quyết định 19/2025/QĐ-TTg). Dùng được cho cả ô chọn tỉnh. */
-const VIETNAM_PROVINCES: readonly { code: string; name: string }[] = [
+  `const VIETNAM_PROVINCES: readonly { code: string; name: string }[] = [
+  // Mã và tên 34 tỉnh, thành từ 01/07/2025 (Quyết định 19/2025/QĐ-TTg). Dùng được cho cả ô chọn tỉnh.
 ${units.map(({ code, name }) => `  { code: "${code}", name: "${name}" },`).join("\n")}
 ]
 
-/** Đường viền từng tỉnh, thành theo mã. */
-const VIETNAM_PROVINCE_SHAPES: Readonly<Record<string, string>> = {
+// Đường viền từng tỉnh, thành theo mã.
+${NOTE}const VIETNAM_PROVINCE_SHAPES: Readonly<Record<string, string>> = {
 ${units.map(({ code }) => `  "${code}": "${path(shapes.get(code), dots.filter((d) => d.code === code))}",`).join("\n")}
 }
 

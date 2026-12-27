@@ -1,8 +1,8 @@
+type LogoPath = { d: string; fill: string; evenOdd?: boolean }
+
 // Logo mạng xã hội cho Social button (Figma Social icon 1457:244804), khung 24 × 24.
 // File riêng: màu thương hiệu là mã hex cố định của từng hãng, không phải token.
 // fill "currentColor" ăn màu chữ của nút (logo một màu: GitHub, Apple, X, bản xám của mọi hãng).
-
-type LogoPath = { d: string; fill: string; evenOdd?: boolean }
 
 type SocialNetwork = "google" | "facebook" | "github" | "apple" | "figma" | "dribbble" | "x"
 

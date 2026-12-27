@@ -71,8 +71,11 @@ function ImageLayer({
       ) : null}
       <span
         data-slot="fill-view-image"
-        className="absolute top-1/2 left-1/2"
+        className="absolute"
+        // Vị trí theo trái, phải thật của khung: ảnh xoay quanh tâm ở cả hai chiều viết.
         style={{
+          top: "50%",
+          left: "50%",
           width: turned ? "100cqh" : "100cqw",
           height: turned ? "100cqw" : "100cqh",
           transform: `translate(-50%, -50%) rotate(${rotation}deg)`,

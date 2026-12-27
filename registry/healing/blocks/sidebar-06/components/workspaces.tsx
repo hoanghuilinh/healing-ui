@@ -3,6 +3,7 @@
 import { ChevronExpandYIcon, PlusIcon } from "@healing-icons/react"
 
 import { BrandLink } from "@/registry/healing/blocks/sidebar-01/components/brand-link"
+import { OWN_NAME } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 import {
   Avatar,
@@ -96,7 +97,7 @@ export function WorkspaceRail({
                     </Avatar>
                     <span className="sr-only">{name}</span>
                   </TooltipTrigger>
-                  <TooltipContent side="right">{name}</TooltipContent>
+                  <TooltipContent side="inline-end">{name}</TooltipContent>
                 </Tooltip>
               </li>
             ))}
@@ -133,7 +134,13 @@ export function WorkspaceMenu({
           <AvatarFallback>{current.initials}</AvatarFallback>
         </Avatar>
         <span className="sr-only">Workspace: </span>
-        <span className="min-w-0 flex-1 truncate text-md font-semibold text-primary">
+        <span
+          dir="auto"
+          className={cn(
+            OWN_NAME,
+            "min-w-0 flex-1 text-md font-semibold text-primary"
+          )}
+        >
           {current.name}
         </span>
         <ChevronExpandYIcon

@@ -79,7 +79,7 @@ export function MetricsActions({
           {metrics.map((metric) => (
             <li
               key={metric.label}
-              className="flex flex-col-reverse gap-xl text-center tablet:text-left"
+              className="flex flex-col-reverse gap-xl text-center tablet:text-start"
             >
               {/* Nhãn đứng trước số trong mã để trình đọc màn hình đọc nhãn trước số; số vẫn hiện bên trên. */}
               <div className="flex flex-col gap-xs">
@@ -91,7 +91,7 @@ export function MetricsActions({
                 </p>
               </div>
               <p className="text-display-2xl font-semibold text-brand-tertiary-alt desktop:text-display-xl">
-                {metric.value}
+                <bdi>{metric.value}</bdi>
               </p>
             </li>
           ))}

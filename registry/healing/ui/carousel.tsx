@@ -12,6 +12,7 @@ import {
 
 import { useLabels } from "@/registry/healing/lib/labels"
 import { smoothScroll, useReducedMotion } from "@/registry/healing/lib/media-query"
+import { flowKey, isRtl } from "@/registry/healing/lib/rtl"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Carousel theo Figma Carousel 17010:24574, Pagination dot group 1111:38
@@ -134,18 +135,27 @@ function Carousel({
   const [announce, setAnnounce] = React.useState("")
   const frame = React.useRef(0)
 
-  /** Điểm dừng của từng slide (scrollLeft), gộp các điểm trùng ở cuối. */
+  /** Chỗ cuộn tới của một điểm dừng. Viết từ phải sang trái thì scrollLeft đi về số âm. */
+  const spot = React.useCallback(
+    (vp: HTMLElement, stop: number, behavior: ScrollBehavior): ScrollToOptions =>
+      vertical ? { top: stop, behavior } : { left: isRtl(vp) ? -stop : stop, behavior },
+    [vertical]
+  )
+
+  /** Điểm dừng của từng slide: quãng cuộn từ đầu hàng, gộp các điểm trùng ở cuối. */
   const getStops = React.useCallback(() => {
     const vp = viewportRef.current
     if (!vp) return [] as number[]
     const items = Array.from(vp.querySelectorAll<HTMLElement>("[data-slot=carousel-item]"))
     const max = vertical ? vp.scrollHeight - vp.clientHeight : vp.scrollWidth - vp.clientWidth
-    const offset = (el: HTMLElement) => (vertical ? el.offsetTop : el.offsetLeft)
+    // Quãng cách từ đầu dòng: viết từ phải sang trái thì đo từ mép phải.
+    const rtl = isRtl(vp)
+    const offset = (el: HTMLElement) => (vertical ? el.offsetTop : rtl ? -el.offsetLeft - el.offsetWidth : el.offsetLeft)
     const first = items[0] ? offset(items[0]) : 0
     const stops: number[] = []
     for (const el of items) {
-      const left = Math.min(Math.max(offset(el) - first, 0), max)
-      if (!stops.length || left - stops.at(-1)! > 1) stops.push(left)
+      const stop = Math.min(Math.max(offset(el) - first, 0), max)
+      if (!stops.length || stop - stops.at(-1)! > 1) stops.push(stop)
     }
     return stops
   }, [vertical])
@@ -158,7 +168,7 @@ function Carousel({
     items.forEach((el, i) => {
       if (!el.hasAttribute("data-own-label")) el.setAttribute("aria-label", labels.slide(i + 1, items.length))
     })
-    const x = vertical ? vp.scrollTop : vp.scrollLeft
+    const x = vertical ? vp.scrollTop : Math.abs(vp.scrollLeft)
     let selected = 0
     stops.forEach((s, i) => {
       if (Math.abs(s - x) < Math.abs(stops[selected]! - x)) selected = i
@@ -181,7 +191,7 @@ function Carousel({
   React.useLayoutEffect(() => {
     const vp = viewportRef.current
     const stops = startIndex > 0 ? getStops() : []
-    if (vp && stops.length) vp[vertical ? "scrollTop" : "scrollLeft"] = stops[Math.min(startIndex, stops.length - 1)]!
+    if (vp && stops.length) vp.scrollTo(spot(vp, stops[Math.min(startIndex, stops.length - 1)]!, "instant"))
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -206,11 +216,10 @@ function Carousel({
       const stops = getStops()
       if (!vp || !stops.length) return
       const i = Math.min(Math.max(index, 0), stops.length - 1)
-      const behavior = smoothScroll()
-      vp.scrollTo(vertical ? { top: stops[i], behavior } : { left: stops[i], behavior })
+      vp.scrollTo(spot(vp, stops[i]!, smoothScroll()))
       if (speak) setAnnounce(labels.slide(i + 1, stops.length))
     },
-    [getStops, labels, vertical]
+    [getStops, labels, spot]
   )
 
   // Tự chạy: playing là ý người dùng (nút); hover, focus chỉ tạm dừng. Giảm chuyển động thì mặc định không chạy.
@@ -276,10 +285,11 @@ function Carousel({
     // Tabs, Radio, Menu trong slide nhận phím trước: đã dùng phím mũi tên thì slide đứng yên. Khung nổi mở từ slide cũng gửi phím tới đây.
     if (event.defaultPrevented || !event.currentTarget.contains(target)) return
     if (target.closest("input, textarea, select, [contenteditable=true]")) return
-    if (event.key === (vertical ? "ArrowUp" : "ArrowLeft")) {
+    const key = flowKey(event)
+    if (key === (vertical ? "ArrowUp" : "ArrowLeft")) {
       event.preventDefault()
       scrollPrevious()
-    } else if (event.key === (vertical ? "ArrowDown" : "ArrowRight")) {
+    } else if (key === (vertical ? "ArrowDown" : "ArrowRight")) {
       event.preventDefault()
       scrollNext()
     }
@@ -374,8 +384,8 @@ const ARROW = [
 type CarouselArrowProps = Omit<React.ComponentProps<"button">, "children"> & { children?: React.ReactNode }
 
 /** Vị trí nút theo hướng: ngang thì hai bên giữa chiều cao, dọc thì trên, dưới giữa chiều ngang. */
-const PREV_POS = { horizontal: "ml-2xl justify-self-start", vertical: "mt-2xl self-start justify-self-center" }
-const NEXT_POS = { horizontal: "mr-2xl justify-self-end", vertical: "mb-2xl self-end justify-self-center" }
+const PREV_POS = { horizontal: "ms-2xl justify-self-start", vertical: "mt-2xl self-start justify-self-center" }
+const NEXT_POS = { horizontal: "me-2xl justify-self-end", vertical: "mb-2xl self-end justify-self-center" }
 
 /** Nút Trước: tròn 36 (lg 44), nền alpha-white-90 mờ nền, cách mép trái 16; mờ đi (aria-disabled, vẫn giữ focus) khi ở đầu, trừ loop. */
 function CarouselPrevious({ className, children, onClick, ...props }: CarouselArrowProps) {
@@ -394,7 +404,7 @@ function CarouselPrevious({ className, children, onClick, ...props }: CarouselAr
       className={cn(ARROW, PREV_POS[orientation], className)}
       {...props}
     >
-      {children ?? (orientation === "vertical" ? <ChevronUpIcon aria-hidden /> : <ChevronLeftIcon aria-hidden />)}
+      {children ?? (orientation === "vertical" ? <ChevronUpIcon aria-hidden /> : <ChevronLeftIcon aria-hidden className="rtl:-scale-x-100" />)}
     </button>
   )
 }
@@ -416,7 +426,7 @@ function CarouselNext({ className, children, onClick, ...props }: CarouselArrowP
       className={cn(ARROW, NEXT_POS[orientation], className)}
       {...props}
     >
-      {children ?? (orientation === "vertical" ? <ChevronDownIcon aria-hidden /> : <ChevronRightIcon aria-hidden />)}
+      {children ?? (orientation === "vertical" ? <ChevronDownIcon aria-hidden /> : <ChevronRightIcon aria-hidden className="rtl:-scale-x-100" />)}
     </button>
   )
 }
@@ -440,7 +450,7 @@ function CarouselPlayPause({ className, onClick, ...props }: Omit<React.Componen
       className={cn(
         ARROW,
         "mt-2xl self-start",
-        orientation === "vertical" ? "ml-2xl justify-self-start" : "mr-2xl justify-self-end",
+        orientation === "vertical" ? "ms-2xl justify-self-start" : "me-2xl justify-self-end",
         className
       )}
       {...props}

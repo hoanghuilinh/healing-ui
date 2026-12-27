@@ -4,7 +4,9 @@ import * as React from "react"
 import { Toolbar as ToolbarPrimitive } from "@base-ui/react/toolbar"
 import { PlusIcon } from "@healing-icons/react"
 
-import { useLabels } from "@/registry/healing/lib/labels"
+import { localeDigits } from "@/registry/healing/lib/digits"
+import { asWritten, InlineText } from "@/registry/healing/lib/inline-text"
+import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonRoot } from "@/registry/healing/ui/button-root"
 import { IconButton } from "@/registry/healing/ui/icon-button"
@@ -23,8 +25,8 @@ type BubblePosition = "single" | "first" | "middle" | "last"
 
 /** Góc phía người gửi thu về radius-xs theo vị trí trong chuỗi (Figma position). */
 const CORNER: Record<"sent" | "received", Record<BubblePosition, string>> = {
-  received: { single: "", first: "rounded-bl-xs", middle: "rounded-l-xs", last: "rounded-tl-xs" },
-  sent: { single: "", first: "rounded-br-xs", middle: "rounded-r-xs", last: "rounded-tr-xs" },
+  received: { single: "", first: "rounded-es-xs", middle: "rounded-s-xs", last: "rounded-ss-xs" },
+  sent: { single: "", first: "rounded-ee-xs", middle: "rounded-e-xs", last: "rounded-se-xs" },
 }
 
 const BubbleGroupContext = React.createContext<{ sent: boolean } | null>(null)
@@ -84,9 +86,9 @@ function Bubble({ type = "text", sent: sentProp, position = "single", time, reac
             CORNER[side][position]
           )}
         >
-          {children}
+          <InlineText dir="auto">{children}</InlineText>
           {time != null ? (
-            <span data-slot="bubble-time" className={cn("self-stretch text-right text-xs", sent && type === "text" ? "text-primary-on-brand" : "text-tertiary")}>
+            <span data-slot="bubble-time" className={cn("self-stretch text-end text-xs", sent && type === "text" ? "text-primary-on-brand" : "text-tertiary")}>
               {time}
             </span>
           ) : null}
@@ -117,7 +119,7 @@ function BubbleGroup({ sent = false, name, avatar, status, className, children, 
   const nameId = React.useId()
   const showAvatar = !sent && avatar != null
   // Tên, trạng thái thụt vào 32 khi có avatar (Figma), không thì 12 cho thẳng chữ trong bong bóng.
-  const inset = sent ? "pr-xl" : showAvatar ? "pl-5xl" : "pl-xl"
+  const inset = sent ? "pe-xl" : showAvatar ? "ps-5xl" : "ps-xl"
   const labelled = name != null || props["aria-label"] != null
   return (
     <BubbleGroupContext.Provider value={{ sent }}>
@@ -131,7 +133,7 @@ function BubbleGroup({ sent = false, name, avatar, status, className, children, 
       >
         {name != null ? (
           <div id={nameId} data-slot="bubble-group-name" className={cn("text-xs font-medium text-tertiary", inset)}>
-            {name}
+            {asWritten(name)}
           </div>
         ) : null}
         <div className={cn("flex max-w-full items-end gap-md", sent && "self-end")}>
@@ -177,9 +179,12 @@ type BubbleReactionProps = Omit<React.ComponentProps<"button">, "children"> & {
 }
 
 /** Nút cảm xúc (Figma Reaction button): viên tròn đệm 8 và 4, viền 1 px, cao 24; bấm để thả hoặc bỏ. */
-function BubbleReaction({ selected = false, count, accessibleLabel, className, children, ...props }: BubbleReactionProps) {
+function BubbleReaction({ selected = false, count: people, accessibleLabel, className, children, ...props }: BubbleReactionProps) {
+  const locale = useLocale()
+  const count = people == null ? undefined : localeDigits(people, locale)
   return (
     <ButtonRoot
+      suppressHydrationWarning
       data-slot="bubble-reaction"
       aria-pressed={selected}
       aria-label={count != null ? `${accessibleLabel}, ${count}` : accessibleLabel}
@@ -197,7 +202,11 @@ function BubbleReaction({ selected = false, count, accessibleLabel, className, c
       <span aria-hidden className="flex">
         {children}
       </span>
-      {count != null ? <span aria-hidden>{count}</span> : null}
+      {count != null ? (
+        <span aria-hidden suppressHydrationWarning>
+          {count}
+        </span>
+      ) : null}
     </ButtonRoot>
   )
 }

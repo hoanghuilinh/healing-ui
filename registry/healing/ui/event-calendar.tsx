@@ -8,8 +8,14 @@ import {
   PlusIcon,
 } from "@healing-icons/react"
 
+import { localeDigits, localeSigned } from "@/registry/healing/lib/digits"
+import { asWritten, OWN_NAME } from "@/registry/healing/lib/inline-text"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
-import { weekOfYear } from "@/registry/healing/lib/time"
+import {
+  dateLocale,
+  weekOfYear,
+  type WeekStart,
+} from "@/registry/healing/lib/time"
 import {
   ANY_DAY,
   readToday,
@@ -239,8 +245,8 @@ type EventCalendarProps = {
   /** Hôm nay (để demo, test). Mặc định ngày trên máy người xem, qua nửa đêm thì đổi. */
   today?: Date
   locale?: string
-  /** 1 Thứ hai (mặc định, như Figma) · 0 Chủ nhật. */
-  weekStartsOn?: 0 | 1
+  /** Ngày đầu tuần: 1 Thứ hai (mặc định, như Figma) · 0 Chủ nhật · 6 Thứ bảy. */
+  weekStartsOn?: WeekStart
   /** Giờ hiện tại cho vạch giờ ở week, day (demo, test); mặc định giờ máy, tự cập nhật. */
   now?: Date
   /** Giờ cuộn tới khi mở week, day. Mặc định 8. */
@@ -273,7 +279,7 @@ function EventCalendar({
   className,
 }: EventCalendarProps) {
   const labels = useLabels("event-calendar", LABELS)
-  const locale = useLocale(localeProp)
+  const locale = dateLocale(useLocale(localeProp))
   const now = useNow(nowProp)
   const today = useToday(todayProp)
   const gridRef = React.useRef<HTMLDivElement>(null)
@@ -464,7 +470,10 @@ function EventCalendar({
             )}
           />
         ) : null}
-        <span className="min-w-0 flex-1 truncate text-left font-semibold">
+        <span
+          dir="auto"
+          className={cn(OWN_NAME, "min-w-0 flex-1 font-semibold")}
+        >
           {e.title}
         </span>
         {e.allDay ? null : (
@@ -486,7 +495,7 @@ function EventCalendar({
           aria-pressed={selectedEventId === e.id}
           onClick={() => onEventSelect?.(e)}
           className={cn(
-            "flex w-full cursor-pointer items-center gap-xl rounded-md bg-primary px-xl py-md text-left outline-none",
+            "flex w-full cursor-pointer items-center gap-xl rounded-md bg-primary px-xl py-md text-start outline-none",
             "transition-colors duration-100 hover:bg-primary-hover focus-visible:shadow-focus-ring aria-pressed:forced-highlight aria-pressed:bg-secondary motion-reduce:transition-none"
           )}
         >
@@ -506,11 +515,17 @@ function EventCalendar({
             className={cn("h-9.5 w-1 shrink-0 rounded-full", BAR[color])}
           />
           <span className="flex min-w-0 flex-1 flex-col gap-xxs">
-            <span className="truncate text-sm font-medium text-primary">
+            <span
+              dir="auto"
+              className={cn(OWN_NAME, "text-sm font-medium text-primary")}
+            >
               {e.title}
             </span>
             {e.description ? (
-              <span className="truncate text-xs text-tertiary">
+              <span
+                dir="auto"
+                className={cn(OWN_NAME, "text-xs text-tertiary")}
+              >
                 {e.description}
               </span>
             ) : null}
@@ -542,11 +557,11 @@ function EventCalendar({
         style={{
           top: (start * HOUR) / 60 + EVENT_INSET,
           height,
-          left: `calc(${(lane / lanes) * 100}% + ${EVENT_INSET}px)`,
+          insetInlineStart: `calc(${(lane / lanes) * 100}% + ${EVENT_INSET}px)`,
           width: `calc(${100 / lanes}% - ${EVENT_INSET * 2}px)`,
         }}
         className={cn(
-          "group/event @container absolute flex min-w-0 cursor-pointer flex-col items-stretch gap-xxs overflow-hidden rounded-sm px-md py-sm text-left text-xs inset-ring outline-none",
+          "group/event @container absolute flex min-w-0 cursor-pointer flex-col items-stretch gap-xxs overflow-hidden rounded-sm px-md py-sm text-start text-xs inset-ring outline-none",
           "transition-colors duration-100 hover:forced-hover focus-visible:z-10 focus-visible:shadow-focus-ring aria-pressed:forced-highlight motion-reduce:transition-none",
           CHIP[color]
         )}
@@ -554,8 +569,10 @@ function EventCalendar({
         <span className="flex min-w-0 items-start gap-xxs">
           {/* Nhiều sự kiện cùng giờ, ô còn quá hẹp: một dòng có dấu ba chấm, không bẻ tên thành từng mẩu vài chữ cái. */}
           <span
+            dir="auto"
             className={cn(
-              "min-w-0 flex-1 truncate font-semibold",
+              OWN_NAME,
+              "min-w-0 flex-1 font-semibold",
               lines > 1 &&
                 "@[48px]:line-clamp-(--ec-lines) @[48px]:whitespace-normal"
             )}
@@ -594,10 +611,10 @@ function EventCalendar({
     const lastNarrow = gridDays.map((g) => g.narrow).lastIndexOf(true)
     const columnEdge = (i: number) =>
       cn(
-        "border-r border-secondary",
-        i === lastWide && "desktop:@[640px]/calendar:border-r-0",
+        "border-e border-secondary",
+        i === lastWide && "desktop:@[640px]/calendar:border-e-0",
         i === lastNarrow &&
-          "max-desktop:border-r-0 @max-[640px]/calendar:border-r-0"
+          "max-desktop:border-e-0 @max-[640px]/calendar:border-e-0"
       )
     const nowMin = now ? minutesOf(now) : 0
     const nowDay = now ? gridDays.find((g) => sameDay(g.day, now)) : undefined
@@ -642,7 +659,7 @@ function EventCalendar({
               <div
                 aria-hidden
                 className={cn(
-                  "border-r border-secondary",
+                  "border-e border-secondary",
                   view === "day" && "hidden"
                 )}
               />
@@ -670,14 +687,14 @@ function EventCalendar({
                         blank && "invisible"
                       )}
                     >
-                      {d.getDate()}
+                      {localeDigits(d.getDate(), locale)}
                     </span>
                   </>
                 )
                 const cls = cn(
                   "flex min-w-0 flex-col items-center justify-center gap-xs p-md desktop:@[640px]/calendar:h-10 desktop:@[640px]/calendar:flex-row desktop:@[640px]/calendar:gap-md",
                   view === "day"
-                    ? i < 6 && "border-r border-secondary"
+                    ? i < 6 && "border-e border-secondary"
                     : columnEdge(i),
                   shownIn(at.wide, at.narrow)
                 )
@@ -718,7 +735,7 @@ function EventCalendar({
                 )}
                 style={{ gridTemplateColumns: columns }}
               >
-                <div className="flex items-start justify-center border-r border-secondary bg-secondary py-md text-xs font-medium text-quaternary">
+                <div className="flex items-start justify-center border-e border-secondary bg-secondary py-md text-xs font-medium text-quaternary">
                   {labels.allDay}
                 </div>
                 {allDay.map((g, i) => (
@@ -750,7 +767,7 @@ function EventCalendar({
                 >
                   <div
                     aria-hidden
-                    className="border-r border-secondary bg-secondary"
+                    className="border-e border-secondary bg-secondary"
                   >
                     {HOURS.map((h) => (
                       <div
@@ -761,7 +778,7 @@ function EventCalendar({
                         {h > 0 ? (
                           <span
                             className={cn(
-                              "absolute -top-2 right-md text-xs font-medium whitespace-nowrap text-quaternary",
+                              "absolute end-md -top-2 text-xs font-medium whitespace-nowrap text-quaternary",
                               underNow(h)
                             )}
                           >
@@ -804,7 +821,7 @@ function EventCalendar({
                         gridTemplateColumns: columns,
                       }}
                     >
-                      <span className="pr-md text-right text-xs font-medium text-brand-tertiary-alt">
+                      <span className="pe-md text-end text-xs font-medium text-brand-tertiary-alt">
                         {fmt.time.format(now!)}
                       </span>
                       {/* Desktop: vạch chạy hết các cột. Mobile: chỉ ở cột hôm nay (Figma). */}
@@ -818,7 +835,7 @@ function EventCalendar({
                           } as React.CSSProperties
                         }
                       >
-                        <span className="absolute top-0 left-0 size-2 -translate-x-1/2 rounded-full bg-fg-brand-primary-alt" />
+                        <span className="absolute start-0 top-0 size-2 -translate-x-1/2 rounded-full bg-fg-brand-primary-alt rtl:translate-x-1/2" />
                         <span className="absolute inset-x-0 top-[3.5px] h-px bg-fg-brand-primary-alt" />
                       </span>
                     </div>
@@ -831,7 +848,7 @@ function EventCalendar({
             <aside
               aria-label={labels.details}
               className={cn(
-                "flex w-82 shrink-0 flex-col gap-2xl overflow-y-auto px-2xl py-xl shadow-[inset_1px_0_0_var(--color-border-secondary)] forced-colors:border-l",
+                "flex w-82 shrink-0 flex-col gap-2xl overflow-y-auto px-2xl py-xl shadow-[inset_1px_0_0_var(--color-border-secondary)] rtl:shadow-[inset_-1px_0_0_var(--color-border-secondary)] forced-colors:border-s",
                 NARROW_HIDDEN
               )}
             >
@@ -872,7 +889,7 @@ function EventCalendar({
         {monthTag(d)}
       </span>
       <span className="px-md pt-xxs pb-xs text-lg font-bold text-brand-secondary">
-        {d.getDate()}
+        {localeDigits(d.getDate(), locale)}
       </span>
     </span>
   )
@@ -960,7 +977,7 @@ function EventCalendar({
               aria-label={previousLabel}
               onClick={() => step(-1)}
             >
-              <ArrowLeftIcon />
+              <ArrowLeftIcon className="rtl:-scale-x-100" />
             </ButtonGroupItem>
             <ButtonGroupItem onClick={() => setDate(today ?? readToday())}>
               {labels.today}
@@ -970,7 +987,7 @@ function EventCalendar({
               aria-label={nextLabel}
               onClick={() => step(1)}
             >
-              <ArrowRightIcon />
+              <ArrowRightIcon className="rtl:-scale-x-100" />
             </ButtonGroupItem>
           </ButtonGroup>
         </div>
@@ -1026,7 +1043,7 @@ function EventCalendar({
                     key={d.getDay()}
                     scope="col"
                     abbr={fmt.weekday.format(d)}
-                    className="border-r border-b border-secondary px-md py-md text-xs font-medium text-quaternary last:border-r-0"
+                    className="border-e border-b border-secondary px-md py-md text-xs font-medium text-quaternary last:border-e-0"
                   >
                     <span className={WIDE_HIDDEN}>
                       {fmt.weekdayNarrow.format(d)}
@@ -1056,7 +1073,7 @@ function EventCalendar({
                         data-today={isToday || undefined}
                         className={cn(
                           "@container flex min-h-19 min-w-0 flex-col gap-xs border-b border-secondary p-md desktop:@[640px]/calendar:min-h-39",
-                          i < 6 && "border-r",
+                          i < 6 && "border-e",
                           w === weeks - 1 && "border-b-0",
                           outside && "bg-secondary-alt",
                           blank && BLANK
@@ -1089,7 +1106,7 @@ function EventCalendar({
                               "desktop:@[640px]/calendar:forced-highlight desktop:@[640px]/calendar:bg-brand-solid desktop:@[640px]/calendar:text-on-brand-solid desktop:@[640px]/calendar:hover:bg-brand-solid-hover"
                           )}
                         >
-                          {d.getDate()}
+                          {localeDigits(d.getDate(), locale)}
                         </button>
                         {/* Desktop: tối đa 3 chip, còn lại "+N more" mở danh sách cả ngày. */}
                         {list.length ? (
@@ -1105,7 +1122,9 @@ function EventCalendar({
                             {hidden > 0 ? (
                               <Popover>
                                 <PopoverTrigger className="flex h-6 cursor-pointer items-center self-start rounded-xs px-md text-xs font-medium whitespace-nowrap text-quaternary outline-none hover:text-tertiary focus-visible:shadow-focus-ring">
-                                  <span aria-hidden>{labels.more(hidden)}</span>
+                                  <span aria-hidden>
+                                    {asWritten(labels.more(hidden))}
+                                  </span>
                                   <span className="sr-only">
                                     {labels.moreOn(hidden, fmt.full.format(d))}
                                   </span>
@@ -1144,7 +1163,7 @@ function EventCalendar({
                             ))}
                             {hidden > 0 ? (
                               <span className="w-full text-xs font-medium text-quaternary">
-                                +{hidden}
+                                {asWritten(localeSigned(hidden, locale))}
                               </span>
                             ) : null}
                           </div>

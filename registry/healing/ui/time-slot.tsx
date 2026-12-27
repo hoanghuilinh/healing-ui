@@ -5,6 +5,7 @@ import { Radio as RadioPrimitive } from "@base-ui/react/radio"
 import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group"
 
 import { FieldPart, FieldSide, useFieldGroup } from "@/registry/healing/lib/field-scope"
+import { asWritten } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { RIM, RIM_GRADIENT } from "@/registry/healing/ui/button-variants"
@@ -36,7 +37,7 @@ function TimeSlotGroup({ type = "wrap", size = "xs", label, className, ...props 
       <div data-slot="time-slot-group" data-type={type} className={cn("flex min-w-0 flex-col gap-md", className)}>
         {label != null && (
           <div id={labelId} data-slot="time-slot-group-label" className={cn(type === "wrap" && "text-sm font-semibold text-secondary")}>
-            {label}
+            {asWritten(label)}
           </div>
         )}
         <FieldSide auto="entry">
@@ -90,7 +91,7 @@ function TimeSlot({ className, children, disabled, unavailableLabel, ...props }:
         className={cn(SLOT_CLASS, size === "2xs" ? "h-7 px-md" : "h-8 px-lg", className)}
         {...props}
       >
-        {children}
+        {asWritten(children)}
         {disabled && <span className="sr-only">({unavailableLabel ?? labels.unavailable})</span>}
       </RadioPrimitive.Root>
     </FieldPart>

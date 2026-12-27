@@ -222,7 +222,7 @@ export default function CardPage() {
           <Section level={3} id="corner-action" title="Menu góc thẻ không header" note="CardCornerAction (Figma showCornerAction): nút ⋮ ở góc phải, cách mép bằng padding dọc của header theo size.">
             <div className="max-w-(--width-md)">
               <Card>
-                <CardContent className="pr-[calc(var(--card-pad)+28px)]">Doanh thu tháng 12 tăng 18% so với tháng trước, cao nhất năm.</CardContent>
+                <CardContent className="pe-[calc(var(--card-pad)+28px)]">Doanh thu tháng 12 tăng 18% so với tháng trước, cao nhất năm.</CardContent>
                 <CardCornerAction>
                   <MoreMenu name="Doanh thu" />
                 </CardCornerAction>

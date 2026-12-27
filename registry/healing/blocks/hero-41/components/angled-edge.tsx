@@ -12,7 +12,10 @@ const BAND_SM_WIDE = "M0 41.63L331.71 0V34.69L0 76.32Z"
 export function AngledEdge({ className }: { className?: string }) {
   const fill = (n: number) => `var(--color-utility-brand-${n}-alt)`
   return (
-    <div aria-hidden className={cn("relative h-16", className)}>
+    <div
+      aria-hidden
+      className={cn("relative h-16 rtl:-scale-x-100", className)}
+    >
       <svg
         viewBox="-480 0 2400 430"
         fill="none"
@@ -26,9 +29,10 @@ export function AngledEdge({ className }: { className?: string }) {
         <path d={BAND} fill={fill(400)} transform="translate(-249 300)" />
       </svg>
       <svg
-        viewBox="-405 0 1171 300"
+        // Khung nhìn đối xứng quanh giữa trang (x = 196.5), nên chỉ cần canh giữa.
+        viewBox="-405 0 1203 300"
         fill="none"
-        className="absolute top-0 left-[calc(50%-601.5px)] w-[1171px] desktop:hidden"
+        className="absolute top-0 left-1/2 w-[1203px] -translate-x-1/2 desktop:hidden"
       >
         <path d="M-405 0H765.73V146.71L-405 293.05Z" fill={fill(50)} />
         <path d={BAND_SM} fill={fill(100)} transform="translate(397 164)" />

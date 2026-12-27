@@ -1,5 +1,6 @@
 import * as React from "react"
 
+import { asWritten } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Card theo Figma Card 16463:944 (style 6 × size 4 × selected × state) và Card header 1211:169,
@@ -93,7 +94,7 @@ type CardTitleProps = React.ComponentProps<"h3"> & {
 }
 
 /** Text md Semibold. Card bấm được: đặt một liên kết ở đây, vùng bấm phủ cả thẻ (after:absolute inset-0). */
-function CardTitle({ level = 3, className, ...props }: CardTitleProps) {
+function CardTitle({ level = 3, className, children, ...props }: CardTitleProps) {
   const Heading = `h${level}` as const
   return (
     <Heading
@@ -104,18 +105,22 @@ function CardTitle({ level = 3, className, ...props }: CardTitleProps) {
         className
       )}
       {...props}
-    />
+    >
+      {asWritten(children)}
+    </Heading>
   )
 }
 
 /** Text sm Regular text-tertiary, cách tiêu đề 2. */
-function CardDescription({ className, ...props }: React.ComponentProps<"p">) {
+function CardDescription({ className, children, ...props }: React.ComponentProps<"p">) {
   return (
     <p
       data-slot="card-description"
       className={cn("mt-xxs text-sm text-(--card-fg,var(--color-text-tertiary))", className)}
       {...props}
-    />
+    >
+      {asWritten(children)}
+    </p>
   )
 }
 
@@ -154,7 +159,7 @@ function CardCornerAction({ className, ...props }: React.ComponentProps<"div">) 
   return (
     <div
       data-slot="card-corner-action"
-      className={cn("absolute top-[calc(var(--card-pad)-4px-var(--card-bw,0px))] right-[calc(var(--card-pad)-4px-var(--card-bw,0px))] z-10 flex", className)}
+      className={cn("absolute top-[calc(var(--card-pad)-4px-var(--card-bw,0px))] end-[calc(var(--card-pad)-4px-var(--card-bw,0px))] z-10 flex", className)}
       {...props}
     />
   )

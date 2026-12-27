@@ -9,6 +9,7 @@ import {
 } from "react"
 
 import { CodeBlock, InstallFirst, PropsTable, Section } from "@/components/DocSection"
+import { ExamplesSection } from "@/components/ExamplesSection"
 import { LabelsTable } from "@/components/LabelsTable"
 import { PackageCommand } from "@/components/PackageCommand"
 import { PageActions } from "@/components/PageActions"
@@ -190,12 +191,7 @@ export async function ComponentDoc({
           </Section>
         )}
 
-        <section className="flex flex-col gap-5xl" aria-labelledby="examples">
-          <h2 id="examples" className="scroll-mt-xl text-lg font-semibold">
-            {TEMPLATE_SECTIONS.examples}
-          </h2>
-          {withCode(examples, codes)}
-        </section>
+        <ExamplesSection title={TEMPLATE_SECTIONS.examples}>{withCode(examples, codes)}</ExamplesSection>
 
         <Section id="api-reference" title={TEMPLATE_SECTIONS["api-reference"]}>
           {api.map((part) => (

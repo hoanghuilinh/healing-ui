@@ -1,5 +1,3 @@
-// Dữ liệu mẫu cho bảng sản phẩm: thay bằng dữ liệu thật, giữ kiểu Product.
-
 export const CATEGORIES = [
   "Seating",
   "Lighting",
@@ -7,6 +5,8 @@ export const CATEGORIES = [
   "Textiles",
   "Decor",
 ] as const
+
+// Dữ liệu mẫu cho bảng sản phẩm: thay bằng dữ liệu thật, giữ kiểu Product.
 export type Category = (typeof CATEGORIES)[number]
 
 export const TAGS = [

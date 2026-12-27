@@ -7,6 +7,7 @@ import {
   ChevronExpandYIcon,
 } from "@healing-icons/react"
 
+import { asWritten } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { CheckboxSizeContext } from "@/registry/healing/ui/checkbox"
@@ -161,7 +162,7 @@ type TableHeadProps = React.ComponentProps<"th"> & {
   icon?: React.ReactNode
 }
 
-/** Ô tiêu đề cột (th scope=col): Text xs Semibold text-quaternary. Cột số: className="text-right". */
+/** Ô tiêu đề cột (th scope=col): Text xs Semibold text-quaternary. Cột số: className="text-end". */
 function TableHead({
   className,
   sort,
@@ -195,7 +196,7 @@ function TableHead({
       aria-sort={sort}
       className={cn(
         HEAD_HEIGHT[size],
-        "px-2xl text-left align-middle text-xs font-semibold whitespace-nowrap text-quaternary shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b",
+        "px-2xl text-start align-middle text-xs font-semibold whitespace-nowrap text-quaternary shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b",
         // Ô checkbox co hẹp, ô kế sau cách checkbox 12 như Figma (lead action cách chữ 12).
         "[&:has([role=checkbox])]:w-0 [&:has([role=checkbox])]:pe-0 [&:has([role=checkbox])]:leading-[0] [th:has([role=checkbox])+&]:ps-xl",
         className
@@ -207,7 +208,7 @@ function TableHead({
           type="button"
           onClick={onSort}
           // align-top: ở cột canh phải (row-reverse) chân chữ tính theo icon, tên cột sẽ cao hơn các cột khác 2 px.
-          className="group/sort inline-flex cursor-pointer items-center gap-xs rounded-xs align-top outline-none hover:text-tertiary focus-visible:shadow-focus-ring [th.text-right_&]:flex-row-reverse"
+          className="group/sort inline-flex cursor-pointer items-center gap-xs rounded-xs align-top outline-none hover:text-tertiary focus-visible:shadow-focus-ring [th:is(.text-end,.text-right)_&]:flex-row-reverse"
         >
           {content}
           <SortIcon aria-hidden="true" className="size-4 shrink-0" />
@@ -226,8 +227,8 @@ type TableCellProps = React.ComponentProps<"td"> & {
   rowHeader?: boolean
 }
 
-/** Ô dữ liệu: Text sm text-primary, lề ngang 16, kẻ dưới border-secondary. Cột số: className="text-right tabular-nums". */
-function TableCell({ className, rowHeader = false, ...props }: TableCellProps) {
+/** Ô dữ liệu: Text sm text-primary, lề ngang 16, kẻ dưới border-secondary. Cột số: className="text-end tabular-nums". */
+function TableCell({ className, rowHeader = false, children, ...props }: TableCellProps) {
   const { size } = React.useContext(TableContext)
   const Cell = rowHeader ? "th" : "td"
   return (
@@ -235,7 +236,7 @@ function TableCell({ className, rowHeader = false, ...props }: TableCellProps) {
       data-slot="table-cell"
       scope={rowHeader ? "row" : undefined}
       className={cn(
-        rowHeader && "text-left font-normal",
+        rowHeader && "text-start font-normal",
         CELL_HEIGHT[size],
         "px-2xl align-middle whitespace-nowrap text-primary shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b",
         "[&:has([role=checkbox])]:w-0 [&:has([role=checkbox])]:pe-0 [&:has([role=checkbox])]:leading-[0] [td:has([role=checkbox])+&]:ps-xl",
@@ -244,7 +245,9 @@ function TableCell({ className, rowHeader = false, ...props }: TableCellProps) {
         className
       )}
       {...props}
-    />
+    >
+      {asWritten(children)}
+    </Cell>
   )
 }
 
@@ -263,10 +266,10 @@ function TableCaption({
       )}
       {...props}
     >
-      {/* Bảng rộng hơn khung: chú thích đứng yên trong phần đang thấy, không trôi theo bảng khi cuộn ngang. Canh giữa: neo mép
-          trái vào giữa khung cuộn rồi lùi nửa bề rộng; lề âm để không bị chặn ở mép phải của bảng. */}
-      <span className="sticky inset-x-md inline-block max-w-[calc(100cqi-4rem)] group-[.text-center]/caption:left-1/2 group-[.text-center]/caption:-mr-[100%] group-[.text-center]/caption:block group-[.text-center]/caption:w-fit group-[.text-center]/caption:-translate-x-1/2">
-        {children}
+      {/* Bảng rộng hơn khung: chú thích đứng yên trong phần đang thấy, không trôi theo bảng khi cuộn ngang. Canh giữa: neo
+          đầu dòng vào giữa khung cuộn rồi lùi nửa bề rộng; lề âm để không bị chặn ở mép cuối của bảng. */}
+      <span className="sticky inset-x-md inline-block max-w-[calc(100cqi-4rem)] group-[.text-center]/caption:start-1/2 group-[.text-center]/caption:-me-[100%] group-[.text-center]/caption:block group-[.text-center]/caption:w-fit group-[.text-center]/caption:-translate-x-1/2 rtl:group-[.text-center]/caption:translate-x-1/2">
+        {asWritten(children)}
       </span>
     </caption>
   )

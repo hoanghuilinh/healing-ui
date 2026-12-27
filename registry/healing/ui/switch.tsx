@@ -63,22 +63,22 @@ const switchVariants = cva(
   }
 )
 
-// Núm: tròn (ultra là viên thuốc rộng hơn); bật thì trượt sang phải một đoạn = rộng rãnh - núm - 4.
+// Núm: tròn (ultra là viên thuốc rộng hơn); bật thì trượt về cuối dòng một đoạn = rộng rãnh - núm - 4.
 const THUMB: Record<SwitchVariant, Record<SwitchSize, string>> = {
   default: {
-    sm: "size-4 group-data-checked/switch:translate-x-4",
-    md: "size-5 group-data-checked/switch:translate-x-5",
-    lg: "size-6 group-data-checked/switch:translate-x-6",
+    sm: "size-4 group-data-checked/switch:translate-x-4 rtl:group-data-checked/switch:-translate-x-4",
+    md: "size-5 group-data-checked/switch:translate-x-5 rtl:group-data-checked/switch:-translate-x-5",
+    lg: "size-6 group-data-checked/switch:translate-x-6 rtl:group-data-checked/switch:-translate-x-6",
   },
   glossy: {
-    sm: "size-4 group-data-checked/switch:translate-x-4",
-    md: "size-5 group-data-checked/switch:translate-x-5",
-    lg: "size-6 group-data-checked/switch:translate-x-6",
+    sm: "size-4 group-data-checked/switch:translate-x-4 rtl:group-data-checked/switch:-translate-x-4",
+    md: "size-5 group-data-checked/switch:translate-x-5 rtl:group-data-checked/switch:-translate-x-5",
+    lg: "size-6 group-data-checked/switch:translate-x-6 rtl:group-data-checked/switch:-translate-x-6",
   },
   ultra: {
-    sm: "h-4 w-6 group-data-checked/switch:translate-x-3",
-    md: "h-5 w-7.5 group-data-checked/switch:translate-x-3.5",
-    lg: "h-6 w-8.75 group-data-checked/switch:translate-x-4.25",
+    sm: "h-4 w-6 group-data-checked/switch:translate-x-3 rtl:group-data-checked/switch:-translate-x-3",
+    md: "h-5 w-7.5 group-data-checked/switch:translate-x-3.5 rtl:group-data-checked/switch:-translate-x-3.5",
+    lg: "h-6 w-8.75 group-data-checked/switch:translate-x-4.25 rtl:group-data-checked/switch:-translate-x-4.25",
   },
 }
 
@@ -140,7 +140,7 @@ function Switch({ className, size = "sm", variant = "default", icon, ref, ...pro
           <>
             <span
               aria-hidden="true"
-              className={cn("absolute inset-y-0 right-xxs flex items-center justify-center group-data-checked/switch:hidden", ULTRA_SLOT[size])}
+              className={cn("absolute inset-y-0 end-xxs flex items-center justify-center group-data-checked/switch:hidden", ULTRA_SLOT[size])}
             >
               <span
                 className={cn(
@@ -151,7 +151,7 @@ function Switch({ className, size = "sm", variant = "default", icon, ref, ...pro
             </span>
             <span
               aria-hidden="true"
-              className={cn("absolute inset-y-0 left-xxs hidden items-center justify-center group-data-checked/switch:flex", ULTRA_SLOT[size])}
+              className={cn("absolute inset-y-0 start-xxs hidden items-center justify-center group-data-checked/switch:flex", ULTRA_SLOT[size])}
             >
               <span
                 className={cn(

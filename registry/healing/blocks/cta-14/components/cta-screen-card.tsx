@@ -63,7 +63,7 @@ export function CtaScreenCard({
           <div className="relative h-[208px] desktop:h-auto desktop:flex-1">
             <ScreenMockup
               screen={screen}
-              className="absolute top-0 left-[24px] w-[342px] [--mockup-scale:calc(342/1216)] desktop:top-[48px] desktop:left-[48px] desktop:w-[768px] desktop:[--mockup-scale:calc(768/1216)]"
+              className="absolute start-[24px] top-0 w-[342px] [--mockup-scale:calc(342/1216)] desktop:start-[48px] desktop:top-[48px] desktop:w-[768px] desktop:[--mockup-scale:calc(768/1216)]"
             />
           </div>
         </div>

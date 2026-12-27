@@ -1,9 +1,11 @@
 "use client"
 
 import * as React from "react"
+import { DirectionProvider } from "@base-ui/react/direction-provider"
 import { Slider as SliderPrimitive } from "@base-ui/react/slider"
 
 import { FieldSide, useFieldGroup } from "@/registry/healing/lib/field-scope"
+import { asWritten } from "@/registry/healing/lib/inline-text"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
@@ -90,7 +92,7 @@ const TONE: Record<SliderTone, { track: string; indicator: string; tick: string;
   },
 }
 
-type SliderProps = Omit<SliderPrimitive.Root.Props<number | readonly number[]>, "className" | "children"> & {
+type SliderProps = Omit<SliderPrimitive.Root.Props<number | readonly number[]>, "className" | "children" | "dir"> & {
   className?: string
   /** sm (rãnh 4, núm 16, mặc định) · md (rãnh 8, núm 24). */
   size?: SliderSize
@@ -111,6 +113,8 @@ type SliderProps = Omit<SliderPrimitive.Root.Props<number | readonly number[]>, 
   thumbLabels?: readonly string[]
   /** Chữ đọc cho từng giá trị, ví dụ (v) => `${v} triệu đồng`. Mặc định là số đã định dạng; khoảng không có thumbLabels thì kèm "range start", "range end". */
   getValueText?: (formattedValue: string, value: number, index: number) => string
+  /** Chiều riêng của thanh, khác với trang: "ltr" cho thanh tua, âm lượng trong trang viết từ phải sang trái. */
+  dir?: "ltr" | "rtl"
   /** Chữ hiện của nhãn giá trị (valueLabel), ví dụ (f) => `${f} users`. Mặc định là số đã định dạng. */
   formatValueLabel?: (formattedValue: string, value: number, index: number) => React.ReactNode
 }
@@ -140,6 +144,7 @@ function Slider({
   disabled = false,
   format,
   locale: localeProp,
+  dir,
   className,
   "aria-label": ariaLabel,
   "aria-labelledby": ariaLabelledBy,
@@ -181,10 +186,11 @@ function Slider({
   const rangeText = (text: string, _value: number, index: number) =>
     thumbLabels?.[index] ? text : index === 0 ? labels.rangeStart(text) : labels.rangeEnd(text)
 
-  return (
+  const slider = (
     <FieldSide auto="entry">
       <SliderPrimitive.Root
         data-slot="slider"
+        dir={dir}
         value={value}
         defaultValue={defaultValue}
         min={min}
@@ -272,7 +278,7 @@ function Slider({
                               : "rounded-md bg-(--color-bg-primary-alt) text-secondary shadow-lg inset-ring inset-ring-(--color-border-secondary-alt)",
                           )}
                         >
-                          {text}
+                          {asWritten(text)}
                         </span>
                       ) : null}
                     </div>
@@ -286,6 +292,8 @@ function Slider({
       </SliderPrimitive.Root>
     </FieldSide>
   )
+  // Base UI đọc con trỏ và phím theo DirectionProvider, không theo dir của thẻ: phải báo cả hai nơi cùng một chiều.
+  return dir ? <DirectionProvider direction={dir}>{slider}</DirectionProvider> : slider
 }
 
 export { Slider }

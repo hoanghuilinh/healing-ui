@@ -15,7 +15,8 @@ import {
   SidebarRightShowIcon,
 } from "@healing-icons/react"
 
-import { useLabels } from "@/registry/healing/lib/labels"
+import { localePercent } from "@/registry/healing/lib/digits"
+import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import {
   amount,
   atHome,
@@ -429,6 +430,7 @@ function ResizableHandle({
 }: ResizableHandleProps) {
   const { vertical, view, at, read, change, held, hold } = useGroup()
   const labels = useLabels("resizable", LABELS, ownLabels)
+  const locale = useLocale()
   const own = React.useRef<HTMLDivElement>(null)
   React.useImperativeHandle(ref, () => own.current!, [])
   const handleId = React.useId()
@@ -561,12 +563,12 @@ function ResizableHandle({
           className={cn(
             "absolute bg-(--color-border-secondary) transition-colors duration-100 motion-reduce:transition-none",
             // Figma: đường 1 px nằm ở px 12..13 của vùng 24 (không dịch nửa px cho khỏi nhoè); 2 px thì 11..13.
-            vertical ? "inset-x-0 top-1/2 h-px" : "inset-y-0 left-1/2 w-px",
+            vertical ? "inset-x-0 top-1/2 h-px" : "inset-y-0 start-1/2 w-px",
             "group-hover/handle:bg-(--color-border-primary) forced-colors:group-hover/handle:bg-[Highlight]",
             // Focus và đang kéo: đường 2 px border-brand.
             vertical
               ? "group-focus-visible/handle:h-0.5 group-focus-visible/handle:-translate-y-1/2 group-data-dragging/handle:h-0.5 group-data-dragging/handle:-translate-y-1/2"
-              : "group-focus-visible/handle:w-0.5 group-focus-visible/handle:-translate-x-1/2 group-data-dragging/handle:w-0.5 group-data-dragging/handle:-translate-x-1/2",
+              : "group-focus-visible/handle:start-[calc(50%-1px)] group-focus-visible/handle:w-0.5 group-data-dragging/handle:start-[calc(50%-1px)] group-data-dragging/handle:w-0.5",
             "group-focus-visible/handle:bg-(--color-border-brand) group-data-dragging/handle:bg-(--color-border-brand)"
           )}
         />
@@ -576,7 +578,7 @@ function ResizableHandle({
             className={cn(
               "relative z-10 flex items-center justify-center gap-xxs rounded-full border border-primary bg-primary",
               // Tay nắm rộng 9: lề 1 px để nằm ở px 8..17, cùng tâm với đường (Figma Grip x 8).
-              vertical ? "mt-px flex-row px-sm py-xxs" : "ml-px flex-col px-xxs py-sm",
+              vertical ? "mt-px flex-row px-sm py-xxs" : "ms-px flex-col px-xxs py-sm",
               "group-focus-visible/handle:border-brand group-focus-visible/handle:shadow-focus-ring group-data-dragging/handle:border-brand"
             )}
           >
@@ -599,7 +601,7 @@ function ResizableHandle({
           by={by}
           turn={turn}
           labels={labels}
-          status={`${percent(at.px[index])}%`}
+          status={localePercent(percent(at.px[index]) ?? 0, locale)}
         />
       )}
     </>
@@ -683,7 +685,7 @@ function HandleMenu({
       <Menu open={open} onOpenChange={(value) => !value && onClose()}>
         <MenuContent
           {...name}
-          side={beside ? "right" : "bottom"}
+          side={beside ? "inline-end" : "bottom"}
           align="center"
           anchor={spot && { getBoundingClientRect: () => spot }}
           finalFocus={() => focusIsFree() && handle.current}

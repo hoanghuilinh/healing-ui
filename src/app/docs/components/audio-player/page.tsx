@@ -135,6 +135,10 @@ export default function AudioPlayerPage() {
       shadcnDiff={
         <>
           <li>shadcn không có Audio player.</li>
+          <li>
+            Ở trang viết từ phải sang trái, hàng nút, dạng sóng và thanh tua vẫn
+            chạy từ trái sang phải như mọi trình phát; tên bài theo trang.
+          </li>
         </>
       }
       figmaDiff={

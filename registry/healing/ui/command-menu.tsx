@@ -5,7 +5,9 @@ import { Autocomplete as AutocompletePrimitive } from "@base-ui/react/autocomple
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
 import { MagnifierIcon } from "@healing-icons/react"
 
+import { asWritten } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
+import { usePortalDir } from "@/registry/healing/lib/rtl"
 import { cn } from "@/registry/healing/lib/utils"
 import { useVisibleArea } from "@/registry/healing/lib/visible-area"
 
@@ -73,7 +75,7 @@ function CommandMenuInput({ className, shortcut, ...props }: CommandMenuInputPro
         )}
         {...props}
       />
-      {shortcut && <span className="-my-xxs flex shrink-0">{shortcut}</span>}
+      {shortcut && <span dir="ltr" className="-my-xxs flex shrink-0">{shortcut}</span>}
     </AutocompletePrimitive.InputGroup>
   )
 }
@@ -111,7 +113,7 @@ function CommandMenuGroup({ className, heading, children, ...props }: CommandMen
           data-slot="command-menu-group-heading"
           className="px-2xl pt-xs pb-xxs text-xs font-semibold text-tertiary"
         >
-          {heading}
+          {asWritten(heading)}
         </AutocompletePrimitive.GroupLabel>
       )}
       {children}
@@ -150,10 +152,10 @@ function CommandMenuItem({ className, icon, description, stacked, shortcut, chil
     >
       {icon && <span className="flex shrink-0 text-fg-quaternary">{icon}</span>}
       <span className={cn("flex min-w-0 flex-1", stacked ? "flex-col" : "items-baseline gap-sm")}>
-        <span className="truncate font-medium text-primary">{children}</span>
-        {description && <span className="truncate text-tertiary">{description}</span>}
+        <span className="truncate font-medium text-primary">{asWritten(children)}</span>
+        {description && <span className="truncate text-tertiary">{asWritten(description)}</span>}
       </span>
-      {shortcut && <span className="-my-xxs flex shrink-0 items-center gap-xs text-fg-quaternary [&_svg]:size-4">{shortcut}</span>}
+      {shortcut && <span dir="ltr" className="-my-xxs flex shrink-0 items-center gap-xs text-fg-quaternary [&_svg]:size-4">{shortcut}</span>}
     </AutocompletePrimitive.Item>
   )
 }
@@ -222,11 +224,12 @@ type CommandMenuDialogProps = Omit<DialogPrimitive.Root.Props, "children"> & {
  * chỗ mở. Phím tắt mở bảng (⌘K, Ctrl K) do trang tự bắt: xem ví dụ trong docs.
  */
 function CommandMenuDialog({ label, trigger, className, children, ...props }: CommandMenuDialogProps) {
+  const dir = usePortalDir()
   const labels = useLabels("command-menu", LABELS)
   return (
     <DialogPrimitive.Root {...props}>
       {trigger && <DialogPrimitive.Trigger render={trigger} />}
-      <DialogPrimitive.Portal>
+      <DialogPrimitive.Portal dir={dir}>
         <DialogPrimitive.Backdrop
           data-slot="command-menu-overlay"
           className="fixed inset-0 z-50 bg-overlay/70 backdrop-blur-md transition-opacity duration-150 motion-reduce:transition-none data-starting-style:opacity-0 data-ending-style:opacity-0"

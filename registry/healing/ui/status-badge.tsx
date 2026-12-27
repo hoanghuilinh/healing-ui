@@ -2,7 +2,7 @@ import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { BanIcon, CircleXmarkIcon } from "@healing-icons/react"
 
-import { ONE_LINE } from "@/registry/healing/lib/inline-text"
+import { asWritten, ONE_LINE } from "@/registry/healing/lib/inline-text"
 import { LabelText } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
@@ -59,9 +59,9 @@ const statusBadgeVariants = cva(
   {
     variants: {
       size: {
-        sm: "h-5 gap-xs py-xxs pr-md pl-xs text-xs",
-        md: "h-6 gap-xs py-xxs pr-md pl-xs text-sm",
-        lg: "h-7 gap-sm py-xs pr-lg pl-sm text-sm",
+        sm: "h-5 gap-xs py-xxs ps-xs pe-md text-xs",
+        md: "h-6 gap-xs py-xxs ps-xs pe-md text-sm",
+        lg: "h-7 gap-sm py-xs ps-sm pe-lg text-sm",
       },
     },
     defaultVariants: { size: "sm" },
@@ -156,7 +156,7 @@ function StatusBadge({
         )}
       </span>
       <span className={ONE_LINE}>
-        {children ?? (
+        {asWritten(children) ?? (
           <LabelText component="status-badge" name={status}>
             {LABELS[status]}
           </LabelText>

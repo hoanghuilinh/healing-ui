@@ -1,5 +1,3 @@
-// Hằng và bảng class của Badge group (Figma 1046:8088), tách khỏi component client để trang server import được.
-// Bảng ánh xạ: docs/mapping/badge-group.md.
 export const BADGE_GROUP_COLORS = [
   "gray",
   "brand",
@@ -7,6 +5,10 @@ export const BADGE_GROUP_COLORS = [
   "warning",
   "success",
 ] as const
+
+// Hằng và bảng class của Badge group (Figma 1046:8088), tách khỏi component client để trang server import được.
+// Bảng ánh xạ: docs/mapping/badge-group.md.
+
 export const BADGE_GROUP_TYPES = ["pill-color", "badge-modern"] as const
 export const BADGE_GROUP_SIZES = ["md", "lg"] as const
 export const BADGE_GROUP_POSITIONS = ["leading", "trailing"] as const
@@ -60,12 +62,12 @@ export const BADGE_GROUP_PAD: Record<
   Record<BadgeGroupType, Record<BadgeGroupSize, string>>
 > = {
   leading: {
-    "pill-color": { md: "py-xs pr-md pl-xs", lg: "py-xs pr-md pl-xs" },
-    "badge-modern": { md: "py-xs pr-md pl-xs", lg: "py-xs pr-md pl-xs" },
+    "pill-color": { md: "py-xs pe-md ps-xs", lg: "py-xs pe-md ps-xs" },
+    "badge-modern": { md: "py-xs pe-md ps-xs", lg: "py-xs pe-md ps-xs" },
   },
   trailing: {
-    "pill-color": { md: "py-xs pr-xs pl-xl", lg: "py-xs pr-xs pl-xl" },
-    "badge-modern": { md: "py-xs pr-xs pl-lg", lg: "py-xs pr-xs pl-xl" },
+    "pill-color": { md: "py-xs pe-xs ps-xl", lg: "py-xs pe-xs ps-xl" },
+    "badge-modern": { md: "py-xs pe-xs ps-lg", lg: "py-xs pe-xs ps-xl" },
   },
 }
 

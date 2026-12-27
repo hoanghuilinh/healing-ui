@@ -145,6 +145,7 @@ function RadarChart({
         )}
       >
         <ChartMarks
+          dir="ltr"
           label={label}
           marks={
             showTooltip
@@ -235,6 +236,7 @@ function RadarChart({
             return (
               <React.Fragment key={i}>
                 <span
+                  dir="auto"
                   data-with={i}
                   className={cn(
                     "absolute w-max text-center font-medium text-tertiary data-active:text-primary",
@@ -281,7 +283,7 @@ function RadarChart({
                 className="pointer-events-none absolute -translate-y-1/2 ps-xs text-xs text-quaternary"
                 style={place(at(0, ring))}
               >
-                {format(max * ring)}
+                <bdi>{format(max * ring)}</bdi>
               </span>
             ))}
         </ChartMarks>

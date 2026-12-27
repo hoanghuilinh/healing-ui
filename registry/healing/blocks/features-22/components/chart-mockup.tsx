@@ -54,7 +54,8 @@ export function LineChartCard({
       <p className="text-sm font-semibold text-primary desktop:text-lg">
         {title}
       </p>
-      <div className="flex h-[196px] desktop:h-[276px]">
+      {/* Biểu đồ có trục đọc từ trái sang phải ở mọi trang: nhãn tháng phải đứng đúng dưới đường vẽ. */}
+      <div dir="ltr" className="flex h-[196px] desktop:h-[276px]">
         <div className="flex min-w-[40px] shrink-0 flex-col pe-md pb-[22px]">
           <div className="flex flex-1 flex-col justify-between text-end text-xs text-quaternary">
             {TICKS.map((tick) => (

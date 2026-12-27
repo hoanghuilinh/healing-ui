@@ -166,7 +166,7 @@ function RatingsBadge({ brand }: { brand: boolean }) {
     <div className="flex w-fit items-center">
       <FooterWreath
         className={cn(
-          "h-16 w-[29px] shrink-0",
+          "h-16 w-[29px] shrink-0 rtl:-scale-x-100",
           brand ? "text-fg-white" : "text-fg-primary"
         )}
       />
@@ -200,7 +200,7 @@ function RatingsBadge({ brand }: { brand: boolean }) {
       </div>
       <FooterWreath
         className={cn(
-          "h-16 w-[29px] shrink-0 -scale-x-100",
+          "h-16 w-[29px] shrink-0 -scale-x-100 rtl:scale-x-100",
           brand ? "text-fg-white" : "text-fg-primary"
         )}
       />

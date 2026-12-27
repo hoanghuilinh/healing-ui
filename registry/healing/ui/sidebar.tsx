@@ -6,7 +6,11 @@ import { useRender } from "@base-ui/react/use-render"
 import { LayoutSidebarIcon } from "@healing-icons/react"
 
 import { isLinkElement, toElement } from "@/registry/healing/lib/element"
-import { InlineText, ONE_LINE } from "@/registry/healing/lib/inline-text"
+import {
+  asWritten,
+  InlineText,
+  ONE_LINE,
+} from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { useMediaQuery } from "@/registry/healing/lib/media-query"
 import { useKeepFocus } from "@/registry/healing/lib/tab-stops"
@@ -230,7 +234,7 @@ function Sidebar({
 
   if (isMobile) {
     return (
-      <Drawer side="left" open={openMobile} onOpenChange={setOpenMobile}>
+      <Drawer side="inline-start" open={openMobile} onOpenChange={setOpenMobile}>
         <DrawerContent
           size="sm"
           showCloseButton={false}
@@ -251,7 +255,7 @@ function Sidebar({
             <SurfaceContext.Provider value={surface}>{children}</SurfaceContext.Provider>
           </nav>
           {/* Đúng chỗ nút mở ở đầu trang điện thoại: cách mép trên 10, mép phải màn hình 12. */}
-          <div className="absolute top-2.5 left-[max(100%,calc(100vw-3rem))] transition-opacity duration-300 ease-out in-data-ending-style:opacity-0 in-data-starting-style:opacity-0 motion-reduce:transition-none">
+          <div className="absolute top-2.5 start-[max(100%,calc(100vw-3rem))] transition-opacity duration-300 ease-out in-data-ending-style:opacity-0 in-data-starting-style:opacity-0 motion-reduce:transition-none">
             <DrawerClose
               render={
                 <CloseButton
@@ -279,7 +283,7 @@ function Sidebar({
         drawerBelow === "desktop" ? "desktop:flex" : "tablet:flex",
         "w-(--sidebar-width) transition-[width] duration-200 ease-out motion-reduce:transition-none",
         collapsed && "w-(--sidebar-width-icon)",
-        variant === "floating" && "py-xs pl-xs",
+        variant === "floating" && "py-xs ps-xs",
         className
       )}
       {...props}
@@ -293,7 +297,7 @@ function Sidebar({
         className={cn(
           "group/sidebar flex min-h-0 w-full flex-col overflow-x-hidden overflow-y-auto [scrollbar-width:thin]",
           SURFACE_BG[surface],
-          variant === "flush" ? "border-r border-secondary" : "rounded-xl border border-secondary shadow-xs",
+          variant === "flush" ? "border-e border-secondary" : "rounded-xl border border-secondary shadow-xs",
           // Bề ngang bên trong khi đã thu gọn. Các phần đặt đúng cỡ này ngay từ đầu, nên lúc thanh trượt hẹp lại logo, icon
           // đứng yên ở chỗ của chúng thay vì nhảy ra giữa thanh rồi trượt về.
           variant === "flush"
@@ -402,7 +406,7 @@ function SidebarGroupLabel({ className, action, children, ...props }: SidebarGro
       )}
       {...props}
     >
-      <span className="min-w-0 flex-1 truncate">{children}</span>
+      <span className="min-w-0 flex-1 truncate">{asWritten(children)}</span>
       {action}
     </div>
   )
@@ -443,7 +447,7 @@ type SidebarMenuButtonProps = useRender.ComponentProps<"button"> & {
 }
 
 const MENU_BUTTON = cn(
-  "group/menu-button flex w-full min-w-0 items-center gap-md overflow-hidden rounded-md px-md text-left text-sm font-medium text-secondary outline-none transition-colors",
+  "group/menu-button flex w-full min-w-0 items-center gap-md overflow-hidden rounded-md px-md text-start text-sm font-medium text-secondary outline-none transition-colors",
   // Nổi lên khi focus: nền của mục kế dưới (trang hiện tại, hover) không che cạnh dưới của viền.
   "hover:text-secondary-hover focus-visible:relative focus-visible:z-10 focus-visible:shadow-focus-ring",
   "disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50",
@@ -452,9 +456,9 @@ const MENU_BUTTON = cn(
   // Nhãn (span của người dùng hoặc chữ trần) co lại có dấu ba chấm, kể cả khi còn huy hiệu, mũi tên đứng sau.
   "[&>span:not([data-slot])]:truncate",
   // Mũi tên cách huy hiệu 12 (Figma Content gap).
-  "[&>[data-slot=sidebar-menu-badge]+svg]:ml-xs",
+  "[&>[data-slot=sidebar-menu-badge]+svg]:ms-xs",
   // Huy hiệu đặt cạnh nút như shadcn (thay vì trong nút): chừa chỗ bên phải.
-  "group-has-[>[data-slot=sidebar-menu-badge]]/menu-item:pr-12",
+  "group-has-[>[data-slot=sidebar-menu-badge]]/menu-item:pe-12",
   "group-data-collapsed/sidebar:mx-auto group-data-collapsed/sidebar:size-9 group-data-collapsed/sidebar:justify-center group-data-collapsed/sidebar:p-0",
   // Thu gọn: còn icon, hoặc ảnh đại diện khi mục là một người.
   "group-data-collapsed/sidebar:[&>:not(svg,[data-slot=avatar])]:sr-only group-data-collapsed/sidebar:[&>svg:not(:first-child)]:hidden"
@@ -501,7 +505,7 @@ function SidebarMenuButton({ className, isActive = false, size = "md", tooltip, 
     // Luôn bọc Tooltip, chỉ tắt khi không cần: bớt lớp bọc thì nút bị dựng lại, đang đứng ở mục mà bấm Ctrl+B là mất focus.
     <Tooltip disabled={!collapsed || !label}>
       <TooltipTrigger render={element as React.ReactElement<Record<string, unknown>>} />
-      <TooltipContent side="right" arrow>
+      <TooltipContent side="inline-end" arrow>
         {label}
       </TooltipContent>
     </Tooltip>
@@ -581,7 +585,7 @@ function SidebarRailButton({
             ) : (
               icon
             )}
-            <span className={cn("w-full truncate text-center", hideLabel && "sr-only")}>{children}</span>
+            <span className={cn("w-full truncate text-center", hideLabel && "sr-only")}>{asWritten(children)}</span>
           </>
         ),
       },
@@ -597,9 +601,9 @@ function SidebarMenuBadge({ className, ...props }: React.ComponentProps<"span">)
       data-slot="sidebar-menu-badge"
       className={cn(
         countBadgeVariants({ size: "md", color: "gray", type: "soft" }),
-        "ml-auto tabular-nums",
+        "ms-auto tabular-nums",
         // Đặt cạnh nút như shadcn: nổi ở cuối hàng.
-        "[li>&]:pointer-events-none [li>&]:absolute [li>&]:top-md [li>&]:right-md [[data-size=sm]~&]:top-sm group-data-collapsed/sidebar:[li>&]:hidden",
+        "[li>&]:pointer-events-none [li>&]:absolute [li>&]:top-md [li>&]:end-md [[data-size=sm]~&]:top-sm group-data-collapsed/sidebar:[li>&]:hidden",
         className
       )}
       {...props}
@@ -667,9 +671,9 @@ function SidebarMenuSubButton({ className, isActive = false, size = "md", render
         ...({ "data-slot": "sidebar-menu-sub-button", "data-size": size } as object),
         ...(isActive ? ({ "data-active": "", "aria-current": "page" } as object) : {}),
         className: cn(
-          "group/sub relative flex w-full items-center pl-[28px] text-sm font-medium text-secondary outline-none focus-visible:z-10",
-          "before:absolute before:inset-y-0 before:left-[18px] before:w-px before:bg-(--color-border-secondary)",
-          "data-active:font-semibold data-active:text-primary data-active:before:left-[17px] data-active:before:w-0.5 data-active:before:bg-(--color-fg-brand-primary)",
+          "group/sub relative flex w-full items-center ps-[28px] text-sm font-medium text-secondary outline-none focus-visible:z-10",
+          "before:absolute before:inset-y-0 before:start-[18px] before:w-px before:bg-(--color-border-secondary)",
+          "data-active:font-semibold data-active:text-primary data-active:before:start-[17px] data-active:before:w-0.5 data-active:before:bg-(--color-fg-brand-primary)",
           "aria-disabled:pointer-events-none aria-disabled:opacity-50",
           size === "md" ? "h-9" : "h-8",
           className
@@ -711,7 +715,7 @@ function SidebarTrigger({ className, icon, accessibleLabel, onClick, ...props }:
       data-slot="sidebar-trigger"
       hierarchy="tertiary"
       className={cn(FLAT_BUTTON[surface], className)}
-      icon={icon ?? <LayoutSidebarIcon />}
+      icon={icon ?? <LayoutSidebarIcon className="rtl:-scale-x-100" />}
       accessibleLabel={label}
       aria-expanded={expanded}
       aria-controls={isMobile && !openMobile ? undefined : sidebarId}

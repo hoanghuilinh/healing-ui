@@ -4,6 +4,7 @@ import * as React from "react"
 import { Accordion as AccordionPrimitive } from "@base-ui/react/accordion"
 import { ChevronDownIcon } from "@healing-icons/react"
 
+import { asWritten } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Accordion theo Figma Accordion 18842:532 (nhóm) và Accordion item 15669:185 (mục), docs/mapping/accordion.md.
@@ -17,9 +18,9 @@ const Ctx = React.createContext<{ type: AccordionType; size: AccordionSize }>({ 
 
 /** Đo từ Figma: padding dọc 8, 12, 16; ngang card, filled 16, 16, 20; khoảng cách 8, 8, 12; icon 16, 20, 24. */
 const SIZE: Record<AccordionSize, { item: string; x: string; radius: string; gap: string; title: string; content: string; icon: string; indent: string }> = {
-  sm: { item: "py-md", x: "px-2xl", radius: "rounded-xl", gap: "gap-md", title: "text-sm", content: "text-sm", icon: "[&_svg]:size-4", indent: "pr-6 group-has-[[data-has-icon]]/accordion-item:pl-6" },
-  md: { item: "py-xl", x: "px-2xl", radius: "rounded-xl", gap: "gap-md", title: "text-md", content: "text-md", icon: "[&_svg]:size-5", indent: "pr-7 group-has-[[data-has-icon]]/accordion-item:pl-7" },
-  lg: { item: "py-2xl", x: "px-3xl", radius: "rounded-2xl", gap: "gap-xl", title: "text-lg", content: "text-lg", icon: "[&_svg]:size-6", indent: "pr-9 group-has-[[data-has-icon]]/accordion-item:pl-9" },
+  sm: { item: "py-md", x: "px-2xl", radius: "rounded-xl", gap: "gap-md", title: "text-sm", content: "text-sm", icon: "[&_svg]:size-4", indent: "pe-6 group-has-[[data-has-icon]]/accordion-item:ps-6" },
+  md: { item: "py-xl", x: "px-2xl", radius: "rounded-xl", gap: "gap-md", title: "text-md", content: "text-md", icon: "[&_svg]:size-5", indent: "pe-7 group-has-[[data-has-icon]]/accordion-item:ps-7" },
+  lg: { item: "py-2xl", x: "px-3xl", radius: "rounded-2xl", gap: "gap-xl", title: "text-lg", content: "text-lg", icon: "[&_svg]:size-6", indent: "pe-9 group-has-[[data-has-icon]]/accordion-item:ps-9" },
 }
 
 type AccordionProps = Omit<React.ComponentProps<typeof AccordionPrimitive.Root>, "className"> & {
@@ -88,7 +89,7 @@ function AccordionTrigger({ className, icon, headingLevel = 3, children, ...prop
         data-slot="accordion-trigger"
         data-has-icon={icon ? "" : undefined}
         className={cn(
-          "group/accordion-trigger flex min-w-0 flex-1 cursor-pointer items-start text-left font-semibold text-primary outline-none data-disabled:cursor-not-allowed",
+          "group/accordion-trigger flex min-w-0 flex-1 cursor-pointer items-start text-start font-semibold text-primary outline-none data-disabled:cursor-not-allowed",
           s.gap,
           s.title,
           s.icon,
@@ -106,7 +107,7 @@ function AccordionTrigger({ className, icon, headingLevel = 3, children, ...prop
             {icon}
           </span>
         )}
-        <span className="min-w-0 flex-1">{children}</span>
+        <span className="min-w-0 flex-1">{asWritten(children)}</span>
         <span aria-hidden data-slot="accordion-chevron" className="flex h-[1lh] items-center text-fg-quaternary">
           <ChevronDownIcon className="transition-transform duration-200 motion-reduce:transition-none group-data-panel-open/accordion-trigger:rotate-180" />
         </span>

@@ -160,7 +160,7 @@ export function FeaturesLinks({
                 href={feature.href ?? "#"}
                 size="md"
                 hierarchy={brand ? "white" : "color"}
-                iconTrailing={<ArrowRightIcon />}
+                iconTrailing={<ArrowRightIcon className="rtl:-scale-x-100" />}
                 className="w-fit"
               >
                 Learn more

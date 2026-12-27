@@ -3,6 +3,7 @@
 import * as React from "react"
 import { PlusIcon } from "@healing-icons/react"
 
+import { asWritten } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { Avatar, AvatarFallback, AvatarGroupContext } from "@/registry/healing/ui/avatar"
@@ -39,7 +40,7 @@ const OVERLAP: Record<AvatarGroupVariant, Record<AvatarGroupSize, string>> = {
 }
 
 // Compact: khung pill p 2, lề phải 8, 10, 12; số đếm cách avatar 6, 8, 10.
-const COMPACT_FRAME: Record<AvatarGroupSize, string> = { sm: "pr-md", md: "pr-lg", lg: "pr-xl" }
+const COMPACT_FRAME: Record<AvatarGroupSize, string> = { sm: "pe-md", md: "pe-lg", lg: "pe-xl" }
 const COMPACT_COUNT: Record<AvatarGroupSize, string> = { sm: "ms-sm text-xs", md: "ms-md text-sm", lg: "ms-lg text-md" }
 
 type AvatarGroupProps = React.ComponentProps<"div"> & {
@@ -66,7 +67,7 @@ function AvatarGroup({ className, size = "md", variant = "default", stroke = fal
             "inline-flex items-center",
             OVERLAP[variant][size],
             "[&>[data-slot=avatar]]:ring-[1.5px] [&>[data-slot=avatar]]:ring-(--color-border-white)",
-            variant === "compact" && ["rounded-full bg-primary py-xxs pl-xxs shadow-xs", COMPACT_FRAME[size]],
+            variant === "compact" && ["rounded-full bg-primary py-xxs ps-xxs shadow-xs", COMPACT_FRAME[size]],
             variant === "compact" && stroke && "ring-1 ring-(--color-border-secondary)",
             className
           )}
@@ -86,11 +87,11 @@ function AvatarGroupCount({ className, label, children, ...props }: AvatarGroupC
   const { size, variant } = React.useContext(GroupContext)
   const content = label ? (
     <>
-      <span aria-hidden="true">{children}</span>
+      <span aria-hidden="true">{asWritten(children)}</span>
       <span className="sr-only">{label}</span>
     </>
   ) : (
-    children
+    asWritten(children)
   )
   if (variant === "compact") {
     return (

@@ -95,7 +95,7 @@ export function SelectionBar({
             <ToolbarButton
               aria-label={`Clear selection, ${label} selected`}
               onClick={onClear}
-              className="shrink-0 gap-xs pr-lg pl-sm inset-ring-1 inset-ring-(--color-border-primary)"
+              className="shrink-0 gap-xs ps-sm pe-lg inset-ring-1 inset-ring-(--color-border-primary)"
             >
               <span className="inline-flex items-center gap-xs">
                 <Badge type="outline-pill" size="sm" color="brand">

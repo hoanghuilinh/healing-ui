@@ -44,7 +44,7 @@ import { IconButton } from "@/components/ui/icon-button"
     <IconButton
       size="lg"
       hierarchy="glass"
-      icon={<ChevronLeftIcon />}
+      icon={<ChevronLeftIcon className="rtl:-scale-x-100" />}
       accessibleLabel="Quay lại"
     />
   }
@@ -73,10 +73,10 @@ const COMPARE: readonly ComparisonItem[] = [
 ]
 
 const ios = (label: string, hierarchy: "tertiary" | "glass" | "overlay-ghost" = "tertiary") => ({
-  leading: <IconButton size="lg" hierarchy={hierarchy} icon={<ChevronLeftIcon />} accessibleLabel={`Quay lại (${label})`} />,
+  leading: <IconButton size="lg" hierarchy={hierarchy} icon={<ChevronLeftIcon className="rtl:-scale-x-100" />} accessibleLabel={`Quay lại (${label})`} />,
   trailing: (
     <>
-      <IconButton size="lg" hierarchy={hierarchy} icon={<ShareRightIcon />} accessibleLabel={`Chia sẻ (${label})`} />
+      <IconButton size="lg" hierarchy={hierarchy} icon={<ShareRightIcon className="rtl:-scale-x-100" />} accessibleLabel={`Chia sẻ (${label})`} />
       <IconButton size="lg" hierarchy={hierarchy} icon={<DotsIcon />} accessibleLabel={`Thêm (${label})`} />
     </>
   ),

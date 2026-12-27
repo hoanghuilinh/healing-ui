@@ -155,7 +155,7 @@ function NavText({ item }: { item: NavLabelItem }) {
 function NewTabMark() {
   return (
     <>
-      <ShareUpRightIcon className="size-4!" />
+      <ShareUpRightIcon className="size-4! rtl:-scale-x-100" />
       <span className="sr-only">(opens in a new tab)</span>
     </>
   )

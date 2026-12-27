@@ -1,5 +1,6 @@
 import * as React from "react"
 
+import { asWritten } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Figma: Navigation bar (14391:111, iOS) và Top app bar (16516:663, Android) gộp thành một component (cùng vai trò
@@ -87,13 +88,13 @@ function AppBar({
 
   const titleText = (cls: string) => (
     <Title data-slot="app-bar-title" className={cn("max-w-full min-w-0 truncate", !overlay && "text-primary", cls)}>
-      {title}
+      {asWritten(title)}
     </Title>
   )
   const sub = (cls: string) =>
     subtitle != null ? (
       <p data-slot="app-bar-subtitle" className={cn("max-w-full min-w-0 truncate", cls)}>
-        {subtitle}
+        {asWritten(subtitle)}
       </p>
     ) : null
 

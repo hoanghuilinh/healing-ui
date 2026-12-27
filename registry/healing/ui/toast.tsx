@@ -11,8 +11,10 @@ import {
 import { CircleCheckIcon, CircleInfoIcon, CircleWarningIcon, CloudUploadIcon, CubeIcon, XmarkIcon } from "@healing-icons/react"
 import { Toaster as Sonner, toast as sonnerToast, type ExternalToast, type ToasterProps as SonnerProps } from "sonner"
 
-import { useLabels } from "@/registry/healing/lib/labels"
-import { SHARE_ROW } from "@/registry/healing/lib/inline-text"
+import { localePercent } from "@/registry/healing/lib/digits"
+import { useLabels, useLocale } from "@/registry/healing/lib/labels"
+import { asWritten, SHARE_ROW } from "@/registry/healing/lib/inline-text"
+import { usePortalDir } from "@/registry/healing/lib/rtl"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonRoot } from "@/registry/healing/ui/button-root"
 import { CloseButton } from "@/registry/healing/ui/close-button"
@@ -194,11 +196,11 @@ function ToastView({
         <div className="flex min-w-0 flex-1 flex-col gap-lg">
           <div className="flex flex-col gap-xs">
             <p data-slot="toast-title" className={cn(s.title, l.text)}>
-              {title}
+              {asWritten(title)}
             </p>
             {description ? (
               <p data-slot="toast-description" className={cn("text-sm", l.desc)}>
-                {description}
+                {asWritten(description)}
               </p>
             ) : null}
           </div>
@@ -217,7 +219,7 @@ function ToastView({
       ) : (
         <>
           <p data-slot="toast-title" className={cn("min-w-0 flex-1", s.title, l.text)}>
-            {title}
+            {asWritten(title)}
           </p>
           {action ? <ActionLink action={action} size={s.link} onDark={l.onDark} soft={variant === "light"} /> : null}
         </>
@@ -432,6 +434,7 @@ function NotificationView({
   ...props
 }: NotificationViewProps) {
   const labels = useLabels("toast", LABELS)
+  const locale = useLocale()
   const hasProgress = progress != null
   const iconIntent: NotificationIntent | undefined = intent ?? (hasProgress && !avatar && image == null ? "gray" : undefined)
   const outline = iconIntent != null && iconIntent !== "gray" && !avatar
@@ -441,14 +444,14 @@ function NotificationView({
     </FeaturedIcon>
   ) : null)
   const text = (
-    <div className="flex flex-col gap-xs pr-5xl text-sm">
+    <div className="flex flex-col gap-xs pe-5xl text-sm">
       <p data-slot="notification-title" className="flex flex-wrap items-baseline gap-x-md">
-        <span className="line-clamp-2 min-w-0 font-semibold text-primary">{title}</span>
+        <span className="line-clamp-2 min-w-0 font-semibold text-primary">{asWritten(title)}</span>
         {time != null ? <span className="min-w-0 text-quaternary">{time}</span> : null}
       </p>
       {description != null ? (
         <p data-slot="notification-description" className="text-secondary">
-          {description}
+          {asWritten(description)}
         </p>
       ) : null}
     </div>
@@ -456,8 +459,8 @@ function NotificationView({
   const bar = hasProgress ? (
     <div data-slot="notification-progress" className="flex flex-col gap-md">
       <Progress value={progress} size="md" aria-label={progressLabel ?? labels.progress} />
-      <span aria-hidden className="self-end text-sm font-medium text-secondary tabular-nums">
-        {progressText ?? `${Math.round(progress)}%`}
+      <span aria-hidden suppressHydrationWarning className="self-end text-sm font-medium text-secondary tabular-nums">
+        {progressText ?? localePercent(progress, locale)}
       </span>
     </div>
   ) : null
@@ -492,11 +495,11 @@ function NotificationView({
     >
       {image != null ? (
         // Xếp theo bề rộng của chính thẻ: hẹp thì chữ, ảnh, hành động từ trên xuống; từ 448 thì ảnh thành cột trái cao hết thẻ.
-        <div className="grid gap-2xl p-2xl @md:min-h-32 @md:grid-cols-[10rem_minmax(0,1fr)] @md:grid-rows-[1fr_auto] @md:gap-x-3xl @md:gap-y-0 @md:p-0 @md:pr-2xl">
+        <div className="grid gap-2xl p-2xl @md:min-h-32 @md:grid-cols-[10rem_minmax(0,1fr)] @md:grid-rows-[1fr_auto] @md:gap-x-3xl @md:gap-y-0 @md:p-0 @md:pe-2xl">
           <div className={cn("@md:col-start-2 @md:pt-2xl", hasRest ? "@md:pb-xl" : "@md:pb-2xl")}>{text}</div>
           <div
             data-slot="notification-image"
-            className="relative h-40 overflow-hidden rounded-sm bg-secondary after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:inset-ring after:inset-ring-(--color-border-image) @md:col-start-1 @md:row-span-2 @md:row-start-1 @md:h-auto @md:rounded-l-xl @md:rounded-r-none [&_img]:absolute [&_img]:size-full [&_img]:object-cover"
+            className="relative h-40 overflow-hidden rounded-sm bg-secondary after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:inset-ring after:inset-ring-(--color-border-image) @md:col-start-1 @md:row-span-2 @md:row-start-1 @md:h-auto @md:rounded-s-xl @md:rounded-e-none [&_img]:absolute [&_img]:size-full [&_img]:object-cover"
           >
             {image}
           </div>
@@ -518,14 +521,14 @@ function NotificationView({
         </>
       )}
       {onClose ? (
-        <CloseButton size="sm" accessibleLabel={closeLabel ?? labels.close} onClick={onClose} className="absolute top-md right-md" />
+        <CloseButton size="sm" accessibleLabel={closeLabel ?? labels.close} onClick={onClose} className="absolute top-md end-md" />
       ) : null}
     </div>
   )
 }
 
 // Thông báo có ảnh rộng 496, các toast khác rộng bằng danh sách (390); từ 600 trở xuống sonner cho mọi toast rộng bằng màn hình.
-const WIDE = "min-[601px]:w-124 min-[601px]:data-[x-position=center]:ml-[calc((100%-31rem)/2)]"
+const WIDE = "min-[601px]:w-124 min-[601px]:data-[x-position=center]:ms-[calc((100%-31rem)/2)]"
 // Nằm sau một toast hẹp hơn thì cắt phần thò ra. Chỉ cắt hình, không đổi bề rộng: đổi bề rộng làm chữ xếp lại và sonner đo sai chiều cao.
 // Lớp phủ phải trùm cả mép (ảnh chạm mép thẻ) nên tự vẽ lại viền của thẻ.
 const WIDE_IN_STACK =
@@ -590,7 +593,7 @@ function SnackbarView({ message, action, onClose, closeLabel, className, ...prop
     <div
       data-slot="snackbar"
       className={cn(
-        "pointer-events-auto flex min-h-12 w-full max-w-[361px] items-center gap-xs rounded-xs bg-inverse-solid pr-xs pl-2xl shadow-lg",
+        "pointer-events-auto flex min-h-12 w-full max-w-[361px] items-center gap-xs rounded-xs bg-inverse-solid pe-xs ps-2xl shadow-lg",
         className
       )}
       {...props}
@@ -598,17 +601,17 @@ function SnackbarView({ message, action, onClose, closeLabel, className, ...prop
       {/* Đệm ở thẻ bọc: đặt cùng chỗ với line-clamp thì dòng thứ ba ló ra trong phần đệm dưới. */}
       <div className="min-w-0 flex-1 py-[14px]">
         <p data-slot="snackbar-message" className="line-clamp-2 text-sm text-primary-on-inverse">
-          {message}
+          {asWritten(message)}
         </p>
       </div>
       {action ? (
         action.href ? (
           <a href={action.href} onClick={action.onClick} className={cn(SNACKBAR_BUTTON, "px-xl")}>
-            {action.label}
+            {asWritten(action.label)}
           </a>
         ) : (
           <ButtonRoot onClick={action.onClick} className={cn(SNACKBAR_BUTTON, "px-xl")}>
-            {action.label}
+            {asWritten(action.label)}
           </ButtonRoot>
         )
       ) : null}
@@ -696,9 +699,9 @@ const INSET_BOTTOM = "max(env(safe-area-inset-bottom, 0px), var(--toast-inset-bo
 const OFFSET = { bottom: `calc(24px + ${INSET_BOTTOM})` }
 const MOBILE_OFFSET = { bottom: `calc(16px + ${INSET_BOTTOM})` }
 
-/** Đặt một lần ở layout gốc. Mặc định góc dưới phải, rộng 390, cách nhau 8, tối đa 3 toast hiện cùng lúc. */
+/** Đặt một lần ở layout gốc. Mặc định góc dưới phải (viết từ phải sang trái: góc dưới trái), rộng 390, cách nhau 8, tối đa 3 toast hiện cùng lúc. */
 function Toaster({
-  position = "bottom-right",
+  position: positionProp,
   gap = 8,
   visibleToasts = 3,
   offset = OFFSET,
@@ -709,6 +712,8 @@ function Toaster({
   ...props
 }: ToasterProps) {
   const labels = useLabels("toast", LABELS)
+  const dir = usePortalDir()
+  const position = positionProp ?? (dir === "rtl" ? "bottom-left" : "bottom-right")
   const region = React.useRef<HTMLElement>(null)
   React.useImperativeHandle(ref, () => region.current!, [])
   React.useEffect(() => openWhileFocused(region.current), [])
@@ -718,6 +723,7 @@ function Toaster({
     <div data-slot="toaster" className="absolute">
       <Sonner
         ref={region}
+        dir={dir}
         position={position}
         gap={gap}
         visibleToasts={visibleToasts}
@@ -727,10 +733,13 @@ function Toaster({
         className={cn(
           "transition-[bottom]! duration-(--duration-normal)! ease-standard! motion-reduce:transition-none!",
           "[--toast-front-width:var(--width)] has-[[data-front=true]_[data-image]]:[--toast-front-width:31rem]",
+          // Điện thoại: danh sách cách đều hai mép, toast rộng bằng danh sách. sonner để danh sách rộng bằng cả màn hình rồi mới thu toast
+          // lại, nên ở trang viết từ phải sang trái toast lệch 8 px hoặc tràn ra ngoài.
+          "max-[601px]:inset-x-(--mobile-offset-left)! max-[601px]:w-auto!",
           className
         )}
         containerAriaLabel={labels.region}
-        toastOptions={{ unstyled: true, className: "w-full", classNames: { content: "h-full", title: "h-full" } }}
+        toastOptions={{ unstyled: true, className: "w-full max-[601px]:w-full!", classNames: { content: "h-full", title: "h-full" } }}
         style={{ "--width": "390px", "--toast-cut": CUT[position.split("-")[1] as keyof typeof CUT], ...style } as React.CSSProperties}
         {...props}
       />

@@ -67,3 +67,8 @@ Claude tự duyệt theo A13. Đo trên Figma: single 506 + 34 vùng an toàn, m
 - `showWeekNumber`, `dayContent` nhận như Calendar và chuyển thẳng xuống mọi tháng, cả dropdown, modal, sheet (lý do và cách trình bày: calendar.md).
 - Khung nổi rộng theo tháng (`--cell-size` nhân số cột), không còn bề rộng cố định: có số tuần thì mỗi tháng thêm một cột, có nội dung thì ô rộng 48. Không có hai prop này thì khung vẫn đúng 328 và 808 như Figma.
 - Đo ở 1280, 800, 375, 320 px: không khung nào tràn; màn hẹp thì ô co lại, 320 px còn 30 đến 36 px mỗi ô.
+
+## Ngày đầu tuần (27/12/2026, Claude tự duyệt theo A13)
+
+- `weekStartsOn` (0 đến 6, mặc định 1): lịch ở mọi khung, cùng khoảng This week, Last week. Khoảng tự viết nhận ngày đầu tuần ở tham số thứ hai: `range(today, weekStartsOn)`.
+- Chữ số và tên tháng theo ngôn ngữ: calendar.md.

@@ -1,6 +1,7 @@
 // Bài thử của check:rules: với từng module trong scripts/lib/check, cài tạm một lỗi đúng loại module đó kiểm,
 // chạy check:rules và đòi phải báo đúng dòng; rồi bỏ lời gọi từng module, chốt chặn trong check-rules.ts phải báo.
 // Mọi file thử được xoá hoặc hoàn lại kể cả khi lỗi giữa chừng.
+// Lúc viết luật mới: thêm một chữ trong tên bài để chỉ chạy bài đó, ví dụ node scripts/check-rules-selftest.ts direction.
 import { execFileSync } from "node:child_process"
 import { readFileSync, rmSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
@@ -101,6 +102,13 @@ const CASES: Case[] = [
     reject: ["_selftest.tsx:3  [finalFocus"],
   },
   {
+    name: "grep-rules: khung nổi không theo chiều chữ",
+    file: "registry/healing/ui/_selftest.tsx",
+    content: "export const a = <Menu.Portal>{x}</Menu.Portal>\nexport const b = <Menu.Portal dir={dir}>{x}</Menu.Portal>\nexport const c = createPortal(x, document.body)\n",
+    expect: ["_selftest.tsx:1  [Khung nổi không theo chiều chữ", "_selftest.tsx:3  [createPortal không theo chiều chữ"],
+    reject: ["_selftest.tsx:2  [Khung nổi không"],
+  },
+  {
     name: "grep-rules: trình duyệt cũ (hàm quá mới, field-sizing không dự phòng, thanh cuộn ẩn thiếu cách của Safari)",
     file: "registry/healing/ui/_selftest.tsx",
     content:
@@ -175,10 +183,107 @@ export const H = () => <i className="before:opacity-0 hover:before:opacity-100" 
     reject: ["_selftest.tsx:5  [hover-only]", "_selftest.tsx:6  [hover-only]", "_selftest.tsx:7  [hover-only]", "_selftest.tsx:8  [hover-only]", "_selftest.tsx:9  [hover-only]"],
   },
   {
+    name: "direction: class cứng trái phải, icon chỉ hướng chưa lật, chữ in thẳng (canh giữa, cạnh vật lý, icon có rtl: ở mình hay ở thẻ bọc thì không tính)",
+    file: "registry/healing/ui/_selftest.tsx",
+    content: `import { ArrowRightIcon, ChevronLeftIcon, PlusIcon } from "@healing-icons/react"
+export const A = () => <i className="pl-md hover:-ml-xs tablet:text-right" />
+export const B = () => <i className="absolute left-0 rounded-tl-lg border-r-2" />
+export const C = () => <i className="absolute left-1/2 -translate-x-1/2" />
+export const D = () => <i className="data-[side=left]:right-0 text-left-links" />
+export const E = () => <ArrowRightIcon className="size-4" />
+export const F = () => <ArrowRightIcon className="size-4 rtl:-scale-x-100" />
+export const G = () => <b className="rtl:[&_svg]:-scale-x-100"><ChevronLeftIcon /></b>
+export const H = [{ icon: ChevronLeftIcon }, { icon: PlusIcon }]
+export const I = () => <i className="hover:shadow-[inset_2px_0_0_red] -translate-x-4 origin-[0_0]" />
+export const J = () => <i className="rtl:rotate-90 tablet:-rotate-90 rotate-90" />
+export const K = () => <i className="shadow-[inset_-3px_0_0_red] rtl:shadow-[inset_3px_0_0_red] translate-x-2 rtl:-translate-x-2" />
+export const L = () => <i className="shadow-[1px_2px_3px_red] start-1/2 -translate-x-1/2 rtl:text-right" />
+export const M = () => <i className="-translate-x-1/2" />
+export const N = () => <i className="origin-top-left hover:origin-right space-x-md cursor-e-resize" />
+export const O = () => <i className="start-0 tablet:-translate-x-1/2 rtl:tablet:translate-x-1/2 tablet:origin-[0_0] rtl:tablet:origin-top-right origin-top -translate-1/2" />
+export const P = () => <i className="top-1/2 left-1/2 -translate-1/2" />
+export const Q = ({ title, ...props }) => <i><b>{title}</b><p data-slot="x-description" {...props} /></i>
+export const R = ({ items, label }) => <ul>{items.map((item) => <li>{item.name ?? label}</li>)}</ul>
+export const S = ({ children }) => <span>{children}</span>
+export const T = ({ title, name, children }) => <i><b>{asWritten(title)}</b><b dir="auto">{name}</b><bdi>{name}</bdi><InlineText>{title}</InlineText><div>{children}</div></i>
+export const U = ({ items }) => <ul dir="auto">{items.map((item) => <li>{item.name}</li>)}</ul>
+export const V = ({ label, value }) => <i><b className="sr-only"><i>{label}</i></b><b className="[unicode-bidi:plaintext]">{value}</b></i>
+export const W = () => <i className="tablet:[clip-path:polygon(80px_0,100%_0,70%_100%,calc(100%-2px)_100%)] [clip-path:inset(-8px_-100vw_0_-8px)]" />
+export const X = () => <i className="[clip-path:inset(-4px)] [clip-path:inset(0_4px_1px_4px)] [clip-path:polygon(0_0,100%_0)] rtl:-scale-x-100" />
+export const Y = () => <i className="hover:[clip-path:polygon(0_0,30%_0)] hover:rtl:[clip-path:polygon(100%_0,70%_0)]" />
+export const Z = () => <i className="hidden -scale-x-100 rounded-[1px_2px_3px_4px/5%_5%_6%_6%]" />
+export const AA = () => <i className="rounded-[1px_2px_3px_4px] rtl:-scale-x-100"><b className="-scale-x-100 rounded-[4px_4px_0_0] rtl:scale-x-100" /></i>
+`,
+    expect: [
+      "_selftest.tsx:24  [direction]  class theo chiều ngang chưa có bản soi gương: tablet:[clip-path:polygon(80px_0,100%_0,70%_100%,calc(100%-2px)_100%)] (thêm rtl:[clip-path:polygon(calc(100%-80px)_0,0_0,30%_100%,2px_100%)])",
+      "_selftest.tsx:27  [direction]  class theo chiều ngang chưa có bản soi gương: rounded-[1px_2px_3px_4px/5%_5%_6%_6%] (thêm rtl:rounded-[2px_1px_4px_3px/5%_5%_6%_6%])",
+      "_selftest.tsx:24  [direction]  class theo chiều ngang chưa có bản soi gương: [clip-path:inset(-8px_-100vw_0_-8px)] (thêm rtl:[clip-path:inset(-8px_-8px_0_-100vw)])",
+      "_selftest.tsx:2  [direction]  class cứng trái phải: pl-md (dùng ps-md)",
+      "_selftest.tsx:2  [direction]  class cứng trái phải: hover:-ml-xs (dùng -ms-xs)",
+      "_selftest.tsx:2  [direction]  class cứng trái phải: tablet:text-right (dùng text-end)",
+      "_selftest.tsx:3  [direction]  class cứng trái phải: left-0 (dùng start-0)",
+      "_selftest.tsx:3  [direction]  class cứng trái phải: rounded-tl-lg (dùng rounded-ss-lg)",
+      "_selftest.tsx:3  [direction]  class cứng trái phải: border-r-2 (dùng border-e-2)",
+      "_selftest.tsx:6  [direction]  icon chỉ hướng chưa lật: ArrowRightIcon",
+      "_selftest.tsx:9  [direction]  icon chỉ hướng truyền như component: ChevronLeftIcon",
+      "_selftest.tsx:10  [direction]  class theo chiều ngang chưa có bản soi gương: hover:shadow-[inset_2px_0_0_red] (thêm rtl:shadow-[inset_-2px_0_0_red])",
+      "_selftest.tsx:10  [direction]  class theo chiều ngang chưa có bản soi gương: -translate-x-4 (thêm rtl:translate-x-4)",
+      "_selftest.tsx:10  [direction]  class theo chiều ngang chưa có bản soi gương: origin-[0_0] (thêm rtl:origin-top-right)",
+      "_selftest.tsx:11  [direction]  class theo chiều ngang chưa có bản soi gương: tablet:-rotate-90 (thêm rtl:rotate-90)",
+      "_selftest.tsx:11  [direction]  class theo chiều ngang chưa có bản soi gương: rotate-90 (thêm rtl:-rotate-90)",
+      "_selftest.tsx:14  [direction]  class theo chiều ngang chưa có bản soi gương: -translate-x-1/2 (thêm rtl:translate-x-1/2)",
+      "_selftest.tsx:15  [direction]  origin-top-left: lệnh cài của shadcn đổi thành origin-top-start",
+      "_selftest.tsx:15  [direction]  hover:origin-right: lệnh cài của shadcn đổi thành origin-start",
+      "_selftest.tsx:15  [direction]  space-x-md: lệnh cài của shadcn thêm bản đảo",
+      "_selftest.tsx:15  [direction]  cursor-e-resize: lệnh cài của shadcn thêm bản đảo",
+      "_selftest.tsx:17  [direction]  -translate-1/2 đi với left-1/2: lệnh cài của shadcn không thêm bản rtl: cho class này, viết -translate-x-1/2 -translate-y-1/2",
+      ...["18 title", "18 {...props}", "19 item.name", "19 label", "20 children"].map((at) => {
+        const [line, text] = at.split(" ")
+        return `_selftest.tsx:${line}  [direction]  chữ in thẳng, trang phải sang trái đảo "+5" thành "5+": ${text} (`
+      }),
+    ],
+    reject: ["_selftest.tsx:21  [direction]", "_selftest.tsx:22  [direction]", "_selftest.tsx:23  [direction]", "_selftest.tsx:25  [direction]", "_selftest.tsx:26  [direction]", "_selftest.tsx:28  [direction]", "_selftest.tsx:12  [direction]", "_selftest.tsx:13  [direction]", "_selftest.tsx:16  [direction]", "_selftest.tsx:4  [direction]", "_selftest.tsx:5  [direction]", "_selftest.tsx:7  [direction]", "_selftest.tsx:8  [direction]", "KEEP thừa"],
+  },
+  {
+    name: "direction: hình vẽ có hướng, hình đã lật sẵn của block",
+    file: "registry/healing/blocks/faq-01/components/_selftest.tsx",
+    content: `export const A = () => <HandDrawnArrow className="absolute start-0" />
+export const B = () => <HandDrawnArrow className="absolute start-0 rtl:-scale-x-100" />
+export const C = () => <Popover.Arrow className="size-2" />
+export const D = () => <Wreath className="size-2 -scale-x-100" />
+export const E = () => <LinePattern className="absolute" />
+`,
+    expect: [
+      "_selftest.tsx:1  [direction]  hình vẽ có hướng chưa lật: HandDrawnArrow",
+      "_selftest.tsx:4  [direction]  class theo chiều ngang chưa có bản soi gương: -scale-x-100 (thêm rtl:scale-x-100)",
+      "_selftest.tsx:5  [direction]  hình vẽ có hướng chưa lật: LinePattern",
+    ],
+    reject: ["_selftest.tsx:2  [direction]", "_selftest.tsx:3  [direction]"],
+  },
+  {
     name: "registry-files: file phát hành chưa có trong registry.json",
     file: "registry/healing/lib/_selftest.ts",
     content: "export {}\n",
     expect: ["registry/healing/lib/_selftest.ts  [registry.json]"],
+  },
+  {
+    name: "registry-files: ghi chú đứng trước câu lệnh đầu tiên",
+    file: "registry/healing/lib/_selftest.ts",
+    content: "// Nguồn dữ liệu\nexport {}\n",
+    expect: ["registry/healing/lib/_selftest.ts:1  [ghi chú đầu tệp]"],
+  },
+  {
+    name: "registry-files: JSDoc đầu tệp có ghi nguồn",
+    file: "registry/healing/lib/_selftest.ts",
+    content: "/**\n * Đường viền.\n * Giấy phép CC BY 3.0 IGO.\n */\nexport const a = 1\n",
+    expect: ["registry/healing/lib/_selftest.ts:1  [ghi chú đầu tệp]"],
+  },
+  {
+    name: "registry-files: JSDoc của câu lệnh đầu, ghi nguồn đứng sau đó",
+    file: "registry/healing/lib/_selftest.ts",
+    content: "/** Một số. */\nexport const a = 1\n\n/** Giấy phép CC BY 3.0 IGO. */\nexport const b = 2\n",
+    expect: ["registry/healing/lib/_selftest.ts  [registry.json]"],
+    reject: ["[ghi chú đầu tệp]"],
   },
   {
     name: "registry-deps: file import gói npm chưa khai báo trong dependencies",
@@ -272,7 +377,11 @@ if (base.code !== 0) {
   process.exit(1)
 }
 
-for (const c of CASES) {
+const only = process.argv[2]
+const cases = CASES.filter((c) => !only || c.name.includes(only))
+if (cases.length === 0) fail(`không có bài nào tên chứa "${only}"`)
+
+for (const c of cases) {
   const path = join(ROOT, c.file)
   const before = c.prepend || c.append ? readFileSync(path, "utf8") : null
   writeFileSync(path, before === null ? (c.content ?? "") : `${c.prepend ?? ""}${before}${c.append ?? ""}`)
@@ -293,7 +402,7 @@ const original = readFileSync(SCRIPT, "utf8")
 const listLine = original.match(/const CHECKS: Check\[\] = \[(.*)\]/)
 if (!listLine) {
   fail("không tìm thấy dòng CHECKS trong check-rules.ts")
-} else {
+} else if (!only) {
   for (const name of listLine[1].split(",").map((s) => s.trim())) {
     const rest = listLine[1]
       .split(",")

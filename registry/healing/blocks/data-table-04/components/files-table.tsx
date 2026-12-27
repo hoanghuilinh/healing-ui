@@ -272,7 +272,7 @@ export function FilesTable() {
           actions={(file) => (
             <RowMenu label={file.name}>
               <MenuItem render={<a href={`#${file.id}`} />}>
-                <ArrowUpRightIcon aria-hidden />
+                <ArrowUpRightIcon className="rtl:-scale-x-100" aria-hidden />
                 Open
               </MenuItem>
               <MenuItem onClick={() => copyLinks([file])}>

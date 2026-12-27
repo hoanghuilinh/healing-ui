@@ -62,7 +62,7 @@ export function OrderSearchBar() {
             today={TODAY}
             value={dates}
             onValueChange={setDates}
-            className="ml-auto"
+            className="ms-auto"
           />
         </OrderCount>
         <FilterMenu

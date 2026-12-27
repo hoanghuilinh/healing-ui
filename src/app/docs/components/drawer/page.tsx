@@ -35,7 +35,7 @@ import { Input } from "@/registry/healing/ui/input"
 export const metadata: Metadata = { title: "Drawer" }
 
 const PROPS_ROOT = [
-  ["side", "right · left · bottom · top; vuốt về phía cạnh này để đóng", "right"],
+  ["side", "inline-end (cuối dòng: bên phải, ở trang viết từ phải sang trái là bên trái) · inline-start · right · left · bottom · top; vuốt về phía cạnh này để đóng", "inline-end"],
   ["open, defaultOpen, onOpenChange", "như Base UI Drawer", "false"],
   ["modal", "true (có lớp phủ, chỉ dùng được ngăn) · false (trang phía sau vẫn bấm, cuộn, gõ được; không có lớp phủ) · 'trap-focus' (như false nhưng phím Tab chỉ đi trong ngăn)", "true"],
   ["disablePointerDismissal", "bấm ra ngoài thì không đóng; hay đi cùng modal bằng false", "false"],
@@ -284,6 +284,7 @@ export default function DrawerPage() {
           <li>shadcn có hai component: Sheet (Dialog đặt ở cạnh) và Drawer (Base UI Drawer, vuốt để đóng). Healing gộp thành một Drawer trên Base UI Drawer: mọi cạnh đều vuốt được.</li>
           <li>snapPoints: tay nắm là nút bấm được, ở shadcn chỉ để trang trí nên muốn đổi nấc phải kéo. Chỉ dùng cho side bottom, như Bottom sheet trong Figma.</li>
           <li>Thêm size, type floating theo Figma; DrawerBody cuộn riêng giữa header, footer.</li>
+          <li>side nhận thêm inline-start, inline-end: mở ở đầu hoặc cuối dòng, tự đổi cạnh ở trang viết từ phải sang trái.</li>
         </>
       }
       shadcnMap={DRAWER_SHADCN_MAP}

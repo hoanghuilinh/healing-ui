@@ -5,7 +5,8 @@ import { cn } from "@/registry/healing/lib/utils"
 // Thẻ ngân hàng mẫu (Figma "Credit card mockup" 1291:157837, khung gốc 316 x 190, bo 16). Dựng 4 theme mà section Features
 // dùng: brand-dark, gray-dark (nền chuyển màu 900 sang 700), transparent (kính mờ: nền đen 10%, lớp trắng mờ dần, blur nền
 // 12) và transparent-gradient (kính mờ thêm đốm 4 màu nhoè ở góc trên trái). Chữ luôn trắng như Figma.
-// Logo hãng thẻ của Figma (logo thương hiệu thật) thay bằng hình chip trung tính. Chỉ là hình minh hoạ, đặt trong khung aria-hidden.
+// Logo hãng thẻ của Figma (logo thương hiệu thật) thay bằng hình chip trung tính. Chỉ là hình minh hoạ, đặt trong khung aria-hidden;
+// thẻ giữ chiều trái sang phải ở trang viết từ phải sang trái (dir).
 
 export type CreditCardTheme =
   "brand-dark" | "gray-dark" | "transparent" | "transparent-gradient"
@@ -40,6 +41,7 @@ export function CreditCard({
   return (
     <div
       data-slot="credit-card"
+      dir="ltr"
       className={cn(
         "relative h-[190px] w-[316px] overflow-hidden rounded-2xl text-fg-white ring-1 ring-(--color-white)/30 ring-inset",
         THEMES[theme],

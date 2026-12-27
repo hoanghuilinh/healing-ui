@@ -128,7 +128,7 @@ function SocialProofBadge() {
   return (
     <a
       href="#customers"
-      className="flex w-fit items-center gap-xl rounded-full max-tablet:max-w-full bg-primary-alt py-sm pr-md pl-sm shadow-[inset_0_0_0_1px_var(--color-border-secondary-alt)] forced-colors:border outline-none focus-visible:shadow-focus-ring"
+      className="flex w-fit items-center gap-xl rounded-full max-tablet:max-w-full bg-primary-alt py-sm pe-md ps-sm shadow-[inset_0_0_0_1px_var(--color-border-secondary-alt)] forced-colors:border outline-none focus-visible:shadow-focus-ring"
     >
       <AvatarGroup size="sm" aria-hidden>
         {PEOPLE.map((p) => (
@@ -140,7 +140,7 @@ function SocialProofBadge() {
       <span aria-hidden className="h-4 w-px bg-(--color-border-primary)" />
       <span className="flex items-center gap-sm text-sm font-medium text-primary tablet:whitespace-nowrap">
         Join 2,000+ companies
-        <ChevronRightIcon aria-hidden className="size-4 shrink-0 text-fg-quaternary" />
+        <ChevronRightIcon aria-hidden className="size-4 shrink-0 text-fg-quaternary rtl:-scale-x-100" />
       </span>
     </a>
   )

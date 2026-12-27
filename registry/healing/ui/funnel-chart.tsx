@@ -1,5 +1,6 @@
 import * as React from "react"
 
+import { asWritten } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 import {
   ChartDataTable,
@@ -103,7 +104,7 @@ function FunnelChart({
             )}
           >
             <span className="min-w-0 text-sm leading-5 font-medium text-secondary">
-              {step.label}
+              {asWritten(step.label)}
             </span>
             <div
               className={cn(

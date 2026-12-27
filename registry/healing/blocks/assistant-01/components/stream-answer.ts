@@ -1,8 +1,7 @@
-// Câu trả lời mẫu, đến từng từ một. Thay bằng lời gọi tới máy chủ của bạn (fetch rồi đọc dần response.body), giữ nguyên signal
-// để nút Dừng hoạt động.
-
 export type SampleAnswers = readonly (readonly [RegExp, string])[]
 
+// Câu trả lời mẫu, đến từng từ một. Thay bằng lời gọi tới máy chủ của bạn (fetch rồi đọc dần response.body), giữ nguyên signal
+// để nút Dừng hoạt động.
 const ANSWERS: SampleAnswers = [
   [
     /\bwrite\b/i,

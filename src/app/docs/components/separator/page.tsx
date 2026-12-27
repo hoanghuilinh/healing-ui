@@ -116,7 +116,7 @@ export default function SeparatorPage() {
               </Separator>
               <Separator>
                 <IconButton size="sm" hierarchy="secondary" icon={<Grid2Icon />} accessibleLabel="Grid view" />
-                <IconButton size="sm" hierarchy="secondary" icon={<BulletListIcon />} accessibleLabel="List view" />
+                <IconButton size="sm" hierarchy="secondary" icon={<BulletListIcon className="rtl:-scale-x-100" />} accessibleLabel="List view" />
               </Separator>
             </div>
           </Section>

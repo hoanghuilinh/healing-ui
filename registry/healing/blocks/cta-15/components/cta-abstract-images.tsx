@@ -8,14 +8,15 @@ import { Button } from "@/registry/healing/ui/button"
 // cụm 5 ảnh đặt tự do 588x496. Mobile: tiêu đề Display sm, mô tả Text lg cách 16, nút xếp dọc tràn rộng (nút chính lên trên) cách 32;
 // cách 64 là cụm ảnh 361x488 căn giữa, có ảnh tràn ra ngoài khung (section cắt phần tràn). Ảnh là ô nền bg-tertiary, chỉ để trang trí
 // (aria-hidden); thay bằng ảnh thật. theme brand: nền bg-brand-section, chữ on-brand.
+// Cắt bằng overflow-clip: với overflow-hidden, đổi chiều chữ lúc trang đang mở thì Chrome vẽ cả section lệch sang bên.
 
 // Vị trí 5 ảnh của cụm (Figma Contents, mobile 361x488, desktop 588x496): trái, trên, rộng, cao.
 const COLLAGE = [
-  "left-[184px] top-0 h-[240px] w-[160px] desktop:left-[302px]",
-  "left-[268px] top-[248px] h-[128px] w-[192px] desktop:left-[390px] desktop:top-[256px]",
-  "-left-[100px] top-[248px] h-[128px] w-[192px] desktop:left-[6px] desktop:top-[256px]",
-  "left-[100px] top-[248px] h-[240px] w-[160px] desktop:left-[214px] desktop:top-[256px]",
-  "left-[16px] top-[80px] h-[160px] w-[160px] desktop:left-[126px]",
+  "start-[184px] top-0 h-[240px] w-[160px] desktop:start-[302px]",
+  "start-[268px] top-[248px] h-[128px] w-[192px] desktop:start-[390px] desktop:top-[256px]",
+  "-start-[100px] top-[248px] h-[128px] w-[192px] desktop:start-[6px] desktop:top-[256px]",
+  "start-[100px] top-[248px] h-[240px] w-[160px] desktop:start-[214px] desktop:top-[256px]",
+  "start-[16px] top-[80px] h-[160px] w-[160px] desktop:start-[126px]",
 ]
 
 type CtaAbstractImagesProps = Omit<
@@ -52,7 +53,7 @@ export function CtaAbstractImages({
       data-theme={theme}
       data-slot="cta-abstract-images"
       className={cn(
-        "overflow-hidden py-8xl tablet:py-10xl",
+        "overflow-clip py-8xl tablet:py-10xl",
         brand ? "bg-brand-section" : "bg-primary",
         className
       )}

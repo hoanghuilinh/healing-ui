@@ -37,7 +37,7 @@ function SkipLink({ className, href = "#main", children, onClick, ...props }: Sk
       className={cn(
         // Ẩn như sr-only tới khi focus (Figma state=default chỉ để đặt vị trí).
         "sr-only focus:not-sr-only",
-        "focus:fixed focus:top-xl focus:left-xl focus:z-[100] focus:inline-flex",
+        "focus:fixed focus:top-xl focus:start-xl focus:z-[100] focus:inline-flex",
         // Viền 1 px nằm ngoài padding như Figma (cao 38).
         "focus:rounded-md focus:bg-primary focus:px-xl focus:py-md focus:border focus:border-(--color-border-control)",
         "focus:text-sm focus:font-semibold focus:text-primary focus:no-underline focus:shadow-focus-ring focus:outline-none",

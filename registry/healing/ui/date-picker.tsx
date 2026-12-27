@@ -12,7 +12,12 @@ import {
   useMediaQuery,
 } from "@/registry/healing/lib/media-query"
 import { focusIsFree } from "@/registry/healing/lib/tab-stops"
-import { isoDateText, isoRangeText } from "@/registry/healing/lib/time"
+import {
+  dateLocale,
+  isoDateText,
+  isoRangeText,
+  type WeekStart,
+} from "@/registry/healing/lib/time"
 import { ANY_DAY, useToday } from "@/registry/healing/lib/today"
 import { cn } from "@/registry/healing/lib/utils"
 import {
@@ -77,7 +82,11 @@ const TABLET = "(min-width: 768px)"
 /** Giờ chọn được, dạng 24 giờ "HH:mm"; disabled: đã kín, vẫn hiện nhưng không chọn được. */
 type TimeOption = string | { value: string; disabled?: boolean }
 
-type Preset = { label: string; range: (today: Date) => DateRange }
+type Preset = {
+  label: string
+  /** weekStartsOn: ngày đầu tuần của Date picker, cho khoảng tính theo tuần. */
+  range: (today: Date, weekStartsOn?: WeekStart) => DateRange
+}
 
 const LABELS = {
   selectDate: "Select date",
@@ -119,7 +128,8 @@ type PresetKey = Extract<
 
 const addDays = (d: Date, n: number) =>
   new Date(d.getFullYear(), d.getMonth(), d.getDate() + n)
-const startOfWeek = (d: Date) => addDays(d, -((d.getDay() + 6) % 7))
+const startOfWeek = (d: Date, starts: WeekStart = 1) =>
+  addDays(d, -((d.getDay() - starts + 7) % 7))
 
 /** Danh sách mặc định; tên đổi theo LabelsProvider, kể cả khi dùng lại trong presets. */
 const DEFAULT_PRESETS: (Preset & { key: PresetKey })[] = [
@@ -132,14 +142,17 @@ const DEFAULT_PRESETS: (Preset & { key: PresetKey })[] = [
   {
     key: "thisWeek",
     label: LABELS.thisWeek,
-    range: (t) => ({ from: startOfWeek(t), to: addDays(startOfWeek(t), 6) }),
+    range: (t, starts) => ({
+      from: startOfWeek(t, starts),
+      to: addDays(startOfWeek(t, starts), 6),
+    }),
   },
   {
     key: "lastWeek",
     label: LABELS.lastWeek,
-    range: (t) => ({
-      from: addDays(startOfWeek(t), -7),
-      to: addDays(startOfWeek(t), -1),
+    range: (t, starts) => ({
+      from: addDays(startOfWeek(t, starts), -7),
+      to: addDays(startOfWeek(t, starts), -1),
     }),
   },
   {
@@ -211,6 +224,8 @@ type DatePickerBaseProps = {
   dayContent?: (date: Date) => React.ReactNode
   /** Thêm cột số tuần (truyền xuống Calendar). */
   showWeekNumber?: boolean
+  /** Ngày đầu tuần: 1 Thứ hai (mặc định, như Figma) · 0 Chủ nhật · 6 Thứ bảy (truyền xuống Calendar). */
+  weekStartsOn?: WeekStart
   /** Khoảng năm xem và chọn được; mặc định hôm nay trừ 100 tới cộng 10. */
   fromYear?: number
   toYear?: number
@@ -280,6 +295,7 @@ type MonthScrollProps = Pick<
   | "hasEvent"
   | "dayContent"
   | "showWeekNumber"
+  | "weekStartsOn"
   | "today"
   | "locale"
 > & {
@@ -539,6 +555,7 @@ function DatePicker(props: DatePickerProps) {
     hasEvent,
     dayContent,
     showWeekNumber,
+    weekStartsOn,
     fromYear,
     toYear,
     disabled,
@@ -553,7 +570,7 @@ function DatePicker(props: DatePickerProps) {
     ref,
   } = props
   const labels = useLabels("date-picker", LABELS)
-  const locale = useLocale(localeProp)
+  const locale = dateLocale(useLocale(localeProp))
   const range = mode === "range"
   const knownToday = useToday(todayProp)
   // Khung lịch chỉ có sau khi bấm, lúc đó đã biết hôm nay. Chữ trên nút thì có ngay trong HTML từ máy chủ: xét knownToday.
@@ -651,6 +668,7 @@ function DatePicker(props: DatePickerProps) {
     hasEvent,
     dayContent,
     showWeekNumber,
+    weekStartsOn,
     today: todayProp,
     locale,
     fromYear,
@@ -695,7 +713,7 @@ function DatePicker(props: DatePickerProps) {
     range && ownPresets !== false && shownPresets.length ? shownPresets : null
   const presetOf = (v: DateRange) =>
     presets?.find((p) => {
-      const pr = knownToday ? p.range(knownToday) : {}
+      const pr = knownToday ? p.range(knownToday, weekStartsOn) : {}
       return sameDay(pr.from, v.from) && sameDay(pr.to, v.to)
     })
   const activePreset = presetOf(dr)
@@ -704,7 +722,7 @@ function DatePicker(props: DatePickerProps) {
     return own ? labels[own.key] : p.label
   }
   const applyPreset = (p: Preset) => {
-    const pr = p.range(today)
+    const pr = p.range(today, weekStartsOn)
     setDraft(pr)
     // Ngày mới mỗi lần: bấm lại khoảng đang chọn thì sheet cũng cuộn về tháng đó.
     if (pr.from) setMonth(new Date(pr.from))
@@ -895,7 +913,7 @@ function DatePicker(props: DatePickerProps) {
             {/* Hai dòng cao 48 (Figma) trong chân 77: lấn 2 px vào lề trên, dưới. */}
             <div
               aria-live="polite"
-              className="-my-xxs mr-auto flex min-h-12 min-w-0 flex-col justify-center text-sm text-tertiary"
+              className="-my-xxs me-auto flex min-h-12 min-w-0 flex-col justify-center text-sm text-tertiary"
             >
               {dr.from ? (
                 <>
@@ -979,7 +997,7 @@ function DatePicker(props: DatePickerProps) {
             onMonthChange={setMonth}
             className="px-4xl py-3xl"
           />
-          <div className="relative w-50 border-l border-secondary">
+          <div className="relative w-50 border-s border-secondary">
             {/* absolute: chiều cao cột theo lịch, danh sách giờ dài thì cuộn. */}
             <div className="absolute inset-0 flex flex-col">
               <h3
@@ -1005,7 +1023,7 @@ function DatePicker(props: DatePickerProps) {
                     aria-labelledby={timesId}
                     value={time ?? null}
                     onValueChange={(v) => setTime(v as string)}
-                    className="pt-xxs pr-md pb-16 pl-3xl *:gap-sm"
+                    className="ps-3xl pe-md pt-xxs pb-16 *:gap-sm"
                   >
                     {timeOptions.map((t) => (
                       <TimeSlot
@@ -1039,7 +1057,7 @@ function DatePicker(props: DatePickerProps) {
         {presets && wide ? (
           <ul
             aria-label={labels.ranges}
-            className="flex w-38 shrink-0 flex-col gap-xxs border-r border-secondary p-xl"
+            className="flex w-38 shrink-0 flex-col gap-xxs border-e border-secondary p-xl"
           >
             {presets.map((p) => {
               const on = activePreset === p
@@ -1050,7 +1068,7 @@ function DatePicker(props: DatePickerProps) {
                     aria-pressed={on}
                     onClick={() => applyPreset(p)}
                     className={cn(
-                      "flex h-9 w-full cursor-pointer items-center rounded-md px-xl text-left text-sm font-medium text-secondary outline-none",
+                      "flex h-9 w-full cursor-pointer items-center rounded-md px-xl text-start text-sm font-medium text-secondary outline-none",
                       "transition-colors duration-100 hover:bg-primary-hover focus-visible:shadow-focus-ring motion-reduce:transition-none",
                       on && "forced-highlight bg-secondary text-secondary-hover"
                     )}
@@ -1072,7 +1090,7 @@ function DatePicker(props: DatePickerProps) {
               onSelect={setDraft}
               month={month}
               onMonthChange={setMonth}
-              className="gap-0 *:data-[slot=calendar-month]:w-[calc(var(--cell-size)*var(--calendar-columns)+3rem)] *:data-[slot=calendar-month]:px-4xl *:data-[slot=calendar-month]:py-3xl [&>[data-slot=calendar-month]+[data-slot=calendar-month]]:shadow-[inset_1px_0_0_var(--color-border-secondary)] forced-colors:[&>[data-slot=calendar-month]+[data-slot=calendar-month]]:border-l"
+              className="gap-0 *:data-[slot=calendar-month]:w-[calc(var(--cell-size)*var(--calendar-columns)+3rem)] *:data-[slot=calendar-month]:px-4xl *:data-[slot=calendar-month]:py-3xl [&>[data-slot=calendar-month]+[data-slot=calendar-month]]:shadow-[inset_1px_0_0_var(--color-border-secondary)] rtl:[&>[data-slot=calendar-month]+[data-slot=calendar-month]]:shadow-[inset_-1px_0_0_var(--color-border-secondary)] forced-colors:[&>[data-slot=calendar-month]+[data-slot=calendar-month]]:border-s"
             />
           ) : (
             <div className="flex flex-col gap-2xl px-4xl py-3xl">

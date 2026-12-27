@@ -4,7 +4,11 @@ import * as React from "react"
 import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 
-import { InlineText, ONE_LINE, SHARE_ROW } from "@/registry/healing/lib/inline-text"
+import {
+  InlineText,
+  ONE_LINE,
+  SHARE_ROW,
+} from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonRoot, type ButtonRootProps } from "@/registry/healing/ui/button-root"
 
@@ -62,7 +66,7 @@ function ButtonGroup({
 // bề rộng mục như viền trong của Figma (mục chỉ icon rộng đúng 40).
 const DIVIDER: Record<ButtonGroupOrientation, string> = {
   horizontal:
-    "not-last:after:absolute not-last:after:inset-y-0 not-last:after:right-0 not-last:after:w-px not-last:after:bg-(--color-border-primary)",
+    "not-last:after:absolute not-last:after:inset-y-0 not-last:after:end-0 not-last:after:w-px not-last:after:bg-(--color-border-primary)",
   vertical:
     "not-last:after:absolute not-last:after:inset-x-0 not-last:after:bottom-0 not-last:after:h-px not-last:after:bg-(--color-border-primary)",
 }
@@ -74,7 +78,7 @@ const CORNER: Record<ButtonGroupOrientation, string> = {
 const ITEM_SIZE: Record<ButtonGroupSize, string> = {
   sm: "min-h-9 px-xl py-md data-[icon-only]:px-lg",
   // md: icon đứng đầu thì đệm trái 12 (Figma iconPosition=leading), chữ không icon 16.
-  md: "min-h-10 px-2xl py-md data-[icon-only]:px-xl [&:has(>[data-slot=button-group-item-content]>svg:first-child)]:pl-xl",
+  md: "min-h-10 px-2xl py-md data-[icon-only]:px-xl [&:has(>[data-slot=button-group-item-content]>svg:first-child)]:ps-xl",
 }
 
 type ButtonGroupItemProps = ButtonRootProps & {

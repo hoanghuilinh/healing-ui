@@ -56,7 +56,7 @@ const PROPS_NOTIFICATION = [
   ["closable, duration, id", "như toast(); có hành động hoặc tiến độ thì không tự ẩn", "true, 5000"],
 ] as const
 const PROPS_TOASTER = [
-  ["position", "top-left · top-center · top-right · bottom-left · bottom-center · bottom-right", "bottom-right"],
+  ["position", "top-left · top-center · top-right · bottom-left · bottom-center · bottom-right; góc thật của màn hình", "cuối dòng: bottom-right, ở trang viết từ phải sang trái là bottom-left"],
   ["gap, visibleToasts, hotkey", "như sonner", "8, 3, Alt+T"],
   ["ref", "vùng thông báo (thẻ section)", ""],
   ["offset, mobileOffset", "cách mép màn hình như sonner; mặc định tính từ mép trên của vùng an toàn trên iPhone hoặc của thanh ở đáy (--toast-inset-bottom)", "24, 16"],

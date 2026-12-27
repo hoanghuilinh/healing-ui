@@ -31,16 +31,25 @@ export function LeadCell({ media, title, description, href }: LeadCellProps) {
           <a
             href={href}
             title={title}
+            dir="auto"
             className="max-w-full truncate rounded-xs font-medium outline-none hover:underline focus-visible:shadow-focus-ring"
           >
             {title}
           </a>
         ) : (
-          <span title={title} className="max-w-full truncate font-medium">
+          <span
+            title={title}
+            dir="auto"
+            className="max-w-full truncate font-medium"
+          >
             {title}
           </span>
         )}
-        <span title={description} className="max-w-full truncate text-tertiary">
+        <span
+          title={description}
+          dir="auto"
+          className="max-w-full truncate text-tertiary"
+        >
           {description}
         </span>
       </span>

@@ -52,7 +52,7 @@ const POSTS: BlogPost[] = [
 
 function ReadTimeBadge({ post }: { post: BlogPost }) {
   return (
-    <p className="inline-flex h-7 w-fit items-center gap-md rounded-full bg-utility-brand-50 py-xs pr-xl pl-xs text-xs font-medium text-utility-brand-700 inset-ring inset-ring-utility-brand-200">
+    <p className="inline-flex h-7 w-fit items-center gap-md rounded-full bg-utility-brand-50 py-xs ps-xs pe-xl text-xs font-medium text-utility-brand-700 inset-ring inset-ring-utility-brand-200">
       <Badge type="outline-pill" size="sm" color="brand">
         {post.category}
       </Badge>
@@ -74,7 +74,7 @@ function PostTitle({ post }: { post: BlogPost }) {
         </a>
         <ArrowUpRightIcon
           aria-hidden="true"
-          className="mt-xs size-5 shrink-0 text-fg-quaternary group-hover/post:text-fg-quaternary-hover"
+          className="mt-xs size-5 shrink-0 text-fg-quaternary group-hover/post:text-fg-quaternary-hover rtl:-scale-x-100"
         />
       </h3>
       <p className="line-clamp-2 text-md text-tertiary desktop:line-clamp-3">

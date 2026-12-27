@@ -223,7 +223,7 @@ function ArticleQuote({
             : "gap-4xl py-md tablet:gap-5xl",
           !center &&
             bar &&
-            "border-l-2 border-(--color-fg-brand-primary-alt) pl-2xl tablet:pl-3xl"
+            "border-s-2 border-(--color-fg-brand-primary-alt) ps-2xl tablet:ps-3xl"
         )}
       >
         <blockquote className="text-display-xs font-medium text-primary italic">
@@ -584,14 +584,18 @@ export function BlogPostFeatured({
             aria-hidden="true"
             className="relative h-[400px] bg-tertiary desktop:h-[720px] desktop:w-[512px] desktop:shrink-0"
           >
-            <svg
-              viewBox="0 0 201.9 141.289"
-              preserveAspectRatio="none"
-              focusable="false"
-              className="pointer-events-none absolute top-[762px] left-[-42px] hidden h-[199px] w-[287px] origin-top-left -rotate-[141deg] text-fg-primary desktop:block"
-            >
-              <path d={ARROW} fill="currentColor" />
-            </svg>
+            <div className="pointer-events-none absolute inset-0 hidden desktop:block rtl:-scale-x-100">
+              <svg
+                viewBox="0 0 201.9 141.289"
+                preserveAspectRatio="none"
+                focusable="false"
+                // Trái là trái thật của hình: cả lớp đã lật một lần ở khung ngoài.
+                style={{ left: -42 }}
+                className="absolute top-[762px] h-[199px] w-[287px] origin-[0_0] -rotate-[141deg] text-fg-primary"
+              >
+                <path d={ARROW} fill="currentColor" />
+              </svg>
+            </div>
           </div>
         </div>
       </header>

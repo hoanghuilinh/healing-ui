@@ -28,3 +28,4 @@ Claude tự duyệt theo A13. Ô đổi từ nút sang ô gõ (mẫu Date Picker
 - Câu lỗi đặt bằng `setCustomValidity`: form của trình duyệt tự chặn, `FieldError` không cần children vẫn hiện đúng câu.
 - `name` ở Field hay ở ô đều gửi "09:30" (25/12/2026; trước đó `name` ở Field gửi chữ đang hiện, đổi theo ngôn ngữ).
 - Bấm nhãn chỉ đưa con trỏ vào ô, không mở menu (như ô chọn của trình duyệt).
+- Gõ chữ số tiếng Ả Rập, Ba Tư, toàn khổ đều đọc được, cả khi gõ trong danh sách giờ phút (27/12/2026).

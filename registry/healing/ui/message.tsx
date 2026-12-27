@@ -9,6 +9,7 @@ import {
 } from "@healing-icons/react"
 import { MediaPauseIcon, MediaPlayIcon } from "@healing-icons/react/fill"
 
+import { InlineText, OWN_NAME } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { toolbarKeys } from "@/registry/healing/lib/tab-stops"
 import { cn } from "@/registry/healing/lib/utils"
@@ -164,7 +165,11 @@ function Message({
         >
           <span
             id={nameId}
-            className="min-w-0 flex-1 truncate text-sm font-medium text-secondary"
+            dir="auto"
+            className={cn(
+              OWN_NAME,
+              "min-w-0 flex-1 text-sm font-medium text-secondary"
+            )}
           >
             {name}
           </span>
@@ -189,7 +194,7 @@ function Message({
               data-slot="message-body"
               role="status"
               aria-label={labels.typing}
-              className="flex items-center gap-xs rounded-md rounded-tl-none bg-secondary p-lg inset-ring inset-ring-(--color-border-secondary)"
+              className="flex items-center gap-xs rounded-md rounded-ss-none bg-secondary p-lg inset-ring inset-ring-(--color-border-secondary)"
             >
               {[
                 ["bg-fg-tertiary", "items-end"],
@@ -215,7 +220,7 @@ function Message({
                 type !== "video" &&
                   type !== "image" && [
                     "rounded-md inset-ring inset-ring-(--color-border-secondary)",
-                    sent ? "rounded-tr-none" : "rounded-tl-none",
+                    sent ? "rounded-se-none" : "rounded-ss-none",
                     type === "message" ? "px-xl py-md" : "p-xl",
                     type === "file" || type === "audio" || sent
                       ? "bg-primary"
@@ -223,14 +228,14 @@ function Message({
                   ]
               )}
             >
-              {children}
+              <InlineText dir="auto">{children}</InlineText>
             </div>
           )}
           {hasActions ? (
             <div
               data-slot="message-actions-anchor"
               className={cn(
-                "absolute right-md -bottom-3xl z-10 transition-opacity duration-100 motion-reduce:transition-none",
+                "absolute end-md -bottom-3xl z-10 transition-opacity duration-100 motion-reduce:transition-none",
                 // Đang ẩn thì không bắt cú bấm, cú chạm dành cho tin ngay dưới.
                 "pointer-events-none opacity-0",
                 "group-hover/message:pointer-events-auto group-hover/message:opacity-100",
@@ -260,6 +265,7 @@ function Message({
 /** Trích tin được trả lời trong khung (Figma type message-reply): viền trái 3 px border-brand, Text sm, text-tertiary; nền ngược với khung (tin nhận bg-primary, tin gửi bg-secondary). */
 function MessageReply({
   className,
+  children,
   ...props
 }: React.ComponentProps<"blockquote">) {
   return (
@@ -267,11 +273,16 @@ function MessageReply({
       data-slot="message-reply"
       className={cn(
         "w-full rounded-md bg-primary px-xl py-md text-sm text-tertiary forced-edge group-data-sent/message:bg-secondary",
-        "shadow-[inset_3px_0_0_var(--color-border-brand),inset_0_0_0_1px_var(--color-border-secondary)] forced-colors:border forced-colors:border-l-3 forced-colors:border-l-[Highlight]",
+        "shadow-[inset_3px_0_0_var(--color-border-brand),inset_0_0_0_1px_var(--color-border-secondary)] forced-colors:border forced-colors:border-s-3 forced-colors:border-s-[Highlight]",
+        "rtl:shadow-[inset_-3px_0_0_var(--color-border-brand),inset_0_0_0_1px_var(--color-border-secondary)]",
         className
       )}
       {...props}
-    />
+    >
+      <InlineText dir="auto" className="block">
+        {children}
+      </InlineText>
+    </blockquote>
   )
 }
 
@@ -370,7 +381,9 @@ function MessageFile({
         {icon}
       </span>
       <span className="flex min-w-0 flex-1 flex-col text-sm">
-        <span className="truncate font-medium text-secondary">{fileName}</span>
+        <span dir="auto" className={cn(OWN_NAME, "font-medium text-secondary")}>
+          {fileName}
+        </span>
         {fileSize != null ? (
           <span className="text-tertiary">{fileSize}</span>
         ) : null}
@@ -409,6 +422,8 @@ function MessageAudio({
   return (
     <div
       data-slot="message-audio"
+      // Như Audio player: âm thanh chạy từ trái sang phải ở mọi ngôn ngữ.
+      dir="ltr"
       className={cn("flex items-center gap-md", className)}
       {...props}
     >
@@ -472,7 +487,13 @@ function MessageImage({
       </div>
       {fileName != null ? (
         <figcaption className="flex min-w-0 items-center gap-xs text-sm">
-          <span className="min-w-0 flex-1 truncate font-medium text-secondary">
+          <span
+            dir="auto"
+            className={cn(
+              OWN_NAME,
+              "min-w-0 flex-1 font-medium text-secondary"
+            )}
+          >
             {fileName}
           </span>
           {fileSize != null ? (
@@ -521,7 +542,7 @@ function MessageLinkCard({
     <div
       data-slot="message-link-card"
       className={cn(
-        "flex w-full gap-sm rounded-md bg-primary py-md pr-xl pl-md text-sm inset-ring inset-ring-(--color-border-secondary)",
+        "flex w-full gap-sm rounded-md bg-primary py-md ps-md pe-xl text-sm inset-ring inset-ring-(--color-border-secondary)",
         className
       )}
       {...props}
@@ -533,9 +554,13 @@ function MessageLinkCard({
         <LinkIcon />
       </span>
       <span className="flex min-w-0 flex-1 flex-col">
-        <span className="truncate font-medium text-secondary">{title}</span>
+        <span dir="auto" className={cn(OWN_NAME, "font-medium text-secondary")}>
+          {title}
+        </span>
         {description != null ? (
-          <span className="truncate text-tertiary">{description}</span>
+          <span dir="auto" className={cn(OWN_NAME, "text-tertiary")}>
+            {description}
+          </span>
         ) : null}
       </span>
     </div>

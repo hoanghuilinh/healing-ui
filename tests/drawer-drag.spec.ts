@@ -42,7 +42,7 @@ const ITEMS: Item[] = [
     (d) =>
       d
         .locator("[data-slot=list-item-row]")
-        .evaluate((el: HTMLElement) => el.style.transform),
+        .evaluate((el) => getComputedStyle(el).translate),
   ],
   [
     "Khung đổi cỡ",

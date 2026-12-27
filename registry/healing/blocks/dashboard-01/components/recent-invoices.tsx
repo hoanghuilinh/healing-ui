@@ -138,7 +138,7 @@ function InvoiceTable({ className }: { className?: string }) {
             <TableHead className="w-44">Date</TableHead>
             <TableHead className="w-44">Status</TableHead>
             <TableHead>Customer</TableHead>
-            <TableHead className="w-55 text-right">Amount</TableHead>
+            <TableHead className="w-55 text-end">Amount</TableHead>
             <TableHead className="w-20">
               <span className="sr-only">Actions</span>
             </TableHead>
@@ -178,7 +178,7 @@ function InvoiceTable({ className }: { className?: string }) {
                     </span>
                   </span>
                 </TableCell>
-                <TableCell className="text-right text-tertiary tabular-nums">
+                <TableCell className="text-end text-tertiary tabular-nums">
                   {money.format(invoice.amount)}
                 </TableCell>
                 <TableCell>
@@ -261,7 +261,7 @@ function InvoiceList({ className }: { className?: string }) {
             </ListItemContent>
             <ListItemValue>{money.format(invoice.amount)}</ListItemValue>
             <ListItemActions>
-              <ChevronRightIcon aria-hidden />
+              <ChevronRightIcon className="rtl:-scale-x-100" aria-hidden />
             </ListItemActions>
           </ListItem>
         ))}
@@ -270,7 +270,7 @@ function InvoiceList({ className }: { className?: string }) {
             <ListItemTitle>View all invoices</ListItemTitle>
           </ListItemContent>
           <ListItemActions>
-            <ChevronRightIcon aria-hidden />
+            <ChevronRightIcon className="rtl:-scale-x-100" aria-hidden />
           </ListItemActions>
         </ListItem>
       </List>

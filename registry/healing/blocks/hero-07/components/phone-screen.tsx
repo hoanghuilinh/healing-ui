@@ -13,7 +13,10 @@ export function PhoneScreen({ className }: { className?: string }) {
         className
       )}
     >
-      <div className="h-full rounded-[21px] bg-primary p-[3px] shadow-[inset_0_0_4px_var(--color-alpha-black-10)]">
+      <div
+        dir="ltr"
+        className="h-full rounded-[21px] bg-primary p-[3px] shadow-[inset_0_0_4px_var(--color-alpha-black-10)]"
+      >
         <div className="h-full overflow-hidden rounded-[18px] bg-primary ring-2 ring-utility-neutral-200">
           <MockupDashboard />
         </div>

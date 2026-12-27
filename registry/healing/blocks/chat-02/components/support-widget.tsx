@@ -76,7 +76,7 @@ export function SupportWidget({
   }
 
   return (
-    <div className="fixed right-2xl bottom-2xl z-40 tablet:right-4xl tablet:bottom-4xl">
+    <div className="fixed end-2xl bottom-2xl z-40 tablet:end-4xl tablet:bottom-4xl">
       <Popover
         open={open}
         onOpenChange={(next, details) => {
@@ -213,7 +213,7 @@ export function SupportWidget({
               type="submit"
               size="lg"
               hierarchy="secondary"
-              icon={<PaperPlaneIcon />}
+              icon={<PaperPlaneIcon className="rtl:-scale-x-100" />}
               accessibleLabel="Send message"
               disabled={!text.trim()}
             />
@@ -225,7 +225,7 @@ export function SupportWidget({
           aria-hidden
           count={unread}
           ring
-          className="pointer-events-none absolute -top-xs -right-xs"
+          className="pointer-events-none absolute -end-xs -top-xs"
         />
       ) : null}
       <span role="status" className="sr-only">

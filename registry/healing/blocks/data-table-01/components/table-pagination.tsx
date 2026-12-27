@@ -5,6 +5,7 @@ import { ChevronLeftIcon, ChevronRightIcon } from "@healing-icons/react"
 
 import { pageLinks } from "@/registry/healing/blocks/data-table-01/components/page-links"
 import type { DataTableState } from "@/registry/healing/blocks/data-table-01/components/use-data-table"
+import { plainDigits } from "@/registry/healing/lib/digits"
 import { Input } from "@/registry/healing/ui/input"
 import {
   Pagination,
@@ -31,6 +32,8 @@ import { Separator } from "@/registry/healing/ui/separator"
 // vào menu ba chấm (TableMenu).
 
 export const PAGE_SIZES = [10, 20, 50]
+
+const onlyDigits = (typed: string) => plainDigits(typed).replace(/\D/g, "")
 
 type TablePaginationProps<Row> = {
   table: DataTableState<Row>
@@ -106,11 +109,11 @@ export function TablePagination<Row>({
         <Separator orientation="vertical" className="h-4 self-center" />
         <RowsPerPage table={table} />
       </div>
-      <div className="flex gap-md tablet:ml-auto">
+      <div className="flex gap-md tablet:ms-auto">
         <PaginationFirst disabled={first} onClick={() => setPage(1)} />
         <PaginationPrevious
           variant="icon"
-          icon={<ChevronLeftIcon />}
+          icon={<ChevronLeftIcon className="rtl:-scale-x-100" />}
           disabled={first}
           onClick={back}
         />
@@ -121,7 +124,7 @@ export function TablePagination<Row>({
       <div className="flex gap-md">
         <PaginationNext
           variant="icon"
-          icon={<ChevronRightIcon />}
+          icon={<ChevronRightIcon className="rtl:-scale-x-100" />}
           disabled={last}
           onClick={next}
         />
@@ -172,7 +175,8 @@ function PageInput({
 }) {
   const [draft, setDraft] = React.useState<string | null>(null)
   function commit() {
-    if (draft) onPageChange(Math.min(pages, Math.max(1, Number(draft))))
+    const typed = onlyDigits(draft ?? "")
+    if (typed) onPageChange(Math.min(pages, Math.max(1, Number(typed))))
     setDraft(null)
   }
   return (
@@ -182,7 +186,11 @@ function PageInput({
       autoComplete="off"
       aria-label="Page number"
       value={draft ?? page}
-      onValueChange={(value) => setDraft(value.replace(/\D/g, ""))}
+      onValueChange={(value, { event }) => {
+        // Bộ gõ (tiếng Nhật) đang ghép chữ thì để nguyên, rời ô mới lọc.
+        const composing = "isComposing" in event && event.isComposing
+        setDraft(composing ? value : onlyDigits(value))
+      }}
       onFocus={(event) => event.target.select()}
       onBlur={commit}
       onKeyDown={(event) => {
