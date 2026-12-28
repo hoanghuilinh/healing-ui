@@ -65,7 +65,7 @@ for (const name of ["button", "content-label"])
     const sentence = "Xuất báo cáo doanh thu theo khu vực và tháng"
     await open(page, "/review/long-text", 1360)
     const frame = page.locator(`[data-case="sentence/${name}"] [data-frame]`)
-    const label = frame.getByText(sentence)
+    const label = frame.getByText(sentence).first()
     const told = frame.locator("[title]")
     await label.hover()
     await expect(told).toHaveAttribute("title", sentence)
@@ -97,7 +97,7 @@ test("thông báo tự ẩn, banner nhỏ trên điện thoại: câu dài mấy
     let most = 0
     for (
       let box: Element | null = el;
-      box && !box.matches("[data-frame], main");
+      box && !box.matches("[data-frame], [data-demo]");
       box = box.parentElement
     )
       if (getComputedStyle(box).display !== "inline")
@@ -116,6 +116,7 @@ test("thông báo tự ẩn, banner nhỏ trên điện thoại: câu dài mấy
   }
   await open(page, "/docs/components/alert", 390)
   const banner = page.locator("[data-layout=banner][data-size=sm]").first()
+  await banner.evaluate((el) => el.parentElement!.setAttribute("data-demo", ""))
   const title = banner.locator("[data-slot=alert-title]")
   expect(await title.evaluate(hidden)).toBeLessThanOrEqual(1)
 })
