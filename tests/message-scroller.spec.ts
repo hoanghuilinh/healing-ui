@@ -154,26 +154,31 @@ test("message scroller: tin vừa gửi đi một mạch lên chỗ của nó, k
         button.scrollIntoView({ behavior: "instant", block: "end" })
         for (let i = 0; i < frames; i++) await painted()
         ;(button as HTMLButtonElement).click()
-        const tops: number[] = []
+        const seen: [top: number, at: number][] = []
         const start = performance.now()
         while (performance.now() - start < 1000) {
           await painted()
           const row = view.querySelector('[data-message-id="m9"]')
           if (row)
-            tops.push(
+            seen.push([
               Math.round(
                 row.getBoundingClientRect().top -
                   view.getBoundingClientRect().top
-              )
-            )
+              ),
+              performance.now(),
+            ])
         }
-        return tops
+        return seen
       }, frames)
-    const path = `sau ${frames} khung hình: ${seen}`
-    expect(seen.at(-1), path).toBe(64)
-    expect(new Set(seen).size, path).toBeGreaterThan(6)
-    for (const [i, top] of seen.slice(1).entries())
-      expect(top, path).toBeLessThanOrEqual(seen[i]!)
+    const tops = seen.map(([top]) => top)
+    const path = `sau ${frames} khung hình: ${tops}`
+    expect(tops.at(-1), path).toBe(64)
+    // Lướt mất khoảng 300 ms, nhảy thì chỉ một khung hình. Đo thời gian, không đếm vị trí: máy bận vẽ thưa.
+    const left = seen[tops.lastIndexOf(tops[0]!)]![1]
+    const there = seen[tops.indexOf(64)]![1]
+    expect(there - left, path).toBeGreaterThan(150)
+    for (const [i, top] of tops.slice(1).entries())
+      expect(top, path).toBeLessThanOrEqual(tops[i]!)
   }
 })
 
