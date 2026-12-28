@@ -15,6 +15,7 @@ import ClosedCaptionsOutlineIcon from "@healing-icons/react/outline/closed-capti
 import { localeDigits, localePercent, withLocaleDigits } from "@/registry/healing/lib/digits"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
+import { watchSize } from "@/registry/healing/lib/watch-size"
 import { buttonVariants } from "@/registry/healing/ui/button-variants"
 import { Slider } from "@/registry/healing/ui/slider"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/registry/healing/ui/tooltip"
@@ -489,10 +490,10 @@ function VideoPlayer({
     }
     readCaptions()
     const events = ["addtrack", "removetrack", "change"] as const
-    for (const type of events) v.textTracks?.addEventListener(type, readCaptions)
+    for (const type of events) v.textTracks?.addEventListener?.(type, readCaptions)
     return () => {
       document.removeEventListener("fullscreenchange", readScreen)
-      for (const type of events) v.textTracks?.removeEventListener(type, readCaptions)
+      for (const type of events) v.textTracks?.removeEventListener?.(type, readCaptions)
       for (const track of captionTracks(v)) track.removeEventListener("cuechange", readCues)
       window.clearTimeout(idleTimer.current)
     }
@@ -516,14 +517,12 @@ function VideoPlayer({
           for (const cue of Array.from(track.cues ?? []))
             placeCue(cue as VTTCue, covered ? (lift / v.clientHeight) * 100 : undefined)
     }
-    // Chạy ngay một lượt khi bắt đầu theo dõi.
-    const resize = new ResizeObserver(place)
-    resize.observe(v)
+    const stop = watchSize(place, [v])
     // Phụ đề phát theo luồng: câu mới thêm chưa có chỗ.
     const tracks = captionTracks(v)
     for (const track of tracks) track.addEventListener("cuechange", place)
     return () => {
-      resize.disconnect()
+      stop()
       for (const track of tracks) track.removeEventListener("cuechange", place)
     }
   }, [captions, idle, bar, showActionsBar])

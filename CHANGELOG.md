@@ -22,6 +22,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
   - Danh sách trong khung nổi, trên Safari: xoá tới dòng cuối bằng bàn phím thì khung vẫn mở, không tự đóng (`@healing/tab-stops`).
 - **Menu**, **Select**, **Combobox** có `modal`: nút mở có vùng bấm phủ cả thẻ (`after:absolute after:inset-0`) thì nhấn chỗ nào trên thẻ danh sách cũng mở và ở lại. Trước đây nhấn xa nút thì danh sách vừa hiện đã đóng, ở mọi trình duyệt. Gặp ở thẻ tài khoản của các block `sidebar-01` đến `sidebar-06`, `app-header-01`, `app-header-02`, `app-header-04`: bấm vào ảnh thì menu chớp rồi tắt.
 - **Message scroller** trên Chrome, Edge: khung chat nằm dở ở mép trên cửa sổ không còn đẩy cả trang đi vài trăm px khi tin bên trong đổi chiều cao, hay khi bấm nút đi tới đầu, tới một tin.
+- **Test đơn vị**: mọi component hiện được trong jsdom và happy-dom. Trước đây Tabs, Drawer, Calendar, Resizable, Message scroller và vài component khác dừng ngay với lỗi như "ResizeObserver is not defined". Cách thiết lập Vitest, Jest: trang Installation, mục Test đơn vị.
 
 ## 27/12/2026
 

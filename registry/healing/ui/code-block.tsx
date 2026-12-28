@@ -8,6 +8,7 @@ import CopyIcon from "@healing-icons/react/outline/copy"
 import { InlineText } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
+import { watchSize } from "@/registry/healing/lib/watch-size"
 import { Button } from "@/registry/healing/ui/button"
 import { IconButton } from "@/registry/healing/ui/icon-button"
 
@@ -373,9 +374,7 @@ function CodeBlock({
   React.useEffect(() => {
     const el = codeRef.current
     if (!collapsible || !el) return
-    const observer = new ResizeObserver(() => setMeasured(el.offsetHeight))
-    observer.observe(el)
-    return () => observer.disconnect()
+    return watchSize(() => setMeasured(el.offsetHeight), [el])
   }, [collapsible])
   const rows = plain.reduce(
     (sum, line) => sum + (wrap ? Math.ceil(line.length / 80) || 1 : 1),

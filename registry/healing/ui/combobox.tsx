@@ -244,7 +244,7 @@ const SEARCH: Record<ComboboxSize, string> = {
 function namePopup(node: HTMLElement | null) {
   const popup = node?.closest("[data-slot=combobox-content]")
   if (!popup?.id || popup.hasAttribute("aria-label") || popup.hasAttribute("aria-labelledby")) return
-  const trigger = popup.ownerDocument.querySelector(`[aria-controls="${CSS.escape(popup.id)}"]`)
+  const trigger = popup.ownerDocument.querySelector(`[aria-controls=${JSON.stringify(popup.id)}]`)
   for (const name of ["aria-labelledby", "aria-label"]) {
     const value = trigger?.getAttribute(name)
     if (value) return popup.setAttribute(name, value)

@@ -186,8 +186,18 @@ export const RULES: Rule[] = [
     name: "Giữ con trỏ tự viết (dùng holdPointer của lib/hold-pointer)",
     roots: ["registry/healing", "src"],
     ext: /\.tsx?$/,
-    pattern: /\bsetPointerCapture\b/,
-    except: ["registry/healing/lib/hold-pointer.ts", "registry/healing/lib/tree-drag.ts", "registry/healing/ui/list.tsx"],
+    pattern: /\bsetPointerCapture(?:\?\.)?\(/,
+    except: ["registry/healing/lib/hold-pointer.ts"],
+  },
+  {
+    // jsdom, happy-dom (test đơn vị của nơi dùng) thiếu những hàm này: gọi thẳng thì test của họ hỏng ngay khi component hiện ra (28/12/2026).
+    // Ngoại lệ field-sizing: chỉ chạy khi có document.fonts, tức là có dàn trang thật.
+    name: "Gọi thẳng hàm mà jsdom không có (dùng watchSize, capturePointer, matchesMedia của lib, hoặc ?.( )",
+    roots: ["registry/healing"],
+    ext: /\.tsx?$/,
+    pattern:
+      /\bnew (?:Resize|Intersection)Observer\(|\bCSS\.escape\(|\bmatchMedia\(|(?<!\bwindow|\bcommands)\.(?:scrollIntoView|scrollTo|scrollBy|animate|getAnimations|hasPointerCapture|releasePointerCapture|elements?FromPoint)\(/,
+    except: ["registry/healing/lib/watch-size.ts", "registry/healing/lib/field-sizing.ts"],
   },
   {
     // Base UI bỏ qua con trỏ số 0 nên trên Firefox thanh không giữ con trỏ: kéo ngang qua iframe thì giá trị đứng lại (27/12/2026).

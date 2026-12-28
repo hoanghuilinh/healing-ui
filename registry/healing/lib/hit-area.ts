@@ -13,7 +13,6 @@ export function releasedOnTrigger(details: { reason: string; event: Event }) {
   const { reason, event } = details
   if (reason !== "cancel-open" || !(event instanceof MouseEvent)) return false
   // Lớp chặn trang của Base UI nằm trên cùng, nên hỏi mọi phần tử dưới con trỏ.
-  return document
-    .elementsFromPoint(event.clientX, event.clientY)
-    .some((el) => el.closest(OPEN_TRIGGER))
+  const under = document.elementsFromPoint?.(event.clientX, event.clientY)
+  return Boolean(under?.some((el) => el.closest(OPEN_TRIGGER)))
 }

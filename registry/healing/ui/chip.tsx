@@ -187,7 +187,7 @@ function reveal(row: HTMLElement, chip: Element | null, behavior: ScrollBehavior
   const c = chip.getBoundingClientRect()
   const pad = parseFloat(getComputedStyle(row).paddingLeft)
   if (c.left < r.left + pad || c.right > r.right - pad)
-    row.scrollBy({ left: c.left + c.width / 2 - r.left - r.width / 2, behavior })
+    row.scrollBy?.({ left: c.left + c.width / 2 - r.left - r.width / 2, behavior })
 }
 
 /**

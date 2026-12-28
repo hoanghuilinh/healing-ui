@@ -474,7 +474,7 @@ function SingleSheet({
     turn.current.height = undefined
     el.querySelector<HTMLElement>(`[data-period=${period}]`)?.focus()
     if (reducedMotion()) return
-    el.animate(
+    el.animate?.(
       [{ flexBasis: `${height}px` }, { flexBasis: `${el.offsetHeight}px` }],
       { duration: 300, easing: "cubic-bezier(0.32, 0.72, 0, 1)" }
     )
@@ -1035,7 +1035,7 @@ function DatePicker(props: DatePickerProps) {
                         ref={
                           t.value === time
                             ? (el: HTMLElement | null) =>
-                                el?.scrollIntoView({ block: "nearest" })
+                                el?.scrollIntoView?.({ block: "nearest" })
                             : undefined
                         }
                       >

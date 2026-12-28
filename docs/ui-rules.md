@@ -337,3 +337,12 @@ Test:
 - Vòng lặp dài qua nhiều trang, nhiều block, nhiều ô nhập thì tách thành mỗi thứ một ca: chạy song song được, đỏ là biết ngay ở đâu. WebKit, Firefox trên CI chậm hơn Chrome hai, ba lần nên mỗi ca có 60 giây thay vì 30.
 - Kỳ vọng chỉ khác nhau theo trình duyệt khi đã đo và nhìn hình ở trình duyệt đó. Dung sai lấy từ số đo, không đoán. Không so nguyên văn chữ CSS đọc lại từ trình duyệt: mỗi nơi in một kiểu (tên font có hoặc không có dấu nháy, `U+0-FF` hay `u+0-ff`).
 - Lỗi đã sửa thì giữ bằng test chạy được cả trong Chromium: `tests/firefox-mouse` cho chuột mang số 0, `tests/safari-engine` bật nhánh Safari trên máy Mac của Base UI (WebKit ở CI chạy trên Linux nên không tự vào nhánh đó).
+
+## B24. Component chạy được trong test đơn vị (28/12/2026, Claude tự duyệt theo A13)
+
+Người dùng thư viện viết test bằng Vitest, Jest: component chạy trong jsdom, happy-dom, nơi không có dàn trang và thiếu nhiều hàm của trình duyệt. Thiếu hàm thì component mất phần đó, không được dừng.
+
+- Theo dõi cỡ: `watchSize(đọc, phần tử)` của `lib/watch-size`, không tự `new ResizeObserver(…)`. Giữ con trỏ: `holdPointer`, `capturePointer` của `lib/hold-pointer`. Hỏi màn hình: `matchesMedia`, `useMediaQuery` của `lib/media-query`.
+- Cuộn, chuyển động gọi bằng `?.(`: `el.scrollIntoView?.(…)`, `scrollTo`, `scrollBy`, `animate`, `getAnimations`. Test giả chuột nên không có con trỏ thật: lỗi lúc giữ con trỏ thì bỏ qua.
+- Không dùng `CSS.escape`: so thuộc tính bằng `getAttribute`, hoặc `[x=${JSON.stringify(id)}]` khi id do React sinh ra.
+- `check:rules` chặn các chỗ gọi thẳng trong registry. Thử thật thì dựng một dự án Vitest ngoài repo, cài component bằng lệnh `shadcn add` rồi viết test bằng Testing Library như người dùng.

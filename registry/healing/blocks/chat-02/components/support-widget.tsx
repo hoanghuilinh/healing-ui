@@ -11,6 +11,7 @@ import {
   useSupportChat,
   type SupportMessage,
 } from "@/registry/healing/blocks/chat-02/components/use-support-chat"
+import { matchesMedia } from "@/registry/healing/lib/media-query"
 import { Avatar, AvatarFallback } from "@/registry/healing/ui/avatar"
 import { AvatarGroup } from "@/registry/healing/ui/avatar-group"
 import { Bubble, BubbleGroup } from "@/registry/healing/ui/bubble"
@@ -89,7 +90,7 @@ export function SupportWidget({
   /** Câu gợi ý biến mất sau khi bấm: focus về ô soạn; màn cảm ứng thì về hội thoại để bàn phím không bật lên che. */
   function askSuggestion(question: string) {
     send(question)
-    if (window.matchMedia("(hover: hover)").matches) inputRef.current?.focus()
+    if (matchesMedia("(hover: hover)")) inputRef.current?.focus()
     else viewportRef.current?.focus({ preventScroll: true })
   }
 

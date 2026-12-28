@@ -1,3 +1,4 @@
+import { capturePointer } from "@/registry/healing/lib/hold-pointer"
 import { isRtl } from "@/registry/healing/lib/rtl"
 import type { TreeMove } from "@/registry/healing/lib/tree"
 
@@ -118,7 +119,7 @@ function scrollNear(scrollers: Element[], y: number, ms: number) {
     if (!over) continue
     const before = el.scrollTop
     // Trang có scroll-behavior: smooth thì cuộn ở từng khung hình sẽ giật.
-    el.scrollBy({ top: (over * ms) / 64, behavior: "instant" })
+    el.scrollBy?.({ top: (over * ms) / 64, behavior: "instant" })
     if (el.scrollTop !== before) return
   }
 }
@@ -303,7 +304,7 @@ export function startTreeDrag(
     })
   }
 
-  grip.setPointerCapture(pointerId)
+  capturePointer(grip, pointerId)
   listen("pointermove", (e) => {
     x = e.clientX
     y = e.clientY

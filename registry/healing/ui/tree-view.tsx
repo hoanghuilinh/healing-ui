@@ -416,7 +416,7 @@ function TreeView({
       const row = el.firstElementChild as HTMLElement
       row.animate?.([{ backgroundColor: "var(--color-bg-brand-secondary)", offset: 0 }], { duration: 800, easing: "ease-out" })
       // Luôn thấy mục ở chỗ mới, trừ khi người dùng đã sang chỗ khác trong lúc chờ dữ liệu.
-      if (wait.focus || place) row.scrollIntoView({ block: "nearest" })
+      if (wait.focus || place) row.scrollIntoView?.({ block: "nearest" })
       // Thả bằng chuột thì không vẽ viền focus.
       if (wait.focus) el.focus({ preventScroll: true, focusVisible: wait.focus === "key" } as FocusOptions)
     }

@@ -43,8 +43,11 @@ type Active = {
   y?: number
 }
 
+/** So thẳng giá trị, không ghép vào selector: mã lấy từ tên người dùng đặt, có thể có dấu nháy, xuống dòng. */
 const find = (root: Element | null, id: string) =>
-  root?.querySelector(`[data-mark="${CSS.escape(id)}"]`) ?? null
+  Array.from(root?.querySelectorAll("[data-mark]") ?? []).find(
+    (element) => element.getAttribute("data-mark") === id
+  ) ?? null
 
 /** Hình đang thấy được: không bị ẩn theo bề rộng khung, không bị khung cắt. */
 function shown(root: Element | null, mark: ChartMark) {
@@ -87,8 +90,12 @@ function ChartMarks({
   // Đánh dấu hình đang trỏ (và hình đi cùng: data-with) bằng thuộc tính, để không vẽ lại cả biểu đồ.
   React.useEffect(() => {
     if (id == null || !root.current) return
-    const elements = root.current.querySelectorAll(
-      `[data-mark="${CSS.escape(id)}"], [data-with~="${CSS.escape(id)}"]`
+    const elements = Array.from(
+      root.current.querySelectorAll("[data-mark], [data-with]")
+    ).filter(
+      (element) =>
+        element.getAttribute("data-mark") === id ||
+        element.getAttribute("data-with")?.split(" ").includes(id)
     )
     for (const element of elements)
       element.setAttribute("data-active", by === "key" ? "key" : "pointer")
@@ -145,7 +152,7 @@ function ChartMarks({
   const show = (target: ChartMark | undefined) => {
     const element = target && find(root.current, target.id)
     if (!element) return
-    element.scrollIntoView({ block: "nearest", inline: "nearest" })
+    element.scrollIntoView?.({ block: "nearest", inline: "nearest" })
     setActive({ id: target.id, element, by: "key" })
   }
 

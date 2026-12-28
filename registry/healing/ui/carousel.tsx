@@ -12,6 +12,7 @@ import { useLabels } from "@/registry/healing/lib/labels"
 import { smoothScroll, useReducedMotion } from "@/registry/healing/lib/media-query"
 import { flowKey, isRtl } from "@/registry/healing/lib/rtl"
 import { cn } from "@/registry/healing/lib/utils"
+import { watchSize } from "@/registry/healing/lib/watch-size"
 
 // Carousel theo Figma Carousel 17010:24574, Pagination dot group 1111:38
 // (docs/mapping/carousel.md).
@@ -189,17 +190,15 @@ function Carousel({
   React.useLayoutEffect(() => {
     const vp = viewportRef.current
     const stops = startIndex > 0 ? getStops() : []
-    if (vp && stops.length) vp.scrollTo(spot(vp, stops[Math.min(startIndex, stops.length - 1)]!, "instant"))
+    if (vp && stops.length) vp.scrollTo?.(spot(vp, stops[Math.min(startIndex, stops.length - 1)]!, "instant"))
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   React.useLayoutEffect(() => {
     measure()
     const vp = viewportRef.current
-    if (!vp || typeof ResizeObserver === "undefined") return
-    const ro = new ResizeObserver(() => measure())
-    ro.observe(vp)
-    return () => ro.disconnect()
+    if (!vp) return
+    return watchSize(measure, [vp])
   }, [measure, children])
 
   const selectedRef = React.useRef(state.selected)
@@ -214,7 +213,7 @@ function Carousel({
       const stops = getStops()
       if (!vp || !stops.length) return
       const i = Math.min(Math.max(index, 0), stops.length - 1)
-      vp.scrollTo(spot(vp, stops[i]!, smoothScroll()))
+      vp.scrollTo?.(spot(vp, stops[i]!, smoothScroll()))
       if (speak) setAnnounce(labels.slide(i + 1, stops.length))
     },
     [getStops, labels, spot]

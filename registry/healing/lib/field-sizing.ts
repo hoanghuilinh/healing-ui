@@ -23,7 +23,8 @@ export function useFieldSizing(
 
   React.useLayoutEffect(() => {
     const box = own.current
-    if (!box) return
+    // Không có document.fonts là đang chạy test trong jsdom: ở đó không có dàn trang để đo.
+    if (!box || !document.fonts) return
     const native = CSS.supports("field-sizing", "content")
     // Chỉ máy dựng trang của Safari còn giữ tên có tiền tố này.
     if (native && !CSS.supports("-webkit-backdrop-filter", "none")) return
