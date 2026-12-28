@@ -664,6 +664,7 @@ files["theme.css"] =
   `@theme {\n  --breakpoint-*: initial;\n  --breakpoint-tablet: ${bp("--breakpoint-tablet")};\n  --breakpoint-desktop: ${bp("--breakpoint-desktop")};\n}\n\n` +
   hoverOff() +
   scrollGutter() +
+  printFrame() +
   dimOnce()
 
 /**
@@ -717,6 +718,61 @@ function scrollGutter() {
   @supports (animation-timeline: scroll()) {
     animation: scroll-gutter-x 1ms linear both, scroll-gutter-y 1ms linear both;
     animation-timeline: scroll(self x), scroll(self y);
+  }
+}
+`
+}
+
+/**
+ * Class print-frame, print-frame-body cho khung cuộn có chiều cao do nơi dùng đặt (khung chat, vùng cuộn, lịch, ngăn bên cạnh trang).
+ * Khung cuộn bị mép tờ chia đôi thì Chrome in thiếu dòng cuối, in chồng phần đã cuộn lên phần sau: mặc định giữ nguyên một khối, in phần
+ * đang thấy. Muốn in hết thì nơi dùng thêm print:h-auto cho khung, hay cho một khung bao ngoài: mọi khung bên trong mở theo.
+ * data-print-fit (lib/print-scroll ghi "true" ngay trước khi in lúc khung không giấu gì): khung cao theo nội dung cũng mở như vậy.
+ * flex-basis, min-height về auto: khung nằm trong cột được giãn thì Chrome coi chiều cao đo lúc chưa chia tờ là cố định, dòng cuối bị cắt.
+ */
+function printFrame() {
+  const open = '&:is([class*="print:h-auto"], [class*="print:h-auto"] *, [data-print-fit="true"], [data-print-fit="true"] *)'
+  return `
+/*
+ * Khung cuộn khi in: phần đang thấy, nguyên một khối. Khung đó hay một khung bao ngoài có class print:h-auto thì mở hết nội dung, chia được
+ * sang nhiều tờ; khung có data-print-fit mà không giấu gì cũng vậy. Dùng: print-frame ở khung, print-frame-body ở vùng cuộn bên trong.
+ * --print-scroll do lib/print-scroll ghi ngay trước khi in: trên giấy vùng đó không cuộn mà lùi nội dung lên đúng phần đã cuộn, khung vắt
+ * qua hai tờ vẫn đúng thứ tự. contain: paint để phần khuất không được tính là nội dung: thiếu thì Chrome in thêm tờ trắng ở cuối.
+ */
+@utility print-frame {
+  @media print {
+    break-inside: avoid;
+    ${open} {
+      height: auto;
+      min-height: auto;
+      max-height: none;
+      overflow: clip;
+      break-inside: auto;
+    }
+  }
+}
+@utility print-frame-body {
+  @media print {
+    &[style*="--print-scroll"] {
+      overflow: clip !important;
+      contain: paint;
+      &::before {
+        content: "";
+        display: block;
+        margin-top: var(--print-scroll);
+      }
+    }
+    ${open} {
+      flex: none;
+      height: auto;
+      min-height: auto;
+      max-height: none;
+      overflow: visible !important;
+      contain: none;
+      &[style*="--print-scroll"]::before {
+        content: none;
+      }
+    }
   }
 }
 `
@@ -823,6 +879,27 @@ function baseLayer() {
       width: auto !important;
       height: auto !important;
       overflow: visible !important;
+    }
+    /*
+     * Khung cắt hay khung cuộn được mở hết trên giấy (print:h-auto): Chrome không cho khung như vậy cao thêm khi mép tờ đi qua nên mất
+     * mấy dòng cuối, và in xong thì đưa chỗ đang cuộn trên màn hình về đầu. clip vẫn cắt theo góc bo mà không mắc hai lỗi đó.
+     */
+    [class*="print:h-auto"]:is([class~="overflow-hidden"], [class~="overflow-auto"], [class~="overflow-y-auto"], [class~="overflow-scroll"], [class~="overflow-y-scroll"]):not([class*="print:overflow-"]) {
+      overflow: clip !important;
+    }
+    /*
+     * Firefox dàn trang ra giấy một lần rồi thôi, nên container query không kịp có hiệu lực: phần tử đổi display theo khung chứa bị mất khi
+     * in (bugzil.la/2003822). Trang rộng hơn tờ giấy 3 px thì Firefox dàn lại lần hai cho vừa giấy và mọi thứ đúng chỗ.
+     */
+    @supports (-moz-appearance: none) {
+      :root::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: calc(100% + 3px);
+        height: 1px;
+      }
     }
   }
 }

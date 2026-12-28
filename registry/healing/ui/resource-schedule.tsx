@@ -268,7 +268,7 @@ function ResourceSchedule({
               <div
                 role="rowheader"
                 className={cn(
-                  "sticky start-0 z-20 flex h-16 min-w-0 items-center gap-md bg-primary px-xl",
+                  "sticky start-0 z-20 flex h-16 min-w-0 items-center gap-md bg-primary px-xl print:break-inside-avoid",
                   "max-desktop:flex-col max-desktop:justify-center max-desktop:gap-xs max-desktop:px-xs",
                   !last &&
                     "shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b"
@@ -312,7 +312,7 @@ function ResourceSchedule({
                 aria-colspan={n}
                 aria-label={list.length ? undefined : labels.empty(r.name)}
                 className={cn(
-                  "relative grid h-16",
+                  "relative grid h-16 print:break-inside-avoid",
                   !last &&
                     "shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b"
                 )}

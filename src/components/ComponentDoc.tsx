@@ -119,7 +119,7 @@ export async function ComponentDoc({
   const figma = figmaNodeId && `https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=${figmaNodeId}`
 
   return (
-    <div className="flex gap-4xl">
+    <div className="flex gap-4xl print:block">
       <article className="flex min-w-0 flex-1 flex-col gap-6xl py-7xl print:py-0">
         <header className="flex flex-col gap-md">
           <div className="flex flex-wrap items-center gap-md">

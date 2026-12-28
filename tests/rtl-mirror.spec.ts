@@ -73,6 +73,8 @@ for (const path of COMPONENT_PAGES) {
 for (const path of BLOCK_VIEW_PAGES) {
   test(`soi gương block: ${path}`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" })
+    // Đồng hồ đếm ngược đứng yên: "9" ở lần đo này, "10" ở lần đo kia thì khoảng trống hai bên số khác nhau.
+    await page.clock.setFixedTime(new Date("2026-12-22T03:00:00Z"))
     await still(page)
     await page.goto(path)
     await ready(page)

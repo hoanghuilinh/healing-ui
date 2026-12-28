@@ -1,0 +1,135 @@
+import type { Page } from "@playwright/test"
+
+/**
+ * Các khung mà Chrome không cho cao thêm khi mép tờ giấy đi qua (trang phải đang ở media print, đúng khổ giấy).
+ *
+ * Dòng chữ rơi trúng mép tờ được đẩy sang tờ sau, khung phải cao thêm một đoạn. Khung là mục của flex, grid mà chiều cao không tính theo
+ * nội dung thì Chrome giữ nguyên: phần đứng sau nằm đè lên dòng cuối, hoặc dòng đó bị khung cắt. Điều kiện chép từ mã nguồn của Chrome
+ * (MinBlockSizeShouldEncompassIntrinsicSize trong flex_layout_algorithm.cc, grid_layout_utils.cc).
+ *
+ * Cách chữa: khung nhỏ `print:break-inside-avoid`; khung dài `print:basis-auto` ở mục `flex-1`, `print:h-auto` ở mục `h-full`,
+ * hoặc `print:block` ở khung bọc.
+ */
+export function stuckOnPaper(page: Page, sheetHeight: number) {
+  return page.evaluate((sheetHeight) => {
+    const styles = new Map<Element, CSSStyleDeclaration>()
+    const style = (el: Element) => {
+      if (!styles.has(el)) styles.set(el, getComputedStyle(el))
+      return styles.get(el)!
+    }
+    const isFlex = (el: Element) => /flex/.test(style(el).display)
+    const isColumn = (el: Element) =>
+      isFlex(el) && /column/.test(style(el).flexDirection)
+    const isGrid = (el: Element) => /grid/.test(style(el).display)
+    const outOfFlow = (el: Element) => /absolute|fixed/.test(style(el).position)
+    /** Chiều cao như đã viết: auto, 100%, 40px. getComputedStyle luôn trả về px. */
+    const height = (el: Element) =>
+      String(el.computedStyleMap().get("height") ?? "")
+    const isPercent = (value: string) => value.includes("%")
+    const isAuto = (el: Element) =>
+      /^(auto|min-content|max-content|fit-content)$/.test(height(el))
+    const alignment = (el: Element) =>
+      style(el).alignSelf === "auto"
+        ? style(el.parentElement!).alignItems
+        : style(el).alignSelf
+    const isStretched = (el: Element) => /normal|stretch/.test(alignment(el))
+
+    /** Chiều cao biết được mà không cần đo nội dung: đặt sẵn, hoặc được giãn theo hàng, theo ô. */
+    const seen = new Map<Element, boolean>()
+    const isDefinite = (el: Element): boolean => {
+      if (seen.has(el)) return seen.get(el)!
+      seen.set(el, false)
+      const parent = el.parentElement
+      let known = !isAuto(el) && !isPercent(height(el))
+      if (!known && parent && !outOfFlow(el)) {
+        if (isPercent(height(el))) known = isDefinite(parent)
+        else if (isGrid(parent) || (isFlex(parent) && !isColumn(parent)))
+          known = isStretched(el)
+        else if (isColumn(parent)) known = isDefinite(parent)
+      }
+      seen.set(el, known)
+      return known
+    }
+
+    /** Không bị chia đôi: cả khung nằm trọn trong một tờ. */
+    const staysWhole = (el: Element) => {
+      for (let up: Element | null = el; up; up = up.parentElement) {
+        const s = style(up)
+        if (/size/.test(s.contain) || s.webkitLineClamp !== "none") return true
+        if (
+          /avoid/.test(s.breakInside) &&
+          up.getBoundingClientRect().height < sheetHeight
+        )
+          return true
+      }
+      return false
+    }
+
+    const cannotGrow = (el: Element) => {
+      const parent = el.parentElement!
+      const s = style(el)
+      if (!isGrid(el)) {
+        const items = [...el.children].filter(
+          (item) =>
+            !outOfFlow(item) && !/none|contents/.test(style(item).display)
+        )
+        if (isColumn(el) && items.some((i) => isPercent(style(i).flexBasis)))
+          return "mục flex-1 trong cột"
+        if (
+          items.some((item) =>
+            [height(item), style(item).minHeight, style(item).maxHeight].some(
+              isPercent
+            )
+          )
+        )
+          return "mục cao theo phần trăm"
+      }
+      if (isColumn(parent)) {
+        const canShrink = s.flexShrink !== "0" && isDefinite(parent)
+        const scrolls = /hidden|auto|scroll/.test(s.overflowY)
+        if (canShrink)
+          return !isAuto(el) || s.minHeight !== "auto" || scrolls
+            ? "co được trong cột có chiều cao"
+            : ""
+        return isAuto(el) ? "" : "chiều cao đặt sẵn"
+      }
+      if (!isAuto(el)) return "chiều cao đặt sẵn"
+      if (isGrid(parent)) {
+        const [from, to] = [Number(s.gridRowStart), Number(s.gridRowEnd)]
+        return to - from > 1 ||
+          /span ([2-9]|\d\d)/.test(s.gridRowStart + s.gridRowEnd)
+          ? "trải nhiều hàng của lưới"
+          : ""
+      }
+      return isStretched(el) && !isAuto(parent)
+        ? "hàng có chiều cao đặt sẵn"
+        : ""
+    }
+
+    return [...document.querySelectorAll<HTMLElement>("body *")]
+      .filter((el) => {
+        const parent = el.parentElement
+        if (!parent || parent === document.body || outOfFlow(el)) return false
+        if (!isFlex(parent) && !isGrid(parent)) return false
+        if (el.closest("svg") || !el.checkVisibility()) return false
+        // Nút, ô nhập, ảnh, dòng ngắn: một khối liền, hoặc quá thấp để bị chia.
+        if (
+          /^(BUTTON|INPUT|TEXTAREA|SELECT|IMG|VIDEO|CANVAS)$/.test(el.tagName)
+        )
+          return false
+        if (/^(avatar|social-button)/.test(el.dataset.slot ?? "")) return false
+        const box = el.getBoundingClientRect()
+        if (box.height < 60 || box.width < 4) return false
+        return !!(
+          el.innerText.trim() ||
+          el.querySelector("img, svg, input, textarea, canvas, video")
+        )
+      })
+      .map((el) => [el, cannotGrow(el)] as const)
+      .filter(([el, reason]) => reason && !staysWhole(el))
+      .map(
+        ([el, reason]) =>
+          `${reason}: ${el.dataset.slot ?? el.tagName.toLowerCase()} "${(el.getAttribute("class") ?? "").slice(0, 120)}"`
+      )
+  }, sheetHeight)
+}

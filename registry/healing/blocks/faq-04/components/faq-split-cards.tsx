@@ -120,7 +120,7 @@ export function FaqSplitCards({
               key={item.question}
               value={index}
               className={cn(
-                "rounded-2xl p-3xl tablet:p-4xl data-open:forced-edge",
+                "rounded-2xl p-3xl tablet:p-4xl print:break-inside-avoid data-open:forced-edge",
                 brand
                   ? "data-open:bg-brand-section-subtle"
                   : "data-open:bg-secondary"

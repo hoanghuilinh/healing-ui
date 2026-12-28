@@ -46,7 +46,7 @@ function CommandMenu<Item>({ className, children, autoHighlight = "always", keep
       <div
         data-slot="command-menu"
         data-keyboard={keyboard || undefined}
-        className={cn("flex w-full min-w-0 flex-col overflow-hidden rounded-xl bg-primary text-primary", className)}
+        className={cn("print-frame flex w-full min-w-0 flex-col overflow-hidden rounded-xl bg-primary text-primary print:overflow-clip", className)}
       >
         {children}
       </div>
@@ -89,7 +89,7 @@ function CommandMenuList({ className, ...props }: AutocompletePrimitive.List.Pro
       // Danh sách cuộn được nhưng mục không nhận focus (focus ở ô tìm): tabIndex -1 để cuộn bằng chuột vẫn hợp lệ với axe.
       tabIndex={-1}
       aria-label={labels.results}
-      className={cn("flex max-h-[min(var(--visible-height,100dvh)*0.6,26.5rem)] in-data-short:max-h-[26.5rem] flex-col overflow-y-auto overscroll-contain scroll-py-md empty:hidden", className)}
+      className={cn("print-frame-body flex max-h-[min(var(--visible-height,100dvh)*0.6,26.5rem)] in-data-short:max-h-[26.5rem] flex-col overflow-y-auto overscroll-contain scroll-py-md empty:hidden", className)}
       {...props}
     />
   )

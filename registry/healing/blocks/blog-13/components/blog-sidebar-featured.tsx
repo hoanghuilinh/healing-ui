@@ -322,11 +322,11 @@ export function BlogSidebarFeatured({
             {[ALL, ...categories].map((category) => {
               const list = visible(category)
               return (
-                <TabsContent key={category} value={category} className="min-w-0 flex-1">
+                <TabsContent key={category} value={category} className="min-w-0 flex-1 max-tablet:print:basis-auto">
                   {list.length === 0 ? <p className="py-5xl text-center text-md text-tertiary">No posts match your search.</p> : null}
                   <ul className="grid grid-cols-1 gap-y-7xl desktop:grid-cols-2 desktop:gap-x-5xl">
                     {list.map((p, i) => (
-                      <li key={p.href} className={cn("flex", i === 0 && "desktop:col-span-2")}>
+                      <li key={p.href} className={cn("flex print:break-inside-avoid", i === 0 && "desktop:col-span-2")}>
                         {i === 0 ? (
                           <>
                             <div className="hidden w-full desktop:flex">

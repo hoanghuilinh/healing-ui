@@ -48,7 +48,7 @@ export function ChatInbox() {
 
   return (
     // In ra giấy: hết cả hội thoại đang mở, không có danh sách và ô soạn.
-    <div className="flex h-dvh min-h-120 bg-primary print:h-auto">
+    <div className="flex h-dvh min-h-120 bg-primary print:block print:h-auto">
       <ConversationList
         ref={listRef}
         conversations={inbox.conversations}

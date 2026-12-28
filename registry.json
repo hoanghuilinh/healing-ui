@@ -258,6 +258,19 @@
       ]
     },
     {
+      "name": "print-scroll",
+      "type": "registry:lib",
+      "title": "Print scroll",
+      "description": "Vùng cuộn in ra giấy đúng phần đang thấy, kể cả khi khung vắt qua hai tờ. Scroll area, Message scroller, Event calendar dùng.",
+      "files": [
+        {
+          "path": "registry/healing/lib/print-scroll.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "registryDependencies": ["@healing/tokens"]
+    },
+    {
       "name": "scroll-focus",
       "type": "registry:lib",
       "title": "Scroll focus",
@@ -1099,7 +1112,11 @@
       "title": "Scroll area",
       "description": "Vùng cuộn có thanh cuộn tự vẽ (Base UI ScrollArea): size sm, md, lg (rãnh 12, 16, 20), variant default, lighter, orientation vertical, horizontal, both; thanh kéo đạt 3:1.",
       "dependencies": ["@base-ui/react"],
-      "registryDependencies": ["@healing/utils", "@healing/tokens"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/print-scroll"
+      ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/scroll-area",
       "files": [
         {
@@ -1894,7 +1911,8 @@
         "@healing/icon-button",
         "@healing/media-query",
         "@healing/reading-spot",
-        "@healing/watch-size"
+        "@healing/watch-size",
+        "@healing/print-scroll"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/message-scroller",
       "files": [
@@ -1924,7 +1942,8 @@
         "@healing/today",
         "@healing/time",
         "@healing/inline-text",
-        "@healing/digits"
+        "@healing/digits",
+        "@healing/print-scroll"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/event-calendar",
       "files": [

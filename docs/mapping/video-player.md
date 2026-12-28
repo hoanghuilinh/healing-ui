@@ -57,3 +57,7 @@ Figma: Video player 9264:576771 (size 3, playing 2), Video action 13400:687 (nú
 ## Chữ số theo ngôn ngữ (27/12/2026, Claude tự duyệt theo A13)
 
 - Giờ phát, tốc độ, phần trăm âm lượng theo `LabelsProvider`. `formatTime(seconds, locale)` nhận thêm ngôn ngữ. Thanh điều khiển giữ chiều trái sang phải ở trang rtl.
+
+## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
+
+- Là một khối, không bị chia đôi giữa hai tờ giấy (`print:break-inside-avoid`). Quy tắc chung: ui-rules B27.

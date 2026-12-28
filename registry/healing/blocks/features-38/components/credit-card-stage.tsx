@@ -140,7 +140,7 @@ export function CreditCardStage({
       aria-hidden="true"
       data-slot="credit-card-stage"
       className={cn(
-        "relative -mx-2xl h-[320px] tablet:-mx-3xl desktop:mx-0",
+        "relative -mx-2xl h-[320px] tablet:-mx-3xl desktop:mx-0 print:break-inside-avoid",
         layout.box,
         className
       )}

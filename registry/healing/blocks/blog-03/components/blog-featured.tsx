@@ -142,7 +142,7 @@ const PAGES = 10
 
 function BlogPostCard({ post }: { post: BlogPost }) {
   return (
-    <article className="group/post relative flex w-full flex-col gap-2xl">
+    <article className="group/post relative flex w-full flex-col gap-2xl print:break-inside-avoid">
       <div aria-hidden="true" className="h-[240px] w-full rounded-2xl bg-tertiary tablet:aspect-[3/2] tablet:h-auto" />
       <div className="flex flex-col gap-3xl">
         <div className="flex flex-col gap-md">
@@ -330,7 +330,7 @@ export function BlogFeatured({
               <TabsContent key={category} value={category} className="flex-none">
                 <ul className="grid grid-cols-1 gap-y-7xl tablet:grid-cols-2 tablet:gap-x-5xl desktop:grid-cols-3">
                   {visible(category).map((p) => (
-                    <li key={p.href} className="flex">
+                    <li key={p.href} className="flex print:break-inside-avoid">
                       <BlogPostCard post={p} />
                     </li>
                   ))}

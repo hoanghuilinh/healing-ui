@@ -261,7 +261,7 @@ function EmailCapture() {
   return (
     <div className="flex flex-col gap-md">
       <form
-        className="flex w-full flex-col gap-2xl tablet:max-w-[448px] tablet:flex-row tablet:items-start"
+        className="flex w-full flex-col gap-2xl tablet:max-w-[448px] tablet:flex-row tablet:items-start print:break-inside-avoid"
         onSubmit={(event) => {
           event.preventDefault()
           setDone(true)
@@ -454,7 +454,7 @@ function Media({ type }: { type: HeroCardMockupType }) {
       aria-hidden
       data-slot="hero-card-stage"
       className={cn(
-        "relative w-full",
+        "relative w-full print:break-inside-avoid",
         config.height[1],
         config.height[0],
         config.box,

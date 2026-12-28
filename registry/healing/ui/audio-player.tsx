@@ -272,7 +272,7 @@ function AudioPlayer({
       data-size={size}
       data-playing={playing || undefined}
       className={cn(
-        "flex w-full min-w-0 items-center",
+        "flex w-full min-w-0 items-center print:break-inside-avoid",
         small ? "gap-md" : "gap-xl",
         variant === "card" &&
           "rounded-xl bg-primary p-xl shadow-xs inset-ring inset-ring-(--color-border-secondary)",

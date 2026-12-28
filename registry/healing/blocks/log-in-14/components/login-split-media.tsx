@@ -78,7 +78,10 @@ export function BrandCarousel() {
       aria-label="Product highlights"
       className="flex w-full flex-col items-center gap-7xl px-3xl"
     >
-      <div aria-hidden className="relative h-[300px] w-[432px]">
+      <div
+        aria-hidden
+        className="relative h-[300px] w-[432px] print:break-inside-avoid"
+      >
         <LineChartCard className="w-[432px] shadow-none desktop:gap-0 desktop:p-3xl desktop:[&>div]:h-[196px] desktop:[&>p]:text-sm" />
         <div className="absolute start-[280px] top-[108px] size-[192px] rounded-xl bg-(--color-alpha-white-90) p-2xl shadow-lg forced-edge backdrop-blur-sm">
           <ActivityGauge className="size-full" />

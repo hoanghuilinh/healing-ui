@@ -86,7 +86,10 @@ export function FeaturesPhonesList({
         <div className="flex flex-col gap-7xl desktop:flex-row desktop:gap-8xl">
           <ul className="flex flex-col gap-6xl tablet:gap-7xl desktop:w-[512px] desktop:shrink-0">
             {features.map((feature) => (
-              <li key={feature.title} className="flex gap-2xl">
+              <li
+                key={feature.title}
+                className="flex gap-2xl print:break-inside-avoid"
+              >
                 <FeaturedIcon
                   size="md"
                   color="gray"
@@ -130,7 +133,7 @@ export function FeaturesPhonesList({
               </li>
             ))}
           </ul>
-          <div className="relative -mx-2xl h-[360px] overflow-hidden tablet:-mx-3xl desktop:mx-0 desktop:h-[560px] desktop:w-[720px] desktop:shrink-0">
+          <div className="relative -mx-2xl h-[360px] overflow-hidden tablet:-mx-3xl desktop:mx-0 desktop:h-[560px] desktop:w-[720px] desktop:shrink-0 print:break-inside-avoid">
             <div
               aria-hidden="true"
               className="absolute top-[94px] left-1/2 h-[380px] w-[420px] -translate-x-1/2 rounded-[48%_52%_44%_56%/55%_45%_55%_45%] bg-secondary desktop:hidden rtl:-scale-x-100"

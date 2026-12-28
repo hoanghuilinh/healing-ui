@@ -197,13 +197,13 @@ export function TeamGlassCarousel({
         <ul
           ref={trackRef}
           aria-label="Team members"
-          className="flex snap-x snap-mandatory scroll-ps-2xl [scrollbar-width:none] gap-4xl overflow-x-auto ps-2xl pe-2xl tablet:scroll-ps-3xl tablet:gap-5xl tablet:ps-3xl tablet:pe-3xl desktop:scroll-ps-[max(20px,calc((100%-1240px)/2))] desktop:ps-[max(20px,calc((100%-1240px)/2))] [&::-webkit-scrollbar]:hidden"
+          className="flex snap-x snap-mandatory scroll-ps-2xl [scrollbar-width:none] gap-4xl overflow-x-auto ps-2xl pe-2xl tablet:scroll-ps-3xl tablet:gap-5xl tablet:ps-3xl tablet:pe-3xl desktop:scroll-ps-[max(20px,calc((100%-1240px)/2))] desktop:ps-[max(20px,calc((100%-1240px)/2))] print:flex-wrap print:overflow-visible [&::-webkit-scrollbar]:hidden"
         >
           {members.map((m) => (
             <li
               key={m.name}
               data-slot="team-glass-carousel-member"
-              className="relative flex min-h-[373px] w-[280px] shrink-0 snap-start flex-col justify-end overflow-hidden tablet:min-h-[512px] tablet:w-[384px]"
+              className="relative flex min-h-[373px] w-[280px] shrink-0 snap-start flex-col justify-end overflow-hidden tablet:min-h-[512px] tablet:w-[384px] print:break-inside-avoid"
             >
               <div
                 aria-hidden="true"
@@ -234,7 +234,7 @@ export function TeamGlassCarousel({
             </li>
           ))}
         </ul>
-        <div className="mx-auto w-full max-w-[1280px] px-2xl tablet:px-3xl">
+        <div className="mx-auto w-full max-w-[1280px] px-2xl tablet:px-3xl print:hidden">
           <div className="flex gap-2xl tablet:gap-5xl">
             <button
               type="button"

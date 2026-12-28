@@ -71,7 +71,7 @@ export function ContactChannels({
           {channels.map((channel) => (
             <li
               key={channel.title}
-              className="flex flex-col items-center gap-2xl tablet:gap-3xl"
+              className="flex flex-col items-center gap-2xl tablet:gap-3xl print:break-inside-avoid"
             >
               <FeaturedIcon
                 size="md"

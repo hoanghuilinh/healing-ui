@@ -49,3 +49,7 @@ Claude tự duyệt theo A13. Trang so Figma và code: vùng thả https://claud
 ## Khi bị khoá (26/12/2026, Claude tự duyệt theo A13)
 
 - Vùng thả khoá: nền, viền và dòng chữ bấm được không đổi khi trỏ vào. Vùng thả vừa khoá vừa lỗi thì giữ viền đỏ như Figma.
+
+## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
+
+- Là một khối, không bị chia đôi giữa hai tờ giấy (`print:break-inside-avoid`). Quy tắc chung: ui-rules B27.

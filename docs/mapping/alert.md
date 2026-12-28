@@ -53,3 +53,7 @@ Trang so Figma và code (14 hàng desktop: floating stroke, lighter 5 intent; fu
 System banner (Alert layout="banner") Stable, Claude tự duyệt theo A13. Trang so 16 hàng desktop (md, sm × 5 style; filled 4 intent; light 2 intent): https://claude.ai/artifact/4PfTWstN3gj6CpzkK6cRph
 - Sửa: banner neutral dùng icon sparkle-2 (fill) như Figma (trước circle-info).
 - Mobile theo media query nên không so cạnh nhau; có test chiều cao và ẩn mô tả ở sm.
+
+## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
+
+- Là một khối, không bị chia đôi giữa hai tờ giấy (`print:break-inside-avoid`). Quy tắc chung: ui-rules B27.

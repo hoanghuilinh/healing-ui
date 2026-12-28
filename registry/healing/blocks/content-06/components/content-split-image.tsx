@@ -80,7 +80,7 @@ function Actions({
 /** Ô ảnh có thẻ tên ở đáy: lớp chuyển tối, thẻ nền đen 60% mờ nền, viền trên trắng 30%, chữ trắng. */
 function ImageWithName() {
   return (
-    <figure className="relative flex min-h-[560px] flex-col justify-end overflow-hidden bg-primary-solid desktop:min-h-[640px] desktop:min-w-0 desktop:flex-1">
+    <figure className="relative flex min-h-[560px] flex-col justify-end overflow-hidden bg-primary-solid desktop:min-h-[640px] desktop:min-w-0 desktop:flex-1 print:break-inside-avoid">
       <figcaption
         data-theme="dark"
         className="bg-(image:--gradient-overlay-shade) pt-8xl desktop:pt-10xl"

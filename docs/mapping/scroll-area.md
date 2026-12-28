@@ -43,3 +43,8 @@ Khung cắt phần tràn nên vòng ngoài của Figma mất hẳn: vẽ vòng t
 
 - Thanh cuộn không in. In hết nội dung thì nơi dùng thêm `print:h-auto`.
 - Base UI ẩn thanh cuộn thật bằng một thẻ `style` chèn lúc chạy, website có CSP chặt sẽ chặn. Vùng xem nay có class riêng: `scrollbar-width: none`, trình duyệt cũ thì `::-webkit-scrollbar`.
+
+## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
+
+- Khung là `print:overflow-clip` thay cho `overflow-hidden`: khung `flex` có `overflow: hidden` dài hơn một tờ bị Firefox cắt ngang dòng chữ. Góc bo giữ nguyên.
+- Khung có chiều cao cố định in đúng phần đang thấy, nguyên một khối, kể cả khi đang cuộn dở (`print-frame`, `print-frame-body`, `usePrintScroll`). Chrome xé nội dung theo từng tờ rồi mới trừ phần đã cuộn, nên khung cuộn dở nằm ở mép tờ từng in ra trống. `print:h-auto` ở khung, hay ở khung bọc ngoài, thì mở hết.

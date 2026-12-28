@@ -25,7 +25,7 @@ export function LaptopMockup({
       aria-hidden="true"
       data-slot="laptop-mockup"
       className={cn(
-        "relative aspect-[768/449] w-[768px] shrink-0 select-none [--mockup-scale:1]",
+        "relative aspect-[768/449] w-[768px] shrink-0 select-none [--mockup-scale:1] print:break-inside-avoid print:contain-size",
         className
       )}
       {...props}

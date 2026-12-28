@@ -25,7 +25,7 @@ export function HeroMetrics({ loading = false }: { loading?: boolean }) {
         aria-label="Key metrics"
         className="grid gap-3xl @2xl:grid-cols-2 @4xl:grid-cols-3"
       >
-        <li className="@2xl:col-span-2 @4xl:col-span-1 @4xl:row-span-2">
+        <li className="@2xl:col-span-2 @4xl:col-span-1 @4xl:row-span-2 print:break-inside-avoid">
           <MetricCard
             variant="tinted"
             name="Revenue"
@@ -55,7 +55,7 @@ export function HeroMetrics({ loading = false }: { loading?: boolean }) {
           </MetricCard>
         </li>
         {OTHERS.map((m) => (
-          <li key={m.label}>
+          <li key={m.label} className="print:break-inside-avoid">
             <MetricCard name={m.label} loading={loading} skeleton="h-2">
               <Metric
                 size="lg"

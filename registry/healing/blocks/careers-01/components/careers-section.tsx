@@ -206,7 +206,7 @@ export function CareersSection({
         <li
           key={job.href}
           className={cn(
-            "group/job relative flex flex-col gap-3xl pt-4xl",
+            "group/job relative flex flex-col gap-3xl pt-4xl print:break-inside-avoid",
             brand
               ? "shadow-[inset_0_1px_0_var(--color-border-brand-alt)] forced-colors:border-t"
               : "shadow-[inset_0_1px_0_var(--color-border-secondary)] forced-colors:border-t"

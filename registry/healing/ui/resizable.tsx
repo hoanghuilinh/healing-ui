@@ -279,7 +279,7 @@ function ResizablePanelGroup({
         ref={own}
         data-slot="resizable-panel-group"
         data-direction={direction}
-        className={cn("flex h-full w-full overflow-hidden", vertical ? "flex-col" : "flex-row", className)}
+        className={cn("print-frame flex h-full w-full overflow-hidden print:overflow-clip", vertical ? "flex-col" : "flex-row", className)}
         style={{ "--resizable-free": `calc(100% - ${gutter})`, ...style } as React.CSSProperties}
         {...props}
       >

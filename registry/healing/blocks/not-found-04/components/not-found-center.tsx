@@ -142,7 +142,7 @@ function SearchForm({ onSearch }: { onSearch?: (query: string) => void }) {
   return (
     <form
       role="search"
-      className="flex w-full flex-col gap-2xl tablet:w-[448px] tablet:flex-row"
+      className="flex w-full flex-col gap-2xl tablet:w-[448px] tablet:flex-row print:break-inside-avoid"
       onSubmit={(event) => {
         event.preventDefault()
         const data = new FormData(event.currentTarget)
@@ -307,7 +307,7 @@ export function NotFoundCenter({
           {resources.map((item) => (
             <li
               key={item.href}
-              className="flex flex-col items-start gap-5xl bg-secondary p-3xl forced-edge tablet:gap-7xl tablet:p-4xl"
+              className="flex flex-col items-start gap-5xl bg-secondary p-3xl forced-edge tablet:gap-7xl tablet:p-4xl print:break-inside-avoid"
             >
               <span className="text-fg-brand-primary [&_svg]:size-4xl">
                 {item.icon}

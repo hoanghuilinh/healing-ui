@@ -15,7 +15,8 @@ export default function DocsLayout({
     <div
       className={cn(
         CONTAINER,
-        "flex flex-col desktop:flex-row desktop:gap-4xl"
+        // Trên giấy là khối thường: khung cuộn, bảng nằm trong cột của một hàng flex thì Chrome cắt mất dòng cuối ở mép tờ.
+        "flex flex-col desktop:flex-row desktop:gap-4xl print:block"
       )}
     >
       <DocsBar />

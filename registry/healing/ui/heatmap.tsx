@@ -97,7 +97,10 @@ function Heatmap({
     <figure
       data-slot="heatmap"
       aria-label={label}
-      className={cn("flex w-full min-w-0 flex-col gap-md", className)}
+      className={cn(
+        "flex w-full min-w-0 flex-col gap-md print:break-inside-avoid",
+        className
+      )}
       {...props}
     >
       {showLegend && (
@@ -290,7 +293,10 @@ function CalendarHeatmap({
     <figure
       data-slot="calendar-heatmap"
       aria-label={label}
-      className={cn("flex w-fit max-w-full flex-col gap-md", className)}
+      className={cn(
+        "flex w-fit max-w-full flex-col gap-md print:break-inside-avoid",
+        className
+      )}
       {...props}
     >
       <ChartMarks

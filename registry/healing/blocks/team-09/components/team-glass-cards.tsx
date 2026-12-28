@@ -183,7 +183,7 @@ export function TeamGlassCards({
           {members.map((m) => (
             <li
               key={m.name}
-              className="relative flex aspect-[3/4] flex-col justify-end overflow-clip"
+              className="relative flex aspect-[3/4] flex-col justify-end overflow-clip print:break-inside-avoid"
             >
               <div
                 aria-hidden="true"

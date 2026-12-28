@@ -66,7 +66,7 @@ export function PricingFeatured({
           {plans.map((plan) => (
             <li
               key={plan.name}
-              className="flex flex-col overflow-hidden rounded-2xl bg-primary shadow-lg ring-1 ring-(--color-border-secondary-alt)"
+              className="flex flex-col overflow-hidden rounded-2xl bg-primary shadow-lg ring-1 ring-(--color-border-secondary-alt) print:break-inside-avoid"
             >
               <div className="flex flex-col items-center gap-md px-4xl pt-4xl text-center tablet:px-5xl tablet:pt-5xl">
                 <div className="flex flex-col items-center gap-2xl">
@@ -78,7 +78,7 @@ export function PricingFeatured({
                 <p className="text-display-lg font-semibold text-primary">{plan.price}</p>
                 <p className="text-md text-tertiary">{plan.note}</p>
               </div>
-              <ul aria-label={`${plan.name} features`} className="flex flex-1 flex-col gap-2xl px-4xl pt-5xl pb-4xl tablet:px-5xl tablet:pb-6xl">
+              <ul aria-label={`${plan.name} features`} className="flex flex-1 flex-col gap-2xl px-4xl pt-5xl pb-4xl tablet:px-5xl tablet:pb-6xl print:basis-auto">
                 {plan.features.map((feature) => (
                   <li key={feature} className="flex items-start gap-xl text-md text-tertiary">
                     <span aria-hidden className="flex size-6 shrink-0 items-center justify-center rounded-full bg-brand-primary text-fg-brand-primary">

@@ -70,7 +70,7 @@ export function NewsletterLeft({
           </div>
           <div className="flex flex-col gap-md">
             <form
-              className="flex w-full flex-col gap-2xl tablet:flex-row tablet:items-start desktop:w-[448px]"
+              className="flex w-full flex-col gap-2xl tablet:flex-row tablet:items-start desktop:w-[448px] print:break-inside-avoid"
               onSubmit={(event) => {
                 event.preventDefault()
                 setDone(true)

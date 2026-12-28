@@ -177,7 +177,7 @@ export function TeamGlassSplit({
           {members.slice(0, 4).map((m) => (
             <li
               key={m.name}
-              className="relative flex min-h-[444px] flex-col justify-end overflow-clip tablet:aspect-[3/4] tablet:min-h-auto"
+              className="relative flex min-h-[444px] flex-col justify-end overflow-clip tablet:aspect-[3/4] tablet:min-h-auto print:break-inside-avoid"
             >
               <div
                 aria-hidden="true"

@@ -82,7 +82,7 @@ export function ContactImageForm({
             }}
           >
             <div className="flex flex-col gap-4xl">
-              <div className="flex flex-col gap-4xl tablet:flex-row tablet:gap-5xl">
+              <div className="flex flex-col gap-4xl tablet:flex-row tablet:gap-5xl print:break-inside-avoid">
                 <Field className="flex-1">
                   <FieldLabel htmlFor={`${id}-first`} required>
                     First name

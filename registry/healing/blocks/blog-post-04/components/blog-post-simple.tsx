@@ -32,7 +32,7 @@ function ArticleHeading({
   return (
     <h2
       className={cn(
-        "font-semibold text-primary",
+        "break-after-avoid font-semibold text-primary",
         size === "lg" && "pb-2xl text-display-sm tablet:pb-3xl",
         size === "lg" && spaced && "pt-5xl tablet:pt-6xl",
         size === "md" && "pt-5xl pb-xl text-display-xs tablet:pb-2xl",

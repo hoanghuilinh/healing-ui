@@ -179,7 +179,7 @@ function PostArrows() {
   const { canPrevious, canNext, scrollPrevious, scrollNext, labels } =
     useCarousel()
   return (
-    <div className="flex gap-2xl ps-(--inset) tablet:gap-5xl">
+    <div className="flex gap-2xl ps-(--inset) tablet:gap-5xl print:hidden">
       <button
         type="button"
         aria-label={labels.previous}
@@ -226,7 +226,7 @@ export function BlogSectionCarousel({
       aria-labelledby={props["aria-label"] ? undefined : headingId}
       data-slot="blog-section-carousel"
       className={cn(
-        "flex flex-col gap-7xl overflow-hidden bg-primary py-8xl tablet:gap-8xl tablet:py-10xl",
+        "flex flex-col gap-7xl overflow-hidden bg-primary py-8xl tablet:gap-8xl tablet:py-10xl print:overflow-visible",
         className
       )}
       {...props}

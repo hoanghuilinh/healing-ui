@@ -58,7 +58,7 @@ const PROPS_PARTS = [
   ["DrawerBody", "lề 24 (16 dưới 768 px), khối cách 24, cuộn khi dài", ""],
   ["DrawerFooter", "layout stretch (nút chia đều, mặc định) · end (canh phải)", "stretch"],
   ["DrawerFooterLeading", "phần trái chân: Checkbox, Switch, chấm bước, Link, icon và chữ gợi ý (dùng với layout end)", ""],
-  ["DrawerPanel", "Figma type=inline: aside trong trang, không lớp phủ; size, side right · left, onClose, closeLabel", "md, right"],
+  ["DrawerPanel", "Figma type=inline: aside trong trang, không lớp phủ; size, side right · left, onClose, closeLabel; in ra giấy đúng phần đang thấy, thêm print:h-auto thì in hết", "md, right"],
   ["DrawerClose", "không children: nút X (accessibleLabel là tên đọc); render={<Button />}: nút Huỷ", ""],
   ["DrawerActionGroup", "danh sách hành động (menu, phím mũi tên chuyển mục). variant card: thẻ bg-secondary bo 16 của action-sheet · plain: danh sách phẳng trong DrawerBody của sheet; title, description (thẻ của action-sheet); aria-label khi tên khác tiêu đề", "card"],
   ["DrawerActionItem", "một mục cao 44, bấm là chạy rồi đóng; tone default · danger; description (chữ phụ) với layout inline (cuối hàng) · stacked (dưới nhãn); selected true · false (chọn một: menuitemradio, dấu check, mở sheet là focus mục đang chọn); chevron (mở bước tiếp theo, không đóng)", "tone default, layout inline"],

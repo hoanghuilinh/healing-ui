@@ -75,7 +75,7 @@ export function CtaLogosSplit({
         <ul
           aria-label="Customers"
           className={cn(
-            "mt-7xl flex flex-wrap items-center justify-center gap-x-5xl gap-y-2xl desktop:col-start-2 desktop:row-span-2 desktop:row-start-1 desktop:mt-0 desktop:content-center desktop:gap-y-4xl",
+            "mt-7xl flex flex-wrap items-center justify-center gap-x-5xl gap-y-2xl desktop:col-start-2 desktop:row-span-2 desktop:row-start-1 desktop:mt-0 desktop:content-center desktop:gap-y-4xl print:break-inside-avoid",
             brand
               ? "text-primary-on-brand [&_path]:fill-current [&_rect]:fill-current"
               : "text-primary dark:[&_path]:fill-current dark:[&_rect]:fill-current"

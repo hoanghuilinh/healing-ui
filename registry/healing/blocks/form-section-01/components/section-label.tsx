@@ -52,7 +52,7 @@ export function SectionLabel({
     <div
       data-slot="section-label"
       className={cn(
-        "flex",
+        "flex print:break-inside-avoid print:break-after-avoid",
         size === "sm" ? "text-sm" : "text-md",
         direction === "vertical"
           ? "flex-col gap-xl"

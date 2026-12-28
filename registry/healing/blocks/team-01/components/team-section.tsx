@@ -92,7 +92,7 @@ export function TeamSection({
         </div>
         <ul className="grid flex-1 grid-cols-1 gap-y-7xl tablet:grid-cols-2 tablet:gap-x-5xl">
           {members.map((m) => (
-            <li key={m.name} className="flex items-start gap-2xl tablet:gap-3xl">
+            <li key={m.name} className="flex items-start gap-2xl tablet:gap-3xl print:break-inside-avoid">
               <Avatar size="3xl" shape="rounded" className="tablet:size-20">
                 <AvatarFallback>{m.initials}</AvatarFallback>
               </Avatar>

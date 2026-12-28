@@ -110,3 +110,5 @@ Giới hạn: Firefox, Safari vẽ đủ mọi hàng (mục Firefox, Safari). Gi
 ## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
 
 Khung có chiều cao do nơi dùng đặt: thêm `print:h-auto` cho khung cha là in cả cuộc trò chuyện (docs, bảng prop). Nút nổi về cuối không in. Block chat, trợ lý đã đặt sẵn.
+- Khung là `print:overflow-clip` thay cho `overflow-hidden`: khung `flex` có `overflow: hidden` dài hơn một tờ bị Firefox cắt ngang dòng chữ. Góc bo giữ nguyên.
+- Không có `print:h-auto` thì in đúng những tin đang thấy, nguyên một khối, như Scroll area.

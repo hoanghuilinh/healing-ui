@@ -92,7 +92,7 @@ export function ContentSimple({
         className={cn("bg-primary py-8xl desktop:py-10xl", className)}
         {...props}
       >
-        <figure className="mx-auto flex max-w-[712px] flex-col items-center gap-4xl px-2xl text-center tablet:px-3xl desktop:gap-5xl">
+        <figure className="mx-auto flex max-w-[712px] flex-col items-center gap-4xl px-2xl text-center tablet:px-3xl desktop:gap-5xl print:break-inside-avoid">
           <blockquote className="text-xl font-medium text-primary desktop:text-display-xs">
             <p>
               Morbi sed imperdiet in ipsum, adipiscing elit dui lectus. Tellus

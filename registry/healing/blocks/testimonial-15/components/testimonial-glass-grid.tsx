@@ -106,8 +106,8 @@ export function TestimonialGlassGrid({
                 tabIndex={0}
                 data-slot="testimonial-glass-grid-card"
                 className={cn(
-                  "group flex min-h-[400px] flex-col justify-end overflow-hidden bg-primary-solid outline-none focus-visible:shadow-focus-ring tablet:min-h-[480px]",
-                  !expanded && i >= INITIAL && "max-desktop:hidden"
+                  "group flex min-h-[400px] flex-col justify-end overflow-hidden bg-primary-solid outline-none focus-visible:shadow-focus-ring tablet:min-h-[480px] print:break-inside-avoid",
+                  !expanded && i >= INITIAL && "max-desktop:not-print:hidden"
                 )}
               >
                 <div
@@ -115,7 +115,7 @@ export function TestimonialGlassGrid({
                   className="bg-(image:--gradient-overlay-shade) px-xl pt-8xl pb-xl tablet:px-2xl tablet:pt-10xl tablet:pb-2xl"
                 >
                   <figure className="rounded-xl bg-overlay-control px-2xl py-4xl text-white ring-1 ring-(--color-border-overlay-card) backdrop-blur-lg ring-inset tablet:rounded-2xl tablet:p-3xl">
-                    <div className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-200 ease-enter group-focus-within:grid-rows-[1fr] group-hover:grid-rows-[1fr] motion-reduce:transition-none [@media(hover:none)]:grid-rows-[1fr]">
+                    <div className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-200 ease-enter group-focus-within:grid-rows-[1fr] group-hover:grid-rows-[1fr] motion-reduce:transition-none print:grid-rows-[1fr] [@media(hover:none)]:grid-rows-[1fr]">
                       <blockquote className="overflow-hidden text-xl font-semibold">
                         <p className="pb-4xl">{t.quote}</p>
                       </blockquote>
@@ -146,7 +146,7 @@ export function TestimonialGlassGrid({
             <Button
               size="xl"
               hierarchy="secondary"
-              className="desktop:hidden"
+              className="desktop:hidden print:hidden"
               onClick={loadMore}
             >
               Load more

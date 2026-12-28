@@ -63,7 +63,7 @@ export function NewsletterIphone({
           </div>
           <div className="flex flex-col gap-md">
             <form
-              className="flex w-full flex-col gap-2xl tablet:flex-row tablet:items-start desktop:w-[448px]"
+              className="flex w-full flex-col gap-2xl tablet:flex-row tablet:items-start desktop:w-[448px] print:break-inside-avoid"
               onSubmit={(event) => {
                 event.preventDefault()
                 setDone(true)
@@ -105,7 +105,7 @@ export function NewsletterIphone({
             </p>
           </div>
         </div>
-        <div className="relative h-[360px] w-full desktop:h-[400px] desktop:w-[588px]">
+        <div className="relative h-[360px] w-full desktop:h-[400px] desktop:w-[588px] print:break-inside-avoid">
           <div
             aria-hidden="true"
             className="absolute top-[94px] left-1/2 h-[380px] w-[420px] -translate-x-1/2 rounded-[48%_52%_44%_56%/55%_45%_55%_45%] bg-secondary desktop:top-[80px] desktop:h-[480px] desktop:w-[532px] rtl:-scale-x-100"

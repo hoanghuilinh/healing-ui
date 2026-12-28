@@ -128,12 +128,12 @@ export function ContactChannelsForm({
             {description}
           </p>
         </div>
-        <div className="flex flex-col gap-7xl desktop:flex-row desktop:items-start desktop:gap-8xl">
+        <div className="flex flex-col gap-7xl desktop:flex-row desktop:items-start desktop:gap-8xl max-desktop:print:block max-desktop:print:space-y-7xl">
           <ul className="grid flex-1 gap-6xl tablet:grid-cols-2 tablet:gap-x-5xl tablet:gap-y-7xl">
             {channels.map((channel) => (
               <li
                 key={channel.title}
-                className="flex flex-col items-start gap-xl tablet:gap-2xl"
+                className="flex flex-col items-start gap-xl tablet:gap-2xl print:break-inside-avoid"
               >
                 <span
                   aria-hidden
@@ -185,7 +185,7 @@ export function ContactChannelsForm({
             }}
           >
             <div className="flex flex-col gap-4xl">
-              <div className="flex flex-col gap-4xl tablet:flex-row tablet:gap-5xl">
+              <div className="flex flex-col gap-4xl tablet:flex-row tablet:gap-5xl print:break-inside-avoid">
                 <Field className="flex-1">
                   <FieldLabel htmlFor={`${id}-first`} required>
                     First name

@@ -49,7 +49,7 @@ function ArticleHeading({
   return (
     <h2
       className={cn(
-        "font-semibold text-primary",
+        "break-after-avoid font-semibold text-primary",
         size === "lg" && "pb-2xl text-display-sm tablet:pb-3xl",
         size === "md" && "pt-5xl pb-xl text-display-xs tablet:pb-2xl",
         size === "sm" && "pb-md text-lg tablet:pb-xl tablet:text-xl"
@@ -88,7 +88,7 @@ function ArticleImage({
   caption: React.ReactNode
 }) {
   return (
-    <figure className="flex flex-col gap-xl py-6xl tablet:gap-2xl tablet:py-7xl">
+    <figure className="flex break-inside-avoid flex-col gap-xl py-6xl tablet:gap-2xl tablet:py-7xl">
       <div
         aria-hidden="true"
         className={cn(
@@ -117,7 +117,7 @@ function ArticleQuote({
   cite: React.ReactNode
 }) {
   return (
-    <figure className="py-6xl tablet:py-7xl">
+    <figure className="break-inside-avoid py-6xl tablet:py-7xl">
       <div className="flex flex-col gap-4xl border-s-2 border-(--color-fg-brand-primary-alt) py-md ps-2xl tablet:gap-5xl tablet:ps-3xl">
         <blockquote className="text-display-xs font-medium text-primary italic">
           {children}
@@ -137,7 +137,7 @@ function ArticleFeature({
 }) {
   return (
     <aside className="py-5xl tablet:py-7xl">
-      <div className="rounded-2xl bg-secondary px-3xl py-4xl forced-edge tablet:p-5xl">
+      <div className="rounded-2xl bg-secondary px-3xl py-4xl forced-edge tablet:p-5xl print:break-inside-avoid">
         <ArticleHeading size="sm">{title}</ArticleHeading>
         <ArticleText large>{children}</ArticleText>
       </div>

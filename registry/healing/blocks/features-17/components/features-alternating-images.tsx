@@ -90,7 +90,7 @@ export function FeaturesAlternatingImages({
           <p className="text-lg text-tertiary tablet:text-xl">{description}</p>
         </div>
       </div>
-      <div className="mt-7xl flex flex-col gap-7xl desktop:mt-10xl desktop:gap-10xl">
+      <div className="mt-7xl flex flex-col gap-7xl desktop:mt-10xl desktop:gap-10xl print:block print:space-y-7xl">
         {rows.map((row, i) => (
           <div
             key={row.title}

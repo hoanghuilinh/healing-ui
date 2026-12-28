@@ -809,7 +809,8 @@ function DrawerBody({ className, ref, ...props }: DrawerPrimitive.Content.Props)
   const sheet = React.useContext(TypeContext) === "sheet"
   const cls = cn(
     // Thân cuộn được nên phần tử bên trong không co lại khi thiếu chỗ (ô nhập, nút lùn đi trên màn thấp).
-    "flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain *:shrink-0 print:overflow-visible",
+    "flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain *:shrink-0",
+    panel ? "print-frame-body" : "print:flex-none print:overflow-visible",
     // Chỉ có chữ thì chính nó nhận focus để cuộn bằng phím: viền vẽ trong vì khung cắt phần ngoài.
     "outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--color-focus-ring) focus-visible:outline-solid",
     // Sheet (Figma slot content): lề ngang 16, dọc 8, khe 12.
@@ -1084,7 +1085,7 @@ function DrawerPanel({ className, size = "md", side = "right", onClose, closeLab
         data-size={size}
         aria-labelledby={titleId.id}
         className={cn(
-          "relative flex h-full max-w-full flex-col border-(--color-border-secondary-alt) bg-primary text-sm text-primary",
+          "relative print-frame flex h-full max-w-full flex-col border-(--color-border-secondary-alt) bg-primary text-sm text-primary",
           side === "right" ? "border-s" : "border-e",
           WIDTH[size],
           className

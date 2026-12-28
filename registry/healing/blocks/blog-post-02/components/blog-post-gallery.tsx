@@ -91,7 +91,7 @@ function ArticleHeading({
   return (
     <h2
       className={cn(
-        "font-semibold text-primary",
+        "break-after-avoid font-semibold text-primary",
         size === "lg" && "pb-2xl text-display-sm tablet:pb-3xl",
         size === "lg" && spaced && "pt-5xl tablet:pt-6xl",
         size === "md" && "pt-5xl pb-xl text-display-xs tablet:pb-2xl",
@@ -132,7 +132,7 @@ function ArticleImage({
   caption: React.ReactNode
 }) {
   return (
-    <figure className="flex flex-col gap-xl py-6xl tablet:gap-2xl tablet:py-7xl">
+    <figure className="flex break-inside-avoid flex-col gap-xl py-6xl tablet:gap-2xl tablet:py-7xl">
       <div
         aria-hidden="true"
         className={cn(
@@ -175,7 +175,10 @@ function ArticleQuote({
 }) {
   return (
     <figure
-      className={cn("pb-6xl tablet:pb-7xl", spaced && "pt-6xl tablet:pt-7xl")}
+      className={cn(
+        "break-inside-avoid pb-6xl tablet:pb-7xl",
+        spaced && "pt-6xl tablet:pt-7xl"
+      )}
     >
       <div
         className={cn(
@@ -237,7 +240,7 @@ function ArticleFeature({
 }) {
   return (
     <aside className="py-5xl tablet:py-7xl">
-      <div className="rounded-2xl bg-secondary px-3xl py-4xl forced-edge tablet:p-5xl">
+      <div className="rounded-2xl bg-secondary px-3xl py-4xl forced-edge tablet:p-5xl print:break-inside-avoid">
         <ArticleHeading size="sm">{title}</ArticleHeading>
         <ArticleText large>{children}</ArticleText>
       </div>
@@ -432,7 +435,7 @@ function GalleryArrows() {
   const { canPrevious, canNext, scrollPrevious, scrollNext, labels } =
     useCarousel()
   return (
-    <div className="flex gap-2xl ps-(--inset) tablet:gap-5xl">
+    <div className="flex gap-2xl ps-(--inset) tablet:gap-5xl print:hidden">
       <button
         type="button"
         aria-label={labels.previous}
@@ -501,7 +504,7 @@ export function BlogPostGallery({
       className={cn("bg-primary", className)}
       {...props}
     >
-      <header className="flex flex-col gap-7xl overflow-hidden py-8xl tablet:gap-8xl tablet:py-10xl">
+      <header className="flex flex-col gap-7xl overflow-hidden py-8xl tablet:gap-8xl tablet:py-10xl print:overflow-visible">
         <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-2xl px-2xl tablet:gap-4xl tablet:px-3xl">
           <div className="flex max-w-[768px] flex-col gap-xl">
             <p className="text-sm font-semibold text-brand-secondary tablet:text-md">

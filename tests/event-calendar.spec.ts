@@ -124,6 +124,25 @@ test("event calendar: mobile chấm màu và danh sách ngày chọn", async ({
   expect(box!.width).toBeLessThanOrEqual(375)
 })
 
+test("event calendar: mobile, khung thấp thì cả tháng cuộn, danh sách không đè lên lưới ngày", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 900 })
+  await page.goto("/docs/components/event-calendar")
+  await ready(page)
+  // Lịch tuần của docs đứng trong khung cao 912 px: đổi sang tháng thì lưới ngày và danh sách không vừa khung.
+  const cal = page.locator('[data-slot="event-calendar"]').nth(1)
+  await cal.getByRole("radio", { name: "Month" }).click()
+  const last = cal.getByRole("table").getByRole("cell").last()
+  const list = cal.getByRole("heading", { level: 3 })
+  await expect(list).toBeVisible()
+  const edge = await last.evaluate((el) => el.getBoundingClientRect().bottom)
+  const top = await list.evaluate(
+    (el) => el.parentElement!.getBoundingClientRect().top
+  )
+  expect(top).toBeGreaterThanOrEqual(edge - 1)
+})
+
 test("event calendar: week, lưới giờ theo Figma", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1100 })
   await page.goto("/docs/components/event-calendar")

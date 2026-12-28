@@ -64,7 +64,7 @@ export function NewsletterIphones({
           </div>
           <div className="flex flex-col gap-md">
             <form
-              className="flex w-full flex-col gap-2xl tablet:flex-row tablet:items-start desktop:w-[448px]"
+              className="flex w-full flex-col gap-2xl tablet:flex-row tablet:items-start desktop:w-[448px] print:break-inside-avoid"
               onSubmit={(event) => {
                 event.preventDefault()
                 setDone(true)
@@ -106,7 +106,7 @@ export function NewsletterIphones({
             </p>
           </div>
         </div>
-        <div className="relative -mx-2xl h-[360px] overflow-hidden bg-tertiary tablet:-mx-3xl desktop:mx-0 desktop:h-[512px] desktop:w-[588px]">
+        <div className="relative -mx-2xl h-[360px] overflow-hidden bg-tertiary tablet:-mx-3xl desktop:mx-0 desktop:h-[512px] desktop:w-[588px] print:break-inside-avoid">
           <IphoneMockup className="absolute start-[16px] top-[56px] w-[268px] desktop:start-[48px] desktop:top-[112px] desktop:w-[314px]">
             {backScreen}
           </IphoneMockup>

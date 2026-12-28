@@ -91,7 +91,10 @@ export function MetricsImageLeft({
           </div>
           <ul className="grid gap-5xl tablet:grid-cols-2 tablet:gap-y-7xl">
             {metrics.map((metric) => (
-              <li key={metric.label} className="flex flex-col-reverse gap-xl">
+              <li
+                key={metric.label}
+                className="flex flex-col-reverse gap-xl print:break-inside-avoid"
+              >
                 {/* Nhãn đứng trước số trong mã để trình đọc màn hình đọc nhãn trước số; số vẫn hiện bên trên. */}
                 <p
                   className={cn(

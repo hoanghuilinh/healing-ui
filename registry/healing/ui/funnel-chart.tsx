@@ -65,7 +65,10 @@ function FunnelChart({
       data-slot="funnel-chart"
       data-layout={layout}
       aria-label={label}
-      className={cn("@container w-full min-w-0", className)}
+      className={cn(
+        "@container w-full min-w-0 print:break-inside-avoid",
+        className
+      )}
       {...props}
     >
       <ChartMarks

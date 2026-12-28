@@ -13,7 +13,7 @@ const CHANNELS = [
 
 export function ComparisonCard({ loading = false }: { loading?: boolean }) {
   return (
-    <div className="@container max-w-150">
+    <div className="@container max-w-150 print:break-inside-avoid">
       <MetricCard name="Sales this month" loading={loading} skeleton="h-9">
         <CardTitle level={2} className="pe-3xl">
           Sales this month

@@ -53,7 +53,10 @@ function MapMockup({
     <div
       role="img"
       aria-label={label}
-      className={cn("flex items-center justify-center bg-tertiary", className)}
+      className={cn(
+        "flex items-center justify-center bg-tertiary print:break-inside-avoid",
+        className
+      )}
       {...props}
     >
       <MapPinIcon aria-hidden className="size-8 text-fg-brand-primary" />

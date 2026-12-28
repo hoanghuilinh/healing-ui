@@ -183,7 +183,7 @@ function EmailCapture() {
   const [done, setDone] = React.useState(false)
   return (
     <form
-      className="flex w-full flex-col gap-2xl text-start tablet:w-[448px] tablet:flex-row tablet:items-start"
+      className="flex w-full flex-col gap-2xl text-start tablet:w-[448px] tablet:flex-row tablet:items-start print:break-inside-avoid"
       onSubmit={(event) => {
         event.preventDefault()
         setDone(true)
@@ -254,7 +254,7 @@ export function BlogRecentAll({
           </h2>
           <ul className="grid grid-cols-1 gap-y-7xl desktop:grid-cols-2 desktop:grid-rows-[auto_1fr] desktop:gap-5xl">
             {recent.map((p, i) => (
-              <li key={p.href} className={cn("flex items-start", i === 0 && "desktop:row-span-2")}>
+              <li key={p.href} className={cn("flex items-start print:break-inside-avoid", i === 0 && "desktop:row-span-2")}>
                 <BlogPostCard post={p} horizontal={i > 0} />
               </li>
             ))}
@@ -269,7 +269,7 @@ export function BlogRecentAll({
             </h2>
             <ul className="grid grid-cols-1 gap-y-7xl tablet:grid-cols-2 tablet:gap-x-5xl desktop:grid-cols-3">
               {all.map((p) => (
-                <li key={p.href} className="flex">
+                <li key={p.href} className="flex print:break-inside-avoid">
                   <BlogPostCard post={p} />
                 </li>
               ))}

@@ -66,7 +66,10 @@ export function FeaturesImageBand({
           </div>
           <ul className="flex flex-col gap-6xl tablet:gap-7xl desktop:flex-1">
             {features.map((feature) => (
-              <li key={feature.title} className="flex gap-2xl">
+              <li
+                key={feature.title}
+                className="flex gap-2xl print:break-inside-avoid"
+              >
                 <FeaturedIcon
                   size="md"
                   color="gray"

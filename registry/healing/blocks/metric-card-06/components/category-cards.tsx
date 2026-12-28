@@ -64,7 +64,7 @@ export function CategoryCards({ loading = false }: { loading?: boolean }) {
           const format = (value: number) =>
             `${"currency" in m ? "$" : ""}${value.toLocaleString("en-US")}`
           return (
-            <li key={m.label}>
+            <li key={m.label} className="print:break-inside-avoid">
               <MetricCard name={m.label} loading={loading} skeleton="h-44">
                 <Metric
                   size="lg"

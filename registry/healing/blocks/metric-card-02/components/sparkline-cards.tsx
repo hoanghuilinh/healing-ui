@@ -48,7 +48,7 @@ export function SparklineCards({ loading = false }: { loading?: boolean }) {
         className="grid gap-3xl @md:grid-cols-2 @4xl:grid-cols-4"
       >
         {METRICS.map((m) => (
-          <li key={m.label}>
+          <li key={m.label} className="print:break-inside-avoid">
             <MetricCard name={m.label} loading={loading} skeleton="h-23">
               <Metric
                 size="lg"

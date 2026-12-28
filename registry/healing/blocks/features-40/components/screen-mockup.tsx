@@ -26,7 +26,7 @@ export function ScreenMockup({
       aria-hidden="true"
       data-slot="screen-mockup"
       className={cn(
-        "relative aspect-[1216/816] w-[1216px] shrink-0 select-none [--mockup-scale:1]",
+        "relative aspect-[1216/816] w-[1216px] shrink-0 select-none [--mockup-scale:1] print:break-inside-avoid print:contain-size",
         className
       )}
       {...props}
@@ -55,7 +55,7 @@ export function ScreenPlain({
       aria-hidden="true"
       data-slot="screen-mockup"
       className={cn(
-        "relative aspect-[3/2] w-[1200px] shrink-0 select-none [--mockup-scale:1]",
+        "relative aspect-[3/2] w-[1200px] shrink-0 select-none [--mockup-scale:1] print:break-inside-avoid print:contain-size",
         className
       )}
       {...props}

@@ -34,7 +34,14 @@ export function Section({
 }) {
   const H = level === 2 ? "h2" : "h3"
   return (
-    <section className={STACK} aria-labelledby={id}>
+    <section
+      className={cn(
+        STACK,
+        // Phần hình của ví dụ không bị chia đôi giữa hai tờ giấy.
+        level === 3 && "print:[&>*:not(details)]:break-inside-avoid"
+      )}
+      aria-labelledby={id}
+    >
       <div className="flex flex-col gap-xs print:break-inside-avoid print:break-after-avoid">
         <H
           id={id}
@@ -95,7 +102,7 @@ export function CodeBlock({ code }: { code: string }) {
     <div dir="ltr" className="relative">
       <pre
         tabIndex={0}
-        className="overflow-auto rounded-lg bg-secondary p-xl pr-5xl font-mono text-sm text-secondary forced-edge print:pr-xl print:wrap-anywhere print:whitespace-pre-wrap"
+        className="overflow-auto rounded-lg bg-secondary p-xl pr-5xl font-mono text-sm text-secondary forced-edge print:overflow-visible print:pr-xl print:wrap-anywhere print:whitespace-pre-wrap"
       >
         <code>{code}</code>
       </pre>
@@ -143,7 +150,10 @@ export function StackedTable({
   rowClassName?: string
 }) {
   return (
-    <div tabIndex={0} className="relative overflow-x-auto">
+    <div
+      tabIndex={0}
+      className="relative overflow-x-auto print:overflow-visible"
+    >
       <table role="table" className="w-full text-left text-sm max-tablet:block">
         <caption className="sr-only">{caption}</caption>
         <thead role="rowgroup" className="text-tertiary max-tablet:sr-only">
@@ -166,7 +176,7 @@ export function StackedTable({
               key={key}
               role="row"
               className={cn(
-                "border-b border-secondary align-top max-tablet:flex max-tablet:flex-col max-tablet:gap-xs max-tablet:py-md",
+                "border-b border-secondary align-top max-tablet:flex max-tablet:flex-col max-tablet:gap-xs max-tablet:py-md print:break-inside-avoid",
                 rowClassName
               )}
             >
@@ -227,7 +237,10 @@ export function PropsTable({
       />
     )
   return (
-    <div tabIndex={0} className="relative overflow-x-auto">
+    <div
+      tabIndex={0}
+      className="relative overflow-x-auto print:overflow-visible"
+    >
       <table className="w-full text-left text-sm">
         <caption className="sr-only">{caption}</caption>
         <thead className="text-tertiary">
@@ -243,7 +256,7 @@ export function PropsTable({
           {rows.map(([name, text], i) => (
             <tr
               key={`${i}-${name}`}
-              className="border-b border-secondary align-top"
+              className="border-b border-secondary align-top print:break-inside-avoid"
             >
               <th
                 scope="row"

@@ -43,7 +43,7 @@ export function TestimonialCard({
       <div className="mx-auto w-full max-w-[1280px] px-2xl tablet:px-3xl">
         <figure
           className={cn(
-            "flex flex-col items-center gap-4xl rounded-2xl px-4xl py-6xl text-center tablet:gap-5xl tablet:p-8xl",
+            "flex flex-col items-center gap-4xl rounded-2xl px-4xl py-6xl text-center tablet:gap-5xl tablet:p-8xl print:break-inside-avoid",
             brand ? "bg-brand-section" : "bg-secondary"
           )}
         >

@@ -117,7 +117,7 @@ function ArticleHeading({
   return (
     <h2
       className={cn(
-        "font-semibold text-primary",
+        "break-after-avoid font-semibold text-primary",
         size === "lg" && "pb-2xl text-display-sm tablet:pb-3xl",
         size === "lg" && spaced && "pt-5xl tablet:pt-6xl",
         size === "md" && "pt-5xl pb-xl text-display-xs tablet:pb-2xl",
@@ -158,7 +158,7 @@ function ArticleImage({
   caption: React.ReactNode
 }) {
   return (
-    <figure className="flex flex-col gap-xl py-6xl tablet:gap-2xl tablet:py-7xl">
+    <figure className="flex break-inside-avoid flex-col gap-xl py-6xl tablet:gap-2xl tablet:py-7xl">
       <div
         aria-hidden="true"
         className={cn(
@@ -201,7 +201,10 @@ function ArticleQuote({
 }) {
   return (
     <figure
-      className={cn("pb-6xl tablet:pb-7xl", spaced && "pt-6xl tablet:pt-7xl")}
+      className={cn(
+        "break-inside-avoid pb-6xl tablet:pb-7xl",
+        spaced && "pt-6xl tablet:pt-7xl"
+      )}
     >
       <div
         className={cn(
@@ -398,7 +401,7 @@ function SubscribeCard() {
   const id = React.useId()
   const [done, setDone] = React.useState(false)
   return (
-    <div className="flex w-full flex-col gap-4xl rounded-2xl bg-secondary p-4xl forced-edge tablet:p-5xl">
+    <div className="flex w-full flex-col gap-4xl rounded-2xl bg-secondary p-4xl forced-edge tablet:p-5xl print:break-inside-avoid">
       <FeaturedIcon type="modern" color="gray" size="xl">
         <PaperPlaneIcon className="rtl:-scale-x-100" />
       </FeaturedIcon>

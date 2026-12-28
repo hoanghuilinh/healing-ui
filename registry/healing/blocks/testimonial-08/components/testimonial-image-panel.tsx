@@ -150,7 +150,7 @@ export function TestimonialImagePanel({
               </div>
             )}
           />
-          <div className="flex flex-col gap-4xl desktop:flex-row desktop:items-center desktop:gap-xl">
+          <div className="flex flex-col gap-4xl desktop:flex-row desktop:items-center desktop:gap-xl print:break-inside-avoid">
             <Stack
               className="min-w-0 flex-1"
               items={testimonials}
@@ -167,7 +167,7 @@ export function TestimonialImagePanel({
             <Arrows onPrev={() => step(-1)} onNext={() => step(1)} />
           </div>
         </div>
-        <div className="relative h-[560px] overflow-hidden bg-primary-solid desktop:h-[720px] desktop:flex-1">
+        <div className="relative h-[560px] overflow-hidden bg-primary-solid desktop:h-[720px] desktop:flex-1 print:break-inside-avoid">
           <Stack
             className="absolute inset-x-0 bottom-0"
             items={testimonials}

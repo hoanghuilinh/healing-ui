@@ -3,6 +3,7 @@
 import * as React from "react"
 import { ScrollArea as ScrollAreaPrimitive } from "@base-ui/react/scroll-area"
 
+import { usePrintScroll } from "@/registry/healing/lib/print-scroll"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Scroll area theo Figma 13845:91743 (docs/mapping/scroll-area.md).
@@ -45,12 +46,14 @@ function ScrollArea({
   ...props
 }: ScrollAreaProps) {
   const value = React.useMemo(() => ({ size, variant }), [size, variant])
+  const viewport = React.useRef<HTMLDivElement>(null)
+  usePrintScroll(viewport)
   return (
     <ScrollAreaContext.Provider value={value}>
       <ScrollAreaPrimitive.Root
         data-slot="scroll-area"
         className={cn(
-          "group/scroll-area relative flex min-h-0 overflow-hidden",
+          "group/scroll-area relative print-frame flex min-h-0 overflow-hidden print:overflow-clip",
           // Vòng focus của vùng cuộn: vẽ ở khung, phía trong, đè lên cả rãnh (khung cắt phần tràn ra ngoài).
           "after:pointer-events-none after:absolute after:inset-0 after:z-1 after:rounded-[inherit]",
           "has-[>[data-slot=scroll-area-viewport]:focus-visible]:after:inset-ring-2 has-[>[data-slot=scroll-area-viewport]:focus-visible]:after:inset-ring-(--color-focus-ring)",
@@ -59,11 +62,12 @@ function ScrollArea({
         {...props}
       >
         <ScrollAreaPrimitive.Viewport
+          ref={viewport}
           data-slot="scroll-area-viewport"
           aria-label={ariaLabel}
           role={ariaLabel ? "region" : undefined}
           className={cn(
-            "size-full overscroll-contain rounded-[inherit] outline-none",
+            "print-frame-body size-full overscroll-contain rounded-[inherit] outline-none",
             // Base UI ẩn thanh cuộn của máy bằng một thẻ <style>, chính sách bảo mật chặt (CSP) chặn thẻ đó. ::-webkit-scrollbar chỉ
             // dành cho Safari trước 18.2: có nó thì mỗi bước cuộn WebKit tính lại kiểu của cả nội dung bên trong.
             "[scrollbar-width:none] not-supports-[scrollbar-width:none]:[&::-webkit-scrollbar]:hidden",

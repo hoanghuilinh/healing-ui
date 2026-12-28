@@ -134,7 +134,10 @@ export function TeamImageCards({
       <div className="mx-auto w-full max-w-[1280px] px-2xl tablet:px-3xl">
         <ul className="grid grid-cols-1 gap-y-6xl tablet:grid-cols-2 tablet:gap-x-5xl tablet:gap-y-7xl desktop:grid-cols-4">
           {members.map((m) => (
-            <li key={m.name} className="flex flex-col gap-2xl">
+            <li
+              key={m.name}
+              className="flex flex-col gap-2xl print:break-inside-avoid"
+            >
               <div
                 aria-hidden="true"
                 className="aspect-square w-full bg-tertiary"

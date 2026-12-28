@@ -153,3 +153,4 @@ Figma không thêm biến thể cho nấc: nấc nào cũng là Bottom sheet, h�
 - Như [Dialog](dialog.md): đang mở mà in thì chỉ ra ngăn kéo, đủ nội dung, ở cả năm kiểu và mọi nấc cao. Tay nắm, nút đóng không in.
 - `modal={false}`: trang vẫn dùng được nên in cả trang, ngăn kéo ra sau cùng.
 - Ngăn kéo chỉ để điều hướng (Sidebar trên điện thoại, mục lục docs) hay để chọn (Date picker trên điện thoại) mang `print:hidden`: in ra trang phía sau.
+- `DrawerPanel` (nằm trong trang) in đúng phần đang thấy, nguyên một khối; thêm `print:h-auto` thì in hết. Trước đó phần chân có thể mất khi khung nằm ở mép tờ.

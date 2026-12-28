@@ -103,5 +103,26 @@
       height: auto !important;
       overflow: visible !important;
     }
+    /*
+     * Khung cắt hay khung cuộn được mở hết trên giấy (print:h-auto): Chrome không cho khung như vậy cao thêm khi mép tờ đi qua nên mất
+     * mấy dòng cuối, và in xong thì đưa chỗ đang cuộn trên màn hình về đầu. clip vẫn cắt theo góc bo mà không mắc hai lỗi đó.
+     */
+    [class*="print:h-auto"]:is([class~="overflow-hidden"], [class~="overflow-auto"], [class~="overflow-y-auto"], [class~="overflow-scroll"], [class~="overflow-y-scroll"]):not([class*="print:overflow-"]) {
+      overflow: clip !important;
+    }
+    /*
+     * Firefox dàn trang ra giấy một lần rồi thôi, nên container query không kịp có hiệu lực: phần tử đổi display theo khung chứa bị mất khi
+     * in (bugzil.la/2003822). Trang rộng hơn tờ giấy 3 px thì Firefox dàn lại lần hai cho vừa giấy và mọi thứ đúng chỗ.
+     */
+    @supports (-moz-appearance: none) {
+      :root::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: calc(100% + 3px);
+        height: 1px;
+      }
+    }
   }
 }

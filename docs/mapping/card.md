@@ -34,4 +34,5 @@ Trang so Figma và code (style, size, selected, footer và menu góc): https://c
 
 ## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
 
-Card có bảng bên trong thì rộng theo bảng trên giấy, nếu không cột cuối bị khung `overflow-hidden` cắt. Card không giữ nguyên khối giữa hai tờ: thẻ dài sẽ để trống cả tờ trước.
+Card có bảng bên trong thì rộng theo bảng trên giấy, nếu không cột cuối bị khung `overflow-hidden` cắt. Thẻ là một khối (`print:break-inside-avoid`), thẻ chứa bảng thì chia được. Lý do: thẻ nằm trong lưới hay hàng `flex` mà bị mép tờ cắt ngang thì Chrome có thể in thiếu dòng cuối, có khi chỉ in khung trống. Thẻ cao hơn một tờ vẫn được chia.
+- Khung là `print:overflow-clip` thay cho `overflow-hidden`: khung `flex` có `overflow: hidden` dài hơn một tờ bị Firefox cắt ngang dòng chữ. Góc bo giữ nguyên.

@@ -51,3 +51,7 @@ Claude tự duyệt theo A13 (thêm prop, không phá API Stable). Figma Radio c
 - `media` nhận `img`, `video` (phủ kín khung) hoặc hình vẽ bằng phần tử (canh giữa). Bấm vào hình cũng chọn thẻ vì nhãn phủ cả thẻ.
 - Hình là phần nhìn: tiêu đề và mô tả phải nói đủ lựa chọn, `alt` để trống khi hình chỉ lặp lại chữ. Hình minh hoạ màu (chọn giao diện sáng, tối) thêm `forced-color-adjust-none` để còn phân biệt được ở chế độ tương phản cao.
 - Không dùng cùng layout stacked: Figma không có, và đầu thẻ của stacked đã có icon.
+
+## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
+
+- Là một khối, không bị chia đôi giữa hai tờ giấy (`print:break-inside-avoid`). Quy tắc chung: ui-rules B27.

@@ -195,7 +195,7 @@ function matchesLocation(job: Job, location: string) {
 }
 
 const CARD =
-  "group/job relative flex flex-col gap-3xl rounded-2xl bg-primary p-4xl inset-ring-1 inset-ring-(--color-border-secondary) has-[a:hover]:bg-primary-hover"
+  "group/job relative flex flex-col gap-3xl rounded-2xl bg-primary p-4xl inset-ring-1 inset-ring-(--color-border-secondary) has-[a:hover]:bg-primary-hover print:break-inside-avoid"
 
 const TITLE_LINK =
   "rounded-xs outline-none after:absolute after:inset-0 after:z-1 after:rounded-2xl after:content-[''] focus-visible:after:shadow-focus-ring"

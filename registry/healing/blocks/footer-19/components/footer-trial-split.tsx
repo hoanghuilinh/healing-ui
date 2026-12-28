@@ -268,7 +268,7 @@ export function FooterTrialSplit({
           </div>
           <nav
             aria-label={navLabel}
-            className="grid flex-1 grid-cols-6 gap-5xl desktop:grid-cols-5"
+            className="grid flex-1 grid-cols-6 gap-5xl desktop:grid-cols-5 max-desktop:print:basis-auto"
           >
             {COLUMNS.map((column, i) => (
               <LinksColumn

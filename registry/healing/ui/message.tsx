@@ -487,7 +487,10 @@ function MessageImage({
   return (
     <figure
       data-slot="message-image"
-      className={cn("flex w-full flex-col gap-sm", className)}
+      className={cn(
+        "flex w-full flex-col gap-sm print:break-inside-avoid",
+        className
+      )}
       {...props}
     >
       <div className="relative aspect-4/3 w-full overflow-hidden rounded-sm after:absolute after:inset-0 after:rounded-sm after:inset-ring after:inset-ring-(--color-border-image) [&_img]:size-full [&_img]:object-cover">
@@ -523,7 +526,7 @@ function MessageVideo({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="message-video"
       className={cn(
-        "relative aspect-video w-full overflow-hidden rounded-md bg-secondary after:pointer-events-none after:absolute after:inset-0 after:rounded-md after:inset-ring after:inset-ring-(--color-alpha-black-10) [&>video]:size-full [&>video]:object-cover",
+        "relative aspect-video w-full overflow-hidden rounded-md bg-secondary after:pointer-events-none after:absolute after:inset-0 after:rounded-md after:inset-ring after:inset-ring-(--color-alpha-black-10) print:break-inside-avoid [&>video]:size-full [&>video]:object-cover",
         // VideoPlayer tự có viền: chỉ cần rộng đầy khung và bo theo khung. Không cắt, để thấy viền focus của nó.
         "*:max-w-full *:rounded-[inherit] has-[>[data-slot=video-player]]:overflow-visible has-[>[data-slot=video-player]]:after:hidden",
         className

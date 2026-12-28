@@ -118,3 +118,4 @@ Thang chart-seq đảo chiều ở chế độ tối (số lớn sáng hơn), n�
 ## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
 
 Trình duyệt không chạy lại JavaScript lúc dàn trang in nên Recharts giữ bề rộng của màn hình: hình tràn khỏi giấy hoặc bị cắt. `ChartContainer` cho khung của Recharts `print:w-full`, `print:h-auto`, hình co theo `viewBox`. Biểu đồ, Chart card không bị chia đôi giữa hai tờ. Chú thích cuộn ngang (Chart legend row) xuống dòng, hai nút cuộn không in. Biểu đồ đứng cạnh nhau trên màn hình thì in ra to hơn, vì giấy A4 dọc dùng bố cục điện thoại: chấp nhận.
+- Biểu đồ và chú thích nằm trong một `figure` không bị chia đôi.

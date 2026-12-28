@@ -74,7 +74,7 @@ function EmailCapture({ arrow = false }: { arrow?: boolean }) {
   return (
     <div className="flex flex-col gap-md">
       <form
-        className="relative flex w-full flex-col gap-2xl tablet:max-w-[448px] tablet:flex-row tablet:items-start"
+        className="relative flex w-full flex-col gap-2xl tablet:max-w-[448px] tablet:flex-row tablet:items-start print:break-inside-avoid"
         onSubmit={(event) => {
           event.preventDefault()
           setDone(true)
@@ -234,7 +234,7 @@ export function HeroSplit({
       >
         <div className="mx-auto flex max-w-[1440px] flex-col gap-8xl py-8xl desktop:grid desktop:grid-cols-2 desktop:gap-0 desktop:py-0">
           <div className="relative z-10 flex desktop:items-center desktop:justify-end desktop:py-10xl">
-            <div className="w-full px-2xl tablet:px-3xl desktop:max-w-[576px]">
+            <div className="w-full px-2xl tablet:px-3xl desktop:max-w-[576px] print:break-inside-avoid">
               <div className="flex flex-col gap-5xl desktop:gap-7xl desktop:pe-5xl">
                 <div className="flex flex-col gap-2xl desktop:gap-4xl">
                   <div className="flex flex-col items-start gap-2xl">

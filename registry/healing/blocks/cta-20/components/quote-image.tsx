@@ -70,7 +70,7 @@ export function QuoteImage({
       aria-label="Testimonials"
       data-slot="quote-image"
       className={cn(
-        "relative flex min-h-[680px] flex-col justify-end overflow-hidden bg-primary-solid",
+        "relative flex min-h-[680px] flex-col justify-end overflow-hidden bg-primary-solid print:break-inside-avoid",
         className
       )}
       {...props}
@@ -118,7 +118,7 @@ export function QuoteImage({
                       label="Rated 5 out of 5"
                     />
                   </div>
-                  <p className="flex flex-col gap-xxs tablet:min-h-14 tablet:gap-xs tablet:pe-[156px]">
+                  <p className="flex flex-col gap-xxs tablet:min-h-14 tablet:gap-xs tablet:pe-[156px] print:break-inside-avoid">
                     <span className="text-lg font-semibold tablet:text-md">
                       {t.role}
                     </span>

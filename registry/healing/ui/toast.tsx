@@ -490,7 +490,7 @@ function NotificationView({
       data-image={image != null ? "" : undefined}
       role={iconIntent === "error" ? "alert" : undefined}
       className={cn(
-        "pointer-events-auto relative w-full rounded-xl bg-primary-alt shadow-lg inset-ring inset-ring-(--color-border-secondary-alt)",
+        "pointer-events-auto relative w-full rounded-xl bg-primary-alt shadow-lg inset-ring inset-ring-(--color-border-secondary-alt) print:break-inside-avoid",
         image != null ? "@container max-w-124" : ["flex max-w-100 p-2xl", outline ? "gap-md" : "gap-2xl"],
         className
       )}

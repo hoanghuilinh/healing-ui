@@ -106,7 +106,7 @@ export function PricingCalloutCards({
       {plans.map((plan) => (
         <li
           key={plan.name}
-          className="relative flex flex-col rounded-2xl bg-primary shadow-lg ring-1 ring-(--color-border-secondary-alt)"
+          className="relative flex flex-col rounded-2xl bg-primary shadow-lg ring-1 ring-(--color-border-secondary-alt) print:break-inside-avoid"
         >
           {plan.popular ? (
             <p className="pointer-events-none absolute end-md -top-5xl h-[54px] min-w-[152px] ps-[59px] text-brand-secondary desktop:-end-8xl">
@@ -129,7 +129,7 @@ export function PricingCalloutCards({
           </div>
           <ul
             aria-label={`${plan.name} features`}
-            className="flex flex-1 flex-col gap-2xl px-4xl py-5xl tablet:px-5xl tablet:pb-6xl"
+            className="flex flex-1 flex-col gap-2xl px-4xl py-5xl tablet:px-5xl tablet:pb-6xl print:basis-auto"
           >
             {plan.features.map((feature) => (
               <li

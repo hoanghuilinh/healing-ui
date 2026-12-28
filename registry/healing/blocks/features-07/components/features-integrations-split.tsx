@@ -35,7 +35,7 @@ const APPS: Integration[] = [
 
 export function IntegrationTile({ name, icon }: Integration) {
   return (
-    <li className="flex size-[68px] rounded-md bg-primary p-xxs shadow-xs-skeuomorphic inset-ring inset-ring-(--color-border-primary) tablet:size-[88px] tablet:rounded-xl tablet:p-xs">
+    <li className="flex size-[68px] rounded-md bg-primary p-xxs shadow-xs-skeuomorphic inset-ring inset-ring-(--color-border-primary) tablet:size-[88px] tablet:rounded-xl tablet:p-xs print:break-inside-avoid">
       <span
         aria-hidden="true"
         className="flex size-full items-center justify-center text-fg-secondary [&_svg]:size-8 tablet:[&_svg]:size-10"

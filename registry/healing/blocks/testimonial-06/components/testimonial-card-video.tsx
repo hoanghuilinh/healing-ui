@@ -133,7 +133,7 @@ export function TestimonialCardVideo({
               />
             </Carousel>
           </div>
-          <div className="relative flex h-[280px] shrink-0 items-center justify-center bg-primary-solid desktop:h-[448px] desktop:w-[480px] forced-colors:border-t forced-colors:outline-none! desktop:forced-colors:border-s desktop:forced-colors:border-t-0">
+          <div className="relative flex h-[280px] shrink-0 items-center justify-center bg-primary-solid desktop:h-[448px] desktop:w-[480px] print:break-inside-avoid forced-colors:border-t forced-colors:outline-none! desktop:forced-colors:border-s desktop:forced-colors:border-t-0">
             <a
               href={videoHref}
               aria-label="Watch video"

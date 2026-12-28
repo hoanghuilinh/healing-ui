@@ -49,7 +49,7 @@ export function MetricTiles({ loading = false }: { loading?: boolean }) {
         className="grid grid-cols-2 gap-lg @2xl:grid-cols-4"
       >
         {METRICS.map(({ icon: Icon, ...m }) => (
-          <li key={m.label}>
+          <li key={m.label} className="print:break-inside-avoid">
             <MetricCard
               size="xs"
               menu={false}

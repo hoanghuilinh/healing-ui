@@ -44,3 +44,7 @@ Metric trend Stable: đã so cùng Metric (4 kiểu × 3 hướng) https://claud
 
 - Metric cỡ sm: khoảng icon với thân 10 như Figma (trước 8). Đo lại set gốc 19005:2682: 8, 10, 10, 12, 12.
 - Metric trend: thêm `direction`, mặc định không đổi hành vi cũ.
+
+## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
+
+- Là một khối, không bị chia đôi giữa hai tờ giấy (`print:break-inside-avoid`). Quy tắc chung: ui-rules B27.

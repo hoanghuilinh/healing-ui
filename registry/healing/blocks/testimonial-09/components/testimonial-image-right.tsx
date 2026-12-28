@@ -149,7 +149,7 @@ export function TestimonialImageRight({
               </div>
             )}
           />
-          <div className="flex flex-col gap-4xl desktop:flex-row desktop:items-center desktop:gap-xl">
+          <div className="flex flex-col gap-4xl desktop:flex-row desktop:items-center desktop:gap-xl print:break-inside-avoid">
             <Stack
               className="min-w-0 flex-1"
               items={testimonials}

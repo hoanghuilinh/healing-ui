@@ -70,7 +70,7 @@ export function PricingOffsetCards({
       {plans.map((plan) => (
         <li
           key={plan.name}
-          className="relative flex flex-col rounded-2xl bg-secondary forced-edge"
+          className="relative flex flex-col rounded-2xl bg-secondary forced-edge print:break-inside-avoid"
         >
           <FeaturedIcon
             size="lg"
@@ -89,7 +89,7 @@ export function PricingOffsetCards({
           </div>
           <ul
             aria-label={`${plan.name} features`}
-            className="flex flex-1 flex-col gap-2xl px-4xl py-5xl tablet:px-5xl tablet:pb-6xl"
+            className="flex flex-1 flex-col gap-2xl px-4xl py-5xl tablet:px-5xl tablet:pb-6xl print:basis-auto"
           >
             {plan.features.map((feature) => (
               <li

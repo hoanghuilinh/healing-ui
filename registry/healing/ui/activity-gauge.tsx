@@ -127,7 +127,7 @@ function ActivityGauge({
       data-size={size}
       aria-label={label}
       className={cn(
-        "flex w-fit max-w-full",
+        "flex w-fit max-w-full print:break-inside-avoid",
         legendPosition === "right"
           ? // Khung hẹp: chú thích xuống dưới vòng.
             "flex-wrap items-start justify-center gap-2xl"

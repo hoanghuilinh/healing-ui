@@ -80,6 +80,12 @@ export function Notes({ children }: { children: React.ReactNode }) {
   return (
     <>
       <ScrollArea className="h-72 print:h-auto">{children}</ScrollArea>
+      <section className="flex print-frame h-72 flex-col overflow-hidden print:h-auto">
+        <h2 className="text-sm font-semibold">Nhật ký</h2>
+        <div className="print-frame-body min-h-0 flex-1 overflow-y-auto">
+          {children}
+        </div>
+      </section>
       <Fab
         className="fixed end-4xl bottom-4xl print:hidden"
         icon={<PencilIcon />}
@@ -122,7 +128,7 @@ export default function ThemingPage() {
       </header>
 
       <Section id="axes" title="Các trục chủ đề">
-        <div tabIndex={0} className="relative overflow-x-auto">
+        <div tabIndex={0} className="relative overflow-x-auto print:overflow-visible">
           <table className="w-full table-fixed text-left text-sm">
             <caption className="sr-only">Thuộc tính chủ đề</caption>
             <thead className="text-tertiary">
@@ -193,7 +199,7 @@ export default function ThemingPage() {
       >
         <p className="text-sm text-secondary">
           Biểu đồ co theo bề rộng tờ giấy và không bị chia đôi giữa hai trang. Bảng rộng hiện đủ cột, tờ nào cũng có tên cột,
-          hàng tổng chỉ ra ở cuối bảng. Khối mã hiện hết dòng.
+          hàng tổng chỉ ra ở cuối bảng. Khối mã hiện hết dòng. Carousel hiện mọi slide, xếp xuống dòng.
         </p>
         <p className="text-sm text-secondary">
           Toast, menu, danh sách chọn, popover, tooltip đang mở thì không in. Dialog, Drawer đang mở thì in riêng, đủ nội dung,
@@ -201,11 +207,35 @@ export default function ThemingPage() {
           hộp thoại rồi mới gọi window.print().
         </p>
         <p className="text-sm text-secondary">
-          Khung có chiều cao cố định (Scroll area, Message scroller, Event calendar, Resizable) chỉ in phần đang thấy: muốn in hết
-          thì bỏ chiều cao đó trên giấy. Thanh bên, thanh tab, nút nổi thì ẩn đi; phần tử fixed còn bị trình duyệt vẽ lại ở mỗi tờ,
-          đè lên chữ.
+          Tờ A4 dọc hẹp hơn 768 px nên theo bố cục điện thoại: phần bạn giấu ở cỡ đó (max-tablet:hidden) mà vẫn cần trên giấy
+          thì thêm print:block. Phần chỉ hiện khi rê chuột cũng vậy.
+        </p>
+        <p className="text-sm text-secondary">
+          Khung có chiều cao cố định (Scroll area, Message scroller, Event calendar, Resizable) in đúng phần đang thấy, nguyên một
+          khối. Muốn in hết thì thêm print:h-auto vào khung đó, hay vào một khung bọc ngoài: mọi vùng cuộn bên trong mở theo.
+          Khung cuộn bạn tự dựng cũng mở như vậy; khung có tiêu đề đứng trên vùng cuộn thì thêm print-frame vào khung và
+          print-frame-body vào vùng cuộn.
+        </p>
+        <p className="text-sm text-secondary">
+          Thanh bên, thanh tab, nút nổi thì ẩn đi: phần tử fixed bị trình duyệt vẽ lại ở mỗi tờ, đè lên chữ.
         </p>
         <CodeBlock code={PRINT} />
+        <p className="text-sm text-secondary">
+          Thẻ, biểu đồ, mục danh sách không bị chia đôi giữa hai tờ. Khối nhỏ bạn tự dựng (cặp ô nhập, biểu mẫu ngắn) thì thêm
+          print:break-inside-avoid. Khối dài có cột flex thì phần flex-1 bên trong cần print:basis-auto, phần h-full cần
+          print:h-auto: thiếu thì ở mép tờ, Chrome để phần đứng sau nằm đè lên dòng cuối.
+        </p>
+        <p className="text-sm text-secondary">
+          Firefox có{" "}
+          <a
+            href="https://bugzilla.mozilla.org/show_bug.cgi?id=2003822"
+            className="text-brand-secondary underline underline-offset-2"
+          >
+            lỗi khi in phần xếp theo bề rộng khung
+          </a>{" "}
+          (container query). Healing đã tránh sẵn ở tỉ lệ in mặc định, là vừa bề ngang tờ giấy; người in tự đặt tỉ lệ khác thì
+          lỗi đó vẫn còn.
+        </p>
         <p className="text-sm text-secondary">Muốn để trình duyệt bỏ màu nền cho đỡ tốn mực:</p>
         <CodeBlock code={PRINT_ECONOMY} />
       </Section>

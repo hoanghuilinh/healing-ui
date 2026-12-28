@@ -58,7 +58,10 @@ export function MapMockup({
     <div
       role="img"
       aria-label={label}
-      className={cn("flex items-center justify-center bg-tertiary", className)}
+      className={cn(
+        "flex items-center justify-center bg-tertiary print:break-inside-avoid",
+        className
+      )}
     >
       <MapPinIcon aria-hidden className="size-8 text-fg-brand-primary" />
     </div>
@@ -132,7 +135,7 @@ export function ContactChannelsMap({
             {channels.map((channel) => (
               <li
                 key={channel.title}
-                className="flex flex-col items-start gap-2xl desktop:flex-row"
+                className="flex flex-col items-start gap-2xl desktop:flex-row print:break-inside-avoid"
               >
                 <FeaturedIcon
                   size="md"

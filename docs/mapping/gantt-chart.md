@@ -32,3 +32,5 @@ So ảnh desktop, mobile: khớp. Ví dụ dùng Avatar `color="blue"` cho giố
 ## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
 
 Khung cuộn ngang mở ra, đủ mọi cột tuần; trình duyệt thu trang cho vừa giấy.
+
+- Mỗi hàng là một khối, không bị chia đôi giữa hai tờ giấy.

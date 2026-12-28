@@ -155,7 +155,10 @@ function ScatterChart({
       data-slot="scatter-chart"
       data-type={size ? "bubble" : "scatter"}
       aria-label={label}
-      className={cn("flex w-full min-w-0 flex-col gap-md", className)}
+      className={cn(
+        "flex w-full min-w-0 flex-col gap-md print:break-inside-avoid",
+        className
+      )}
       {...props}
     >
       {(showLegend ?? keys.length > 1) && (

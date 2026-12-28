@@ -20,3 +20,7 @@ Figma Page header 1239:122640 và Section header 1214:38. Code `registry/healing
 | showDropdownIcon | `menu` | MenuTrigger + IconButton xs tertiary |
 | showTabs | `tabs` | Có tabs thì không kẻ dưới (vạch Tabs line thay) |
 | showDivider | `divider` | Cách nội dung 20 |
+
+## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
+
+- `SectionHeader` là một khối và luôn đi cùng nội dung sau nó (`print:break-after-avoid`): tiêu đề đứng một mình ở cuối tờ thì người đọc mất ngữ cảnh. `PageHeader` không cần, nó đứng đầu trang.

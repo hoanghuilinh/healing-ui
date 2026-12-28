@@ -93,7 +93,7 @@ export function FeaturesAlternatingActions({
       )}
       {...props}
     >
-      <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-7xl px-2xl tablet:px-3xl desktop:gap-10xl">
+      <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-7xl px-2xl tablet:px-3xl desktop:gap-10xl print:block print:space-y-7xl">
         <div className="mx-auto flex max-w-[768px] flex-col gap-2xl text-center tablet:gap-3xl">
           <div className="flex flex-col gap-xl">
             <p className="text-sm font-semibold text-brand-secondary tablet:text-md">
@@ -144,7 +144,7 @@ export function FeaturesAlternatingActions({
             </div>
             <div
               className={cn(
-                "relative -mx-2xl flex h-[276px] items-center justify-center bg-tertiary tablet:-mx-3xl desktop:mx-0 desktop:h-[400px] desktop:p-5xl",
+                "relative -mx-2xl flex h-[276px] items-center justify-center bg-tertiary tablet:-mx-3xl desktop:mx-0 desktop:h-[400px] desktop:p-5xl print:break-inside-avoid",
                 i % 2 === 1
                   ? "desktop:order-first desktop:justify-end"
                   : "desktop:justify-start"

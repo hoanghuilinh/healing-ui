@@ -139,7 +139,7 @@ export function ArticleHeading({
   return (
     <h2
       className={cn(
-        "font-semibold text-primary",
+        "break-after-avoid font-semibold text-primary",
         size === "lg" && "pb-2xl text-display-sm tablet:pb-3xl",
         size === "lg" && spaced && "pt-5xl tablet:pt-6xl",
         size === "md" && "pt-5xl pb-xl text-display-xs tablet:pb-2xl",
@@ -190,7 +190,7 @@ export function ArticleImage({
   caption: React.ReactNode
 }) {
   return (
-    <figure className="flex flex-col gap-xl py-6xl tablet:gap-2xl tablet:py-7xl">
+    <figure className="flex break-inside-avoid flex-col gap-xl py-6xl tablet:gap-2xl tablet:py-7xl">
       <div
         aria-hidden="true"
         className={cn(
@@ -233,7 +233,10 @@ export function ArticleQuote({
 }) {
   return (
     <figure
-      className={cn("pb-6xl tablet:pb-7xl", spaced && "pt-6xl tablet:pt-7xl")}
+      className={cn(
+        "break-inside-avoid pb-6xl tablet:pb-7xl",
+        spaced && "pt-6xl tablet:pt-7xl"
+      )}
     >
       <div
         className={cn(
@@ -295,7 +298,7 @@ export function ArticleFeature({
 }) {
   return (
     <aside className="py-5xl tablet:py-7xl">
-      <div className="rounded-2xl bg-secondary px-3xl py-4xl forced-edge tablet:p-5xl">
+      <div className="rounded-2xl bg-secondary px-3xl py-4xl forced-edge tablet:p-5xl print:break-inside-avoid">
         <ArticleHeading size="sm">{title}</ArticleHeading>
         <ArticleText large>{children}</ArticleText>
       </div>
@@ -496,7 +499,7 @@ export function BlogPostStory({
     >
       <header className="flex flex-col gap-8xl py-8xl desktop:grid desktop:grid-cols-2 desktop:gap-0 desktop:py-0">
         <div className="flex desktop:order-last desktop:pt-10xl desktop:pb-8xl">
-          <div className="w-full px-2xl tablet:px-3xl desktop:max-w-[576px]">
+          <div className="w-full px-2xl tablet:px-3xl desktop:max-w-[576px] print:break-inside-avoid">
             <div className="flex h-full flex-col gap-5xl desktop:justify-between desktop:gap-7xl desktop:ps-5xl">
               <div className="flex flex-col gap-2xl tablet:gap-4xl">
                 <div className="flex flex-col gap-2xl">

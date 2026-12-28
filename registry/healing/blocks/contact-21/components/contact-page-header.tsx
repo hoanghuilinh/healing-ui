@@ -255,7 +255,7 @@ export function ContactPageHeader({
             {LOCATIONS.map((location) => (
               <li
                 key={location.title}
-                className="flex flex-col items-center gap-xl tablet:gap-2xl"
+                className="flex flex-col items-center gap-xl tablet:gap-2xl print:break-inside-avoid"
               >
                 <LocationIcon
                   aria-hidden
@@ -278,7 +278,7 @@ export function ContactPageHeader({
         </Body>
       )}
       {type === "map-02" && (
-        <Body className="flex flex-col gap-7xl tablet:gap-8xl">
+        <Body className="flex flex-col gap-7xl tablet:gap-8xl print:block print:space-y-7xl">
           <ContactWorldMapBody />
         </Body>
       )}

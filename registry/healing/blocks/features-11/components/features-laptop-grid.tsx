@@ -99,10 +99,13 @@ export function FeaturesLaptopGrid({
           </div>
           <p className="text-lg text-tertiary tablet:text-xl">{description}</p>
         </div>
-        <div className="flex flex-col gap-7xl desktop:flex-row desktop:items-center desktop:gap-8xl">
+        <div className="flex flex-col gap-7xl desktop:flex-row desktop:items-center desktop:gap-8xl max-desktop:print:block max-desktop:print:space-y-7xl">
           <ul className="grid gap-6xl tablet:grid-cols-2 tablet:gap-x-5xl tablet:gap-y-7xl desktop:flex-1">
             {features.map((feature) => (
-              <li key={feature.title} className="flex flex-col gap-2xl">
+              <li
+                key={feature.title}
+                className="flex flex-col gap-2xl print:break-inside-avoid"
+              >
                 <FeaturedIcon
                   size="md"
                   color="gray"
@@ -128,8 +131,8 @@ export function FeaturesLaptopGrid({
               </li>
             ))}
           </ul>
-          <div className="relative -mx-2xl tablet:-mx-3xl desktop:mx-0 desktop:h-[560px] desktop:flex-1">
-            <div className="flex h-[286px] justify-center overflow-hidden bg-tertiary py-4xl desktop:absolute desktop:start-0 desktop:top-0 desktop:block desktop:h-[560px] desktop:w-[768px] desktop:rounded-4xl desktop:py-0">
+          <div className="relative -mx-2xl tablet:-mx-3xl desktop:mx-0 desktop:h-[560px] desktop:flex-1 print:break-inside-avoid">
+            <div className="flex h-[286px] justify-center overflow-hidden bg-tertiary py-4xl desktop:absolute desktop:start-0 desktop:top-0 desktop:block desktop:h-[560px] desktop:w-[768px] desktop:rounded-4xl desktop:py-0 print:break-inside-avoid">
               <LaptopMockup className="w-[407px] [--mockup-scale:0.53] desktop:absolute desktop:start-6xl desktop:top-[56px] desktop:w-[768px] desktop:[--mockup-scale:1]" />
             </div>
             <LaptopArrow className="pointer-events-none absolute start-[113px] top-[-141px] hidden text-fg-brand-primary desktop:block rtl:-scale-x-100" />

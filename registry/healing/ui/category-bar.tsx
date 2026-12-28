@@ -89,7 +89,10 @@ function CategoryBar({
     <figure
       data-slot="category-bar"
       aria-label={label}
-      className={cn("flex w-full min-w-0 flex-col gap-md", className)}
+      className={cn(
+        "flex w-full min-w-0 flex-col gap-md print:break-inside-avoid",
+        className
+      )}
       {...props}
     >
       {showLabels && (

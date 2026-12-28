@@ -53,14 +53,14 @@ export function FeaturesLargeScreen({
           <p className="text-lg text-tertiary tablet:text-xl">{description}</p>
         </div>
         {variant === "modern" ? (
-          <div className="flex h-[230px] justify-center desktop:h-[560px]">
+          <div className="flex h-[230px] justify-center desktop:h-[560px] print:break-inside-avoid">
             <ScreenMockup
               {...screenProps}
               className="w-[343px] [--mockup-scale:0.28207] desktop:w-[1216px] desktop:[--mockup-scale:1]"
             />
           </div>
         ) : (
-          <div className="flex h-[228px] justify-center desktop:h-[560px]">
+          <div className="flex h-[228px] justify-center desktop:h-[560px] print:break-inside-avoid">
             <ScreenPlain
               {...screenProps}
               className="w-[342px] [--mockup-scale:0.285] desktop:w-[1216px] desktop:[--mockup-scale:1.01333] [&>div]:shadow-none"

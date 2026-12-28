@@ -55,7 +55,7 @@ function ContentLabel({
       data-size={size}
       data-container={container}
       className={cn(
-        "flex w-full min-w-0 items-center gap-md",
+        "flex w-full min-w-0 items-center gap-md print:break-inside-avoid",
         card && "rounded-xl bg-primary p-2xl inset-ring inset-ring-(--color-border-secondary)",
         className,
       )}

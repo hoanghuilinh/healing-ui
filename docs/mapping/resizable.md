@@ -43,3 +43,5 @@ Claude tự duyệt theo A13. Trang so Figma và code (2 hướng × 4 trạng t
 
 - Nhóm dọc có chiều cao do nơi dùng đặt: thêm `print:h-auto` thì mọi vùng mở hết. Khi đó vùng lấy chiều cao của nội dung (`print:basis-auto!`), nếu không thì xẹp về 0.
 - Nhóm ngang giữ tỉ lệ như trên màn hình.
+- Khung là `print:overflow-clip` thay cho `overflow-hidden`: khung `flex` có `overflow: hidden` dài hơn một tờ bị Firefox cắt ngang dòng chữ. Góc bo giữ nguyên.
+- Nhóm là một khối, không bị chia đôi giữa hai tờ, trừ khi được mở bằng `print:h-auto`.

@@ -130,10 +130,10 @@ export function BlogSection({
           </div>
           {viewAll("hidden shrink-0 tablet:inline-flex")}
         </div>
-        <div className="flex flex-col gap-7xl">
+        <div className="flex flex-col gap-7xl print:block print:space-y-7xl">
           <ul className="grid grid-cols-1 gap-y-7xl tablet:grid-cols-2 tablet:gap-x-5xl desktop:grid-cols-3">
             {posts.map((p) => (
-              <li key={p.href} className="flex">
+              <li key={p.href} className="flex print:break-inside-avoid">
                 <BlogPostCard post={p} />
               </li>
             ))}

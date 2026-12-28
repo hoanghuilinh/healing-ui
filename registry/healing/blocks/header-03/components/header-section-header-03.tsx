@@ -114,7 +114,7 @@ function Actions({
   if (actions === "email-capture") {
     return (
       <form
-        className="flex w-full flex-col gap-2xl text-start tablet:w-[448px] tablet:flex-row tablet:items-start"
+        className="flex w-full flex-col gap-2xl text-start tablet:w-[448px] tablet:flex-row tablet:items-start print:break-inside-avoid"
         onSubmit={(event) => event.preventDefault()}
       >
         <Field className="flex-1">

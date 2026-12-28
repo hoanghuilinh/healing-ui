@@ -7,14 +7,21 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 - **In ra giấy, lưu PDF**: trang in ra giữ đủ thông tin, không phải thiết lập gì. Cài lại `@healing/tokens` và các component dưới đây là có.
   - Màu nền được giữ: ô đã chọn, Switch, nhãn, Progress, Heatmap, ô màu của chú thích. Trước đây trình duyệt bỏ màu nền, nên Checkbox đã chọn trông như chưa chọn, Heatmap trống trơn.
   - Đang xem ở giao diện tối thì vẫn in bằng màu của giao diện sáng. Trước đây chữ xám nhạt nằm trên giấy trắng.
-  - **Biểu đồ** co theo bề rộng tờ giấy và không bị chia đôi giữa hai trang.
+  - **Biểu đồ** co theo bề rộng tờ giấy, không bị chia đôi giữa hai trang, chú thích luôn đi cùng hình.
+  - **Carousel** hiện mọi slide, xếp xuống dòng, không in nút và chấm. Hàng thẻ lướt ngang của block `team-08`, `team-12`, `testimonial-14`, `testimonial-16` cũng vậy. Trước đây chỉ ra phần đang thấy, và Chrome còn thu nhỏ cả trang.
+  - Phần chỉ có trên màn rộng hay chỉ hiện khi rê chuột vẫn ra giấy: bài viết sau nút "Load more", lời khách, mô tả số liệu (`blog-08`, `blog-16`, `metrics-05`, `testimonial-13` đến `15`).
+  - Bài viết (`blog-post-01` đến `12`): ảnh không bị cắt đôi, tiêu đề đi cùng đoạn sau. Hình điện thoại, laptop, màn hình trong block nằm trọn một tờ.
+  - **Ở mép tờ giấy**, thẻ, mục danh sách, biểu mẫu, hình minh hoạ không còn bị chia đôi. Trước đây Chrome có thể bỏ mất dòng cuối của một thẻ, hay để ô nhập nằm đè lên nhau. **Card** là một khối, trừ thẻ chứa bảng. **Section header** đi cùng nội dung sau nó.
+  - **Scroll area**, **Message scroller**, **Event calendar**, **Resizable**, `DrawerPanel` có chiều cao cố định: in đúng phần đang thấy, nguyên một khối, kể cả khi đang cuộn dở. Thêm `print:h-auto` vào khung, hay vào một khung bọc ngoài, là in hết. Khung tự dựng có tiêu đề và vùng cuộn bên trong thì dùng thêm hai class mới `print-frame` (khung) và `print-frame-body` (vùng cuộn).
+  - **Event calendar** in được cả trên giấy ngang; dạng danh sách dài bao nhiêu cũng đủ sự kiện, mỗi sự kiện, mỗi tuần nằm trọn một tờ. Lịch đứng trong khung thấp không còn làm thừa tờ trắng ở cuối.
+  - In xong, màn hình giữ nguyên vị trí cuộn, nhóm menu đang mở của **Sidebar** và chữ đang gõ. Trước đây Chrome đưa vùng cuộn về đầu, và dựng lại thanh bên theo bề rộng tờ giấy.
+  - **Firefox**: phần xếp theo bề rộng khung không còn mất nội dung, nút không đè lên thẻ cuối của lưới, khung bo góc dài hơn một tờ (**Card**, **Code block**, **List**, **Bubble**, **Message scroller**, **Event calendar**) không bị cắt ngang dòng chữ.
   - **Table**, **Gantt chart**, **Resource schedule** hiện đủ cột. Bảng dài nhiều tờ thì tờ nào cũng có tên cột, kể cả cột có nút sắp xếp. Hàng tổng (`TableFooter`) chỉ ra một lần ở cuối bảng: trước đây trình duyệt lặp ở mọi tờ, dễ hiểu nhầm là tổng của riêng tờ đó.
   - **Code block** mở hết các dòng, dòng dài thì xuống hàng. Hàng **Chip**, hàng **Tag**, chú thích biểu đồ cuộn ngang thì xuống dòng, hiện đủ mục.
   - **Dialog**, **Alert dialog**, **Drawer** đang mở thì in riêng, đủ nội dung dài nhiều tờ. Trước đây ra các tờ trắng có hộp thoại lặp lại, phần cuộn khuất thì mất. Muốn in trang phía sau: thêm `print:hidden` vào `DialogContent`, `DrawerContent`, hoặc đóng lại trước khi gọi `window.print()`.
   - **Menu**, **Context menu**, **Select**, **Combobox**, **Popover**, **Tooltip**, **Hover card**, **Tour** và các khung chọn ngày, giờ, màu đang mở thì không in. Trước đây khung đứng sai chỗ, che mất chữ của trang; ở trình duyệt chưa có `scrollbar-gutter` (Safari trước 18.2) còn mất mọi thứ sau tờ đầu tiên.
   - **Textarea**, **Tag input** nhiều dòng, **Rich text editor** đã bị kéo thấp lại vẫn in đủ chữ. **Timeline** ngang xuống dòng, hiện đủ mốc. **Field** không tách nhãn với ô sang hai tờ.
   - **Typeset**: mã xuống dòng, bảng rộng hiện đủ cột, tiêu đề đi cùng đoạn sau nó.
-  - **Resizable** dọc: thêm `print:h-auto` vào nhóm thì mọi vùng mở hết.
   - **Toast**, nút nổi của **Message scroller**, thanh cuộn của **Scroll area**, thanh "đã chọn" của block bảng không in.
   - Block thanh bên, dashboard, cài đặt: bỏ cột thanh bên, nội dung rộng hết tờ giấy. `chat-01`, `assistant-01`: in cả cuộc trò chuyện.
   - In trọn một khung cuộn có chiều cao cố định, hoặc cho trình duyệt bỏ màu nền để đỡ tốn mực: trang [Theming](https://healing-ui.vercel.app/docs/theming#print).
@@ -31,6 +38,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
     ```
 
 - **Chính sách bảo mật nội dung (CSP)**: website cấm thẻ `style` chèn thêm vẫn dùng được mọi component, không phải truyền nonce. **Rich text editor** và **Scroll area** nay mang CSS của mình trong class, trước đây phải chèn thẻ `style` lúc chạy. Cần khai báo gì: trang [Installation](https://healing-ui.vercel.app/docs/installation#csp).
+- **Event calendar** trên điện thoại: xem theo tháng trong khung thấp hơn nội dung thì cả tháng cuộn. Trước đây lưới ngày bị ép lại, danh sách sự kiện của ngày đang chọn nằm đè lên.
 - **Rich text editor**: con trỏ đứng trước tấm ảnh đầu bài nay thấy được ở giao diện tối (trước đây luôn màu đen), và không đẩy ảnh xuống.
 
 ## 28/12/2026

@@ -68,11 +68,11 @@ export function MetricsIcons({
             Demo
           </Button>
         </div>
-        <ul className="row-start-2 grid gap-6xl tablet:grid-cols-2 tablet:gap-x-5xl tablet:gap-y-7xl desktop:col-start-2 desktop:row-span-2 desktop:row-start-1">
+        <ul className="row-start-2 grid gap-6xl tablet:grid-cols-2 tablet:gap-x-5xl tablet:gap-y-7xl desktop:col-start-2 desktop:row-span-2 desktop:row-start-1 desktop:print:break-inside-avoid">
           {metrics.map((metric) => (
             <li
               key={metric.label}
-              className="flex flex-col items-center gap-2xl text-center tablet:flex-row tablet:flex-wrap tablet:items-start tablet:text-start"
+              className="flex flex-col items-center gap-2xl text-center tablet:flex-row tablet:flex-wrap tablet:items-start tablet:text-start print:break-inside-avoid"
             >
               <FeaturedIcon
                 size="lg"

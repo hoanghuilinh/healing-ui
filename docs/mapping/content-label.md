@@ -25,3 +25,7 @@
 | showDescription, description | `description` | |
 | showTrailing, trailing | `trailing` | Switch cần aria-label trùng title |
 | showClose, Close | `onRemove`, `removeLabel` | chỉ card; tên mặc định "Remove " + title |
+
+## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
+
+- Là một khối, không bị chia đôi giữa hai tờ giấy (`print:break-inside-avoid`). Quy tắc chung: ui-rules B27.

@@ -428,7 +428,7 @@ function CodeBlock({
       data-slot="code-block-content"
       dir="ltr"
       className={cn(
-        "relative flex min-w-0 flex-1 items-start overflow-hidden",
+        "relative flex min-w-0 flex-1 items-start overflow-hidden print:basis-auto print:overflow-clip",
         // Trên giấy không cuộn, không bấm mở được: hiện hết mã, dòng dài xuống dòng, bỏ nút.
         "print:max-h-[none]!",
         // Thẻ mã vertical: viền vẽ phía ngoài (stroke outside) và đổ bóng lg như Figma.
@@ -465,7 +465,7 @@ function CodeBlock({
         tabIndex={0}
         data-slot="code-block-pre"
         className={cn(
-          "relative z-0 min-w-0 flex-1 overflow-x-auto font-mono outline-none print:max-h-[none]! print:[mask-image:none]! print:wrap-anywhere print:whitespace-pre-wrap",
+          "relative z-0 min-w-0 flex-1 overflow-x-auto font-mono outline-none print:max-h-[none]! print:overflow-visible print:[mask-image:none]! print:wrap-anywhere print:whitespace-pre-wrap",
           small ? "text-xs" : "text-sm",
           tone === "error" ? "text-error-primary" : "text-primary",
           wrap && "wrap-anywhere whitespace-pre-wrap",
@@ -553,7 +553,7 @@ function CodeBlock({
           // viền và bóng của thẻ mã.
           "flex min-w-0 flex-col",
           !bare && [
-            "relative overflow-hidden",
+            "relative overflow-hidden print:overflow-clip",
             vertical
               ? "rounded-3xl bg-secondary-alt p-md shadow-xs inset-ring inset-ring-(--color-border-secondary)"
               : [
@@ -680,7 +680,7 @@ function CodeBlockTabs({
       }}
       data-slot="code-block-tabs"
       className={cn(
-        "relative flex min-w-0 flex-col overflow-hidden rounded-3xl bg-secondary-alt shadow-xs inset-ring inset-ring-(--color-border-secondary)",
+        "relative flex min-w-0 flex-col overflow-hidden rounded-3xl bg-secondary-alt shadow-xs inset-ring inset-ring-(--color-border-secondary) print:overflow-clip",
         className
       )}
       {...props}

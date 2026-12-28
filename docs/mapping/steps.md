@@ -43,3 +43,7 @@ Claude tự duyệt theo A13. Trang so Figma và code (12 hàng, đủ 6 layout)
 ## Set con trong Figma (17/12/2026)
 
 Step 1138:1954 là `Step`; Step icon 1138:23 và Step connector 18285:1552 do `Step` và `Steps` tự vẽ theo `indicator`, `layout`, `connected`, không tách component (người dùng không ghép tay). Figma CS-143 thêm dòng `Code:` cho cả ba set.
+
+## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
+
+- Mỗi bước là một khối, không bị chia đôi giữa hai tờ giấy. Quy tắc chung: ui-rules B27.

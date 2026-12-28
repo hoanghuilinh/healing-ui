@@ -86,7 +86,7 @@ export function LanguageDemo() {
               month={month}
               onMonthChange={setMonth}
             />
-            <div className="flex min-w-0 flex-1 flex-col gap-3xl">
+            <div className="flex min-w-0 flex-1 flex-col gap-3xl @max-2xl:print:basis-auto">
               <div className="grid gap-3xl @4xl:grid-cols-2">
                 <Field>
                   <FieldLabel>{text.date}</FieldLabel>

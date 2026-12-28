@@ -138,7 +138,7 @@ export function ContactStoreList({
             <div
               role="img"
               aria-label={`Map showing our store in ${store.city}`}
-              className="flex h-[240px] items-center justify-center bg-tertiary desktop:h-[456px]"
+              className="flex h-[240px] items-center justify-center bg-tertiary desktop:h-[456px] print:break-inside-avoid"
             >
               <MapPinIcon
                 aria-hidden

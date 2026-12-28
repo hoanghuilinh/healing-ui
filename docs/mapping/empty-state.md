@@ -51,3 +51,7 @@ Claude tự duyệt theo A13. Đo `.Empty state pattern` 18134:5174 và Empty st
 - Vẽ bằng SVG một lớp, màu theo token nên đổi theo giao diện; ở chế độ tương phản cao nét giữ màu nhạt (hoa văn là trang trí), đĩa theo màu nền của hệ thống.
 - `EmptyStateMedia` có `max-w-full`: hình rộng hơn cột chữ thì thu lại, không đẩy trang cuộn ngang trên điện thoại.
 - illustration, spot-illustration, folder-icon, users-radius: tranh vẽ riêng cho từng màn, xuất SVG từ Figma khi cần (block not-found-12 có hình đám mây). integrations là logo của các hãng, không kèm trong thư viện.
+
+## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
+
+- Là một khối, không bị chia đôi giữa hai tờ giấy (`print:break-inside-avoid`). Quy tắc chung: ui-rules B27.

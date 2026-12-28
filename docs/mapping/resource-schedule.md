@@ -29,3 +29,5 @@ So ảnh view ngày, tuần, desktop và mobile: khớp.
 ## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
 
 Khung cuộn ngang mở ra, đủ mọi cột giờ; trình duyệt thu trang cho vừa giấy.
+
+- Mỗi hàng là một khối, không bị chia đôi giữa hai tờ giấy.

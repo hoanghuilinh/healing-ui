@@ -90,7 +90,10 @@ export function ContactOfficesImage({
           </div>
           <ul className="flex flex-col gap-6xl tablet:gap-5xl desktop:w-[512px] desktop:shrink-0">
             {offices.map((office) => (
-              <li key={office.city} className="flex gap-2xl">
+              <li
+                key={office.city}
+                className="flex gap-2xl print:break-inside-avoid"
+              >
                 <span
                   aria-hidden
                   className={cn(

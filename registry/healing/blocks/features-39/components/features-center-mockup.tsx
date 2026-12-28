@@ -65,13 +65,13 @@ type FeaturesCenterMockupProps = React.ComponentProps<"section"> & {
 function DefaultMedia({ variant }: { variant: FeaturesCenterMockupVariant }) {
   if (variant === "screen") {
     return (
-      <div className="flex h-[230px] justify-center desktop:h-[816px]">
+      <div className="flex h-[230px] justify-center desktop:h-[816px] print:break-inside-avoid">
         <ScreenMockup className="w-[343px] [--mockup-scale:0.28207] desktop:w-[1216px] desktop:[--mockup-scale:1]" />
       </div>
     )
   }
   return (
-    <div className="relative -mx-2xl h-[360px] overflow-hidden tablet:-mx-3xl desktop:mx-0 desktop:h-[558px] desktop:overflow-visible">
+    <div className="relative -mx-2xl h-[360px] overflow-hidden tablet:-mx-3xl desktop:mx-0 desktop:h-[558px] desktop:overflow-visible print:break-inside-avoid">
       <div
         aria-hidden="true"
         className="absolute top-[94px] left-1/2 h-[380px] w-[420px] -translate-x-1/2 rounded-[48%_52%_44%_56%/55%_45%_55%_45%] bg-secondary desktop:hidden rtl:-scale-x-100"
@@ -167,7 +167,7 @@ export function FeaturesCenterMockup({
             {features.map((feature) => (
               <li
                 key={feature.title}
-                className="flex flex-col items-center gap-2xl text-center"
+                className="flex flex-col items-center gap-2xl text-center print:break-inside-avoid"
               >
                 <FeaturedIcon
                   size="md"

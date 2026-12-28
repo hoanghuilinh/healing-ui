@@ -113,10 +113,10 @@ export function TestimonialWall({
         </div>
         <ul className="grid gap-3xl tablet:grid-cols-2 tablet:gap-4xl desktop:grid-cols-3">
           {reviews.map((r) => (
-            <li key={r.name}>
+            <li key={r.name} className="print:break-inside-avoid">
               <figure
                 className={cn(
-                  "flex h-full flex-col gap-5xl rounded-xl p-4xl forced-edge tablet:p-5xl",
+                  "flex h-full flex-col gap-5xl rounded-xl p-4xl forced-edge tablet:p-5xl print:break-inside-avoid",
                   brand ? "bg-brand-section-subtle" : "bg-secondary"
                 )}
               >

@@ -218,7 +218,7 @@ function FeaturedIcon({
 }: FeaturedIconProps) {
   const c = COLOR[color]
   const a11y = accessibleLabel ? { role: "img", "aria-label": accessibleLabel } : { "aria-hidden": true }
-  const base = "relative inline-flex shrink-0 items-center justify-center rounded-full"
+  const base = "relative inline-flex shrink-0 items-center justify-center rounded-full print:break-inside-avoid"
 
   let body: React.ReactNode = children
   let frame = ""

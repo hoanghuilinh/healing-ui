@@ -36,7 +36,7 @@ export function GoalCards({ loading = false }: { loading?: boolean }) {
         className="grid gap-3xl @md:grid-cols-2 @3xl:grid-cols-3"
       >
         {METRICS.map((m) => (
-          <li key={m.label}>
+          <li key={m.label} className="print:break-inside-avoid">
             <MetricCard name={m.label} loading={loading} skeleton="h-14">
               <Metric
                 size="lg"

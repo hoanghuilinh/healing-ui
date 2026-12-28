@@ -109,7 +109,7 @@ function SearchForm({ onSearch }: { onSearch?: (query: string) => void }) {
   return (
     <form
       role="search"
-      className="flex w-full flex-col gap-2xl tablet:max-w-[448px] tablet:flex-row"
+      className="flex w-full flex-col gap-2xl tablet:max-w-[448px] tablet:flex-row print:break-inside-avoid"
       onSubmit={(event) => {
         event.preventDefault()
         const data = new FormData(event.currentTarget)

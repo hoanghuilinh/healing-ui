@@ -294,7 +294,7 @@ function GanttChart({
               <div
                 role="rowheader"
                 className={cn(
-                  "sticky start-0 z-20 flex h-11 min-w-0 items-center gap-md bg-primary pe-xl",
+                  "sticky start-0 z-20 flex h-11 min-w-0 items-center gap-md bg-primary pe-xl print:break-inside-avoid",
                   level === 2 ? "ps-9" : "ps-xl",
                   line
                 )}
@@ -344,7 +344,10 @@ function GanttChart({
               <div
                 role="cell"
                 aria-colspan={n}
-                className={cn("relative grid h-11", line)}
+                className={cn(
+                  "relative grid h-11 print:break-inside-avoid",
+                  line
+                )}
                 style={{
                   gridColumn: `2 / span ${n}`,
                   gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))`,

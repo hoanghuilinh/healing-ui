@@ -103,7 +103,7 @@ function ChoiceCard({
         data-layout="stacked"
         size={size}
         className={cn(
-          "group/choice-card relative isolate flex-col items-stretch gap-0 rounded-xl bg-primary transition-[box-shadow,background-color] duration-100 motion-reduce:transition-none",
+          "group/choice-card relative isolate flex-col items-stretch gap-0 rounded-xl bg-primary transition-[box-shadow,background-color] duration-100 motion-reduce:transition-none print:break-inside-avoid",
           "inset-ring inset-ring-(--color-border-secondary)",
           "has-data-checked:inset-ring-2 has-data-checked:inset-ring-(--color-border-brand)",
           "has-focus-visible:shadow-focus-ring",
@@ -162,7 +162,7 @@ function ChoiceCard({
       data-size={size}
       size={size}
       className={cn(
-        "group/choice-card relative isolate items-start rounded-xl bg-primary p-2xl transition-[box-shadow,background-color] duration-100 motion-reduce:transition-none",
+        "group/choice-card relative isolate items-start rounded-xl bg-primary p-2xl transition-[box-shadow,background-color] duration-100 motion-reduce:transition-none print:break-inside-avoid",
         "inset-ring inset-ring-(--color-border-secondary)",
         "has-data-checked:inset-ring-2 has-data-checked:inset-ring-(--color-border-brand)",
         "has-focus-visible:shadow-focus-ring",

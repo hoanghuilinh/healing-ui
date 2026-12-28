@@ -128,3 +128,4 @@ Làm cùng block sidebar-01 đến 06. Đo từng phần của sáu `type`, cả
 
 - `SidebarInset` là khối thường trên giấy (`print:block`). Hai khung `flex` dọc lồng nhau (khung này và `main` của app) làm Chrome tính thiếu chiều cao hàng tên cột lặp lại, chân bảng dài bị cắt.
 - Thanh bên không tự ẩn: component giữ trung tính như shadcn. Block và website thêm `print:hidden`.
+- In xong, nhóm menu đang mở, focus và chữ đang gõ ở khung bên còn nguyên: Chrome so lại media query với bề rộng tờ giấy rồi báo cho trang, nên `useMediaQuery` bỏ qua lần báo lúc đang in. Trước đó thanh bên bị dựng lại như trên điện thoại.

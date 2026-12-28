@@ -101,7 +101,7 @@ const STACKED = {
 
 // Trên giấy hộp thoại đứng trong dòng chảy của trang, phần cuộn mở hết: phần tử fixed bị trình duyệt vẽ lại ở mỗi tờ và chỉ có phần
 // đang thấy. Trang phía sau không in (tokens base.css). Đang đóng dở lúc gọi window.print() thì không in hộp thoại nữa.
-const PRINTED = "print:static print:mx-auto print:translate-none print:p-0 print:backdrop-blur-none print:data-closed:hidden"
+const PRINTED = "print:static print:mx-auto print:h-auto print:translate-none print:p-0 print:backdrop-blur-none print:data-closed:hidden"
 const PRINTED_FRAME = "print:max-h-[none] print:overflow-visible"
 
 type DialogContentProps = DialogPrimitive.Popup.Props & {
@@ -309,7 +309,7 @@ function DialogBody({ className, ref, ...props }: React.ComponentProps<"div">) {
       tabIndex={tabIndex}
       className={cn(
         SCROLL_RING,
-        "min-h-0 flex-1 overflow-y-auto px-3xl py-2xl in-data-short:flex-none in-data-short:overflow-visible print:overflow-visible",
+        "min-h-0 flex-1 overflow-y-auto px-3xl py-2xl in-data-short:flex-none in-data-short:overflow-visible print:flex-none print:overflow-visible",
         className
       )}
       {...props}

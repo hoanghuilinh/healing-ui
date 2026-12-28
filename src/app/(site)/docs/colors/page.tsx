@@ -149,9 +149,9 @@ function PhotoCard({ theme }: { theme: "light" | "dark" }) {
   return (
     <div
       data-theme={theme}
-      className="flex flex-1 flex-col gap-md rounded-lg border border-secondary bg-primary p-xl"
+      className="flex flex-1 flex-col gap-md rounded-lg border border-secondary bg-primary p-xl print:break-inside-avoid max-tablet:print:basis-auto"
     >
-      <div className="relative h-60 overflow-hidden rounded-md bg-[url(/examples/landscape.svg)] bg-cover bg-center">
+      <div className="relative h-60 overflow-hidden rounded-md bg-[url(/examples/landscape.svg)] bg-cover bg-center print:break-inside-avoid">
         <IconButton
           hierarchy="overlay"
           size="sm"
@@ -182,7 +182,10 @@ function UseTable({
   rows: readonly (readonly [string, string, string])[]
 }) {
   return (
-    <div tabIndex={0} className="relative overflow-x-auto">
+    <div
+      tabIndex={0}
+      className="relative overflow-x-auto print:overflow-visible"
+    >
       <table className="w-full table-fixed text-left text-sm">
         <caption className="sr-only">{caption}</caption>
         <thead className="text-tertiary">

@@ -105,7 +105,7 @@ function DonutChart({
       data-size={size}
       aria-label={label}
       className={cn(
-        "flex w-fit max-w-full",
+        "flex w-fit max-w-full print:break-inside-avoid",
         legendPosition === "right"
           ? // Khung hẹp (điện thoại 320): chú thích xuống dưới vòng.
             "flex-wrap items-center justify-center gap-2xl"
