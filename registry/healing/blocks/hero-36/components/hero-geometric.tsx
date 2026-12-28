@@ -174,7 +174,7 @@ export function HeroGeometric({
         aria-labelledby={headingId}
         data-slot="hero-geometric"
         className={cn(
-          "relative isolate flex flex-col gap-8xl overflow-hidden bg-primary py-8xl desktop:grid desktop:min-h-[720px] desktop:grid-cols-2 desktop:gap-0 desktop:py-0",
+          "relative isolate flex flex-col gap-8xl overflow-hidden bg-primary py-8xl desktop:grid desktop:min-h-[720px] desktop:grid-cols-2 desktop:gap-0 desktop:py-0 print:overflow-clip",
           className
         )}
         {...props}

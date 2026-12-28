@@ -71,7 +71,7 @@ function MobileMockup({ kind }: { kind: Row["mockup"] }) {
     )
   }
   return (
-    <div className="-mx-2xl flex h-[360px] justify-center overflow-hidden bg-tertiary pt-4xl tablet:-mx-3xl desktop:hidden print:break-inside-avoid">
+    <div className="-mx-2xl flex h-[360px] justify-center overflow-hidden bg-tertiary pt-4xl tablet:-mx-3xl desktop:hidden print:break-inside-avoid print:contain-size">
       <IphoneMockup className="w-[284px] shrink-0 self-start desktop:w-[284px]">
         <MockupDashboard />
       </IphoneMockup>

@@ -206,7 +206,7 @@ function BackgroundPattern({ kind }: { kind: "grid" | "dots" }) {
     <div
       aria-hidden
       className={cn(
-        "pointer-events-none absolute inset-x-0 top-0 h-[1440px] [mask-image:radial-gradient(ellipse_52%_100%_at_50%_0%,black,transparent_95%)]",
+        "pointer-events-none absolute inset-x-0 top-0 h-[1440px] [mask-image:radial-gradient(ellipse_52%_100%_at_50%_0%,black,transparent_95%)] print:max-h-full",
         kind === "grid"
           ? "bg-[linear-gradient(to_right,var(--color-border-secondary)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-border-secondary)_1px,transparent_1px)] bg-size-[96px_96px] bg-position-[calc(50%+48px)_0]"
           : "bg-[radial-gradient(var(--color-utility-neutral-300)_1.25px,transparent_1.75px)] bg-size-[23px_23px] bg-top"

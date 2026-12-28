@@ -147,7 +147,7 @@ function Split({
         )}
         {...props}
       >
-        <div className="mx-auto grid w-full max-w-[1280px] gap-8xl px-2xl tablet:px-3xl desktop:grid-cols-2">
+        <div className="mx-auto grid w-full max-w-[1280px] gap-8xl px-2xl tablet:px-3xl desktop:grid-cols-2 max-desktop:print:block">
           <div className="flex items-center justify-center">
             <div className="flex w-full flex-col gap-7xl tablet:w-[448px]">
               <Intro>Our friendly team would love to hear from you.</Intro>
@@ -176,7 +176,7 @@ function Split({
       data-slot="contact-page-header"
       data-type={type}
       className={cn(
-        "grid bg-primary desktop:grid-cols-2",
+        "grid bg-primary desktop:grid-cols-2 max-desktop:print:block",
         !image && "desktop:min-h-[960px]",
         className
       )}

@@ -133,3 +133,70 @@ export function stuckOnPaper(page: Page, sheetHeight: number) {
       )
   }, sheetHeight)
 }
+
+/**
+ * Các khối không được chia đôi mà cao hơn một tờ, đứng sau một khoảng cách trong cột flex.
+ *
+ * Khoảng cách đó rơi đúng mép tờ thì Firefox bỏ mất phần sau tờ đầu của khối, không vẽ ở đâu cả. Cách chữa: khung bọc xếp khối trên giấy
+ * (`print:block print:space-y-…`), hoặc cho khối được chia (`print:break-inside-auto`).
+ */
+export function lostInFirefox(page: Page, sheetHeight: number) {
+  return page.evaluate((sheetHeight) => {
+    const isGone = (el: Element) => {
+      const s = getComputedStyle(el)
+      return s.display === "none" || /absolute|fixed/.test(s.position)
+    }
+    return [...document.querySelectorAll<HTMLElement>("body *")]
+      .filter((el) => {
+        const s = getComputedStyle(el)
+        const parent = getComputedStyle(el.parentElement!)
+        if (!/avoid/.test(s.breakInside) || isGone(el)) return false
+        if (
+          !/flex/.test(parent.display) ||
+          !/column/.test(parent.flexDirection)
+        )
+          return false
+        const space =
+          (parseFloat(parent.rowGap) || 0) + (parseFloat(s.marginTop) || 0)
+        if (space <= 0) return false
+        if (el.getBoundingClientRect().height + space <= sheetHeight)
+          return false
+        let before = el.previousElementSibling
+        while (before && isGone(before)) before = before.previousElementSibling
+        return !!before
+      })
+      .map(
+        (el) =>
+          `${el.dataset.slot ?? el.tagName.toLowerCase()} "${(el.getAttribute("class") ?? "").slice(0, 120)}"`
+      )
+  }, sheetHeight)
+}
+
+/**
+ * Các phần vẽ đặt `absolute` thò xuống dưới khung cắt của nó: điện thoại chỉ thấy nửa trên, hoạ tiết nền cao hơn khối.
+ *
+ * Trên màn hình phần thò ra bị khung che. Khi in, Firefox vẫn chia phần đó sang tờ sau, thành tờ trắng ở cuối. Cách chữa: khung có chiều
+ * cao đặt sẵn thì `print:contain-size`, hoạ tiết nền thì `print:max-h-full`. `overflow: clip`, `contain: paint` không có tác dụng.
+ */
+export function spillsInFirefox(page: Page) {
+  return page.evaluate(() => {
+    const whole = (el: Element) => /size/.test(getComputedStyle(el).contain)
+    return [...document.querySelectorAll<HTMLElement>("body *")]
+      .filter((el) => {
+        if (getComputedStyle(el).position !== "absolute") return false
+        if (!el.checkVisibility() || whole(el)) return false
+        const box = el.getBoundingClientRect()
+        if (box.height < 40) return false
+        for (let up = el.parentElement; up; up = up.parentElement) {
+          if (whole(up) || up === document.body) return false
+          if (getComputedStyle(up).overflowY !== "visible")
+            return box.bottom - up.getBoundingClientRect().bottom > 8
+        }
+        return false
+      })
+      .map(
+        (el) =>
+          `${el.dataset.slot ?? el.tagName.toLowerCase()} "${(el.getAttribute("class") ?? "").slice(0, 120)}"`
+      )
+  })
+}

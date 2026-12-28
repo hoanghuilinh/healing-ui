@@ -125,7 +125,7 @@ export function FeaturesDevicesGrid({
               </li>
             ))}
           </ul>
-          <div className="relative -mx-2xl h-[360px] overflow-hidden tablet:-mx-3xl desktop:mx-0 desktop:h-[512px] desktop:flex-1 desktop:overflow-visible print:break-inside-avoid">
+          <div className="relative -mx-2xl h-[360px] overflow-hidden tablet:-mx-3xl desktop:mx-0 desktop:h-[512px] desktop:flex-1 desktop:overflow-visible print:break-inside-avoid print:contain-size">
             <ScreenPlain
               screen={screen}
               className="absolute start-8xl top-0 hidden w-[1024px] [--mockup-scale:0.8533] desktop:block"

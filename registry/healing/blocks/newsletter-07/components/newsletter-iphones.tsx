@@ -106,7 +106,7 @@ export function NewsletterIphones({
             </p>
           </div>
         </div>
-        <div className="relative -mx-2xl h-[360px] overflow-hidden bg-tertiary tablet:-mx-3xl desktop:mx-0 desktop:h-[512px] desktop:w-[588px] print:break-inside-avoid">
+        <div className="relative -mx-2xl h-[360px] overflow-hidden bg-tertiary tablet:-mx-3xl desktop:mx-0 desktop:h-[512px] desktop:w-[588px] print:break-inside-avoid print:contain-size">
           <IphoneMockup className="absolute start-[16px] top-[56px] w-[268px] desktop:start-[48px] desktop:top-[112px] desktop:w-[314px]">
             {backScreen}
           </IphoneMockup>

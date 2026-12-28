@@ -100,7 +100,7 @@ function DefaultMedia({ variant }: { variant: Variant }) {
   }
   if (variant === "notifications") {
     return (
-      <div className="relative flex h-[416px] justify-center overflow-hidden desktop:h-[640px] desktop:overflow-visible">
+      <div className="relative flex h-[416px] justify-center overflow-hidden desktop:h-[640px] desktop:overflow-visible print:break-inside-avoid print:contain-size">
         <div className="absolute top-[80px] left-1/2 h-[376px] w-[498px] -translate-x-1/2 rounded-t-full bg-tertiary desktop:top-0 desktop:h-[640px] desktop:w-[512px] desktop:rounded-b-4xl" />
         <div className="relative desktop:mt-[80px] desktop:h-[560px] desktop:w-[316px] desktop:overflow-hidden desktop:ps-px print:break-inside-avoid">
           <Phone />
@@ -139,7 +139,7 @@ function DefaultMedia({ variant }: { variant: Variant }) {
     )
   }
   return (
-    <div className="relative flex h-[416px] justify-center overflow-hidden pt-px desktop:h-[512px] desktop:pt-0">
+    <div className="relative flex h-[416px] justify-center overflow-hidden pt-px desktop:h-[512px] desktop:pt-0 print:break-inside-avoid print:contain-size">
       {variant === "phones" ? (
         <>
           <Phone className="hidden desktop:absolute desktop:start-1/2 desktop:top-[64px] desktop:ms-[-288px] desktop:block" />

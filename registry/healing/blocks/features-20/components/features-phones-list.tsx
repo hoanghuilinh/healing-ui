@@ -133,7 +133,7 @@ export function FeaturesPhonesList({
               </li>
             ))}
           </ul>
-          <div className="relative -mx-2xl h-[360px] overflow-hidden tablet:-mx-3xl desktop:mx-0 desktop:h-[560px] desktop:w-[720px] desktop:shrink-0 print:break-inside-avoid">
+          <div className="relative -mx-2xl h-[360px] overflow-hidden tablet:-mx-3xl desktop:mx-0 desktop:h-[560px] desktop:w-[720px] desktop:shrink-0 print:break-inside-avoid print:contain-size">
             <div
               aria-hidden="true"
               className="absolute top-[94px] left-1/2 h-[380px] w-[420px] -translate-x-1/2 rounded-[48%_52%_44%_56%/55%_45%_55%_45%] bg-secondary desktop:hidden rtl:-scale-x-100"

@@ -106,7 +106,7 @@ const CONFIG: Record<HeroCardMockupType, Config> = {
     pattern: "grid-dot",
     bg: "bg-secondary",
     box: "bg-quaternary",
-    height: ["desktop:h-[640px]", "h-[320px]"],
+    height: ["desktop:h-[640px] desktop:print:border-y-[36px]", "h-[320px]"],
   },
   "card-mockup-03": {
     layout: "center",
@@ -128,7 +128,7 @@ const CONFIG: Record<HeroCardMockupType, Config> = {
     pattern: "grid-dot",
     bg: "bg-secondary",
     box: "bg-brand-section",
-    height: ["desktop:h-[560px]", "h-[320px]"],
+    height: ["desktop:h-[560px] desktop:print:border-y-[56px]", "h-[320px]"],
   },
   "card-mockup-05": {
     layout: "center",
@@ -204,7 +204,7 @@ const CONFIG: Record<HeroCardMockupType, Config> = {
     pattern: "grid-sm",
     bg: "bg-primary",
     box: "bg-secondary",
-    height: ["desktop:h-[480px]", "h-[320px]"],
+    height: ["desktop:h-[480px] desktop:print:border-t-[120px]", "h-[320px]"],
   },
   "card-mockup-11": {
     layout: "half",
@@ -454,7 +454,9 @@ function Media({ type }: { type: HeroCardMockupType }) {
       aria-hidden
       data-slot="hero-card-stage"
       className={cn(
-        "relative w-full print:break-inside-avoid",
+        "relative w-full print:break-inside-avoid print:contain-size",
+        // Thẻ nhô ra ngoài ô: trên giấy thêm viền trong suốt để phần nhô nằm cùng tờ với ô.
+        "print:box-content print:border-y-[44px] print:border-transparent print:bg-clip-padding",
         config.height[1],
         config.height[0],
         config.box,
@@ -462,7 +464,8 @@ function Media({ type }: { type: HeroCardMockupType }) {
         n === "08" || n === "10" || n === "09"
           ? "desktop:rounded-2xl"
           : undefined,
-        config.layout === "half" && "desktop:h-full desktop:bg-secondary"
+        config.layout === "half" &&
+          "desktop:h-full desktop:bg-secondary desktop:print:border-y-0"
       )}
     >
       <div

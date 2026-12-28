@@ -226,6 +226,10 @@ export default function ThemingPage() {
           print:h-auto: thiếu thì ở mép tờ, Chrome để phần đứng sau nằm đè lên dòng cuối.
         </p>
         <p className="text-sm text-secondary">
+          Thẻ có thể dài hơn một tờ (nhiều đoạn chữ, danh sách dài) thì thêm print:break-inside-auto để nó chia sang tờ sau: gặp
+          khối dài mà không được chia, có lúc Firefox bỏ mất phần sau tờ đầu. Card chứa bảng đã chia được sẵn.
+        </p>
+        <p className="text-sm text-secondary">
           Firefox có{" "}
           <a
             href="https://bugzilla.mozilla.org/show_bug.cgi?id=2003822"

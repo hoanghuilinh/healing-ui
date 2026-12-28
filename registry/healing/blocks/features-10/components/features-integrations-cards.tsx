@@ -89,7 +89,10 @@ export function FeaturesIntegrationsCards({
         </div>
         <ul className="grid w-full gap-6xl tablet:grid-cols-2 tablet:gap-x-5xl tablet:gap-y-8xl desktop:grid-cols-3">
           {integrations.map((item) => (
-            <li key={item.name} className="pt-4xl print:break-inside-avoid">
+            <li
+              key={item.name}
+              className="pt-4xl print:break-inside-avoid tablet:print:pt-5xl"
+            >
               <div className="relative flex h-full flex-col gap-xs rounded-2xl bg-secondary px-4xl pt-[42px] pb-4xl text-center forced-edge tablet:pt-[52px] tablet:pb-5xl print:break-inside-avoid">
                 <span
                   aria-hidden="true"

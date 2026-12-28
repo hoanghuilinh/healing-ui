@@ -409,8 +409,9 @@ test.describe("menu của tay nắm (WCAG 2.5.7: đổi cỡ mà không cần k�
   }) => {
     await open(page)
     const nav = handle(page, "px 1")
-    // Vừa kéo xong mà bấm hộ thì vẫn mở.
+    // Vừa kéo xong mà bấm hộ thì vẫn mở. Nhịp cuối của lần kéo vẽ sau vài mili giây: chờ tay nắm đứng đúng chỗ rồi mới bấm.
     await drag(page, "px 1", 30)
+    await expect.poll(() => sizes(page, "px")).toEqual([270, 328, 200])
     await nav.evaluate((el) => (el as HTMLElement).click())
     const menu = page.getByRole("menu", { name: "px 1" })
     await settled(menu)

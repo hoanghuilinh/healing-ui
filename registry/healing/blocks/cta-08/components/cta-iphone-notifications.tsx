@@ -63,7 +63,7 @@ export function CtaIphoneNotifications({
             {primaryAction}
           </div>
         </div>
-        <div className="relative -mx-2xl h-[360px] tablet:-mx-3xl desktop:mx-0 desktop:h-[560px] desktop:w-[588px] print:break-inside-avoid">
+        <div className="relative -mx-2xl h-[360px] tablet:-mx-3xl desktop:mx-0 desktop:h-[560px] desktop:w-[588px] print:break-inside-avoid print:contain-size">
           <div className="absolute inset-0 overflow-hidden bg-tertiary">
             <IphoneMockup className="absolute top-[24px] left-1/2 -translate-x-1/2 desktop:start-[218px] desktop:top-[64px] desktop:translate-x-0">
               {screen}

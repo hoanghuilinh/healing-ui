@@ -37,8 +37,10 @@ export function Section({
     <section
       className={cn(
         STACK,
-        // Phần hình của ví dụ không bị chia đôi giữa hai tờ giấy.
-        level === 3 && "print:[&>*:not(details)]:break-inside-avoid"
+        // Phần hình của ví dụ không bị chia đôi giữa hai tờ giấy. Xếp khối trên giấy: ở cột flex có khoảng cách, Firefox làm mất phần
+        // sau tờ đầu của ví dụ cao hơn một tờ khi nó rơi đúng mép tờ.
+        level === 3 &&
+          "print:block print:space-y-xl print:[&>*:not(details)]:break-inside-avoid"
       )}
       aria-labelledby={id}
     >

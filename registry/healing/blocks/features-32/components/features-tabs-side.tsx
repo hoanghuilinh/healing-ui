@@ -81,7 +81,7 @@ function DefaultMedia({ variant }: { variant: Variant }) {
   }
   if (variant === "screen-phone") {
     return (
-      <div className="relative flex h-[360px] justify-center overflow-hidden pt-px desktop:block desktop:h-[512px] desktop:overflow-visible desktop:pt-0 print:break-inside-avoid">
+      <div className="relative flex h-[360px] justify-center overflow-hidden pt-px desktop:block desktop:h-[512px] desktop:overflow-visible desktop:pt-0 print:break-inside-avoid print:contain-size">
         <ScreenMockup className="hidden desktop:absolute desktop:start-[64px] desktop:top-0 desktop:block desktop:w-[1024px] desktop:[--mockup-scale:0.8421]" />
         <PhoneScreenMockup className="desktop:absolute desktop:start-0 desktop:top-[104px]" />
       </div>

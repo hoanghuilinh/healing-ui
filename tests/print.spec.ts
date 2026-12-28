@@ -3,7 +3,7 @@ import { expect, test, type Locator, type Page } from "@playwright/test"
 import { ready } from "./hydrated"
 import { eachPopup, POPUP_PAGES } from "./open-popups"
 import { settled } from "./settled"
-import { stuckOnPaper } from "./stuck-on-paper"
+import { lostInFirefox, spillsInFirefox, stuckOnPaper } from "./stuck-on-paper"
 
 // In trang ra giấy, lưu thành PDF: trình duyệt dàn lại trang theo bề rộng tờ giấy, ResizeObserver và sự kiện đổi cỡ đứng yên. Chrome có báo
 // media query đổi, useMediaQuery của thư viện bỏ qua lần báo đó (nhóm "in xong" ở cuối tệp in thật để canh việc này).
@@ -26,30 +26,40 @@ async function stillPaper(page: Page) {
         })
       }
     }
-    window.addEventListener(
-      "resize",
-      (event) => {
-        if (paper.onPaper) event.stopImmediatePropagation()
-      },
-      true
-    )
-    const listen = MediaQueryList.prototype.addEventListener
-    MediaQueryList.prototype.addEventListener = function (
-      this: MediaQueryList,
-      type: string,
-      run: EventListenerOrEventListenerObject,
-      options?: boolean | AddEventListenerOptions
-    ) {
-      listen.call(
-        this,
-        type,
-        (event) => {
-          if (paper.onPaper) return
-          if (typeof run === "function") run.call(this, event)
-          else run.handleEvent(event)
-        },
-        options
-      )
+    // Người nghe của trang nghỉ. Không chặn chính sự kiện: ở Firefox, lệnh đổi cỡ của Playwright cũng chờ sự kiện resize này.
+    const paused = new WeakMap<object, EventListener>()
+    for (const [target, name] of [
+      [window, "resize"],
+      [MediaQueryList.prototype, "change"],
+    ] as const) {
+      const { addEventListener: add, removeEventListener: remove } =
+        target as EventTarget
+      target.addEventListener = function (
+        this: EventTarget,
+        type: string,
+        run: EventListenerOrEventListenerObject,
+        options?: boolean | AddEventListenerOptions
+      ) {
+        if (type !== name) return add.call(this, type, run, options)
+        const quiet =
+          paused.get(run) ??
+          ((event: Event) => {
+            if (paper.onPaper) return
+            if (typeof run === "function") run.call(event.currentTarget, event)
+            else run.handleEvent(event)
+          })
+        paused.set(run, quiet)
+        add.call(this, type, quiet, options)
+      }
+      target.removeEventListener = function (
+        this: EventTarget,
+        type: string,
+        run: EventListenerOrEventListenerObject,
+        options?: boolean | EventListenerOptions
+      ) {
+        const own = type === name && paused.get(run)
+        remove.call(this, type, own || run, options)
+      }
     }
   })
 }
@@ -74,7 +84,6 @@ async function print(page: Page, size = PAPER) {
     // Trình duyệt báo ngay trước khi in, lúc trang còn ở bố cục màn hình. Đổi media bằng lệnh thì không báo.
     window.dispatchEvent(new Event("beforeprint"))
   })
-  // Đổi cỡ trước: ở media print, Firefox của Playwright không báo cỡ mới và lệnh chờ tới hết giờ.
   await page.setViewportSize(size)
   await page.emulateMedia({ media: "print" })
   // Nút, tab chuyển màu từ từ: chờ xong mới đọc. In thật thì trình duyệt lấy ngay màu cuối.
@@ -844,6 +853,80 @@ for (const [name, path, part, property] of [
     expect(new Set(values)).toEqual(new Set(["avoid"]))
   })
 
+// Khung không bị chia đôi mà có phần nhô ra ngoài: khung sang tờ mới thì phần nhô rớt lại ở cuối tờ trước. Chỗ nhô phải nằm trong hộp của khung
+// (viền trong suốt), hoặc trong lề trên của ô lưới.
+for (const [name, path, frame, part] of [
+  [
+    "thẻ ngân hàng",
+    "/view/features-23",
+    "[data-slot=credit-card-stage]",
+    "[data-slot=credit-card]",
+  ],
+  [
+    "thẻ ngân hàng ở hero",
+    "/view/hero-26",
+    "[data-slot=hero-card-stage]",
+    "[data-slot=credit-card]",
+  ],
+  [
+    "đồng hồ tròn dưới biểu đồ",
+    "/view/hero-20",
+    "div:has(> [data-slot=gauge-card])",
+    "[data-slot=gauge-card]",
+  ],
+  [
+    "đồng hồ tròn dưới biểu đồ đường",
+    "/view/features-22",
+    "div[aria-hidden=true]:has(> div.absolute.rounded-full)",
+    ":scope > div",
+  ],
+  [
+    "chú thích trên thẻ giá",
+    "/view/pricing-05",
+    "li:has(> p.absolute)",
+    "p.absolute",
+  ],
+  [
+    "icon trên thẻ giá",
+    "/view/pricing-08",
+    "li:has([data-slot=featured-icon])",
+    "[data-slot=featured-icon]",
+  ],
+] as const)
+  test(`in: phần nhô ra ngoài khung đi cùng tờ với khung: ${name}`, async ({
+    page,
+  }) => {
+    await open(page, path)
+    /** Số px nhô ra khỏi khung (kể cả lề trên) của phần nhô nhiều nhất. */
+    const over = () =>
+      page
+        .locator(frame)
+        .filter({ visible: true })
+        .evaluateAll(
+          (all, part) =>
+            all.map((el) => {
+              const box = el.getBoundingClientRect()
+              const top = box.top - parseFloat(getComputedStyle(el).marginTop)
+              return Math.max(
+                ...[...el.querySelectorAll(part)]
+                  // Bản cho màn rộng nằm cạnh bản điện thoại, đang ẩn.
+                  .filter((child) => child.checkVisibility())
+                  .map((child) => {
+                    const c = child.getBoundingClientRect()
+                    return Math.max(top - c.top, c.bottom - box.bottom)
+                  })
+              )
+            }),
+          part
+        )
+    await page.setViewportSize(PAPER)
+    const screen = await over()
+    expect(screen.length).toBeGreaterThan(0)
+    expect(Math.max(...screen)).toBeGreaterThan(4)
+    await print(page)
+    expect(Math.max(...(await over()))).toBeLessThanOrEqual(1)
+  })
+
 // Firefox không chia được khung flex, grid có overflow hidden hay auto sang hai tờ: nó cắt ngang dòng chữ.
 for (const [slug, slots] of [
   ["card", ["card"]],
@@ -1242,14 +1325,51 @@ for (const [name, size, pages] of [
         const path = item.startsWith("/") ? item : `/view/${item}`
         await open(page, path)
         await print(page, size)
-        for (const frame of await stuckOnPaper(page, size.height))
+        for (const frame of [
+          ...(await stuckOnPaper(page, size.height)),
+          ...(await lostInFirefox(page, size.height)),
+        ])
           found.push(`${path}: ${frame}`)
       }
       expect(found).toEqual([])
     }
   )
 
+test("in: ví dụ dài hơn một tờ trong trang docs không bị Firefox bỏ mất phần sau", async ({
+  page,
+}) => {
+  const found: string[] = []
+  for (const slug of ["event-calendar", "carousel", "card"]) {
+    await open(page, `/docs/components/${slug}`)
+    await print(page)
+    for (const part of await lostInFirefox(page, PAPER.height))
+      found.push(`${slug}: ${part}`)
+  }
+  expect(found).toEqual([])
+})
+
 // Từ đây là lần in thật: chỉ Chromium có lệnh in ra PDF. In xong, màn hình phải y như trước lúc in.
+// Firefox chia cả phần vẽ đang bị khung che sang tờ sau, thành tờ trắng ở cuối.
+for (const [name, size] of [
+  ["giấy dọc", PAPER],
+  ["giấy ngang", LANDSCAPE],
+] as const)
+  test(`in: hình máy, hoạ tiết nền bị khung che không làm Firefox in thừa tờ trắng: ${name}`, async ({
+    page,
+  }) => {
+    test.slow()
+    const found: string[] = []
+    for (const block of "cta-07 cta-09 features-18 features-19 features-20 features-28 features-30 hero-05 hero-07 hero-15 hero-29 newsletter-10".split(
+      " "
+    )) {
+      await open(page, `/view/${block}`)
+      await print(page, size)
+      for (const part of await spillsInFirefox(page))
+        found.push(`${block}: ${part}`)
+    }
+    expect(found).toEqual([])
+  })
+
 test.describe("in xong", { tag: "@chromium" }, () => {
   /** In ra PDF, rồi chờ trang xử lý xong các sự kiện của lần in. Trả về số tờ. */
   async function printForReal(page: Page) {

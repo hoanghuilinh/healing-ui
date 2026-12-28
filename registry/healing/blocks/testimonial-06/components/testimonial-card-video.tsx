@@ -73,7 +73,7 @@ export function TestimonialCardVideo({
       <div className="mx-auto w-full max-w-[1280px] px-2xl tablet:px-3xl">
         <div
           className={cn(
-            "flex flex-col overflow-hidden rounded-2xl desktop:flex-row desktop:items-center desktop:rounded-4xl forced-colors:border",
+            "flex flex-col overflow-hidden rounded-2xl desktop:flex-row desktop:items-center desktop:rounded-4xl print:overflow-clip forced-colors:border",
             brand ? "bg-brand-section" : "bg-secondary"
           )}
         >
