@@ -172,7 +172,7 @@ function TabsList({
     const behavior = seen.current === selected ? "instant" : smoothScroll()
     seen.current = selected
     if (horizontal && el && tab && el.scrollWidth > el.clientWidth) showInRow(el, tab, behavior)
-  }, [horizontal, selected, edge.overflow, scroll])
+  }, [horizontal, selected, edge.overflow])
   // Không đặt scroll-behavior: smooth cho cả khung: đi bằng phím mũi tên, Base UI cuộn tab vào khung rồi mới focus, và
   // trình duyệt huỷ chuyển động đang chạy khi tab đã lộ một phần, nên tab đang focus vẫn khuất.
   const lineFamily = isLine(type) || isFilled(type)
