@@ -228,7 +228,7 @@ export default function AlertDialogPage() {
       shadcnDiff={
         <>
           <li>shadcn có AlertDialogMedia (tự đặt icon) và size default, sm; Healing dùng AlertDialogHeader type (Featured icon có sẵn) và alignment theo Figma.</li>
-          <li>Khung, tiêu đề, mô tả, chân dùng chung Dialog: khung kính 4 px, rộng 448 mặc định.</li>
+          <li>Khung, tiêu đề, mô tả, chân dùng chung Dialog: khung kính 4 px, rộng 448 mặc định. Đang mở mà in ra giấy thì chỉ ra hộp thoại, như Dialog.</li>
         </>
       }
       shadcnMap={ALERT_DIALOG_SHADCN_MAP}

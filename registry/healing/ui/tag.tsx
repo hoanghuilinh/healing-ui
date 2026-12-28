@@ -180,7 +180,7 @@ function TagGroup({ layout = "wrap", className, children, ...props }: TagGroupPr
       tabIndex={layout === "scroll" ? 0 : undefined}
       className={cn(
         "flex gap-sm",
-        layout === "wrap" ? "flex-wrap" : "flex-nowrap overflow-x-auto overscroll-x-contain rounded-xs outline-none focus-visible:shadow-focus-ring",
+        layout === "wrap" ? "flex-wrap" : "flex-nowrap overflow-x-auto overscroll-x-contain rounded-xs outline-none focus-visible:shadow-focus-ring print:flex-wrap print:overflow-visible",
         className,
       )}
       {...props}

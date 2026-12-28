@@ -721,7 +721,7 @@ function Toaster({
   return (
     // Vùng thông báo là một thẻ rỗng trong trang: tách khỏi bố cục, không thì nó ăn mất một khe (gap) của khung nơi đặt Toaster.
     // Không z-index ở đây: có là toast bị nhốt dưới các lớp nổi khác.
-    <div data-slot="toaster" className="absolute">
+    <div data-slot="toaster" className="absolute print:hidden">
       <Sonner
         ref={region}
         dir={dir}

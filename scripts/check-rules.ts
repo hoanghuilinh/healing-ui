@@ -6,6 +6,7 @@ import { check as classes } from "./lib/check/classes.ts"
 import type { Check } from "./lib/check/common.ts"
 import { check as direction } from "./lib/check/direction.ts"
 import { check as docsProps } from "./lib/check/docs-props.ts"
+import { check as generated } from "./lib/check/generated.ts"
 import { check as grepRules } from "./lib/check/grep-rules.ts"
 import { check as hoverOnly } from "./lib/check/hover-only.ts"
 import { check as iconImports } from "./lib/check/icon-imports.ts"
@@ -20,7 +21,7 @@ import { check as sourceImports } from "./lib/check/source-imports.ts"
 import { check as testReady } from "./lib/check/test-ready.ts"
 
 const ROOT = process.cwd()
-const CHECKS: Check[] = [classes, direction, docsProps, grepRules, hoverOnly, iconImports, labels, oneLine, ownProps, registryDeps, registryFiles, registryNames, reviewSpecs, sourceImports, testReady]
+const CHECKS: Check[] = [classes, direction, docsProps, generated, grepRules, hoverOnly, iconImports, labels, oneLine, ownProps, registryDeps, registryFiles, registryNames, reviewSpecs, sourceImports, testReady]
 
 let failures = 0
 const report = (line: string) => {

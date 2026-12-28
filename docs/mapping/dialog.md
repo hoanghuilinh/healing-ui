@@ -80,3 +80,9 @@ Claude tự duyệt theo A13. Figma Base dialog 18924:12587 `showAside`: cột 2
 - `DialogBody` không bắt buộc: thiếu nó mà nội dung dài hơn màn hình thì khung tự cuộn, trước đó phần dưới bị cắt.
 - Không dùng `Drawer.VirtualKeyboardProvider` của Base UI: tài liệu chỉ ghi cho Drawer, phần xử lý chạm phụ thuộc `Drawer.Viewport`. Drawer vẫn dùng phần này.
 - Chưa thử trên máy thật. Trang thử: `/review/dialog-keyboard`.
+
+## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
+
+- Đang mở mà in: chỉ ra hộp thoại, một lần, đủ nội dung dài nhiều tờ; lớp phủ và nút X không in. Trước đó trình duyệt vẽ khung `fixed` lại ở mọi tờ, phần cuộn khuất thì mất. shadcn không có quy tắc nào cho bản in.
+- Quy tắc nằm ở `tokens/base.css` (trang phía sau ẩn đi) và class `PRINTED`, `PRINTED_FRAME` của `ui/dialog.tsx` (khung thành khối thường). Đang đóng dở thì in trang.
+- Nút In nằm trong hộp thoại mà muốn in trang: `className="print:hidden"` trên `DialogContent`. Quy tắc CSS nhận ra class này, không cần prop riêng.

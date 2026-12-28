@@ -15,7 +15,7 @@ const GROUPS = DOCS_NAV.filter((group) =>
 // Cùng cụm, cùng thứ tự với sidebar (sinh bằng pnpm mapping:build). Component chưa có trang ghi "Coming soon".
 export default function ComponentsPage() {
   return (
-    <div className="flex flex-col gap-6xl py-7xl">
+    <div className="flex flex-col gap-6xl py-7xl print:py-0">
       <header className="flex flex-col gap-md">
         <h1 className="text-display-sm font-semibold">Components</h1>
         <p className="max-w-(--paragraph-max-width) text-lg text-tertiary">

@@ -90,3 +90,7 @@ Claude tự duyệt theo A13. Một trang tài liệu cho cả set Figma 12423:5
 
 - Kéo trong vùng màu, thanh màu, thanh trong suốt không bôi đen chữ xung quanh (`holdPointer` của `lib/hold-pointer`, lý do ở `docs/ui-rules.md` mục B23).
 - Đang gõ dở mã màu mà khung đóng (Esc): chữ gõ dở bỏ đi, màu giữ nguyên, như Chrome. Trước đó ô tự ghi lúc khung đóng (`leftByClosing`, B23).
+
+## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
+
+Khung chọn màu đang mở (popover, hộp thoại) không in, trang phía sau vẫn in đủ. `ColorPicker` đặt thẳng trong trang thì in như thường.

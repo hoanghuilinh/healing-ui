@@ -1000,7 +1000,7 @@ function MessageScrollerButton({
     onClick: () =>
       direction === "end" ? scroller.scrollToEnd() : scroller.scrollToStart(),
     className: cn(
-      "absolute left-1/2 z-10 -translate-x-1/2 rounded-full shadow-md transition-[translate,scale,opacity] duration-200 motion-reduce:transition-none",
+      "absolute left-1/2 z-10 -translate-x-1/2 rounded-full shadow-md transition-[translate,scale,opacity] duration-200 motion-reduce:transition-none print:hidden",
       direction === "end" ? "bottom-2xl" : "top-2xl",
       active
         ? "translate-y-0 scale-100 opacity-100"

@@ -254,7 +254,7 @@ function InlineFieldColor({ value: valueProp, defaultValue = DEFAULT_COLOR, onVa
           </PopoverPrimitive.Trigger>
           {input}
           <PopoverPrimitive.Portal dir={dir}>
-            <PopoverPrimitive.Positioner side="bottom" align="end" sideOffset={8} collisionPadding={8} sticky className="isolate z-50">
+            <PopoverPrimitive.Positioner side="bottom" align="end" sideOffset={8} collisionPadding={8} sticky className="isolate z-50 print:hidden">
               <PopoverPrimitive.Popup
                 data-slot="inline-field-color-content"
                 aria-label={pickerLabels?.area ?? labels.colorPicker}

@@ -247,7 +247,7 @@ function ChipGroup({
               "flex gap-md",
               layout === "wrap"
                 ? "flex-wrap"
-                : "-mx-2xl scroll-px-2xl overflow-x-auto overscroll-x-contain px-2xl py-xs [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+                : "-mx-2xl scroll-px-2xl overflow-x-auto overscroll-x-contain px-2xl py-xs [scrollbar-width:none] print:flex-wrap print:overflow-visible [&::-webkit-scrollbar]:hidden",
               className
             )}
             {...mergeProps<typeof ToggleGroupPrimitive>(frame, props, attrs)}

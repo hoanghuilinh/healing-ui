@@ -126,7 +126,7 @@ function ChartCard({
       data-state={state}
       aria-labelledby={id}
       aria-busy={state === "loading" || undefined}
-      className={cn("min-w-0", className)}
+      className={cn("min-w-0 print:break-inside-avoid", className)}
       {...props}
     >
       {/* Dưới 768 như Card size sm (padding 16, bo 12). overflow-visible để tooltip vượt được mép thẻ. */}

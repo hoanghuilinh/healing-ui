@@ -1,12 +1,22 @@
 // Sinh src/lib/generated/components.ts từ bảng mapping (docs/mapping/component-mapping.md).
 // Bảng mapping quyết tên (CLAUDE.md A1): sidebar, trang Components và search đọc file sinh ra này.
-// Chạy: pnpm mapping:build. CI chạy lại và dừng nếu file sinh ra lệch bảng.
+// Chạy: pnpm mapping:build. CI chạy lại và dừng nếu file sinh ra lệch bảng. Thêm --check thì chỉ so, không ghi: in tên file cũ ra stdout
+// (check:rules gọi cách này, nên quên chạy là biết ngay ở máy).
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
 import { TEMPLATE_SECTIONS } from "../src/lib/template-sections.ts"
 import { PACKS, readDefaults, readPack } from "./lib/labels.ts"
 
 const SECTIONS_OUT = "src/lib/generated/doc-sections.ts"
 const LABELS_OUT = "src/lib/generated/labels.ts"
+
+const CHECK_ONLY = process.argv.includes("--check")
+/** Ghi file sinh ra; chế độ --check thì chỉ báo file nào khác. */
+const save = (path: string, text: string, done: string) => {
+  if (!CHECK_ONLY) {
+    writeFileSync(path, text)
+    console.log(`mapping-build: ${done} -> ${path}`)
+  } else if (!existsSync(path) || readFileSync(path, "utf8") !== text) console.log(path)
+}
 
 const SRC = "docs/mapping/component-mapping.md"
 const OUT = "src/lib/generated/components.ts"
@@ -258,10 +268,7 @@ export type ComponentEntry = {
 export const COMPONENTS: readonly ComponentEntry[] = ${JSON.stringify(withPage, null, 2)}
 `
 mkdirSync("src/lib/generated", { recursive: true })
-writeFileSync(OUT, body)
-console.log(
-  `mapping-build: ${withPage.length} mục (${withPage.filter((e) => e.hasPage).length} có trang) -> ${OUT}`
-)
+save(OUT, body, `${withPage.length} mục (${withPage.filter((e) => e.hasPage).length} có trang)`)
 
 // Tiêu đề mục trong trang docs, cho search (gõ "accessibility" ra mục Accessibility của từng trang component).
 // Mục cố định lấy từ TEMPLATE_SECTIONS; mục demo lấy từ <Section id="…" title="…"> và <Group id="…" title="…"> (nhóm token ở
@@ -301,16 +308,16 @@ for (const e of withPage.filter((x) => x.hasPage)) {
   }
   addSections(src, e.name, href)
 }
-writeFileSync(
+save(
   SECTIONS_OUT,
   `// File sinh ra bởi scripts/mapping-build.ts từ các trang src/app/(site)/docs/**/page.tsx. Không sửa tay.
 
 export type DocSection = { page: string; href: string; id: string; title: string }
 
 export const DOC_SECTIONS: readonly DocSection[] = ${JSON.stringify(sections, null, 2)}
-`
+`,
+  `${sections.length} mục trong trang`
 )
-console.log(`mapping-build: ${sections.length} mục trong trang -> ${SECTIONS_OUT}`)
 
 // Bảng chữ có sẵn của từng component (mục "Chữ có sẵn" ở trang component, trang Language): đọc thẳng từ code nên không lệch.
 const vi = readPack(".", PACKS.vi)
@@ -320,7 +327,7 @@ for (const [key, { text }] of [...readDefaults(".")].sort(([a], [b]) => a.split(
   const [component, ...name] = key.split(".")
   ;(labels[component] ??= []).push([name.join("."), text, vi.get(key)?.text ?? "", ja.get(key)?.text ?? ""])
 }
-writeFileSync(
+save(
   LABELS_OUT,
   `// File sinh ra bởi scripts/mapping-build.ts từ LABELS trong registry/healing/ui và labels-vi.ts, labels-ja.ts. Không sửa tay.
 
@@ -331,6 +338,6 @@ export const COMPONENT_LABELS: Readonly<Record<string, readonly LabelRow[]>> = {
 ${Object.entries(labels)
   .map(([component, rows]) => `  ${JSON.stringify(component)}: [\n${rows.map((r) => `    ${JSON.stringify(r)},\n`).join("")}  ],\n`)
   .join("")}}
-`
+`,
+  `${Object.values(labels).flat().length} chữ của ${Object.keys(labels).length} component`
 )
-console.log(`mapping-build: ${Object.values(labels).flat().length} chữ của ${Object.keys(labels).length} component -> ${LABELS_OUT}`)

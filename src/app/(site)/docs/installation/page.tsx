@@ -144,9 +144,32 @@ Element.prototype.setPointerCapture ??= () => {}
 Element.prototype.releasePointerCapture ??= () => {}
 Element.prototype.hasPointerCapture ??= () => false`
 
+const CSP = `style-src-attr 'unsafe-inline';
+img-src 'self' blob:;`
+
+const CSP_LAYOUT = `// app/layout.tsx
+import { CSPProvider } from "@base-ui/react/csp-provider"
+
+import "sonner/dist/styles.css"
+import "./globals.css"
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
+  return (
+    <html lang="vi">
+      <body>
+        <CSPProvider disableStyleElements>{children}</CSPProvider>
+      </body>
+    </html>
+  )
+}`
+
 export default function InstallationPage() {
   return (
-    <article className="flex max-w-(--paragraph-max-width) flex-col gap-6xl py-7xl">
+    <article className="flex max-w-(--paragraph-max-width) flex-col gap-6xl py-7xl print:py-0">
       <header className="flex flex-col gap-md">
         <h1 className="text-display-sm font-semibold">Installation</h1>
         <p className="text-lg text-tertiary">
@@ -353,6 +376,49 @@ export default function InstallationPage() {
         <p className="text-sm text-secondary">
           Dự án bật hay tắt React Compiler đều dùng được, không cần thiết lập gì
           thêm. Cả bộ test hành vi đã chạy trên một bản website có bật.
+        </p>
+      </Section>
+
+      <Section
+        id="csp"
+        title="Chính sách bảo mật nội dung (CSP)"
+        note="Component không cần thẻ style hay script nào chèn thêm lúc chạy. Website đặt Content-Security-Policy chặt vẫn dùng được, không phải truyền nonce."
+      >
+        <p className="text-sm text-secondary">
+          Chính sách của website cần cho phép hai thứ:
+        </p>
+        <CodeBlock code={CSP} />
+        <ul className="flex list-disc flex-col gap-sm pl-3xl text-sm text-secondary">
+          <li>
+            style-src-attr: thuộc tính style trong HTML từ máy chủ, như màu của
+            biểu đồ, độ dài thanh tiến độ, ô nhập ẩn của Select. Thiếu dòng này
+            thì biểu đồ mất hình, ô ẩn hiện ra trang. Thẻ style vẫn bị chặn.
+          </li>
+          <li>
+            blob: ảnh người dùng vừa chọn, xem trước khi tải lên máy chủ. Cần
+            khi dùng Color picker có ảnh, block chat, trợ lý AI, Settings 01,
+            hoặc khi bạn tự hiện ảnh vừa chọn.
+          </li>
+        </ul>
+        <p className="text-sm text-secondary">
+          Chính sách mẫu trong{" "}
+          <a
+            href="https://nextjs.org/docs/app/guides/content-security-policy"
+            className={LINK}
+          >
+            docs của Next.js
+          </a>{" "}
+          chưa có dòng style-src-attr, nhớ thêm vào.
+        </p>
+        <p className="text-sm text-secondary">
+          Có dùng Toast thì nạp CSS của sonner bằng tệp, vì phần sonner tự chèn
+          sẽ bị chặn. CSPProvider thì tuỳ chọn: hình không đổi, chỉ để Base UI
+          khỏi chèn thẻ style mà trình duyệt sẽ chặn và báo trong console.
+        </p>
+        <CodeBlock code={CSP_LAYOUT} />
+        <p className="text-sm text-secondary">
+          Sáng tối bằng next-themes: truyền nonce cho ThemeProvider, vì nó chèn
+          một script chọn giao diện trước khi trang hiện.
         </p>
       </Section>
 

@@ -62,7 +62,7 @@ function PopoverContent({
         sideOffset={sideOffset ?? (arrow ? 12 : 8)}
         positionMethod={positionMethod}
         sticky={sticky}
-        className="isolate z-50"
+        className="isolate z-50 print:hidden"
       >
         <PopoverPrimitive.Popup
           data-slot="popover-content"

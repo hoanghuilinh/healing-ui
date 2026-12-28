@@ -203,7 +203,7 @@ function CommandMenuStage({ children }: { children: React.ReactNode }) {
     <DialogPrimitive.Viewport
       ref={ref}
       data-slot="command-menu-viewport"
-      className="fixed inset-x-0 top-(--visible-top,0px) z-50 flex h-(--visible-height,100%) items-start justify-center px-xl pt-[calc(var(--visible-height,100dvh)*0.15)] pb-xl data-short:pt-xl"
+      className="fixed inset-x-0 top-(--visible-top,0px) z-50 flex h-(--visible-height,100%) items-start justify-center px-xl pt-[calc(var(--visible-height,100dvh)*0.15)] pb-xl data-short:pt-xl print:hidden"
     >
       {children}
     </DialogPrimitive.Viewport>
@@ -232,7 +232,7 @@ function CommandMenuDialog({ label, trigger, className, children, ...props }: Co
       <DialogPrimitive.Portal dir={dir}>
         <DialogPrimitive.Backdrop
           data-slot="command-menu-overlay"
-          className="fixed inset-0 z-50 bg-overlay/70 backdrop-blur-md transition-opacity duration-150 motion-reduce:transition-none data-starting-style:opacity-0 data-ending-style:opacity-0"
+          className="fixed inset-0 z-50 bg-overlay/70 backdrop-blur-md print:hidden transition-opacity duration-150 motion-reduce:transition-none data-starting-style:opacity-0 data-ending-style:opacity-0"
         />
         <CommandMenuStage>
           <DialogPrimitive.Popup

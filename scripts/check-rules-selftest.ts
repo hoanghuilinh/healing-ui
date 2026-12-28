@@ -160,6 +160,19 @@ const CASES: Case[] = [
     reject: ["_selftest.tsx:3  [Đọc giá trị", "_selftest.tsx:6  [Đọc giá trị", "_selftest.tsx:7  [Đọc giá trị"],
   },
   {
+    name: "grep-rules: thẻ style, script chèn thêm, eval; ghi chú nhắc tới thì được",
+    file: "registry/healing/ui/_selftest.tsx",
+    content:
+      '// Không dùng thẻ <style>.\nexport const a = () => <style>{".x{}"}</style>\nexport const b = () => document.createElement("style")\nexport const c = (x: string) => eval(x)\n/** <script> */\nexport const d = <p style={{ width: 1 }} />\nexport const e = useEditor({})\n',
+    expect: [
+      "_selftest.tsx:2  [Thẻ style, script",
+      "_selftest.tsx:3  [Thẻ style, script",
+      "_selftest.tsx:4  [Thẻ style, script",
+      "_selftest.tsx:7  [useEditor không tắt injectCSS",
+    ],
+    reject: ["_selftest.tsx:1  [Thẻ style", "_selftest.tsx:5  [Thẻ style", "_selftest.tsx:6  [Thẻ style"],
+  },
+  {
     name: "grep-rules: test chờ mạng im, test đọc bộ nhớ tạm bằng quyền của Chrome",
     file: "tests/_selftest.ts",
     content:
@@ -499,6 +512,13 @@ export function D() {
     ],
     // C đưa props qua một hàm rồi mới tách: vẫn là của nơi dùng. D tách từ kết quả của hàm riêng: không phải.
     reject: ["[own-props]  id trên", "_selftest.tsx:8  [own-props]  onBlur", "_selftest.tsx:19  [own-props]"],
+  },
+  {
+    name: "generated: thêm mục vào trang docs mà quên chạy mapping:build",
+    file: "src/lib/generated/doc-sections.ts",
+    append: "// _selftest\n",
+    expect: ["src/lib/generated/doc-sections.ts  [generated]"],
+    reject: ["src/lib/generated/components.ts  [generated]", "src/lib/generated/labels.ts  [generated]"],
   },
   {
     name: "registry-names: hai block có file trùng tên khác nội dung",

@@ -177,7 +177,7 @@ function DesktopTable({
             ))}
           </tbody>
         ))}
-        <tfoot>
+        <tfoot className="print:table-row-group">
           <tr>
             <td className="p-0" />
             {plans.map((plan) => (

@@ -239,6 +239,23 @@ export const RULES: Rule[] = [
     pattern: /^(?!\s*[\w.[\]!]+(\+\+|--);?\s*$).*\w(\.\w+|\])(\+\+|--)(?![\w-])/,
   },
   {
+    // Website đặt chính sách bảo mật chặt (Content-Security-Policy) thì trình duyệt chặn thẻ style, thẻ script chèn thêm và eval: phần
+    // giao diện đó biến mất mà không báo gì cho người xem (28/12/2026: Rich text editor, Scroll area dựa vào thẻ style của thư viện).
+    name: "Thẻ style, script chèn thêm, eval (viết bằng class; màu, cỡ tính lúc chạy đặt bằng biến CSS trong style)",
+    roots: ["registry/healing"],
+    ext: /\.tsx?$/,
+    pattern:
+      /^(?!\s*(?:\/\/|\*|\{?\/\*)).*(?:<(?:style|script)\b|createElement\(\s*["'`](?:style|script)["'`]|\.insertRule\(|\badoptedStyleSheets\b|\beval\(|\bnew Function\()/,
+  },
+  {
+    // Tiptap tự chèn CSS nền của ProseMirror bằng thẻ style nếu không tắt.
+    name: "useEditor không tắt injectCSS (thêm injectCSS: false, CSS nền viết bằng class)",
+    roots: ["registry/healing"],
+    ext: /\.tsx?$/,
+    pattern: /\buseEditor\(/,
+    unless: /\binjectCSS: false\b/,
+  },
+  {
     name: "lucide-react (chỉ dùng @healing-icons/react)",
     roots: ["registry", "src", "package.json"],
     ext: /./,

@@ -61,7 +61,7 @@ function DialogOverlay({ className, ...props }: DialogPrimitive.Backdrop.Props) 
     <DialogPrimitive.Backdrop
       data-slot="dialog-overlay"
       className={cn(
-        "fixed inset-0 z-50 bg-overlay/70 backdrop-blur-md",
+        "fixed inset-0 z-50 bg-overlay/70 backdrop-blur-md print:hidden",
         "transition-opacity duration-150 motion-reduce:transition-none data-starting-style:opacity-0 data-ending-style:opacity-0",
         className
       )}
@@ -99,6 +99,11 @@ const STACKED = {
   aside: "in-data-keyboard-open:@max-lg:max-h-[none] in-data-short:@max-lg:max-h-[none]",
 }
 
+// Trên giấy hộp thoại đứng trong dòng chảy của trang, phần cuộn mở hết: phần tử fixed bị trình duyệt vẽ lại ở mỗi tờ và chỉ có phần
+// đang thấy. Trang phía sau không in (tokens base.css). Đang đóng dở lúc gọi window.print() thì không in hộp thoại nữa.
+const PRINTED = "print:static print:mx-auto print:translate-none print:p-0 print:backdrop-blur-none print:data-closed:hidden"
+const PRINTED_FRAME = "print:max-h-[none] print:overflow-visible"
+
 type DialogContentProps = DialogPrimitive.Popup.Props & {
   /** sm 384 · md 448 · lg 576 · xl 768 px. Mặc định md (Figma: "thường dùng md"). */
   size?: DialogSize
@@ -128,11 +133,12 @@ function DialogContent({
       className={cn(
         // Không có DialogBody, hoặc DialogBody đang nhường chỗ cuộn (màn thấp): cả khung cuộn, không mất phần dưới.
         "relative flex flex-col overflow-x-hidden overflow-y-auto rounded-2xl bg-primary text-sm text-primary forced-colors:border",
-        aside != null ? ["min-h-0 min-w-0 flex-1", STACKED.container] : VISIBLE_MAX_HEIGHT
+        aside != null ? ["min-h-0 min-w-0 flex-1", STACKED.container] : VISIBLE_MAX_HEIGHT,
+        PRINTED_FRAME
       )}
     >
       {children}
-      {showCloseButton ? <DialogClose accessibleLabel={closeLabel} className="absolute top-2xl end-2xl" /> : null}
+      {showCloseButton ? <DialogClose accessibleLabel={closeLabel} className="absolute top-2xl end-2xl print:hidden" /> : null}
     </div>
   )
   return (
@@ -149,13 +155,14 @@ function DialogContent({
             "transition-[opacity,scale] duration-150 motion-reduce:transition-none data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0",
             WIDTH[size],
             aside != null && "@container",
+            PRINTED,
             className
           )}
           {...props}
         >
           {aside != null ? (
             // Khung kính thành một hàng: cột phụ và phần chính cách nhau 4, cao bằng nhau.
-            <div data-slot="dialog-layout" className={cn("flex gap-xs @max-lg:flex-col", VISIBLE_MAX_HEIGHT, STACKED.layout)}>
+            <div data-slot="dialog-layout" className={cn("flex gap-xs @max-lg:flex-col", VISIBLE_MAX_HEIGHT, STACKED.layout, PRINTED_FRAME)}>
               {aside}
               {container}
             </div>
@@ -191,6 +198,7 @@ function DialogAside({ className, ref, ...props }: React.ComponentProps<"div">) 
         "relative flex w-64 shrink-0 flex-col gap-xl overflow-y-auto rounded-2xl bg-secondary p-3xl text-sm text-primary forced-colors:border",
         "@max-lg:max-h-[40dvh] @max-lg:w-full @max-lg:has-[>img:only-child]:h-40 @max-lg:has-[>video:only-child]:h-40",
         STACKED.aside,
+        PRINTED_FRAME,
         "[&>img:only-child]:absolute [&>img:only-child]:inset-0 [&>img:only-child]:size-full [&>img:only-child]:object-cover",
         "[&>video:only-child]:absolute [&>video:only-child]:inset-0 [&>video:only-child]:size-full [&>video:only-child]:object-cover",
         className
@@ -301,7 +309,7 @@ function DialogBody({ className, ref, ...props }: React.ComponentProps<"div">) {
       tabIndex={tabIndex}
       className={cn(
         SCROLL_RING,
-        "min-h-0 flex-1 overflow-y-auto px-3xl py-2xl in-data-short:flex-none in-data-short:overflow-visible",
+        "min-h-0 flex-1 overflow-y-auto px-3xl py-2xl in-data-short:flex-none in-data-short:overflow-visible print:overflow-visible",
         className
       )}
       {...props}

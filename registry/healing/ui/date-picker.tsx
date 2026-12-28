@@ -871,7 +871,7 @@ function DatePicker(props: DatePickerProps) {
     <DrawerContent
       type="sheet"
       data-slot="date-picker-content"
-      className={range ? "h-180" : undefined}
+      className={cn("print:hidden", range && "h-180")}
       onFocus={link.frame.onFocus}
       onBlur={link.frame.onBlur}
       finalFocus={() => focusIsFree() && button.current}
@@ -1244,7 +1244,7 @@ function DatePicker(props: DatePickerProps) {
               className={cn(
                 shell,
                 // w-max: khung neo ở giữa màn nên trình duyệt chỉ tính nửa bề ngang màn cho nó.
-                "fixed left-1/2 z-50 w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 -translate-y-1/2",
+                "fixed left-1/2 z-50 w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 -translate-y-1/2 print:hidden",
                 VISIBLE_CENTER,
                 VISIBLE_MAX_HEIGHT,
                 "[--room:calc(var(--visible-height,100dvh)-2rem)]",

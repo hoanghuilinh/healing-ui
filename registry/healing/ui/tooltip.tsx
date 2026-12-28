@@ -134,7 +134,7 @@ function TooltipContent({
         alignOffset={alignOffset}
         side={side}
         sideOffset={sideOffset ?? (arrow ? 10 : 4)}
-        className="isolate z-50"
+        className="isolate z-50 print:hidden"
       >
         <TooltipPrimitive.Popup
           data-slot="tooltip-content"

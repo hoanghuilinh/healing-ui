@@ -1,5 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 
+import { fillIn } from "./fill-in"
 import { hydrated } from "./hydrated"
 import { safariEngine } from "./safari-engine"
 import { settled } from "./settled"
@@ -49,7 +50,7 @@ for (const engine of ["Chrome", "Safari"]) {
         }) => {
           const popup = await open(page, name)
           const field = textbox(popup, label)
-          await field.fill(typed)
+          await fillIn(field, typed)
           const before = await writes(page, name)
           await page.keyboard.press("Escape")
           await expect(popup).toHaveCount(0)

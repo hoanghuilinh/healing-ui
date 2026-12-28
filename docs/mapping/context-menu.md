@@ -43,3 +43,7 @@ Claude tự duyệt theo A13.
 - `ContextMenuTrigger` mặc định `tabIndex={-1}`: vùng bấm chuột phải không nhận focus thì sau khi menu mở, trình duyệt vẽ vòng focus bàn phím mỗi khi rê chuột qua dòng.
 - Bản mobile (cả Menu) có viền mảnh vẽ ngoài khung: mở trên trang ở giao diện tối thì vẫn thấy mép. Figma thêm viền này ngày 25/12/2026.
 - Không vẽ Reaction picker phía trên như mẫu của trang Message: đó là phần của khung chat.
+
+## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
+
+Khung nổi đang mở thì không in: class `print:hidden` đặt ở phần định vị (Positioner), nên class của nơi dùng trên khung không bật lại được. Trước đó khung đứng sai chỗ, che mất chữ của trang (bản in dàn trang lại, khung giữ toạ độ của màn hình). shadcn không có quy tắc nào cho bản in.

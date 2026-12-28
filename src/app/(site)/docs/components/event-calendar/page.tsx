@@ -62,6 +62,11 @@ const ROOT = [
   ["scrollToHour", "giờ cuộn tới khi mở week, day", "8"],
   ["aside", "cột phải day view desktop, dưới lịch nhỏ (chi tiết sự kiện)", ""],
   ["weekStartsOn", "0 Chủ nhật · 1 Thứ hai · … · 6 Thứ bảy", "1"],
+  [
+    "className",
+    "lịch lấp đầy khung cha nên khung cha cần có chiều cao; thêm print:h-auto cho khung cha để in đủ 24 giờ của ngày, tuần",
+    "",
+  ],
 ] as const
 const EVENT = [
   ["id · title · start", "bắt buộc", ""],

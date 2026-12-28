@@ -2,6 +2,37 @@
 
 Thay đổi của component phát hành qua registry `@healing` (cài bằng `npx shadcn add @healing/<tên>`). Component Stable: mọi thay đổi sau đều ghi ở đây (docs/components-plan.md F3).
 
+## 29/12/2026
+
+- **In ra giấy, lưu PDF**: trang in ra giữ đủ thông tin, không phải thiết lập gì. Cài lại `@healing/tokens` và các component dưới đây là có.
+  - Màu nền được giữ: ô đã chọn, Switch, nhãn, Progress, Heatmap, ô màu của chú thích. Trước đây trình duyệt bỏ màu nền, nên Checkbox đã chọn trông như chưa chọn, Heatmap trống trơn.
+  - Đang xem ở giao diện tối thì vẫn in bằng màu của giao diện sáng. Trước đây chữ xám nhạt nằm trên giấy trắng.
+  - **Biểu đồ** co theo bề rộng tờ giấy và không bị chia đôi giữa hai trang.
+  - **Table**, **Gantt chart**, **Resource schedule** hiện đủ cột. Bảng dài nhiều tờ thì tờ nào cũng có tên cột, kể cả cột có nút sắp xếp. Hàng tổng (`TableFooter`) chỉ ra một lần ở cuối bảng: trước đây trình duyệt lặp ở mọi tờ, dễ hiểu nhầm là tổng của riêng tờ đó.
+  - **Code block** mở hết các dòng, dòng dài thì xuống hàng. Hàng **Chip**, hàng **Tag**, chú thích biểu đồ cuộn ngang thì xuống dòng, hiện đủ mục.
+  - **Dialog**, **Alert dialog**, **Drawer** đang mở thì in riêng, đủ nội dung dài nhiều tờ. Trước đây ra các tờ trắng có hộp thoại lặp lại, phần cuộn khuất thì mất. Muốn in trang phía sau: thêm `print:hidden` vào `DialogContent`, `DrawerContent`, hoặc đóng lại trước khi gọi `window.print()`.
+  - **Menu**, **Context menu**, **Select**, **Combobox**, **Popover**, **Tooltip**, **Hover card**, **Tour** và các khung chọn ngày, giờ, màu đang mở thì không in. Trước đây khung đứng sai chỗ, che mất chữ của trang; ở trình duyệt chưa có `scrollbar-gutter` (Safari trước 18.2) còn mất mọi thứ sau tờ đầu tiên.
+  - **Textarea**, **Tag input** nhiều dòng, **Rich text editor** đã bị kéo thấp lại vẫn in đủ chữ. **Timeline** ngang xuống dòng, hiện đủ mốc. **Field** không tách nhãn với ô sang hai tờ.
+  - **Typeset**: mã xuống dòng, bảng rộng hiện đủ cột, tiêu đề đi cùng đoạn sau nó.
+  - **Resizable** dọc: thêm `print:h-auto` vào nhóm thì mọi vùng mở hết.
+  - **Toast**, nút nổi của **Message scroller**, thanh cuộn của **Scroll area**, thanh "đã chọn" của block bảng không in.
+  - Block thanh bên, dashboard, cài đặt: bỏ cột thanh bên, nội dung rộng hết tờ giấy. `chat-01`, `assistant-01`: in cả cuộc trò chuyện.
+  - In trọn một khung cuộn có chiều cao cố định, hoặc cho trình duyệt bỏ màu nền để đỡ tốn mực: trang [Theming](https://healing-ui.vercel.app/docs/theming#print).
+  - Dự án đã chạy lệnh `init` từ trước mà có tự viết class `dark:` thì đổi dòng `@custom-variant dark` trong `globals.css` thành khối dưới đây, để class đó không chạy trên giấy:
+
+    ```css
+    @custom-variant dark {
+      @media not print {
+        &:is(.dark *, [data-theme="dark"] *) {
+          @slot;
+        }
+      }
+    }
+    ```
+
+- **Chính sách bảo mật nội dung (CSP)**: website cấm thẻ `style` chèn thêm vẫn dùng được mọi component, không phải truyền nonce. **Rich text editor** và **Scroll area** nay mang CSS của mình trong class, trước đây phải chèn thẻ `style` lúc chạy. Cần khai báo gì: trang [Installation](https://healing-ui.vercel.app/docs/installation#csp).
+- **Rich text editor**: con trỏ đứng trước tấm ảnh đầu bài nay thấy được ở giao diện tối (trước đây luôn màu đen), và không đẩy ảnh xuống.
+
 ## 28/12/2026
 
 - **Firefox và Safari**: mọi thay đổi nay được chạy thử trên cả Firefox và WebKit (bộ máy của Safari). Các lỗi tìm ra đã sửa, cài lại component là có:

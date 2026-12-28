@@ -68,3 +68,7 @@ Kiểu lấy theo khung sẵn có và token của hệ thống. Figma vẽ cùng
 - Trên nền màu, từ khoá đậm thêm một bậc (pink-700): pink-600 trên ba nền này chỉ đạt 4.13 đến 4.39. Chú thích giữ green-700: thấp nhất 4.50 (thương hiệu rose).
 - Vùng mã luôn `dir="ltr"`, đầu khung theo hướng của trang.
 - Thu gọn đo chiều cao thật: mã thấp hơn `collapsedHeight` không có nút Show more, mã dài dần (câu trả lời đang chảy) thì tới lúc cao hơn mới có.
+
+## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
+
+Mã thu gọn hoặc có chiều cao tối đa thì mở hết trên giấy, dòng dài xuống hàng (giấy không cuộn ngang được), nút chép và nút mở rộng không in.

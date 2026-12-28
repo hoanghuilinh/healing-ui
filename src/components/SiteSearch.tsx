@@ -142,12 +142,12 @@ export function SiteSearch({ extra = [] }: { extra?: readonly SearchItem[] }) {
         </Kbd>
       </Dialog.Trigger>
       <Dialog.Portal>
-        <Dialog.Backdrop className="fixed inset-0 z-50 bg-overlay/70 transition-opacity data-ending-style:opacity-0 data-starting-style:opacity-0" />
+        <Dialog.Backdrop className="fixed inset-0 z-50 bg-overlay/70 transition-opacity data-ending-style:opacity-0 data-starting-style:opacity-0 print:hidden" />
         <DialogViewport>
           <Dialog.Popup
             initialFocus={inputRef}
             className={cn(
-              "fixed inset-x-md top-[10vh] z-50 mx-auto flex max-h-[70vh] flex-col overflow-hidden",
+              "fixed inset-x-md top-[10vh] z-50 mx-auto flex max-h-[70vh] flex-col overflow-hidden print:hidden",
               // Điện thoại đang mở bàn phím: bảng dùng hết khoảng còn thấy.
               "in-data-keyboard-open:top-[calc(var(--visible-top,0px)+0.5rem)] in-data-keyboard-open:max-h-[calc(var(--visible-height)-1rem)]",
               "rounded-xl border border-secondary bg-primary text-primary shadow-2xl desktop:w-[640px]",

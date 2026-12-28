@@ -89,3 +89,7 @@ Claude tự duyệt theo A13. Trước đó mọi control Base UI nằm trong m�
 - Đứng riêng, không có Field: `aria-label`, `aria-labelledby`, `aria-describedby` đặt lên component tới đúng phần người dùng chạm vào. `Label htmlFor` trỏ tới được ô gõ, Native select, Checkbox, Switch, nút của Date picker, Time picker, Color picker popover, File upload; không trỏ được tới nhóm (trình duyệt chỉ nối thẻ label với một ô), khi đó dùng Field hoặc `aria-labelledby`.
 - shadcn: mỗi control tự đặt `id`, `aria-describedby`, `aria-invalid` bằng tay. Healing giữ được cách đó; Field chỉ làm thay phần nối.
 - Test: `tests/field-controls.spec.ts` (tên, gợi ý, bấm nhãn, giá trị gửi, mở đóng cửa sổ chọn, khoá, lỗi, bắt buộc), `tests/ids.ts` quét id lặp và id không trỏ tới đâu trên mọi trang.
+
+## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
+
+Nhãn, ô nhập, gợi ý, lỗi của một Field không bị tách sang hai tờ (`print:break-inside-avoid`).

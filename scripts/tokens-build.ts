@@ -201,6 +201,8 @@ files["color.css"] =
     "3. Color: sáng, tối bằng color-scheme; khai báo lại để khung con đổi brand, neutral"
   ) +
   `:root, [data-theme="light"] {\n  color-scheme: light;\n}\n\n.dark, [data-theme="dark"] {\n  color-scheme: dark;\n}\n\n` +
+  // Lúc in: next-themes ghi color-scheme vào style của <html>, nên phải !important.
+  `/* Trên giấy luôn là giao diện sáng: chữ đậm trên nền trắng, không tốn mực. */\n@media print {\n  .dark, [data-theme="dark"] {\n    color-scheme: light !important;\n  }\n}\n\n` +
   block(
     SEMANTIC_SCOPE,
     tokensOf("color").map((t) => decl(t, lightDark(t)))
@@ -766,7 +768,7 @@ function variants() {
     states
       .map(([name, where]) => `@custom-variant data-${name} {\n${where.map((s) => `  &:where(${s})`).join(",\n")} {\n    @slot;\n  }\n}\n`)
       .join("\n") +
-    `\n/* Tối: class .dark (next-themes) hoặc data-theme="dark" trên một khung con. */\n@custom-variant dark (&:is(.dark *, [data-theme="dark"] *));\n\n` +
+    `\n/* Tối: class .dark (next-themes) hoặc data-theme="dark" trên một khung con. Trên giấy thì không: trang in ra luôn ở giao diện sáng. */\n@custom-variant dark {\n  @media not print {\n    &:is(.dark *, [data-theme="dark"] *) {\n      @slot;\n    }\n  }\n}\n\n` +
     rtlVariant()
   )
 }
@@ -801,6 +803,27 @@ function baseLayer() {
     background-color: var(--color-bg-primary);
     color: var(--color-text-primary);
     font-family: var(--font-family-body);
+  }
+  /* Trình duyệt bỏ màu nền khi in: ô đã chọn thành ô trống, bản đồ nhiệt và thanh tiến độ mất hết số liệu. */
+  @media print {
+    :root {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    /*
+     * Hộp thoại, ngăn kéo đang mở che cả trang: in riêng nó, vì trang phía sau vốn đang mờ. Đã đóng, hay khung mang class print:hidden,
+     * thì in trang như thường.
+     */
+    body:has(> * > :is([data-slot="dialog-overlay"], [data-slot="drawer-overlay"])[data-open] ~ * > [data-open]:not(.print\\:hidden)) > :not([data-base-ui-portal]) {
+      display: none !important;
+    }
+    /* Trình duyệt không có scrollbar-gutter (Safari trước 18.2): Base UI khoá trang cao đúng một màn hình khi có khung nổi, in ra chỉ còn một tờ. */
+    [data-base-ui-scroll-locked] > body {
+      position: static !important;
+      width: auto !important;
+      height: auto !important;
+      overflow: visible !important;
+    }
   }
 }
 `

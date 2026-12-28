@@ -19,7 +19,7 @@ export function ExamplesSection({
   const [rtl, setRtl] = useState(false)
   return (
     <section className="flex flex-col gap-5xl" aria-labelledby="examples">
-      <div className="flex items-center justify-between gap-xl">
+      <div className="flex items-center justify-between gap-xl print:break-inside-avoid print:break-after-avoid">
         <h2 id="examples" className="scroll-mt-xl text-lg font-semibold">
           {title}
         </h2>
@@ -27,7 +27,7 @@ export function ExamplesSection({
         <Toggle
           data-examples-direction=""
           size="xs"
-          className="-my-xxs -mr-(--button-padding-x-xs)"
+          className="-my-xxs -mr-(--button-padding-x-xs) print:hidden"
           iconLeading={<FlipHorizontalIcon />}
           pressed={rtl}
           onPressedChange={setRtl}

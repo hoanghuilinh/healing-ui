@@ -35,7 +35,10 @@ export function TableCard({
   children,
 }: TableCardProps) {
   return (
-    <Card size="lg" className="@container rounded-xl shadow-xs">
+    <Card
+      size="lg"
+      className="@container rounded-xl shadow-xs print:@container-normal"
+    >
       <CardHeader className="max-tablet:gap-y-2xl max-tablet:px-2xl">
         <CardHeading>
           <div className="flex flex-wrap items-center gap-x-sm">

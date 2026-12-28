@@ -752,7 +752,7 @@ function StopSwatch({
           collisionAvoidance={
             narrow ? { side: "shift", align: "shift" } : undefined
           }
-          className="isolate z-50"
+          className="isolate z-50 print:hidden"
         >
           <PopoverPrimitive.Popup
             data-slot="gradient-picker-stop-content"

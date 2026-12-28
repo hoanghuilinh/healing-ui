@@ -19,7 +19,7 @@ const PROPS = [
 const CODE = `import PencilIcon from "@healing-icons/react/outline/pencil"
 import { Fab } from "@/components/ui/fab"
 
-<Fab className="fixed end-4xl bottom-4xl" icon={<PencilIcon />}>
+<Fab className="fixed end-4xl bottom-4xl print:hidden" icon={<PencilIcon />}>
   Soạn thư
 </Fab>`
 
@@ -47,7 +47,7 @@ export default function FabPage() {
           <li>FAB là button thường (Base UI Button): Enter, Space kích hoạt; focus hiện vòng focus-ring.</li>
           <li>Không có chữ thì phải có aria-label; icon luôn aria-hidden.</li>
           <li>Mỗi màn hình chỉ nên một FAB. Đặt FAB cuối trong thứ tự DOM của vùng nội dung để Tab tới sau nội dung, hoặc đầu nếu là hành động chính duy nhất.</li>
-          <li>Nút nổi che nội dung: chừa khoảng trống cuối danh sách (padding-bottom) để mục cuối không bị che.</li>
+          <li>Nút nổi che nội dung: chừa khoảng trống cuối danh sách (padding-bottom) để mục cuối không bị che. Khi in, trình duyệt vẽ lại phần tử fixed ở mỗi tờ giấy: thêm print:hidden.</li>
         </>
       }
       comparison={<ComparisonList current="fab" items={COMPARE} />}

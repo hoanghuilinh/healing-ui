@@ -192,7 +192,22 @@ const RICH_TEXT_CONTENT = [
   "[&_blockquote]:border-s-2 [&_blockquote]:border-(--color-border-primary) [&_blockquote]:ps-xl [&_blockquote]:text-tertiary",
   "[&_a]:text-brand-secondary [&_a]:underline [&_a]:underline-offset-2",
   "[&_code]:rounded-xs [&_code]:bg-tertiary [&_code]:px-xs [&_code]:font-mono [&_pre]:overflow-x-auto [&_pre]:rounded-md [&_pre]:bg-secondary forced-colors:[&_pre]:border [&_pre]:p-xl [&_pre_code]:bg-transparent [&_pre_code]:p-0",
+  // Trên giấy: dòng mã dài xuống dòng, tiêu đề không đứng một mình cuối tờ.
+  "print:[&_pre]:overflow-visible print:[&_pre]:whitespace-pre-wrap [&_:is(h1,h2,h3)]:break-after-avoid",
   "[&_img]:h-auto [&_img]:max-w-full [&_img]:rounded-md [&_hr]:my-2xl [&_hr]:border-(--color-border-secondary)",
+].join(" ")
+
+// CSS nền của ProseMirror. Tiptap tự chèn phần này bằng thẻ <style>: chính sách bảo mật chặt (CSP) chặn thẻ đó, và con trỏ chen giữa hai
+// khối (cạnh ảnh, đường kẻ) luôn màu đen nên không thấy trong giao diện tối.
+const EDITOR_BASE = [
+  "relative whitespace-break-spaces [font-feature-settings:'liga'_0] [font-variant-ligatures:none]",
+  "[&_pre]:whitespace-pre-wrap [&_[contenteditable=false]]:whitespace-normal [&_[contenteditable=false]_[contenteditable=true]]:whitespace-pre-wrap",
+  "[&_img.ProseMirror-separator]:m-0! [&_img.ProseMirror-separator]:inline! [&_img.ProseMirror-separator]:size-0! [&_img.ProseMirror-separator]:border-none!",
+  "[&_.ProseMirror-gapcursor]:pointer-events-none [&_.ProseMirror-gapcursor]:absolute [&_.ProseMirror-gapcursor]:m-0 [&:not(.ProseMirror-focused)_.ProseMirror-gapcursor]:hidden",
+  "[&_.ProseMirror-gapcursor]:after:absolute [&_.ProseMirror-gapcursor]:after:-top-xxs [&_.ProseMirror-gapcursor]:after:w-5 [&_.ProseMirror-gapcursor]:after:border-t [&_.ProseMirror-gapcursor]:after:border-current motion-safe:[&_.ProseMirror-gapcursor]:after:animate-pulse",
+  // Con trỏ này là một phần tử: đứng đầu bài thì khối ngay sau nó vẫn là khối đầu tiên, không xuống thấp thêm.
+  "[&>.ProseMirror-gapcursor:first-child+:not(hr)]:mt-0",
+  "[&.ProseMirror-hideselection]:caret-transparent [&.ProseMirror-hideselection]:selection:bg-transparent",
 ].join(" ")
 
 const HEADING_LEVELS = [1, 2, 3] as const
@@ -717,7 +732,8 @@ type RichTextEditorProps = Omit<
 }
 
 const FRAME = [
-  "relative overflow-auto bg-primary text-primary shadow-xs inset-ring inset-ring-(--color-border-control) [scrollbar-width:thin]",
+  // Trên giấy khung cao hết bài, kể cả khi người dùng đã kéo góc khung.
+  "relative overflow-auto print:h-auto! print:overflow-visible bg-primary text-primary shadow-xs inset-ring inset-ring-(--color-border-control) [scrollbar-width:thin]",
   "transition-[box-shadow] duration-100 motion-reduce:transition-none hover:inset-ring-(--color-border-control-hover)",
   "has-[[contenteditable]:focus]:inset-ring-2 has-[[contenteditable]:focus]:inset-ring-(--color-border-brand) has-[[contenteditable]:focus]:shadow-focus-ring-shadow-xs",
   "in-data-invalid:inset-ring-(--color-border-error) in-data-invalid:hover:inset-ring-(--color-border-error-hover)",
@@ -869,7 +885,8 @@ function EditorRoot({
       class: cn(
         "min-h-full outline-none",
         size === "md" ? "p-3xl text-md" : "p-2xl text-sm",
-        RICH_TEXT_CONTENT
+        RICH_TEXT_CONTENT,
+        EDITOR_BASE
       ),
     }
     return Object.fromEntries(
@@ -892,6 +909,7 @@ function EditorRoot({
   const mounted = useMounted()
   const options: UseEditorOptions = {
     immediatelyRender: false,
+    injectCSS: false,
     shouldRerenderOnTransaction: false,
     autofocus: autoFocus ? "end" : false,
     editable,
@@ -1015,7 +1033,7 @@ function EditorRoot({
             shouldShow={({ editor: current, state }) =>
               current.isEditable && !state.selection.empty
             }
-            className="z-50 max-w-[calc(100vw-2rem)]"
+            className="z-50 max-w-[calc(100vw-2rem)] print:hidden"
           >
             <Toolbar
               key={attached ? "attached" : "detached"}

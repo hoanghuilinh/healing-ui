@@ -53,6 +53,8 @@ function Card({ variant = "outline", size = "md", selected = false, interactive 
       data-selected={isSelected ? "" : undefined}
       className={cn(
         "relative flex flex-col overflow-hidden text-primary",
+        // Trên giấy: thẻ chứa bảng rộng hơn tờ giấy thì rộng theo bảng, không cắt mất cột.
+        "print:has-[[data-slot=table-container]]:w-fit print:has-[[data-slot=table-container]]:min-w-full print:has-[[data-slot=table-container]]:overflow-visible",
         SIZE[size],
         v.base,
         interactive && [v.hover, "hover:forced-hover", variant === "elevated" ? "has-focus-visible:shadow-focus-ring-shadow-sm" : "has-focus-visible:shadow-focus-ring"],

@@ -74,7 +74,7 @@ function ColorPickerModal({
               ) ?? true
             }
             className={cn(
-              "fixed left-1/2 z-50 max-w-[calc(100vw-2rem)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl shadow-xl outline-none",
+              "fixed left-1/2 z-50 max-w-[calc(100vw-2rem)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl shadow-xl outline-none print:hidden",
               VISIBLE_CENTER,
               VISIBLE_MAX_HEIGHT,
               "transition-[opacity,scale] duration-200 data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none",

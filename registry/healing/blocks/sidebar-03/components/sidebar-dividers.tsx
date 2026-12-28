@@ -72,7 +72,7 @@ export const DIVIDED_ITEMS = [...MAIN, ...FOLDERS, ...MORE]
 // Một cột, các nhóm cách nhau bằng vạch ngăn (Figma Sidebar, type sections-dividers).
 export function SidebarDividers({ variant }: Pick<SidebarProps, "variant">) {
   return (
-    <Sidebar collapsible="none" variant={variant}>
+    <Sidebar collapsible="none" variant={variant} className="print:hidden">
       <SidebarHeader>
         <BrandLink />
         <AppSearchField />

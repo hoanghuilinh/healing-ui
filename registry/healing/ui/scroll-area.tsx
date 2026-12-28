@@ -64,6 +64,9 @@ function ScrollArea({
           role={ariaLabel ? "region" : undefined}
           className={cn(
             "size-full overscroll-contain rounded-[inherit] outline-none",
+            // Base UI ẩn thanh cuộn của máy bằng một thẻ <style>, chính sách bảo mật chặt (CSP) chặn thẻ đó. ::-webkit-scrollbar chỉ
+            // dành cho Safari trước 18.2: có nó thì mỗi bước cuộn WebKit tính lại kiểu của cả nội dung bên trong.
+            "[scrollbar-width:none] not-supports-[scrollbar-width:none]:[&::-webkit-scrollbar]:hidden",
             // Rãnh đè lên mép vùng cuộn (Base UI đặt absolute): chừa chỗ để nội dung không nằm dưới rãnh. scroll-gutter (tokens)
             // chừa ngay từ HTML của máy chủ; hai class sau cho trình duyệt chưa có animation-timeline.
             "scroll-gutter",
@@ -99,7 +102,7 @@ function ScrollBar({ className, orientation = "vertical", ...props }: ScrollArea
       orientation={orientation}
       className={cn(
         // Viền border-secondary vẽ phía trong (Figma stroke inside) để thanh kéo 4 px nằm đúng giữa rãnh; đệm 8 hai đầu rãnh.
-        "flex touch-none select-none",
+        "flex touch-none select-none print:hidden",
         variant === "default" ? "bg-primary" : "bg-secondary",
         vertical
           ? [

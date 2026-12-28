@@ -1465,13 +1465,17 @@ for (const early of [false, true])
   }) => {
     const frame = await open(page)
     await oldSafari(page)
-    await readInside(frame, ANSWERS["chữ trơn"], 0.9)
-    for (const [name, width, end] of [
-      ["Về đầu", 760, "true false"],
-      ["Về cuối", 340, "false true"],
-    ] as const) {
+    /** Bấm nút cho khung chạy, đổi bề rộng giữa đường. Trả về số khung mà chỗ cuộn vừa dời. */
+    const cutIn = async (name: "Về đầu" | "Về cuối", width: number) => {
+      await readInside(frame, ANSWERS["chữ trơn"], 0.9)
+      if (name === "Về cuối") {
+        await view(frame).evaluate((el) => {
+          el.parentElement!.parentElement!.style.width = "760px"
+        })
+        await scrollTo(frame, 0)
+      }
       await hit(frame, name)
-      const moved = await view(frame).evaluate(
+      return view(frame).evaluate(
         async (el, { width, early }) => {
           const { gap } = window as unknown as Reader
           // Vừa chạy được một đoạn. Đếm vài khung hình thì máy chậm đã tới nơi rồi.
@@ -1484,12 +1488,18 @@ for (const early of [false, true])
           const [top, before] = [el.scrollTop, gap()]
           el.parentElement!.parentElement!.style.width = `${width}px`
           el.scrollTop += gap() - before
-          return (el.scrollTop - top) / el.clientHeight
+          return Math.abs(el.scrollTop - top) / el.clientHeight
         },
         { width, early }
       )
-      // Dời xa hơn một phần tư khung thì mới giống bị chen ngang.
-      expect(Math.abs(moved), name).toBeGreaterThan(0.3)
+    }
+    for (const [name, width, end] of [
+      ["Về đầu", 760, "true false"],
+      ["Về cuối", 340, "false true"],
+    ] as const) {
+      // Dời xa hơn một phần tư khung thì mới giống bị chen ngang. Máy vừa đứng hình thì khung đã gần tới nơi, dời ít: làm lại.
+      for (let tries = 0; (await cutIn(name, width)) <= 0.3; tries++)
+        expect(tries, `${name}: lần nào cũng lỡ nhịp`).toBeLessThan(20)
       await expect(frame.locator("[data-edges]"), name).toHaveText(end)
     }
   })

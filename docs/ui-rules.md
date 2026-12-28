@@ -371,3 +371,31 @@ Ai dùng block cũng thay chữ mẫu bằng chữ của mình, tiếng Đức h
 - **Cố ý lấn ra ngoài** (tiêu đề đè lên ảnh 120 px, dải kéo sát mép màn) thì viết bằng lề âm: đọc mã là biết, và bài đo không báo.
 - Chữ mẫu không được đổi hình: so ảnh cũ và mới ở 1440, 1280, 768, 390 px, chỗ nào khác phải là chỗ cố ý sửa.
 - Test: `tests/text-spacing.spec.ts` nhân đôi chữ của cả 460 block, báo chữ bị cắt, chữ hay nút chìa ra ngoài ô chứa nó quá 4 px, từ bị gãy, trang rộng hơn màn. Thanh điều hướng ở đúng 1024 px được miễn chữ gấp đôi (dài thêm nửa vẫn đủ chỗ).
+
+## B27. Trang in ra giấy không mất thông tin (29/12/2026, Claude tự duyệt theo A13)
+
+Trình duyệt bỏ màu nền khi in, và giữ nguyên chiều cao của khung cuộn. Người xem in hoá đơn, bảng số liệu, đoạn chat để lưu, nên thứ gì chỉ thể hiện bằng màu nền hay nằm trong phần bị cuộn khuất là mất.
+
+- **Màu**: `:root` có `print-color-adjust: exact` (tokens/base.css), mọi phần tử theo. Không đặt lại ở từng component. Giấy luôn dùng giao diện sáng: `color.css` đổi `color-scheme`, biến thể `dark:` không chạy khi in. Đừng viết màu riêng cho giấy.
+- **Khung mà component tự giới hạn** (mã thu gọn, bảng cuộn ngang, hàng chip cuộn ngang) thì component tự mở trên giấy: `print:max-h-[none]`, `print:overflow-visible`, `print:flex-wrap`. Khung có chiều cao do nơi dùng đặt thì nơi dùng thêm `print:h-auto`.
+- **Bảng rộng** rộng theo nội dung (`print:w-fit print:min-w-full`), trình duyệt tự thu cả trang cho vừa giấy.
+- **Biểu đồ**: trình duyệt không chạy lại JavaScript khi dàn trang in, nên hình co theo `viewBox`. Biểu đồ, thẻ biểu đồ, hàng của bảng có `print:break-inside-avoid`; Card thường thì không, thẻ dài hơn một tờ sẽ để trống cả tờ trước.
+- **Thứ nằm đè lên nội dung** (toast, nút nổi) có `print:hidden`: phần tử `fixed` được vẽ lại ở mỗi tờ. Thanh bên, thanh tab ẩn ở block và ở website, không ẩn trong component.
+- **Khung nổi** (menu, danh sách chọn, popover, tooltip, lịch) có `print:hidden` ở phần định vị (Positioner): bản in dàn trang lại còn khung giữ toạ độ của màn hình, nên đè lên chữ.
+- **Hộp thoại, ngăn kéo đang mở** thì in riêng, một lần, đủ nội dung; trang phía sau không in. Khung chỉ để điều hướng hay để chọn mang `print:hidden`: trang phía sau được in. Quy tắc chung ở `tokens/base.css`, khung mới dựng từ Dialog, Drawer không phải làm gì thêm.
+- **Hàng tổng** là `print:table-row-group`: `tfoot` mặc định được in lại ở mọi tờ.
+- **Khung có thể sang tờ sau** dùng viền thật trên giấy, không dùng lớp `::after` phủ kín: Firefox vẽ lớp phủ hụt ở tờ sau.
+- **Tiêu đề đi cùng nội dung**: nhóm tiêu đề có cả `break-after-avoid` lẫn `break-inside-avoid` (chỉ có cái đầu thì tiêu đề vẫn rời khỏi dòng ghi chú của nó). Firefox bỏ qua `break-after`, chấp nhận.
+- **Nút trong hàng tên cột** là `print:contents`: Chrome không vẽ nút ở hàng tên cột lặp lại từ tờ thứ hai.
+- `SidebarInset` là khối thường trên giấy: hai khung `flex` dọc lồng nhau làm Chrome tính thiếu chiều cao của bảng dài, chân bảng bị cắt.
+- Test: `tests/print.spec.ts`. Muốn xem hình thật thì in ra PDF bằng `page.pdf()`, đừng chỉ xem `emulateMedia`: hai thứ khác nhau ở phần tử `fixed` và chỗ ngắt trang. Xem cả PDF của Firefox: nó chia bảng khác Chrome.
+
+## B28. Không chèn thẻ style, script lúc chạy (29/12/2026, Claude tự duyệt theo A13)
+
+Website của ngân hàng, cơ quan nhà nước hay đặt Content-Security-Policy cấm thẻ `style` không rõ nguồn. Component phải chạy được ở đó mà nơi dùng không cần truyền nonce.
+
+- Không `<style>`, `<script>`, `eval`, `insertRule`, `adoptedStyleSheets` trong registry; CSS nằm trong class. `check:rules` báo chỗ vi phạm.
+- `useEditor(` của Tiptap luôn có `injectCSS: false`; CSS nền của ProseMirror là hằng `EDITOR_BASE` trong `ui/rich-text-editor.tsx`. Nâng Tiptap thì so lại với tệp `style.ts` của họ.
+- Thuộc tính `style` thì được: giá trị chỉ biết lúc chạy (phần trăm, màu của dữ liệu). Nơi dùng cần `style-src-attr 'unsafe-inline'`, trang Installation có ghi.
+- Ba thư viện vẫn tự chèn thẻ `style`: sonner (có tệp CSS để nạp thay), Base UI (hình không đổi khi bị chặn; tắt bằng `CSPProvider disableStyleElements`), next-themes (của nơi dùng, truyền `nonce`).
+- Test: `tests/strict-csp.spec.ts` mở trang với chính sách chặt, chỉ ba thư viện trên được phép bị chặn.

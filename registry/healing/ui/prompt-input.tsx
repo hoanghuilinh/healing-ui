@@ -219,7 +219,7 @@ function PromptInputTextarea({ className, placeholder, onKeyDown, onChange, rows
         }
       }}
       className={cn(
-        "block max-h-60 w-full min-w-0 resize-none bg-transparent px-xs text-primary outline-none field-sizing-content",
+        "block max-h-60 print:max-h-[none] w-full min-w-0 resize-none bg-transparent px-xs text-primary outline-none field-sizing-content",
         listening ? "placeholder:text-tertiary" : "placeholder:text-placeholder",
         // Mỗi đoạn đọc và canh theo ngôn ngữ đang gõ; ô còn trống thì con trỏ đứng ở đầu ô của trang.
         "[unicode-bidi:plaintext] placeholder:[unicode-bidi:plaintext]",

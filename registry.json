@@ -30,7 +30,13 @@
       },
       "css": {
         "@import \"../styles/healing/tokens.css\"": {},
-        "@custom-variant dark (&:is(.dark *, [data-theme=\"dark\"] *))": {},
+        "@custom-variant dark": {
+          "@media not print": {
+            "&:is(.dark *, [data-theme=\"dark\"] *)": {
+              "@slot": {}
+            }
+          }
+        },
         "@layer base": {
           "body": {
             "@apply bg-primary font-body text-primary": {}

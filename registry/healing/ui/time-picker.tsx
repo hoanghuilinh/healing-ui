@@ -529,7 +529,7 @@ function TimePicker({
               align="start"
               sideOffset={4}
               collisionPadding={8}
-              className="isolate z-50"
+              className="isolate z-50 print:hidden"
             >
               <PopoverPrimitive.Popup
                 {...frame}

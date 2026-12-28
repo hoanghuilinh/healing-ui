@@ -84,7 +84,7 @@ export function SelectionBar({
           onKeyDown={(event) => {
             if (event.key === "Escape") onClear()
           }}
-          className="sticky bottom-4xl z-10 flex justify-center"
+          className="sticky bottom-4xl z-10 flex justify-center print:hidden"
         >
           <Toolbar
             variant="floating"

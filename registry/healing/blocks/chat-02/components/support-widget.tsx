@@ -95,7 +95,7 @@ export function SupportWidget({
   }
 
   return (
-    <div className="fixed end-2xl bottom-2xl z-40 tablet:end-4xl tablet:bottom-4xl">
+    <div className="fixed end-2xl bottom-2xl z-40 tablet:end-4xl tablet:bottom-4xl print:hidden">
       <Popover
         open={open}
         onOpenChange={(next, details) => {

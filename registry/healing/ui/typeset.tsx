@@ -23,6 +23,9 @@ const BASE = [
   // Mã
   "[&>:is(p,ul,ol,blockquote,table)_code]:rounded-xs [&>:is(p,ul,ol,blockquote,table)_code]:bg-tertiary [&>:is(p,ul,ol,blockquote,table)_code]:px-xs [&>:is(p,ul,ol,blockquote,table)_code]:font-mono [&>:is(p,ul,ol,blockquote,table)_code]:text-[0.875em] [&>:is(p,ul,ol,blockquote,table)_code]:text-secondary",
   "[&>pre]:overflow-x-auto [&>pre]:rounded-xl [&>pre]:bg-secondary forced-colors:[&>pre]:border [&>pre]:p-2xl [&>pre]:font-mono [&>pre]:text-sm [&>pre]:text-secondary [&>pre]:outline-none [&>pre:focus-visible]:shadow-focus-ring",
+  // Trên giấy: dòng mã dài xuống dòng, bảng rộng hiện đủ cột, hàng tổng chỉ in một lần, tiêu đề đi cùng đoạn sau nó, ảnh đi cùng chú thích
+  "print:[&>pre]:overflow-visible print:[&>pre]:whitespace-pre-wrap print:[&>div:has(>table)]:overflow-visible print:[&_:is(th,td)]:min-w-0 print:[&_tfoot]:table-row-group",
+  "[&>:is(h1,h2,h3,h4)]:break-after-avoid [&>figure]:break-inside-avoid [&_tr]:break-inside-avoid",
   // Ảnh, chú thích, đường kẻ
   "[&>img]:h-auto [&>img]:max-w-full [&>img]:rounded-xl [&>figure>img]:h-auto [&>figure>img]:w-full [&>figure>img]:rounded-xl [&>figure>figcaption]:mt-xl [&>figure>figcaption]:text-sm",
   "[&>hr]:border-t [&>hr]:border-secondary",

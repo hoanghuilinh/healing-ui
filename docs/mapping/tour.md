@@ -27,3 +27,7 @@ Claude tự duyệt theo A13. Trang so Figma và code: https://claude.ai/artifac
 - Code không đổi: khung, ảnh, bước, tiêu đề, chân nút, mũi tên 4 hướng khớp Figma.
 - Sửa Figma (CS-121, FB-81): mũi tên Tour thêm viền như Popover; mũi tên hướng xuống của Tour và Popover dời 4 px cho tâm nằm trên mép khung.
 - Giữ có chủ đích: ảnh là nội dung của bước (Figma dùng hình giữ chỗ).
+
+## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
+
+Khung hướng dẫn và vùng sáng quanh phần tử thì không in: class `print:hidden` đặt ở phần định vị (Positioner), nên class của nơi dùng trên khung không bật lại được. Trước đó khung đứng sai chỗ, che mất chữ của trang (bản in dàn trang lại, khung giữ toạ độ của màn hình). shadcn không có quy tắc nào cho bản in.

@@ -31,3 +31,7 @@
 ## Lên Stable (17/12/2026)
 
 Trang so Figma và code (style, size, selected, footer và menu góc): https://claude.ai/artifact/GaGnsQWBJsH1zURP9JMaG6. Đã sửa: viền chọn vẽ đè, kẻ header và footer của brand màu bg-brand-solid_hover; thêm CardHeaderMedia, CardAction wrap, CardCornerAction. Lệch còn lại: khử răng cưa chữ dưới 1 px. Claude tự duyệt theo A13.
+
+## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
+
+Card có bảng bên trong thì rộng theo bảng trên giấy, nếu không cột cuối bị khung `overflow-hidden` cắt. Card không giữ nguyên khối giữa hai tờ: thẻ dài sẽ để trống cả tờ trước.

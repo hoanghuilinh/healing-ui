@@ -147,3 +147,9 @@ Figma không thêm biến thể cho nấc: nấc nào cũng là Bottom sheet, h�
 ## Ví dụ Nhiều nấc cao: gửi bình luận xong thấy ngay (27/12/2026, Claude tự duyệt theo A13)
 
 - Bình luận mới chen vào đầu danh sách rồi danh sách cuộn êm về đầu: Safari 27 bỏ cú cuộn đang chạy khi có dòng chen vào phía trên. Ví dụ vẽ dòng mới xong (`flushSync`) rồi mới cuộn (B23).
+
+## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
+
+- Như [Dialog](dialog.md): đang mở mà in thì chỉ ra ngăn kéo, đủ nội dung, ở cả năm kiểu và mọi nấc cao. Tay nắm, nút đóng không in.
+- `modal={false}`: trang vẫn dùng được nên in cả trang, ngăn kéo ra sau cùng.
+- Ngăn kéo chỉ để điều hướng (Sidebar trên điện thoại, mục lục docs) hay để chọn (Date picker trên điện thoại) mang `print:hidden`: in ra trang phía sau.

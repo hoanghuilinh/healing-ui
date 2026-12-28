@@ -40,7 +40,7 @@ function Timeline({ orientation = "vertical", size = "sm", className, ...props }
           orientation === "vertical"
             ? "flex-col"
             : // relative: chữ ẩn của từng mốc (sr-only, absolute) nằm trong vùng cuộn, không kéo dài trang.
-              "relative flex-row overflow-x-auto overscroll-x-contain rounded-xs outline-none focus-visible:shadow-focus-ring",
+              "relative flex-row overflow-x-auto overscroll-x-contain rounded-xs outline-none focus-visible:shadow-focus-ring print:flex-wrap print:gap-y-2xl print:overflow-visible",
           className
         )}
         {...props}

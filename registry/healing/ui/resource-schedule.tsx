@@ -219,6 +219,8 @@ function ResourceSchedule({
       tabIndex={tabIndex}
       className={cn(
         "overflow-x-auto rounded-xl bg-primary inset-ring inset-ring-(--color-border-secondary) outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--color-focus-ring) focus-visible:outline-solid forced-colors:border",
+        // Trên giấy không cuộn ngang được: khung rộng ra cho đủ cột, trình duyệt tự thu trang cho vừa.
+        "print:w-fit print:min-w-full print:overflow-visible",
         "[--rs-col:--spacing(18)] [--rs-label:--spacing(16)] desktop:[--rs-col:--spacing(24)] desktop:[--rs-label:--spacing(50)]",
         className
       )}

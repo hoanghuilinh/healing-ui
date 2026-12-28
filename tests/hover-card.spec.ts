@@ -23,11 +23,15 @@ test("hover-card: focus hiện thẻ, Esc đóng, khung 320", async ({ page }) =
 })
 
 test("hover-card: rê chuột mở sau khoảng chờ", async ({ page }) => {
+  await page.clock.install()
   await page.goto(PAGE)
   await ready(page)
+  // Đồng hồ của trang do bài này điều khiển: máy chậm hay đứng hình cũng không làm thẻ hiện sớm, hiện muộn.
+  await page.clock.pauseAt(Date.now() + 60_000)
   await page.getByRole("link", { name: "@hoanglinh" }).hover()
   const card = page.locator("[data-slot=hover-card-content]")
-  await page.waitForTimeout(250)
+  await page.clock.runFor(550)
   await expect(card).toHaveCount(0)
-  await expect(card).toBeVisible({ timeout: 2000 })
+  await page.clock.runFor(100)
+  await expect(card).toBeVisible()
 })

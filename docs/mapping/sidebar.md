@@ -123,3 +123,8 @@ Làm cùng block sidebar-01 đến 06. Đo từng phần của sáu `type`, cả
 ## Trang viết từ phải sang trái (27/12/2026, Claude tự duyệt theo A13)
 
 - Ngăn kéo trên điện thoại mở từ đầu dòng (`inline-start`); tooltip của thanh thu gọn mở về phía nội dung (`inline-end`). `data-side` của tooltip nay là `inline-end` thay cho `right`.
+
+## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
+
+- `SidebarInset` là khối thường trên giấy (`print:block`). Hai khung `flex` dọc lồng nhau (khung này và `main` của app) làm Chrome tính thiếu chiều cao hàng tên cột lặp lại, chân bảng dài bị cắt.
+- Thanh bên không tự ẩn: component giữ trung tính như shadcn. Block và website thêm `print:hidden`.

@@ -30,7 +30,7 @@ test("menu: mở dưới nút cách 8, rộng 216 tới 320; dòng sm cao 32, md
   await ready(page)
   await page.getByRole("button", { name: "Tuỳ chọn" }).click()
   const popup = page.locator("[data-slot=menu-content]")
-  await expect(popup).toBeVisible()
+  await settled(popup)
   const m = await page.evaluate(() => {
     const p = document.querySelector<HTMLElement>("[data-slot=menu-content]")!
     const t = document.querySelector<HTMLElement>("[data-slot=menu-trigger][aria-expanded=true]")!
@@ -51,6 +51,7 @@ test("menu: mở dưới nút cách 8, rộng 216 tới 320; dòng sm cao 32, md
   expect(new Set(m.heights)).toEqual(new Set([32]))
   expect(m.dangerColor).not.toBe(m.normalColor)
   await page.keyboard.press("Escape")
+  await expect(popup).toHaveCount(0)
 
   await page.getByRole("button", { name: "size md" }).click()
   const h = await page.locator("[data-slot=menu-content] [data-slot=menu-item]").first().evaluate((el) => (el as HTMLElement).offsetHeight)

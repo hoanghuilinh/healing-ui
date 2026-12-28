@@ -243,7 +243,7 @@ function DesktopTable({ plans, groups, billing }: { plans: Plan[]; groups: Featu
           ))}
         </tbody>
       ))}
-      <tfoot>
+      <tfoot className="print:table-row-group">
         <tr>
           <td className="p-0" />
           {plans.map((plan) => (

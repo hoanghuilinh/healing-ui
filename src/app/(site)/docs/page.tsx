@@ -12,7 +12,7 @@ const LINK = "text-brand-secondary underline underline-offset-4"
 export default function IntroductionPage() {
   const ready = COMPONENTS.filter((c) => c.hasPage).length
   return (
-    <article className="flex max-w-(--paragraph-max-width) flex-col gap-3xl py-7xl">
+    <article className="flex max-w-(--paragraph-max-width) flex-col gap-3xl py-7xl print:py-0">
       <header className="flex flex-col gap-md">
         <h1 className="text-display-sm font-semibold">Introduction</h1>
         <p className="text-lg text-tertiary">

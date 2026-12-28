@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
+import { fillIn } from "./fill-in"
 import { ready } from "./hydrated"
 import { settled } from "./settled"
 
@@ -622,7 +623,7 @@ test("date picker: ngày khoá trên lịch thì gõ tay cũng không Apply đư
     await expect(input).toHaveAttribute("aria-invalid", "true")
     await expect(apply).toBeDisabled()
   }
-  await input.fill("10/09/2026")
+  await fillIn(input, "10/09/2026")
   await expect(input).not.toHaveAttribute("aria-invalid", "true")
   await expect(apply).toBeEnabled()
   await page.keyboard.press("Escape")

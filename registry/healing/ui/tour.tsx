@@ -206,7 +206,7 @@ function Tour({
           <div
             aria-hidden
             data-slot="tour-spotlight"
-            className="pointer-events-none fixed z-50 rounded-lg shadow-[0_0_0_9999px_color-mix(in_srgb,var(--color-bg-overlay)_70%,transparent)] transition-[top,left,width,height] duration-200 motion-reduce:transition-none forced-colors:outline-2 forced-colors:outline-[Highlight] forced-colors:outline-solid"
+            className="pointer-events-none fixed z-50 rounded-lg print:hidden shadow-[0_0_0_9999px_color-mix(in_srgb,var(--color-bg-overlay)_70%,transparent)] transition-[top,left,width,height] duration-200 motion-reduce:transition-none forced-colors:outline-2 forced-colors:outline-[Highlight] forced-colors:outline-solid"
             style={{
               top: rect.top - spotlightPadding,
               left: rect.left - spotlightPadding,
@@ -221,7 +221,7 @@ function Tour({
           align="center"
           sideOffset={arrow ? 12 : 8}
           collisionPadding={16}
-          className="isolate z-50"
+          className="isolate z-50 print:hidden"
         >
           <PopoverPrimitive.Popup
             data-slot="tour"

@@ -147,7 +147,7 @@ export function BillingSettings() {
           </h3>
           <p className="text-sm text-tertiary">Download invoices for your records.</p>
         </div>
-        <div className="overflow-hidden rounded-xl bg-primary shadow-xs inset-ring inset-ring-(--color-border-secondary)">
+        <div className="overflow-hidden rounded-xl bg-primary shadow-xs inset-ring inset-ring-(--color-border-secondary) print:w-fit print:min-w-full print:overflow-visible">
           <Table framed={false} aria-labelledby="history-title">
             <TableHeader>
               <TableRow>

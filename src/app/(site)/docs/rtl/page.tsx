@@ -241,7 +241,7 @@ const LIST = "flex list-disc flex-col gap-xs pl-xl text-sm text-secondary"
 
 export default function RightToLeftPage() {
   return (
-    <div className="flex flex-col gap-6xl py-7xl">
+    <div className="flex flex-col gap-6xl py-7xl print:py-0">
       <header className="flex max-w-prose flex-col gap-md">
         <h1 className="text-display-sm font-semibold">Right to left</h1>
         <p className="text-md text-tertiary">

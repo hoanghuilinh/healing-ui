@@ -228,6 +228,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Installation",
     "href": "/docs/installation",
+    "id": "csp",
+    "title": "Chính sách bảo mật nội dung (CSP)"
+  },
+  {
+    "page": "Installation",
+    "href": "/docs/installation",
     "id": "manual",
     "title": "Cài tay"
   },
@@ -446,6 +452,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/theming",
     "id": "dark-mode",
     "title": "Sáng tối"
+  },
+  {
+    "page": "Theming",
+    "href": "/docs/theming",
+    "id": "print",
+    "title": "In ra giấy"
   },
   {
     "page": "Theming",

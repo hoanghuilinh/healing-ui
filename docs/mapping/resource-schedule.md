@@ -25,3 +25,7 @@ So ảnh view ngày, tuần, desktop và mobile: khớp.
 ## Chữ dài (25/12/2026, Claude tự duyệt theo A13)
 
 - Tên người, tên cột dài có dấu ba chấm. Ô sự kiện hẹp dưới 56 px ẩn dòng giờ thay vì cắt thành "9:…".
+
+## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
+
+Khung cuộn ngang mở ra, đủ mọi cột giờ; trình duyệt thu trang cho vừa giấy.

@@ -71,6 +71,31 @@ export default function RootLayout({
   )
 }`
 
+const PRINT = `import PencilIcon from "@healing-icons/react/outline/pencil"
+
+import { Fab } from "@/components/ui/fab"
+import { ScrollArea } from "@/components/ui/scroll-area"
+
+export function Notes({ children }: { children: React.ReactNode }) {
+  return (
+    <>
+      <ScrollArea className="h-72 print:h-auto">{children}</ScrollArea>
+      <Fab
+        className="fixed end-4xl bottom-4xl print:hidden"
+        icon={<PencilIcon />}
+      >
+        Viết ghi chú
+      </Fab>
+    </>
+  )
+}`
+
+const PRINT_ECONOMY = `/* app/globals.css, sau dòng @import tokens.css */
+:root {
+  -webkit-print-color-adjust: economy;
+  print-color-adjust: economy;
+}`
+
 const OVERRIDE = `/* app/globals.css, sau dòng @import tokens.css */
 :root {
   --button-radius-md: 6px;
@@ -78,7 +103,7 @@ const OVERRIDE = `/* app/globals.css, sau dòng @import tokens.css */
 
 export default function ThemingPage() {
   return (
-    <div className="flex max-w-prose flex-col gap-6xl py-7xl">
+    <div className="flex max-w-prose flex-col gap-6xl py-7xl print:py-0">
       <header className="flex flex-col gap-md">
         <h1 className="text-display-sm font-semibold">Theming</h1>
         <p className="text-md text-tertiary">
@@ -159,6 +184,30 @@ export default function ThemingPage() {
         note='Dùng next-themes với attribute="class" (lớp .dark), hoặc đặt data-theme="dark". Token tự đổi, không viết dark: cho màu.'
       >
         <CodeBlock code={DARK_MODE} />
+      </Section>
+
+      <Section
+        id="print"
+        title="In ra giấy"
+        note="Trang in ra, hay lưu thành PDF, luôn ở giao diện sáng và giữ màu nền: ô đã chọn, nhãn, thanh tiến độ, biểu đồ vẫn đọc được. Không cần thiết lập gì."
+      >
+        <p className="text-sm text-secondary">
+          Biểu đồ co theo bề rộng tờ giấy và không bị chia đôi giữa hai trang. Bảng rộng hiện đủ cột, tờ nào cũng có tên cột,
+          hàng tổng chỉ ra ở cuối bảng. Khối mã hiện hết dòng.
+        </p>
+        <p className="text-sm text-secondary">
+          Toast, menu, danh sách chọn, popover, tooltip đang mở thì không in. Dialog, Drawer đang mở thì in riêng, đủ nội dung,
+          không kèm trang phía sau. Nút In nằm trong hộp thoại mà muốn in trang: thêm print:hidden vào DialogContent, hoặc đóng
+          hộp thoại rồi mới gọi window.print().
+        </p>
+        <p className="text-sm text-secondary">
+          Khung có chiều cao cố định (Scroll area, Message scroller, Event calendar, Resizable) chỉ in phần đang thấy: muốn in hết
+          thì bỏ chiều cao đó trên giấy. Thanh bên, thanh tab, nút nổi thì ẩn đi; phần tử fixed còn bị trình duyệt vẽ lại ở mỗi tờ,
+          đè lên chữ.
+        </p>
+        <CodeBlock code={PRINT} />
+        <p className="text-sm text-secondary">Muốn để trình duyệt bỏ màu nền cho đỡ tốn mực:</p>
+        <CodeBlock code={PRINT_ECONOMY} />
       </Section>
 
       <Section

@@ -1,6 +1,7 @@
 import { expect, test, type Locator } from "@playwright/test"
 
 import { background, token } from "./colors"
+import { fillIn } from "./fill-in"
 import { hydrated, ready } from "./hydrated"
 import { settled } from "./settled"
 
@@ -45,7 +46,7 @@ test("combobox: cỡ ô, lọc, chọn bằng phím, menu dưới ô", async ({ 
   await input.press("Enter")
   await expect(input).toHaveValue("Đà Nẵng")
 
-  await input.fill("zzz")
+  await fillIn(input, "zzz")
   await expect(page.getByText("Không có thành phố khớp.").last()).toBeVisible()
   await input.press("Escape")
 })
@@ -110,7 +111,7 @@ test("combobox: chọn nhiều, Escape giữ lựa chọn, xoá chữ khi đóng
   await expect(page.locator("body")).toHaveAttribute("data-esc", String(before + 1))
   await expect(chips).toHaveCount(2)
 
-  await input.fill("Lê")
+  await fillIn(input, "Lê")
   await expect(input).toHaveAttribute("aria-expanded", "true")
   await input.press("Escape")
   await expect(input).toHaveAttribute("aria-expanded", "false")
@@ -131,7 +132,7 @@ test("combobox trong Dialog: chọn được, Escape đi từng bước rồi m�
   await expect(chips).toHaveCount(3)
   await expect(input).toHaveAttribute("aria-expanded", "false")
 
-  await input.fill("Ph")
+  await fillIn(input, "Ph")
   await expect(input).toHaveAttribute("aria-expanded", "true")
   await input.press("Escape")
   await expect(input).toHaveAttribute("aria-expanded", "false")
@@ -255,7 +256,7 @@ test("combobox chọn một: Escape giữ giá trị và đóng được Dialog;
 
   // Đang gõ dở: Escape đóng danh sách, trả lại giá trị cũ; lần sau mới đóng hộp thoại.
   await open.click()
-  await input.fill("Trang")
+  await fillIn(input, "Trang")
   await expect(input).toHaveAttribute("aria-expanded", "true")
   await input.press("Escape")
   await expect(input).toHaveAttribute("aria-expanded", "false")

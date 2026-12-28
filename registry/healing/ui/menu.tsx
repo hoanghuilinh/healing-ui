@@ -100,7 +100,7 @@ function MenuContent({
         sideOffset={sideOffset}
         alignOffset={alignOffset}
         collisionPadding={collisionPadding}
-        className="isolate z-50 outline-none"
+        className="isolate z-50 outline-none print:hidden"
       >
         <MenuPrimitive.Popup
           data-slot="menu-content"

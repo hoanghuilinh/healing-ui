@@ -25,7 +25,7 @@ const SEARCH_EXTRA: SearchItem[] = [
 // Thanh trên cùng theo cấu trúc A12: tên site, Docs, Components, Blocks, Charts, Typeset, Create, Search (Cmd+K).
 export function SiteHeader() {
   return (
-    <header data-site="" className="border-b border-secondary">
+    <header data-site="" className="border-b border-secondary print:hidden">
       <div
         className={cn(
           CONTAINER,

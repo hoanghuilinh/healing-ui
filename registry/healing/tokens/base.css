@@ -61,8 +61,14 @@
   }
 }
 
-/* Tối: class .dark (next-themes) hoặc data-theme="dark" trên một khung con. */
-@custom-variant dark (&:is(.dark *, [data-theme="dark"] *));
+/* Tối: class .dark (next-themes) hoặc data-theme="dark" trên một khung con. Trên giấy thì không: trang in ra luôn ở giao diện sáng. */
+@custom-variant dark {
+  @media not print {
+    &:is(.dark *, [data-theme="dark"] *) {
+      @slot;
+    }
+  }
+}
 
 /* Viết từ phải sang trái: theo dir gần nhất, nên khung dir="ltr" (khối mã, biểu đồ) trong trang tiếng Ả Rập không bị lật. */
 @custom-variant rtl (&:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *):not(:where([dir="rtl"] [dir="ltr"], [dir="rtl"] [dir="ltr"] *):not(:where([dir="rtl"] [dir="ltr"] [dir="rtl"], [dir="rtl"] [dir="ltr"] [dir="rtl"] *))));
@@ -76,5 +82,26 @@
     background-color: var(--color-bg-primary);
     color: var(--color-text-primary);
     font-family: var(--font-family-body);
+  }
+  /* Trình duyệt bỏ màu nền khi in: ô đã chọn thành ô trống, bản đồ nhiệt và thanh tiến độ mất hết số liệu. */
+  @media print {
+    :root {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    /*
+     * Hộp thoại, ngăn kéo đang mở che cả trang: in riêng nó, vì trang phía sau vốn đang mờ. Đã đóng, hay khung mang class print:hidden,
+     * thì in trang như thường.
+     */
+    body:has(> * > :is([data-slot="dialog-overlay"], [data-slot="drawer-overlay"])[data-open] ~ * > [data-open]:not(.print\:hidden)) > :not([data-base-ui-portal]) {
+      display: none !important;
+    }
+    /* Trình duyệt không có scrollbar-gutter (Safari trước 18.2): Base UI khoá trang cao đúng một màn hình khi có khung nổi, in ra chỉ còn một tờ. */
+    [data-base-ui-scroll-locked] > body {
+      position: static !important;
+      width: auto !important;
+      height: auto !important;
+      overflow: visible !important;
+    }
   }
 }

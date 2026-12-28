@@ -18,6 +18,8 @@ const textareaVariants = cva(
   [
     "block w-full min-w-0 p-xl text-primary outline-none placeholder:text-placeholder",
     "field-sizing-content resize-y disabled:cursor-not-allowed disabled:resize-none [&[readonly]]:resize-none",
+    // Trên giấy: đủ chữ dù người dùng đã kéo ô thấp lại. Trình duyệt chưa tự cao theo chữ thì giữ chiều cao đã đo.
+    "supports-[field-sizing:content]:print:h-auto!",
   ],
   {
     variants: {

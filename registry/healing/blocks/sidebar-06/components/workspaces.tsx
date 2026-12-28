@@ -64,7 +64,7 @@ export function WorkspaceRail({
   return (
     <div
       className={cn(
-        "sticky top-0 hidden max-h-svh shrink-0 self-stretch",
+        "sticky top-0 hidden max-h-svh shrink-0 self-stretch print:hidden",
         drawerBelow === "desktop" ? "desktop:flex" : "tablet:flex",
         variant === "floating" && "py-xs ps-xs"
       )}
