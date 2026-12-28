@@ -155,6 +155,38 @@ test("rich text editor: thanh nổi hiện khi bôi chọn, đi bằng bàn phí
   await expect(bar).toHaveCount(0)
 })
 
+test("rich text editor: Esc trong thanh nổi về ô soạn ngay, phím mũi tên bấm liền sau không mất", async ({
+  page,
+}) => {
+  await open(page)
+  const { box } = editorOf(page, "Notes")
+  const bar = page.locator('[data-toolbar="floating"]').getByRole("toolbar")
+  await box.locator("p").first().click({ clickCount: 3 })
+  await settled(bar)
+  await page.keyboard.press("Alt+F10")
+  const bold = bar.getByRole("button", { name: "Bold" })
+  await expect(bold).toBeFocused()
+  await expect(page.getByRole("tooltip")).toBeVisible()
+  await page.keyboard.press("Escape")
+  await expect(page.getByRole("tooltip")).toBeHidden()
+  const result = await bold.evaluate(async (button) => {
+    button.dispatchEvent(
+      new KeyboardEvent("keydown", {
+        key: "Escape",
+        bubbles: true,
+        cancelable: true,
+      })
+    )
+    const focused = document.activeElement?.getAttribute("role")
+    // Việc trình duyệt tự làm khi bấm → : vùng chọn gọn lại thành con trỏ.
+    getSelection()!.modify("move", "right", "character")
+    for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame)
+    return { focused, collapsed: getSelection()!.isCollapsed }
+  })
+  expect(result).toEqual({ focused: "textbox", collapsed: true })
+  await expect(bar).toHaveCount(0)
+})
+
 test("rich text editor: lỗi khi trống, gửi HTML trong form", async ({
   page,
 }) => {

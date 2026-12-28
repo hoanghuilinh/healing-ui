@@ -960,10 +960,12 @@ function EditorRoot({
       {toolbarEnd}
     </>
   )
-  // Esc trong thanh đưa focus về ô soạn.
+  // Esc trong thanh đưa focus về ô soạn, xong ngay trong lúc nhận phím. Lệnh focus() của Tiptap đợi sang khung hình sau
+  // mới đặt lại vùng chọn: trên Safari ô đã nhận focus trước đó, phím mũi tên bấm liền sau Esc bị nó xoá mất.
   const onToolbarKeyDown = (event: React.KeyboardEvent) => {
-    if (event.key === "Escape" && !event.defaultPrevented)
-      editor?.commands.focus()
+    if (event.key !== "Escape" || event.defaultPrevented || !editor) return
+    editor.view.focus()
+    editor.commands.scrollIntoView()
   }
 
   return (

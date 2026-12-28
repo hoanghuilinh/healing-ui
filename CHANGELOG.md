@@ -14,6 +14,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
   - **Input OTP** trên Firefox: dán được mã viết bằng chữ số Ả Rập, chữ số toàn khổ.
   - **Calendar**, **Date picker** trên Firefox, Safari: ngày tới bằng phím mũi tên luôn hiện trọn, không nằm dưới chân khung.
   - **Table cell editor**: Ctrl + C, Ctrl + V ở ô đang đứng nay chạy cả trên Firefox. Ở mọi trình duyệt, trang đang bôi đen chữ ở chỗ khác thì dán vẫn vào đúng ô. Ô có nhiều nút: rời menu, popover của một nút thì vẫn đứng ở nút đó, mũi tên đi tiếp đúng cột nút.
+  - **Rich text editor** trên Safari: bấm Esc rời thanh nổi rồi bấm ngay phím mũi tên thì phím đó không bị mất.
   - **Textarea**, **Input group**, **Prompt input**, **Editable heading** trên Safari: chữ gợi ý dài hiện đủ dòng cuối. Trình duyệt cũ: chiều cao tính lại khi font tải xong và khi bấm Reset, chiều cao đặt bằng class được giữ.
   - **Wheel picker**: chạm vào cột đang trôi thì cột đứng đúng chỗ đang thấy, thả ra không lùi về giá trị trước (có ở mọi trình duyệt, máy chậm mới gặp). Trên Safari: tên dài hơn cột thì cắt ở cuối, không mất phần đầu.
   - **Table** trên Firefox: chú thích canh giữa của bảng rộng không bị đẩy ra ngoài mép.

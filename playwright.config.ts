@@ -43,6 +43,8 @@ export default defineConfig({
       const shared = {
         fullyParallel: true,
         grepInvert: /@chromium/,
+        // WebKit trên CI đứng hình 3 đến 6 giây ở lần vẽ đầu của mỗi trình duyệt vừa mở: khung nổi nào cũng treo tới lúc đó.
+        expect: { timeout: 15_000 },
         use: {
           ...devices[name === "webkit" ? "Desktop Safari" : "Desktop Firefox"],
           deviceScaleFactor: 1,

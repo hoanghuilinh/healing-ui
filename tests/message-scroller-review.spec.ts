@@ -558,6 +558,46 @@ test("cuộn đi đúng lúc hết nhịp chờ thì không bị kéo về", asy
   expect(nearest).toBeGreaterThan(50)
 })
 
+test("lăn tiếp ngay sau khi hết nhịp chờ thì chờ lại từ đầu", async ({
+  page,
+}) => {
+  const frame = await open(page)
+  const measure = () =>
+    frame.evaluate(async (el) => {
+      const view = el.querySelector("[role=region]")!
+      const nextFrame = () => new Promise(requestAnimationFrame)
+      const wheel = () =>
+        view.dispatchEvent(
+          new WheelEvent("wheel", { deltaY: -100, bubbles: true })
+        )
+      // Khung hình chạy đều. Đang nghỉ thì trình duyệt vẽ ngay khi được hẹn, cú lăn sau không chen vào giữa được.
+      let beat = 0
+      const tick = () => (beat = requestAnimationFrame(tick))
+      tick()
+      await nextFrame()
+      // Lệch nửa khung hình: hết nhịp rồi thì khung hình kế còn cách vài mili giây, cú lăn sau rơi vào đúng quãng đó.
+      const half = performance.now() + 8
+      while (performance.now() < half);
+      wheel()
+      await new Promise((resolve) => setTimeout(resolve, 202))
+      cancelAnimationFrame(beat)
+      const again = performance.now()
+      wheel()
+      view.scrollTop -= 1
+      const top = view.scrollTop
+      await nextFrame()
+      ;[...el.querySelectorAll("button")]
+        .find((b) => b.textContent === "Thêm dòng")!
+        .click()
+      for (let i = 0; i < 2; i++) await nextFrame()
+      return { pulled: view.scrollTop - top, late: performance.now() - again }
+    })
+  for (let i = 0; i < 4; i++) {
+    expect(await inTime(frame, measure)).toBe(0)
+    await expect.poll(() => left(frame)).toBeLessThanOrEqual(1)
+  }
+})
+
 test("lăn chuột xuống lúc đang ở cuối thì vẫn đi theo chữ mới ngay", async ({
   page,
 }) => {
