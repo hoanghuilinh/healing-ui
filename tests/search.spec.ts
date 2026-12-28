@@ -8,6 +8,7 @@ import { DOCS_NAV } from "../src/lib/site"
 import { allowCopy, pasted } from "./clipboard"
 import { ready } from "./hydrated"
 import { THEMES } from "./pages"
+import { settled } from "./settled"
 
 // Search Cmd+K (giai đoạn 3b): tìm theo tên và alias của bảng mapping.
 
@@ -126,6 +127,8 @@ for (const theme of THEMES) {
     await ready(page)
     await page.keyboard.press("Control+k")
     await page.getByRole("combobox").fill("a")
+    // Khung còn đang hiện dần thì chữ pha với nền, axe báo sai tương phản.
+    await settled(page.getByRole("dialog"))
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
       .analyze()

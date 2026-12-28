@@ -35,7 +35,7 @@
 - Khoảng cách tới đáy tính từ mép trên của vùng an toàn iPhone hoặc của thanh cố định (`--toast-inset-bottom`, trang tự đặt): toast không che Tab bar, thanh chọn nhiều hàng.
 - light: Link gray đổi sang text-secondary vì text-tertiary trên nền success-secondary ở chế độ tối chỉ đạt 3,5:1 (axe). Đề xuất Figma: FB ghi ở FIGMA_FEEDBACK.
 - Notification (1135:618): `toast.notification()` và `NotificationView` (17/12/2026); type image làm ngày 24/12/2026.
-- Snackbar (17018:7843, 18/12/2026, Claude tự duyệt theo A13): `toast.snackbar(message, { action, closable, duration })` và `SnackbarView`. Hình theo Figma: rộng 361, cao 48 (hai dòng 68), nền bg-inverse-solid, bo 4, đệm trái 16 phải 4, nút cao 48. Hành vi: có hành động giữ 10 giây (WCAG 2.2.1), không thì 5 giây; bấm hành động là đóng. Figma `lines` không thành prop: chữ dài tự xuống dòng (tối đa hai dòng). Trang duyệt `review-out/snackbar`: ba hàng lệch dưới 170 px (khử răng cưa).
+- Snackbar (17018:7843, 18/12/2026, Claude tự duyệt theo A13): `toast.snackbar(message, { action, closable, duration })` và `SnackbarView`. Hình theo Figma: rộng 361, cao 48 (hai dòng 68), nền bg-inverse-solid, bo 4, đệm trái 16 phải 4, nút cao 48. Hành vi: có hành động giữ 10 giây (WCAG 2.2.1), không thì 5 giây; bấm hành động là đóng. Figma `lines` không thành prop: chữ dài tự xuống dòng (nên gọn trong hai dòng; dài hơn thì khung cao thêm, không cắt, vì thông báo tự ẩn thì không đọc lại được ở đâu: 28/12/2026). Trang duyệt `review-out/snackbar`: ba hàng lệch dưới 170 px (khử răng cưa).
 
 ## Lên Stable (17/12/2026)
 
@@ -49,7 +49,7 @@ Claude tự duyệt theo A13. Trang so Figma và code 12 hàng (4 style × 3 siz
 Gộp vào Toast (bảng mapping): `toast.notification(title, options)` hiện qua cùng Toaster; `NotificationView` vẽ tĩnh (trung tâm thông báo).
 - Khung: rộng 400, bg-primary_alt, viền trong border-secondary_alt, bo xl, shadow-lg, đệm 16; nút X sm cách góc 8; chữ chừa 32 bên phải.
 - intent brand, success, warning, error: Featured icon outline md, cách chữ 8, chữ lùi 2. gray: modern, cách 16. avatar (Avatar 40) kèm time text-quaternary. progress: thanh md, chữ dưới canh phải (progressText), glyph cloud-upload.
-- Tiêu đề tối đa hai dòng; hành động phụ (Link gray) trước hành động chính (Link color), cách 12.
+- Tiêu đề nên gọn trong hai dòng, dài hơn vẫn hiện đủ (28/12/2026, trước cắt sau dòng thứ hai); hành động phụ (Link gray) trước hành động chính (Link color), cách 12.
 - breakpoint mobile: cùng bố cục co theo bề rộng (Figma 377 chỉ cao hơn vì chữ xuống dòng).
 - Có hành động hoặc tiến độ thì không tự ẩn (WCAG 2.2.1). error là role alert.
 - Stable, Claude tự duyệt theo A13: trang so 8 type khớp (lệch chỉ khử răng cưa chữ) https://claude.ai/artifact/HA6aJ3zmYdxThDfm3zDbAE. Figma CS-128.

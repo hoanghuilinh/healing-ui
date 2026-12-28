@@ -346,3 +346,27 @@ Người dùng thư viện viết test bằng Vitest, Jest: component chạy tro
 - Cuộn, chuyển động gọi bằng `?.(`: `el.scrollIntoView?.(…)`, `scrollTo`, `scrollBy`, `animate`, `getAnimations`. Test giả chuột nên không có con trỏ thật: lỗi lúc giữ con trỏ thì bỏ qua.
 - Không dùng `CSS.escape`: so thuộc tính bằng `getAttribute`, hoặc `[x=${JSON.stringify(id)}]` khi id do React sinh ra.
 - `check:rules` chặn các chỗ gọi thẳng trong registry. Thử thật thì dựng một dự án Vitest ngoài repo, cài component bằng lệnh `shadcn add` rồi viết test bằng Testing Library như người dùng.
+## B25. Chữ bị cắt phải đọc được đủ, người đọc tự giãn chữ (28/12/2026, Claude tự duyệt theo A13)
+
+Người đọc khó khăn (loạn đọc, mắt kém) tự giãn dòng 1,5, giãn chữ 0,12, giãn từ 0,16 bằng tiện ích của trình duyệt. [WCAG 1.4.12](https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html) (mức AA) đòi không mất chữ nào: không bị cắt, không đè lên nhau, và dấu ba chấm mới hiện ra thì phải có cách đọc phần bị giấu.
+
+- **Nhãn một dòng** (`truncate`, `ONE_LINE`, `OWN_NAME`): thêm `onPointerEnter={titleWhenCut}` của `lib/inline-text` ở chính thẻ bị cắt. Component chạy được trên máy chủ thì dùng `<OneLine>` của `lib/one-line`, vì gắn sự kiện ở đó làm hỏng cả trang. Rê chuột vào chữ bị cắt thì hiện cả câu, còn thấy hết thì không hiện gì. `check:rules` (module `one-line`) báo chỗ thiếu; chỗ được miễn ghi lý do trong module đó.
+- Không đặt `title` cố định cho nhãn: chữ còn thấy hết mà vẫn hiện lại một lần nữa là thừa, và trình đọc màn hình có thể đọc hai lần.
+- Chữ dành riêng cho trình đọc màn hình (`sr-only`) đặt ngoài thẻ bị cắt, nếu không nó lẫn vào câu hiện ra.
+- **Thứ tự mất đi (toast) hoặc chỉ dùng trên điện thoại**: không cắt chữ, cho xuống dòng. Chạm thì không có cách nào đọc phần bị cắt.
+- Đoạn trích nhiều dòng (`line-clamp`) chỉ dùng trong mục có link tới bài đầy đủ.
+- **Chiều cao cố định cho một khối có chữ** thì chừa chỗ cho dòng cao gấp rưỡi cỡ chữ; chữ hai dòng trở lên thì dùng `min-h`, không dùng `h`.
+- Test: `tests/text-spacing.spec.ts` mở mọi trang docs (1280 và 390 px), 460 block (1024, 768, 390 px) và khung nổi với chữ đã giãn.
+
+## B26. Block chịu được chữ dài gấp đôi, và cân ở màn 1024 px (28/12/2026, Claude tự duyệt theo A13)
+
+Ai dùng block cũng thay chữ mẫu bằng chữ của mình, tiếng Đức hay tiếng Nga dài hơn tiếng Anh nhiều. Figma chỉ vẽ khung 1440 và 375, nên bề ngang ở giữa do code quyết, và 1024 px (iPad ngang, laptop nhỏ) là chỗ chật nhất của bản máy tính: khung 1240 chỉ còn 984.
+
+- **Hai cột cạnh nhau** (chữ và ảnh): lấy bề rộng của Figma làm gốc rồi cho cả hai cùng hẹp lại, ví dụ cột chữ `desktop:flex-1 desktop:basis-[696px]`, ảnh `desktop:w-[512px] desktop:min-w-0`. Đừng đặt `desktop:shrink-0` cho ảnh: ảnh giữ nguyên cỡ thì cột chữ gánh hết phần thiếu, có block chỉ còn 150 px. Từ 1280 trở lên phải đúng số của Figma.
+- **Ảnh nhỏ cạnh chữ** trong lưới hai cột: chừa chỗ tối thiểu cho chữ, `desktop:w-[min(320px,100%-240px)]`. Ảnh có `aspect-ratio` thì thêm `min-w-0`, nếu không chữ cao thêm là ảnh rộng thêm.
+- **Hàng nút, hàng nhãn**: `flex-wrap`. Nhãn một dòng tính đủ bề rộng vào mọi khung bao ngoài, nên khung bao là mục flex, grid thì có `min-w-0`, cột canh giữa thì có `max-w-full`.
+- **Nhiều cột chữ ngắn** (link ở footer): `flex flex-wrap`, mỗi cột `flex-1` với `basis` nhỏ. Các cột vẫn bằng nhau, cột có từ dài thì rộng thêm, hết chỗ thì xuống hàng. `grid-cols-6` thì từ dài chìa sang cột bên.
+- **Chữ đặt trên ảnh**: khung chữ nằm trong dòng chảy của thẻ (`flex flex-col justify-end`), thẻ có `min-h`, không `absolute` trong thẻ cao cố định.
+- **Cố ý lấn ra ngoài** (tiêu đề đè lên ảnh 120 px, dải kéo sát mép màn) thì viết bằng lề âm: đọc mã là biết, và bài đo không báo.
+- Chữ mẫu không được đổi hình: so ảnh cũ và mới ở 1440, 1280, 768, 390 px, chỗ nào khác phải là chỗ cố ý sửa.
+- Test: `tests/text-spacing.spec.ts` nhân đôi chữ của cả 460 block, báo chữ bị cắt, chữ hay nút chìa ra ngoài ô chứa nó quá 4 px, từ bị gãy, trang rộng hơn màn. Thanh điều hướng ở đúng 1024 px được miễn chữ gấp đôi (dài thêm nửa vẫn đủ chỗ).

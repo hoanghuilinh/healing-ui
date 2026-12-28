@@ -41,7 +41,7 @@
 | style filled · dark · light · lighter · stroke | `variant` | filled nền *-solid, chữ, icon trắng · dark nền bg-primary-solid, icon fg-*-secondary · light nền *-secondary · lighter nền *-primary · stroke nền bg-primary, vạch dưới border-secondary |
 | title ∙ description | `AlertTitle`, `AlertDescription` trong `AlertText` | Text sm Medium cả hai, cách 8, dấu ∙ ẩn với trình đọc |
 | Primary action | `AlertActions` + `Link` | Link hierarchy white trên filled, dark; gray trên light, lighter, stroke |
-| breakpoint mobile | dưới 768 px tự xếp dọc | md cao 114 với chữ mẫu; sm chỉ tiêu đề một dòng |
+| breakpoint mobile | dưới 768 px tự xếp dọc | md cao 114 với chữ mẫu; sm chỉ tiêu đề, dài quá một dòng thì xuống dòng (28/12/2026; trước cắt bằng dấu ba chấm, chạm thì không có cách nào đọc phần bị cắt) |
 | showClose | `onClose` | Close button dark-background trên filled, dark |
 
 ## Lên Stable (17/12/2026)
