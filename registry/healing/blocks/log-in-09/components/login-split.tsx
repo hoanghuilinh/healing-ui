@@ -93,7 +93,7 @@ function QuoteOverImage({ image }: { image?: React.ReactNode }) {
       role="region"
       aria-roledescription="carousel"
       aria-label="Testimonials"
-      className="relative flex size-full flex-col justify-end overflow-hidden rounded-s-[80px] bg-primary-solid"
+      className="relative flex min-h-full w-full flex-col justify-end overflow-hidden rounded-s-[80px] bg-primary-solid"
     >
       {image ? (
         <div className="absolute inset-0 *:size-full *:object-cover">
@@ -200,7 +200,7 @@ export function LoginSplit({
   const formHalf = (
     <div
       className={cn(
-        "relative flex flex-1 flex-col items-center px-2xl pt-7xl pb-7xl desktop:w-1/2 desktop:flex-none desktop:justify-center desktop:px-3xl desktop:py-0",
+        "relative flex min-w-0 flex-1 flex-col items-center px-2xl pt-7xl pb-7xl desktop:w-1/2 desktop:flex-none desktop:justify-center desktop:px-3xl desktop:py-0",
         variant === "image" && "desktop:pb-[96px]"
       )}
     >
@@ -249,12 +249,12 @@ export function LoginSplit({
       ) : null}
       {variant === "quote-image-02" ? (
         <div className="hidden w-1/2 desktop:block">
-          <QuoteImage variant="floating" className="h-full" />
+          <QuoteImage variant="floating" className="min-h-full" />
         </div>
       ) : null}
       {variant === "quote-image-03" ? (
         <div className="hidden w-1/2 py-4xl pe-4xl desktop:block">
-          <QuoteImage variant="flush" className="h-full rounded-[20px]" />
+          <QuoteImage variant="flush" className="min-h-full rounded-[20px]" />
         </div>
       ) : null}
     </main>

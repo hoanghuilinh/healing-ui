@@ -203,12 +203,15 @@ export function FooterCtaGrid({
             </Button>
           </div>
         </div>
-        <nav
-          aria-label={navLabel}
-          className="grid grid-cols-3 gap-5xl desktop:grid-cols-6"
-        >
+        <nav aria-label={navLabel} className="flex flex-wrap gap-5xl">
+          {/* Các cột rộng bằng nhau; cột có từ dài thì rộng thêm cho đủ từ đó. */}
           {COLUMNS.map((column) => (
-            <LinksColumn key={column.title} column={column} brand={brand} />
+            <LinksColumn
+              key={column.title}
+              column={column}
+              brand={brand}
+              className="flex-1 basis-1/4 desktop:basis-0"
+            />
           ))}
         </nav>
         <div

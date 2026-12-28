@@ -106,13 +106,13 @@ export function TestimonialGlassGrid({
                 tabIndex={0}
                 data-slot="testimonial-glass-grid-card"
                 className={cn(
-                  "group relative h-[400px] overflow-hidden bg-primary-solid outline-none focus-visible:shadow-focus-ring tablet:h-[480px]",
+                  "group flex min-h-[400px] flex-col justify-end overflow-hidden bg-primary-solid outline-none focus-visible:shadow-focus-ring tablet:min-h-[480px]",
                   !expanded && i >= INITIAL && "max-desktop:hidden"
                 )}
               >
                 <div
                   data-theme="dark"
-                  className="absolute inset-x-0 bottom-0 bg-(image:--gradient-overlay-shade) px-xl pt-8xl pb-xl tablet:px-2xl tablet:pt-10xl tablet:pb-2xl"
+                  className="bg-(image:--gradient-overlay-shade) px-xl pt-8xl pb-xl tablet:px-2xl tablet:pt-10xl tablet:pb-2xl"
                 >
                   <figure className="rounded-xl bg-overlay-control px-2xl py-4xl text-white ring-1 ring-(--color-border-overlay-card) backdrop-blur-lg ring-inset tablet:rounded-2xl tablet:p-3xl">
                     <div className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-200 ease-enter group-focus-within:grid-rows-[1fr] group-hover:grid-rows-[1fr] motion-reduce:transition-none [@media(hover:none)]:grid-rows-[1fr]">

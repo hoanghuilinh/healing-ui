@@ -7,7 +7,7 @@ const OWN_COMMAND = specs("visual", "shots")
 // axe đọc cây phần tử nên kết quả không tuỳ trình duyệt: chạy trên Chrome là đủ.
 const AXE = specs("a11y", "a11y-open")
 // Quét từng trang của cả website, mỗi trình duyệt hơn 40 phút trên máy 4 nhân: Safari, Firefox chỉ quét khi cần (.github/workflows/pages.yml).
-const PAGES = specs("first-paint", "focus-visible", "forced-colors", "reflow", "rtl-mirror")
+const PAGES = specs("first-paint", "focus-visible", "forced-colors", "reflow", "rtl-mirror", "text-spacing")
 
 const LAUNCH = process.env.PW_CHROMIUM_PATH ? { executablePath: process.env.PW_CHROMIUM_PATH } : {}
 

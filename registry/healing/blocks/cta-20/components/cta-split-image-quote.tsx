@@ -53,7 +53,7 @@ export function CtaSplitImageQuote({
       {...props}
     >
       <div className="flex px-2xl tablet:px-3xl desktop:w-1/2 desktop:justify-end desktop:px-0 desktop:py-10xl">
-        <div className="flex w-full flex-col gap-5xl desktop:w-[576px] desktop:justify-center desktop:gap-7xl desktop:px-3xl desktop:pe-[52px]">
+        <div className="flex w-full min-w-0 flex-col gap-5xl desktop:w-[576px] desktop:justify-center desktop:gap-7xl desktop:px-3xl desktop:pe-[52px]">
           <div className="flex flex-col gap-5xl">
             <h2 className="text-display-md font-semibold text-primary desktop:text-display-lg">
               {title}
@@ -72,14 +72,14 @@ export function CtaSplitImageQuote({
               ))}
             </ul>
           </div>
-          <div className="flex w-full flex-col-reverse gap-xl tablet:w-auto tablet:flex-row">
+          <div className="flex w-full flex-col-reverse gap-xl tablet:w-auto tablet:flex-row tablet:flex-wrap">
             {secondaryAction}
             {primaryAction}
           </div>
         </div>
       </div>
       <div className="px-2xl tablet:px-3xl desktop:w-1/2 desktop:px-0">
-        <QuoteImage variant="floating" className="desktop:h-[720px]" />
+        <QuoteImage variant="floating" className="desktop:min-h-[720px]" />
       </div>
     </section>
   )

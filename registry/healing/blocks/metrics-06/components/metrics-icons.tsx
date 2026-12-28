@@ -72,7 +72,7 @@ export function MetricsIcons({
           {metrics.map((metric) => (
             <li
               key={metric.label}
-              className="flex flex-col items-center gap-2xl text-center tablet:flex-row tablet:items-start tablet:text-start"
+              className="flex flex-col items-center gap-2xl text-center tablet:flex-row tablet:flex-wrap tablet:items-start tablet:text-start"
             >
               <FeaturedIcon
                 size="lg"
@@ -83,7 +83,7 @@ export function MetricsIcons({
                 {metric.icon}
               </FeaturedIcon>
               {/* Nhãn đứng trước số trong mã để trình đọc màn hình đọc nhãn trước số; số vẫn hiện bên trên. */}
-              <div className="flex flex-col-reverse gap-xs">
+              <div className="flex flex-col-reverse gap-xs tablet:flex-1 tablet:basis-0">
                 <p className="text-lg font-semibold text-primary">
                   {metric.label}
                 </p>

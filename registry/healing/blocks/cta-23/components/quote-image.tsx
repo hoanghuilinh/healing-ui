@@ -70,7 +70,7 @@ export function QuoteImage({
       aria-label="Testimonials"
       data-slot="quote-image"
       className={cn(
-        "relative flex h-[680px] flex-col justify-end overflow-hidden bg-primary-solid",
+        "relative flex min-h-[680px] flex-col justify-end overflow-hidden bg-primary-solid",
         className
       )}
       {...props}

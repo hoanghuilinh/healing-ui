@@ -28,7 +28,7 @@ function TagList({
   return (
     <ul aria-label="Tags" className={cn("flex flex-wrap gap-md", className)}>
       {tags.map((t) => (
-        <li key={t.label} className="flex">
+        <li key={t.label} className="flex max-w-full">
           <Badge type="outline-pill" size="md" color={t.color}>
             {t.label}
           </Badge>
@@ -451,7 +451,7 @@ export function BlogPostStickyImage({
       {...props}
     >
       <div className="mx-auto grid w-full max-w-[1280px] gap-8xl px-2xl py-8xl tablet:px-3xl tablet:pb-10xl desktop:grid-cols-2 desktop:gap-y-[128px]">
-        <header className="flex flex-col gap-5xl tablet:gap-7xl desktop:col-start-2 desktop:pt-[128px]">
+        <header className="flex min-w-0 flex-col gap-5xl tablet:gap-7xl desktop:col-start-2 desktop:pt-[128px]">
           <div className="flex flex-col gap-2xl tablet:gap-5xl">
             <div className="flex flex-col gap-2xl">
               <BadgeGroup
@@ -481,7 +481,7 @@ export function BlogPostStickyImage({
           aria-hidden="true"
           className="h-[240px] bg-tertiary desktop:sticky desktop:top-8xl desktop:col-start-1 desktop:row-span-2 desktop:row-start-1 desktop:h-[640px] desktop:self-start"
         />
-        <div className="flex max-w-[672px] flex-col desktop:col-start-2">
+        <div className="flex max-w-[672px] min-w-0 flex-col desktop:col-start-2">
           {children}
           <div className="relative pt-4xl before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-(--color-border-secondary)">
             <TagList tags={tags} />

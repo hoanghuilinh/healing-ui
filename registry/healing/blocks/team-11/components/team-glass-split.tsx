@@ -160,7 +160,7 @@ export function TeamGlassSplit({
               {description}
             </p>
           </div>
-          <div className="flex w-full flex-col-reverse gap-xl tablet:w-auto tablet:flex-row">
+          <div className="flex w-full flex-col-reverse gap-xl tablet:w-auto tablet:flex-row tablet:flex-wrap">
             <Button
               size="xl"
               hierarchy="secondary"
@@ -177,7 +177,7 @@ export function TeamGlassSplit({
           {members.slice(0, 4).map((m) => (
             <li
               key={m.name}
-              className="relative h-[444px] overflow-hidden tablet:aspect-[3/4] tablet:h-auto"
+              className="relative flex min-h-[444px] flex-col justify-end overflow-clip tablet:aspect-[3/4] tablet:min-h-auto"
             >
               <div
                 aria-hidden="true"
@@ -185,7 +185,7 @@ export function TeamGlassSplit({
               />
               <div
                 data-theme="dark"
-                className="absolute inset-x-0 bottom-0 bg-(image:--gradient-overlay-shade) px-xl pt-8xl pb-xl tablet:px-2xl tablet:pt-10xl tablet:pb-2xl"
+                className="relative bg-(image:--gradient-overlay-shade) px-xl pt-8xl pb-xl tablet:px-2xl tablet:pt-10xl tablet:pb-2xl"
               >
                 <div className="flex flex-col gap-2xl rounded-xl bg-overlay-control px-2xl pt-3xl pb-4xl text-white ring-1 ring-(--color-border-overlay-card) backdrop-blur-lg ring-inset tablet:px-3xl">
                   <div className="flex flex-col gap-md">

@@ -217,10 +217,10 @@ export function BlogLibraryCards({
             <p className="text-sm font-semibold text-brand-secondary tablet:text-md">{subheading}</p>
             <h1 className="text-display-lg font-semibold text-primary">{title}</h1>
           </div>
-          <p className="mt-2xl text-lg text-tertiary tablet:col-start-2 tablet:row-span-2 tablet:row-start-1 tablet:mt-0 tablet:pt-7xl tablet:text-xl">
+          <p className="mt-2xl text-lg text-tertiary tablet:col-start-2 tablet:row-start-1 tablet:mt-0 desktop:row-span-2 tablet:pt-7xl tablet:text-xl">
             {description}
           </p>
-          <div className="mt-5xl tablet:col-start-1 tablet:row-start-2">
+          <div className="mt-5xl tablet:col-span-2 desktop:col-span-1 desktop:col-start-1 desktop:row-start-2">
             <EmailCapture />
           </div>
         </div>

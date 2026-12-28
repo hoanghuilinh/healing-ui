@@ -43,9 +43,10 @@ export function SiteFooter({
   return (
     <footer data-theme={theme} className={cn("pt-7xl pb-7xl tablet:pt-8xl", brand ? "bg-brand-section" : "bg-primary", className)} {...props}>
       <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-7xl px-2xl tablet:gap-8xl tablet:px-3xl">
-        <nav aria-label={navLabel} className="grid grid-cols-3 gap-5xl tablet:grid-cols-6">
+        <nav aria-label={navLabel} className="flex flex-wrap gap-5xl">
           {columns.map((column) => (
-            <div key={column.title} className="flex flex-col gap-2xl">
+            // Các cột rộng bằng nhau; cột có từ dài thì rộng thêm cho đủ từ đó.
+            <div key={column.title} className="flex flex-1 basis-1/4 flex-col gap-2xl tablet:basis-0">
               <h2 className={cn("text-sm font-semibold", brand ? "text-quaternary-on-brand" : "text-quaternary")}>{column.title}</h2>
               <ul className="flex flex-col gap-xl">
                 {column.links.map((link) => (

@@ -81,7 +81,7 @@ export function TeamSection({
             </div>
             <p className="text-lg text-tertiary tablet:text-xl">{description}</p>
           </div>
-          <div className="flex flex-col-reverse gap-xl tablet:flex-row">
+          <div className="flex flex-col-reverse gap-xl tablet:flex-row tablet:flex-wrap">
             <Button size="xl" hierarchy="secondary" render={<a href="#about" />}>
               About us
             </Button>

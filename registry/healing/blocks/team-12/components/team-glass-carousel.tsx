@@ -203,7 +203,7 @@ export function TeamGlassCarousel({
             <li
               key={m.name}
               data-slot="team-glass-carousel-member"
-              className="relative h-[373px] w-[280px] shrink-0 snap-start overflow-hidden tablet:h-[512px] tablet:w-[384px]"
+              className="relative flex min-h-[373px] w-[280px] shrink-0 snap-start flex-col justify-end overflow-hidden tablet:min-h-[512px] tablet:w-[384px]"
             >
               <div
                 aria-hidden="true"
@@ -211,7 +211,7 @@ export function TeamGlassCarousel({
               />
               <div
                 data-theme="dark"
-                className="absolute inset-x-0 bottom-0 bg-(image:--gradient-overlay-shade) pt-8xl tablet:pt-10xl"
+                className="relative bg-(image:--gradient-overlay-shade) pt-8xl tablet:pt-10xl"
               >
                 <div className="flex flex-col gap-2xl bg-overlay-control px-3xl pt-3xl pb-4xl text-white ring-1 ring-(--color-border-overlay-card) backdrop-blur-lg ring-inset">
                   <div className="flex flex-col gap-md">

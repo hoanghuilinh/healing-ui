@@ -251,7 +251,7 @@ export function HeaderSection({
           </div>
           {actionNode ? (
             <div
-              className="mt-5xl [grid-area:act] tablet:mt-7xl desktop:mt-5xl"
+              className="mt-5xl min-w-0 [grid-area:act] tablet:mt-7xl desktop:mt-5xl"
             >
               {actionNode}
             </div>

@@ -297,7 +297,8 @@ function BadgeGroupCard({ plan, billing }: { plan: Plan; billing: Billing }) {
   return (
     <li className={CARD}>
       <div className="flex flex-col items-center gap-4xl p-4xl pb-5xl text-center tablet:p-5xl">
-        <h3>
+        {/* Chữ giãn ra thì nhãn lấn vào lề thẻ chứ không bị cắt. */}
+        <h3 className="max-w-[calc(100%+2*var(--spacing-3xl))]">
           <BadgeGroup
             type="badge-modern"
             color="brand"

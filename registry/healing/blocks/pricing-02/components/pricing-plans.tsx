@@ -112,7 +112,7 @@ function PlanCard({ plan, billing }: { plan: Plan; billing: Billing }) {
         </div>
         <ul
           aria-label={`${plan.name} features`}
-          className="grid gap-2xl tablet:grid-flow-col tablet:grid-cols-2 tablet:grid-rows-5 tablet:gap-x-5xl"
+          className="grid gap-2xl desktop:grid-flow-col desktop:grid-cols-2 desktop:grid-rows-5 desktop:gap-x-5xl"
         >
           {plan.features.map((feature) => (
             <li key={feature} className="flex items-start gap-xl text-md text-tertiary">

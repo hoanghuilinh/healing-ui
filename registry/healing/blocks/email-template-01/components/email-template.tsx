@@ -148,7 +148,7 @@ function EmailHeader({ variant }: { variant: HeaderVariant }) {
       <EmailLogo />
       {links && (
         <nav aria-label="Email">
-          <ul className="flex gap-2xl text-md font-semibold text-primary">
+          <ul className="flex flex-wrap gap-x-2xl gap-y-md text-md font-semibold text-primary">
             {["Home", "Blog", "Tutorials", "Support"].map((label) => (
               <li key={label} className="flex">
                 <a
@@ -178,9 +178,9 @@ const UNSUBSCRIBE = (
   </>
 )
 
-function AppButtons() {
+function AppButtons({ center }: { center?: boolean }) {
   return (
-    <div className="flex gap-xl">
+    <div className={cn("flex flex-wrap gap-xl", center && "justify-center")}>
       <Button size="sm" hierarchy="secondary" render={<a href="#ios-app" />}>
         iOS app
       </Button>
@@ -204,7 +204,7 @@ function DownloadApp({ center = false }: { center?: boolean }) {
           Get the most of Healing UI by installing our new mobile app.
         </p>
       </div>
-      <AppButtons />
+      <AppButtons center={center} />
     </div>
   )
 }

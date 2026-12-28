@@ -55,14 +55,14 @@ export function PricingFeatured({
   return (
     <section className={cn("bg-primary py-8xl tablet:py-10xl", className)} {...props}>
       <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-7xl px-2xl tablet:px-3xl desktop:flex-row desktop:gap-8xl">
-        <div className="flex flex-col gap-2xl tablet:gap-3xl desktop:min-w-0 desktop:flex-1">
+        <div className="flex flex-col gap-2xl tablet:gap-3xl desktop:min-w-[220px] desktop:flex-1">
           <div className="flex flex-col gap-xl">
             <p className="text-sm font-semibold text-brand-secondary tablet:text-md">{subheading}</p>
             <h2 className="text-display-md font-semibold text-primary">{title}</h2>
           </div>
           <p className="text-lg text-tertiary">{description}</p>
         </div>
-        <ul className="grid gap-2xl tablet:grid-cols-2 tablet:gap-5xl desktop:w-[736px] desktop:shrink-0">
+        <ul className="grid gap-2xl tablet:grid-cols-2 tablet:gap-5xl desktop:w-[736px] desktop:min-w-0">
           {plans.map((plan) => (
             <li
               key={plan.name}

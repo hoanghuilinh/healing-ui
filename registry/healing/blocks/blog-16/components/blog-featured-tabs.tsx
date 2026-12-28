@@ -140,8 +140,8 @@ const initials = (name: string) =>
 // Badge group pill-color brand dựng tĩnh (Badge group là nút, không lồng trong thẻ có link).
 function ReadTimeBadge({ label }: { label: string }) {
   return (
-    <p className="inline-flex h-7 w-fit items-center gap-md rounded-full bg-utility-brand-50 py-xs pe-xl ps-xs text-xs font-medium text-utility-brand-700 inset-ring inset-ring-utility-brand-200">
-      <Badge type="outline-pill" size="sm" color="brand">
+    <p className="inline-flex h-7 w-fit max-w-full items-center gap-md rounded-full bg-utility-brand-50 py-xs pe-xl ps-xs text-xs font-medium whitespace-nowrap text-utility-brand-700 inset-ring inset-ring-utility-brand-200">
+      <Badge type="outline-pill" size="sm" color="brand" className="min-w-0 shrink">
         {label}
       </Badge>
       <span className="sr-only">, </span>8 min read
@@ -209,7 +209,7 @@ function BlogPostCard({ post }: { post: BlogPost }) {
         </div>
         <ul aria-label="Tags" className="flex flex-wrap gap-md">
           {post.tags.map((t) => (
-            <li key={t.label} className="flex">
+            <li key={t.label} className="flex max-w-full">
               <Badge type="outline-pill" size="md" color={t.color}>
                 {t.label}
               </Badge>

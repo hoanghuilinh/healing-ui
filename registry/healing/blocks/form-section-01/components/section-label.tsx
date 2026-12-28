@@ -100,8 +100,8 @@ export function SectionLabel({
         // Cao bằng dòng tiêu đề, để link thẳng hàng với tiêu đề khi nằm ngang.
         <div
           className={cn(
-            "flex shrink-0 items-center gap-md",
-            size === "sm" ? "h-5" : "h-6"
+            "flex max-w-full flex-wrap items-center gap-x-md gap-y-xs self-start",
+            size === "sm" ? "min-h-5" : "min-h-6"
           )}
         >
           {actions}

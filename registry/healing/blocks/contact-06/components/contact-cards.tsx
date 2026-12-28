@@ -35,7 +35,14 @@ const CARDS: Card[] = [
     icon: <MsgsIcon />,
     title: "Chat to support",
     description: "We’re here to help.",
-    action: "support@company.com",
+    // Cột hẹp hơn địa chỉ thì ngắt sau dấu @.
+    action: (
+      <span>
+        support@
+        <wbr />
+        company.com
+      </span>
+    ),
     href: "mailto:support@company.com",
   },
   {
@@ -119,14 +126,20 @@ export function ContactCardGrid({
           <FeaturedIcon size="lg" color="brand" type="solid">
             {card.icon}
           </FeaturedIcon>
-          <div className="flex flex-col items-start gap-2xl tablet:gap-3xl">
+          <div className="flex max-w-full flex-col items-start gap-2xl tablet:gap-3xl">
             <div className="flex flex-col gap-xs">
               <h3 className="text-lg font-semibold text-primary">
                 {card.title}
               </h3>
               <p className="text-md text-tertiary">{card.description}</p>
             </div>
-            <Link size="md" hierarchy="color" href={card.href}>
+            {/* Màn 1024 px: địa chỉ dài hơn cột vài px thì lấn vào lề thẻ, vẫn một dòng. */}
+            <Link
+              size="md"
+              hierarchy="color"
+              href={card.href}
+              className="desktop:-me-md desktop:max-w-[calc(100%+var(--spacing-md))]"
+            >
               {card.action}
             </Link>
           </div>

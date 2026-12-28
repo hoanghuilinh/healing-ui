@@ -268,7 +268,7 @@ function JobCardLocation({ job }: { job: Job }) {
   return (
     <li className={CARD}>
       <div className="flex flex-col gap-md">
-        <div className="flex flex-col gap-md tablet:flex-row tablet:items-center tablet:justify-between">
+        <div className="flex flex-col gap-md tablet:flex-row tablet:flex-wrap tablet:items-center tablet:justify-between">
           <div className="flex items-center gap-md">
             <h3 className="text-md font-semibold text-primary">
               <a href={job.href} className={TITLE_LINK}>

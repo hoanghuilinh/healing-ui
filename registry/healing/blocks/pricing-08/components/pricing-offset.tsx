@@ -144,7 +144,7 @@ export function PricingOffset({
       {...props}
     >
       <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-8xl px-2xl tablet:px-3xl desktop:flex-row">
-        <div className="flex flex-col gap-2xl tablet:gap-3xl desktop:min-w-0 desktop:flex-1">
+        <div className="flex flex-col gap-2xl tablet:gap-3xl desktop:min-w-[220px] desktop:flex-1">
           <div className="flex flex-col gap-xl">
             <p className="text-sm font-semibold text-brand-secondary tablet:text-md">
               {subheading}
@@ -157,7 +157,7 @@ export function PricingOffset({
         </div>
         <PricingOffsetCards
           plans={plans}
-          className="desktop:w-[736px] desktop:shrink-0"
+          className="desktop:w-[736px] desktop:min-w-0"
         />
       </div>
     </section>
