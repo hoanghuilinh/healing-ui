@@ -346,6 +346,7 @@ Người dùng thư viện viết test bằng Vitest, Jest: component chạy tro
 - Cuộn, chuyển động gọi bằng `?.(`: `el.scrollIntoView?.(…)`, `scrollTo`, `scrollBy`, `animate`, `getAnimations`. Test giả chuột nên không có con trỏ thật: lỗi lúc giữ con trỏ thì bỏ qua.
 - Không dùng `CSS.escape`: so thuộc tính bằng `getAttribute`, hoặc `[x=${JSON.stringify(id)}]` khi id do React sinh ra.
 - `check:rules` chặn các chỗ gọi thẳng trong registry. Thử thật thì dựng một dự án Vitest ngoài repo, cài component bằng lệnh `shadcn add` rồi viết test bằng Testing Library như người dùng.
+
 ## B25. Chữ bị cắt phải đọc được đủ, người đọc tự giãn chữ (28/12/2026, Claude tự duyệt theo A13)
 
 Người đọc khó khăn (loạn đọc, mắt kém) tự giãn dòng 1,5, giãn chữ 0,12, giãn từ 0,16 bằng tiện ích của trình duyệt. [WCAG 1.4.12](https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html) (mức AA) đòi không mất chữ nào: không bị cắt, không đè lên nhau, và dấu ba chấm mới hiện ra thì phải có cách đọc phần bị giấu.

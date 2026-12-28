@@ -80,7 +80,7 @@ for (const name of ["button", "content-label"])
     await page.mouse.move(0, 0)
     await frame.evaluate((el) => {
       el.style.width = ""
-      el.title = "Báo cáo"
+      el.setAttribute("title", "Báo cáo")
     })
     await label.hover()
     await expect(told).toHaveCount(0)
