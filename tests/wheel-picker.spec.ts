@@ -146,10 +146,17 @@ test("Wheel picker: chạm vào cột đang trôi là giữ nó lại", async ({
 })
 
 test("Wheel picker: đang trôi thì vẽ xong ngay trong từng khung hình, nên chạm vào lúc nào cũng giữ đúng chỗ đang thấy", async ({ page }) => {
+  // Trang đếm giờ chậm 4 lần: cột có khi chỉ trôi 180 ms, máy chậm đã trôi xong mà chưa kịp vẽ chỗ nào giữa đường.
+  await page.addInitScript(() => {
+    const now = performance.now.bind(performance)
+    const frame = window.requestAnimationFrame.bind(window)
+    performance.now = () => now() / 4
+    window.requestAnimationFrame = (draw) => frame((time) => draw(time / 4))
+  })
   const { minute, x, y } = await minuteColumn(page)
-  /** Ghi hình cột ở mỗi khung hình: gọi trước khi cột trôi thì ghi trước lúc component vẽ khung đó, gọi sau thì ghi ngay sau lúc vẽ. */
-  const film = () =>
-    minute.evaluateHandle((el) => {
+  /** Ghi hình cột ở mỗi khung hình: `before` ghi trước lúc component vẽ khung đó, `after` (bắt đầu ngay trong sự kiện buông tay) ghi sau lúc vẽ. */
+  const films = await minute.evaluateHandle((el) => {
+    const film = () => {
       const seen = new Map<number, string>()
       requestAnimationFrame(function look(now) {
         const moved = el.querySelector<HTMLElement>("[style*=transform]")
@@ -157,27 +164,26 @@ test("Wheel picker: đang trôi thì vẽ xong ngay trong từng khung hình, n�
         requestAnimationFrame(look)
       })
       return seen
-    })
+    }
+    const films = { before: film(), after: new Map<number, string>() }
+    window.addEventListener("pointerup", () => void (films.after = film()), { once: true })
+    return films
+  })
   await page.mouse.move(x, y)
   await page.mouse.down()
-  const before = await film()
   await page.mouse.move(x, y - 40, { steps: 2 })
   await page.mouse.up()
-  const after = await film()
   await still(minute)
-  const { places, late } = await page.evaluate(
-    ([before, after]) => {
-      const drawn = [...after!]
-      return {
-        places: new Set(after!.values()).size,
-        late: drawn.filter(([, place], i) => {
-          const next = before!.get(drawn[i + 1]?.[0] ?? 0)
-          return next !== undefined && next !== place
-        }),
-      }
-    },
-    [before, after]
-  )
+  const { places, late } = await films.evaluate(({ before, after }) => {
+    const drawn = [...after]
+    return {
+      places: new Set(after.values()).size,
+      late: drawn.filter(([, place], i) => {
+        const next = before.get(drawn[i + 1]?.[0] ?? 0)
+        return next !== undefined && next !== place
+      }),
+    }
+  })
   expect(places).toBeGreaterThan(4)
   expect(late.slice(0, 3)).toEqual([])
 })

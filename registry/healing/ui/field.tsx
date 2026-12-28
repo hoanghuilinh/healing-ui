@@ -197,7 +197,7 @@ function focusFromLabel(event: React.MouseEvent<HTMLLabelElement>, isGroup: bool
   event.preventDefault()
   const box =
     control ??
-    document.querySelector<HTMLElement>(`[aria-labelledby~="${CSS.escape(label.id)}"]`) ??
+    document.querySelector<HTMLElement>(`[aria-labelledby~=${JSON.stringify(label.id)}]`) ??
     (isGroup ? label.closest<HTMLElement>("[data-slot=field-item], [data-slot=field]") : null)
   if (!box) return
   const stop = box.tabIndex >= 0 ? box : firstStop(box)

@@ -1,5 +1,7 @@
 import * as React from "react"
 
+import { watchSize } from "@/registry/healing/lib/watch-size"
+
 const TABBABLE = [
   "a[href]",
   "button:not(:disabled)",
@@ -32,10 +34,7 @@ export function useScrollFocus(ref: React.RefObject<HTMLElement | null>) {
       setStop(scrolls && !el.querySelector(TABBABLE))
     }
     read()
-    const size = new ResizeObserver(read)
-    size.observe(el)
-    for (const child of el.children) size.observe(child)
-    return () => size.disconnect()
+    return watchSize(read, [el, ...el.children])
   })
   return stop ? 0 : undefined
 }

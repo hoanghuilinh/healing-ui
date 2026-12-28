@@ -129,6 +129,14 @@ const CASES: Case[] = [
     expect: ["_selftest.tsx:1  [Thanh trượt của Base UI", "_selftest.tsx:2  [Giữ con trỏ tự viết"],
   },
   {
+    name: "grep-rules: hàm mà jsdom không có; gọi bằng ?.( hay qua lib thì được",
+    file: "registry/healing/ui/_selftest.tsx",
+    content:
+      "export const a = (e: Element) => e.scrollIntoView({ block: \"nearest\" })\nexport const b = () => new ResizeObserver(() => 1)\nexport const c = (id: string) => CSS.escape(id)\nexport const d = () => window.matchMedia(\"(hover: none)\").matches\nexport const e = (e: Element) => e.scrollIntoView?.({ block: \"nearest\" })\nexport const f = () => window.scrollTo(0, 0)\n",
+    expect: ["_selftest.tsx:1  [Gọi thẳng hàm", "_selftest.tsx:2  [Gọi thẳng hàm", "_selftest.tsx:3  [Gọi thẳng hàm", "_selftest.tsx:4  [Gọi thẳng hàm"],
+    reject: ["_selftest.tsx:5  [Gọi thẳng hàm", "_selftest.tsx:6  [Gọi thẳng hàm"],
+  },
+  {
     name: "grep-rules: thanh trượt Base UI có holdPointer thì được",
     file: "registry/healing/ui/_selftest.tsx",
     content: 'import { Slider } from "@base-ui/react/slider"\nexport const a = <Slider.Control onPointerDown={holdPointer} />\n',

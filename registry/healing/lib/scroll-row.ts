@@ -2,6 +2,7 @@ import * as React from "react"
 
 import { smoothScroll } from "@/registry/healing/lib/media-query"
 import { isRtl } from "@/registry/healing/lib/rtl"
+import { watchSize } from "@/registry/healing/lib/watch-size"
 
 // Hàng ngang dài hơn khung (tab, chú thích biểu đồ) có nút tới lui: đang ở đầu hay cuối hàng, bấm một lần thì đi bao xa.
 // Đầu và cuối theo chiều chữ: viết từ phải sang trái thì đầu hàng ở bên phải và scrollLeft đi về số âm.
@@ -49,12 +50,10 @@ export function useRowEdges(
       )
     }
     // Theo dõi cả từng mục: chữ, số đếm đổi thì bề rộng hàng đổi mà khung không đổi.
-    const size = new ResizeObserver(update)
-    size.observe(el)
-    for (const item of el.children) size.observe(item)
+    const stop = watchSize(update, [el, ...el.children])
     el.addEventListener("scroll", update, { passive: true })
     return () => {
-      size.disconnect()
+      stop()
       el.removeEventListener("scroll", update)
     }
   }, [ref, enabled, content])
@@ -67,7 +66,7 @@ export function scrollRow(el: HTMLElement, direction: -1 | 1) {
   const passed = Math.abs(el.scrollLeft)
   const rest = direction < 0 ? passed : el.scrollWidth - room - passed
   const forward = isRtl(el) ? -1 : 1
-  el.scrollBy({
+  el.scrollBy?.({
     left: direction * forward * (rest < room ? rest : room * 0.8),
     behavior: smoothScroll(),
   })
@@ -85,6 +84,6 @@ export function showInRow(
   const after = box.right - row.right + 4
   // Viết từ phải sang trái, hàng rộng lẻ điểm ảnh: Chrome cho cuộn quá đầu hàng 1 px.
   const rest = isRtl(el) ? -el.scrollLeft : after
-  if (before < 0) el.scrollBy({ left: before, behavior })
-  else if (after > 0) el.scrollBy({ left: Math.min(after, rest), behavior })
+  if (before < 0) el.scrollBy?.({ left: before, behavior })
+  else if (after > 0) el.scrollBy?.({ left: Math.min(after, rest), behavior })
 }

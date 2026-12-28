@@ -9,6 +9,7 @@ import ClockIcon from "@healing-icons/react/outline/clock"
 import { plainDigits } from "@/registry/healing/lib/digits"
 import { FieldOwner, FieldSide } from "@/registry/healing/lib/field-scope"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
+import { matchesMedia } from "@/registry/healing/lib/media-query"
 import { usePortalDir } from "@/registry/healing/lib/rtl"
 import {
   formatTime,
@@ -435,7 +436,7 @@ function TimePicker({
               }
               // Bấm mở menu thì chọn hết chữ, gõ là thay luôn; bấm lần nữa mới đặt con trỏ vào giữa chữ. Kéo chọn chữ thì giữ phần đã chọn.
               if (input.selectionStart === input.selectionEnd) input.select()
-              show(!window.matchMedia("(pointer: coarse)").matches)
+              show(!matchesMedia("(pointer: coarse)"))
             }}
           >
             <InputGroupAddon

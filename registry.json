@@ -261,7 +261,8 @@
           "path": "registry/healing/lib/scroll-focus.ts",
           "type": "registry:lib"
         }
-      ]
+      ],
+      "registryDependencies": ["@healing/watch-size"]
     },
     {
       "name": "digits",
@@ -293,7 +294,11 @@
       "type": "registry:lib",
       "title": "Scroll row",
       "description": "Hàng ngang dài hơn khung có nút tới lui: đang ở đầu hay cuối hàng, bấm một lần thì cuộn bao xa, cuộn vừa đủ để thấy một mục; đúng cả khi viết từ phải sang trái. Tabs và chú thích biểu đồ dùng.",
-      "registryDependencies": ["@healing/media-query", "@healing/rtl"],
+      "registryDependencies": [
+        "@healing/media-query",
+        "@healing/rtl",
+        "@healing/watch-size"
+      ],
       "files": [
         {
           "path": "registry/healing/lib/scroll-row.ts",
@@ -321,6 +326,18 @@
       "files": [
         {
           "path": "registry/healing/lib/hold-pointer.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "watch-size",
+      "type": "registry:lib",
+      "title": "Watch size",
+      "description": "Biết lúc một phần tử đổi cỡ, chạy được cả trong test đơn vị (jsdom) nơi trình duyệt không có ResizeObserver. Message scroller, Resizable, Code block, Carousel, Tabs, Drawer dùng.",
+      "files": [
+        {
+          "path": "registry/healing/lib/watch-size.ts",
           "type": "registry:lib"
         }
       ]
@@ -505,7 +522,11 @@
       "type": "registry:lib",
       "title": "Tree drag",
       "description": "Phần kéo thả bên trong của Tree view: tìm chỗ đặt theo con trỏ, tự cuộn, tự mở nhánh, huỷ bằng Escape. Không cần thư viện kéo thả.",
-      "registryDependencies": ["@healing/tree", "@healing/rtl"],
+      "registryDependencies": [
+        "@healing/tree",
+        "@healing/rtl",
+        "@healing/hold-pointer"
+      ],
       "files": [
         {
           "path": "registry/healing/lib/tree-drag.ts",
@@ -1123,7 +1144,8 @@
         "@healing/labels",
         "@healing/button",
         "@healing/icon-button",
-        "@healing/inline-text"
+        "@healing/inline-text",
+        "@healing/watch-size"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/code-block",
       "files": [
@@ -1634,7 +1656,8 @@
         "@healing/menu",
         "@healing/tab-stops",
         "@healing/digits",
-        "@healing/hold-pointer"
+        "@healing/hold-pointer",
+        "@healing/watch-size"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/resizable",
       "files": [
@@ -1680,7 +1703,8 @@
         "@healing/tokens",
         "@healing/labels",
         "@healing/media-query",
-        "@healing/rtl"
+        "@healing/rtl",
+        "@healing/watch-size"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/carousel",
       "files": [
@@ -1704,7 +1728,8 @@
         "@healing/input-group",
         "@healing/field-scope",
         "@healing/rtl",
-        "@healing/digits"
+        "@healing/digits",
+        "@healing/media-query"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/time-picker",
       "files": [
@@ -1847,7 +1872,8 @@
         "@healing/button",
         "@healing/icon-button",
         "@healing/media-query",
-        "@healing/reading-spot"
+        "@healing/reading-spot",
+        "@healing/watch-size"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/message-scroller",
       "files": [
@@ -1923,7 +1949,8 @@
         "@healing/labels",
         "@healing/today",
         "@healing/time",
-        "@healing/digits"
+        "@healing/digits",
+        "@healing/watch-size"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/day-planner",
       "files": [
@@ -7816,7 +7843,8 @@
         "@healing/labels",
         "@healing/icon-button",
         "@healing/slider",
-        "@healing/digits"
+        "@healing/digits",
+        "@healing/watch-size"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/audio-player",
       "files": [
@@ -7925,7 +7953,8 @@
         "@healing/button",
         "@healing/slider",
         "@healing/tooltip",
-        "@healing/digits"
+        "@healing/digits",
+        "@healing/watch-size"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/video-player",
       "files": [
@@ -8312,7 +8341,8 @@
         "@healing/button",
         "@healing/tab-stops",
         "@healing/rtl",
-        "@healing/inline-text"
+        "@healing/inline-text",
+        "@healing/hold-pointer"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/list",
       "files": [
@@ -18411,7 +18441,8 @@
         "@healing/icon-button",
         "@healing/input",
         "@healing/message-scroller",
-        "@healing/popover"
+        "@healing/popover",
+        "@healing/media-query"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/chat#chat-02",
       "files": [
@@ -18500,7 +18531,8 @@
         "@healing/message-scroller",
         "@healing/prompt-input",
         "@healing/toggle",
-        "@healing/inline-text"
+        "@healing/inline-text",
+        "@healing/media-query"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/assistant#assistant-01",
       "files": [

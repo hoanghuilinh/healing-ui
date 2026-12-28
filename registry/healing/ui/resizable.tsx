@@ -44,6 +44,7 @@ import {
 import { useScrollFocus } from "@/registry/healing/lib/scroll-focus"
 import { focusIsFree } from "@/registry/healing/lib/tab-stops"
 import { cn } from "@/registry/healing/lib/utils"
+import { watchSize } from "@/registry/healing/lib/watch-size"
 import { Menu, MenuContent, MenuItem } from "@/registry/healing/ui/menu"
 
 // Resizable theo Figma Resizable handle 17018:4717 (docs/mapping/resizable.md).
@@ -224,11 +225,7 @@ function ResizablePanelGroup({
     const { px, free } = geometry(next)
     onLayout?.(px.map((size) => round(percentOf(size, free), 2)))
   })
-  React.useLayoutEffect(() => {
-    const size = new ResizeObserver(() => setView(seen(look(own.current!, vertical))))
-    size.observe(own.current!)
-    return () => size.disconnect()
-  }, [vertical])
+  React.useLayoutEffect(() => watchSize(() => setView(seen(look(own.current!, vertical))), [own.current!]), [vertical])
 
   // localStorage chỉ đọc được sau khi trang chạy.
   const shown = React.useRef(autoSaveId)
@@ -461,7 +458,7 @@ function ResizableHandle({
   function handlePointerMove(e: React.PointerEvent<HTMLDivElement>) {
     onPointerMove?.(e)
     const now = press.current
-    if (!now || !e.currentTarget.hasPointerCapture(e.pointerId)) return
+    if (!now || !e.currentTarget.hasPointerCapture?.(e.pointerId)) return
     // Nhóm nằm trong chỗ phóng to, thu nhỏ: đổi quãng kéo trên màn về px của CSS.
     const el = e.currentTarget
     const scale = el.getBoundingClientRect().width / el.offsetWidth || 1

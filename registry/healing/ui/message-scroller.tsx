@@ -11,6 +11,7 @@ import {
   type Spot,
 } from "@/registry/healing/lib/reading-spot"
 import { cn } from "@/registry/healing/lib/utils"
+import { watchSize } from "@/registry/healing/lib/watch-size"
 import { Button } from "@/registry/healing/ui/button"
 import { IconButton } from "@/registry/healing/ui/icon-button"
 
@@ -167,7 +168,7 @@ function createScroller(settings: Settings) {
 
   /** Tới ngay, kể cả khi nơi dùng đặt scroll-behavior: smooth lên khung. */
   const put = (top: number) => {
-    view!.scrollTo({ top, behavior: "instant" })
+    view!.scrollTo?.({ top, behavior: "instant" })
     lastTop = view!.scrollTop
   }
 
@@ -402,7 +403,7 @@ function createScroller(settings: Settings) {
         } else if (!arrived()) {
           if (goal.behavior === "smooth") glide(goal)
           else {
-            view.scrollTo({ top: topOf(goal), behavior: goal.behavior })
+            view.scrollTo?.({ top: topOf(goal), behavior: goal.behavior })
             lastTop = view.scrollTop
           }
         }
@@ -600,14 +601,12 @@ function createScroller(settings: Settings) {
     // Trước khi trang chạy, khung xếp ngược (flex-col-reverse) để mở sẵn ở tin cuối: vị trí cuộn là số âm tính từ đáy.
     const up = -view.scrollTop
     view.removeAttribute("data-opening")
-    const resize = new ResizeObserver(update)
-    resize.observe(view)
-    resize.observe(list)
+    const stop = watchSize(update, [view, list])
     mutation = new MutationObserver(changed)
     mutation.observe(list, { childList: true })
     document.addEventListener("selectionchange", selected)
     disconnect = () => {
-      resize.disconnect()
+      stop()
       mutation?.disconnect()
       document.removeEventListener("selectionchange", selected)
     }

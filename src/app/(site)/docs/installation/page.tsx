@@ -129,6 +129,21 @@ const ICONS = `import CheckIcon from "@healing-icons/react/outline/check"
 import CreditCardIcon from "@healing-icons/react/outline/credit-card"
 import CircleCheckFillIcon from "@healing-icons/react/fill/circle-check"`
 
+const JEST_NEXT = `import type { NextConfig } from "next"
+
+const nextConfig: NextConfig = {
+  transpilePackages: ["@healing-icons/react"],
+}
+
+export default nextConfig`
+
+const JEST_CONFIG = String.raw`transformIgnorePatterns: ["/node_modules/(?!(\\.pnpm/)?@healing-icons)"],`
+
+const JEST_SETUP = `window.PointerEvent ??= MouseEvent as typeof PointerEvent
+Element.prototype.setPointerCapture ??= () => {}
+Element.prototype.releasePointerCapture ??= () => {}
+Element.prototype.hasPointerCapture ??= () => false`
+
 export default function InstallationPage() {
   return (
     <article className="flex max-w-(--paragraph-max-width) flex-col gap-6xl py-7xl">
@@ -306,6 +321,28 @@ export default function InstallationPage() {
           Vite, React Router: thêm một dòng nạp ngay dưới dòng của Inter.
         </p>
         <CodeBlock code={ITALIC_VITE} />
+      </Section>
+
+      <Section
+        id="unit-tests"
+        title="Test đơn vị"
+        note="Component chạy được trong jsdom và happy-dom. Dùng Vitest thì không cần thiết lập gì thêm; dùng Jest thì cần hai việc dưới đây."
+      >
+        <p className="text-sm text-secondary">
+          Gói icon chỉ có bản ESM nên phải cho Jest biên dịch. Dự án dùng
+          next/jest khai báo trong next.config.ts:
+        </p>
+        <CodeBlock code={JEST_NEXT} />
+        <p className="text-sm text-secondary">
+          Dự án khác khai báo trong jest.config:
+        </p>
+        <CodeBlock code={JEST_CONFIG} />
+        <p className="text-sm text-secondary">
+          jsdom đi kèm Jest 30 chưa có vài hàm con trỏ mà Base UI cần, ví dụ khi
+          bấm Checkbox, Switch hay kéo Slider. Thêm vào tệp ghi ở
+          setupFilesAfterEnv:
+        </p>
+        <CodeBlock code={JEST_SETUP} />
       </Section>
 
       <Section

@@ -9,6 +9,7 @@ import VolumeXmarkIcon from "@healing-icons/react/fill/volume-xmark"
 import { localeDigits, withLocaleDigits } from "@/registry/healing/lib/digits"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
+import { watchSize } from "@/registry/healing/lib/watch-size"
 import { IconButton } from "@/registry/healing/ui/icon-button"
 import { Slider } from "@/registry/healing/ui/slider"
 
@@ -87,9 +88,7 @@ function AudioWaveform({
     const measure = () =>
       setCount(Math.max(1, Math.floor((el.clientWidth + 2) / PITCH)))
     measure()
-    const observer = new ResizeObserver(measure)
-    observer.observe(el)
-    return () => observer.disconnect()
+    return watchSize(measure, [el])
   }, [])
   const bars = React.useMemo(
     () => (peaks.length ? resample(peaks, count) : []),
@@ -232,7 +231,7 @@ function AudioPlayer({
   const toggle = () => {
     const el = audioRef.current
     if (!el) return
-    if (el.paused || el.ended) void el.play().catch(() => setPlaying(false))
+    if (el.paused || el.ended) void el.play()?.catch(() => setPlaying(false))
     else el.pause()
   }
   const seek = (next: number) => {

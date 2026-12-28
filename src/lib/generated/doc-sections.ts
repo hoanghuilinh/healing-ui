@@ -216,6 +216,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Installation",
     "href": "/docs/installation",
+    "id": "unit-tests",
+    "title": "Test đơn vị"
+  },
+  {
+    "page": "Installation",
+    "href": "/docs/installation",
     "id": "manual",
     "title": "Cài tay"
   },

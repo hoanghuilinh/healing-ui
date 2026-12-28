@@ -9,6 +9,7 @@ import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { dateLocale, type WeekStart } from "@/registry/healing/lib/time"
 import { ANY_DAY, useNow, useToday } from "@/registry/healing/lib/today"
 import { cn } from "@/registry/healing/lib/utils"
+import { watchSize } from "@/registry/healing/lib/watch-size"
 
 // Figma Day planner 19064:3355 (breakpoint desktop 448, mobile 361), .Schedule event card, .Schedule hour label,
 // .Calendar column header. Bảng ánh xạ: docs/mapping/day-planner.md.
@@ -191,9 +192,7 @@ function DayPlanner({
       el.style.minHeight = `${Math.max(bottom, 0)}px`
     }
     place()
-    const ro = new ResizeObserver(place)
-    for (const li of Array.from(el.children)) ro.observe(li)
-    return () => ro.disconnect()
+    return watchSize(place, el.children)
   }, [listKey, from])
 
   const weekStart = addDays(date, -((date.getDay() - weekStartsOn + 7) % 7))

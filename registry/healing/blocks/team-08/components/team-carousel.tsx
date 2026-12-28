@@ -103,7 +103,7 @@ export function TeamCarousel({
     const card = track?.querySelector("li")
     if (!track || !card) return
     const gap = parseFloat(getComputedStyle(track).columnGap) || 0
-    track.scrollBy({
+    track.scrollBy?.({
       left: (isRtl(track) ? -dir : dir) * (card.offsetWidth + gap),
       behavior: smoothScroll(),
     })

@@ -3,6 +3,20 @@ import type { PointerEvent } from "react"
 const prevent = (event: Event) => event.preventDefault()
 
 /**
+ * Giữ con trỏ cho một phần tử, trả về có giữ được không. Sự kiện giả trong test
+ * (jsdom) không có con trỏ thật nào để giữ: việc kéo vẫn chạy tiếp, chỉ là không
+ * giữ.
+ */
+export function capturePointer(el: Element, pointerId: number) {
+  try {
+    el.setPointerCapture(pointerId)
+    return true
+  } catch {
+    return false
+  }
+}
+
+/**
  * Nhấn để kéo, gọi trong onPointerDown: con trỏ thuộc về phần tử này tới lúc
  * nhả, nên kéo ra ngoài (kể cả ngang qua iframe) vẫn theo tay, và không bôi đen
  * chữ trên đường kéo.
@@ -14,12 +28,7 @@ const prevent = (event: Event) => event.preventDefault()
 export function holdPointer(event: PointerEvent) {
   if (event.button !== 0) return
   const { currentTarget: el, pointerId } = event
-  try {
-    el.setPointerCapture(pointerId)
-  } catch {
-    // Sự kiện giả trong test (jsdom) không có con trỏ thật nào để giữ.
-    return
-  }
+  if (!capturePointer(el, pointerId)) return
 
   const held = new AbortController()
   const on = { capture: true, signal: held.signal }

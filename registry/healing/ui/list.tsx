@@ -4,6 +4,7 @@ import * as React from "react"
 import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 
+import { capturePointer } from "@/registry/healing/lib/hold-pointer"
 import { asWritten } from "@/registry/healing/lib/inline-text"
 import { isRtl } from "@/registry/healing/lib/rtl"
 import { useKeepFocus } from "@/registry/healing/lib/tab-stops"
@@ -122,7 +123,7 @@ function useSwipe(leadingCount: number, trailingCount: number) {
             s.active = true
             moved.current = true
             setDragging(true)
-            ;(e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId)
+            capturePointer(e.currentTarget, e.pointerId)
           }
           setOffset(clamp(s.base + dx))
         },

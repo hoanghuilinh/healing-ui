@@ -31,14 +31,28 @@ async function open(page: Page, path: string, name: string) {
   return own
 }
 
+/**
+ * Trình phát đã đọc xong video: biết dài bao nhiêu, có phụ đề hay không. Nút phụ đề hiện ra thì thanh tiến độ ngắn lại, nên đo trước
+ * lúc đó là đo nhầm.
+ */
 const loaded = (own: Locator) =>
   expect
     .poll(() =>
-      own
-        .locator("video")
-        .evaluate((video: HTMLVideoElement) => video.readyState)
+      own.evaluate((frame) => {
+        const video = frame.querySelector("video")!
+        const seek = frame.querySelector<HTMLInputElement>(
+          "[data-slot=video-seek] input"
+        )
+        return (
+          video.readyState > 0 &&
+          (!seek ||
+            (!seek.disabled &&
+              Boolean(video.querySelector("track[kind=captions]")) ===
+                Boolean(frame.querySelector("[aria-keyshortcuts=c]"))))
+        )
+      })
     )
-    .toBeGreaterThan(0)
+    .toBe(true)
 
 const now = (own: Locator) =>
   own.locator("video").evaluate((video: HTMLVideoElement) => video.currentTime)
