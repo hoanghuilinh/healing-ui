@@ -5,7 +5,7 @@ Claude tự duyệt theo A13 (21/12/2026). Figma: Event calendar 8022:24550 (typ
 | Figma | Code | Ghi chú |
 |---|---|---|
 | type month-view | `view="month"` | Ô 183×157 ở 1280, tối đa 3 chip, `+N more` mở Popover |
-| type agenda-view | `view="agenda"` | 30 ngày từ ngày đang xem, chỉ ngày có sự kiện |
+| type agenda-view | `view="agenda"` | 30 ngày từ ngày đang xem, chỉ ngày có sự kiện; cột ngày rộng 160 như Figma, tên thứ dài hơn thì cả danh sách rộng thêm theo (28/12/2026) |
 | type week-view | `view="week"` | Lưới giờ 96 mỗi giờ (ô 30 phút 48), cột giờ 72, tiêu đề cột 40, hàng All day; mobile 3 ngày |
 | type day-view | `view="day"` | Desktop cột phải 328 (lịch nhỏ, slot `aside`); mobile dải 7 ngày |
 | .Calendar time marker | vạch giờ (`now`) | Desktop chữ giờ ở cột giờ; mobile chỉ ở cột hôm nay |

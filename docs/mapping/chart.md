@@ -32,7 +32,7 @@ Recharts chỉ dùng ở area, line, bar, combo, donut, histogram, waterfall, bo
 | Candlestick chart 17073:3229 | `CandlestickChart` | Tăng thân rỗng, giảm thân đặc; `upColor`, `downColor` đổi theo thị trường; `showVolume` thêm hàng khối lượng (Figma cùng tên, mặc định tắt) |
 | Scatter chart 17064:3378 | `ScatterChart` | Điểm 8; có `size` là bubble 8 đến 36, diện tích theo giá trị |
 | Heatmap 17065:3162, matrix | `Heatmap` | Hàng × cột; `scale` sequential, diverging |
-| Heatmap 17065:3162, calendar | `CalendarHeatmap` | Dữ liệu theo ngày; tự chọn hàng đầu tuần, tên tháng ở tuần có ngày 1 |
+| Heatmap 17065:3162, calendar | `CalendarHeatmap` | Dữ liệu theo ngày; tự chọn hàng đầu tuần, tên tháng ở tuần có ngày 1. Tên tháng viết như trong một ngày khi dạng đó có chữ và ngắn hơn: tiếng Việt "thg 10", tiếng Anh vẫn "Oct" (28/12/2026) |
 | Funnel chart 17065:3240 | `FunnelChart` | layout vertical, horizontal; khung hẹp tự sang horizontal |
 | Treemap 17072:2906 | `Treemap` | Thuật toán squarified; categorical nền 24%, sequential ba bậc |
 | Sankey chart 17074:2873 | `SankeyChart` | Mọi cột một tỉ lệ; nút lớn lên trên (`sortOrder`) |
@@ -46,7 +46,7 @@ Recharts chỉ dùng ở area, line, bar, combo, donut, histogram, waterfall, bo
 | Bullet chart 17066:92 | `BulletChart` | role meter; `ranges` tối đa 3 vùng, ba bậc xám |
 | Delta bar 17066:125 | `DeltaBar` | `value` có dấu; trang trí (aria-hidden) khi không có `label` |
 | Tracker 17056:893 | `Tracker` | Khung hẹp hiện 30, 60, 90 ô gần nhất |
-| Chart card 17062:3959 | `ChartCard` | Card lg, dưới 768 như Card sm; đủ 5 state, vùng nội dung giữ chiều cao |
+| Chart card 17062:3959 | `ChartCard` | Card lg, dưới 768 như Card sm; đủ 5 state, vùng nội dung giữ chiều cao. Ô chọn kỳ không đủ chỗ cạnh tiêu đề thì xuống dòng riêng; trên điện thoại luôn ở dòng riêng (28/12/2026) |
 | Chart legend 17046:2652, Legend item 17045:2553 | `ChartLegendList` | Mục cao 24, cách 2; swatch square, line, dot, thêm dashed; `onToggle` thành button aria-pressed; showSlider là `scrollButtons` (biểu đồ dựng sẵn: `scrollLegend`) |
 | Chart marker 8100:193259 | tooltip, cursor, activeDot | Vạch 1 border-primary; cột dùng nền bg-tertiary |
 

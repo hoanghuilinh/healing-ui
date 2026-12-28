@@ -299,15 +299,17 @@ export function HeroScreenMockup({
   const copy = (
     <div
       className={cn(
-        "flex max-w-full flex-col items-center gap-2xl text-center desktop:gap-4xl",
-        !centered && "desktop:items-start desktop:text-start"
+        "flex flex-col items-center gap-2xl text-center desktop:gap-4xl",
+        centered
+          ? "w-full"
+          : "max-w-full desktop:items-start desktop:text-start"
       )}
     >
       {config.badge ? (
         <div
           className={cn(
-            "flex max-w-full flex-col items-center gap-2xl",
-            !centered && "desktop:items-start"
+            "flex flex-col items-center gap-2xl",
+            centered ? "w-full" : "max-w-full desktop:items-start"
           )}
         >
           <Badge kind={config.badge} />
