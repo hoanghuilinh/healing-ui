@@ -83,7 +83,7 @@ export function MetricsBrandImageCards({
         </div>
       </div>
       <div className="mx-auto -mt-8xl w-full max-w-[1280px] px-2xl tablet:-mt-10xl tablet:px-3xl">
-        <ul className="flex flex-col gap-5xl bg-tertiary px-4xl py-5xl tablet:flex-row tablet:p-8xl">
+        <ul className="flex flex-col gap-5xl bg-tertiary px-4xl py-5xl tablet:p-8xl desktop:flex-row">
           {metrics.map((metric) => (
             <li
               key={metric.label}

@@ -9,7 +9,7 @@ import ChevronRightIcon from "@healing-icons/react/outline/chevron-right"
 
 import { localeDigits } from "@/registry/healing/lib/digits"
 import { FieldOwner } from "@/registry/healing/lib/field-scope"
-import { asWritten } from "@/registry/healing/lib/inline-text"
+import { asWritten, titleWhenCut } from "@/registry/healing/lib/inline-text"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { flowKey } from "@/registry/healing/lib/rtl"
 import {
@@ -308,7 +308,9 @@ function PeriodSelect({
         onClick={() => onClick(period)}
         {...button}
       >
-        <span className="truncate">{current}</span>
+        <span className="truncate" onPointerEnter={titleWhenCut}>
+          {current}
+        </span>
         {chevron}
       </button>
     )
@@ -324,7 +326,10 @@ function PeriodSelect({
       }}
     >
       <SelectPrimitive.Trigger {...button}>
-        <SelectPrimitive.Value className="truncate">
+        <SelectPrimitive.Value
+          className="truncate"
+          onPointerEnter={titleWhenCut}
+        >
           {() => current}
         </SelectPrimitive.Value>
         {chevron}
@@ -868,6 +873,7 @@ function Calendar(props: CalendarProps) {
                                           ? "**:text-inherit"
                                           : "text-tertiary"
                                       )}
+                                      onPointerEnter={titleWhenCut}
                                     >
                                       {asWritten(content)}
                                     </span>

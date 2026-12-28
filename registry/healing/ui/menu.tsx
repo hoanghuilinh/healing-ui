@@ -11,6 +11,7 @@ import {
   InlineText,
   OWN_NAME,
   SHARE_ROW,
+  titleWhenCut,
 } from "@/registry/healing/lib/inline-text"
 import { usePortalDir } from "@/registry/healing/lib/rtl"
 import { cn } from "@/registry/healing/lib/utils"
@@ -288,11 +289,11 @@ function MenuAccountItem({ avatar, name, email, className, ...props }: MenuAccou
     >
       {avatar}
       <span className="flex min-w-0 flex-1 flex-col self-center">
-        <span dir="auto" className={cn(OWN_NAME, "font-semibold text-primary")}>
+        <span dir="auto" className={cn(OWN_NAME, "font-semibold text-primary")} onPointerEnter={titleWhenCut}>
           {name}
         </span>
         {email != null ? (
-          <span dir="auto" className={cn(OWN_NAME, "text-tertiary")}>
+          <span dir="auto" className={cn(OWN_NAME, "text-tertiary")} onPointerEnter={titleWhenCut}>
             {email}
           </span>
         ) : null}
@@ -355,11 +356,11 @@ function MenuHeader({ className, title, description, avatar, ...props }: MenuHea
     >
       {avatar}
       <div className="flex min-w-0 flex-col">
-        <span dir="auto" className={cn(OWN_NAME, "font-semibold text-primary")}>
+        <span dir="auto" className={cn(OWN_NAME, "font-semibold text-primary")} onPointerEnter={titleWhenCut}>
           {title}
         </span>
         {description ? (
-          <span dir="auto" className={cn(OWN_NAME, "text-tertiary")}>
+          <span dir="auto" className={cn(OWN_NAME, "text-tertiary")} onPointerEnter={titleWhenCut}>
             {description}
           </span>
         ) : null}

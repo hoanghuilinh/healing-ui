@@ -12,7 +12,7 @@ type EffectToken = (typeof effectTokens)[number]
 function Label({ token }: { token: EffectToken }) {
   return (
     <div className="flex min-w-0 flex-col">
-      <code className="truncate font-mono text-xs text-primary">
+      <code className="font-mono text-xs wrap-anywhere text-primary">
         {token.className}
       </code>
       <span className="text-xs text-tertiary">{token.figma}</span>

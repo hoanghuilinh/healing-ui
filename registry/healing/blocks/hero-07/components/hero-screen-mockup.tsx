@@ -300,14 +300,16 @@ export function HeroScreenMockup({
     <div
       className={cn(
         "flex flex-col items-center gap-2xl text-center desktop:gap-4xl",
-        !centered && "desktop:items-start desktop:text-start"
+        centered
+          ? "w-full"
+          : "max-w-full desktop:items-start desktop:text-start"
       )}
     >
       {config.badge ? (
         <div
           className={cn(
             "flex flex-col items-center gap-2xl",
-            !centered && "desktop:items-start"
+            centered ? "w-full" : "max-w-full desktop:items-start"
           )}
         >
           <Badge kind={config.badge} />
@@ -315,7 +317,7 @@ export function HeroScreenMockup({
             id={headingId}
             className={cn(
               "text-display-lg font-semibold text-primary desktop:text-display-xl",
-              centered && "desktop:w-[1024px]"
+              centered && "desktop:w-full desktop:max-w-[1024px]"
             )}
           >
             {config.title}
@@ -326,7 +328,7 @@ export function HeroScreenMockup({
           id={headingId}
           className={cn(
             "text-display-lg font-semibold text-primary desktop:text-display-xl",
-            centered && "desktop:w-[1024px]"
+            centered && "desktop:w-full desktop:max-w-[1024px]"
           )}
         >
           {config.title}

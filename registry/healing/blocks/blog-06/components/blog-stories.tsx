@@ -133,7 +133,7 @@ const PAGES = 10
 function BlogPostCard({ post }: { post: BlogPost }) {
   return (
     <article className="group/post relative flex w-full flex-col gap-2xl tablet:flex-row">
-      <div aria-hidden="true" className="h-[240px] w-full shrink-0 rounded-2xl bg-tertiary tablet:h-[213px] tablet:w-[320px]" />
+      <div aria-hidden="true" className="h-[240px] w-full shrink-0 rounded-2xl bg-tertiary tablet:h-[213px] tablet:w-[min(320px,100%-240px)]" />
       <div className="flex min-w-0 flex-col gap-3xl">
         <div className="flex flex-col gap-md">
           <p className="text-sm font-semibold text-brand-secondary">{post.category}</p>
@@ -230,10 +230,10 @@ export function BlogStories({
             <p className="text-sm font-semibold text-brand-secondary tablet:text-md">{subheading}</p>
             <h1 className="text-display-lg font-semibold text-primary">{title}</h1>
           </div>
-          <p className="mt-2xl text-lg text-tertiary tablet:col-start-2 tablet:row-span-2 tablet:row-start-1 tablet:mt-0 tablet:pt-7xl tablet:text-xl">
+          <p className="mt-2xl text-lg text-tertiary tablet:col-start-2 tablet:row-start-1 tablet:mt-0 desktop:row-span-2 tablet:pt-7xl tablet:text-xl">
             {description}
           </p>
-          <div className="mt-5xl tablet:col-start-1 tablet:row-start-2">
+          <div className="mt-5xl tablet:col-span-2 desktop:col-span-1 desktop:col-start-1 desktop:row-start-2">
             <EmailCapture />
           </div>
         </div>

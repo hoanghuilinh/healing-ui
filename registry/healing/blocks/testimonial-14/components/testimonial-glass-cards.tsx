@@ -124,12 +124,12 @@ export function TestimonialGlassCards({
             <li
               key={t.name}
               tabIndex={0}
-              className="group relative h-[384px] w-[288px] shrink-0 snap-start overflow-hidden bg-primary-solid outline-none focus-visible:shadow-focus-ring tablet:h-[480px] tablet:w-[360px]"
+              className="group flex min-h-[384px] w-[288px] shrink-0 snap-start flex-col justify-end overflow-hidden bg-primary-solid outline-none focus-visible:shadow-focus-ring tablet:min-h-[480px] tablet:w-[360px]"
             >
               <div
                 data-theme="dark"
                 className={cn(
-                  "absolute inset-x-0 bottom-0 bg-(image:--gradient-overlay-shade) pt-8xl tablet:pt-10xl",
+                  "bg-(image:--gradient-overlay-shade) pt-8xl tablet:pt-10xl",
                   floating && "px-xl pb-xl tablet:px-2xl tablet:pb-2xl"
                 )}
               >

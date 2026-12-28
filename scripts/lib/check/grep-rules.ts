@@ -231,6 +231,14 @@ export const RULES: Rule[] = [
     except: "tests/clipboard.ts",
   },
   {
+    // React Compiler 1.0 dịch x.y++ thành tăng trước rồi mới đọc (facebook/react#35205, còn mở ngày 28/12/2026): mã hàng của
+    // data-table-05 lệch một số ở dự án bật trình dịch đó. Đứng một mình thành một dòng thì không sao.
+    name: "Đọc giá trị của x.y++ (đọc ra biến trước, rồi x.y += 1)",
+    roots: ["registry/healing", "src"],
+    ext: /\.tsx?$/,
+    pattern: /^(?!\s*[\w.[\]!]+(\+\+|--);?\s*$).*\w(\.\w+|\])(\+\+|--)(?![\w-])/,
+  },
+  {
     name: "lucide-react (chỉ dùng @healing-icons/react)",
     roots: ["registry", "src", "package.json"],
     ext: /./,

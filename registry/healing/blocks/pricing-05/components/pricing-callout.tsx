@@ -109,9 +109,9 @@ export function PricingCalloutCards({
           className="relative flex flex-col rounded-2xl bg-primary shadow-lg ring-1 ring-(--color-border-secondary-alt)"
         >
           {plan.popular ? (
-            <p className="pointer-events-none absolute end-md -top-5xl h-[54px] w-[152px] text-brand-secondary desktop:-end-8xl">
+            <p className="pointer-events-none absolute end-md -top-5xl h-[54px] min-w-[152px] ps-[59px] text-brand-secondary desktop:-end-8xl">
               <HandDrawnArrow className="absolute start-0 top-md rtl:-scale-x-100" />
-              <span className="absolute start-[59px] -top-px text-sm font-semibold whitespace-nowrap">
+              <span className="relative -top-px -me-xxs block text-sm font-semibold whitespace-nowrap">
                 {popularLabel}
               </span>
             </p>

@@ -8,6 +8,7 @@ import {
   asWritten,
   InlineText,
   ONE_LINE,
+  titleWhenCut,
 } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 import { buttonVariants } from "@/registry/healing/ui/button-variants"
@@ -126,7 +127,7 @@ function ToolbarButton({
           {icon}
         </span>
       ) : null}
-      {children !== undefined ? <span className={cn(ONE_LINE, "px-xxs")}>{asWritten(children)}</span> : null}
+      {children !== undefined ? <span className={cn(ONE_LINE, "px-xxs")} onPointerEnter={titleWhenCut}>{asWritten(children)}</span> : null}
     </ToolbarPrimitive.Button>
   )
   if (!iconOnly || tooltip === false) return button
@@ -146,7 +147,7 @@ function ToolbarLink({ className, children, ...props }: ToolbarPrimitive.Link.Pr
       className={cn(buttonVariants({ size: "xs", hierarchy: "tertiary" }), "max-w-full", className)}
       {...props}
     >
-      <InlineText className={ONE_LINE}>{children}</InlineText>
+      <InlineText className={ONE_LINE} onPointerEnter={titleWhenCut}>{children}</InlineText>
     </ToolbarPrimitive.Link>
   )
 }

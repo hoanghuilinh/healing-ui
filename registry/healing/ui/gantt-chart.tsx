@@ -7,6 +7,7 @@ import {
   InlineText,
   ONE_LINE,
   OWN_NAME,
+  titleWhenCut,
 } from "@/registry/healing/lib/inline-text"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { useScrollFocus } from "@/registry/healing/lib/scroll-focus"
@@ -258,7 +259,7 @@ function GanttChart({
             role="columnheader"
             className="sticky start-0 z-20 flex h-10 min-w-0 items-center bg-secondary px-xl text-xs font-medium text-tertiary shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b"
           >
-            <InlineText className={ONE_LINE}>
+            <InlineText className={ONE_LINE} onPointerEnter={titleWhenCut}>
               {label ?? labels.tasks}
             </InlineText>
           </div>
@@ -310,7 +311,11 @@ function GanttChart({
                         !isOpen && "-rotate-90 rtl:rotate-90"
                       )}
                     />
-                    <span dir="auto" className="truncate">
+                    <span
+                      dir="auto"
+                      className="truncate"
+                      onPointerEnter={titleWhenCut}
+                    >
                       {t.name}
                     </span>
                   </button>
@@ -322,6 +327,7 @@ function GanttChart({
                         OWN_NAME,
                         "min-w-0 flex-1 text-sm text-secondary"
                       )}
+                      onPointerEnter={titleWhenCut}
                     >
                       {t.name}
                     </span>
@@ -396,7 +402,11 @@ function GanttChart({
                         )}
                       />
                     </span>
-                    <span dir="auto" className={ONE_LINE}>
+                    <span
+                      dir="auto"
+                      className={ONE_LINE}
+                      onPointerEnter={titleWhenCut}
+                    >
                       {t.name}
                     </span>
                     <span className="sr-only">, {range(span)}</span>
@@ -426,10 +436,11 @@ function GanttChart({
                     <span
                       dir="auto"
                       className="truncate opacity-0 @[44px]:opacity-100"
+                      onPointerEnter={titleWhenCut}
                     >
                       {t.name}
-                      <span className="sr-only">, {range(span)}</span>
                     </span>
+                    <span className="sr-only">, {range(span)}</span>
                   </span>
                 ) : null}
               </div>

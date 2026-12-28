@@ -132,7 +132,7 @@ function BlogPostCard({ post, featured = false }: { post: BlogPost; featured?: b
         </div>
         <ul aria-label="Tags" className="flex flex-wrap gap-md">
           {post.tags.map((t) => (
-            <li key={t.label} className="flex">
+            <li key={t.label} className="flex max-w-full">
               <Badge type="outline-pill" size="md" color={t.color}>
                 {t.label}
               </Badge>

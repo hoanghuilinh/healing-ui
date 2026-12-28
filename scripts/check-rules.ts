@@ -10,6 +10,7 @@ import { check as grepRules } from "./lib/check/grep-rules.ts"
 import { check as hoverOnly } from "./lib/check/hover-only.ts"
 import { check as iconImports } from "./lib/check/icon-imports.ts"
 import { check as labels } from "./lib/check/labels.ts"
+import { check as oneLine } from "./lib/check/one-line.ts"
 import { check as ownProps } from "./lib/check/own-props.ts"
 import { check as registryDeps } from "./lib/check/registry-deps.ts"
 import { check as registryFiles } from "./lib/check/registry-files.ts"
@@ -19,7 +20,7 @@ import { check as sourceImports } from "./lib/check/source-imports.ts"
 import { check as testReady } from "./lib/check/test-ready.ts"
 
 const ROOT = process.cwd()
-const CHECKS: Check[] = [classes, direction, docsProps, grepRules, hoverOnly, iconImports, labels, ownProps, registryDeps, registryFiles, registryNames, reviewSpecs, sourceImports, testReady]
+const CHECKS: Check[] = [classes, direction, docsProps, grepRules, hoverOnly, iconImports, labels, oneLine, ownProps, registryDeps, registryFiles, registryNames, reviewSpecs, sourceImports, testReady]
 
 let failures = 0
 const report = (line: string) => {

@@ -5,7 +5,7 @@ import { Autocomplete as AutocompletePrimitive } from "@base-ui/react/autocomple
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
 import MagnifierIcon from "@healing-icons/react/outline/magnifier"
 
-import { asWritten } from "@/registry/healing/lib/inline-text"
+import { asWritten, titleWhenCut } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { usePortalDir } from "@/registry/healing/lib/rtl"
 import { cn } from "@/registry/healing/lib/utils"
@@ -152,8 +152,8 @@ function CommandMenuItem({ className, icon, description, stacked, shortcut, chil
     >
       {icon && <span className="flex shrink-0 text-fg-quaternary">{icon}</span>}
       <span className={cn("flex min-w-0 flex-1", stacked ? "flex-col" : "items-baseline gap-sm")}>
-        <span className="truncate font-medium text-primary">{asWritten(children)}</span>
-        {description && <span className="truncate text-tertiary">{asWritten(description)}</span>}
+        <span className="truncate font-medium text-primary" onPointerEnter={titleWhenCut}>{asWritten(children)}</span>
+        {description && <span className="truncate text-tertiary" onPointerEnter={titleWhenCut}>{asWritten(description)}</span>}
       </span>
       {shortcut && <span dir="ltr" className="-my-xxs flex shrink-0 items-center gap-xs text-fg-quaternary [&_svg]:size-4">{shortcut}</span>}
     </AutocompletePrimitive.Item>

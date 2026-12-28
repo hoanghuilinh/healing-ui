@@ -4,7 +4,7 @@ import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { withDefaults } from "@/registry/healing/lib/element"
-import { asWritten, ONE_LINE } from "@/registry/healing/lib/inline-text"
+import { asWritten, ONE_LINE, titleWhenCut } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonRoot, type ButtonRootProps } from "@/registry/healing/ui/button-root"
 import { RIM, RIM_GRADIENT } from "@/registry/healing/ui/button-variants"
@@ -78,7 +78,7 @@ function Fab({ icon, size, kind, children, className, ...props }: FabProps) {
       {...props}
     >
       {withDefaults(icon, { "aria-hidden": true })}
-      {extended && <span className={ONE_LINE}>{asWritten(children)}</span>}
+      {extended && <span className={ONE_LINE} onPointerEnter={titleWhenCut}>{asWritten(children)}</span>}
     </ButtonRoot>
   )
 }

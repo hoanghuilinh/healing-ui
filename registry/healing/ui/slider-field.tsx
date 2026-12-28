@@ -7,7 +7,7 @@ import { Slider as SliderPrimitive } from "@base-ui/react/slider"
 import { plainDigits } from "@/registry/healing/lib/digits"
 import { FieldSide, useFieldDisabled } from "@/registry/healing/lib/field-scope"
 import { holdPointer } from "@/registry/healing/lib/hold-pointer"
-import { asWritten } from "@/registry/healing/lib/inline-text"
+import { asWritten, titleWhenCut } from "@/registry/healing/lib/inline-text"
 import { useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
@@ -175,7 +175,7 @@ function SliderField({
               }}
             />
           </SliderPrimitive.Track>
-          <span id={labelId} data-slot="slider-field-label" className="min-w-0 flex-1 truncate text-secondary">
+          <span id={labelId} data-slot="slider-field-label" className="min-w-0 flex-1 truncate text-secondary" onPointerEnter={titleWhenCut}>
             {asWritten(label)}
           </span>
           {editing ? (

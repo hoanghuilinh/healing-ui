@@ -134,8 +134,9 @@ function ChartCard({
         size="lg"
         className="h-full gap-2xl overflow-visible p-(--card-pad) max-tablet:rounded-xl max-tablet:[--card-pad:16px] tablet:gap-3xl"
       >
-        <div className="flex items-start gap-xl max-tablet:flex-wrap">
-          <div className="flex min-w-0 flex-1 flex-col">
+        {/* Tiêu đề giữ đủ chỗ cho từ dài nhất của nó; không đủ thì period xuống dòng dưới. */}
+        <div className="flex flex-wrap items-start gap-xl">
+          <div className="flex max-w-full flex-1 flex-col">
             <div className="flex items-start gap-md">
               {icon && (
                 <span
@@ -152,7 +153,7 @@ function ChartCard({
             {description && <CardDescription>{description}</CardDescription>}
           </div>
           {period && (
-            <div className="shrink-0 max-tablet:order-last max-tablet:basis-full">
+            <div className="max-w-full shrink-0 max-tablet:order-last max-tablet:basis-full">
               {period}
             </div>
           )}

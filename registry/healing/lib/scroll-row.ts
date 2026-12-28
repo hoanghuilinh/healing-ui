@@ -16,11 +16,16 @@ type RowEdges = {
   rtl: boolean
 }
 
-/** Hàng có dài hơn khung không, đang chạm đầu hay cuối. content: nội dung của hàng, đổi thì đo lại. */
+/**
+ * Hàng có dài hơn khung không, đang chạm đầu hay cuối. Đo lại khi content (nội
+ * dung của hàng) đổi, và khi remount đổi: hàng dựng lại thành phần tử mới mà
+ * nội dung vẫn là phần tử React cũ thì chỉ content là chưa đủ.
+ */
 export function useRowEdges(
   ref: React.RefObject<HTMLElement | null>,
   enabled: boolean,
-  content: unknown
+  content: unknown,
+  remount?: unknown
 ): RowEdges {
   const [edges, setEdges] = React.useState<RowEdges>({
     overflow: null,
@@ -56,7 +61,7 @@ export function useRowEdges(
       stop()
       el.removeEventListener("scroll", update)
     }
-  }, [ref, enabled, content])
+  }, [ref, enabled, content, remount])
   return edges
 }
 

@@ -8,7 +8,7 @@ import ChevronLeftIcon from "@healing-icons/react/outline/chevron-left"
 import ChevronRightIcon from "@healing-icons/react/outline/chevron-right"
 import DotsIcon from "@healing-icons/react/outline/dots"
 
-import { InlineText, ONE_LINE } from "@/registry/healing/lib/inline-text"
+import { InlineText, ONE_LINE, titleWhenCut } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
@@ -83,7 +83,7 @@ type BreadcrumbLinkProps = useRender.ComponentProps<"a">
 
 // Tên trang dài: loại text xuống dòng, loại button (cao cố định) có dấu ba chấm.
 function itemText(type: BreadcrumbType, children: React.ReactNode) {
-  return <InlineText className={type === "button" ? ONE_LINE : undefined}>{children}</InlineText>
+  return <InlineText className={type === "button" ? ONE_LINE : undefined} onPointerEnter={titleWhenCut}>{children}</InlineText>
 }
 
 /** Liên kết tới trang cha. Đổi thẻ bằng render (ví dụ Link của Next). Mục chỉ có icon (Home) cần aria-label. */
@@ -206,7 +206,7 @@ function BreadcrumbDropdown({ className, render, children, ...props }: Breadcrum
         ),
         children: (
           <>
-            <InlineText className={ONE_LINE}>{children}</InlineText>
+            <InlineText className={ONE_LINE} onPointerEnter={titleWhenCut}>{children}</InlineText>
             <ChevronExpandYIcon aria-hidden />
           </>
         ),

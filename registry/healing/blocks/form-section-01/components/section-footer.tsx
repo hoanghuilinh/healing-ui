@@ -35,7 +35,7 @@ export function SectionFooter({
     >
       <div
         className={cn(
-          "flex flex-col-reverse gap-xl [reading-flow:flex-visual] @2xl:flex-row @2xl:items-center",
+          "flex flex-col-reverse gap-xl [reading-flow:flex-visual] @2xl:flex-row @2xl:flex-wrap @2xl:items-center",
           type === "section"
             ? "pt-2xl @2xl:pt-3xl"
             : "px-2xl py-xl @2xl:px-4xl @2xl:py-2xl",
@@ -45,14 +45,14 @@ export function SectionFooter({
         {children != null && (
           <div
             className={cn(
-              "flex flex-col items-start gap-xl @2xl:flex-row @2xl:items-center",
+              "flex flex-col items-start gap-xl @2xl:flex-row @2xl:flex-wrap @2xl:items-center",
               gap
             )}
           >
             {children}
           </div>
         )}
-        <div className="flex flex-1 flex-col-reverse gap-md [reading-flow:flex-visual] @2xl:flex-row @2xl:items-center @2xl:justify-end @2xl:gap-xl">
+        <div className="flex flex-1 flex-col-reverse gap-md [reading-flow:flex-visual] @2xl:flex-row @2xl:flex-wrap @2xl:items-center @2xl:justify-end @2xl:gap-xl">
           {/* Luôn có trong trang: trình đọc chỉ báo chữ mới trong vùng đã có sẵn. */}
           <p role="status" className="text-sm text-tertiary empty:sr-only">
             {status}

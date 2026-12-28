@@ -109,7 +109,7 @@ function SearchForm({ onSearch }: { onSearch?: (query: string) => void }) {
   return (
     <form
       role="search"
-      className="flex w-full flex-col gap-2xl tablet:w-[448px] tablet:flex-row"
+      className="flex w-full flex-col gap-2xl tablet:max-w-[448px] tablet:flex-row"
       onSubmit={(event) => {
         event.preventDefault()
         const data = new FormData(event.currentTarget)
@@ -218,7 +218,7 @@ export function NotFoundSplit({
       </div>
       {hasSearch ? <SearchForm onSearch={onSearch} /> : null}
       {variant === "photo" || variant === "badge" ? (
-        <div className="flex w-full flex-col-reverse gap-xl tablet:w-auto tablet:flex-row">
+        <div className="flex w-full flex-col-reverse gap-xl tablet:w-auto tablet:flex-row tablet:flex-wrap">
           <Button
             size="xl"
             hierarchy="secondary"
@@ -258,7 +258,7 @@ export function NotFoundSplit({
       <section
         data-variant={variant}
         className={cn(
-          "isolate mx-auto grid w-full max-w-[1280px] gap-8xl px-2xl tablet:px-3xl desktop:grid-cols-[1fr_696px] desktop:items-center desktop:gap-[52px]",
+          "isolate mx-auto grid w-full max-w-[1280px] gap-8xl px-2xl tablet:px-3xl desktop:grid-cols-[492fr_696fr] desktop:items-center desktop:gap-[52px]",
           className
         )}
         {...props}

@@ -114,4 +114,29 @@ function InlineText({
   )
 }
 
-export { asWritten, InlineText, ONE_LINE, OWN_NAME, SHARE_ROW, splitLeading }
+/**
+ * onPointerEnter của chữ một dòng (truncate, ONE_LINE, OWN_NAME): khung hẹp, chữ dài, hay người đọc tự giãn chữ thì rê chuột vào đọc
+ * được đủ; còn thấy hết thì không hiện lại chữ đang có. Nơi dùng đã tự đặt title thì giữ nguyên. Chỉ gắn được ở component chạy
+ * trong trình duyệt ("use client").
+ */
+function titleWhenCut({ currentTarget: el }: { currentTarget: HTMLElement }) {
+  // Chữ nhiều dòng có giới hạn (line-clamp) thì phần bị cắt nằm ở dưới, ít nhất nửa dòng.
+  const cut =
+    el.scrollWidth > el.clientWidth || el.scrollHeight - el.clientHeight > 8
+  if (!cut || el.closest("[title]")) return
+  el.title = el.innerText
+  // Chuột rời đi thì gỡ: chữ trong khung còn đổi, title cũ mà ở lại là nói sai.
+  el.addEventListener("pointerleave", () => el.removeAttribute("title"), {
+    once: true,
+  })
+}
+
+export {
+  asWritten,
+  InlineText,
+  ONE_LINE,
+  OWN_NAME,
+  SHARE_ROW,
+  splitLeading,
+  titleWhenCut,
+}

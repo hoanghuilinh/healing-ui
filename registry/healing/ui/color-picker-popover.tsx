@@ -6,7 +6,7 @@ import ChevronDownIcon from "@healing-icons/react/outline/chevron-down"
 
 import { DEFAULT_COLOR, normalizeHex } from "@/registry/healing/lib/color"
 import { FieldOwner, type FieldLink } from "@/registry/healing/lib/field-scope"
-import { asWritten, ONE_LINE } from "@/registry/healing/lib/inline-text"
+import { asWritten, ONE_LINE, titleWhenCut } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { usePortalDir } from "@/registry/healing/lib/rtl"
 import { cn } from "@/registry/healing/lib/utils"
@@ -168,14 +168,14 @@ function PickerPopoverParts({
           {/* Figma select: chỉ có mã màu, không chấm màu. */}
           {isSelect ? null : <ColorSwatch color={swatch} className="size-4" />}
           {trigger === "button" ? (
-            <span className={cn(ONE_LINE, "px-xxs")}>{asWritten(label)}</span>
+            <span className={cn(ONE_LINE, "px-xxs")} onPointerEnter={titleWhenCut}>{asWritten(label)}</span>
           ) : trigger === "link" ? (
             <span className="flex min-w-0 items-center gap-xs">
-              <span className={ONE_LINE}>{asWritten(label)}</span>
+              <span className={ONE_LINE} onPointerEnter={titleWhenCut}>{asWritten(label)}</span>
               <ChevronDownIcon aria-hidden className="size-3 text-fg-quaternary" />
             </span>
           ) : (
-            <span id={valueId} className="min-w-0 flex-1 truncate text-start">
+            <span id={valueId} className="min-w-0 flex-1 truncate text-start" onPointerEnter={titleWhenCut}>
               {asWritten(shown)}
             </span>
           )}

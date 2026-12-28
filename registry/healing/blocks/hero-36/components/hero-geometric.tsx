@@ -174,14 +174,14 @@ export function HeroGeometric({
         aria-labelledby={headingId}
         data-slot="hero-geometric"
         className={cn(
-          "relative isolate flex flex-col gap-8xl overflow-hidden bg-primary py-8xl desktop:grid desktop:h-[720px] desktop:grid-cols-2 desktop:gap-0 desktop:py-0",
+          "relative isolate flex flex-col gap-8xl overflow-hidden bg-primary py-8xl desktop:grid desktop:min-h-[720px] desktop:grid-cols-2 desktop:gap-0 desktop:py-0",
           className
         )}
         {...props}
       >
         <BackgroundPattern pattern={config.pattern} />
         <div className="flex px-2xl tablet:px-3xl desktop:items-center desktop:justify-end desktop:px-0 desktop:py-10xl">
-          <div className="w-full desktop:w-[576px] desktop:px-3xl desktop:pe-[52px]">
+          <div className="w-full min-w-0 desktop:w-[576px] desktop:px-3xl desktop:pe-[52px]">
             {text}
           </div>
         </div>
@@ -217,7 +217,7 @@ export function HeroGeometric({
           className={cn(
             "px-2xl tablet:px-3xl desktop:px-0",
             center
-              ? "desktop:mx-auto desktop:w-[1024px]"
+              ? "desktop:mx-auto desktop:w-full desktop:max-w-[1024px]"
               : "desktop:w-[604px] desktop:shrink-0"
           )}
         >

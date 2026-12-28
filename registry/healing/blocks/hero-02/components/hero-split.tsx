@@ -51,7 +51,7 @@ const SERVICE = {
 /** Hai nút xl cách 12; dưới tablet xếp dọc rộng đầy, Sign up lên trên. */
 function Actions() {
   return (
-    <div className="flex flex-col-reverse gap-xl tablet:flex-row">
+    <div className="flex flex-col-reverse gap-xl tablet:flex-row tablet:flex-wrap">
       <Button
         size="xl"
         hierarchy="secondary"
@@ -68,13 +68,13 @@ function Actions() {
 }
 
 /** Ô email lg và nút xl Get started cách 16 (dưới tablet xếp dọc), rộng 448, gợi ý chính sách bên dưới ô. */
-function EmailCapture() {
+function EmailCapture({ arrow = false }: { arrow?: boolean }) {
   const id = React.useId()
   const [done, setDone] = React.useState(false)
   return (
     <div className="flex flex-col gap-md">
       <form
-        className="flex w-full flex-col gap-2xl tablet:max-w-[448px] tablet:flex-row tablet:items-start"
+        className="relative flex w-full flex-col gap-2xl tablet:max-w-[448px] tablet:flex-row tablet:items-start"
         onSubmit={(event) => {
           event.preventDefault()
           setDone(true)
@@ -108,6 +108,10 @@ function EmailCapture() {
         <Button type="submit" size="xl">
           Get started
         </Button>
+        {/* Đi theo form chứ không theo ảnh: màn hẹp thì đầu mũi tên vẫn cách nút như Figma. */}
+        {arrow ? (
+          <HandDrawnArrow className="absolute start-[calc(100%+101px)] -top-[82px] hidden w-[305px] desktop:block rtl:-scale-x-100" />
+        ) : null}
       </form>
       <p role="status" className="text-sm text-secondary empty:hidden">
         {done ? "Thanks! We’ll be in touch shortly." : ""}
@@ -295,7 +299,9 @@ export function HeroSplit({
         <div
           className={cn(
             "relative z-10 flex min-w-0 flex-1 flex-col gap-5xl desktop:gap-7xl",
-            wideImage && "desktop:pe-5xl"
+            wideImage
+              ? "desktop:basis-[604px] desktop:pe-5xl"
+              : "desktop:basis-[648px]"
           )}
         >
           <div className="flex flex-col gap-2xl desktop:gap-4xl">
@@ -303,7 +309,8 @@ export function HeroSplit({
               id={headingId}
               className={cn(
                 "text-display-lg font-semibold text-primary desktop:text-display-xl",
-                service && "desktop:w-[768px]"
+                // Figma: tiêu đề lấn sang ảnh 120 px
+                service && "desktop:-me-[120px]"
               )}
             >
               {copy.title}
@@ -321,13 +328,13 @@ export function HeroSplit({
             <Actions />
           ) : null}
           {type === "split-image-04" || type === "split-image-06" ? (
-            <EmailCapture />
+            <EmailCapture arrow={type === "split-image-06"} />
           ) : null}
           {type === "split-image-04" ? <Reviews /> : null}
         </div>
         <div
           className={cn(
-            "relative shrink-0",
+            "relative desktop:min-w-0",
             wideImage ? "desktop:w-[604px]" : "desktop:w-[560px]"
           )}
         >
@@ -344,19 +351,16 @@ export function HeroSplit({
           />
           {type === "split-image-03" ? <FileQueue /> : null}
           {type === "split-image-06" ? (
-            <>
-              <a
-                href="#video"
-                aria-label="Play video"
-                className={cn(
-                  buttonVariants({ hierarchy: "overlay", size: null }),
-                  "absolute top-1/2 left-1/2 size-16 -translate-x-1/2 -translate-y-1/2 rounded-full [&>svg]:size-5"
-                )}
-              >
-                <MediaPlayIcon aria-hidden />
-              </a>
-              <HandDrawnArrow className="absolute -start-[131px] top-[354px] hidden w-[305px] desktop:block rtl:-scale-x-100" />
-            </>
+            <a
+              href="#video"
+              aria-label="Play video"
+              className={cn(
+                buttonVariants({ hierarchy: "overlay", size: null }),
+                "absolute top-1/2 left-1/2 size-16 -translate-x-1/2 -translate-y-1/2 rounded-full [&>svg]:size-5"
+              )}
+            >
+              <MediaPlayIcon aria-hidden />
+            </a>
           ) : null}
         </div>
       </div>

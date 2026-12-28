@@ -66,7 +66,7 @@ function Actions({
   primary: string
 }) {
   return (
-    <div className="flex flex-col-reverse gap-xl tablet:flex-row">
+    <div className="flex flex-col-reverse gap-xl tablet:flex-row tablet:flex-wrap">
       <Button size="xl" hierarchy="secondary" render={<a href="#contact" />}>
         {secondary}
       </Button>
@@ -80,7 +80,7 @@ function Actions({
 /** Ô ảnh có thẻ tên ở đáy: lớp chuyển tối, thẻ nền đen 60% mờ nền, viền trên trắng 30%, chữ trắng. */
 function ImageWithName() {
   return (
-    <figure className="relative flex h-[560px] flex-col justify-end overflow-hidden bg-primary-solid desktop:h-[640px] desktop:w-[588px] desktop:shrink-0">
+    <figure className="relative flex min-h-[560px] flex-col justify-end overflow-hidden bg-primary-solid desktop:min-h-[640px] desktop:min-w-0 desktop:flex-1">
       <figcaption
         data-theme="dark"
         className="bg-(image:--gradient-overlay-shade) pt-8xl desktop:pt-10xl"
@@ -144,7 +144,7 @@ export function ContentSplitImage({
             </div>
             <div
               aria-hidden="true"
-              className="h-[240px] bg-tertiary desktop:h-[560px] desktop:w-[588px] desktop:shrink-0"
+              className="h-[240px] bg-tertiary desktop:h-[560px] desktop:min-w-0 desktop:flex-1"
             />
           </div>
         </div>
@@ -224,7 +224,7 @@ export function ContentSplitImage({
         ) : (
           <div
             aria-hidden="true"
-            className="h-[240px] bg-tertiary desktop:h-[654px] desktop:w-[588px] desktop:shrink-0"
+            className="h-[240px] bg-tertiary desktop:h-[654px] desktop:min-w-0 desktop:flex-1"
           />
         )}
       </div>

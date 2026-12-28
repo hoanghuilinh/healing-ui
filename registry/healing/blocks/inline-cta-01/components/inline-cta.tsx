@@ -58,7 +58,7 @@ function Actions({
         "flex gap-xl",
         stack
           ? "flex-col-reverse tablet:flex-row [&>*]:w-full tablet:[&>*]:w-auto"
-          : "flex-row",
+          : "flex-row flex-wrap",
         className
       )}
     >

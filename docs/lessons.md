@@ -709,3 +709,11 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **Đo sau khi thả chuột thì hỏi tới khi đúng.** Tưởng Resizable mất bước kéo cuối, đo bằng chuột thật trên WebKit thì giá trị luôn đúng, chỉ được vẽ sau khi nhả từ 0 đến 12 ms. Suýt sửa nhầm component.
 - **Đổi mục của registry thì chạy `pnpm registry:smoke` trước khi đẩy.** Bỏ bước này một lần (PR 467) là CI đỏ.
 - **Máy hết đĩa thì lệnh im lặng chứ không báo lỗi.** Bộ đệm của máy chủ dev lên tới 8 GB trong vài giờ.
+- **Thử thư viện ở cấu hình của người khác thì lộ lỗi của mình.** Bật React Compiler chỉ để xem có chạy không: ra một lỗi của trình dịch và một lỗi có sẵn ở Tabs (nút cuộn chỉ được tính lại khi `children` đổi, nhờ may mà các test trước đây đều đổi). Effect phụ thuộc vào thứ gì thì ghi đúng thứ đó, đừng dựa vào việc `children` là vật mới ở mỗi lần vẽ.
+- **Muốn biết có đạt tiêu chuẩn thì đọc phần giải thích của W3C, đừng nhớ câu tóm tắt.** WCAG 1.4.12 cho phép dấu ba chấm nếu có cách đọc đủ, kể cả trang của link. Suýt gắn lời nhắc cho hàng trăm đoạn trích không cần.
+- **Quét ra 200 chỗ thì nhìn hình trước khi sửa.** Phần lớn là báo nhầm (tuần cũ cố ý ẩn, nút vuốt nằm dưới hàng) hoặc nhãn rút gọn đúng cách; đọc 34 tấm ảnh mới biết việc cần làm là cho đọc được phần bị giấu, không phải bỏ dấu ba chấm.
+- **Đo thêm bề ngang nằm giữa hai khung Figma vẽ.** Figma có 1440 và 375. Đo ở 1024 px với đúng chữ mẫu đã lộ 35 block chia cột lệch, có chỗ cột chữ còn 150 px, thẻ thông báo đè lên câu mô tả.
+- **Cách nhanh nhất để thử chữ của người khác là nhân đôi chữ của mình.** Một bài mở 460 block, lặp lại mỗi câu hai lần, ra hơn trăm chỗ cắt chữ, chìa nút mà nhìn bằng mắt suốt mấy tuần không thấy.
+- **Chờ khung hiện xong rồi hẵng đo màu.** axe pha màu chữ với độ mờ của khung, nên hộp tìm đang hiện dần bị báo tương phản 1,04. Mọi lần gọi axe trên khung nổi đều đứng sau `settled`.
+- **Merge xong thì xem lại lượt CI của `main`.** Lượt chạy sau PR 468 đỏ một ca mà mấy tiếng sau mới biết.
+- **Muốn xem giữa chừng một chuyển động thì dừng nó lại rồi tự đặt vào từng chỗ.** Đếm khung hình là phụ thuộc máy: WebKit của CI đứng hình một lúc thì chỉ thấy chỗ đầu và chỗ cuối. `tests/step-through.ts` đặt chuyển động vào mười một chỗ cách đều. Giả cảnh đứng hình 0,4 giây mỗi khung thì bản cũ đỏ cả ba ca, bản mới xanh cả ba.

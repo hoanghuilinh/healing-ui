@@ -19,7 +19,7 @@ const ROOT_PROPS = [
   ["aria-label", "tên vùng (bắt buộc), ví dụ \"Ảnh sản phẩm\"", ""],
   ["size", "md · lg: nút 36, 44 px; chấm 6, 8 px", "md"],
   ["orientation", "horizontal · vertical (dọc: đặt chiều cao cho CarouselContent, phím ↑ ↓)", "horizontal"],
-  ["autoPlay", "true (5 giây) · số mili giây: tự chuyển, hết thì về đầu; dừng khi rê chuột, focus; không chạy khi giảm chuyển động", "false"],
+  ["autoPlay", "true (5 giây) · số mili giây: tự chuyển, hết thì về đầu; dừng khi rê chuột, chạm giữ, focus; không chạy khi giảm chuyển động", "false"],
   ["loop", "hết slide thì quay về đầu", "false"],
   ["startIndex", "slide mở đầu, đếm từ 0; ví dụ mở trình xem ảnh ở đúng ảnh vừa bấm", "0"],
   ["labels", "tên nút Trước, Sau, tên slide (\"1 of 5\"), tên chấm, nút tự chạy (play, pause)", "theo LabelsProvider, rồi tiếng Anh"],
@@ -116,7 +116,7 @@ export default function CarouselPage() {
           <li>Vùng là region aria-roledescription=&quot;carousel&quot; có tên (aria-label); mỗi slide là group aria-roledescription=&quot;slide&quot; tên &quot;2 of 5&quot;.</li>
           <li>Nút Trước, Sau có tên (&quot;Previous slide&quot;, &quot;Next slide&quot;); ở đầu, cuối thì mờ đi bằng aria-disabled nên focus không bị mất. Không còn gì để chuyển thì không có nút nào, nên không thừa điểm dừng Tab.</li>
           <li>Chấm là nút &quot;Go to slide 2&quot;, chấm đang xem có aria-current; vùng bấm 24 × 24. Vùng hiển thị nhận focus, ← → để chuyển. Bấm nút hoặc chấm thì vùng aria-live đọc &quot;2 of 5&quot;.</li>
-          <li>Mặc định không tự chạy. autoPlay theo APG Auto-rotating carousel: nút CarouselPlayPause đứng đầu thứ tự Tab (WCAG 2.2.2), dừng khi rê chuột hoặc focus vào trong, vùng aria-live tắt (off) khi đang chạy để không đọc liên tục; bật giảm chuyển động thì không tự chạy.</li>
+          <li>Mặc định không tự chạy. autoPlay theo APG Auto-rotating carousel: nút CarouselPlayPause đứng đầu thứ tự Tab (WCAG 2.2.2), dừng khi rê chuột, đặt ngón tay lên khung hoặc focus vào trong, vùng aria-live tắt (off) khi đang chạy để không đọc liên tục; bật giảm chuyển động thì không tự chạy.</li>
           <li>Vuốt có nút thay thế (2.5.7). Giảm chuyển động thì chuyển ngay, không trượt. Dọc dùng ↑ ↓.</li>
         </>
       }
@@ -202,7 +202,7 @@ export default function CarouselPage() {
             </Carousel>
           </Section>
 
-          <Section level={3} id="autoplay" title="Tự chạy" note="autoPlay={6000}: 6 giây một slide, hết thì về đầu. CarouselPlayPause đặt trước CarouselContent; dừng khi rê chuột hoặc focus vào trong; không chạy khi bật giảm chuyển động.">
+          <Section level={3} id="autoplay" title="Tự chạy" note="autoPlay={6000}: 6 giây một slide, hết thì về đầu. CarouselPlayPause đặt trước CarouselContent; dừng khi rê chuột, đang vuốt hoặc focus vào trong; không chạy khi bật giảm chuyển động.">
             <Carousel aria-label="Khuyến mãi" autoPlay={6000} className="max-w-160">
               <CarouselPlayPause />
               <CarouselContent>

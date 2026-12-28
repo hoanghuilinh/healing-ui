@@ -258,6 +258,16 @@ test("own props: Tabs có nút cuộn, đổi tab bằng ô chọn trên điện
     .toBeGreaterThan(50)
   // Bật nút cuộn là một hàng tab mới: ref phải theo.
   expect(await held(page, "tabs-list")).toBe("tabs-list")
+  // Hàng mới cũng phải cuộn tới tab đang chọn: bỏ rồi bật lại nút cuộn khi đang ở tab cuối.
+  await right.click()
+  const last = root.getByRole("tab", { name: "Section 9" })
+  await last.click()
+  for (const buttons of [0, 1]) {
+    await root.getByRole("button", { name: "Toggle scroll buttons" }).click()
+    await expect(right).toHaveCount(buttons)
+    // Vị trí cuộn là số nguyên, bề rộng tab có phần lẻ: thiếu chưa tới 1 px vẫn là thấy đủ.
+    await expect(last).toBeInViewport({ ratio: 0.98 })
+  }
 
   await page.setViewportSize({ width: 393, height: 852 })
   await root.getByRole("combobox", { name: "Sections" }).click()

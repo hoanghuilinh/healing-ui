@@ -1,5 +1,6 @@
 import * as React from "react"
 
+import { OneLine } from "@/registry/healing/lib/one-line"
 import { Avatar, AvatarFallback } from "@/registry/healing/ui/avatar"
 import { Skeleton, SkeletonText } from "@/registry/healing/ui/skeleton"
 
@@ -28,30 +29,22 @@ export function LeadCell({ media, title, description, href }: LeadCellProps) {
       </span>
       <span className="flex min-w-0 flex-col items-start">
         {href ? (
-          <a
+          <OneLine
+            as="a"
             href={href}
-            title={title}
             dir="auto"
             className="max-w-full truncate rounded-xs font-medium outline-none hover:underline focus-visible:shadow-focus-ring"
           >
             {title}
-          </a>
+          </OneLine>
         ) : (
-          <span
-            title={title}
-            dir="auto"
-            className="max-w-full truncate font-medium"
-          >
+          <OneLine dir="auto" className="max-w-full truncate font-medium">
             {title}
-          </span>
+          </OneLine>
         )}
-        <span
-          title={description}
-          dir="auto"
-          className="max-w-full truncate text-tertiary"
-        >
+        <OneLine dir="auto" className="max-w-full truncate text-tertiary">
           {description}
-        </span>
+        </OneLine>
       </span>
     </span>
   )

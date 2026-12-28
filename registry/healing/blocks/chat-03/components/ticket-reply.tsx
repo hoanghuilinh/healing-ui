@@ -16,7 +16,7 @@ import {
   SHORTCUTS,
 } from "@/registry/healing/blocks/chat-03/components/ticket"
 import { focusIsFree } from "@/registry/healing/lib/tab-stops"
-import { OWN_NAME } from "@/registry/healing/lib/inline-text"
+import { OWN_NAME, titleWhenCut } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 import { Attachment, Attachments } from "@/registry/healing/ui/attachment"
 import { Button } from "@/registry/healing/ui/button"
@@ -100,7 +100,11 @@ export function TicketReply({
             <span className="shrink-0 font-medium text-secondary">
               Replying to {quote.from}
             </span>{" "}
-            <span dir="auto" className={cn(OWN_NAME, "min-w-0 flex-1")}>
+            <span
+              dir="auto"
+              className={cn(OWN_NAME, "min-w-0 flex-1")}
+              onPointerEnter={titleWhenCut}
+            >
               {quote.text}
             </span>
           </p>

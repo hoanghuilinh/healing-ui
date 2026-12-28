@@ -19,7 +19,7 @@ Claude tự duyệt theo A13 (17/12/2026). Nguồn: Figma Carousel 17010:24574, 
 | shadcn | Figma | Healing | Ghi chú |
 |---|---|---|---|
 | `orientation` horizontal · vertical | không có | `orientation` như shadcn | Dọc: chiều cao đặt ở CarouselContent, nút trên, dưới, phím ↑ ↓ |
-| `plugins={[Autoplay()]}` (Embla) | không có | `autoPlay` + `CarouselPlayPause` | APG Auto-rotating carousel: nút dừng đứng đầu Tab, dừng khi hover, focus; aria-live off khi chạy; giảm chuyển động thì không chạy |
+| `plugins={[Autoplay()]}` (Embla) | không có | `autoPlay` + `CarouselPlayPause` | APG Auto-rotating carousel: nút dừng đứng đầu Tab, dừng khi hover, focus, ngón tay còn trên khung (nhấc tay thì đếm lại đủ nhịp); aria-live off khi chạy; giảm chuyển động thì không chạy |
 | `opts={{ startIndex }}` (Embla) | không có | `startIndex` | Thêm 23/12/2026 cho trình xem ảnh của block Chat 01: đứng ngay ở slide đó lúc mở, không cuộn tới |
 
 ## Lên Stable (17/12/2026)

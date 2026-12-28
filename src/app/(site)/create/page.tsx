@@ -30,6 +30,8 @@ const tasa = TASA_Orbiter({
   subsets: ["latin", "latin-ext"],
   variable: "--font-tasa-orbiter",
   preload: false,
+  // Next không có số đo của font này để chỉnh cỡ font tạm: không tắt thì mỗi lần build lại in một cảnh báo.
+  adjustFontFallback: false,
 })
 const mona = Mona_Sans({
   subsets: ["latin", "vietnamese"],

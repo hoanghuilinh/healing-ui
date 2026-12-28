@@ -179,14 +179,17 @@ export function TeamGlassGrid({
       <div className="mx-auto w-full max-w-[1280px] px-2xl tablet:px-3xl">
         <ul className="grid grid-cols-1 gap-4xl tablet:grid-cols-2 tablet:gap-5xl desktop:grid-cols-3">
           {members.map((m) => (
-            <li key={m.name} className="relative aspect-[3/4] overflow-hidden">
+            <li
+              key={m.name}
+              className="relative flex aspect-[3/4] flex-col justify-end overflow-clip"
+            >
               <div
                 aria-hidden="true"
                 className="absolute inset-0 bg-primary-solid"
               />
               <div
                 data-theme="dark"
-                className="absolute inset-x-0 bottom-0 bg-(image:--gradient-overlay-shade) pt-8xl tablet:pt-10xl"
+                className="relative bg-(image:--gradient-overlay-shade) pt-8xl tablet:pt-10xl"
               >
                 <div className="flex flex-col gap-2xl bg-overlay-control px-3xl pt-3xl pb-4xl text-white ring-1 ring-(--color-border-overlay-card) backdrop-blur-lg ring-inset">
                   <div className="flex flex-col gap-md">

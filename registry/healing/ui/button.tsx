@@ -3,7 +3,7 @@
 import * as React from "react"
 
 import { useLabels } from "@/registry/healing/lib/labels"
-import { asWritten, ONE_LINE } from "@/registry/healing/lib/inline-text"
+import { asWritten, ONE_LINE, titleWhenCut } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonRoot, type ButtonRootProps } from "@/registry/healing/ui/button-root"
 import { SpinnerGraphic } from "@/registry/healing/ui/spinner"
@@ -87,6 +87,7 @@ function Button({
           <span
             id={labelId}
             className={showLoadingText ? LABEL : "sr-only"}
+            onPointerEnter={titleWhenCut}
           >
             {loadingLabel ?? labels.loading}
           </span>
@@ -102,7 +103,7 @@ function Button({
               {iconLeading}
             </span>
           ) : null}
-          <span className={LABEL}>{asWritten(children)}</span>
+          <span className={LABEL} onPointerEnter={titleWhenCut}>{asWritten(children)}</span>
           {iconTrailing ? (
             <span
               data-slot="button-icon"

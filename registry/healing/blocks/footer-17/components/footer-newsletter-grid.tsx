@@ -129,7 +129,7 @@ function SocialProofBadge() {
   return (
     <a
       href="#customers"
-      className="flex w-fit items-center gap-xl rounded-full max-tablet:max-w-full bg-primary-alt py-sm pe-md ps-sm shadow-[inset_0_0_0_1px_var(--color-border-secondary-alt)] forced-colors:border outline-none focus-visible:shadow-focus-ring"
+      className="flex w-max max-w-full items-center gap-xl rounded-full bg-primary-alt tablet:max-w-[calc(100%+var(--spacing-xs))] py-sm pe-md ps-sm shadow-[inset_0_0_0_1px_var(--color-border-secondary-alt)] forced-colors:border outline-none focus-visible:shadow-focus-ring"
     >
       <AvatarGroup size="sm" aria-hidden>
         {PEOPLE.map((p) => (
@@ -138,8 +138,9 @@ function SocialProofBadge() {
           </Avatar>
         ))}
       </AvatarGroup>
-      <span aria-hidden className="h-4 w-px bg-(--color-border-primary)" />
-      <span className="flex items-center gap-sm text-sm font-medium text-primary tablet:whitespace-nowrap">
+      <span aria-hidden className="h-4 w-px shrink-0 bg-(--color-border-primary)" />
+      {/* Figma: nhãn rộng hơn cột 320 vài px mà vẫn một dòng; chữ dài hơn nữa thì xuống dòng. */}
+      <span className="flex items-center gap-sm text-sm font-medium text-primary">
         Join 2,000+ companies
         <ChevronRightIcon aria-hidden className="size-4 shrink-0 text-fg-quaternary rtl:-scale-x-100" />
       </span>
@@ -271,10 +272,16 @@ export function FooterNewsletterGrid({
         </div>
         <nav
           aria-label={navLabel}
-          className="grid grid-cols-3 gap-5xl desktop:grid-cols-6"
+          className="flex flex-wrap gap-5xl"
         >
+          {/* Các cột rộng bằng nhau; cột có từ dài thì rộng thêm cho đủ từ đó. */}
           {COLUMNS.map((column) => (
-            <LinksColumn key={column.title} column={column} brand={brand} />
+            <LinksColumn
+              key={column.title}
+              column={column}
+              brand={brand}
+              className="flex-1 basis-1/4 desktop:basis-0"
+            />
           ))}
         </nav>
         <div

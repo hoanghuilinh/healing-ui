@@ -20,7 +20,7 @@ import { MessageCall } from "@/registry/healing/blocks/chat-01/components/messag
 import { MessageMediaGrid } from "@/registry/healing/blocks/chat-01/components/message-media-grid"
 import { PersonAvatar } from "@/registry/healing/blocks/chat-01/components/person-avatar"
 import { Sticker } from "@/registry/healing/blocks/chat-01/components/stickers"
-import { OWN_NAME } from "@/registry/healing/lib/inline-text"
+import { OWN_NAME, titleWhenCut } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 import { Attachment, Attachments } from "@/registry/healing/ui/attachment"
 import {
@@ -117,10 +117,14 @@ export function ThreadHeader({
             OWN_NAME,
             "rounded-xs text-md font-semibold text-primary outline-none"
           )}
+          onPointerEnter={titleWhenCut}
         >
           {name}
         </h3>
-        <p className="truncate text-sm text-tertiary">
+        <p
+          className="truncate text-sm text-tertiary"
+          onPointerEnter={titleWhenCut}
+        >
           {members
             ? listOf([...members.map(firstName), "you"])
             : online

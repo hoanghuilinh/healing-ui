@@ -203,12 +203,12 @@ export function TeamCollage({
         </div>
       </div>
       <div className="mx-auto w-full max-w-[1280px] px-2xl tablet:px-3xl">
-        <ul className="grid grid-cols-1 gap-4xl tablet:grid-cols-2 tablet:gap-5xl desktop:grid-cols-3 desktop:grid-rows-[repeat(5,360px)] desktop:gap-4xl">
+        <ul className="grid grid-cols-1 gap-4xl tablet:grid-cols-2 tablet:gap-5xl desktop:grid-cols-3 desktop:grid-rows-[repeat(5,minmax(360px,auto))] desktop:gap-4xl">
           {members.map((m) => (
             <li
               key={m.name}
               className={cn(
-                "relative aspect-[3/4] overflow-hidden desktop:aspect-auto",
+                "relative flex aspect-[3/4] flex-col justify-end overflow-clip desktop:aspect-auto",
                 m.area
               )}
             >
@@ -218,7 +218,7 @@ export function TeamCollage({
               />
               <div
                 data-theme="dark"
-                className="absolute inset-x-0 bottom-0 bg-(image:--gradient-overlay-shade) px-xl pt-8xl pb-xl tablet:px-2xl tablet:pt-10xl tablet:pb-2xl"
+                className="relative bg-(image:--gradient-overlay-shade) px-xl pt-8xl pb-xl tablet:px-2xl tablet:pt-10xl tablet:pb-2xl"
               >
                 <div className="flex flex-col gap-2xl rounded-xl bg-overlay-control px-2xl pt-3xl pb-4xl text-white ring-1 ring-(--color-border-overlay-card) backdrop-blur-lg ring-inset tablet:px-3xl">
                   <div className="flex flex-col gap-md">

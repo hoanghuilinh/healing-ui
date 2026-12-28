@@ -1,6 +1,7 @@
 import * as React from "react"
 
 import { asWritten, OWN_NAME } from "@/registry/healing/lib/inline-text"
+import { OneLine } from "@/registry/healing/lib/one-line"
 import { cn } from "@/registry/healing/lib/utils"
 import { CloseButton } from "@/registry/healing/ui/close-button"
 
@@ -67,9 +68,9 @@ function ContentLabel({
       )}
       <div className={cn("flex min-w-0 flex-1 flex-col", TEXT[size])}>
         <div className="flex min-w-0 items-center gap-xs">
-          <span data-slot="content-label-title" dir="auto" className={cn(OWN_NAME, "min-w-0 font-semibold text-primary")}>
+          <OneLine data-slot="content-label-title" dir="auto" className={cn(OWN_NAME, "min-w-0 font-semibold text-primary")}>
             {title}
-          </span>
+          </OneLine>
           {subtext != null && <span className="shrink-0 text-tertiary">{asWritten(subtext)}</span>}
           {badge}
         </div>

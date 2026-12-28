@@ -23,6 +23,22 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 - **Menu**, **Select**, **Combobox** có `modal`: nút mở có vùng bấm phủ cả thẻ (`after:absolute after:inset-0`) thì nhấn chỗ nào trên thẻ danh sách cũng mở và ở lại. Trước đây nhấn xa nút thì danh sách vừa hiện đã đóng, ở mọi trình duyệt. Gặp ở thẻ tài khoản của các block `sidebar-01` đến `sidebar-06`, `app-header-01`, `app-header-02`, `app-header-04`: bấm vào ảnh thì menu chớp rồi tắt.
 - **Message scroller** trên Chrome, Edge: khung chat nằm dở ở mép trên cửa sổ không còn đẩy cả trang đi vài trăm px khi tin bên trong đổi chiều cao, hay khi bấm nút đi tới đầu, tới một tin.
 - **Test đơn vị**: mọi component hiện được trong jsdom và happy-dom. Trước đây Tabs, Drawer, Calendar, Resizable, Message scroller và vài component khác dừng ngay với lỗi như "ResizeObserver is not defined". Cách thiết lập Vitest, Jest: trang Installation, mục Test đơn vị.
+- **Carousel** tự chạy (`autoPlay`): đang vuốt, hoặc ngón tay còn đặt trên khung, thì chưa chuyển hình. Nhấc tay thì chờ lại đủ một nhịp.
+- **Chữ bị cắt thì đọc được đủ**: nhãn một dòng của nút, tab, mục menu, ô chọn, tên tệp, việc trong lịch… hết chỗ thì rê chuột vào hiện cả câu; còn thấy hết thì không hiện gì. Người đọc tự giãn dòng, giãn chữ bằng tiện ích của trình duyệt (WCAG 1.4.12) cũng không mất chữ nào.
+  - Hàng bạn tự ghép: thêm `@healing/one-line`, xem trang [Accessibility](https://healing-ui.vercel.app/docs/accessibility#long-text).
+  - **Toast**: tiêu đề thông báo và câu của Snackbar dài hơn hai dòng nay hiện đủ. Trước đây phần sau bị cắt mà toast lại tự ẩn.
+  - **Alert** kiểu banner cỡ nhỏ, trên điện thoại: tiêu đề dài xuống dòng.
+- **Block** chịu được chữ dài gấp đôi chữ mẫu. Hơn một trăm block đổi; với chữ mẫu thì hình trên máy tính và điện thoại giữ nguyên.
+  - Phần có ảnh, thẻ có chữ đặt trên ảnh: cao thêm theo chữ. Trước đây chiều cao cố định nên dòng cuối (hoặc dòng đầu) bị cắt.
+  - Hàng nút, nhãn trong cột hẹp thì xuống dòng, không chui xuống dưới ảnh bên cạnh. Một nhãn dài không còn đẩy trang điện thoại rộng hơn màn hình.
+  - Màn rộng 1024 px (iPad ngang, laptop nhỏ): các phần hai cột chia chỗ đều hơn. Trước đây cột chữ của `not-found-10`, `pricing-04`, `pricing-08`, `blog-06`, `blog-20` chỉ còn khoảng 150 đến 230 px, ô tìm của `not-found-07` chạm vào ảnh, mũi tên của `hero-06` đè lên nút, thẻ thông báo của `hero-18` đè lên đoạn mô tả.
+  - Màn 768 px (máy tính bảng): ô email của `blog-06`, `blog-09` không còn chìa ra khỏi cột; tính năng của `pricing-02` xếp một cột nên không gãy chữ; ba thẻ của `metrics-10` xếp dọc, trước đây thẻ rộng thẻ hẹp.
+  - Cột link của `footer-01`, `footer-17`, `footer-18`: cột có từ dài thì rộng thêm, màn hẹp quá thì cột xuống hàng.
+- **Card** có `CardAction wrap`, **Chart card**: trên điện thoại, nhóm nút dài thì xuống dòng; ô chọn kỳ xuống dòng riêng khi không đủ chỗ cho tiêu đề.
+- **Event calendar** dạng danh sách (`agenda`): tên thứ dài thì cột ngày rộng thêm, các ngày vẫn thẳng hàng.
+- **Heatmap** dạng lịch, tiếng Việt: tên tháng viết gọn ("thg 10"), người đọc giãn chữ thì vẫn không chạm vào tháng bên cạnh.
+- **Tabs**: bật `scrollButtons` lúc trang đang chạy thì nút cuộn hiện ngay, hàng tab đứng ở tab đang chọn. Trước đây có khi thiếu nút, nhất là ở dự án bật React Compiler.
+- Block `data-table-05` ở dự án bật React Compiler: mỗi sản phẩm thêm vào có mã riêng, đúng thứ tự.
 
 ## 27/12/2026
 

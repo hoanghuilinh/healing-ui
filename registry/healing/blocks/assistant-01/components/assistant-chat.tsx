@@ -17,7 +17,7 @@ import {
   pickFiles,
   type Draft,
 } from "@/registry/healing/blocks/chat-01/components/picked-files"
-import { OWN_NAME } from "@/registry/healing/lib/inline-text"
+import { OWN_NAME, titleWhenCut } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
 import { SuggestionChip } from "@/registry/healing/ui/chip"
@@ -70,6 +70,7 @@ export function AssistantChat() {
                 OWN_NAME,
                 "min-w-0 flex-1 text-sm font-semibold text-primary"
               )}
+              onPointerEnter={titleWhenCut}
             >
               {first.prompt}
             </h1>

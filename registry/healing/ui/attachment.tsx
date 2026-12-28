@@ -9,7 +9,11 @@ import XmarkIcon from "@healing-icons/react/outline/xmark"
 
 import { isLinkElement } from "@/registry/healing/lib/element"
 import { localePercent } from "@/registry/healing/lib/digits"
-import { asWritten, OWN_NAME } from "@/registry/healing/lib/inline-text"
+import {
+  asWritten,
+  OWN_NAME,
+  titleWhenCut,
+} from "@/registry/healing/lib/inline-text"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonRoot } from "@/registry/healing/ui/button-root"
@@ -265,6 +269,7 @@ function Attachment({
             data-slot="attachment-name"
             dir="auto"
             className={cn(OWN_NAME, "text-sm font-medium text-primary")}
+            onPointerEnter={titleWhenCut}
           >
             {opener && !image ? (
               <Opener
@@ -386,6 +391,7 @@ function Opener({
       // Chữ đang hiện đã đúng là tên thì không cần thêm.
       "aria-label": label === children ? undefined : label,
       className: cn("cursor-pointer outline-none", className),
+      onPointerEnter: titleWhenCut,
       children,
     },
   })

@@ -9,6 +9,7 @@ import {
   asWritten,
   InlineText,
   ONE_LINE,
+  titleWhenCut,
 } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { smoothScroll } from "@/registry/healing/lib/media-query"
@@ -159,7 +160,7 @@ function TabsList({
   // Bật, tắt nút cuộn thì hàng tab dựng lại thành phần tử mới: trỏ lại ref của nơi dùng.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   React.useImperativeHandle(ref, () => own.current!, [scroll])
-  const edge = useRowEdges(own, horizontal, children)
+  const edge = useRowEdges(own, horizontal, children, scroll)
   const scrolls = horizontal && edge.overflow !== false
   const value = React.useMemo(() => ({ type, size, orientation, scrolls }), [type, size, orientation, scrolls])
   // Tab đang chọn khuất ngoài khung (mở trang ở tab cuối trên điện thoại, thu hẹp cửa sổ): cuộn hàng tới đó, không cuộn trang.
@@ -432,7 +433,7 @@ function TabsTrigger({ className, iconOnly, children, ...props }: TabsTriggerPro
   )
   if (props.disabled) cls = cn(withoutHover(cls), (line || filled) && NO_LINE_DISABLED)
   // Tab ngang không bao giờ hẹp lại (hàng dài thì cuộn), nên chỉ tab dọc cần dấu ba chấm.
-  const content = vertical ? <InlineText className={ONE_LINE}>{children}</InlineText> : asWritten(children)
+  const content = vertical ? <InlineText className={ONE_LINE} onPointerEnter={titleWhenCut}>{children}</InlineText> : asWritten(children)
 
   return (
     <TabsPrimitive.Tab

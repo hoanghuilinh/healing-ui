@@ -611,7 +611,7 @@ export function HeroCardMockup({
         aria-labelledby={headingId}
         data-slot="hero-card-mockup"
         className={cn(
-          "relative isolate overflow-hidden py-8xl desktop:grid desktop:h-[720px] desktop:grid-cols-2 desktop:py-0",
+          "relative isolate overflow-hidden py-8xl desktop:grid desktop:min-h-[720px] desktop:grid-cols-2 desktop:py-0",
           config.bg,
           className
         )}
@@ -619,7 +619,7 @@ export function HeroCardMockup({
       >
         <BackgroundPattern pattern={config.pattern} />
         <div className="flex px-2xl tablet:px-3xl desktop:justify-end desktop:px-0 desktop:pt-[128px] desktop:pb-10xl">
-          <div className="w-full desktop:w-[576px] desktop:px-3xl desktop:pe-[52px]">
+          <div className="w-full min-w-0 desktop:w-[576px] desktop:px-3xl desktop:pe-[52px]">
             {text}
           </div>
         </div>

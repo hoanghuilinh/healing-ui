@@ -57,7 +57,7 @@ export function CtaSplitImageColumns({
         </div>
         <div
           aria-hidden="true"
-          className="h-[280px] bg-tertiary desktop:h-[592px] desktop:w-[588px] desktop:shrink-0"
+          className="h-[280px] bg-tertiary desktop:h-[592px] desktop:w-[588px] desktop:min-w-0"
         />
       </div>
     </section>

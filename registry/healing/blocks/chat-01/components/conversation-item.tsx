@@ -5,6 +5,7 @@ import PhoneVolumeIcon from "@healing-icons/react/outline/phone-volume"
 
 import type { Preview } from "@/registry/healing/blocks/chat-01/components/conversations"
 import { OWN_NAME } from "@/registry/healing/lib/inline-text"
+import { OneLine } from "@/registry/healing/lib/one-line"
 import { cn } from "@/registry/healing/lib/utils"
 import { CountBadge } from "@/registry/healing/ui/count-badge"
 
@@ -75,7 +76,7 @@ export function ConversationItem({
       </span>
       <span aria-hidden className="flex min-w-0 flex-1 flex-col gap-xxs">
         <span className="flex items-center gap-md">
-          <span
+          <OneLine
             dir="auto"
             className={cn(
               OWN_NAME,
@@ -84,7 +85,7 @@ export function ConversationItem({
             )}
           >
             {name}
-          </span>
+          </OneLine>
           <span
             className={cn(
               "shrink-0 text-xs",
@@ -104,9 +105,9 @@ export function ConversationItem({
             )}
           >
             {icon}
-            <span dir="auto" className="truncate">
+            <OneLine dir="auto" className="truncate">
               {preview.text}
-            </span>
+            </OneLine>
           </span>
           {unread > 0 ? <CountBadge count={unread} /> : null}
         </span>

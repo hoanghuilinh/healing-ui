@@ -130,6 +130,7 @@ export function AccountCard({
   return (
     <div
       ref={card}
+      data-slot="account-card"
       className={cn(
         "relative flex items-center gap-md",
         !plain &&

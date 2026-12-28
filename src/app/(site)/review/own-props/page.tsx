@@ -181,6 +181,17 @@ const INSTALL_TWO = [
   { value: "yarn", label: "yarn", code: "yarn add two" },
 ]
 
+// Hằng số: trang vẽ lại thì hàng tab vẫn nhận đúng những phần tử cũ, như trong dự án bật React Compiler.
+const SECTIONS = Array.from({ length: 9 }, (_, i) => ({
+  value: `t${i + 1}`,
+  label: `Section ${i + 1}`,
+}))
+const SECTION_TABS = SECTIONS.map(({ value, label }) => (
+  <TabsTrigger key={value} value={value}>
+    {label}
+  </TabsTrigger>
+))
+
 function TabsCase() {
   const [scroll, setScroll] = React.useState(false)
   return (
@@ -190,19 +201,9 @@ function TabsCase() {
       </button>
       <Tabs ref={ref("tabs")} defaultValue="t1" className="w-full">
         <TabsList ref={ref("tabs-list")} scrollButtons={scroll}>
-          {Array.from({ length: 9 }, (_, i) => (
-            <TabsTrigger key={i} value={`t${i + 1}`}>
-              Section {i + 1}
-            </TabsTrigger>
-          ))}
+          {SECTION_TABS}
         </TabsList>
-        <TabsSelect
-          aria-label="Sections"
-          items={Array.from({ length: 9 }, (_, i) => ({
-            value: `t${i + 1}`,
-            label: `Section ${i + 1}`,
-          }))}
-        />
+        <TabsSelect aria-label="Sections" items={SECTIONS} />
         {Array.from({ length: 9 }, (_, i) => (
           <TabsContent key={i} value={`t${i + 1}`}>
             Panel {i + 1}

@@ -200,6 +200,10 @@ export default function InstallationPage() {
       >
         <ul className="flex list-disc flex-col gap-sm pl-3xl text-sm text-secondary">
           <li>
+            Class đang có tiền tố, ví dụ tw:flex: bỏ tiền tố trước. Healing UI
+            chưa chạy được với tiền tố, cài xong là build dừng.
+          </li>
+          <li>
             Hỏi ghi đè components.json: chọn y. Registry khác và alias của bạn
             được giữ lại.
           </li>
@@ -343,6 +347,13 @@ export default function InstallationPage() {
           setupFilesAfterEnv:
         </p>
         <CodeBlock code={JEST_SETUP} />
+      </Section>
+
+      <Section id="react-compiler" title="React Compiler">
+        <p className="text-sm text-secondary">
+          Dự án bật hay tắt React Compiler đều dùng được, không cần thiết lập gì
+          thêm. Cả bộ test hành vi đã chạy trên một bản website có bật.
+        </p>
       </Section>
 
       <Section

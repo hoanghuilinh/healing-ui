@@ -5,6 +5,7 @@ import CircleWarningIcon from "@healing-icons/react/outline/circle-warning"
 import XmarkIcon from "@healing-icons/react/outline/xmark"
 
 import { localeDigits } from "@/registry/healing/lib/digits"
+import { titleWhenCut } from "@/registry/healing/lib/inline-text"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonRoot } from "@/registry/healing/ui/button-root"
@@ -119,7 +120,7 @@ function Tag({
           {icon}
         </span>
       ) : null}
-      <span data-slot="tag-label" title={text} dir="auto" className={cn("min-w-0 truncate", s.maxW)}>
+      <span data-slot="tag-label" dir="auto" className={cn("min-w-0 truncate", s.maxW)} onPointerEnter={titleWhenCut}>
         {children}
       </span>
       {count != null ? (

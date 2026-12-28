@@ -141,7 +141,7 @@ function CardAction({ wrap = false, className, ...props }: CardActionProps) {
       data-slot="card-action"
       className={cn(
         "relative z-10 flex shrink-0 items-center gap-xl",
-        wrap && "max-tablet:order-last max-tablet:basis-full",
+        wrap && "max-tablet:order-last max-tablet:basis-full max-tablet:flex-wrap",
         className
       )}
       {...props}

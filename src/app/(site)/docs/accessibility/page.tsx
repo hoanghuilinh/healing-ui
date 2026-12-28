@@ -2,6 +2,7 @@ import Link from "next/link"
 
 import { CodeBlock, PropsTable, Section } from "@/components/DocSection"
 import { HighContrastDemo } from "@/components/HighContrastDemo"
+import { PackageCommand } from "@/components/PackageCommand"
 import { PageActions } from "@/components/PageActions"
 import { docMetadata } from "@/lib/page-metadata"
 
@@ -46,6 +47,10 @@ const BUILT_IN = [
     "Tên dài, bản dịch dài, từ không ngắt được vẫn nằm trong khung và không đè lên chữ bên cạnh.",
   ],
   [
+    "Tự giãn chữ",
+    "Người đọc giãn dòng, giãn chữ, giãn từ bằng tiện ích của trình duyệt (WCAG 1.4.12) thì không mất chữ nào.",
+  ],
+  [
     "Giảm chuyển động",
     "Người dùng bật giảm chuyển động thì component đổi trạng thái ngay, không trượt, không phóng.",
   ],
@@ -58,7 +63,7 @@ const BUILT_IN = [
 const LONG_TEXT = [
   [
     "Nút, tab, nhãn, huy hiệu",
-    "Một dòng, hết chỗ thì có dấu ba chấm. Nhiều nút chung một hàng thì chỉ nút dài hẹp lại, nút ngắn vẫn đọc đủ.",
+    "Một dòng, hết chỗ thì có dấu ba chấm, rê chuột vào thì đọc được đủ. Nhiều nút chung một hàng thì chỉ nút dài hẹp lại, nút ngắn vẫn đọc đủ.",
   ],
   [
     "Lựa chọn trong Select, Combobox, Menu",
@@ -193,11 +198,11 @@ import { ButtonUtility } from "@/components/ui/button-utility"
 
 const ROW = `import FolderIcon from "@healing-icons/react/outline/folder"
 import { Badge } from "@/components/ui/badge"
-import { InlineText, ONE_LINE } from "@/lib/inline-text"
+import { OneLine } from "@/lib/one-line"
 
 <a href="/projects/marketing" className="flex items-center gap-md">
   <FolderIcon className="size-5 shrink-0" />
-  <InlineText className={ONE_LINE}>Website marketing 2026</InlineText>
+  <OneLine className="truncate">Website marketing 2026</OneLine>
   <Badge>12</Badge>
 </a>`
 
@@ -276,12 +281,16 @@ export default function AccessibilityPage() {
         />
         <p className="text-sm text-secondary">
           Hàng flex bạn tự ghép: chữ đặt thẳng trong hàng thì không hẹp lại được
-          và không có dấu ba chấm. Bọc bằng <C>InlineText</C>: thêm{" "}
-          <C>ONE_LINE</C> thì một dòng có dấu ba chấm, bỏ đi thì chữ xuống dòng.
+          và không có dấu ba chấm. Bọc bằng <C>OneLine</C> kèm class{" "}
+          <C>truncate</C> thì có cả hai, và rê chuột đọc được đủ. Muốn chữ xuống
+          dòng thì bọc bằng thẻ <C>span</C> có class <C>min-w-0</C>.
         </p>
+        <PackageCommand command="shadcn@latest add @healing/one-line" />
         <CodeBlock code={ROW} />
         <p className="text-sm text-secondary">
-          Chữ bị cắt phải đọc được đủ ở chỗ khác, ví dụ trang chi tiết hoặc{" "}
+          Rê chuột không có trên điện thoại, và Badge, Status badge không có
+          phần này vì một trang thường có hàng trăm cái. Tên có thể dài thì cho
+          đọc đủ ở chỗ khác, ví dụ trang chi tiết hoặc{" "}
           <Link href="/docs/components/popover" className={LINK}>
             Popover
           </Link>

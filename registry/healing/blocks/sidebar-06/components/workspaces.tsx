@@ -4,7 +4,7 @@ import ChevronExpandYIcon from "@healing-icons/react/outline/chevron-expand-y"
 import PlusIcon from "@healing-icons/react/outline/plus"
 
 import { BrandLink } from "@/registry/healing/blocks/sidebar-01/components/brand-link"
-import { OWN_NAME } from "@/registry/healing/lib/inline-text"
+import { OWN_NAME, titleWhenCut } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 import {
   Avatar,
@@ -141,6 +141,7 @@ export function WorkspaceMenu({
             OWN_NAME,
             "min-w-0 flex-1 text-md font-semibold text-primary"
           )}
+          onPointerEnter={titleWhenCut}
         >
           {current.name}
         </span>

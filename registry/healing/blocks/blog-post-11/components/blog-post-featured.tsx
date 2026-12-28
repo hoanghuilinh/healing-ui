@@ -35,7 +35,7 @@ function TagList({
   return (
     <ul aria-label="Tags" className={cn("flex flex-wrap gap-md", className)}>
       {tags.map((t) => (
-        <li key={t.label} className="flex">
+        <li key={t.label} className="flex max-w-full">
           <Badge type="outline-pill" size="md" color={t.color}>
             {t.label}
           </Badge>
@@ -550,7 +550,7 @@ export function BlogPostFeatured({
     >
       <header className="py-8xl desktop:pb-10xl">
         <div className="mx-auto flex max-w-[1280px] flex-col gap-8xl px-2xl tablet:px-3xl desktop:flex-row desktop:items-center desktop:gap-5xl">
-          <div className="flex flex-col gap-5xl tablet:gap-7xl desktop:flex-1">
+          <div className="flex flex-col gap-5xl tablet:gap-7xl desktop:flex-1 desktop:basis-[696px]">
             <div className="flex flex-col gap-2xl tablet:gap-4xl">
               <div className="flex flex-col gap-2xl">
                 <BadgeGroup
@@ -582,7 +582,7 @@ export function BlogPostFeatured({
           </div>
           <div
             aria-hidden="true"
-            className="relative h-[400px] bg-tertiary desktop:h-[720px] desktop:w-[512px] desktop:shrink-0"
+            className="relative h-[400px] bg-tertiary desktop:h-[720px] desktop:w-[512px]"
           >
             <div className="pointer-events-none absolute inset-0 hidden desktop:block rtl:-scale-x-100">
               <svg

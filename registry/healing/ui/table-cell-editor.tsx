@@ -4,7 +4,7 @@ import * as React from "react"
 import { flushSync } from "react-dom"
 import CircleWarningIcon from "@healing-icons/react/outline/circle-warning"
 
-import { asWritten } from "@/registry/healing/lib/inline-text"
+import { asWritten, titleWhenCut } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import {
@@ -614,6 +614,7 @@ function TableCellInput({
             id={`${id}-description`}
             data-slot="table-cell-description"
             className="block truncate font-normal text-tertiary"
+            onPointerEnter={titleWhenCut}
           >
             {asWritten(description)}
           </span>
@@ -629,7 +630,11 @@ function TableCellInput({
         className={cn("font-medium", className)}
         {...props}
       >
-        {body(<span className="block truncate">{shown}</span>)}
+        {body(
+          <span className="block truncate" onPointerEnter={titleWhenCut}>
+            {shown}
+          </span>
+        )}
       </TableCell>
     )
 
@@ -714,6 +719,7 @@ function TableCellInput({
             data-cell-input=""
             aria-describedby={description ? `${id}-description` : undefined}
             className="block w-full cursor-text truncate"
+            onPointerEnter={titleWhenCut}
             onClick={() => start("end")}
             onKeyDown={(event) => {
               if (event.ctrlKey || event.metaKey || event.altKey) return

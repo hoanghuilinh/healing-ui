@@ -64,7 +64,7 @@ export function TeamCollageSplit({
               {description}
             </p>
           </div>
-          <div className="flex w-full flex-col-reverse gap-xl tablet:w-auto tablet:flex-row">
+          <div className="flex w-full flex-col-reverse gap-xl tablet:w-auto tablet:flex-row tablet:flex-wrap">
             <Button
               size="xl"
               hierarchy="secondary"

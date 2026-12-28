@@ -81,7 +81,7 @@ export function CtaScreen({
             {primaryAction}
           </div>
         </div>
-        <div className="flex justify-center desktop:h-[512px] desktop:w-[588px] desktop:justify-start">
+        <div className="flex justify-center desktop:h-[512px] desktop:w-[588px] desktop:min-w-0 desktop:justify-start">
           <ScreenMockup
             screen={screen}
             className="w-[343px] [--mockup-scale:calc(343/1216)] desktop:w-[1024px] desktop:[--mockup-scale:calc(1024/1216)]"

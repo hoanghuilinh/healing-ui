@@ -124,7 +124,7 @@ export function FeaturesAlternatingActions({
                   </p>
                 </div>
               </div>
-              <div className="flex gap-xl">
+              <div className="flex flex-wrap gap-xl">
                 <Button
                   size="xl"
                   hierarchy="secondary"

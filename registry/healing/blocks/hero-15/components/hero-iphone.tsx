@@ -249,14 +249,14 @@ function Media({ type }: { type: HeroIphoneType }) {
   switch (type) {
     case "iphone-mockup-01":
       return (
-        <div className="relative -mx-2xl h-[360px] overflow-hidden tablet:-mx-3xl desktop:mx-0 desktop:h-[640px] desktop:w-[512px] desktop:shrink-0 desktop:overflow-visible">
-          <Blob className="start-[calc(50%-220px)] top-[94px] h-[380px] w-[440px] desktop:-start-[10px] desktop:top-[80px] desktop:h-[480px] desktop:w-[532px]" />
-          <Phone className="absolute top-px left-1/2 -translate-x-1/2 desktop:start-[99px] desktop:top-0 desktop:translate-x-0" />
+        <div className="relative -mx-2xl h-[360px] overflow-hidden tablet:-mx-3xl desktop:mx-0 desktop:h-[640px] desktop:w-[512px] desktop:min-w-0 desktop:overflow-visible">
+          <Blob className="start-[calc(50%-220px)] top-[94px] h-[380px] w-[440px] desktop:start-[calc(50%-266px)] desktop:top-[80px] desktop:h-[480px] desktop:w-[532px]" />
+          <Phone className="absolute top-px left-1/2 -translate-x-1/2 desktop:start-[calc(50%-157px)] desktop:top-0 desktop:translate-x-0" />
         </div>
       )
     case "iphone-mockup-02":
       return (
-        <div className="relative -mx-2xl h-[360px] overflow-hidden tablet:-mx-3xl desktop:mx-0 desktop:h-[568px] desktop:w-[588px] desktop:shrink-0 desktop:overflow-visible">
+        <div className="relative -mx-2xl h-[360px] overflow-hidden tablet:-mx-3xl desktop:mx-0 desktop:h-[568px] desktop:min-w-0 desktop:flex-1 desktop:overflow-visible">
           <Blob className="start-[calc(50%-210px)] top-[94px] h-[380px] w-[420px] desktop:hidden" />
           <ScreenPlain className="absolute start-[96px] top-0 hidden w-[768px] [--mockup-scale:0.64] desktop:block" />
           <Phone className="absolute top-px left-1/2 -translate-x-1/2 desktop:start-0 desktop:top-[72px] desktop:w-[244px] desktop:translate-x-0" />
@@ -264,19 +264,19 @@ function Media({ type }: { type: HeroIphoneType }) {
       )
     case "iphone-mockup-03":
       return (
-        <div className="relative -mx-2xl h-[360px] overflow-hidden tablet:-mx-3xl desktop:mx-0 desktop:h-[512px] desktop:w-[604px] desktop:shrink-0 desktop:overflow-visible">
+        <div className="relative -mx-2xl h-[360px] overflow-hidden tablet:-mx-3xl desktop:mx-0 desktop:h-[512px] desktop:min-w-0 desktop:flex-1 desktop:overflow-visible">
           <ScreenMockup className="absolute start-[64px] top-0 hidden w-[1024px] [--mockup-scale:calc(1024/1216)] desktop:block" />
           <PhoneScreen className="absolute top-px left-1/2 -translate-x-1/2 desktop:start-0 desktop:top-[104px] desktop:translate-x-0" />
         </div>
       )
     default:
       return (
-        <div className="relative -mx-2xl h-[416px] overflow-hidden tablet:-mx-3xl desktop:mx-0 desktop:h-[640px] desktop:w-[512px] desktop:shrink-0 desktop:overflow-visible">
+        <div className="relative -mx-2xl h-[416px] overflow-hidden tablet:-mx-3xl desktop:mx-0 desktop:h-[640px] desktop:w-[512px] desktop:min-w-0 desktop:overflow-visible">
           <div
             aria-hidden
             className="absolute start-[calc(50%-249px)] top-[80px] h-[376px] w-[498px] rounded-t-[320px] bg-tertiary desktop:inset-0 desktop:h-auto desktop:w-auto desktop:rounded-b-[24px]"
           />
-          <div className="absolute top-0 left-1/2 h-[480px] w-[393px] -translate-x-1/2 overflow-hidden desktop:start-[98px] desktop:top-[80px] desktop:h-[560px] desktop:w-[316px] desktop:translate-x-0">
+          <div className="absolute top-0 left-1/2 h-[480px] w-[393px] -translate-x-1/2 overflow-hidden desktop:start-[calc(50%-158px)] desktop:top-[80px] desktop:h-[560px] desktop:w-[316px] desktop:translate-x-0">
             <Phone className="absolute top-0 left-1/2 -translate-x-1/2 desktop:start-px desktop:translate-x-0" />
           </div>
           <NotificationQueue className="absolute -start-[96px] top-[328px] hidden desktop:flex" />
@@ -322,10 +322,10 @@ export function HeroIphone({
           className={cn(
             "relative z-10 flex min-w-0 flex-col gap-5xl desktop:flex-1 desktop:gap-7xl",
             {
-              "iphone-mockup-01": "desktop:max-w-[664px]",
+              "iphone-mockup-01": "desktop:max-w-[664px] desktop:basis-[664px]",
               "iphone-mockup-02": "desktop:max-w-[588px]",
               "iphone-mockup-03": "desktop:max-w-[604px]",
-              "iphone-mockup-04": "desktop:max-w-[696px]",
+              "iphone-mockup-04": "desktop:max-w-[696px] desktop:basis-[696px]",
             }[type]
           )}
         >

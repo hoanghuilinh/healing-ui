@@ -308,7 +308,7 @@ function AlertText({ className, ...props }: React.ComponentProps<"div">) {
         // banner: mobile tiêu đề trên mô tả cách 2; desktop một dòng, ngăn bằng ∙ (trình đọc bỏ qua dấu này).
         layout === "banner" &&
           "min-w-0 gap-xxs tablet:flex-row tablet:items-center tablet:gap-md tablet:[&>[data-slot=alert-description]]:before:me-md tablet:[&>[data-slot=alert-description]]:before:content-['∙'_/_'']",
-        layout === "banner" && size === "sm" && "max-tablet:[&>[data-slot=alert-description]]:hidden max-tablet:[&>[data-slot=alert-title]]:truncate",
+        layout === "banner" && size === "sm" && "max-tablet:[&>[data-slot=alert-description]]:hidden",
         className
       )}
       {...props}

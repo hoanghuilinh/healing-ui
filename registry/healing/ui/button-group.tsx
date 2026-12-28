@@ -8,6 +8,7 @@ import {
   InlineText,
   ONE_LINE,
   SHARE_ROW,
+  titleWhenCut,
 } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonRoot, type ButtonRootProps } from "@/registry/healing/ui/button-root"
@@ -123,7 +124,7 @@ function ButtonGroupItem({ className, pressed, iconOnly, children, ...props }: B
         data-slot="button-group-item-content"
         className="inline-flex min-w-0 items-center gap-sm has-data-[slot=dot]:gap-md"
       >
-        <InlineText className={ONE_LINE}>{children}</InlineText>
+        <InlineText className={ONE_LINE} onPointerEnter={titleWhenCut}>{children}</InlineText>
       </span>
     </ButtonRoot>
   )

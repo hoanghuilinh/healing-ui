@@ -61,6 +61,255 @@ export const cutText = (page: Page, root = "body") =>
     return cut
   }, root)
 
+/** Người đọc tự giãn chữ bằng tiện ích của trình duyệt, đúng các số của WCAG 1.4.12 (Text spacing). */
+export const TEXT_SPACING = `
+  *, ::before, ::after {
+    line-height: 1.5 !important;
+    letter-spacing: 0.12em !important;
+    word-spacing: 0.16em !important;
+  }
+  p { margin-bottom: 2em !important; }
+`
+
+/**
+ * Mọi chữ trong trang dài gấp đôi, như khi thay chữ mẫu bằng chữ thật hay dịch sang tiếng khác. Trả về hàm đưa chữ về như cũ. Hình
+ * minh hoạ, mã, phím tắt, chữ cái đầu của tên trong Avatar giữ nguyên.
+ */
+export async function doubleText(page: Page) {
+  const nodes = await page.evaluateHandle(() => {
+    const walker = document.createTreeWalker(
+      document.body,
+      NodeFilter.SHOW_TEXT
+    )
+    const nodes = new Map<Text, string>()
+    while (walker.nextNode()) {
+      const node = walker.currentNode as Text
+      const text = node.data.trim()
+      if (
+        /\p{L}{2}/u.test(text) &&
+        !node.parentElement?.closest(
+          "script, style, svg, pre, code, kbd, [aria-hidden=true], [data-slot=avatar]"
+        )
+      )
+        nodes.set(node, node.data)
+    }
+    for (const [node, text] of nodes)
+      node.data = text.replace(text.trim(), (word) => `${word} ${word}`)
+    return nodes
+  })
+  return async () => {
+    await nodes.evaluate((nodes) => {
+      for (const [node, text] of nodes) node.data = text
+    })
+    await nodes.dispose()
+  }
+}
+
+/**
+ * Chữ bị khung cắt mất nét trên hoặc dưới (nút cao cố định, dòng chữ cao thêm), và chữ đè lên chữ khác. Thanh dính (sticky, fixed)
+ * nằm trên nội dung cuộn bên dưới thì không tính. `except`: phần tử cố ý như vậy, kèm mọi thứ bên trong.
+ */
+export const hiddenText = (page: Page, except = "") =>
+  page.evaluate((except) => {
+    type Line = { l: number; r: number; t: number; b: number }
+    const real = (q: Line) => q.r - q.l > 2 && q.b - q.t > 2
+    const cross = (a: Line, b: Line): Line => ({
+      l: Math.max(a.l, b.l),
+      r: Math.min(a.r, b.r),
+      t: Math.max(a.t, b.t),
+      b: Math.min(a.b, b.b),
+    })
+    const skip = `script, style, noscript, svg, [inert], [hidden]${except && `, ${except}`}`
+    const bad: string[] = []
+    const lines: (Line & { text: string; id: number; bar?: Element })[] = []
+    const walker = document.createTreeWalker(
+      document.body,
+      NodeFilter.SHOW_TEXT
+    )
+    for (let id = 0; walker.nextNode(); id++) {
+      const node = walker.currentNode as Text
+      const el = node.parentElement
+      if (
+        !node.data.trim() ||
+        !el ||
+        el.closest(skip) ||
+        !el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })
+      )
+        continue
+      const text = `"${node.data.trim().slice(0, 30)}"`
+      const range = document.createRange()
+      range.selectNodeContents(node)
+      // Nét chữ cao khoảng 0,85 cỡ chữ quanh giữa dòng; phần còn lại của dòng là khoảng trống, bị cắt cũng không mất gì.
+      const size = parseFloat(getComputedStyle(el).fontSize)
+      let seen: Line[] = [...range.getClientRects()]
+        .filter((q) => q.width > 0.5)
+        .map((q) => {
+          const middle = (q.top + q.bottom) / 2
+          return {
+            l: q.left,
+            r: q.right,
+            t: middle - size * 0.45,
+            b: middle + size * 0.4,
+          }
+        })
+      let scrolls = false
+      let bar: Element | undefined
+      for (
+        let box: HTMLElement | null = el;
+        box && box !== document.body;
+        box = box.parentElement
+      ) {
+        const style = getComputedStyle(box)
+        if (/sticky|fixed/.test(style.position)) bar ??= box
+        if (style.overflowX === "visible" && style.overflowY === "visible")
+          continue
+        const { left, right, top, bottom, width, height } =
+          box.getBoundingClientRect()
+        // Chữ chỉ dành cho trình đọc màn hình (sr-only) nằm trong khung 1 px.
+        if (width <= 2 || height <= 2) seen = []
+        scrolls ||= /auto|scroll/.test(style.overflowX + style.overflowY)
+        const past = Math.max(
+          ...seen.map((q) => Math.max(q.b - bottom, top - q.t))
+        )
+        if (
+          past > 1 &&
+          !scrolls &&
+          style.overflowY !== "visible" &&
+          style.webkitLineClamp === "none"
+        )
+          bad.push(`${text} bị xén ${Math.round(past)} px`)
+        const frame = { l: left, r: right, t: top, b: bottom }
+        seen = seen.map((q) => cross(q, frame)).filter(real)
+      }
+      lines.push(...seen.map((q) => ({ ...q, text, id, bar })))
+    }
+    lines.sort((a, b) => a.t - b.t)
+    lines.forEach((a, i) => {
+      for (let j = i + 1; j < lines.length && lines[j].t < a.b; j++) {
+        const b = lines[j]
+        if (a.id !== b.id && a.bar === b.bar && real(cross(a, b)))
+          bad.push(`${a.text} đè lên ${b.text}`)
+      }
+    })
+    return [...new Set(bad)]
+  }, except)
+
+/**
+ * Chữ, nút chìa ra ngoài ô chứa nó: hàng nút không chịu xuống dòng, nhãn dài hơn cột. Không bị cắt, chưa chắc đè lên chữ khác, nhưng
+ * lấn sang phần bên cạnh hoặc chui xuống dưới nó. Ô kéo ra mép bằng lề âm, hàng cuộn ngang, chữ đặt tuyệt đối thì không tính, chìa
+ * tới 4 px (khoảng cách nhỏ nhất giữa hai phần) cũng không.
+ */
+export const stickingOut = (page: Page, except = "") =>
+  page.evaluate((except) => {
+    // Chữ gõ trong textarea do trình duyệt tự vẽ: Range chỉ trả về một điểm ở góc trang.
+    const skip = `script, style, noscript, svg, textarea, [inert], [hidden]${except && `, ${except}`}`
+    // Chữ đang gấp đôi thì gọi tên bằng một nửa, để so được với lúc chưa đổi.
+    const named = (text: string) => {
+      const half = text.slice(0, (text.length - 1) / 2)
+      return (text === `${half} ${half}` ? half : text).slice(0, 40)
+    }
+    const bad: string[] = []
+    const walker = document.createTreeWalker(
+      document.body,
+      NodeFilter.SHOW_TEXT
+    )
+    while (walker.nextNode()) {
+      const node = walker.currentNode as Text
+      const el = node.parentElement
+      if (
+        !node.data.trim() ||
+        !el ||
+        el.closest(skip) ||
+        !el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })
+      )
+        continue
+      const range = document.createRange()
+      range.selectNodeContents(node)
+      let { left, right } = range.getBoundingClientRect()
+      let out = 0
+      let inside = true
+      for (
+        let box: HTMLElement | null = el;
+        box && box !== document.body;
+        box = box.parentElement
+      ) {
+        const style = getComputedStyle(box)
+        if (/^(inline|contents)$/.test(style.display)) continue
+        const frame = box.getBoundingClientRect()
+        // Chữ chỉ dành cho trình đọc màn hình (1 px), hoặc cuộn ngang tới đọc được.
+        if (
+          frame.width <= 2 ||
+          frame.height <= 2 ||
+          (/auto|scroll/.test(style.overflowX) &&
+            box.scrollWidth > box.clientWidth + 1)
+        ) {
+          out = 0
+          break
+        }
+        if (out || !inside) continue
+        if (style.overflowX === "visible") {
+          const past = Math.max(right - frame.right, frame.left - left)
+          if (past > 4) out = past
+          left = frame.left - Math.min(0, parseFloat(style.marginLeft))
+          right = frame.right + Math.min(0, parseFloat(style.marginRight))
+        } else {
+          // Khung cắt: chỉ phần còn thấy mới chìa ra được.
+          left = Math.max(left, frame.left)
+          right = Math.min(right, frame.right)
+        }
+        if (/absolute|fixed/.test(style.position)) inside = false
+      }
+      if (out)
+        bad.push(
+          `"${named(node.data.trim())}" chìa ra ngoài ô chứa nó ${Math.round(out)} px`
+        )
+    }
+    return bad
+  }, except)
+
+/**
+ * Chữ có dấu ba chấm mà rê chuột vào cũng không đọc được đủ. `except`: phần tử có cách đọc khác. Đoạn trích nhiều dòng (line-clamp) nằm
+ * trong mục có link thì trang đích có đủ chữ, WCAG tính là đọc được. Rê bằng sự kiện `pointerover`, React hiểu là con trỏ vừa vào từ
+ * ngoài trang.
+ */
+export const unreadable = (page: Page, root = "body", except = "") =>
+  page.evaluate(
+    ([root, except]) => {
+      const flat = (text: string) => text.replace(/\s+/g, " ").trim()
+      const bad: string[] = []
+      for (const el of document.querySelectorAll<HTMLElement>(`${root} *`)) {
+        const style = getComputedStyle(el)
+        const linked =
+          el.closest("a[href]") ??
+          el.closest("article, li")?.querySelector("a[href]")
+        const cut =
+          (style.textOverflow === "ellipsis" &&
+            style.overflowX !== "visible" &&
+            el.scrollWidth > el.clientWidth) ||
+          (style.webkitLineClamp !== "none" &&
+            el.scrollHeight - el.clientHeight > 8 &&
+            !linked)
+        if (
+          !cut ||
+          !flat(el.innerText) ||
+          !el.checkVisibility({
+            checkOpacity: true,
+            checkVisibilityCSS: true,
+          }) ||
+          (except && el.closest(except))
+        )
+          continue
+        el.dispatchEvent(new PointerEvent("pointerover", { bubbles: true }))
+        const told = el.closest<HTMLElement>("[title]")
+        if (!flat(told?.title ?? "").includes(flat(el.innerText)))
+          bad.push(`"${flat(el.innerText).slice(0, 40)}"`)
+        told?.dispatchEvent(new PointerEvent("pointerleave"))
+      }
+      return bad
+    },
+    [root, except] as const
+  )
+
 /**
  * Từ bị bẻ đôi vì ô hẹp hơn chính từ đó ("100 / %", "Warpspee / d"): tắt việc bẻ từ thì số dòng của chữ đổi. Bộ token cho
  * bẻ từ dài để chữ không tràn, nên ô cố định hơi hẹp thành lỗi nhìn thấy được.

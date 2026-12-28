@@ -11,7 +11,7 @@ import PlusIcon from "@healing-icons/react/outline/plus"
 
 import { DEFAULT_COLOR, normalizeHex } from "@/registry/healing/lib/color"
 import { FieldOwner, FieldPart, leftByClosing, useFieldDisabled, useFieldGroup } from "@/registry/healing/lib/field-scope"
-import { asWritten } from "@/registry/healing/lib/inline-text"
+import { asWritten, titleWhenCut } from "@/registry/healing/lib/inline-text"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { usePortalDir } from "@/registry/healing/lib/rtl"
 import { cn } from "@/registry/healing/lib/utils"
@@ -95,6 +95,7 @@ function InlineField({ label, size = "xs", disabled: disabledProp, className, on
           htmlFor={controlId}
           data-slot="inline-field-label"
           className="min-w-0 truncate text-tertiary"
+          onPointerEnter={titleWhenCut}
         >
           {asWritten(label)}
         </label>
@@ -201,7 +202,7 @@ function InlineFieldSelectTrigger({ className, placeholder, ...props }: Omit<Sel
       )}
       {...props}
     >
-      <SelectPrimitive.Value id={valueId} placeholder={placeholder} className="truncate text-end data-placeholder:text-placeholder" />
+      <SelectPrimitive.Value id={valueId} placeholder={placeholder} className="truncate text-end data-placeholder:text-placeholder" onPointerEnter={titleWhenCut} />
       <ChevronDownIcon aria-hidden="true" className="size-4 shrink-0 text-fg-quaternary" />
     </SelectPrimitive.Trigger>
   )

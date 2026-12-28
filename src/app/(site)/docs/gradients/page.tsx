@@ -57,7 +57,7 @@ function OverlaySwatch({ token }: { token: GradientToken }) {
         {sample}
       </div>
       <div className="flex min-w-0 flex-col">
-        <code className="truncate font-mono text-xs text-primary">
+        <code className="font-mono text-xs wrap-anywhere text-primary">
           {token.cssVar}
         </code>
         <span className="text-xs text-tertiary">{token.figma}</span>
@@ -81,7 +81,7 @@ function Swatch({ token }: { token: GradientToken }) {
         style={{ backgroundImage: `var(${token.cssVar})` }}
       />
       <div className="flex min-w-0 flex-col">
-        <code className="truncate font-mono text-xs text-primary">
+        <code className="font-mono text-xs wrap-anywhere text-primary">
           {token.cssVar}
         </code>
         <span className="text-xs text-tertiary">{token.figma}</span>

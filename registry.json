@@ -431,6 +431,20 @@
       ]
     },
     {
+      "name": "one-line",
+      "type": "registry:lib",
+      "title": "One line",
+      "description": "Chữ một dòng ở component chạy được trên máy chủ: khung hẹp cắt mất phần cuối thì rê chuột vào đọc được đủ. Bar list, Metric, Content label dùng.",
+      "registryDependencies": ["@healing/inline-text"],
+      "docs": "Docs: https://healing-ui.vercel.app/docs/accessibility#long-text",
+      "files": [
+        {
+          "path": "registry/healing/lib/one-line.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "element",
       "type": "registry:lib",
       "title": "Element",
@@ -1564,7 +1578,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/labels",
-        "@healing/inline-text"
+        "@healing/inline-text",
+        "@healing/one-line"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/metric",
       "files": [
@@ -2532,7 +2547,8 @@
         "@healing/tokens",
         "@healing/inline-text",
         "@healing/button",
-        "@healing/chart-text"
+        "@healing/chart-text",
+        "@healing/one-line"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/bar-list",
       "files": [
@@ -3260,7 +3276,8 @@
         "@healing/skip-link",
         "@healing/tab-bar",
         "@healing/inline-text",
-        "@healing/digits"
+        "@healing/digits",
+        "@healing/one-line"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/dashboard#dashboard-02",
       "files": [
@@ -4116,7 +4133,8 @@
         "@healing/close-button",
         "@healing/dot",
         "@healing/link",
-        "@healing/inline-text"
+        "@healing/inline-text",
+        "@healing/one-line"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/sidebar-card#sidebar-card-05",
       "files": [
@@ -8130,7 +8148,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/close-button",
-        "@healing/inline-text"
+        "@healing/inline-text",
+        "@healing/one-line"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/content-label",
       "files": [
@@ -8418,7 +8437,8 @@
         "@healing/tokens",
         "@healing/labels",
         "@healing/button",
-        "@healing/digits"
+        "@healing/digits",
+        "@healing/inline-text"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/tag",
       "files": [
@@ -16519,7 +16539,8 @@
         "@healing/toast",
         "@healing/toolbar",
         "@healing/tab-stops",
-        "@healing/digits"
+        "@healing/digits",
+        "@healing/one-line"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/data-table#data-table-01",
       "files": [
@@ -16664,7 +16685,8 @@
         "@healing/table",
         "@healing/toast",
         "@healing/toolbar",
-        "@healing/digits"
+        "@healing/digits",
+        "@healing/one-line"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/data-table#data-table-02",
       "files": [
@@ -16825,7 +16847,8 @@
         "@healing/skeleton",
         "@healing/table",
         "@healing/toast",
-        "@healing/digits"
+        "@healing/digits",
+        "@healing/one-line"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/data-table#data-table-03",
       "files": [
@@ -16976,7 +16999,8 @@
         "@healing/table",
         "@healing/toast",
         "@healing/toolbar",
-        "@healing/digits"
+        "@healing/digits",
+        "@healing/one-line"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/data-table#data-table-04",
       "files": [
@@ -17129,7 +17153,8 @@
         "@healing/table-cell-editor",
         "@healing/toast",
         "@healing/tooltip",
-        "@healing/digits"
+        "@healing/digits",
+        "@healing/one-line"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/data-table#data-table-05",
       "files": [
@@ -17378,7 +17403,8 @@
         "@healing/category-bar",
         "@healing/menu",
         "@healing/metric",
-        "@healing/skeleton"
+        "@healing/skeleton",
+        "@healing/one-line"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/metric-card#metric-card-06",
       "files": [
@@ -17494,7 +17520,8 @@
         "@healing/metric",
         "@healing/progress",
         "@healing/skeleton",
-        "@healing/spark-chart"
+        "@healing/spark-chart",
+        "@healing/one-line"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/metric-card#metric-card-09",
       "files": [
@@ -17937,7 +17964,8 @@
         "@healing/link",
         "@healing/select",
         "@healing/table",
-        "@healing/digits"
+        "@healing/digits",
+        "@healing/one-line"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/filter-bar#filter-bar-05",
       "files": [
@@ -18353,7 +18381,8 @@
         "@healing/message-scroller",
         "@healing/popover",
         "@healing/tab-stops",
-        "@healing/inline-text"
+        "@healing/inline-text",
+        "@healing/one-line"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/chat#chat-01",
       "files": [

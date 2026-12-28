@@ -187,7 +187,7 @@ export function HeroColorCard({
             "relative overflow-hidden bg-brand-section px-2xl pt-8xl pb-10xl tablet:px-3xl desktop:rounded-4xl desktop:forced-colors:border",
             centered
               ? "desktop:px-5xl desktop:pt-10xl desktop:pb-[192px]"
-              : "desktop:flex desktop:h-[640px] desktop:items-center desktop:px-5xl desktop:py-0",
+              : "desktop:flex desktop:min-h-[640px] desktop:items-center desktop:px-5xl desktop:py-0",
             type === "color-card-02" && "desktop:gap-5xl",
             type === "color-card-04" && "desktop:gap-8xl"
           )}
@@ -196,7 +196,7 @@ export function HeroColorCard({
             className={cn(
               centered
                 ? "mx-auto desktop:max-w-[768px]"
-                : "desktop:shrink-0 desktop:ps-5xl",
+                : "desktop:shrink-0 desktop:py-5xl desktop:ps-5xl",
               type === "color-card-02" && "desktop:w-[572px]",
               type === "color-card-04" && "desktop:w-[520px]"
             )}
@@ -204,7 +204,7 @@ export function HeroColorCard({
             {text}
           </div>
           {!centered ? (
-            <div className="relative hidden h-full flex-1 desktop:block">
+            <div className="relative hidden flex-1 self-stretch desktop:block">
               <div
                 className={cn(
                   "absolute start-0",

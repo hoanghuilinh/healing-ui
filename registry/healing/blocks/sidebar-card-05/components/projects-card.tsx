@@ -3,6 +3,7 @@ import ChevronRightIcon from "@healing-icons/react/outline/chevron-right"
 
 import { FeaturedCard } from "@/registry/healing/blocks/sidebar-card-01/components/featured-card"
 import { OWN_NAME } from "@/registry/healing/lib/inline-text"
+import { OneLine } from "@/registry/healing/lib/one-line"
 import { cn } from "@/registry/healing/lib/utils"
 import { Dot } from "@/registry/healing/ui/dot"
 import { Link } from "@/registry/healing/ui/link"
@@ -26,9 +27,9 @@ export function ProjectsCard() {
               className="group/project relative flex items-center gap-md rounded-xs text-sm font-medium text-tertiary outline-none before:absolute before:inset-x-0 before:-inset-y-xs hover:text-tertiary-hover focus-visible:shadow-focus-ring"
             >
               <Dot color={project.color} />
-              <span dir="auto" className={cn(OWN_NAME, "min-w-0 flex-1")}>
+              <OneLine dir="auto" className={cn(OWN_NAME, "min-w-0 flex-1")}>
                 {project.name}
-              </span>
+              </OneLine>
               <ChevronRightIcon
                 aria-hidden
                 className="size-4 shrink-0 text-fg-quaternary group-hover/project:text-fg-quaternary-hover rtl:-scale-x-100"

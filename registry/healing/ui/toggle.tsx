@@ -3,7 +3,7 @@
 import * as React from "react"
 import { Toggle as TogglePrimitive } from "@base-ui/react/toggle"
 
-import { asWritten, ONE_LINE } from "@/registry/healing/lib/inline-text"
+import { asWritten, ONE_LINE, titleWhenCut } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonRoot } from "@/registry/healing/ui/button-root"
 import { buttonVariants } from "@/registry/healing/ui/button-variants"
@@ -109,7 +109,7 @@ function Toggle(props: ToggleProps) {
               {iconLeading}
             </span>
           ) : null}
-          <span className={cn(ONE_LINE, "px-xxs")}>{asWritten(children)}</span>
+          <span className={cn(ONE_LINE, "px-xxs")} onPointerEnter={titleWhenCut}>{asWritten(children)}</span>
           {iconTrailing ? (
             <span data-slot="toggle-icon" className="inline-flex" aria-hidden="true">
               {iconTrailing}

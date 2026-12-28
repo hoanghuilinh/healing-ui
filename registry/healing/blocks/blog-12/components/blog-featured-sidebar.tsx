@@ -239,8 +239,8 @@ function BlogPostCard({ post }: { post: BlogPost }) {
       <div aria-hidden="true" className="h-[240px] w-full bg-tertiary inset-ring inset-ring-(--color-border-secondary) tablet:aspect-[3/2] tablet:h-auto" />
       <div className="flex flex-col gap-3xl">
         <div className="flex flex-col gap-xl">
-          <p className="inline-flex h-7 w-fit items-center gap-md rounded-full bg-utility-brand-50 py-xs pe-xl ps-xs text-xs font-medium text-utility-brand-700 inset-ring inset-ring-utility-brand-200">
-            <Badge type="outline-pill" size="sm" color="brand">
+          <p className="inline-flex h-7 w-fit max-w-full items-center gap-md rounded-full bg-utility-brand-50 py-xs pe-xl ps-xs text-xs font-medium whitespace-nowrap text-utility-brand-700 inset-ring inset-ring-utility-brand-200">
+            <Badge type="outline-pill" size="sm" color="brand" className="min-w-0 shrink">
               {post.category}
             </Badge>
             <span className="sr-only">, </span>

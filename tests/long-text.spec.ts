@@ -57,6 +57,70 @@ for (const [path, width, least, texts] of PAGES) {
   })
 }
 
+// content-label chạy được trên máy chủ nên gắn sự kiện theo cách khác (lib/one-line).
+for (const name of ["button", "content-label"])
+  test(`nhãn bị cắt thì rê chuột vào đọc được đủ: ${name}`, async ({
+    page,
+  }) => {
+    const sentence = "Xuất báo cáo doanh thu theo khu vực và tháng"
+    await open(page, "/review/long-text", 1360)
+    const frame = page.locator(`[data-case="sentence/${name}"] [data-frame]`)
+    const label = frame.getByText(sentence).first()
+    const told = frame.locator("[title]")
+    await label.hover()
+    await expect(told).toHaveAttribute("title", sentence)
+    // Chữ còn đổi được, nên chuột rời đi là gỡ.
+    await page.mouse.move(0, 0)
+    await expect(told).toHaveCount(0)
+    // Khung rộng ra, chữ thấy hết: không nhắc lại lần nữa.
+    await frame.evaluate((el) => (el.style.width = "600px"))
+    await label.hover()
+    await expect(told).toHaveCount(0)
+    // Nơi dùng đã đặt title riêng thì giữ nguyên.
+    await page.mouse.move(0, 0)
+    await frame.evaluate((el) => {
+      el.style.width = ""
+      el.setAttribute("title", "Báo cáo")
+    })
+    await label.hover()
+    await expect(told).toHaveCount(0)
+    await page.mouse.move(0, 0)
+    await expect(frame).toHaveAttribute("title", "Báo cáo")
+  })
+
+test("thông báo tự ẩn, banner nhỏ trên điện thoại: câu dài mấy cũng hiện đủ", async ({
+  page,
+}) => {
+  // Chạm thì không có cách nào đọc phần bị cắt, thông báo ẩn rồi là hết. Trả về số px chữ còn khuất.
+  const hidden = (el: Element) => {
+    el.textContent = `${el.textContent} `.repeat(6)
+    let most = 0
+    for (
+      let box: Element | null = el;
+      box && !box.matches("[data-frame], [data-demo]");
+      box = box.parentElement
+    )
+      if (getComputedStyle(box).display !== "inline")
+        most = Math.max(
+          most,
+          box.scrollHeight - box.clientHeight,
+          box.scrollWidth - box.clientWidth
+        )
+    return most
+  }
+  await open(page, "/review/long-text", 1360)
+  for (const name of ["toast-md", "toast-lg", "snackbar", "notification"]) {
+    const frame = page.locator(`[data-case="sentence/${name}"] [data-frame]`)
+    const text = frame.getByText("Xuất báo cáo doanh thu").first()
+    expect(await text.evaluate(hidden), name).toBeLessThanOrEqual(1)
+  }
+  await open(page, "/docs/components/alert", 390)
+  const banner = page.locator("[data-layout=banner][data-size=sm]").first()
+  await banner.evaluate((el) => el.parentElement!.setAttribute("data-demo", ""))
+  const title = banner.locator("[data-slot=alert-title]")
+  expect(await title.evaluate(hidden)).toBeLessThanOrEqual(1)
+})
+
 for (const width of [1360, 320])
   for (const kind of ["sentence", "word"])
     test(`chữ dài không vỡ khung nổi (${kind}) ở ${width} px`, async ({

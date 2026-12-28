@@ -25,7 +25,7 @@
 
 - CardHeading bọc tiêu đề và mô tả: hành động luôn ở góc phải, tiêu đề dài tự xuống dòng (shadcn dùng grid với CardAction).
 - Card bấm được: liên kết trong CardTitle phủ cả thẻ bằng after:absolute; CardAction, CardFooter nổi trên (z-10) nên vẫn bấm riêng được.
-- Card header breakpoint không thành prop: `CardAction wrap` tự xuống dòng riêng dưới tablet (768 px), menu vẫn cạnh tiêu đề như bản mobile. avatar=true là `CardHeaderMedia` bọc Avatar và CardHeading (cách 8). showCornerAction là `CardCornerAction`, cách mép ngoài bằng padding dọc của header.
+- Card header breakpoint không thành prop: `CardAction wrap` tự xuống dòng riêng dưới tablet (768 px), menu vẫn cạnh tiêu đề như bản mobile; nhóm nút trong đó dài hơn thẻ thì xuống dòng tiếp (28/12/2026). avatar=true là `CardHeaderMedia` bọc Avatar và CardHeading (cách 8). showCornerAction là `CardCornerAction`, cách mép ngoài bằng padding dọc của header.
 - selected: viền 2 px vẽ đè bằng ::after (stroke Figma không chiếm chỗ), thẻ không đổi cỡ khi chọn.
 
 ## Lên Stable (17/12/2026)

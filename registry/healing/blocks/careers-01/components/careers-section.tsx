@@ -213,7 +213,7 @@ export function CareersSection({
           )}
         >
           <div className="flex flex-col gap-md">
-            <div className="flex flex-col items-start gap-md tablet:flex-row tablet:items-center">
+            <div className="flex flex-col items-start gap-md tablet:flex-row tablet:flex-wrap tablet:items-center">
               <h3
                 className={cn(
                   "text-md font-semibold",

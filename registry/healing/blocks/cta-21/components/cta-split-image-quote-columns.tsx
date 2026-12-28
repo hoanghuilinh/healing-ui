@@ -51,14 +51,14 @@ export function CtaSplitImageQuoteColumns({
               {description}
             </p>
           </div>
-          <div className="flex w-full flex-col-reverse gap-xl tablet:w-auto tablet:flex-row">
+          <div className="flex w-full flex-col-reverse gap-xl tablet:w-auto tablet:flex-row tablet:flex-wrap">
             {secondaryAction}
             {primaryAction}
           </div>
         </div>
         <QuoteImage
           variant="flush"
-          className="desktop:h-[720px] desktop:w-[588px] desktop:shrink-0"
+          className="desktop:min-h-[720px] desktop:w-[588px] desktop:min-w-0"
         />
       </div>
     </section>

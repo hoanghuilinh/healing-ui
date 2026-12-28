@@ -7,7 +7,11 @@ import MagnifierIcon from "@healing-icons/react/outline/magnifier"
 import PlusIcon from "@healing-icons/react/outline/plus"
 
 import { localeDigits, localeSigned } from "@/registry/healing/lib/digits"
-import { asWritten, OWN_NAME } from "@/registry/healing/lib/inline-text"
+import {
+  asWritten,
+  OWN_NAME,
+  titleWhenCut,
+} from "@/registry/healing/lib/inline-text"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import {
   dateLocale,
@@ -471,6 +475,7 @@ function EventCalendar({
         <span
           dir="auto"
           className={cn(OWN_NAME, "min-w-0 flex-1 font-semibold")}
+          onPointerEnter={titleWhenCut}
         >
           {e.title}
         </span>
@@ -516,6 +521,7 @@ function EventCalendar({
             <span
               dir="auto"
               className={cn(OWN_NAME, "text-sm font-medium text-primary")}
+              onPointerEnter={titleWhenCut}
             >
               {e.title}
             </span>
@@ -523,6 +529,7 @@ function EventCalendar({
               <span
                 dir="auto"
                 className={cn(OWN_NAME, "text-xs text-tertiary")}
+                onPointerEnter={titleWhenCut}
               >
                 {e.description}
               </span>
@@ -574,6 +581,7 @@ function EventCalendar({
               lines > 1 &&
                 "@[48px]:line-clamp-(--ec-lines) @[48px]:whitespace-normal"
             )}
+            onPointerEnter={titleWhenCut}
             style={{ "--ec-lines": lines } as React.CSSProperties}
           >
             {e.title}
@@ -591,7 +599,10 @@ function EventCalendar({
         </span>
         {height >= 46 ? (
           // Giờ hiện đủ hoặc không hiện: "9:…" không cho biết gì.
-          <span className="truncate opacity-0 @[56px]:opacity-100">
+          <span
+            className="truncate opacity-0 @[56px]:opacity-100"
+            onPointerEnter={titleWhenCut}
+          >
             {fmt.time.format(e.start)}
           </span>
         ) : (
@@ -1197,27 +1208,30 @@ function EventCalendar({
         // Danh sách xếp theo bề rộng của chính khung lịch: lịch đặt trong cột hẹp trên màn rộng vẫn đủ chỗ cho tên sự kiện.
         <div className="@container min-h-0 flex-1 overflow-y-auto px-2xl py-md desktop:@[640px]/calendar:px-4xl desktop:@[640px]/calendar:py-xl">
           {agendaDays.length ? (
-            agendaDays.map((d) => (
-              <section
-                key={dayKey(d)}
-                aria-label={
-                  dayLabel(d) === fmt.weekday.format(d)
-                    ? fmt.full.format(d)
-                    : `${dayLabel(d)}, ${fmt.full.format(d)}`
-                }
-                className="flex flex-col gap-md border-b border-secondary py-xl @[640px]:flex-row @[640px]:gap-4xl"
-              >
-                <div className="flex w-40 shrink-0 items-center gap-xl @[640px]:self-start">
-                  {dateIcon(d)}
-                  <h3 className="text-sm font-medium text-secondary">
-                    {dayLabel(d)}
-                  </h3>
-                </div>
-                <ul className="flex min-w-0 flex-1 flex-col gap-xs">
-                  {(byDay.get(dayKey(d)) ?? []).map(agendaItem)}
-                </ul>
-              </section>
-            ))
+            // Cột ngày chung cho cả danh sách: 160 như Figma, tên thứ dài hơn thì rộng thêm.
+            <div className="@[640px]:grid @[640px]:grid-cols-[minmax(160px,max-content)_minmax(0,1fr)] @[640px]:gap-x-4xl">
+              {agendaDays.map((d) => (
+                <section
+                  key={dayKey(d)}
+                  aria-label={
+                    dayLabel(d) === fmt.weekday.format(d)
+                      ? fmt.full.format(d)
+                      : `${dayLabel(d)}, ${fmt.full.format(d)}`
+                  }
+                  className="flex flex-col gap-md border-b border-secondary py-xl @[640px]:col-span-2 @[640px]:grid @[640px]:grid-cols-subgrid @[640px]:gap-4xl"
+                >
+                  <div className="flex items-center gap-xl @[640px]:self-start">
+                    {dateIcon(d)}
+                    <h3 className="text-sm font-medium text-secondary">
+                      {dayLabel(d)}
+                    </h3>
+                  </div>
+                  <ul className="flex min-w-0 flex-col gap-xs">
+                    {(byDay.get(dayKey(d)) ?? []).map(agendaItem)}
+                  </ul>
+                </section>
+              ))}
+            </div>
           ) : blank ? null : (
             <p className="py-4xl text-center text-sm text-tertiary">
               {labels.noUpcoming}

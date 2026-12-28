@@ -38,7 +38,7 @@ function TagList({
   return (
     <ul aria-label="Tags" className={cn("flex flex-wrap gap-md", className)}>
       {tags.map((t) => (
-        <li key={t.label} className="flex">
+        <li key={t.label} className="flex max-w-full">
           <Badge type="outline-pill" size="md" color={t.color}>
             {t.label}
           </Badge>

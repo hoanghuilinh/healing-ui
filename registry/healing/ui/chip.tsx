@@ -10,7 +10,7 @@ import { cva } from "class-variance-authority"
 
 import { FieldOwner } from "@/registry/healing/lib/field-scope"
 import { localeDigits } from "@/registry/healing/lib/digits"
-import { asWritten, SHARE_ROW } from "@/registry/healing/lib/inline-text"
+import { asWritten, SHARE_ROW, titleWhenCut } from "@/registry/healing/lib/inline-text"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { smoothScroll } from "@/registry/healing/lib/media-query"
 import { cn } from "@/registry/healing/lib/utils"
@@ -156,7 +156,7 @@ function Chip({ className, size, type, icon, avatar, showCheck = true, count, ch
           )}
         </>
       )}
-      <span className="min-w-0 truncate">{asWritten(children)}</span>
+      <span className="min-w-0 truncate" onPointerEnter={titleWhenCut}>{asWritten(children)}</span>
       {count != null && (
         <Badge data-slot="chip-count" size="sm" type="soft" color="gray">
           {typeof count === "number" ? <span suppressHydrationWarning>{localeDigits(count, locale)}</span> : count}
@@ -297,7 +297,7 @@ function SuggestionChip({ className, size, type, icon, children, ...props }: Sug
           {icon}
         </span>
       )}
-      <span className="min-w-0 truncate">{asWritten(children)}</span>
+      <span className="min-w-0 truncate" onPointerEnter={titleWhenCut}>{asWritten(children)}</span>
     </ButtonRoot>
   )
 }
@@ -390,11 +390,11 @@ function DropdownChip({
             {icon}
           </span>
         )}
-        <span className={cn(SHARE_ROW, "truncate font-medium text-secondary group-data-disabled/chip:text-disabled")}>
+        <span className={cn(SHARE_ROW, "truncate font-medium text-secondary group-data-disabled/chip:text-disabled")} onPointerEnter={titleWhenCut}>
           {asWritten(label)}
         </span>
         {value != null && (
-          <span className={cn(SHARE_ROW, "truncate font-semibold text-brand-secondary group-data-disabled/chip:text-disabled")}>
+          <span className={cn(SHARE_ROW, "truncate font-semibold text-brand-secondary group-data-disabled/chip:text-disabled")} onPointerEnter={titleWhenCut}>
             {asWritten(value)}
           </span>
         )}
