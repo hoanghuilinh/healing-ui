@@ -777,18 +777,20 @@ test("khung ứng dụng trên điện thoại: Tab bar dính đáy không che p
     page.getByRole("link", { name: "Skip to content" })
   ).toBeFocused()
   const last = tabBar(page).getByRole("link").last()
-  let stops = 0
-  while (!(await last.evaluate((el) => el === document.activeElement))) {
-    await page.keyboard.press("Tab")
-    // Safari, Firefox chỉ cuộn khi phần tử khuất hẳn, còn thấy một phần thì để yên (WCAG 2.4.11 cho phép).
-    const hidden = await tabBar(page).evaluate((bar, whole) => {
+  // Safari, Firefox chỉ cuộn khi phần tử khuất hẳn, còn thấy một phần thì để yên (WCAG 2.4.11 cho phép).
+  const hidden = () =>
+    tabBar(page).evaluate((bar, whole) => {
       const el = document.activeElement!
       if (bar.contains(el)) return ""
       const { top, bottom } = el.getBoundingClientRect()
       const under = (whole ? bottom : top + 1) - bar.getBoundingClientRect().top
       return under > 0.5 ? el.outerHTML.slice(0, 120) : ""
     }, browserName === "chromium")
-    expect(hidden).toBe("")
+  let stops = 0
+  while (!(await last.evaluate((el) => el === document.activeElement))) {
+    await page.keyboard.press("Tab")
+    // Safari cuộn tới phần tử ở một lượt sau, không phải ngay trong lúc nhận phím.
+    await expect.poll(hidden).toBe("")
     expect(++stops).toBeLessThan(60)
   }
   expect(stops).toBeGreaterThan(20)

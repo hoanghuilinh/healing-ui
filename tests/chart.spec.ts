@@ -398,7 +398,7 @@ test("candlestick chart: khối lượng thiếu, trống, tắt trục, cách v
   await expect(partial.getByRole("row", { name: /^Wed/ })).toHaveText(
     /%No data$/
   )
-  expect(await volumeBars(partial)).toHaveLength(2)
+  await expect.poll(() => volumeBars(partial)).toHaveLength(2)
   const tip = await hover(page, partial, 0.65)
   await expect(tip).toContainText("Wed")
   await expect(tip).toContainText("VolumeNo data")

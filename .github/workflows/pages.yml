@@ -3,7 +3,7 @@ name: Chạy tay trên Safari, Firefox
 # Tab Actions, Run workflow.
 # - pages: tràn ngang, viền focus, bản soi gương, lần vẽ đầu của từng trang (Firefox thêm tương phản cao). Chạy trước khi ra bản mới, sau khi
 #   nâng Base UI, Next, Tailwind hay sửa thứ mọi trang đều dùng; mỗi PR đã quét những thứ này trên Chrome.
-# - behavior: bộ test hành vi mà mỗi PR đã chạy một lần. Chạy lặp để tìm ca lúc đỏ lúc xanh.
+# - behavior: bộ test hành vi mà mỗi PR đã chạy một lần. Chạy lặp để tìm ca lúc đỏ lúc xanh; muốn lặp riêng một ca thì điền tên nó.
 on:
   workflow_dispatch:
     inputs:
@@ -21,9 +21,13 @@ on:
         description: Mỗi ca chạy mấy lần
         type: number
         default: 1
+      grep:
+        description: Chỉ chạy ca có tên khớp (trống là tất cả)
+        type: string
+        default: ""
 
 concurrency:
-  group: pages-${{ inputs.suite }}-${{ github.ref }}
+  group: pages-${{ inputs.suite }}-${{ inputs.grep }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -45,6 +49,13 @@ jobs:
       - run: >-
           pnpm exec playwright test --trace off --workers=4
           --project=${{ matrix.browser }}${{ inputs.suite == 'pages' && '-pages' || '' }}
-          --repeat-each="$REPEAT" --shard=${{ matrix.shard }}/4
+          --repeat-each="$REPEAT" --grep="$GREP" --shard=${{ matrix.shard }}/4
         env:
           REPEAT: ${{ inputs.repeat }}
+          GREP: ${{ inputs.grep }}
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: failed-${{ matrix.browser }}-${{ matrix.shard }}
+          path: test-results/
+          retention-days: 7

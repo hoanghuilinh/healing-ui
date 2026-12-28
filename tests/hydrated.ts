@@ -7,13 +7,29 @@ import type { Page } from "@playwright/test"
  */
 export async function hydrated(page: Page, parts = "body, [data-slot]") {
   await page.waitForFunction((parts) => {
+    // React ghi khoá vào phần tử từ lúc còn đang dựng, sau đó mới gắn cả cây vào trang. Gõ trúng khoảng giữa thì chữ bị đặt lại về trống.
+    // Chưa gắn thì phần tử, hay một tầng trên nó, còn cờ Placement (2) hoặc Hydrating (4096): React cũng tự hỏi như vậy (getNearestMountedFiber).
+    type Fiber = {
+      flags: number
+      alternate: Fiber | null
+      return: Fiber | null
+    }
+    const joined = new Set<Fiber>()
+    const isJoined = (el: Element) => {
+      const key = Object.keys(el).find((key) => key.startsWith("__reactFiber"))
+      if (!key) return false
+      const seen: Fiber[] = []
+      let fiber: Fiber | null = (el as unknown as Record<string, Fiber>)[key]!
+      while (fiber && !fiber.alternate && !joined.has(fiber)) {
+        if (fiber.flags & (2 | 4096)) return false
+        seen.push(fiber)
+        fiber = fiber.return
+      }
+      for (const fiber of seen) joined.add(fiber)
+      return true
+    }
     const all = [...document.querySelectorAll(parts)]
-    return (
-      all.length > 0 &&
-      all.every((el) =>
-        Object.keys(el).some((key) => key.startsWith("__reactFiber"))
-      )
-    )
+    return all.length > 0 && all.every(isJoined)
   }, parts)
   await page.evaluate(
     () =>

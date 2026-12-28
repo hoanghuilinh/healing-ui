@@ -660,10 +660,17 @@ function createScroller(settings: Settings) {
       // người đọc không rời đi được: chờ một nhịp, không ai cuộn đi thì mới đi theo tiếp.
       if (up) {
         window.clearTimeout(leaving)
-        leaving = window.setTimeout(() => {
-          leaving = 0
-          settle()
-        }, 200)
+        // Máy bận thì người đọc đã cuộn đi mà sự kiện scroll chưa tới: chờ sang khung hình sau, sự kiện đó tới trước hàm này.
+        const mine = window.setTimeout(
+          () =>
+            requestAnimationFrame(() => {
+              if (leaving !== mine) return
+              leaving = 0
+              settle()
+            }),
+          200
+        )
+        leaving = mine
       }
       if (!view || !goal || goal.state === "held") return
       goal = null

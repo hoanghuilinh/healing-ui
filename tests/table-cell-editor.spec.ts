@@ -2,6 +2,7 @@ import { expect, test, type Page } from "@playwright/test"
 
 import { copyText, pasted } from "./clipboard"
 import { ready } from "./hydrated"
+import { settled } from "./settled"
 
 // Table cell editor (docs/mapping/table-cell-editor.md): bảng là một điểm dừng Tab và đi bằng phím theo mẫu Grid của APG;
 // sửa bằng Enter, F2, gõ thẳng; Enter lưu, Esc huỷ (không đóng hộp thoại), Tab sang ô kế; chép, dán; kiểm lỗi; số đo Figma.
@@ -474,6 +475,8 @@ test("table cell editor: mũi tên không mở Select, Combobox; Enter, Alt + m�
     el.scrollIntoView({ block: "start", behavior: "instant" })
   )
   await page.keyboard.press("F2")
+  // Bấm lúc hộp còn đang mở thì Playwright cuộn trang để thử lại, ô tụt xuống cuối màn và hộp lật lên trên.
+  await settled(page.getByRole("dialog"))
   await page.getByRole("option", { name: "Kiểm thử" }).click()
   await expect(page.getByText("Đã lưu kỹ năng của Nguyễn An.")).toBeVisible()
   // Hộp chọn canh theo mép trái của ô, nằm ngay dưới ô.

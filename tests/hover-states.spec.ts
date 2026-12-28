@@ -288,14 +288,13 @@ test("trỏ chuột: phép đo tìm thấy đủ bốn loại phần tử", asyn
 })
 
 // Tương phản cao: nền khi trỏ thành viền Highlight, phần tử bị khoá thì không được có viền đó.
-test("trỏ chuột, tương phản cao: phần tử bị khoá không hiện viền Highlight", async ({
-  page,
-}) => {
-  await page.emulateMedia({ forcedColors: "active" })
-  for (const name of ["tabs", "chip", "number-input", "tree-view", "select"]) {
+for (const name of ["tabs", "chip", "number-input", "tree-view", "select"])
+  test(`trỏ chuột, tương phản cao: phần tử bị khoá không hiện viền Highlight: ${name}`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ forcedColors: "active" })
     await open(page, `/docs/components/${name}`)
     const { wrong, measured } = await locked(page)
-    expect(measured, name).toBeGreaterThan(0)
-    expect(wrong, name).toEqual([])
-  }
-})
+    expect(measured).toBeGreaterThan(0)
+    expect(wrong).toEqual([])
+  })

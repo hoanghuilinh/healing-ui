@@ -529,6 +529,7 @@ test.describe("phím mũi tên đi theo chiều nhìn thấy", () => {
     await page.keyboard.press("ArrowLeft")
     const link = page.getByRole("menuitem", { name: "Sao chép link" })
     await expect(link).toBeFocused()
+    await settled(page.locator("[data-slot=menu-sub-content]"))
     const [row, menu] = [
       await sub.boundingBox(),
       await page.locator("[data-slot=menu-sub-content]").boundingBox(),

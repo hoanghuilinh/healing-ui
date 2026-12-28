@@ -19,6 +19,7 @@ export default defineConfig({
     baseURL: `http://localhost:${PORT}`,
     // Máy cloud của Claude có sẵn Chromium: đặt PW_CHROMIUM_PATH=/opt/pw-browsers/chromium.
     launchOptions: LAUNCH,
+    screenshot: "only-on-failure",
   },
   // behavior gom mọi file còn lại nên file test mới tự chạy trên CI (pnpm test:a11y), không cần khai báo.
   // Giữ tên "chromium" cho visual: tên project nằm trong tên ảnh gốc.
@@ -49,7 +50,8 @@ export default defineConfig({
         },
       }
       return [
-        { ...shared, name, testIgnore: [...OWN_COMMAND, ...AXE, ...PAGES] },
+        // Trên CI hai bộ máy này chậm hơn Chrome hai, ba lần: ca dài cần quá 30 giây mặc định.
+        { ...shared, name, timeout: 60_000, testIgnore: [...OWN_COMMAND, ...AXE, ...PAGES] },
         {
           ...shared,
           name: `${name}-pages`,

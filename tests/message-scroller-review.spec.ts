@@ -62,6 +62,23 @@ const left = async (frame: Locator) => (await place(frame)).left
 const follows = (frame: Locator) =>
   expect.poll(() => left(frame), { intervals: [20] }).toBeLessThanOrEqual(1)
 
+/**
+ * Sau cú cuộn lên khung chờ 200 ms rồi mới đi theo tiếp. Máy bận mà đo xong muộn hơn nhịp đó thì khung kéo về là đúng, nên đo lại; đo
+ * kịp rồi thì lấy ngay kết quả ấy, không thử thêm lần nào.
+ */
+async function inTime(
+  frame: Locator,
+  measure: () => Promise<{ pulled: number; late: number }>
+) {
+  for (let tries = 0; ; tries++) {
+    const { pulled, late } = await measure()
+    if (late < 190) return pulled
+    expect(tries, "Máy bận quá, chưa lần nào đo kịp").toBeLessThan(20)
+    await scrollTo(frame, 1e6)
+    await expect.poll(() => left(frame)).toBeLessThanOrEqual(1)
+  }
+}
+
 /** Mép trên của một hàng so với đỉnh khung. */
 const rowTop = (frame: Locator, id: string) =>
   frame.evaluate((el, id) => {
@@ -433,6 +450,7 @@ for (const [name, up] of [
       frame.evaluate(
         async (el, [up, nudge]) => {
           const view = el.querySelector("[role=region]")!
+          const from = performance.now()
           const frames = async (n: number) => {
             for (let i = 0; i < n; i++) await new Promise(requestAnimationFrame)
           }
@@ -448,11 +466,14 @@ for (const [name, up] of [
             .find((b) => b.textContent === "Thêm dòng")!
             .click()
           await frames(3)
-          return view.scrollTop - top
+          return {
+            pulled: view.scrollTop - top,
+            late: performance.now() - from,
+          }
         },
         [up, nudge] as const
       )
-    expect(await start(1)).toBe(0)
+    expect(await inTime(frame, () => start(1))).toBe(0)
     // Nút về cuối chưa hiện: chưa biết người đọc có đi thật không.
     await expect(frame.locator("[data-edges]")).toHaveText("false true")
     // Hết nhịp mà vẫn ở đó (cú lăn cuộn một khối mã bên trong chẳng hạn) thì đi theo tiếp.
@@ -470,10 +491,8 @@ for (const [name, up] of [
 
 test("lăn lên liên tục thì nhịp chờ tính từ cú lăn cuối", async ({ page }) => {
   const frame = await open(page)
-  await expect(async () => {
-    await scrollTo(frame, 1e6)
-    await expect.poll(() => left(frame)).toBeLessThanOrEqual(1)
-    const [pulled, late] = await frame.evaluate(async (el) => {
+  const measure = () =>
+    frame.evaluate(async (el) => {
       const view = el.querySelector("[role=region]")!
       const wheel = () =>
         view.dispatchEvent(
@@ -496,12 +515,47 @@ test("lăn lên liên tục thì nhịp chờ tính từ cú lăn cuối", async
         .find((b) => b.textContent === "Thêm dòng")!
         .click()
       for (let i = 0; i < 2; i++) await new Promise(requestAnimationFrame)
-      return [view.scrollTop - top, performance.now() - again]
+      return { pulled: view.scrollTop - top, late: performance.now() - again }
     })
-    // Máy đang bận nên đo muộn quá thì đo lại.
-    expect(late).toBeLessThan(190)
-    expect(pulled).toBe(0)
-  }).toPass()
+  expect(await inTime(frame, measure)).toBe(0)
+})
+
+// Máy bận: người đọc cuộn đi ngay trước khi hết nhịp chờ, sự kiện scroll tới khung hình sau mới có.
+test("cuộn đi đúng lúc hết nhịp chờ thì không bị kéo về", async ({ page }) => {
+  const frame = await open(page)
+  const { tried, nearest } = await frame.evaluate(async (el) => {
+    const view = el.querySelector("[role=region]")!
+    const nextFrame = () => new Promise(requestAnimationFrame)
+    const wait = (ms: number) =>
+      new Promise((resolve) => setTimeout(resolve, ms))
+    let tried = 0
+    let nearest = Infinity
+    for (let i = 0; i < 60 && tried < 6; i++) {
+      view.scrollTo({ top: 1e6, behavior: "instant" })
+      await wait(50)
+      await nextFrame()
+      // Lệch nửa khung hình, để giờ hẹn rơi vào giữa hai khung hình.
+      const half = performance.now() + 8
+      while (performance.now() < half);
+      const due = performance.now() + 200
+      view.dispatchEvent(
+        new WheelEvent("wheel", { deltaY: -100, bubbles: true })
+      )
+      while (due - performance.now() > 14) await nextFrame()
+      // Máy vẽ trễ, giờ hẹn đã qua: làm lại.
+      if (due - performance.now() < 1) continue
+      view.scrollTop -= 60
+      tried++
+      await wait(100)
+      nearest = Math.min(
+        nearest,
+        view.scrollHeight - view.clientHeight - view.scrollTop
+      )
+    }
+    return { tried, nearest }
+  })
+  expect(tried).toBeGreaterThan(0)
+  expect(nearest).toBeGreaterThan(50)
 })
 
 test("lăn chuột xuống lúc đang ở cuối thì vẫn đi theo chữ mới ngay", async ({
@@ -1697,13 +1751,25 @@ for (const name of ["dài", "danh sách ảo"])
   }) => {
     const frame = await open(page, name)
     for (const button of ["Về đầu", "Về cuối"] as const) {
-      const { from, seen } = await trip(frame, button)
+      const { from, seen, times } = await trip(frame, button)
       expect(from, button).toBeGreaterThan(20_000)
       // Ba khung là 1.200 px.
       expect(Math.max(...seen.slice(3)), button).toBeLessThanOrEqual(1210)
       expect(seen.at(-1), button).toBeLessThanOrEqual(1)
+      // Đoạn chạy êm mất khoảng 0,6 giây, khung hình nào cũng nhích. Máy chậm vẽ ít khung hình nên tính theo số khung đã vẽ.
+      const first = Math.max(
+        0,
+        seen.findLastIndex((rest) => rest >= 1190)
+      )
+      const last = seen.findIndex((rest) => rest <= 1)
       const steps = new Set(seen.filter((rest) => rest > 1 && rest < 1190))
-      expect(steps.size, `${button}: ${seen}`).toBeGreaterThan(4)
+      expect(
+        times[last]! - times[first]!,
+        `${button}: ${seen}`
+      ).toBeGreaterThan(200)
+      expect(steps.size, `${button}: ${seen}`).toBeGreaterThanOrEqual(
+        Math.min(5, last - first - 1)
+      )
       // Danh sách ảo tự chỉnh chỗ cuộn khi biết chiều cao thật của các hàng phía trên, nên có khung hình lùi lại một chút.
       if (name === "dài")
         for (const [i, rest] of seen.slice(4).entries())

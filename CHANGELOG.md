@@ -5,7 +5,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 ## 28/12/2026
 
 - **Firefox và Safari**: mọi thay đổi nay được chạy thử trên cả Firefox và WebKit (bộ máy của Safari). Các lỗi tìm ra đã sửa, cài lại component là có:
-  - **Message scroller**: đang đọc giữa một câu trả lời dài mà khung đổi bề rộng (xoay điện thoại, kéo Resizable) hoặc ảnh phía trên hiện ra thì dòng đang đọc đứng yên. Có ở mọi trình duyệt, kể cả Chrome. Trên Firefox: cuộn ngược không giật, lăn chuột lên lúc chữ đang chạy không bị kéo về cuối.
+  - **Message scroller**: đang đọc giữa một câu trả lời dài mà khung đổi bề rộng (xoay điện thoại, kéo Resizable) hoặc ảnh phía trên hiện ra thì dòng đang đọc đứng yên. Có ở mọi trình duyệt, kể cả Chrome. Trên Firefox: cuộn ngược không giật. Lăn chuột lên lúc chữ đang chạy không bị kéo về cuối: trên Firefox trước đây hay gặp, trình duyệt khác thì gặp lúc máy bận.
   - **Slider**, **Slider field**, **Image fill picker**, thanh tua của **Video player** và **Audio player** trên Firefox: kéo ngang qua khung nhúng (iframe) không đứng lại, nút nằm cạnh không sáng lên, bấm vào thanh tua thì đồng hồ vẫn chạy.
   - Các thanh trượt đó, **Color picker**, **Wheel picker**, **Resizable** trên Safari: kéo không bôi đen chữ xung quanh.
   - **Number input**, **Inline field**, **Tag input**, **Date input**, **Color input**, **Color picker** trên Safari: đang gõ dở trong khung nổi mà bấm Esc thì chữ gõ dở bỏ đi, không ghi thành giá trị.

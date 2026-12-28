@@ -53,9 +53,13 @@ test("accordion: đo theo Figma", async ({ page }) => {
 
 // Khung xếp chỉ cắt nội dung trong lúc trượt. Đứng yên thì không cắt: viền focus của mục sát mép còn nguyên, chữ vẫn sắc như chữ quanh nó.
 // Dừng transition ở giữa chừng rồi đo, không dựa vào đồng hồ. Đóng mà không trượt (nhảy thẳng về 0) thì không có số ở giữa.
+// Trên máy bận, một khung hình có khi dài hơn cả chuyển động (200 ms): kéo nó dài ra để chắc chắn gặp lúc đang trượt.
 const slide = (button: import("@playwright/test").Locator) =>
   button.evaluate(async (el: HTMLElement) => {
     const id = el.getAttribute("aria-controls")
+    const long = document.createElement("style")
+    long.textContent = '[class*="transition-[height"] { transition-duration: 100s !important }'
+    document.head.append(long)
     el.click()
     for (let i = 0; i < 60; i++) {
       await new Promise(requestAnimationFrame)
@@ -64,10 +68,11 @@ const slide = (button: import("@playwright/test").Locator) =>
       if (!panel || !run.some((a) => a.transitionProperty === "height")) continue
       for (const a of run) {
         a.pause()
-        a.currentTime = 60
+        a.currentTime = 30_000
       }
       const at = { part: panel.getBoundingClientRect().height / panel.scrollHeight, clip: getComputedStyle(panel).clipPath }
       for (const a of run) a.finish()
+      long.remove()
       return at
     }
     return null
