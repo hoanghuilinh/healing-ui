@@ -122,6 +122,9 @@ function Carousel({
   onKeyDown,
   onMouseEnter,
   onMouseLeave,
+  onTouchStart,
+  onTouchEnd,
+  onTouchCancel,
   onFocusCapture,
   onBlurCapture,
   "aria-label": ariaLabel,
@@ -219,13 +222,14 @@ function Carousel({
     [getStops, labels, spot]
   )
 
-  // Tự chạy: playing là ý người dùng (nút); hover, focus chỉ tạm dừng. Giảm chuyển động thì mặc định không chạy.
+  // Tự chạy: playing là ý người dùng (nút); hover, focus, ngón tay đặt trên khung chỉ tạm dừng. Giảm chuyển động thì mặc định không chạy.
   const reducedMotion = useReducedMotion()
   const [userPlaying, setUserPlaying] = React.useState<boolean | null>(null)
   const playing = Boolean(autoPlay) && (userPlaying ?? !reducedMotion)
   const [hovered, setHovered] = React.useState(false)
   const [focused, setFocused] = React.useState(false)
-  const rotating = playing && !hovered && !focused && state.count > 1
+  const [touched, setTouched] = React.useState(false)
+  const rotating = playing && !hovered && !focused && !touched && state.count > 1
   const delay = typeof autoPlay === "number" ? autoPlay : 5000
 
   React.useEffect(() => {
@@ -292,6 +296,10 @@ function Carousel({
     }
   }
 
+  /** Vuốt không gửi sự kiện chuột: tự đếm ngón tay còn trên khung. Nhấc hết tay thì chờ lại đủ một nhịp mới chuyển. */
+  const noteTouch = (event: React.TouchEvent<HTMLElement>) =>
+    setTouched(Array.from(event.touches).some((touch) => event.currentTarget.contains(touch.target as Node)))
+
   return (
     <CarouselContext.Provider value={{ ...api, still: state.measured && state.count < 2, size, orientation, labels, viewportRef, onScroll }}>
       <section
@@ -308,6 +316,18 @@ function Carousel({
         onMouseLeave={(e) => {
           onMouseLeave?.(e)
           setHovered(false)
+        }}
+        onTouchStart={(e) => {
+          onTouchStart?.(e)
+          noteTouch(e)
+        }}
+        onTouchEnd={(e) => {
+          onTouchEnd?.(e)
+          noteTouch(e)
+        }}
+        onTouchCancel={(e) => {
+          onTouchCancel?.(e)
+          noteTouch(e)
         }}
         onFocusCapture={(e) => {
           onFocusCapture?.(e)
