@@ -11,10 +11,12 @@ concurrency:
 
 # Các job chạy song song, mỗi job tự build (khoảng 1 phút) nên không phải chờ nhau. Job check ở cuối gom kết quả:
 # xanh khi mọi job đều xanh. Thêm file test mới thì không phải sửa gì, Playwright tự chia vào các shard.
+# Job dài nhất mất khoảng 20 phút; quá một giờ là máy đã treo (mặc định của GitHub là sáu giờ).
 jobs:
   static:
     name: Kiểm tra tĩnh, build, registry
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup
@@ -41,6 +43,7 @@ jobs:
   behavior:
     name: Hành vi, a11y, reflow (${{ matrix.shard }}/6)
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     strategy:
       # Một shard đỏ thì các shard khác vẫn chạy hết, để một lần CI thấy đủ lỗi.
       fail-fast: false
@@ -58,6 +61,7 @@ jobs:
   browsers:
     name: ${{ matrix.browser }} (${{ matrix.shard }}/3)
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
@@ -74,6 +78,7 @@ jobs:
   visual:
     name: Ảnh so
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup
@@ -91,6 +96,7 @@ jobs:
   shots:
     name: Ảnh chụp mọi trang
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup

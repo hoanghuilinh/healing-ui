@@ -45,14 +45,10 @@ const focused = (page: Page) =>
     return [el.getAttribute("role"), el.matches(":focus-visible")]
   })
 
-/**
- * Kéo tay nắm bằng chuột một quãng tính theo px trên màn. Bước cuối React vẽ sau khi chuột nhả vài mili giây: đo cỡ vùng thì hỏi tới khi
- * đúng (expect.poll), đừng đo một lần.
- */
-async function drag(
+/** Nhấn giữ giữa tay nắm. */
+async function grab(
   page: Page,
   name: string,
-  by: number,
   button: "left" | "right" = "left"
 ) {
   const target = handle(page, name)
@@ -64,6 +60,20 @@ async function drag(
   const [x, y] = [box.x + box.width / 2, box.y + box.height / 2]
   await page.mouse.move(x, y)
   await page.mouse.down({ button })
+  return { x, y, across }
+}
+
+/**
+ * Kéo tay nắm bằng chuột một quãng tính theo px trên màn. Bước cuối React vẽ sau khi chuột nhả vài mili giây: đo cỡ vùng thì hỏi tới khi
+ * đúng (expect.poll), đừng đo một lần.
+ */
+async function drag(
+  page: Page,
+  name: string,
+  by: number,
+  button: "left" | "right" = "left"
+) {
+  const { x, y, across } = await grab(page, name, button)
   await page.mouse.move(across ? x + by : x, across ? y : y + by, { steps: 6 })
   await page.mouse.up({ button })
 }
@@ -553,8 +563,21 @@ test.describe("bố cục được nhớ", () => {
     page,
   }) => {
     await open(page)
-    await drag(page, "cookie 1", 80)
-    await expect.poll(() => sizes(page, "cookie")).toEqual([399, 399, 0])
+    const box = at(page, "cookie")
+    const told = async () =>
+      Number(await box.locator("[data-count]").innerText())
+    const { x, y } = await grab(page, "cookie 1")
+    // onLayout thì gọi liên tục trong lúc kéo: mỗi đoạn vẽ xong là thêm một lần.
+    for (const by of [30, 60, 80]) {
+      const before = await told()
+      await page.mouse.move(x + by, y)
+      await expect
+        .poll(() => sizes(page, "cookie"))
+        .toEqual([319 + by, 479 - by, 0])
+      await expect.poll(told).toBeGreaterThan(before)
+    }
+    expect(await commits(page, "cookie")).toEqual([])
+    await page.mouse.up()
     await expect
       .poll(() => commits(page, "cookie"))
       .toEqual([
@@ -565,12 +588,7 @@ test.describe("bố cục được nhớ", () => {
           gone: { size: 12 },
         },
       ])
-    // onLayout thì gọi liên tục trong lúc kéo.
-    const box = at(page, "cookie")
     await expect(box.locator("[data-sizes]")).toHaveText("[50.03,49.97,0]")
-    expect(
-      Number(await box.locator("[data-count]").innerText())
-    ).toBeGreaterThan(2)
   })
 
   test("dữ liệu hỏng, hoặc trình duyệt không cho lưu: dùng cỡ đặt sẵn, vẫn đổi cỡ được", async ({

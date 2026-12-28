@@ -33,6 +33,7 @@ test("date input: gõ số tự chèn /, báo giá trị, lỗi định dạng",
   page,
 }) => {
   await page.goto(URL)
+  await ready(page)
   const input = page.getByRole("textbox", { name: "Date of birth" })
   await expect(input).toHaveAttribute("placeholder", "MM/DD/YYYY")
   await input.pressSequentially("10082026")
@@ -64,6 +65,7 @@ test("date input: khoảng ngày, nhóm có tên, ngày cuối trước ngày đ
   page,
 }) => {
   await page.goto(URL)
+  await ready(page)
   const group = page.getByRole("group", { name: "Stay" })
   const start = group.getByRole("textbox", { name: "Start date" })
   const end = group.getByRole("textbox", { name: "End date" })

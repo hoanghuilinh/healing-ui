@@ -312,16 +312,20 @@ Chấp nhận, vì là cách làm của trình duyệt (đo trên trang trống 
 Test:
 
 - Mỗi PR chạy bộ test hành vi trên ba trình duyệt: Chrome (`pnpm test:a11y`), WebKit là bộ máy của Safari (`pnpm test:webkit`), Firefox (`pnpm test:firefox`). Hai trình duyệt sau bỏ axe và năm bài quét từng trang; `.github/workflows/pages.yml` chạy phần đó bằng tay, trước khi ra bản mới hoặc sau khi nâng gói lớn.
-- Mở trang bằng `ready(page)` của `tests/hydrated` rồi mới bấm: mạng im chưa phải là React đã gắn xong. Tới nút bằng bàn phím thì dùng `standOn(el)` của `tests/stand-on`. Bộ nhớ tạm: `allowCopy`, `pasted`, `copyText` của `tests/clipboard` (dán bằng phím thật, vì Safari và Firefox không cho đọc thẳng).
+- Mở trang rồi gọi `ready(page)` của `tests/hydrated` trước khi bấm, gõ, rê chuột: mạng im chưa phải là React đã gắn xong. `check:rules` (module `test-ready`) báo bài nào bấm mà chưa chờ, kể cả khi trang được mở bằng một hàm khác trong `tests/`. Tới nút bằng bàn phím thì dùng `standOn(el)` của `tests/stand-on`. Bộ nhớ tạm: `allowCopy`, `pasted`, `copyText` của `tests/clipboard` (dán bằng phím thật, vì Safari và Firefox không cho đọc thẳng).
 - Ca cần thứ chỉ Chrome có (giả ngón tay, bộ gõ, hất chuột bằng CDP) mang nhãn `{ tag: "@chromium" }`, kèm một dòng nói vì sao. Tách phần đó ra ca riêng để phần còn lại vẫn chạy ở cả ba. Ca giả điện thoại (`isMobile`) thì đặt cỡ màn trong `test.use({ viewport })`: gọi `setViewportSize` ở đó làm Playwright treo trên Firefox.
 - Đợi khung nổi đứng yên bằng `settled(popup)` rồi mới đo, trỏ, bấm bên trong. WebKit báo chuyển động đã xong sớm hơn hình đang thấy khi máy vẽ chậm, nên hàm đó hỏi ở đầu một khung hình.
-- Phím tắt viết `ControlOrMeta+…`: người góp mã trên máy Mac bấm Cmd, và Rich text editor chỉ nghe phím đó ở máy Apple.
+- Phím tắt viết `ControlOrMeta+…`: máy Apple dùng Cmd, và trên iPhone, iPad thì Rich text editor chỉ nghe Cmd.
+- Nút mở khung nổi khi rê chuột (Navigation menu, `openOnHover`): mở bằng phím (`press("Enter")`), hoặc chỉ rê mà không bấm. `click()` rê chuột tới trước rồi mới nhấn; nhấn sau hơn nửa giây thì Base UI hiểu là đóng, máy chậm là khung vừa mở đã mất.
+- Toast tự ẩn sau năm giây. Bài cần nhiều toast cùng đứng đó thì gọi `holdToasts(page)` của `tests/hold-toasts` trước khi mở trang.
+- Trang có video: thanh điều khiển đổi khi trình duyệt đọc xong phần đầu của tệp. Chờ thanh tua mở khoá rồi mới đo, đừng chỉ chờ trang.
 - Bấm Space trên một link là cuộn trang, và trong lúc trang còn cuộn êm thì `focus()` không cuộn tới chỗ mới được (WebKit). Chỉ gửi Space cho nút.
 - Giữ lại tệp trên đường truyền để thử lúc đang tải: chỉ giữ tệp riêng của phần cần thử. Trong WebKit, khung nhúng cần một tệp mà trang ngoài đang chờ thì cũng chờ theo; và trình duyệt nào cũng chỉ mở sáu đường tới một máy chủ HTTP/1.1.
-- Vừa rê hoặc nhả chuột xong thì đo bằng `expect.poll`, đừng đo một lần: React vẽ bước kéo cuối sau khi chuột nhả vài mili giây, máy CI chậm thì lâu hơn.
+- Vừa rê hoặc nhả chuột xong thì đo bằng `expect.poll`, đừng đo một lần: React vẽ bước kéo cuối sau khi chuột nhả vài mili giây, máy CI chậm thì lâu hơn. Cần đếm từng lần vẽ thì kéo từng đoạn, đoạn này vẽ xong mới kéo tiếp: mấy lần rê liền nhau có thể được vẽ chung một lần.
 - Đọc tên nút mở trước khi mở khung nổi. Khung mở rồi thì trên máy Apple, phần tử canh của Base UI cũng mang vai trò nút, không có tên và đứng trước nút thật.
 - Khoá một nút lúc chuột đang đứng trên nó: màu lúc trỏ còn giữ cho tới khi chuột nhích (`pointer-events: none` của trình duyệt là thế). Test đưa chuột ra chỗ khác rồi mới khoá.
 - Phần tử quay mãi (Spinner) thì chỗ đứng và cỡ mỗi lần đo một khác: đừng so.
+- Ca lúc đỏ lúc xanh thì tìm cho ra lý do; CI không tự chạy lại ca đỏ, vì trong số các ca như thế từng có lỗi thật (bánh xe đang trôi thì đứng sai chỗ). Chạy lặp trên máy CI: `pages.yml`, chọn `behavior`, `repeat` 3. Ở máy mình: làm chậm Chromium bằng `Emulation.setCPUThrottlingRate`.
 - Vòng lặp dài qua nhiều block, nhiều ô nhập thì tách thành mỗi thứ một ca: chạy song song được, đỏ là biết ngay ở đâu.
 - Kỳ vọng chỉ khác nhau theo trình duyệt khi đã đo và nhìn hình ở trình duyệt đó. Dung sai lấy từ số đo, không đoán. Không so nguyên văn chữ CSS đọc lại từ trình duyệt: mỗi nơi in một kiểu (tên font có hoặc không có dấu nháy, `U+0-FF` hay `u+0-ff`).
 - Lỗi đã sửa thì giữ bằng test chạy được cả trong Chromium: `tests/firefox-mouse` cho chuột mang số 0, `tests/safari-engine` bật nhánh Safari trên máy Mac của Base UI (WebKit ở CI chạy trên Linux nên không tự vào nhánh đó).

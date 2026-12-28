@@ -86,6 +86,7 @@ test("block metric-card-08: cả ô là một liên kết, tên đọc đủ s�
 }) => {
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/metric-card-08")
+  await ready(page)
   const link = page.getByRole("link", {
     name: "Conversion, 3.2%, down 0.4% vs last month",
   })

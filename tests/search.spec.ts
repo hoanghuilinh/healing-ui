@@ -100,6 +100,7 @@ test("Ctrl+K mở hộp tìm, mũi tên và Enter mở trang", async ({ page }) 
 
 test("mẫu AI Elements tìm được và mở được bằng bàn phím", async ({ page }) => {
   await page.goto("/docs")
+  await ready(page)
   await page.getByRole("button", { name: /Tìm component/ }).click()
   await page.getByRole("combobox").fill("model selector")
   await expect(page.getByRole("option", { name: /Model selector/ }).first()).not.toContainText("Coming soon")
@@ -181,6 +182,7 @@ test("hộp tìm: danh sách mục chỉ tải khi sắp mở; tải hỏng thì
 test("CodeBlock: nút Chép code", async ({ page, context }) => {
   await allowCopy(context)
   await page.goto("/docs/components/button")
+  await ready(page)
   const section = page.locator('section[aria-labelledby="usage"]')
   const code = (await section.locator("pre").first().textContent()) ?? ""
   await section.getByRole("button", { name: "Chép code" }).first().click()

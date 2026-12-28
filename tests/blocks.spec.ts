@@ -19,6 +19,7 @@ test("blocks: mục lục dẫn tới mọi nhóm, trang nhóm có đủ block v
   page,
 }) => {
   await page.goto("/blocks")
+  await ready(page)
   const main = page.getByRole("main")
   await expect(main.getByRole("listitem")).toHaveCount(BLOCK_GROUPS.length)
   // Mỗi block nằm đúng một nhóm.
@@ -96,6 +97,7 @@ test("blocks: khung xem đổi bề ngang iframe, tab Mã hiện mã từng file
 }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto("/blocks/log-in")
+  await ready(page)
   const viewer = page.locator("[data-block=log-in-01]")
   const frame = viewer.locator("iframe")
   await expect(frame).toHaveAttribute("src", "/view/log-in-01")
@@ -206,6 +208,7 @@ test("blocks: khung xem cao theo block thấp, block cả màn hình giữ 900",
   const height = async (name: string) =>
     Math.round((await frame(name).boundingBox())!.height)
   await page.goto("/blocks/metric-card")
+  await ready(page)
   // Hàng thẻ cao 264 kể cả lề: khung thấp nhất 320, đủ chỗ mở một menu.
   await expect.poll(() => height("metric-card-01")).toBe(320)
   // Cỡ Mobile: bốn thẻ xếp dọc nên khung tự cao lên, dài quá 900 thì cuộn bên trong.
@@ -284,6 +287,7 @@ test("block log-in-01: số đo Figma, đổi tab Sign up, Log in", async ({
 }) => {
   await page.setViewportSize({ width: 1440, height: 960 })
   await page.goto("/view/log-in-01")
+  await ready(page)
   // Trang riêng: không có thanh trên của site.
   await expect(page.getByRole("navigation", { name: "Chính" })).toHaveCount(0)
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
@@ -333,6 +337,7 @@ test("block forgot-password-01: 4 bước, điều kiện mật khẩu, focus v�
 }) => {
   await page.setViewportSize({ width: 1440, height: 960 })
   await page.goto("/view/forgot-password-01")
+  await ready(page)
   const h1 = page.getByRole("heading", { level: 1 })
   await expect(h1).toHaveText("Forgot password?")
   const submit = page.getByRole("button", { name: "Reset password" })
@@ -349,6 +354,7 @@ test("block forgot-password-01: 4 bước, điều kiện mật khẩu, focus v�
   await expect(page.getByRole("status")).toHaveText("We sent the link again.")
 
   await page.goto("/view/forgot-password-01?step=3")
+  await ready(page)
   await expect(h1).toHaveText("Set new password")
   const rules = page.locator("[data-slot=requirement-item]")
   await page.locator("input[name=password]").fill("abc")
@@ -440,6 +446,7 @@ test("block email-verification-01: 3 bước, Input OTP 4 ô, lỗi khi thiếu 
 }) => {
   await page.setViewportSize({ width: 1440, height: 960 })
   await page.goto("/view/email-verification-01")
+  await ready(page)
   const h1 = page.getByRole("heading", { level: 1 })
   await expect(h1).toHaveText("Check your email")
   await page.getByRole("button", { name: "Enter code manually" }).click()
@@ -461,6 +468,7 @@ test("block sign-up-01: mở sẵn tab Sign up, điều kiện mật khẩu đ�
 }) => {
   await page.setViewportSize({ width: 1440, height: 960 })
   await page.goto("/view/sign-up-01")
+  await ready(page)
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "Create an account"
   )
@@ -600,6 +608,7 @@ test("block settings-01: tab Notifications mở sẵn, mô tả Switch cùng c�
 }) => {
   await page.setViewportSize({ width: 1440, height: 960 })
   await page.goto("/view/settings-01")
+  await ready(page)
   await expect(
     page.getByRole("tab", { name: "Notifications" })
   ).toHaveAttribute("aria-selected", "true")
@@ -629,6 +638,7 @@ test("block settings-01: tab Profile có ảnh, họ tên hai cột, Select ngô
 }) => {
   await page.setViewportSize({ width: 1440, height: 960 })
   await page.goto("/view/settings-01")
+  await ready(page)
   await page.getByRole("tab", { name: "Profile" }).click()
   const first = page.getByRole("textbox", { name: "First name" })
   const last = page.getByRole("textbox", { name: "Last name" })
@@ -650,6 +660,7 @@ test("block settings-01: tab Security đo độ mạnh mật khẩu, báo mật 
 }) => {
   await page.setViewportSize({ width: 1440, height: 960 })
   await page.goto("/view/settings-01")
+  await ready(page)
   await page.getByRole("tab", { name: "Security" }).click()
   await page.getByLabel("New password", { exact: true }).fill("Healing1!")
   await expect(page.locator("[data-slot=password-strength]")).toHaveAttribute(
@@ -676,6 +687,7 @@ test("block settings-01: tab Integrations lọc app khi gõ, bật tắt bằng 
 }) => {
   await page.setViewportSize({ width: 1440, height: 960 })
   await page.goto("/view/settings-01")
+  await ready(page)
   await page.getByRole("tab", { name: "Integrations" }).click()
   const apps = page.getByRole("list", { name: "Apps" }).getByRole("listitem")
   await expect(apps).toHaveCount(5)
@@ -696,6 +708,7 @@ test("block settings-01: tab Billing có thẻ gói giá, đổi thẻ mặc đ�
 }) => {
   await page.setViewportSize({ width: 1440, height: 960 })
   await page.goto("/view/settings-01")
+  await ready(page)
   await page.getByRole("tab", { name: "Billing" }).click()
   await expect(page.getByRole("radio", { name: "Basic plan" })).toBeChecked()
   const firstCard = page.getByRole("radio", { name: "Card ending in 1234" })
@@ -759,6 +772,7 @@ test("block faq-01: số đo Figma, mục đầu mở sẵn, bấm câu hỏi m�
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/faq-01")
+  await ready(page)
   const def = page.getByRole("region", {
     name: "Frequently asked questions",
     exact: true,
@@ -805,6 +819,7 @@ test("block newsletter-01, newsletter-02: số đo Figma, gửi form báo trạn
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/newsletter-01")
+  await ready(page)
   const sec = page.getByRole("region", {
     name: "Sign up for our newsletter",
     exact: true,
@@ -915,6 +930,7 @@ test("block contact-01, contact-02: số đo Figma, form gửi báo trạng thá
   expect(Math.round((await sec.boundingBox())!.height)).toBe(554)
   await expect(sec.getByRole("heading", { level: 3 })).toHaveCount(3)
   await page.goto("/view/contact-02")
+  await ready(page)
   const form = page.getByRole("region", { name: "Get in touch", exact: true })
   expect(Math.round((await form.boundingBox())!.height)).toBe(976)
   await form.getByRole("textbox", { name: "First name" }).fill("Linh")
@@ -1041,6 +1057,7 @@ test("block testimonial-01: số đo Figma, chấm chuyển trích dẫn", async
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/testimonial-01")
+  await ready(page)
   const sec = page.getByRole("region", {
     name: "Customer testimonials",
     exact: true,
@@ -1133,6 +1150,7 @@ test("block hero-01: số đo Figma, hai nửa desktop, mobile xếp dọc", asy
   ).toHaveCount(1)
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/hero-01")
+  await ready(page)
   const m = page.getByRole("region", {
     name: "People who care about your growth",
   })
@@ -1180,19 +1198,27 @@ test("block social-proof-01: số đo Figma, 6 logo một hàng desktop, mobile 
   ).toBe(324)
 })
 
+/**
+ * Mở mục có khung thả xuống (Navigation menu) bằng phím. click() rê chuột tới trước, khung mở ra vì rê; hơn nửa giây sau mới nhấn thì
+ * Base UI hiểu là đóng, máy chậm là khung vừa mở đã mất.
+ */
+const openByKey = (trigger: Locator) => trigger.press("Enter")
+
 test("block navbar-01: cao 72 desktop với menu thả xuống, mobile 64 với khung menu", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/navbar-01")
+  await ready(page)
   const header = page.locator("[data-slot=site-header]")
   expect(Math.round((await header.boundingBox())!.height)).toBe(72)
   const nav = page.getByRole("navigation", { name: "Main" })
   await expect(page.getByRole("button", { name: "Menu" })).toBeHidden()
-  await nav.getByRole("button", { name: "Resources" }).click()
+  await openByKey(nav.getByRole("button", { name: "Resources" }))
   await expect(page.getByRole("link", { name: /Documentation/ })).toBeVisible()
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/navbar-01")
+  await ready(page)
   expect(
     Math.round(
       (await page.locator("[data-slot=site-header]").boundingBox())!.height
@@ -1269,6 +1295,7 @@ test("block careers-05 đến 08: cao đúng Figma (desktop, mobile), bộ lọc
   // card-01: tab Design chỉ còn 1 thẻ; mobile dùng Select.
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/careers-05")
+  await ready(page)
   const section = page.locator("[data-slot=careers-cards]")
   await page.getByRole("tab", { name: "Design" }).click()
   await expect(section.locator("li.group\\/job")).toHaveCount(1)
@@ -1277,6 +1304,7 @@ test("block careers-05 đến 08: cao đúng Figma (desktop, mobile), bộ lọc
   ).toBeVisible()
   // card-02: lọc Remote giữ 5 thẻ, Melbourne cũng 5 (dữ liệu mẫu), Select mở bằng phím.
   await page.goto("/view/careers-06")
+  await ready(page)
   const trigger = page.getByRole("combobox", { name: "Location" })
   await expect(trigger).toContainText("Worldwide")
   await trigger.click()
@@ -1330,6 +1358,7 @@ test("block bulk-action-bar-01: chọn dòng hiện thanh 48, không cướp foc
 }) => {
   await page.setViewportSize({ width: 1440, height: 800 })
   await page.goto("/view/bulk-action-bar-01")
+  await ready(page)
   const bar = page.locator("[data-slot=bulk-action-bar]")
   await expect(bar).toHaveCount(0)
   const first = page.getByRole("checkbox", { name: "Select Q4 report.xlsx" })
@@ -1427,6 +1456,7 @@ test("block pricing-02: số đo Figma, thẻ gói 604 x 572, nút chuyển Annu
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/pricing-02")
+  await ready(page)
   const sec = page.getByRole("region", {
     name: "Plans that fit your scale",
     exact: true,
@@ -1478,6 +1508,7 @@ test("block pricing-03: số đo Figma, bảng so sánh 3 gói, nút giải thí
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/pricing-03")
+  await ready(page)
   const sec = page.getByRole("region", {
     name: "Compare our plans and find yours",
     exact: true,
@@ -1694,6 +1725,7 @@ test("block blog-02: số đo Figma, tab lọc, tìm kiếm, sắp xếp, mobile
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/blog-02")
+  await ready(page)
   const root = page.locator("[data-slot=blog-list]")
   // Figma 2207: hàng 2 của Figma là thẻ 436 và hai thẻ 370 cao khác nhau; code dùng lưới 3 cột đều (lệch 15).
   expect(Math.round((await root.boundingBox())!.height)).toBe(2222)
@@ -1749,6 +1781,7 @@ test("block blog-03: số đo Figma, bài nổi bật chữ phủ desktop, mobil
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/blog-03")
+  await ready(page)
   const root = page.locator("[data-slot=blog-featured]")
   expect(Math.round((await root.boundingBox())!.height)).toBe(2924)
   const featured = root.getByRole("article").filter({ visible: true }).first()
@@ -1786,6 +1819,7 @@ test("block blog-04: số đo Figma, thanh bên Tabs dọc lọc chủ đề, t�
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/blog-04")
+  await ready(page)
   const root = page.locator("[data-slot=blog-sidebar]")
   expect(Math.round((await root.boundingBox())!.height)).toBe(2632)
   const tabs = root.getByRole("tablist", { name: "Blog categories" })
@@ -1820,6 +1854,7 @@ test("block blog-05: số đo Figma, lưới đè nền xám, Badge group tĩnh,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/blog-05")
+  await ready(page)
   const root = page.locator("[data-slot=blog-library]")
   expect(Math.round((await root.boundingBox())!.height)).toBe(2174)
   const header = (await root.locator("header").boundingBox())!
@@ -1849,6 +1884,7 @@ test("block blog-06: số đo Figma, thẻ ngang hai cột, mobile Select thay T
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/blog-06")
+  await ready(page)
   const root = page.locator("[data-slot=blog-stories]")
   // Figma 1679 (lưới 997, code 4 hàng 213 cách 48 là 996).
   expect(Math.round((await root.boundingBox())!.height)).toBe(1678)
@@ -1865,6 +1901,7 @@ test("block blog-06: số đo Figma, thẻ ngang hai cột, mobile Select thay T
   await expect(openPanel(root).getByRole("article")).toHaveCount(1)
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/blog-06")
+  await ready(page)
   // Figma mobile 3142: mô tả mobile của Figma là đoạn khác dài 5 dòng; code giữ một mô tả (3 dòng), lệch 56.
   expect(await phoneHeight(root, root.getByRole("article"), 5, 8)).toBe(3086)
   await root.getByRole("combobox", { name: "Categories" }).click()
@@ -1899,6 +1936,7 @@ test("block blog-08: số đo Figma, đầu trang brand, Load more hiện thêm 
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/blog-08")
+  await ready(page)
   const root = page.locator("[data-slot=blog-load-more]")
   // Tiêu đề "How collaboration makes us better designers" vừa khít một dòng (thẻ 401) ở Chrome, Safari; ở Figma và Firefox chữ rộng
   // hơn vài phần px nên xuống hai dòng (thẻ 429, cả khối 2096).
@@ -1920,6 +1958,7 @@ test("block blog-08: số đo Figma, đầu trang brand, Load more hiện thêm 
   ).toBeFocused()
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/blog-08")
+  await ready(page)
   expect(Math.round((await root.boundingBox())!.height)).toBe(3190)
   await expect(root.getByRole("article").filter({ visible: true })).toHaveCount(
     6
@@ -1935,6 +1974,7 @@ test("block blog-09: số đo Figma, thẻ lớn hai cột, Tabs pill-gray, mobi
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/blog-09")
+  await ready(page)
   const root = page.locator("[data-slot=blog-library-cards]")
   expect(Math.round((await root.boundingBox())!.height)).toBe(3093)
   const first = (await root.getByRole("article").first().boundingBox())!
@@ -1945,6 +1985,7 @@ test("block blog-09: số đo Figma, thẻ lớn hai cột, Tabs pill-gray, mobi
   await expect(openPanel(root).getByRole("article")).toHaveCount(3)
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/blog-09")
+  await ready(page)
   expect(await phoneHeight(root, root.getByRole("article"), 6, 8)).toBe(3314)
   await root.getByRole("combobox", { name: "Categories" }).click()
   await page.getByRole("option", { name: "Product" }).click()
@@ -1980,6 +2021,7 @@ test("block blog-12: số đo Figma, bài nổi bật, tìm kiếm và Tabs dọ
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/blog-12")
+  await ready(page)
   const root = page.locator("[data-slot=blog-featured-sidebar]")
   expect(Math.round((await root.boundingBox())!.height)).toBe(3436)
   const featured = (await root.getByRole("article").first().boundingBox())!
@@ -2009,6 +2051,7 @@ test("block blog-13: số đo Figma, bài đầu nổi bật, Tabs dọc và Sel
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/blog-13")
+  await ready(page)
   const root = page.locator("[data-slot=blog-sidebar-featured]")
   expect(Math.round((await root.boundingBox())!.height)).toBe(3020)
   const visible = root
@@ -2024,6 +2067,7 @@ test("block blog-13: số đo Figma, bài đầu nổi bật, Tabs dọc và Sel
   await expect(visible).toHaveCount(3)
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/blog-13")
+  await ready(page)
   expect(await phoneHeight(root, visible, 6, 9)).toBe(3432)
   await root.getByRole("combobox", { name: "Blog categories" }).click()
   await page.getByRole("option", { name: "Leadership" }).click()
@@ -2035,6 +2079,7 @@ test("block blog-14: số đo Figma, bài đầu nổi bật, lưới hai cột,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/blog-14")
+  await ready(page)
   const root = page.locator("[data-slot=blog-two-column]")
   expect(Math.round((await root.boundingBox())!.height)).toBe(3833)
   const visible = root.getByRole("article").filter({ visible: true })
@@ -2080,6 +2125,7 @@ test("block blog-16: số đo Figma, tab lọc theo tag, tìm kiếm, Load more 
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/blog-16")
+  await ready(page)
   const root = page.locator("[data-slot=blog-featured-tabs]")
   expect(Math.round((await root.boundingBox())!.height)).toBe(2225)
   const grid = root
@@ -2263,6 +2309,7 @@ for (const [name, slot, desk, mob, cards] of [
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto(`/view/${name}`)
+    await ready(page)
     const root = page.locator(`[data-slot=${slot}]`)
     expect(Math.round((await root.boundingBox())!.height)).toBe(desk)
     const items = root.locator("[data-slot=carousel-item]")
@@ -2302,6 +2349,7 @@ test("block blog-post-01: số đo Figma từng khối thân bài, h1 duy nhất
   await allowCopy(context)
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/blog-post-01")
+  await ready(page)
   const root = page.locator("[data-slot=blog-post-large-image]")
   expect(Math.round((await root.boundingBox())!.height)).toBe(5401)
   expect(Math.round((await root.locator("header").boundingBox())!.height)).toBe(
@@ -2479,6 +2527,7 @@ test("block blog-post-04: Tabs đổi giữa toàn văn và tóm tắt", async (
   page,
 }) => {
   await page.goto("/view/blog-post-04")
+  await ready(page)
   const summary = page.getByRole("tab", { name: "Summary" })
   await summary.click()
   await expect(summary).toHaveAttribute("aria-selected", "true")
@@ -2492,6 +2541,7 @@ test("block blog-post-05: thẻ bản tin gửi được, cột phụ nằm bên
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/blog-post-05")
+  await ready(page)
   const aside = page.getByRole("complementary", { name: "Newsletter" })
   expect(Math.round((await aside.boundingBox())!.width)).toBe(384)
   await aside.getByRole("textbox", { name: "Email" }).fill("a@b.co")
@@ -2509,6 +2559,7 @@ test("block blog-post-09: mục lục trỏ tới từng h2, thanh bên chỉ hi
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/blog-post-09")
+  await ready(page)
   const toc = page.getByRole("navigation", { name: "Table of contents" })
   const links = toc.getByRole("link")
   await expect(links).toHaveCount(4)
@@ -2585,6 +2636,7 @@ for (const [name, slot, desk, mob] of [
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto(`/view/${name}`)
+    await ready(page)
     const root = page.locator(`[data-slot=${slot}]`).first()
     expect(Math.round((await root.boundingBox())!.height)).toBe(desk)
     const first = root.getByRole("button", {
@@ -2841,6 +2893,7 @@ test("block testimonial-03: desktop hiện 5 logo; mobile một logo, nút mũi 
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/testimonial-03")
+  await ready(page)
   const root = page.locator("[data-slot=testimonial-logos]").first()
   await expect(
     root.getByRole("list", { name: "Customers" }).getByRole("img")
@@ -2901,6 +2954,7 @@ test("block testimonial-06: chấm chuyển đổi trích dẫn; nút phát vide
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/testimonial-06")
+  await ready(page)
   const root = page.locator("[data-slot=testimonial-card-video]").first()
   await expect(root.getByRole("link", { name: "Watch video" })).toBeVisible()
   await root.getByRole("button", { name: "Go to slide 2" }).click()
@@ -2921,6 +2975,7 @@ for (const [name, slot, desk, mob, second] of [
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto(`/view/${name}`)
+    await ready(page)
     const root = page.locator(`[data-slot=${slot}]`)
     expect(Math.round((await root.boundingBox())!.height)).toBe(desk)
     await expect(root.getByText(second).first()).toBeHidden()
@@ -3023,6 +3078,7 @@ test("block testimonial-14: cao khớp Figma; hai kiểu thẻ kính; trích d�
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/testimonial-14")
+  await ready(page)
   const roots = page.locator("[data-slot=testimonial-glass-cards]")
   const root = roots.first()
   expect(Math.round((await root.boundingBox())!.height)).toBe(918)
@@ -3065,6 +3121,7 @@ test("block testimonial-15: cao khớp Figma; desktop 6 thẻ 3 cột, mobile 3 
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/testimonial-15")
+  await ready(page)
   const root = page.locator("[data-slot=testimonial-glass-grid]").first()
   expect(Math.round((await root.boundingBox())!.height)).toBe(1342)
   const cards = root.locator("[data-slot=testimonial-glass-grid-card]")
@@ -3083,6 +3140,7 @@ test("block testimonial-15: cao khớp Figma; desktop 6 thẻ 3 cột, mobile 3 
   await expect(root.getByRole("button", { name: "Load more" })).toBeHidden()
   await page.setViewportSize({ width: 393, height: 900 })
   await page.reload()
+  await ready(page)
   expect(Math.round((await root.boundingBox())!.height)).toBe(1792)
   expect(await visible()).toBe(3)
   await root.getByRole("button", { name: "Load more" }).click()
@@ -3182,6 +3240,7 @@ test("block team-08: cao khớp Figma; dải thành viên bắt đầu thẳng l
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/team-08")
+  await ready(page)
   const root = page.locator("[data-slot=team-carousel]").first()
   expect(Math.round((await root.boundingBox())!.height)).toBe(842)
   const cards = root.locator("[data-slot=team-carousel-member]")
@@ -3232,6 +3291,7 @@ test("block team-12: cao khớp Figma; dải thẻ kính bắt đầu thẳng l�
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/team-12")
+  await ready(page)
   const root = page.locator("[data-slot=team-glass-carousel]").first()
   expect(Math.round((await root.boundingBox())!.height)).toBe(950)
   const cards = root.locator("[data-slot=team-glass-carousel-member]")
@@ -3302,6 +3362,7 @@ for (const [name, slot, desk, mob] of [
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto(`/view/${name}`)
+    await ready(page)
     const roots = page.locator(`[data-slot=${slot}]`)
     const root = roots.first()
     expect(Math.round((await root.boundingBox())!.height)).toBe(desk)
@@ -3335,6 +3396,7 @@ for (const [name, slot, desk, mob, phones] of [
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto(`/view/${name}`)
+    await ready(page)
     const root = page.locator(`[data-slot=${slot}]`).first()
     expect(Math.round((await root.boundingBox())!.height)).toBe(desk)
     await expect(root.locator("[data-slot=iphone-mockup]")).toHaveCount(phones)
@@ -3368,6 +3430,7 @@ for (const [name, slot, desk, mob, wDesk, wMob] of [
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto(`/view/${name}`)
+    await ready(page)
     const root = page.locator(`[data-slot=${slot}]`).first()
     expect(Math.round((await root.boundingBox())!.height)).toBe(desk)
     const screen = root.locator("[data-slot=screen-mockup]")
@@ -3533,6 +3596,7 @@ for (const [name, slot, desk, mob] of [
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto(`/view/${name}`)
+    await ready(page)
     const root = page.locator(`[data-slot=${slot}]`).first()
     expect(Math.round((await root.boundingBox())!.height)).toBe(desk)
     await expect(root.getByRole("link", { name: "Get started" })).toBeVisible()
@@ -3634,6 +3698,7 @@ for (const [name, label, desk, mob, submit] of [
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto(`/view/${name}`)
+    await ready(page)
     const sec = page.getByRole("region", { name: label, exact: true })
     expect(Math.round((await sec.boundingBox())!.height)).toBe(desk)
     await sec.getByRole("textbox", { name: "First name" }).fill("Linh")
@@ -3675,6 +3740,7 @@ for (const [name, label, desk, mob, brandMob] of [
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto(`/view/${name}`)
+    await ready(page)
     const sec = page.getByRole("region", { name: label, exact: true })
     const brand = page.getByRole("region", { name: `${label}, brand` })
     expect(Math.round((await sec.boundingBox())!.height)).toBe(desk)
@@ -3714,6 +3780,7 @@ for (const [name, label, desk, mob] of [
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto(`/view/${name}`)
+    await ready(page)
     const sec = page.getByRole("region", { name: label, exact: true })
     expect(Math.round((await sec.boundingBox())!.height)).toBe(desk)
     const tabs = sec.getByRole("tab")
@@ -3759,6 +3826,7 @@ test("block contact-19, contact-20: cao khớp Figma; ghim văn phòng mở đ�
   })
   expect(Math.round((await map.boundingBox())!.width)).toBe(512)
   await page.goto("/view/contact-20")
+  await ready(page)
   const world = page.getByRole("region", { name: "Our locations", exact: true })
   expect(Math.round((await world.boundingBox())!.height)).toBe(1046)
   const pins = world
@@ -3844,6 +3912,7 @@ test("block footer-05: ô email có nhãn, gửi báo trạng thái", async ({
   page,
 }) => {
   await page.goto("/view/footer-05")
+  await ready(page)
   const footer = page.locator("footer").first()
   const email = footer.getByLabel("Email address")
   await email.fill("hi@example.com")
@@ -3900,6 +3969,7 @@ test("block footer-08: ô bản tin có nhãn, gửi báo trạng thái", async 
   page,
 }) => {
   await page.goto("/view/footer-08")
+  await ready(page)
   const footer = page.locator("footer").first()
   await footer.getByLabel("Stay up to date").fill("hi@example.com")
   await footer.getByRole("button", { name: "Subscribe" }).click()
@@ -3957,6 +4027,7 @@ test("block footer-12: ô email có nhãn ẩn, gửi báo trạng thái", async
   page,
 }) => {
   await page.goto("/view/footer-12")
+  await ready(page)
   const footer = page.locator("footer").first()
   await footer.getByLabel("Email address").fill("hi@example.com")
   await footer.getByRole("button", { name: "Subscribe" }).click()
@@ -3983,6 +4054,7 @@ test("block footer-13: dải bản tin có ô email nhãn ẩn, gửi báo trạ
   page,
 }) => {
   await page.goto("/view/footer-13")
+  await ready(page)
   const footer = page.locator("footer").first()
   await expect(
     footer.getByRole("heading", { name: "Join our newsletter" })
@@ -4414,6 +4486,7 @@ test("block features-27: tab tính năng chọn bằng phím mũi tên, vạch b
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/features-27")
+  await ready(page)
   const tabs = page.getByRole("tab")
   await expect(tabs).toHaveCount(3)
   await expect(tabs.nth(0)).toHaveAttribute("aria-selected", "true")
@@ -4449,6 +4522,7 @@ test("block features-31: tab dọc chọn bằng phím, Link Learn more nằm ng
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/features-31")
+  await ready(page)
   // Tablist dùng display: contents để grid xếp Link dưới từng tab: vẫn phải còn trong cây a11y.
   await expect(
     page.getByRole("tablist", { includeHidden: false })
@@ -4576,6 +4650,7 @@ test("block header-03 đến 07: chiều cao Figma 3 alignment x 5 actions, hai 
   }
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/header-05")
+  await ready(page)
   await expect(page.getByRole("heading", { level: 1 })).toHaveCount(6)
   // Theme brand: chữ tab chưa chọn đổi sang on-brand (pill-brand gốc xám không đọc được trên nền brand, FB-117).
   const brandTabs = page
@@ -4754,6 +4829,7 @@ test("block log-in-05 đến 08: cột 360 cao đúng Figma, thanh trên log-in-
   // log-in-07: thanh trên ẩn ở mobile, hiện từ tablet; Tabs vẫn đổi form.
   await expect(page.locator("header")).toHaveCount(0)
   await page.goto("/view/log-in-07")
+  await ready(page)
   const sso = page.getByRole("link", { name: "Continue with SAML SSO" })
   await expect(page.locator("header")).toBeHidden()
   await expect(sso).toBeVisible()
@@ -4802,6 +4878,7 @@ test("block log-in-09 đến 13: cột form đúng vị trí Figma, dưới 1024
   // log-in-11: nút Next đổi trích dẫn, thông báo qua aria-live.
   await page.setViewportSize({ width: 1440, height: 960 })
   await page.goto("/view/log-in-11")
+  await ready(page)
   await page.getByRole("button", { name: "Next testimonial" }).click()
   await expect(page.locator("[aria-live=polite]")).toContainText(
     "Testimonial 2 of 3"
@@ -4843,6 +4920,7 @@ test("block log-in-14 đến 16: cột form đúng Figma, nửa media cắt ở 
   }
   await page.setViewportSize({ width: 1440, height: 960 })
   await page.goto("/view/log-in-14")
+  await ready(page)
   await expect(
     page.getByRole("button", { name: "Go to slide 1" })
   ).toHaveAttribute("aria-current", "true")
@@ -4888,6 +4966,7 @@ test("block sign-up-02 đến 06: chiều cao đúng Figma, điều kiện mật
   ).toBeVisible()
   // sign-up-02: gõ mật khẩu đủ 8 ký tự thì điều kiện chuyển sang met.
   await page.goto("/view/sign-up-02")
+  await ready(page)
   await expect(page.getByText("not met")).toHaveCount(1)
   await page.getByLabel("Password", { exact: true }).fill("abcdefgh")
   await expect(page.getByText("not met")).toHaveCount(0)
@@ -4975,6 +5054,7 @@ test("block sign-up-13 đến 16: cột form đúng Figma, carousel trích dẫn
   }
   await page.setViewportSize({ width: 1440, height: 960 })
   await page.goto("/view/sign-up-13")
+  await ready(page)
   await page.getByRole("button", { name: "Next testimonial" }).click()
   await expect(
     page.getByRole("button", { name: "Go to slide 2" })
@@ -5024,6 +5104,7 @@ test("block sign-up-17 đến 21: form mật khẩu và Steps đúng Figma, đi�
   }
   await page.setViewportSize({ width: 1440, height: 960 })
   await page.goto("/view/sign-up-21")
+  await ready(page)
   const rule = page.getByText("Must be at least 8 characters.").last()
   await page.getByLabel("Password", { exact: true }).fill("abcdefgh")
   await expect(page.locator("[data-slot=field]").first()).not.toContainText(
@@ -5070,7 +5151,7 @@ for (const [name, barH, w, h] of [
       barH,
     ])
     const trigger = page.getByRole("button", { name: "Resources" })
-    await trigger.click()
+    await openByKey(trigger)
     await expect(trigger).toHaveAttribute("aria-expanded", "true")
     const popup = page.locator("[data-slot=navigation-menu-popup]")
     await settled(popup)
@@ -5094,7 +5175,7 @@ test("block navbar-09: nút Dismiss ẩn thẻ thông báo", async ({ page }) =>
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/navbar-09")
   await ready(page)
-  await page.getByRole("button", { name: "Resources" }).click()
+  await openByKey(page.getByRole("button", { name: "Resources" }))
   await expect(page.getByText("We've just released an update!")).toBeVisible()
   await page.getByRole("button", { name: "Dismiss" }).click()
   await expect(page.getByText("We've just released an update!")).toHaveCount(0)
@@ -5125,7 +5206,7 @@ for (const [name, barH, h] of [
       barH,
     ])
     const trigger = page.getByRole("button", { name: "Resources" })
-    await trigger.click()
+    await openByKey(trigger)
     await expect(trigger).toHaveAttribute("aria-expanded", "true")
     const popup = page.locator("[data-slot=navigation-menu-popup]")
     await settled(popup)
@@ -5178,6 +5259,7 @@ test("block hero-02 đến 06: chiều cao và vị trí tiêu đề đúng Figm
   }
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/hero-03")
+  await ready(page)
   await expect(page.getByText("My Podcast - Episode 1.mp3")).toBeVisible()
   await page.getByRole("button", { name: /Episode 1\.mp3/ }).click()
   await expect(page.getByText("My Podcast - Episode 1.mp3")).toHaveCount(0)
@@ -5266,6 +5348,7 @@ test("block hero-15 đến 18: chiều cao và vị trí tiêu đề đúng Figm
   }
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/hero-17")
+  await ready(page)
   const phone = page.getByRole("textbox", { name: "Phone number" })
   await expect(phone).toHaveAttribute("placeholder", "+1 (555) 000-0000")
   await phone.fill("5550000000")
@@ -5313,6 +5396,7 @@ test("block hero-19 đến 22: chiều cao và vị trí tiêu đề đúng Figm
   }
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/hero-19")
+  await ready(page)
   await expect(page.locator("[data-slot=chart-card]")).toHaveAttribute(
     "aria-hidden",
     "true"
@@ -5394,6 +5478,7 @@ test("block hero-23 đến 33: chiều cao và tiêu đề đúng Figma, thẻ �
   expect(corner).toEqual([4, 237, 16])
   // Ô email của 08 gửi được.
   await page.goto("/view/hero-30")
+  await ready(page)
   await page.getByRole("textbox", { name: "Email" }).fill("a@b.co")
   await page.getByRole("button", { name: "Get started" }).click()
   await expect(page.getByRole("status")).toHaveText(
@@ -5412,6 +5497,7 @@ test("block hero-34, 35: chiều cao, tiêu đề và thẻ đăng ký đúng Fi
   for (const [name, secH, top, formTop, formLeft, mobileH, h2Top] of cases) {
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto(`/view/${name}`)
+    await ready(page)
     const section = page.locator("section").first()
     const s = (await section.boundingBox())!
     const h = (await page.getByRole("heading", { level: 1 }).boundingBox())!
@@ -5936,6 +6022,7 @@ test("block pricing-09 đến 13: đầu trang bảng giá, số đo Figma Prici
 
 test("block pricing-12, 13: Tabs và Switch đổi giá", async ({ page }) => {
   await page.goto("/view/pricing-12")
+  await ready(page)
   await expect(page.getByText("$10", { exact: true })).toBeVisible()
   await expect(async () => {
     await page.getByRole("tab", { name: "Annual billing" }).click()
@@ -5945,6 +6032,7 @@ test("block pricing-12, 13: Tabs và Switch đổi giá", async ({ page }) => {
   }).toPass()
 
   await page.goto("/view/pricing-13")
+  await ready(page)
   await expect(page.getByText("$10/mth")).toBeVisible()
   const sw = page.getByRole("switch", { name: "Annual billing" })
   await expect(sw).toBeChecked()
@@ -6002,6 +6090,7 @@ test("block pricing-14 đến 19: thẻ gói kiểu mới, số đo Figma Pricin
 
 test("block pricing-15: Tabs đổi giá theo năm", async ({ page }) => {
   await page.goto("/view/pricing-15")
+  await ready(page)
   await expect(page.getByText("$10/mth")).toBeVisible()
   await expect(async () => {
     await page.getByRole("tab", { name: "Annual billing" }).click()
@@ -6024,6 +6113,7 @@ test("block pricing-20: bảng so sánh có thanh trượt người dùng, số 
   }
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/pricing-20")
+  await ready(page)
   const table = page.getByRole("table", { name: "Compare plans" })
   expect(Math.round((await table.locator("thead").boundingBox())!.height)).toBe(
     334

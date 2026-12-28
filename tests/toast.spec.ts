@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test"
 
+import { holdToasts } from "./hold-toasts"
 import { ready } from "./hydrated"
 import { settled } from "./settled"
 
@@ -213,6 +214,7 @@ test("notification có ảnh trong Toaster: máy tính rộng 496 sát góc ph�
 
 test("chồng toast: thông báo cao, rộng nằm sau toast nhỏ thì chỉ ló mép, rê chuột vào thì hiện đủ", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
+  await holdToasts(page)
   await page.goto(PAGE)
   await ready(page)
   const region = page.getByRole("region", { name: /Notifications/ })

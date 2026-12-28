@@ -7,6 +7,7 @@ import { ready } from "./hydrated"
 test("time slot picker: desktop cột ngày, một lựa chọn", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 })
   await page.goto("/docs/components/time-slot-picker")
+  await ready(page)
   const picker = page.locator('[data-slot="time-slot-picker"]').first()
   const groups = picker.getByRole("radiogroup")
   await expect(groups).toHaveCount(5)
@@ -32,6 +33,7 @@ test("time slot picker: desktop cột ngày, một lựa chọn", async ({ page 
 test("time slot picker: mobile dải tuần và buổi", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 900 })
   await page.goto("/docs/components/time-slot-picker")
+  await ready(page)
   const picker = page.locator('[data-slot="time-slot-picker"]').nth(1)
   const fri = picker.getByRole("button", { name: /Friday, October 9/ })
   await expect(

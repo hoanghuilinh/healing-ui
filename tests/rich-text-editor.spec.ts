@@ -85,14 +85,11 @@ test("rich text editor: liên kết chỉ nhận địa chỉ an toàn", async (
 }) => {
   await open(page)
   const { box, root } = editorOf(page, "Release notes")
-  // Ô soạn đứng sát đáy cửa sổ thì khung liên kết mở ra ngoài màn: bấm nút trong đó là trang cuộn, khung dời chỗ đúng lúc nhấn.
-  await root.evaluate((el) =>
-    el.scrollIntoView({ block: "center", behavior: "instant" })
-  )
   await box.locator("li").first().click({ clickCount: 3 })
   await root.getByRole("button", { name: "Insert link" }).click()
   const input = page.getByRole("textbox", { name: "Link URL" })
   await expect(input).toBeFocused()
+  // Bấm lúc khung còn đang mở thì Playwright bấm lại kèm cuộn trang, khung dời chỗ đúng lúc nhấn.
   await settled(page.getByRole("dialog", { name: "Link" }))
   await input.fill("javascript:alert(1)")
   await page.getByRole("button", { name: "Apply" }).click()

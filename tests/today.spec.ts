@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test"
 
+import { ready } from "./hydrated"
 import { PAGES } from "./pages"
 import { settled } from "./settled"
 
@@ -20,6 +21,7 @@ const today = (page: Page, name: string) =>
 async function open(page: Page, time: string | Date) {
   await page.clock.install({ time: new Date(time) })
   await page.goto(REVIEW)
+  await ready(page)
   await expect(today(page, "Calendar")).toBeVisible()
 }
 

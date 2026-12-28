@@ -206,6 +206,10 @@ async function onWhitePhoto(page: Page, path: string, width: number) {
   await page.emulateMedia({ reducedMotion: "reduce" })
   await page.goto(path)
   await ready(page)
+  // Video đọc xong phần đầu thì thanh điều khiển mới có độ dài, nút phụ đề, và thanh tua mới mở khoá.
+  await expect(
+    page.locator("[data-slot=video-player] input:disabled")
+  ).toHaveCount(0)
   await page.addStyleTag({
     content: `*, *::before, *::after { transition: none !important; animation: none !important }
       ${PHOTO} { background: white !important } [data-slot=video-player] video { visibility: hidden !important }

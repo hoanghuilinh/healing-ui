@@ -44,7 +44,8 @@ test("navigation-menu: chữ đệm 2, mũi tên 16, icon thẻ đậm khi hover
   // Figma Nav button: Text padding 0 2; mũi tên chevron 16 (icon trước chữ 20).
   await expect(trigger.locator("[data-slot=navigation-menu-label]")).toHaveCSS("padding-left", "2px")
   await expect(trigger.locator("[data-slot=navigation-menu-chevron]")).toHaveCSS("width", "16px")
-  await trigger.click()
+  // Chỉ rê chuột, không bấm: rê vào quá nửa giây rồi mới nhấn thì Base UI hiểu là đóng, máy chậm là khung vừa mở đã mất.
+  await trigger.hover()
   const card = page.getByRole("link", { name: /Phân tích/ })
   await expect(card).toBeVisible()
   // Khung còn đang mở thì Playwright cuộn trang để thử lại, khung hết chỗ liền lật lên trên và chuột rơi ra ngoài thẻ.

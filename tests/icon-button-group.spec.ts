@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Hành vi Icon button group (không phụ thuộc điểm ảnh): kích thước viên, mục bỏ nền, viền, bóng,
 // bo góc theo viên, tên nhóm. Số đo: docs/mapping/icon-button-group.md.
 
@@ -76,6 +78,7 @@ test("icon-button-group: mục đầu, cuối bo theo viên, mục giữa vuông
   page,
 }) => {
   await page.goto("/docs/components/icon-button-group")
+  await ready(page)
   const items = page.locator(
     'section[aria-labelledby="hierarchy"] [data-slot="icon-button-group"] >> nth=0'
   ).locator("[data-group-item]")

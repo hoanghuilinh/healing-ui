@@ -7,6 +7,7 @@ import { ready } from "./hydrated"
 test("gantt chart: thanh theo ngày và thu gọn nhóm", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 })
   await page.goto("/docs/components/gantt-chart")
+  await ready(page)
   const g = page.locator('[data-slot="gantt-chart"]').first()
   const table = g.getByRole("table")
   await expect(table.getByRole("columnheader")).toHaveCount(9)
@@ -49,6 +50,7 @@ test("gantt chart: thanh theo ngày và thu gọn nhóm", async ({ page }) => {
 test("gantt chart: điều khiển nhóm và mobile", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 })
   await page.goto("/docs/components/gantt-chart")
+  await ready(page)
   const g = page.locator('[data-slot="gantt-chart"]').nth(1)
   const table = g.getByRole("table")
   await expect(table.getByRole("row")).toHaveCount(7)

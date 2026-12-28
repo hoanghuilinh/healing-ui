@@ -189,6 +189,8 @@ Linh chuyển sang tài khoản Claude khác vì tài khoản cũ hết token. M
     - Phần dành cho máy Apple trong Base UI (canh focus cho VoiceOver) không bao giờ chạy ở WebKit trên Linux. Nên trước 1.0 chạy cả bộ test hành vi hai lần trong Chromium trả lời như Safari: một lần như máy Mac, một lần như iPhone. Lộ ra khung nổi tự đóng khi xoá dòng cuối, và mũi tên trong bảng đi nhầm nút sau khi rời menu của ô.
     - Bánh xe chọn giá trị vẽ xong từng khung hình của cú trôi (`flushSync`): chạm vào lúc nào cũng đứng đúng chỗ đang thấy.
     - Quét từng trang trên WebKit, Firefox: tối đa ba phút một trang (WebKit chụp viền focus của trang dài nhất mất khoảng một phút rưỡi ở CI).
+    - Ca lúc đỏ lúc xanh trên WebKit phần lớn do bài test đo hay bấm quá sớm trên máy CI chậm. 116 chỗ mở trang rồi bấm ngay đã thêm bước chờ, `check:rules` (module `test-ready`) chặn chỗ mới. Không bật chạy lại tự động ở CI; muốn tìm ca chập chờn thì chạy lặp bằng `pages.yml`.
+    - Kho gói Ubuntu của máy CI có lúc chậm tới 60 kB/giây: bước cài trình duyệt quá năm phút thì đổi sang kho chính. Mỗi job tối đa một giờ.
     - Thử tay thêm bằng Firefox 162 bản chính thức và WebKitGTK 2.52, 2.54 trên máy cloud. Chưa thử trên Safari, iPhone thật.
 541. Cài component nhỏ không kéo theo component lớn (27/12/2026, Claude tự duyệt theo A13). Quy tắc ở `docs/ui-rules.md` mục B22. Không thêm thư viện nào, không đổi API, không đổi Figma. Quyết định:
     - Bullet chart từng kéo theo 20 mục (309 kB mã nguồn), nay 6 (211 kB); Table 11 còn 6 (285 còn 215 kB); Color swatch group 13 còn 7 (321 còn 236 kB); Bar list 20 còn 10; Chart card 25 còn 16. Phần dùng chung ra tệp riêng: `ui/color-swatch`, `lib/chart-text`, `lib/choice-size`.

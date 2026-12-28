@@ -11,6 +11,7 @@ const calendar = (page: Page, section: string) =>
 test.beforeEach(async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto("/docs/components/calendar")
+  await ready(page)
 })
 
 test("calendar: cỡ md, sm và hai tháng; một ô nhận Tab", async ({ page }) => {

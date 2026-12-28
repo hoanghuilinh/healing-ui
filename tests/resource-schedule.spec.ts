@@ -9,6 +9,7 @@ test("resource schedule: theo giờ, kích thước và chọn sự kiện", asy
 }) => {
   await page.setViewportSize({ width: 1440, height: 1000 })
   await page.goto("/docs/components/resource-schedule")
+  await ready(page)
   const rs = page.locator('[data-slot="resource-schedule"]').first()
   const table = rs.getByRole("table")
   await expect(table.getByRole("columnheader")).toHaveCount(9)

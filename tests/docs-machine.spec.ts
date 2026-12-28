@@ -198,6 +198,7 @@ test("Xem mã dài: khung mã cuộn bên trong, không đẩy trang", async ({
   page,
 }) => {
   await page.goto("/docs/components/event-calendar")
+  await ready(page)
   const details = page.locator("details[data-example-code]").first()
   await details.locator("summary").click()
   const code = details.locator("pre")

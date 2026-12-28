@@ -4,6 +4,7 @@ import { join } from "node:path"
 import AxeBuilder from "@axe-core/playwright"
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
 import { PAGES, THEMES } from "./pages"
 
 // Route tĩnh dưới src/app/(site)/docs (thư mục có page.tsx), bỏ route động [x] và nhóm (x).
@@ -37,6 +38,7 @@ test("đường dẫn không có thật: trang 404 tiếng Việt, dẫn về c�
 }) => {
   for (const path of ["/khong-co", "/docs/components/khong-co", "/blocks/khong-co", "/view/khong-co"]) {
     const response = await page.goto(path)
+    await ready(page)
     expect(response!.status(), path).toBe(404)
     await expect(page, path).toHaveTitle(/^Không tìm thấy trang/)
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Không tìm thấy trang")
@@ -74,6 +76,7 @@ test("mở thẳng một trang: mục lục cuộn tới dòng đang mở, trang
   // Màn hẹp thì mục lục mở bằng nút: tests/docs-bar.spec.ts.
   await page.setViewportSize({ width: 1280, height: 800 })
   await page.goto("/docs/components/tracker")
+  await ready(page)
   const nav = page.getByRole("navigation", { name: "Tài liệu" })
   const link = nav.getByRole("link", { name: "Tracker", exact: true })
   await expect(link).toHaveAttribute("aria-current", "page")

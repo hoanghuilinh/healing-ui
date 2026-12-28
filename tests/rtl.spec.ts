@@ -1,5 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 
+import { holdToasts } from "./hold-toasts"
 import { hydrated, ready } from "./hydrated"
 import { mirrored, shuffled, steady, still } from "./mirror"
 import { settled } from "./settled"
@@ -387,7 +388,10 @@ test.describe("trang thử", () => {
       ["tour", "#general"],
       ["navigation-menu", "#general"],
     ] as const) {
-      await part(name).locator("button, [role=combobox]").first().click()
+      const opener = part(name).locator("button, [role=combobox]").first()
+      // Rê chuột vào quá nửa giây rồi mới nhấn thì Base UI hiểu là đóng: máy chậm là khung vừa mở đã mất.
+      if (name === "navigation-menu") await opener.press("Enter")
+      else await opener.click()
       const popup = page.locator(
         "[data-base-ui-portal] :is([role=listbox], [role=dialog], [role=menu], [data-slot=navigation-menu-popup]):visible"
       )
@@ -716,6 +720,7 @@ test("Toast trên điện thoại: cách đều hai mép màn hình ở mọi c�
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 })
+  await holdToasts(page)
   for (const [whole, dir] of [
     ["ltr", "ltr"],
     ["ltr", "rtl"],

@@ -4,6 +4,7 @@ import { join } from "node:path"
 import { expect, test } from "@playwright/test"
 
 import { TEMPLATE_SECTIONS } from "../src/lib/template-sections"
+import { ready } from "./hydrated"
 import { openPanel } from "./open-panel"
 
 // Mọi trang component dựng bằng template ComponentDoc (CLAUDE.md A12):
@@ -63,6 +64,7 @@ for (const slug of SLUGS) {
 // Lệnh cài theo trình quản lý gói: chọn một lần, mọi khối đổi theo và nhớ sau khi tải lại.
 test("PackageCommand: tab pnpm, npm, yarn, bun", async ({ page }) => {
   await page.goto("/docs/installation")
+  await ready(page)
   const lists = page.getByRole("tablist", { name: "Trình quản lý gói" })
   await expect(lists.first()).toBeVisible()
   const n = await lists.count()
@@ -86,6 +88,7 @@ test("PackageCommand: tab pnpm, npm, yarn, bun", async ({ page }) => {
 // Trang Button (so sánh shadcn đã duyệt 13/12/2026): disabled vẫn focus được và đọc lý do; bảng đổi shadcn.
 test("Button: focusableWhenDisabled, bảng Khác shadcn", async ({ page }) => {
   await page.goto("/docs/components/button")
+  await ready(page)
   const publish = page.getByRole("button", { name: "Publish" })
   await publish.focus()
   await expect(publish).toBeFocused()

@@ -7,6 +7,7 @@ import { hydrated, ready } from "./hydrated"
 test("event calendar: lưới tháng desktop", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1100 })
   await page.goto("/docs/components/event-calendar")
+  await ready(page)
   const cal = page.locator('[data-slot="event-calendar"]').first()
   await expect(cal.getByRole("heading", { name: "October 2026" })).toBeVisible()
   await expect(cal.getByText("Week 41")).toBeVisible()
@@ -90,6 +91,7 @@ test("event calendar: số tuần tính theo ngày đầu tuần của lịch", 
 
 test("event calendar: agenda", async ({ page }) => {
   await page.goto("/docs/components/event-calendar")
+  await ready(page)
   const cal = page.locator('[data-slot="event-calendar"]').nth(3)
   const today = cal.getByRole("region", { name: /^Today/ })
   await expect(
@@ -105,6 +107,7 @@ test("event calendar: mobile chấm màu và danh sách ngày chọn", async ({
 }) => {
   await page.setViewportSize({ width: 375, height: 900 })
   await page.goto("/docs/components/event-calendar")
+  await ready(page)
   const cal = page.locator('[data-slot="event-calendar"]').first()
   await expect(
     cal.locator("td[data-today] [data-slot='event-calendar-event']").first()
@@ -124,6 +127,7 @@ test("event calendar: mobile chấm màu và danh sách ngày chọn", async ({
 test("event calendar: week, lưới giờ theo Figma", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1100 })
   await page.goto("/docs/components/event-calendar")
+  await ready(page)
   const cal = page.locator('[data-slot="event-calendar"]').nth(1)
   await expect(cal.getByText("Oct 5, 2026 – Oct 11, 2026")).toBeVisible()
   const grid = cal.locator('[data-slot="event-calendar-time-grid"]')
@@ -148,6 +152,7 @@ test("event calendar: week, lưới giờ theo Figma", async ({ page }) => {
 test("event calendar: day, aside và mobile 3 ngày", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1100 })
   await page.goto("/docs/components/event-calendar")
+  await ready(page)
   const day = page.locator('[data-slot="event-calendar"]').nth(2)
   await expect(
     day.getByRole("heading", { name: "October 8, 2026" })

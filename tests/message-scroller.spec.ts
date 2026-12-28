@@ -35,6 +35,7 @@ test("message scroller: mở ở cuối, nút về cuối, scrollToItem", async 
   page,
 }) => {
   await page.goto(URL)
+  await ready(page)
   const vp = page.getByRole("region", { name: "Checkout conversation" })
   const atEnd = () =>
     vp.evaluate((el) => el.scrollHeight - el.scrollTop - el.clientHeight <= 2)
@@ -53,6 +54,7 @@ test("message scroller: tin mới neo gần đỉnh, câu trả lời stream", a
   page,
 }) => {
   await page.goto(URL)
+  await ready(page)
   const vp = page.getByRole("region", { name: "Checkout conversation" })
   await expect(section(page, "streaming").getByRole("log")).toBeVisible()
   await page.getByRole("button", { name: "Send a message" }).click()
