@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Description list (docs/mapping/description-list.md): dl, dt, dd; số đo theo Figma (hàng 40 và 48, nhãn 160 và 200,
 // khe 16), justified căn phải, dòng tổng, grid hai cột, nút hành động không làm hàng cao thêm.
 
@@ -7,7 +9,7 @@ const PAGE = "/docs/components/description-list"
 
 test("description list: cấu trúc, số đo, layout", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const lists = page.locator("dl[data-slot=description-list]")
   await expect(lists).toHaveCount(6)
 
@@ -60,7 +62,7 @@ test("description list: cấu trúc, số đo, layout", async ({ page }) => {
 test("description list: grid một cột trên mobile", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 })
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const g = page.locator("dl[data-layout=grid] [data-slot=description-list-item]")
   const g0 = await g.nth(0).boundingBox()
   const g1 = await g.nth(1).boundingBox()
@@ -70,7 +72,7 @@ test("description list: grid một cột trên mobile", async ({ page }) => {
 
 test("description list: nút hành động cuối hàng, cỡ như Figma", async ({ page }) => {
   await page.goto("/review/description-list-item")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const items = page.locator("#item-action [data-slot=description-list-item]")
   // sm: nút 20 sát mép phải (mục rộng 480), khung cao 20 ngang dòng chữ; md: nút 24, khung 24.
   for (const [i, size, line] of [[0, 20, 20], [1, 24, 24]] as const) {

@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test"
 
 import { background, token } from "./colors"
+import { ready } from "./hydrated"
 import { settled } from "./settled"
 
 // Drawer (docs/mapping/drawer.md): rộng theo size, dính cạnh phải, header cao 92; dialog có tên; Esc đóng, focus về nút mở.
@@ -11,7 +12,7 @@ const section = (page: import("@playwright/test").Page, id: string) => page.loca
 test("drawer: đo theo Figma", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   for (const [label, width] of [
     ["Mở sm", 384],
     ["Mở md", 448],
@@ -19,8 +20,7 @@ test("drawer: đo theo Figma", async ({ page }) => {
   ] as const) {
     await section(page, "size").getByRole("button", { name: label }).click()
     const dlg = page.getByRole("dialog", { name: "Sửa hồ sơ" })
-    await expect(dlg).toBeVisible()
-    await page.waitForTimeout(400)
+    await settled(dlg)
     const box = (await dlg.boundingBox())!
     expect(Math.round(box.width)).toBe(width)
     expect(Math.round(box.x + box.width)).toBe(1280)
@@ -41,7 +41,7 @@ test("drawer: đo theo Figma", async ({ page }) => {
 
 test("drawer: tên, focus, đóng", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const trigger = section(page, "basic").getByRole("button", { name: "Sửa hồ sơ" })
   await trigger.click()
   const dlg = page.getByRole("dialog", { name: "Sửa hồ sơ" })
@@ -57,7 +57,7 @@ test("drawer: tên, focus, đóng", async ({ page }) => {
 
   await section(page, "side").getByRole("button", { name: "Từ dưới" }).click()
   const bottom = page.getByRole("dialog", { name: "Sửa hồ sơ" })
-  await page.waitForTimeout(400)
+  await settled(bottom)
   const vh = page.viewportSize()!.height
   const b = (await bottom.boundingBox())!
   expect(Math.round(b.y + b.height)).toBe(vh)
@@ -67,7 +67,7 @@ test("drawer: tên, focus, đóng", async ({ page }) => {
 
 test("drawer: nhiều bước, header có icon và số đếm, panel inline", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   await section(page, "steps").getByRole("button", { name: "Tạo dự án" }).click()
   const dlg = page.getByRole("dialog", { name: "Thông tin dự án" })
   await expect(dlg.getByRole("button", { name: "Bước trước" })).toHaveCount(0)
@@ -99,7 +99,7 @@ test("drawer: nhiều bước, header có icon và số đếm, panel inline", a
 test("bottom sheet: tay nắm 36x5, bo trên 20, header lề 16, chân 77; action sheet: thẻ bo 16, mục 44, focus mục đầu, mũi tên, chọn là đóng", async ({ page }) => {
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/docs/components/drawer")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   await page.getByRole("button", { name: "Sheet fit" }).click()
   const sheet = page.getByRole("dialog", { name: "Chia sẻ album" })
   await expect(sheet).toBeVisible()
@@ -132,7 +132,7 @@ test("bottom sheet: tay nắm 36x5, bo trên 20, header lề 16, chân 77; actio
 test("sheet: các kiểu phần đầu đo theo Figma, nút X theo từng kiểu", async ({ page }) => {
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const open = async (button: string, title: string) => {
     await section(page, "sheet-header").getByRole("button", { name: button }).click()
     const dlg = page.getByRole("dialog", { name: title })
@@ -192,7 +192,7 @@ test("sheet: các kiểu phần đầu đo theo Figma, nút X theo từng kiểu
 test("sheet danh sách: mở là focus mục đang chọn, chọn là đóng, đổi bước không mất focus", async ({ page }) => {
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const list = section(page, "sheet-list")
   const item = (name: string | RegExp) => page.getByRole("dialog").getByRole("menuitemradio", { name })
 
@@ -236,7 +236,7 @@ test("sheet danh sách: mở là focus mục đang chọn, chọn là đóng, đ
   await expect(list.getByRole("button", { name: "Cách hiển thị" })).toBeFocused()
 })
 
-test.describe("drawer: kéo bằng ngón tay", () => {
+test.describe("drawer: kéo bằng ngón tay", { tag: "@chromium" }, () => {
   test.use({ hasTouch: true, isMobile: true, viewport: { width: 393, height: 852 } })
 
   // Base UI ghi transform thẳng lên ngăn khi kéo: dời ngăn bằng thuộc tính khác (translate) là hai lần cộng dồn, ngăn chạy
@@ -248,7 +248,7 @@ test.describe("drawer: kéo bằng ngón tay", () => {
   ] as const) {
     test(`${label}: ngăn đi đúng bằng ngón tay; kéo ít thì về chỗ, kéo xa thì đóng`, async ({ page }) => {
       await page.goto(PAGE)
-      await page.waitForLoadState("networkidle")
+      await ready(page)
       await section(page, "side").getByRole("button", { name: label }).tap()
       const dlg = page.getByRole("dialog", { name: "Sửa hồ sơ" })
       await settled(dlg)
@@ -291,7 +291,7 @@ test.describe("drawer: kéo bằng ngón tay", () => {
 test("ví dụ nhiều nấc cao: đang xem cuối danh sách mà gửi bình luận thì về đầu, thấy ngay bình luận vừa gửi", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   await section(page, "snap-points").getByRole("button", { name: "6 bình luận" }).click()
   const sheet = page.getByRole("dialog", { name: "6 bình luận" })
   await settled(sheet)
@@ -319,7 +319,7 @@ for (const [width, side] of [
   test(`ví dụ không chặn trang, rộng ${width}: ngăn ở cạnh ${side}, vẫn điền được form phía sau`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 })
     await page.goto(PAGE)
-    await page.waitForLoadState("networkidle")
+    await ready(page)
     const part = section(page, "non-modal")
     await part.evaluate((el) => el.scrollIntoView({ block: "start", behavior: "instant" }))
     await part.getByRole("button", { name: "Cách điền" }).click()
@@ -340,7 +340,7 @@ for (const [width, side] of [
 test("drawer: thân chỉ có chữ thì nhận focus để cuộn bằng phím khi thiếu chỗ, đủ chỗ thì thôi", async ({ page }) => {
   await page.setViewportSize({ width: 393, height: 320 })
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   await page.getByRole("button", { name: "Có ảnh", exact: true }).click()
   const sheet = page.getByRole("dialog", { name: "Đà Lạt tháng 12" })
   await settled(sheet)

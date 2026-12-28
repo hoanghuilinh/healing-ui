@@ -36,3 +36,7 @@ Claude tự duyệt theo A13. Trang so Figma và code (4 hàng, 12 mẫu): https
 
 - Mã đọc từ trái sang phải ở mọi ngôn ngữ, như số điện thoại, số thẻ (Apple, Wikimedia Codex, Material đều giữ thứ tự chữ số). Hàng ô vẫn đứng ở đầu dòng của trang, phím mũi tên đi theo thứ tự ô nhìn thấy. Ví dụ `input-otp-rtl` của shadcn xếp ô từ phải sang trái.
 - Base UI chỉ nhận `\d`, nên chữ số tiếng Ả Rập (٠١٢), Ba Tư (۰۱۲), toàn khổ (０１２) gõ, dán hay ghép bằng bộ gõ đều mất. Healing đổi về 0 đến 9 trước khi Base UI đọc ô. `validationType="none"` giữ nguyên chữ gõ vào.
+
+## Dán trên Firefox (27/12/2026, Claude tự duyệt theo A13)
+
+- Dán mã viết bằng chữ số Ả Rập, chữ số toàn khổ: Firefox bỏ qua `clipboardData` đưa vào lúc tạo sự kiện dán nên ô vẫn trống. Nay gán thẳng vào sự kiện.

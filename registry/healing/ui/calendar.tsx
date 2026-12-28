@@ -433,9 +433,12 @@ function Calendar(props: CalendarProps) {
     if (!wantFocus.current) return
     wantFocus.current = false
     const key = tabDate.toDateString()
-    gridRef.current
-      ?.querySelector<HTMLButtonElement>(`button[data-day="${key}"]`)
-      ?.focus()
+    const day = gridRef.current?.querySelector<HTMLButtonElement>(
+      `button[data-day="${key}"]`
+    )
+    day?.focus()
+    // Còn thấy một phần thì Firefox và Safari không cuộn: ngày có thể nằm dưới chân của Date picker.
+    day?.scrollIntoView?.({ block: "nearest", inline: "nearest" })
   })
 
   const isDisabled = (d: Date) =>

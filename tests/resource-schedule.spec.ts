@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Resource schedule: kích thước Figma (header 40, hàng 64, cột tên 200 / 64), sự kiện theo giờ, chọn, cột hôm nay.
 
 test("resource schedule: theo giờ, kích thước và chọn sự kiện", async ({
@@ -7,6 +9,7 @@ test("resource schedule: theo giờ, kích thước và chọn sự kiện", asy
 }) => {
   await page.setViewportSize({ width: 1440, height: 1000 })
   await page.goto("/docs/components/resource-schedule")
+  await ready(page)
   const rs = page.locator('[data-slot="resource-schedule"]').first()
   const table = rs.getByRole("table")
   await expect(table.getByRole("columnheader")).toHaveCount(9)
@@ -59,7 +62,7 @@ test("resource schedule: tên dài nằm trọn trong cột tên, ô hẹp khôn
   for (const width of [1360, 390]) {
     await page.setViewportSize({ width, height: 800 })
     await page.goto("/review/long-text/wide")
-    await page.waitForLoadState("networkidle")
+    await ready(page)
     for (const kind of ["sentence", "word"]) {
       const rs = page.locator(`[data-case="${kind}/resource-schedule"]`)
       const out = await rs.getByRole("rowheader").evaluateAll((cells) =>

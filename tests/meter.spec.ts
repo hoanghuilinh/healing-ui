@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test"
 
 import { background, token } from "./colors"
+import { ready } from "./hydrated"
 
 // Hành vi Meter: role meter, aria-valuetext có tên vùng, khung theo size, nét theo size; thanh ngang (shape bar) đo theo
 // set Progress của Figma. Số đo: docs/mapping/meter.md.
@@ -8,7 +9,7 @@ const PAGE = "/docs/components/meter"
 
 test("meter: role, aria-valuetext có vùng, khung 202 / 266 / 332", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const zones = page.locator("section[aria-labelledby=zones]").getByRole("meter")
   await expect(zones).toHaveCount(3)
   await expect(zones.nth(0)).toHaveAttribute("aria-valuetext", /Poor$/)
@@ -31,7 +32,7 @@ test("meter: role, aria-valuetext có vùng, khung 202 / 266 / 332", async ({ pa
 
 test("meter thanh ngang: rãnh 8 và 4, đoạn tô theo giá trị, vạch mục tiêu đúng chỗ", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const bars = page.locator("section[aria-labelledby=bar]").getByRole("meter")
   const measured = await bars.evaluateAll((els) =>
     els.map((el) => {
@@ -56,7 +57,7 @@ test("meter thanh ngang: rãnh 8 và 4, đoạn tô theo giá trị, vạch mụ
 
 test("meter thanh ngang: tên vùng bằng chữ, đọc kèm giá trị, màu theo vùng", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const section = page.locator("section[aria-labelledby=bar]")
   for (const [name, text, zone, color] of [
     ["Photos and videos", "4.2 GB of 10 GB, Plenty left", "Plenty left", "--color-fg-success-primary"],
@@ -79,7 +80,7 @@ test("meter thanh ngang: tên vùng bằng chữ, đọc kèm giá trị, màu t
 
 test("meter thanh ngang: chữ viết từ phải sang trái thì đầy từ bên phải, vạch mục tiêu lật theo", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const bar = page.locator("section[aria-labelledby=bar]").getByRole("meter", { name: "Billable hours" })
   await bar.evaluate((el) => el.setAttribute("dir", "rtl"))
   const [track, fill, target] = await Promise.all(["track", "indicator", "target"].map((part) => bar.locator(`[data-slot=meter-${part}]`).boundingBox()))
@@ -91,7 +92,7 @@ test("meter thanh ngang: chữ viết từ phải sang trái thì đầy từ b�
 test("meter thanh ngang: tương phản cao vẫn thấy rãnh và màu vùng", async ({ page }) => {
   await page.emulateMedia({ forcedColors: "active" })
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const meter = page.locator("section[aria-labelledby=bar]").getByRole("meter", { name: "API calls" })
   const track = meter.locator("[data-slot=meter-track]")
   await expect(track).toHaveCSS("outline-style", "solid")
@@ -102,7 +103,7 @@ test("meter thanh ngang: tương phản cao vẫn thấy rãnh và màu vùng", 
 
 test("meter: vạch giá trị đủ cỡ, viền trắng phía ngoài (Figma)", async ({ page }) => {
   await page.goto("/review/meter")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const marker = page.locator("#zones [data-size=md] svg rect").last()
   await expect(marker).toHaveAttribute("width", "4")
   await expect(marker).toHaveAttribute("height", "24")

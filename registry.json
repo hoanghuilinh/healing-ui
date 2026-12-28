@@ -302,6 +302,42 @@
       ]
     },
     {
+      "name": "hit-area",
+      "type": "registry:lib",
+      "title": "Hit area",
+      "description": "Nhả chuột có còn nằm trên vùng bấm thật của nút không, kể cả vùng bấm nới rộng bằng ::after. Menu, Select, Combobox dùng để không đóng danh sách vừa mở.",
+      "files": [
+        {
+          "path": "registry/healing/lib/hit-area.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "hold-pointer",
+      "type": "registry:lib",
+      "title": "Hold pointer",
+      "description": "Giữ con trỏ khi nhấn vào phần kéo được: kéo ra ngoài vẫn theo tay, kể cả chuột ở Firefox, và không bôi đen chữ trên trang ở Safari. Slider, Slider field, Image fill picker, Color picker, Wheel picker, Resizable dùng.",
+      "files": [
+        {
+          "path": "registry/healing/lib/hold-pointer.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "reading-spot",
+      "type": "registry:lib",
+      "title": "Reading spot",
+      "description": "Nhớ đúng dòng chữ đang nằm ở mép trên một vùng cuộn, để nội dung giãn ra hay co lại xong thì biết dòng đó đã trôi bao xa. Message scroller dùng.",
+      "files": [
+        {
+          "path": "registry/healing/lib/reading-spot.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "tab-stops",
       "type": "registry:lib",
       "title": "Tab stops",
@@ -733,7 +769,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/inline-text",
-        "@healing/rtl"
+        "@healing/rtl",
+        "@healing/hit-area"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/menu",
       "files": [
@@ -759,7 +796,8 @@
         "@healing/inline-text",
         "@healing/field-scope",
         "@healing/labels",
-        "@healing/rtl"
+        "@healing/rtl",
+        "@healing/hit-area"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/select",
       "files": [
@@ -1595,7 +1633,8 @@
         "@healing/scroll-focus",
         "@healing/menu",
         "@healing/tab-stops",
-        "@healing/digits"
+        "@healing/digits",
+        "@healing/hold-pointer"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/resizable",
       "files": [
@@ -1807,7 +1846,8 @@
         "@healing/labels",
         "@healing/button",
         "@healing/icon-button",
-        "@healing/media-query"
+        "@healing/media-query",
+        "@healing/reading-spot"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/message-scroller",
       "files": [
@@ -2672,7 +2712,8 @@
         "@healing/button",
         "@healing/digits",
         "@healing/inline-text",
-        "@healing/color-swatch"
+        "@healing/color-swatch",
+        "@healing/hold-pointer"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/color-picker",
       "files": [
@@ -2954,7 +2995,8 @@
         "@healing/tokens",
         "@healing/labels",
         "@healing/field-scope",
-        "@healing/inline-text"
+        "@healing/inline-text",
+        "@healing/hold-pointer"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/slider",
       "files": [
@@ -2977,7 +3019,8 @@
         "@healing/labels",
         "@healing/field-scope",
         "@healing/inline-text",
-        "@healing/digits"
+        "@healing/digits",
+        "@healing/hold-pointer"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/slider-field",
       "files": [
@@ -7696,7 +7739,8 @@
         "@healing/link",
         "@healing/select",
         "@healing/field-scope",
-        "@healing/color-swatch"
+        "@healing/color-swatch",
+        "@healing/hold-pointer"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/color-picker#image",
       "files": [
@@ -7901,7 +7945,8 @@
         "@healing/tokens",
         "@healing/inline-text",
         "@healing/field-scope",
-        "@healing/media-query"
+        "@healing/media-query",
+        "@healing/hold-pointer"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/wheel-picker",
       "files": [
@@ -8432,7 +8477,8 @@
         "@healing/field-scope",
         "@healing/element",
         "@healing/rtl",
-        "@healing/digits"
+        "@healing/digits",
+        "@healing/hit-area"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/combobox",
       "files": [

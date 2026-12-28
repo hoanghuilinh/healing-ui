@@ -11,6 +11,7 @@ import XmarkIcon from "@healing-icons/react/outline/xmark"
 import { localeSigned } from "@/registry/healing/lib/digits"
 import { toElement } from "@/registry/healing/lib/element"
 import { FieldSide } from "@/registry/healing/lib/field-scope"
+import { releasedOnTrigger } from "@/registry/healing/lib/hit-area"
 import {
   asWritten,
   InlineText,
@@ -79,6 +80,7 @@ type ComboboxProps<Value, Multiple extends boolean | undefined = false> = Combob
 function Combobox<Value, Multiple extends boolean | undefined = false>({
   size = "md",
   onItemHighlighted,
+  onOpenChange,
   ...props
 }: ComboboxProps<Value, Multiple>) {
   const [hasTrigger, setHasTrigger] = React.useState(false)
@@ -102,6 +104,10 @@ function Combobox<Value, Multiple extends boolean | undefined = false>({
             onItemHighlighted={(value, details) => {
               setKeyboard(details.reason === "keyboard")
               onItemHighlighted?.(value, details)
+            }}
+            onOpenChange={(open, details) => {
+              if (releasedOnTrigger(details)) details.cancel()
+              else onOpenChange?.(open, details)
             }}
           />
         </FieldSide>

@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { flushSync } from "react-dom"
 import BellIcon from "@healing-icons/react/outline/bell"
 import CheckIcon from "@healing-icons/react/outline/check"
 import FolderIcon from "@healing-icons/react/outline/folder"
@@ -415,7 +416,8 @@ export function DrawerSnapPointsDemo() {
               const form = event.currentTarget
               const text = String(new FormData(form).get("comment")).trim()
               if (!text) return
-              setComments([{ id: comments.length + 1, initials: "B", name: "Bạn", text }, ...comments])
+              // Vẽ bình luận mới xong rồi mới cuộn: có dòng chen vào phía trên thì Safari bỏ luôn cú cuộn êm đang chạy.
+              flushSync(() => setComments([{ id: comments.length + 1, initials: "B", name: "Bạn", text }, ...comments]))
               form.reset()
               body.current?.scrollTo({ top: 0, behavior: smoothScroll() })
             }}

@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test"
 
-import { hydrated } from "./hydrated"
+import { ready } from "./hydrated"
 import { PAGES } from "./pages"
 
 // HTML từ máy chủ phải đúng bố cục ngay từ khung hình đầu. Component chọn bố cục, số cột, chỗ đứng bằng JavaScript thì điện thoại
@@ -52,9 +52,8 @@ async function boxes(page: Page, path: string, scripts: boolean) {
   if (!scripts) await page.route(/\/_next\/static\/.*\.js/, (r) => r.abort())
   await page.goto(path, { waitUntil: "load" })
   if (scripts) {
-    await page.waitForLoadState("networkidle")
     // Phần chưa gắn vẫn là HTML của máy chủ: đo lúc đó thì hai lần luôn giống nhau.
-    await hydrated(page, `${live(path)} [data-slot]`)
+    await ready(page)
   }
   await page.evaluate(() => document.fonts.ready)
   return page.evaluate(

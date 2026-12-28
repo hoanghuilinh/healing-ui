@@ -1,5 +1,7 @@
 import { expect, test, type Page } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Chữ có sẵn trong component (registry/healing/lib/labels.tsx): mặc định tiếng Anh, đổi cả trang bằng LabelsProvider; prop
 // thắng LabelsProvider, chữ thiếu bản dịch lấy ở LabelsProvider bên ngoài rồi tới tiếng Anh. Trang thử: /docs/language.
 
@@ -7,7 +9,7 @@ const PAGE = "/docs/language"
 
 async function open(page: Page, language: "English" | "Tiếng Việt" | "日本語") {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   await page.getByRole("radio", { name: language }).click()
   return page.locator("[data-slot=language-demo]")
 }
@@ -172,7 +174,7 @@ test("labels: component dựng ở server có sẵn chữ dịch trong HTML", as
 
 test("labels: bảng chữ đổi theo component đang chọn", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const section = page.locator("section[aria-labelledby=strings]")
   await expect(section.getByRole("table")).toHaveAccessibleName(
     "Chữ có sẵn của date-picker"

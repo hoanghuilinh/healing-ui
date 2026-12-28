@@ -245,7 +245,7 @@ function useKeepFocus(rootRef: React.RefObject<HTMLDivElement | null>) {
 function controlsOf(cell: Element) {
   return [
     ...cell.querySelectorAll<HTMLElement>(
-      "a[href], button, input:not([type=hidden]), [role=checkbox], [tabindex='0']"
+      "a[href], button, input:not([type=hidden]), [role=checkbox], [tabindex='0']:not([data-base-ui-focus-guard])"
     ),
   ].filter((control) => control.tabIndex === 0)
 }

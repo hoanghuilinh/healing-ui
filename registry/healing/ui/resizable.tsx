@@ -14,6 +14,7 @@ import SidebarRightHideIcon from "@healing-icons/react/outline/sidebar-right-hid
 import SidebarRightShowIcon from "@healing-icons/react/outline/sidebar-right-show"
 
 import { localePercent } from "@/registry/healing/lib/digits"
+import { holdPointer } from "@/registry/healing/lib/hold-pointer"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import {
   amount,
@@ -454,7 +455,7 @@ function ResizableHandle({
     press.current = null
     if (e.defaultPrevented || e.button !== 0 || !ready) return
     // Không preventDefault: để trình duyệt tự đưa focus vào tay nắm và biết là do chuột, nên không hiện vòng focus.
-    e.currentTarget.setPointerCapture(e.pointerId)
+    holdPointer(e)
     press.current = { from: along(e), at: read(), type: e.pointerType, moved: false }
   }
   function handlePointerMove(e: React.PointerEvent<HTMLDivElement>) {

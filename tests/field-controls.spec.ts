@@ -1,5 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 
+import { ready } from "./hydrated"
 import { idProblems } from "./ids"
 
 // Mọi loại ô nhập đặt trong Field. Trang /review/field-controls có mỗi loại một form gồm một Field tên "value", nhãn "Label of
@@ -322,7 +323,7 @@ const ownerOf = (name: string): Part =>
 /** Mở trang, chờ mọi nhãn đã nối xong, và chắc rằng trang có đúng các loại trong bảng. */
 async function open(page: Page, path: string, names: string[]) {
   await page.goto(path)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   await expect.poll(() => idProblems(page)).toEqual([])
   const found = await page
     .locator("[data-case]")
@@ -414,7 +415,7 @@ test("ô đứng riêng, không có Field: tên và gợi ý đặt lên compone
   page,
 }) => {
   await page.goto("/review/field-controls/named")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   await expect.poll(() => idProblems(page)).toEqual([])
   const names = await page
     .locator("[data-case]")

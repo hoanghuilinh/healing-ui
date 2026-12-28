@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Password input (docs/mapping/password-input.md): nút mắt aria-pressed giữ tên, đổi type; thước đo 4 vạch theo mức,
 // điều kiện cập nhật khi gõ và đọc được bằng chữ; ô nối vào thước đo bằng aria-describedby.
 
@@ -7,7 +9,7 @@ const PAGE = "/docs/components/password-input"
 
 test("password input: nút mắt", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const input = page.getByLabel("Password", { exact: true })
   await expect(input).toHaveAttribute("type", "password")
   await expect(input).toHaveAttribute("autocomplete", "current-password")
@@ -27,7 +29,7 @@ test("password input: nút mắt", async ({ page }) => {
 
 test("password input: thước đo và điều kiện", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const input = page.getByLabel("New password").and(page.locator("input"))
   await expect(input).toHaveAttribute("autocomplete", "new-password")
   const id = await input.getAttribute("aria-describedby")

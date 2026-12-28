@@ -2,6 +2,27 @@
 
 Thay đổi của component phát hành qua registry `@healing` (cài bằng `npx shadcn add @healing/<tên>`). Component Stable: mọi thay đổi sau đều ghi ở đây (docs/components-plan.md F3).
 
+## 28/12/2026
+
+- **Firefox và Safari**: mọi thay đổi nay được chạy thử trên cả Firefox và WebKit (bộ máy của Safari). Các lỗi tìm ra đã sửa, cài lại component là có:
+  - **Message scroller**: đang đọc giữa một câu trả lời dài mà khung đổi bề rộng (xoay điện thoại, kéo Resizable) hoặc ảnh phía trên hiện ra thì dòng đang đọc đứng yên. Có ở mọi trình duyệt, kể cả Chrome. Trên Firefox: cuộn ngược không giật. Lăn chuột lên lúc chữ đang chạy không bị kéo về cuối: trên Firefox trước đây hay gặp, trình duyệt khác thì gặp lúc máy bận.
+  - **Slider**, **Slider field**, **Image fill picker**, thanh tua của **Video player** và **Audio player** trên Firefox: kéo ngang qua khung nhúng (iframe) không đứng lại, nút nằm cạnh không sáng lên, bấm vào thanh tua thì đồng hồ vẫn chạy.
+  - Các thanh trượt đó, **Color picker**, **Wheel picker**, **Resizable** trên Safari: kéo không bôi đen chữ xung quanh.
+  - **Number input**, **Inline field**, **Tag input**, **Date input**, **Color input**, **Color picker** trên Safari: đang gõ dở trong khung nổi mà bấm Esc thì chữ gõ dở bỏ đi, không ghi thành giá trị.
+  - **Video player** trên Firefox: phụ đề nằm trên thanh điều khiển, không bị che.
+  - **Audio player** trên Firefox: tua tới cuối lúc đang dừng thì đứng ở cuối; máy không có loa vẫn có nút dừng.
+  - **Input OTP** trên Firefox: dán được mã viết bằng chữ số Ả Rập, chữ số toàn khổ.
+  - **Calendar**, **Date picker** trên Firefox, Safari: ngày tới bằng phím mũi tên luôn hiện trọn, không nằm dưới chân khung.
+  - **Table cell editor**: Ctrl + C, Ctrl + V ở ô đang đứng nay chạy cả trên Firefox. Ở mọi trình duyệt, trang đang bôi đen chữ ở chỗ khác thì dán vẫn vào đúng ô. Ô có nhiều nút: rời menu, popover của một nút thì vẫn đứng ở nút đó, mũi tên đi tiếp đúng cột nút.
+  - **Rich text editor** trên Safari: bấm Esc rời thanh nổi rồi bấm ngay phím mũi tên thì phím đó không bị mất.
+  - **Textarea**, **Input group**, **Prompt input**, **Editable heading** trên Safari: chữ gợi ý dài hiện đủ dòng cuối. Trình duyệt cũ: chiều cao tính lại khi font tải xong và khi bấm Reset, chiều cao đặt bằng class được giữ.
+  - **Wheel picker**: chạm vào cột đang trôi thì cột đứng đúng chỗ đang thấy, thả ra không lùi về giá trị trước (có ở mọi trình duyệt, máy chậm mới gặp). Trên Safari: tên dài hơn cột thì cắt ở cuối, không mất phần đầu.
+  - **Table** trên Firefox: chú thích canh giữa của bảng rộng không bị đẩy ra ngoài mép.
+  - Bấm nút bằng chuột rồi gõ phím ngay trên nút đó: nút biến mất thì focus vẫn sang chỗ kế bên (`@healing/tab-stops`).
+  - Danh sách trong khung nổi, trên Safari: xoá tới dòng cuối bằng bàn phím thì khung vẫn mở, không tự đóng (`@healing/tab-stops`).
+- **Menu**, **Select**, **Combobox** có `modal`: nút mở có vùng bấm phủ cả thẻ (`after:absolute after:inset-0`) thì nhấn chỗ nào trên thẻ danh sách cũng mở và ở lại. Trước đây nhấn xa nút thì danh sách vừa hiện đã đóng, ở mọi trình duyệt. Gặp ở thẻ tài khoản của các block `sidebar-01` đến `sidebar-06`, `app-header-01`, `app-header-02`, `app-header-04`: bấm vào ảnh thì menu chớp rồi tắt.
+- **Message scroller** trên Chrome, Edge: khung chat nằm dở ở mép trên cửa sổ không còn đẩy cả trang đi vài trăm px khi tin bên trong đổi chiều cao, hay khi bấm nút đi tới đầu, tới một tin.
+
 ## 27/12/2026
 
 - **Message scroller** tới nơi êm và nhanh trong hội thoại dài: nút về cuối, `scrollToEnd`, `scrollToStart`, `scrollToItem` mất nhiều nhất khoảng 0,75 giây dù cách hàng nghìn tin. Trước đây khung bò chậm rồi nhảy cóc. Trang docs có thêm cách giữ hội thoại nghìn tin luôn nhẹ, và mẫu danh sách ảo cho hàng chục nghìn tin.

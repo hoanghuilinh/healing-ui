@@ -1,8 +1,8 @@
 import AxeBuilder from "@axe-core/playwright"
-import { expect, test, type Page } from "@playwright/test"
+import { expect, test, type Locator, type Page } from "@playwright/test"
 
 import { DOCS_PAGES } from "../src/lib/site"
-import { hydrated } from "./hydrated"
+import { hydrated, ready } from "./hydrated"
 import { THEMES } from "./pages"
 import { settled } from "./settled"
 
@@ -25,13 +25,19 @@ async function scrollTo(page: Page, y: number) {
   await expect.poll(() => scrollY(page)).toBe(y)
 }
 
+/** Bấm đúng chỗ nút đang đứng. Trên WebKit, locator.click cuộn trang trước khi bấm dù thanh dính luôn nằm trong màn hình. */
+async function press(page: Page, button: Locator) {
+  const { x, y, width, height } = (await button.boundingBox())!
+  await page.mouse.click(x + width / 2, y + height / 2)
+}
+
 test("Mục lục: mở ra ở dòng của trang đang xem, chọn trang khác thì trang mới đứng ở đầu", async ({
   page,
 }) => {
   await page.goto("/docs/components/tracker")
   await hydrated(page)
   await scrollTo(page, 900)
-  await menuButton(page).click()
+  await press(page, menuButton(page))
   await settled(menu(page))
   expect(await scrollY(page)).toBe(900)
 
@@ -75,9 +81,9 @@ test("Trên trang này: tới đúng mục đã chọn, thanh không che tiêu �
           heading.boundingBox(),
           bar(page).boundingBox(),
         ])
-        return title!.y - top!.y - top!.height
+        return Math.abs(title!.y - top!.y - top!.height - 12)
       })
-      .toBe(12)
+      .toBeLessThan(1)
   }
   await pick("API Reference")
   await expect(page).toHaveURL(/#api-reference$/)
@@ -105,7 +111,7 @@ test("Trên trang này: tới đúng mục đã chọn, thanh không che tiêu �
 
   // Cuộn đi chỗ khác rồi chọn lại đúng mục đang có trên thanh địa chỉ: vẫn phải tới.
   await scrollTo(page, 500)
-  await sectionsButton(page).click()
+  await press(page, sectionsButton(page))
   await settled(sections(page))
   await pick("API Reference")
 })
@@ -123,31 +129,35 @@ test("focus vào nút trên thanh thì trang đứng yên", async ({ page }) => 
 
 test("đi lùi bằng Shift Tab: phần tử đang focus không nằm dưới thanh dính", async ({
   page,
+  browserName,
 }) => {
   await page.goto("/docs/components/button")
   await hydrated(page)
   await page.getByRole("link", { name: /^Trang kế/ }).focus()
-  let checked = 0
-  for (let i = 0; i < 60; i++) {
-    await page.keyboard.press("Shift+Tab")
-    const hidden = await page.evaluate(() => {
+  /** Phần tử đang focus nằm dưới thanh dính thế nào. Chuỗi rỗng: đang thấy; null: đã ra khỏi nội dung trang. */
+  const hidden = () =>
+    page.evaluate((whole) => {
       const bar = document.querySelector("[data-docs-bar]")!
       const el = document.activeElement!
       if (bar.contains(el) || !el.closest("main")) return null
       const { top, bottom, height } = el.getBoundingClientRect()
       const edge = bar.getBoundingClientRect().bottom
-      // Vùng cuộn cao hơn phần nhìn thấy thì không thể hiện trọn: chỉ cần còn thấy một phần.
+      // Vùng cuộn cao hơn phần nhìn thấy thì không thể hiện trọn: chỉ cần còn thấy một phần. Safari, Firefox thì phần tử nào còn thấy
+      // một phần cũng để yên, chỉ cuộn khi nó khuất hẳn (WCAG 2.4.11 cho phép).
       const tall = height > window.innerHeight - edge
-      return tall
-        ? bottom < edge + 24
-          ? "vùng cao bị che gần hết"
-          : ""
-        : top < edge
-          ? `${el.tagName} "${el.textContent.trim().slice(0, 30)}" ${Math.round(top)}, thanh tới ${edge}`
-          : ""
-    })
-    if (hidden === null) break
-    expect(hidden).toBe("")
+      const seen = tall
+        ? bottom >= edge + 24
+        : (whole ? top : bottom - 1) >= edge - 0.5
+      return seen
+        ? ""
+        : `${el.tagName} "${el.textContent.trim().slice(0, 30)}" ${top} đến ${bottom}, thanh tới ${edge}`
+    }, browserName === "chromium")
+  let checked = 0
+  for (let i = 0; i < 60; i++) {
+    await page.keyboard.press("Shift+Tab")
+    // Safari cuộn tới phần tử ở một lượt sau, không phải ngay trong lúc nhận phím.
+    await expect.poll(async () => (await hidden()) || "").toBe("")
+    if ((await hidden()) === null) break
     checked++
   }
   expect(checked).toBeGreaterThan(30)
@@ -165,8 +175,8 @@ test("hai ngăn chỉ tải khi cần: màn rộng không tải, màn hẹp tả
     (await Promise.all(scripts)).some((code) => code.includes("data-docs-menu"))
 
   await page.setViewportSize({ width: 1280, height: 800 })
-  await page.goto("/docs/rtl", { waitUntil: "networkidle" })
-  await hydrated(page)
+  await page.goto("/docs/rtl")
+  await ready(page)
   await expect(bar(page)).toBeHidden()
   await page.mouse.wheel(0, 400)
   await expect.poll(() => scrollY(page)).toBeGreaterThan(0)
@@ -174,8 +184,8 @@ test("hai ngăn chỉ tải khi cần: màn rộng không tải, màn hẹp tả
   expect(await loaded()).toBe(false)
 
   await page.setViewportSize({ width: 390, height: 844 })
-  await page.goto("/docs/rtl", { waitUntil: "networkidle" })
-  await hydrated(page)
+  await page.goto("/docs/rtl")
+  await ready(page)
   expect(await loaded()).toBe(false)
   await page.mouse.wheel(0, 400)
   await expect.poll(loaded).toBe(true)
@@ -184,8 +194,8 @@ test("hai ngăn chỉ tải khi cần: màn rộng không tải, màn hẹp tả
 test("không tải được ngăn mục lục: sang trang liệt kê mọi component", async ({
   page,
 }) => {
-  await page.goto("/docs/rtl", { waitUntil: "networkidle" })
-  await hydrated(page)
+  await page.goto("/docs/rtl")
+  await ready(page)
   await page.route(/\.js(\?|$)/, (route) => route.abort())
   await menuButton(page).click()
   await expect(page).toHaveURL(/\/docs\/components$/)

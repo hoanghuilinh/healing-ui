@@ -2,6 +2,8 @@ import { expect, test, type ElementHandle, type Page } from "@playwright/test"
 
 import { DOCS_PAGES } from "../src/lib/site"
 
+import { ready } from "./hydrated"
+
 /**
  * Bốn luật khi rê chuột, kiểm trên mọi ví dụ của mọi trang component:
  * 1. Phần tử bị khoá hoặc chỉ đọc không đổi gì: Figma không có trạng thái trỏ cho hai trạng thái này.
@@ -133,7 +135,7 @@ async function away(page: Page, el: Element_) {
 async function open(page: Page, path: string) {
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto(path)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   // Đo ngay màu cuối, không phải chờ từng hiệu ứng chuyển màu.
   await page.addStyleTag({
     content:
@@ -286,14 +288,13 @@ test("trỏ chuột: phép đo tìm thấy đủ bốn loại phần tử", asyn
 })
 
 // Tương phản cao: nền khi trỏ thành viền Highlight, phần tử bị khoá thì không được có viền đó.
-test("trỏ chuột, tương phản cao: phần tử bị khoá không hiện viền Highlight", async ({
-  page,
-}) => {
-  await page.emulateMedia({ forcedColors: "active" })
-  for (const name of ["tabs", "chip", "number-input", "tree-view", "select"]) {
+for (const name of ["tabs", "chip", "number-input", "tree-view", "select"])
+  test(`trỏ chuột, tương phản cao: phần tử bị khoá không hiện viền Highlight: ${name}`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ forcedColors: "active" })
     await open(page, `/docs/components/${name}`)
     const { wrong, measured } = await locked(page)
-    expect(measured, name).toBeGreaterThan(0)
-    expect(wrong, name).toEqual([])
-  }
-})
+    expect(measured).toBeGreaterThan(0)
+    expect(wrong).toEqual([])
+  })

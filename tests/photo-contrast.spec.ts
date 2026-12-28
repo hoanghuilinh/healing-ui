@@ -2,6 +2,8 @@ import { readFileSync } from "node:fs"
 
 import { expect, test, type Page } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Chữ, icon đặt trên ảnh và video phải đọc được với mọi ảnh, kể cả ảnh trắng tinh (WCAG 1.4.3, 1.4.11), và giữ nguyên màu ở
 // hai giao diện vì ảnh không đổi theo giao diện. axe không tính được tương phản trên ảnh, gradient, nên test tự làm: thay ô
 // ảnh bằng nền trắng (trường hợp xấu nhất của chữ trắng), ẩn chữ, chụp nền rồi tính từng dòng chữ, từng icon. Sao đánh giá
@@ -203,7 +205,11 @@ async function onWhitePhoto(page: Page, path: string, width: number) {
   await page.setViewportSize({ width, height: 900 })
   await page.emulateMedia({ reducedMotion: "reduce" })
   await page.goto(path)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
+  // Video đọc xong phần đầu thì thanh điều khiển mới có độ dài, nút phụ đề, và thanh tua mới mở khoá.
+  await expect(
+    page.locator("[data-slot=video-player] input:disabled")
+  ).toHaveCount(0)
   await page.addStyleTag({
     content: `*, *::before, *::after { transition: none !important; animation: none !important }
       ${PHOTO} { background: white !important } [data-slot=video-player] video { visibility: hidden !important }

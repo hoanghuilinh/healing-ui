@@ -1,11 +1,13 @@
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Hành vi Rating: tên đọc câu đầy đủ, tô theo phần trăm; RatingInput: radiogroup, mũi tên đổi giá trị, field lỗi.
 const PAGE = "/docs/components/rating"
 
 test("rating: tên đọc và phần tô lẻ", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const r = page.getByRole("img", { name: "Rated 4.3 out of 5, 2,184 reviews" })
   await expect(r).toBeVisible()
   const width = await r.locator("[data-slot=rating-fill]").evaluate((el) => el.style.width)
@@ -16,7 +18,7 @@ test("rating: tên đọc và phần tô lẻ", async ({ page }) => {
 
 test("rating input: radio, mũi tên, vùng bấm 24", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const group = page.getByRole("radiogroup", { name: "Rate this product (md)" })
   await expect(group.getByRole("radio", { name: "3 stars" })).toBeChecked()
   expect((await group.getByRole("radio", { name: "1 star" }).boundingBox())?.width).toBe(24)
@@ -30,7 +32,7 @@ test("rating input: radio, mũi tên, vùng bấm 24", async ({ page }) => {
 
 test("rating field: nhãn, chữ diễn giải, lỗi mất khi chấm", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const groups = page.getByRole("radiogroup", { name: "Product quality" })
   await expect(groups).toHaveCount(2)
   const invalid = groups.nth(1)
@@ -42,7 +44,7 @@ test("rating field: nhãn, chữ diễn giải, lỗi mất khi chấm", async (
 
 test("rating scale: radio, mũi tên, chữ hai đầu, tên mặt cảm xúc", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const nps = page.getByRole("radiogroup", { name: "How likely are you to recommend Healing UI to a colleague?" })
   await expect(nps.getByRole("radio")).toHaveCount(11)
   await expect(nps.getByRole("radio", { name: "8" })).toBeChecked()
@@ -59,7 +61,7 @@ test("rating scale: radio, mũi tên, chữ hai đầu, tên mặt cảm xúc", 
 
 test("rating: sao rỗng viền fg-quaternary, mặt cảm xúc cách 8 (Figma)", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const r = page.getByRole("img", { name: "Rated 4.3 out of 5, 2,184 reviews" })
   const emptyPath = r.locator("svg path").first()
   expect(await emptyPath.evaluate((el) => getComputedStyle(el).strokeWidth)).toBe("1px")

@@ -1,5 +1,7 @@
 import { expect, test, type Locator } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Phần tử do Server Component tạo ra có lúc tới component client trong vỏ "lazy" (React tự quyết theo cỡ gói dữ liệu, nên cùng một
 // mã có lần build đúng, lần build sai). Trang /review/lazy-elements vẽ mỗi ca hai lần: phần tử thường và phần tử trong vỏ. Hai
 // lần phải ra cùng thẻ, cùng thuộc tính, cùng chữ.
@@ -24,7 +26,7 @@ const drawn = (box: Locator) =>
 test.beforeEach(async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto("/review/lazy-elements")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
 })
 
 test("phần tử trong vỏ lazy: component vẽ y như phần tử thường", async ({

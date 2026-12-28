@@ -1,10 +1,13 @@
 name: Chuẩn bị máy
-description: pnpm, Node và thư viện. site true thì build trang docs và cài Chromium để chạy Playwright.
+description: pnpm, Node và thư viện. site true thì build trang docs và cài trình duyệt để chạy Playwright.
 
 inputs:
   site:
-    description: Build trang docs và cài Chromium
+    description: Build trang docs và cài trình duyệt
     default: "false"
+  browser:
+    description: Trình duyệt Playwright cài kèm (chromium, webkit, firefox)
+    default: chromium
 
 runs:
   using: composite
@@ -19,6 +22,12 @@ runs:
     - if: inputs.site == 'true'
       run: pnpm build
       shell: bash
+    # Kho gói Ubuntu mà máy CI dùng có lúc chỉ chạy 60 kB/giây, cài mất gần 40 phút (28/12/2026). Quá năm phút thì bỏ, tải nốt từ kho chính.
     - if: inputs.site == 'true'
-      run: pnpm exec playwright install --with-deps chromium
+      run: |
+        get_browser() { timeout 300 pnpm exec playwright install --with-deps ${{ inputs.browser }}; }
+        get_browser && exit 0
+        sudo pkill -x apt-get || true
+        sudo sed -i '/azure/d' /etc/apt/apt-mirrors.txt
+        get_browser
       shell: bash

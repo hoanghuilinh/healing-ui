@@ -104,19 +104,20 @@ export async function measure(
       if (s.display === "none" || el.matches(OUT)) return
       const contents = s.display === "contents"
       const box = contents ? frame : el.getBoundingClientRect()
+      // Vòng quay báo đang chạy: mỗi lúc đo ra một cỡ, một chỗ.
+      const spins = s.animationIterationCount === "infinite"
       const part: Part = {
         name: nameOf(el),
         tag: el.tagName,
         depth,
         row: s.flexDirection,
-        top: Math.round(box.top - frame.top),
+        top: spins ? 0 : Math.round(box.top - frame.top),
         size: contents ? [0, 0] : [el.clientWidth, el.clientHeight],
         edges: {},
         align: s.textAlign,
       }
       parts.push(part)
-      // Vòng quay báo đang chạy: mỗi lúc đo ra một cỡ.
-      if (s.animationIterationCount === "infinite") return
+      if (spins) return
       if (!contents) {
         part.at = [box.left - frame.left, frame.right - box.right]
         const { width, height } = el.getBoundingClientRect()

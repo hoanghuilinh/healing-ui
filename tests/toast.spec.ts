@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test"
 
+import { holdToasts } from "./hold-toasts"
+import { ready } from "./hydrated"
 import { settled } from "./settled"
 
 // Toast (docs/mapping/toast.md): cao, bo theo size Figma; hiện thật qua sonner; lỗi role alert; hành động không tự ẩn, bấm X đóng.
@@ -11,7 +13,7 @@ const arrived = (card: import("@playwright/test").Locator) => settled(card.locat
 
 test("toast: đo theo Figma", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const m = await section(page, "size")
     .locator("[data-slot=toast]")
     .evaluateAll((els) => els.map((e) => [Math.round(e.getBoundingClientRect().height), getComputedStyle(e).borderTopLeftRadius]))
@@ -43,7 +45,7 @@ test("toast: đo theo Figma", async ({ page }) => {
 
 test("toast: hiện, đọc, đóng", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const region = page.getByRole("region", { name: /Notifications/ })
   await page.getByRole("button", { name: "Toast mặc định" }).click()
   await expect(region.getByText("Đã lưu bản nháp")).toBeVisible()
@@ -61,7 +63,7 @@ test("toast: hiện, đọc, đóng", async ({ page }) => {
 
 test("Toaster đặt trong khung có khe (gap) không chiếm chỗ, không nhốt toast dưới lớp nổi khác", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const toaster = page.locator("[data-slot=toaster]")
   await expect(toaster.getByRole("region")).toHaveCount(1)
   // Hàng nút của ví dụ có khe 8 và Toaster đứng đầu hàng: nút đầu vẫn sát mép trái.
@@ -76,7 +78,7 @@ test("Toaster đặt trong khung có khe (gap) không chiếm chỗ, không nh�
 test("toast: đóng một toast khi còn toast khác thì focus về nút đã bấm; trang có thanh ở đáy thì toast nằm phía trên thanh", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const region = page.getByRole("region", { name: /Notifications/ })
   const trigger = page.getByRole("button", { name: "Lỗi có hành động" })
   await trigger.focus()
@@ -100,7 +102,7 @@ test("toast: đóng một toast khi còn toast khác thì focus về nút đã b
 test("notification: rộng 400, nút X cách góc 8, icon outline cách chữ 8, avatar cách 16; lỗi là role alert", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto("/docs/components/toast")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const cards = page.locator("[data-slot=notification-examples] [data-slot=notification]")
   const geo = await cards.evaluateAll((els) =>
     els.map((e) => {
@@ -118,7 +120,7 @@ test("notification: rộng 400, nút X cách góc 8, icon outline cách chữ 8,
 
 test("snackbar: cao 48 (hai dòng 68), bo 4, nút cao 48, X có tên; hiện thật qua toast.snackbar", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const bars = section(page, "snackbar").locator("[data-slot=snackbar]")
   const geo = await bars.evaluateAll((els) =>
     els.map((e) => [Math.round(e.getBoundingClientRect().height), getComputedStyle(e).borderTopLeftRadius]),
@@ -140,7 +142,7 @@ test("snackbar: cao 48 (hai dòng 68), bo 4, nút cao 48, X có tên; hiện th�
 test("notification có ảnh: thẻ rộng thì ảnh 160 cao hết thẻ bên trái, thẻ hẹp thì ảnh cao 160 dưới chữ", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const cards = page.locator("[data-slot=notification-image-examples] [data-slot=notification]")
   await expect(cards).toHaveCount(2)
   const geo = await cards.evaluateAll((els) =>
@@ -190,7 +192,7 @@ test("notification có ảnh: thẻ rộng thì ảnh 160 cao hết thẻ bên t
 test("notification có ảnh trong Toaster: máy tính rộng 496 sát góc phải, điện thoại rộng bằng màn hình và nằm gọn trong màn", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   await page.getByRole("button", { name: "Notification có ảnh" }).click()
   const card = page.getByRole("region", { name: /Notifications/ }).locator("[data-slot=notification]")
   await arrived(card)
@@ -212,8 +214,9 @@ test("notification có ảnh trong Toaster: máy tính rộng 496 sát góc ph�
 
 test("chồng toast: thông báo cao, rộng nằm sau toast nhỏ thì chỉ ló mép, rê chuột vào thì hiện đủ", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
+  await holdToasts(page)
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const region = page.getByRole("region", { name: /Notifications/ })
   await page.getByRole("button", { name: "Notification có ảnh" }).click()
   await arrived(region.locator("[data-slot=notification]"))
@@ -264,7 +267,7 @@ test("toast: đi bằng phím Tab vào toast thì chồng mở ra, không tự �
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.clock.install()
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const region = page.getByRole("region", { name: /Notifications/ })
   const toasts = region.locator("[data-sonner-toast]")
   const trigger = page.getByRole("button", { name: "Toast mặc định" })

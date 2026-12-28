@@ -1,11 +1,15 @@
 import { expect, test, type Page } from "@playwright/test"
 
+import { ready } from "./hydrated"
+import { safariEngine } from "./safari-engine"
+import { standOn } from "./stand-on"
+
 // Bấm nút bằng bàn phím mà nút bị khoá hay biến mất thì trình duyệt bỏ focus: người dùng bàn phím mất chỗ đang đứng, trình đọc
 // màn hình về đầu trang. Nền chung của các nút (useKeepFocus trong lib/tab-stops) giữ focus lại hoặc đưa sang điểm dừng gần nhất.
 
 async function open(page: Page) {
   await page.goto("/review/keep-focus")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
 }
 
 /** Tên phần tử đang focus. Chuỗi rỗng: focus đã rơi về trang. */
@@ -21,7 +25,7 @@ const button = (page: Page, name: string) =>
 
 /** Đứng ở nút rồi bấm phím. */
 async function press(page: Page, name: string, key = "Enter") {
-  await button(page, name).focus()
+  await standOn(button(page, name))
   await page.keyboard.press(key)
 }
 
@@ -45,14 +49,15 @@ test.describe("nút bị khoá", () => {
     ]
     const count = page.locator("#lock output")
     for (const [i, { el, stays }] of controls.entries()) {
-      await el.focus()
+      await standOn(el)
       await page.keyboard.press("Enter")
       await expect(count).toHaveText(String(i + 1))
       await expect(el).toHaveAttribute("aria-disabled", "true")
       await expect(el).toBeFocused()
-      // Khoá rồi thì bấm nữa cũng không chạy.
+      // Khoá rồi thì bấm nữa cũng không chạy. Phím Space trên link là cuộn trang, không phải bấm.
       await page.keyboard.press("Enter")
-      await page.keyboard.press("Space")
+      if (await el.evaluate((e) => e.tagName === "BUTTON"))
+        await page.keyboard.press("Space")
       await expect(el).toBeFocused()
 
       await page.keyboard.press("Tab")
@@ -70,7 +75,7 @@ test.describe("nút bị khoá", () => {
     for (const variant of ["link", "button", "icon", "group"]) {
       const next = page.getByRole("link", { name: `Next ${variant}` })
       await expect(next).toHaveAttribute("href", "?page=2")
-      await next.focus()
+      await standOn(next)
       await page.keyboard.press("Enter")
       await expect(next).toHaveAttribute("aria-disabled", "true")
       await expect(next).not.toHaveAttribute("href")
@@ -108,7 +113,7 @@ test.describe("nút bị khoá", () => {
     page,
   }) => {
     await open(page)
-    await button(page, "Before own choice").focus()
+    await standOn(button(page, "Before own choice"))
     await page.keyboard.press("Tab")
     await expect(button(page, "Always reachable")).toBeFocused()
     await expect(button(page, "Always reachable")).toBeDisabled()
@@ -159,7 +164,7 @@ test.describe("nút bị khoá", () => {
     await open(page)
     for (const kind of ["toggle", "chip"]) {
       const item = (name: string) => button(page, `Full ${kind} ${name}`)
-      await item("two").focus()
+      await standOn(item("two"))
       await page.keyboard.press("Enter")
       await expect(item("two")).toBeDisabled()
       await expect(item("two")).toHaveAttribute("aria-pressed", "true")
@@ -191,7 +196,7 @@ test.describe("nút bị khoá", () => {
     ] as const) {
       const item = (name: string) =>
         page.getByRole(role, { name: `Save ${kind} ${name}`, exact: true })
-      await item("two").focus()
+      await standOn(item("two"))
       await page.keyboard.press("Space")
       await expect(item("two")).toHaveAttribute(state, "true")
       await expect(item("three")).toBeDisabled()
@@ -247,7 +252,7 @@ test.describe("nút biến mất", () => {
 
   test("giữ phím Enter không gỡ luôn dòng kế tiếp", async ({ page }) => {
     await open(page)
-    await button(page, "Remove one from files").focus()
+    await standOn(button(page, "Remove one from files"))
     for (let i = 0; i < 4; i++) await page.keyboard.down("Enter")
     await page.keyboard.up("Enter")
     await expect(button(page, "Remove two from files")).toBeFocused()
@@ -346,7 +351,7 @@ test.describe("nút biến mất", () => {
     for (const [kind, role] of Object.entries(kinds)) {
       const pick = (name: string) =>
         page.getByRole(role, { name: `Pick ${kind} ${name}`, exact: true })
-      await pick("two").focus()
+      await standOn(pick("two"))
       await page.keyboard.press("Space")
       await expect(pick("two")).toHaveCount(0)
       await expect(pick("three")).toBeFocused()
@@ -364,7 +369,7 @@ test.describe("nút biến mất", () => {
     await expect(page.getByRole("link", { name: "Open report" })).toBeFocused()
     await button(page, "Read ref").click()
     await expect(seen).toHaveText("A true")
-    await page.getByRole("link", { name: "Open report" }).focus()
+    await standOn(page.getByRole("link", { name: "Open report" }))
     await page.keyboard.press("Enter")
     await expect(button(page, "Create report")).toBeFocused()
     await button(page, "Read ref").click()
@@ -388,7 +393,7 @@ test.describe("nút biến mất", () => {
       ["booking one", "booking two"],
     ] as const) {
       const part = (name: string) => parts.getByRole("button", { name })
-      await part(one).focus()
+      await standOn(part(one))
       await page.keyboard.press("Enter")
       await expect(part(one)).toHaveCount(0)
       await expect(part(two)).toBeFocused()
@@ -492,7 +497,7 @@ test.describe("nút biến mất", () => {
       await expect(button(page, `Open filters ${kind}`)).toBeFocused()
 
       await press(page, `Drop two ${kind}`)
-      await button(page, "Drop it").focus()
+      await standOn(button(page, "Drop it"))
       await page.evaluate(() => {
         const moves: string[] = []
         Object.assign(window, { moves })
@@ -524,6 +529,88 @@ test.describe("nút biến mất", () => {
     await expect(page.getByRole("alertdialog")).toHaveCount(0)
     await expect(button(page, "Shared delete one")).toHaveCount(0)
     await expect(button(page, "Shared delete two")).toBeFocused()
+  })
+})
+
+// Bộ test chạy trên Chrome là chính, nên giả lại hai chỗ Firefox, Safari làm khác.
+test.describe("trình duyệt khác Chrome", () => {
+  /** Xoá hết dòng của danh sách trong khung nổi: focus đứng ở chính khung, Escape đóng khung và về nút mở. */
+  async function emptyList(page: Page) {
+    await open(page)
+    await press(page, "Open list")
+    for (const name of ["one", "two", "three"]) {
+      await expect(button(page, `Remove ${name} here`)).toBeFocused()
+      await page.keyboard.press("Enter")
+      await expect(button(page, `Remove ${name} here`)).toHaveCount(0)
+    }
+    await expect(page.getByRole("dialog")).toBeFocused()
+    await page.keyboard.press("Escape")
+    await expect(button(page, "Open list")).toBeFocused()
+  }
+
+  test("không hiện viền focus khi gõ phím sau lúc dùng chuột (Firefox): phím gõ ngay trên nút vẫn tính là đang dùng bàn phím", async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      const { matches } = Element.prototype
+      Element.prototype.matches = function (selector: string) {
+        return selector !== ":focus-visible" && matches.call(this, selector)
+      }
+    })
+    await open(page)
+    const twice = button(page, "Lock on second press")
+    await twice.click()
+    await expect(page.locator("[id='second press'] output")).toHaveText("1")
+    await page.keyboard.press("Enter")
+    await expect(twice).toBeDisabled()
+    await expect(twice).toBeFocused()
+
+    await button(page, "Own delete one").click()
+    await expect(button(page, "Cancel")).toBeFocused()
+    await page.keyboard.press("Tab")
+    await page.keyboard.press("Enter")
+    await expect(button(page, "Own delete one")).toHaveCount(0)
+    await expect(button(page, "Shared delete two")).toBeFocused()
+
+    await press(page, "Remove one from files")
+    await expect(button(page, "Remove two from files")).toBeFocused()
+    // Dùng chuột trở lại thì để yên như trình duyệt.
+    await button(page, "Close notice").click()
+    await expect(button(page, "Close notice")).toHaveCount(0)
+    expect(await focused(page)).toBe("")
+  })
+
+  test("không báo blur khi phần tử đang focus bị gỡ (Firefox, Safari): khung nổi hết dòng thì focus đứng ở chính khung", async ({
+    page,
+  }) => {
+    await page.addInitScript(() => {
+      let removing = false
+      const { removeChild } = Node.prototype
+      Node.prototype.removeChild = function <T extends Node>(child: T): T {
+        removing = true
+        try {
+          return removeChild.call(this, child) as T
+        } finally {
+          removing = false
+        }
+      }
+      for (const type of ["blur", "focusout"])
+        addEventListener(
+          type,
+          (event) => {
+            if (removing) event.stopImmediatePropagation()
+          },
+          true
+        )
+    })
+    await emptyList(page)
+  })
+
+  test("Safari trên máy Mac: phần tử canh ở hai đầu khung nổi không phải chỗ đứng, hết dòng thì khung vẫn mở", async ({
+    page,
+  }) => {
+    await safariEngine(page)
+    await emptyList(page)
   })
 })
 
@@ -594,7 +681,7 @@ test.describe("những lúc không được chuyển focus", () => {
     page,
   }) => {
     await open(page)
-    await button(page, "Add one").focus()
+    await standOn(button(page, "Add one"))
     for (let i = 0; i < 5; i++) await page.keyboard.down("Enter")
     await page.keyboard.up("Enter")
     await expect(page.locator("[id=counter] output")).toHaveText("5")
@@ -686,7 +773,7 @@ test.describe("khung nổi đang mờ dần để đóng mà người dùng đã
   }
   const go = async (page: Page, path: string) => {
     await page.goto(path)
-    await page.waitForLoadState("networkidle")
+    await ready(page)
   }
 
   test("Date picker mở thành ngăn kéo", async ({ page }) => {

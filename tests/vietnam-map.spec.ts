@@ -5,6 +5,7 @@ import {
   VIETNAM_PROVINCES,
 } from "../registry/healing/ui/vietnam-province-data"
 import { token } from "./colors"
+import { ready } from "./hydrated"
 
 // Hai bản đồ Việt Nam: hình đúng tỉnh, đúng đảo; mã viết nhiều kiểu; màu; Hoàng Sa, Trường Sa đi cùng Đà Nẵng, Khánh Hòa.
 
@@ -22,12 +23,12 @@ const fill = (el: Locator) => el.evaluate((node) => getComputedStyle(node).fill)
 const open = async (page: Page, width = 1280, height = 900) => {
   await page.setViewportSize({ width, height })
   await page.goto("/review/map-chart")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
 }
 const docs = async (page: Page, width = 1280) => {
   await page.setViewportSize({ width, height: 900 })
   await page.goto("/docs/components/map-chart")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   return page.locator('[data-slot="vietnam-province-map-chart"]')
 }
 
@@ -151,10 +152,12 @@ test("63 tỉnh, thành cũ và các đảo rơi đúng tỉnh, thành mới", a
   page,
 }) => {
   await open(page, 1280, 1600)
-  const map = stage(review(page, "phóng to")).locator("svg")
-  await map.evaluate((el) =>
+  // Cuộn tới khung bọc ngoài: Safari không canh giữa được một thẻ svg.
+  const frame = stage(review(page, "phóng to"))
+  await frame.evaluate((el) =>
     el.scrollIntoView({ block: "center", behavior: "instant" })
   )
+  const map = frame.locator("svg")
   const mercator = (lat: number) =>
     Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)) * (180 / Math.PI)
   const points = Object.values(PLACES).map(([lng, lat]) => ({

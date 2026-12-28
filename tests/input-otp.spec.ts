@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Input OTP (docs/mapping/input-otp.md): cỡ ô theo Figma, gạch giữa hai nhóm, gõ tự sang ô kế, dán cả mã,
 // Backspace lùi, tên nhóm và ô, lỗi.
 
@@ -7,7 +9,7 @@ const PAGE = "/docs/components/input-otp"
 
 test("input otp: gõ, dán, xoá, tên", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const group = page.getByRole("group", { name: "Mã xác thực" })
   const slots = group.locator("[data-slot=input-otp-slot]")
   await expect(slots).toHaveCount(6)
@@ -33,7 +35,10 @@ test("input otp: gõ, dán, xoá, tên", async ({ page }) => {
     const el = document.activeElement as HTMLInputElement
     const data = new DataTransfer()
     data.setData("text/plain", "654321")
-    el.dispatchEvent(new ClipboardEvent("paste", { clipboardData: data, bubbles: true, cancelable: true }))
+    // Gán thẳng: Firefox bỏ qua clipboardData đưa vào lúc tạo sự kiện.
+    const paste = new ClipboardEvent("paste", { bubbles: true, cancelable: true })
+    Object.defineProperty(paste, "clipboardData", { value: data })
+    el.dispatchEvent(paste)
   })
   await expect(slots.nth(5)).toHaveValue("1")
   await expect(slots.nth(0)).toHaveValue("6")
@@ -41,7 +46,7 @@ test("input otp: gõ, dán, xoá, tên", async ({ page }) => {
 
 test("input otp: cỡ, lỗi, khoá", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   for (const [size, px, gap] of [
     ["sm", 46, 8],
     ["md", 80, 12],

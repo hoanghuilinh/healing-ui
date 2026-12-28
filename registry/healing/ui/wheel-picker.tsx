@@ -2,11 +2,13 @@
 
 import * as React from "react"
 import { mergeProps } from "@base-ui/react/merge-props"
+import { flushSync } from "react-dom"
 
 import {
   FieldOwner,
   useFieldDisabled,
 } from "@/registry/healing/lib/field-scope"
+import { holdPointer } from "@/registry/healing/lib/hold-pointer"
 import { asWritten, SHARE_ROW } from "@/registry/healing/lib/inline-text"
 import { reducedMotion } from "@/registry/healing/lib/media-query"
 import { cn } from "@/registry/healing/lib/utils"
@@ -195,8 +197,11 @@ function WheelPickerColumn({
     const tick = (now: number) => {
       const left =
         gap * (1 - Math.min(1, Math.max(0, (now - start) / time))) ** 3
-      setMoving(left === 0 ? null : to - left)
-      if (speed !== undefined) latest.current?.select(Math.round(to - left))
+      // Vẽ xong ngay trong khung hình này. Để React vẽ sau thì ngón tay chạm vào khoảng giữa gặp chỗ cũ: giữ ở 32, thả ra lùi về 31.
+      flushSync(() => {
+        setMoving(left === 0 ? null : to - left)
+        if (speed !== undefined) latest.current?.select(Math.round(to - left))
+      })
       if (left !== 0) frame.current = requestAnimationFrame(tick)
     }
     if (reducedMotion()) return tick(start + time)
@@ -315,7 +320,7 @@ function WheelPickerColumn({
           moved: false,
           trail: [],
         }
-        e.currentTarget.setPointerCapture(e.pointerId)
+        holdPointer(e)
       }}
       onPointerMove={(e) => {
         onPointerMove?.(e)
@@ -374,7 +379,8 @@ function WheelPickerColumn({
               )}
             >
               {i === near ? (
-                <span className="max-w-full truncate [unicode-bidi:plaintext]">
+                // dir="auto" chứ không phải plaintext: cột hẹp thì Safari đặt dấu ba chấm theo dir, plaintext làm mất phần đầu chữ.
+                <span dir="auto" className="max-w-full truncate">
                   {options[i]?.label}
                 </span>
               ) : null}

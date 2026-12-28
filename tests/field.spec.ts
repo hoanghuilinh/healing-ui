@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test"
 
-import { hydrated } from "./hydrated"
+import { hydrated, ready } from "./hydrated"
 
 // Hành vi Field (không phụ thuộc điểm ảnh): nhãn, gợi ý, lỗi tự nối với ô; lỗi thay chỗ gợi ý;
 // kiểm tra khi rời ô theo match; tone có icon; FieldSet có tên nhóm. Số đo: docs/mapping/field.md.
@@ -8,7 +8,8 @@ import { hydrated } from "./hydrated"
 const sec = (id: string) => `section[aria-labelledby="${id}"]`
 
 test.beforeEach(async ({ page }) => {
-  await page.goto("/docs/components/field", { waitUntil: "networkidle" })
+  await page.goto("/docs/components/field")
+  await ready(page)
 })
 
 test("field: nhãn và gợi ý tự nối với ô", async ({ page }) => {
@@ -61,7 +62,7 @@ test("field: FieldSet lấy FieldLegend làm tên nhóm; Field khoá thì ô kho
 
 test(".Hint text Stable: icon 16 (sm, md) và 20 (lg, xl) ở gợi ý và lỗi", async ({ page }) => {
   await page.goto("/review/hint-text")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const w = await page.evaluate(() =>
     [...document.querySelectorAll("#default [data-slot=field-description] svg")].map((s) => s.getBoundingClientRect().width)
   )
@@ -75,7 +76,7 @@ test(".Hint text Stable: icon 16 (sm, md) và 20 (lg, xl) ở gợi ý và lỗi
 test("field ngang: nhãn dài xuống dòng thì Checkbox, Radio, Switch vẫn ngang giữa dòng chữ đầu, mọi cỡ", async ({ page }) => {
   for (const name of ["checkbox", "radio-group", "switch"]) {
     await page.goto(`/docs/components/${name}`)
-    await page.waitForLoadState("networkidle")
+    await ready(page)
     // Kéo hẹp mọi hàng có ô và nhãn đứng cạnh nhau, thay nhãn bằng chữ dài để chắc chắn xuống dòng.
     const rows = await page.evaluate(() =>
       [...document.querySelectorAll<HTMLElement>("[data-slot=field], [data-slot=field-item]")].flatMap((row) => {

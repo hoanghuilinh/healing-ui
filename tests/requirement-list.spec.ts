@@ -1,8 +1,10 @@
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 test("Requirement list: số đo Figma, đổi trạng thái khi gõ, failed sau khi rời ô", async ({ page }) => {
   await page.goto("/docs/components/requirement-list")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const sm = page.getByRole("list", { name: "Ví dụ size sm" })
   const md = page.getByRole("list", { name: "Ví dụ size md" })
   const geo = async (list: typeof sm) =>

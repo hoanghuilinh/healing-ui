@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test"
 
-import { hydrated } from "./hydrated"
+import { hydrated, ready } from "./hydrated"
 
 // Hành vi Textarea (không phụ thuộc điểm ảnh): chiều cao tối thiểu 3 size, cao dần theo chữ, padding 12,
 // focus 2px, lỗi và hover lỗi, khoá và chỉ đọc không kéo đổi cỡ, nối với Field. Số đo: docs/mapping/textarea.md.
@@ -22,7 +22,7 @@ const sec = (id: string) => `section[aria-labelledby="${id}"]`
 
 test("textarea: size sm, md, lg cao tối thiểu 112, 128, 144, padding 12, chữ 14 16 16", async ({ page }) => {
   await page.goto("/docs/components/textarea")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const ta = page.locator(`${sec("size")} [data-slot="textarea"]`)
   const m = await ta.evaluateAll((els) =>
     els.map((e) => {
@@ -50,7 +50,7 @@ test("textarea: cao dần theo chữ", async ({ page }) => {
 
 test("textarea: trong Field có tên, mô tả; focus bằng chuột viền 2px border-brand", async ({ page }) => {
   await page.goto("/docs/components/textarea")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const ta = page.locator(`${sec("field")} textarea`)
   await expect(ta).toHaveAccessibleName(/Mô tả dự án/)
   await expect(ta).toHaveAccessibleDescription("Vài câu ngắn, hiện ở trang tổng quan.")
@@ -61,7 +61,7 @@ test("textarea: trong Field có tên, mô tả; focus bằng chuột viền 2px 
 
 test("textarea: lỗi viền border-error, hover border-error-hover, có mô tả lỗi", async ({ page }) => {
   await page.goto("/docs/components/textarea")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const sel = `${sec("states")} [data-invalid] textarea`
   const ta = page.locator(sel)
   const err = await tokenColor(page, "--color-border-error")
@@ -75,7 +75,7 @@ test("textarea: lỗi viền border-error, hover border-error-hover, có mô t�
 
 test("textarea: khoá mờ 50%, chỉ đọc nền bg-secondary; cả hai không kéo đổi cỡ", async ({ page }) => {
   await page.goto("/docs/components/textarea")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const all = page.locator(`${sec("states")} textarea`)
   const [dis, ro] = [all.nth(0), all.nth(1)]
   await expect(dis).toBeDisabled()
@@ -109,7 +109,7 @@ test("textarea: resize-none tắt kéo; bộ đếm đổi theo chữ", async ({
 
 test("input: hover khi lỗi viền border-error-hover (cùng Textarea)", async ({ page }) => {
   await page.goto("/docs/components/input")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const errHover = await tokenColor(page, "--color-border-error-hover")
   await page.locator("#st-invalid").hover()
   await expect.poll(() => style(page, "#st-invalid", "box-shadow")).toContain(`${errHover} 0px 0px 0px 1px inset`)

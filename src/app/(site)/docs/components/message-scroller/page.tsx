@@ -351,7 +351,7 @@ export default function MessageScrollerPage() {
             level={3}
             id="long"
             title="Hội thoại dài"
-            note="Hàng ngoài khung được trình duyệt bỏ qua (content-visibility) mà vẫn tìm, chép và đọc được. Phần của nơi dùng: bọc mỗi hàng bằng React.memo, và để chữ đang gõ trong chính ô soạn. Đo trên Chrome với 1.000 tin có khối mã, danh sách và nút: hiện ra trong khoảng nửa giây, sau đó cuộn và chữ đang chạy đủ 60 hình mỗi giây; không có memo thì mỗi chữ mới mất hơn 0,2 giây. Safari vẽ đủ mọi hàng nên nặng hơn: từ vài trăm tin thì tải tin cũ từng trang như ví dụ trên."
+            note="Chrome và Edge bỏ qua hàng ngoài khung (content-visibility) mà vẫn tìm, chép và đọc được. Phần của nơi dùng: bọc mỗi hàng bằng React.memo, và để chữ đang gõ trong chính ô soạn. Đo trên Chrome với 1.000 tin có khối mã, danh sách và nút: hiện ra trong khoảng nửa giây, sau đó cuộn và chữ đang chạy đủ 60 hình mỗi giây; không có memo thì mỗi chữ mới mất hơn 0,2 giây. Firefox và Safari vẽ đủ mọi hàng để chỗ đang đọc đứng yên lúc cuộn ngược, nên nặng hơn (Firefox mất khoảng 1,3 giây để hiện ngần ấy tin): từ vài trăm tin thì tải tin cũ từng trang như ví dụ trên."
           >
             <CodeBlock code={LONG} />
           </Section>

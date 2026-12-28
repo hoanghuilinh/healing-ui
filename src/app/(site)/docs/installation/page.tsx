@@ -357,7 +357,8 @@ export default function InstallationPage() {
         <p className="text-sm text-secondary">
           Component chỉ gọi những hàm đã có từ các bản đó. CSS mới hơn chỉ là
           nét thêm vào, ví dụ tiêu đề tự cân các dòng: trình duyệt chưa có thì
-          bỏ qua.
+          bỏ qua. Mỗi thay đổi của thư viện được chạy thử trên Chrome, Firefox
+          và WebKit, bộ máy của Safari.
         </p>
       </Section>
 

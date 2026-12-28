@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Number input (docs/mapping/number-input.md): cỡ như Input, nút tăng giảm, phím, khoá ở min và max,
 // controls vertical, trạng thái lỗi, chỉ đọc.
 
@@ -7,7 +9,7 @@ const PAGE = "/docs/components/number-input"
 
 test("number input: nút, phím, giới hạn", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const guests = page.getByRole("textbox", { name: "Số khách" }).first()
   await expect(guests).toHaveValue("2")
   const group = page.locator("[data-slot=number-input-group]").first()
@@ -37,7 +39,7 @@ test("number input: nút, phím, giới hạn", async ({ page }) => {
 
 test("number input: cỡ, vertical, lỗi, chỉ đọc", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   for (const [size, h] of [
     ["xs", 32],
     ["sm", 36],
@@ -69,7 +71,7 @@ test("number input: cỡ, vertical, lỗi, chỉ đọc", async ({ page }) => {
 
 test("number input: viền cột mũi tên theo Figma (lỗi vẫn border-control, hover đổi cùng khung)", async ({ page }) => {
   await page.goto("/review/number-input")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const color = (sel: string) =>
     page.locator(sel).first().evaluate((el) => getComputedStyle(el).borderInlineStartColor)
   const base = await color("#v-filled [data-slot=number-input-stepper]")

@@ -4,7 +4,7 @@ import * as React from "react"
 import { Input as InputPrimitive } from "@base-ui/react/input"
 import CircleWarningIcon from "@healing-icons/react/outline/circle-warning"
 
-import { FieldOwner, FieldSide, FieldZone, type FieldLink } from "@/registry/healing/lib/field-scope"
+import { FieldOwner, FieldSide, FieldZone, leftByClosing, type FieldLink } from "@/registry/healing/lib/field-scope"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { flowKey } from "@/registry/healing/lib/rtl"
 import { cn } from "@/registry/healing/lib/utils"
@@ -236,7 +236,7 @@ function TagInput({
         }}
         onBlur={(e) => {
           onBlur?.(e)
-          if (text.trim()) add(text)
+          if (text.trim() && !leftByClosing(e.nativeEvent)) add(text)
         }}
         disabled={disabled}
         // Bắt buộc là phải có thẻ, không phải ô gõ phải có chữ.

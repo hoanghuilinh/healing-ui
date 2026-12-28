@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Button group (docs/mapping/button-group.md): đo theo Figma (sm 36, md 40, viền nhóm, đường chia giữa mục, chỉ icon 40),
 // stepper tắt nút trừ ở giá trị nhỏ nhất, pressed là aria-pressed, nút tách mở Menu.
 
@@ -8,7 +10,7 @@ const section = (page: import("@playwright/test").Page, id: string) => page.loca
 
 test("button group: đo size, đường chia, chỉ icon", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const groups = section(page, "size").locator("[data-slot=button-group]")
   await expect(groups).toHaveCount(2)
   const m = await groups.evaluateAll((els) =>
@@ -32,7 +34,7 @@ test("button group: đo size, đường chia, chỉ icon", async ({ page }) => {
 
 test("button group: stepper, pressed, nút tách", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const stepper = section(page, "stepper")
   const minus = stepper.getByRole("button", { name: "Giảm" })
   await expect(minus).toBeDisabled()

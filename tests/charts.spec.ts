@@ -3,6 +3,8 @@ import { expect, test } from "@playwright/test"
 
 import { CHART_GUIDE } from "../src/lib/chart-docs"
 
+import { ready } from "./hydrated"
+
 // Trang /charts: mỗi mẫu vẽ được biểu đồ; loại nào trong bảng chọn cũng có mẫu; Xem mã mở hộp thoại có lệnh cài đúng
 // với import của mẫu.
 
@@ -12,7 +14,7 @@ const DRAWN =
 
 test("charts: mọi mẫu vẽ được và có tên", async ({ page }) => {
   await page.goto("/charts")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const examples = page.locator("[data-chart]")
   await expect(examples).toHaveCount(34)
   for (const example of await examples.all()) {
@@ -46,7 +48,7 @@ test("charts: Xem mã có lệnh cài và mã, đóng thì trả focus", async (
   page,
 }) => {
   await page.goto("/charts")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const button = page.getByRole("button", { name: "Xem mã: Spark: trong bảng" })
   await button.click()
   const dialog = page.getByRole("dialog", { name: "Spark: trong bảng" })

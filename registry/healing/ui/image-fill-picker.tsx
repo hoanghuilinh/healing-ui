@@ -13,6 +13,7 @@ import {
   type ImageFit,
   type ImageRotation,
 } from "@/registry/healing/lib/fill"
+import { holdPointer } from "@/registry/healing/lib/hold-pointer"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
@@ -414,6 +415,7 @@ function LevelSlider({
       >
         <SliderPrimitive.Control
           {...DRAG_AREA}
+          onPointerDown={holdPointer}
           className="flex h-5 w-full touch-none items-center select-none data-disabled:cursor-not-allowed"
         >
           <SliderPrimitive.Track className="relative h-3 w-full rounded-full border border-primary bg-tertiary">

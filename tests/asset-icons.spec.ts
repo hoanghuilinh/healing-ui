@@ -1,12 +1,14 @@
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // File type icon, Payment method icon: số đo Figma, tên đọc, nhãn theo đuôi tệp.
 
 test("file type icon: cỡ, nhãn, tên đọc, trang trí khi đứng cạnh tên tệp", async ({
   page,
 }) => {
   await page.goto("/docs/components/file-type-icon")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const pdf = page.getByRole("img", { name: "PDF", exact: true }).first()
   const box = (await pdf.boundingBox())!
   expect([box.width, box.height]).toEqual([40, 40])
@@ -27,7 +29,7 @@ test("payment method icon: cỡ 34 × 24, 46 × 32, logo riêng nằm trong th�
   page,
 }) => {
   await page.goto("/docs/components/payment-method-icon")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const size = async (name: string, i: number) => {
     const b = (await page
       .getByRole("img", { name, exact: true })

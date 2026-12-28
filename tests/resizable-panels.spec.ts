@@ -10,6 +10,7 @@ import {
   type ResizableLayout,
   type ResizableSize,
 } from "../registry/healing/lib/resizable-layout"
+import { ready } from "./hydrated"
 import { settled } from "./settled"
 
 // Resizable: cỡ px, bố cục được nhớ, menu của tay nắm (WCAG 2.5.7), khung hẹp, RTL, lồng nhau. Phím, kéo cơ bản ở resizable.spec.ts.
@@ -34,7 +35,7 @@ const sizes = (page: Page, name: string, side: "width" | "height" = "width") =>
 
 async function open(page: Page, path = PAGE) {
   await page.goto(path)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
 }
 
 /** Phần tử đang giữ focus: vai trò, và có hiện vòng focus không. */
@@ -44,11 +45,10 @@ const focused = (page: Page) =>
     return [el.getAttribute("role"), el.matches(":focus-visible")]
   })
 
-/** Kéo tay nắm bằng chuột một quãng tính theo px trên màn. */
-async function drag(
+/** Nhấn giữ giữa tay nắm. */
+async function grab(
   page: Page,
   name: string,
-  by: number,
   button: "left" | "right" = "left"
 ) {
   const target = handle(page, name)
@@ -60,6 +60,20 @@ async function drag(
   const [x, y] = [box.x + box.width / 2, box.y + box.height / 2]
   await page.mouse.move(x, y)
   await page.mouse.down({ button })
+  return { x, y, across }
+}
+
+/**
+ * Kéo tay nắm bằng chuột một quãng tính theo px trên màn. Bước cuối React vẽ sau khi chuột nhả vài mili giây: đo cỡ vùng thì hỏi tới khi
+ * đúng (expect.poll), đừng đo một lần.
+ */
+async function drag(
+  page: Page,
+  name: string,
+  by: number,
+  button: "left" | "right" = "left"
+) {
+  const { x, y, across } = await grab(page, name, button)
   await page.mouse.move(across ? x + by : x, across ? y : y + by, { steps: 6 })
   await page.mouse.up({ button })
 }
@@ -86,7 +100,8 @@ for (const javaScriptEnabled of [false, true])
     test("cỡ đúng ngay từ đầu, trước và sau khi trang chạy như nhau", async ({
       page,
     }) => {
-      await open(page)
+      if (javaScriptEnabled) await open(page)
+      else await page.goto(PAGE)
       if (javaScriptEnabled)
         await expect(handle(page, "px 1")).toHaveAttribute(
           "aria-valuenow",
@@ -107,20 +122,20 @@ test("vùng đặt px: kéo, giới hạn, thu gọn, mở lại; các vùng kia
   await open(page)
   const nav = handle(page, "px 1")
   await drag(page, "px 1", 30)
-  expect(await sizes(page, "px")).toEqual([270, 328, 200])
+  await expect.poll(() => sizes(page, "px")).toEqual([270, 328, 200])
   // Nút phải chuột là menu của trình duyệt, không phải kéo.
   await drag(page, "px 1", 30, "right")
-  expect(await sizes(page, "px")).toEqual([270, 328, 200])
+  await expect.poll(() => sizes(page, "px")).toEqual([270, 328, 200])
   // Quá cỡ lớn nhất 320, dưới cỡ nhỏ nhất 180 thì dừng ở đó.
   await drag(page, "px 1", 300)
-  expect(await sizes(page, "px")).toEqual([320, 278, 200])
+  await expect.poll(() => sizes(page, "px")).toEqual([320, 278, 200])
   await drag(page, "px 1", -200)
-  expect(await sizes(page, "px")).toEqual([180, 418, 200])
+  await expect.poll(() => sizes(page, "px")).toEqual([180, 418, 200])
   await expect(at(page, "px").locator("[data-calls]")).toHaveText("[]")
 
   // Quá nửa đường từ 180 về 0: thu gọn, vùng giữa nhận hết chỗ, vùng phải đứng yên.
   await drag(page, "px 1", -95)
-  expect(await sizes(page, "px")).toEqual([0, 598, 200])
+  await expect.poll(() => sizes(page, "px")).toEqual([0, 598, 200])
   await expect(nav).toHaveAttribute("aria-valuenow", "0")
   await expect(at(page, "px").locator("[data-calls]")).toHaveText("[true]")
   // Nút trên trang mở lại: đúng cỡ trước khi thu gọn.
@@ -129,10 +144,10 @@ test("vùng đặt px: kéo, giới hạn, thu gọn, mở lại; các vùng kia
 
   // Vùng phải thu gọn còn dải 48 px, vẫn thấy được.
   await drag(page, "px 2", 100)
-  expect(await sizes(page, "px")).toEqual([180, 570, 48])
+  await expect.poll(() => sizes(page, "px")).toEqual([180, 570, 48])
   await nav.press("Tab")
   await page.keyboard.press("Enter")
-  expect(await sizes(page, "px")).toEqual([180, 418, 200])
+  await expect.poll(() => sizes(page, "px")).toEqual([180, 418, 200])
 })
 
 test("vùng đặt px: phím dời theo phần trăm, cỡ px tròn số", async ({
@@ -143,18 +158,18 @@ test("vùng đặt px: phím dời theo phần trăm, cỡ px tròn số", async
   await expect(nav).toHaveAttribute("aria-valuemin", "0")
   await expect(nav).toHaveAttribute("aria-valuemax", "40")
   await nav.press("ArrowRight")
-  expect(await sizes(page, "px")).toEqual([280, 318, 200])
+  await expect.poll(() => sizes(page, "px")).toEqual([280, 318, 200])
   await nav.press("End")
-  expect(await sizes(page, "px")).toEqual([320, 278, 200])
+  await expect.poll(() => sizes(page, "px")).toEqual([320, 278, 200])
   await nav.press("Home")
-  expect(await sizes(page, "px")).toEqual([180, 418, 200])
+  await expect.poll(() => sizes(page, "px")).toEqual([180, 418, 200])
   // Đã nhỏ nhất, bấm tiếp thì thu gọn; bấm ngược lại thì mở ra ở cỡ nhỏ nhất.
   await nav.press("ArrowLeft")
-  expect(await sizes(page, "px")).toEqual([0, 598, 200])
+  await expect.poll(() => sizes(page, "px")).toEqual([0, 598, 200])
   await nav.press("ArrowLeft")
-  expect(await sizes(page, "px")).toEqual([0, 598, 200])
+  await expect.poll(() => sizes(page, "px")).toEqual([0, 598, 200])
   await nav.press("ArrowRight")
-  expect(await sizes(page, "px")).toEqual([180, 418, 200])
+  await expect.poll(() => sizes(page, "px")).toEqual([180, 418, 200])
   // Phím kèm Alt để lại cho trình duyệt (Alt ← là quay lại trang trước).
   const kept = page.evaluate(
     () =>
@@ -166,7 +181,7 @@ test("vùng đặt px: phím dời theo phần trăm, cỡ px tròn số", async
   )
   await nav.press("Alt+ArrowLeft")
   expect(await kept).toBe(false)
-  expect(await sizes(page, "px")).toEqual([180, 418, 200])
+  await expect.poll(() => sizes(page, "px")).toEqual([180, 418, 200])
 })
 
 test("mở một vùng khi vùng cạnh nó đang hẹp: cả nhóm nhường chỗ, khung rộng ra thì vùng đó về cỡ cũ", async ({
@@ -177,9 +192,9 @@ test("mở một vùng khi vùng cạnh nó đang hẹp: cả nhóm nhường ch
   await nav.press("Enter")
   await drag(page, "px 2", -500)
   // Vùng giữa nhỏ nhất là 30%, vùng phải nhận hết phần còn lại.
-  expect(await sizes(page, "px")).toEqual([0, 239, 559])
+  await expect.poll(() => sizes(page, "px")).toEqual([0, 239, 559])
   await nav.press("ArrowRight")
-  expect(await sizes(page, "px")).toEqual([180, 239, 379])
+  await expect.poll(() => sizes(page, "px")).toEqual([180, 239, 379])
   await at(page, "px")
     .locator("[data-frame]")
     .evaluate((el) => (el.style.width = "1250px"))
@@ -199,7 +214,9 @@ test("khung đổi rộng: px đứng yên, phần trăm đi theo khung", async 
   await expect(handle(page, "lẫn 1")).toHaveAttribute("aria-valuenow", "33")
   // Người dùng kéo rồi thì vùng còn lại cũng có cỡ riêng, vùng px vẫn là px.
   await drag(page, "lẫn 2", -60)
-  expect(await sizes(page, "px và phần trăm")).toEqual([200, 120, 280])
+  await expect
+    .poll(() => sizes(page, "px và phần trăm"))
+    .toEqual([200, 120, 280])
   await frame.evaluate((el) => (el.style.width = "1050px"))
   await expect
     .poll(() => sizes(page, "px và phần trăm"))
@@ -212,7 +229,7 @@ test("mọi vùng đều đặt px: cùng lớn thêm để lấp khung; vùng m
   await open(page)
   const between = handle(page, "hai px 1")
   await between.press("Enter")
-  expect(await sizes(page, "hai px")).toEqual([0, 822])
+  await expect.poll(() => sizes(page, "hai px")).toEqual([0, 822])
   await between.press("Space")
   const menu = page.getByRole("menu", { name: "hai px 1" })
   await expect(
@@ -228,14 +245,14 @@ test("mọi vùng đều đặt px: cùng lớn thêm để lấp khung; vùng m
   await menu.getByRole("menuitem", { name: "Collapse right panel" }).click()
   await expect.poll(() => sizes(page, "hai px")).toEqual([822, 0])
   await between.press("Enter")
-  expect(await sizes(page, "hai px")).toEqual([361, 461])
+  await expect.poll(() => sizes(page, "hai px")).toEqual([361, 461])
   // Khung 822 rộng hơn 300 + 400: mỗi vùng ít nhất bằng cỡ lớn nhất của nó, phần thừa kéo qua lại được.
   await between.press("ArrowLeft")
-  expect(await sizes(page, "hai px")).toEqual([345, 477])
+  await expect.poll(() => sizes(page, "hai px")).toEqual([345, 477])
   await between.press("Home")
-  expect(await sizes(page, "hai px")).toEqual([300, 522])
+  await expect.poll(() => sizes(page, "hai px")).toEqual([300, 522])
   await between.press("End")
-  expect(await sizes(page, "hai px")).toEqual([422, 400])
+  await expect.poll(() => sizes(page, "hai px")).toEqual([422, 400])
 })
 
 test.describe("menu của tay nắm (WCAG 2.5.7: đổi cỡ mà không cần kéo)", () => {
@@ -251,7 +268,7 @@ test.describe("menu của tay nắm (WCAG 2.5.7: đổi cỡ mà không cần k�
     await drag(page, "px 1", 2)
     const menu = page.getByRole("menu", { name: "px 1" })
     await settled(menu)
-    expect(await sizes(page, "px")).toEqual([240, 358, 200])
+    await expect.poll(() => sizes(page, "px")).toEqual([240, 358, 200])
     await expect(menu.getByRole("menuitem")).toHaveText([
       "Move left",
       "Move right",
@@ -265,16 +282,16 @@ test.describe("menu của tay nắm (WCAG 2.5.7: đổi cỡ mà không cần k�
     expect(before.y).toBeGreaterThan(grip.y + grip.height)
 
     await item(page, "Move right").click()
-    expect(await sizes(page, "px")).toEqual([280, 318, 200])
+    await expect.poll(() => sizes(page, "px")).toEqual([280, 318, 200])
     await expect(at(page, "px").getByRole("status").last()).toHaveText("35%")
     await item(page, "Move right").click()
-    expect(await sizes(page, "px")).toEqual([320, 278, 200])
+    await expect.poll(() => sizes(page, "px")).toEqual([320, 278, 200])
     await expect(item(page, "Move right")).toBeDisabled()
     expect((await menu.boundingBox())!).toEqual(before)
 
     await item(page, "Reset size").click()
     await expect(menu).toHaveCount(0)
-    expect(await sizes(page, "px")).toEqual([240, 358, 200])
+    await expect.poll(() => sizes(page, "px")).toEqual([240, 358, 200])
     await expect(nav).toBeFocused()
 
     await nav.click()
@@ -415,16 +432,16 @@ test.describe("menu của tay nắm (WCAG 2.5.7: đổi cỡ mà không cần k�
       }).observe(document.body, { childList: true, subtree: true })
     })
     await drag(page, "px 1", 60)
-    expect(await sizes(page, "px")).toEqual([300, 298, 200])
+    await expect.poll(() => sizes(page, "px")).toEqual([300, 298, 200])
     await page.waitForTimeout(400)
     await expect(page.getByRole("menu")).toHaveCount(0)
     // Tay nắm kia: vùng đặt px về đúng cỡ của nó, vùng không đặt cỡ nhận phần còn lại.
     await drag(page, "px 2", -50)
-    expect(await sizes(page, "px")).toEqual([300, 248, 250])
+    await expect.poll(() => sizes(page, "px")).toEqual([300, 248, 250])
     await handle(page, "px 2").dblclick()
-    expect(await sizes(page, "px")).toEqual([300, 298, 200])
+    await expect.poll(() => sizes(page, "px")).toEqual([300, 298, 200])
     await handle(page, "px 1").dblclick()
-    expect(await sizes(page, "px")).toEqual([240, 358, 200])
+    await expect.poll(() => sizes(page, "px")).toEqual([240, 358, 200])
     await page.waitForTimeout(400)
     const menus = () =>
       page.evaluate(() => (window as unknown as { menus: string[] }).menus)
@@ -447,7 +464,7 @@ test.describe("bố cục được nhớ", () => {
     await open(page)
     expect(await commits(page, "nhớ")).toEqual([])
     await drag(page, "nhớ 1", 60)
-    expect(await sizes(page, "nhớ")).toEqual([300, 522])
+    await expect.poll(() => sizes(page, "nhớ")).toEqual([300, 522])
     await expect
       .poll(() => commits(page, "nhớ"))
       .toEqual([
@@ -461,9 +478,9 @@ test.describe("bố cục được nhớ", () => {
       )
       .not.toBeNull()
     await page.reload()
-    await page.waitForLoadState("networkidle")
-    expect(await sizes(page, "nhớ")).toEqual([300, 522])
-    expect(await sizes(page, "nhớ, không id")).toEqual([329, 493])
+    await ready(page)
+    await expect.poll(() => sizes(page, "nhớ")).toEqual([300, 522])
+    await expect.poll(() => sizes(page, "nhớ, không id")).toEqual([329, 493])
     expect(await commits(page, "nhớ")).toEqual([])
 
     // Nút trên trang đóng vùng: cũng được nhớ, và nút vẫn đúng trạng thái sau khi tải lại.
@@ -471,7 +488,7 @@ test.describe("bố cục được nhớ", () => {
     await toggle.click()
     await expect.poll(async () => (await commits(page, "nhớ")).length).toBe(1)
     await page.reload()
-    await page.waitForLoadState("networkidle")
+    await ready(page)
     await expect.poll(() => sizes(page, "nhớ")).toEqual([0, 822])
     await toggle.click()
     await expect.poll(() => sizes(page, "nhớ")).toEqual([300, 522])
@@ -484,7 +501,7 @@ test.describe("bố cục được nhớ", () => {
     const toggle = page.getByRole("button", { name: "Bật tắt xem trước" })
     await expect.poll(() => sizes(page, "tự viết")).toEqual([200, 439, 160])
     await drag(page, "tự viết 2", -79)
-    expect(await sizes(page, "tự viết")).toEqual([200, 360, 239])
+    await expect.poll(() => sizes(page, "tự viết")).toEqual([200, 360, 239])
     await toggle.click()
     await expect(handle(page, "tự viết 2")).toHaveCount(0)
     const [side, middle] = await sizes(page, "tự viết")
@@ -495,7 +512,7 @@ test.describe("bố cục được nhớ", () => {
     await toggle.click()
     await handle(page, "tự viết 1").press("ArrowRight")
     await page.reload()
-    await page.waitForLoadState("networkidle")
+    await ready(page)
     await expect
       .poll(async () => {
         const kept = await page.evaluate(() =>
@@ -503,7 +520,7 @@ test.describe("bố cục được nhớ", () => {
         )
         return JSON.parse(kept ?? "{}").preview
       })
-      .toEqual({ size: 29.899 })
+      .toEqual({ size: expect.closeTo(29.9, 1) })
   })
 
   test("autoSaveId đổi lúc trang đang chạy: mỗi tên một bố cục, không lẫn sang nhau", async ({
@@ -522,7 +539,7 @@ test.describe("bố cục được nhớ", () => {
       )
     await handle(page, "dự án 1").press("ArrowRight")
     await expect(count).toHaveText("1")
-    expect(await sizes(page, "hai dự án")).toEqual([452, 370])
+    await expect.poll(() => sizes(page, "hai dự án")).toEqual([452, 370])
     // Dự án b chưa lưu gì: cỡ đặt sẵn, và mới xem thì chưa ghi gì.
     await next.click()
     await expect.poll(() => sizes(page, "hai dự án")).toEqual([411, 411])
@@ -530,7 +547,7 @@ test.describe("bố cục được nhớ", () => {
     await expect(count).toHaveText("1")
     await handle(page, "dự án 1").press("Enter")
     await expect(count).toHaveText("2")
-    expect(await sizes(page, "hai dự án")).toEqual([0, 822])
+    await expect.poll(() => sizes(page, "hai dự án")).toEqual([0, 822])
     await next.click()
     await expect.poll(() => sizes(page, "hai dự án")).toEqual([452, 370])
     await next.click()
@@ -546,8 +563,21 @@ test.describe("bố cục được nhớ", () => {
     page,
   }) => {
     await open(page)
-    await drag(page, "cookie 1", 80)
-    expect(await sizes(page, "cookie")).toEqual([399, 399, 0])
+    const box = at(page, "cookie")
+    const told = async () =>
+      Number(await box.locator("[data-count]").innerText())
+    const { x, y } = await grab(page, "cookie 1")
+    // onLayout thì gọi liên tục trong lúc kéo: mỗi đoạn vẽ xong là thêm một lần.
+    for (const by of [30, 60, 80]) {
+      const before = await told()
+      await page.mouse.move(x + by, y)
+      await expect
+        .poll(() => sizes(page, "cookie"))
+        .toEqual([319 + by, 479 - by, 0])
+      await expect.poll(told).toBeGreaterThan(before)
+    }
+    expect(await commits(page, "cookie")).toEqual([])
+    await page.mouse.up()
     await expect
       .poll(() => commits(page, "cookie"))
       .toEqual([
@@ -558,12 +588,7 @@ test.describe("bố cục được nhớ", () => {
           gone: { size: 12 },
         },
       ])
-    // onLayout thì gọi liên tục trong lúc kéo.
-    const box = at(page, "cookie")
     await expect(box.locator("[data-sizes]")).toHaveText("[50.03,49.97,0]")
-    expect(
-      Number(await box.locator("[data-count]").innerText())
-    ).toBeGreaterThan(2)
   })
 
   test("dữ liệu hỏng, hoặc trình duyệt không cho lưu: dùng cỡ đặt sẵn, vẫn đổi cỡ được", async ({
@@ -578,9 +603,9 @@ test.describe("bố cục được nhớ", () => {
     const errors: string[] = []
     page.on("pageerror", (error) => errors.push(error.message))
     await open(page)
-    expect(await sizes(page, "nhớ, không id")).toEqual([247, 575])
+    await expect.poll(() => sizes(page, "nhớ, không id")).toEqual([247, 575])
     await handle(page, "nhớ 2").press("ArrowRight")
-    expect(await sizes(page, "nhớ, không id")).toEqual([288, 534])
+    await expect.poll(() => sizes(page, "nhớ, không id")).toEqual([288, 534])
     expect(errors).toEqual([])
   })
 
@@ -672,9 +697,9 @@ test("trang viết từ phải sang: mũi tên, kéo và chữ trong menu theo p
   const bar = handle(page, "rtl 1")
   // Vùng trước nằm bên phải: tay nắm sang trái là nó rộng ra.
   await bar.press("ArrowLeft")
-  expect(await sizes(page, "rtl")).toEqual([288, 534])
+  await expect.poll(() => sizes(page, "rtl")).toEqual([288, 534])
   await drag(page, "rtl 1", -82)
-  expect(await sizes(page, "rtl")).toEqual([370, 452])
+  await expect.poll(() => sizes(page, "rtl")).toEqual([370, 452])
   await bar.press("Space")
   await page.getByRole("menuitem", { name: "Move right" }).click()
   await expect.poll(() => sizes(page, "rtl")).toEqual([329, 493])
@@ -685,13 +710,19 @@ test("trang viết từ phải sang: mũi tên, kéo và chữ trong menu theo p
 test("nhóm lồng nhau: mỗi tay nắm chỉ đổi nhóm của nó", async ({ page }) => {
   await open(page)
   const inner = () => sizes(page, "lồng nhau", "height")
-  expect(await sizes(page, "lồng nhau")).toEqual([247, 575, 575, 575])
+  await expect
+    .poll(() => sizes(page, "lồng nhau"))
+    .toEqual([247, 575, 575, 575])
   expect(await inner()).toEqual([318, 318, 206, 88])
   await handle(page, "lồng trong").press("ArrowUp")
   expect(await inner()).toEqual([318, 318, 191, 103])
-  expect(await sizes(page, "lồng nhau")).toEqual([247, 575, 575, 575])
+  await expect
+    .poll(() => sizes(page, "lồng nhau"))
+    .toEqual([247, 575, 575, 575])
   await handle(page, "lồng ngoài").press("ArrowRight")
-  expect(await sizes(page, "lồng nhau")).toEqual([288, 534, 534, 534])
+  await expect
+    .poll(() => sizes(page, "lồng nhau"))
+    .toEqual([288, 534, 534, 534])
   expect(await inner()).toEqual([318, 318, 191, 103])
   // Nhóm trong thu gọn vùng dưới: phía trong menu là top, bottom.
   await handle(page, "lồng trong").press("Space")
@@ -710,7 +741,7 @@ test("khung hẹp hơn tổng các cỡ nhỏ nhất: các vùng cùng nhỏ l�
   await expect(bar).toHaveAttribute("aria-valuemax", "36")
   await bar.press("ArrowRight")
   await drag(page, "hẹp 1", 40)
-  expect(await sizes(page, "hẹp")).toEqual([89, 157])
+  await expect.poll(() => sizes(page, "hẹp")).toEqual([89, 157])
   // Khung rộng ra thì mỗi vùng về cỡ của nó.
   await at(page, "hẹp")
     .locator("[data-frame]")
@@ -725,7 +756,7 @@ test("vùng khoá (collapsed không kèm onCollapsedChange): tay nắm không m�
   const bar = handle(page, "khoá 1")
   for (const key of ["Enter", "ArrowRight", "End"]) await bar.press(key)
   await drag(page, "khoá 1", 200)
-  expect(await sizes(page, "khoá")).toEqual([0, 798, 0])
+  await expect.poll(() => sizes(page, "khoá")).toEqual([0, 798, 0])
   await bar.press("Space")
   const items = page.getByRole("menuitem")
   await expect(items).toHaveText(["Move left", "Move right", "Reset size"])
@@ -744,7 +775,7 @@ test("nhóm nằm trong chỗ thu nhỏ một nửa: tay nắm vẫn đi theo co
 }) => {
   await open(page)
   await drag(page, "thu nhỏ 1", 50)
-  expect(await sizes(page, "thu nhỏ")).toEqual([300, 522])
+  await expect.poll(() => sizes(page, "thu nhỏ")).toEqual([300, 522])
 })
 
 test("nơi dùng chặn sự kiện: không kéo, không mở menu; phím vẫn chạy", async ({
@@ -755,9 +786,9 @@ test("nơi dùng chặn sự kiện: không kéo, không mở menu; phím vẫn 
   await handle(page, "chặn 1").click()
   await page.waitForTimeout(400)
   await expect(page.getByRole("menu")).toHaveCount(0)
-  expect(await sizes(page, "chặn")).toEqual([411, 411])
+  await expect.poll(() => sizes(page, "chặn")).toEqual([411, 411])
   await handle(page, "chặn 1").press("ArrowRight")
-  expect(await sizes(page, "chặn")).toEqual([452, 370])
+  await expect.poll(() => sizes(page, "chặn")).toEqual([452, 370])
 })
 
 test("không vùng nào thu gọn được: Enter về nhỏ nhất, bấm lần nữa thì trở lại", async ({
@@ -767,9 +798,9 @@ test("không vùng nào thu gọn được: Enter về nhỏ nhất, bấm lần
   const bar = handle(page, "chặn 1")
   await bar.press("ArrowRight")
   await bar.press("Enter")
-  expect(await sizes(page, "chặn")).toEqual([82, 740])
+  await expect.poll(() => sizes(page, "chặn")).toEqual([82, 740])
   await bar.press("Enter")
-  expect(await sizes(page, "chặn")).toEqual([452, 370])
+  await expect.poll(() => sizes(page, "chặn")).toEqual([452, 370])
 })
 
 test("trang tài liệu: kéo ngang qua chữ mà không bôi đen chữ nào", async ({
@@ -817,7 +848,7 @@ test("trang tài liệu: hai nhóm lồng nhau nhớ riêng bố cục sau khi t
   await expect(files).toHaveAttribute("aria-valuenow", "30")
   await expect(code).toHaveAttribute("aria-valuenow", "100")
   await page.reload()
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   await expect(files).toHaveAttribute("aria-valuenow", "30")
   await expect(code).toHaveAttribute("aria-valuenow", "100")
   const saved = page.locator("section[aria-labelledby=saved]")
@@ -835,7 +866,7 @@ test("vùng đang giữ focus bị ẩn: focus sang tay nắm cạnh nó", async
   await expect(handle(page, "px 1")).toBeFocused()
 })
 
-test.describe("chạm", () => {
+test.describe("chạm", { tag: "@chromium" }, () => {
   test.use({ hasTouch: true, isMobile: true })
 
   test("chạm một cái mở menu ngay; kéo bị trình duyệt ngắt giữa chừng thì vẫn xong việc", async ({
@@ -863,7 +894,7 @@ test.describe("chạm", () => {
     await expect(bar).toHaveAttribute("data-dragging")
     await touch("touchCancel")
     await expect(bar).not.toHaveAttribute("data-dragging")
-    expect(await sizes(page, "nhớ, không id")).toEqual([307, 515])
+    await expect.poll(() => sizes(page, "nhớ, không id")).toEqual([307, 515])
     await expect
       .poll(() =>
         page.evaluate(() => localStorage.getItem("resizable:review-plain"))

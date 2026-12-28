@@ -1,5 +1,7 @@
 import { expect, test, type Page } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Hành vi Input group (docs/mapping/input-group.md mục 10 đến 16): chiều cao 4 size, viền focus 2px trên khung,
 // lỗi đổi viền và hiện icon, nút mắt aria-pressed, nút xoá chỉ hiện khi có chữ, bấm addon focus ô.
 
@@ -19,7 +21,7 @@ const cssColor = (page: Page, v: string) =>
 
 test("input-group: size xs, sm, md, lg cao 32, 36, 40, 44 như Input", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const h = await page
     .locator('section[aria-labelledby="size"] [data-slot="input-group"]')
     .evaluateAll((els) => els.map((e) => e.getBoundingClientRect().height))
@@ -28,7 +30,7 @@ test("input-group: size xs, sm, md, lg cao 32, 36, 40, 44 như Input", async ({ 
 
 test("input-group: focus ô thì khung viền 2px border-brand, nút trong ô không làm khung focus", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const brand = await cssColor(page, "--color-border-brand")
   await page.locator("#st-empty").click()
   await expect.poll(() => afterShadow(page, "st-empty")).toContain(`${brand} 0px 0px 0px 2px inset`)
@@ -38,7 +40,7 @@ test("input-group: focus ô thì khung viền 2px border-brand, nút trong ô kh
 
 test("input-group: Field lỗi thì viền border-error, icon lỗi hiện; ô thường không có icon", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const err = await cssColor(page, "--color-border-error")
   expect(await afterShadow(page, "st-invalid")).toContain(`${err} 0px 0px 0px 1px inset`)
   const icon = group(page, "st-invalid").locator("[data-slot=input-group-error-icon]")
@@ -53,7 +55,7 @@ test("input-group: Field lỗi thì viền border-error, icon lỗi hiện; ô t
 
 test("input-group: disabled ở nhóm khoá ô, aria-disabled, mờ 50%; chỉ đọc nền bg-secondary", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   expect(await group(page, "st-disabled").evaluate((e) => getComputedStyle(e).opacity)).toBe("0.5")
   await expect(group(page, "st-disabled")).toHaveAttribute("aria-disabled", "true")
   await expect(page.locator("#st-disabled")).toBeDisabled()
@@ -70,7 +72,7 @@ test("input-group: disabled ở nhóm khoá ô, aria-disabled, mờ 50%; chỉ �
 
 test("input-group: nút mắt aria-pressed, đổi type, giữ tên", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const eye = page.getByRole("button", { name: "Hiện mật khẩu" })
   await expect(eye).toHaveAttribute("aria-pressed", "false")
   await expect(page.locator("#pw-demo")).toHaveAttribute("type", "password")
@@ -81,7 +83,7 @@ test("input-group: nút mắt aria-pressed, đổi type, giữ tên", async ({ p
 
 test("input-group: nút xoá chỉ hiện khi có chữ, xoá xong focus về ô", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const clear = page.getByRole("button", { name: "Xoá" })
   await expect(clear).toHaveCount(0)
   await page.locator("#search-demo").fill("badge")
@@ -93,14 +95,14 @@ test("input-group: nút xoá chỉ hiện khi có chữ, xoá xong focus về ô
 
 test("input-group: bấm vào addon thì focus ô", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   await group(page, "tx-url").locator("[data-slot=input-group-addon]").click()
   await expect(page.locator("#tx-url")).toBeFocused()
 })
 
 test("input-group: nút segment cao bằng khung, nút inline nhỏ hơn một bậc", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const seg = await group(page, "bt-invite").locator("[data-slot=button]").evaluate((e) => e.getBoundingClientRect().height)
   expect(seg).toBe(40)
   const inline = await page.getByRole("button", { name: "Sao chép link" }).evaluate((e) => e.getBoundingClientRect().height)
@@ -109,7 +111,7 @@ test("input-group: nút segment cao bằng khung, nút inline nhỏ hơn một b
 
 test("input-group: bộ đếm ở hàng gợi ý, canh phải, đọc kèm mô tả; aria-live khi gần chạm giới hạn", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const input = page.locator("#counter-demo")
   await expect(input).toHaveAccessibleDescription("Hiện trên hồ sơ của bạn. 10/40")
   const aside = page.locator('section[aria-labelledby="counter"] [data-slot=field-description-aside] span')
@@ -126,7 +128,7 @@ test("input-group: bộ đếm ở hàng gợi ý, canh phải, đọc kèm mô 
 
 test("input-group: dropdown (Select trong addon) không viền, rộng như Figma; phím focus thì khung viền brand; chọn đổi giá trị", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const trigger = page.getByRole("combobox", { name: "Quốc gia" })
   await expect(trigger).toHaveText(/VN/)
   // Figma leading-dropdown md: phần "US" rộng 53 (padding trái 12), ô nhập còn 267.

@@ -1,11 +1,14 @@
 import { expect, test, type Page } from "@playwright/test"
 
+import { ready } from "./hydrated"
+import { settled } from "./settled"
+
 // Rich text editor: số đo Figma, nối Field, định dạng, liên kết, thanh nổi, bàn phím, form, khoá.
 
 const open = async (page: Page, width = 1440) => {
   await page.setViewportSize({ width, height: 900 })
   await page.goto("/docs/components/rich-text-editor")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   await expect(page.getByRole("textbox", { name: "Description" })).toBeVisible()
 }
 const editorOf = (page: Page, name: string) => {
@@ -56,7 +59,7 @@ test("rich text editor: định dạng bằng nút, phím tắt, kiểu chữ v�
   await expect(italic).toHaveAttribute("aria-pressed", "true")
   await expect(box.locator("p em").first()).toBeVisible()
   await expect(box).toBeFocused()
-  await page.keyboard.press("Control+i")
+  await page.keyboard.press("ControlOrMeta+i")
   await expect(italic).toHaveAttribute("aria-pressed", "false")
 
   await root.getByRole("combobox", { name: "Text style" }).click()
@@ -86,6 +89,8 @@ test("rich text editor: liên kết chỉ nhận địa chỉ an toàn", async (
   await root.getByRole("button", { name: "Insert link" }).click()
   const input = page.getByRole("textbox", { name: "Link URL" })
   await expect(input).toBeFocused()
+  // Bấm lúc khung còn đang mở thì Playwright bấm lại kèm cuộn trang, khung dời chỗ đúng lúc nhấn.
+  await settled(page.getByRole("dialog", { name: "Link" }))
   await input.fill("javascript:alert(1)")
   await page.getByRole("button", { name: "Apply" }).click()
   await expect(
@@ -100,6 +105,7 @@ test("rich text editor: liên kết chỉ nhận địa chỉ an toàn", async (
   await expect(box).toBeFocused()
   await root.getByRole("button", { name: "Edit link" }).click()
   await expect(input).toHaveValue("https://example.com/search")
+  await settled(page.getByRole("dialog", { name: "Link" }))
   await page.getByRole("button", { name: "Remove link" }).click()
   await expect(box.locator("li a")).toHaveCount(0)
 })
@@ -129,7 +135,8 @@ test("rich text editor: thanh nổi hiện khi bôi chọn, đi bằng bàn phí
   const bar = page.locator('[data-toolbar="floating"]').getByRole("toolbar")
   await expect(bar).toHaveCount(0)
   await box.locator("p").first().click({ clickCount: 3 })
-  await expect(bar).toBeVisible()
+  // Thanh nổi dựng lại một lần lúc vừa hiện.
+  await settled(bar)
   expect((await bar.boundingBox())!.height).toBe(44)
   await page.keyboard.press("Alt+F10")
   await expect(root.getByRole("button", { name: "Bold" })).toBeFocused()
@@ -145,6 +152,38 @@ test("rich text editor: thanh nổi hiện khi bôi chọn, đi bằng bàn phí
   await page.keyboard.press("Escape")
   await expect(box).toBeFocused()
   await box.press("ArrowRight")
+  await expect(bar).toHaveCount(0)
+})
+
+test("rich text editor: Esc trong thanh nổi về ô soạn ngay, phím mũi tên bấm liền sau không mất", async ({
+  page,
+}) => {
+  await open(page)
+  const { box } = editorOf(page, "Notes")
+  const bar = page.locator('[data-toolbar="floating"]').getByRole("toolbar")
+  await box.locator("p").first().click({ clickCount: 3 })
+  await settled(bar)
+  await page.keyboard.press("Alt+F10")
+  const bold = bar.getByRole("button", { name: "Bold" })
+  await expect(bold).toBeFocused()
+  await expect(page.getByRole("tooltip")).toBeVisible()
+  await page.keyboard.press("Escape")
+  await expect(page.getByRole("tooltip")).toBeHidden()
+  const result = await bold.evaluate(async (button) => {
+    button.dispatchEvent(
+      new KeyboardEvent("keydown", {
+        key: "Escape",
+        bubbles: true,
+        cancelable: true,
+      })
+    )
+    const focused = document.activeElement?.getAttribute("role")
+    // Việc trình duyệt tự làm khi bấm → : vùng chọn gọn lại thành con trỏ.
+    getSelection()!.modify("move", "right", "character")
+    for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame)
+    return { focused, collapsed: getSelection()!.isCollapsed }
+  })
+  expect(result).toEqual({ focused: "textbox", collapsed: true })
   await expect(bar).toHaveCount(0)
 })
 

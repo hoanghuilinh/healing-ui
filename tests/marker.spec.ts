@@ -1,9 +1,12 @@
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Marker: biến thể theo token (chữ sm text-tertiary, icon 16), separator có hai đường, status, link và nút.
 
 test("marker: biến thể, vai trò, link và nút", async ({ page }) => {
   await page.goto("/docs/components/marker")
+  await ready(page)
   const row = page.locator('[data-slot="marker"]', {
     hasText: "Explored 4 files",
   })

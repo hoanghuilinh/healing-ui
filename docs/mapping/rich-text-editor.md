@@ -19,7 +19,7 @@ Claude tự duyệt theo A13 (22/12/2026); Linh duyệt thêm thư viện Tiptap
 | showLabel, showHint | `FieldLabel`, `FieldDescription` | |
 | showScrollBar, showResizeHandle | thanh cuộn trình duyệt, `resizable` | |
 
-Bàn phím: Alt F10 vào thanh, Esc về ô soạn, mũi tên giữa các nút.
+Bàn phím: Alt F10 vào thanh, Esc về ô soạn, mũi tên giữa các nút. Esc gọi thẳng `view.focus()`, không qua lệnh `focus()` của Tiptap: lệnh đó đợi sang khung hình sau mới đặt lại vùng chọn, trên Safari phím mũi tên bấm liền sau Esc bị mất (dựng lại được 30 trên 30 lần ở WebKitGTK 2.52 và 2.54).
 
 Focus sau khi đóng popup (Text style, Text color, Link): về ô soạn, trừ khi người dùng đã sang nút khác trong editor (Base UI trả focus sau animation khoảng 120 ms, nếu luôn trả về thì menu vừa mở bị đóng).
 

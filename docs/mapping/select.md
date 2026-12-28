@@ -93,3 +93,7 @@ Select menu 14500:40322 là khung menu đang mở (slot content, thanh cuộn) d
 ## Khi bị khoá (26/12/2026, Claude tự duyệt theo A13)
 
 - Lựa chọn khoá không có nền khi chuột trỏ vào; đi bằng mũi tên tới thì vẫn có nền. Khác shadcn (`pointer-events-none`): giữ con trỏ `not-allowed` và chỗ cho `title` nói lý do khoá.
+
+## Nút nhỏ, vùng bấm phủ cả thẻ (28/12/2026, Claude tự duyệt theo A13)
+
+- Như [Menu](menu.md): nút mở có vùng bấm rộng hơn hình thì nhấn chỗ nào trong vùng đó, bảng chọn cũng mở và ở lại.

@@ -122,6 +122,55 @@ const CASES: Case[] = [
     reject: ["_selftest.tsx:5  [Ẩn thanh cuộn"],
   },
   {
+    name: "grep-rules: giữ con trỏ tự viết, thanh trượt Base UI thiếu holdPointer",
+    file: "registry/healing/ui/_selftest.tsx",
+    content:
+      'import { Slider } from "@base-ui/react/slider"\nexport const a = (e) => e.currentTarget.setPointerCapture(e.pointerId)\nexport const b = <Slider.Control />\n',
+    expect: ["_selftest.tsx:1  [Thanh trượt của Base UI", "_selftest.tsx:2  [Giữ con trỏ tự viết"],
+  },
+  {
+    name: "grep-rules: thanh trượt Base UI có holdPointer thì được",
+    file: "registry/healing/ui/_selftest.tsx",
+    content: 'import { Slider } from "@base-ui/react/slider"\nexport const a = <Slider.Control onPointerDown={holdPointer} />\n',
+    expect: [],
+    reject: ["[Thanh trượt của Base UI"],
+  },
+  {
+    name: "grep-rules: dấu ba chấm đi cùng plaintext; ::before thì được",
+    file: "registry/healing/ui/_selftest.tsx",
+    content:
+      'export const a = <span className="max-w-full truncate [unicode-bidi:plaintext]" />\nexport const b = <i className="before:truncate before:[unicode-bidi:plaintext]" />\nexport const c = <span className="[unicode-bidi:plaintext] min-w-0 truncate" />\n',
+    expect: ["_selftest.tsx:1  [Chữ một dòng", "_selftest.tsx:3  [Chữ một dòng"],
+    reject: ["_selftest.tsx:2  [Chữ một dòng"],
+  },
+  {
+    name: "grep-rules: test chờ mạng im, test đọc bộ nhớ tạm bằng quyền của Chrome",
+    file: "tests/_selftest.ts",
+    content:
+      'export const a = (page) => page.goto("/", { waitUntil: "networkidle" })\nexport const b = (context) => context.grantPermissions(["clipboard-read"])\nexport const c = () => navigator.clipboard.readText()\n',
+    expect: ["_selftest.ts:1  [Test chờ mạng im", "_selftest.ts:2  [Test đọc bộ nhớ tạm", "_selftest.ts:3  [Test đọc bộ nhớ tạm"],
+  },
+  {
+    name: "test-ready: bấm khi trang chưa chắc đã chạy (cả qua hàm của tệp, hàm nhập vào; bài chỉ đọc, bài sau thì không tính)",
+    file: "tests/_selftest.ts",
+    content: [
+      'import { test } from "@playwright/test"',
+      'import { ready } from "./hydrated"',
+      'import { standOn } from "./stand-on"',
+      'const open = (page) => page.goto("/a")',
+      "const enter = async (page) => { await open(page); await ready(page) }",
+      'test.beforeEach(async ({ page }) => { await page.goto("/b"); await ready(page) })',
+      'test("1", async ({ page }) => { await open(page); await page.locator("a").click() })',
+      'test("2", async ({ page }) => { await enter(page); await page.locator("a").click() })',
+      'test("3", async ({ page }) => { await page.goto("/c"); await page.title() })',
+      'test("4", async ({ page }) => { await page.locator("a").click() })',
+      'test("5", async ({ page }) => { await page.reload(); await standOn(page.locator("a")) })',
+      "",
+    ].join("\n"),
+    expect: ["_selftest.ts:7  [test-ready]", "_selftest.ts:11  [test-ready]"],
+    reject: ["_selftest.ts:8  [test-ready]", "_selftest.ts:9  [test-ready]", "_selftest.ts:10  [test-ready]"],
+  },
+  {
     name: "grep-rules: tắt luật ESLint mà dự án của người dùng có thể không có",
     file: "registry/healing/ui/_selftest.tsx",
     content:

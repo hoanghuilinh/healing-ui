@@ -6,7 +6,7 @@ import ChevronUpIcon from "@healing-icons/react/outline/chevron-up"
 import MinusIcon from "@healing-icons/react/outline/minus"
 import PlusIcon from "@healing-icons/react/outline/plus"
 
-import { FieldSide } from "@/registry/healing/lib/field-scope"
+import { FieldSide, leftByClosing } from "@/registry/healing/lib/field-scope"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonRoot } from "@/registry/healing/ui/button-root"
@@ -96,6 +96,8 @@ function NumberInput({
   decrementLabel,
   incrementLabel,
   locale,
+  onValueChange,
+  onValueCommitted,
   "aria-label": label,
   "aria-labelledby": labelledBy,
   "aria-describedby": describedBy,
@@ -125,7 +127,20 @@ function NumberInput({
   )
   return (
     <FieldSide auto="entry">
-      <NumberFieldPrimitive.Root data-slot="number-input" data-size={size} data-controls={controls} locale={locale ?? sharedLocale} {...props}>
+      <NumberFieldPrimitive.Root
+        data-slot="number-input"
+        data-size={size}
+        data-controls={controls}
+        locale={locale ?? sharedLocale}
+        onValueChange={(next, details) => {
+          if (leftByClosing(details.event)) details.cancel()
+          else onValueChange?.(next, details)
+        }}
+        onValueCommitted={(next, details) => {
+          if (!leftByClosing(details.event)) onValueCommitted?.(next, details)
+        }}
+        {...props}
+      >
         <NumberFieldPrimitive.Group
           data-slot="number-input-group"
           data-invalid={invalid ? true : undefined}

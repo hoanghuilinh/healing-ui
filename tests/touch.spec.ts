@@ -1,6 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 
 import { typedText } from "./cut-text"
+import { ready } from "./hydrated"
 import { settled } from "./settled"
 
 // Màn cảm ứng không rê chuột được: thứ gì chỉ hiện khi rê chuột thì phải có cách khác để thấy (docs/ui-rules.md, mục "Rê chuột và chạm").
@@ -13,7 +14,7 @@ const TABLET = { ...PHONE, viewport: { width: 1180, height: 820 } }
 
 async function open(page: Page, path: string) {
   await page.goto(path)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
 }
 
 // Lời giải thích sau một nút nhỏ: trang docs, tên nút, tên khung, chữ trong khung.
@@ -139,19 +140,22 @@ test.describe("điện thoại", () => {
   })
 
   for (const width of [320, 344])
-    test(`color picker: ở màn ${width} mã rộng nhất và 100% vẫn hiện trọn trong ô`, async ({
-      page,
-    }) => {
-      await page.setViewportSize({ width, height: 844 })
-      await open(page, "/docs/components/color-picker")
-      const codes = page.getByRole("textbox", { name: /hex color$/i })
-      await expect(codes.first()).toBeVisible()
-      for (const code of await codes.all()) {
-        await code.fill("CCCCCC")
-        await code.press("Enter")
-        await expect(code).toHaveValue("CCCCCC")
-      }
-      expect(await typedText(page)).toEqual([])
+    test.describe(`màn ${width}`, () => {
+      test.use({ viewport: { width, height: 844 } })
+
+      test("color picker: mã rộng nhất và 100% vẫn hiện trọn trong ô", async ({
+        page,
+      }) => {
+        await open(page, "/docs/components/color-picker")
+        const codes = page.getByRole("textbox", { name: /hex color$/i })
+        await expect(codes.first()).toBeVisible()
+        for (const code of await codes.all()) {
+          await code.fill("CCCCCC")
+          await code.press("Enter")
+          await expect(code).toHaveValue("CCCCCC")
+        }
+        expect(await typedText(page)).toEqual([])
+      })
     })
 
   test("thanh bên: nút mở, nút X, nút tìm của ngăn kéo nhận chạm trong ô 44, rộng hơn nút đang thấy", async ({

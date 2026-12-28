@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Hành vi Badge (không phụ thuộc điểm ảnh): kích thước theo Figma, tên đọc, nút xoá và focus.
 
 test("badge: cao 20, 24, 28 px; chỉ icon vuông", async ({ page }) => {
@@ -33,6 +35,7 @@ test("badge: nút xoá có tên Remove {chữ}, xoá xong focus sang Badge kế 
   page,
 }) => {
   await page.goto("/docs/components/badge")
+  await ready(page)
   const list = page.getByRole("list", { name: "Thẻ đã chọn" })
   await list.getByRole("button", { name: "Remove Design" }).focus()
   await page.keyboard.press("Enter")

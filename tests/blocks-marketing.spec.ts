@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test"
 
-import { hydrated } from "./hydrated"
+import { hydrated, ready } from "./hydrated"
 
 // Block marketing có hành vi riêng. Promo banner: Figma 1130:89371.
 
@@ -77,7 +77,7 @@ test("block promo-banner: đóng bằng bàn phím thì đi tiếp từ phần n
   page,
 }) => {
   await page.goto("/view/promo-banner-03")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const title = "We’ve just announced our Series A!"
   await closeButton(page, title).focus()
   await page.keyboard.press("Enter")
@@ -115,7 +115,7 @@ test("block promo-banner-02: Decline và Allow đều đóng khối hỏi cookie
   const cookies = page.getByRole("region", { name: "We use cookies" })
   for (const choice of ["Decline", "Allow"]) {
     await page.goto("/view/promo-banner-02")
-    await page.waitForLoadState("networkidle")
+    await ready(page)
     await cookies.getByRole("button", { name: choice }).click()
     await expect(cookies).toHaveCount(0)
   }

@@ -6,6 +6,8 @@ import { expect, test, type APIRequestContext } from "@playwright/test"
 
 import { BLOCK_VIEW_PAGES } from "../src/lib/blocks"
 import { DOCS_PAGES, SITE_URL } from "../src/lib/site"
+import { allowCopy, pasted } from "./clipboard"
+import { ready } from "./hydrated"
 import { PAGES } from "./pages"
 
 const EXAMPLES = join(import.meta.dirname, "../src/lib/generated/examples")
@@ -165,9 +167,9 @@ test("Xem mã: mở bằng phím, đúng mã của ví dụ, chép được", as
   page,
   context,
 }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"])
+  await allowCopy(context)
   await page.goto("/docs/components/slider")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const codes = JSON.parse(readFileSync(join(EXAMPLES, "slider.json"), "utf8"))
   const example = page.locator("section[aria-labelledby=range]")
   const button = example.locator("summary")
@@ -185,9 +187,7 @@ test("Xem mã: mở bằng phím, đúng mã của ví dụ, chép được", as
 
   await example.getByRole("button", { name: "Chép code" }).click()
   await expect(example.getByRole("status")).toHaveText("Đã chép vào bộ nhớ tạm")
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
-    codes.range
-  )
+  expect(await pasted(page)).toBe(codes.range)
 
   await button.focus()
   await page.keyboard.press("Space")
@@ -198,6 +198,7 @@ test("Xem mã dài: khung mã cuộn bên trong, không đẩy trang", async ({
   page,
 }) => {
   await page.goto("/docs/components/event-calendar")
+  await ready(page)
   const details = page.locator("details[data-example-code]").first()
   await details.locator("summary").click()
   const code = details.locator("pre")
@@ -214,9 +215,9 @@ test("Chép bản Markdown: cả trang vào bộ nhớ tạm; mất mạng thì 
   page,
   context,
 }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"])
+  await allowCopy(context)
   await page.goto("/docs/components/slider")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const markdown = await (
     await page.request.get("/docs/components/slider.md")
   ).text()
@@ -225,9 +226,7 @@ test("Chép bản Markdown: cả trang vào bộ nhớ tạm; mất mạng thì 
   await expect(
     page.getByRole("status").filter({ hasText: "Đã chép vào bộ nhớ tạm" })
   ).toHaveCount(1)
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
-    markdown
-  )
+  expect(await pasted(page)).toBe(markdown)
   await expect(
     page.getByRole("link", { name: "Mở bản Markdown" })
   ).toHaveAttribute("href", "/docs/components/slider.md")

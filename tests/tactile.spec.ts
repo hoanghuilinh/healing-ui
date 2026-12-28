@@ -1,12 +1,14 @@
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Tactile (Figma Tactile button 18407:1298, Tactile icon button 18407:2069) là hierarchy="tactile" của Button, Icon button.
 const section = (page: import("@playwright/test").Page, id: string) =>
   page.locator(`section[aria-labelledby="${id}"]`)
 
 test("tactile: tone đổi data-tactile-tone, viên thuốc, bóng quầng sáng", async ({ page }) => {
   await page.goto("/docs/components/button")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const buttons = section(page, "tactile").getByRole("button")
   const tones = await buttons.evaluateAll((els) => els.slice(0, 4).map((e) => e.getAttribute("data-tactile-tone")))
   expect(tones).toEqual(["brand", "gray", "green", "red"])
@@ -28,7 +30,7 @@ test("tactile: tone đổi data-tactile-tone, viên thuốc, bóng quầng sáng
 
 test("tactile icon button: tròn, có tên đọc, tone", async ({ page }) => {
   await page.goto("/docs/components/icon-button")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const buttons = section(page, "tactile").getByRole("button")
   await expect(buttons.first()).toHaveAccessibleName("Add (default)")
   await expect(buttons.nth(3)).toHaveAttribute("data-tactile-tone", "red")

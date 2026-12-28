@@ -1,6 +1,8 @@
 import { readFile } from "node:fs/promises"
 import { expect, test, type Locator, type Page } from "@playwright/test"
 
+import { allowCopy, pasted } from "./clipboard"
+import { ready } from "./hydrated"
 import { settled } from "./settled"
 
 // Block Data table 01 đến 05 (Figma Table 1227:110587, Table cell editor 13806:22078): sắp xếp, chọn hàng, xoá có hoàn tác, lọc, phân
@@ -9,7 +11,7 @@ import { settled } from "./settled"
 const open = async (page: Page, name: string, width = 1280) => {
   await page.setViewportSize({ width, height: 900 })
   await page.goto(`/view/${name}`)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
 }
 
 /** Vùng cuộn của bảng, mang tên của thẻ: nơi nhận focus khi nút vừa bấm biến mất. */
@@ -334,13 +336,12 @@ test("block data-table-03: Today, khoảng có sẵn và lịch cùng một giá
 })
 
 test.describe("data-table-04", () => {
-  test.use({ permissions: ["clipboard-read", "clipboard-write"] })
+  test.beforeEach(({ context }) => allowCopy(context))
 
   test("block data-table-04: tệp tải lên hiện ngay ở đầu bảng dù đang lọc; chép link một tệp, nhiều tệp; xoá có hoàn tác", async ({
     page,
   }) => {
     await open(page, "data-table-04")
-    const clipboard = () => page.evaluate(() => navigator.clipboard.readText())
     await page.getByRole("combobox", { name: "Type" }).click()
     await page.getByRole("option", { name: "Design" }).click()
     await expect(count(page)).toHaveText(/^\d+ of 36 files$/)
@@ -363,13 +364,13 @@ test.describe("data-table-04", () => {
     await menuOpen(page, "notes.xyz")
     await page.getByRole("menuitem", { name: "Copy link" }).click()
     await expect(toasts(page)).toContainText("Link copied")
-    expect(await clipboard()).toMatch(/\/view\/data-table-04#f38$/)
+    expect(await pasted(page)).toMatch(/\/view\/data-table-04#f38$/)
 
     await pick(page, "Contract.pdf").click()
     await pick(page, "notes.xyz").click()
     await button(page, "Copy links 2 files").click()
     await expect(toasts(page)).toContainText("2 links copied")
-    expect((await clipboard()).split("\n")).toHaveLength(2)
+    expect((await pasted(page)).split("\n")).toHaveLength(2)
     await button(page, "Delete 2 files").click()
     await expect(count(page)).toHaveText("36 files")
     await button(page, "Undo").click()

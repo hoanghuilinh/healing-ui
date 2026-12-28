@@ -1,10 +1,12 @@
 import { expect, test, type Page } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Khung bọc nghe cú bấm, phím của phần bên trong. Khung nổi mở từ trong khung bọc nằm nơi khác trên trang nhưng trong cây React
 // vẫn là con, nên sự kiện của nó cũng tới khung bọc: khung bọc phải để yên. Phần bên trong đã dùng phím thì khung bọc cũng để yên.
 async function open(page: Page) {
   await page.goto("/review/nested-events")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
 }
 
 // InputGroupAddon và FieldLabel đưa focus về ô khi bấm vào chỗ trống. Giật focus khỏi khung giải thích thì trên điện thoại bàn phím

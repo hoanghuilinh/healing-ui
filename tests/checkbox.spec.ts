@@ -1,5 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Hành vi Checkbox (docs/mapping/checkbox.md mục 1 đến 16): size, màu theo trạng thái, focus chỉ khi dùng phím,
 // lỗi, khoá, nhãn bật tắt ô, canh dòng nhãn đầu, chọn tất cả.
 
@@ -19,7 +21,7 @@ const cssBg = (page: Page, v: string) =>
 
 test("checkbox: size sm, md, lg là ô 16, 20, 24 px, icon 12, 14, 16 px", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const boxes = sec(page, "size").locator("[data-slot=checkbox]")
   expect(await boxes.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().width))).toEqual([16, 20, 24])
   const icons = sec(page, "size").locator("[data-slot=checkbox] svg:visible")
@@ -28,7 +30,7 @@ test("checkbox: size sm, md, lg là ô 16, 20, 24 px, icon 12, 14, 16 px", async
 
 test("checkbox: đã chọn nền bg-brand-control, chọn một phần aria-checked mixed với icon gạch ngang", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const brand = await cssBg(page, "--color-bg-brand-control")
   const checked = page.getByRole("checkbox", { name: "Đã chọn", exact: true })
   await expect(checked).toHaveAttribute("aria-checked", "true")
@@ -41,7 +43,7 @@ test("checkbox: đã chọn nền bg-brand-control, chọn một phần aria-che
 
 test("checkbox: bấm và Space bật tắt; focus chỉ hiện khi dùng phím", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const box = page.getByRole("checkbox", { name: "Chưa chọn", exact: true })
   await box.click()
   await expect(box).toHaveAttribute("aria-checked", "true")
@@ -56,7 +58,7 @@ test("checkbox: bấm và Space bật tắt; focus chỉ hiện khi dùng phím"
 
 test("checkbox: bấm nhãn trong Field bật tắt ô", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const box = page.getByRole("checkbox", { name: "Ghi chú", exact: true })
   await expect(box).toHaveAttribute("aria-checked", "false")
   await sec(page, "group").getByText("Ghi chú", { exact: true }).click()
@@ -65,7 +67,7 @@ test("checkbox: bấm nhãn trong Field bật tắt ô", async ({ page }) => {
 
 test("checkbox: lỗi chưa chọn viền border-error, đã chọn nền bg-error-solid", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const err = await cssBg(page, "--color-bg-error-solid")
   const off = page.getByRole("checkbox", { name: "Tôi đồng ý với điều khoản", exact: true })
   await expect(off).toHaveAttribute("aria-invalid", "true")
@@ -83,7 +85,7 @@ test("checkbox: lỗi chưa chọn viền border-error, đã chọn nền bg-err
 
 test("checkbox: khoá thì ô mờ 50%, chưa chọn nền bg-tertiary, nhãn không mờ", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const off = page.getByRole("checkbox", { name: "Khoá, chưa chọn", exact: true })
   await expect(off).toHaveAttribute("aria-disabled", "true")
   expect(await off.evaluate((e) => getComputedStyle(e).opacity)).toBe("0.5")
@@ -94,7 +96,7 @@ test("checkbox: khoá thì ô mờ 50%, chưa chọn nền bg-tertiary, nhãn kh
 
 test("checkbox: trong Field có FieldContent, ô canh giữa dòng nhãn đầu ở cả 3 size", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const fields = sec(page, "description").locator("[data-slot=field]")
   expect(await fields.count()).toBe(3)
   for (const f of await fields.all()) {
@@ -109,7 +111,7 @@ test("checkbox: trong Field có FieldContent, ô canh giữa dòng nhãn đầu 
 
 test("checkbox: chọn tất cả chuyển chưa chọn, một phần, đã chọn", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const all = page.getByRole("checkbox", { name: "Chọn tất cả", exact: true })
   await expect(all).toHaveAttribute("aria-checked", "mixed")
   await all.click()
@@ -126,7 +128,7 @@ test("checkbox: chọn tất cả chuyển chưa chọn, một phần, đã ch�
 
 test("checkbox: ô cách chữ 8 px ở sm, 12 px ở md, lg; mô tả cùng cỡ chữ với nhãn", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const fields = sec(page, "description").locator("[data-slot=field]")
   const got = await fields.evaluateAll((els) =>
     els.map((f) => {

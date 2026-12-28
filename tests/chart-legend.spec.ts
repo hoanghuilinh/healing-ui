@@ -1,6 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 
-import { hydrated } from "./hydrated"
+import { hydrated, ready } from "./hydrated"
 import { recordRowScrolls } from "./row-scrolls"
 
 // Hàng dài hơn khung có hai nút tới lui (docs/mapping/chart.md, tabs.md): chú thích biểu đồ và Tabs.
@@ -226,7 +226,8 @@ test("rtl là hình soi gương của ltr, mũi tên cũng lật", async ({ page
               start ? frame.right - right : left - frame.left,
               top - frame.top,
               width,
-            ].map(Math.round)
+              // Cộng 0: Firefox trả -0.
+            ].map((n) => Math.round(n) + 0)
           })
         })
       )
@@ -393,6 +394,7 @@ test("biểu đồ dựng sẵn: scrollLegend giữ chú thích một hàng, b�
 }) => {
   await page.setViewportSize({ width: 390, height: 800 })
   await page.goto("/docs/components/chart")
+  await ready(page)
   const root = page.locator("section[aria-labelledby=legend]")
   await root.scrollIntoViewIfNeeded()
   const legend = root.locator("[data-slot=chart-legend]")

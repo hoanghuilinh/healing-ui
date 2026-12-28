@@ -1,5 +1,6 @@
 import type { Page } from "@playwright/test"
 
+import { ready } from "./hydrated"
 import { PAGES } from "./pages"
 
 // WCAG 2.4.7: phần tử đang focus bằng bàn phím phải nhìn ra được. axe không kiểm việc này, và nhìn class cũng không đủ:
@@ -159,12 +160,16 @@ const focusTarget = (page: Page, i: number) =>
     el.focus({ preventScroll: true })
     if (document.activeElement !== el || !el.matches(":focus-visible"))
       return null
-    // Còn viền mặc định của trình duyệt là component chưa có kiểu focus riêng: dự án cài về sẽ thấy viền mờ của shadcn.
-    // Ô range ẩn của Slider thì nút kéo vẽ viền thay.
+    const line = (e: Element) => getComputedStyle(e).outlineStyle
+    // Viền ở phần bên trong: nút của thanh bên hẹp chỉ viền khung icon, không viền dòng chữ dưới icon.
+    const inner =
+      line(el) === "none" && [...el.children].find((e) => line(e) === "solid")
+    const ring = inner && inner.getBoundingClientRect()
     return {
-      ownStyle:
-        getComputedStyle(el).outlineStyle !== "auto" ||
-        el.matches("[type=range]"),
+      // Còn viền mặc định của trình duyệt là component chưa có kiểu focus riêng: dự án cài về sẽ thấy viền mờ của shadcn.
+      // Ô range ẩn của Slider thì nút kéo vẽ viền thay.
+      ownStyle: line(el) !== "auto" || el.matches("[type=range]"),
+      ring: ring && { x: ring.x, y: ring.y, w: ring.width, h: ring.height },
     }
   }, i)
 
@@ -283,11 +288,10 @@ export async function weakFocus(
     if (!focused) continue
     if (!focused.ownStyle)
       weak.push(`${target.label}: không có kiểu focus riêng`)
-    const counts = await changed(page, before, await shot(), clip, target.boxes)
+    const boxes = focused.ring ? [...target.boxes, focused.ring] : target.boxes
+    const counts = await changed(page, before, await shot(), clip, boxes)
     const ratio = Math.max(
-      ...counts.map(
-        (n, k) => n / Math.max(1, visiblePerimeter(target.boxes[k]))
-      )
+      ...counts.map((n, k) => n / Math.max(1, visiblePerimeter(boxes[k])))
     )
     if (ratio < (LOWER_RATIO[target.slot] ?? MIN_RATIO))
       weak.push(`${target.label}: ${ratio.toFixed(2)}`)
@@ -299,7 +303,7 @@ export async function open(page: Page, path: string) {
   await page.emulateMedia({ reducedMotion: "reduce" })
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto(path)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   // Tắt chuyển động để ảnh sau khi focus là ảnh cuối; ẩn tooltip vì nó hiện theo focus, dễ bị tính nhầm là viền.
   await page.addStyleTag({
     content: `*, *::before, *::after { transition: none !important; animation: none !important; caret-color: transparent !important }

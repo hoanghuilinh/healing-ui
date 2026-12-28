@@ -62,3 +62,8 @@ Claude tự duyệt theo A13. Trang so Figma và code (5 hàng, 36 mẫu): https
 ## Chiều riêng của thanh (27/12/2026, Claude tự duyệt theo A13)
 
 - `dir="ltr"` cho thanh tua, âm lượng trong trang rtl. Base UI đọc phím và con trỏ từ `DirectionProvider`, còn CSS đọc `dir`: prop này đặt cả hai, nên hình và thao tác luôn cùng chiều.
+
+## Kéo trên Firefox, Safari (27/12/2026, Claude tự duyệt theo A13)
+
+- Thanh tự giữ con trỏ lúc kéo (`holdPointer` của `lib/hold-pointer`, lý do ở `docs/ui-rules.md` mục B23). Firefox: kéo ngang qua khung nhúng (iframe) thì giá trị không đứng lại, nút nằm cạnh không tưởng là đang được trỏ vào. Safari: kéo không bôi đen chữ xung quanh.
+- Thanh tua của Video player, Audio player dùng Slider nên cũng có. Slider field và Image fill picker tự vẽ thanh nên gọi cùng hàm. Trên Firefox trước đây, bấm vào thanh tua của Video player một lần là đồng hồ và núm đứng yên, sau đó chỉ rê chuột qua thanh cũng tua.

@@ -1,8 +1,10 @@
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 test("Bubble: góc theo vị trí, cảm xúc bật tắt, đang soạn", async ({ page }) => {
   await page.goto("/docs/components/bubble")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const group = page.locator("[data-slot=bubble-group]").first()
   const radii = await group.locator("[data-slot=bubble]").evaluateAll((els) =>
     els.map((el) => {
@@ -34,7 +36,7 @@ test("Bubble: góc theo vị trí, cảm xúc bật tắt, đang soạn", async 
 
 test("BubbleReactionPicker: toolbar, phím mũi tên, kích thước Figma", async ({ page }) => {
   await page.goto("/docs/components/bubble")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const bar = page.getByRole("toolbar", { name: "Pick a reaction" })
   const box = await bar.boundingBox()
   expect(box).toMatchObject({ width: 300, height: 48 })
@@ -51,7 +53,7 @@ test("BubbleReactionPicker: toolbar, phím mũi tên, kích thước Figma", asy
 
 test("BubbleGroup: tên, avatar đáy chuỗi, trạng thái (Figma Message group)", async ({ page }) => {
   await page.goto("/docs/components/bubble")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const received = page.getByRole("group", { name: "Minh Tú", exact: true })
   const geo = await received.evaluate((el) => {
     const r = (s: string) => el.querySelector(s)!.getBoundingClientRect()

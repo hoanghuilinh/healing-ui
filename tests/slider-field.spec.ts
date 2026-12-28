@@ -1,10 +1,12 @@
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 const PAGE = "/docs/components/slider-field"
 
 test("slider field: tên từ nhãn, phím mũi tên đổi giá trị, cao theo size", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const slider = page.getByRole("slider", { name: "Độ mờ" }).first()
   await expect(slider).toHaveAttribute("aria-valuenow", "60")
   await slider.focus()
@@ -31,7 +33,7 @@ test("slider field: tên từ nhãn, phím mũi tên đổi giá trị, cao theo
 
 test("slider field: Enter mở ô gõ, Enter lưu (làm tròn, giới hạn thang), Esc huỷ", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const field = page.locator("[data-slot=slider-field]").first()
   const slider = field.getByRole("slider")
   await slider.focus()
@@ -62,7 +64,7 @@ test.describe("slider field trên màn cảm ứng", () => {
 
   test("chạm vào số để gõ thì thanh trượt đứng yên, chạm lại vào ô đang gõ cũng vậy", async ({ page }) => {
     await page.goto(PAGE)
-    await page.waitForLoadState("networkidle")
+    await ready(page)
     const field = page.locator("[data-slot=slider-field]").first()
     const slider = field.locator("input[type=range]")
     await expect(slider).toHaveAttribute("aria-valuenow", "60")

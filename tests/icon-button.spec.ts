@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Hành vi Icon button (không phụ thuộc điểm ảnh): khung vuông, tên đọc, vị trí chấm và số đếm như Figma.
 
 const SIZES = [
@@ -93,6 +95,7 @@ test("icon-button: aria-label từ accessibleLabel; loading giữ tên, aria-bus
   page,
 }) => {
   await page.goto("/docs/components/icon-button")
+  await ready(page)
   await expect(
     page.getByRole("button", { name: "Notifications, 3 unread" })
   ).toHaveCount(6)

@@ -1,8 +1,10 @@
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 test("Color swatch group: số đo Figma, radio có tên màu, mũi tên chọn, lỗi", async ({ page }) => {
   await page.goto("/docs/components/color-swatch-group")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const size = async (name: string) => {
     const group = page.getByRole("radiogroup", { name })
     const a = (await group.getByRole("radio", { name: "Gray" }).boundingBox())!

@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Hành vi Badge group và Dot (không phụ thuộc điểm ảnh): kích thước Figma, thẻ, tên đọc, bàn phím.
 
 test("badge-group: cao 28 (md), 32 (lg)", async ({ page }) => {
@@ -16,6 +18,7 @@ test("badge-group: có href là liên kết, tên đọc ghép label và câu", 
   page,
 }) => {
   await page.goto("/docs/components/badge-group")
+  await ready(page)
   const link = page
     .locator('section[aria-labelledby="size"]')
     .getByRole("link", { name: /^New\s*:\s*Read the roadmap$/ })

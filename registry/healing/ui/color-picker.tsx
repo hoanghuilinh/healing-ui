@@ -36,7 +36,9 @@ import {
   FieldOwner,
   FieldPart,
   FieldSide,
+  leftByClosing,
 } from "@/registry/healing/lib/field-scope"
+import { holdPointer } from "@/registry/healing/lib/hold-pointer"
 import { asWritten } from "@/registry/healing/lib/inline-text"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
@@ -260,9 +262,8 @@ function followPointer(
   onMove: (event: PointerEvent) => void,
   onEnd?: () => void
 ) {
-  const el = event.currentTarget
-  const { pointerId } = event
-  el.setPointerCapture(pointerId)
+  const { currentTarget: el, pointerId } = event
+  holdPointer(event)
   const move = (e: PointerEvent) => {
     if (e.pointerId === pointerId) onMove(e)
   }
@@ -459,9 +460,10 @@ function ColorNumberInput({
       }}
       onCompositionEnd={(e) => setDraft(threeDigits(e.currentTarget.value))}
       onFocus={() => setTyping(true)}
-      onBlur={() => {
+      onBlur={(e) => {
         setTyping(false)
-        commit()
+        if (leftByClosing(e.nativeEvent)) setDraft(null)
+        else commit()
       }}
       onKeyDown={(e) => {
         if (e.key === "Enter" && draft !== null) {
@@ -509,7 +511,10 @@ function HexInput({
       autoComplete="off"
       value={draft ?? value.slice(1, 7)}
       onChange={(e) => setDraft(e.target.value)}
-      onBlur={commit}
+      onBlur={(e) => {
+        if (leftByClosing(e.nativeEvent)) setDraft(null)
+        else commit()
+      }}
       onKeyDown={(e) => {
         if (e.key !== "Enter" || draft === null) return
         e.preventDefault()

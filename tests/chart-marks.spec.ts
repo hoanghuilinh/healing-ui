@@ -1,12 +1,14 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Biểu đồ vẽ bằng HTML, SVG: một điểm dừng Tab rồi phím mũi tên qua từng hình, tooltip theo chuột, chạm, đọc cho trình
 // đọc màn hình; rồi số đo và số liệu riêng của từng loại.
 
 const open = async (page: Page, slug: string, width = 1280) => {
   await page.setViewportSize({ width, height: 900 })
   await page.goto(`/docs/components/${slug}`)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
 }
 const chart = (page: Page, slot: string, n = 0) =>
   page.locator(`[data-slot="${slot}"]`).nth(n)

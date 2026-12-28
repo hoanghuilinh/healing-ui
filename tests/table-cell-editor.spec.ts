@@ -1,5 +1,9 @@
 import { expect, test, type Page } from "@playwright/test"
 
+import { copyText, pasted } from "./clipboard"
+import { ready } from "./hydrated"
+import { settled } from "./settled"
+
 // Table cell editor (docs/mapping/table-cell-editor.md): bảng là một điểm dừng Tab và đi bằng phím theo mẫu Grid của APG;
 // sửa bằng Enter, F2, gõ thẳng; Enter lưu, Esc huỷ (không đóng hộp thoại), Tab sang ô kế; chép, dán; kiểm lỗi; số đo Figma.
 
@@ -22,7 +26,7 @@ const at = (page: Page) =>
 
 async function open(page: Page, path: string) {
   await page.goto(path)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
 }
 
 /** Bấm lần lượt từng phím, trả về chỗ đứng sau mỗi phím. */
@@ -144,6 +148,52 @@ test("table grid: sắp xếp, chọn hàng bằng phím; xoá hàng đang đứ
       .getByRole("button", { name: "Xoá" })
   ).toBeFocused()
   await expect(grid.locator('[tabindex="0"]')).toHaveCount(1)
+})
+
+test("table grid: rời menu của một ô bằng phím nào thì cũng vẫn đứng đúng nút đó của ô", async ({
+  page,
+}) => {
+  await open(page, REVIEW)
+  const grid = page.getByRole("grid", { name: "Bảng có menu" })
+  const button = (name: string) =>
+    grid.getByRole("button", { name, exact: true })
+  const leaveMenu = async (key: string) => {
+    await button("Menu An").focus()
+    await page.keyboard.press("Enter")
+    await expect(
+      page.getByRole("menuitem", { name: "Sửa", exact: true })
+    ).toBeFocused()
+    await page.keyboard.press(key)
+    await expect(page.getByRole("menu")).toHaveCount(0)
+  }
+  for (const key of ["Escape", "Shift+Tab"]) {
+    await leaveMenu(key)
+    await expect(button("Menu An")).toBeFocused()
+    // Đúng một điểm dừng Tab, là nút đang đứng; mũi tên xuống tới cùng nút đó ở hàng dưới.
+    await expect(grid.locator('[tabindex="0"]')).toHaveText(["Menu An"])
+    await page.keyboard.press("ArrowDown")
+    await expect(button("Menu Bình")).toBeFocused()
+  }
+  // Tab rời cả bảng; quay lại thì vào đúng nút đã mở menu.
+  await leaveMenu("Tab")
+  await expect(grid.locator(":focus")).toHaveCount(0)
+  await page.keyboard.press("Shift+Tab")
+  await expect(button("Menu An")).toBeFocused()
+
+  // Popover: Shift+Tab về nút mở mà khung vẫn mở, Tab vào lại khung, Tab nữa thì rời bảng. Quay lại cũng vào đúng nút đó.
+  const inside = page.getByRole("button", { name: "Sửa ghi chú" })
+  await button("Ghi chú An").focus()
+  await page.keyboard.press("Enter")
+  await expect(inside).toBeFocused()
+  await page.keyboard.press("Shift+Tab")
+  await expect(button("Ghi chú An")).toBeFocused()
+  await page.keyboard.press("Tab")
+  await expect(inside).toBeFocused()
+  await page.keyboard.press("Tab")
+  await expect(inside).toHaveCount(0)
+  await expect(grid.locator(":focus")).toHaveCount(0)
+  await page.keyboard.press("Shift+Tab")
+  await expect(button("Ghi chú An")).toBeFocused()
 })
 
 test("table cell input: Enter, F2, bấm để sửa; Enter lưu, Esc huỷ, bấm ra ngoài thì lưu", async ({
@@ -274,8 +324,6 @@ test("table cell input: chưa hợp lệ thì ở lại chế độ sửa và đ
 })
 
 test.describe("table cell input: chép và dán", () => {
-  test.use({ permissions: ["clipboard-read", "clipboard-write"] })
-
   test("chép cả giá trị, dán vào ô khác, dán chữ chưa hợp lệ thì mở ô", async ({
     page,
   }) => {
@@ -290,7 +338,7 @@ test.describe("table cell input: chép và dán", () => {
         .getByRole("button", { name: "Hàng 5" })
     ).toHaveCount(2)
 
-    await page.evaluate(() => navigator.clipboard.writeText("  hai\n dòng "))
+    await copyText(page, "  hai\n dòng ")
     await cell(page, "Ghi chú 6").focus()
     await page.keyboard.press("ControlOrMeta+v")
     await expect(cell(page, "hai dòng")).toBeFocused()
@@ -305,6 +353,47 @@ test.describe("table cell input: chép và dán", () => {
     await expect(grid.getByRole("textbox")).toHaveAccessibleDescription(
       "Chỉ nhập số, không có dấu chấm."
     )
+  })
+
+  test("trang đang bôi đen chữ ở chỗ khác: dán vẫn vào ô đang đứng, chép thì chép chữ bôi đen", async ({
+    page,
+  }) => {
+    await open(page, DOCS)
+    const grid = page.getByRole("grid", { name: "Nhóm dự án" })
+    const cell = (name: string) => grid.getByRole("button", { name })
+    await copyText(page, "Đỗ Quyên")
+    const title = page.getByRole("heading", { level: 1 })
+    const mark = () =>
+      title.evaluate((el) => getSelection()!.selectAllChildren(el))
+    await mark()
+    await cell("Trần Bình").focus()
+    await page.keyboard.press("ControlOrMeta+v")
+    await expect(cell("Đỗ Quyên")).toBeFocused()
+
+    // Safari bỏ bôi đen khi focus sang chỗ khác nên bôi lại.
+    await mark()
+    await page.keyboard.press("ControlOrMeta+c")
+    expect(await pasted(page)).toBe(await title.textContent())
+    await page.evaluate(() => getSelection()!.removeAllRanges())
+    await page.keyboard.press("ControlOrMeta+c")
+    expect(await pasted(page)).toBe("Đỗ Quyên")
+  })
+
+  // Nút của ô vừa bị gỡ để thay bằng ô nhập; Firefox, Safari không báo blur lúc đó.
+  test("đang mở ô để gõ: dán vào chỗ con trỏ như ô nhập thường", async ({
+    page,
+  }) => {
+    await open(page, REVIEW)
+    await copyText(page, " thêm")
+    await cell(page, "Hàng 5").focus()
+    await page.keyboard.press("Enter")
+    const input = longGrid(page).getByRole("textbox")
+    await expect(input).toBeFocused()
+    await page.keyboard.press("End")
+    await page.keyboard.press("ControlOrMeta+v")
+    await expect(input).toHaveValue("Hàng 5 thêm")
+    await page.keyboard.press("Escape")
+    await expect(cell(page, "Hàng 5")).toBeFocused()
   })
 })
 
@@ -381,7 +470,13 @@ test("table cell editor: mũi tên không mở Select, Combobox; Enter, Alt + m�
 
   await page.keyboard.press("ArrowRight")
   await expect(skills).toBeFocused()
+  // Ô ở đầu màn hình: đủ chỗ cho hộp chọn mở xuống dưới.
+  await skills.evaluate((el) =>
+    el.scrollIntoView({ block: "start", behavior: "instant" })
+  )
   await page.keyboard.press("F2")
+  // Bấm lúc hộp còn đang mở thì Playwright cuộn trang để thử lại, ô tụt xuống cuối màn và hộp lật lên trên.
+  await settled(page.getByRole("dialog"))
   await page.getByRole("option", { name: "Kiểm thử" }).click()
   await expect(page.getByText("Đã lưu kỹ năng của Nguyễn An.")).toBeVisible()
   // Hộp chọn canh theo mép trái của ô, nằm ngay dưới ô.

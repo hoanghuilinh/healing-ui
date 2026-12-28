@@ -53,4 +53,4 @@ pnpm build
 pnpm test:a11y tests/button.spec.ts
 ```
 
-Phần còn lại CI chạy: trợ năng ở mọi trang, sáng và tối, ảnh so, cài thử vào một dự án Next.js trống. Ảnh so khác bản gốc vì bạn cố ý đổi hình thì ghi trong pull request, người quản lý repo sẽ cập nhật ảnh gốc.
+Phần còn lại CI chạy: trợ năng ở mọi trang, sáng và tối, cả bộ ca thử trên WebKit (bộ máy của Safari) và Firefox, ảnh so, cài thử vào một dự án Next.js trống. Ca nào cần thứ chỉ Chrome có, như giả ngón tay, thì gắn nhãn `{ tag: "@chromium" }` và ghi vì sao. Ảnh so khác bản gốc vì bạn cố ý đổi hình thì ghi trong pull request, người quản lý repo sẽ cập nhật ảnh gốc.

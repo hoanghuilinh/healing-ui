@@ -1,6 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 
-import { hydrated } from "./hydrated"
+import { holdToasts } from "./hold-toasts"
+import { hydrated, ready } from "./hydrated"
 import { mirrored, shuffled, steady, still } from "./mirror"
 import { settled } from "./settled"
 
@@ -41,7 +42,7 @@ async function open(page: Page, path: string, dir: Direction = "rtl") {
       ? `${path}${dir === "rtl" ? "?dir=rtl" : ""}`
       : `/docs/components/${path}`
   )
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   await hydrated(page, block ? "#block *:not(svg *)" : undefined)
   if (block || dir === "ltr") return
   // Bấm bằng bàn phím: lần focus sau đó vẫn được tính là đi bằng phím.
@@ -52,8 +53,7 @@ test.describe("trang thử", () => {
   test.beforeEach(async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 1000 })
     await page.goto("/review/rtl")
-    await page.waitForLoadState("networkidle")
-    await hydrated(page)
+    await ready(page)
   })
 
   /** Chữ `name` nằm đâu trong khung cắt của nó: thấy chữ đầu, chữ cuối không, đứng sát mép nào. Bỏ bản đang ẩn và bảng cho trình đọc. */
@@ -77,8 +77,9 @@ test.describe("trang thử", () => {
           range.setEnd(node!, at + 1)
           return range.getBoundingClientRect()
         }
-        // Tên nhiều dòng thì phần cuối bị cắt theo chiều dọc.
+        // Tên nhiều dòng thì phần cuối bị cắt theo chiều dọc. Chữ nấp sau dấu ba chấm thì Safari trả về ô rộng 0 ngay chỗ dấu.
         const seen = ({ left, right, top, bottom }: DOMRect) =>
+          right > left &&
           left >= box.left - 1 &&
           right <= box.right + 1 &&
           (top + bottom) / 2 < box.bottom
@@ -111,17 +112,20 @@ test.describe("trang thử", () => {
             const range = document.createRange()
             range.setStart(node!, start + at)
             range.setEnd(node!, start + at + 1)
-            return range.getBoundingClientRect()
+            // Chữ đứng đầu dòng mới còn có một ô rộng 0 ở cuối dòng trước.
+            const boxes = [...range.getClientRects()]
+            return boxes.sort((a, b) => b.width - a.width)[0]!
           }
           let block = node.parentElement!
           while (getComputedStyle(block).display.startsWith("inline"))
             block = block.parentElement!
           const line = block.getBoundingClientRect()
           const first = letter(0)
+          // Safari để dấu cách ở chỗ xuống dòng đẩy dòng vào một chút (4 đến 5 px).
           const edge =
-            first.left - line.left < 2
+            first.left - line.left < 6
               ? "trái"
-              : line.right - first.right < 2
+              : line.right - first.right < 6
                 ? "phải"
                 : "giữa"
           const [last, stop] = [-2, -1].map((i) => letter(text.length + i))
@@ -384,7 +388,10 @@ test.describe("trang thử", () => {
       ["tour", "#general"],
       ["navigation-menu", "#general"],
     ] as const) {
-      await part(name).locator("button, [role=combobox]").first().click()
+      const opener = part(name).locator("button, [role=combobox]").first()
+      // Rê chuột vào quá nửa giây rồi mới nhấn thì Base UI hiểu là đóng: máy chậm là khung vừa mở đã mất.
+      if (name === "navigation-menu") await opener.press("Enter")
+      else await opener.click()
       const popup = page.locator(
         "[data-base-ui-portal] :is([role=listbox], [role=dialog], [role=menu], [data-slot=navigation-menu-popup]):visible"
       )
@@ -522,6 +529,7 @@ test.describe("phím mũi tên đi theo chiều nhìn thấy", () => {
     await page.keyboard.press("ArrowLeft")
     const link = page.getByRole("menuitem", { name: "Sao chép link" })
     await expect(link).toBeFocused()
+    await settled(page.locator("[data-slot=menu-sub-content]"))
     const [row, menu] = [
       await sub.boundingBox(),
       await page.locator("[data-slot=menu-sub-content]").boundingBox(),
@@ -551,7 +559,7 @@ test.describe("phím mũi tên đi theo chiều nhìn thấy", () => {
       (await right.boundingBox())!.x
     )
     await expect(async () => {
-      await left.click({ timeout: 500 })
+      if (await left.isEnabled()) await left.click({ timeout: 500 })
       await expect(left).toBeDisabled({ timeout: 300 })
     }).toPass()
     await expect(right).toBeEnabled()
@@ -713,6 +721,7 @@ test("Toast trên điện thoại: cách đều hai mép màn hình ở mọi c�
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 })
+  await holdToasts(page)
   for (const [whole, dir] of [
     ["ltr", "ltr"],
     ["ltr", "rtl"],
@@ -1048,7 +1057,7 @@ test.describe("xem ở chiều phải sang trái", () => {
     page,
   }) => {
     await page.goto("/blocks/cta")
-    await page.waitForLoadState("networkidle")
+    await ready(page)
     const viewer = page.locator("[data-slot=block-viewer]").first()
     const frame = viewer.locator("iframe").contentFrame()
     const html = frame.locator("html")
@@ -1069,8 +1078,7 @@ test.describe("xem ở chiều phải sang trái", () => {
     page,
   }) => {
     await page.goto("/docs/rtl")
-    await page.waitForLoadState("networkidle")
-    await hydrated(page)
+    await ready(page)
     const demo = page.locator("[data-slot=rtl-demo]")
     const phone = demo.locator("[data-slot=input-group]")
     const firstDay = demo.getByRole("columnheader").first()

@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test"
 
+import { ready } from "./hydrated"
 import { measureCases, measureLongText } from "./long-text"
 import { settled } from "./settled"
 
@@ -11,7 +12,7 @@ async function open(page: Page, path: string, width: number) {
   await page.emulateMedia({ reducedMotion: "reduce" })
   await page.setViewportSize({ width, height: 900 })
   await page.goto(path)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   await page.evaluate(() => document.fonts.ready)
 }
 

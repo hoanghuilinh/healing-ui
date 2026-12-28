@@ -1,6 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 
-import { hydrated } from "./hydrated"
+import { hydrated, ready } from "./hydrated"
 import { settled } from "./settled"
 import { PHONE } from "./virtual-keyboard"
 
@@ -14,7 +14,7 @@ const body = (drawer: Locator) => drawer.locator("[data-slot=drawer-body]")
 
 async function open(page: Page, name: string) {
   await page.goto("/review/drawer-steps")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   await page.getByRole("button", { name, exact: true }).click()
   const drawer = page.getByRole("dialog", { name, exact: true })
   await settled(drawer)
@@ -375,40 +375,44 @@ test.describe("chuột và bàn phím", () => {
 test.describe("ngón tay", () => {
   test.use(PHONE)
 
-  test("chạm, kéo tay nắm để đổi nấc, vuốt xuống từ nấc thấp nhất để đóng", async ({
-    page,
-  }) => {
-    const drawer = await open(page, "Sheet")
-    await step(drawer).tap()
-    await expectHeight(drawer, SCREEN - 69)
-    await settled(drawer)
-    await swipe(step(drawer), 300)
-    await expectHeight(drawer, 26 * REM)
-    await settled(drawer)
-    await swipe(drawer.getByRole("heading"), -300)
-    await expectHeight(drawer, SCREEN - 69)
-    await settled(drawer)
-    await swipe(step(drawer), 320)
-    await expectHeight(drawer, 26 * REM)
-    await settled(drawer)
-    await swipe(step(drawer), 300, 0)
-    await expect(drawer).toHaveCount(0)
-    await page.getByRole("button", { name: "Sheet", exact: true }).tap()
-    await expectHeight(drawer, 26 * REM)
-  })
+  test(
+    "chạm, kéo tay nắm để đổi nấc, vuốt xuống từ nấc thấp nhất để đóng",
+    { tag: "@chromium" },
+    async ({ page }) => {
+      const drawer = await open(page, "Sheet")
+      await step(drawer).tap()
+      await expectHeight(drawer, SCREEN - 69)
+      await settled(drawer)
+      await swipe(step(drawer), 300)
+      await expectHeight(drawer, 26 * REM)
+      await settled(drawer)
+      await swipe(drawer.getByRole("heading"), -300)
+      await expectHeight(drawer, SCREEN - 69)
+      await settled(drawer)
+      await swipe(step(drawer), 320)
+      await expectHeight(drawer, 26 * REM)
+      await settled(drawer)
+      await swipe(step(drawer), 300, 0)
+      await expect(drawer).toHaveCount(0)
+      await page.getByRole("button", { name: "Sheet", exact: true }).tap()
+      await expectHeight(drawer, 26 * REM)
+    }
+  )
 
-  test("vuốt đóng từ nấc thấp trong khi nấc lúc mở là nấc cao: ngăn trượt ra nguyên khối", async ({
-    page,
-  }) => {
-    const drawer = await open(page, "Nấc đầu")
-    await step(drawer).tap()
-    await expectHeight(drawer, 12 * REM)
-    await settled(drawer)
-    const before = (await body(drawer).boundingBox())!.height
-    const seen = bodyHeightsUntilGone(page)
-    await swipe(step(drawer), 150)
-    expect(await seen).toEqual([Math.round(before)])
-  })
+  test(
+    "vuốt đóng từ nấc thấp trong khi nấc lúc mở là nấc cao: ngăn trượt ra nguyên khối",
+    { tag: "@chromium" },
+    async ({ page }) => {
+      const drawer = await open(page, "Nấc đầu")
+      await step(drawer).tap()
+      await expectHeight(drawer, 12 * REM)
+      await settled(drawer)
+      const before = (await body(drawer).boundingBox())!.height
+      const seen = bodyHeightsUntilGone(page)
+      await swipe(step(drawer), 150)
+      expect(await seen).toEqual([Math.round(before)])
+    }
+  )
 
   test("vùng chạm của tay nắm cao 44, rộng 68, không đè lên nút X", async ({
     page,

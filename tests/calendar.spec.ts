@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test"
+import { ready } from "./hydrated"
 import { settled } from "./settled"
 
 // Calendar: cỡ theo Figma (.Date picker calendar md 280 × 344, sm 224 × 288), phím theo APG, chọn một ngày, nhiều ngày, khoảng ngày.
@@ -10,6 +11,7 @@ const calendar = (page: Page, section: string) =>
 test.beforeEach(async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto("/docs/components/calendar")
+  await ready(page)
 })
 
 test("calendar: cỡ md, sm và hai tháng; một ô nhận Tab", async ({ page }) => {
@@ -188,7 +190,7 @@ test("calendar: giờ trong giá trị không làm lệch khoảng; mọi ngày 
   page,
 }) => {
   await page.goto("/review/date-time")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   // Khoảng 3/10 15:00 đến 14/10 11:00.
   await page
     .getByRole("region", { name: "Date picker form" })
@@ -207,7 +209,7 @@ test("calendar: fromYear, toYear là giới hạn: tới hai đầu thì nút th
   page,
 }) => {
   await page.goto("/review/date-time")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   // Năm 2026 đến 2027.
   await page
     .getByRole("region", { name: "Date picker form" })

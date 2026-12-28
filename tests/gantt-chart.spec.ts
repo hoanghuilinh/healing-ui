@@ -1,10 +1,13 @@
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Gantt chart: kích thước Figma (header 40, hàng 44, cột tên 240 / 118), thanh theo ngày, thu gọn nhóm, đường hôm nay.
 
 test("gantt chart: thanh theo ngày và thu gọn nhóm", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 })
   await page.goto("/docs/components/gantt-chart")
+  await ready(page)
   const g = page.locator('[data-slot="gantt-chart"]').first()
   const table = g.getByRole("table")
   await expect(table.getByRole("columnheader")).toHaveCount(9)
@@ -47,6 +50,7 @@ test("gantt chart: thanh theo ngày và thu gọn nhóm", async ({ page }) => {
 test("gantt chart: điều khiển nhóm và mobile", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 })
   await page.goto("/docs/components/gantt-chart")
+  await ready(page)
   const g = page.locator('[data-slot="gantt-chart"]').nth(1)
   const table = g.getByRole("table")
   await expect(table.getByRole("row")).toHaveCount(7)
@@ -67,7 +71,7 @@ test("gantt chart, resource schedule: bên trong không có nút thì khung nh�
   page,
 }) => {
   await page.goto("/review/own-props")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const frames = page.locator('[data-case="scroll"] > [data-slot]')
   await expect(frames).toHaveCount(2)
   for (const name of ["gantt-chart", "resource-schedule"]) {
@@ -83,7 +87,7 @@ test("gantt chart, resource schedule: bên trong không có nút thì khung nh�
   await page.setViewportSize({ width: 375, height: 800 })
   for (const name of ["gantt-chart", "resource-schedule"]) {
     await page.goto(`/docs/components/${name}`)
-    await page.waitForLoadState("networkidle")
+    await ready(page)
     const frame = page.locator(`[data-slot="${name}"]`).nth(1)
     expect(
       await frame.evaluate((el) => el.scrollWidth - el.clientWidth)
@@ -96,7 +100,7 @@ test("gantt chart: mốc ở nửa sau có tên dài thì tên nằm bên trái 
   page,
 }) => {
   await page.goto("/review/long-text/wide")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   for (const kind of ["sentence", "word"]) {
     const bar = page.locator(
       `[data-case="${kind}/gantt"] [data-type=milestone]`

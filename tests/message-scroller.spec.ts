@@ -1,5 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 
+import { ready } from "./hydrated"
 import { safariFocus } from "./safari-focus"
 
 // Message scroller, ba ví dụ của trang tài liệu: mở ở cuối, nút về cuối hiện khi cuộn lên, neo tin mới gần đỉnh, stream không
@@ -19,10 +20,22 @@ const rowTop = (view: Locator, id: string) =>
     )
   }, id)
 
+/** Đưa khung vào màn. Hàng vừa lộ ra mới có chiều cao thật nên chờ chiều cao đứng yên. */
+const show = (view: Locator) =>
+  view.evaluate(async (el) => {
+    el.scrollIntoView({ block: "center", behavior: "instant" })
+    for (let height = 0, same = 0; same < 6;) {
+      await new Promise(requestAnimationFrame)
+      same = el.scrollHeight === height ? same + 1 : 0
+      height = el.scrollHeight
+    }
+  })
+
 test("message scroller: mở ở cuối, nút về cuối, scrollToItem", async ({
   page,
 }) => {
   await page.goto(URL)
+  await ready(page)
   const vp = page.getByRole("region", { name: "Checkout conversation" })
   const atEnd = () =>
     vp.evaluate((el) => el.scrollHeight - el.scrollTop - el.clientHeight <= 2)
@@ -41,6 +54,7 @@ test("message scroller: tin mới neo gần đỉnh, câu trả lời stream", a
   page,
 }) => {
   await page.goto(URL)
+  await ready(page)
   const vp = page.getByRole("region", { name: "Checkout conversation" })
   await expect(section(page, "streaming").getByRole("log")).toBeVisible()
   await page.getByRole("button", { name: "Send a message" }).click()
@@ -64,7 +78,7 @@ test("message scroller: gửi liên tiếp thì tin nào cũng neo đúng chỗ,
   page,
 }) => {
   await page.goto(URL)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const vp = page.getByRole("region", { name: "Checkout conversation" })
   const send = page.getByRole("button", { name: "Send a message" })
   // Ghi lại nút về cuối có lúc nào bật lên không.
@@ -122,7 +136,7 @@ test("message scroller: tin vừa gửi đi một mạch lên chỗ của nó, k
 }) => {
   for (const frames of [0, 1, 2, 3, 4]) {
     await page.goto(URL)
-    await page.waitForLoadState("networkidle")
+    await ready(page)
     const seen = await page
       .getByRole("button", { name: "Send a message" })
       .evaluate(async (button, frames) => {
@@ -168,7 +182,7 @@ test("message scroller: tắt chuyển động thì cuộn nhảy thẳng", asyn
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" })
   await page.goto(URL)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const vp = page.getByRole("region", { name: "Checkout conversation" })
   await vp.scrollIntoViewIfNeeded()
   const top = await vp.evaluate(async (el) => {
@@ -187,7 +201,7 @@ test("nhảy giữa các câu hỏi: ô chọn đi theo chỗ đang đọc, ch�
   page,
 }) => {
   await page.goto(URL)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const example = section(page, "questions")
   const view = example.getByRole("region", { name: "Weekend in Da Nang" })
   const picker = example.getByRole("combobox", { name: "Go to question" })
@@ -196,12 +210,12 @@ test("nhảy giữa các câu hỏi: ô chọn đi theo chỗ đang đọc, ch�
 
   // Cuộn từ dưới lên: qua đủ năm câu, không bỏ câu nào.
   const seen = [(await picker.textContent())!]
-  for (let top = await view.evaluate((el) => el.scrollTop); top > 0;) {
-    top = Math.max(0, top - 40)
-    await view.evaluate(async (el, top) => {
-      el.scrollTop = top
+  for (let top = 1; top > 0;) {
+    top = await view.evaluate(async (el) => {
+      el.scrollTop -= 40
       for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame)
-    }, top)
+      return el.scrollTop
+    })
     const now = (await picker.textContent())!
     if (seen.at(-1) !== now) seen.push(now)
   }
@@ -222,18 +236,42 @@ test("nhảy giữa các câu hỏi: ô chọn đi theo chỗ đang đọc, ch�
   await expect(picker).toBeFocused()
 })
 
+test("cuộn ngược lên từng nấc: chữ đang đọc xuống đúng một nấc, hàng vừa lộ ra không đẩy đi", async ({
+  page,
+}) => {
+  await page.goto(URL)
+  await ready(page)
+  const view = section(page, "questions").getByRole("region")
+  await show(view)
+  const steps = await view.evaluate(async (el) => {
+    const rows = [...el.querySelectorAll("[data-message-id]")]
+    const tops = () => rows.map((row) => row.getBoundingClientRect().top)
+    const steps: number[] = []
+    while (el.scrollTop > 40) {
+      const before = tops()
+      const seen = before.findIndex(
+        (top) => top >= el.getBoundingClientRect().top
+      )
+      el.scrollTop -= 40
+      for (let i = 0; i < 4; i++) await new Promise(requestAnimationFrame)
+      steps.push(Math.round(tops()[seen]! - before[seen]!))
+    }
+    return steps
+  })
+  expect(steps.length).toBeGreaterThan(8)
+  expect(steps).toEqual(steps.map(() => 40))
+})
+
 test("tin chưa đọc: mở ở tin đầu tiên, nút về cuối đếm đúng số tin còn lại", async ({
   page,
 }) => {
   await page.goto(URL)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const example = section(page, "unread")
   const view = example.getByRole("region", { name: "Team lunch" })
   const receive = example.getByRole("button", { name: "Receive a message" })
   const jump = example.locator("[data-slot=message-scroller-button]")
-  await view.evaluate((el) =>
-    el.scrollIntoView({ block: "center", behavior: "instant" })
-  )
+  await show(view)
   await expect.poll(() => rowTop(view, "n10")).toBe(64)
   await expect(
     example.getByText("New messages", { exact: true })
@@ -282,15 +320,39 @@ test("tin chưa đọc: mở ở tin đầu tiên, nút về cuối đếm đún
   await expect(jump).toHaveAccessibleName("Scroll to end")
 })
 
+test("tin chưa đọc: hàng phía trên vừa đổi chiều cao mà trình duyệt báo cuộn trước khi khung đo lại thì tin chưa thấy không thành đã đọc", async ({
+  page,
+}) => {
+  await page.goto(URL)
+  await ready(page)
+  const example = section(page, "unread")
+  const view = example.getByRole("region", { name: "Team lunch" })
+  const jump = example.locator("[data-slot=message-scroller-button]")
+  await show(view)
+  await expect.poll(() => rowTop(view, "n10")).toBe(64)
+  const before = (await jump.textContent())!
+  expect(before).toMatch(/^\d+ new messages$/)
+  // Ngắn lại không quá phần còn cuộn được bên dưới: quá nữa thì trình duyệt kéo về cuối, là chuyện khác.
+  for (const height of ["180px", ""]) {
+    await view.evaluate(async (el, height) => {
+      el.style.overflowAnchor = "none"
+      el.querySelector<HTMLElement>("[data-message-id]")!.style.minHeight =
+        height
+      el.dispatchEvent(new Event("scroll"))
+      for (let i = 0; i < 5; i++) await new Promise(requestAnimationFrame)
+    }, height)
+    expect(await rowTop(view, "n10")).toBe(64)
+    await expect(jump).toHaveText(before)
+  }
+})
+
 test("đổi cỡ khung: tin đang nhắm tới vẫn cách đỉnh 64, dù trình duyệt đã tự dời chỗ cuộn", async ({
   page,
 }) => {
   await page.goto(URL)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const view = page.getByRole("region", { name: "Team lunch" })
-  await view.evaluate((el) =>
-    el.scrollIntoView({ block: "center", behavior: "instant" })
-  )
+  await show(view)
   await expect.poll(() => rowTop(view, "n10")).toBe(64)
   // Đứng yên một nhịp mới tính là đã tới nơi.
   await page.waitForTimeout(400)
@@ -331,7 +393,7 @@ test("Safari: chạm nút về cuối thì focus về vùng cuộn khi nút ẩn
 }) => {
   await safariFocus(page)
   await page.goto(URL)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const example = section(page, "unread")
   const jump = example.locator("[data-slot=message-scroller-button]")
   await expect(jump).toHaveAttribute("data-active", "true")
@@ -342,11 +404,30 @@ test("Safari: chạm nút về cuối thì focus về vùng cuộn khi nút ẩn
   ).toBeFocused()
 })
 
+test("mép trên cửa sổ nằm giữa khung chat vừa hiện ra: trang đứng yên, không bị đẩy theo tin", async ({
+  page,
+}) => {
+  // Chrome giữ chỗ cho trang theo phần tử sâu nhất đang thấy, kể cả một dòng tin. Tin vừa vẽ ra thấp hơn chiều cao đoán trước thì trang bị
+  // đẩy đi 308 px dù bố cục không đổi, người đang nhấn nút trong khung thì nhả ra ở chỗ khác.
+  await page.goto(URL)
+  await ready(page)
+  const view = section(page, "unread").getByRole("region", {
+    name: "Team lunch",
+  })
+  const [from, to] = await view.evaluate(async (el) => {
+    const top = Math.round(el.getBoundingClientRect().top + scrollY + 200)
+    scrollTo({ top, behavior: "instant" })
+    for (let i = 0; i < 20; i++) await new Promise(requestAnimationFrame)
+    return [top, Math.round(scrollY)]
+  })
+  expect(to).toBe(from)
+})
+
 test("tải tin cũ hơn: hàng đang đọc đứng yên, hết tin cũ thì focus về khung", async ({
   page,
 }) => {
   await page.goto(URL)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const example = section(page, "unread")
   const view = example.getByRole("region", { name: "Team lunch" })
   const load = example.getByRole("button", { name: "Load earlier messages" })

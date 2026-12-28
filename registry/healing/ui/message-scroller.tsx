@@ -5,6 +5,11 @@ import ArrowDownIcon from "@healing-icons/react/outline/arrow-down"
 
 import { useLabels } from "@/registry/healing/lib/labels"
 import { smoothScroll } from "@/registry/healing/lib/media-query"
+import {
+  spotAt,
+  topOfSpot,
+  type Spot,
+} from "@/registry/healing/lib/reading-spot"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
 import { IconButton } from "@/registry/healing/ui/icon-button"
@@ -94,6 +99,9 @@ function createStore<T>(first: T, same: (a: T, b: T) => boolean) {
 }
 
 const isTurn = (row: HTMLElement) => row.hasAttribute("data-scroll-anchor")
+/** Hàng của MessageScrollerItem. Danh sách ảo thì con của danh sách là một khối bọc, tự chỉnh chỗ cuộn liên tục. */
+const isItem = (row?: HTMLElement): row is HTMLElement =>
+  row?.dataset.slot === "message-scroller-item"
 
 /** Bộ điều khiển của một hội thoại. Không vẽ gì: đọc, ghi thẳng vị trí cuộn và báo hai kho edges, reading. */
 function createScroller(settings: Settings) {
@@ -117,12 +125,18 @@ function createScroller(settings: Settings) {
   let goal: Goal | null = null
   // Lượt vừa gửi: khoảng đệm dưới cùng đủ để hàng này lên được gần đỉnh.
   let turn: HTMLElement | null = null
-  // Lần đo gần nhất: các hàng đang thấy, chỗ của chúng trong hội thoại, vị trí cuộn, vị trí của đáy, chiều cao khung.
+  // Lần đo gần nhất: các hàng đang thấy, chỗ của chúng trong hội thoại, vị trí cuộn, vị trí của đáy, chiều cao khung, bề rộng
+  // danh sách.
   let places: { row: HTMLElement; top: number }[] = []
+  // Mép trên khung cắt ngang hàng đầu tiên trong số đó: chữ đang nằm ở mép và khoảng cách từ mép tới chữ.
+  let line: { spot: Spot; gap: number } | undefined
   let placedAt = 0
   let bottom = 0
   let lastTop = 0
   let height = 0
+  let width = 0
+  // Vừa lăn chuột, bấm phím để cuộn lên: hẹn giờ chờ trình duyệt bắt đầu cuộn.
+  let leaving = 0
   let mutation: MutationObserver | undefined
   let disconnect: (() => void) | undefined
 
@@ -131,13 +145,25 @@ function createScroller(settings: Settings) {
   const topOfRow = (row: HTMLElement) => list!.offsetTop + row.offsetTop
   const max = () => view!.scrollHeight - view!.clientHeight
   const atBottom = () => max() - view!.scrollTop <= EDGE
-  /** Nội dung ngắn lại, chỗ cũ không còn nên trình duyệt kéo xuống cuối: không phải người đọc cuộn. */
-  const pulled = () => lastTop > max() + 1 && atBottom()
+  /**
+   * Nội dung ngắn lại, chỗ cũ không còn nên trình duyệt kéo xuống cuối: không phải người đọc cuộn. So với lần đo trước chứ không
+   * với sự kiện trước: Firefox, Safari báo "cuộn" cả khi khung chưa kịp đo lại.
+   */
+  const pulled = () => placedAt > max() + 1 && atBottom()
+  /**
+   * Danh sách vừa đổi bề rộng, chữ xuống dòng khác đi làm dòng đang đọc dời chỗ (đang chạy êm tới một nơi thì không cần biết dòng
+   * nào). Đang giữ một hàng gần đỉnh thì tính theo hàng đó, còn danh sách ảo tự lo lấy.
+   */
+  const wrapped = () =>
+    list!.clientWidth !== width &&
+    goal?.state !== "held" &&
+    isItem(places[0]?.row) &&
+    (goal?.ahead !== undefined || shift() !== 0)
 
   /** Đang đi theo mép cuối. */
   const tracking = () => following && settings.autoScroll
-  /** Đang giữ chuột (sắp bôi đen chữ, kéo thanh cuộn) thì chờ thả: chữ không chạy khỏi con trỏ. */
-  const holding = () => tracking() && view!.matches(":active")
+  /** Đang giữ chuột (sắp bôi đen chữ, kéo thanh cuộn) thì chờ thả: chữ không chạy khỏi con trỏ. Vừa lăn chuột lên cũng vậy. */
+  const holding = () => tracking() && (leaving > 0 || view!.matches(":active"))
 
   /** Tới ngay, kể cả khi nơi dùng đặt scroll-behavior: smooth lên khung. */
   const put = (top: number) => {
@@ -260,8 +286,8 @@ function createScroller(settings: Settings) {
 
   /** Ghi lại chỗ của các hàng đang đọc. Chưa ai cuộn thì vẫn là những hàng cũ: tin vừa chen vào còn đổi chiều cao. */
   function note(seen: HTMLElement[]) {
-    const still =
-      !goal && !tracking() && Math.abs(view!.scrollTop - placedAt) <= 1
+    const top = view!.scrollTop
+    const still = !goal && !tracking() && Math.abs(top - placedAt) <= 1
     const held = still ? places.map(({ row }) => row).filter(isRow) : []
     // Hàng không có messageId (nút tải tin cũ, dòng đang tải) nằm trên cùng thì không lấy làm mốc.
     const named = seen.filter((row) => row.dataset.messageId)
@@ -269,11 +295,47 @@ function createScroller(settings: Settings) {
       [held, named, seen]
         .find((marks) => marks.length)
         ?.map((row) => ({ row, top: topOfRow(row) })) ?? []
-    placedAt = view!.scrollTop
+    width = list?.clientWidth ?? 0
+    line = readLine(top)
+    placedAt = top
   }
 
-  /** Hàng đang đọc đã xê dịch bao nhiêu trong hội thoại kể từ lần đo trước. */
-  function drift() {
+  /** Chữ đang cách mép trên của khung bao nhiêu, tính bằng px của chỗ cuộn. Chữ không còn hiện ra thì không có. */
+  function gapOf(spot?: Spot) {
+    const top = spot && topOfSpot(spot)
+    if (top === undefined) return undefined
+    // Cả khung bị thu nhỏ, phóng to (transform, zoom) thì px trên màn hình khác px của chỗ cuộn. offsetHeight là số nguyên nên tỉ
+    // lệ phải làm tròn.
+    const box = view!.getBoundingClientRect()
+    const scale = Math.round((box.height / view!.offsetHeight) * 100) / 100
+    return (top - box.top) / (scale || 1)
+  }
+
+  /**
+   * Chữ ở mép trên khung, khi đang cuộn tới top. Chỗ cuộn không nhích chút nào từ lần trước thì vẫn là chữ cũ với khoảng cách cũ:
+   * kéo tay nắm cho khung đổi bề rộng cả trăm lần cũng không cộng dồn sai số làm tròn.
+   */
+  function readLine(top: number): typeof line {
+    const first = places[0]
+    if (goal || tracking() || !first || !isItem(first.row)) return undefined
+    if (top === placedAt && gapOf(line?.spot) !== undefined) return line
+    if (first.top >= top) return undefined
+    const spot = spotAt(first.row, view!.getBoundingClientRect().top + 1)
+    const gap = gapOf(spot)
+    return spot && gap !== undefined ? { spot, gap } : undefined
+  }
+
+  /**
+   * Chỗ đang đọc đã xê dịch bao nhiêu trong hội thoại kể từ lần đo trước. Tính theo đúng dòng chữ ở mép trên: câu trả lời dài mấy
+   * màn hình thì phần phía trên dòng đó, ngay trong hàng, cũng giãn ra, co lại (xoay điện thoại, ảnh vừa hiện). Chưa tới 1 px là số
+   * lẻ của phép tính. Không có chữ nào ở đó thì tính theo hàng.
+   */
+  function shift() {
+    const gap = gapOf(line?.spot)
+    if (gap !== undefined) {
+      const by = gap - line!.gap + view!.scrollTop - placedAt
+      return Math.abs(by) < 1 ? 0 : by
+    }
     const place = places.find(({ row }) => isRow(row))
     return place ? topOfRow(place.row) - place.top : 0
   }
@@ -290,7 +352,7 @@ function createScroller(settings: Settings) {
   const jumped = () =>
     goal?.ahead !== undefined &&
     Math.abs(view!.scrollTop - lastTop) > view!.clientHeight / 4 &&
-    places[0]?.row.dataset.slot === "message-scroller-item"
+    isItem(places[0]?.row)
 
   /**
    * Chạy êm tới nơi đang nhắm, tự đặt vị trí từng khung hình. Không giao cho cuộn êm của trình duyệt: hàng ở xa lúc hiện ra mới
@@ -314,13 +376,15 @@ function createScroller(settings: Settings) {
       }
       start ||= now
       const left = Math.max(0, 1 - (now - start) / time)
-      // Vừa bị chen ngang ngay trong khung hình này thì không ghi đè: sự kiện scroll tới ở khung hình sau sẽ dừng hẳn.
-      const cut = jumped()
-      if (!cut) {
-        to.ahead = way * left ** 2
-        put(topOf(to) - to.ahead)
+      // Chỗ cuộn vừa nhảy ngay trong khung hình này: chưa ghi đè. Cũng chưa đo lại, để update so với lần đo trước mà biết là
+      // trình duyệt tự dời; còn bị chen ngang thì sự kiện scroll tới ở khung hình sau sẽ dừng hẳn.
+      if (jumped()) {
+        requestAnimationFrame(step)
+        return
       }
-      if (cut || left) requestAnimationFrame(step)
+      to.ahead = way * left ** 2
+      put(topOf(to) - to.ahead)
+      if (left) requestAnimationFrame(step)
       measure()
     }
     requestAnimationFrame(step)
@@ -348,20 +412,25 @@ function createScroller(settings: Settings) {
   }
 
   /**
-   * Phía trên dài ra (tải tin cũ, ảnh hiện ra) thì hàng đang đọc vẫn đứng yên. Chrome, Firefox và Safari 27 tự giữ, trừ
-   * lúc đang ở mép trên; trình duyệt đã dời chỗ cuộn rồi thì thôi, nên không giành chỗ với người đang cuộn.
+   * Phía trên dài ra (tải tin cũ, ảnh hiện ra) thì dòng đang đọc vẫn đứng yên. Trình duyệt mới cũng tự giữ nhưng không phải lúc nào
+   * cũng giữ, nên ở đâu cũng so lại; trình duyệt đã dời chỗ cuộn rồi thì thôi, không giành chỗ với người đang cuộn.
    */
   function keep() {
     if (goal || tracking() || !view!.clientHeight) return
-    const grown = drift()
+    const { atEnd } = edges.get()
+    const grown = shift()
     const moved = view!.scrollTop - placedAt
-    // Nội dung ngắn lại (xoay ngang điện thoại) tới mức chỗ cũ không còn: trình duyệt kéo xuống cuối, đưa về hàng đang đọc.
-    const cut = placedAt > max() + 1 && atBottom() && !edges.get().atEnd
-    if (!cut && Math.abs(moved) >= Math.abs(moved - grown)) return
-    put((cut ? placedAt : view!.scrollTop) + grown)
+    // Khung đổi bề rộng (xoay điện thoại): trình duyệt chỉ giữ theo cả đoạn văn, có khi theo nhầm thứ khác. Nội dung ngắn lại tới
+    // mức chỗ cũ không còn thì trình duyệt kéo xuống cuối. Cả hai lần đều tự đưa về đúng dòng đang đọc.
+    const reset = wrapped() || (pulled() && !atEnd)
+    if (!reset && Math.abs(moved) >= Math.abs(moved - grown)) return
+    const to = (reset ? placedAt : view!.scrollTop) + grown
+    put(to)
+    // Safari bỏ phần lẻ của chỗ cuộn chứ không làm tròn: 99,999 thành 99.
+    if (to - lastTop > 0.5) put(Math.ceil(to))
     placedAt = lastTop
-    // Hàng đó nay nằm ở đoạn cuối: đang thấy đáy như người tự cuộn tới.
-    if (cut) following = atBottom()
+    // Dòng đó nay nằm ở đoạn cuối: đang thấy đáy như người tự cuộn tới.
+    if (reset && !atEnd) following = atBottom()
   }
 
   function go(
@@ -427,8 +496,13 @@ function createScroller(settings: Settings) {
       edges.get().atEnd &&
       (!goal || goal.state === "held")
     height = view.clientHeight
-    // Đang chạy êm, hàng vừa hiện ra đổi chiều cao thì trình duyệt tự dời chỗ cuộn: không phải bị chen ngang.
-    if (goal?.ahead !== undefined && (pulled() || places.some(isStill)))
+    // Trình duyệt vừa tự dời chỗ cuộn, vì nội dung ngắn lại, khung đổi bề rộng hoặc đang chạy êm thì hàng vừa hiện ra đổi chiều
+    // cao: không phải ai cuộn.
+    if (
+      pulled() ||
+      wrapped() ||
+      (goal?.ahead !== undefined && places.some(isStill))
+    )
       lastTop = view.scrollTop
     // Khoảng đệm nằm dưới cùng nên chỗ bắt đầu của nó là chỗ hết nội dung, tính cả đệm đặt trên vùng cuộn.
     const under = parseFloat(getComputedStyle(view).paddingBottom) || 0
@@ -439,12 +513,12 @@ function createScroller(settings: Settings) {
         : 0
     if (room !== spacer.offsetHeight) {
       // Câu trả lời vừa ngắn lại (trả lời lại từ đầu) kéo chỗ cuộn lên theo: trả về chỗ cũ khi khoảng đệm đã đủ.
-      const cut = atBottom() && view.scrollTop < lastTop
+      const cut = atBottom() && view.scrollTop < placedAt
       spacer.style.height = `${room}px`
-      if (cut) put(lastTop)
+      if (cut) put(placedAt)
     }
     // Lượt vừa gửi còn chờ để chạy: các hàng đang thấy đứng yên.
-    if (goal?.state === "waiting") put(placedAt + drift())
+    if (goal?.state === "waiting") put(placedAt + shift())
     keep()
     if (stay) {
       goal = null
@@ -580,8 +654,24 @@ function createScroller(settings: Settings) {
         connect()
       }
     },
-    /** Người đọc lăn chuột, chạm, bấm phím giữa lúc đang cuộn tới một nơi thì dừng ngay tại đó. */
-    release() {
+    /** Người đọc lăn chuột, chạm, bấm phím giữa lúc đang cuộn tới một nơi thì dừng ngay tại đó. up: cú lăn, phím đó cuộn lên. */
+    release(up = false) {
+      // Cú cuộn êm của trình duyệt bắt đầu bằng vài px. Chữ đang chạy mà kéo về cuối đúng lúc đó thì Firefox bỏ luôn cú cuộn,
+      // người đọc không rời đi được: chờ một nhịp, không ai cuộn đi thì mới đi theo tiếp.
+      if (up) {
+        window.clearTimeout(leaving)
+        // Máy bận thì người đọc đã cuộn đi mà sự kiện scroll chưa tới: chờ sang khung hình sau, sự kiện đó tới trước hàm này.
+        const mine = window.setTimeout(
+          () =>
+            requestAnimationFrame(() => {
+              if (leaving !== mine) return
+              leaving = 0
+              settle()
+            }),
+          200
+        )
+        leaving = mine
+      }
       if (!view || !goal || goal.state === "held") return
       goal = null
       put(view.scrollTop)
@@ -591,14 +681,15 @@ function createScroller(settings: Settings) {
     scrolled() {
       if (!view?.clientHeight) return
       const top = view.scrollTop
-      // Khung đo lại ở update.
-      if (pulled()) {
-        lastTop = top
+      // Nội dung vừa ngắn lại, khung vừa đổi bề rộng làm dòng đang đọc dời chỗ mà trình duyệt báo cuộn trước khi khung kịp đo lại:
+      // không phải người đọc cuộn.
+      if (list && (pulled() || wrapped())) {
+        update()
         return
       }
       // Trình duyệt tự dời chỗ cuộn để hàng đang đọc đứng yên (xoay ngang điện thoại, ảnh hiện ra phía trên): không phải người
       // đọc cuộn, nơi đang nhắm và việc đi theo mép cuối vẫn còn.
-      const grown = list ? drift() : 0
+      const grown = list ? shift() : 0
       const kept = grown !== 0 && Math.abs(top - placedAt - grown) <= 1
       if (kept || (goal && goal.state !== "held" && !jumped())) lastTop = top
       else if (Math.abs(top - lastTop) > 1) {
@@ -609,7 +700,10 @@ function createScroller(settings: Settings) {
         following = top >= end - EDGE || (following && top > lastTop)
         lastTop = top
       }
-      measure()
+      // Nội dung vừa đổi chiều cao mà khung chưa kịp đo lại (Firefox báo cuộn trước): về đúng nơi đang nhắm rồi mới báo tin nào
+      // đang thấy.
+      if (goal) settle()
+      else measure()
     },
     /** Thả chuột: nội dung dài ra trong lúc giữ thì đi theo tiếp. */
     lifted() {
@@ -697,6 +791,9 @@ function MessageScroller({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="message-scroller"
       className={cn(
         "group/message-scroller relative flex size-full min-h-0 flex-col overflow-hidden",
+        // Trang chứa khung không lấy một dòng tin làm mốc giữ chỗ: dòng đó đổi cao hay khung cuộn đi thì Chrome đẩy cả trang theo vài trăm px.
+        // Vùng cuộn bên trong vẫn tự giữ chỗ đọc của nó.
+        "[overflow-anchor:none]",
         className
       )}
       {...props}
@@ -758,11 +855,14 @@ function MessageScrollerViewport({
         onScroll?.(e)
       }}
       onWheel={(e) => {
-        scroller.release()
+        scroller.release(e.deltaY < 0)
         onWheel?.(e)
       }}
       onKeyDown={(e) => {
-        scroller.release()
+        scroller.release(
+          ["ArrowUp", "PageUp", "Home"].includes(e.key) ||
+            (e.key === " " && e.shiftKey)
+        )
         onKeyDown?.(e)
       }}
       onPointerDown={(e) => {
@@ -829,10 +929,11 @@ function MessageScrollerItem({
       data-message-id={messageId}
       data-scroll-anchor={scrollAnchor || undefined}
       className={cn(
-        "min-w-0 shrink-0 [overflow-clip-margin:1rem]",
-        // Hàng ở xa không phải vẽ. Cách này cắt phần tràn ra ngoài hàng (vòng focus, bóng), overflow-clip-margin chừa lại
-        // 16 px. Safari chưa có overflow-clip-margin nên vẽ đủ mọi hàng.
-        "supports-[overflow-clip-margin:1rem]:[contain-intrinsic-size:auto_10rem] supports-[overflow-clip-margin:1rem]:[content-visibility:auto]",
+        "min-w-0 shrink-0 [contain-intrinsic-size:auto_10rem] [overflow-clip-margin:1rem]",
+        // Chrome, Edge: hàng ở xa không phải vẽ, hội thoại nghìn tin mở nhanh gấp đôi. Cách này cắt phần tràn ra ngoài hàng (vòng
+        // focus, bóng), overflow-clip-margin chừa lại 16 px. Firefox, Safari thì vẽ đủ mọi hàng: hai trình duyệt đó chờ hàng lộ
+        // ra mới vẽ, nên cuộn ngược lên là mỗi hàng lại đổi chiều cao, đẩy chỗ đang đọc đi.
+        "supports-[(overflow-clip-margin:1rem)_and_(not_(-moz-appearance:none))_and_(not_(font:-apple-system-body))]:[content-visibility:auto]",
         className
       )}
       {...props}

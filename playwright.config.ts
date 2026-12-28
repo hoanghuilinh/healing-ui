@@ -1,18 +1,25 @@
 import { defineConfig, devices } from "@playwright/test"
 
 const PORT = 3100
+const specs = (...names: string[]) => names.map((name) => `**/${name}.spec.ts`)
 // Có lệnh riêng: pnpm test:visual, pnpm test:shots.
-const OWN_COMMAND = ["**/visual.spec.ts", "**/shots.spec.ts"]
+const OWN_COMMAND = specs("visual", "shots")
+// axe đọc cây phần tử nên kết quả không tuỳ trình duyệt: chạy trên Chrome là đủ.
+const AXE = specs("a11y", "a11y-open")
+// Quét từng trang của cả website, mỗi trình duyệt hơn 40 phút trên máy 4 nhân: Safari, Firefox chỉ quét khi cần (.github/workflows/pages.yml).
+const PAGES = specs("first-paint", "focus-visible", "forced-colors", "reflow", "rtl-mirror")
 
 const LAUNCH = process.env.PW_CHROMIUM_PATH ? { executablePath: process.env.PW_CHROMIUM_PATH } : {}
 
 export default defineConfig({
   testDir: "tests",
-  reporter: process.env.CI ? "github" : "list",
+  // github: dòng lỗi hiện ngay trên PR. list: thời gian từng ca trong nhật ký.
+  reporter: process.env.CI ? [["github"], ["list"]] : "list",
   use: {
     baseURL: `http://localhost:${PORT}`,
     // Máy cloud của Claude có sẵn Chromium: đặt PW_CHROMIUM_PATH=/opt/pw-browsers/chromium.
     launchOptions: LAUNCH,
+    screenshot: "only-on-failure",
   },
   // behavior gom mọi file còn lại nên file test mới tự chạy trên CI (pnpm test:a11y), không cần khai báo.
   // Giữ tên "chromium" cho visual: tên project nằm trong tên ảnh gốc.
@@ -30,6 +37,34 @@ export default defineConfig({
         launchOptions: { ...LAUNCH, args: ["--font-render-hinting=none"] },
       },
     },
+    // Cùng bộ test, chạy trên WebKit (bộ máy của Safari) và Firefox. Màn hình 1x như Chrome để các phép đo từng điểm ảnh dùng chung.
+    // Ca mang nhãn @chromium cần thứ chỉ Chrome có: giả ngón tay, bộ gõ, hất chuột bằng CDP, hoặc một tính năng riêng của nó.
+    ...(["webkit", "firefox"] as const).flatMap((name) => {
+      const shared = {
+        fullyParallel: true,
+        grepInvert: /@chromium/,
+        // WebKit trên CI đứng hình 3 đến 6 giây ở lần vẽ đầu của mỗi trình duyệt vừa mở: khung nổi nào cũng treo tới lúc đó.
+        expect: { timeout: 15_000 },
+        use: {
+          ...devices[name === "webkit" ? "Desktop Safari" : "Desktop Firefox"],
+          deviceScaleFactor: 1,
+          launchOptions: {},
+        },
+      }
+      return [
+        // Trên CI hai bộ máy này chậm hơn Chrome hai, ba lần: ca dài cần quá 30 giây mặc định.
+        { ...shared, name, timeout: 60_000, testIgnore: [...OWN_COMMAND, ...AXE, ...PAGES] },
+        {
+          ...shared,
+          name: `${name}-pages`,
+          testMatch: PAGES,
+          // Trang dài chụp hàng trăm ảnh, WebKit chụp chậm hơn Chrome: Color picker, Event calendar mất khoảng một phút rưỡi trên CI.
+          timeout: 180_000,
+          // Playwright chưa giả được chế độ tương phản cao trong WebKit.
+          testIgnore: name === "webkit" ? specs("forced-colors") : [],
+        },
+      ]
+    }),
   ],
   webServer: {
     command: `pnpm start --port ${PORT}`,

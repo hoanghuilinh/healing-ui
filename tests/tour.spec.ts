@@ -1,11 +1,13 @@
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Hành vi Tour: mở thì focus vào Next, đi tới lui, neo cạnh đích, Esc trả focus về đích, Done gọi onFinish.
 const PAGE = "/docs/components/tour"
 
 test("tour: focus vào Next, đi tới lui, khung 320 neo dưới đích", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   await page.getByRole("button", { name: "Bắt đầu tour" }).click()
   const tour = page.getByRole("dialog", { name: "Tìm nhanh" })
   await expect(tour).toBeVisible()
@@ -29,7 +31,7 @@ test("tour: focus vào Next, đi tới lui, khung 320 neo dưới đích", async
 
 test("tour: Esc kết thúc, focus về phần tử đích; bấm ra ngoài không đóng", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   await page.getByRole("button", { name: "Bắt đầu tour" }).click()
   const tour = page.locator("[data-slot=tour]")
   await page.getByRole("button", { name: "Next" }).click()
@@ -42,7 +44,7 @@ test("tour: Esc kết thúc, focus về phần tử đích; bấm ra ngoài khô
 
 test("tour: đích chỉ là chữ thì đóng xong focus về nút đã mở tour", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const opener = page.getByRole("button", { name: "side left" })
   await opener.focus()
   await page.keyboard.press("Enter")
@@ -55,7 +57,7 @@ test("tour: đích chỉ là chữ thì đóng xong focus về nút đã mở to
 
 test("tour: Done ở bước cuối gọi onFinish, Skip ẩn ở bước cuối", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   await page.getByRole("button", { name: "Bắt đầu tour" }).click()
   await page.getByRole("button", { name: "Next" }).click()
   await page.getByRole("button", { name: "Next" }).click()
@@ -68,7 +70,7 @@ test("tour: Done ở bước cuối gọi onFinish, Skip ẩn ở bước cuối
 
 test("tour: side left đặt khung bên trái đích", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   await page.getByRole("button", { name: "side left" }).click()
   const tour = page.locator("[data-slot=tour]")
   await expect(tour).toBeVisible()
@@ -80,7 +82,7 @@ test("tour: side left đặt khung bên trái đích", async ({ page }) => {
 
 test("tour spotlight: lớp phủ khoét sáng theo phần tử đích, không chặn chuột", async ({ page }) => {
   await page.goto("/docs/components/tour")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   await page.getByRole("button", { name: "Xem với spotlight" }).click()
   const spot = page.locator("[data-slot=tour-spotlight]")
   await expect(spot).toBeVisible()
@@ -104,7 +106,7 @@ test("tour spotlight: lớp phủ khoét sáng theo phần tử đích, không c
 
 test("tour Stable: mũi tên 12 xoay 45°, viền border-secondary, tâm nằm trên mép khung (Figma CS-121)", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   await page.getByRole("button", { name: "Bắt đầu tour" }).click()
   const tour = page.locator("[data-slot=tour]")
   const arrow = tour.locator("[data-slot=tour-arrow]")
@@ -125,6 +127,6 @@ test("tour Stable: mũi tên 12 xoay 45°, viền border-secondary, tâm nằm t
   expect(css.color).toBe(ref)
   const a = (await arrow.boundingBox())!
   const box = (await tour.boundingBox())!
-  // Hình vuông 12 xoay 45° có hộp bao 16.97: tâm trên mép trên khung, nhô ra 8.5.
-  expect(Math.abs(a.y + a.height / 2 - box.y)).toBeLessThanOrEqual(1)
+  // Hình vuông 12 xoay 45° có hộp bao 16.97: tâm trên mép trên khung, nhô ra 8.5. Firefox làm tròn số đo ở phần chục nghìn.
+  expect(Math.abs(a.y + a.height / 2 - box.y)).toBeLessThan(1.01)
 })

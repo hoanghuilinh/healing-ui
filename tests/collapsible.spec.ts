@@ -1,5 +1,7 @@
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Collapsible (docs/mapping/collapsible.md): aria-expanded, mở đóng bằng chuột và phím, disabled.
 
 const PAGE = "/docs/components/collapsible"
@@ -7,7 +9,7 @@ const PAGE = "/docs/components/collapsible"
 test("collapsible: mở đóng, aria, disabled", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" })
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const trigger = page.getByRole("button", { name: "Điều khoản thanh toán" })
   await expect(trigger).toHaveAttribute("aria-expanded", "false")
   await expect(page.getByText(/^Hoá đơn gửi ngày 1/)).toBeHidden()
@@ -28,7 +30,7 @@ test("collapsible: mở đóng, aria, disabled", async ({ page }) => {
 
 test("collapsible: aria-controls, trượt chiều cao", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const trigger = page.getByRole("button", { name: "Điều khoản thanh toán" })
   await trigger.click()
   const id = await trigger.getAttribute("aria-controls")

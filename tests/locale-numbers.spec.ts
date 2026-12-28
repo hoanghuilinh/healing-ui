@@ -183,47 +183,50 @@ test("locale-numbers: không sót chữ số 0 đến 9 nào, kể cả câu cho
   }
 })
 
-test("locale-numbers: trình duyệt không có dữ liệu của ngôn ngữ thì trang không bị dựng lại", async ({
-  page,
-}) => {
-  const errors: string[] = []
-  // Bản production báo lỗi React #418 thành lỗi của trang, bản dev ghi ra console.
-  page.on("pageerror", (error) => errors.push(error.message))
-  page.on("console", (message) => {
-    if (/hydrat/i.test(message.text())) errors.push(message.text())
-  })
-  await open(page)
-  // Số của máy chủ khác số trình duyệt viết được, nếu không thì bài này không thử gì cả.
-  expect(
-    await page.evaluate(() => Intl.NumberFormat.supportedLocalesOf("ne-NP")),
-    "Chrome đã có tiếng Nepal: đổi trang thử sang ngôn ngữ khác"
-  ).toEqual([])
-  const written = {
-    count: "५",
-    "count over": "९९+",
-    progress: "७२%",
-    "ring md": "१००%",
-    file: "४०%",
-    note: "६४%",
-    attachment: "४८%",
-    steps: "२ ३",
-    branch: "२/५",
-    reaction: "१२",
-    chip: "२४",
-    filter: "३",
-    tag: "८",
-    more: "+२",
-    scale: "८ ९ १० ११",
-    tabs: "४",
-    audio: "१:२३ १×",
-    alpha: "१००%",
-    floating: "७२%",
-    hue: "२२१°",
+// Safari, Firefox đủ dữ liệu của mọi ngôn ngữ máy chủ biết, nên ở đó không có gì để thử.
+test(
+  "locale-numbers: trình duyệt không có dữ liệu của ngôn ngữ thì trang không bị dựng lại",
+  { tag: "@chromium" },
+  async ({ page }) => {
+    const errors: string[] = []
+    // Bản production báo lỗi React #418 thành lỗi của trang, bản dev ghi ra console.
+    page.on("pageerror", (error) => errors.push(error.message))
+    page.on("console", (message) => {
+      if (/hydrat/i.test(message.text())) errors.push(message.text())
+    })
+    await open(page)
+    // Số của máy chủ khác số trình duyệt viết được, nếu không thì bài này không thử gì cả.
+    expect(
+      await page.evaluate(() => Intl.NumberFormat.supportedLocalesOf("ne-NP")),
+      "Chrome đã có tiếng Nepal: đổi trang thử sang ngôn ngữ khác"
+    ).toEqual([])
+    const written = {
+      count: "५",
+      "count over": "९९+",
+      progress: "७२%",
+      "ring md": "१००%",
+      file: "४०%",
+      note: "६४%",
+      attachment: "४८%",
+      steps: "२ ३",
+      branch: "२/५",
+      reaction: "१२",
+      chip: "२४",
+      filter: "३",
+      tag: "८",
+      more: "+२",
+      scale: "८ ९ १० ११",
+      tabs: "४",
+      audio: "१:२३ १×",
+      alpha: "१००%",
+      floating: "७२%",
+      hue: "२२१°",
+    }
+    for (const [name, text] of Object.entries(written))
+      expect(await numbersIn(page, "ne-NP", name), name).toBe(text)
+    expect(errors).toEqual([])
   }
-  for (const [name, text] of Object.entries(written))
-    expect(await numbersIn(page, "ne-NP", name), name).toBe(text)
-  expect(errors).toEqual([])
-})
+)
 
 test("locale-numbers: câu đọc của tiến độ, cảm xúc, âm lượng, độ trong", async ({
   page,

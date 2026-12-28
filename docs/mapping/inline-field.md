@@ -30,3 +30,7 @@
 - Inline field có nhãn riêng bên trong ("Width"), nên khi bọc Field thì giữ tên đó; Field cho gợi ý, câu lỗi, giá trị và trạng thái khoá. Một Field một ô; nhiều ô chung tiêu đề (X, Y, W, H) thì dùng FieldSet.
 - Viền border-error khi ô lỗi hoặc Field lỗi (Figma không vẽ trạng thái lỗi: lấy theo Input).
 - `InlineFieldColor` có `name`: gửi mã màu.
+
+## Khung nổi đóng lúc đang gõ dở (27/12/2026, Claude tự duyệt theo A13)
+
+- Đang gõ dở trong ô nằm ở Popover, Dialog, Drawer mà bấm Esc: chữ gõ dở bỏ đi, giá trị giữ nguyên, ở mọi trình duyệt. Trước đó trên Safari ô tự ghi (`leftByClosing` của `lib/field-scope`, lý do ở `docs/ui-rules.md` mục B23). Bảng tồn kho của block data-table-05 từng mở lại khung vừa đóng vì vậy.

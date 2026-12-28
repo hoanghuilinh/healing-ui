@@ -1,6 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 import { weekOfYear } from "../registry/healing/lib/time"
 import { textColor } from "./colors"
+import { ready } from "./hydrated"
 import { settled } from "./settled"
 
 // Calendar, Date picker: cột số tuần và nội dung riêng trong ô ngày. Trang thử: /review/calendar-days.
@@ -20,7 +21,7 @@ const weeks = (root: Locator) =>
 test.beforeEach(async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto("/review/calendar-days")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
 })
 
 test("số tuần: Thứ hai theo ISO 8601, Chủ nhật theo kiểu Mỹ", () => {

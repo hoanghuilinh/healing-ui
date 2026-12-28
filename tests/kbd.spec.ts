@@ -1,12 +1,14 @@
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Hành vi Kbd (docs/mapping/kbd.md mục 1 đến 11): cỡ, khoảng cách nhóm, tên đọc của ký hiệu, ⌘ hoặc Ctrl theo máy.
 
 const PAGE = "/docs/components/kbd"
 
 test("kbd: size sm, md cao 20, 24 px; tối thiểu vuông; nhóm cách 4 px", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const groups = page.locator('section[aria-labelledby="size"] [data-slot=kbd-group]')
   for (const [i, h] of [20, 24].entries()) {
     const boxes = await groups.nth(i).locator("[data-slot=kbd]").evaluateAll((els) =>
@@ -22,7 +24,7 @@ test("kbd: size sm, md cao 20, 24 px; tối thiểu vuông; nhóm cách 4 px", a
 
 test("kbd: ký hiệu có tên đọc ẩn, ký hiệu hiện ra aria-hidden, không có aria-label", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const sec = page.locator('section[aria-labelledby="group"]')
   await expect(sec.locator("[data-slot=kbd]").first()).toHaveText("Ctrl")
   const shift = sec.locator("[data-slot=kbd]").nth(1)
@@ -36,12 +38,19 @@ test("kbd: ký hiệu có tên đọc ẩn, ký hiệu hiện ra aria-hidden, kh
   expect(await up.textContent()).not.toContain("↑")
 })
 
-test("kbd: mod hiện Ctrl ở máy không phải Apple", async ({ page }) => {
-  await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
-  const k = page.locator('section[aria-labelledby="mod"] [data-slot=kbd]').first()
-  await expect(k).toHaveText("Ctrl K")
-  await expect(page.getByRole("button", { name: /Tìm component/ }).locator("[data-slot=kbd]")).toHaveText("Ctrl K")
+// Playwright cho WebKit tự xưng là máy Mac, nên nói rõ máy ở cả hai nhóm.
+test.describe("máy Windows", () => {
+  test.use({
+    userAgent:
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+  })
+  test("kbd: mod hiện Ctrl ở máy không phải Apple", async ({ page }) => {
+    await page.goto(PAGE)
+    await ready(page)
+    const k = page.locator('section[aria-labelledby="mod"] [data-slot=kbd]').first()
+    await expect(k).toHaveText("Ctrl K")
+    await expect(page.getByRole("button", { name: /Tìm component/ }).locator("[data-slot=kbd]")).toHaveText("Ctrl K")
+  })
 })
 
 test.describe("máy Apple", () => {
@@ -51,7 +60,7 @@ test.describe("máy Apple", () => {
   })
   test("kbd: mod hiện ⌘ trên máy Apple, đọc là Command", async ({ page }) => {
     await page.goto(PAGE)
-    await page.waitForLoadState("networkidle")
+    await ready(page)
     const k = page.locator('section[aria-labelledby="mod"] [data-slot=kbd]').first()
     await expect(k.locator('[aria-hidden="true"]')).toHaveText("⌘")
     await expect(k.locator(".sr-only")).toHaveText(/Command/)
@@ -61,7 +70,7 @@ test.describe("máy Apple", () => {
 
 test("kbd: chữ text-quaternary, không nền, không bấm được", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const k = page.locator('section[aria-labelledby="basic"] [data-slot=kbd]').first()
   const s = await k.evaluate((e) => {
     const c = getComputedStyle(e)

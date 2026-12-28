@@ -50,3 +50,12 @@ Claude tự duyệt theo A13. Trước đây cột nhảy từng hàng; dùng tr
 ## Trang viết từ phải sang trái (27/12/2026, Claude tự duyệt theo A13)
 
 - Cột xếp theo trang, vì đa số cột là chữ (tháng, buổi). Hai cột giờ và phút phải đọc 09:30: nơi dùng bọc chúng trong một thẻ `dir="ltr"`, ví dụ trong docs làm sẵn.
+
+## Chạm vào lúc đang trôi (28/12/2026, Claude tự duyệt theo A13)
+
+- Mỗi khung hình của cú trôi được vẽ xong ngay trong khung hình đó (`flushSync`). Trước đây React vẽ sau khung hình vài mili giây: ngón tay chạm vào đúng khoảng đó thì cột nhớ chỗ cũ, giữ ở 32, thả ra lùi về 31. Tìm ra từ một ca đỏ chập chờn trên WebKit của CI; đo trên Chromium: 3 trên 14 khung hình bị, sửa xong 0 trên 14.
+
+## Kéo trên Safari (27/12/2026, Claude tự duyệt theo A13)
+
+- Kéo cột không bôi đen chữ xung quanh (`holdPointer` của `lib/hold-pointer`, lý do ở `docs/ui-rules.md` mục B23).
+- Cột bị ép hẹp: giá trị đang chọn cắt ở cuối chữ, kể cả chữ khác chiều trang (`dir="auto"`). Hàng lân cận vẽ bằng `::before`, không đặt được `dir`, nên trên Safari chúng bị cắt ở đầu chữ; chỉ là hàng trang trí, chấp nhận.

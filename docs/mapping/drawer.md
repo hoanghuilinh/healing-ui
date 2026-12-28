@@ -143,3 +143,7 @@ Figma không thêm biến thể cho nấc: nấc nào cũng là Bottom sheet, h�
 
 - `side` thêm `inline-start`, `inline-end`; mặc định đổi từ `right` sang `inline-end`. Trang trái sang phải không đổi gì. `left`, `right` là cạnh thật như Base UI và shadcn.
 - `data-side` trên khung luôn là cạnh thật (`left`, `right`, `top`, `bottom`), nên CSS chọn theo `data-[side=…]` không phải đổi.
+
+## Ví dụ Nhiều nấc cao: gửi bình luận xong thấy ngay (27/12/2026, Claude tự duyệt theo A13)
+
+- Bình luận mới chen vào đầu danh sách rồi danh sách cuộn êm về đầu: Safari 27 bỏ cú cuộn đang chạy khi có dòng chen vào phía trên. Ví dụ vẽ dòng mới xong (`flushSync`) rồi mới cuộn (B23).

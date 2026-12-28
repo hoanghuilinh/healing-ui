@@ -2,6 +2,8 @@ import { expect, test, type Page } from "@playwright/test"
 
 import { DOCS_PAGES } from "../src/lib/site"
 
+import { ready } from "./hydrated"
+
 // So ảnh tự động trang /docs/components/button, /docs/components/badge, /docs/components/badge-group, /docs/components/dot, các trang component khác và 4 trang token với ảnh gốc đã duyệt (tests/visual.spec.ts-snapshots).
 // Ảnh gốc chụp trên máy CI (Chromium, font máy khác làm chữ lệch khoảng 6% điểm ảnh), nên
 // phần so ảnh chỉ chạy khi có biến CI. Đổi giao diện có chủ đích: đẩy lên, CI đỏ, chạy
@@ -282,7 +284,7 @@ for (const path of EXAMPLE_PAGES) {
     // Demo theo ngày (lịch, đồng hồ đếm) luôn đứng ở cùng một thời điểm.
     await page.clock.setFixedTime(new Date("2026-12-22T03:00:00Z"))
     await open(page, "light", path)
-    await page.waitForLoadState("networkidle")
+    await ready(page)
     const examples = page.locator('section[aria-labelledby="examples"]')
     // Hàng tin ở xa được trình duyệt bỏ qua (content-visibility). Phần chụp cao hơn cửa sổ thì Chrome phóng cửa sổ ngay
     // lúc chụp, hàng tin chưa kịp vẽ, ảnh ra khung chat trống: mở cửa sổ cao bằng cả trang trước khi chụp.

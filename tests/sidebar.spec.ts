@@ -1,7 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 
 import { background, textColor, token } from "./colors"
-import { hydrated } from "./hydrated"
+import { hydrated, ready } from "./hydrated"
 import { settled } from "./settled"
 import { takeNext } from "./taken-key"
 
@@ -12,7 +12,7 @@ const PAGE = "/docs/components/sidebar"
 test("sidebar: rộng 280, mục 36, active, thu gọn 68 có tooltip, nhóm con", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const nav = page.getByRole("navigation", { name: "Ứng dụng" })
   await expect(nav).toBeVisible()
   expect((await nav.boundingBox())?.width).toBe(280)
@@ -110,7 +110,7 @@ test("sidebar: thu gọn thì mục nằm giữa thanh, icon đứng yên suốt
 test("sidebar: mobile là ngăn kéo, Esc đóng và trả focus", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 })
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   await expect(page.getByRole("navigation", { name: "Ứng dụng" })).toHaveCount(0)
   const menu = page.getByRole("button", { name: "Open menu" }).first()
   await menu.click()
@@ -133,7 +133,7 @@ for (const theme of ["light", "dark"] as const) {
       await page.emulateMedia({ colorScheme: theme })
       await page.setViewportSize({ width: 1280, height: 900 })
       await page.goto(PAGE)
-      await page.waitForLoadState("networkidle")
+      await ready(page)
       const [bar, hover, current] = await Promise.all([want.bar, want.hover, want.current].map((t) => token(page, t)))
       // Trỏ và trang hiện tại phải khác màu thanh, không thì người dùng không thấy gì đổi.
       expect(hover).not.toBe(bar)
@@ -179,7 +179,7 @@ for (const theme of ["light", "dark"] as const)
     await page.emulateMedia({ colorScheme: theme })
     await page.setViewportSize({ width: 1280, height: 900 })
     await page.goto(PAGE)
-    await page.waitForLoadState("networkidle")
+    await ready(page)
     const nav = page.getByRole("navigation", { name: "Ứng dụng", exact: true })
     const home = nav.getByRole("link", { name: "Tổng quan" })
     const inbox = nav.getByRole("link", { name: /^Hộp thư/ })
@@ -195,7 +195,7 @@ for (const theme of ["light", "dark"] as const)
 test("sidebar nền gray-lighter: trang hiện tại là thẻ nổi, focus thì thấy viền focus, nền tối không có vệt trắng", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const nav = page.getByRole("navigation", { name: "Nền gray-lighter", exact: true })
   const home = nav.getByRole("link", { name: "Tổng quan" })
   // Bỏ các lớp bóng trong suốt mà Tailwind luôn ghép vào.
@@ -225,7 +225,7 @@ test("sidebar nền gray-lighter: trang hiện tại là thẻ nổi, focus thì
 test("sidebar chấm trạng thái: chấm 8 trong ô 10 trước icon, tên mục đọc số tin chưa đọc", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const nav = page.getByRole("navigation", { name: "Hội thoại" })
   const unread = nav.getByRole("link", { name: "Nhóm thiết kế (4 tin chưa đọc)", exact: true })
   const read = nav.getByRole("link", { name: "Ý tưởng mới", exact: true })
@@ -246,7 +246,7 @@ test("sidebar chấm trạng thái: chấm 8 trong ô 10 trước icon, tên m�
 test("sidebar: nút thu gọn trong đầu thanh thay chỗ logo, focus vẫn ở nút", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const nav = page.getByRole("navigation", { name: "Nền gray", exact: true })
   await nav.getByRole("button", { name: "Collapse sidebar" }).focus()
   await page.keyboard.press("Enter")
@@ -269,7 +269,7 @@ for (const [width, drawer] of [
   test(`sidebar điện thoại ${width}: ngăn kéo rộng ${drawer}, cùng nền với thanh`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 })
     await page.goto(PAGE)
-    await page.waitForLoadState("networkidle")
+    await ready(page)
     const section = page.locator("section[aria-labelledby=surface]")
     await section.getByRole("button", { name: "Open menu" }).first().click()
     const dialog = page.getByRole("dialog", { name: "Nền gray" })
@@ -312,13 +312,12 @@ for (const [width, height] of [
     const account = nav.getByRole("button", { name: "Account menu" })
     expect((await boxOf(account)).y).toBeGreaterThan(frame.y + frame.height)
     await page.mouse.move(frame.x + 40, frame.y + 60)
-    await page.mouse.wheel(0, 5000)
-    await expect
-      .poll(async () => {
-        const { y, height: tall } = await boxOf(account)
-        return y + tall
-      })
-      .toBeLessThanOrEqual(frame.y + frame.height + 0.5)
+    // Trong WebKit cú lăn ngay sau khi ngăn kéo mở có lúc rơi mất (Playwright chỉ chờ một khung hình): lăn tới khi tới nơi.
+    await expect(async () => {
+      await page.mouse.wheel(0, 5000)
+      const { y, height: tall } = await boxOf(account)
+      expect(y + tall).toBeLessThanOrEqual(frame.y + frame.height + 0.5)
+    }).toPass()
     for (const target of [
       nav.getByRole("link", { name: "Healing UI", exact: true }).first(),
       nav.getByRole("button", { name: "Users" }),
@@ -364,14 +363,15 @@ async function listEdges(page: Page) {
 }
 
 for (const theme of ["light", "dark"] as const)
-  test(`sidebar (${theme}): danh sách còn mục khuất phía nào thì phía đó có vạch, vừa khung thì không có`, async ({ page }) => {
+  test(`sidebar (${theme}): danh sách còn mục khuất phía nào thì phía đó có vạch, vừa khung thì không có`, async ({ page, browserName }) => {
     await page.emulateMedia({ colorScheme: theme })
     await openView(page, "sidebar-01", 1280, 800)
     const [line, bar] = [await token(page, "--color-border-secondary"), await token(page, "--color-bg-primary")]
     const list = mainNav(page).locator("[data-slot=sidebar-content]")
     const scrollTo = (top: number) => list.evaluate((el, y) => el.scrollTo({ top: y, behavior: "instant" }), top)
     expect(await list.evaluate((el) => el.scrollHeight - el.clientHeight)).toBeGreaterThan(100)
-    await expect(list).toHaveCSS("scrollbar-width", "thin")
+    // Playwright giấu thanh cuộn của Firefox bằng scrollbar-width: none.
+    if (browserName !== "firefox") await expect(list).toHaveCSS("scrollbar-width", "thin")
     expect(await listEdges(page)).toEqual([bar, line])
     await scrollTo(60)
     expect(await listEdges(page)).toEqual([line, line])

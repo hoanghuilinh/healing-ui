@@ -37,8 +37,10 @@
 - **Select, Combobox trong lưới:** mũi tên là đi, mở bằng Enter, Space, Alt + mũi tên. Component gốc mở ngay khi bấm ↓ nên TableGrid nhận phím trước.
 - **Gõ thẳng vào ô thì thay giá trị cũ;** phím đầu của bộ gõ (Process, Dead) mở ô và chọn hết chữ cũ để bộ gõ thay. Enter lúc bộ gõ đang chốt chữ chưa phải lệnh lưu.
 - **Chưa hợp lệ thì không lưu, không mất chữ:** ô ở lại chế độ sửa, viền đỏ, câu lỗi trong bong bóng (role alert, nối bằng aria-describedby). Rời ô bằng chuột cũng vậy.
+- **Chép, dán khi chưa mở ô sửa** (27/12/2026): Ctrl (⌘) + C chép giá trị, Ctrl (⌘) + V dán vào ô đang đứng. Ô nghe trên cả trang trong lúc đang giữ focus, vì ô là một nút chứ không phải ô gõ: Firefox gửi hai lệnh đó cho `body`, nên gắn vào nút thì không bao giờ chạy; Chrome gửi cho phần chữ đang bôi đen nếu trang có chữ bôi đen. `beforecopy`, `beforepaste` cũng được chặn để Safari không làm mờ lệnh Copy, Paste (React Aria làm cùng cách; phần này chưa thử trên Safari thật). Đang bôi đen chữ ở chỗ khác thì chép là chép chữ đó, dán vẫn vào ô.
 - **Esc chỉ huỷ sửa.** Hộp thoại của Base UI nghe Esc ở cả React lẫn document nên phải chặn cả hai.
 - **Xoá hàng đang đứng:** focus sang hàng thế chỗ, không rơi về đầu trang. Menu mở từ ô (portal) vẫn tính là ở trong ô: xoá hàng bằng menu của chính nó, hay chọn xong trong danh sách rồi Tab tiếp, đều đi từ ô đó.
+- **Ô có nhiều nút** (28/12/2026): lúc menu, popover của ô đang mở, Base UI đặt thêm phần tử canh focus (`data-base-ui-focus-guard`) cạnh nút mở. Bảng không tính chúng là nút của ô: tính vào thì rời menu bằng Shift + Tab xong, mũi tên và Tab đi nhầm sang nút khác.
 - **Checkbox chọn hàng ở cột riêng:** Figma đặt trong ô sửa; tách ra thì tiêu đề có "Chọn tất cả" và trình đọc nghe đúng tên cột. Tổng rộng như nhau.
 - Không thêm TanStack Table: TableGrid chỉ là thẻ table nên ghép được với thư viện đó khi cần.
 - Ví dụ đủ thao tác (thêm, nhân bản, xoá, hoàn tác, xuất tệp) là block `data-table-05`.

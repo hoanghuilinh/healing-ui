@@ -124,9 +124,19 @@ test("id tự đặt dùng lại được ngay khi toast cũ đang đóng, đón
     vuốt: async () => {
       // Từ chỗ trống bên phải chữ: kéo chuột trên chữ là bôi đen, sonner không coi là vuốt.
       const box = (await toast.boundingBox())!
-      await page.mouse.move(box.x + 160, box.y + 12)
+      const [x, y] = [box.x + 160, box.y + 12]
+      await page.mouse.move(x, y)
       await page.mouse.down()
-      await page.mouse.move(box.x + 360, box.y + 12, { steps: 4 })
+      // sonner chỉ dời toast từ lúc React vẽ xong hướng vuốt: nhích dần tới khi toast đi theo tay rồi mới vuốt hẳn.
+      const frame = page.locator("[data-sonner-toast]")
+      let by = 0
+      await expect(async () => {
+        await page.mouse.move(x + ++by * 4, y)
+        await expect(frame).toHaveAttribute("data-swiped", "true", {
+          timeout: 50,
+        })
+      }).toPass({ intervals: [20] })
+      await page.mouse.move(x + 200, y, { steps: 4 })
       await page.mouse.up()
     },
     "toast.dismiss(id)": () => press(page, "Dismiss that id"),

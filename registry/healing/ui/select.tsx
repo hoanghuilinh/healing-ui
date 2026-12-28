@@ -8,6 +8,7 @@ import CircleWarningIcon from "@healing-icons/react/outline/circle-warning"
 import { cva } from "class-variance-authority"
 
 import { FieldSide } from "@/registry/healing/lib/field-scope"
+import { releasedOnTrigger } from "@/registry/healing/lib/hit-area"
 import {
   asWritten,
   InlineText,
@@ -35,13 +36,20 @@ type SelectProps<Value, Multiple extends boolean | undefined = false> = SelectPr
 
 function Select<Value, Multiple extends boolean | undefined = false>({
   size = "md",
+  onOpenChange,
   ...props
 }: SelectProps<Value, Multiple>) {
   return (
     <SelectSizeContext.Provider value={size}>
       {/* Trong InputGroupAddon (đơn vị cạnh số tiền): giữ tên, giá trị riêng, không lấy của ô nhập. */}
       <FieldSide auto="entry">
-        <SelectPrimitive.Root {...props} />
+        <SelectPrimitive.Root
+          {...props}
+          onOpenChange={(open, details) => {
+            if (releasedOnTrigger(details)) details.cancel()
+            else onOpenChange?.(open, details)
+          }}
+        />
       </FieldSide>
     </SelectSizeContext.Provider>
   )

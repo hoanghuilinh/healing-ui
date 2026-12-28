@@ -1,10 +1,13 @@
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Day planner: thẻ đặt theo giờ (64 mỗi giờ, cách đỉnh 4), giờ hiện tại, dải tuần đổi ngày, thẻ gần giờ không chồng.
 
 test("day planner: thẻ theo giờ và giờ hiện tại", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 })
   await page.goto("/docs/components/day-planner")
+  await ready(page)
   const planner = page.locator('[data-slot="day-planner"]').first()
   await expect(
     planner.getByRole("heading", { name: "October 2026" })

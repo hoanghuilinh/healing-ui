@@ -41,3 +41,7 @@ Claude tự duyệt theo A13. Trang so Figma và code (16 hàng, 64 mẫu): http
 ## Giữ focus (26/12/2026, Claude tự duyệt theo A13)
 
 - Hai nút tăng giảm vẽ bằng `ButtonRoot`: trình đọc màn hình đứng ở nút, bấm tới `min`, `max` thì nút khoá mà focus không rơi. Bàn phím không dừng ở hai nút này, mũi tên lên xuống trong ô làm cùng việc.
+
+## Khung nổi đóng lúc đang gõ dở (27/12/2026, Claude tự duyệt theo A13)
+
+- Đang gõ dở trong ô nằm ở Popover, Dialog, Drawer mà bấm Esc: chữ gõ dở bỏ đi, giá trị giữ nguyên, ở mọi trình duyệt. Trước đó trên Safari ô tự ghi (`leftByClosing` của `lib/field-scope`, lý do ở `docs/ui-rules.md` mục B23).

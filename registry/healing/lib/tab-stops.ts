@@ -21,6 +21,9 @@ const isStop = (el: HTMLElement) =>
   el.tabIndex >= 0 &&
   // Thẻ a không có href vẫn báo tabIndex 0 dù không nhận focus được.
   !el.matches(":disabled, a:not([href], [tabindex])") &&
+  // Phần tử canh ở hai đầu khung nổi: nhận focus là Base UI đưa focus ra ngoài và đóng khung. Safari thấy nó như một nút (không có
+  // aria-hidden) để VoiceOver đi tới được.
+  !el.matches("[data-base-ui-focus-guard]") &&
   !el.closest("[inert], [aria-hidden=true]") &&
   isShown(el)
 
@@ -115,21 +118,42 @@ function pressOf(button: HTMLElement) {
   return { path: location.pathname, before: near < 0 ? [] : before.slice(near) }
 }
 
-let ring = false
+let typed = false
 
 /**
- * Viền focus có đang hiện lúc nút bị gỡ không. Nhớ cho hết lần vẽ đó: hộp thoại xác nhận và dòng đã mở nó mất cùng lúc thì React gỡ
- * hộp thoại trước, tới lượt nút của dòng là focus đã rơi về trang.
+ * Vừa gõ phím trên một nút, và từ đó chưa dùng chuột hay chạm. Firefox không hiện viền focus khi gõ phím trên nút vừa bấm bằng
+ * chuột, nên chỉ hỏi :focus-visible thì không biết người dùng đã sang bàn phím.
  */
-function ringShown() {
-  if (!ring && document.activeElement?.matches(":focus-visible")) {
-    ring = true
+function noteKey() {
+  if (typed) return
+  typed = true
+  const forget = () => {
+    typed = false
+  }
+  addEventListener("pointerdown", forget, { capture: true, once: true })
+}
+
+/** Người dùng đang dùng bàn phím. */
+const onKeyboard = () =>
+  typed || !!document.activeElement?.matches(":focus-visible")
+
+let byKey = false
+
+/**
+ * Nút bị gỡ trong lúc người dùng đang dùng bàn phím. Nhớ cho hết lần vẽ đó: hộp thoại xác nhận và dòng đã mở nó mất cùng lúc thì
+ * React gỡ hộp thoại trước, tới lượt nút của dòng là focus đã rơi về trang.
+ */
+function goneByKey() {
+  if (!byKey && onKeyboard()) {
+    byKey = true
     queueMicrotask(() => {
-      ring = false
+      byKey = false
     })
   }
-  return ring
+  return byKey
 }
+
+const DIALOG = "[role=dialog], [role=alertdialog]"
 
 /** Nút vừa bấm sắp bị gỡ hay vừa bị ẩn: đưa focus sang điểm dừng gần nhất. */
 async function passFocusOn(
@@ -147,9 +171,7 @@ async function passFocusOn(
   if (isShown(button) || location.pathname !== path) return
   const active = document.activeElement
   // Nút nằm trong khung nổi thì Base UI đưa focus về chính khung.
-  const onFrame = frames.some(
-    (el) => el === active && el.matches("[role=dialog], [role=alertdialog]")
-  )
+  const onFrame = frames.some((el) => el === active && el.matches(DIALOG))
   // Focus đã có chỗ khác: nơi dùng tự đưa tới. Còn ở nút vừa bị ẩn là trình duyệt chưa kịp bỏ.
   if (active !== button && !onFrame && !focusIsFree()) return
 
@@ -162,7 +184,14 @@ async function passFocusOn(
   const target = frames
     .map((box) => near.find((el) => el && box.contains(el)))
     .find(Boolean)
-  if (!target) return
+  if (!target) {
+    // Khung nổi hết nút để đứng: đứng ở chính khung. Chrome thì Base UI tự làm việc này; Firefox và Safari không báo blur khi phần
+    // tử đang focus bị gỡ nên Base UI không biết.
+    const popup = frames.find((el) => el.isConnected && el.matches(DIALOG))
+    if (popup instanceof HTMLElement && !popup.matches("[data-closed]"))
+      popup.focus({ preventScroll: true })
+    return
+  }
 
   // Enter còn đang giữ sẽ lặp lại ở phần tử vừa nhận focus (xoá luôn dòng kế tiếp): bỏ qua cho tới khi nhả phím.
   const guard = (event: KeyboardEvent) => {
@@ -193,8 +222,8 @@ function attach<T>(ref: React.Ref<T> | undefined, node: T) {
  * - `here`: đang đứng ở nút. Bị khoá lúc này thì nút dùng aria-disabled, focus đi chỗ khác mới khoá hẳn.
  * - Bấm mà nút biến mất hay bị ẩn, kể cả bấm trong menu, hộp thoại mở từ nút: focus sang điểm dừng gần nhất đang nhìn thấy.
  *
- * Chỉ làm khi viền focus đang hiện (:focus-visible), tức là người dùng đang dùng bàn phím. Bấm chuột, chạm thì để yên như
- * trình duyệt. Nơi dùng tự chuyển focus thì giữ chỗ nơi dùng chọn.
+ * Chỉ làm khi người dùng đang dùng bàn phím: viền focus đang hiện (:focus-visible), hay vừa gõ phím trên một nút. Bấm chuột, chạm
+ * thì để yên như trình duyệt. Nơi dùng tự chuyển focus thì giữ chỗ nơi dùng chọn.
  */
 export function useKeepFocus<T extends HTMLElement>(
   ref: React.Ref<T> | undefined
@@ -211,8 +240,9 @@ export function useKeepFocus<T extends HTMLElement>(
       const press = (event: Event) => {
         // Tab chỉ đi qua nút, không phải bấm nút.
         if ((event as KeyboardEvent).key === "Tab") return
-        // Focus tới bằng chuột rồi mới gõ phím: viền hiện từ phím đầu tiên.
-        arrive()
+        // Focus tới bằng chuột rồi mới gõ phím: tính là bàn phím từ phím đầu tiên.
+        if (event.type === "keydown") noteKey()
+        setHere(document.activeElement === button && onKeyboard())
         // Lần bấm nào cũng ghi lại, kể cả khi focus không ở nút (Enter trong ô nhập bấm nút gửi, form gửi xong thì biến mất) hay
         // bấm bằng chuột (mở hộp thoại bằng chuột rồi xác nhận bằng phím).
         pressed.current = pressOf(button)
@@ -242,7 +272,7 @@ export function useKeepFocus<T extends HTMLElement>(
         button.removeEventListener("keydown", press)
         button.removeEventListener("click", press)
         button.removeEventListener("blur", leave)
-        if (ringShown() && pressed.current)
+        if (goneByKey() && pressed.current)
           void passFocusOn(button, pressed.current)
       }
     },

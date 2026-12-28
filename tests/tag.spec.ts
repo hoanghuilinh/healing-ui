@@ -1,5 +1,8 @@
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
+import { standOn } from "./stand-on"
+
 // Tag (docs/mapping/tag.md): cao, bo, padding theo size Figma; nút X có tên, xoá chuyển focus; nhóm là list.
 
 const PAGE = "/docs/components/tag"
@@ -7,7 +10,7 @@ const section = (page: import("@playwright/test").Page, id: string) => page.loca
 
 test("tag: đo theo Figma", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const m = await section(page, "size")
     .locator("[data-slot=tag]")
     .evaluateAll((els) =>
@@ -30,11 +33,11 @@ test("tag: đo theo Figma", async ({ page }) => {
 
 test("tag: xoá, focus, nhóm", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const group = section(page, "removable").getByRole("list", { name: "Kỹ năng đã chọn" })
   await expect(group.getByRole("listitem")).toHaveCount(6)
   const figma = group.getByRole("button", { name: "Remove Figma" })
-  await figma.focus()
+  await standOn(figma)
   await page.keyboard.press("Delete")
   await expect(group.getByRole("listitem")).toHaveCount(5)
   // Focus sang thẻ kế tiếp (Hệ thống thiết kế).
@@ -47,7 +50,7 @@ test("tag: xoá, focus, nhóm", async ({ page }) => {
 
 test("tag: icon cảnh báo invalid 12 ở sm, md, 16 ở lg", async ({ page }) => {
   await page.goto("/review/tag")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const sizes = await page
     .locator("#states [data-invalid] svg")
     .evaluateAll((els) => els.filter((e) => !e.closest("button")).map((e) => Math.round(e.getBoundingClientRect().width)))

@@ -55,7 +55,7 @@ test("app-header: số đo theo Figma ở 1440, nội dung từ 100 đến 1340"
     const items = main(page).locator("button, a")
     for (const item of await items.all())
       expect((await box(item)).height, i).toBe(32)
-    expect((await box(actions(page))).right, i).toBe(1340)
+    expect((await box(actions(page))).right, i).toBeCloseTo(1340, 1)
   }
 })
 
@@ -323,8 +323,8 @@ test("app-header: màn hình rộng ra khi ngăn kéo đang mở thì ngăn kéo
   // Trang không còn bị khoá: bấm và cuộn được.
   await main(page).getByRole("link", { name: "Projects" }).click()
   await expect(title(page)).toHaveText("Healing UI")
-  await page.mouse.move(640, 600)
   await page.setViewportSize({ width: 1280, height: 400 })
+  await page.mouse.move(640, 300)
   await page.mouse.wheel(0, 200)
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0)
 })

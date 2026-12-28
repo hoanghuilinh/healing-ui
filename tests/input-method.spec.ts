@@ -1,6 +1,6 @@
 import { expect, test, type Locator } from "@playwright/test"
 
-import { hydrated } from "./hydrated"
+import { hydrated, ready } from "./hydrated"
 
 // Gõ tiếng Nhật, tiếng Trung: Enter lần đầu là chốt chữ của bộ gõ, chưa phải gửi, lưu, thêm.
 // Safari báo phím đó bằng keyCode 229 (isComposing đã là false), nên phải xem cả hai.
@@ -34,7 +34,7 @@ test("prompt input: Enter của bộ gõ chưa gửi", async ({ page }) => {
 
 test("tag input: Enter của bộ gõ chưa thêm thẻ", async ({ page }) => {
   await page.goto("/docs/components/tag-input")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const input = page.getByRole("textbox", { name: "Nhãn", exact: true })
   const tags = page
     .locator("[data-slot=field]")
@@ -51,7 +51,7 @@ test("tag input: Enter của bộ gõ chưa thêm thẻ", async ({ page }) => {
 
 test("editable heading: Enter của bộ gõ chưa lưu", async ({ page }) => {
   await page.goto("/docs/components/editable-heading")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const title = page.getByRole("textbox", { name: "Tên task" })
   await title.click()
   await title.fill("企画書")

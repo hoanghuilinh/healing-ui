@@ -1,10 +1,12 @@
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Typeset: thẻ HTML thường nhận kiểu theo cỡ; component đặt giữa bài giữ nguyên hình; bảng rộng không làm tràn trang.
 
 test("typeset: đổi cỡ đổi tiêu đề, danh sách có dấu", async ({ page }) => {
   await page.goto("/typeset")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const article = page.getByRole("article", { name: "Bài viết mẫu" })
   const heading = article.getByRole("heading", { level: 2 })
   await expect(heading).toHaveCSS("font-size", "30px")
@@ -17,7 +19,7 @@ test("typeset: đổi cỡ đổi tiêu đề, danh sách có dấu", async ({ p
 
 test("typeset: component đặt giữa bài không nhận kiểu", async ({ page }) => {
   await page.goto("/typeset")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const read = (el: Element) => {
     const s = getComputedStyle(el)
     return [s.fontSize, s.fontWeight, s.color, s.margin, s.padding].join("|")

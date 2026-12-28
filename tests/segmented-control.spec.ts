@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test"
 
 import { background, textColor, token } from "./colors"
+import { ready } from "./hydrated"
 
 // Segmented control (docs/mapping/segmented-control.md): đo theo Figma (thanh 32 đến 44, mục tối thiểu 80, padding 2),
 // role radiogroup, mũi tên đổi lựa chọn, mục tắt bị bỏ qua, chia đều khi w-full.
@@ -10,7 +11,7 @@ const section = (page: import("@playwright/test").Page, id: string) => page.loca
 
 test("segmented control: cao theo size, mục tối thiểu 80, chọn có chữ đậm", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const groups = section(page, "size").getByRole("radiogroup")
   await expect(groups).toHaveCount(4)
   const m = await groups.evaluateAll((els) =>
@@ -34,7 +35,7 @@ test("segmented control: cao theo size, mục tối thiểu 80, chọn có chữ
 
 test("segmented control: mũi tên đổi lựa chọn, bỏ qua mục tắt, chia đều", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const group = section(page, "disabled").getByRole("radiogroup")
   await group.getByRole("radio", { name: "Ngày" }).focus()
   await page.keyboard.press("ArrowRight")
@@ -52,7 +53,7 @@ test("segmented control: mũi tên đổi lựa chọn, bỏ qua mục tắt, ch
 test("segmented control: mọi mục rộng bằng mục dài nhất, chữ không lấn vào lề", async ({ page }) => {
   for (const path of [PAGE, "/docs/language"]) {
     await page.goto(path)
-    await page.waitForLoadState("networkidle")
+    await ready(page)
     const groups = page.locator("main [data-slot=segmented-control]:not(:has([data-icon-only]))")
     expect(await groups.count()).toBeGreaterThan(0)
     const bad = await groups.evaluateAll((els) =>
@@ -86,7 +87,7 @@ for (const theme of ["light", "dark"] as const)
   test(`segmented control (${theme}): trỏ vào mục đang chọn thì vẫn là thẻ sáng, chữ giữ màu`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: theme })
     await page.goto(PAGE)
-    await page.waitForLoadState("networkidle")
+    await ready(page)
     for (const { type, id, ...want } of SELECTED) {
       const group = section(page, id).locator(`[data-slot=segmented-control][data-type=${type}]`)
       const chosen = group.getByRole("radio", { checked: true })

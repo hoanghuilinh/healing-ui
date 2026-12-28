@@ -6,6 +6,7 @@ import {
   imageFilter,
   widestGap,
 } from "../registry/healing/lib/fill"
+import { ready } from "./hydrated"
 import { openPanel } from "./open-panel"
 import { settled } from "./settled"
 
@@ -21,7 +22,7 @@ const section = (page: Page, id: string) =>
 
 async function open(page: Page, path = DOCS) {
   await page.goto(path)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
 }
 
 /** Đưa phần tử vào giữa màn (không chuyển động) rồi trả về khung của nó. */

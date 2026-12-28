@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
 import { settled } from "./settled"
 
 // App bar (docs/mapping/app-bar.md): đo theo Figma Navigation bar, Top app bar; header; tiêu đề giữa màn ở iOS.
@@ -10,7 +11,7 @@ const h = async (l: import("@playwright/test").Locator) => Math.round((await l.b
 
 test("app-bar: đo theo Figma", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const bars = section(page, "ios").locator("[data-slot=app-bar]")
   // default 56 + kẻ 1; large-title 44 + 6 + 52 + 16 = 118; inline-large 56.
   expect(await h(bars.nth(0))).toBe(57)
@@ -34,7 +35,7 @@ test("app-bar: đo theo Figma", async ({ page }) => {
 test("app-bar trong thẻ modal: đệm theo Figma, tiêu đề là tên hộp thoại, không thêm vùng banner", async ({ page }) => {
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const demo = section(page, "modal")
   const opener = demo.getByRole("button", { name: "Sự kiện mới" })
   await opener.click()
@@ -68,7 +69,7 @@ test("app-bar trong thẻ modal: đệm theo Figma, tiêu đề là tên hộp t
 
 test("app-bar: ô tìm trong phần dưới tiêu đề thẳng hàng với tiêu đề, không cộng lề hai lần", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const bar = section(page, "accessory").locator("[data-slot=app-bar]").first()
   const [frame, title, field] = await Promise.all(
     [bar, bar.locator("[data-slot=app-bar-title]"), bar.locator("[data-slot=search-bar-field]")].map(async (l) => (await l.boundingBox())!)
@@ -80,7 +81,7 @@ test("app-bar: ô tìm trong phần dưới tiêu đề thẳng hàng với tiê
 
 test("app-bar: header, nút có tên, overlay chữ trắng", async ({ page }) => {
   await page.goto(PAGE)
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const ios = section(page, "ios")
   // header trong main không phải landmark banner: kiểm thẻ.
   expect(await ios.locator("[data-slot=app-bar]").first().evaluate((e) => e.tagName)).toBe("HEADER")

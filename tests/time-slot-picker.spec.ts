@@ -1,10 +1,13 @@
 import { expect, test } from "@playwright/test"
 
+import { ready } from "./hydrated"
+
 // Time slot picker: cột ngày ở desktop (cột 160 ở 848, khe 12), một lựa chọn trên cả picker, dải tuần ở mobile.
 
 test("time slot picker: desktop cột ngày, một lựa chọn", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 })
   await page.goto("/docs/components/time-slot-picker")
+  await ready(page)
   const picker = page.locator('[data-slot="time-slot-picker"]').first()
   const groups = picker.getByRole("radiogroup")
   await expect(groups).toHaveCount(5)
@@ -30,6 +33,7 @@ test("time slot picker: desktop cột ngày, một lựa chọn", async ({ page 
 test("time slot picker: mobile dải tuần và buổi", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 900 })
   await page.goto("/docs/components/time-slot-picker")
+  await ready(page)
   const picker = page.locator('[data-slot="time-slot-picker"]').nth(1)
   const fri = picker.getByRole("button", { name: /Friday, October 9/ })
   await expect(
@@ -62,7 +66,7 @@ test("time slot picker: đặt trong cột hẹp trên màn rộng thì dùng d�
 }) => {
   await page.setViewportSize({ width: 1360, height: 900 })
   await page.goto("/review/narrow-calendar")
-  await page.waitForLoadState("networkidle")
+  await ready(page)
   const picker = page.getByRole("group", { name: "Visit" })
   await expect(picker.getByRole("radiogroup")).toHaveCount(3)
   await expect(
