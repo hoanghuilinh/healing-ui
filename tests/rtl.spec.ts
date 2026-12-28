@@ -554,7 +554,7 @@ test.describe("phím mũi tên đi theo chiều nhìn thấy", () => {
       (await right.boundingBox())!.x
     )
     await expect(async () => {
-      await left.click({ timeout: 500 })
+      if (await left.isEnabled()) await left.click({ timeout: 500 })
       await expect(left).toBeDisabled({ timeout: 300 })
     }).toPass()
     await expect(right).toBeEnabled()

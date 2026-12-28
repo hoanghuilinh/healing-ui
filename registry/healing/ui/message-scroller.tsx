@@ -424,7 +424,10 @@ function createScroller(settings: Settings) {
     // mức chỗ cũ không còn thì trình duyệt kéo xuống cuối. Cả hai lần đều tự đưa về đúng dòng đang đọc.
     const reset = wrapped() || (pulled() && !atEnd)
     if (!reset && Math.abs(moved) >= Math.abs(moved - grown)) return
-    put((reset ? placedAt : view!.scrollTop) + grown)
+    const to = (reset ? placedAt : view!.scrollTop) + grown
+    put(to)
+    // Safari bỏ phần lẻ của chỗ cuộn chứ không làm tròn: 99,999 thành 99.
+    if (to - lastTop > 0.5) put(Math.ceil(to))
     placedAt = lastTop
     // Dòng đó nay nằm ở đoạn cuối: đang thấy đáy như người tự cuộn tới.
     if (reset && !atEnd) following = atBottom()

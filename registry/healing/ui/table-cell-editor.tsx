@@ -425,6 +425,43 @@ const INPUT_EDITING: Record<TableCellInputVariant, string> = {
   shadow: "z-10 rounded-sm outline-(--color-border-primary) before:shadow-lg",
 }
 
+/**
+ * Chép, dán bằng phím khi focus đang ở một nút. Trình duyệt gửi hai sự kiện này tới nơi có chữ đang bôi đen; không bôi đen gì thì
+ * Firefox gửi tới body chứ không tới nút. Nên nghe ở document, chỉ trong lúc nút có focus.
+ */
+function useClipboard(value: string, onPaste: (text: string) => void) {
+  const latest = React.useRef({ value, onPaste })
+  React.useLayoutEffect(() => {
+    latest.current = { value, onPaste }
+  })
+  const stop = React.useRef<() => void>(undefined)
+  React.useEffect(() => () => stop.current?.(), [])
+
+  const onFocus = (focus: React.FocusEvent<HTMLElement>) => {
+    const button = focus.currentTarget
+    const handle = (event: Event) => {
+      if (event.defaultPrevented || document.activeElement !== button) return
+      const isCopy = event.type.endsWith("copy")
+      // Đang bôi đen chữ trên trang thì trình duyệt chép chữ đó.
+      if (isCopy && getSelection()?.isCollapsed === false) return
+      // Hai sự kiện before…: Safari chỉ cho chép, dán khi có nơi nhận.
+      event.preventDefault()
+      const { clipboardData } = event as ClipboardEvent
+      if (event.type === "copy")
+        clipboardData?.setData("text/plain", latest.current.value)
+      else if (event.type === "paste")
+        latest.current.onPaste(clipboardData?.getData("text/plain") ?? "")
+    }
+    stop.current?.()
+    const types = ["beforecopy", "copy", "beforepaste", "paste"]
+    for (const type of types) document.addEventListener(type, handle)
+    stop.current = () => {
+      for (const type of types) document.removeEventListener(type, handle)
+    }
+  }
+  return { onFocus, onBlur: () => stop.current?.() }
+}
+
 /** Tên cột và tên hàng của một ô, để đặt tên cho ô nhập. Tên hàng: ô rowHeader, không có thì ô đầu tiên có chữ. */
 function namesOf(cell: Cell): [column: string, row: string] {
   const text = (el: Element | undefined | null) =>
@@ -544,6 +581,14 @@ function TableCellInput({
     if (closed) trigger.current?.focus()
     return closed
   }
+
+  const clipboard = useClipboard(value, (pasted) => {
+    const text = pasted.replace(/\s+/g, " ").trim()
+    const message = check(text)
+    // Chưa hợp lệ: mở ô nhập với chữ vừa dán để sửa tiếp.
+    if (message) start("end", text, message)
+    else if (text) save(text)
+  })
 
   const shown =
     value === "" ? (
@@ -682,21 +727,7 @@ function TableCellInput({
                 start("all")
               }
             }}
-            onCopy={(event) => {
-              event.preventDefault()
-              event.clipboardData.setData("text/plain", value)
-            }}
-            onPaste={(event) => {
-              event.preventDefault()
-              const text = event.clipboardData
-                .getData("text/plain")
-                .replace(/\s+/g, " ")
-                .trim()
-              const message = check(text)
-              // Chưa hợp lệ: mở ô nhập với chữ vừa dán để sửa tiếp.
-              if (message) start("end", text, message)
-              else if (text) save(text)
-            }}
+            {...clipboard}
           >
             {shown}
           </CellButton>

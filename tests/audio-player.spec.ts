@@ -142,6 +142,18 @@ test("audio player: tua tới cuối lúc đang dừng thì đứng ở cuối d
   await pause.click()
   await seekToEnd()
 
+  // Máy bận: sự kiện pause tới sau cú tua, ở đây là không tới luôn.
+  await play.click()
+  await audio.evaluate((a) =>
+    window.addEventListener(
+      "pause",
+      (event) => event.target === a && event.stopPropagation(),
+      { capture: true, once: true }
+    )
+  )
+  await pause.click()
+  await seekToEnd()
+
   await play.click()
   await audio.evaluate((a) => void a.dispatchEvent(new Event("error")))
   await expect(pause).toBeVisible()

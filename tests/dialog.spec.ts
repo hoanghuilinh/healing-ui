@@ -66,6 +66,7 @@ test("dialog: rộng theo size, khung kính và nút X theo Figma", async ({ pag
 test("dialog: footer ngang nút ôm chữ canh phải từ 768, màn hẹp xếp dọc rộng hết (Figma Dialog footer basic, stretch)", async ({ page }) => {
   const measure = async () => {
     const dialog = page.getByRole("dialog", { name: "Đổi tên dự án" })
+    await settled(dialog)
     const footer = dialog.locator("[data-slot=dialog-footer]")
     const f = await footer.boundingBox()
     const b = await footer.getByRole("button", { name: "Lưu" }).boundingBox()
@@ -75,12 +76,10 @@ test("dialog: footer ngang nút ôm chữ canh phải từ 768, màn hẹp xếp
   await page.goto(PAGE)
   await ready(page)
   await page.locator('section[aria-labelledby="basic"]').getByRole("button", { name: "Đổi tên" }).click()
-  await page.waitForTimeout(400)
   expect(await measure()).toEqual({ right: 20, wide: false })
   await page.keyboard.press("Escape")
   await page.setViewportSize({ width: 375, height: 800 })
   await page.locator('section[aria-labelledby="basic"]').getByRole("button", { name: "Đổi tên" }).click()
-  await page.waitForTimeout(400)
   expect(await measure()).toEqual({ right: 20, wide: true })
 })
 
@@ -91,7 +90,7 @@ test("dialog: nhiều bước có nút quay lại, header inline icon cách ch�
   await ready(page)
   await page.locator('section[aria-labelledby="steps"]').getByRole("button", { name: "Mời thành viên" }).click()
   const dialog = page.getByRole("dialog", { name: "Chọn nhóm" })
-  await expect(dialog).toBeVisible()
+  await settled(dialog)
   await expect(dialog.getByRole("button", { name: "Bước trước" })).toHaveCount(0)
   const gap = await dialog.evaluate((d) => {
     const icon = d.querySelector("[data-slot=dialog-icon]")!.getBoundingClientRect()

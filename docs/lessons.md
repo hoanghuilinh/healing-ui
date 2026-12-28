@@ -695,6 +695,10 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **Firefox bản chính thức thấy điều Firefox của Playwright không báo.** Trên CI không ca kéo thanh trượt nào đỏ; mở bản của Mozilla kéo thử một lần là thấy thanh đứng lại. Lỗi chỉ hiện khi cầm đúng bản người dùng cầm.
 - **Mất focus chưa chắc là người dùng rời ô.** Khung đóng cũng làm ô mất focus. Ô nào ghi lúc mất focus thì hỏi vì sao đã mất.
 - **Test đếm phải thử xem có đếm được không.** Ca "không cuộn thừa" xanh cả khi phá mã, vì bước thử 3,7 px nhỏ hơn ngưỡng của chính nó. Phá một lần ngay sau khi viết.
-- **Một gốc chung cho nhiều ca đỏ thường nằm ở cách test bấm.** 555 chỗ chờ "mạng im" rồi bấm ngay; máy chậm thì React chưa gắn xong. Đổi hết sang một hàm chờ chung.
+- **Một gốc chung cho nhiều ca đỏ thường nằm ở cách test bấm.** Hơn 550 chỗ chờ "mạng im" rồi bấm ngay; máy chậm thì React chưa gắn xong. Đổi hết sang một hàm chờ chung.
+- **Dựng lại ca đỏ của CI bằng chính mã của bộ test trên trình duyệt thật.** Hàm giúp việc của spec chạy được trong WebKitGTK sau khi bỏ kiểu TypeScript. Nhờ vậy tách được khung chat lệch 1 px (lỗi thật) khỏi mười một ca chỉ sai ở cách viết test.
+- **Ca đỏ vì máy chậm có thể đang che một lỗi thật.** Chép, dán ở ô bảng đỏ trên Firefox cùng lúc với cả loạt ca quá giờ. Xét riêng thì ra tính năng đó chưa từng chạy trên Firefox. Đọc hết danh sách rồi hẵng gọi là chập chờn.
+- **Bộ test chạy lâu quá thì chính nó sinh ra ca đỏ.** Một ca mở lần lượt mười block thanh điều hướng thì trên Firefox của CI hết 30 giây giữa chừng. Tách mỗi block một ca, đừng nới giờ.
+- **Điều kiện chỉ có ích ở một trình duyệt thì phá thử trên chính trình duyệt đó.** Gỡ một nút đang giữ focus thì Chrome báo blur, Firefox và Safari thì không. Bỏ dòng canh việc này, Chrome vẫn xanh hết; viết thêm ca dán chữ lúc ô đang mở thì Firefox đỏ ngay.
 - **Đổi mục của registry thì chạy `pnpm registry:smoke` trước khi đẩy.** Bỏ bước này một lần (PR 467) là CI đỏ.
 - **Máy hết đĩa thì lệnh im lặng chứ không báo lỗi.** Bộ đệm của máy chủ dev lên tới 8 GB trong vài giờ.

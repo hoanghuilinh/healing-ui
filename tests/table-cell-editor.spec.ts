@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test"
 
-import { copyText } from "./clipboard"
+import { copyText, pasted } from "./clipboard"
 import { ready } from "./hydrated"
 
 // Table cell editor (docs/mapping/table-cell-editor.md): bảng là một điểm dừng Tab và đi bằng phím theo mẫu Grid của APG;
@@ -307,6 +307,47 @@ test.describe("table cell input: chép và dán", () => {
       "Chỉ nhập số, không có dấu chấm."
     )
   })
+
+  test("trang đang bôi đen chữ ở chỗ khác: dán vẫn vào ô đang đứng, chép thì chép chữ bôi đen", async ({
+    page,
+  }) => {
+    await open(page, DOCS)
+    const grid = page.getByRole("grid", { name: "Nhóm dự án" })
+    const cell = (name: string) => grid.getByRole("button", { name })
+    await copyText(page, "Đỗ Quyên")
+    const title = page.getByRole("heading", { level: 1 })
+    const mark = () =>
+      title.evaluate((el) => getSelection()!.selectAllChildren(el))
+    await mark()
+    await cell("Trần Bình").focus()
+    await page.keyboard.press("ControlOrMeta+v")
+    await expect(cell("Đỗ Quyên")).toBeFocused()
+
+    // Safari bỏ bôi đen khi focus sang chỗ khác nên bôi lại.
+    await mark()
+    await page.keyboard.press("ControlOrMeta+c")
+    expect(await pasted(page)).toBe(await title.textContent())
+    await page.evaluate(() => getSelection()!.removeAllRanges())
+    await page.keyboard.press("ControlOrMeta+c")
+    expect(await pasted(page)).toBe("Đỗ Quyên")
+  })
+
+  // Nút của ô vừa bị gỡ để thay bằng ô nhập; Firefox, Safari không báo blur lúc đó.
+  test("đang mở ô để gõ: dán vào chỗ con trỏ như ô nhập thường", async ({
+    page,
+  }) => {
+    await open(page, REVIEW)
+    await copyText(page, " thêm")
+    await cell(page, "Hàng 5").focus()
+    await page.keyboard.press("Enter")
+    const input = longGrid(page).getByRole("textbox")
+    await expect(input).toBeFocused()
+    await page.keyboard.press("End")
+    await page.keyboard.press("ControlOrMeta+v")
+    await expect(input).toHaveValue("Hàng 5 thêm")
+    await page.keyboard.press("Escape")
+    await expect(cell(page, "Hàng 5")).toBeFocused()
+  })
 })
 
 test("Esc khi đang sửa chỉ huỷ sửa, không đóng hộp thoại (ô bảng, tiêu đề, thanh kéo, ô tìm)", async ({
@@ -382,9 +423,9 @@ test("table cell editor: mũi tên không mở Select, Combobox; Enter, Alt + m�
 
   await page.keyboard.press("ArrowRight")
   await expect(skills).toBeFocused()
-  // Ô ở giữa màn hình: đủ chỗ cho hộp chọn mở xuống dưới.
+  // Ô ở đầu màn hình: đủ chỗ cho hộp chọn mở xuống dưới.
   await skills.evaluate((el) =>
-    el.scrollIntoView({ block: "center", behavior: "instant" })
+    el.scrollIntoView({ block: "start", behavior: "instant" })
   )
   await page.keyboard.press("F2")
   await page.getByRole("option", { name: "Kiểm thử" }).click()

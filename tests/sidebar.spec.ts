@@ -312,13 +312,12 @@ for (const [width, height] of [
     const account = nav.getByRole("button", { name: "Account menu" })
     expect((await boxOf(account)).y).toBeGreaterThan(frame.y + frame.height)
     await page.mouse.move(frame.x + 40, frame.y + 60)
-    await page.mouse.wheel(0, 5000)
-    await expect
-      .poll(async () => {
-        const { y, height: tall } = await boxOf(account)
-        return y + tall
-      })
-      .toBeLessThanOrEqual(frame.y + frame.height + 0.5)
+    // Trong WebKit cú lăn ngay sau khi ngăn kéo mở có lúc rơi mất (Playwright chỉ chờ một khung hình): lăn tới khi tới nơi.
+    await expect(async () => {
+      await page.mouse.wheel(0, 5000)
+      const { y, height: tall } = await boxOf(account)
+      expect(y + tall).toBeLessThanOrEqual(frame.y + frame.height + 0.5)
+    }).toPass()
     for (const target of [
       nav.getByRole("link", { name: "Healing UI", exact: true }).first(),
       nav.getByRole("button", { name: "Users" }),

@@ -62,11 +62,14 @@ async function walk(page: Page) {
   await page.keyboard.type(" and even more words")
   await box(page, "Question").fill("One\nTwo\nThree\nFour")
   await box(page, "Note").fill("Short")
+  await box(page, "Form note").fill("One\nTwo\nThree\nFour\nFive\nSix")
   await record("gõ")
 
   await page.getByRole("button", { name: "Clear reply" }).click()
   await box(page, "Question").press("Enter")
   await expect(box(page, "Question")).toHaveValue("")
+  // Sau cùng: form xoá chữ mà React không vẽ lại ô nào.
+  await page.getByRole("button", { name: "Reset form" }).click()
   await record("nơi dùng xoá chữ")
 
   await page.getByRole("button", { name: "Change width" }).click()
@@ -135,10 +138,17 @@ test("ô nhiều dòng cao như nhau ở trình duyệt có và chưa có field-
   expect(start["Heading"]).toBeGreaterThan(100)
   expect(start["Inline question"]).toBe(240)
   expect(start["Fixed note"]).toBe(200)
+  expect(start["Tall note"]).toBe(160)
+  // Chữ gợi ý dài hiện đủ dòng, kể cả đệm: 7 dòng trong Textarea, 2 dòng trong ô chat một hàng và tiêu đề.
+  expect(start["Empty note"]).toBe(7 * 20 + 24)
+  expect(start["Long hint"]).toBe(2 * 24 + 12)
+  expect(start["Empty heading"]).toBe(2 * 30 + 8)
   // 9 dòng, đệm trên dưới, viền 4 px nơi dùng đặt.
   expect(start["Bordered note"]).toBe(9 * 20 + 24 + 8)
   expect(start["Hidden note"]).toBe(0)
   expect(now["nơi dùng xoá chữ"]!["Reply"]).toBeLessThan(start["Reply"]!)
+  expect(now["gõ"]!["Form note"]).toBe(6 * 20 + 24)
+  expect(now["nơi dùng xoá chữ"]!["Form note"]).toBe(112)
   expect(now["hiện ô đang ẩn"]!["Hidden note"]).toBeGreaterThan(200)
   const narrow = now["khung hẹp lại, React không vẽ lại"]!
   expect(narrow["Empty note"]).toBeGreaterThan(start["Empty note"]!)
@@ -163,17 +173,26 @@ test("rows là số dòng tối thiểu, không thấp hơn mức của size", a
 
 test("trình duyệt cũ: kéo góc ô rồi thì giữ cỡ người dùng chọn", async ({
   page,
+  browserName,
 }) => {
   await open(page, true)
   const note = box(page, "Note")
   await note.scrollIntoViewIfNeeded()
   const from = (await note.boundingBox())!
-  await page.mouse.move(from.x + from.width - 4, from.y + from.height - 4)
-  await page.mouse.down()
-  await page.mouse.move(from.x + from.width - 4, from.y + from.height + 56, {
-    steps: 4,
-  })
-  await page.mouse.up()
+  if (browserName === "webkit") {
+    // WebKit của Playwright không kéo được góc ô: đặt thẳng chiều cao vào style, đúng việc trình duyệt làm khi kéo.
+    await note.evaluate(
+      (el, height) => (el.style.height = `${height}px`),
+      from.height + 60
+    )
+  } else {
+    await page.mouse.move(from.x + from.width - 4, from.y + from.height - 4)
+    await page.mouse.down()
+    await page.mouse.move(from.x + from.width - 4, from.y + from.height + 56, {
+      steps: 4,
+    })
+    await page.mouse.up()
+  }
   const dragged = (await note.boundingBox())!.height
   expect(dragged).toBeGreaterThan(from.height + 40)
   await note.fill("Short")

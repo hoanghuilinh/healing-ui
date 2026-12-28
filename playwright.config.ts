@@ -13,7 +13,8 @@ const LAUNCH = process.env.PW_CHROMIUM_PATH ? { executablePath: process.env.PW_C
 
 export default defineConfig({
   testDir: "tests",
-  reporter: process.env.CI ? "github" : "list",
+  // github: dòng lỗi hiện ngay trên PR. list: thời gian từng ca trong nhật ký.
+  reporter: process.env.CI ? [["github"], ["list"]] : "list",
   use: {
     baseURL: `http://localhost:${PORT}`,
     // Máy cloud của Claude có sẵn Chromium: đặt PW_CHROMIUM_PATH=/opt/pw-browsers/chromium.
@@ -53,6 +54,8 @@ export default defineConfig({
           ...shared,
           name: `${name}-pages`,
           testMatch: PAGES,
+          // Trang dài chụp hàng trăm ảnh, WebKit chụp chậm hơn Chrome: vài trang quá 30 giây mặc định.
+          timeout: 90_000,
           // Playwright chưa giả được chế độ tương phản cao trong WebKit.
           testIgnore: name === "webkit" ? specs("forced-colors") : [],
         },

@@ -134,10 +134,9 @@ test("đi lùi bằng Shift Tab: phần tử đang focus không nằm dưới th
   await page.goto("/docs/components/button")
   await hydrated(page)
   await page.getByRole("link", { name: /^Trang kế/ }).focus()
-  let checked = 0
-  for (let i = 0; i < 60; i++) {
-    await page.keyboard.press("Shift+Tab")
-    const hidden = await page.evaluate((whole) => {
+  /** Phần tử đang focus nằm dưới thanh dính thế nào. Chuỗi rỗng: đang thấy; null: đã ra khỏi nội dung trang. */
+  const hidden = () =>
+    page.evaluate((whole) => {
       const bar = document.querySelector("[data-docs-bar]")!
       const el = document.activeElement!
       if (bar.contains(el) || !el.closest("main")) return null
@@ -153,8 +152,12 @@ test("đi lùi bằng Shift Tab: phần tử đang focus không nằm dưới th
         ? ""
         : `${el.tagName} "${el.textContent.trim().slice(0, 30)}" ${top} đến ${bottom}, thanh tới ${edge}`
     }, browserName === "chromium")
-    if (hidden === null) break
-    expect(hidden).toBe("")
+  let checked = 0
+  for (let i = 0; i < 60; i++) {
+    await page.keyboard.press("Shift+Tab")
+    // Safari cuộn tới phần tử ở một lượt sau, không phải ngay trong lúc nhận phím.
+    await expect.poll(async () => (await hidden()) || "").toBe("")
+    if ((await hidden()) === null) break
     checked++
   }
   expect(checked).toBeGreaterThan(30)

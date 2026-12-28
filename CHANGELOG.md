@@ -20,6 +20,9 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
   - **Audio player** trên Firefox: tua tới cuối lúc đang dừng thì đứng ở cuối; máy không có loa vẫn có nút dừng.
   - **Input OTP** trên Firefox: dán được mã viết bằng chữ số Ả Rập, chữ số toàn khổ.
   - **Calendar**, **Date picker** trên Firefox, Safari: ngày tới bằng phím mũi tên luôn hiện trọn, không nằm dưới chân khung.
+  - **Table cell editor**: Ctrl + C, Ctrl + V ở ô đang đứng nay chạy cả trên Firefox. Ở mọi trình duyệt, trang đang bôi đen chữ ở chỗ khác thì dán vẫn vào đúng ô.
+  - **Textarea**, **Input group**, **Prompt input**, **Editable heading** trên Safari: chữ gợi ý dài hiện đủ dòng cuối. Trình duyệt cũ: chiều cao tính lại khi font tải xong và khi bấm Reset, chiều cao đặt bằng class được giữ.
+  - **Wheel picker** trên Safari: tên dài hơn cột thì cắt ở cuối, không mất phần đầu.
   - **Table** trên Firefox: chú thích canh giữa của bảng rộng không bị đẩy ra ngoài mép.
   - Bấm nút bằng chuột rồi gõ phím ngay trên nút đó: nút biến mất thì focus vẫn sang chỗ kế bên (`@healing/tab-stops`).
 - Website: trang xem từng [block](https://healing-ui.vercel.app/blocks) nhẹ hơn khoảng năm lần, trang nhóm block mở nhanh hơn trên điện thoại.

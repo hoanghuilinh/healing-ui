@@ -438,7 +438,7 @@ function Calendar(props: CalendarProps) {
     )
     day?.focus()
     // Còn thấy một phần thì Firefox và Safari không cuộn: ngày có thể nằm dưới chân của Date picker.
-    day?.scrollIntoView({ block: "nearest", inline: "nearest" })
+    day?.scrollIntoView?.({ block: "nearest", inline: "nearest" })
   })
 
   const isDisabled = (d: Date) =>

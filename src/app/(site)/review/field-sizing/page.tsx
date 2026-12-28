@@ -77,6 +77,11 @@ export default function FieldSizingReview() {
             style={{ height: 200 }}
           />
           <Textarea
+            aria-label="Tall note"
+            defaultValue={LINES(20)}
+            className="h-40"
+          />
+          <Textarea
             aria-label="Bordered note"
             rows={2}
             defaultValue={LINES(9)}
@@ -116,6 +121,24 @@ export default function FieldSizingReview() {
             <PromptInputTextarea aria-label="Inline question" />
             <PromptInputSubmit />
           </PromptInput>
+          <PromptInput layout="inline">
+            <PromptInputTextarea
+              aria-label="Long hint"
+              placeholder="A hint that takes two lines"
+            />
+            <PromptInputSubmit />
+          </PromptInput>
+          <EditableHeading
+            aria-label="Empty heading"
+            size="h3"
+            placeholder="A hint that takes two lines"
+          />
+          <form className="grid gap-md">
+            <Textarea aria-label="Form note" name="note" />
+            <Button size="sm" type="reset">
+              Reset form
+            </Button>
+          </form>
           <div hidden={!open}>
             <Textarea aria-label="Hidden note" defaultValue={LINES(9)} />
           </div>

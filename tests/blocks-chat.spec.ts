@@ -15,11 +15,13 @@ const open = async (page: Page, name: string, width = 1280, height = 900) => {
 }
 
 const expectNoViolations = async (page: Page) => {
-  // Khung còn đang hiện dần thì chữ nhạt hơn thật, axe báo nhầm độ tương phản. Vòng quay chờ chạy mãi thì không đợi.
+  // Khung còn đang hiện dần thì chữ nhạt hơn thật, axe báo nhầm độ tương phản. Vòng quay chờ chạy mãi thì không đợi. Hỏi ở đầu
+  // một khung hình, như settled().
   await expect
     .poll(() =>
-      page.evaluate(
-        () =>
+      page.evaluate(async () => {
+        await new Promise(requestAnimationFrame)
+        return (
           document.querySelectorAll("[data-starting-style]").length +
           document
             .getAnimations()
@@ -28,7 +30,8 @@ const expectNoViolations = async (page: Page) => {
                 a.playState === "running" &&
                 a.effect?.getComputedTiming().endTime !== Infinity
             ).length
-      )
+        )
+      })
     )
     .toBe(0)
   const { violations } = await new AxeBuilder({ page })

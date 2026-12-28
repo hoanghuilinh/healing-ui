@@ -236,7 +236,12 @@ function AudioPlayer({
     else el.pause()
   }
   const seek = (next: number) => {
-    if (audioRef.current) audioRef.current.currentTime = next
+    const el = audioRef.current
+    if (el) {
+      // Máy bận thì sự kiện pause tới sau cả cú tua này: hỏi thẳng xem có đang dừng không.
+      if (el.paused) ran.current = false
+      el.currentTime = next
+    }
     setTime(next)
   }
   const cycleSpeed = () => {

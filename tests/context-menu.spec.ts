@@ -18,9 +18,8 @@ test("context-menu: chuột phải mở menu tại con trỏ, dòng md cao 36, E
   const y = Math.round(box.y + 30)
   await page.mouse.click(x, y, { button: "right" })
   const menu = page.getByRole("menu")
-  await expect(menu).toBeVisible()
   // Base UI đặt menu sát điểm bấm (lệch vài px để dòng đầu nằm dưới con trỏ); chờ hết hiệu ứng mở rồi đo.
-  await page.waitForTimeout(300)
+  await settled(menu)
   const m = (await menu.boundingBox())!
   expect(Math.abs(m.x - x)).toBeLessThanOrEqual(6)
   expect(Math.abs(m.y - y)).toBeLessThanOrEqual(6)

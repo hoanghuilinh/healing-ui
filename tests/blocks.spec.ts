@@ -11,6 +11,7 @@ import { BLOCK_GROUPS, BLOCK_VIEW_PAGES, BLOCKS } from "../src/lib/blocks"
 import { allowCopy, pasted } from "./clipboard"
 import { ready } from "./hydrated"
 import { openPanel } from "./open-panel"
+import { settled } from "./settled"
 
 // Blocks: mục lục /blocks, trang nhóm /blocks/<nhóm> (khung xem: đổi bề ngang, tab Mã) và block log-in-01 ở trang riêng /view/log-in-01.
 
@@ -243,8 +244,12 @@ test("blocks: khung tải xong trước khi trang chạy mã vẫn co theo block
   })
   let run = () => {}
   const ready = new Promise<void>((resolve) => (run = resolve))
+  // Trang và khung dùng chung vài tệp mã. Trang đang chờ tệp nào thì khung trong WebKit cũng phải chờ tệp đó, nên chỉ giữ tệp riêng
+  // của trang.
+  const shared = await (await page.request.get("/view/inline-cta-01")).text()
   await page.route("**/_next/static/**/*.js", async (route) => {
-    if (route.request().frame() === page.mainFrame()) await ready
+    const own = !shared.includes(new URL(route.request().url()).pathname)
+    if (own && route.request().frame() === page.mainFrame()) await ready
     await route.continue()
   })
   await page.goto("/blocks/inline-cta", { waitUntil: "commit" })
@@ -5027,24 +5032,38 @@ test("block sign-up-17 đến 21: form mật khẩu và Steps đúng Figma, đi�
   await expect(rule).toBeVisible()
 })
 
-test("block navbar-02 đến 10: panel Resources đúng cỡ Figma, khung menu mobile mở được panel", async ({
-  page,
-}) => {
-  // [tên, cao thanh desktop, rộng và cao panel theo Figma (chưa tính viền 1)].
-  const cases: [string, number, number, number][] = [
-    ["navbar-02", 72, 640, 402],
-    ["navbar-03", 72, 768, 448],
-    ["navbar-04", 72, 640, 464],
-    ["navbar-05", 72, 800, 480],
-    ["navbar-06", 76, 800, 480],
-    ["navbar-07", 72, 336, 524],
-    ["navbar-08", 76, 336, 524],
-    ["navbar-09", 72, 640, 374],
-    ["navbar-10", 76, 640, 374],
-  ]
-  for (const [name, barH, w, h] of cases) {
+/** Màn điện thoại: menu mở ra, mục Resources trong menu mở được, trang không cuộn ngang. */
+const expectPhoneMenu = async (page: Page, name: string) => {
+  await page.setViewportSize({ width: 393, height: 812 })
+  await page.goto(`/view/${name}`)
+  await ready(page)
+  await page.getByRole("button", { name: "Menu" }).click()
+  const sub = page.getByRole("button", { name: "Resources" })
+  await sub.click()
+  await expect(sub).toHaveAttribute("aria-expanded", "true")
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    393
+  )
+}
+
+// [tên, cao thanh desktop, rộng và cao panel theo Figma (chưa tính viền 1)].
+for (const [name, barH, w, h] of [
+  ["navbar-02", 72, 640, 402],
+  ["navbar-03", 72, 768, 448],
+  ["navbar-04", 72, 640, 464],
+  ["navbar-05", 72, 800, 480],
+  ["navbar-06", 76, 800, 480],
+  ["navbar-07", 72, 336, 524],
+  ["navbar-08", 76, 336, 524],
+  ["navbar-09", 72, 640, 374],
+  ["navbar-10", 76, 640, 374],
+] as const)
+  test(`block ${name}: panel Resources đúng cỡ Figma, khung menu mobile mở được panel`, async ({
+    page,
+  }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto(`/view/${name}`)
+    await ready(page)
     const header = page.locator("header").first()
     expect([name, Math.round((await header.boundingBox())!.height)]).toEqual([
       name,
@@ -5054,8 +5073,7 @@ test("block navbar-02 đến 10: panel Resources đúng cỡ Figma, khung menu m
     await trigger.click()
     await expect(trigger).toHaveAttribute("aria-expanded", "true")
     const popup = page.locator("[data-slot=navigation-menu-popup]")
-    await expect(popup).toBeVisible()
-    await page.waitForTimeout(400)
+    await settled(popup)
     const box = (await popup.boundingBox())!
     expect([
       name,
@@ -5069,44 +5087,38 @@ test("block navbar-02 đến 10: panel Resources đúng cỡ Figma, khung menu m
     )
     await page.keyboard.press("Escape")
     await expect(popup).toBeHidden()
-    await page.setViewportSize({ width: 393, height: 812 })
-    await page.goto(`/view/${name}`)
-    await page.getByRole("button", { name: "Menu" }).click()
-    const sub = page.getByRole("button", { name: "Resources" })
-    await sub.click()
-    await expect(sub).toHaveAttribute("aria-expanded", "true")
-    expect(
-      await page.evaluate(() => document.documentElement.scrollWidth)
-    ).toBe(393)
-  }
-  // featured-card: Dismiss ẩn thẻ thông báo.
+    await expectPhoneMenu(page, name)
+  })
+
+test("block navbar-09: nút Dismiss ẩn thẻ thông báo", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto("/view/navbar-09")
+  await ready(page)
   await page.getByRole("button", { name: "Resources" }).click()
   await expect(page.getByText("We've just released an update!")).toBeVisible()
   await page.getByRole("button", { name: "Dismiss" }).click()
   await expect(page.getByText("We've just released an update!")).toHaveCount(0)
 })
 
-test("block navbar-11 đến 20: panel Resources rộng bằng màn hình, cao đúng Figma, Esc đóng và trả focus", async ({
-  page,
-}) => {
-  // [tên, cao thanh desktop, cao panel theo Figma Full-width header navigation (Menu, floating gồm khoảng cách 12)].
-  const cases: [string, number, number][] = [
-    ["navbar-11", 72, 438],
-    ["navbar-12", 72, 348],
-    ["navbar-13", 72, 388],
-    ["navbar-14", 72, 418],
-    ["navbar-15", 72, 468],
-    ["navbar-16", 76, 480],
-    ["navbar-17", 72, 348],
-    ["navbar-18", 72, 202],
-    ["navbar-19", 76, 206],
-    ["navbar-20", 76, 446],
-  ]
-  for (const [name, barH, h] of cases) {
+// [tên, cao thanh desktop, cao panel theo Figma Full-width header navigation (Menu, floating gồm khoảng cách 12)].
+for (const [name, barH, h] of [
+  ["navbar-11", 72, 438],
+  ["navbar-12", 72, 348],
+  ["navbar-13", 72, 388],
+  ["navbar-14", 72, 418],
+  ["navbar-15", 72, 468],
+  ["navbar-16", 76, 480],
+  ["navbar-17", 72, 348],
+  ["navbar-18", 72, 202],
+  ["navbar-19", 76, 206],
+  ["navbar-20", 76, 446],
+] as const)
+  test(`block ${name}: panel Resources rộng bằng màn hình, cao đúng Figma, Esc đóng và trả focus`, async ({
+    page,
+  }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto(`/view/${name}`)
+    await ready(page)
     const header = page.locator("header").first()
     expect([name, Math.round((await header.boundingBox())!.height)]).toEqual([
       name,
@@ -5116,8 +5128,7 @@ test("block navbar-11 đến 20: panel Resources rộng bằng màn hình, cao �
     await trigger.click()
     await expect(trigger).toHaveAttribute("aria-expanded", "true")
     const popup = page.locator("[data-slot=navigation-menu-popup]")
-    await expect(popup).toBeVisible()
-    await page.waitForTimeout(400)
+    await settled(popup)
     const box = (await popup.boundingBox())!
     expect([
       name,
@@ -5129,17 +5140,8 @@ test("block navbar-11 đến 20: panel Resources rộng bằng màn hình, cao �
     await page.keyboard.press("Escape")
     await expect(popup).toBeHidden()
     await expect(trigger).toBeFocused()
-    await page.setViewportSize({ width: 393, height: 812 })
-    await page.goto(`/view/${name}`)
-    await page.getByRole("button", { name: "Menu" }).click()
-    const sub = page.getByRole("button", { name: "Resources" })
-    await sub.click()
-    await expect(sub).toHaveAttribute("aria-expanded", "true")
-    expect(
-      await page.evaluate(() => document.documentElement.scrollWidth)
-    ).toBe(393)
-  }
-})
+    await expectPhoneMenu(page, name)
+  })
 
 test("block hero-02 đến 06: chiều cao và vị trí tiêu đề đúng Figma, hàng đợi tệp xoá được", async ({
   page,

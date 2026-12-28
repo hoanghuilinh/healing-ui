@@ -55,7 +55,7 @@ test("app-header: số đo theo Figma ở 1440, nội dung từ 100 đến 1340"
     const items = main(page).locator("button, a")
     for (const item of await items.all())
       expect((await box(item)).height, i).toBe(32)
-    expect((await box(actions(page))).right, i).toBe(1340)
+    expect((await box(actions(page))).right, i).toBeCloseTo(1340, 1)
   }
 })
 

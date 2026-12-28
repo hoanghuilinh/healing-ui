@@ -24,5 +24,5 @@ So ảnh Audio waveform với code: cao 34, vạch đã phát fg-brand-primary_a
 
 ## Tua tới cuối, máy không có loa (27/12/2026, Claude tự duyệt theo A13)
 
-- Đang dừng mà tua tới cuối thì đứng ở cuối. Firefox báo `ended` cả lúc đang dừng nên trước đây núm nhảy về đầu.
+- Đang dừng mà tua tới cuối thì đứng ở cuối. Firefox báo `ended` cả lúc đang dừng nên trước đây núm nhảy về đầu. Hỏi thẳng `paused` lúc tua: máy bận thì sự kiện `pause` tới sau cả cú tua.
 - Máy không có loa: Firefox báo lỗi rồi vẫn chạy tiếp, nút nay là nút dừng.

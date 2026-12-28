@@ -70,6 +70,7 @@ Giới hạn: hàng ẩn bằng display: none nằm giữa danh sách làm sai p
 
 - **Chỉ Chrome, Edge bỏ qua hàng ở xa** (`content-visibility`). Firefox và Safari chờ hàng lộ ra mới vẽ, nên lúc cuộn ngược mỗi tin dài lại đẩy chỗ đang đọc đi. Hai trình duyệt đó vẽ đủ mọi hàng, nhận ra bằng `@supports`: Firefox có `-moz-appearance`, Safari có `font: -apple-system-body` và chưa có `overflow-clip-margin` ([caniuse](https://caniuse.com/mdn-css_properties_overflow-clip-margin)). Firefox 162 hiện 200 tin nặng trong 0,33 giây, 1.000 tin trong 1,3 giây.
 - **Lăn chuột lên, bấm PageUp giữa lúc chữ đang chạy**: chờ 200 ms rồi mới đi theo tiếp. Cú cuộn êm của trình duyệt bắt đầu bằng vài px; đúng lúc đó mà kéo về cuối thì Firefox bỏ luôn cú cuộn, người đọc không rời được đoạn cuối (thử 60 lần với chữ mới mỗi 40 ms: trước 14 lần bị kéo lại, nay không lần nào).
+- **Safari bỏ phần lẻ của chỗ cuộn** chứ không làm tròn: đặt 99,999 thì thành 99. Khung chat nằm trong phần thu nhỏ (`transform: scale`) có sai số kiểu đó, nên dòng đang đọc lệch 1 px rồi nhảy về ở lần đổi sau. Nay đặt xong thì đọc lại, thiếu thì cuộn thêm tới số nguyên kế.
 - Nội dung vừa đổi chiều cao mà trình duyệt báo cuộn trước khi khung đo lại (gặp trên Firefox): về đúng nơi đang nhắm rồi mới tính tin nào đã thấy, nếu không tin chưa đọc thành đã đọc.
 
 ## Hội thoại dài (27/12/2026, Claude tự duyệt theo A13)

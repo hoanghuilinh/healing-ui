@@ -2,6 +2,7 @@
 // Mỗi dòng: cách viết shadcn, cách viết Healing UI, ghi chú (lý do khác, hoặc component thay thế).
 // Dữ liệu từng component để ở src/lib/shadcn-map.ts để trang docs và trang duyệt dùng chung.
 
+import { Fragment } from "react"
 import ArrowRightIcon from "@healing-icons/react/outline/arrow-right"
 
 import { StackedTable } from "@/components/DocSection"
@@ -15,6 +16,15 @@ const COLUMNS = [
   },
   { head: "Ghi chú", className: "text-secondary" },
 ]
+
+/** Hai thẻ viết liền nhau thì được xuống dòng ở giữa: Firefox không tự ngắt ở đó, màn hẹp là bẻ đôi tên thẻ. */
+const breakable = (code: string) =>
+  code.split(/(?<=>)(?=<)/).map((tag, i) => (
+    <Fragment key={i}>
+      {i > 0 && <wbr />}
+      {tag}
+    </Fragment>
+  ))
 
 export function ShadcnMap({
   caption,
@@ -30,14 +40,14 @@ export function ShadcnMap({
       // Nhiều dòng cùng ghi "(không có)" ở cột shadcn: khoá phải kèm cột Healing UI.
       rows={rows.map(([from, to, note]) => [
         `${from} ${to}`,
-        from,
+        breakable(from),
         <>
           {/* Màn hẹp: hai cách viết nằm trên dưới, mũi tên nói dòng nào là của Healing UI. */}
           <ArrowRightIcon
             aria-hidden="true"
             className="mt-0.5 size-4 shrink-0 text-tertiary tablet:hidden"
           />
-          <span className="min-w-0">{to}</span>
+          <span className="min-w-0">{breakable(to)}</span>
         </>,
         note,
       ])}

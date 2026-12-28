@@ -43,24 +43,21 @@ for (const engine of ["Chrome", "Safari"]) {
     })
 
     for (const name of ["Popover", "Dialog", "Drawer"])
-      test(`${name}: gõ dở rồi bấm Esc thì khung đóng, không ô nào ghi thêm; mở lại vẫn là giá trị cũ`, async ({
-        page,
-      }) => {
-        for (const [label, typed, saved] of FIELDS) {
+      for (const [label, typed, saved] of FIELDS)
+        test(`${name}, ô ${label}: gõ dở rồi bấm Esc thì khung đóng, ô không ghi thêm; mở lại vẫn là giá trị cũ`, async ({
+          page,
+        }) => {
           const popup = await open(page, name)
           const field = textbox(popup, label)
           await field.fill(typed)
           const before = await writes(page, name)
           await page.keyboard.press("Escape")
-          await expect(popup, label).toHaveCount(0)
-          expect(await writes(page, name), label).toBe(before)
+          await expect(popup).toHaveCount(0)
+          expect(await writes(page, name)).toBe(before)
 
           await open(page, name)
-          await expect(field, label).toHaveValue(saved)
-          await page.keyboard.press("Escape")
-          await expect(popup).toHaveCount(0)
-        }
-      })
+          await expect(field).toHaveValue(saved)
+        })
 
     test("rời ô như thường (phím Tab) thì ô vẫn ghi", async ({ page }) => {
       const popup = await open(page, "Dialog")

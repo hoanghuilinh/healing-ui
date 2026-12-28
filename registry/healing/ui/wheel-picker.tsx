@@ -375,7 +375,8 @@ function WheelPickerColumn({
               )}
             >
               {i === near ? (
-                <span className="max-w-full truncate [unicode-bidi:plaintext]">
+                // dir="auto" chứ không phải plaintext: cột hẹp thì Safari đặt dấu ba chấm theo dir, plaintext làm mất phần đầu chữ.
+                <span dir="auto" className="max-w-full truncate">
                   {options[i]?.label}
                 </span>
               ) : null}

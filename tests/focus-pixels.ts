@@ -160,12 +160,16 @@ const focusTarget = (page: Page, i: number) =>
     el.focus({ preventScroll: true })
     if (document.activeElement !== el || !el.matches(":focus-visible"))
       return null
-    // Còn viền mặc định của trình duyệt là component chưa có kiểu focus riêng: dự án cài về sẽ thấy viền mờ của shadcn.
-    // Ô range ẩn của Slider thì nút kéo vẽ viền thay.
+    const line = (e: Element) => getComputedStyle(e).outlineStyle
+    // Viền ở phần bên trong: nút của thanh bên hẹp chỉ viền khung icon, không viền dòng chữ dưới icon.
+    const inner =
+      line(el) === "none" && [...el.children].find((e) => line(e) === "solid")
+    const ring = inner && inner.getBoundingClientRect()
     return {
-      ownStyle:
-        getComputedStyle(el).outlineStyle !== "auto" ||
-        el.matches("[type=range]"),
+      // Còn viền mặc định của trình duyệt là component chưa có kiểu focus riêng: dự án cài về sẽ thấy viền mờ của shadcn.
+      // Ô range ẩn của Slider thì nút kéo vẽ viền thay.
+      ownStyle: line(el) !== "auto" || el.matches("[type=range]"),
+      ring: ring && { x: ring.x, y: ring.y, w: ring.width, h: ring.height },
     }
   }, i)
 
@@ -284,11 +288,10 @@ export async function weakFocus(
     if (!focused) continue
     if (!focused.ownStyle)
       weak.push(`${target.label}: không có kiểu focus riêng`)
-    const counts = await changed(page, before, await shot(), clip, target.boxes)
+    const boxes = focused.ring ? [...target.boxes, focused.ring] : target.boxes
+    const counts = await changed(page, before, await shot(), clip, boxes)
     const ratio = Math.max(
-      ...counts.map(
-        (n, k) => n / Math.max(1, visiblePerimeter(target.boxes[k]))
-      )
+      ...counts.map((n, k) => n / Math.max(1, visiblePerimeter(boxes[k])))
     )
     if (ratio < (LOWER_RATIO[target.slot] ?? MIN_RATIO))
       weak.push(`${target.label}: ${ratio.toFixed(2)}`)

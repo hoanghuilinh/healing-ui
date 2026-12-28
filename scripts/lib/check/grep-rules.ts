@@ -198,6 +198,14 @@ export const RULES: Rule[] = [
     unless: /\bonPointerDown=\{holdPointer\}/,
   },
   {
+    // Safari đặt dấu ba chấm theo dir của khung, không theo chiều mà plaintext tìm ra: tên khác chiều trang mất phần đầu. ::before không
+    // đặt được dir nên được miễn.
+    name: "Chữ một dòng có dấu ba chấm mà ghi plaintext (dùng dir=\"auto\")",
+    roots: ["registry/healing", "src"],
+    ext: /\.tsx$/,
+    pattern: /[\s"'`]truncate\b[^"'`]*\s\[unicode-bidi:plaintext\]|[\s"'`]\[unicode-bidi:plaintext\][^"'`]*\struncate\b/,
+  },
+  {
     // Mạng im chưa phải là bấm được: React gắn sự kiện sau đó một nhịp, máy chậm mà bấm sớm thì nút không trả lời.
     name: "Test chờ mạng im rồi bấm (dùng ready của tests/hydrated)",
     roots: ["tests"],

@@ -3,8 +3,9 @@ import type { Page } from "@playwright/test"
 /**
  * Chờ React nối xong vào trang rồi mới gõ chữ. Trang tải xong (networkidle) chưa chắc đã chạy: trên máy chậm, chữ gõ trước lúc
  * đó không tới được component, hay chen vào trước chữ có sẵn vì React đặt lại vùng chọn của ô nhập.
+ * Có cả body: trang chỉ có chữ và link (footer-01, header-03) không có phần nào mang data-slot.
  */
-export async function hydrated(page: Page, parts = "[data-slot]") {
+export async function hydrated(page: Page, parts = "body, [data-slot]") {
   await page.waitForFunction((parts) => {
     const all = [...document.querySelectorAll(parts)]
     return (
@@ -29,6 +30,9 @@ export async function hydrated(page: Page, parts = "[data-slot]") {
  * Chỉ chờ mạng yên thì máy chậm vẫn có lúc bấm vào trang chưa chạy.
  */
 export async function ready(page: Page) {
-  await page.waitForLoadState("networkidle")
+  // Firefox có lần không bao giờ báo mạng đã yên. Chờ 10 giây rồi đi tiếp: việc chính là React đã nối xong, xem ở dưới.
+  await page
+    .waitForLoadState("networkidle", { timeout: 10_000 })
+    .catch(() => {})
   await hydrated(page)
 }

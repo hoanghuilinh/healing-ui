@@ -127,6 +127,6 @@ test("tour Stable: mũi tên 12 xoay 45°, viền border-secondary, tâm nằm t
   expect(css.color).toBe(ref)
   const a = (await arrow.boundingBox())!
   const box = (await tour.boundingBox())!
-  // Hình vuông 12 xoay 45° có hộp bao 16.97: tâm trên mép trên khung, nhô ra 8.5.
-  expect(Math.abs(a.y + a.height / 2 - box.y)).toBeLessThanOrEqual(1)
+  // Hình vuông 12 xoay 45° có hộp bao 16.97: tâm trên mép trên khung, nhô ra 8.5. Firefox làm tròn số đo ở phần chục nghìn.
+  expect(Math.abs(a.y + a.height / 2 - box.y)).toBeLessThan(1.01)
 })

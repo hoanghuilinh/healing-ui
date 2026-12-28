@@ -2,6 +2,7 @@ import { expect, test, type Locator } from "@playwright/test"
 
 import { background, token } from "./colors"
 import { hydrated, ready } from "./hydrated"
+import { settled } from "./settled"
 
 // Combobox (docs/mapping/combobox.md): cỡ ô theo Figma, gõ để lọc, chọn bằng phím, menu cách 6 px rộng bằng ô,
 // chọn nhiều có chip xoá bằng nút X và Backspace.
@@ -33,8 +34,7 @@ test("combobox: cỡ ô, lọc, chọn bằng phím, menu dưới ô", async ({ 
   await expect(listbox.getByRole("option")).toHaveText(["Đà Nẵng", "Đà Lạt"])
   // Chờ hết hiệu ứng mở (scale 95 lên 100) rồi đo; danh sách có thể lật lên trên khi thiếu chỗ.
   const content = page.locator("[data-slot=combobox-content]")
-  await expect(content).not.toHaveAttribute("data-starting-style")
-  await page.waitForTimeout(200)
+  await settled(content)
   const group = await section(page, "basic").locator("[data-slot=combobox-input-group]").boundingBox()
   const popup = await content.boundingBox()
   const above = (await content.getAttribute("data-side")) === "top"
@@ -158,8 +158,7 @@ test("combobox trigger: cỡ như Select, bảng có ô tìm cách ô 4 px, tên
   await expect(dialog).toBeVisible()
   // Trong Field, ô tìm cũng lấy tên theo nhãn của Field; không có Field thì tên là placeholder.
   await expect(dialog.getByRole("combobox", { name: "Quốc gia" })).toBeFocused()
-  await expect(dialog).not.toHaveAttribute("data-starting-style")
-  await page.waitForTimeout(200)
+  await settled(dialog)
   const [box, popup] = [await trigger.boundingBox(), await dialog.boundingBox()]
   const above = (await dialog.getAttribute("data-side")) === "top"
   expect(Math.round(above ? box!.y - (popup!.y + popup!.height) : popup!.y - (box!.y + box!.height))).toBe(4)

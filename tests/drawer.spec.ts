@@ -20,8 +20,7 @@ test("drawer: đo theo Figma", async ({ page }) => {
   ] as const) {
     await section(page, "size").getByRole("button", { name: label }).click()
     const dlg = page.getByRole("dialog", { name: "Sửa hồ sơ" })
-    await expect(dlg).toBeVisible()
-    await page.waitForTimeout(400)
+    await settled(dlg)
     const box = (await dlg.boundingBox())!
     expect(Math.round(box.width)).toBe(width)
     expect(Math.round(box.x + box.width)).toBe(1280)
@@ -58,7 +57,7 @@ test("drawer: tên, focus, đóng", async ({ page }) => {
 
   await section(page, "side").getByRole("button", { name: "Từ dưới" }).click()
   const bottom = page.getByRole("dialog", { name: "Sửa hồ sơ" })
-  await page.waitForTimeout(400)
+  await settled(bottom)
   const vh = page.viewportSize()!.height
   const b = (await bottom.boundingBox())!
   expect(Math.round(b.y + b.height)).toBe(vh)

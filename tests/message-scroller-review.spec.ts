@@ -1380,7 +1380,11 @@ for (const early of [false, true])
       const moved = await view(frame).evaluate(
         async (el, { width, early }) => {
           const { gap } = window as unknown as Reader
-          for (let i = 0; i < 8; i++) await new Promise(requestAnimationFrame)
+          // Vừa chạy được một đoạn. Đếm vài khung hình thì máy chậm đã tới nơi rồi.
+          const start = el.scrollTop
+          while (el.scrollTop === start)
+            await new Promise(requestAnimationFrame)
+          await new Promise(requestAnimationFrame)
           // Giữa hai khung hình thì sự kiện cuộn tới trước lượt đo lại.
           if (early) await new Promise((resolve) => setTimeout(resolve))
           const [top, before] = [el.scrollTop, gap()]

@@ -136,6 +136,14 @@ const CASES: Case[] = [
     reject: ["[Thanh trượt của Base UI"],
   },
   {
+    name: "grep-rules: dấu ba chấm đi cùng plaintext; ::before thì được",
+    file: "registry/healing/ui/_selftest.tsx",
+    content:
+      'export const a = <span className="max-w-full truncate [unicode-bidi:plaintext]" />\nexport const b = <i className="before:truncate before:[unicode-bidi:plaintext]" />\nexport const c = <span className="[unicode-bidi:plaintext] min-w-0 truncate" />\n',
+    expect: ["_selftest.tsx:1  [Chữ một dòng", "_selftest.tsx:3  [Chữ một dòng"],
+    reject: ["_selftest.tsx:2  [Chữ một dòng"],
+  },
+  {
     name: "grep-rules: test chờ mạng im, test đọc bộ nhớ tạm bằng quyền của Chrome",
     file: "tests/_selftest.ts",
     content:

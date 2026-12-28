@@ -53,9 +53,10 @@ test.describe("nút bị khoá", () => {
       await expect(count).toHaveText(String(i + 1))
       await expect(el).toHaveAttribute("aria-disabled", "true")
       await expect(el).toBeFocused()
-      // Khoá rồi thì bấm nữa cũng không chạy.
+      // Khoá rồi thì bấm nữa cũng không chạy. Phím Space trên link là cuộn trang, không phải bấm.
       await page.keyboard.press("Enter")
-      await page.keyboard.press("Space")
+      if (await el.evaluate((e) => e.tagName === "BUTTON"))
+        await page.keyboard.press("Space")
       await expect(el).toBeFocused()
 
       await page.keyboard.press("Tab")

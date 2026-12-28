@@ -11,7 +11,8 @@ export const rowsStyle = (
 
 /**
  * Textarea cao theo chữ. Class `field-sizing-content` tự lo việc này; Safari trước 26.2 và Firefox trước 152 chưa có thì
- * đo bằng JavaScript. Dùng cả hai: <textarea ref={useFieldSizing(ref)} className="field-sizing-content" />.
+ * đo bằng JavaScript. Safari có rồi thì vẫn phải đo chữ gợi ý: trình duyệt này quên cộng đệm của ô, dòng cuối bị cắt.
+ * Dùng cả hai: <textarea ref={useFieldSizing(ref)} className="field-sizing-content" />.
  */
 export function useFieldSizing(
   ref: React.Ref<HTMLTextAreaElement> | undefined
@@ -22,34 +23,58 @@ export function useFieldSizing(
 
   React.useLayoutEffect(() => {
     const box = own.current
-    if (!box || CSS.supports("field-sizing", "content")) return
+    if (!box) return
+    const native = CSS.supports("field-sizing", "content")
+    // Chỉ máy dựng trang của Safari còn giữ tên có tiền tố này.
+    if (native && !CSS.supports("-webkit-backdrop-filter", "none")) return
     /** Chiều cao đã đặt. */
     let height = ""
     let width = 0
+    let live = true
     let frame = 0
     const measure = () => {
       // Đang ẩn thì chưa đo được. Chiều cao khác đi là nơi dùng đặt sẵn, hoặc người dùng vừa kéo góc ô: để nguyên.
-      if (!box.clientWidth || box.style.height !== height) return
+      if (!live || !box.clientWidth || box.style.height !== height) return
+      if (native && box.value) {
+        box.style.height = height = ""
+        return
+      }
       // Đo trên bản sao: thu ô thật lại để đo thì trang ngắn đi trong chốc lát, chỗ đang cuộn bị nhảy.
       const copy = box.cloneNode() as HTMLTextAreaElement
       copy.value = box.value || box.placeholder
+      copy.rows = 9999
       Object.assign(copy.style, {
         position: "absolute",
         visibility: "hidden",
         overflow: "hidden",
+        fieldSizing: "fixed",
         width: getComputedStyle(box).width,
-        height: "0",
+        height: "",
         minHeight: "0",
+        maxHeight: "none",
       })
       box.after(copy)
-      box.style.height = `${copy.scrollHeight + box.offsetHeight - box.clientHeight}px`
+      // Thêm dòng mà bản sao không cao lên: nơi dùng đặt chiều cao bằng class (h-40), để nguyên.
+      const isFree = copy.offsetHeight > 9999
+      copy.style.height = "0"
+      const needed = copy.scrollHeight
+      // Safari tự tính được khi chữ gợi ý ngắn hơn ô.
+      const isEnough = native && !height && needed <= box.clientHeight
+      if (isFree && !isEnough)
+        box.style.height = `${needed + box.offsetHeight - box.clientHeight}px`
       copy.remove()
       height = box.style.height
     }
     fit.current = measure
     box.addEventListener("input", measure)
+    // form.reset() (React tự gọi khi action của form chạy xong) xoá chữ sau sự kiện này và không báo gì thêm.
+    const onReset = () => requestAnimationFrame(measure)
+    document.addEventListener("reset", onReset)
     // Font tới sau thì chữ xuống dòng khác đi (chữ Việt nằm ở tệp font riêng, chỉ tải khi trang có chữ Việt).
-    document.fonts.addEventListener("loadingdone", measure)
+    // Safari không có sự kiện loadingdone, chỉ có lời hứa ready; mỗi lần có font bắt đầu tải thì lời hứa đó mới lại.
+    const onFonts = () => void document.fonts.ready.then(measure)
+    document.fonts.addEventListener("loading", onFonts)
+    onFonts()
     // Khung đổi bề rộng, hoặc vừa hiện ra.
     const watch = new ResizeObserver(() => {
       if (box.clientWidth === width) return
@@ -61,8 +86,10 @@ export function useFieldSizing(
     })
     watch.observe(box)
     return () => {
+      live = false
       box.removeEventListener("input", measure)
-      document.fonts.removeEventListener("loadingdone", measure)
+      document.removeEventListener("reset", onReset)
+      document.fonts.removeEventListener("loading", onFonts)
       cancelAnimationFrame(frame)
       watch.disconnect()
       if (box.style.height === height) box.style.height = ""

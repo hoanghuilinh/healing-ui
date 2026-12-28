@@ -294,7 +294,13 @@ Viết component:
 - **Thêm dòng ở trên rồi cuộn êm lên đầu**: vẽ xong (`flushSync`) rồi mới cuộn. Safari 27 bỏ cú cuộn đang chạy khi có dòng chen vào phía trên.
 - **Không giao chỗ đang đọc cho trình duyệt** (`overflow-anchor`): Safari trước bản 27 không có, các bản có thì chỉ giữ theo cả đoạn văn. Danh sách tự dài ra thì dùng Message scroller, hoặc `spotAt`, `topOfSpot` của `lib/reading-spot`.
 - **`content-visibility: auto` chỉ ở Chrome, Edge**: Firefox, Safari chờ hàng lộ ra mới vẽ nên chỗ đang đọc bị đẩy đi khi cuộn ngược.
+- **Chữ một dòng có dấu ba chấm** (`truncate`) mà có thể khác chiều trang: `dir="auto"` ở chính thẻ đó, không dùng `[unicode-bidi:plaintext]` (`check:rules` chặn). Safari đặt dấu ba chấm theo `dir`, nên với `plaintext` tên bị mất phần đầu.
 - **Tự phát lại sự kiện dán**: gán `clipboardData` bằng `Object.defineProperty`, Firefox bỏ qua giá trị đưa vào lúc tạo.
+- **Chép, dán khi focus ở một nút** (không phải ô gõ): nghe trên `document` lúc nút đang giữ focus, không gắn `onCopy`, `onPaste` vào nút. Firefox gửi hai sự kiện đó cho `body`; Chrome gửi cho phần chữ đang bôi đen nếu trang có chữ bôi đen. Chặn thêm `beforecopy`, `beforepaste`, nếu không Safari để mờ lệnh Copy, Paste. Người dùng đang bôi đen chữ thì lần chép là của chữ đó. Mẫu: `useClipboard` trong `ui/table-cell-editor.tsx`.
+- **Ô cao theo chữ** (`field-sizing: content`) mà có chữ gợi ý dài: gọi `useFieldSizing(ref)` của `lib/field-sizing` cả khi trình duyệt đã có `field-sizing`. WebKit tính chiều cao của chữ gợi ý mà quên lề của ô, nên dòng gợi ý cuối bị cắt.
+- **Font tới muộn thì đo lại**: nghe `loading` của `document.fonts` rồi chờ `document.fonts.ready`. Đừng nghe `loadingdone`, WebKit không bao giờ báo.
+- **Đặt chỗ cuộn theo số tính ra** thì nhớ WebKit bỏ phần lẻ chứ không làm tròn: 99,999 thành 99. Chỗ nào lệch 1 px là thấy được (khung thu nhỏ bằng `transform`) thì đọc lại `scrollTop`, thiếu thì cuộn thêm tới số nguyên kế.
+- **Mã ngắn trong ô hẹp** (`<A><B>`): đặt `<wbr>` giữa hai thẻ. Firefox không xuống dòng ở đó, nó bẻ đôi tên thẻ.
 
 Chấp nhận, vì là cách làm của trình duyệt (đo trên trang trống cũng vậy):
 
@@ -306,5 +312,10 @@ Test:
 - Mỗi PR chạy bộ test hành vi trên ba trình duyệt: Chrome (`pnpm test:a11y`), WebKit là bộ máy của Safari (`pnpm test:webkit`), Firefox (`pnpm test:firefox`). Hai trình duyệt sau bỏ axe và năm bài quét từng trang; `.github/workflows/pages.yml` chạy phần đó bằng tay, trước khi ra bản mới hoặc sau khi nâng gói lớn.
 - Mở trang bằng `ready(page)` của `tests/hydrated` rồi mới bấm: mạng im chưa phải là React đã gắn xong. Tới nút bằng bàn phím thì dùng `standOn(el)` của `tests/stand-on`. Bộ nhớ tạm: `allowCopy`, `pasted`, `copyText` của `tests/clipboard` (dán bằng phím thật, vì Safari và Firefox không cho đọc thẳng).
 - Ca cần thứ chỉ Chrome có (giả ngón tay, bộ gõ, hất chuột bằng CDP) mang nhãn `{ tag: "@chromium" }`, kèm một dòng nói vì sao. Tách phần đó ra ca riêng để phần còn lại vẫn chạy ở cả ba. Ca giả điện thoại (`isMobile`) thì đặt cỡ màn trong `test.use({ viewport })`: gọi `setViewportSize` ở đó làm Playwright treo trên Firefox.
+- Đợi khung nổi đứng yên bằng `settled(popup)` rồi mới đo, trỏ, bấm bên trong. WebKit báo chuyển động đã xong sớm hơn hình đang thấy khi máy vẽ chậm, nên hàm đó hỏi ở đầu một khung hình.
+- Bấm Space trên một link là cuộn trang, và trong lúc trang còn cuộn êm thì `focus()` không cuộn tới chỗ mới được (WebKit). Chỉ gửi Space cho nút.
+- Giữ lại tệp trên đường truyền để thử lúc đang tải: chỉ giữ tệp riêng của phần cần thử. Trong WebKit, khung nhúng cần một tệp mà trang ngoài đang chờ thì cũng chờ theo; và trình duyệt nào cũng chỉ mở sáu đường tới một máy chủ HTTP/1.1.
+- Phần tử quay mãi (Spinner) thì chỗ đứng và cỡ mỗi lần đo một khác: đừng so.
+- Vòng lặp dài qua nhiều block, nhiều ô nhập thì tách thành mỗi thứ một ca: chạy song song được, đỏ là biết ngay ở đâu.
 - Kỳ vọng chỉ khác nhau theo trình duyệt khi đã đo và nhìn hình ở trình duyệt đó. Dung sai lấy từ số đo, không đoán. Không so nguyên văn chữ CSS đọc lại từ trình duyệt: mỗi nơi in một kiểu (tên font có hoặc không có dấu nháy, `U+0-FF` hay `u+0-ff`).
 - Lỗi đã sửa thì giữ bằng test chạy được cả trong Chromium: `tests/firefox-mouse` cho chuột mang số 0, `tests/safari-engine` bật nhánh Safari của Base UI.

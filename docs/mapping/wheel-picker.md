@@ -54,3 +54,4 @@ Claude tự duyệt theo A13. Trước đây cột nhảy từng hàng; dùng tr
 ## Kéo trên Safari (27/12/2026, Claude tự duyệt theo A13)
 
 - Kéo cột không bôi đen chữ xung quanh (`holdPointer` của `lib/hold-pointer`, lý do ở `docs/ui-rules.md` mục B23).
+- Cột bị ép hẹp: giá trị đang chọn cắt ở cuối chữ, kể cả chữ khác chiều trang (`dir="auto"`). Hàng lân cận vẽ bằng `::before`, không đặt được `dir`, nên trên Safari chúng bị cắt ở đầu chữ; chỉ là hàng trang trí, chấp nhận.

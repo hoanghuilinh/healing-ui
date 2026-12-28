@@ -191,3 +191,14 @@ test("Wheel picker: giảm chuyển động thì không trượt, không trôi",
   await expect(minute).toHaveAttribute("aria-valuetext", "33")
   await still(minute)
 })
+
+test("Wheel picker: giá trị viết khác chiều trang thì dấu ba chấm đứng ở cuối chữ, không che phần đầu", async ({ page }) => {
+  await page.goto("/docs/components/wheel-picker")
+  await ready(page)
+  const period = page.getByRole("group", { name: "Time" }).getByRole("spinbutton", { name: "Period" })
+  const value = period.getByText("AM", { exact: true }).filter({ visible: true })
+  await expect(value).toHaveCSS("direction", "ltr")
+  // Dấu ba chấm đứng theo direction của khung chữ, ở mọi trình duyệt.
+  await value.evaluate((el) => (el.firstChild!.nodeValue = "قبل الظهر"))
+  await expect(period.getByText("قبل الظهر").filter({ visible: true })).toHaveCSS("direction", "rtl")
+})

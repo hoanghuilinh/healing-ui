@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test"
 
 import { ready } from "./hydrated"
+import { settled } from "./settled"
 
 // Rich text editor: số đo Figma, nối Field, định dạng, liên kết, thanh nổi, bàn phím, form, khoá.
 
@@ -102,6 +103,7 @@ test("rich text editor: liên kết chỉ nhận địa chỉ an toàn", async (
   await expect(box).toBeFocused()
   await root.getByRole("button", { name: "Edit link" }).click()
   await expect(input).toHaveValue("https://example.com/search")
+  await settled(page.getByRole("dialog", { name: "Link" }))
   await page.getByRole("button", { name: "Remove link" }).click()
   await expect(box.locator("li a")).toHaveCount(0)
 })
