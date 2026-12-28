@@ -74,3 +74,7 @@ Thanh lọc (Figma Filter bar) dùng Multi-select: ô bấm như Select, bảng 
 
 - Lựa chọn khoá như Select: chuột trỏ vào không có nền, mũi tên tới thì có.
 - Ô khoá mờ 50% một lần: thẻ của `ComboboxChips` giữ màu thường, nút X của thẻ không đổi màu khi trỏ.
+
+## Nút nhỏ, vùng bấm phủ cả thẻ (28/12/2026, Claude tự duyệt theo A13)
+
+- Như [Menu](menu.md), khi ô tìm nằm trong khung nổi (nút mở là một nút, không phải ô gõ) và Combobox có `modal`: lúc thả chuột, lớp chặn trang đã che nút. Không `modal` (mặc định) thì vốn đã đúng, chỗ thả vẫn là nút.

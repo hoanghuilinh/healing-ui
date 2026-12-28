@@ -304,6 +304,9 @@ Viết component:
 - **Mã ngắn trong ô hẹp** (`<A><B>`): đặt `<wbr>` giữa hai thẻ. Firefox không xuống dòng ở đó, nó bẻ đôi tên thẻ.
 - **Tự chạy chuyển động bằng `requestAnimationFrame`** mà người dùng chạm vào giữa chừng được: vẽ xong ngay trong khung hình (`flushSync` quanh `setState`), hoặc giữ chỗ đang đứng trong một ref và đọc từ đó. State đặt trong khung hình thì React vẽ sau vài mili giây; cú chạm rơi vào khoảng đó sẽ đọc chỗ cũ (mẫu: `glide` trong `ui/wheel-picker.tsx`).
 
+- **Vùng cuộn nằm trong trang mà hàng bên trong đổi chiều cao** (`content-visibility`, chữ đang chạy, ảnh tới muộn): đặt `[overflow-anchor:none]` ở thẻ bọc vùng cuộn. Không có thì Chrome lấy một hàng bên trong làm mốc cho cả trang rồi đẩy trang theo.
+- **Vùng bấm rộng hơn hình của nút mở** (`after:absolute after:inset-0` phủ cả thẻ): được, Menu, Select, Combobox tự hỏi chỗ thả chuột bằng `lib/hit-area`. Component mới mở khung nổi lúc nhấn chuột thì gọi `releasedOnTrigger(details)` trong `onOpenChange`.
+
 Chấp nhận, vì là cách làm của trình duyệt (đo trên trang trống cũng vậy):
 
 - WebKit: bấm chuột vào một nút rồi Shift+Tab thì focus đứng yên ở nút đó. Tới nút bằng bàn phím thì đi lại bình thường.
@@ -319,6 +322,7 @@ Test:
 - Bấm Tab xong thì đo chỗ đứng bằng `expect.poll`: WebKit cuộn tới phần tử vừa nhận focus ở một lượt sau, không phải ngay trong lúc nhận phím.
 - Đo giữa chừng một chuyển động: thêm một thẻ `<style>` kéo dài đúng chuyển động đó (chọn theo class sinh ra nó, để mất class là bài đỏ), rồi `pause()` và đặt `currentTime`. Đừng chỉ dựa vào khung hình kế: trên máy bận, một khung hình có khi dài hơn cả chuyển động 200 ms (mẫu: `slide` trong `tests/accordion.spec.ts`).
 - Kết quả chỉ đúng trong một khoảng thời gian (khung chat chờ 200 ms chẳng hạn): đo luôn cả thời gian đã mất. Muộn thì đo lại, kịp thì lấy ngay kết quả đó (mẫu: `inTime` trong `tests/message-scroller-review.spec.ts`). Đừng thử lại cho tới khi đạt: như thế lỗi hiếm lọt qua.
+- `click()` của Playwright nhấn và thả trong cùng một khoảnh khắc, người thật giữ chuột khoảng 90 ms: thứ gì hiện ra giữa hai lúc đó (khung nổi, lớp chặn trang, trang tự cuộn) thì `click()` không gặp. Bài về nút mở khung nổi thì viết đủ ba bước: `mouse.down()`, chờ khung hiện, `mouse.up()`.
 - Phím tắt viết `ControlOrMeta+…`: máy Apple dùng Cmd, và trên iPhone, iPad thì Rich text editor chỉ nghe Cmd.
 - Nút mở khung nổi khi rê chuột (Navigation menu, `openOnHover`): mở bằng phím (`press("Enter")`), hoặc chỉ rê mà không bấm. `click()` rê chuột tới trước rồi mới nhấn; nhấn sau hơn nửa giây thì Base UI hiểu là đóng, máy chậm là khung vừa mở đã mất.
 - Toast tự ẩn sau năm giây. Bài cần nhiều toast cùng đứng đó thì gọi `holdToasts(page)` của `tests/hold-toasts` trước khi mở trang.

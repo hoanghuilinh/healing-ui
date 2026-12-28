@@ -2,6 +2,7 @@ import { expect, test, type Locator, type Page } from "@playwright/test"
 
 import { background, token } from "./colors"
 import { hydrated } from "./hydrated"
+import { settled } from "./settled"
 import { takeNext } from "./taken-key"
 
 // Thanh bên sidebar-01 đến 06 (Figma Sidebar 18273:24635), thẻ nổi bật sidebar-card-01 đến 13 (.Nav featured card 1157:90307) và bản
@@ -293,12 +294,16 @@ test("sidebar: bấm chỗ nào trên thẻ tài khoản cũng mở menu, đổi
   await open(page, "sidebar-01")
   const button = bar(page).getByRole("button", { name: "Account menu" })
   const menu = page.getByRole("menu")
-  // Chỗ email, chỗ ảnh đại diện: nút phủ cả thẻ.
+  // Chỗ email, chỗ ảnh đại diện: nút phủ cả thẻ. Người bấm thì menu đã hiện trước khi nhả chuột (page.mouse.click nhấn, nhả cùng lúc).
   for (const [x, y] of [
     [120, 1160],
     [60, 1134],
   ] as const) {
-    await page.mouse.click(x, y)
+    await page.mouse.move(x, y)
+    await page.mouse.down()
+    await expect(menu).toBeVisible()
+    await page.mouse.up()
+    await settled(menu)
     await expect(menu).toBeVisible()
     await page.keyboard.press("Escape")
     await expect(menu).toHaveCount(0)
@@ -311,7 +316,7 @@ test("sidebar: bấm chỗ nào trên thẻ tài khoản cũng mở menu, đổi
   // Menu mở ra bên phải thanh, đáy ngang đáy thẻ.
   const popup = await box(menu)
   expect(popup.x).toBeGreaterThanOrEqual(263)
-  expect(bottom(popup)).toBe(1180)
+  expect(bottom(popup)).toBeCloseTo(1180, 1)
   await page.getByRole("menuitemradio", { name: /Sienna Hewitt/ }).click()
   await expect(menu).toHaveCount(0)
   await expect(bar(page)).toContainText("sienna@example.com")

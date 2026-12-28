@@ -791,6 +791,9 @@ function MessageScroller({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="message-scroller"
       className={cn(
         "group/message-scroller relative flex size-full min-h-0 flex-col overflow-hidden",
+        // Trang chứa khung không lấy một dòng tin làm mốc giữ chỗ: dòng đó đổi cao hay khung cuộn đi thì Chrome đẩy cả trang theo vài trăm px.
+        // Vùng cuộn bên trong vẫn tự giữ chỗ đọc của nó.
+        "[overflow-anchor:none]",
         className
       )}
       {...props}

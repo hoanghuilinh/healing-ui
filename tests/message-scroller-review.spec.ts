@@ -1750,7 +1750,10 @@ test.describe("chạm", { tag: "@chromium" }, () => {
   })
 })
 
-/** Bấm nút rồi ghi quãng đường còn lại, và giờ, sau khi vẽ xong từng khung hình, trong 1,4 giây. nudge: chỗ cuộn bị dời thêm ở mỗi khung hình. */
+/**
+ * Bấm nút rồi ghi quãng đường còn lại, và giờ, sau khi vẽ xong từng khung hình, trong 1,4 giây. nudge: chỗ cuộn bị dời thêm trong
+ * 120 ms đầu. Tính theo giờ: máy vẽ ít khung hình thì bảy khung đã hết quãng chạy, dời thêm lúc đó là người đọc tự cuộn đi.
+ */
 const trip = (frame: Locator, button: "Về đầu" | "Về cuối", nudge = 0) =>
   frame.evaluate(
     async (el, { button, nudge }) => {
@@ -1778,7 +1781,8 @@ const trip = (frame: Locator, button: "Về đầu" | "Về cuối", nudge = 0) 
           })
         )
         seen.push(rest())
-        if (nudge && seen.length < 8) view.scrollTop += nudge
+        if (nudge && (seen.length === 1 || performance.now() - start < 120))
+          view.scrollTop += nudge
       }
       return { from, seen, times }
     },

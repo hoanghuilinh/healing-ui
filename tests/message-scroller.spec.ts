@@ -404,6 +404,25 @@ test("Safari: chạm nút về cuối thì focus về vùng cuộn khi nút ẩn
   ).toBeFocused()
 })
 
+test("mép trên cửa sổ nằm giữa khung chat vừa hiện ra: trang đứng yên, không bị đẩy theo tin", async ({
+  page,
+}) => {
+  // Chrome giữ chỗ cho trang theo phần tử sâu nhất đang thấy, kể cả một dòng tin. Tin vừa vẽ ra thấp hơn chiều cao đoán trước thì trang bị
+  // đẩy đi 308 px dù bố cục không đổi, người đang nhấn nút trong khung thì nhả ra ở chỗ khác.
+  await page.goto(URL)
+  await ready(page)
+  const view = section(page, "unread").getByRole("region", {
+    name: "Team lunch",
+  })
+  const [from, to] = await view.evaluate(async (el) => {
+    const top = Math.round(el.getBoundingClientRect().top + scrollY + 200)
+    scrollTo({ top, behavior: "instant" })
+    for (let i = 0; i < 20; i++) await new Promise(requestAnimationFrame)
+    return [top, Math.round(scrollY)]
+  })
+  expect(to).toBe(from)
+})
+
 test("tải tin cũ hơn: hàng đang đọc đứng yên, hết tin cũ thì focus về khung", async ({
   page,
 }) => {

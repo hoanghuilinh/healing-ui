@@ -73,6 +73,13 @@ Giới hạn: hàng ẩn bằng display: none nằm giữa danh sách làm sai p
 - **Safari bỏ phần lẻ của chỗ cuộn** chứ không làm tròn: đặt 99,999 thì thành 99. Khung chat nằm trong phần thu nhỏ (`transform: scale`) có sai số kiểu đó, nên dòng đang đọc lệch 1 px rồi nhảy về ở lần đổi sau. Nay đặt xong thì đọc lại, thiếu thì cuộn thêm tới số nguyên kế.
 - Nội dung vừa đổi chiều cao mà trình duyệt báo cuộn trước khi khung đo lại (gặp trên Firefox): về đúng nơi đang nhắm rồi mới tính tin nào đã thấy, nếu không tin chưa đọc thành đã đọc.
 
+## Trang chứa khung đứng yên (28/12/2026, Claude tự duyệt theo A13)
+
+- Mép trên cửa sổ nằm giữa một khung chat thì Chrome lấy một dòng tin trong khung làm mốc giữ chỗ cho cả trang ([chuẩn scroll anchoring](https://drafts.csswg.org/css-scroll-anchoring/) không loại phần tử nằm trong vùng cuộn con). Dòng đó đổi từ chiều cao ước lượng sang chiều cao thật, hoặc khung tự cuộn, là Chrome cuộn cả trang theo dù bố cục trang không đổi.
+- Đo ở trang docs: trang bị đẩy 308 px hai khung hình sau khi khung hiện ra. Người bấm nút "2 tin mới" ngay lúc đó thì nhấn trúng nút mà thả trúng chỗ khác. Bấm "Về đầu" ở khung có tin cao: trang bị kéo ngược 100 px. Firefox 162, WebKitGTK 2.52 và 2.54 không bị (đo ở ba khung).
+- Nay thẻ ngoài của `MessageScroller` có `overflow-anchor: none`: trang chứa nó không lấy gì bên trong làm mốc nữa. Vùng cuộn bên trong tự giữ chỗ đọc như cũ, vì theo chuẩn thì vùng cuộn con không bị thuộc tính này ở phần tử ngoài tắt theo.
+- Quét 228 trang của website, mỗi vùng cuộn dọc một lần: không vùng cuộn nào khác đẩy trang.
+
 ## Hội thoại dài (27/12/2026, Claude tự duyệt theo A13)
 
 Đo trên bản production trong Chromium 158, tin nặng: tiêu đề, danh sách, liên kết, khối mã, ba nút mỗi tin.

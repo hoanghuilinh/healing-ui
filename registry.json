@@ -302,6 +302,18 @@
       ]
     },
     {
+      "name": "hit-area",
+      "type": "registry:lib",
+      "title": "Hit area",
+      "description": "Nhả chuột có còn nằm trên vùng bấm thật của nút không, kể cả vùng bấm nới rộng bằng ::after. Menu, Select, Combobox dùng để không đóng danh sách vừa mở.",
+      "files": [
+        {
+          "path": "registry/healing/lib/hit-area.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "hold-pointer",
       "type": "registry:lib",
       "title": "Hold pointer",
@@ -757,7 +769,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/inline-text",
-        "@healing/rtl"
+        "@healing/rtl",
+        "@healing/hit-area"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/menu",
       "files": [
@@ -783,7 +796,8 @@
         "@healing/inline-text",
         "@healing/field-scope",
         "@healing/labels",
-        "@healing/rtl"
+        "@healing/rtl",
+        "@healing/hit-area"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/select",
       "files": [
@@ -8463,7 +8477,8 @@
         "@healing/field-scope",
         "@healing/element",
         "@healing/rtl",
-        "@healing/digits"
+        "@healing/digits",
+        "@healing/hit-area"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/combobox",
       "files": [

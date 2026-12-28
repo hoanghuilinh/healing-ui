@@ -74,3 +74,10 @@ Claude tự duyệt theo A13. Figma Menu item 11546:537565 `showTrailing` có Sw
 ## Trang viết từ phải sang trái (27/12/2026, Claude tự duyệt theo A13)
 
 - Menu con mở về phía cuối dòng: `side` mặc định của `MenuSubContent` là `inline-end` (trước là `right`), `data-side` cũng đổi theo. Phím mở menu con là mũi tên chỉ về phía đó.
+
+## Nút nhỏ, vùng bấm phủ cả thẻ (28/12/2026, Claude tự duyệt theo A13)
+
+- Thẻ tài khoản của thanh bên: nút mở menu nhỏ ở cuối thẻ, vùng bấm phủ cả thẻ bằng `after:absolute after:inset-0`. Nhấn vào ảnh hay tên thì menu hiện rồi đóng ngay lúc thả chuột, ở cả ba trình duyệt. Đo trên thẻ rộng 248: từ mép trái tới khoảng 115 px là đóng, phần gần nút thì mở được. Chạm bằng ngón tay thì không bị (đo trong Chromium): lúc chạm, trình duyệt gửi nhấn và thả liền nhau.
+- Vì sao: Base UI mở menu lúc nhấn, rồi hỏi lúc thả chuột còn ở nút mở không; ra ngoài thì đóng (nhấn, kéo tới một mục rồi thả là cách chọn nhanh). Nó tính cỡ của `::before`, `::after` nhưng coi như luôn nằm giữa nút ([mã nguồn](https://github.com/mui/base-ui/blob/master/packages/react/src/utils/getPseudoElementBounds.ts)), nên vùng bấm lệch về một phía là tính sai.
+- Nay Menu, Select, Combobox hỏi thẳng trình duyệt dưới con trỏ có nút mở không (`releasedOnTrigger` của `lib/hit-area`), có thì giữ khung. Nhấn vào thẻ rồi kéo ra ngoài mới thả vẫn là đổi ý như cũ. Bao giờ Base UI sửa thì gỡ được.
+- Bộ test không thấy lỗi này suốt mấy tuần vì Playwright nhấn và thả trong cùng một khoảnh khắc: lúc thả thì khung chưa hiện. Người thật giữ chuột khoảng một phần mười giây.

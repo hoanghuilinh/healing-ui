@@ -42,6 +42,19 @@ const loaded = (own: Locator) =>
 
 const now = (own: Locator) =>
   own.locator("video").evaluate((video: HTMLVideoElement) => video.currentTime)
+
+/** Video đã tới giây đó và hết tua. WebKit: lần tua trước vừa xong thì currentTime lùi về chỗ ấy một nhịp rồi mới tới chỗ mới, nên hỏi lại. */
+const arrived = (own: Locator, seconds: number) =>
+  expect
+    .poll(() =>
+      own
+        .locator("video")
+        .evaluate((video: HTMLVideoElement) =>
+          video.seeking ? -1 : video.currentTime
+        )
+    )
+    .toBeCloseTo(seconds, 1)
+
 const playing = (own: Locator) =>
   own.locator("video").evaluate((video: HTMLVideoElement) => !video.paused)
 const muted = (own: Locator) =>
@@ -392,13 +405,14 @@ test("nhấn và kéo trên thanh tiến độ: hình theo đúng con trỏ, ké
   await expect(part(own, "preview-time")).toHaveText("00:0700:12")
   await page.mouse.up()
   await expect(part(own, "preview")).toHaveCount(0)
-  expect(await now(own)).toBeCloseTo(7.62, 1)
+  await arrived(own, 7.62)
+  await expect.poll(() => thumb(own)).toBeCloseTo(seek.x(7.62), 0)
   // Kéo thanh không phải bấm vào hình.
   expect(await playing(own)).toBe(false)
   // Thả rồi thì rê chuột qua thanh chỉ xem trước, không tua.
   await page.mouse.move(seek.x(2.4), seek.y)
   await expect(part(own, "preview-time")).toHaveText("00:0200:12")
-  expect(await now(own)).toBeCloseTo(7.62, 1)
+  await arrived(own, 7.62)
 })
 
 test("giữ yên trên thanh tiến độ lúc đang phát: núm đứng ở con trỏ, thả ra thì phát từ chỗ đó", async ({
@@ -965,7 +979,7 @@ test.describe("trên điện thoại", () => {
       expect(await thumb(own)).toBeCloseTo(seek.x(6.5), 0)
       await touch("touchEnd", [])
       await expect(part(own, "preview")).toHaveCount(0)
-      expect(await now(own)).toBeCloseTo(6.5, 1)
+      await arrived(own, 6.5)
       expect(await page.evaluate(() => window.scrollY)).toBe(scrolled)
     }
   )

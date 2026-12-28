@@ -5,6 +5,7 @@ import { Menu as MenuPrimitive } from "@base-ui/react/menu"
 import CheckIcon from "@healing-icons/react/outline/check"
 import ChevronRightIcon from "@healing-icons/react/outline/chevron-right"
 
+import { releasedOnTrigger } from "@/registry/healing/lib/hit-area"
 import {
   asWritten,
   InlineText,
@@ -32,10 +33,16 @@ type MenuProps = MenuPrimitive.Root.Props & {
   size?: MenuSize
 }
 
-function Menu({ size = "sm", ...props }: MenuProps) {
+function Menu({ size = "sm", onOpenChange, ...props }: MenuProps) {
   return (
     <MenuSizeContext.Provider value={size}>
-      <MenuPrimitive.Root {...props} />
+      <MenuPrimitive.Root
+        {...props}
+        onOpenChange={(open, details) => {
+          if (releasedOnTrigger(details)) details.cancel()
+          else onOpenChange?.(open, details)
+        }}
+      />
     </MenuSizeContext.Provider>
   )
 }
