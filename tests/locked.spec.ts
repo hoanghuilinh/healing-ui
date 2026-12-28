@@ -17,7 +17,8 @@ import { settled } from "./settled"
 const CONTROL =
   "button, a, input:not([type=hidden], [type=file], [aria-hidden=true]), textarea, [role=checkbox], [role=switch], [role=radio], [role=slider], [role=spinbutton], [role=option], [role^=menuitem], [contenteditable]"
 
-/** Hơn 150 cặp, mỗi cặp phải trỏ và nhấn thật: máy chậm cần quá 90 giây. */
+/** Hơn 150 cặp, mỗi cặp phải trỏ và nhấn thật: chia đều các cặp, chạy song song. Gộp cả thì trên Safari quá ba phút. */
+const PARTS = 3
 const LONG = 180_000
 
 async function open(page: Page) {
@@ -237,133 +238,150 @@ const lockSoftly = (control: Locator) =>
     return !el.matches(":disabled")
   })
 
-const cases = (page: Page) =>
-  page
+/** Tên các cặp trên trang; cho part thì chỉ những cặp của phần đó. */
+const cases = async (page: Page, part?: number) => {
+  const all = await page
     .locator("[data-locked]")
     .evaluateAll((all) =>
       all.map((el) => (el as HTMLElement).dataset.locked ?? "")
     )
+  return part === undefined
+    ? all
+    : all.filter((_, index) => index % PARTS === part)
+}
 
-test("Khoá: trông khác bản thường, trỏ hay nhấn vào không đổi gì", async ({
-  page,
-}) => {
-  test.setTimeout(LONG)
-  await open(page)
-  const wrong: string[] = []
-  let measured = 0
-  for (const name of await cases(page)) {
-    const twin = await lockedPart(page.locator(`[data-free="${name}"]`))
-    const box = await lockedPart(page.locator(`[data-locked="${name}"]`))
-    const free = await controlsOf(twin)
-    const locked = await controlsOf(box)
-    // Tree view, Slider field: không có nút nào thấy được, đo cả component.
-    if (!locked.length) {
-      free.push(twin.locator("> *").first())
-      locked.push(box.locator("> *").first())
-    }
-    expect(locked.length, name).toBe(free.length)
-    for (const line of await dimmedTwice(twin, box))
-      wrong.push(`${name}, mờ hai lần: ${line}`)
-    await box.evaluate((el) =>
-      el.scrollIntoView({ block: "center", behavior: "instant" })
-    )
-    for (const line of await inviting(box))
-      wrong.push(`${name}, con trỏ trên ${line}`)
-    for (const [i, control] of locked.slice(0, 6).entries()) {
-      if ((await dimmed(control)) === (await dimmed(free[i]!)))
-        wrong.push(`${name}, nút ${i + 1}: khoá mà trông như chưa khoá`)
-      for (const line of await poke(page, control, box))
-        wrong.push(`${name}, nút ${i + 1}, ${line}`)
-      measured++
-    }
-  }
-  expect(measured).toBeGreaterThan(120)
-  expect(wrong).toEqual([])
-})
-
-test("Khoá đúng lúc đang đứng ở nút: vẫn trông như nút khoá", async ({
-  page,
-}) => {
-  test.setTimeout(LONG)
-  await open(page)
-  const wrong: string[] = []
-  let held = 0
-  for (const name of await cases(page)) {
-    const frame = page.locator(`[data-free="${name}"]`)
-    const box = await lockedPart(frame)
-    const [control] = await controlsOf(box)
-    const [twin] = await controlsOf(
-      await lockedPart(page.locator(`[data-locked="${name}"]`))
-    )
-    if (!control || !twin) continue
-    await control.evaluate((el) =>
-      (el as HTMLElement).focus({ focusVisible: true } as FocusOptions)
-    )
-    // Còn lại đã đo ở test trên: không giữ focus thì khoá bằng disabled như bản khoá sẵn, nút trong thanh công cụ thì lúc nào cũng
-    // khoá bằng aria-disabled.
-    if (!(await twin.evaluate((el) => el.matches(":disabled")))) continue
-    const holds = () =>
-      control.evaluate(
-        (el) =>
-          el === document.activeElement &&
-          el.matches("[aria-disabled=true]:not(:disabled)")
+for (let part = 0; part < PARTS; part++) {
+  test(`Khoá: trông khác bản thường, trỏ hay nhấn vào không đổi gì (${part + 1}/${PARTS})`, async ({
+    page,
+  }) => {
+    test.setTimeout(LONG)
+    await open(page)
+    const wrong: string[] = []
+    let measured = 0
+    for (const name of await cases(page, part)) {
+      const twin = await lockedPart(page.locator(`[data-free="${name}"]`))
+      const box = await lockedPart(page.locator(`[data-locked="${name}"]`))
+      const free = await controlsOf(twin)
+      const locked = await controlsOf(box)
+      // Tree view, Slider field: không có nút nào thấy được, đo cả component.
+      if (!locked.length) {
+        free.push(twin.locator("> *").first())
+        locked.push(box.locator("> *").first())
+      }
+      expect(locked.length, name).toBe(free.length)
+      for (const line of await dimmedTwice(twin, box))
+        wrong.push(`${name}, mờ hai lần: ${line}`)
+      await box.evaluate((el) =>
+        el.scrollIntoView({ block: "center", behavior: "instant" })
       )
-    // Gửi lại tới khi React nhận được.
-    await expect
-      .poll(
-        async () => {
-          await frame.evaluate((el) => el.dispatchEvent(new Event("lock")))
-          // Bảng chọn màu khoá cả khung bằng inert, không khoá từng nút.
-          return control.evaluate((el) =>
-            Boolean(
-              el.closest(
-                ":disabled, [aria-disabled=true], [data-disabled], [inert]"
+      for (const line of await inviting(box))
+        wrong.push(`${name}, con trỏ trên ${line}`)
+      for (const [i, control] of locked.slice(0, 6).entries()) {
+        if ((await dimmed(control)) === (await dimmed(free[i]!)))
+          wrong.push(`${name}, nút ${i + 1}: khoá mà trông như chưa khoá`)
+        for (const line of await poke(page, control, box))
+          wrong.push(`${name}, nút ${i + 1}, ${line}`)
+        measured++
+      }
+    }
+    expect(measured).toBeGreaterThan(120 / PARTS)
+    expect(wrong).toEqual([])
+  })
+
+  test(`Khoá đúng lúc đang đứng ở nút: vẫn trông như nút khoá (${part + 1}/${PARTS})`, async ({
+    page,
+  }) => {
+    test.setTimeout(LONG)
+    await open(page)
+    const wrong: string[] = []
+    let held = 0
+    for (const name of await cases(page, part)) {
+      const frame = page.locator(`[data-free="${name}"]`)
+      const box = await lockedPart(frame)
+      const [control] = await controlsOf(box)
+      const [twin] = await controlsOf(
+        await lockedPart(page.locator(`[data-locked="${name}"]`))
+      )
+      if (!control || !twin) continue
+      // Khoá nút ngay dưới con trỏ thì trình duyệt giữ màu lúc trỏ tới khi chuột nhích (pointer-events: none).
+      await page.mouse.move(1, 1)
+      await control.evaluate((el) =>
+        (el as HTMLElement).focus({ focusVisible: true } as FocusOptions)
+      )
+      // Còn lại đã đo ở test trên: không giữ focus thì khoá bằng disabled như bản khoá sẵn, nút trong thanh công cụ thì lúc nào cũng
+      // khoá bằng aria-disabled.
+      if (!(await twin.evaluate((el) => el.matches(":disabled")))) continue
+      const holds = () =>
+        control.evaluate(
+          (el) =>
+            el === document.activeElement &&
+            el.matches("[aria-disabled=true]:not(:disabled)")
+        )
+      // Gửi lại tới khi React nhận được.
+      await expect
+        .poll(
+          async () => {
+            await frame.evaluate((el) => el.dispatchEvent(new Event("lock")))
+            // Bảng chọn màu khoá cả khung bằng inert, không khoá từng nút.
+            return control.evaluate((el) =>
+              Boolean(
+                el.closest(
+                  ":disabled, [aria-disabled=true], [data-disabled], [inert]"
+                )
               )
             )
-          )
-        },
-        { message: name }
+          },
+          { message: name }
+        )
+        .toBe(true)
+      if (!(await holds())) continue
+      held++
+      const differs = change(
+        await look(twin, "ink"),
+        await look(control, "ink")
       )
-      .toBe(true)
-    if (!(await holds())) continue
-    held++
-    const differs = change(await look(twin, "ink"), await look(control, "ink"))
-    // Nút đóng trên nền tối: focus thì icon rõ hẳn (Figma), nên icon của nút đang giữ focus sáng hơn.
-    if (differs && !(name === "CloseButton · nền tối" && /^svg/.test(differs)))
-      wrong.push(`${name}: khác nút khoá, ${differs}`)
-    // Không nhấn: nhiều nút khoá không nhận chuột, nhấn vào là bấm ra chỗ trống nên trình duyệt bỏ focus.
-    const { over } = await point(page, control, box)
-    if (over) wrong.push(`${name}, trỏ: ${over}`)
-    expect(await holds(), name).toBe(true)
-  }
-  expect(held).toBeGreaterThan(40)
-  expect(wrong).toEqual([])
-})
-
-test("Khoá mà Tab vẫn tới được (nút trong thanh công cụ): trông y như nút khoá thường, trỏ vào không đổi gì", async ({
-  page,
-}) => {
-  test.setTimeout(LONG)
-  await open(page)
-  const wrong: string[] = []
-  let measured = 0
-  for (const name of await cases(page)) {
-    const box = await lockedPart(page.locator(`[data-locked="${name}"]`))
-    for (const [i, control] of (await controlsOf(box)).slice(0, 6).entries()) {
-      const hard = await look(box)
-      if (!(await lockSoftly(control))) continue
-      const label = `${name}, nút ${i + 1}`
-      const differs = change(hard, await look(box))
-      if (differs) wrong.push(`${label}: khác nút khoá, ${differs}`)
-      const { over, cursor } = await point(page, control, box)
-      if (over) wrong.push(`${label}, trỏ: ${over}`)
-      if (cursor) wrong.push(`${label}, con trỏ: ${cursor}`)
-      measured++
+      // Nút đóng trên nền tối: focus thì icon rõ hẳn (Figma), nên icon của nút đang giữ focus sáng hơn.
+      if (
+        differs &&
+        !(name === "CloseButton · nền tối" && /^svg/.test(differs))
+      )
+        wrong.push(`${name}: khác nút khoá, ${differs}`)
+      // Không nhấn: nhiều nút khoá không nhận chuột, nhấn vào là bấm ra chỗ trống nên trình duyệt bỏ focus.
+      const { over } = await point(page, control, box)
+      if (over) wrong.push(`${name}, trỏ: ${over}`)
+      expect(await holds(), name).toBe(true)
     }
-  }
-  expect(measured).toBeGreaterThan(60)
-  expect(wrong).toEqual([])
-})
+    expect(held).toBeGreaterThan(40 / PARTS)
+    expect(wrong).toEqual([])
+  })
+
+  test(`Khoá mà Tab vẫn tới được (nút trong thanh công cụ): trông y như nút khoá thường, trỏ vào không đổi gì (${part + 1}/${PARTS})`, async ({
+    page,
+  }) => {
+    test.setTimeout(LONG)
+    await open(page)
+    const wrong: string[] = []
+    let measured = 0
+    for (const name of await cases(page, part)) {
+      const box = await lockedPart(page.locator(`[data-locked="${name}"]`))
+      for (const [i, control] of (await controlsOf(box))
+        .slice(0, 6)
+        .entries()) {
+        const hard = await look(box)
+        if (!(await lockSoftly(control))) continue
+        const label = `${name}, nút ${i + 1}`
+        const differs = change(hard, await look(box))
+        if (differs) wrong.push(`${label}: khác nút khoá, ${differs}`)
+        const { over, cursor } = await point(page, control, box)
+        if (over) wrong.push(`${label}, trỏ: ${over}`)
+        if (cursor) wrong.push(`${label}, con trỏ: ${cursor}`)
+        measured++
+      }
+    }
+    expect(measured).toBeGreaterThan(60 / PARTS)
+    expect(wrong).toEqual([])
+  })
+}
 
 /** Mở lần lượt từng khung nổi, đưa các cặp mục (bản thường, bản khoá) cho check rồi đóng lại. */
 async function eachPopup(

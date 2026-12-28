@@ -59,7 +59,7 @@ test("rich text editor: định dạng bằng nút, phím tắt, kiểu chữ v�
   await expect(italic).toHaveAttribute("aria-pressed", "true")
   await expect(box.locator("p em").first()).toBeVisible()
   await expect(box).toBeFocused()
-  await page.keyboard.press("Control+i")
+  await page.keyboard.press("ControlOrMeta+i")
   await expect(italic).toHaveAttribute("aria-pressed", "false")
 
   await root.getByRole("combobox", { name: "Text style" }).click()
@@ -85,10 +85,15 @@ test("rich text editor: liên kết chỉ nhận địa chỉ an toàn", async (
 }) => {
   await open(page)
   const { box, root } = editorOf(page, "Release notes")
+  // Ô soạn đứng sát đáy cửa sổ thì khung liên kết mở ra ngoài màn: bấm nút trong đó là trang cuộn, khung dời chỗ đúng lúc nhấn.
+  await root.evaluate((el) =>
+    el.scrollIntoView({ block: "center", behavior: "instant" })
+  )
   await box.locator("li").first().click({ clickCount: 3 })
   await root.getByRole("button", { name: "Insert link" }).click()
   const input = page.getByRole("textbox", { name: "Link URL" })
   await expect(input).toBeFocused()
+  await settled(page.getByRole("dialog", { name: "Link" }))
   await input.fill("javascript:alert(1)")
   await page.getByRole("button", { name: "Apply" }).click()
   await expect(
@@ -133,7 +138,8 @@ test("rich text editor: thanh nổi hiện khi bôi chọn, đi bằng bàn phí
   const bar = page.locator('[data-toolbar="floating"]').getByRole("toolbar")
   await expect(bar).toHaveCount(0)
   await box.locator("p").first().click({ clickCount: 3 })
-  await expect(bar).toBeVisible()
+  // Thanh nổi dựng lại một lần lúc vừa hiện.
+  await settled(bar)
   expect((await bar.boundingBox())!.height).toBe(44)
   await page.keyboard.press("Alt+F10")
   await expect(root.getByRole("button", { name: "Bold" })).toBeFocused()

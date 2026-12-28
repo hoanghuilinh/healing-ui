@@ -55,12 +55,12 @@ const place = (frame: Locator) =>
   )
 const left = async (frame: Locator) => (await place(frame)).left
 
-/** Chữ đang chạy: giữa hai khung hình có lúc dòng mới đã vào mà chưa vẽ, nên lấy chỗ sát đáy nhất trong vài khung hình. */
-const closest = async (frame: Locator) => {
-  const gaps: number[] = []
-  for (let i = 0; i < 6; i++) gaps.push(await left(frame))
-  return Math.min(...gaps)
-}
+/**
+ * Chữ đang chạy mà khung vẫn sát đáy. Có lúc dòng mới đã vào mà chưa vẽ, nên hỏi tới khi gặp lúc vừa vẽ xong; khung không đi theo
+ * thì mỗi lần hỏi một xa hơn.
+ */
+const follows = (frame: Locator) =>
+  expect.poll(() => left(frame), { intervals: [20] }).toBeLessThanOrEqual(1)
 
 /** Mép trên của một hàng so với đỉnh khung. */
 const rowTop = (frame: Locator, id: string) =>
@@ -399,7 +399,7 @@ for (const [name, leave] of Object.entries(LEAVE))
     const frame = await open(page)
     await press(frame, "Chạy chữ")
     await page.waitForTimeout(300)
-    expect(await closest(frame)).toBeLessThanOrEqual(1)
+    await follows(frame)
     await leave(page, frame)
     await expect(frame.locator("[data-edges]")).toHaveText("false false")
     // Cú cuộn êm của trình duyệt chạy xong rồi mới đo.
@@ -412,7 +412,7 @@ for (const [name, leave] of Object.entries(LEAVE))
     // Tự cuộn về đáy.
     await scrollTo(frame, 1e6)
     await page.waitForTimeout(400)
-    expect(await closest(frame)).toBeLessThanOrEqual(1)
+    await follows(frame)
     await press(frame, "Dừng")
   })
 

@@ -61,10 +61,12 @@ for (const [name, path, control] of [
     })
     await expect.poll(value).toBeGreaterThan(from)
     await expect(cover).toHaveAttribute("data-entered", "0")
-    const last = await value()
     await page.mouse.up()
     await page.mouse.move(box.x + box.width * 0.3, y + box.height + 60)
     await expect(cover).toHaveAttribute("data-entered", "1")
+    // Bước kéo cuối vẽ sau khi nhả vài mili giây, nên giờ mới đọc.
+    const last = await value()
+    expect(last).toBeGreaterThan(from)
     await page.mouse.move(box.x + box.width * 0.3, y, { steps: 4 })
     expect(await value()).toBe(last)
   })

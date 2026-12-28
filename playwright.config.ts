@@ -54,8 +54,8 @@ export default defineConfig({
           ...shared,
           name: `${name}-pages`,
           testMatch: PAGES,
-          // Trang dài chụp hàng trăm ảnh, WebKit chụp chậm hơn Chrome: vài trang quá 30 giây mặc định.
-          timeout: 90_000,
+          // Trang dài chụp hàng trăm ảnh, WebKit chụp chậm hơn Chrome: Color picker, Event calendar mất khoảng một phút rưỡi trên CI.
+          timeout: 180_000,
           // Playwright chưa giả được chế độ tương phản cao trong WebKit.
           testIgnore: name === "webkit" ? specs("forced-colors") : [],
         },

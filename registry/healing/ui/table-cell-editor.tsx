@@ -36,9 +36,10 @@ const LABELS = {
 
 type Cell = HTMLTableCellElement
 
+/** Phần tử canh Base UI đặt cạnh nút mở lúc menu, popover của ô đang mở: không phải một nút của ô. */
+const GUARD = "[data-base-ui-focus-guard]"
 /** Phần tử bấm được trong ô. */
-const WIDGET =
-  "a[href], button, input, select, textarea, [tabindex]:not(td, th)"
+const WIDGET = `a[href], button, input, select, textarea, [tabindex]:not(td, th, ${GUARD})`
 /** Phần tử tự dùng phím mũi tên: đang ở trong đó thì bảng không di chuyển. */
 const TYPING =
   "input:not([type=checkbox], [type=radio]), textarea, select, [contenteditable=true], [role=slider]"
@@ -132,7 +133,7 @@ function createGridFocus(table: HTMLTableElement) {
     const inside = from === last || last?.isConnected === false
     last = target
     // Trong danh sách, menu, hộp mở ra từ ô (sự kiện tới đây theo cây React): vẫn tính là đang ở ô đó.
-    if (!table.contains(target)) {
+    if (!table.contains(target) || target.matches(GUARD)) {
       focused = current()
       return
     }

@@ -291,6 +291,7 @@ Viết component:
 - **Nhấn để kéo** (thanh trượt, vùng màu, tay nắm): gọi `holdPointer(event)` của `lib/hold-pointer` trong `onPointerDown`, không tự gọi `setPointerCapture` (`check:rules` chặn). Hàm này lo hai việc. Chuột của Firefox mang `pointerId` 0, mà Base UI 1.10 coi 0 là "không có" nên không giữ con trỏ. WebKit bắt đầu bôi đen chữ từ cả phần tử có `user-select: none` ([bug 208682](https://bugs.webkit.org/show_bug.cgi?id=208682)). Không bao giờ hỏi `if (pointerId)`.
 - **Ô ghi giá trị khi mất focus** (`onBlur`, `onValueCommitted`): bỏ qua lần mất focus do khung nổi đang đóng, bằng `leftByClosing(event)` của `lib/field-scope`. Trên Safari, Base UI tự bỏ focus khỏi ô ngay lúc khung bắt đầu đóng, nên Esc từng thành "ghi".
 - **Đưa focus bằng phím tới một ô trong lưới, danh sách** thì gọi thêm `scrollIntoView({ block: "nearest", inline: "nearest" })`: Firefox, Safari không cuộn khi phần tử đã lộ một phần.
+- **Tự tìm phần tử nhận focus** thì dùng `tabStops` của `lib/tab-stops`; tự viết bộ chọn thì loại `[data-base-ui-focus-guard]`. Đó là phần tử canh Base UI đặt ở hai đầu khung nổi và cạnh nút mở: đưa focus vào là khung nổi đóng. Trên máy Apple, Safari thấy nó như một nút (không có `aria-hidden`) để VoiceOver đi tới được.
 - **Thêm dòng ở trên rồi cuộn êm lên đầu**: vẽ xong (`flushSync`) rồi mới cuộn. Safari 27 bỏ cú cuộn đang chạy khi có dòng chen vào phía trên.
 - **Không giao chỗ đang đọc cho trình duyệt** (`overflow-anchor`): Safari trước bản 27 không có, các bản có thì chỉ giữ theo cả đoạn văn. Danh sách tự dài ra thì dùng Message scroller, hoặc `spotAt`, `topOfSpot` của `lib/reading-spot`.
 - **`content-visibility: auto` chỉ ở Chrome, Edge**: Firefox, Safari chờ hàng lộ ra mới vẽ nên chỗ đang đọc bị đẩy đi khi cuộn ngược.
@@ -301,6 +302,7 @@ Viết component:
 - **Font tới muộn thì đo lại**: nghe `loading` của `document.fonts` rồi chờ `document.fonts.ready`. Đừng nghe `loadingdone`, WebKit không bao giờ báo.
 - **Đặt chỗ cuộn theo số tính ra** thì nhớ WebKit bỏ phần lẻ chứ không làm tròn: 99,999 thành 99. Chỗ nào lệch 1 px là thấy được (khung thu nhỏ bằng `transform`) thì đọc lại `scrollTop`, thiếu thì cuộn thêm tới số nguyên kế.
 - **Mã ngắn trong ô hẹp** (`<A><B>`): đặt `<wbr>` giữa hai thẻ. Firefox không xuống dòng ở đó, nó bẻ đôi tên thẻ.
+- **Tự chạy chuyển động bằng `requestAnimationFrame`** mà người dùng chạm vào giữa chừng được: vẽ xong ngay trong khung hình (`flushSync` quanh `setState`), hoặc giữ chỗ đang đứng trong một ref và đọc từ đó. State đặt trong khung hình thì React vẽ sau vài mili giây; cú chạm rơi vào khoảng đó sẽ đọc chỗ cũ (mẫu: `glide` trong `ui/wheel-picker.tsx`).
 
 Chấp nhận, vì là cách làm của trình duyệt (đo trên trang trống cũng vậy):
 
@@ -313,9 +315,13 @@ Test:
 - Mở trang bằng `ready(page)` của `tests/hydrated` rồi mới bấm: mạng im chưa phải là React đã gắn xong. Tới nút bằng bàn phím thì dùng `standOn(el)` của `tests/stand-on`. Bộ nhớ tạm: `allowCopy`, `pasted`, `copyText` của `tests/clipboard` (dán bằng phím thật, vì Safari và Firefox không cho đọc thẳng).
 - Ca cần thứ chỉ Chrome có (giả ngón tay, bộ gõ, hất chuột bằng CDP) mang nhãn `{ tag: "@chromium" }`, kèm một dòng nói vì sao. Tách phần đó ra ca riêng để phần còn lại vẫn chạy ở cả ba. Ca giả điện thoại (`isMobile`) thì đặt cỡ màn trong `test.use({ viewport })`: gọi `setViewportSize` ở đó làm Playwright treo trên Firefox.
 - Đợi khung nổi đứng yên bằng `settled(popup)` rồi mới đo, trỏ, bấm bên trong. WebKit báo chuyển động đã xong sớm hơn hình đang thấy khi máy vẽ chậm, nên hàm đó hỏi ở đầu một khung hình.
+- Phím tắt viết `ControlOrMeta+…`: người góp mã trên máy Mac bấm Cmd, và Rich text editor chỉ nghe phím đó ở máy Apple.
 - Bấm Space trên một link là cuộn trang, và trong lúc trang còn cuộn êm thì `focus()` không cuộn tới chỗ mới được (WebKit). Chỉ gửi Space cho nút.
 - Giữ lại tệp trên đường truyền để thử lúc đang tải: chỉ giữ tệp riêng của phần cần thử. Trong WebKit, khung nhúng cần một tệp mà trang ngoài đang chờ thì cũng chờ theo; và trình duyệt nào cũng chỉ mở sáu đường tới một máy chủ HTTP/1.1.
+- Vừa rê hoặc nhả chuột xong thì đo bằng `expect.poll`, đừng đo một lần: React vẽ bước kéo cuối sau khi chuột nhả vài mili giây, máy CI chậm thì lâu hơn.
+- Đọc tên nút mở trước khi mở khung nổi. Khung mở rồi thì trên máy Apple, phần tử canh của Base UI cũng mang vai trò nút, không có tên và đứng trước nút thật.
+- Khoá một nút lúc chuột đang đứng trên nó: màu lúc trỏ còn giữ cho tới khi chuột nhích (`pointer-events: none` của trình duyệt là thế). Test đưa chuột ra chỗ khác rồi mới khoá.
 - Phần tử quay mãi (Spinner) thì chỗ đứng và cỡ mỗi lần đo một khác: đừng so.
 - Vòng lặp dài qua nhiều block, nhiều ô nhập thì tách thành mỗi thứ một ca: chạy song song được, đỏ là biết ngay ở đâu.
 - Kỳ vọng chỉ khác nhau theo trình duyệt khi đã đo và nhìn hình ở trình duyệt đó. Dung sai lấy từ số đo, không đoán. Không so nguyên văn chữ CSS đọc lại từ trình duyệt: mỗi nơi in một kiểu (tên font có hoặc không có dấu nháy, `U+0-FF` hay `u+0-ff`).
-- Lỗi đã sửa thì giữ bằng test chạy được cả trong Chromium: `tests/firefox-mouse` cho chuột mang số 0, `tests/safari-engine` bật nhánh Safari của Base UI.
+- Lỗi đã sửa thì giữ bằng test chạy được cả trong Chromium: `tests/firefox-mouse` cho chuột mang số 0, `tests/safari-engine` bật nhánh Safari trên máy Mac của Base UI (WebKit ở CI chạy trên Linux nên không tự vào nhánh đó).

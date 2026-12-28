@@ -2,15 +2,8 @@
 
 Thay đổi của component phát hành qua registry `@healing` (cài bằng `npx shadcn add @healing/<tên>`). Component Stable: mọi thay đổi sau đều ghi ở đây (docs/components-plan.md F3).
 
-## 27/12/2026
+## 28/12/2026
 
-- **Message scroller** tới nơi êm và nhanh trong hội thoại dài: nút về cuối, `scrollToEnd`, `scrollToStart`, `scrollToItem` mất nhiều nhất khoảng 0,75 giây dù cách hàng nghìn tin. Trước đây khung bò chậm rồi nhảy cóc. Trang docs có thêm cách giữ hội thoại nghìn tin luôn nhẹ, và mẫu danh sách ảo cho hàng chục nghìn tin.
-- Bấm nút trên trang rất dài không còn khựng (khung chat 1.000 tin trước đây treo khoảng 0,8 giây ở lần bấm đầu). Có ở mọi nút, link, Checkbox, Switch và dòng của List: cài lại `@healing/tab-stops`.
-- Block `assistant-01`, `assistant-02`, `chat-01`, `chat-02`: gõ phím và chữ đang chạy không còn vẽ lại cả hội thoại.
-- **Icon**: mỗi icon nay được nhập từ đường dẫn riêng. Dự án Next.js 15 (webpack) build được với block và component chạy phía máy chủ (Badge, Metric…), trang không phải tải cả bộ icon, máy chủ dev mở trang nhanh hơn. Cài lại component là có. Icon bạn tự nhập cũng nên viết như vậy: xem [Installation](https://healing-ui.vercel.app/docs/installation#icons).
-- Mã cài về qua được bộ luật ESLint của create-t3-app. Trước đây chỉ cài một Button là `next build` của dự án đó dừng.
-- Trang [Installation](https://healing-ui.vercel.app/docs/installation) thêm mục [React Router](https://healing-ui.vercel.app/docs/installation#react-router) và mục [Chữ nghiêng](https://healing-ui.vercel.app/docs/installation#italic): lệnh init chỉ nạp Inter đứng, trang có trích dẫn hay nút Italic thì nạp thêm bộ nghiêng.
-- **Table**, **Bar list**, **Bullet chart**, **Chart card**, **Color swatch group** cài về gọn hơn: không còn kéo theo những component mà chúng không dùng (Bullet chart từ 20 mục kèm theo còn 6, Table từ 11 còn 6). Thêm `@healing/color-swatch`: ô màu đứng riêng. Mã đã cài vẫn chạy như cũ.
 - **Firefox và Safari**: mọi thay đổi nay được chạy thử trên cả Firefox và WebKit (bộ máy của Safari). Các lỗi tìm ra đã sửa, cài lại component là có:
   - **Message scroller**: đang đọc giữa một câu trả lời dài mà khung đổi bề rộng (xoay điện thoại, kéo Resizable) hoặc ảnh phía trên hiện ra thì dòng đang đọc đứng yên. Có ở mọi trình duyệt, kể cả Chrome. Trên Firefox: cuộn ngược không giật, lăn chuột lên lúc chữ đang chạy không bị kéo về cuối.
   - **Slider**, **Slider field**, **Image fill picker**, thanh tua của **Video player** và **Audio player** trên Firefox: kéo ngang qua khung nhúng (iframe) không đứng lại, nút nằm cạnh không sáng lên, bấm vào thanh tua thì đồng hồ vẫn chạy.
@@ -20,11 +13,22 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
   - **Audio player** trên Firefox: tua tới cuối lúc đang dừng thì đứng ở cuối; máy không có loa vẫn có nút dừng.
   - **Input OTP** trên Firefox: dán được mã viết bằng chữ số Ả Rập, chữ số toàn khổ.
   - **Calendar**, **Date picker** trên Firefox, Safari: ngày tới bằng phím mũi tên luôn hiện trọn, không nằm dưới chân khung.
-  - **Table cell editor**: Ctrl + C, Ctrl + V ở ô đang đứng nay chạy cả trên Firefox. Ở mọi trình duyệt, trang đang bôi đen chữ ở chỗ khác thì dán vẫn vào đúng ô.
+  - **Table cell editor**: Ctrl + C, Ctrl + V ở ô đang đứng nay chạy cả trên Firefox. Ở mọi trình duyệt, trang đang bôi đen chữ ở chỗ khác thì dán vẫn vào đúng ô. Ô có nhiều nút: rời menu, popover của một nút thì vẫn đứng ở nút đó, mũi tên đi tiếp đúng cột nút.
   - **Textarea**, **Input group**, **Prompt input**, **Editable heading** trên Safari: chữ gợi ý dài hiện đủ dòng cuối. Trình duyệt cũ: chiều cao tính lại khi font tải xong và khi bấm Reset, chiều cao đặt bằng class được giữ.
-  - **Wheel picker** trên Safari: tên dài hơn cột thì cắt ở cuối, không mất phần đầu.
+  - **Wheel picker**: chạm vào cột đang trôi thì cột đứng đúng chỗ đang thấy, thả ra không lùi về giá trị trước (có ở mọi trình duyệt, máy chậm mới gặp). Trên Safari: tên dài hơn cột thì cắt ở cuối, không mất phần đầu.
   - **Table** trên Firefox: chú thích canh giữa của bảng rộng không bị đẩy ra ngoài mép.
   - Bấm nút bằng chuột rồi gõ phím ngay trên nút đó: nút biến mất thì focus vẫn sang chỗ kế bên (`@healing/tab-stops`).
+  - Danh sách trong khung nổi, trên Safari: xoá tới dòng cuối bằng bàn phím thì khung vẫn mở, không tự đóng (`@healing/tab-stops`).
+
+## 27/12/2026
+
+- **Message scroller** tới nơi êm và nhanh trong hội thoại dài: nút về cuối, `scrollToEnd`, `scrollToStart`, `scrollToItem` mất nhiều nhất khoảng 0,75 giây dù cách hàng nghìn tin. Trước đây khung bò chậm rồi nhảy cóc. Trang docs có thêm cách giữ hội thoại nghìn tin luôn nhẹ, và mẫu danh sách ảo cho hàng chục nghìn tin.
+- Bấm nút trên trang rất dài không còn khựng (khung chat 1.000 tin trước đây treo khoảng 0,8 giây ở lần bấm đầu). Có ở mọi nút, link, Checkbox, Switch và dòng của List: cài lại `@healing/tab-stops`.
+- Block `assistant-01`, `assistant-02`, `chat-01`, `chat-02`: gõ phím và chữ đang chạy không còn vẽ lại cả hội thoại.
+- **Icon**: mỗi icon nay được nhập từ đường dẫn riêng. Dự án Next.js 15 (webpack) build được với block và component chạy phía máy chủ (Badge, Metric…), trang không phải tải cả bộ icon, máy chủ dev mở trang nhanh hơn. Cài lại component là có. Icon bạn tự nhập cũng nên viết như vậy: xem [Installation](https://healing-ui.vercel.app/docs/installation#icons).
+- Mã cài về qua được bộ luật ESLint của create-t3-app. Trước đây chỉ cài một Button là `next build` của dự án đó dừng.
+- Trang [Installation](https://healing-ui.vercel.app/docs/installation) thêm mục [React Router](https://healing-ui.vercel.app/docs/installation#react-router) và mục [Chữ nghiêng](https://healing-ui.vercel.app/docs/installation#italic): lệnh init chỉ nạp Inter đứng, trang có trích dẫn hay nút Italic thì nạp thêm bộ nghiêng.
+- **Table**, **Bar list**, **Bullet chart**, **Chart card**, **Color swatch group** cài về gọn hơn: không còn kéo theo những component mà chúng không dùng (Bullet chart từ 20 mục kèm theo còn 6, Table từ 11 còn 6). Thêm `@healing/color-swatch`: ô màu đứng riêng. Mã đã cài vẫn chạy như cũ.
 - Website: trang xem từng [block](https://healing-ui.vercel.app/blocks) nhẹ hơn khoảng năm lần, trang nhóm block mở nhanh hơn trên điện thoại.
 - Website: chia sẻ link một trang docs thì hiện tên và câu giới thiệu của chính trang đó.
 - Website: [trang chủ](https://healing-ui.vercel.app) mới có component bấm thử được, đổi được mười màu thương hiệu. Đọc docs trên điện thoại có nút Mục lục, nút Trên trang này, và link sang trang kế ở cuối mỗi trang.

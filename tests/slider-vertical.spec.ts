@@ -102,7 +102,7 @@ test("bấm vào rãnh, kéo chuột: núm tới đúng chỗ con trỏ", async 
     await page.mouse.move(x, y(50), { steps: 4 })
     await page.mouse.move(x, y(30), { steps: 4 })
     await page.mouse.up()
-    expect(await share(slider), name).toBeCloseTo(30, 0)
+    await expect.poll(() => share(slider), name).toBeCloseTo(30, 0)
   }
 })
 

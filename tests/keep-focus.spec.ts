@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test"
 
 import { ready } from "./hydrated"
+import { safariEngine } from "./safari-engine"
 import { standOn } from "./stand-on"
 
 // Bấm nút bằng bàn phím mà nút bị khoá hay biến mất thì trình duyệt bỏ focus: người dùng bàn phím mất chỗ đang đứng, trình đọc
@@ -533,6 +534,20 @@ test.describe("nút biến mất", () => {
 
 // Bộ test chạy trên Chrome là chính, nên giả lại hai chỗ Firefox, Safari làm khác.
 test.describe("trình duyệt khác Chrome", () => {
+  /** Xoá hết dòng của danh sách trong khung nổi: focus đứng ở chính khung, Escape đóng khung và về nút mở. */
+  async function emptyList(page: Page) {
+    await open(page)
+    await press(page, "Open list")
+    for (const name of ["one", "two", "three"]) {
+      await expect(button(page, `Remove ${name} here`)).toBeFocused()
+      await page.keyboard.press("Enter")
+      await expect(button(page, `Remove ${name} here`)).toHaveCount(0)
+    }
+    await expect(page.getByRole("dialog")).toBeFocused()
+    await page.keyboard.press("Escape")
+    await expect(button(page, "Open list")).toBeFocused()
+  }
+
   test("không hiện viền focus khi gõ phím sau lúc dùng chuột (Firefox): phím gõ ngay trên nút vẫn tính là đang dùng bàn phím", async ({
     page,
   }) => {
@@ -588,16 +603,14 @@ test.describe("trình duyệt khác Chrome", () => {
           true
         )
     })
-    await open(page)
-    await press(page, "Open list")
-    for (const name of ["one", "two", "three"]) {
-      await expect(button(page, `Remove ${name} here`)).toBeFocused()
-      await page.keyboard.press("Enter")
-      await expect(button(page, `Remove ${name} here`)).toHaveCount(0)
-    }
-    await expect(page.getByRole("dialog")).toBeFocused()
-    await page.keyboard.press("Escape")
-    await expect(button(page, "Open list")).toBeFocused()
+    await emptyList(page)
+  })
+
+  test("Safari trên máy Mac: phần tử canh ở hai đầu khung nổi không phải chỗ đứng, hết dòng thì khung vẫn mở", async ({
+    page,
+  }) => {
+    await safariEngine(page)
+    await emptyList(page)
   })
 })
 

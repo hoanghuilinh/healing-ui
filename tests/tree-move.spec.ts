@@ -338,24 +338,35 @@ test("viết từ phải sang trái: Alt cùng ← là vào, kéo sang phải l�
   page,
 }) => {
   const tree = await open(page)
-  /** Vạch đặt so với cây khi kéo E vào giữa A1 và A2; tay kéo ở cuối hàng, bên trái khi viết từ phải sang trái. */
-  const line = async (rtl: boolean) => {
+  /** Kéo E vào giữa A1 và A2: vạch cách mép trái, mép phải của cây bao nhiêu. Tay kéo ở cuối hàng, bên trái khi viết từ phải sang trái. */
+  const line = async (rtl: boolean, edges: number[]) => {
     const row = (await rowOf(tree, "A2").boundingBox())!
     const x = rtl ? row.x + 16 : row.x + row.width - 16
     await carry(page, tree, "E", { x, y: row.y + 3 })
-    const [box, frame] = [
-      (await drop(tree).boundingBox())!,
-      (await tree.boundingBox())!,
-    ]
+    // Trên đường đi vạch còn ở các hàng khác: hỏi tới khi nó tới nơi.
+    await expect
+      .poll(() =>
+        tree.evaluate((el) => {
+          const line = el
+            .querySelector("[data-slot=tree-view-drop]")
+            ?.getBoundingClientRect()
+          const frame = el.getBoundingClientRect()
+          return (
+            line &&
+            [line.left - frame.left, frame.right - line.right].map(Math.round)
+          )
+        })
+      )
+      .toEqual(edges)
     await page.keyboard.press("Escape")
     await page.mouse.up()
-    return [box.x - frame.x, frame.x + frame.width - box.x - box.width]
   }
-  const [start, end] = await line(false)
+  // Vạch của cấp 2 thụt vào 32 px.
+  await line(false, [32, 0])
   await page.evaluate(() => {
     document.documentElement.dir = "rtl"
   })
-  expect(await line(true)).toEqual([end, start])
+  await line(true, [0, 32])
 
   const e = itemOf(tree, "E")
   await e.focus()

@@ -4,9 +4,6 @@ name: Quét mọi trang trên Safari, Firefox
 # Tràn ngang, viền focus, bản soi gương, lần vẽ đầu của từng trang; mỗi PR đã quét những thứ này trên Chrome.
 on:
   workflow_dispatch:
-  # Tạm: chạy thử ngay trên nhánh này, gỡ trước khi merge.
-  push:
-    branches: [claude/other-browsers]
 
 concurrency:
   group: pages-${{ github.ref }}

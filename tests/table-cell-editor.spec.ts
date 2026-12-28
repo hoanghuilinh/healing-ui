@@ -149,6 +149,52 @@ test("table grid: sắp xếp, chọn hàng bằng phím; xoá hàng đang đứ
   await expect(grid.locator('[tabindex="0"]')).toHaveCount(1)
 })
 
+test("table grid: rời menu của một ô bằng phím nào thì cũng vẫn đứng đúng nút đó của ô", async ({
+  page,
+}) => {
+  await open(page, REVIEW)
+  const grid = page.getByRole("grid", { name: "Bảng có menu" })
+  const button = (name: string) =>
+    grid.getByRole("button", { name, exact: true })
+  const leaveMenu = async (key: string) => {
+    await button("Menu An").focus()
+    await page.keyboard.press("Enter")
+    await expect(
+      page.getByRole("menuitem", { name: "Sửa", exact: true })
+    ).toBeFocused()
+    await page.keyboard.press(key)
+    await expect(page.getByRole("menu")).toHaveCount(0)
+  }
+  for (const key of ["Escape", "Shift+Tab"]) {
+    await leaveMenu(key)
+    await expect(button("Menu An")).toBeFocused()
+    // Đúng một điểm dừng Tab, là nút đang đứng; mũi tên xuống tới cùng nút đó ở hàng dưới.
+    await expect(grid.locator('[tabindex="0"]')).toHaveText(["Menu An"])
+    await page.keyboard.press("ArrowDown")
+    await expect(button("Menu Bình")).toBeFocused()
+  }
+  // Tab rời cả bảng; quay lại thì vào đúng nút đã mở menu.
+  await leaveMenu("Tab")
+  await expect(grid.locator(":focus")).toHaveCount(0)
+  await page.keyboard.press("Shift+Tab")
+  await expect(button("Menu An")).toBeFocused()
+
+  // Popover: Shift+Tab về nút mở mà khung vẫn mở, Tab vào lại khung, Tab nữa thì rời bảng. Quay lại cũng vào đúng nút đó.
+  const inside = page.getByRole("button", { name: "Sửa ghi chú" })
+  await button("Ghi chú An").focus()
+  await page.keyboard.press("Enter")
+  await expect(inside).toBeFocused()
+  await page.keyboard.press("Shift+Tab")
+  await expect(button("Ghi chú An")).toBeFocused()
+  await page.keyboard.press("Tab")
+  await expect(inside).toBeFocused()
+  await page.keyboard.press("Tab")
+  await expect(inside).toHaveCount(0)
+  await expect(grid.locator(":focus")).toHaveCount(0)
+  await page.keyboard.press("Shift+Tab")
+  await expect(button("Ghi chú An")).toBeFocused()
+})
+
 test("table cell input: Enter, F2, bấm để sửa; Enter lưu, Esc huỷ, bấm ra ngoài thì lưu", async ({
   page,
 }) => {

@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { mergeProps } from "@base-ui/react/merge-props"
+import { flushSync } from "react-dom"
 
 import {
   FieldOwner,
@@ -196,8 +197,11 @@ function WheelPickerColumn({
     const tick = (now: number) => {
       const left =
         gap * (1 - Math.min(1, Math.max(0, (now - start) / time))) ** 3
-      setMoving(left === 0 ? null : to - left)
-      if (speed !== undefined) latest.current?.select(Math.round(to - left))
+      // Vẽ xong ngay trong khung hình này. Để React vẽ sau thì ngón tay chạm vào khoảng giữa gặp chỗ cũ: giữ ở 32, thả ra lùi về 31.
+      flushSync(() => {
+        setMoving(left === 0 ? null : to - left)
+        if (speed !== undefined) latest.current?.select(Math.round(to - left))
+      })
       if (left !== 0) frame.current = requestAnimationFrame(tick)
     }
     if (reducedMotion()) return tick(start + time)

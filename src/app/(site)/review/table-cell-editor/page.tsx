@@ -11,6 +11,17 @@ import {
   DialogTrigger,
 } from "@/registry/healing/ui/dialog"
 import { EditableHeading } from "@/registry/healing/ui/editable-heading"
+import {
+  Menu,
+  MenuContent,
+  MenuItem,
+  MenuTrigger,
+} from "@/registry/healing/ui/menu"
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/registry/healing/ui/popover"
 import { SearchBar } from "@/registry/healing/ui/search-bar"
 import { SliderField } from "@/registry/healing/ui/slider-field"
 import {
@@ -28,7 +39,7 @@ import {
 } from "@/registry/healing/ui/table-cell-editor"
 
 // Trang chỉ để test (tests/table-cell-editor.spec.ts): bảng dài có chọn hàng, sắp xếp, hàng gộp cột, xoá hàng;
-// hộp thoại có đủ các ô mà Esc chỉ huỷ sửa; bảng viết từ phải sang trái; ô sửa trong Table thường.
+// hộp thoại có đủ các ô mà Esc chỉ huỷ sửa; bảng viết từ phải sang trái; ô có menu; ô sửa trong Table thường.
 const START = Array.from({ length: 14 }, (_, i) => ({
   id: i + 1,
   name: `Hàng ${i + 1}`,
@@ -146,6 +157,43 @@ function SmallGrid({ label }: { label: string }) {
   )
 }
 
+function MenuGrid() {
+  return (
+    <TableGrid aria-label="Bảng có menu">
+      <TableBody>
+        {["An", "Bình", "Chi"].map((name) => (
+          <TableRow key={name}>
+            <TableCell>
+              <Button size="xs" hierarchy="secondary">{`Mở ${name}`}</Button>{" "}
+              <Menu>
+                <MenuTrigger render={<Button size="xs" />}>
+                  {`Menu ${name}`}
+                </MenuTrigger>
+                <MenuContent>
+                  <MenuItem>Sửa</MenuItem>
+                  <MenuItem>Gửi</MenuItem>
+                </MenuContent>
+              </Menu>{" "}
+              <Button size="xs" hierarchy="secondary">{`Xoá ${name}`}</Button>
+            </TableCell>
+            <TableCell>
+              <Button size="xs" hierarchy="secondary">{`Gọi ${name}`}</Button>{" "}
+              <Popover>
+                <PopoverTrigger render={<Button size="xs" />}>
+                  {`Ghi chú ${name}`}
+                </PopoverTrigger>
+                <PopoverContent aria-label={`Ghi chú của ${name}`}>
+                  <Button size="xs">Sửa ghi chú</Button>
+                </PopoverContent>
+              </Popover>
+            </TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </TableGrid>
+  )
+}
+
 function PlainTable() {
   const [prices, setPrices] = React.useState(["100", "200"])
   return (
@@ -193,6 +241,7 @@ export default function TableCellEditorReview() {
       <div dir="rtl" className="w-full">
         <SmallGrid label="Bảng phải sang trái" />
       </div>
+      <MenuGrid />
       <PlainTable />
     </div>
   )

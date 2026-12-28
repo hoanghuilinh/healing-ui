@@ -21,6 +21,9 @@ const isStop = (el: HTMLElement) =>
   el.tabIndex >= 0 &&
   // Thẻ a không có href vẫn báo tabIndex 0 dù không nhận focus được.
   !el.matches(":disabled, a:not([href], [tabindex])") &&
+  // Phần tử canh ở hai đầu khung nổi: nhận focus là Base UI đưa focus ra ngoài và đóng khung. Safari thấy nó như một nút (không có
+  // aria-hidden) để VoiceOver đi tới được.
+  !el.matches("[data-base-ui-focus-guard]") &&
   !el.closest("[inert], [aria-hidden=true]") &&
   isShown(el)
 

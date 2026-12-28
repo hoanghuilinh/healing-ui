@@ -700,5 +700,8 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **Ca đỏ vì máy chậm có thể đang che một lỗi thật.** Chép, dán ở ô bảng đỏ trên Firefox cùng lúc với cả loạt ca quá giờ. Xét riêng thì ra tính năng đó chưa từng chạy trên Firefox. Đọc hết danh sách rồi hẵng gọi là chập chờn.
 - **Bộ test chạy lâu quá thì chính nó sinh ra ca đỏ.** Một ca mở lần lượt mười block thanh điều hướng thì trên Firefox của CI hết 30 giây giữa chừng. Tách mỗi block một ca, đừng nới giờ.
 - **Điều kiện chỉ có ích ở một trình duyệt thì phá thử trên chính trình duyệt đó.** Gỡ một nút đang giữ focus thì Chrome báo blur, Firefox và Safari thì không. Bỏ dòng canh việc này, Chrome vẫn xanh hết; viết thêm ca dán chữ lúc ô đang mở thì Firefox đỏ ngay.
+- **Safari còn là máy Apple.** Base UI hỏi hệ điều hành rồi mới bật phần dành cho VoiceOver, nên WebKit chạy trên Linux không bao giờ vào nhánh đó. Cho Chromium trả lời như iPhone rồi chạy lại 273 ca là lộ một khung nổi tự đóng khi xoá dòng cuối.
+- **Ca đỏ lúc có lúc không mà nói về giá trị thì đừng chỉ nới giờ.** Bảy ca đỏ trên WebKit của CI cùng một lượt: sáu ca do test đo quá sớm hoặc trang dài quá giờ, ca thứ bảy (bánh xe thả ra lùi một số) là lỗi thật, mỗi lần chỉ kéo dài vài mili giây. Muốn thấy thì tự nhấn đúng vào khoảng đó: ngay sau khung hình của component, trước khi React vẽ.
+- **Đo sau khi thả chuột thì hỏi tới khi đúng.** Tưởng Resizable mất bước kéo cuối, đo bằng chuột thật trên WebKit thì giá trị luôn đúng, chỉ được vẽ sau khi nhả từ 0 đến 12 ms. Suýt sửa nhầm component.
 - **Đổi mục của registry thì chạy `pnpm registry:smoke` trước khi đẩy.** Bỏ bước này một lần (PR 467) là CI đỏ.
 - **Máy hết đĩa thì lệnh im lặng chứ không báo lỗi.** Bộ đệm của máy chủ dev lên tới 8 GB trong vài giờ.

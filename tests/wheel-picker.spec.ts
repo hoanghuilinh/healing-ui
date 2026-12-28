@@ -145,6 +145,43 @@ test("Wheel picker: chạm vào cột đang trôi là giữ nó lại", async ({
   await expect(minute).toHaveAttribute("aria-valuetext", caught!)
 })
 
+test("Wheel picker: đang trôi thì vẽ xong ngay trong từng khung hình, nên chạm vào lúc nào cũng giữ đúng chỗ đang thấy", async ({ page }) => {
+  const { minute, x, y } = await minuteColumn(page)
+  /** Ghi hình cột ở mỗi khung hình: gọi trước khi cột trôi thì ghi trước lúc component vẽ khung đó, gọi sau thì ghi ngay sau lúc vẽ. */
+  const film = () =>
+    minute.evaluateHandle((el) => {
+      const seen = new Map<number, string>()
+      requestAnimationFrame(function look(now) {
+        const moved = el.querySelector<HTMLElement>("[style*=transform]")
+        seen.set(now, `${el.getAttribute("aria-valuetext")} ${moved?.style.transform}`)
+        requestAnimationFrame(look)
+      })
+      return seen
+    })
+  await page.mouse.move(x, y)
+  await page.mouse.down()
+  const before = await film()
+  await page.mouse.move(x, y - 40, { steps: 2 })
+  await page.mouse.up()
+  const after = await film()
+  await still(minute)
+  const { places, late } = await page.evaluate(
+    ([before, after]) => {
+      const drawn = [...after!]
+      return {
+        places: new Set(after!.values()).size,
+        late: drawn.filter(([, place], i) => {
+          const next = before!.get(drawn[i + 1]?.[0] ?? 0)
+          return next !== undefined && next !== place
+        }),
+      }
+    },
+    [before, after]
+  )
+  expect(places).toBeGreaterThan(4)
+  expect(late.slice(0, 3)).toEqual([])
+})
+
 test("Wheel picker: kéo quá đầu, quá cuối vẫn dừng ở giá trị đầu, cuối", async ({ page }) => {
   const { minute, x, y } = await minuteColumn(page)
   await minute.focus()

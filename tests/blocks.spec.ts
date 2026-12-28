@@ -3765,10 +3765,10 @@ test("block contact-19, contact-20: cao khớp Figma; ghim văn phòng mở đ�
     .getByRole("group", { name: "Office locations" })
     .getByRole("button")
   await expect(pins).toHaveCount(9)
+  // Đọc tên trước: mở ra thì trên máy Apple phần tử canh của Base UI đứng đầu danh sách nút.
+  const name = (await pins.first().getAttribute("aria-label"))!
   await pins.first().click()
-  await expect(
-    page.getByRole("dialog", { name: (await pins.first().getAttribute("aria-label"))! })
-  ).toContainText("100 Smith Street")
+  await expect(page.getByRole("dialog", { name })).toContainText("100 Smith Street")
   await page.setViewportSize({ width: 393, height: 900 })
   await page.reload()
   await expect(
