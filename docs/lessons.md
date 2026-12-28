@@ -716,3 +716,4 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **Cách nhanh nhất để thử chữ của người khác là nhân đôi chữ của mình.** Một bài mở 460 block, lặp lại mỗi câu hai lần, ra hơn trăm chỗ cắt chữ, chìa nút mà nhìn bằng mắt suốt mấy tuần không thấy.
 - **Chờ khung hiện xong rồi hẵng đo màu.** axe pha màu chữ với độ mờ của khung, nên hộp tìm đang hiện dần bị báo tương phản 1,04. Mọi lần gọi axe trên khung nổi đều đứng sau `settled`.
 - **Merge xong thì xem lại lượt CI của `main`.** Lượt chạy sau PR 468 đỏ một ca mà mấy tiếng sau mới biết.
+- **Muốn xem giữa chừng một chuyển động thì dừng nó lại rồi tự đặt vào từng chỗ.** Đếm khung hình là phụ thuộc máy: WebKit của CI đứng hình một lúc thì chỉ thấy chỗ đầu và chỗ cuối. `tests/step-through.ts` đặt chuyển động vào mười một chỗ cách đều. Giả cảnh đứng hình 0,4 giây mỗi khung thì bản cũ đỏ cả ba ca, bản mới xanh cả ba.

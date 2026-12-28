@@ -1,8 +1,8 @@
 name: Chạy tay trên Safari, Firefox
 
 # Tab Actions, Run workflow.
-# - pages: tràn ngang, viền focus, bản soi gương, lần vẽ đầu của từng trang (Firefox thêm tương phản cao). Chạy trước khi ra bản mới, sau khi
-#   nâng Base UI, Next, Tailwind hay sửa thứ mọi trang đều dùng; mỗi PR đã quét những thứ này trên Chrome.
+# - pages: tràn ngang, chữ giãn và dài thêm, viền focus, bản soi gương, lần vẽ đầu của từng trang (Firefox thêm tương phản cao).
+#   Chạy trước khi ra bản mới, sau khi nâng Base UI, Next, Tailwind hay sửa thứ mọi trang đều dùng; mỗi PR đã quét những thứ này trên Chrome.
 # - behavior: bộ test hành vi mà mỗi PR đã chạy một lần. Chạy lặp để tìm ca lúc đỏ lúc xanh; muốn lặp riêng một ca thì điền tên nó.
 on:
   workflow_dispatch:
@@ -41,7 +41,7 @@ jobs:
         browser: ${{ fromJSON(inputs.browser == 'webkit, firefox' && '["webkit","firefox"]' || format('["{0}"]', inputs.browser)) }}
         shard: [1, 2, 3, 4]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
         with:
           site: "true"
@@ -53,7 +53,7 @@ jobs:
         env:
           REPEAT: ${{ inputs.repeat }}
           GREP: ${{ inputs.grep }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: failed-${{ matrix.browser }}-${{ matrix.shard }}

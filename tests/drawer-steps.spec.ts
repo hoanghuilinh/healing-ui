@@ -2,6 +2,7 @@ import { expect, test, type Locator, type Page } from "@playwright/test"
 
 import { hydrated, ready } from "./hydrated"
 import { settled } from "./settled"
+import { stepThrough } from "./step-through"
 import { PHONE } from "./virtual-keyboard"
 
 // Ngăn nhiều nấc cao (snapPoints) và ngăn không chặn trang (modal), docs/mapping/drawer.md. Trang thử: /review/drawer-steps.
@@ -13,6 +14,7 @@ const step = (drawer: Locator) => drawer.locator("[data-slot=drawer-step]")
 const body = (drawer: Locator) => drawer.locator("[data-slot=drawer-body]")
 
 async function open(page: Page, name: string) {
+  await stepThrough(page)
   await page.goto("/review/drawer-steps")
   await ready(page)
   await page.getByRole("button", { name, exact: true }).click()
@@ -194,6 +196,7 @@ test.describe("chuột và bàn phím", () => {
   test("mở ở nấc thấp: ngăn trượt lên nguyên khối, thân không co giãn dọc đường", async ({
     page,
   }) => {
+    await stepThrough(page)
     await page.goto("/review/drawer-steps")
     await hydrated(page)
     const seen = await page
@@ -207,12 +210,15 @@ test.describe("chuột và bàn phím", () => {
           const el = document.querySelector("[data-slot=drawer-body]")
           const popup = el?.closest("[role=dialog]")
           if (!el || !popup) continue
-          tops.add(Math.round(popup.getBoundingClientRect().top))
-          heights.add(Math.round(el.getBoundingClientRect().height))
-          const moving =
-            popup.hasAttribute("data-starting-style") ||
-            popup.getAnimations().length
-          still = moving ? 0 : still + 1
+          const read = () => {
+            tops.add(Math.round(popup.getBoundingClientRect().top))
+            heights.add(Math.round(el.getBoundingClientRect().height))
+          }
+          read()
+          const moving = popup.getAnimations().length > 0
+          if (moving) window.stepThrough(popup, read)
+          still =
+            moving || popup.hasAttribute("data-starting-style") ? 0 : still + 1
         }
         return { tops: tops.size, heights: heights.size }
       })
@@ -244,11 +250,14 @@ test.describe("chuột và bàn phím", () => {
         new Promise<number>((resolve) => {
           let top = 0
           const read = () => {
-            if (!el.isConnected) return resolve(top)
             top = Math.max(top, el.getBoundingClientRect().top)
-            requestAnimationFrame(read)
           }
-          read()
+          const watch = () => {
+            if (!el.isConnected) return resolve(top)
+            window.stepThrough(el, read)
+            requestAnimationFrame(watch)
+          }
+          watch()
         })
     )
     await page.keyboard.press("Escape")
@@ -343,21 +352,16 @@ test.describe("chuột và bàn phím", () => {
     const frames = await step(drawer).evaluate(async (button) => {
       const popup = button.closest("[role=dialog]")!
       const foot = popup.querySelector("[data-slot=drawer-footer]")!
-      const frame = () => new Promise(requestAnimationFrame)
-      const seen: { top: number; gap: number }[] = []
       ;(button as HTMLElement).click()
-      await frame()
-      do {
-        seen.push({
-          top: popup.getBoundingClientRect().top,
-          gap: innerHeight - foot.getBoundingClientRect().bottom,
-        })
-        await frame()
-      } while (popup.getAnimations().length)
-      return seen
+      while (!popup.getAnimations().length)
+        await new Promise(requestAnimationFrame)
+      return window.stepThrough(popup, () => ({
+        top: popup.getBoundingClientRect().top,
+        gap: innerHeight - foot.getBoundingClientRect().bottom,
+      }))
     })
     const tops = frames.map(({ top }) => top)
-    expect(new Set(tops).size).toBeGreaterThan(2)
+    expect(new Set(tops).size).toBe(tops.length)
     expect(tops).toEqual([...tops].sort((a, b) => b - a))
     for (const { gap } of frames) expect(Math.abs(gap)).toBeLessThan(1.5)
     await expectHeight(drawer, SCREEN - 69)

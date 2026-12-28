@@ -201,7 +201,8 @@ export const hiddenText = (page: Page, except = "") =>
  */
 export const stickingOut = (page: Page, except = "") =>
   page.evaluate((except) => {
-    const skip = `script, style, noscript, svg, [inert], [hidden]${except && `, ${except}`}`
+    // Chữ gõ trong textarea do trình duyệt tự vẽ: Range chỉ trả về một điểm ở góc trang.
+    const skip = `script, style, noscript, svg, textarea, [inert], [hidden]${except && `, ${except}`}`
     // Chữ đang gấp đôi thì gọi tên bằng một nửa, để so được với lúc chưa đổi.
     const named = (text: string) => {
       const half = text.slice(0, (text.length - 1) / 2)
