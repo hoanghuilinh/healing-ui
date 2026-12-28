@@ -36,14 +36,14 @@ const PROPS_VIEW = [
   ["closeLabel", "tên đọc nút X", "\"Close notification\""],
 ] as const
 const PROPS_SNACKBAR = [
-  ["message (tham số 1)", "thông điệp Text sm, tối đa hai dòng", ""],
+  ["message (tham số 1)", "thông điệp Text sm, nên gọn trong hai dòng (dài hơn thì khung cao thêm, không cắt)", ""],
   ["action", "một hành động chữ (Undo, Retry): { label, onClick | href }", ""],
   ["closable", "hiện nút X 48 (khi không tự ẩn)", "false"],
   ["duration", "ms; mặc định 10000 khi có hành động (WCAG 2.2.1), không thì 5000", ""],
 ] as const
 
 const PROPS_NOTIFICATION = [
-  ["title (tham số 1)", "tiêu đề, tối đa hai dòng", ""],
+  ["title (tham số 1)", "tiêu đề, nên gọn trong hai dòng (dài hơn thì xuống dòng, không cắt)", ""],
   ["description", "mô tả Text sm text-secondary", ""],
   ["intent", "brand · success · warning · error (icon nổi bật outline, cách chữ 8) · gray (modern, cách 16); bỏ trống là không icon", "không có"],
   ["icon", "đổi glyph trong icon nổi bật", "theo intent"],

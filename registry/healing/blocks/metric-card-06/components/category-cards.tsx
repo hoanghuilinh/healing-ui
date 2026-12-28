@@ -1,4 +1,5 @@
 import { MetricCard } from "@/registry/healing/blocks/metric-card-01/components/metric-card"
+import { OneLine } from "@/registry/healing/lib/one-line"
 import { CategoryBar } from "@/registry/healing/ui/category-bar"
 import { Metric, MetricTrend } from "@/registry/healing/ui/metric"
 
@@ -100,9 +101,9 @@ export function CategoryCards({ loading = false }: { loading?: boolean }) {
                         className="ms-md size-2 shrink-0 rounded-full forced-color-adjust-none"
                         style={{ background: COLORS[i] }}
                       />
-                      <span className="min-w-0 flex-1 truncate text-xs text-tertiary">
+                      <OneLine className="min-w-0 flex-1 truncate text-xs text-tertiary">
                         {p.name}
-                      </span>
+                      </OneLine>
                       <span className="font-medium text-primary tabular-nums">
                         {format(p.value)}
                       </span>

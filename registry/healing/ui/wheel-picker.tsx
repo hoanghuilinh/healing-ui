@@ -9,7 +9,11 @@ import {
   useFieldDisabled,
 } from "@/registry/healing/lib/field-scope"
 import { holdPointer } from "@/registry/healing/lib/hold-pointer"
-import { asWritten, SHARE_ROW } from "@/registry/healing/lib/inline-text"
+import {
+  asWritten,
+  SHARE_ROW,
+  titleWhenCut,
+} from "@/registry/healing/lib/inline-text"
 import { reducedMotion } from "@/registry/healing/lib/media-query"
 import { cn } from "@/registry/healing/lib/utils"
 
@@ -380,7 +384,11 @@ function WheelPickerColumn({
             >
               {i === near ? (
                 // dir="auto" chứ không phải plaintext: cột hẹp thì Safari đặt dấu ba chấm theo dir, plaintext làm mất phần đầu chữ.
-                <span dir="auto" className="max-w-full truncate">
+                <span
+                  dir="auto"
+                  className="max-w-full truncate"
+                  onPointerEnter={titleWhenCut}
+                >
                   {options[i]?.label}
                 </span>
               ) : null}

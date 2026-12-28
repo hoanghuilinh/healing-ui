@@ -5,7 +5,7 @@ import { Radio as RadioPrimitive } from "@base-ui/react/radio"
 import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group"
 
 import { FieldPart, FieldSide, useFieldGroup } from "@/registry/healing/lib/field-scope"
-import { InlineText, ONE_LINE } from "@/registry/healing/lib/inline-text"
+import { InlineText, ONE_LINE, titleWhenCut } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Figma: Segmented control (18271:273), Segmented control item (15671:161). Bảng ánh xạ: docs/mapping/segmented-control.md.
@@ -125,7 +125,7 @@ function SegmentedControlItem({ className, iconOnly, children, ...props }: Segme
           data-slot="segmented-control-item-content"
           className="inline-flex max-w-full items-center gap-xs"
         >
-          <InlineText className={ONE_LINE}>{children}</InlineText>
+          <InlineText className={ONE_LINE} onPointerEnter={titleWhenCut}>{children}</InlineText>
         </span>
       </RadioPrimitive.Root>
     </FieldPart>

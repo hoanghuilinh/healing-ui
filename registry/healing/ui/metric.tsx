@@ -9,6 +9,7 @@ import ArrowUpRightIcon from "@healing-icons/react/outline/arrow-up-right"
 
 import { asWritten } from "@/registry/healing/lib/inline-text"
 import { LabelText } from "@/registry/healing/lib/labels"
+import { OneLine } from "@/registry/healing/lib/one-line"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Metric theo Figma Metric 19005:2682 và Metric trend 1563:260319 (docs/mapping/metric.md).
@@ -276,7 +277,7 @@ function Metric({
                 {labelIcon}
               </span>
             )}
-            <span
+            <OneLine
               data-slot="metric-label"
               className={cn(
                 "truncate font-medium",
@@ -285,7 +286,7 @@ function Metric({
               )}
             >
               {asWritten(label)}
-            </span>
+            </OneLine>
             {labelAside}
           </div>
           {action && <div className="-my-sm shrink-0">{action}</div>}

@@ -242,7 +242,25 @@ function CalendarHeatmap({
     })
     return (time: number) => intl.format(time)
   }
-  const month = dates({ month: "short" })
+  const monthAlone = dates({ month: "short" })
+  const dayMonth = new Intl.DateTimeFormat(dateLocale(locale), {
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  })
+  /**
+   * Tên tháng chỉ có chỗ bằng bốn tuần. Tiếng Việt lấy cách viết trong một ngày, "thg 10": "Tháng 10" dính vào tháng sau khi người đọc
+   * tự giãn chữ. Tiếng nào viết trong ngày bằng số (Nhật, Séc) hoặc dài hơn thì giữ tên đứng riêng.
+   */
+  const month = (time: number) => {
+    const alone = monthAlone(time)
+    const inDate =
+      dayMonth.formatToParts(time).find((part) => part.type === "month")
+        ?.value ?? ""
+    return /\p{L}/u.test(inDate) && inDate.length < alone.length
+      ? inDate
+      : alone
+  }
   const weekday = dates({ weekday: "short" })
   const full = dates({ dateStyle: "medium" })
   const count = Number.isFinite(end - start) ? (end - start) / DAY + 1 : 0

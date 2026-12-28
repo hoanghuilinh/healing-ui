@@ -7,7 +7,7 @@ import { cva } from "class-variance-authority"
 
 import { FieldSide, FieldZone, useFieldDisabled } from "@/registry/healing/lib/field-scope"
 import { rowsStyle, useFieldSizing } from "@/registry/healing/lib/field-sizing"
-import { InlineText, ONE_LINE } from "@/registry/healing/lib/inline-text"
+import { InlineText, ONE_LINE, titleWhenCut } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button, type ButtonProps, type ButtonSize } from "@/registry/healing/ui/button"
 import { IconButton, type IconButtonProps } from "@/registry/healing/ui/icon-button"
@@ -260,7 +260,7 @@ function InputGroupText({ className, children, ...props }: React.ComponentProps<
       className={cn("flex min-w-0 items-center gap-md whitespace-nowrap text-tertiary", className)}
       {...props}
     >
-      <InlineText className={ONE_LINE}>{children}</InlineText>
+      <InlineText className={ONE_LINE} onPointerEnter={titleWhenCut}>{children}</InlineText>
     </span>
   )
 }

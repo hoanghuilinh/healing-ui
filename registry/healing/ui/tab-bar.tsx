@@ -5,7 +5,7 @@ import { useRender } from "@base-ui/react/use-render"
 import { mergeProps } from "@base-ui/react/merge-props"
 
 import { withLocaleDigits } from "@/registry/healing/lib/digits"
-import { asWritten } from "@/registry/healing/lib/inline-text"
+import { asWritten, titleWhenCut } from "@/registry/healing/lib/inline-text"
 import { useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { CountBadge } from "@/registry/healing/ui/count-badge"
@@ -197,6 +197,7 @@ function TabBarItem({
                   data-slot="tab-bar-label"
                   // plain chỉ đổi màu và độ đậm khi chọn: tương phản cao mất màu nên thêm gạch chân.
                   className={cn("max-w-full truncate leading-4", selected && style === "plain" && "forced-colors:underline")}
+                  onPointerEnter={titleWhenCut}
                 >
                   {asWritten(label)}
                 </span>

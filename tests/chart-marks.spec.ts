@@ -104,7 +104,8 @@ test("heatmap: lịch theo tuần, khung hẹp giữ tuần mới nhất", async
   // Tiếng Việt, tuần bắt đầu từ thứ Hai: 01/01/2026 là thứ Năm, ô thứ tư của tuần đầu.
   const vi = chart(page, "calendar-heatmap", 1)
   await expect(vi).toContainText("Thứ 2")
-  await expect(vi).toContainText("Tháng 6")
+  // Tên tháng viết gọn như trong một ngày: "Tháng 10" dài gần bằng bốn tuần, chữ giãn ra là dính vào tháng sau.
+  await expect(vi.getByText("thg 6", { exact: true })).toBeVisible()
   await expect(
     vi.getByRole("row", { name: "1 thg 7, 2026 4", exact: true })
   ).toBeAttached()

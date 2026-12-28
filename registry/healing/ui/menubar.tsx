@@ -8,6 +8,7 @@ import {
   InlineText,
   ONE_LINE,
   SHARE_ROW,
+  titleWhenCut,
 } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 import {
@@ -80,7 +81,7 @@ function MenubarTrigger({ className, children, ...props }: MenuPrimitive.Trigger
       )}
       {...props}
     >
-      <InlineText className={ONE_LINE}>{children}</InlineText>
+      <InlineText className={ONE_LINE} onPointerEnter={titleWhenCut}>{children}</InlineText>
     </MenuPrimitive.Trigger>
   )
 }

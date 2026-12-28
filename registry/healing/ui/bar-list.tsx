@@ -6,6 +6,7 @@ import {
   type ChartTextProps,
 } from "@/registry/healing/lib/chart-text"
 import { asWritten, SHARE_ROW } from "@/registry/healing/lib/inline-text"
+import { OneLine } from "@/registry/healing/lib/one-line"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonRoot } from "@/registry/healing/ui/button-root"
 
@@ -126,7 +127,8 @@ function BarList({
                   </span>
                 )}
                 {item.href != null ? (
-                  <a
+                  <OneLine
+                    as="a"
                     href={item.href}
                     target={item.target}
                     rel={external ? "noreferrer" : undefined}
@@ -137,19 +139,20 @@ function BarList({
                     {external && (
                       <span className="sr-only"> ({text.labels.newTab})</span>
                     )}
-                  </a>
+                  </OneLine>
                 ) : onValueChange ? (
-                  <ButtonRoot
+                  <OneLine
+                    as={ButtonRoot}
                     onClick={() => onValueChange(item)}
                     dir="auto"
                     className={HIT}
                   >
                     {item.name}
-                  </ButtonRoot>
+                  </OneLine>
                 ) : (
-                  <span dir="auto" className="truncate">
+                  <OneLine dir="auto" className="truncate">
                     {item.name}
-                  </span>
+                  </OneLine>
                 )}
                 {external && (
                   <ExternalLinkIcon

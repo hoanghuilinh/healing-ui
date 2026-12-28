@@ -3,7 +3,11 @@
 import * as React from "react"
 import ChevronRightIcon from "@healing-icons/react/outline/chevron-right"
 
-import { asWritten, SHARE_ROW } from "@/registry/healing/lib/inline-text"
+import {
+  asWritten,
+  SHARE_ROW,
+  titleWhenCut,
+} from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 import {
   Collapsible,
@@ -72,12 +76,17 @@ function TraceIcon({ className, ...props }: React.ComponentProps<"span">) {
 function TraceTitle({
   className,
   children,
+  onPointerEnter,
   ...props
 }: React.ComponentProps<"span">) {
   return (
     <span
       data-slot="trace-title"
       className={cn(SHARE_ROW, "truncate", className)}
+      onPointerEnter={(event) => {
+        onPointerEnter?.(event)
+        titleWhenCut(event)
+      }}
       {...props}
     >
       {asWritten(children)}
@@ -89,6 +98,7 @@ function TraceTitle({
 function TraceDescription({
   className,
   children,
+  onPointerEnter,
   ...props
 }: React.ComponentProps<"span">) {
   return (
@@ -99,6 +109,10 @@ function TraceDescription({
         "truncate text-quaternary tabular-nums",
         className
       )}
+      onPointerEnter={(event) => {
+        onPointerEnter?.(event)
+        titleWhenCut(event)
+      }}
       {...props}
     >
       {asWritten(children)}

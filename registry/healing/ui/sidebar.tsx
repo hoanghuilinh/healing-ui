@@ -10,6 +10,7 @@ import {
   asWritten,
   InlineText,
   ONE_LINE,
+  titleWhenCut,
 } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { useMediaQuery } from "@/registry/healing/lib/media-query"
@@ -406,7 +407,7 @@ function SidebarGroupLabel({ className, action, children, ...props }: SidebarGro
       )}
       {...props}
     >
-      <span className="min-w-0 flex-1 truncate">{asWritten(children)}</span>
+      <span className="min-w-0 flex-1 truncate" onPointerEnter={titleWhenCut}>{asWritten(children)}</span>
       {action}
     </div>
   )
@@ -464,6 +465,12 @@ const MENU_BUTTON = cn(
   "group-data-collapsed/sidebar:[&>:not(svg,[data-slot=avatar])]:sr-only group-data-collapsed/sidebar:[&>svg:not(:first-child)]:hidden"
 )
 
+/** Nhãn viết trong <span> như ở shadcn là phần tử của nơi dùng: chữ bị cắt thì đọc đủ nhờ sự kiện ở nút. */
+function spanTitle({ target }: React.PointerEvent) {
+  const label = (target as Element).closest<HTMLElement>("[data-slot^=sidebar-menu] > span:not([data-slot])")
+  if (label) titleWhenCut({ currentTarget: label })
+}
+
 // Nền của mục theo nền thanh (Figma Nav item surface). gray: trỏ và trang hiện tại cùng một màu như Figma, phân biệt bằng
 // chữ Semibold. gray-lighter: trang hiện tại nổi lên như thẻ, trỏ vào không đổi.
 const MENU_SURFACE: Record<SidebarSurface, string> = {
@@ -495,7 +502,8 @@ function SidebarMenuButton({ className, isActive = false, size = "md", tooltip, 
         ...(isActive ? ({ "data-active": "", ...(isLink ? { "aria-current": "page" } : {}) } as object) : {}),
         ...(!render ? { type: "button" as const } : {}),
         className: cn(MENU_BUTTON, MENU_SURFACE[surface], size === "md" ? "h-9" : "h-8", className),
-        children: <InlineText className={ONE_LINE}>{children}</InlineText>,
+        onPointerOver: spanTitle,
+        children: <InlineText className={ONE_LINE} onPointerEnter={titleWhenCut}>{children}</InlineText>,
       },
       props
     ),
@@ -585,7 +593,7 @@ function SidebarRailButton({
             ) : (
               icon
             )}
-            <span className={cn("w-full truncate text-center", hideLabel && "sr-only")}>{asWritten(children)}</span>
+            <span className={cn("w-full truncate text-center", hideLabel && "sr-only")} onPointerEnter={titleWhenCut}>{asWritten(children)}</span>
           </>
         ),
       },
@@ -678,6 +686,7 @@ function SidebarMenuSubButton({ className, isActive = false, size = "md", render
           size === "md" ? "h-9" : "h-8",
           className
         ),
+        onPointerOver: spanTitle,
         children: (
           <span
             data-slot="sidebar-menu-sub-button-content"
@@ -688,7 +697,7 @@ function SidebarMenuSubButton({ className, isActive = false, size = "md", render
               "group-focus-visible/sub:shadow-focus-ring [&>span:not([data-slot])]:truncate"
             )}
           >
-            <InlineText className={ONE_LINE}>{children}</InlineText>
+            <InlineText className={ONE_LINE} onPointerEnter={titleWhenCut}>{children}</InlineText>
           </span>
         ),
       },

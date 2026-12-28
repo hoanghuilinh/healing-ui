@@ -9,6 +9,7 @@ import {
   asWritten,
   InlineText,
   ONE_LINE,
+  titleWhenCut,
 } from "@/registry/healing/lib/inline-text"
 import { smoothScroll } from "@/registry/healing/lib/media-query"
 import { usePortalDir } from "@/registry/healing/lib/rtl"
@@ -211,6 +212,7 @@ function ItemText({ children }: { children?: React.ReactNode }) {
     <InlineText
       data-slot="navigation-menu-label"
       className={cn(ONE_LINE, "px-xxs")}
+      onPointerEnter={titleWhenCut}
     >
       {children}
     </InlineText>

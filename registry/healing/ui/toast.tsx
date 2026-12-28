@@ -381,7 +381,7 @@ const NOTIFICATION_ICON: Record<NotificationIntent, React.ReactNode> = {
 }
 
 type NotificationViewProps = Omit<React.ComponentProps<"div">, "title"> & {
-  /** Tiêu đề, tối đa hai dòng: Text sm Semibold. */
+  /** Tiêu đề, nên gọn trong hai dòng: Text sm Semibold. */
   title: React.ReactNode
   /** Mô tả: Text sm text-secondary. */
   description?: React.ReactNode
@@ -449,7 +449,7 @@ function NotificationView({
   const text = (
     <div className="flex flex-col gap-xs pe-5xl text-sm">
       <p data-slot="notification-title" className="flex flex-wrap items-baseline gap-x-md">
-        <span className="line-clamp-2 min-w-0 font-semibold text-primary">{asWritten(title)}</span>
+        <span className="min-w-0 font-semibold text-primary">{asWritten(title)}</span>
         {time != null ? <span className="min-w-0 text-quaternary">{time}</span> : null}
       </p>
       {description != null ? (
@@ -573,7 +573,7 @@ function notification(title: React.ReactNode, options: NotificationOptions = {})
 toast.notification = notification
 
 type SnackbarViewProps = Omit<React.ComponentProps<"div">, "children"> & {
-  /** Thông điệp: Text sm, tối đa hai dòng (Figma lines=one, two tự theo độ dài). */
+  /** Thông điệp: Text sm, nên gọn trong hai dòng (Figma lines=one, two tự theo độ dài). */
   message: React.ReactNode
   /** Một hành động chữ (Undo, Retry): Text sm Semibold. */
   action?: ToastAction
@@ -601,12 +601,10 @@ function SnackbarView({ message, action, onClose, closeLabel, className, ...prop
       )}
       {...props}
     >
-      {/* Đệm ở thẻ bọc: đặt cùng chỗ với line-clamp thì dòng thứ ba ló ra trong phần đệm dưới. */}
-      <div className="min-w-0 flex-1 py-[14px]">
-        <p data-slot="snackbar-message" className="line-clamp-2 text-sm text-primary-on-inverse">
-          {asWritten(message)}
-        </p>
-      </div>
+      {/* Dài quá hai dòng thì khung cao thêm, không cắt: thông báo tự ẩn, chữ bị cắt là không đọc lại được ở đâu nữa. */}
+      <p data-slot="snackbar-message" className="min-w-0 flex-1 py-[14px] text-sm text-primary-on-inverse">
+        {asWritten(message)}
+      </p>
       {action ? (
         action.href ? (
           <a href={action.href} onClick={action.onClick} className={cn(SNACKBAR_BUTTON, "px-xl")}>

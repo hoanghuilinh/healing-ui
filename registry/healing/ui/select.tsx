@@ -14,6 +14,7 @@ import {
   InlineText,
   ONE_LINE,
   splitLeading,
+  titleWhenCut,
 } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { usePortalDir } from "@/registry/healing/lib/rtl"
@@ -183,8 +184,8 @@ function SelectTrigger({ className, children, variant = "default", ...props }: S
  * Giá trị đã chọn; chưa chọn thì hiện placeholder (text-placeholder). Truyền `items` ở Select để hiện nhãn thay cho value;
  * hoặc children là hàm (value) => nội dung, ví dụ icon trước nhãn.
  */
-function SelectValue({ className, children, ...props }: SelectPrimitive.Value.Props) {
-  const oneLine = (content: React.ReactNode) => <InlineText className={ONE_LINE}>{content}</InlineText>
+function SelectValue({ className, children, onPointerEnter, ...props }: SelectPrimitive.Value.Props) {
+  const oneLine = (content: React.ReactNode) => <InlineText className={ONE_LINE} onPointerEnter={titleWhenCut}>{content}</InlineText>
   return (
     <SelectPrimitive.Value
       data-slot="select-value"
@@ -193,6 +194,10 @@ function SelectValue({ className, children, ...props }: SelectPrimitive.Value.Pr
         "min-w-0 flex-1 truncate has-[>:not(bdi)]:flex has-[>:not(bdi)]:items-center has-[>:not(bdi)]:gap-md data-placeholder:text-placeholder",
         className
       )}
+      onPointerEnter={(event) => {
+        onPointerEnter?.(event)
+        titleWhenCut(event)
+      }}
       // Nhãn lấy từ items là chữ do Base UI đặt vào ("+84"): giữ đúng thứ tự như trong danh sách.
       render={(value) => <span {...value}>{asWritten(value.children)}</span>}
       {...props}

@@ -48,17 +48,20 @@ export function FileUploadDemo({ type = "bar" }: { type?: "bar" | "fill" }) {
     return () => window.clearInterval(t)
   }, [items])
 
-  const add = (files: File[]) =>
+  const add = (files: File[]) => {
+    const first = nextId.current
+    nextId.current += files.length
     setItems((list) => [
       ...list,
-      ...files.map((f) => ({
-        id: nextId.current++,
+      ...files.map((f, i) => ({
+        id: first + i,
         name: f.name,
         bytes: f.size,
         progress: 0,
         status: (f.size > MAX ? "error" : "uploading") as FileUploadStatus,
       })),
     ])
+  }
 
   return (
     <Field className="max-w-128">

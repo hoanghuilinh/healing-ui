@@ -105,7 +105,8 @@ export function ProductsTable() {
 
   /** Thêm một hàng rồi mở luôn ô tên để gõ. */
   function insert(index: number, product: Omit<Product, "id">, what: string) {
-    const added = { ...product, id: `P-${nextId.current++}` }
+    const added = { ...product, id: `P-${nextId.current}` }
+    nextId.current += 1
     flushSync(() => change((all) => insertAt(all, index, added), what))
     // Bấm từ menu thì mục menu còn lấy lại focus một lần khi xử lý xong: mở ô sau lúc đó.
     queueMicrotask(() =>

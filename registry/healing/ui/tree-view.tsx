@@ -12,7 +12,7 @@ import IndentDecreaseIcon from "@healing-icons/react/outline/indent-decrease"
 import IndentIncreaseIcon from "@healing-icons/react/outline/indent-increase"
 import MinusIcon from "@healing-icons/react/outline/minus"
 
-import { asWritten, OWN_NAME } from "@/registry/healing/lib/inline-text"
+import { asWritten, OWN_NAME, titleWhenCut } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { flowKey, isRtl, usePortalDir } from "@/registry/healing/lib/rtl"
 import { focusIsFree } from "@/registry/healing/lib/tab-stops"
@@ -154,7 +154,7 @@ function MoveMenu({ place, labels, onStep, ...props }: { place: MenuPlace; label
       onClick={() => onStep(step)}
     >
       {icon}
-      <span className="min-w-0 flex-1 truncate">{text}</span>
+      <span className="min-w-0 flex-1 truncate" onPointerEnter={titleWhenCut}>{text}</span>
       <MenuShortcut aria-hidden="true" className="pointer-coarse:hidden">
         {apple ? "⌥" : "Alt "}
         {arrow}
@@ -741,6 +741,7 @@ function TreeViewItem({
             id={`${id}-label`}
             dir="auto"
             className={cn(OWN_NAME, "min-w-0 flex-1 font-semibold", marked ? "text-primary" : "text-tertiary")}
+            onPointerEnter={titleWhenCut}
           >
             {label}
           </span>

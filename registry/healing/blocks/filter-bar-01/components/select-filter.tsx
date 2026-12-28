@@ -1,3 +1,4 @@
+import { OneLine } from "@/registry/healing/lib/one-line"
 import {
   Select,
   SelectContent,
@@ -48,7 +49,7 @@ export function SelectFilter({
         ) : null}
         {others.length > 0 ? (
           <SelectValue className="data-placeholder:text-primary">
-            <span className="truncate">{first}</span>
+            <OneLine className="truncate">{first}</OneLine>
             <span aria-hidden className="shrink-0 font-normal text-tertiary">
               +{others.length}
             </span>

@@ -8,7 +8,11 @@ import LinkIcon from "@healing-icons/react/outline/link"
 import MediaPauseIcon from "@healing-icons/react/fill/media-pause"
 import MediaPlayIcon from "@healing-icons/react/fill/media-play"
 
-import { InlineText, OWN_NAME } from "@/registry/healing/lib/inline-text"
+import {
+  InlineText,
+  OWN_NAME,
+  titleWhenCut,
+} from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { toolbarKeys } from "@/registry/healing/lib/tab-stops"
 import { cn } from "@/registry/healing/lib/utils"
@@ -169,6 +173,7 @@ function Message({
               OWN_NAME,
               "min-w-0 flex-1 text-sm font-medium text-secondary"
             )}
+            onPointerEnter={titleWhenCut}
           >
             {name}
           </span>
@@ -380,7 +385,11 @@ function MessageFile({
         {icon}
       </span>
       <span className="flex min-w-0 flex-1 flex-col text-sm">
-        <span dir="auto" className={cn(OWN_NAME, "font-medium text-secondary")}>
+        <span
+          dir="auto"
+          className={cn(OWN_NAME, "font-medium text-secondary")}
+          onPointerEnter={titleWhenCut}
+        >
           {fileName}
         </span>
         {fileSize != null ? (
@@ -492,6 +501,7 @@ function MessageImage({
               OWN_NAME,
               "min-w-0 flex-1 font-medium text-secondary"
             )}
+            onPointerEnter={titleWhenCut}
           >
             {fileName}
           </span>
@@ -553,11 +563,19 @@ function MessageLinkCard({
         <LinkIcon />
       </span>
       <span className="flex min-w-0 flex-1 flex-col">
-        <span dir="auto" className={cn(OWN_NAME, "font-medium text-secondary")}>
+        <span
+          dir="auto"
+          className={cn(OWN_NAME, "font-medium text-secondary")}
+          onPointerEnter={titleWhenCut}
+        >
           {title}
         </span>
         {description != null ? (
-          <span dir="auto" className={cn(OWN_NAME, "text-tertiary")}>
+          <span
+            dir="auto"
+            className={cn(OWN_NAME, "text-tertiary")}
+            onPointerEnter={titleWhenCut}
+          >
             {description}
           </span>
         ) : null}

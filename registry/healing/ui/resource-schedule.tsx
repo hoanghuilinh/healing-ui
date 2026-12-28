@@ -7,6 +7,7 @@ import {
   InlineText,
   ONE_LINE,
   OWN_NAME,
+  titleWhenCut,
 } from "@/registry/healing/lib/inline-text"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { useScrollFocus } from "@/registry/healing/lib/scroll-focus"
@@ -232,7 +233,7 @@ function ResourceSchedule({
             role="columnheader"
             className="sticky start-0 z-20 flex h-10 min-w-0 items-center bg-secondary px-xl text-xs font-medium text-tertiary shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b"
           >
-            <InlineText className={ONE_LINE}>
+            <InlineText className={ONE_LINE} onPointerEnter={titleWhenCut}>
               {resourceLabel ?? labels.resources}
             </InlineText>
           </div>
@@ -279,12 +280,14 @@ function ResourceSchedule({
                       OWN_NAME,
                       "text-sm font-medium text-primary max-desktop:hidden"
                     )}
+                    onPointerEnter={titleWhenCut}
                   >
                     {r.name}
                   </span>
                   <span
                     dir="auto"
                     className="max-w-full truncate text-xs font-medium text-secondary desktop:hidden"
+                    onPointerEnter={titleWhenCut}
                   >
                     {r.shortName ?? r.name}
                   </span>
@@ -295,6 +298,7 @@ function ResourceSchedule({
                         OWN_NAME,
                         "text-xs text-tertiary max-desktop:hidden"
                       )}
+                      onPointerEnter={titleWhenCut}
                     >
                       {r.description}
                     </span>
@@ -347,12 +351,16 @@ function ResourceSchedule({
                       <span
                         dir="auto"
                         className="max-w-full truncate font-semibold"
+                        onPointerEnter={titleWhenCut}
                       >
                         {e.title}
-                        <span className="sr-only">{r.name},</span>
                       </span>
+                      <span className="sr-only">{r.name},</span>
                       {/* Ô quá hẹp thì để trống dòng giờ: "9:…" không cho biết gì. */}
-                      <span className="max-w-full truncate opacity-0 @[56px]:opacity-100">
+                      <span
+                        className="max-w-full truncate opacity-0 @[56px]:opacity-100"
+                        onPointerEnter={titleWhenCut}
+                      >
                         {eventText(e)}
                       </span>
                     </ButtonRoot>

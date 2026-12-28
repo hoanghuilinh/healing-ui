@@ -9,6 +9,7 @@ import {
   InlineText,
   ONE_LINE,
   SHARE_ROW,
+  titleWhenCut,
 } from "@/registry/healing/lib/inline-text"
 import { useKeepFocus } from "@/registry/healing/lib/tab-stops"
 import { cn } from "@/registry/healing/lib/utils"
@@ -122,7 +123,9 @@ function BadgeGroup({
           className="p-px"
         />
       ) : null}
-      <InlineText className={ONE_LINE}>{children}</InlineText>
+      <InlineText className={ONE_LINE} onPointerEnter={titleWhenCut}>
+        {children}
+      </InlineText>
       {badge === "leading" && showIcon ? (
         <ArrowRightIcon
           aria-hidden="true"

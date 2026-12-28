@@ -16,6 +16,7 @@ import {
   asWritten,
   InlineText,
   splitLeading,
+  titleWhenCut,
 } from "@/registry/healing/lib/inline-text"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { usePortalDir } from "@/registry/healing/lib/rtl"
@@ -151,7 +152,7 @@ function ComboboxValue({ max, ...props }: ComboboxValueProps) {
         const rest = labels.slice(max)
         return (
           <span className="flex min-w-0 items-center gap-sm">
-            <span className="truncate">{labels.slice(0, max).join(", ")}</span>
+            <span className="truncate" onPointerEnter={titleWhenCut}>{labels.slice(0, max).join(", ")}</span>
             {rest.length > 0 ? (
               <>
                 <span aria-hidden="true" className="shrink-0 font-normal text-tertiary">
@@ -203,6 +204,7 @@ function ComboboxTrigger({ className, children, render, ...props }: ComboboxTrig
           "min-w-0 flex-1 truncate font-medium has-[>:not(bdi)]:flex has-[>:not(bdi)]:items-center has-[>:not(bdi)]:gap-md [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
           "group-data-placeholder/combobox-trigger:font-normal group-data-placeholder/combobox-trigger:text-placeholder"
         )}
+        onPointerEnter={titleWhenCut}
       >
         {asWritten(children)}
       </span>
@@ -443,7 +445,7 @@ function ComboboxChip({ className, children, avatar, showRemove = true, removeLa
           {avatar}
         </span>
       ) : null}
-      <span data-slot="combobox-chip-label" title={text} dir="auto" className="max-w-40 min-w-0 truncate">
+      <span data-slot="combobox-chip-label" dir="auto" className="max-w-40 min-w-0 truncate" onPointerEnter={titleWhenCut}>
         {children}
       </span>
       {showRemove ? (

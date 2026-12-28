@@ -152,6 +152,14 @@ const CASES: Case[] = [
     reject: ["_selftest.tsx:2  [Chữ một dòng"],
   },
   {
+    name: "grep-rules: đọc giá trị của x.y++; đứng một mình, biến thường thì được",
+    file: "registry/healing/blocks/_selftest.tsx",
+    content:
+      "export const a = () => {\n  const id = next.current++\n  next.current++\n  const b = `P-${all[0]--}`\n  let i = 0\n  const c = i++\n  const d = 'bg-(--x-y) a.b--c'\n}\n",
+    expect: ["_selftest.tsx:2  [Đọc giá trị của x.y++", "_selftest.tsx:4  [Đọc giá trị của x.y++"],
+    reject: ["_selftest.tsx:3  [Đọc giá trị", "_selftest.tsx:6  [Đọc giá trị", "_selftest.tsx:7  [Đọc giá trị"],
+  },
+  {
     name: "grep-rules: test chờ mạng im, test đọc bộ nhớ tạm bằng quyền của Chrome",
     file: "tests/_selftest.ts",
     content:
@@ -434,6 +442,30 @@ import Icon from "@healing-icons/react/line/check"
       "_selftest.tsx:14  [icon-imports]  không có icon này trong gói đang cài: line/check",
     ],
     reject: ["_selftest.tsx:5  [icon-imports]", "_selftest.tsx:6  [icon-imports]", "_selftest.tsx:7  [icon-imports]"],
+  },
+  {
+    name: "one-line: chữ một dòng bị cắt mà không đọc được đủ (hằng class, phần tử con, tệp chạy trên máy chủ)",
+    file: "registry/healing/ui/_selftest.tsx",
+    content: `"use client"
+const LABEL = "truncate font-medium"
+export const a = (name: string) => <span className="truncate">{name}</span>
+export const b = (name: string) => <span className={cn(ONE_LINE, "p-md")}>{name}</span>
+export const c = (name: string) => <span className={LABEL}>{name}</span>
+export const d = (name: string) => <span className="truncate" onPointerEnter={titleWhenCut}>{name}</span>
+export const e = (name: string) => <div className="[&>span]:truncate">{name}</div>
+`,
+    expect: ["_selftest.tsx:3  [one-line]", "_selftest.tsx:4  [one-line]", "_selftest.tsx:5  [one-line]"],
+    reject: ["_selftest.tsx:6  [one-line]", "_selftest.tsx:7  [one-line]"],
+  },
+  {
+    name: "one-line: component chạy được trên máy chủ thì dùng <OneLine>, không gắn sự kiện",
+    file: "registry/healing/ui/_selftest.tsx",
+    content: `export const a = (name: string) => <span className="truncate">{name}</span>
+export const b = (name: string) => <OneLine className="truncate">{name}</OneLine>
+export const c = (name: string) => <span className="truncate" onPointerEnter={titleWhenCut}>{name}</span>
+`,
+    expect: ["_selftest.tsx:1  [one-line]  <span> một dòng", "_selftest.tsx:3  [one-line]  titleWhenCut ở tệp không có"],
+    reject: ["_selftest.tsx:2  [one-line]"],
   },
   {
     name: "own-props: component mất ref, sự kiện của mình, hoặc nuốt sự kiện của nơi dùng",
