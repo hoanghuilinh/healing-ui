@@ -288,6 +288,15 @@ export const RULES: Rule[] = [
       /\b(FB|CS)-\d|\bCLAUDE\.md(?!, AGENTS\.md)|\bHANDOFF|FIGMA_FEEDBACK|\bClaude (tự duyệt|đề xuất|quyết)|(?<!Hoàng )\bLinh (duyệt|quyết|chọn|chốt)|[Cc]hờ Linh|check:rules|\(A\d+[a-z]?\)|luật A\d|[Bb]ảng mapping/,
   },
   {
+    // CHANGELOG viết cho người dùng component. Đến 29/12/2026 còn 150 dòng "tự duyệt", số góp ý, số đợt sửa Figma, tệp của dự án.
+    // Việc nội bộ ghi ở docs/HANDOFF.md, lý do quyết định ghi ở docs/mapping/<tên>.md.
+    name: "Ghi chú nội bộ trong CHANGELOG",
+    roots: ["CHANGELOG.md"],
+    ext: /\.md$/,
+    pattern:
+      /\b(FB|CS)-\d|\bCLAUDE\.md|\bHANDOFF|FIGMA_FEEDBACK|figma-doc-links|\bClaude (tự duyệt|đề xuất|quyết)|(?<!Hoàng )\bLinh (duyệt|quyết|chọn|chốt)|[Cc]hờ Linh|check:rules|\(A\d+[a-z]?\)|luật A\d|\bA13\b|[Bb]ảng mapping|[Tt]rang (so|duyệt)(?![a-zà-ỹ])|\bAligned\b|không đổi component|(?<![/\w])docs\/[\w-]+(\/[\w-]+)?\.(md|json)/,
+  },
+  {
     // ESLint báo LỖI khi ghi chú tắt một luật mà dự án không có: luật mới của react-hooks (Next 15, T3 dùng bản 5), luật của Next ở
     // dự án Vite. create-t3-app chạy ESLint trong `next build` nên họ không build được (27/12/2026). exhaustive-deps có ở mọi bản.
     name: "Tắt luật ESLint mà dự án của người dùng có thể không có (sửa mã, không ghi chú tắt)",
@@ -305,6 +314,10 @@ export const RULES: Rule[] = [
       "tests",
       "README.md",
       "CLAUDE.md",
+      "CHANGELOG.md",
+      "CONTRIBUTING.md",
+      "FIGMA_FEEDBACK.md",
+      ".github",
     ],
     // Chỉ file chữ: byte ngẫu nhiên trong ảnh PNG có thể trùng mã ký tự này.
     ext: /\.(tsx?|jsx?|mjs|css|mdx?|json|ya?ml|html|txt)$|(^|\/)[A-Z]+\.md$/,
