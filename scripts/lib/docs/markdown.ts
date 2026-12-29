@@ -118,6 +118,8 @@ class Page {
       { ...node, type: "md", props: { text } },
     ]
     const part = docsPart(node)
+    // Hàng nút của trang web.
+    if (part === "PageActions") return []
     if (part === "CodeBlock") return made(fence(String(node.props.code)))
     if (part === "PackageCommand") {
       const { command, packages } = node.props
@@ -315,6 +317,7 @@ export type PageMarkdown = {
   markdown: string
   /** Đoạn mở đầu, nói trang này để làm gì. */
   summary: string
+  /** Markdown của từng Section theo id, đúng thứ tự trên trang. */
   sections: ReadonlyMap<string, string>
 }
 
@@ -331,9 +334,10 @@ export async function pageMarkdown(
   const [summary] = rest
   if (!summary || /^[#`|-]/.test(summary))
     throw new Error(`${relative(ROOT, file)}: thiếu đoạn mở đầu`)
-  return {
-    markdown: `${[title, `Trang gốc: ${SITE_URL}${path}`, ...rest].join("\n\n")}\n`,
-    summary,
-    sections: page.sections,
-  }
+  const markdown = `${[title, `Trang gốc: ${SITE_URL}${path}`, ...rest].join("\n\n")}\n`
+  // Các mục được đọc song song, xong trước ghi trước: xếp lại theo trang.
+  const sections = [...page.sections].sort(
+    ([, a], [, b]) => markdown.indexOf(a) - markdown.indexOf(b)
+  )
+  return { markdown, summary, sections: new Map(sections) }
 }

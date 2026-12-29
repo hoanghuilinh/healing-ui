@@ -35,6 +35,8 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **Mọi lệnh sửa description phải giải mã trước khi gán, kể cả chỉ nối thêm một dòng.** CS-031 đến CS-038 nối dòng vào chuỗi getter (đã mã hoá) rồi gán lại: 88 description bị mã hoá thêm lớp, phát hiện ở lần quét A9 (CS-039). Mẫu bắt buộc: `const dec=s=>{let p;do{p=s;s=s.replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&")}while(s!==p);return s}`, rồi `n.description = dec(n.description) + "\n…"`. Sau mỗi đợt chạy `scripts/figma/scan-descriptions.js` (count phải 0) ngay trong đợt đó, không để đến lần quét sau.
 ## Code (Tailwind, Base UI, Next)
 
+- **Việc chạy song song thì kết quả phải xếp lại theo thứ tự gốc (29/12/2026).** Bộ sinh Markdown đọc các mục của trang cùng lúc rồi ghi vào một `Map`: `Map` giữ thứ tự ghi, tức thứ tự xong, nên RSS lộn mục. `Promise.all` chỉ giữ thứ tự của mảng trả về, không giữ thứ tự của việc làm bên trong.
+- **So với shadcn thì so cả khung trang, không chỉ nội dung (30/12/2026).** Cột "On This Page" có ở mọi trang docs của shadcn, còn ở đây chỉ trang component có; mỗi trang nhìn riêng thì vẫn ổn nên không ai thấy thiếu.
 - **Ô nhập trong form: những chỗ trình duyệt, React và Base UI không khớp nhau (29/12/2026).**
   - Form nhập lại thì trình duyệt chỉ đưa ô của chính nó về đầu: ô ẩn của Checkbox, Radio đổi mà hình bên ngoài đứng yên. Kiểm cả thứ đang hiện lẫn thứ form gửi đi.
   - Giá trị trả về khi nhập lại bị Base UI coi là người dùng vừa sửa (nó so theo tham chiếu, mảng mới cùng nội dung cũng là khác), nên báo "thiếu" ngay dưới lời cảm ơn.
@@ -104,6 +106,7 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **`has-disabled:` bắt cả phần tử con bị tắt (17/12/2026, Native select).** Khung bọc `<select>` có `has-disabled:opacity-50` thì option gợi ý `disabled` bên trong cũng khớp, cả ô mờ 50% và axe báo tương phản 1,96:1. Ghi rõ phần tử: `has-[select:disabled]:`.
 
 ## Kiểm thử, so ảnh
+- **Danh sách rút từ mã nguồn thì so với trang đang hiện (30/12/2026).** `mapping:build` đọc các `Section` theo thứ tự trong tệp; một mục của trang Colors nằm trong component con viết phía trên nên đứng sai chỗ. `tests/page-toc.ts` so danh sách với tiêu đề thật của mọi trang docs.
 - **Nói về thư viện của người khác thì chạy thử trên thư viện thật (29/12/2026).** Suýt đưa vào docs rằng `form.reset(value)` của TanStack Form giữ chữ vừa lưu (nó về giá trị cũ, trừ khi `defaultValues` nằm trong state). Mẫu mã cũng vậy: kiểu rút gọn trong repo chỉ chép lại, bản kiểm thật là gói thật ở dự án thử ngoài repo. `v.string()` của Formisch nhận cả ô chưa chọn, phải dùng danh sách cố định.
 - **Việc đụng tới focus thì thử cả với cách trả lời của Safari, và đứng ở ô chữ trong phần nổi (29/12/2026).** Đo trên Chromium thấy 38 loại ô đều báo rời đúng một lần; CI trên WebKit đỏ một loại, còn cho Chromium trả lời như Safari (`tests/safari-engine.ts`, chạy một phút) rồi đứng ở ô chữ thì lộ bảy loại. Base UI có nhánh riêng cho Safari, đọc mã của nó trước khi kết luận.
 - **Thử cả bằng `tap()`, không chỉ `click()` (29/12/2026).** Mười lăm loại ô báo rời đi sau cú chạm vào nút Nhập lại; bấm chuột có quãng dừng giữa nhấn và nhả nên không lộ.
@@ -161,6 +164,7 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 
 ## GitHub, quyền, phiên cloud
 
+- **Tệp nào người ngoài đọc được thì theo cùng một luật (29/12/2026).** Luật "không ghi chú nội bộ" chỉ soát mã và trang docs, nên `CHANGELOG.md` (công khai, có link từ README) mang mã góp ý Figma và ghi chú duyệt ở khoảng 150 dòng. Thêm luật kiểu này thì kể ra mọi tệp công khai: README, CHANGELOG, CONTRIBUTING, mẫu issue, registry, bản Markdown của docs.
 - **CI chậm thì chia job chạy song song trước khi bỏ bớt test (22/12/2026, #446).** Một job chạy tuần tự mất 33 phút; tách static, behavior (6 phần), visual, shots còn dưới 14 phút mà không bỏ test nào. Phần chạy lâu nhất quyết định tổng thời gian nên chia đều theo số phút, không theo số file.
 - **Proxy chặn GraphQL:** dùng REST (`gh api repos/...`); PR nháp sang ready: `POST .../pulls/<n>/ccr/ready_for_review`. Xoá nhánh remote, đổi Settings repo: Linh làm tay.
 - **`git fetch` có lúc không cập nhật `origin/main`.** Dùng refspec rõ: `git fetch origin +refs/heads/main:refs/remotes/origin/main`, rồi kiểm tra SHA bằng `gh api repos/.../commits/main`.

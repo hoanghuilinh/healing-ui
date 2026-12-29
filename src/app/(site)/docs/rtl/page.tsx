@@ -7,6 +7,7 @@ import {
   PropsTable,
   Section,
 } from "@/components/DocSection"
+import { DocsPage } from "@/components/DocsPage"
 import { PackageCommand } from "@/components/PackageCommand"
 import { PageActions } from "@/components/PageActions"
 import { RtlDemo } from "@/components/RtlDemo"
@@ -241,7 +242,7 @@ const LIST = "flex list-disc flex-col gap-xs pl-xl text-sm text-secondary"
 
 export default function RightToLeftPage() {
   return (
-    <div className="flex flex-col gap-6xl py-7xl print:py-0">
+    <DocsPage path="/docs/rtl">
       <header className="flex max-w-prose flex-col gap-md">
         <h1 className="text-display-sm font-semibold">Right to left</h1>
         <p className="text-md text-tertiary">
@@ -453,6 +454,6 @@ export default function RightToLeftPage() {
         </ul>
         <PackageCommand command="shadcn@latest migrate rtl components/ui/ten-tep.tsx" />
       </Section>
-    </div>
+    </DocsPage>
   )
 }

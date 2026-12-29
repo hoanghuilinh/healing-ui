@@ -2,6 +2,7 @@ import Link from "next/link"
 
 import { DocList } from "@/components/ComponentDoc"
 import { CodeBlock, PropsTable, Section } from "@/components/DocSection"
+import { DocsPage } from "@/components/DocsPage"
 import { PackageCommand } from "@/components/PackageCommand"
 import { PageActions } from "@/components/PageActions"
 import { ShadcnMap } from "@/components/ShadcnMap"
@@ -53,7 +54,10 @@ const FILES = [
 
 export default function AiAssistantsPage() {
   return (
-    <article className="flex max-w-(--paragraph-max-width) flex-col gap-6xl py-7xl print:py-0">
+    <DocsPage
+      path="/docs/ai-assistants"
+      className="max-w-(--paragraph-max-width)"
+    >
       <header className="flex flex-col gap-md">
         <h1 className="text-display-sm font-semibold">AI assistants</h1>
         <p className="text-lg text-tertiary">
@@ -122,6 +126,6 @@ export default function AiAssistantsPage() {
           component đó.
         </p>
       </Section>
-    </article>
+    </DocsPage>
   )
 }

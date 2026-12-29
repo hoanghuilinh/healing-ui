@@ -23,7 +23,7 @@ Hình dáng và số đo lấy từ Figma, cách dùng giống shadcn. Chỗ nà
 | Test | `tests/<tên>.spec.ts` |
 | Màu, khoảng cách, font | `tokens/*.json`, rồi chạy `pnpm tokens:build` |
 
-Sửa lỗi thì viết trước một ca thử đỏ vì lỗi đó. Đổi điều người dùng component thấy được thì thêm một dòng vào [`CHANGELOG.md`](CHANGELOG.md).
+Sửa lỗi thì viết trước một ca thử đỏ vì lỗi đó. Đổi điều người dùng component thấy được thì thêm một dòng vào [`CHANGELOG.md`](CHANGELOG.md). Đáng báo tin (component mới, cách dùng mới) thì viết thêm một mục ở đầu trang Changelog (`src/app/(site)/docs/changelog/page.tsx`): RSS và dòng tin ở trang chủ lấy từ đó.
 
 ## Trước khi gửi pull request
 

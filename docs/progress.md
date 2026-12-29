@@ -4,10 +4,18 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- `claude/home-page` (#465): trang chủ mới có component chạy thật, docs trên điện thoại có nút Mục lục và Trên trang này, link trang trước và trang kế, chân trang.
+- `claude/changelog-page`: trang Changelog trên website, RSS, dòng tin ở trang chủ; cột "Trên trang này" ở mọi trang docs; `CHANGELOG.md` không còn ghi chú nội bộ.
 
 ## Chuỗi đã xong
 
+- 29/12/2026: #472 mọi loại ô nhập dùng được với React Hook Form, TanStack Form, Formisch, Server Action; form nhập lại thì mọi ô về đầu; bốn trang docs Forms.
+- 29/12/2026: #471 đoạn văn, danh sách trong bài viết, mẫu email và component cách nhau đều; liên kết trong phần mô tả có gạch chân.
+- 29/12/2026: #470 in ra giấy, lưu PDF không mất nội dung; chạy được dưới chính sách bảo mật chặt (CSP); trang đăng nhập, đăng ký không đè logo lên biểu mẫu ở cửa sổ thấp.
+- 28/12/2026: #469 chữ dài, chữ giãn vẫn đọc được đủ ở 196 block; Carousel tự chạy đứng yên khi đang vuốt; chạy đúng với React Compiler.
+- 28/12/2026: #468 component chạy được trong test đơn vị của người dùng (Vitest, Jest).
+- 28/12/2026: #466 CI chạy test trên WebKit và Firefox ở mỗi PR; sửa lỗi chỉ có ở hai trình duyệt đó.
+- 28/12/2026: #467 cài component nhỏ không kéo theo component lớn.
+- 27/12/2026: #465 trang chủ mới có component chạy thật; docs trên điện thoại có nút Mục lục và Trên trang này; link trang trước, trang kế; chân trang.
 - 27/12/2026: #464 mỗi trang của website có câu giới thiệu riêng khi chia sẻ link; Next 16.5.3, ESLint, Playwright, Prettier bản mới (build nhanh hơn, ít bộ nhớ hơn); hướng dẫn góp mã, mẫu báo lỗi và đề xuất.
 - 27/12/2026: #463 khung chat dài chạy êm (nút về cuối không bò, bấm nút không khựng, gõ phím không vẽ lại cả hội thoại), mẫu danh sách ảo; mỗi icon nhập từ đường dẫn riêng, cài được vào create-t3-app và React Router; website nhẹ hơn (mỗi block một route, mã nguồn tải khi mở tab Mã); trang 404 riêng.
 - 27/12/2026: #462 mọi component và 460 block chạy đúng ở trang viết từ phải sang trái (tiếng Ả Rập, Do Thái, Ba Tư, Urdu); số, mã, tên giữ đúng thứ tự; tin nhắn đọc theo ngôn ngữ của nó; chữ số theo ngôn ngữ; trang docs Right to left; test soi gương đo và chụp mọi trang docs, block.

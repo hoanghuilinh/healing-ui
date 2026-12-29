@@ -6,7 +6,7 @@ A React component library and design system: accessible components, charts and p
 
 Thư viện component React cho dev và designer, dựng từ một hệ thống thiết kế trên Figma. Mã được chép vào dự án của bạn, nên đọc được và sửa được như mã tự viết.
 
-[Docs](https://healing-ui.vercel.app/docs) · [Components](https://healing-ui.vercel.app/docs/components) · [Blocks](https://healing-ui.vercel.app/blocks) · [Charts](https://healing-ui.vercel.app/charts) · [Create](https://healing-ui.vercel.app/create)
+[Docs](https://healing-ui.vercel.app/docs) · [Components](https://healing-ui.vercel.app/docs/components) · [Blocks](https://healing-ui.vercel.app/blocks) · [Charts](https://healing-ui.vercel.app/charts) · [Create](https://healing-ui.vercel.app/create) · [Changelog](https://healing-ui.vercel.app/docs/changelog)
 
 ## Có gì
 

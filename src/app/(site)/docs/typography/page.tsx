@@ -1,6 +1,7 @@
 import Link from "next/link"
 
 import { CodeBlock, Section } from "@/components/DocSection"
+import { DocsPage } from "@/components/DocsPage"
 import { PageActions } from "@/components/PageActions"
 import { TypeSample } from "@/components/TypeSample"
 import { docMetadata } from "@/lib/page-metadata"
@@ -103,7 +104,7 @@ function Group({
 
 export default function TypographyPage() {
   return (
-    <div className="flex flex-col gap-6xl py-7xl print:py-0">
+    <DocsPage path="/docs/typography">
       <header className="flex flex-col gap-md">
         <h1 className="text-display-sm font-semibold">Typography</h1>
         <p className="max-w-(--paragraph-max-width) text-tertiary">
@@ -180,6 +181,6 @@ export default function TypographyPage() {
           .
         </p>
       </Section>
-    </div>
+    </DocsPage>
   )
 }

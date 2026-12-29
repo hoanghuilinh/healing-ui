@@ -275,6 +275,14 @@ const CASES: Case[] = [
     expect: ["registry/healing/ui/dot.tsx:1  [Ghi chú nội bộ (chuyển sang docs/mapping)]"],
   },
   {
+    name: "grep-rules: ghi chú nội bộ trong CHANGELOG (link tới trang docs, tên người mẫu không tính)",
+    file: "CHANGELOG.md",
+    prepend:
+      '- **Dot** Stable (trang so 3 hàng, Claude tự duyệt theo A13).\n- **Dot**: sửa viền (CS-012).\n- **Dot**: xem docs/mapping/dot.md.\n- **Dot**: "Hoàng Linh duyệt đơn", trang [Dot](https://healing-ui.vercel.app/docs/components/dot), bản `/docs/components/dot.md`.\n',
+    expect: ["CHANGELOG.md:1  [Ghi chú nội bộ trong CHANGELOG]", "CHANGELOG.md:2  [Ghi chú nội bộ", "CHANGELOG.md:3  [Ghi chú nội bộ"],
+    reject: ["CHANGELOG.md:4  ["],
+  },
+  {
     name: "classes: tên không sinh CSS, tên ghép chuỗi, biến không khai báo, outline thiếu kiểu nét, đường kẻ thiếu viền tương phản cao (giá trị so sánh, khoá tra bảng không tính)",
     file: "registry/healing/ui/_selftest.tsx",
     content: `import { cn } from "@/registry/healing/lib/utils"

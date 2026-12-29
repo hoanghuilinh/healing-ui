@@ -1,5 +1,6 @@
 import Link from "next/link"
 
+import { DocsFrame } from "@/components/DocsPage"
 import { PageActions } from "@/components/PageActions"
 import { BLOCKS } from "@/lib/blocks"
 import { COMPONENTS } from "@/lib/generated/components"
@@ -12,7 +13,13 @@ const LINK = "text-brand-secondary underline underline-offset-4"
 export default function IntroductionPage() {
   const ready = COMPONENTS.filter((c) => c.hasPage).length
   return (
-    <article className="flex max-w-(--paragraph-max-width) flex-col gap-3xl py-7xl print:py-0">
+    <DocsFrame
+      items={[
+        { id: "library", title: "Thư viện độc lập" },
+        { id: "start", title: "Bắt đầu" },
+      ]}
+      className="max-w-(--paragraph-max-width) gap-3xl"
+    >
       <header className="flex flex-col gap-md">
         <h1 className="text-display-sm font-semibold">Introduction</h1>
         <p className="text-lg text-tertiary">
@@ -24,9 +31,9 @@ export default function IntroductionPage() {
       </header>
       <section
         className="flex flex-col gap-md [&>p+p]:mt-md"
-        aria-labelledby="h-what"
+        aria-labelledby="library"
       >
-        <h2 id="h-what" className="text-xl font-semibold">
+        <h2 id="library" className="scroll-mt-xl text-xl font-semibold">
           Thư viện độc lập
         </h2>
         <p className="text-secondary">
@@ -41,8 +48,8 @@ export default function IntroductionPage() {
           bằng ô Search.
         </p>
       </section>
-      <section className="flex flex-col gap-md" aria-labelledby="h-start">
-        <h2 id="h-start" className="text-xl font-semibold">
+      <section className="flex flex-col gap-md" aria-labelledby="start">
+        <h2 id="start" className="scroll-mt-xl text-xl font-semibold">
           Bắt đầu
         </h2>
         <ul className="flex list-disc flex-col gap-sm pl-3xl text-secondary">
@@ -90,6 +97,6 @@ export default function IntroductionPage() {
           </li>
         </ul>
       </section>
-    </article>
+    </DocsFrame>
   )
 }

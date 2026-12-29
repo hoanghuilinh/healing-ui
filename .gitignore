@@ -51,6 +51,7 @@ next-env.d.ts
 /public/docs.md
 /public/blocks.md
 /public/llms.txt
+/public/rss.xml
 /src/lib/generated/examples/
 /src/lib/generated/intros.json
 

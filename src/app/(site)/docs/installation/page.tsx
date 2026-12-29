@@ -1,6 +1,7 @@
 import Link from "next/link"
 
 import { CodeBlock, PropsTable, Section } from "@/components/DocSection"
+import { DocsPage } from "@/components/DocsPage"
 import { PackageCommand } from "@/components/PackageCommand"
 import { PageActions } from "@/components/PageActions"
 import { INIT_COMMAND } from "@/lib/install"
@@ -169,7 +170,10 @@ export default function RootLayout({
 
 export default function InstallationPage() {
   return (
-    <article className="flex max-w-(--paragraph-max-width) flex-col gap-6xl py-7xl print:py-0">
+    <DocsPage
+      path="/docs/installation"
+      className="max-w-(--paragraph-max-width)"
+    >
       <header className="flex flex-col gap-md">
         <h1 className="text-display-sm font-semibold">Installation</h1>
         <p className="text-lg text-tertiary">
@@ -450,7 +454,11 @@ export default function InstallationPage() {
         <PackageCommand command="shadcn@latest add @healing/button --overwrite" />
         <p className="text-sm text-secondary">
           Ghi đè cả token và component mà nó cần: commit phần bạn đã sửa trước,
-          để so lại bằng git.
+          để so lại bằng git. Bản mới có gì: xem trang{" "}
+          <Link href="/docs/changelog" className={LINK}>
+            Changelog
+          </Link>
+          .
         </p>
         <p className="text-sm text-secondary">
           Vite, React Router: khi thêm component, CLI có thể hỏi ghi đè một file
@@ -498,6 +506,6 @@ export default function InstallationPage() {
           </li>
         </ul>
       </Section>
-    </article>
+    </DocsPage>
   )
 }

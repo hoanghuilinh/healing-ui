@@ -775,7 +775,7 @@ test.describe("màn 320", () => {
     const color = section(page, "dropdown").locator("[data-trigger=button]")
     await boxOf(color)
     await color.click()
-    await inside(page.locator("[data-slot=color-picker-popover-content]"))
+    await inside(page.getByRole("dialog", { name: "Màu", exact: true }))
     await page.keyboard.press("Escape")
 
     const stop = section(page, "gradient").getByRole("button", {

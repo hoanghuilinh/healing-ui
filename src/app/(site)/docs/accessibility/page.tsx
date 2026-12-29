@@ -1,6 +1,7 @@
 import Link from "next/link"
 
 import { CodeBlock, PropsTable, Section } from "@/components/DocSection"
+import { DocsPage } from "@/components/DocsPage"
 import { HighContrastDemo } from "@/components/HighContrastDemo"
 import { PackageCommand } from "@/components/PackageCommand"
 import { PageActions } from "@/components/PageActions"
@@ -211,7 +212,7 @@ const LIST = "flex flex-col gap-xs pl-xl text-sm text-secondary"
 
 export default function AccessibilityPage() {
   return (
-    <div className="flex flex-col gap-6xl py-7xl print:py-0">
+    <DocsPage path="/docs/accessibility">
       <header className="flex max-w-prose flex-col gap-md">
         <h1 className="text-display-sm font-semibold">Accessibility</h1>
         <p className="text-md text-tertiary">
@@ -365,6 +366,6 @@ export default function AccessibilityPage() {
           <li>Nghe trang bằng VoiceOver (macOS, iOS), NVDA hoặc TalkBack.</li>
         </ol>
       </Section>
-    </div>
+    </DocsPage>
   )
 }

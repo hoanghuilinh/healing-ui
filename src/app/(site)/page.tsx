@@ -24,9 +24,11 @@ import {
 import { Showcase } from "@/components/home/Showcase"
 import { PackageCommand } from "@/components/PackageCommand"
 import { BLOCKS } from "@/lib/blocks"
+import { DOC_SECTIONS } from "@/lib/generated/doc-sections"
 import { INIT_COMMAND } from "@/lib/install"
 import { CONTAINER, DOCS_NAV } from "@/lib/site"
 import { cn } from "@/registry/healing/lib/utils"
+import { BadgeGroup } from "@/registry/healing/ui/badge-group"
 import { buttonVariants } from "@/registry/healing/ui/button-variants"
 
 /** Số component Stable, đọc cột "Trạng thái" của docs/figma-map.md. */
@@ -73,6 +75,9 @@ const LEAD =
   "max-w-(--paragraph-max-width) text-md text-tertiary tablet:text-lg"
 const TEXT_LINK =
   "text-brand-secondary underline underline-offset-2 focus-visible:rounded-xs focus-visible:shadow-focus-ring focus-visible:outline-none"
+
+/** Tin mới nhất của trang Changelog (mục đầu tiên). */
+const news = DOC_SECTIONS.find((s) => s.href === "/docs/changelog")!
 
 /** Tên và câu giới thiệu: src/app/layout.tsx. */
 export const metadata: Metadata = { alternates: { canonical: "/" } }
@@ -158,6 +163,9 @@ export default function HomePage() {
         className="flex flex-col items-center gap-4xl"
       >
         <div className="flex flex-col items-center gap-xl text-center">
+          <BadgeGroup href="/docs/changelog" label="Mới" color="brand">
+            {news.title}
+          </BadgeGroup>
           <h1
             id="hero"
             className="max-w-208 text-display-md font-semibold text-balance tablet:text-display-lg desktop:text-display-xl"

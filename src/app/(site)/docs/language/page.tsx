@@ -1,6 +1,7 @@
 import Link from "next/link"
 
 import { CodeBlock, InstallFirst, PropsTable, Section } from "@/components/DocSection"
+import { DocsPage } from "@/components/DocsPage"
 import { LabelsExplorer } from "@/components/LabelsExplorer"
 import { LanguageDemo } from "@/components/LanguageDemo"
 import { PackageCommand } from "@/components/PackageCommand"
@@ -169,7 +170,7 @@ const LINK = "text-brand-secondary underline underline-offset-2"
 
 export default function LanguagePage() {
   return (
-    <div className="flex flex-col gap-6xl py-7xl print:py-0">
+    <DocsPage path="/docs/language">
       <header className="flex max-w-prose flex-col gap-md">
         <h1 className="text-display-sm font-semibold">Language</h1>
         <p className="text-md text-tertiary">
@@ -278,6 +279,6 @@ export default function LanguagePage() {
         <h3 className="font-mono text-md font-semibold">lib/digits</h3>
         <PropsTable caption="Hàm viết và đọc số của lib/digits" rows={DIGITS} heads={["Hàm", "Tác dụng"]} />
       </Section>
-    </div>
+    </DocsPage>
   )
 }
