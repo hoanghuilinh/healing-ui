@@ -22,3 +22,7 @@
 | text placeholder | `placeholder` | mặc định "Untitled" |
 | (không có) | `onValueChange`, `onCancel` | Enter hoặc rời ô lưu; Esc huỷ; trống thì giữ giá trị cũ |
 | (không có) | `level` | bọc h1 đến h6 để giữ cấu trúc tiêu đề trang |
+
+## Trong form (29/12/2026, Claude tự duyệt theo A13)
+
+- Form nhập lại thì tiêu đề về chữ ban đầu, bỏ phần đang sửa dở. Quy tắc chung cho mọi ô nhập: `docs/ui-rules.md` mục B30.

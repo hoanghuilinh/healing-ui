@@ -149,7 +149,8 @@ test("field: gõ sai rồi bấm ngay nút bên dưới, câu lỗi vừa hiện
   await expect(held).toHaveCount(0)
   await page.mouse.up()
 
-  await end.fill("10/08/2026")
+  // Chữ dở dang chỉ thành lỗi khi rời ô, tức là đúng lúc chuột nhấn xuống nút.
+  await end.fill("99")
   const before = await top()
   const box = (await book.boundingBox())!
   // Sát mép trên của nút: câu lỗi cao 26 px, đẩy nút xuống là trượt.
@@ -163,6 +164,6 @@ test("field: gõ sai rồi bấm ngay nút bên dưới, câu lỗi vừa hiện
   // Form nhận được cú bấm: đưa focus về ô sai.
   await expect(end).toBeFocused()
   await expect(held).toHaveCount(0)
-  await expect(form.getByText("End date can't be before the start date")).toBeVisible()
+  await expect(form.getByText("Enter a date as MM/DD/YYYY")).toBeVisible()
   expect(await top()).toBeGreaterThan(before)
 })

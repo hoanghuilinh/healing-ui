@@ -35,3 +35,8 @@
 - Đặt vào `accessory` của App bar thì Search bar bỏ đệm 16/8 và nền riêng: khe accessory đã có lề 16 (Figma Navigation bar: đệm 0 16 8 16), hai lề cộng lại làm ô tìm lệch vào 32 so với tiêu đề. Trong Figma thả Search bar vào khe này thì đặt lại đệm của nó về 0.
 - `searchLabel` là tên của vùng tìm (role search); tên của ô gõ là nhãn của Field, `Label htmlFor` hoặc `aria-label`; không có cái nào thì trình duyệt lấy `placeholder` (25/12/2026: trước đó `placeholder` đè lên Label).
 - `disabled` khoá ô gõ và nút mic, mờ 50%; Field, FieldSet khoá thì khoá theo.
+
+## Trong form (29/12/2026, Claude tự duyệt theo A13)
+
+- Nhập lại thì chữ về giá trị đầu; con trỏ còn trong ô thì nút Cancel vẫn ở đó. `onBlur` là của ô chữ: sang nút xoá là đã rời ô.
+- Quy tắc chung cho mọi ô nhập: `docs/ui-rules.md` mục B30.

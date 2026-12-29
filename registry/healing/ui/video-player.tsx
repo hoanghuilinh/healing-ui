@@ -331,7 +331,7 @@ function VideoSeek({
         getValueText={() => `${formatTime(time, locale)} / ${formatTime(duration, locale)}`}
         onValueChange={(value, { reason }) => {
           // Con trỏ: tính ở trên, đúng tới từng px thay vì nhảy từng giây. Ở đây chỉ còn phím và công cụ hỗ trợ.
-          if (reason !== "drag" && reason !== "track-press") onSeek(value as number)
+          if (reason !== "drag" && reason !== "track-press") onSeek(value)
         }}
       />
       {at && duration > 0 ? (
@@ -767,8 +767,8 @@ function VideoPlayer({
                   onValueChange={(v) => {
                     const el = videoRef.current
                     if (!el) return
-                    el.volume = v as number
-                    el.muted = (v as number) === 0
+                    el.volume = v
+                    el.muted = v === 0
                   }}
                 />
               ) : null}

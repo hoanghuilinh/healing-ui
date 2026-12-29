@@ -14,10 +14,13 @@ import {
   FieldScopeContext,
   FieldZone,
   firstStop,
+  onLeave,
   useFieldDisabled,
   useFieldGroup,
+  useGroupRef,
   type FieldScope,
 } from "@/registry/healing/lib/field-scope"
+import { useFormReset } from "@/registry/healing/lib/form-reset"
 import { asWritten } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 import { Label, type LabelProps } from "@/registry/healing/ui/label"
@@ -35,6 +38,8 @@ type FieldCtx = {
   /** true khi nằm trong Field (Field.Root của Base UI); ChoiceCard đứng riêng tự bọc Field khi chưa có. */
   inRoot?: boolean
   invalid?: boolean
+  /** Câu lỗi ô đang tự báo vì chữ gõ vào không đọc được. */
+  problem?: string
   size: HintSize
   /** Cỡ mặc định của FieldLabel bên trong (FieldItem trong CheckboxGroup đặt). */
   labelSize?: LabelProps["size"]
@@ -59,14 +64,20 @@ const FieldContext = React.createContext<FieldCtx>({
 /** FieldSet bên ngoài đang khoá. */
 const FieldSetContext = React.createContext(false)
 
+/** FieldItem ngoài mọi Field: không có ai để báo. */
+const alone = () => () => undefined
+
 /** Chỗ đứng cho các component bên trong Field hoặc FieldItem, và số nhóm trong đó. */
-function useScope(kind: "field" | "item" | "choice", disabled: boolean) {
+function useScope({ kind, disabled, calm, addInner, report }: Omit<FieldScope, "addGroup">) {
   const [groups, setGroups] = React.useState(0)
   const addGroup = React.useCallback(() => {
     setGroups((n) => n + 1)
     return () => setGroups((n) => n - 1)
   }, [])
-  const scope = React.useMemo<FieldScope>(() => ({ kind, disabled, addGroup }), [kind, disabled, addGroup])
+  const scope = React.useMemo<FieldScope>(
+    () => ({ kind, disabled, calm, addGroup, addInner, report }),
+    [kind, disabled, calm, addGroup, addInner, report]
+  )
   return { groups, scope }
 }
 
@@ -131,6 +142,18 @@ const fieldVariants = cva("group/field flex w-full gap-sm data-disabled:cursor-n
   defaultVariants: { orientation: "vertical" },
 })
 
+/**
+ * Form nhập lại thì trình duyệt thôi coi ô là sai (:user-invalid), còn Base UI giữ câu lỗi của lần kiểm trước. Nó không có lệnh bỏ
+ * lỗi, chỉ có lệnh kiểm lại, và ô không thuộc diện kiểm (willValidate là false) thì không có lỗi: trong lần kiểm này mọi ô của trường
+ * trả lời như vậy.
+ */
+function dropErrors(field: Element, check: () => void) {
+  const controls = field.querySelectorAll("input, select, textarea")
+  for (const control of controls) Object.defineProperty(control, "willValidate", { value: false, configurable: true })
+  check()
+  for (const control of controls) Reflect.deleteProperty(control, "willValidate")
+}
+
 type FieldProps = Omit<FieldPrimitive.Root.Props, "className"> & {
   className?: string
   /** vertical (mặc định) · horizontal · responsive. */
@@ -150,18 +173,45 @@ function Field({
   name: nameProp,
   invalid: invalidProp,
   disabled: disabledProp = false,
+  validate,
+  validationMode,
+  actionsRef,
+  ref,
   ...props
 }: FieldProps) {
   const [errorCount, setErrorCount] = React.useState(0)
   const [group, setGroupState] = React.useState<GroupState>({})
   const name = nameProp ?? group.name
   const invalid = invalidProp ?? group.invalid
+  const [problem, setProblem] = React.useState("")
   const inFieldSet = React.useContext(FieldSetContext)
   const disabled = useFieldDisabled(disabledProp || !!group.disabled || inFieldSet)
-  const { groups, scope } = useScope("field", disabled)
+  // Form nhập lại (React tự làm sau mỗi action gửi xong): ô bắt buộc lại trống. Base UI coi đó là người dùng vừa xoá giá trị nên báo
+  // thiếu ngay dưới lời cảm ơn. Lượt vẽ đó chỉ kiểm khi rời ô, mà không ai vừa rời ô nào, rồi trở lại như cũ.
+  const [calm, setCalm] = React.useState(false)
+  const ownActions = React.useRef<FieldPrimitive.Root.Actions>(null)
+  const actions = actionsRef ?? ownActions
+  const inner = React.useRef(new Set<() => void>())
+  const addInner = React.useCallback((check: () => void) => {
+    inner.current.add(check)
+    return () => void inner.current.delete(check)
+  }, [])
+  const dropping = React.useRef(false)
+  const box = useFormReset(ref, (field) => {
+    setCalm(true)
+    setTimeout(() => setCalm(false))
+    if (!field.hasAttribute("data-invalid")) return
+    dropping.current = true
+    dropErrors(field, () => {
+      actions.current?.validate()
+      for (const check of inner.current) check()
+    })
+    dropping.current = false
+  })
+  const { groups, scope } = useScope({ kind: "field", disabled, calm, addInner, report: setProblem })
   const ctx = React.useMemo(
-    () => ({ inRoot: true, invalid, size, errorCount, setErrorCount, groups, setGroupState }),
-    [invalid, size, errorCount, groups]
+    () => ({ inRoot: true, invalid: problem ? true : invalid, problem, size, errorCount, setErrorCount, groups, setGroupState }),
+    [invalid, problem, size, errorCount, groups]
   )
   React.useEffect(watchPresses, [])
   return (
@@ -175,6 +225,11 @@ function Field({
           disabled={disabled}
           className={cn(fieldVariants({ orientation }), HELD, className)}
           {...props}
+          {...(problem && { "data-invalid": "", "data-valid": undefined })}
+          validate={validate && ((value, all) => (dropping.current ? null : validate(value, all)))}
+          validationMode={calm ? "onBlur" : validationMode}
+          actionsRef={actions}
+          ref={box}
         />
       </FieldScopeContext.Provider>
     </FieldContext.Provider>
@@ -246,7 +301,13 @@ function FieldItem({ className, size, disabled, ...props }: FieldItemProps) {
   const ctx = React.useContext(FieldContext)
   const outer = React.useContext(FieldScopeContext)
   // Trong RadioGroup, CheckboxGroup, mục là một lựa chọn: ô khác đặt cạnh nó không gửi giá trị thay cả nhóm.
-  const { groups, scope } = useScope(outer?.kind === "choices" ? "choice" : "item", !!disabled || !!outer?.disabled)
+  const { groups, scope } = useScope({
+    kind: outer?.kind === "choices" ? "choice" : "item",
+    disabled: !!disabled || !!outer?.disabled,
+    calm: !!outer?.calm,
+    addInner: outer?.addInner ?? alone,
+    report: outer?.report ?? alone,
+  })
   const text = ITEM_TEXT[size ?? ctx.itemSize ?? "sm"]
   const itemCtx = React.useMemo(() => ({ ...ctx, size: text.hint, labelSize: text.label, groups }), [ctx, text, groups])
   return (
@@ -354,6 +415,12 @@ function FieldDescription({
 
 type FieldErrorProps = Omit<FieldPrimitive.Error.Props, "className"> & {
   className?: string
+  /**
+   * Lỗi do thư viện form trả về: chuỗi, hoặc đối tượng có message (fieldState.error của React Hook Form, field.state.meta.errors của
+   * TanStack Form); null là không có lỗi (field.errors của Formisch). Có câu nào thì hiện câu đó, trùng nhau chỉ hiện một lần, từ hai
+   * câu thì thành danh sách. Field có invalid={false} thì chưa hiện.
+   */
+  errors?: readonly (string | { message?: string } | null | undefined)[] | null
   size?: HintSize
   /** Icon circle-warning trước chữ. Mặc định true (Figma bật sẵn). */
   icon?: boolean
@@ -370,29 +437,53 @@ function HintAside({ className, children }: { className?: string; children: Reac
   )
 }
 
+/** Không có chữ nào để hiện: null, false, "" (viết {error && "Câu lỗi"} thì lúc chưa có lỗi children là một trong ba thứ đó). */
+const isBlank = (node: React.ReactNode) => React.Children.toArray(node).every((part) => part === "")
+
 /**
  * Dòng lỗi (Figma .Hint text invalid=true). Hiện khi Field có invalid, khi ô không qua kiểm tra
- * của trình duyệt hoặc validate, hoặc theo match (ví dụ match="valueMissing"). Không có children thì
+ * của trình duyệt hoặc validate, hoặc theo match (ví dụ match="valueMissing"). Không có children, errors thì
  * hiện thông báo của trình duyệt, của validate, hoặc của errors trong Form (Base UI) theo name của Field.
  */
-function FieldError({ className, size, icon = true, match, aside, children, render, ...props }: FieldErrorProps) {
+function FieldError({ className, errors, size, icon = true, match, aside, children: childrenProp, render, ...props }: FieldErrorProps) {
   const ctx = React.useContext(FieldContext)
+  const messages = [...new Set(errors?.map((error) => (typeof error === "string" ? error : error?.message)).filter(Boolean))]
+  // Chữ đang gõ không đọc được thì câu của ô đứng trước câu của thư viện: thư viện chỉ biết ô chưa có giá trị.
+  const own = isBlank(childrenProp) ? ctx.problem : childrenProp
+  const children = !isBlank(own) ? (
+    own
+  ) : messages.length > 1 ? (
+    <ul>
+      {messages.map((message) => (
+        <li key={message}>{asWritten(message)}</li>
+      ))}
+    </ul>
+  ) : (
+    messages[0]
+  )
+  const invalid = ctx.invalid ?? messages.length > 0
   return (
     <FieldPrimitive.Error
       data-slot="field-error"
-      match={match ?? (ctx.invalid ? true : undefined)}
+      // Câu ô tự báo cũng là một lỗi customError, chỉ là Base UI chưa đọc tới.
+      match={match === "customError" && ctx.problem ? true : (match ?? (invalid ? true : undefined))}
       className={cn(hintVariants({ size: size ?? ctx.size }), "text-error-primary", className)}
       {...props}
-      render={({ children: message, ...line }, state) => (
-        <ErrorLine
-          {...line}
-          render={typeof render === "function" ? (div) => render(div, state) : render}
-          icon={icon}
-          aside={aside}
-        >
-          {children ?? message}
-        </ErrorLine>
-      )}
+      render={({ children: message, ...line }, state) => {
+        const text = children ?? message
+        // Field đang lỗi mà không ai kèm câu nào: không để lại một dòng chỉ có icon, gợi ý ở lại. Base UI vẫn cần phần tử mang id.
+        if (isBlank(text)) return <div ref={line.ref} id={line.id} hidden />
+        return (
+          <ErrorLine
+            {...line}
+            render={typeof render === "function" ? (div) => render(div, state) : render}
+            icon={icon}
+            aside={aside}
+          >
+            {text}
+          </ErrorLine>
+        )
+      }}
     />
   )
 }
@@ -414,7 +505,8 @@ function ErrorLine({ render, icon, aside, children, ...props }: ErrorLineProps) 
       children: (
         <>
           {icon && <HintIcon icon={CircleWarningIcon} className="text-fg-error-secondary" />}
-          <span className="min-w-0">{asWritten(children)}</span>
+          {/* Nhiều câu lỗi (từ errors, validate, Form) là một danh sách ul. */}
+          <div className="min-w-0 [&>ul]:flex [&>ul]:list-disc [&>ul]:flex-col [&>ul]:gap-xs [&>ul]:ps-2xl">{asWritten(children)}</div>
           {aside != null && <HintAside>{aside}</HintAside>}
         </>
       ),
@@ -512,7 +604,8 @@ function FieldItemSize({ size, hint, children }: { size: "sm" | "md"; hint?: Hin
   return <FieldContext.Provider value={value}>{children}</FieldContext.Provider>
 }
 
-type FieldChoicesProps = GroupState & {
+type FieldChoicesProps = GroupState &
+  Pick<React.ComponentProps<"div">, "ref" | "onBlur"> & {
   "data-slot": "checkbox-group" | "radio-group"
   className?: string
   orientation: "vertical" | "horizontal" | "responsive"
@@ -526,7 +619,20 @@ type FieldChoicesProps = GroupState & {
  * Khung chung của CheckboxGroup và RadioGroup. Đứng một mình thì nhóm tự là một Field. Đặt thẳng trong một Field có sẵn thì nhóm là ô
  * của Field đó: mang tên là nhãn, đọc kèm gợi ý, gửi giá trị theo name của Field.
  */
-function FieldChoices({ name, invalid, disabled, className, orientation, size, children, render, ...props }: FieldChoicesProps) {
+function FieldChoices({
+  name,
+  invalid,
+  disabled,
+  className,
+  orientation,
+  size,
+  children,
+  render,
+  onBlur,
+  ref,
+  ...props
+}: FieldChoicesProps) {
+  const own = useGroupRef(ref)
   const joined = React.useContext(FieldScopeContext)?.kind === "field"
   const { setGroupState } = React.useContext(FieldContext)
   React.useLayoutEffect(() => {
@@ -543,9 +649,14 @@ function FieldChoices({ name, invalid, disabled, className, orientation, size, c
         disabled={disabled}
         className={cn(choiceGroupVariants({ orientation }), className)}
         {...props}
-        // Không có FieldLegend thì fieldset để trống tên: bỏ hẳn, để nhóm lấy nhãn của Field.
         render={({ "aria-labelledby": legendId, ...fieldset }) =>
-          render(legendId ? { ...fieldset, "aria-labelledby": legendId } : fieldset)
+          render({
+            ...fieldset,
+            // Không có FieldLegend thì fieldset để trống tên: bỏ hẳn, để nhóm lấy nhãn của Field.
+            ...(legendId && { "aria-labelledby": legendId }),
+            ref: own,
+            onBlur: onLeave(onBlur),
+          })
         }
       >
         <FieldZone kind="choices">{children}</FieldZone>

@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { Combobox as ComboboxPrimitive } from "@base-ui/react/combobox"
+import { mergeProps } from "@base-ui/react/merge-props"
 import CheckIcon from "@healing-icons/react/outline/check"
 import ChevronDownIcon from "@healing-icons/react/outline/chevron-down"
 import CircleWarningIcon from "@healing-icons/react/outline/circle-warning"
@@ -10,7 +11,14 @@ import XmarkIcon from "@healing-icons/react/outline/xmark"
 
 import { localeSigned } from "@/registry/healing/lib/digits"
 import { toElement } from "@/registry/healing/lib/element"
-import { FieldSide } from "@/registry/healing/lib/field-scope"
+import {
+  FieldScopeContext,
+  FieldSide,
+  PopupField,
+  usePopupFrame,
+  usePopupTrigger,
+} from "@/registry/healing/lib/field-scope"
+import { useFormValue } from "@/registry/healing/lib/form-reset"
 import { releasedOnTrigger } from "@/registry/healing/lib/hit-area"
 import {
   asWritten,
@@ -80,12 +88,18 @@ type ComboboxProps<Value, Multiple extends boolean | undefined = false> = Combob
 /** Ô gõ để lọc danh sách gợi ý rồi chọn một (hoặc nhiều với `multiple`). Truyền `items` để Base UI tự lọc. */
 function Combobox<Value, Multiple extends boolean | undefined = false>({
   size = "md",
+  value,
+  defaultValue,
+  onValueChange,
+  inputRef,
   onItemHighlighted,
   onOpenChange,
   ...props
 }: ComboboxProps<Value, Multiple>) {
   const [hasTrigger, setHasTrigger] = React.useState(false)
   const [keyboard, setKeyboard] = React.useState(false)
+  const field = useFormValue(inputRef, value, defaultValue, (props.multiple ? [] : null) as typeof value | null)
+  const inField = React.useContext(FieldScopeContext) !== null
   const { items, itemToStringLabel } = props
   const context = React.useMemo<ComboboxRootContextValue>(
     () => ({
@@ -100,17 +114,23 @@ function Combobox<Value, Multiple extends boolean | undefined = false>({
     <ComboboxSizeContext.Provider value={size}>
       <ComboboxRootContext.Provider value={context}>
         <FieldSide auto="entry">
-          <ComboboxPrimitive.Root
-            {...props}
-            onItemHighlighted={(value, details) => {
-              setKeyboard(details.reason === "keyboard")
-              onItemHighlighted?.(value, details)
-            }}
-            onOpenChange={(open, details) => {
-              if (releasedOnTrigger(details)) details.cancel()
-              else onOpenChange?.(open, details)
-            }}
-          />
+          <PopupField>
+            <ComboboxPrimitive.Root
+              {...props}
+              value={field.value}
+              onValueChange={field.change(onValueChange)}
+              // Không có name, không ở trong Field thì ô ẩn là type="hidden", trình quản lý mật khẩu bỏ qua. Đưa ref vào là nó thành ô thật.
+              inputRef={inField || inputRef || props.name || props.required || props.autoComplete ? field.ref : undefined}
+              onItemHighlighted={(value, details) => {
+                setKeyboard(details.reason === "keyboard")
+                onItemHighlighted?.(value, details)
+              }}
+              onOpenChange={(open, details) => {
+                if (releasedOnTrigger(details)) details.cancel()
+                else onOpenChange?.(open, details)
+              }}
+            />
+          </PopupField>
         </FieldSide>
       </ComboboxRootContext.Provider>
     </ComboboxSizeContext.Provider>
@@ -127,6 +147,12 @@ function keepValueOnEscape(onKeyDown: ComboboxPrimitive.Input.Props["onKeyDown"]
     onKeyDown?.(event)
   }
 }
+
+/**
+ * Ô gõ không mang tên của Field: giá trị do ô ẩn của Combobox gửi đi. Hai ô cùng tên thì form nhận hai lần, và đọc theo tên lại ra chữ
+ * đang hiện chứ không phải giá trị.
+ */
+const unnamed = (props: React.ComponentProps<"input">) => <input {...props} name={undefined} />
 
 type ComboboxValueProps = ComboboxPrimitive.Value.Props & {
   /**
@@ -176,9 +202,11 @@ type ComboboxTriggerProps = Omit<ComboboxPrimitive.Trigger.Props, "className"> &
  * Ô bấm mở bảng có ô tìm bên trong (Figma Multi-select; shadcn ComboboxTrigger): cùng cỡ, viền, lỗi như Select.
  * children thường là <ComboboxValue placeholder max />. Truyền render (Button, Chip) thì giữ nguyên hình phần tử đó.
  * Bấm, Enter, Space, mũi tên lên xuống đều mở; focus vào ô tìm, đóng thì trả về ô bấm. Cần tên: FieldLabel hoặc aria-label.
+ * onBlur chạy khi focus rời cả ô bấm lẫn bảng, không chạy lúc bảng vừa mở.
  */
-function ComboboxTrigger({ className, children, render, ...props }: ComboboxTriggerProps) {
+function ComboboxTrigger({ className, children, render, onFocus, onBlur, ...props }: ComboboxTriggerProps) {
   const size = React.useContext(ComboboxSizeContext)
+  const frame = usePopupTrigger({ onFocus, onBlur })
   const { setHasTrigger } = React.useContext(ComboboxRootContext)
   React.useLayoutEffect(() => {
     setHasTrigger(true)
@@ -186,7 +214,7 @@ function ComboboxTrigger({ className, children, render, ...props }: ComboboxTrig
   }, [setHasTrigger])
   if (render) {
     return (
-      <ComboboxPrimitive.Trigger data-slot="combobox-trigger" render={render} className={className} {...props}>
+      <ComboboxPrimitive.Trigger data-slot="combobox-trigger" render={render} className={className} {...props} {...frame}>
         {children}
       </ComboboxPrimitive.Trigger>
     )
@@ -197,6 +225,7 @@ function ComboboxTrigger({ className, children, render, ...props }: ComboboxTrig
       data-size={size}
       className={cn(selectTriggerVariants({ size }), "group/combobox-trigger", className)}
       {...props}
+      {...frame}
     >
       <span
         data-slot="combobox-trigger-value"
@@ -290,6 +319,8 @@ function ComboboxInput({
           data-slot="combobox-input"
           disabled={disabled}
           aria-label={props["aria-labelledby"] ? undefined : props.placeholder}
+          // Trong Field, Base UI gắn nhãn của Field lên cả ô tìm, đè tên riêng nơi dùng đặt cho nó. Bảng nổi đã mang nhãn của Field.
+          {...(props["aria-label"] && { "aria-labelledby": undefined })}
           className="h-full w-full min-w-0 flex-1 bg-transparent text-primary outline-none placeholder:text-placeholder disabled:cursor-not-allowed"
           onKeyDown={onKeyDown}
           {...props}
@@ -314,7 +345,12 @@ function ComboboxInput({
         </InputGroupAddon>
       ) : null}
       {/* Giữ data-slot input-group-control của InputGroupInput: khung dựa vào đó để vẽ viền focus, viền lỗi, khoảng cách icon. */}
-      <ComboboxPrimitive.Input disabled={disabled} render={<InputGroupInput />} onKeyDown={keepValueOnEscape(onKeyDown)} {...props} />
+      <ComboboxPrimitive.Input
+        disabled={disabled}
+        render={<InputGroupInput render={unnamed} />}
+        onKeyDown={keepValueOnEscape(onKeyDown)}
+        {...props}
+      />
       {shortcut != null || showClear || showTrigger ? (
         <InputGroupAddon align="inline-end" className="gap-xs">
           {shortcut != null ? (
@@ -520,6 +556,7 @@ function ComboboxContent({
   const dir = usePortalDir()
   const size = React.useContext(ComboboxSizeContext)
   const { hasTrigger } = React.useContext(ComboboxRootContext)
+  const frame = usePopupFrame()
   return (
     <ComboboxPrimitive.Portal dir={dir}>
       <ComboboxPrimitive.Positioner
@@ -542,7 +579,7 @@ function ComboboxContent({
             hasTrigger && CONTENT_SEARCH[size],
             className
           )}
-          {...props}
+          {...mergeProps<typeof ComboboxPrimitive.Popup>(frame, props)}
         >
           <ComboboxPopupContext.Provider value={true}>{children}</ComboboxPopupContext.Provider>
         </ComboboxPrimitive.Popup>

@@ -424,6 +424,19 @@
       "registryDependencies": ["@healing/tab-stops"]
     },
     {
+      "name": "form-reset",
+      "type": "registry:lib",
+      "title": "Form reset",
+      "description": "Ô nhập về giá trị đầu khi form nhập lại, như ô gốc của trình duyệt: nút type=\"reset\", form.reset() và React 19 sau khi action gửi xong.",
+      "files": [
+        {
+          "path": "registry/healing/lib/form-reset.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "registryDependencies": ["@healing/tab-stops"]
+    },
+    {
       "name": "field-sizing",
       "type": "registry:lib",
       "title": "Field sizing",
@@ -851,7 +864,8 @@
         "@healing/field-scope",
         "@healing/labels",
         "@healing/rtl",
-        "@healing/hit-area"
+        "@healing/hit-area",
+        "@healing/form-reset"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/select",
       "files": [
@@ -871,7 +885,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/inline-text",
-        "@healing/field-scope"
+        "@healing/field-scope",
+        "@healing/form-reset"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/segmented-control",
       "files": [
@@ -892,7 +907,8 @@
         "@healing/tokens",
         "@healing/field",
         "@healing/field-scope",
-        "@healing/choice-size"
+        "@healing/choice-size",
+        "@healing/form-reset"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/radio-group",
       "files": [
@@ -936,7 +952,8 @@
         "@healing/tokens",
         "@healing/label",
         "@healing/field-scope",
-        "@healing/inline-text"
+        "@healing/inline-text",
+        "@healing/form-reset"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/field",
       "files": [
@@ -975,7 +992,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/field-scope",
-        "@healing/tab-stops"
+        "@healing/tab-stops",
+        "@healing/form-reset"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/switch",
       "files": [
@@ -1096,7 +1114,8 @@
         "@healing/tokens",
         "@healing/labels",
         "@healing/field-scope",
-        "@healing/button"
+        "@healing/button",
+        "@healing/form-reset"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/number-input",
       "files": [
@@ -1136,7 +1155,8 @@
         "@healing/tokens",
         "@healing/labels",
         "@healing/field-scope",
-        "@healing/digits"
+        "@healing/digits",
+        "@healing/form-reset"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/input-otp",
       "files": [
@@ -1159,7 +1179,8 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/field-scope"
+        "@healing/field-scope",
+        "@healing/form-reset"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/native-select",
       "files": [
@@ -1298,7 +1319,8 @@
         "@healing/field-scope",
         "@healing/media-query",
         "@healing/button",
-        "@healing/digits"
+        "@healing/digits",
+        "@healing/form-reset"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/chip",
       "files": [
@@ -1319,7 +1341,8 @@
         "@healing/tokens",
         "@healing/labels",
         "@healing/input-group",
-        "@healing/inline-text"
+        "@healing/inline-text",
+        "@healing/form-reset"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/password-input",
       "files": [
@@ -1494,7 +1517,8 @@
         "@healing/select",
         "@healing/toolbar",
         "@healing/field-scope",
-        "@healing/tab-stops"
+        "@healing/tab-stops",
+        "@healing/form-reset"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/rich-text-editor",
       "files": [
@@ -1581,7 +1605,8 @@
         "@healing/button",
         "@healing/field-scope",
         "@healing/digits",
-        "@healing/inline-text"
+        "@healing/inline-text",
+        "@healing/form-reset"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/rating",
       "files": [
@@ -1669,7 +1694,8 @@
         "@healing/labels",
         "@healing/tag",
         "@healing/field-scope",
-        "@healing/rtl"
+        "@healing/rtl",
+        "@healing/form-reset"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/tag-input",
       "files": [
@@ -1767,7 +1793,8 @@
         "@healing/field-scope",
         "@healing/rtl",
         "@healing/digits",
-        "@healing/media-query"
+        "@healing/media-query",
+        "@healing/form-reset"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/time-picker",
       "files": [
@@ -1967,7 +1994,8 @@
         "@healing/field-scope",
         "@healing/time",
         "@healing/today",
-        "@healing/digits"
+        "@healing/digits",
+        "@healing/form-reset"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/time-slot-picker",
       "files": [
@@ -2718,7 +2746,8 @@
         "@healing/calendar",
         "@healing/input-group",
         "@healing/field-scope",
-        "@healing/digits"
+        "@healing/digits",
+        "@healing/form-reset"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/date-input",
       "files": [
@@ -2754,7 +2783,8 @@
         "@healing/visible-area",
         "@healing/media-query",
         "@healing/today",
-        "@healing/tab-stops"
+        "@healing/tab-stops",
+        "@healing/form-reset"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/date-picker",
       "files": [
@@ -2781,7 +2811,8 @@
         "@healing/digits",
         "@healing/inline-text",
         "@healing/color-swatch",
-        "@healing/hold-pointer"
+        "@healing/hold-pointer",
+        "@healing/form-reset"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/color-picker",
       "files": [
@@ -2806,7 +2837,8 @@
         "@healing/input-group",
         "@healing/field-scope",
         "@healing/rtl",
-        "@healing/color-swatch"
+        "@healing/color-swatch",
+        "@healing/form-reset"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/input-group#color-input",
       "files": [
@@ -2846,7 +2878,8 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/toggle",
-        "@healing/field-scope"
+        "@healing/field-scope",
+        "@healing/form-reset"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/toggle-group",
       "files": [
@@ -2871,7 +2904,8 @@
         "@healing/tokens",
         "@healing/field-scope",
         "@healing/tab-stops",
-        "@healing/choice-size"
+        "@healing/choice-size",
+        "@healing/form-reset"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/checkbox",
       "files": [
@@ -2891,7 +2925,8 @@
         "@healing/tokens",
         "@healing/checkbox",
         "@healing/field",
-        "@healing/choice-size"
+        "@healing/choice-size",
+        "@healing/form-reset"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/checkbox-group",
       "files": [
@@ -3064,7 +3099,8 @@
         "@healing/labels",
         "@healing/field-scope",
         "@healing/inline-text",
-        "@healing/hold-pointer"
+        "@healing/hold-pointer",
+        "@healing/form-reset"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/slider",
       "files": [
@@ -3088,7 +3124,8 @@
         "@healing/field-scope",
         "@healing/inline-text",
         "@healing/digits",
-        "@healing/hold-pointer"
+        "@healing/hold-pointer",
+        "@healing/form-reset"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/slider-field",
       "files": [
@@ -7735,7 +7772,8 @@
         "@healing/color-picker",
         "@healing/field-scope",
         "@healing/rtl",
-        "@healing/color-swatch"
+        "@healing/color-swatch",
+        "@healing/form-reset"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/color-picker#dropdown",
       "files": [
@@ -7781,7 +7819,8 @@
         "@healing/select",
         "@healing/media-query",
         "@healing/rtl",
-        "@healing/color-swatch"
+        "@healing/color-swatch",
+        "@healing/form-reset"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/color-picker#gradient",
       "files": [
@@ -7810,7 +7849,8 @@
         "@healing/select",
         "@healing/field-scope",
         "@healing/color-swatch",
-        "@healing/hold-pointer"
+        "@healing/hold-pointer",
+        "@healing/form-reset"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/color-picker#image",
       "files": [
@@ -7836,7 +7876,8 @@
         "@healing/color-picker-popover",
         "@healing/gradient-picker",
         "@healing/image-fill-picker",
-        "@healing/tabs"
+        "@healing/tabs",
+        "@healing/form-reset"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/color-picker#fill",
       "files": [
@@ -8018,7 +8059,8 @@
         "@healing/inline-text",
         "@healing/field-scope",
         "@healing/media-query",
-        "@healing/hold-pointer"
+        "@healing/hold-pointer",
+        "@healing/form-reset"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/wheel-picker",
       "files": [
@@ -8065,7 +8107,8 @@
         "@healing/labels",
         "@healing/icon-button",
         "@healing/field-sizing",
-        "@healing/inline-text"
+        "@healing/inline-text",
+        "@healing/form-reset"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/prompt-input",
       "files": [
@@ -8086,7 +8129,8 @@
         "@healing/tokens",
         "@healing/labels",
         "@healing/field-scope",
-        "@healing/button"
+        "@healing/button",
+        "@healing/form-reset"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/search-bar",
       "files": [
@@ -8210,7 +8254,8 @@
         "@healing/label",
         "@healing/field-scope",
         "@healing/inline-text",
-        "@healing/color-swatch"
+        "@healing/color-swatch",
+        "@healing/form-reset"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/color-swatch-group",
       "files": [
@@ -8232,7 +8277,8 @@
         "@healing/labels",
         "@healing/button",
         "@healing/field-scope",
-        "@healing/inline-text"
+        "@healing/inline-text",
+        "@healing/form-reset"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/time-slot",
       "files": [
@@ -8279,7 +8325,8 @@
         "@healing/field-scope",
         "@healing/rtl",
         "@healing/inline-text",
-        "@healing/color-swatch"
+        "@healing/color-swatch",
+        "@healing/form-reset"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/inline-field",
       "files": [
@@ -8299,7 +8346,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/labels",
-        "@healing/field-sizing"
+        "@healing/field-sizing",
+        "@healing/form-reset"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/editable-heading",
       "files": [
@@ -8553,7 +8601,8 @@
         "@healing/element",
         "@healing/rtl",
         "@healing/digits",
-        "@healing/hit-area"
+        "@healing/hit-area",
+        "@healing/form-reset"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/combobox",
       "files": [

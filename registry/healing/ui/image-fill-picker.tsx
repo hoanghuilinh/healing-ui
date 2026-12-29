@@ -13,6 +13,7 @@ import {
   type ImageFit,
   type ImageRotation,
 } from "@/registry/healing/lib/fill"
+import { useFormReset } from "@/registry/healing/lib/form-reset"
 import { holdPointer } from "@/registry/healing/lib/hold-pointer"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
@@ -146,6 +147,7 @@ function ImageFillPicker({
   labels: labelsProp,
   bare = false,
   className,
+  ref,
   ...props
 }: ImageFillPickerProps) {
   const labels = useLabels("image-fill-picker", LABELS, labelsProp)
@@ -165,29 +167,46 @@ function ImageFillPicker({
   }
   const latest = useLatest({ change, fit: value?.fit })
 
+  // Form nhập lại trong lúc ảnh còn đang tải: ảnh đó của lượt điền trước, tải
+  // xong cũng bỏ.
+  const turn = React.useRef(0)
+  const own = useFormReset(
+    ref,
+    () => {
+      turn.current += 1
+      setState(defaultValue)
+      setError(null)
+      setBusy(false)
+    },
+    valueProp
+  )
+
   const take = async (file: File | undefined) => {
     if (!file || busy) return
     setError(null)
     setBusy(true)
+    const mine = turn.current
     const local = URL.createObjectURL(file)
+    const finish = (failed: typeof error, src?: string) => {
+      const late = mine !== turn.current
+      if (late || src !== local) URL.revokeObjectURL(local)
+      if (late) return
+      setBusy(false)
+      setError(failed)
+      // Ảnh mới: giữ cách đặt ảnh, bỏ xoay và chỉnh màu vì đó là của ảnh cũ.
+      if (src) latest.current.change({ src, fit: latest.current.fit ?? "fill" })
+    }
     try {
       if (!accepts(file, accept)) throw new Error("wrong type")
       await tryImage(local)
     } catch {
-      URL.revokeObjectURL(local)
-      setError("wrongType")
-      setBusy(false)
-      return
+      return finish("wrongType")
     }
     try {
-      const src = upload ? await upload(file) : local
-      // Ảnh mới: giữ cách đặt ảnh, bỏ xoay và chỉnh màu vì đó là của ảnh cũ.
-      latest.current.change({ src, fit: latest.current.fit ?? "fill" })
+      finish(null, upload ? await upload(file) : local)
     } catch {
-      setError("failed")
+      finish("failed")
     }
-    if (upload) URL.revokeObjectURL(local)
-    setBusy(false)
   }
 
   const levels = value?.adjustments ?? {}
@@ -206,6 +225,7 @@ function ImageFillPicker({
         className
       )}
       {...props}
+      ref={own}
     >
       <div
         data-slot="image-fill-picker-area"

@@ -1,7 +1,7 @@
 // Đoạn code mẫu trong docs phải chạy được khi người đọc chép vào dự án: mỗi đoạn thành một tệp ảo, TypeScript kiểm với đúng component
 // trong registry. Bắt được: thiếu import, sai tên component hay icon, prop không còn, giá trị không có trong kiểu, hook nằm ngoài
 // component, tệp có hook mà thiếu "use client", biến quên khai báo nhưng trùng tên biến chung của trình duyệt (open, name, status…).
-// Đoạn gồm nhiều tệp: ghi "// handbook.tsx" ở đầu mỗi tệp. Kiểm cả mã của mẫu AI Elements, Charts và mã app/layout.tsx mà trang
+// Đoạn gồm nhiều tệp: ghi "// handbook.tsx" ở đầu mỗi tệp. Kiểm cả mã của mẫu AI Elements, Charts, Forms và mã app/layout.tsx mà trang
 // Create sinh ra.
 // Đoạn nào cũng theo Prettier của dự án (80 cột), vừa khung code trên máy tính. Chạy: pnpm docs:samples [slug…]; thêm --write để
 // định dạng lại.
@@ -64,8 +64,8 @@ const shown = [...pages("src/app/(site)/docs"), "src/app/(site)/typeset/page.tsx
   .flatMap(samples)
   .filter(isCode)
 
-/** Mã của mẫu AI Elements và Charts, sau khi đổi đường dẫn sang dự án của người dùng. */
-const demos = (["ai-elements", "charts"] as const).flatMap((folder) =>
+/** Mã của mẫu AI Elements, Charts, Forms, sau khi đổi đường dẫn sang dự án của người dùng. */
+const demos = (["ai-elements", "charts", "forms"] as const).flatMap((folder) =>
   fs.readdirSync(`src/components/${folder}`).map((file): Sample => {
     const page = `src/components/${folder}/${file}`
     return { page, name: "demo", line: 1, code: demoSource(file.replace(/\.tsx$/, ""), folder) }
@@ -129,6 +129,12 @@ const options: ts.CompilerOptions = {
     "@/registry/*": ["./registry/*"],
     // Thư viện mẫu có dùng mà dự án không cài.
     "@tanstack/react-virtual": ["./scripts/lib/docs/react-virtual.d.ts"],
+    "react-hook-form": ["./scripts/lib/docs/react-hook-form.d.ts"],
+    "@hookform/resolvers/zod": ["./scripts/lib/docs/hookform-resolvers-zod.d.ts"],
+    "@tanstack/react-form": ["./scripts/lib/docs/tanstack-react-form.d.ts"],
+    "@formisch/react": ["./scripts/lib/docs/formisch-react.d.ts"],
+    zod: ["./scripts/lib/docs/zod.d.ts"],
+    valibot: ["./scripts/lib/docs/valibot.d.ts"],
   },
 }
 

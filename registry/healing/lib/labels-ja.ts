@@ -124,7 +124,11 @@ const LABELS_JA = {
     removed: "削除",
     highlighted: "強調",
   },
-  "color-input": { open: "カラーピッカーを開く", dialog: "カラーピッカー" },
+  "color-input": {
+    open: "カラーピッカーを開く",
+    dialog: "カラーピッカー",
+    invalid: (example: string) => `${example}の形式で入力してください`,
+  },
   "color-picker": {
     area: "色",
     palette: "カラーパレット",

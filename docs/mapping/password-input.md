@@ -35,3 +35,8 @@ Bảng mapping trước ghi "gộp vào Input". Tách thành trang Password inpu
 
 Claude tự duyệt theo A13. Trang so Figma và code (5 mức độ mạnh): https://claude.ai/artifact/67uWpcFEDoyeXAeQenUiNC
 - Khớp từng px; không đổi code. Ô PasswordInput dựng trên Input group (đã Stable).
+
+## Trong form (29/12/2026, Claude tự duyệt theo A13)
+
+- Nhập lại thì mật khẩu đang hiện được che lại, báo qua `onVisibleChange(false)`.
+- `onBlur` là của ô chữ: sang nút hiện mật khẩu là đã rời ô.

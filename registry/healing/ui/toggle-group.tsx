@@ -1,10 +1,10 @@
 "use client"
 
-import * as React from "react"
 import { mergeProps } from "@base-ui/react/merge-props"
 import { ToggleGroup as ToggleGroupPrimitive } from "@base-ui/react/toggle-group"
 
-import { FieldOwner } from "@/registry/healing/lib/field-scope"
+import { FieldOwner, useGroupRef } from "@/registry/healing/lib/field-scope"
+import { useFormValue } from "@/registry/healing/lib/form-reset"
 import { cn } from "@/registry/healing/lib/utils"
 import { Toggle, ToggleSizeContext, type ToggleProps, type ToggleSize } from "@/registry/healing/ui/toggle"
 
@@ -30,17 +30,19 @@ function ToggleGroup({
   className,
   size = "xs",
   orientation = "horizontal",
-  value: valueProp,
+  value,
   defaultValue,
   onValueChange,
   name,
   required,
   disabled: disabledProp,
+  onBlur,
+  ref,
   children,
   ...props
 }: ToggleGroupProps) {
-  const [inner, setInner] = React.useState(defaultValue ?? [])
-  const value = valueProp ?? inner
+  const field = useFormValue<readonly string[], HTMLDivElement>(ref, value, defaultValue, [])
+  const own = useGroupRef(field.ref)
   return (
     <ToggleSizeContext.Provider value={size}>
       <FieldOwner
@@ -49,9 +51,10 @@ function ToggleGroup({
         aria-labelledby={props["aria-labelledby"]}
         aria-describedby={props["aria-describedby"]}
         name={name}
-        value={value.join(",")}
+        value={field.value.join(",")}
         required={required}
         disabled={disabledProp}
+        onBlur={onBlur}
       >
         {({ disabled, attrs, input, frame }) => (
           <ToggleGroupPrimitive
@@ -65,12 +68,10 @@ function ToggleGroup({
               className
             )}
             {...mergeProps<typeof ToggleGroupPrimitive>(frame, props, attrs)}
+            ref={own}
             disabled={disabled}
-            value={value}
-            onValueChange={(next, details) => {
-              onValueChange?.(next, details)
-              if (!details.isCanceled) setInner(next)
-            }}
+            value={field.value}
+            onValueChange={field.change(onValueChange)}
           >
             {children}
             {input}

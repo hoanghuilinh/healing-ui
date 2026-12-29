@@ -6,6 +6,7 @@ import CalendarIcon from "@healing-icons/react/outline/calendar"
 import ClockIcon from "@healing-icons/react/outline/clock"
 
 import { FieldOwner, type FieldLink } from "@/registry/healing/lib/field-scope"
+import { useFormReset } from "@/registry/healing/lib/form-reset"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import {
   matchesMedia,
@@ -246,6 +247,8 @@ type DatePickerBaseProps = {
   id?: string
   /** Nút mở, để form đưa focus về khi báo lỗi. */
   ref?: React.Ref<HTMLButtonElement>
+  /** Focus rời cả nút mở lẫn khung lịch. */
+  onBlur?: React.FocusEventHandler<HTMLElement>
   /** Tên khi không có nhãn; ngày đang chọn được đọc theo sau. */
   "aria-label"?: string
   "aria-labelledby"?: string
@@ -254,8 +257,9 @@ type DatePickerBaseProps = {
 
 type DatePickerSingleProps = DatePickerBaseProps & {
   mode?: "single"
-  value?: Date
-  defaultValue?: Date
+  /** null cũng là chưa có ngày, như giá trị trống mà các thư viện form dùng. */
+  value?: Date | null
+  defaultValue?: Date | null
   onValueChange?: (value: Date | undefined) => void
   /**
    * Chọn thêm giờ (Figma available-times): danh sách giờ "HH:mm", hoặc hàm trả danh sách theo ngày đang chọn.
@@ -569,6 +573,7 @@ function DatePicker(props: DatePickerProps) {
     className,
     id,
     ref,
+    onBlur,
   } = props
   const labels = useLabels("date-picker", LABELS)
   const locale = dateLocale(useLocale(localeProp))
@@ -578,15 +583,21 @@ function DatePicker(props: DatePickerProps) {
   const today = knownToday ?? ANY_DAY
 
   const [inner, setInner] = React.useState<Date | DateRange | undefined>(
-    props.defaultValue
+    props.defaultValue ?? undefined
   )
   const [seen, setSeen] = React.useState(props.value)
   // Nơi dùng đổi value, kể cả xoá về undefined: nút mở đổi theo.
   if (seen !== props.value) {
     setSeen(props.value)
-    setInner(props.value)
+    setInner(props.value ?? undefined)
   }
   const value = props.value ?? inner
+  const own = useFormReset(ref, () =>
+    setInner(
+      (props.value === undefined ? props.defaultValue : props.value) ??
+        undefined
+    )
+  )
   const commit = (v: Date | DateRange | undefined) => {
     setInner(v)
     ;(
@@ -763,7 +774,7 @@ function DatePicker(props: DatePickerProps) {
   const opener = ({ trigger, frame, ...link }: FieldLink) => {
     const { id, ...names } = trigger(textId)
     return {
-      ref,
+      ref: own,
       id,
       disabled: link.disabled,
       children: <span id={textId}>{triggerText}</span>,
@@ -821,6 +832,7 @@ function DatePicker(props: DatePickerProps) {
       disabled={disabled}
       // Khoảng ngày bắt buộc mà mới có ngày đầu.
       problem={required && r.from && !r.to ? labels.selectEnd : ""}
+      onBlur={onBlur}
     >
       {draw}
     </FieldOwner>

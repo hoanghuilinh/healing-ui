@@ -181,6 +181,7 @@ export const COMPONENT_LABELS: Readonly<Record<string, readonly LabelRow[]>> = {
   "color-input": [
     ["open","Open color picker","Mở bảng chọn màu","カラーピッカーを開く"],
     ["dialog","Color picker","Bảng chọn màu","カラーピッカー"],
+    ["invalid","Enter a color code like {example}","Nhập mã màu dạng {example}","{example}の形式で入力してください"],
   ],
   "color-picker": [
     ["area","Color","Màu","色"],

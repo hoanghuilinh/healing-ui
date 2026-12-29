@@ -36,3 +36,8 @@ Nguồn: shadcn bản Base UI (`radio-group.mdx`, `radio-group.tsx`: `RadioGroup
 | Radio `state` disabled | `RadioGroupItem disabled` hoặc `RadioGroup disabled` |
 | Radio `text`, `description`, `showDescription` | `FieldItem` + `FieldLabel` / `FieldContent` + `FieldDescription` |
 | Radio `controlPosition` trailing | thứ tự con trong FieldItem |
+
+## Trong form (29/12/2026, Claude tự duyệt theo A13)
+
+- `ref.focus()` vào lựa chọn đang có, chưa chọn thì vào lựa chọn đầu; `onBlur` chạy khi rời cả nhóm. Khung có `tabIndex` của nơi dùng thì con trỏ dừng ở khung.
+- Quy tắc chung cho mọi ô nhập: `docs/ui-rules.md` mục B30.

@@ -94,3 +94,10 @@ Claude tự duyệt theo A13. Một trang tài liệu cho cả set Figma 12423:5
 ## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
 
 Khung chọn màu đang mở (popover, hộp thoại) không in, trang phía sau vẫn in đủ. `ColorPicker` đặt thẳng trong trang thì in như thường.
+
+## Trong form (29/12/2026, Claude tự duyệt theo A13)
+
+- Nhập lại thì màu về đầu, cách viết mã (HEX, RGB, HSL) giữ như người dùng đang chọn: danh sách đó không thuộc form nào (`form=""`). Không có `form=""` thì trình duyệt đưa chữ trong danh sách về HEX còn các ô vẫn là RGB.
+- `value=""` giữ màu cuối cùng: đặt sẵn một màu mặc định cho ô này. Ảnh đang tải lên của `ImageFillPicker` bị bỏ khi form nhập lại.
+- Thêm `onBlur` cho `ColorPickerPopover`, `FillPickerPopover`: chạy khi rời cả nút lẫn bảng màu.
+- Quy tắc chung cho mọi ô nhập: `docs/ui-rules.md` mục B30.

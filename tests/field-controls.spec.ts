@@ -1,5 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 
+import { findUnreadable, TYPED } from "./form-values"
 import { ready } from "./hydrated"
 import { idProblems } from "./ids"
 import { settled } from "./settled"
@@ -7,6 +8,13 @@ import { settled } from "./settled"
 // Mọi loại ô nhập đặt trong Field. Trang /review/field-controls có mỗi loại một form gồm một Field tên "value", nhãn "Label of
 // <loại>", gợi ý "Hint of <loại>". Ô nào cũng phải mang nhãn và gợi ý đó, bấm nhãn thì tới đúng ô mà không đổi giá trị, form nhận
 // đúng giá trị đang hiện, Field khoá thì khoá hết, Field lỗi thì đọc được câu lỗi.
+
+let errors: string[] = []
+test.beforeEach(({ page }) => {
+  errors = []
+  page.on("pageerror", (error) => errors.push(String(error)))
+})
+test.afterEach(() => expect(errors, "lỗi trang báo ra").toEqual([]))
 
 type Part = [role: Parameters<Page["getByRole"]>[0], name: string]
 
@@ -508,6 +516,66 @@ test("Field báo lỗi: ô nào cũng đọc được câu lỗi", async ({ page
       .toHaveAccessibleDescription(`Error of ${name}`)
 })
 
+test("chữ gõ vào không đọc được: form không gửi, ô nêu câu lỗi và giữ con trỏ; gõ đúng thì gửi được", async ({
+  page,
+}) => {
+  for (const send of ["Enter", "Send"]) {
+    await openAll(page)
+    for (const [name, [wrong, error, right, value]] of Object.entries(TYPED)) {
+      const box = form(page, name)
+      const input = part(box, ownerOf(name))
+      const write = async (text: string) => {
+        await input.focus()
+        await page.keyboard.press("ControlOrMeta+a")
+        await page.keyboard.type(text)
+        if (send === "Enter") await page.keyboard.press("Enter")
+        else await box.getByRole("button", { name: "Send" }).click()
+      }
+      await write(wrong)
+      await expect(box.locator("[data-slot=field-error]")).toHaveText(error)
+      await expect(input).toHaveAccessibleDescription(error)
+      await expect(input).toHaveAttribute("aria-invalid", "true")
+      await expect(input).toBeFocused()
+      await expect(box.locator("[data-result]")).toBeEmpty()
+
+      await write(right)
+      await expect(box.locator("[data-result]")).toHaveText(
+        JSON.stringify({ value })
+      )
+      await expect(box.locator("[data-slot=field-error]")).toHaveCount(0)
+      await expect(input).not.toHaveAttribute("aria-invalid", "true")
+    }
+  }
+})
+
+test("chữ gõ vào không đọc được: rời ô là thấy ngay câu lỗi, chưa cần gửi; sửa chữ thì câu lỗi mất, gợi ý trở lại", async ({
+  page,
+}) => {
+  await openAll(page)
+  for (const [name, [wrong, error]] of Object.entries(TYPED)) {
+    const box = form(page, name)
+    const input = part(box, ownerOf(name))
+    const field = box.locator("[data-slot=field]").first()
+    const hint = box.locator("[data-slot=field-description]")
+    await input.focus()
+    await page.keyboard.press("ControlOrMeta+a")
+    await page.keyboard.type(wrong)
+    await expect(field, `${name}: đang gõ`).not.toHaveAttribute("data-invalid")
+    await box.getByRole("button", { name: "Send" }).focus()
+    await expect(box.locator("[data-slot=field-error]")).toHaveText(error)
+    await expect(hint, name).toHaveCount(0)
+    await expect(field, name).toHaveAttribute("data-invalid", "")
+    await expect(input).toHaveAccessibleDescription(error)
+    await expect(box.locator("[data-result]"), name).toBeEmpty()
+
+    await input.focus()
+    await page.keyboard.press("Backspace")
+    await expect(box.locator("[data-slot=field-error]"), name).toHaveCount(0)
+    await expect(hint, name).toHaveCount(1)
+    await expect(field, name).not.toHaveAttribute("data-invalid")
+  }
+})
+
 test("khoảng ngày bắt buộc mới có ngày đầu: form báo thiếu ngày cuối; đủ hai ngày thì gửi được", async ({
   page,
 }) => {
@@ -527,6 +595,14 @@ test("khoảng ngày bắt buộc mới có ngày đầu: form báo thiếu ngà
   await day(calendar, from).click()
   await pick([from])
   for (const box of [calendar, picker]) {
+    // Còn đang chọn dở: ô đã mang câu lỗi mà chưa đỏ, nên ReadableForm (docs Forms) để thư viện form xét, không chặn lặng lẽ.
+    const problems = await box
+      .locator("input")
+      .evaluateAll((all) =>
+        all.map((input) => (input as HTMLInputElement).validationMessage)
+      )
+    expect(problems).toContain("Select end date")
+    expect(await findUnreadable(box)).toBe(false)
     await box.getByRole("button", { name: "Send" }).click()
     await expect(box.locator("[data-slot=field-error]")).toHaveText(
       "Select end date"

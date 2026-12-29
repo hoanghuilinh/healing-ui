@@ -50,6 +50,7 @@ Thanh lọc (Figma Filter bar) dùng Multi-select: ô bấm như Select, bảng 
 
 - Khác Figma có lý do: Figma ghi Space chọn dòng; focus nằm trong ô tìm nên Space gõ dấu cách, Enter chọn hoặc bỏ dòng đang trỏ.
 - Trỏ dòng bằng phím hiện thêm viền trong 2 px focus-ring (Figma `.Multi-select menu item` và `.Select menu item` state=focused); trước chỉ đổi nền, rất khó thấy. Áp dụng cho mọi Combobox.
+- Tên của ô tìm: `aria-label` của nó, không có thì nhãn của Field, không có Field thì placeholder. Base UI gắn nhãn của Field lên cả ô tìm và nhãn đó thắng `aria-label`, nên nơi dùng đặt tên riêng thì bỏ nhãn đó đi (29/12/2026). Bảng nổi luôn mang nhãn của Field.
 - Áp dụng và Huỷ là việc của nơi dùng: giữ một bản nháp, mở bảng thì chép giá trị đang dùng, chỉ Áp dụng mới ghi lại (mẫu "Ô bấm, ô tìm trong bảng").
 
 ## Phím Esc và nối với Input group (23/12/2026)
@@ -82,3 +83,9 @@ Thanh lọc (Figma Filter bar) dùng Multi-select: ô bấm như Select, bảng 
 ## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
 
 Khung nổi đang mở thì không in: class `print:hidden` đặt ở phần định vị (Positioner), nên class của nơi dùng trên khung không bật lại được. Trước đó khung đứng sai chỗ, che mất chữ của trang (bản in dàn trang lại, khung giữ toạ độ của màn hình). shadcn không có quy tắc nào cho bản in.
+
+## Trong form (29/12/2026, Claude tự duyệt theo A13)
+
+- Form nhận giá trị một lần. Trước đây trong Field có `name`, ô chữ cũng mang tên đó nên form nhận thêm nhãn đang hiện.
+- `ref`, `onBlur` đặt ở `ComboboxInput`, `ComboboxChipsInput` hoặc `ComboboxTrigger`, tuỳ phần nào người dùng bấm vào. Chưa chọn là `null`; `""` bị coi là đã chọn.
+- Quy tắc chung cho mọi ô nhập: `docs/ui-rules.md` mục B30.

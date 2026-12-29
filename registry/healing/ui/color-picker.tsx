@@ -37,7 +37,9 @@ import {
   FieldPart,
   FieldSide,
   leftByClosing,
+  useGroupRef,
 } from "@/registry/healing/lib/field-scope"
+import { useFormReset } from "@/registry/healing/lib/form-reset"
 import { holdPointer } from "@/registry/healing/lib/hold-pointer"
 import { asWritten } from "@/registry/healing/lib/inline-text"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
@@ -218,10 +220,13 @@ function PickerFrame({
   required,
   disabled: disabledProp,
   className,
+  onBlur,
+  ref,
   children,
   ...props
 }: React.ComponentProps<"div"> &
   PickerFormProps & { value: string; text?: string; required?: boolean }) {
+  const own = useGroupRef(ref)
   return (
     <FieldOwner
       group
@@ -232,6 +237,7 @@ function PickerFrame({
       value={value}
       required={required}
       disabled={disabledProp}
+      onBlur={onBlur}
     >
       {({ disabled, attrs, input, frame }) => (
         <div
@@ -243,6 +249,7 @@ function PickerFrame({
           aria-disabled={disabled || undefined}
           className={cn(disabled && "cursor-not-allowed opacity-50", className)}
           {...mergeProps<"div">(frame, props, attrs)}
+          ref={own}
         >
           {/* inert khoá mọi thứ bên trong, kể cả nút nơi dùng đặt vào. Trình đọc không vào được đó nữa nên đọc giá trị ở dòng dưới. */}
           <div inert={disabled || undefined} className="contents">
@@ -817,6 +824,7 @@ function ColorPicker({
   defaultFormat,
   variant = "default",
   className,
+  ref,
   ...props
 }: ColorPickerProps) {
   const labels = useLabels("color-picker", LABELS, labelsProp)
@@ -831,6 +839,13 @@ function ColorPicker({
   )
   const [hsva, setHsva] = React.useState(() =>
     hexToHsva(valueProp ?? defaultValue)
+  )
+  const own = useFormReset(
+    ref,
+    () => {
+      if (valueProp === undefined) setHsva(hexToHsva(defaultValue))
+    },
+    valueProp
   )
 
   // Giá trị từ ngoài đổi (không phải do chính picker phát ra): cập nhật HSV, giữ hue khi màu xám.
@@ -1199,6 +1214,8 @@ function ColorPicker({
                 )}
               >
                 <select
+                  // Cách viết mã màu không thuộc form: form="" để form nhập lại thì danh sách này đứng yên.
+                  form=""
                   aria-label={labels.format}
                   value={format}
                   onChange={(e) => setFormat(e.target.value as ColorFormat)}
@@ -1288,6 +1305,7 @@ function ColorPicker({
         className
       )}
       {...props}
+      ref={own}
     >
       {content()}
     </PickerFrame>

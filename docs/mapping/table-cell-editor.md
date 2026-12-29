@@ -52,3 +52,7 @@
 ## Khi bị khoá (26/12/2026, Claude tự duyệt theo A13)
 
 - `TableCellTrigger` khoá: mờ 50%. Figma không vẽ trạng thái này: theo luật "disabled mờ 50% cả component" của Readme.
+
+## Trong form (29/12/2026, Claude tự duyệt theo A13)
+
+- `TableCellInput`: ghi chữ vào ô trước rồi mới gọi `onBlur` của nơi dùng, như Tag input.

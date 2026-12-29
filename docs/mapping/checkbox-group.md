@@ -35,3 +35,8 @@ Nguồn: shadcn bản Base UI không có component riêng (docs checkbox.mdx m�
 | showHint, nested Hint | `FieldDescription`, `FieldError` |
 | slot options (Checkbox) | Field ngang có `Checkbox value` |
 | (không có) | `value`, `defaultValue`, `onValueChange`, `allValues`, `disabled` |
+
+## Trong form (29/12/2026, Claude tự duyệt theo A13)
+
+- `ref.focus()` vào ô đầu tiên; `onBlur` chạy khi rời cả nhóm.
+- Quy tắc chung cho mọi ô nhập: `docs/ui-rules.md` mục B30.

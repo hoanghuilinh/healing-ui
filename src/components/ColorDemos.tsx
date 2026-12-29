@@ -33,31 +33,21 @@ export function ColorPickerDemo() {
   )
 }
 
-/** Màu thương hiệu trong Field: nhãn, mô tả, lỗi khi gõ sai mã. */
+/** Màu thương hiệu trong Field: nhãn, mô tả tự nối với ô; gõ sai mã thì ô tự có câu lỗi. */
 export function ColorInputFieldDemo() {
   const [value, setValue] = React.useState(SAMPLE.brand)
-  const [bad, setBad] = React.useState(false)
   return (
-    <Field invalid={bad} className="max-w-80">
-      <FieldLabel id="ci-brand-label">Màu thương hiệu</FieldLabel>
+    <Field className="max-w-80">
+      <FieldLabel>Màu thương hiệu</FieldLabel>
       <ColorInput
         value={value}
         onValueChange={setValue}
-        onValidityChange={(valid) => setBad(!valid)}
         swatches={SAVED_COLORS}
-        aria-labelledby="ci-brand-label"
-        aria-describedby="ci-brand-hint"
-        invalid={bad}
       />
-      {bad ? (
-        <FieldError id="ci-brand-hint">
-          Nhập mã 6 số, ví dụ {SAMPLE.brand}.
-        </FieldError>
-      ) : (
-        <FieldDescription id="ci-brand-hint">
-          Dùng cho nút và liên kết. Giá trị: {value}
-        </FieldDescription>
-      )}
+      <FieldDescription>
+        Dùng cho nút và liên kết. Giá trị: {value}
+      </FieldDescription>
+      <FieldError />
     </Field>
   )
 }

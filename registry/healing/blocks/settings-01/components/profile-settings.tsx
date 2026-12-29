@@ -24,7 +24,7 @@ export function ProfileSettings() {
     event.preventDefault()
   }
   return (
-    <form onSubmit={onSubmit} className="flex flex-col gap-4xl">
+    <form onSubmit={onSubmit} onReset={() => setPhoto(undefined)} className="flex flex-col gap-4xl">
       <SectionHeader
         size="md"
         title="Profile"

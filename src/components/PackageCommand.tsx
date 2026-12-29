@@ -5,7 +5,7 @@ import { useSyncExternalStore } from "react"
 
 import { CodeBlock } from "@/components/DocSection"
 
-// Lệnh chạy gói (shadcn CLI) theo trình quản lý gói: pnpm, npm, yarn, bun.
+// Lệnh chạy gói (shadcn CLI) hoặc thêm gói vào dự án, theo trình quản lý gói: pnpm, npm, yarn, bun.
 // Chọn một lần là mọi khối trên site đổi theo (lưu localStorage hui:pm).
 
 const MANAGERS = ["pnpm", "npm", "yarn", "bun"] as const
@@ -16,6 +16,13 @@ const RUNNER: Record<Manager, string> = {
   npm: "npx",
   yarn: "yarn dlx",
   bun: "bunx --bun",
+}
+
+const ADD: Record<Manager, string> = {
+  pnpm: "pnpm add",
+  npm: "npm install",
+  yarn: "yarn add",
+  bun: "bun add",
 }
 
 const KEY = "hui:pm"
@@ -35,8 +42,13 @@ function read(): Manager {
   return MANAGERS.includes(v as Manager) ? (v as Manager) : "pnpm"
 }
 
-/** `command`: phần sau trình chạy, ví dụ "shadcn@latest add @healing/button". */
-export function PackageCommand({ command }: { command: string }) {
+type PackageCommandProps =
+  /** Phần sau trình chạy, ví dụ "shadcn@latest add @healing/button". */
+  | { command: string; packages?: undefined }
+  /** Tên các gói cần thêm, ví dụ "react-hook-form zod". */
+  | { packages: string; command?: undefined }
+
+export function PackageCommand({ command, packages }: PackageCommandProps) {
   const pm = useSyncExternalStore(subscribe, read, () => "pnpm" as Manager)
 
   function choose(v: unknown) {
@@ -64,7 +76,11 @@ export function PackageCommand({ command }: { command: string }) {
       </Tabs.List>
       {MANAGERS.map((m) => (
         <Tabs.Panel key={m} value={m}>
-          <CodeBlock code={`${RUNNER[m]} ${command}`} />
+          <CodeBlock
+            code={
+              packages ? `${ADD[m]} ${packages}` : `${RUNNER[m]} ${command}`
+            }
+          />
         </Tabs.Panel>
       ))}
     </Tabs.Root>

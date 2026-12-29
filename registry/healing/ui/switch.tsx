@@ -5,6 +5,7 @@ import { Switch as SwitchPrimitive } from "@base-ui/react/switch"
 import { cva } from "class-variance-authority"
 
 import { FieldSide } from "@/registry/healing/lib/field-scope"
+import { useFormValue } from "@/registry/healing/lib/form-reset"
 import { useKeepFocus } from "@/registry/healing/lib/tab-stops"
 import { cn } from "@/registry/healing/lib/utils"
 
@@ -124,8 +125,20 @@ type SwitchProps = Omit<SwitchPrimitive.Root.Props, "className"> & {
  * Lỗi: aria-invalid hoặc đặt trong Field đang lỗi. Nhãn: Field orientation="horizontal" với FieldLabel; không có nhãn
  * nhìn thấy thì cần aria-label.
  */
-function Switch({ className, size = "sm", variant = "default", icon, ref, ...props }: SwitchProps) {
+function Switch({
+  className,
+  size = "sm",
+  variant = "default",
+  icon,
+  checked,
+  defaultChecked,
+  onCheckedChange,
+  inputRef,
+  ref,
+  ...props
+}: SwitchProps) {
   const [own] = useKeepFocus(ref)
+  const field = useFormValue(inputRef, checked, defaultChecked, false)
   return (
     <FieldSide auto="box">
       <SwitchPrimitive.Root
@@ -135,6 +148,9 @@ function Switch({ className, size = "sm", variant = "default", icon, ref, ...pro
         data-variant={variant}
         className={cn(switchVariants({ variant, size }), className)}
         {...props}
+        checked={field.value}
+        onCheckedChange={field.change(onCheckedChange)}
+        inputRef={field.ref}
       >
         {variant === "ultra" ? (
           <>

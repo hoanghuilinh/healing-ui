@@ -15,13 +15,13 @@ export function TimePickerFieldDemo() {
   const [value, setValue] = React.useState<string | null>("09:30")
   const early = value !== null && value < "08:00"
   return (
-    <Field invalid={early} validationMode="onBlur" className="max-w-80">
+    <Field invalid={early} className="max-w-80">
       <FieldLabel>Giờ hẹn</FieldLabel>
       <TimePicker value={value} onValueChange={setValue} />
       <FieldDescription>
         Đã chọn: {value ?? "chưa có"} (giá trị 24 giờ).
       </FieldDescription>
-      <FieldError>{early ? "Phòng khám mở cửa từ 08:00." : null}</FieldError>
+      <FieldError>{early && "Phòng khám mở cửa từ 08:00."}</FieldError>
     </Field>
   )
 }

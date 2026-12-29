@@ -6,6 +6,7 @@ import ChevronDownIcon from "@healing-icons/react/outline/chevron-down"
 
 import { DEFAULT_COLOR, normalizeHex } from "@/registry/healing/lib/color"
 import { FieldOwner, type FieldLink } from "@/registry/healing/lib/field-scope"
+import { useFormReset } from "@/registry/healing/lib/form-reset"
 import { asWritten, ONE_LINE, titleWhenCut } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { usePortalDir } from "@/registry/healing/lib/rtl"
@@ -42,6 +43,8 @@ type PickerPopoverProps = {
   className?: string
   /** Nút mở. */
   ref?: React.Ref<HTMLButtonElement>
+  /** Focus rời cả nút mở lẫn bảng chọn. */
+  onBlur?: React.FocusEventHandler<HTMLElement>
 }
 
 type ColorPickerPopoverProps = PickerPopoverProps &
@@ -99,9 +102,9 @@ type PickerPopoverOwnProps = {
 }
 
 /** Nút mở kèm popover chứa một bảng chọn; children nhận hàm đóng popover. Trong Field thì nút mở là ô của Field, gửi đi value. */
-function PickerPopover({ id, name, value, disabled, ...props }: PickerPopoverProps & PickerPopoverOwnProps & { value: string }) {
+function PickerPopover({ id, name, value, disabled, onBlur, ...props }: PickerPopoverProps & PickerPopoverOwnProps & { value: string }) {
   return (
-    <FieldOwner id={id} name={name} value={value} disabled={disabled}>
+    <FieldOwner id={id} name={name} value={value} disabled={disabled} onBlur={onBlur}>
       {(link) => <PickerPopoverParts {...props} link={link} />}
     </FieldOwner>
   )
@@ -120,7 +123,7 @@ function PickerPopoverParts({
   className,
   ref,
   children,
-}: Omit<PickerPopoverProps, "id" | "name" | "disabled"> & PickerPopoverOwnProps & { link: FieldLink }) {
+}: Omit<PickerPopoverProps, "id" | "name" | "disabled" | "onBlur"> & PickerPopoverOwnProps & { link: FieldLink }) {
   const dir = usePortalDir()
   const { linked, disabled, input, frame } = link
   const [openState, setOpenState] = React.useState(defaultOpen)
@@ -249,14 +252,16 @@ function ColorPickerPopover({
   name,
   className,
   ref,
+  onBlur,
   ...pickerProps
 }: ColorPickerPopoverProps) {
   const label = useLabels("color-picker-popover", LABELS, labelProp === undefined ? undefined : { color: labelProp }).color
   const [state, setState] = React.useState(defaultValue)
   const value = normalizeHex(valueProp ?? state) ?? DEFAULT_COLOR
+  const button = useFormReset(ref, () => setState(defaultValue), valueProp)
   return (
     <PickerPopover
-      {...{ trigger, open, defaultOpen, onOpenChange, disabled, align, id, name, className, ref }}
+      {...{ trigger, open, defaultOpen, onOpenChange, disabled, align, id, name, className, ref: button, onBlur }}
       value={value}
       label={label}
       shown={valueLabel ? valueLabel(value) : value}

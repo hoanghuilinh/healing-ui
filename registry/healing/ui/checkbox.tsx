@@ -8,6 +8,7 @@ import { cva } from "class-variance-authority"
 
 import { CheckboxSizeContext } from "@/registry/healing/lib/choice-size"
 import { FieldPart, FieldScopeContext, FieldSide } from "@/registry/healing/lib/field-scope"
+import { useFormValue } from "@/registry/healing/lib/form-reset"
 import { useKeepFocus } from "@/registry/healing/lib/tab-stops"
 import { cn } from "@/registry/healing/lib/utils"
 
@@ -66,9 +67,19 @@ type CheckboxProps = Omit<CheckboxPrimitive.Root.Props, "className"> & {
  * Ô chọn. checked, defaultChecked, onCheckedChange, indeterminate, disabled, required, name, value như Base UI.
  * Lỗi: aria-invalid hoặc đặt trong Field đang lỗi. Nhãn: đặt trong Field orientation="horizontal" với FieldLabel.
  */
-function Checkbox({ className, size: sizeProp, ref, ...props }: CheckboxProps) {
+function Checkbox({
+  className,
+  size: sizeProp,
+  checked,
+  defaultChecked,
+  onCheckedChange,
+  inputRef,
+  ref,
+  ...props
+}: CheckboxProps) {
   // Đánh dấu xong thì dòng biến mất (việc đã làm): focus sang dòng kế.
   const [own] = useKeepFocus(ref)
+  const field = useFormValue(inputRef, checked, defaultChecked, false)
   const groupSize = React.useContext(CheckboxSizeContext)
   const size = sizeProp ?? groupSize ?? "sm"
   const bare = React.useContext(FieldScopeContext)?.kind === "choices"
@@ -79,6 +90,9 @@ function Checkbox({ className, size: sizeProp, ref, ...props }: CheckboxProps) {
       data-size={size}
       className={cn(checkboxVariants({ size }), className)}
       {...props}
+      checked={field.value}
+      onCheckedChange={field.change(onCheckedChange)}
+      inputRef={field.ref}
     >
       <CheckboxPrimitive.Indicator
         data-slot="checkbox-indicator"

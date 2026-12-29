@@ -71,7 +71,8 @@ test("color-input: mở picker, đổi màu; gõ sai báo lỗi", async ({ page 
   await input.fill("#12")
   await input.press("Tab")
   await expect(input).toHaveAttribute("aria-invalid", "true")
-  await expect(page.getByText("Nhập mã 6 số, ví dụ #2970FF.")).toBeVisible()
+  await expect(page.getByText("Enter a color code like #2970FF", { exact: true })).toBeVisible()
+  await expect(input).toHaveAccessibleDescription("Enter a color code like #2970FF")
   await input.fill("2563eb")
   await input.press("Enter")
   await expect(input).toHaveValue("#2563EB")
@@ -173,7 +174,7 @@ test("color-input Stable: ô màu 20 cách mép 12 (xs 8), chữ cách mép 40 (
     const g = (await group.boundingBox())!
     const s = (await group.locator("[data-slot=color-swatch]").boundingBox())!
     expect([s.x - g.x, s.width]).toEqual([sw, 20])
-    const input = group.locator("input")
+    const input = group.getByRole("textbox")
     const i = (await input.boundingBox())!
     const pad = await input.evaluate((el) => parseFloat(getComputedStyle(el).paddingLeft))
     expect(i.x - g.x + pad).toBe(text)

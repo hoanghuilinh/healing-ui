@@ -76,3 +76,9 @@ Claude tự duyệt theo A13. Đo trên Figma: single 506 + 34 vùng an toàn, m
 ## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
 
 Lịch đang mở (khung nổi, hộp thoại, ngăn kéo trên điện thoại) không in, trang phía sau vẫn in đủ: người in cần ô ngày đã chọn, không cần lịch.
+
+## Trong form (29/12/2026, Claude tự duyệt theo A13)
+
+- `ref`, `onBlur` ở nút mở; đang chọn trong lịch chưa tính là rời ô. `value`, `defaultValue` một ngày nhận `null`: chưa có ngày.
+- Cỡ mặc định vẫn là `xs`: đứng cạnh Input trong form thì đặt `size="md"`.
+- Quy tắc chung cho mọi ô nhập: `docs/ui-rules.md` mục B30.

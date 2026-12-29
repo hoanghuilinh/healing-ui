@@ -119,8 +119,12 @@ class Page {
     ]
     const part = docsPart(node)
     if (part === "CodeBlock") return made(fence(String(node.props.code)))
-    if (part === "PackageCommand")
-      return made(fence(`npx ${node.props.command}`, "bash"))
+    if (part === "PackageCommand") {
+      const { command, packages } = node.props
+      return made(
+        fence(packages ? `npm install ${packages}` : `npx ${command}`, "bash")
+      )
+    }
     if (part === "Section") {
       const { id, title, count, note, level = 2, code, children } = node.props
       const inside = code ? [fence(String(code))] : await this.blocks(children)

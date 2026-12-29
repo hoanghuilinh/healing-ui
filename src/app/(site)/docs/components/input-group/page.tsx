@@ -71,7 +71,7 @@ const COLOR_INPUT_PROPS = [
   ["value, defaultValue, onValueChange", "mã \"#RRGGBB\"; chỉ gọi khi mã hợp lệ", SAMPLE.brand],
   ["size", "xs · sm · md · lg như InputGroup", "md"],
   ["alpha, swatches", "độ trong và màu đã lưu trong Color picker", "false"],
-  ["invalid, onValidityChange", "lỗi từ ngoài; báo khi mã gõ sai hoặc đúng lại (rời ô, Enter)", ""],
+  ["invalid, onValidityChange", `lỗi từ ngoài; báo khi mã gõ sai hoặc đúng lại (rời ô, Enter). Mã sai thì form không gửi, FieldError để trống hiện câu có sẵn ("Enter a color code like ${SAMPLE.brand}")`, ""],
   ["disabled, readOnly", "tắt; chỉ đọc (ô màu không còn là nút bấm được, chữ vẫn chọn và chép được)", "false"],
   ["pickerLabel, pickerLabels", "tên nút ô màu (\"Open color picker\"), tên các phần trong picker", ""],
   ["ref", "ô gõ mã màu, để form đưa focus về khi báo lỗi", ""],

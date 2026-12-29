@@ -53,3 +53,7 @@ Claude tự duyệt theo A13. Trang so Figma và code: vùng thả https://claud
 ## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
 
 - Là một khối, không bị chia đôi giữa hai tờ giấy (`print:break-inside-avoid`). Quy tắc chung: ui-rules B27.
+
+## Trong form (29/12/2026, Claude tự duyệt theo A13)
+
+- Rời vùng thả trong Field không còn gây lỗi JavaScript, như Wheel picker. Form không giữ tệp: nhập lại thì nơi dùng tự bỏ tệp trong `onReset`.

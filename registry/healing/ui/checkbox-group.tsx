@@ -3,6 +3,7 @@
 import { CheckboxGroup as CheckboxGroupPrimitive } from "@base-ui/react/checkbox-group"
 
 import { CheckboxSizeContext } from "@/registry/healing/lib/choice-size"
+import { useFormValue } from "@/registry/healing/lib/form-reset"
 import { choiceGroupVariants, FieldChoices } from "@/registry/healing/ui/field"
 
 // Checkbox group theo Figma Checkbox group 17010:1050 (docs/mapping/checkbox-group.md).
@@ -34,9 +35,15 @@ function CheckboxGroup({
   invalid,
   disabled,
   name,
+  value,
+  defaultValue,
+  onValueChange,
+  onBlur,
+  ref,
   children,
   ...props
 }: CheckboxGroupProps) {
+  const { ref: box, ...field } = useFormValue<string[], HTMLDivElement>(ref, value, defaultValue, [])
   return (
     <CheckboxSizeContext.Provider value={size}>
       <FieldChoices
@@ -47,7 +54,17 @@ function CheckboxGroup({
         orientation={orientation}
         size={size}
         className={className}
-        render={(fieldset) => <CheckboxGroupPrimitive {...fieldset} disabled={disabled} {...props} />}
+        ref={box}
+        onBlur={onBlur}
+        render={(fieldset: Omit<React.ComponentProps<"div">, "defaultValue">) => (
+          <CheckboxGroupPrimitive
+            {...fieldset}
+            disabled={disabled}
+            {...props}
+            value={field.value}
+            onValueChange={field.change(onValueChange)}
+          />
+        )}
       >
         {children}
       </FieldChoices>

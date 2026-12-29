@@ -33,3 +33,8 @@ Claude tự duyệt theo A13. Ô đổi từ nút sang ô gõ (mẫu Date Picker
 ## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
 
 Danh sách giờ phút đang mở không in.
+
+## Trong form (29/12/2026, Claude tự duyệt theo A13)
+
+- `onBlur` chạy khi rời cả ô lẫn bảng giờ. Gõ sai rồi rời ô: Field hiện câu nêu cách gõ ngay, không cần `validationMode="onBlur"`.
+- Quy tắc chung cho mọi ô nhập: `docs/ui-rules.md` mục B30.

@@ -6,7 +6,8 @@ import ChevronUpIcon from "@healing-icons/react/outline/chevron-up"
 import MinusIcon from "@healing-icons/react/outline/minus"
 import PlusIcon from "@healing-icons/react/outline/plus"
 
-import { FieldSide, leftByClosing } from "@/registry/healing/lib/field-scope"
+import { FieldSide, leftByClosing, onLeave, useGroupRef } from "@/registry/healing/lib/field-scope"
+import { useFormValue, useFreshInput } from "@/registry/healing/lib/form-reset"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonRoot } from "@/registry/healing/ui/button-root"
@@ -96,14 +97,21 @@ function NumberInput({
   decrementLabel,
   incrementLabel,
   locale,
+  value,
+  defaultValue,
   onValueChange,
   onValueCommitted,
   "aria-label": label,
   "aria-labelledby": labelledBy,
   "aria-describedby": describedBy,
+  onBlur,
+  ref,
   ...props
 }: NumberInputProps) {
   const labels = useLabels("number-input", LABELS)
+  const field = useFormValue<number | null, HTMLDivElement>(ref, value, defaultValue, null)
+  const fresh = useFreshInput(field.ref)
+  const own = useGroupRef(fresh.ref)
   const sharedLocale = useLocale()
   const horizontal = controls === "horizontal"
   const input = (
@@ -128,18 +136,22 @@ function NumberInput({
   return (
     <FieldSide auto="entry">
       <NumberFieldPrimitive.Root
+        key={fresh.key}
         data-slot="number-input"
         data-size={size}
         data-controls={controls}
         locale={locale ?? sharedLocale}
-        onValueChange={(next, details) => {
-          if (leftByClosing(details.event)) details.cancel()
-          else onValueChange?.(next, details)
-        }}
         onValueCommitted={(next, details) => {
           if (!leftByClosing(details.event)) onValueCommitted?.(next, details)
         }}
         {...props}
+        value={field.value}
+        onValueChange={field.change((next, details) => {
+          if (leftByClosing(details.event)) details.cancel()
+          else onValueChange?.(next, details)
+        })}
+        ref={own}
+        onBlur={onLeave(onBlur)}
       >
         <NumberFieldPrimitive.Group
           data-slot="number-input-group"

@@ -196,29 +196,41 @@ function MenuGrid() {
 
 function PlainTable() {
   const [prices, setPrices] = React.useState(["100", "200"])
+  /** Những gì nơi dùng nhận được, theo thứ tự. */
+  const [calls, setCalls] = React.useState<string[]>([])
+  const log = (call: string) => setCalls((all) => [...all, call])
   return (
-    <Table aria-label="Bảng thường">
-      <TableHeader>
-        <TableRow>
-          <TableHead>Gói</TableHead>
-          <TableHead className="text-right">Giá</TableHead>
-        </TableRow>
-      </TableHeader>
-      <TableBody>
-        {prices.map((price, index) => (
-          <TableRow key={index}>
-            <TableCell>{`Gói ${index + 1}`}</TableCell>
-            <TableCellInput
-              className="text-right"
-              value={price}
-              onValueChange={(next) =>
-                setPrices((all) => all.map((p, i) => (i === index ? next : p)))
-              }
-            />
+    <>
+      <Table aria-label="Bảng thường">
+        <TableHeader>
+          <TableRow>
+            <TableHead>Gói</TableHead>
+            <TableHead className="text-right">Giá</TableHead>
           </TableRow>
-        ))}
-      </TableBody>
-    </Table>
+        </TableHeader>
+        <TableBody>
+          {prices.map((price, index) => (
+            <TableRow key={index}>
+              <TableCell>{`Gói ${index + 1}`}</TableCell>
+              <TableCellInput
+                className="text-right"
+                value={price}
+                onValueChange={(next) => {
+                  setPrices((all) =>
+                    all.map((p, i) => (i === index ? next : p))
+                  )
+                  log(next)
+                }}
+                inputProps={{ onBlur: () => log("rời ô") }}
+              />
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+      <output data-testid="calls" className="text-sm text-tertiary">
+        {calls.join(", ")}
+      </output>
+    </>
   )
 }
 

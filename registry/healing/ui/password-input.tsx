@@ -6,6 +6,7 @@ import EyeIcon from "@healing-icons/react/outline/eye"
 import EyeSlashIcon from "@healing-icons/react/outline/eye-slash"
 import XmarkIcon from "@healing-icons/react/outline/xmark"
 
+import { useFormReset } from "@/registry/healing/lib/form-reset"
 import { asWritten } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
@@ -62,6 +63,7 @@ function PasswordInput({
   groupClassName,
   autoComplete = "current-password",
   disabled,
+  ref,
   ...props
 }: PasswordInputProps) {
   const labels = useLabels("password-input", LABELS)
@@ -71,6 +73,10 @@ function PasswordInput({
     setVisibleState(!visible)
     onVisibleChange?.(!visible)
   }
+  // Form nhập lại để người khác điền: mật khẩu gõ sau đó không hiện chữ.
+  const input = useFormReset(ref, () => {
+    if (visible) toggle()
+  })
   return (
     <InputGroup
       data-slot="password-input"
@@ -86,6 +92,7 @@ function PasswordInput({
         spellCheck={false}
         autoCapitalize="off"
         {...props}
+        ref={input}
       />
       <InputGroupAddon align="inline-end">
         <InputGroupButton

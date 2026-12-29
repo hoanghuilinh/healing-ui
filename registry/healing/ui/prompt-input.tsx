@@ -8,6 +8,7 @@ import PaperclipIcon from "@healing-icons/react/outline/paperclip"
 import MediaStopIcon from "@healing-icons/react/fill/media-stop"
 
 import { rowsStyle, useFieldSizing } from "@/registry/healing/lib/field-sizing"
+import { useFormReset } from "@/registry/healing/lib/form-reset"
 import { asWritten } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
@@ -128,6 +129,7 @@ function PromptInput({
   const value = valueProp ?? inner
   const formRef = React.useRef<HTMLFormElement>(null)
   React.useImperativeHandle(ref, () => formRef.current!, [])
+  const form = useFormReset(formRef, () => setInner(defaultValue), valueProp)
   const setValue = React.useCallback(
     (v: string) => {
       if (valueProp === undefined) setInner(v)
@@ -142,7 +144,7 @@ function PromptInput({
   return (
     <PromptInputContext.Provider value={ctx}>
       <form
-        ref={formRef}
+        ref={form}
         data-slot="prompt-input"
         data-layout={layout}
         data-variant={variant}

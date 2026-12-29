@@ -4,7 +4,8 @@ import * as React from "react"
 import { DirectionProvider } from "@base-ui/react/direction-provider"
 import { Slider as SliderPrimitive } from "@base-ui/react/slider"
 
-import { FieldSide, useFieldGroup } from "@/registry/healing/lib/field-scope"
+import { FieldSide, onLeave, useFieldGroup, useGroupRef } from "@/registry/healing/lib/field-scope"
+import { useFormValue } from "@/registry/healing/lib/form-reset"
 import { holdPointer } from "@/registry/healing/lib/hold-pointer"
 import { asWritten } from "@/registry/healing/lib/inline-text"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
@@ -93,7 +94,10 @@ const TONE: Record<SliderTone, { track: string; indicator: string; tick: string;
   },
 }
 
-type SliderProps = Omit<SliderPrimitive.Root.Props<number | readonly number[]>, "className" | "children" | "dir"> & {
+/** Một số, hoặc một khoảng: value là số thì onValueChange cũng nhận số. */
+type SliderValue = number | readonly number[]
+
+type SliderProps<Value extends SliderValue = SliderValue> = Omit<SliderPrimitive.Root.Props<Value>, "className" | "children" | "dir"> & {
   className?: string
   /** sm (rãnh 4, núm 16, mặc định) · md (rãnh 8, núm 24). */
   size?: SliderSize
@@ -121,14 +125,14 @@ type SliderProps = Omit<SliderPrimitive.Root.Props<number | readonly number[]>, 
 }
 
 /** Khoảng chưa chọn gì (mảng rỗng) là cả dải. */
-const wholeRange = <V,>(value: V, min: number, max: number) =>
-  Array.isArray(value) && !value.length ? [min, max] : value
+const wholeRange = <V extends SliderValue>(value: V | undefined, min: number, max: number) =>
+  Array.isArray(value) && !value.length ? ([min, max] as unknown as V) : value
 
 /**
  * Thanh trượt chọn một giá trị hoặc một khoảng trong dải liên tục. Cần nhãn trường thì bọc trong Field
  * (FieldLabel nối tên cho núm). Cần số chính xác: Number input.
  */
-function Slider({
+function Slider<Value extends SliderValue = SliderValue>({
   size = "sm",
   tone = "brand",
   orientation = "horizontal",
@@ -150,8 +154,11 @@ function Slider({
   "aria-label": ariaLabel,
   "aria-labelledby": ariaLabelledBy,
   "aria-describedby": describedBy,
+  onValueChange,
+  onBlur,
+  ref,
   ...props
-}: SliderProps) {
+}: SliderProps<Value>) {
   // Không truyền thì theo LabelsProvider: để trống, server và trình duyệt viết số mỗi nơi một kiểu.
   const sharedLocale = useLocale()
   const locale = localeProp ?? sharedLocale
@@ -162,10 +169,14 @@ function Slider({
   // max bằng min (mọi món cùng giá, dữ liệu đang tải): không có gì để chọn, nên khoá và núm đứng ở đầu rãnh.
   // Base UI chia cho max - min: để nguyên thì mất núm và cả rãnh bị tô.
   const fixed = max <= min
-  const value = wholeRange(valueProp, min, max)
-  const defaultValue = wholeRange(defaultProp, min, max)
-  const initial = value ?? defaultValue ?? min
-  const thumbCount = Array.isArray(initial) ? initial.length : 1
+  const field = useFormValue<Value, HTMLDivElement>(
+    ref,
+    wholeRange(valueProp, min, max),
+    wholeRange(defaultProp, min, max),
+    min as Value
+  )
+  const own = useGroupRef(field.ref)
+  const thumbCount = Array.isArray(field.value) ? field.value.length : 1
   // Hai núm: nhãn của Field, hoặc tên tự đặt, gọi tên cả nhóm, không trỏ tới núm nào.
   const range = thumbCount > 1
   useFieldGroup(range)
@@ -192,8 +203,6 @@ function Slider({
       <SliderPrimitive.Root
         data-slot="slider"
         dir={dir}
-        value={value}
-        defaultValue={defaultValue}
         min={min}
         max={fixed ? min + 1 : max}
         disabled={disabled || fixed}
@@ -210,6 +219,10 @@ function Slider({
           className,
         )}
         {...props}
+        value={field.value}
+        onValueChange={field.change(onValueChange)}
+        ref={own}
+        onBlur={onLeave(onBlur)}
       >
         {valueLabel === "top-floating" && space}
         <SliderPrimitive.Control

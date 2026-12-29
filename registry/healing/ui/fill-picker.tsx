@@ -11,6 +11,7 @@ import {
   type ImageFill,
   stopsToCss,
 } from "@/registry/healing/lib/fill"
+import { useFormReset } from "@/registry/healing/lib/form-reset"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { CloseButton } from "@/registry/healing/ui/close-button"
@@ -125,6 +126,7 @@ function FillPicker({
   labels: labelsProp,
   bare = false,
   className,
+  ref,
   ...props
 }: FillPickerProps) {
   const labels = useLabels("fill-picker", LABELS, labelsProp)
@@ -146,6 +148,17 @@ function FillPicker({
       setTab(valueProp.type)
     }
   }
+
+  const own = useFormReset(
+    ref,
+    () => {
+      if (valueProp) return
+      setTab(defaultValue.type)
+      setKept(keep(defaultValue))
+      setSent(defaultValue)
+    },
+    valueProp
+  )
 
   const latest = useLatest({ tab, onValueChange })
   const change = (fill: Fill) => {
@@ -178,6 +191,7 @@ function FillPicker({
         className
       )}
       {...props}
+      ref={own}
     >
       <Tabs
         value={tab}
@@ -273,6 +287,7 @@ function FillPickerPopover({
   name,
   className,
   ref,
+  onBlur,
   types,
   solidProps,
   gradientProps,
@@ -281,6 +296,7 @@ function FillPickerPopover({
   const labels = useLabels("fill-picker", LABELS, labelsProp)
   const [state, setState] = React.useState(defaultValue)
   const value = valueProp ?? state
+  const button = useFormReset(ref, () => setState(defaultValue), valueProp)
   const latest = useLatest(onValueChange)
   return (
     <PickerPopover
@@ -294,7 +310,8 @@ function FillPickerPopover({
         id,
         name,
         className,
-        ref,
+        ref: button,
+        onBlur,
       }}
       value={JSON.stringify(value)}
       label={label ?? labels.fill}

@@ -8,6 +8,7 @@ import MicrophoneIcon from "@healing-icons/react/outline/microphone"
 import CircleXmarkIcon from "@healing-icons/react/fill/circle-xmark"
 
 import { FieldSide, useFieldDisabled } from "@/registry/healing/lib/field-scope"
+import { useFormReset } from "@/registry/healing/lib/form-reset"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonRoot } from "@/registry/healing/ui/button-root"
@@ -95,6 +96,7 @@ function SearchBar({
   const rootRef = React.useRef<HTMLDivElement>(null)
   const inputRef = React.useRef<HTMLInputElement>(null)
   React.useImperativeHandle(ref, () => inputRef.current!, [])
+  const input = useFormReset(inputRef, () => setInner(defaultValue), valueProp)
 
   const setValue = (v: string) => {
     if (valueProp === undefined) setInner(v)
@@ -136,7 +138,7 @@ function SearchBar({
         )}
         <FieldSide auto="entry">
           <InputPrimitive
-            ref={inputRef}
+            ref={input}
             type="search"
             data-slot="search-bar-input"
             // Không có nhãn nào (Field, Label, aria-label) thì trình duyệt lấy placeholder làm tên đọc.

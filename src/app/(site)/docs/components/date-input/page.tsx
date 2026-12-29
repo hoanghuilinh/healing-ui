@@ -20,7 +20,7 @@ const PROPS = [
   ["mode", "single (một ngày) · range (hai ô từ, đến)", "single"],
   [
     "value, defaultValue, onValueChange",
-    "Date, hoặc { from, to } khi range; báo khi gõ đủ ngày hợp lệ, xoá trắng, hoặc chữ hết là ngày (undefined)",
+    "Date, hoặc { from, to } khi range; null là chưa có ngày. Báo khi gõ đủ ngày hợp lệ, xoá trắng, hoặc chữ hết là ngày (undefined)",
     "",
   ],
   [
@@ -68,7 +68,11 @@ const PROPS = [
     "single: tên ô; range: tên nhóm (range không có id)",
     "",
   ],
-  ["ref", "ô gõ ngày (range: ô đầu), để form đưa focus về khi báo lỗi", ""],
+  [
+    "ref, onBlur",
+    "ref: ô gõ ngày (range: ô đầu), để form đưa focus về khi báo lỗi; onBlur: báo một lần khi rời cả ô",
+    "",
+  ],
 ] as const
 
 const CODE = `"use client"
@@ -81,7 +85,7 @@ export function Birthday() {
   const [date, setDate] = React.useState<Date | undefined>()
 
   return (
-    <Field validationMode="onBlur">
+    <Field>
       <FieldLabel>Date of birth</FieldLabel>
       <DateInput name="birthday" value={date} onValueChange={setDate} />
       <FieldError />

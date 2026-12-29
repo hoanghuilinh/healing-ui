@@ -42,7 +42,7 @@ const PROPS_FILL = [
 ] as const
 
 const PROPS_FILL_POPOVER = [
-  ["trigger, open, defaultOpen, onOpenChange, disabled, name, align, ref", "như ColorPickerPopover; name gửi Fill dạng JSON", ""],
+  ["trigger, open, defaultOpen, onOpenChange, disabled, name, align, ref, onBlur", "như ColorPickerPopover; name gửi Fill dạng JSON", ""],
   ["label", "chữ trên nút (button, link), nhãn trên ô (select), phần đầu tên đọc", "\"Fill\""],
   ["valueLabel", "hàm đổi Fill thành chữ hiện trong ô select và tên đọc", "mã màu, \"Gradient\" hoặc \"Image\""],
   ["value, types, solidProps, gradientProps, imageProps, labels", "như FillPicker; bảng luôn có nút X", ""],
@@ -102,7 +102,7 @@ const PROPS_POPOVER = [
   ["align", "cạnh canh popover với nút", "end (select: start)"],
   ["name, disabled", "trong form: gửi mã màu; khoá nút mở", ""],
   ["alpha, swatches, swatchesAction, labels, formats, defaultFormat, variant", "chuyển cho ColorPicker bên trong", ""],
-  ["ref", "nút mở", ""],
+  ["ref, onBlur", "ref: nút mở; onBlur: báo khi rời ô, bảng màu đang mở thì chưa rời", ""],
 ] as const
 
 const PROPS_MODAL = [

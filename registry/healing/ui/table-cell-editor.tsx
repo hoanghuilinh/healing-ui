@@ -705,10 +705,13 @@ function TableCellInput({
                 }
               }}
               onBlur={(event) => {
-                inputProps?.onBlur?.(event)
                 // Sang cửa sổ khác thì ô nhập vẫn là phần tử đang dùng: chưa lưu.
-                if (document.activeElement === event.currentTarget) return
-                if (open.current) save(draft)
+                if (
+                  open.current &&
+                  document.activeElement !== event.currentTarget
+                )
+                  save(draft)
+                inputProps?.onBlur?.(event)
               }}
             />
           </span>

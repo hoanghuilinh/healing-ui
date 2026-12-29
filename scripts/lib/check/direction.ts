@@ -13,7 +13,7 @@ const ROOTS = [
   "src/components",
 ]
 /** Trong src/components chỉ xét ví dụ của trang docs: phần còn lại là giao diện website, viết từ trái sang phải. */
-const EXAMPLES = /Demos\.tsx$|\/ai-elements\//
+const EXAMPLES = /Demos\.tsx$|\/(ai-elements|charts|forms)\//
 
 const VALUE = String.raw`(?=[[(\d]|auto|full|px|none|xxs|xs|sm|md|lg|xl)`
 const SIDES: [RegExp, string][] = [

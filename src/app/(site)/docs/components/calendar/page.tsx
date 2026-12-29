@@ -26,7 +26,7 @@ const PROPS = [
   ],
   [
     "selected, onSelect",
-    "ngày đã chọn: Date, Date[] xếp theo ngày (multiple) hoặc { from, to } (range)",
+    "ngày đã chọn: Date hoặc null (single), Date[] xếp theo ngày (multiple), { from, to } (range)",
     "",
   ],
   [
@@ -49,7 +49,11 @@ const PROPS = [
     'md: ô 40, rộng 280 · sm: ô 32, rộng 224; khung hẹp hơn thì ô co lại. Cỡ khác: className="[--cell-size:3.5rem]"',
     "md",
   ],
-  ["disabled", "hàm (date) => boolean: ngày không chọn được", ""],
+  [
+    "disabled",
+    "hàm (date) => boolean: ngày không chọn được; true: khoá cả lịch",
+    "",
+  ],
   ["hasEvent", "hàm (date) => boolean: ngày có chấm sự kiện", ""],
   [
     "dayContent",
@@ -70,6 +74,11 @@ const PROPS = [
     "required",
     "trong Field: chưa chọn, hoặc khoảng mới có ngày đầu, thì báo lỗi",
     "false",
+  ],
+  [
+    "ref, onBlur",
+    "ref: khung của lịch, ref.focus() đưa con trỏ vào ngày đang chọn hoặc hôm nay; onBlur: báo khi rời cả lịch",
+    "",
   ],
   [
     "header",

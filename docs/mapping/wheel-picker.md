@@ -59,3 +59,8 @@ Claude tự duyệt theo A13. Trước đây cột nhảy từng hàng; dùng tr
 
 - Kéo cột không bôi đen chữ xung quanh (`holdPointer` của `lib/hold-pointer`, lý do ở `docs/ui-rules.md` mục B23).
 - Cột bị ép hẹp: giá trị đang chọn cắt ở cuối chữ, kể cả chữ khác chiều trang (`dir="auto"`). Hàng lân cận vẽ bằng `::before`, không đặt được `dir`, nên trên Safari chúng bị cắt ở đầu chữ; chỉ là hàng trang trí, chấp nhận.
+
+## Trong form (29/12/2026, Claude tự duyệt theo A13)
+
+- `ref`, `onBlur` ở `WheelPicker` (khung), giá trị ở từng `WheelPickerColumn`. Rời ô trong Field không còn gây lỗi JavaScript (Base UI hỏi `validity` ở phần tử không có).
+- Quy tắc chung cho mọi ô nhập: `docs/ui-rules.md` mục B30.

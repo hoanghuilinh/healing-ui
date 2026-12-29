@@ -24,7 +24,7 @@ const PROPS = [
   ["mode", "single (một ngày) · range (khoảng ngày)", "single"],
   [
     "value, defaultValue, onValueChange",
-    "Date, hoặc { from, to } khi range; đổi khi bấm Apply",
+    "Date, hoặc { from, to } khi range; null là chưa chọn; đổi khi bấm Apply",
     "",
   ],
   [
@@ -89,7 +89,11 @@ const PROPS = [
     "",
   ],
   ["open, defaultOpen, onOpenChange", "điều khiển lịch nổi", ""],
-  ["ref", "nút mở, để form đưa focus về khi báo lỗi", ""],
+  [
+    "ref, onBlur",
+    "ref: nút mở, để form đưa focus về khi báo lỗi; onBlur: báo khi rời ô, lịch đang mở thì chưa rời",
+    "",
+  ],
   [
     "locale",
     "chuỗi Intl cho chữ trên nút và lịch",

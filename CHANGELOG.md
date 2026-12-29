@@ -4,6 +4,22 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 
 ## 29/12/2026
 
+- **Ô nhập trong form**: mọi loại ô dùng được với React Hook Form, TanStack Form, Formisch, như với form của Base UI và Server Action. Cách nối từng loại ô và form mẫu: nhóm trang [Forms](https://healing-ui.vercel.app/docs/forms).
+  - Form còn lỗi thì con trỏ tới đúng ô sai, ở mọi loại ô. Trước đây thư viện form không đưa được con trỏ vào các ô ghép từ nhiều phần như **Radio group**, **Checkbox group**, **Segmented control**, **Toggle group**, **Chip**, **Rating**, **Slider**, **Calendar**, **Time slot**, **Number input**, **Input OTP**, **Color picker**, **Wheel picker**.
+  - `onBlur` chạy một lần, khi con trỏ rời hẳn cả ô, kể cả danh sách, lịch hay bảng màu đang mở. Trước đây nhóm nút, ngôi sao, mã một lần, lịch gọi `onBlur` mỗi lần đi giữa các phần, **Select** gọi ngay khi mở danh sách. `onBlur` có thêm ở **Date input**, **Date picker**, **Time picker**, **Time slot picker**, **Color input**, `ColorPickerPopover`, `FillPickerPopover`, `InlineFieldColor`.
+  - `FieldError` nhận `errors`: mảng lỗi của thư viện form, chuỗi hoặc đối tượng có `message`. Một câu là một dòng, nhiều câu thành danh sách.
+  - Form nhập lại (nút `type="reset"`, `form.reset()`, hay React tự làm sau mỗi action) thì mọi ô về `defaultValue` và câu lỗi mất theo. Trước đây phần lớn component giữ nguyên lựa chọn cũ, có loại còn gửi đi giá trị khác với thứ đang hiện. Mật khẩu đang hiện thì được che lại.
+  - Đưa `value` về `undefined` thì ô trống. Trước đây ô hiện lại giá trị nó giữ từ trước.
+- **Color input** không gửi mã màu sai nữa: gõ "zzz" thì form dừng lại và ô nêu cách gõ đúng, như **Date input** và **Time picker**. Trước đây form nhận nguyên chữ "zzz".
+- **Date input**, **Time picker**, **Color input** đặt trong `Field`: rời ô mà chữ không đọc được thì câu nêu cách gõ đúng hiện cùng lúc với viền đỏ; ngày cuối trước ngày đầu thì câu báo hiện ngay lúc gõ. Trước đây chỉ có viền đỏ.
+- `FieldError` viết kiểu `{error && "Câu lỗi"}` không còn để lại một dòng chỉ có icon khi chưa có lỗi.
+- **Combobox** trong Field có `name`: form nhận giá trị đúng một lần. Trước đây nhận thêm cả nhãn đang hiện.
+- **Date input**, **Date picker**, **Calendar** nhận `null` khi chưa có ngày. **Calendar** nhận `disabled` là `true` để khoá cả lịch. **Slider**: `onValueChange` có kiểu đúng theo `value`, một số hay mảng số.
+- **Tag input** và ô chữ của **Table cell editor** lưu chữ đang gõ trước khi gọi `onBlur`.
+- **Inline field color** trên Safari: gõ dở mã màu trong bảng màu rồi bấm Esc thì màu giữ nguyên, như ở các trình duyệt khác.
+- **Combobox** có nút mở, đặt trong `Field`: ô tìm có `aria-label` thì trình đọc màn hình đọc tên đó. Trước đây nhãn của Field đè lên.
+- **Rich text editor**: thanh công cụ đúng trạng thái ngay khi mở trang, trước đây phải bấm một lần nút mới sáng.
+- Block `settings-01`: nút Cancel bỏ cả ảnh đại diện vừa chọn.
 - **In ra giấy, lưu PDF**: trang in ra giữ đủ thông tin, không phải thiết lập gì. Cài lại `@healing/tokens` và các component dưới đây là có.
   - Màu nền được giữ: ô đã chọn, Switch, nhãn, Progress, Heatmap, ô màu của chú thích. Trước đây trình duyệt bỏ màu nền, nên Checkbox đã chọn trông như chưa chọn, Heatmap trống trơn.
   - Đang xem ở giao diện tối thì vẫn in bằng màu của giao diện sáng. Trước đây chữ xám nhạt nằm trên giấy trắng.

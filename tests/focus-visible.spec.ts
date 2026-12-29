@@ -12,6 +12,8 @@ test("thấy phần tử đang focus: giao diện của trang tài liệu", asyn
 
 for (const path of DOCS)
   test(`thấy phần tử đang focus: ${path}`, async ({ page }) => {
+    // Hai ảnh cho mỗi phần tử: trang nhiều điều khiển (Color picker) mất 23 giây trên CI, sát giới hạn 30.
+    test.slow()
     await open(page, path)
     expect(await weakFocus(page, PER_KIND)).toEqual([])
   })

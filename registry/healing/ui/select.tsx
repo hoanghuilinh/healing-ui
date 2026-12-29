@@ -1,13 +1,21 @@
 "use client"
 
 import * as React from "react"
+import { mergeProps } from "@base-ui/react/merge-props"
 import { Select as SelectPrimitive } from "@base-ui/react/select"
 import CheckIcon from "@healing-icons/react/outline/check"
 import ChevronDownIcon from "@healing-icons/react/outline/chevron-down"
 import CircleWarningIcon from "@healing-icons/react/outline/circle-warning"
 import { cva } from "class-variance-authority"
 
-import { FieldSide } from "@/registry/healing/lib/field-scope"
+import {
+  FieldScopeContext,
+  FieldSide,
+  PopupField,
+  usePopupFrame,
+  usePopupTrigger,
+} from "@/registry/healing/lib/field-scope"
+import { useFormValue } from "@/registry/healing/lib/form-reset"
 import { releasedOnTrigger } from "@/registry/healing/lib/hit-area"
 import {
   asWritten,
@@ -37,20 +45,32 @@ type SelectProps<Value, Multiple extends boolean | undefined = false> = SelectPr
 
 function Select<Value, Multiple extends boolean | undefined = false>({
   size = "md",
+  value,
+  defaultValue,
+  onValueChange,
+  inputRef,
   onOpenChange,
   ...props
 }: SelectProps<Value, Multiple>) {
+  const field = useFormValue(inputRef, value, defaultValue, (props.multiple ? [] : null) as typeof value | null)
+  const inField = React.useContext(FieldScopeContext) !== null
   return (
     <SelectSizeContext.Provider value={size}>
       {/* Trong InputGroupAddon (đơn vị cạnh số tiền): giữ tên, giá trị riêng, không lấy của ô nhập. */}
       <FieldSide auto="entry">
-        <SelectPrimitive.Root
-          {...props}
-          onOpenChange={(open, details) => {
-            if (releasedOnTrigger(details)) details.cancel()
-            else onOpenChange?.(open, details)
-          }}
-        />
+        <PopupField>
+          <SelectPrimitive.Root
+            {...props}
+            value={field.value}
+            onValueChange={field.change(onValueChange)}
+            // Không có name, không ở trong Field thì ô ẩn là type="hidden", trình quản lý mật khẩu bỏ qua. Đưa ref vào là nó thành ô thật.
+            inputRef={inField || inputRef || props.name || props.required || props.autoComplete ? field.ref : undefined}
+            onOpenChange={(open, details) => {
+              if (releasedOnTrigger(details)) details.cancel()
+              else onOpenChange?.(open, details)
+            }}
+          />
+        </PopupField>
       </FieldSide>
     </SelectSizeContext.Provider>
   )
@@ -139,8 +159,10 @@ type SelectTriggerProps = SelectPrimitive.Trigger.Props & {
   variant?: "default" | "inline" | "compact"
 }
 
-function SelectTrigger({ className, children, variant = "default", ...props }: SelectTriggerProps) {
+/** onBlur chạy khi focus rời cả ô lẫn danh sách, không chạy lúc danh sách vừa mở. */
+function SelectTrigger({ className, children, variant = "default", onFocus, onBlur, ...props }: SelectTriggerProps) {
   const size = React.useContext(SelectSizeContext)
+  const frame = usePopupTrigger({ onFocus, onBlur })
   const variantClass =
     variant === "inline"
       ? cn(INLINE_BASE, INLINE_SIZE[size])
@@ -154,6 +176,7 @@ function SelectTrigger({ className, children, variant = "default", ...props }: S
       data-variant={variant}
       className={cn(variantClass, "group/select-trigger", className)}
       {...props}
+      {...frame}
     >
       {children}
       {variant === "default" && (
@@ -232,6 +255,7 @@ function SelectContent({
   const dir = usePortalDir()
   const size = React.useContext(SelectSizeContext)
   const labels = useLabels("select", LABELS)
+  const frame = usePopupFrame()
   return (
     <SelectPrimitive.Portal dir={dir}>
       <SelectPrimitive.Positioner
@@ -253,7 +277,7 @@ function SelectContent({
             CONTENT[size],
             className
           )}
-          {...props}
+          {...mergeProps<typeof SelectPrimitive.Popup>(frame, props)}
         >
           <SelectPrimitive.List data-slot="select-list" className="peer/list outline-none">
             {children}

@@ -11,8 +11,9 @@ import FaceNeutralIcon from "@healing-icons/react/outline/face-neutral"
 import FaceSmileIcon from "@healing-icons/react/outline/face-smile"
 import { cva } from "class-variance-authority"
 
-import { FieldPart, FieldSide, useFieldDisabled, useFieldGroup } from "@/registry/healing/lib/field-scope"
+import { FieldPart, FieldSide, onLeave, useFieldDisabled, useFieldGroup, useGroupRef } from "@/registry/healing/lib/field-scope"
 import { localeDigits } from "@/registry/healing/lib/digits"
+import { useFormValue } from "@/registry/healing/lib/form-reset"
 import { asWritten } from "@/registry/healing/lib/inline-text"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
@@ -166,6 +167,9 @@ type RatingInputProps = Omit<RadioGroupPrimitive.Props, "className" | "value" | 
   getItemLabel?: (value: number) => string
 }
 
+/** Số sao thành giá trị của nhóm radio: 0 sao là chưa chọn. */
+const starValue = (count: number) => (count > 0 ? String(count) : null)
+
 /** Chấm sao (Base UI RadioGroup): role radiogroup, mỗi sao là radio, mũi tên đổi giá trị. Cần tên: aria-label hoặc Field + FieldLabel. */
 function RatingInput({
   value,
@@ -179,11 +183,19 @@ function RatingInput({
   getItemLabel,
   className,
   onMouseLeave,
+  onBlur,
+  ref,
   ...props
 }: RatingInputProps) {
   const labels = useLabels("rating", LABELS)
-  const [inner, setInner] = React.useState(defaultValue)
-  const current = value ?? inner
+  const field = useFormValue<string | null, HTMLDivElement>(
+    ref,
+    value === undefined ? undefined : starValue(value),
+    starValue(defaultValue),
+    null
+  )
+  const own = useGroupRef(field.ref)
+  const current = Number(field.value ?? 0)
   const [hover, setHover] = React.useState<number | null>(null)
   const disabled = useFieldDisabled(disabledProp)
   const interactive = !disabled && !readOnly
@@ -195,12 +207,8 @@ function RatingInput({
     <FieldSide auto="entry">
       <RadioGroupPrimitive
         data-slot="rating-input"
-        value={current > 0 ? String(current) : null}
-        onValueChange={(v) => {
-          const n = Number(v)
-          if (value === undefined) setInner(n)
-          onValueChange?.(n)
-        }}
+        value={field.value}
+        onValueChange={field.change((next: string | null) => onValueChange?.(Number(next)))}
         disabled={disabled}
         readOnly={readOnly}
         aria-invalid={invalid ? true : undefined}
@@ -210,6 +218,8 @@ function RatingInput({
           setHover(null)
         }}
         {...props}
+        ref={own}
+        onBlur={onLeave(onBlur)}
       >
         {Array.from({ length: max }, (_, i) => {
           const n = i + 1
@@ -307,9 +317,16 @@ function RatingScale({
   showCaptions,
   invalid,
   className,
+  value,
+  defaultValue,
+  onValueChange,
+  onBlur,
+  ref,
   ...props
 }: RatingScaleProps) {
   const labels = useLabels("rating", LABELS)
+  const field = useFormValue<unknown, HTMLDivElement>(ref, value, defaultValue, null)
+  const own = useGroupRef(field.ref)
   const locale = useLocale()
   const s = SCALE[size]
   const id = React.useId()
@@ -330,6 +347,10 @@ function RatingScale({
           aria-invalid={invalid ? true : undefined}
           className={cn("flex flex-wrap", faces ? "gap-md" : "gap-xs")}
           {...props}
+          value={field.value}
+          onValueChange={field.change(onValueChange)}
+          ref={own}
+          onBlur={onLeave(onBlur)}
         >
           {options.map((o) => (
             <span key={o.value} className="inline-flex flex-col items-center gap-xs">

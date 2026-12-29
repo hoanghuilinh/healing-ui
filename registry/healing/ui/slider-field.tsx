@@ -5,7 +5,8 @@ import { flushSync } from "react-dom"
 import { Slider as SliderPrimitive } from "@base-ui/react/slider"
 
 import { plainDigits } from "@/registry/healing/lib/digits"
-import { FieldSide, useFieldDisabled } from "@/registry/healing/lib/field-scope"
+import { FieldSide, onLeave, useFieldDisabled, useGroupRef } from "@/registry/healing/lib/field-scope"
+import { useFormReset } from "@/registry/healing/lib/form-reset"
 import { holdPointer } from "@/registry/healing/lib/hold-pointer"
 import { asWritten, titleWhenCut } from "@/registry/healing/lib/inline-text"
 import { useLocale } from "@/registry/healing/lib/labels"
@@ -83,6 +84,8 @@ function SliderField({
   locale: localeProp,
   disabled: disabledProp,
   className,
+  onBlur,
+  ref,
   ...props
 }: SliderFieldProps) {
   // max bằng min thì không có gì để chọn: khoá, thanh tô ở 0 (Base UI chia cho max - min, để nguyên thì tô kín cả ô).
@@ -94,6 +97,12 @@ function SliderField({
   const value = valueProp ?? inner
   const [editing, setEditing] = React.useState(false)
   const [draft, setDraft] = React.useState("")
+  const own = useGroupRef(
+    useFormReset(ref, () => {
+      setInner(defaultValue ?? min)
+      setDraft(String(valueProp ?? defaultValue ?? min))
+    }, valueProp)
+  )
   const labelId = React.useId()
   const thumbRef = React.useRef<HTMLInputElement>(null)
   const formatter = React.useMemo(() => new Intl.NumberFormat(locale, format), [locale, format])
@@ -137,6 +146,8 @@ function SliderField({
         disabled={disabled}
         className={cn("group/slider-field w-full data-disabled:opacity-50 data-disabled:hover-off", className)}
         {...props}
+        ref={own}
+        onBlur={onLeave(onBlur)}
       >
         <SliderPrimitive.Control
           data-slot="slider-field-control"
@@ -210,6 +221,8 @@ function SliderField({
               ref={keepTouch}
               data-slot="slider-field-value"
               onPointerDown={(e) => e.stopPropagation()}
+              // Con số không nhận focus: để yên thì vừa nhấn, focus đã rơi khỏi thanh kéo, form tưởng người dùng rời ô.
+              onMouseDown={(e) => e.preventDefault()}
               onClick={startEditing}
               className="shrink-0 cursor-text font-medium text-primary tabular-nums group-data-disabled/slider-field:cursor-not-allowed"
             >

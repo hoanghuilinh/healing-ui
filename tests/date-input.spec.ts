@@ -76,12 +76,14 @@ test("date input: khoảng ngày, nhóm có tên, ngày cuối trước ngày đ
   await end.fill("10/01/2026")
   await expect(start).toHaveAttribute("aria-invalid", "true")
   await expect(end).toHaveAttribute("aria-invalid", "true")
+  // Câu lỗi hiện cùng lúc với viền đỏ, khi con trỏ còn ở trong ô.
+  const error = page
+    .locator("section[aria-labelledby=range]")
+    .getByText("End date can't be before the start date")
+  await expect(error).toBeVisible()
+  await expect(end).toBeFocused()
   await end.blur()
-  await expect(
-    page
-      .locator("section[aria-labelledby=range]")
-      .getByText("End date can't be before the start date")
-  ).toBeVisible()
+  await expect(error).toBeVisible()
 })
 
 test("date input: showTime có ô giờ, giá trị gồm cả ngày và giờ; bỏ trống giờ thì rời khung mới báo lỗi", async ({

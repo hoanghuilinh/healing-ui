@@ -6,6 +6,7 @@ import ChevronDownIcon from "@healing-icons/react/outline/chevron-down"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { FieldSide } from "@/registry/healing/lib/field-scope"
+import { useFormReset } from "@/registry/healing/lib/form-reset"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Khung giống SelectTrigger (cùng cỡ, viền, focus, lỗi) nhưng là thẻ <select> của trình duyệt:
@@ -52,7 +53,15 @@ type NativeSelectProps = Omit<React.ComponentProps<"select">, "size"> & {
  * hệ thống trên điện thoại. Cần tìm kiếm, icon trong mục, chọn nhiều đẹp: dùng Select hoặc Combobox.
  * Đặt trong Field để FieldLabel tự gắn nhãn; lỗi: aria-invalid hoặc Field đang lỗi.
  */
-function NativeSelect({ className, size = "md", htmlSize, children, ...props }: NativeSelectProps) {
+function NativeSelect({ className, size = "md", htmlSize, children, ref, ...props }: NativeSelectProps) {
+  const { value = props.defaultValue } = props
+  const own = useFormReset(ref, (select) => {
+    // Trình duyệt đưa danh sách về option có thuộc tính selected, mà React chỉ viết thuộc tính đó lúc mới vẽ: value, defaultValue đổi
+    // sau đó thì đánh dấu lại, không thì form nhập lại là về lựa chọn cũ.
+    if (value === undefined) return
+    const chosen = [value].flat().map(String)
+    for (const option of select.options) option.defaultSelected = chosen.includes(option.value)
+  })
   return (
     <div
       data-slot="native-select-wrapper"
@@ -65,6 +74,7 @@ function NativeSelect({ className, size = "md", htmlSize, children, ...props }: 
           data-size={size}
           className={cn(nativeSelectVariants({ size }), "disabled:opacity-100")}
           {...(props as FieldPrimitive.Control.Props)}
+          ref={own}
         >
           {children}
         </FieldPrimitive.Control>

@@ -292,6 +292,8 @@ for (const path of DOCS)
   test(`tương phản cao giữ khung, trạng thái, vòng focus: ${path}`, async ({
     page,
   }) => {
+    // Hai ảnh cho mỗi loại phần tử nhận focus: trang nhiều loại (Color picker) mất 27 giây trên CI, sát giới hạn 30.
+    test.slow()
     await open(page, path)
     await wholePage(page)
     const normal = await frames(page, "main [data-slot]", 8)

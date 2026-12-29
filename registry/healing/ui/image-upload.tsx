@@ -4,7 +4,7 @@ import * as React from "react"
 import CircleWarningIcon from "@healing-icons/react/outline/circle-warning"
 import Upload4Icon from "@healing-icons/react/fill/upload-4"
 
-import { FieldOwner } from "@/registry/healing/lib/field-scope"
+import { FieldOwner, onLeave, useGroupRef } from "@/registry/healing/lib/field-scope"
 import { asWritten } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
@@ -61,8 +61,11 @@ function ImageUpload({
   uploadingLabel,
   disabled: disabledProp,
   className,
+  onBlur,
+  ref,
   ...props
 }: ImageUploadProps) {
+  const own = useGroupRef(ref)
   const labels = useLabels("image-upload", LABELS)
   const inputRef = React.useRef<HTMLInputElement>(null)
   const id = React.useId()
@@ -79,6 +82,8 @@ function ImageUpload({
       data-alignment={alignment}
       className={cn("flex w-full gap-3xl", alignment === "horizontal" ? "items-center" : "items-start", className)}
       {...props}
+      ref={own}
+      onBlur={onLeave(onBlur)}
     >
       <Avatar size="3xl" shape={shape} aria-busy={uploading || undefined} className="shrink-0">
         {src && <AvatarImage src={src} alt={alt} />}

@@ -6,7 +6,8 @@ import { mergeProps } from "@base-ui/react/merge-props"
 import { OTPField as OTPFieldPrimitive } from "@base-ui/react/otp-field"
 
 import { plainDigits } from "@/registry/healing/lib/digits"
-import { FieldSide } from "@/registry/healing/lib/field-scope"
+import { FieldSide, onLeave, useGroupRef } from "@/registry/healing/lib/field-scope"
+import { useFormValue } from "@/registry/healing/lib/form-reset"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
@@ -90,9 +91,16 @@ function InputOTP({
   length,
   invalid,
   slotLabel: slotLabelProp,
+  value,
+  defaultValue,
+  onValueChange,
+  onBlur,
+  ref,
   children,
   ...props
 }: InputOTPProps) {
+  const field = useFormValue(ref, value, defaultValue, "")
+  const own = useGroupRef(field.ref)
   const { onChangeCapture, onCompositionEndCapture, onPasteCapture } = props
   const plainDigitProps: PlainDigitProps = mergeProps<"div">(PLAIN_DIGITS, {
     onChangeCapture,
@@ -101,7 +109,7 @@ function InputOTP({
   })
   const labels = useLabels("input-otp", LABELS)
   const slotLabel = slotLabelProp ?? labels.slot
-  const value = React.useMemo(() => ({ size, length, invalid: !!invalid, slotLabel }), [size, length, invalid, slotLabel])
+  const ctx = React.useMemo(() => ({ size, length, invalid: !!invalid, slotLabel }), [size, length, invalid, slotLabel])
   const auto =
     children === undefined ? (
       length === 6 ? (
@@ -129,7 +137,7 @@ function InputOTP({
       children
     )
   return (
-    <InputOTPContext.Provider value={value}>
+    <InputOTPContext.Provider value={ctx}>
       <FieldSide auto="entry">
         {/* Phím ← → của Base UI đi theo chiều các ô, không theo chiều của trang. */}
         <DirectionProvider direction="ltr">
@@ -145,6 +153,10 @@ function InputOTP({
             )}
             {...props}
             {...(props.validationType !== "none" && plainDigitProps)}
+            value={field.value}
+            onValueChange={field.change(onValueChange)}
+            ref={own}
+            onBlur={onLeave(onBlur)}
           >
             {auto}
           </OTPFieldPrimitive.Root>

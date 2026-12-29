@@ -1,8 +1,17 @@
 import * as React from "react"
 
+/**
+ * Trình duyệt giả của test đơn vị (jsdom) không tính bố cục nên không phần tử nào có hình, kể cả cả trang. Ở đó phần tử còn trên trang
+ * và không nằm trong khung bị ẩn (hidden) thì tính là đang hiện.
+ */
+const shownWithoutLayout = (el: Element) =>
+  document.documentElement.getClientRects().length === 0 &&
+  el.isConnected &&
+  !el.closest("[hidden]")
+
 /** Không dùng checkVisibility: Safari trước 17.4 chưa có. */
 const isShown = (el: Element) =>
-  el.getClientRects().length > 0 &&
+  (el.getClientRects().length > 0 || shownWithoutLayout(el)) &&
   getComputedStyle(el).visibility === "visible"
 
 /** Thẻ có thể là điểm dừng của phím Tab. audio, video không có controls thì Chrome vẫn báo tabIndex 0 dù không nhận focus được. */
@@ -87,6 +96,18 @@ export function toolbarKeys(event: React.KeyboardEvent<HTMLElement>) {
 const popupOf = (el: Element | null) =>
   el?.closest("[data-base-ui-portal]") ?? null
 
+/**
+ * Khung nổi chứa phần tử đang đóng, kể cả lúc còn mờ dần. Hỏi phần tử ngoài cùng có trạng thái đóng mở: trong một khung còn mở có thể
+ * có khối thu gọn (Collapsible) đang đóng, ô nằm cạnh nút mở của khối đó vẫn là ô đang dùng.
+ */
+export function isClosing(el: Element) {
+  const popup = popupOf(el)
+  let frame: Element | null = null
+  for (let at = popup && el; at && at !== popup; at = at.parentElement)
+    if (at.matches("[data-open], [data-closed]")) frame = at
+  return !!frame?.hasAttribute("data-closed")
+}
+
 function inView(el: Element) {
   const { top, right, bottom, left } = el.getBoundingClientRect()
   return bottom > 0 && right > 0 && top < innerHeight && left < innerWidth
@@ -99,11 +120,7 @@ function inView(el: Element) {
  */
 export function focusIsFree() {
   const active = document.activeElement
-  return (
-    !active ||
-    active === document.body ||
-    !!active.closest("[data-base-ui-portal] [data-closed]")
-  )
+  return !active || active === document.body || isClosing(active)
 }
 
 /**
@@ -203,7 +220,7 @@ async function passFocusOn(
 }
 
 /** Gắn ref của nơi dùng (hàm hay đối tượng) vào phần tử, trả về hàm gỡ. */
-function attach<T>(ref: React.Ref<T> | undefined, node: T) {
+export function attach<T>(ref: React.Ref<T> | undefined, node: T) {
   if (typeof ref === "function") {
     const undo = ref(node)
     return typeof undo === "function" ? undo : () => void ref(null)
