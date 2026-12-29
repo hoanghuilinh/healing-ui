@@ -167,6 +167,16 @@ test("combobox trigger: cỡ như Select, bảng có ô tìm cách ô 4 px, tên
   expect(Math.round((await dialog.locator("[data-slot=combobox-search]").boundingBox())!.height)).toBe(44)
 })
 
+test("combobox trigger trong Field: ô tìm có aria-label thì đọc theo tên đó, bảng vẫn mang nhãn của Field", async ({ page }) => {
+  await page.goto("/review/form-library")
+  await ready(page)
+  const box = page.locator('[data-case="combobox-trigger"]')
+  const label = await box.locator("[data-slot=field-label]").innerText()
+  await box.getByRole("combobox", { name: label }).click()
+  const dialog = page.getByRole("dialog", { name: label })
+  await expect(dialog.getByRole("combobox", { name: "Search cities", exact: true })).toBeFocused()
+})
+
 test("combobox trigger: Áp dụng mới đổi, Huỷ và Esc bỏ nháp, chọn nhiều không đóng bảng", async ({ page }) => {
   await page.goto(PAGE)
   await ready(page)

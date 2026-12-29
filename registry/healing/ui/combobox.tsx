@@ -319,6 +319,8 @@ function ComboboxInput({
           data-slot="combobox-input"
           disabled={disabled}
           aria-label={props["aria-labelledby"] ? undefined : props.placeholder}
+          // Trong Field, Base UI gắn nhãn của Field lên cả ô tìm, đè tên riêng nơi dùng đặt cho nó. Bảng nổi đã mang nhãn của Field.
+          {...(props["aria-label"] && { "aria-labelledby": undefined })}
           className="h-full w-full min-w-0 flex-1 bg-transparent text-primary outline-none placeholder:text-placeholder disabled:cursor-not-allowed"
           onKeyDown={onKeyDown}
           {...props}

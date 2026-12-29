@@ -31,6 +31,7 @@ const ROOT_PROPS = [
 ] as const
 const INPUT_PROPS = [
   ["placeholder", "chữ khi trống, text-placeholder", "không có"],
+  ["aria-label", "tên đọc riêng của ô tìm trong bảng; không có thì đọc theo nhãn của Field, không có Field thì theo placeholder", "không có"],
   ["icon", "icon đầu ô; null để bỏ", "kính lúp"],
   ["shortcut", "phím tắt cuối ô (Kbd), ẩn khi đang gõ; nơi dùng tự bắt phím", "không có"],
   ["showClear, clearLabel", "nút X xoá giá trị (ô gõ nằm ngoài bảng)", "false, \"Clear\""],
