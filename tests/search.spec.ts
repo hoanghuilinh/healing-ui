@@ -59,8 +59,11 @@ test("searchDocs: trang mở đầu và nền tảng tìm được bằng tiến
   const sections = searchDocs("focus ring").map((h) => h.href)
   expect(sections).toContain("/docs/colors#focus-ring")
   expect(sections).toContain("/docs/shadows#focus-ring")
+  expect(first("biểu mẫu")).toBe("/docs/forms")
+  expect(first("rhf")).toBe("/docs/forms/react-hook-form")
+  expect(first("useActionState")).toBe("/docs/forms")
   // Trang mới cũng phải có từ khoá và viết mục bằng Section, không thì search không thấy.
-  const pages = DOCS_NAV.slice(0, 2).flatMap((group) => group.items)
+  const pages = DOCS_NAV.slice(0, 3).flatMap((group) => group.items)
   expect(pages.length).toBeGreaterThan(10)
   for (const { href, keywords } of pages) {
     expect(keywords, href).toBeTruthy()

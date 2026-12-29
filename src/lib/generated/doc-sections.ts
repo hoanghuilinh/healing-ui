@@ -124,6 +124,174 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Utility"
   },
   {
+    "page": "Forms",
+    "href": "/docs/forms",
+    "id": "base-ui-form",
+    "title": "Không cần thư viện"
+  },
+  {
+    "page": "Forms",
+    "href": "/docs/forms",
+    "id": "server-action",
+    "title": "Server Action"
+  },
+  {
+    "page": "Forms",
+    "href": "/docs/forms",
+    "id": "libraries",
+    "title": "Dùng thư viện form"
+  },
+  {
+    "page": "Forms",
+    "href": "/docs/forms",
+    "id": "wiring",
+    "title": "Nối từng loại ô"
+  },
+  {
+    "page": "Forms",
+    "href": "/docs/forms",
+    "id": "errors",
+    "title": "Hiện lỗi"
+  },
+  {
+    "page": "Forms",
+    "href": "/docs/forms",
+    "id": "unreadable",
+    "title": "Chữ gõ không đọc được"
+  },
+  {
+    "page": "Forms",
+    "href": "/docs/forms",
+    "id": "disabled",
+    "title": "Khoá ô"
+  },
+  {
+    "page": "Forms",
+    "href": "/docs/forms",
+    "id": "blur",
+    "title": "Khi nào tính là đã rời ô"
+  },
+  {
+    "page": "Forms",
+    "href": "/docs/forms",
+    "id": "reset",
+    "title": "Nhập lại"
+  },
+  {
+    "page": "Forms",
+    "href": "/docs/forms",
+    "id": "shadcn",
+    "title": "So với shadcn"
+  },
+  {
+    "page": "Formisch",
+    "href": "/docs/forms/formisch",
+    "id": "install",
+    "title": "Cài đặt"
+  },
+  {
+    "page": "Formisch",
+    "href": "/docs/forms/formisch",
+    "id": "form",
+    "title": "Form đầy đủ"
+  },
+  {
+    "page": "Formisch",
+    "href": "/docs/forms/formisch",
+    "id": "when",
+    "title": "Khi nào kiểm"
+  },
+  {
+    "page": "Formisch",
+    "href": "/docs/forms/formisch",
+    "id": "server-errors",
+    "title": "Nhiều câu lỗi, lỗi từ máy chủ"
+  },
+  {
+    "page": "Formisch",
+    "href": "/docs/forms/formisch",
+    "id": "rows",
+    "title": "Hàng thêm bớt"
+  },
+  {
+    "page": "Formisch",
+    "href": "/docs/forms/formisch",
+    "id": "disabled-reset",
+    "title": "Khoá ô, nhập lại"
+  },
+  {
+    "page": "React Hook Form",
+    "href": "/docs/forms/react-hook-form",
+    "id": "install",
+    "title": "Cài đặt"
+  },
+  {
+    "page": "React Hook Form",
+    "href": "/docs/forms/react-hook-form",
+    "id": "form",
+    "title": "Form đầy đủ"
+  },
+  {
+    "page": "React Hook Form",
+    "href": "/docs/forms/react-hook-form",
+    "id": "when",
+    "title": "Khi nào kiểm"
+  },
+  {
+    "page": "React Hook Form",
+    "href": "/docs/forms/react-hook-form",
+    "id": "server-errors",
+    "title": "Nhiều câu lỗi, lỗi từ máy chủ"
+  },
+  {
+    "page": "React Hook Form",
+    "href": "/docs/forms/react-hook-form",
+    "id": "rows",
+    "title": "Hàng thêm bớt"
+  },
+  {
+    "page": "React Hook Form",
+    "href": "/docs/forms/react-hook-form",
+    "id": "disabled-reset",
+    "title": "Khoá ô, nhập lại"
+  },
+  {
+    "page": "TanStack Form",
+    "href": "/docs/forms/tanstack-form",
+    "id": "install",
+    "title": "Cài đặt"
+  },
+  {
+    "page": "TanStack Form",
+    "href": "/docs/forms/tanstack-form",
+    "id": "form",
+    "title": "Form đầy đủ"
+  },
+  {
+    "page": "TanStack Form",
+    "href": "/docs/forms/tanstack-form",
+    "id": "when",
+    "title": "Khi nào kiểm"
+  },
+  {
+    "page": "TanStack Form",
+    "href": "/docs/forms/tanstack-form",
+    "id": "server-errors",
+    "title": "Nhiều câu lỗi, lỗi từ máy chủ"
+  },
+  {
+    "page": "TanStack Form",
+    "href": "/docs/forms/tanstack-form",
+    "id": "rows",
+    "title": "Hàng thêm bớt"
+  },
+  {
+    "page": "TanStack Form",
+    "href": "/docs/forms/tanstack-form",
+    "id": "disabled-reset",
+    "title": "Khoá ô, nhập lại"
+  },
+  {
     "page": "Gradients",
     "href": "/docs/gradients",
     "id": "brand",

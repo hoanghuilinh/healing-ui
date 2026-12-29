@@ -59,6 +59,12 @@ export default function IntroductionPage() {
             : màu, chữ, khoảng cách, bo góc, đổ bóng.
           </li>
           <li>
+            <Link href="/docs/forms" className={LINK}>
+              Forms
+            </Link>
+            : kiểm và gửi form, có hoặc không có thư viện form.
+          </li>
+          <li>
             <Link href="/docs/components" className={LINK}>
               Components
             </Link>

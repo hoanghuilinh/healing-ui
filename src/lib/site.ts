@@ -196,6 +196,41 @@ export const DOCS_NAV: readonly NavGroup[] = [
       },
     ],
   },
+  {
+    title: "Forms",
+    items: [
+      {
+        href: "/docs/forms",
+        label: "Forms",
+        keywords: [
+          "form",
+          "biểu mẫu",
+          "kiểm tra dữ liệu",
+          "validation",
+          "gửi form",
+          "server action",
+          "useActionState",
+          "nhập lại",
+          "reset",
+        ],
+      },
+      {
+        href: "/docs/forms/react-hook-form",
+        label: "React Hook Form",
+        keywords: ["rhf", "Controller", "zod", "resolver", "useFieldArray"],
+      },
+      {
+        href: "/docs/forms/tanstack-form",
+        label: "TanStack Form",
+        keywords: ["react-form", "zod", "standard schema"],
+      },
+      {
+        href: "/docs/forms/formisch",
+        label: "Formisch",
+        keywords: ["valibot"],
+      },
+    ],
+  },
   { title: "Components", items: fromMapping("components") },
   { title: "Charts", items: CHARTS },
   { title: "AI Elements", items: fromMapping("ai") },

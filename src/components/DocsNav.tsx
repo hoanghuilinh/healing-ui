@@ -10,7 +10,7 @@ import { cn } from "@/registry/healing/lib/utils"
 // Viền focus nằm trong dòng: mục lục là vùng cuộn, viền ngoài sẽ bị cắt ở mép trái.
 const ROW = "flex items-center justify-between gap-sm rounded-md px-md py-xs text-sm focus-visible:-outline-offset-2 pointer-coarse:min-h-10"
 
-// Sidebar docs: Get Started, Foundations, Components (A-Z từ bảng mapping), Charts, AI Elements.
+// Sidebar docs: Get Started, Foundations, Forms, Components (A-Z từ bảng mapping), Charts, AI Elements.
 // Component chưa có trang: hiện tên mờ kèm nhãn "Coming soon", không phải link (không viết docs tạm, A10).
 export function DocsNav() {
   const pathname = usePathname()
