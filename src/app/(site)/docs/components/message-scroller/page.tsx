@@ -30,7 +30,7 @@ const PROVIDER = [
 const FRAME = [
   [
     "className",
-    "lấp đầy khung cha nên khung cha cần có chiều cao. Khung cha bo góc mà vùng cuộn nằm sát góc thì thêm rounded-[inherit] (hoặc góc tương ứng) để vòng focus không bị cắt",
+    "lấp đầy khung cha nên khung cha cần có chiều cao; thêm print:h-auto cho khung cha để in được cả cuộc trò chuyện. Khung cha bo góc mà vùng cuộn nằm sát góc thì thêm rounded-[inherit] (hoặc góc tương ứng) để vòng focus không bị cắt",
     "",
   ],
 ] as const

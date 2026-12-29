@@ -28,7 +28,7 @@ export function SidebarSubheadings({
 }: SidebarSubheadingsProps) {
   const id = React.useId()
   return (
-    <Sidebar collapsible="none" variant={variant}>
+    <Sidebar collapsible="none" variant={variant} className="print:hidden">
       <SidebarHeader className="flex-row items-center justify-between">
         <BrandLink />
         <AppSearchButton className="-my-xxs -me-xs" />

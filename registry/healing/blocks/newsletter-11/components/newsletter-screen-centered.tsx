@@ -56,7 +56,7 @@ export function NewsletterScreenCentered({
           </div>
           <div className="flex flex-col gap-md desktop:text-start">
             <form
-              className="flex w-full flex-col gap-2xl tablet:flex-row tablet:items-start desktop:w-[448px]"
+              className="flex w-full flex-col gap-2xl tablet:flex-row tablet:items-start desktop:w-[448px] print:break-inside-avoid"
               onSubmit={(event) => {
                 event.preventDefault()
                 setDone(true)
@@ -98,7 +98,7 @@ export function NewsletterScreenCentered({
             </p>
           </div>
         </div>
-        <div className="flex justify-center desktop:h-[400px] desktop:overflow-hidden">
+        <div className="flex justify-center desktop:h-[400px] desktop:overflow-hidden print:break-inside-avoid">
           <ScreenMockup
             screen={screen}
             className="w-[343px] [--mockup-scale:calc(343/1216)] desktop:w-[1216px] desktop:[--mockup-scale:1]"

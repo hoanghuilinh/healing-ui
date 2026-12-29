@@ -77,7 +77,10 @@ export function ContactStoreTabs({
   const store = stores[active]!
   return (
     <section
-      className={cn("bg-primary py-8xl tablet:py-10xl", className)}
+      className={cn(
+        "bg-primary py-8xl tablet:py-10xl desktop:print:py-7xl",
+        className
+      )}
       {...props}
     >
       <div className="mx-auto flex w-full max-w-[1280px] flex-col px-2xl tablet:px-3xl">
@@ -101,7 +104,7 @@ export function ContactStoreTabs({
           <div
             role="img"
             aria-label={`Map showing our store in ${store.city}`}
-            className="flex h-[240px] items-center justify-center bg-tertiary tablet:h-[480px]"
+            className="flex h-[240px] items-center justify-center bg-tertiary tablet:h-[480px] print:break-inside-avoid"
           >
             <MapPinIcon aria-hidden className="size-8 text-fg-brand-primary" />
           </div>
@@ -126,7 +129,7 @@ export function ContactStoreTabs({
               tabIndex={i === active ? 0 : -1}
               onClick={() => setActive(i)}
               className={cn(
-                "flex flex-1 cursor-pointer flex-col gap-xs border-t-4 px-0 pt-3xl text-center transition-colors outline-none focus-visible:shadow-focus-ring tablet:px-2xl",
+                "flex flex-1 cursor-pointer flex-col gap-xs border-t-4 px-0 pt-3xl text-center transition-colors outline-none focus-visible:shadow-focus-ring tablet:px-2xl print:break-inside-avoid max-tablet:print:basis-auto",
                 i === active
                   ? "border-brand"
                   : "border-tertiary hover:border-primary"

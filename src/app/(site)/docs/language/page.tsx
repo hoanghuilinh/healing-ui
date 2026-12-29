@@ -169,7 +169,7 @@ const LINK = "text-brand-secondary underline underline-offset-2"
 
 export default function LanguagePage() {
   return (
-    <div className="flex flex-col gap-6xl py-7xl">
+    <div className="flex flex-col gap-6xl py-7xl print:py-0">
       <header className="flex max-w-prose flex-col gap-md">
         <h1 className="text-display-sm font-semibold">Language</h1>
         <p className="text-md text-tertiary">

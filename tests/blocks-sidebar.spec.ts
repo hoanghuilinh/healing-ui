@@ -2,7 +2,7 @@ import { expect, test, type Locator, type Page } from "@playwright/test"
 
 import { background, token } from "./colors"
 import { hydrated } from "./hydrated"
-import { settled } from "./settled"
+import { clickItem, settled } from "./settled"
 import { takeNext } from "./taken-key"
 
 // Thanh bên sidebar-01 đến 06 (Figma Sidebar 18273:24635), thẻ nổi bật sidebar-card-01 đến 13 (.Nav featured card 1157:90307) và bản
@@ -317,7 +317,7 @@ test("sidebar: bấm chỗ nào trên thẻ tài khoản cũng mở menu, đổi
   const popup = await box(menu)
   expect(popup.x).toBeGreaterThanOrEqual(263)
   expect(bottom(popup)).toBeCloseTo(1180, 1)
-  await page.getByRole("menuitemradio", { name: /Sienna Hewitt/ }).click()
+  await clickItem(page.getByRole("menuitemradio", { name: /Sienna Hewitt/ }))
   await expect(menu).toHaveCount(0)
   await expect(bar(page)).toContainText("sienna@example.com")
   await expect(bar(page)).not.toContainText("Olivia")
@@ -332,7 +332,7 @@ test("sidebar: bấm chỗ nào trên thẻ tài khoản cũng mở menu, đổi
     name: "Account menu",
   })
   await card.click()
-  await page.getByRole("menuitemradio", { name: /Sienna Hewitt/ }).click()
+  await clickItem(page.getByRole("menuitemradio", { name: /Sienna Hewitt/ }))
   await expect(avatar).toHaveText("SH")
   await expect(column(page, "Dashboard")).toContainText("Sienna Hewitt")
   // Focus về thẻ khi menu đóng xong: chờ nó rồi mới gõ phím.
@@ -379,7 +379,7 @@ test("sidebar-06: đổi không gian làm việc thì về trang đầu; tên hi
   const search = drawer.getByRole("button", { name: "Search" })
   expect((await box(search)).y).toBe(60)
   await button.click()
-  await page.getByRole("menuitemradio", { name: "Lotus Books" }).click()
+  await clickItem(page.getByRole("menuitemradio", { name: "Lotus Books" }))
   await expect(page.getByRole("menu")).toHaveCount(0)
   await expect(drawer).toBeVisible()
   await expect(button).toContainText("Lotus Books")
@@ -507,7 +507,7 @@ test("sidebar trên điện thoại: menu tài khoản mở lên trên thẻ, r�
     expect(popup).toMatchObject({ x: below.x, width: below.width })
     expect(bottom(popup)).toBe(below.y - 8)
   }).toPass()
-  await page.getByRole("menuitemradio", { name: /Sienna Hewitt/ }).click()
+  await clickItem(page.getByRole("menuitemradio", { name: /Sienna Hewitt/ }))
   await expect(menu).toHaveCount(0)
   await expect(drawer).toBeVisible()
   await expect(card).toContainText("sienna@example.com")

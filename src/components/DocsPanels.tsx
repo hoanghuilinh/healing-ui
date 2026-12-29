@@ -80,6 +80,7 @@ export function DocsPanels({
       >
         <DrawerContent
           size="sm"
+          className="print:hidden"
           closeLabel="Đóng"
           initialFocus={() =>
             document.querySelector<HTMLElement>(
@@ -118,6 +119,7 @@ export function DocsPanels({
       >
         <DrawerContent
           type="sheet"
+          className="print:hidden"
           closeLabel="Đóng"
           // Đã chọn một mục thì không trả focus về nút: phím Tab kế tiếp đi từ mục đó.
           finalFocus={() => !goTo && focusIsFree() && sectionsButton.current}

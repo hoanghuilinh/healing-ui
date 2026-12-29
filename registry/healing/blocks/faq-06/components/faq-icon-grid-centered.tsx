@@ -91,7 +91,7 @@ export function FaqIconGridCentered({
       )}
       {...props}
     >
-      <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-7xl px-2xl tablet:gap-8xl tablet:px-3xl">
+      <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-7xl px-2xl tablet:gap-8xl tablet:px-3xl print:block print:space-y-7xl">
         <div className="mx-auto flex max-w-[768px] flex-col gap-2xl text-center tablet:gap-3xl">
           <h2
             id={headingId}
@@ -116,7 +116,7 @@ export function FaqIconGridCentered({
           {items.map((item) => (
             <li
               key={item.question}
-              className="flex flex-col items-center gap-2xl text-center"
+              className="flex flex-col items-center gap-2xl text-center print:break-inside-avoid"
             >
               <FeaturedIcon
                 size="lg"
@@ -150,7 +150,7 @@ export function FaqIconGridCentered({
 
         <div
           className={cn(
-            "flex w-full flex-col items-center gap-4xl rounded-2xl px-3xl py-5xl text-center tablet:gap-5xl tablet:px-5xl tablet:pb-6xl",
+            "flex w-full flex-col items-center gap-4xl rounded-2xl px-3xl py-5xl text-center tablet:gap-5xl tablet:px-5xl tablet:pb-6xl print:break-inside-avoid",
             brand ? "bg-brand-section-subtle" : "bg-secondary"
           )}
         >

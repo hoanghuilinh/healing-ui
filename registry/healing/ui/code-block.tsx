@@ -192,7 +192,7 @@ function CodeBlockCopyButton({ code, className }: CodeBlockCopyButtonProps) {
         data-slot="code-block-copy-button"
         size="2xs"
         hierarchy="tertiary"
-        className={className}
+        className={cn("print:hidden", className)}
         icon={copied ? <CheckIcon /> : <CopyIcon />}
         accessibleLabel={copied ? labels.copied : labels.copy}
         onClick={copy}
@@ -305,7 +305,7 @@ function CodeLine({
         data-label={label}
         className={cn(
           "relative",
-          wrap ? "min-w-0 flex-1" : "shrink-0 grow",
+          wrap ? "min-w-0 flex-1" : "shrink-0 grow print:min-w-0 print:flex-1",
           room === 0 && (small ? "pe-xl" : "pe-3xl"),
           look &&
             "bg-transparent text-inherit no-underline before:sr-only before:content-[attr(data-label)_':_']"
@@ -319,7 +319,7 @@ function CodeLine({
         <span
           aria-hidden="true"
           className={cn(
-            "sticky end-0 z-1 shrink-0 bg-inherit select-none",
+            "sticky end-0 z-1 shrink-0 bg-inherit select-none print:hidden",
             !wrap &&
               "mask-[linear-gradient(to_left,black_calc(100%-1rem),transparent)]"
           )}
@@ -403,7 +403,7 @@ function CodeBlock({
     <div
       data-slot="code-block-actions"
       className={cn(
-        "flex shrink-0 items-center gap-xs",
+        "flex shrink-0 items-center gap-xs print:hidden",
         floating && [
           "absolute end-0 z-10",
           small ? "top-xs pe-xs" : vertical ? "top-md pe-md" : "top-xl pe-xl",
@@ -428,7 +428,9 @@ function CodeBlock({
       data-slot="code-block-content"
       dir="ltr"
       className={cn(
-        "relative flex min-w-0 flex-1 items-start overflow-hidden",
+        "relative flex min-w-0 flex-1 items-start overflow-hidden print:basis-auto print:overflow-clip",
+        // Trên giấy không cuộn, không bấm mở được: hiện hết mã, dòng dài xuống dòng, bỏ nút.
+        "print:max-h-[none]!",
         // Thẻ mã vertical: viền vẽ phía ngoài (stroke outside) và đổ bóng lg như Figma.
         vertical
           ? "rounded-xl bg-primary-alt shadow-lg ring-1 ring-(--color-border-secondary-alt)"
@@ -463,7 +465,7 @@ function CodeBlock({
         tabIndex={0}
         data-slot="code-block-pre"
         className={cn(
-          "relative z-0 min-w-0 flex-1 overflow-x-auto font-mono outline-none",
+          "relative z-0 min-w-0 flex-1 overflow-x-auto font-mono outline-none print:max-h-[none]! print:overflow-visible print:[mask-image:none]! print:wrap-anywhere print:whitespace-pre-wrap",
           small ? "text-xs" : "text-sm",
           tone === "error" ? "text-error-primary" : "text-primary",
           wrap && "wrap-anywhere whitespace-pre-wrap",
@@ -483,7 +485,7 @@ function CodeBlock({
           ref={codeRef}
           className={cn(
             "block min-w-full",
-            !wrap && "w-max",
+            !wrap && "w-max print:w-auto",
             small ? "py-xl" : "py-3xl",
             !lines && (small ? cn("ps-xl", !floating && "pe-xl") : "px-3xl")
           )}
@@ -520,7 +522,7 @@ function CodeBlock({
               {floating && !small && (
                 <span
                   aria-hidden="true"
-                  className="float-end h-lh"
+                  className="float-end h-lh print:hidden"
                   style={{ width }}
                 />
               )}
@@ -551,7 +553,7 @@ function CodeBlock({
           // viền và bóng của thẻ mã.
           "flex min-w-0 flex-col",
           !bare && [
-            "relative overflow-hidden",
+            "relative overflow-hidden print:overflow-clip",
             vertical
               ? "rounded-3xl bg-secondary-alt p-md shadow-xs inset-ring inset-ring-(--color-border-secondary)"
               : [
@@ -600,7 +602,7 @@ function CodeBlock({
           <div
             data-slot="code-block-footer"
             className={cn(
-              "flex justify-center px-5xl pb-5xl",
+              "flex justify-center px-5xl pb-5xl print:hidden",
               collapsed
                 ? "pointer-events-none absolute inset-x-0 bottom-0 z-10 *:pointer-events-auto"
                 : "pt-xl"
@@ -678,7 +680,7 @@ function CodeBlockTabs({
       }}
       data-slot="code-block-tabs"
       className={cn(
-        "relative flex min-w-0 flex-col overflow-hidden rounded-3xl bg-secondary-alt shadow-xs inset-ring inset-ring-(--color-border-secondary)",
+        "relative flex min-w-0 flex-col overflow-hidden rounded-3xl bg-secondary-alt shadow-xs inset-ring inset-ring-(--color-border-secondary) print:overflow-clip",
         className
       )}
       {...props}

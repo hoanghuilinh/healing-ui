@@ -76,7 +76,7 @@ function InlineField({ label, size = "xs", disabled: disabledProp, className, on
           document.getElementById(controlId)?.focus()
         }}
         className={cn(
-          "group/inline-field flex w-full min-w-0 items-center gap-md rounded-md bg-primary shadow-xs",
+          "group/inline-field flex w-full min-w-0 items-center gap-md rounded-md bg-primary shadow-xs print:break-inside-avoid",
           "inset-ring inset-ring-(--color-border-control) transition-[box-shadow] duration-100 motion-reduce:transition-none",
           "not-data-disabled:hover:inset-ring-(--color-border-control-hover)",
           "focus-within:inset-ring-2 focus-within:inset-ring-(--color-border-brand) focus-within:shadow-focus-ring-shadow-xs",
@@ -254,7 +254,7 @@ function InlineFieldColor({ value: valueProp, defaultValue = DEFAULT_COLOR, onVa
           </PopoverPrimitive.Trigger>
           {input}
           <PopoverPrimitive.Portal dir={dir}>
-            <PopoverPrimitive.Positioner side="bottom" align="end" sideOffset={8} collisionPadding={8} sticky className="isolate z-50">
+            <PopoverPrimitive.Positioner side="bottom" align="end" sideOffset={8} collisionPadding={8} sticky className="isolate z-50 print:hidden">
               <PopoverPrimitive.Popup
                 data-slot="inline-field-color-content"
                 aria-label={pickerLabels?.area ?? labels.colorPicker}

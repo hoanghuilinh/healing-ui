@@ -68,7 +68,7 @@ export function FeaturesCreditCards({
   return (
     <section
       className={cn(
-        "overflow-hidden bg-primary py-8xl tablet:py-10xl",
+        "overflow-hidden bg-primary py-8xl tablet:py-10xl desktop:print:py-7xl",
         className
       )}
       {...props}
@@ -88,7 +88,10 @@ export function FeaturesCreditCards({
         <div className="flex flex-col gap-7xl desktop:flex-row desktop:items-center desktop:gap-8xl">
           <ul className="flex flex-col gap-6xl tablet:gap-7xl desktop:w-[512px] desktop:shrink-0">
             {features.map((feature) => (
-              <li key={feature.title} className="flex gap-2xl">
+              <li
+                key={feature.title}
+                className="flex gap-2xl print:break-inside-avoid"
+              >
                 <FeaturedIcon
                   size="md"
                   color="gray"

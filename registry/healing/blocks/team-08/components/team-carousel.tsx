@@ -149,14 +149,14 @@ export function TeamCarousel({
         <ul
           ref={trackRef}
           aria-label="Team members"
-          className="-my-xs flex snap-x snap-mandatory scroll-ps-2xl [scrollbar-width:none] gap-4xl overflow-x-auto py-xs ps-2xl pe-2xl tablet:scroll-ps-3xl tablet:gap-5xl tablet:ps-3xl tablet:pe-3xl desktop:scroll-ps-[max(20px,calc((100%-1240px)/2))] desktop:ps-[max(20px,calc((100%-1240px)/2))] [&::-webkit-scrollbar]:hidden"
+          className="-my-xs flex snap-x snap-mandatory scroll-ps-2xl [scrollbar-width:none] gap-4xl overflow-x-auto py-xs ps-2xl pe-2xl tablet:scroll-ps-3xl tablet:gap-5xl tablet:ps-3xl tablet:pe-3xl desktop:scroll-ps-[max(20px,calc((100%-1240px)/2))] desktop:ps-[max(20px,calc((100%-1240px)/2))] print:flex-wrap print:overflow-visible [&::-webkit-scrollbar]:hidden"
         >
           {members.map((m) => (
             <li
               key={m.name}
               tabIndex={0}
               data-slot="team-carousel-member"
-              className="flex w-[280px] shrink-0 snap-start flex-col gap-2xl outline-none focus-visible:shadow-focus-ring"
+              className="flex w-[280px] shrink-0 snap-start flex-col gap-2xl outline-none focus-visible:shadow-focus-ring print:break-inside-avoid"
             >
               <div
                 aria-hidden="true"
@@ -174,7 +174,7 @@ export function TeamCarousel({
             </li>
           ))}
         </ul>
-        <div className="mx-auto w-full max-w-[1280px] px-2xl tablet:px-3xl">
+        <div className="mx-auto w-full max-w-[1280px] px-2xl tablet:px-3xl print:hidden">
           <div className="flex gap-2xl tablet:gap-5xl">
             <button
               type="button"

@@ -110,7 +110,10 @@ export function FeaturesSideText({
         </div>
         <ul className="grid flex-1 gap-6xl tablet:grid-cols-2 tablet:gap-x-8xl tablet:gap-y-5xl">
           {features.map((feature) => (
-            <li key={feature.title} className="flex flex-col">
+            <li
+              key={feature.title}
+              className="flex flex-col print:break-inside-avoid"
+            >
               <div className="flex flex-col gap-xs">
                 <h3
                   className={cn(

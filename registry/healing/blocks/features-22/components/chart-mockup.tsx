@@ -47,7 +47,7 @@ export function LineChartCard({
   return (
     <div
       className={cn(
-        "flex flex-col gap-2xl rounded-xl bg-primary p-3xl shadow-2xl ring-1 ring-(--color-border-secondary) ring-inset desktop:p-5xl",
+        "flex flex-col gap-2xl rounded-xl bg-primary p-3xl shadow-2xl ring-1 ring-(--color-border-secondary) ring-inset desktop:p-5xl print:break-inside-avoid",
         className
       )}
     >

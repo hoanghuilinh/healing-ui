@@ -2,6 +2,7 @@ import { expect, test, type Locator, type Page } from "@playwright/test"
 
 import { ready } from "./hydrated"
 import { idProblems } from "./ids"
+import { settled } from "./settled"
 
 // Mọi loại ô nhập đặt trong Field. Trang /review/field-controls có mỗi loại một form gồm một Field tên "value", nhãn "Label of
 // <loại>", gợi ý "Hint of <loại>". Ô nào cũng phải mang nhãn và gợi ý đó, bấm nhãn thì tới đúng ô mà không đổi giá trị, form nhận
@@ -519,6 +520,7 @@ test("khoảng ngày bắt buộc mới có ngày đầu: form báo thiếu ngà
   const pick = async (days: string[]) => {
     await picker.locator("[data-slot=date-picker-trigger]").click()
     const dialog = page.getByRole("dialog", { name: "Choose dates" })
+    await settled(dialog)
     for (const name of days) await day(dialog, name).click()
     await dialog.getByRole("button", { name: "Apply" }).click()
   }

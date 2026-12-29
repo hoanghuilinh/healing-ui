@@ -119,8 +119,8 @@ export async function ComponentDoc({
   const figma = figmaNodeId && `https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=${figmaNodeId}`
 
   return (
-    <div className="flex gap-4xl">
-      <article className="flex min-w-0 flex-1 flex-col gap-6xl py-7xl">
+    <div className="flex gap-4xl print:block">
+      <article className="flex min-w-0 flex-1 flex-col gap-6xl py-7xl print:py-0">
         <header className="flex flex-col gap-md">
           <div className="flex flex-wrap items-center gap-md">
             <h1 className="text-display-sm font-semibold">{entry.name}</h1>
@@ -245,7 +245,7 @@ export async function ComponentDoc({
       <nav
         aria-label="Trên trang này"
         data-page-toc=""
-        className="sticky top-0 hidden h-svh w-44 shrink-0 py-7xl text-sm min-[80rem]:block"
+        className="sticky top-0 hidden h-svh w-44 shrink-0 py-7xl text-sm min-[80rem]:block print:hidden"
       >
         <p className="mb-md text-xs font-semibold text-tertiary">Trên trang này</p>
         <ul className="flex flex-col gap-sm">

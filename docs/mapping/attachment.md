@@ -47,3 +47,7 @@ Nguồn: `apps/v4/registry/bases/base/ui` của shadcn (không đổi từ 25/11
 - Nút X là cùng một nút lúc tải, hỏng, xong (chỉ đổi tên huỷ, gỡ) và cả khi ảnh đổi thành thẻ, nên đang đứng ở đó thì focus không mất. Bấm thử lại bằng bàn phím: nút biến mất, focus sang nút X.
 - Lời báo lỗi (role alert) mở đầu bằng tên tệp, chỉ trình đọc màn hình đọc: nhiều tệp cùng tải thì câu "Upload failed" đứng một mình không nói được tệp nào. FileUploadItem sửa theo.
 - Tương phản cao: bỏ lớp phủ trên ảnh (nền hệ thống sẽ che hết ảnh), thanh và vòng quay tự có nền.
+
+## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
+
+- Là một khối, không bị chia đôi giữa hai tờ giấy (`print:break-inside-avoid`). Quy tắc chung: ui-rules B27.

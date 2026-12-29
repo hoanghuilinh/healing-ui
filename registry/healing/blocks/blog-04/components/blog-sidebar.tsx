@@ -164,7 +164,7 @@ function EmailCapture() {
   const [done, setDone] = React.useState(false)
   return (
     <form
-      className="flex w-full flex-col gap-2xl tablet:w-[448px] tablet:flex-row tablet:items-start"
+      className="flex w-full flex-col gap-2xl tablet:w-[448px] tablet:flex-row tablet:items-start print:break-inside-avoid"
       onSubmit={(event) => {
         event.preventDefault()
         setDone(true)
@@ -273,11 +273,11 @@ export function BlogSidebar({
             {[ALL, ...categories].map((category) => {
               const list = visible(category)
               return (
-                <TabsContent key={category} value={category} className="min-w-0 flex-1">
+                <TabsContent key={category} value={category} className="min-w-0 flex-1 max-tablet:print:basis-auto">
                   {list.length === 0 ? <p className="py-5xl text-center text-md text-tertiary">No posts in this category yet.</p> : null}
                   <ul className="grid grid-cols-1 gap-y-7xl desktop:grid-cols-2 desktop:gap-x-5xl">
                     {list.map((p) => (
-                      <li key={p.href} className="flex">
+                      <li key={p.href} className="flex print:break-inside-avoid">
                         <BlogPostCard post={p} />
                       </li>
                     ))}

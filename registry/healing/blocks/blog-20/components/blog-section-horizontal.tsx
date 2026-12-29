@@ -130,7 +130,7 @@ export function BlogSectionHorizontal({
         </div>
         <ul className="grid grid-cols-1 gap-y-7xl desktop:grid-cols-2 desktop:gap-x-5xl">
           {posts.map((p) => (
-            <li key={p.href} className="flex">
+            <li key={p.href} className="flex print:break-inside-avoid">
               <BlogPostCard post={p} />
             </li>
           ))}

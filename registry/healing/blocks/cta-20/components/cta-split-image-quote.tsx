@@ -79,7 +79,10 @@ export function CtaSplitImageQuote({
         </div>
       </div>
       <div className="px-2xl tablet:px-3xl desktop:w-1/2 desktop:px-0">
-        <QuoteImage variant="floating" className="desktop:min-h-[720px]" />
+        <QuoteImage
+          variant="floating"
+          className="desktop:min-h-[720px] desktop:print:min-h-[560px]"
+        />
       </div>
     </section>
   )

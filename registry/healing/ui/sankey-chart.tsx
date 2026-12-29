@@ -170,7 +170,10 @@ function SankeyChart({
     <figure
       data-slot="sankey-chart"
       aria-label={label}
-      className={cn("@container h-90 w-full min-w-0", className)}
+      className={cn(
+        "@container h-90 w-full min-w-0 print:break-inside-avoid",
+        className
+      )}
       {...props}
     >
       <ChartMarks

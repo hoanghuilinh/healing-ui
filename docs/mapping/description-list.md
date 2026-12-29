@@ -31,3 +31,7 @@
 Claude tự duyệt theo A13. Trang so danh sách (4 hàng): https://claude.ai/artifact/SXyHrAnjidn6dMainewPJF; trang so mục (4 hàng): https://claude.ai/artifact/LeHSxbSUhNWrednc1WGB4R
 - Khớp: 4 layout, 2 cỡ, emphasis; chỉ lệch khử răng cưa chữ.
 - Sửa: nút hành động nằm cuối hàng (giá trị giãn), khung nút cao bằng một dòng chữ; docs dùng ButtonUtility tertiary 4xs (sm), 3xs (md) như Figma thay IconButton xs.
+
+## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
+
+- Mỗi dòng (tên và giá trị) là một khối, không bị chia đôi giữa hai tờ giấy. Quy tắc chung: ui-rules B27.

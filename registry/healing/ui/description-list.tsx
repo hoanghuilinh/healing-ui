@@ -78,7 +78,7 @@ function DescriptionListItem({ className, label, children, emphasis = false, act
       data-slot="description-list-item"
       data-emphasis={emphasis || undefined}
       className={cn(
-        "flex min-w-0",
+        "flex min-w-0 print:break-inside-avoid",
         size === "sm" ? "py-lg" : "py-xl",
         vertical ? "flex-col gap-xxs" : "items-start gap-2xl",
         divider && ["border-t first:border-t-0", emphasis ? "border-primary" : "border-secondary"],

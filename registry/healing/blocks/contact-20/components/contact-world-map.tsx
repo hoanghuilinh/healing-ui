@@ -172,7 +172,7 @@ export function ContactWorldMap({
       className={cn("bg-primary py-8xl tablet:py-10xl", className)}
       {...props}
     >
-      <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-7xl px-2xl tablet:gap-8xl tablet:px-3xl">
+      <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-7xl px-2xl tablet:gap-8xl tablet:px-3xl print:block print:space-y-7xl">
         <div className="mx-auto flex max-w-[768px] flex-col items-center gap-2xl text-center tablet:gap-3xl">
           <div className="flex flex-col items-center gap-2xl">
             <Badge type="outline-pill" size="lg" color="brand">
@@ -264,7 +264,7 @@ export function ContactWorldMapBody({
         {channels.map((channel) => (
           <li
             key={channel.title}
-            className="flex flex-col items-center gap-2xl text-center tablet:gap-3xl"
+            className="flex flex-col items-center gap-2xl text-center tablet:gap-3xl print:break-inside-avoid"
           >
             <div className="flex flex-col gap-xs">
               <h3 className="text-lg font-semibold text-primary">

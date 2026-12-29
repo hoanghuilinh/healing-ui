@@ -47,7 +47,7 @@ export function CtaIphoneCard({
       {...props}
     >
       <div className="mx-auto w-full max-w-[1280px] px-2xl tablet:px-3xl">
-        <div className="flex flex-col overflow-hidden rounded-2xl bg-brand-section desktop:min-h-[480px] desktop:flex-row desktop:rounded-4xl forced-colors:border">
+        <div className="flex flex-col overflow-hidden rounded-2xl bg-brand-section desktop:min-h-[480px] desktop:flex-row desktop:rounded-4xl print:break-inside-avoid forced-colors:border">
           <div className="flex flex-col gap-5xl px-4xl pt-6xl pb-7xl desktop:w-[620px] desktop:justify-center desktop:gap-7xl desktop:p-8xl">
             <div className="flex flex-col gap-2xl desktop:gap-3xl">
               <h2 className="text-display-md font-semibold text-primary-on-brand">
@@ -62,7 +62,7 @@ export function CtaIphoneCard({
               {primaryAction}
             </div>
           </div>
-          <div className="relative h-[280px] desktop:h-auto desktop:w-[620px]">
+          <div className="relative h-[280px] desktop:h-auto desktop:w-[620px] print:break-inside-avoid">
             <IphoneMockup className="absolute top-0 left-1/2 w-[268px] -translate-x-1/2 desktop:start-[236px] desktop:top-[40px] desktop:w-[314px] desktop:translate-x-0">
               {screen}
             </IphoneMockup>

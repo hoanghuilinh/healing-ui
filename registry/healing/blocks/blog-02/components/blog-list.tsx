@@ -181,7 +181,7 @@ function SubscribeCard() {
   const id = React.useId()
   const [done, setDone] = React.useState(false)
   return (
-    <div className="flex w-full flex-col gap-4xl rounded-2xl bg-secondary p-4xl inset-ring inset-ring-(--color-border-secondary) tablet:p-5xl">
+    <div className="flex w-full flex-col gap-4xl rounded-2xl bg-secondary p-4xl inset-ring inset-ring-(--color-border-secondary) tablet:p-5xl print:break-inside-avoid">
       <FeaturedIcon type="modern" color="gray" size="xl">
         <PaperPlaneIcon className="rtl:-scale-x-100" />
       </FeaturedIcon>
@@ -315,11 +315,11 @@ export function BlogList({
                   {list.map((p, i) => (
                     <React.Fragment key={p.href}>
                       {i === 3 ? (
-                        <li className="flex items-start">
+                        <li className="flex items-start print:break-inside-avoid">
                           <SubscribeCard />
                         </li>
                       ) : null}
-                      <li className="flex">
+                      <li className="flex print:break-inside-avoid">
                         <BlogPostCard post={p} />
                       </li>
                     </React.Fragment>

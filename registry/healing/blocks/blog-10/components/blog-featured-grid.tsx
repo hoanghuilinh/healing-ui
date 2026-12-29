@@ -110,8 +110,8 @@ const PAGES = 10
 
 function BlogPostCard({ post, featured = false }: { post: BlogPost; featured?: boolean }) {
   return (
-    <article className="group/post relative flex w-full flex-col gap-2xl">
-      <div aria-hidden="true" className={cn("h-[240px] w-full rounded-2xl bg-tertiary tablet:h-auto", featured ? "tablet:aspect-[1240/827]" : "tablet:aspect-[3/2]")} />
+    <article className="group/post relative flex w-full flex-col gap-2xl print:break-inside-avoid">
+      <div aria-hidden="true" className={cn("h-[240px] w-full rounded-2xl bg-tertiary tablet:h-auto", featured ? "tablet:aspect-[1240/827] desktop:print:max-h-[560px]" : "tablet:aspect-[3/2]")} />
       <div className="flex flex-col gap-4xl">
         <div className="flex flex-col gap-md">
           <p className="text-sm font-semibold text-brand-secondary">
@@ -149,7 +149,7 @@ function EmailCapture({ brand }: { brand: boolean }) {
   const [done, setDone] = React.useState(false)
   return (
     <form
-      className="flex w-full flex-col gap-2xl text-start tablet:w-[448px] tablet:flex-row tablet:items-start"
+      className="flex w-full flex-col gap-2xl text-start tablet:w-[448px] tablet:flex-row tablet:items-start print:break-inside-avoid"
       onSubmit={(event) => {
         event.preventDefault()
         setDone(true)
@@ -223,11 +223,11 @@ export function BlogFeaturedGrid({
         </div>
       </header>
       <section aria-label="Posts" className={cn("relative pb-8xl tablet:pb-10xl", brand && "-mt-8xl tablet:-mt-10xl")}>
-        <div className="mx-auto flex max-w-[1280px] flex-col gap-7xl px-2xl tablet:gap-8xl tablet:px-3xl">
+        <div className="mx-auto flex max-w-[1280px] flex-col gap-7xl px-2xl tablet:gap-8xl tablet:px-3xl print:block print:space-y-7xl">
           {featured ? <BlogPostCard post={featured} featured /> : null}
           <ul className="grid grid-cols-1 gap-y-7xl tablet:grid-cols-2 tablet:gap-x-5xl desktop:grid-cols-3">
             {rest.map((p) => (
-              <li key={p.href} className="flex">
+              <li key={p.href} className="flex print:break-inside-avoid">
                 <BlogPostCard post={p} />
               </li>
             ))}

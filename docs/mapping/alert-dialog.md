@@ -47,3 +47,7 @@ Claude tự duyệt theo A13. Figma Mobile dialog 18924:12955 ghi role alertdial
 | Actions: lề 16, trên 4, khe 12, Button md | AlertDialogFooter trong mobile | |
 
 - Kiểm: test rộng 361, bo 26, lề 16, cỡ chữ, thứ tự nút, chia đôi, focus Cancel khi mở; ảnh chụp 393 so bằng mắt với Figma: khớp.
+
+## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
+
+Như [Dialog](dialog.md): đang mở mà in thì chỉ ra hộp thoại.

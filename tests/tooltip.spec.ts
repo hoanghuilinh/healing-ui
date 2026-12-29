@@ -22,13 +22,17 @@ test("tooltip: focus bằng Tab hiện ngay, Esc ẩn, cao 32", async ({ page })
 })
 
 test("tooltip: rê chuột chờ khoảng 500 ms rồi mới hiện", async ({ page }) => {
+  await page.clock.install()
   await page.goto(PAGE)
   await ready(page)
+  // Đồng hồ của trang do bài này điều khiển: máy chậm hay đứng hình cũng không làm tooltip hiện sớm, hiện muộn.
+  await page.clock.pauseAt(Date.now() + 60_000)
   const trigger = page.locator("section:has(#basic) button").filter({ hasText: "Xuất bản" }).first()
   await trigger.hover()
-  await page.waitForTimeout(250)
+  await page.clock.runFor(450)
   await expect(page.getByRole("tooltip")).toHaveCount(0)
-  await expect(page.getByRole("tooltip")).toBeVisible({ timeout: 1500 })
+  await page.clock.runFor(100)
+  await expect(page.getByRole("tooltip")).toBeVisible()
 })
 
 test("tooltip: icon button tự có tooltip, tên đọc vẫn là aria-label", async ({ page }) => {

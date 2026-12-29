@@ -19,7 +19,7 @@ function AspectRatio({ className, ratio = 1, rounded = "xl", style, ...props }: 
       data-slot="aspect-ratio"
       style={{ "--ratio": ratio, ...style } as React.CSSProperties}
       className={cn(
-        "relative aspect-(--ratio) w-full overflow-hidden",
+        "relative aspect-(--ratio) w-full overflow-hidden print:break-inside-avoid",
         // Viền ảnh 1 px border-image vẽ phía ngoài như Figma (stroke outside, không chiếm chỗ): box-shadow không bị overflow cắt.
         rounded === "xl" && "rounded-xl shadow-[0_0_0_1px_var(--color-border-image)]",
         "[&>img]:absolute [&>img]:inset-0 [&>img]:size-full [&>img]:object-cover [&>video]:absolute [&>video]:inset-0 [&>video]:size-full [&>video]:object-cover [&>iframe]:absolute [&>iframe]:inset-0 [&>iframe]:size-full",

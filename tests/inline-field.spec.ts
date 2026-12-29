@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test"
 
 import { ready } from "./hydrated"
+import { clickItem } from "./settled"
 
 test("Inline field: số đo Figma, nhãn thật, số, chọn, màu", async ({ page }) => {
   await page.goto("/docs/components/inline-field")
@@ -27,7 +28,7 @@ test("Inline field: số đo Figma, nhãn thật, số, chọn, màu", async ({ 
 
   const font = panel.getByRole("combobox", { name: "Font Inter" })
   await font.click()
-  await page.getByRole("option", { name: "Roboto" }).click()
+  await clickItem(page.getByRole("option", { name: "Roboto" }))
   await expect(panel.getByRole("combobox", { name: "Font Roboto" })).toBeVisible()
 
   const fill = panel.getByRole("button", { name: "Fill #2970FF" })

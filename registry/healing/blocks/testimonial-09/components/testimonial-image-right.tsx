@@ -125,7 +125,7 @@ export function TestimonialImageRight({
       aria-roledescription="carousel"
       aria-label={props["aria-label"] ?? "Testimonials"}
       className={cn(
-        "overflow-hidden bg-primary py-8xl tablet:py-10xl",
+        "overflow-hidden bg-primary py-8xl tablet:py-10xl desktop:print:py-7xl",
         className
       )}
       {...props}
@@ -149,7 +149,7 @@ export function TestimonialImageRight({
               </div>
             )}
           />
-          <div className="flex flex-col gap-4xl desktop:flex-row desktop:items-center desktop:gap-xl">
+          <div className="flex flex-col gap-4xl desktop:flex-row desktop:items-center desktop:gap-xl print:break-inside-avoid">
             <Stack
               className="min-w-0 flex-1"
               items={testimonials}
@@ -173,7 +173,7 @@ export function TestimonialImageRight({
         </div>
         <div
           aria-hidden
-          className="h-[400px] bg-tertiary desktop:h-[720px] desktop:flex-1"
+          className="h-[400px] bg-tertiary desktop:h-[720px] desktop:flex-1 desktop:print:h-[560px]"
         />
       </div>
       <p aria-live="polite" className="sr-only">

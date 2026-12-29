@@ -52,7 +52,7 @@ const POSTS: BlogPost[] = [
 
 function ReadTimeBadge({ post }: { post: BlogPost }) {
   return (
-    <p className="inline-flex h-7 w-fit max-w-full items-center gap-md rounded-full bg-utility-brand-50 py-xs ps-xs pe-xl text-xs font-medium whitespace-nowrap text-utility-brand-700 inset-ring inset-ring-utility-brand-200">
+    <p className="inline-flex h-7 w-fit max-w-full items-center gap-md rounded-full bg-utility-brand-50 py-xs ps-xs pe-xl text-xs font-medium whitespace-nowrap text-utility-brand-700 inset-ring inset-ring-utility-brand-200 print:break-inside-avoid">
       <Badge
         type="outline-pill"
         size="sm"
@@ -176,10 +176,10 @@ export function BlogSectionSplit({
           </div>
           <div className="hidden desktop:flex">{action}</div>
         </div>
-        <div className="flex min-w-0 flex-1 flex-col gap-7xl">
+        <div className="flex min-w-0 flex-1 flex-col gap-7xl print:block print:space-y-7xl">
           <ul className="grid grid-cols-1 gap-y-7xl tablet:grid-cols-2 tablet:gap-x-5xl">
             {posts.map((p) => (
-              <li key={p.href} className="flex">
+              <li key={p.href} className="flex print:break-inside-avoid">
                 <BlogPostCard post={p} />
               </li>
             ))}

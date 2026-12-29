@@ -46,7 +46,10 @@ function ComponentTable({
   tokens: { name: string; value: string }[]
 }) {
   return (
-    <div tabIndex={0} className="relative overflow-x-auto">
+    <div
+      tabIndex={0}
+      className="relative overflow-x-auto print:overflow-visible"
+    >
       <table className="w-full text-left text-sm">
         <caption className="sr-only">{caption}</caption>
         <thead className="text-tertiary">
@@ -84,7 +87,7 @@ function ComponentTable({
 
 export default function RadiusPage() {
   return (
-    <div className="flex flex-col gap-6xl py-7xl">
+    <div className="flex flex-col gap-6xl py-7xl print:py-0">
       <header className="flex flex-col gap-md">
         <h1 className="text-display-sm font-semibold">Radius</h1>
         <p className="max-w-(--paragraph-max-width) text-tertiary">

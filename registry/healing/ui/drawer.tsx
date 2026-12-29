@@ -275,6 +275,11 @@ const STEPPED = cn(
   "data-starting-style:[translate:0_var(--drawer-away)] data-ending-style:[translate:0_var(--drawer-away)]"
 )
 
+// Trên giấy ngăn kéo đứng trong dòng chảy của trang và cao hết nội dung: phần tử fixed bị trình duyệt vẽ lại ở mỗi tờ và chỉ có phần đang
+// thấy. Trang phía sau không in khi ngăn có lớp phủ (tokens base.css). Đang đóng dở lúc gọi window.print() thì không in ngăn nữa.
+const PRINTED =
+  "print:mx-auto print:h-auto print:max-h-[none] print:[transform:none] print:overflow-visible print:border-0 print:pb-0 print:shadow-none print:data-closed:hidden"
+
 /**
  * Chạm vào ô nhập: Base UI tự đặt focus (để trang không bị đẩy) rồi chỉ bắn lại `click`, chuỗi sự kiện chuột mất.
  * Combobox mở danh sách bằng `mousedown`, nên bắn bù ngay trước `click` đó.
@@ -338,7 +343,7 @@ function DrawerGrabber({ steps, onPhoto }: { steps?: DrawerSteps; onPhoto: boole
       ref={frame}
       data-slot="drawer-grabber"
       aria-hidden={way ? undefined : true}
-      className={cn("flex shrink-0 justify-center pt-md", onPhoto && "pointer-events-none absolute inset-x-0 top-0 z-10")}
+      className={cn("flex shrink-0 justify-center pt-md print:hidden", onPhoto && "pointer-events-none absolute inset-x-0 top-0 z-10")}
     >
       {way ? (
         <ButtonRoot
@@ -443,7 +448,7 @@ function DrawerContent({
           <DrawerPrimitive.Backdrop
             data-slot="drawer-overlay"
             className={cn(
-              "fixed inset-0 z-50 bg-overlay/70 backdrop-blur-md",
+              "fixed inset-0 z-50 bg-overlay/70 backdrop-blur-md print:hidden",
               // Nhiều nấc: nấc cao nhất phủ đậm, nấc thấp hơn còn một nửa (Base UI đưa tiến độ về 1 ở nấc thấp).
               steps ? "opacity-[max(0.5,1-var(--drawer-swipe-progress,0))]" : "opacity-[calc(1-var(--drawer-swipe-progress,0))]",
               "transition-opacity duration-300 ease-out motion-reduce:transition-none data-swiping:duration-0 data-starting-style:opacity-0 data-ending-style:opacity-0",
@@ -454,7 +459,7 @@ function DrawerContent({
           ref={viewport}
           data-slot="drawer-viewport"
           className={cn(
-            "fixed inset-0 z-50 flex",
+            "fixed inset-0 z-50 flex print:static print:block print:p-0",
             !modal && "pointer-events-none",
             p.viewport,
             type === "floating" && "p-md",
@@ -494,6 +499,7 @@ function DrawerContent({
               sheet && (!!steps || detent === "large") && "h-[calc(100dvh-69px)]",
               // Action sheet: thẻ và nút Huỷ cách nhau 8, cách mép 8; rộng tối đa 480 trên màn lớn.
               actionSheet && "max-w-[480px] gap-md px-md pb-[max(var(--drawer-lift)+var(--spacing-md),env(safe-area-inset-bottom))]",
+              PRINTED,
               className,
             )}
             {...props}
@@ -514,7 +520,7 @@ function DrawerContent({
                     size="2xs"
                     variant="overlay"
                     accessibleLabel={closeLabel}
-                    className="absolute top-xl end-xl"
+                    className="absolute top-xl end-xl print:hidden"
                   />
                 }
               />
@@ -522,7 +528,7 @@ function DrawerContent({
               <DrawerClose
                 accessibleLabel={closeLabel}
                 className={cn(
-                  "absolute",
+                  "absolute print:hidden",
                   sheet
                     ? cn("end-2xl", grab ? "top-[calc(var(--spacing-md)+5px+var(--spacing-2xl))]" : "top-2xl")
                     : cn("end-3xl", grab ? "top-[calc(var(--spacing-md)+5px+var(--spacing-3xl)+2px)]" : "top-[calc(var(--spacing-3xl)+2px)]")
@@ -804,6 +810,7 @@ function DrawerBody({ className, ref, ...props }: DrawerPrimitive.Content.Props)
   const cls = cn(
     // Thân cuộn được nên phần tử bên trong không co lại khi thiếu chỗ (ô nhập, nút lùn đi trên màn thấp).
     "flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain *:shrink-0",
+    panel ? "print-frame-body" : "print:flex-none print:overflow-visible",
     // Chỉ có chữ thì chính nó nhận focus để cuộn bằng phím: viền vẽ trong vì khung cắt phần ngoài.
     "outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--color-focus-ring) focus-visible:outline-solid",
     // Sheet (Figma slot content): lề ngang 16, dọc 8, khe 12.
@@ -828,7 +835,7 @@ function DrawerFooter({ className, layout = "stretch", ...props }: DrawerFooterP
       data-layout={layout}
       className={cn(
         // Kẻ trên vẽ phía trong: cao 80 như Figma.
-        "flex shrink-0 gap-2xl p-3xl shadow-[inset_0_1px_0_var(--color-border-secondary)] forced-colors:border-t",
+        "flex shrink-0 gap-2xl p-3xl shadow-[inset_0_1px_0_var(--color-border-secondary)] forced-colors:border-t print:break-inside-avoid",
         // Chữ nút dài không vừa một hàng: xếp hai hàng, nút chính (đặt cuối) nằm trên; có phần trái thì phần trái ở hàng trên.
         "flex-wrap-reverse has-data-[slot=drawer-footer-leading]:flex-wrap",
         layout === "stretch" ? "*:flex-1" : "justify-end",
@@ -1078,7 +1085,7 @@ function DrawerPanel({ className, size = "md", side = "right", onClose, closeLab
         data-size={size}
         aria-labelledby={titleId.id}
         className={cn(
-          "relative flex h-full max-w-full flex-col border-(--color-border-secondary-alt) bg-primary text-sm text-primary",
+          "relative print-frame flex h-full max-w-full flex-col border-(--color-border-secondary-alt) bg-primary text-sm text-primary",
           side === "right" ? "border-s" : "border-e",
           WIDTH[size],
           className

@@ -279,7 +279,7 @@ function ResizablePanelGroup({
         ref={own}
         data-slot="resizable-panel-group"
         data-direction={direction}
-        className={cn("flex h-full w-full overflow-hidden", vertical ? "flex-col" : "flex-row", className)}
+        className={cn("print-frame flex h-full w-full overflow-hidden print:overflow-clip", vertical ? "flex-col" : "flex-row", className)}
         style={{ "--resizable-free": `calc(100% - ${gutter})`, ...style } as React.CSSProperties}
         {...props}
       >
@@ -391,6 +391,8 @@ function ResizablePanel({
       tabIndex={tabIndex}
       className={cn(
         "min-h-0 min-w-0 overflow-auto outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--color-focus-ring) focus-visible:outline-solid",
+        // Nhóm xếp dọc bỏ chiều cao trên giấy (print:h-auto) thì các vùng cao theo nội dung, không xẹp còn 0.
+        vertical && "print:basis-auto!",
         className
       )}
       style={{ ...panelStyle(spec, now, sum, vertical), ...style }}

@@ -40,7 +40,7 @@ function List({ size = "sm", className, ...props }: ListProps) {
         role="list"
         aria-labelledby={group.labelledBy}
         aria-describedby={group.describedBy}
-        className={cn("flex w-full flex-col", size === "cell" && "overflow-hidden rounded-xl bg-primary forced-colors:border", className)}
+        className={cn("flex w-full flex-col", size === "cell" && "overflow-hidden rounded-xl bg-primary print:overflow-clip forced-colors:border", className)}
         {...props}
       />
     </ListContext.Provider>
@@ -227,7 +227,7 @@ function ListItem({
   })
   if (!swipeable) {
     return (
-      <li data-slot="list-item" {...itemProps}>
+      <li data-slot="list-item" {...itemProps} className={cn("print:break-inside-avoid", itemProps?.className)}>
         {row}
       </li>
     )
@@ -249,7 +249,7 @@ function ListItem({
       data-slot="list-item"
       data-swipe={swipe.offset > 0 ? "leading" : swipe.offset < 0 ? "trailing" : undefined}
       {...itemProps}
-      className={cn("relative overflow-hidden", itemProps?.className)}
+      className={cn("relative overflow-hidden print:break-inside-avoid", itemProps?.className)}
       onBlur={(e) => {
         itemProps?.onBlur?.(e)
         if (!e.currentTarget.contains(e.relatedTarget)) swipe.setOffset(0)

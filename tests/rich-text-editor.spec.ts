@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test"
 
 import { ready } from "./hydrated"
-import { settled } from "./settled"
+import { clickItem, settled } from "./settled"
 
 // Rich text editor: số đo Figma, nối Field, định dạng, liên kết, thanh nổi, bàn phím, form, khoá.
 
@@ -63,14 +63,14 @@ test("rich text editor: định dạng bằng nút, phím tắt, kiểu chữ v�
   await expect(italic).toHaveAttribute("aria-pressed", "false")
 
   await root.getByRole("combobox", { name: "Text style" }).click()
-  await page.getByRole("option", { name: "Heading 1" }).click()
+  await clickItem(page.getByRole("option", { name: "Heading 1" }))
   await expect(box.getByRole("heading", { level: 1 })).toContainText(
     "We shipped"
   )
   await expect(box).toBeFocused()
 
   await root.getByRole("button", { name: "Text color, Default" }).click()
-  await page.getByRole("menuitemradio", { name: "Red" }).click()
+  await clickItem(page.getByRole("menuitemradio", { name: "Red" }))
   await expect(
     root.getByRole("button", { name: "Text color, Red" })
   ).toBeVisible()
@@ -221,3 +221,45 @@ test("rich text editor: chỉ đọc, khoá và khung hẹp", async ({ page }) =
     )
   ).toBe(true)
 })
+
+for (const theme of ["light", "dark"] as const)
+  test(`rich text editor: con trỏ đứng trước tấm ảnh thấy được, không đẩy ảnh xuống: ${theme}`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ colorScheme: theme, reducedMotion: "reduce" })
+    await open(page)
+    const { box } = editorOf(page, "Description")
+    await box.evaluate((el) => {
+      const { editor } = el as unknown as {
+        editor: {
+          commands: Record<"setContent" | "focus", (value: string) => void>
+        }
+      }
+      // Lấy commands lại từ đầu mỗi lần: mỗi bộ gắn với nội dung lúc lấy ra.
+      editor.commands.setContent(
+        '<img src="/images/avatar-01.png"><p>Hello</p>'
+      )
+      editor.commands.focus("end")
+    })
+    const image = box.locator("img").first()
+    const top = async () => (await image.boundingBox())!.y
+    await expect(box).toBeFocused()
+    const before = await top()
+    // Trước ảnh không có chỗ gõ chữ: trình soạn thảo vẽ một gạch ngang thay cho con trỏ của trình duyệt.
+    const cursor = box.locator(".ProseMirror-gapcursor")
+    await expect(async () => {
+      await page.keyboard.press("ArrowUp")
+      await expect(cursor).toHaveCount(1, { timeout: 200 })
+    }).toPass()
+    const [line, text] = await cursor.evaluate((el) => {
+      const s = getComputedStyle(el, "::after")
+      return [
+        `${s.borderTopWidth} ${s.borderTopColor} ${s.width}`,
+        `1px ${getComputedStyle(el.parentElement!).color} 20px`,
+      ]
+    })
+    expect(line, "gạch cùng màu với chữ").toBe(text)
+    expect(await top()).toBe(before)
+    // CSS của trình soạn thảo nằm trong class: website đặt chính sách bảo mật chặt không chặn được.
+    await expect(page.locator("style[data-tiptap-style]")).toHaveCount(0)
+  })

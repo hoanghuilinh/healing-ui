@@ -109,7 +109,7 @@ function GridPattern() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute top-1/2 left-1/2 -z-10 size-[480px] -translate-x-1/2 -translate-y-1/2 bg-[linear-gradient(to_right,var(--color-border-secondary)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-border-secondary)_1px,transparent_1px)] [mask-image:radial-gradient(closest-side,black,transparent)] bg-size-[32px_32px] tablet:size-[768px] tablet:bg-size-[48px_48px]"
+      className="pointer-events-none absolute top-1/2 left-1/2 -z-10 -mt-[240px] size-[480px] -translate-x-1/2 bg-[linear-gradient(to_right,var(--color-border-secondary)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-border-secondary)_1px,transparent_1px)] [mask-image:radial-gradient(closest-side,black,transparent)] bg-size-[32px_32px] tablet:bg-size-[48px_48px] tablet:not-print:-mt-[384px] tablet:not-print:size-[768px]"
     />
   )
 }
@@ -142,7 +142,7 @@ function SearchForm({ onSearch }: { onSearch?: (query: string) => void }) {
   return (
     <form
       role="search"
-      className="flex w-full flex-col gap-2xl tablet:w-[448px] tablet:flex-row"
+      className="flex w-full flex-col gap-2xl tablet:w-[448px] tablet:flex-row print:break-inside-avoid"
       onSubmit={(event) => {
         event.preventDefault()
         const data = new FormData(event.currentTarget)
@@ -307,7 +307,7 @@ export function NotFoundCenter({
           {resources.map((item) => (
             <li
               key={item.href}
-              className="flex flex-col items-start gap-5xl bg-secondary p-3xl forced-edge tablet:gap-7xl tablet:p-4xl"
+              className="flex flex-col items-start gap-5xl bg-secondary p-3xl forced-edge tablet:gap-7xl tablet:p-4xl print:break-inside-avoid"
             >
               <span className="text-fg-brand-primary [&_svg]:size-4xl">
                 {item.icon}

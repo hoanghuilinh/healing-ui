@@ -212,7 +212,7 @@ function PickerPopoverParts({
           sideOffset={8}
           collisionPadding={8}
           sticky
-          className="isolate z-50"
+          className="isolate z-50 print:hidden"
         >
           <PopoverPrimitive.Popup
             data-slot="color-picker-popover-content"

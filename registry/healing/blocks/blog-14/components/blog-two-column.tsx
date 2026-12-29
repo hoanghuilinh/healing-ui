@@ -173,7 +173,7 @@ function PostTitle({ post }: { post: BlogPost }) {
 // Badge group pill-color brand dựng tĩnh (Badge group là nút, không lồng trong thẻ có link).
 function ReadTimeBadge({ post }: { post: BlogPost }) {
   return (
-    <p className="inline-flex h-7 w-fit max-w-full items-center gap-md rounded-full bg-utility-brand-50 py-xs pe-xl ps-xs text-xs font-medium whitespace-nowrap text-utility-brand-700 inset-ring inset-ring-utility-brand-200">
+    <p className="inline-flex h-7 w-fit max-w-full items-center gap-md rounded-full bg-utility-brand-50 py-xs pe-xl ps-xs text-xs font-medium whitespace-nowrap text-utility-brand-700 inset-ring inset-ring-utility-brand-200 print:break-inside-avoid">
       <Badge type="outline-pill" size="sm" color="brand" className="min-w-0 shrink">
         {post.category}
       </Badge>
@@ -230,7 +230,7 @@ function EmailCapture() {
   const [done, setDone] = React.useState(false)
   return (
     <form
-      className="flex w-full flex-col gap-2xl tablet:w-[448px] tablet:flex-row tablet:items-start"
+      className="flex w-full flex-col gap-2xl tablet:w-[448px] tablet:flex-row tablet:items-start print:break-inside-avoid"
       onSubmit={(event) => {
         event.preventDefault()
         setDone(true)
@@ -279,7 +279,7 @@ export function BlogTwoColumn({
 
   return (
     <div data-slot="blog-two-column" className={cn("bg-primary", className)} {...props}>
-      <header className="py-8xl tablet:py-10xl">
+      <header className="py-8xl tablet:py-10xl desktop:print:py-7xl">
         <div className="mx-auto flex max-w-[1280px] flex-col gap-5xl px-2xl tablet:gap-7xl tablet:px-3xl">
           <div className="flex max-w-[768px] flex-col gap-2xl tablet:gap-4xl">
             <div className="flex flex-col gap-xl">
@@ -291,11 +291,11 @@ export function BlogTwoColumn({
           <EmailCapture />
         </div>
       </header>
-      <section aria-label="Posts" className="py-8xl tablet:py-10xl">
-        <div className="mx-auto flex max-w-[1280px] flex-col gap-7xl px-2xl tablet:gap-8xl tablet:px-3xl">
+      <section aria-label="Posts" className="py-8xl tablet:py-10xl desktop:print:py-7xl">
+        <div className="mx-auto flex max-w-[1280px] flex-col gap-7xl px-2xl tablet:gap-8xl tablet:px-3xl print:block print:space-y-7xl">
           <ul className="grid grid-cols-1 gap-y-7xl tablet:grid-cols-2 tablet:gap-x-5xl">
             {posts.map((p, i) => (
-              <li key={p.href} className={cn("flex", i === 0 && "desktop:col-span-2 desktop:mb-2xl")}>
+              <li key={p.href} className={cn("flex print:break-inside-avoid", i === 0 && "desktop:col-span-2 desktop:mb-2xl")}>
                 {i === 0 ? (
                   <>
                     <div className="hidden w-full desktop:flex">

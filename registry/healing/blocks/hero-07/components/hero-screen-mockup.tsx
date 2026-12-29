@@ -195,7 +195,7 @@ function CenterMedia({ type }: { type: HeroScreenMockupType }) {
       return (
         <div
           className={cn(
-            "flex h-[230px] justify-center desktop:h-[400px]",
+            "flex h-[230px] justify-center desktop:h-[400px] print:break-inside-avoid",
             CLIP_BOTTOM
           )}
         >
@@ -212,7 +212,7 @@ function CenterMedia({ type }: { type: HeroScreenMockupType }) {
       return (
         <div
           className={cn(
-            "flex h-[360px] justify-center desktop:h-[496px]",
+            "flex h-[360px] justify-center desktop:h-[496px] print:break-inside-avoid",
             CLIP_BOTTOM
           )}
         >
@@ -226,7 +226,7 @@ function CenterMedia({ type }: { type: HeroScreenMockupType }) {
       return (
         <div
           className={cn(
-            "flex h-[230px] justify-center desktop:h-[560px]",
+            "flex h-[230px] justify-center desktop:h-[560px] print:break-inside-avoid",
             CLIP_BOTTOM
           )}
         >
@@ -270,7 +270,7 @@ function SplitMedia({ type }: { type: HeroScreenMockupType }) {
       return (
         <div
           className={cn(
-            "flex h-[230px] justify-center desktop:block desktop:h-[512px]",
+            "flex h-[230px] justify-center desktop:block desktop:h-[512px] print:break-inside-avoid",
             CLIP_BOTTOM
           )}
         >

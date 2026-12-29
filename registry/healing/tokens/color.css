@@ -9,6 +9,13 @@
   color-scheme: dark;
 }
 
+/* Trên giấy luôn là giao diện sáng: chữ đậm trên nền trắng, không tốn mực. */
+@media print {
+  .dark, [data-theme="dark"] {
+    color-scheme: light !important;
+  }
+}
+
 :root, [data-theme], [data-brand], [data-neutral] {
   --color-text-primary: light-dark(var(--color-neutral-900), var(--color-neutral-50));
   --color-text-primary-on-brand: light-dark(var(--color-white), var(--color-neutral-50));

@@ -53,7 +53,7 @@ const FILES = [
 
 export default function AiAssistantsPage() {
   return (
-    <article className="flex max-w-(--paragraph-max-width) flex-col gap-6xl py-7xl">
+    <article className="flex max-w-(--paragraph-max-width) flex-col gap-6xl py-7xl print:py-0">
       <header className="flex flex-col gap-md">
         <h1 className="text-display-sm font-semibold">AI assistants</h1>
         <p className="text-lg text-tertiary">

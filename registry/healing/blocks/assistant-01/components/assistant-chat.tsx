@@ -60,7 +60,8 @@ export function AssistantChat() {
   }
 
   return (
-    <div className="flex h-dvh min-h-120 flex-col bg-primary">
+    // In ra giấy: hết cả hội thoại, không có ô lời nhắc.
+    <div className="flex h-dvh min-h-120 flex-col bg-primary print:h-auto">
       {started ? (
         <>
           <header className="flex h-14 shrink-0 items-center gap-xl border-b border-secondary px-2xl">
@@ -95,7 +96,7 @@ export function AssistantChat() {
       <div
         className={cn(
           "mx-auto flex w-full max-w-180 flex-col gap-3xl px-2xl",
-          started ? "pb-2xl" : "my-auto py-5xl"
+          started ? "pb-2xl print:hidden" : "my-auto py-5xl"
         )}
       >
         {started ? null : <AssistantGreeting />}

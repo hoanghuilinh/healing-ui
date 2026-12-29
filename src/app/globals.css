@@ -18,4 +18,11 @@
       scroll-padding-top: --spacing(12);
     }
   }
+
+  /* Bản in: tiêu đề không đứng một mình ở cuối tờ, nội dung của nó nằm ở tờ sau. */
+  @media print {
+    [data-site] :is(h1, h2, h3, h4) {
+      break-after: avoid;
+    }
+  }
 }

@@ -629,7 +629,7 @@ function VideoPlayer({
         if (callRef.current) wake()
       }}
       className={cn(
-        "group/video relative aspect-video w-full overflow-hidden bg-(--color-black) text-fg-white outline-none",
+        "group/video relative aspect-video w-full overflow-hidden bg-(--color-black) text-fg-white outline-none print:break-inside-avoid",
         // Viền focus của khung ẩn cùng thanh điều khiển, để không viền sáng quanh hình suốt lúc xem.
         !idle && "focus-visible:shadow-focus-ring",
         // Viền mảnh vẽ đè (Figma stroke hairline alpha-black-10).

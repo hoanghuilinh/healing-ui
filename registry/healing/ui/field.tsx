@@ -106,7 +106,7 @@ function watchPresses() {
   }
 }
 
-const fieldVariants = cva("group/field flex w-full gap-sm data-disabled:cursor-not-allowed", {
+const fieldVariants = cva("group/field flex w-full gap-sm data-disabled:cursor-not-allowed print:break-inside-avoid", {
   variants: {
     orientation: {
       vertical: "flex-col",

@@ -72,3 +72,7 @@ Tab divider (TabsSeparator) Stable, Claude tự duyệt theo A13. Trang so 3 c�
 - Kiểu `line`: chữ xuống 1 px cho đúng Figma ở cả ba cỡ. Nét gạch dưới dày 2 px là một phần của tab, nên đệm dưới phải bớt đúng 2.
 - Mở trang ở tab cuối: hai nút hiện sau khi đo và làm hàng hẹp lại, nên tab được cuộn vào khung thêm một lần lúc nút hiện. Trước đó tab bị khuất 72 px.
 - Tương phản cao: hàng có nút cuộn chỉ kẻ một đường (khung ngoài). Nét của tab đang chọn vẫn dày hơn để nhận ra.
+
+## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
+
+- Nội dung của tab ngang là `print:basis-auto`: Tabs là cột `flex` có con `flex-1`, thiếu lớp này thì ở mép tờ Chrome để phần đứng sau nằm đè lên dòng cuối. Tab đang ẩn không in, như trên màn hình.

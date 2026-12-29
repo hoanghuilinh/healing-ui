@@ -56,3 +56,7 @@ Claude tự duyệt theo A13. Trang so Figma và code: Nav button https://claude
 ## Khi bị khoá (26/12/2026, Claude tự duyệt theo A13)
 
 - Trigger khoá: mờ 50%, trỏ vào không đổi màu, không mở được bằng chuột hay phím. Trước đó class viết `disabled:` không có tác dụng vì Base UI chỉ đặt `data-disabled` và `aria-disabled` ở phần này.
+
+## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
+
+Khung nổi đang mở thì không in: class `print:hidden` đặt ở phần định vị (Positioner), nên class của nơi dùng trên khung không bật lại được. Trước đó khung đứng sai chỗ, che mất chữ của trang (bản in dàn trang lại, khung giữ toạ độ của màn hình). shadcn không có quy tắc nào cho bản in.

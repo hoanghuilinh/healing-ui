@@ -203,12 +203,12 @@ export function TeamCollage({
         </div>
       </div>
       <div className="mx-auto w-full max-w-[1280px] px-2xl tablet:px-3xl">
-        <ul className="grid grid-cols-1 gap-4xl tablet:grid-cols-2 tablet:gap-5xl desktop:grid-cols-3 desktop:grid-rows-[repeat(5,minmax(360px,auto))] desktop:gap-4xl">
+        <ul className="grid grid-cols-1 gap-4xl tablet:grid-cols-2 tablet:gap-5xl desktop:grid-cols-3 desktop:grid-rows-[repeat(5,minmax(360px,auto))] desktop:gap-4xl desktop:print:grid-rows-[repeat(5,minmax(340px,auto))]">
           {members.map((m) => (
             <li
               key={m.name}
               className={cn(
-                "relative flex aspect-[3/4] flex-col justify-end overflow-clip desktop:aspect-auto",
+                "relative flex aspect-[3/4] flex-col justify-end overflow-clip desktop:aspect-auto print:break-inside-avoid",
                 m.area
               )}
             >

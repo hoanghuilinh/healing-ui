@@ -73,3 +73,7 @@ Hai phần shadcn có mà Healing còn thiếu, hình theo lịch sẵn có. Fig
 ## Ngày tới bằng bàn phím luôn hiện trọn (27/12/2026, Claude tự duyệt theo A13)
 
 - Firefox và Safari không cuộn tới phần tử đã lộ một phần, nên ở màn hình thấp ngày của hàng cuối nằm dưới chân của Date picker. Nay ngày vừa nhận focus tự cuộn vào hẳn vùng thấy được; Chrome vốn đã làm vậy.
+
+## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
+
+- Mỗi tháng là một khối, không bị chia đôi giữa hai tờ giấy (`print:break-inside-avoid`). Quy tắc chung: ui-rules B27.

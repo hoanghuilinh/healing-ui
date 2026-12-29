@@ -569,6 +569,49 @@
   }
 }
 
+/*
+ * Khung cuộn khi in: phần đang thấy, nguyên một khối. Khung đó hay một khung bao ngoài có class print:h-auto thì mở hết nội dung, chia được
+ * sang nhiều tờ; khung có data-print-fit mà không giấu gì cũng vậy. Dùng: print-frame ở khung, print-frame-body ở vùng cuộn bên trong.
+ * --print-scroll do lib/print-scroll ghi ngay trước khi in: trên giấy vùng đó không cuộn mà lùi nội dung lên đúng phần đã cuộn, khung vắt
+ * qua hai tờ vẫn đúng thứ tự. contain: paint để phần khuất không được tính là nội dung: thiếu thì Chrome in thêm tờ trắng ở cuối.
+ */
+@utility print-frame {
+  @media print {
+    break-inside: avoid;
+    &:is([class*="print:h-auto"], [class*="print:h-auto"] *, [data-print-fit="true"], [data-print-fit="true"] *) {
+      height: auto;
+      min-height: auto;
+      max-height: none;
+      overflow: clip;
+      break-inside: auto;
+    }
+  }
+}
+@utility print-frame-body {
+  @media print {
+    &[style*="--print-scroll"] {
+      overflow: clip !important;
+      contain: paint;
+      &::before {
+        content: "";
+        display: block;
+        margin-top: var(--print-scroll);
+      }
+    }
+    &:is([class*="print:h-auto"], [class*="print:h-auto"] *, [data-print-fit="true"], [data-print-fit="true"] *) {
+      flex: none;
+      height: auto;
+      min-height: auto;
+      max-height: none;
+      overflow: visible !important;
+      contain: none;
+      &[style*="--print-scroll"]::before {
+        content: none;
+      }
+    }
+  }
+}
+
 /* Phần bị khoá nằm trong khung bị khoá đã mờ: không mờ thêm lần nữa, không đổi sang màu khoá. */
 @utility opacity-50 {
   &:is(:disabled, [data-disabled], [aria-disabled="true"], :has(> :disabled)) {

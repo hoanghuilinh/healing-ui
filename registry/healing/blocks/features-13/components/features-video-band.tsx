@@ -74,7 +74,10 @@ export function FeaturesVideoBand({
           </div>
           <ul className="flex flex-col gap-6xl tablet:gap-7xl desktop:flex-1">
             {features.map((feature) => (
-              <li key={feature.title} className="flex gap-2xl">
+              <li
+                key={feature.title}
+                className="flex gap-2xl print:break-inside-avoid"
+              >
                 <FeaturedIcon
                   size="md"
                   color="gray"
@@ -109,7 +112,7 @@ export function FeaturesVideoBand({
           src={videoSrc}
           poster={poster}
           preload="metadata"
-          className="mx-auto max-w-[960px] max-tablet:rounded-md"
+          className="mx-auto max-w-[960px] max-tablet:rounded-md print:contain-size"
         />
       </div>
     </section>

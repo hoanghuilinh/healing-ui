@@ -96,7 +96,7 @@ function EmailForm() {
   const [done, setDone] = React.useState(false)
   return (
     <form
-      className="flex flex-col gap-xl tablet:w-[400px] tablet:flex-row tablet:items-end tablet:gap-2xl"
+      className="flex flex-col gap-xl tablet:w-[400px] tablet:flex-row tablet:items-end tablet:gap-2xl print:break-inside-avoid"
       onSubmit={(event) => {
         event.preventDefault()
         setDone(true)
@@ -314,7 +314,7 @@ export function InlineCta({
       data-slot="inline-cta"
       data-type={type}
       className={cn(
-        "flex w-full max-w-[768px] flex-col overflow-hidden rounded-xl bg-primary inset-ring-1 inset-ring-(--color-border-secondary)",
+        "flex w-full max-w-[768px] flex-col overflow-hidden rounded-xl bg-primary inset-ring-1 inset-ring-(--color-border-secondary) print:break-inside-avoid",
         type === "image" && "tablet:flex-row",
         className
       )}

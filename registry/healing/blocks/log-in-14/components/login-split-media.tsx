@@ -78,7 +78,10 @@ export function BrandCarousel() {
       aria-label="Product highlights"
       className="flex w-full flex-col items-center gap-7xl px-3xl"
     >
-      <div aria-hidden className="relative h-[300px] w-[432px]">
+      <div
+        aria-hidden
+        className="relative h-[300px] w-[432px] print:break-inside-avoid"
+      >
         <LineChartCard className="w-[432px] shadow-none desktop:gap-0 desktop:p-3xl desktop:[&>div]:h-[196px] desktop:[&>p]:text-sm" />
         <div className="absolute start-[280px] top-[108px] size-[192px] rounded-xl bg-(--color-alpha-white-90) p-2xl shadow-lg forced-edge backdrop-blur-sm">
           <ActivityGauge className="size-full" />
@@ -181,10 +184,13 @@ export function LoginSplitMedia({
   ...props
 }: React.ComponentProps<"main"> & { variant?: LoginSplitMediaVariant }) {
   return (
-    <main className={cn("flex min-h-svh bg-primary", className)} {...props}>
+    <main
+      className={cn("flex min-h-svh bg-primary print:min-h-0", className)}
+      {...props}
+    >
       <div
         className={cn(
-          "relative flex min-w-0 flex-1 flex-col items-center px-2xl pt-7xl pb-7xl desktop:flex-none desktop:justify-center desktop:px-3xl desktop:pt-0 desktop:pb-[96px]",
+          "relative flex min-w-0 flex-1 flex-col items-center px-2xl pt-7xl pb-7xl desktop:flex-none desktop:justify-center desktop:px-3xl desktop:pt-5xl desktop:pb-[128px] desktop:print:pt-0 desktop:print:pb-5xl",
           variant === "carousel" && "desktop:w-1/2",
           variant === "mockup" && "desktop:w-[40%]",
           variant === "mockup-quote" && "desktop:w-[44.4444%]"
@@ -214,7 +220,7 @@ export function LoginSplitMedia({
             <SignUpPrompt />
           </div>
         </div>
-        <p className="absolute start-3xl bottom-5xl hidden text-sm text-tertiary desktop:block">
+        <p className="absolute start-3xl bottom-5xl hidden text-sm text-tertiary desktop:block desktop:print:bottom-0">
           © Healing UI 2077
         </p>
       </div>

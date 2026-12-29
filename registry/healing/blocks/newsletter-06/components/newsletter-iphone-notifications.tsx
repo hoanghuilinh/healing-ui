@@ -45,7 +45,7 @@ export function NewsletterIphoneNotifications({
     <section
       data-slot="newsletter-iphone-notifications"
       className={cn(
-        "overflow-hidden bg-primary pt-8xl desktop:py-10xl",
+        "overflow-hidden bg-primary pt-8xl desktop:py-10xl desktop:print:py-7xl",
         className
       )}
       {...props}
@@ -62,7 +62,7 @@ export function NewsletterIphoneNotifications({
           </div>
           <div className="flex flex-col gap-md">
             <form
-              className="flex w-full flex-col gap-2xl tablet:flex-row tablet:items-start desktop:w-[448px]"
+              className="flex w-full flex-col gap-2xl tablet:flex-row tablet:items-start desktop:w-[448px] print:break-inside-avoid"
               onSubmit={(event) => {
                 event.preventDefault()
                 setDone(true)
@@ -104,7 +104,7 @@ export function NewsletterIphoneNotifications({
             </p>
           </div>
         </div>
-        <div className="relative -mx-2xl h-[360px] tablet:-mx-3xl desktop:mx-0 desktop:h-[560px] desktop:w-[588px]">
+        <div className="relative -mx-2xl h-[360px] tablet:-mx-3xl desktop:mx-0 desktop:h-[560px] desktop:w-[588px] print:break-inside-avoid print:contain-size">
           <div className="absolute inset-0 overflow-hidden bg-tertiary">
             <IphoneMockup className="absolute top-[24px] left-1/2 -translate-x-1/2 desktop:start-[218px] desktop:top-[64px] desktop:translate-x-0">
               {screen}

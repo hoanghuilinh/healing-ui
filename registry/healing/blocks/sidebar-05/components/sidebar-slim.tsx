@@ -37,7 +37,7 @@ export function SidebarSlim({ variant }: Pick<SidebarProps, "variant">) {
   const { isMobile } = useSidebar()
   return (
     <>
-      <Sidebar collapsible="rail" variant={variant}>
+      <Sidebar collapsible="rail" variant={variant} className="print:hidden">
         <SidebarHeader>
           <BrandLink compact={!isMobile} />
           {isMobile ? (

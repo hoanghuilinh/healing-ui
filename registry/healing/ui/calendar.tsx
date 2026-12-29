@@ -635,7 +635,7 @@ function Calendar(props: CalendarProps) {
               <div
                 key={key}
                 data-slot="calendar-month"
-                className="flex w-[calc(var(--cell-size)*var(--calendar-columns))] max-w-full min-w-0 flex-col gap-md"
+                className="flex w-[calc(var(--cell-size)*var(--calendar-columns))] max-w-full min-w-0 flex-col gap-md print:break-inside-avoid"
               >
                 {header === "static" ? (
                   <div

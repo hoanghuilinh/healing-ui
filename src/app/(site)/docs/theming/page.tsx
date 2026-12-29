@@ -1,6 +1,6 @@
 import Link from "next/link"
 
-import { CodeBlock, Section } from "@/components/DocSection"
+import { CodeBlock, Section, StackedTable } from "@/components/DocSection"
 import { PageActions } from "@/components/PageActions"
 import { ThemeScope } from "@/components/ThemeScope"
 import { docMetadata } from "@/lib/page-metadata"
@@ -71,6 +71,101 @@ export default function RootLayout({
   )
 }`
 
+const PRINT_COLUMNS = [
+  { head: "Khi", className: "text-primary" },
+  { head: "Class", className: "font-mono text-secondary tablet:whitespace-nowrap" },
+  { head: "Đặt ở", className: "text-secondary" },
+]
+
+/** Khoá, rồi khi nào, class nào, đặt ở đâu. */
+const PRINT_CLASSES = [
+  [
+    "mở khung",
+    "Khung có chiều cao cố định chỉ in phần đang thấy, mà bạn cần in hết",
+    "print:h-auto",
+    "Khung đó hoặc khung bọc ngoài. Dùng được với Scroll area, Message scroller, Event calendar, Resizable, khung cuộn tự dựng.",
+  ],
+  [
+    "khung có tiêu đề",
+    "Khung tự dựng có tiêu đề đứng trên vùng cuộn",
+    "print-frame",
+    "Khung, kèm print:h-auto nếu cần in hết. Vùng cuộn bên trong thì thêm print-frame-body.",
+  ],
+  [
+    "phần tử nổi",
+    "Phần tử fixed: trình duyệt vẽ lại ở mỗi tờ, đè lên chữ",
+    "print:hidden",
+    "Nút nổi, thanh bên, thanh tab.",
+  ],
+  [
+    "in từ hộp thoại",
+    "Nút In nằm trong hộp thoại, mà bạn muốn in trang phía sau",
+    "print:hidden",
+    "DialogContent. Cách khác: đóng hộp thoại rồi mới gọi window.print().",
+  ],
+  [
+    "phần đang giấu",
+    "Phần giấu ở điện thoại hay chỉ hiện khi rê chuột: tờ A4 dọc theo bố cục điện thoại",
+    "print:block",
+    "Phần đó.",
+  ],
+  [
+    "trang cao bằng màn hình",
+    "Trang cao bằng màn hình: có thêm một thanh đầu trang là thừa một tờ trắng",
+    "print:min-h-0",
+    "Phần tử có min-h-svh.",
+  ],
+  [
+    "khối nhỏ",
+    "Khối nhỏ tự dựng bị chia đôi giữa hai tờ",
+    "print:break-inside-avoid",
+    "Khối đó, như cặp ô nhập hay biểu mẫu ngắn.",
+  ],
+  [
+    "thẻ dài",
+    "Thẻ dài hơn một tờ: có lúc Firefox bỏ mất phần sau tờ đầu",
+    "print:break-inside-auto",
+    "Card. Card chứa bảng đã có sẵn.",
+  ],
+  [
+    "cột flex dài",
+    "Khối dài có cột flex: ở mép tờ, Chrome để phần đứng sau nằm đè lên dòng cuối",
+    "print:basis-auto",
+    "Phần flex-1 bên trong. Phần h-full thì thêm print:h-auto.",
+  ],
+] as const
+
+const PRINT = `import PencilIcon from "@healing-icons/react/outline/pencil"
+
+import { Fab } from "@/components/ui/fab"
+import { ScrollArea } from "@/components/ui/scroll-area"
+
+export function Notes({ children }: { children: React.ReactNode }) {
+  return (
+    <>
+      <ScrollArea className="h-72 print:h-auto">{children}</ScrollArea>
+      <section className="flex print-frame h-72 flex-col overflow-hidden print:h-auto">
+        <h2 className="text-sm font-semibold">Nhật ký</h2>
+        <div className="print-frame-body min-h-0 flex-1 overflow-y-auto">
+          {children}
+        </div>
+      </section>
+      <Fab
+        className="fixed end-4xl bottom-4xl print:hidden"
+        icon={<PencilIcon />}
+      >
+        Viết ghi chú
+      </Fab>
+    </>
+  )
+}`
+
+const PRINT_ECONOMY = `/* app/globals.css, sau dòng @import tokens.css */
+:root {
+  -webkit-print-color-adjust: economy;
+  print-color-adjust: economy;
+}`
+
 const OVERRIDE = `/* app/globals.css, sau dòng @import tokens.css */
 :root {
   --button-radius-md: 6px;
@@ -78,7 +173,7 @@ const OVERRIDE = `/* app/globals.css, sau dòng @import tokens.css */
 
 export default function ThemingPage() {
   return (
-    <div className="flex max-w-prose flex-col gap-6xl py-7xl">
+    <div className="flex max-w-prose flex-col gap-6xl py-7xl print:py-0">
       <header className="flex flex-col gap-md">
         <h1 className="text-display-sm font-semibold">Theming</h1>
         <p className="text-md text-tertiary">
@@ -97,7 +192,7 @@ export default function ThemingPage() {
       </header>
 
       <Section id="axes" title="Các trục chủ đề">
-        <div tabIndex={0} className="relative overflow-x-auto">
+        <div tabIndex={0} className="relative overflow-x-auto print:overflow-visible">
           <table className="w-full table-fixed text-left text-sm">
             <caption className="sr-only">Thuộc tính chủ đề</caption>
             <thead className="text-tertiary">
@@ -159,6 +254,37 @@ export default function ThemingPage() {
         note='Dùng next-themes với attribute="class" (lớp .dark), hoặc đặt data-theme="dark". Token tự đổi, không viết dark: cho màu.'
       >
         <CodeBlock code={DARK_MODE} />
+      </Section>
+
+      <Section
+        id="print"
+        title="In ra giấy"
+        note="Trang in ra, hay lưu thành PDF, luôn ở giao diện sáng và giữ màu nền: ô đã chọn, nhãn, thanh tiến độ, biểu đồ vẫn đọc được. Không cần thiết lập gì."
+      >
+        <p className="text-sm text-secondary">
+          Thẻ, biểu đồ, mục danh sách không bị chia đôi giữa hai tờ. Bảng rộng hiện đủ cột, tờ nào cũng có tên cột, hàng tổng chỉ
+          ra ở cuối bảng. Khối mã hiện hết dòng, Carousel hiện mọi slide.
+        </p>
+        <p className="text-sm text-secondary">
+          Toast, menu, danh sách chọn, popover, tooltip đang mở thì không in. Dialog, Drawer đang mở thì in riêng, đủ nội dung,
+          không kèm trang phía sau.
+        </p>
+        <p className="text-sm text-secondary">Phần bạn tự dựng, thêm class khi gặp một trong các trường hợp này:</p>
+        <StackedTable caption="Class cho bản in" columns={PRINT_COLUMNS} rows={PRINT_CLASSES} />
+        <CodeBlock code={PRINT} />
+        <p className="text-sm text-secondary">
+          Firefox có{" "}
+          <a
+            href="https://bugzilla.mozilla.org/show_bug.cgi?id=2003822"
+            className="text-brand-secondary underline underline-offset-2"
+          >
+            lỗi khi in phần xếp theo bề rộng khung
+          </a>{" "}
+          (container query). Healing đã tránh sẵn ở tỉ lệ in mặc định, là vừa bề ngang tờ giấy; người in tự đặt tỉ lệ khác thì
+          lỗi đó vẫn còn.
+        </p>
+        <p className="text-sm text-secondary">Muốn để trình duyệt bỏ màu nền cho đỡ tốn mực:</p>
+        <CodeBlock code={PRINT_ECONOMY} />
       </Section>
 
       <Section

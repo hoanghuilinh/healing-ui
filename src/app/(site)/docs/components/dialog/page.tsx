@@ -41,6 +41,7 @@ const CONTENT_PROPS = [
   ["closeLabel", "tên đọc của nút X", "\"Close\""],
   ["aside", "cột bên trái: DialogAside; dùng với size lg, xl; hộp thoại hẹp hơn 512 px thì nằm trên nội dung", "không có"],
   ["initialFocus, finalFocus", "phần tử nhận focus khi mở, khi đóng (Base UI)", "ô đầu tiên; nút mở"],
+  ["className", "class của khung. print:hidden: đang mở mà in thì ra trang phía sau, không ra hộp thoại", "không có"],
 ] as const
 
 const ROOT_PROPS = [
@@ -362,6 +363,7 @@ export default function DialogPage() {
           <li>DialogHeader có alignment, icon, divider; DialogFooter có orientation, divider; màn hẹp nút xếp dọc rộng hết khung như shadcn.</li>
           <li>Nút X là CloseButton 3xs; DialogClose không có children là nút X.</li>
           <li>Bỏ showCloseButton của DialogFooter (nút Close chữ): đặt DialogClose render Button.</li>
+          <li>Đang mở mà in ra giấy: chỉ ra hộp thoại, đủ nội dung dài nhiều tờ. shadcn không có quy tắc riêng cho bản in.</li>
         </>
       }
       shadcnMap={DIALOG_SHADCN_MAP}

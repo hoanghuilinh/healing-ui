@@ -165,7 +165,7 @@ function Alert({
             data-size={size}
             role={role === "none" ? undefined : (role ?? (intent === "error" || intent === "warning" ? "alert" : "status"))}
             className={cn(
-              "relative flex w-full gap-xl text-sm font-medium",
+              "relative flex w-full gap-xl text-sm font-medium print:break-inside-avoid",
               onDark ? "text-white" : "text-primary",
               variant !== "stroke" && "forced-edge",
               size === "md" ? "py-xl" : "py-sm",
@@ -250,7 +250,7 @@ function Alert({
         data-layout={layout}
         role={role === "none" ? undefined : (role ?? (intent === "error" || intent === "warning" ? "alert" : "status"))}
         className={cn(
-          "text-sm",
+          "text-sm print:break-inside-avoid",
           stroke ? (full ? "bg-primary" : "border border-primary bg-primary-alt shadow-xs") : cn(t.bg, "forced-edge"),
           // Figma vẽ viền phía trong (cao 108, 64, 60): full-width kẻ đường 1 px bằng ::after, floating stroke bớt 1 px đệm bù viền.
           full

@@ -29,3 +29,7 @@
 
 - Bảng mapping lúc kiểm kê ghi gộp thành `hierarchy="fab"` của Icon button, Button. Code tách `Fab` vì cỡ (40, 56, 96), bo góc riêng (token FAB/radius), bóng lg và chữ Display xs không khớp thang size của Button; gộp thì Button phải có size chỉ dùng được với một hierarchy. Vẫn là role button (A1b: khác API nên tách).
 - Vị trí nổi (fixed, góc) không nằm trong component: nơi dùng đặt bằng className, như M3.
+
+## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
+
+Nút nổi `fixed` được vẽ lại ở mỗi tờ. Component không tự ẩn vì không biết mình có nổi hay không; mẫu trong docs có `print:hidden`.

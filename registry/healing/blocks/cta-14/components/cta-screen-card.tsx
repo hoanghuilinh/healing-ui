@@ -45,7 +45,7 @@ export function CtaScreenCard({
       {...props}
     >
       <div className="mx-auto w-full max-w-[1280px] px-2xl tablet:px-3xl">
-        <div className="flex flex-col overflow-hidden rounded-2xl bg-secondary desktop:min-h-[480px] desktop:flex-row desktop:rounded-4xl forced-colors:border">
+        <div className="flex flex-col overflow-hidden rounded-2xl bg-secondary desktop:min-h-[480px] desktop:flex-row desktop:rounded-4xl print:break-inside-avoid forced-colors:border">
           <div className="flex flex-col gap-5xl px-4xl pt-6xl pb-7xl desktop:w-[620px] desktop:shrink-0 desktop:justify-center desktop:gap-7xl desktop:p-8xl">
             <div className="flex flex-col gap-2xl desktop:gap-3xl">
               <h2 className="text-display-md font-semibold text-primary">
@@ -60,7 +60,7 @@ export function CtaScreenCard({
               {primaryAction}
             </div>
           </div>
-          <div className="relative h-[208px] desktop:h-auto desktop:flex-1">
+          <div className="relative h-[208px] desktop:h-auto desktop:flex-1 print:break-inside-avoid">
             <ScreenMockup
               screen={screen}
               className="absolute start-[24px] top-0 w-[342px] [--mockup-scale:calc(342/1216)] desktop:start-[48px] desktop:top-[48px] desktop:w-[768px] desktop:[--mockup-scale:calc(768/1216)]"

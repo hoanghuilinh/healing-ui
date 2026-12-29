@@ -17,7 +17,7 @@ const PROPS = [
   ["variant", "default (rãnh bg-primary) · lighter (rãnh bg-secondary)", "default"],
   ["orientation", "vertical · horizontal · both: hướng có thanh cuộn", "vertical"],
   ["aria-label", "tên vùng cuộn (role region) khi nội dung không tự nói rõ", ""],
-  ["className", "đặt chiều cao, rộng của vùng cuộn (h-72, w-full...)", ""],
+  ["className", "đặt chiều cao, rộng của vùng cuộn (h-72, w-full...); trang hay được in thì thêm print:h-auto để phần đang khuất cũng ra giấy", ""],
 ] as const
 
 const CODE = `import { ScrollArea } from "@/components/ui/scroll-area"

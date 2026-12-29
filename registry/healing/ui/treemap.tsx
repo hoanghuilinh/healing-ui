@@ -116,7 +116,7 @@ function Treemap({
       data-slot="treemap"
       data-color-scale={colorScale}
       aria-label={label}
-      className={cn("h-90 w-full min-w-0", className)}
+      className={cn("h-90 w-full min-w-0 print:break-inside-avoid", className)}
       {...props}
     >
       <ChartMarks

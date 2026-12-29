@@ -52,7 +52,7 @@ const OVERLAY_USE: Record<string, { use: string; sample: ReactNode }> = {
 function OverlaySwatch({ token }: { token: GradientToken }) {
   const { use, sample } = OVERLAY_USE[token.cssVar]
   return (
-    <li className="flex flex-col gap-md">
+    <li className="flex flex-col gap-md print:break-inside-avoid">
       <div className="relative h-60 w-full overflow-hidden rounded-md bg-[url(/examples/landscape.svg)] bg-cover bg-center">
         {sample}
       </div>
@@ -71,7 +71,7 @@ function Swatch({ token }: { token: GradientToken }) {
   // Gradient trong suốt (viền skeuomorphic) chỉ thấy trên nền đậm.
   const onSolid = token.group === "Chung"
   return (
-    <li className="flex flex-col gap-md">
+    <li className="flex flex-col gap-md print:break-inside-avoid">
       <span
         aria-hidden
         className={cn(
@@ -115,7 +115,7 @@ function Group({
 
 export default function GradientsPage() {
   return (
-    <div className="flex flex-col gap-6xl py-7xl">
+    <div className="flex flex-col gap-6xl py-7xl print:py-0">
       <header className="flex flex-col gap-md">
         <h1 className="text-display-sm font-semibold">Gradients</h1>
         <p className="max-w-(--paragraph-max-width) text-tertiary">

@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test"
 
 import { ready } from "./hydrated"
+import { clickItem } from "./settled"
 
 test("Property field: số đo Figma, tên nút gồm nhãn và giá trị, mở menu", async ({ page }) => {
   await page.goto("/docs/components/property-field")
@@ -17,7 +18,7 @@ test("Property field: số đo Figma, tên nút gồm nhãn và giá trị, mở
 
   await status.click()
   await expect(status).toHaveAttribute("aria-expanded", "true")
-  await page.getByRole("menuitemradio", { name: "Done" }).click()
+  await clickItem(page.getByRole("menuitemradio", { name: "Done" }))
   await expect(panel.getByRole("button", { name: "Status Done" })).toBeVisible()
 
   await page.mouse.move(0, 0)
@@ -26,7 +27,7 @@ test("Property field: số đo Figma, tên nút gồm nhãn và giá trị, mở
   await priority.hover()
   await expect(priority.locator("svg")).toBeVisible()
   await priority.click()
-  await page.getByRole("menuitemradio", { name: "Cao" }).click()
+  await clickItem(page.getByRole("menuitemradio", { name: "Cao" }))
   await expect(panel.getByRole("button", { name: "Priority Cao" })).toBeVisible()
 
   await expect(panel.getByRole("button", { name: "Add assignee" })).toBeVisible()

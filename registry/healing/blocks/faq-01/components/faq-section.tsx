@@ -125,7 +125,7 @@ export function FaqSection({
 
         <div
           className={cn(
-            "flex w-full flex-col items-center gap-4xl rounded-2xl px-3xl py-5xl tablet:gap-5xl tablet:px-5xl tablet:pb-6xl",
+            "flex w-full flex-col items-center gap-4xl rounded-2xl px-3xl py-5xl tablet:gap-5xl tablet:px-5xl tablet:pb-6xl print:break-inside-avoid",
             brand ? "bg-brand-section-subtle" : "bg-secondary"
           )}
         >

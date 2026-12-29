@@ -82,7 +82,7 @@ export function MetricsCentered({
             <li
               key={metric.label}
               className={cn(
-                "flex flex-1 flex-col-reverse gap-xl text-center",
+                "flex flex-1 flex-col-reverse gap-xl text-center print:break-inside-avoid max-tablet:print:basis-auto",
                 index > 0 &&
                   (brand
                     ? "tablet:ms-2xl tablet:border-s tablet:border-brand tablet:ps-2xl"

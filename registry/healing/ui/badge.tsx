@@ -173,7 +173,7 @@ function Badge({
       aria-label={iconOnly ? accessibleLabel : undefined}
       className={cn(
         // Chữ dài hơn khung (tên nhãn do người dùng đặt): dừng ở mép khung, có dấu ba chấm.
-        "inline-flex max-w-full shrink-0 items-center font-medium whitespace-nowrap forced-edge",
+        "inline-flex max-w-full shrink-0 items-center font-medium whitespace-nowrap forced-edge print:break-inside-avoid",
         iconOnly ? cn(sizes.only, "justify-center") : sizes.box,
         BADGE_PAD[pill ? "pill" : "rounded"][size][slot],
         pill || slot === "avatar" ? "rounded-full" : sizes.radius,

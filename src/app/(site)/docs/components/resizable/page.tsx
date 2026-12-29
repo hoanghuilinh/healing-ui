@@ -14,6 +14,7 @@ const GROUP_PROPS = [
   ["defaultLayout", "bố cục đã lưu ở nơi khác (cookie, tài khoản người dùng): { [id của vùng]: { size, collapsed } }", ""],
   ["onLayoutCommitted", "(layout) => void: gọi một lần khi đổi xong (thả tay nắm, sau mỗi lần nhấn phím, đóng mở một vùng), để lưu rồi đưa lại vào defaultLayout", ""],
   ["onLayout", "(sizes: number[]) => void: gọi liên tục trong lúc đổi, phần trăm theo thứ tự vùng", ""],
+  ["className", "đặt chiều cao của nhóm (h-60, h-full trong khung có chiều cao); trang hay được in thì thêm print:h-auto để phần đang khuất trong từng vùng cũng ra giấy", ""],
 ] as const
 
 const PANEL_PROPS = [

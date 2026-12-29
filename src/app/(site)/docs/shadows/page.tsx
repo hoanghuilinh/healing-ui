@@ -23,7 +23,7 @@ function Label({ token }: { token: EffectToken }) {
 function ShadowSwatch({ token }: { token: EffectToken }) {
   // Class sinh động không được Tailwind quét, nên mẫu dùng thẳng biến CSS.
   return (
-    <li className="flex flex-col gap-lg">
+    <li className="flex flex-col gap-lg print:break-inside-avoid">
       <span
         aria-hidden
         className="h-20 w-full rounded-lg bg-primary"
@@ -116,7 +116,7 @@ function FocusDemo() {
 
 function BlurSwatch({ token }: { token: EffectToken }) {
   return (
-    <li className="flex flex-col gap-lg">
+    <li className="flex flex-col gap-lg print:break-inside-avoid">
       <span
         aria-hidden
         className="relative flex h-20 w-full items-center justify-center overflow-hidden rounded-lg bg-(image:--gradient-brand-600-500-90deg)"
@@ -159,7 +159,7 @@ function Group({
 
 export default function ShadowsPage() {
   return (
-    <div className="flex flex-col gap-6xl py-7xl">
+    <div className="flex flex-col gap-6xl py-7xl print:py-0">
       <header className="flex flex-col gap-md">
         <h1 className="text-display-sm font-semibold">Shadows</h1>
         <p className="max-w-(--paragraph-max-width) text-tertiary">

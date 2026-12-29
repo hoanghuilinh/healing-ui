@@ -45,7 +45,7 @@ export function MetricsImageLeft({
       data-theme={theme}
       aria-labelledby={props["aria-label"] ? undefined : headingId}
       className={cn(
-        "py-8xl tablet:py-10xl",
+        "py-8xl tablet:py-10xl desktop:print:py-7xl",
         brand ? "bg-brand-section" : "bg-primary",
         className
       )}
@@ -91,7 +91,10 @@ export function MetricsImageLeft({
           </div>
           <ul className="grid gap-5xl tablet:grid-cols-2 tablet:gap-y-7xl">
             {metrics.map((metric) => (
-              <li key={metric.label} className="flex flex-col-reverse gap-xl">
+              <li
+                key={metric.label}
+                className="flex flex-col-reverse gap-xl print:break-inside-avoid"
+              >
                 {/* Nhãn đứng trước số trong mã để trình đọc màn hình đọc nhãn trước số; số vẫn hiện bên trên. */}
                 <p
                   className={cn(

@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test"
 import { ready } from "./hydrated"
-import { settled } from "./settled"
+import { clickItem, settled } from "./settled"
 
 // Calendar: cỡ theo Figma (.Date picker calendar md 280 × 344, sm 224 × 288), phím theo APG, chọn một ngày, nhiều ngày, khoảng ngày.
 
@@ -106,12 +106,12 @@ test("calendar: ô chọn tháng, năm; nút tháng trước, tháng sau", async
 }) => {
   const cal = calendar(page, "single")
   await cal.getByRole("combobox", { name: "Month: October" }).click()
-  await page.getByRole("option", { name: "March" }).click()
+  await clickItem(page.getByRole("option", { name: "March" }))
   await expect(cal.locator("[aria-live]").first()).toHaveText("March 2026")
   await cal.getByRole("button", { name: "Next month" }).click()
   await expect(cal.locator("[aria-live]").first()).toHaveText("April 2026")
   await cal.getByRole("combobox", { name: "Year: 2026" }).click()
-  await page.getByRole("option", { name: "2027" }).click()
+  await clickItem(page.getByRole("option", { name: "2027" }))
   await expect(cal.locator("[aria-live]").first()).toHaveText("April 2027")
 })
 
@@ -222,7 +222,7 @@ test("calendar: fromYear, toYear là giới hạn: tới hai đầu thì nút th
   await expect(page.getByRole("option")).toHaveText(["2026", "2027"])
   await page.keyboard.press("Escape")
   await dialog.getByRole("combobox", { name: "Month: October" }).click()
-  await page.getByRole("option", { name: "February" }).click()
+  await clickItem(page.getByRole("option", { name: "February" }))
   const previous = dialog.getByRole("button", { name: "Previous month" })
   await expect(previous).toBeEnabled()
   await previous.focus()
@@ -241,7 +241,7 @@ test("calendar: fromYear, toYear là giới hạn: tới hai đầu thì nút th
   await page.keyboard.press("Shift+PageDown")
   await expect(title).toHaveText("January 2027")
   await dialog.getByRole("combobox", { name: "Month: January" }).click()
-  await page.getByRole("option", { name: "December" }).click()
+  await clickItem(page.getByRole("option", { name: "December" }))
   await expect(
     dialog.getByRole("button", { name: "Next month" })
   ).toBeDisabled()

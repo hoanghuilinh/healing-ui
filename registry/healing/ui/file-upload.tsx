@@ -111,7 +111,7 @@ function FileUploadDropzone({
             data-invalid={invalid || fieldInvalid ? true : undefined}
             disabled={disabled}
             className={cn(
-              "group/dropzone flex w-full cursor-pointer rounded-xl bg-primary text-start",
+              "group/dropzone flex w-full cursor-pointer rounded-xl bg-primary text-start print:break-inside-avoid",
               // Viền nét đứt vẽ bằng outline lệch vào trong 1 px: như stroke INSIDE của Figma, không đổi kích thước (124, 64).
               "outline outline-dashed -outline-offset-1 outline-(--color-border-secondary)",
               "transition-[background-color,outline-color,box-shadow] duration-100 motion-reduce:transition-none",
@@ -258,7 +258,7 @@ function FileUploadItem({
       data-slot="file-upload-item"
       data-status={status}
       className={cn(
-        "relative isolate flex items-start gap-md overflow-hidden rounded-xl bg-primary p-2xl",
+        "relative isolate flex items-start gap-md overflow-hidden rounded-xl bg-primary p-2xl print:break-inside-avoid",
         // Viền ở lớp ::after trên cùng: nền tô tiến độ (type fill) không che viền.
         "after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:inset-ring after:inset-ring-(--color-border-secondary) after:content-['']",
         "data-[status=error]:after:inset-ring-2 data-[status=error]:after:inset-ring-(--color-border-error)",

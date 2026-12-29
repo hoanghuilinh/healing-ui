@@ -43,7 +43,7 @@ export function NewsletterCard({
       <div className="mx-auto w-full max-w-[1280px] px-2xl tablet:px-3xl">
         <div
           className={cn(
-            "flex flex-col gap-5xl rounded-2xl px-4xl py-6xl desktop:flex-row desktop:p-8xl",
+            "flex flex-col gap-5xl rounded-2xl px-4xl py-6xl desktop:flex-row desktop:p-8xl print:break-inside-avoid",
             brand ? "bg-brand-section" : "bg-secondary"
           )}
         >
@@ -67,7 +67,7 @@ export function NewsletterCard({
           </div>
           <div className="flex flex-col gap-md">
             <form
-              className="flex w-full flex-col gap-2xl tablet:flex-row tablet:items-start desktop:w-[448px]"
+              className="flex w-full flex-col gap-2xl tablet:flex-row tablet:items-start desktop:w-[448px] print:break-inside-avoid"
               onSubmit={(event) => {
                 event.preventDefault()
                 setDone(true)

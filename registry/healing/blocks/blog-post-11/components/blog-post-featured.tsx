@@ -119,7 +119,7 @@ function ArticleHeading({
     <h2
       id={id}
       className={cn(
-        "scroll-mt-5xl font-semibold text-primary",
+        "scroll-mt-5xl break-after-avoid font-semibold text-primary",
         size === "lg" && "pb-2xl text-display-sm tablet:pb-3xl",
         size === "lg" && spaced && "pt-5xl tablet:pt-6xl",
         size === "md" && "pt-5xl pb-xl text-display-xs tablet:pb-2xl",
@@ -170,11 +170,11 @@ function ArticleImage({
   caption: React.ReactNode
 }) {
   return (
-    <figure className="flex flex-col gap-xl py-6xl tablet:gap-2xl tablet:py-7xl">
+    <figure className="flex break-inside-avoid flex-col gap-xl py-6xl tablet:gap-2xl tablet:py-7xl">
       <div
         aria-hidden="true"
         className={cn(
-          "w-full rounded-xl bg-tertiary tablet:h-auto",
+          "w-full rounded-xl bg-tertiary tablet:h-auto desktop:print:max-h-[560px]",
           ratio === "landscape" && "h-[240px] tablet:aspect-[3/2]",
           ratio === "portrait" && "h-[480px] tablet:aspect-[3/4]",
           ratio === "square" && "h-[360px] tablet:aspect-square"
@@ -213,7 +213,10 @@ function ArticleQuote({
 }) {
   return (
     <figure
-      className={cn("pb-6xl tablet:pb-7xl", spaced && "pt-6xl tablet:pt-7xl")}
+      className={cn(
+        "break-inside-avoid pb-6xl tablet:pb-7xl",
+        spaced && "pt-6xl tablet:pt-7xl"
+      )}
     >
       <div
         className={cn(
@@ -277,7 +280,7 @@ function ArticleFeature({
 }) {
   return (
     <aside className="py-5xl tablet:py-7xl">
-      <div className="rounded-2xl bg-secondary px-3xl py-4xl forced-edge tablet:p-5xl">
+      <div className="rounded-2xl bg-secondary px-3xl py-4xl forced-edge tablet:p-5xl print:break-inside-avoid">
         <ArticleHeading id={id} size="sm">
           {title}
         </ArticleHeading>
@@ -582,7 +585,7 @@ export function BlogPostFeatured({
           </div>
           <div
             aria-hidden="true"
-            className="relative h-[400px] bg-tertiary desktop:h-[720px] desktop:w-[512px]"
+            className="relative h-[400px] bg-tertiary desktop:h-[720px] desktop:w-[512px] print:break-inside-avoid desktop:print:h-[560px]"
           >
             <div className="pointer-events-none absolute inset-0 hidden desktop:block rtl:-scale-x-100">
               <svg

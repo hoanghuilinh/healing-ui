@@ -49,7 +49,7 @@ export function TestimonialImage({
             brand ? "bg-brand-section-subtle" : "bg-tertiary"
           )}
         />
-        <figure className="flex max-w-[768px] flex-col gap-5xl desktop:w-[768px]">
+        <figure className="flex max-w-[768px] flex-col gap-5xl desktop:w-[768px] print:break-inside-avoid">
           <div className="flex flex-col gap-2xl desktop:gap-4xl">
             <Rating
               data-theme={brand ? "dark" : undefined}

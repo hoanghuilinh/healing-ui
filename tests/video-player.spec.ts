@@ -202,14 +202,16 @@ test("phím tắt chạy sau khi bấm vào hình: phát, tua 5 giây, tắt ti�
 
   await seekTo(own, 3)
   await expect(part(own, "time")).toHaveText("00:03")
-  await page.keyboard.press("ArrowRight")
-  await expect.poll(() => now(own)).toBeCloseTo(8, 1)
-  await page.keyboard.press("ArrowRight")
-  await expect.poll(() => now(own)).toBeCloseTo(12, 1)
-  await page.keyboard.press("ArrowLeft")
-  await page.keyboard.press("ArrowLeft")
-  await page.keyboard.press("ArrowLeft")
-  await expect.poll(() => now(own)).toBe(0)
+  for (const [key, seconds] of [
+    ["ArrowRight", 8],
+    ["ArrowRight", 12],
+    ["ArrowLeft", 7],
+    ["ArrowLeft", 2],
+    ["ArrowLeft", 0],
+  ] as const) {
+    await page.keyboard.press(key)
+    await arrived(own, seconds)
+  }
 
   await page.keyboard.press("m")
   await expect(button(own, "Unmute")).toBeVisible()
@@ -256,6 +258,33 @@ test("phím tắt chạy cả khi đang ở nút hay thanh trượt, trừ phím
   await expect.poll(() => muted(own)).toBe(false)
   await page.keyboard.press(" ")
   await expect.poll(() => playing(own)).toBe(true)
+})
+
+test("bấm phím tua liền tay: cú sau tính tiếp từ cú trước, không chờ tua xong", async ({
+  page,
+}) => {
+  const own = await open(page, DOCS, SAMPLE)
+  await own.focus()
+  await seekTo(own, 1)
+  await arrived(own, 1)
+  const time = part(own, "time")
+  await expect(time).toHaveText("00:01")
+  // Đọc nhãn giờ sau từng cú, không đọc chỗ đứng lúc cuối: tua chồng nhau thì WebKit trên Linux đôi khi báo mãi chỗ của một lần tua cũ,
+  // dù hình đã đứng đúng chỗ (CI ngày 29/12/2026).
+  const seen = await time.evaluateHandle((el) => {
+    const seen: (string | null)[] = []
+    new MutationObserver(() => seen.push(el.textContent)).observe(el, {
+      characterData: true,
+      childList: true,
+      subtree: true,
+    })
+    return seen
+  })
+  for (const key of ["ArrowRight", "ArrowRight", "ArrowLeft", "ArrowLeft"])
+    await page.keyboard.press(key)
+  await expect
+    .poll(async () => (await seen.jsonValue()).slice(0, 4))
+    .toEqual(["00:06", "00:11", "00:06", "00:01"])
 })
 
 test("không giành phím của trình duyệt, giữ phím không bật tắt liên tục", async ({

@@ -216,6 +216,13 @@ export const RULES: Rule[] = [
     pattern: /[\s"'`]truncate\b[^"'`]*\s\[unicode-bidi:plaintext\]|[\s"'`]\[unicode-bidi:plaintext\][^"'`]*\struncate\b/,
   },
   {
+    // Trên giấy, 100svh là cả một tờ: có thanh đầu trang đứng trên là trang in ra thừa một tờ trắng.
+    name: "Cao tối thiểu bằng màn hình mà giữ cả trên giấy (thêm print:min-h-0)",
+    roots: ["registry/healing"],
+    ext: /\.tsx$/,
+    pattern: /^(?!.*\bprint:min-h-).*\bmin-h-(svh|dvh|lvh|screen)\b/,
+  },
+  {
     // Mạng im chưa phải là bấm được: React gắn sự kiện sau đó một nhịp, máy chậm mà bấm sớm thì nút không trả lời.
     name: "Test chờ mạng im rồi bấm (dùng ready của tests/hydrated)",
     roots: ["tests"],
@@ -231,12 +238,37 @@ export const RULES: Rule[] = [
     except: "tests/clipboard.ts",
   },
   {
+    // WebKit bỏ phần lẻ của vị trí cuộn: cuộn hết cỡ vẫn hụt tới 1 px, dòng chữ 20 px chỉ còn 95%.
+    name: "Test đòi hiện trọn 100% (dùng inFullView của tests/full-view)",
+    roots: ["tests"],
+    ext: /\.ts$/,
+    pattern: /toBeInViewport\(\{ ratio: 1 \}\)/,
+    except: "tests/full-view.ts",
+  },
+  {
     // React Compiler 1.0 dịch x.y++ thành tăng trước rồi mới đọc (facebook/react#35205, còn mở ngày 28/12/2026): mã hàng của
     // data-table-05 lệch một số ở dự án bật trình dịch đó. Đứng một mình thành một dòng thì không sao.
     name: "Đọc giá trị của x.y++ (đọc ra biến trước, rồi x.y += 1)",
     roots: ["registry/healing", "src"],
     ext: /\.tsx?$/,
     pattern: /^(?!\s*[\w.[\]!]+(\+\+|--);?\s*$).*\w(\.\w+|\])(\+\+|--)(?![\w-])/,
+  },
+  {
+    // Website đặt chính sách bảo mật chặt (Content-Security-Policy) thì trình duyệt chặn thẻ style, thẻ script chèn thêm và eval: phần
+    // giao diện đó biến mất mà không báo gì cho người xem (28/12/2026: Rich text editor, Scroll area dựa vào thẻ style của thư viện).
+    name: "Thẻ style, script chèn thêm, eval (viết bằng class; màu, cỡ tính lúc chạy đặt bằng biến CSS trong style)",
+    roots: ["registry/healing"],
+    ext: /\.tsx?$/,
+    pattern:
+      /^(?!\s*(?:\/\/|\*|\{?\/\*)).*(?:<(?:style|script)\b|createElement\(\s*["'`](?:style|script)["'`]|\.insertRule\(|\badoptedStyleSheets\b|\beval\(|\bnew Function\()/,
+  },
+  {
+    // Tiptap tự chèn CSS nền của ProseMirror bằng thẻ style nếu không tắt.
+    name: "useEditor không tắt injectCSS (thêm injectCSS: false, CSS nền viết bằng class)",
+    roots: ["registry/healing"],
+    ext: /\.tsx?$/,
+    pattern: /\buseEditor\(/,
+    unless: /\binjectCSS: false\b/,
   },
   {
     name: "lucide-react (chỉ dùng @healing-icons/react)",

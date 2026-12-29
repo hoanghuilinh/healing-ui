@@ -56,3 +56,7 @@ A11y: `accessibleLabel` = "Trợ giúp: " + nhãn; khung có tiêu đề và mô
 ## Màn hẹp (25/12/2026, Claude tự duyệt theo A13)
 
 - Bề rộng tối đa 320 của Figma, và không quá màn hình trừ 32 px (WCAG 1.4.10 ở 320 px).
+
+## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
+
+Khung nổi đang mở thì không in: class `print:hidden` đặt ở phần định vị (Positioner), nên class của nơi dùng trên khung không bật lại được. Trước đó khung đứng sai chỗ, che mất chữ của trang (bản in dàn trang lại, khung giữ toạ độ của màn hình). shadcn không có quy tắc nào cho bản in.

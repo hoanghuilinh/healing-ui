@@ -57,7 +57,7 @@ export function ActivityFeed({
         <li
           key={`${item.name} ${item.dateTime}`}
           className={cn(
-            "group/item",
+            "group/item print:break-inside-avoid",
             separator === "line" &&
               "border-secondary not-first:-mt-px not-first:border-t not-first:pt-2xl not-last:pb-2xl"
           )}

@@ -79,7 +79,7 @@ export function FeaturesAlternatingChecks({
       )}
       {...props}
     >
-      <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-7xl px-2xl tablet:px-3xl desktop:gap-10xl">
+      <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-7xl px-2xl tablet:px-3xl desktop:gap-10xl print:block print:space-y-7xl">
         <div className="mx-auto flex max-w-[768px] flex-col gap-2xl text-center tablet:gap-3xl">
           <div className="flex flex-col gap-xl">
             <p className="text-sm font-semibold text-brand-secondary tablet:text-md">
@@ -126,7 +126,7 @@ export function FeaturesAlternatingChecks({
             </div>
             <div
               className={cn(
-                "relative flex h-[230px] justify-center desktop:h-[512px]",
+                "relative flex h-[230px] justify-center desktop:h-[512px] print:break-inside-avoid",
                 i % 2 === 1 && "desktop:order-first"
               )}
             >

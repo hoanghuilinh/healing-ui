@@ -20,7 +20,7 @@ export function IphoneMockup({
       aria-hidden="true"
       data-slot="iphone-mockup"
       className={cn(
-        "relative aspect-[314/640] w-[284px] select-none desktop:w-[314px]",
+        "relative aspect-[314/640] w-[284px] select-none desktop:w-[314px] print:break-inside-avoid print:contain-size",
         className
       )}
       {...props}

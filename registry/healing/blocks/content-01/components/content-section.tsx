@@ -52,7 +52,7 @@ export function ContentSection({
     <section
       aria-labelledby={props["aria-label"] ? undefined : headingId}
       data-slot="content-section"
-      className={cn("bg-primary py-8xl tablet:py-10xl", className)}
+      className={cn("bg-primary py-8xl tablet:py-10xl desktop:print:py-7xl", className)}
       {...props}
     >
       <div className="mx-auto flex max-w-[1280px] flex-col gap-7xl px-2xl tablet:px-3xl desktop:flex-row desktop:gap-8xl">

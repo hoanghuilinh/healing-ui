@@ -11,7 +11,8 @@ import {
   type ResizableSize,
 } from "../registry/healing/lib/resizable-layout"
 import { ready } from "./hydrated"
-import { settled } from "./settled"
+import { clickItem, settled } from "./settled"
+import { inFullView } from "./full-view"
 
 // Resizable: cỡ px, bố cục được nhớ, menu của tay nắm (WCAG 2.5.7), khung hẹp, RTL, lồng nhau. Phím, kéo cơ bản ở resizable.spec.ts.
 const PAGE = "/review/resizable-panels"
@@ -242,6 +243,7 @@ test("mọi vùng đều đặt px: cùng lớn thêm để lấp khung; vùng m
   await between.press("Enter")
   await expect.poll(() => sizes(page, "hai px")).toEqual([361, 461])
   await between.press("Space")
+  await settled(menu)
   await menu.getByRole("menuitem", { name: "Collapse right panel" }).click()
   await expect.poll(() => sizes(page, "hai px")).toEqual([822, 0])
   await between.press("Enter")
@@ -281,25 +283,25 @@ test.describe("menu của tay nắm (WCAG 2.5.7: đổi cỡ mà không cần k�
     const grip = (await nav.locator("> span").nth(1).boundingBox())!
     expect(before.y).toBeGreaterThan(grip.y + grip.height)
 
-    await item(page, "Move right").click()
+    await clickItem(item(page, "Move right"))
     await expect.poll(() => sizes(page, "px")).toEqual([280, 318, 200])
     await expect(at(page, "px").getByRole("status").last()).toHaveText("35%")
-    await item(page, "Move right").click()
+    await clickItem(item(page, "Move right"))
     await expect.poll(() => sizes(page, "px")).toEqual([320, 278, 200])
     await expect(item(page, "Move right")).toBeDisabled()
     expect((await menu.boundingBox())!).toEqual(before)
 
-    await item(page, "Reset size").click()
+    await clickItem(item(page, "Reset size"))
     await expect(menu).toHaveCount(0)
     await expect.poll(() => sizes(page, "px")).toEqual([240, 358, 200])
     await expect(nav).toBeFocused()
 
     await nav.click()
-    await item(page, "Collapse left panel").click()
+    await clickItem(item(page, "Collapse left panel"))
     await expect.poll(() => sizes(page, "px")).toEqual([0, 598, 200])
     await expect(menu).toHaveCount(0)
     await nav.click()
-    await item(page, "Expand left panel").click()
+    await clickItem(item(page, "Expand left panel"))
     await expect.poll(() => sizes(page, "px")).toEqual([240, 358, 200])
     await expect(at(page, "px").locator("[data-calls]")).toHaveText(
       "[true,false]"
@@ -330,9 +332,9 @@ test.describe("menu của tay nắm (WCAG 2.5.7: đổi cỡ mà không cần k�
     await nav.click()
     await settled(menu)
     expect(await focused(page)).toEqual(["menu", false])
-    await item(page, "Move right").click()
+    await clickItem(item(page, "Move right"))
     expect(await focused(page)).toEqual(["menuitem", false])
-    await item(page, "Collapse left panel").click()
+    await clickItem(item(page, "Collapse left panel"))
     await expect(menu).toHaveCount(0)
     expect(await focused(page)).toEqual(["separator", false])
     await drag(page, "px 1", 200)
@@ -377,7 +379,7 @@ test.describe("menu của tay nắm (WCAG 2.5.7: đổi cỡ mà không cần k�
       await bar.click()
       const menu = page.getByRole("menu")
       await settled(menu)
-      await expect(menu).toBeInViewport({ ratio: 1 })
+      await inFullView(menu)
       const [box, grip] = [
         (await menu.boundingBox())!,
         (await bar.locator("> span").nth(1).boundingBox())!,
@@ -409,8 +411,9 @@ test.describe("menu của tay nắm (WCAG 2.5.7: đổi cỡ mà không cần k�
   }) => {
     await open(page)
     const nav = handle(page, "px 1")
-    // Vừa kéo xong mà bấm hộ thì vẫn mở.
+    // Vừa kéo xong mà bấm hộ thì vẫn mở. Nhịp cuối của lần kéo vẽ sau vài mili giây: chờ tay nắm đứng đúng chỗ rồi mới bấm.
     await drag(page, "px 1", 30)
+    await expect.poll(() => sizes(page, "px")).toEqual([270, 328, 200])
     await nav.evaluate((el) => (el as HTMLElement).click())
     const menu = page.getByRole("menu", { name: "px 1" })
     await settled(menu)
@@ -701,9 +704,9 @@ test("trang viết từ phải sang: mũi tên, kéo và chữ trong menu theo p
   await drag(page, "rtl 1", -82)
   await expect.poll(() => sizes(page, "rtl")).toEqual([370, 452])
   await bar.press("Space")
-  await page.getByRole("menuitem", { name: "Move right" }).click()
+  await clickItem(page.getByRole("menuitem", { name: "Move right" }))
   await expect.poll(() => sizes(page, "rtl")).toEqual([329, 493])
-  await page.getByRole("menuitem", { name: "Collapse right panel" }).click()
+  await clickItem(page.getByRole("menuitem", { name: "Collapse right panel" }))
   await expect.poll(() => sizes(page, "rtl")).toEqual([0, 822])
 })
 
@@ -726,7 +729,7 @@ test("nhóm lồng nhau: mỗi tay nắm chỉ đổi nhóm của nó", async ({
   expect(await inner()).toEqual([318, 318, 191, 103])
   // Nhóm trong thu gọn vùng dưới: phía trong menu là top, bottom.
   await handle(page, "lồng trong").press("Space")
-  await page.getByRole("menuitem", { name: "Collapse bottom panel" }).click()
+  await clickItem(page.getByRole("menuitem", { name: "Collapse bottom panel" }))
   await expect.poll(inner).toEqual([318, 318, 294, 0])
 })
 

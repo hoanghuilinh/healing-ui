@@ -232,7 +232,7 @@ export function SignUpProgress({
   if (variant === "sidebar-01" || variant === "sidebar-02") {
     const brand = variant === "sidebar-02"
     return (
-      <div className="flex min-h-svh bg-primary">
+      <div className="flex min-h-svh bg-primary print:min-h-0">
         <ProgressSidebar label="Sign up progress" onBrand={brand}>
           <SidebarSteps onBrand={brand} />
         </ProgressSidebar>
@@ -251,7 +251,7 @@ export function SignUpProgress({
     )
   }
   return (
-    <main className="flex min-h-svh flex-col items-center bg-primary px-2xl pt-7xl pb-7xl tablet:px-5xl tablet:pt-10xl tablet:pb-8xl">
+    <main className="flex min-h-svh flex-col items-center bg-primary px-2xl pt-7xl pb-7xl tablet:px-5xl tablet:pt-10xl tablet:pb-8xl print:min-h-0">
       <PasswordStep
         featured={false}
         rules={variant === "simple-03"}

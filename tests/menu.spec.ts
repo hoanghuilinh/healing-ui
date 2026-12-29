@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test"
 
 import { ready } from "./hydrated"
-import { settled } from "./settled"
+import { clickItem, settled } from "./settled"
 
 // Hành vi Menu: APG Menu Button (aria-haspopup, aria-expanded, role menu), phím mở và chọn, Esc trả focus,
 // cao dòng 32 / 36, danger, checkbox, radio, menu con. Số đo: docs/mapping/menu.md.
@@ -30,7 +30,7 @@ test("menu: mở dưới nút cách 8, rộng 216 tới 320; dòng sm cao 32, md
   await ready(page)
   await page.getByRole("button", { name: "Tuỳ chọn" }).click()
   const popup = page.locator("[data-slot=menu-content]")
-  await expect(popup).toBeVisible()
+  await settled(popup)
   const m = await page.evaluate(() => {
     const p = document.querySelector<HTMLElement>("[data-slot=menu-content]")!
     const t = document.querySelector<HTMLElement>("[data-slot=menu-trigger][aria-expanded=true]")!
@@ -51,6 +51,7 @@ test("menu: mở dưới nút cách 8, rộng 216 tới 320; dòng sm cao 32, md
   expect(new Set(m.heights)).toEqual(new Set([32]))
   expect(m.dangerColor).not.toBe(m.normalColor)
   await page.keyboard.press("Escape")
+  await expect(popup).toHaveCount(0)
 
   await page.getByRole("button", { name: "size md" }).click()
   const h = await page.locator("[data-slot=menu-content] [data-slot=menu-item]").first().evaluate((el) => (el as HTMLElement).offsetHeight)
@@ -66,12 +67,12 @@ test("menu: nút ba chấm có tên; checkbox, radio đổi aria-checked", async
   await page.getByRole("button", { name: "Hiển thị" }).click()
   const status = page.getByRole("menuitemcheckbox", { name: "Thanh trạng thái" })
   await expect(status).toHaveAttribute("aria-checked", "false")
-  await status.click()
+  await clickItem(status)
   // Dòng bật tắt, chọn một giữ menu mở (Base UI closeOnClick mặc định false).
   await expect(status).toHaveAttribute("aria-checked", "true")
   const byName = page.getByRole("menuitemradio", { name: "Tên" })
   await expect(byName).toHaveAttribute("aria-checked", "false")
-  await byName.click()
+  await clickItem(byName)
   await expect(byName).toHaveAttribute("aria-checked", "true")
   await expect(page.getByRole("menuitemradio", { name: "Ngày sửa" })).toHaveAttribute("aria-checked", "false")
 })
@@ -148,7 +149,7 @@ test("menu: MenuAccountItem là menuitemradio, cao 60 (đệm 2 + 56), chọn đ
       })
     )
     .toBe(60)
-  await studio.click()
+  await clickItem(studio)
   await expect(studio).toHaveAttribute("aria-checked", "true")
   await expect(linh).toHaveAttribute("aria-checked", "false")
 })
@@ -194,9 +195,10 @@ test("menu: dòng có công tắc, cả dòng bật tắt, menu vẫn mở; côn
   for (const row of [push, email]) marks.push(await row.locator("[data-slot=menu-checkbox-item-switch]").evaluate(look))
 
   // Bấm vào chữ hay vào công tắc đều đổi trạng thái; menu còn mở.
+  await settled(push)
   await push.click({ position: { x: 40, y: 16 } })
   await expect(push).toHaveAttribute("aria-checked", "false")
-  await email.locator("[data-slot=menu-checkbox-item-switch]").click()
+  await clickItem(email.locator("[data-slot=menu-checkbox-item-switch]"))
   await expect(email).toHaveAttribute("aria-checked", "true")
   await page.keyboard.press("Space")
   await expect(email).toHaveAttribute("aria-checked", "false")

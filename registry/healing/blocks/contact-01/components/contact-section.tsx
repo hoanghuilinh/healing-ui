@@ -52,7 +52,7 @@ export function ContactSection({
         </div>
         <ul className="grid w-full gap-6xl tablet:grid-cols-3 tablet:gap-5xl">
           {channels.map((channel) => (
-            <li key={channel.title} className="flex flex-col items-center gap-2xl tablet:gap-3xl">
+            <li key={channel.title} className="flex flex-col items-center gap-2xl tablet:gap-3xl print:break-inside-avoid">
               <FeaturedIcon
                 size="md"
                 color="brand"

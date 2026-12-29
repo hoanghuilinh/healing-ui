@@ -15,8 +15,18 @@ export function useMediaQuery(query: string, initial = false) {
   const subscribe = React.useCallback(
     (onChange: () => void) => {
       const list = window.matchMedia?.(query)
-      list?.addEventListener("change", onChange)
-      return () => list?.removeEventListener("change", onChange)
+      // Lúc in, Chrome so `query` với khổ giấy: nghe theo thì thanh bên, khung bên bị thay bằng bản điện thoại rồi dựng lại, in xong
+      // mất chỗ cuộn và mục đang mở. Bố cục trên giấy là việc của CSS.
+      const onScreen = () => {
+        if (!matchesMedia("print")) onChange()
+      }
+      list?.addEventListener("change", onScreen)
+      // Cửa sổ đổi cỡ trong lúc hộp thoại in đang mở: xem lại một lần khi in xong.
+      window.addEventListener("afterprint", onScreen)
+      return () => {
+        list?.removeEventListener("change", onScreen)
+        window.removeEventListener("afterprint", onScreen)
+      }
     },
     [query]
   )

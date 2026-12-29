@@ -160,7 +160,7 @@ export function TestimonialMasonry({
             {description}
           </p>
         </div>
-        <div className="flex flex-col gap-3xl [mask-image:linear-gradient(to_bottom,black_calc(100%-200px),transparent)] desktop:h-[980px] desktop:flex-row desktop:items-start desktop:gap-5xl desktop:overflow-hidden">
+        <div className="flex flex-col gap-3xl [mask-image:linear-gradient(to_bottom,black_calc(100%-200px),transparent)] desktop:h-[980px] desktop:flex-row desktop:items-start desktop:gap-5xl desktop:overflow-hidden print:h-auto print:[mask-image:none]">
           {columns.map((column, c) => (
             <div
               key={c}
@@ -174,12 +174,12 @@ export function TestimonialMasonry({
                 <figure
                   key={r.name}
                   className={cn(
-                    "flex flex-col gap-5xl rounded-xl p-4xl forced-edge tablet:p-5xl desktop:gap-7xl",
+                    "flex flex-col gap-5xl rounded-xl p-4xl forced-edge tablet:p-5xl desktop:gap-7xl print:break-inside-avoid",
                     brand
                       ? "bg-brand-section-subtle"
                       : "bg-primary-alt inset-ring inset-ring-(--color-border-secondary)",
                     // Dưới desktop chỉ hiện 4 thẻ đầu (Figma mobile).
-                    c * perColumn + i >= 4 && "max-desktop:hidden"
+                    c * perColumn + i >= 4 && "max-desktop:not-print:hidden"
                   )}
                 >
                   <div className="flex flex-col items-start gap-xl">

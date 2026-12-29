@@ -93,10 +93,13 @@ export function FeaturesDevicesGrid({
           </div>
           <p className="text-lg text-tertiary tablet:text-xl">{description}</p>
         </div>
-        <div className="flex flex-col gap-7xl desktop:flex-row desktop:gap-8xl">
+        <div className="flex flex-col gap-7xl desktop:flex-row desktop:gap-8xl max-desktop:print:block max-desktop:print:space-y-7xl">
           <ul className="grid gap-6xl tablet:grid-cols-2 tablet:gap-x-5xl tablet:gap-y-7xl desktop:w-[588px] desktop:shrink-0 desktop:self-start">
             {features.map((feature) => (
-              <li key={feature.title} className="flex flex-col gap-2xl">
+              <li
+                key={feature.title}
+                className="flex flex-col gap-2xl print:break-inside-avoid"
+              >
                 <FeaturedIcon
                   size="md"
                   color="gray"
@@ -122,7 +125,7 @@ export function FeaturesDevicesGrid({
               </li>
             ))}
           </ul>
-          <div className="relative -mx-2xl h-[360px] overflow-hidden tablet:-mx-3xl desktop:mx-0 desktop:h-[512px] desktop:flex-1 desktop:overflow-visible">
+          <div className="relative -mx-2xl h-[360px] overflow-hidden tablet:-mx-3xl desktop:mx-0 desktop:h-[512px] desktop:flex-1 desktop:overflow-visible print:break-inside-avoid print:contain-size">
             <ScreenPlain
               screen={screen}
               className="absolute start-8xl top-0 hidden w-[1024px] [--mockup-scale:0.8533] desktop:block"

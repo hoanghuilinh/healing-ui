@@ -36,7 +36,10 @@ function MapMockup({
     <div
       role="img"
       aria-label={label}
-      className={cn("flex items-center justify-center bg-tertiary", className)}
+      className={cn(
+        "flex items-center justify-center bg-tertiary print:break-inside-avoid",
+        className
+      )}
     >
       <MapPinIcon aria-hidden className="size-8 text-fg-brand-primary" />
     </div>
@@ -106,7 +109,10 @@ export function ContactOfficesMap({
           </div>
           <ul className="flex flex-col gap-6xl tablet:gap-5xl desktop:w-[512px] desktop:shrink-0">
             {offices.map((office) => (
-              <li key={office.city} className="flex gap-2xl">
+              <li
+                key={office.city}
+                className="flex gap-2xl print:break-inside-avoid"
+              >
                 <FeaturedIcon
                   size="md"
                   color="brand"

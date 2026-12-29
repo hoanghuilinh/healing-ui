@@ -239,6 +239,8 @@ function GanttChart({
       tabIndex={tabIndex}
       className={cn(
         "overflow-x-auto rounded-xl bg-primary inset-ring inset-ring-(--color-border-secondary) outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--color-focus-ring) focus-visible:outline-solid forced-colors:border",
+        // Trên giấy không cuộn ngang được: khung rộng ra cho đủ cột, trình duyệt tự thu trang cho vừa.
+        "print:w-fit print:min-w-full print:overflow-visible",
         "[--gantt-col:--spacing(20)] [--gantt-label:--spacing(29.5)] desktop:[--gantt-col:--spacing(27.5)] desktop:[--gantt-label:--spacing(60)]",
         className
       )}
@@ -267,7 +269,7 @@ function GanttChart({
             <div
               key={c.getTime()}
               role="columnheader"
-              className="flex h-10 items-center border-s border-secondary bg-secondary px-md text-xs font-medium whitespace-nowrap text-tertiary shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b"
+              className="flex h-10 items-center border-s border-secondary bg-secondary px-md text-xs font-medium whitespace-nowrap text-tertiary shadow-[inset_0_-1px_0_var(--color-border-secondary)] print:break-inside-avoid forced-colors:border-b"
             >
               {first && fmt.week.format(c)}
             </div>
@@ -292,7 +294,7 @@ function GanttChart({
               <div
                 role="rowheader"
                 className={cn(
-                  "sticky start-0 z-20 flex h-11 min-w-0 items-center gap-md bg-primary pe-xl",
+                  "sticky start-0 z-20 flex h-11 min-w-0 items-center gap-md bg-primary pe-xl print:break-inside-avoid",
                   level === 2 ? "ps-9" : "ps-xl",
                   line
                 )}
@@ -342,7 +344,10 @@ function GanttChart({
               <div
                 role="cell"
                 aria-colspan={n}
-                className={cn("relative grid h-11", line)}
+                className={cn(
+                  "relative grid h-11 print:break-inside-avoid",
+                  line
+                )}
                 style={{
                   gridColumn: `2 / span ${n}`,
                   gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))`,

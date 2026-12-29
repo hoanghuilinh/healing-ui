@@ -235,6 +235,7 @@ export default function CarouselPage() {
           <li>Nút Trước, Sau nằm trong vùng hiển thị (Figma), không ra ngoài như shadcn; thêm CarouselIndicators và size.</li>
           <li>Chưa có slide, chỉ một slide, hoặc khung đủ rộng để thấy hết các slide thì nút Trước, Sau, Tự chạy và chấm tự ẩn; shadcn giữ hai nút ở dạng khoá.</li>
           <li>Tabs, Radio, Menu đặt trong slide được dùng phím mũi tên trước; shadcn luôn đổi slide.</li>
+          <li>Khi in, mọi slide hiện ra và xếp xuống dòng, không có nút và chấm; shadcn chỉ in phần đang thấy.</li>
         </>
       }
       figmaDiff={

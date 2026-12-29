@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test"
 
 import { ready } from "./hydrated"
+import { clickItem } from "./settled"
 
 // Chữ có sẵn trong component (registry/healing/lib/labels.tsx): mặc định tiếng Anh, đổi cả trang bằng LabelsProvider; prop
 // thắng LabelsProvider, chữ thiếu bản dịch lấy ở LabelsProvider bên ngoài rồi tới tiếng Anh. Trang thử: /docs/language.
@@ -181,7 +182,7 @@ test("labels: bảng chữ đổi theo component đang chọn", async ({ page })
   )
   const input = section.getByRole("combobox", { name: "Component" })
   await input.fill("pagin")
-  await page.getByRole("option", { name: "pagination" }).click()
+  await clickItem(page.getByRole("option", { name: "pagination" }))
   const table = section.getByRole("table")
   await expect(table).toHaveAccessibleName("Chữ có sẵn của pagination")
   await expect(table.getByRole("row", { name: /^nextPage/ })).toContainText(

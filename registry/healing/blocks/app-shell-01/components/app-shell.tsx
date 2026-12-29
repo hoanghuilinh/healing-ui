@@ -20,6 +20,7 @@ import { SkipLink } from "@/registry/healing/ui/skip-link"
 // Khung chung của các trang ứng dụng: app-shell-01, settings-01, dashboard-01 đến 03 (Figma App shell 19136:1355, style flush).
 // Từ 768: App header 64, Page header; vùng nội dung đệm 20, đầu trang cách 12, các khối cách 24; thanh bên 280 từ 1024, hẹp hơn là ngăn
 // kéo mở từ App header. Dưới 768 như bản mobile của Figma: nền xám, App bar, nội dung đệm 16 cách 12, Tab bar dính đáy.
+// In ra giấy: bỏ thanh bên, Tab bar và nền xám, nội dung chiếm hết bề ngang.
 // Thanh bên, bảng tìm (⌘K), menu tài khoản và dữ liệu của chúng dùng chung với các block sidebar: sửa ở nav-items.tsx, use-account.ts.
 
 type AppShellProps = {
@@ -64,7 +65,7 @@ export function AppShell({
       <SidebarProvider drawerBelow="desktop">
         <AppSearch>
           <SidebarSimple current={current} featured={<StorageCard />} />
-          <SidebarInset className="max-tablet:bg-secondary">
+          <SidebarInset className="max-tablet:bg-secondary print:bg-primary">
             <AppHeader
               trail={trail}
               page={page}
@@ -106,7 +107,7 @@ export function AppShell({
             {/* Màn thấp (xoay ngang, phóng to 400%): Tab bar nằm cuối trang, không chiếm chỗ của nội dung. */}
             <MobileTabBar
               current={tab}
-              className="z-20 tablet:hidden [@media(min-height:480px)]:sticky [@media(min-height:480px)]:bottom-0"
+              className="z-20 tablet:hidden print:hidden [@media(min-height:480px)]:sticky [@media(min-height:480px)]:bottom-0"
             />
           </SidebarInset>
         </AppSearch>

@@ -72,7 +72,7 @@ export function FeaturesAlternatingImages({
   return (
     <section
       className={cn(
-        "overflow-hidden bg-primary py-8xl tablet:py-10xl",
+        "overflow-hidden bg-primary py-8xl tablet:py-10xl desktop:print:py-7xl",
         className
       )}
       {...props}
@@ -90,7 +90,7 @@ export function FeaturesAlternatingImages({
           <p className="text-lg text-tertiary tablet:text-xl">{description}</p>
         </div>
       </div>
-      <div className="mt-7xl flex flex-col gap-7xl desktop:mt-10xl desktop:gap-10xl">
+      <div className="mt-7xl flex flex-col gap-7xl desktop:mt-10xl desktop:gap-10xl print:block print:space-y-7xl">
         {rows.map((row, i) => (
           <div
             key={row.title}
@@ -98,7 +98,7 @@ export function FeaturesAlternatingImages({
           >
             <div
               className={cn(
-                "flex px-2xl tablet:px-3xl desktop:py-10xl",
+                "flex px-2xl tablet:px-3xl desktop:py-10xl desktop:print:py-7xl",
                 i % 2 === 1
                   ? "desktop:justify-start desktop:ps-8xl desktop:pe-0"
                   : "desktop:justify-end desktop:ps-0 desktop:pe-8xl"

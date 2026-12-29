@@ -160,7 +160,7 @@ export function RtlDemo() {
                 selected={date}
                 onSelect={setDate}
               />
-              <div className="flex min-w-0 flex-1 flex-col gap-3xl">
+              <div className="flex min-w-0 flex-1 flex-col gap-3xl @max-2xl:print:basis-auto">
                 <Field>
                   <FieldLabel>{text.phone}</FieldLabel>
                   {/* Số điện thoại đọc từ trái sang phải ở mọi ngôn ngữ, mã nước đứng trước. */}

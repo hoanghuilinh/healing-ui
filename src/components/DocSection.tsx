@@ -34,8 +34,17 @@ export function Section({
 }) {
   const H = level === 2 ? "h2" : "h3"
   return (
-    <section className={STACK} aria-labelledby={id}>
-      <div className="flex flex-col gap-xs">
+    <section
+      className={cn(
+        STACK,
+        // Phần hình của ví dụ không bị chia đôi giữa hai tờ giấy. Xếp khối trên giấy: ở cột flex có khoảng cách, Firefox làm mất phần
+        // sau tờ đầu của ví dụ cao hơn một tờ khi nó rơi đúng mép tờ.
+        level === 3 &&
+          "print:block print:space-y-xl print:[&>*:not(details)]:break-inside-avoid"
+      )}
+      aria-labelledby={id}
+    >
+      <div className="flex flex-col gap-xs print:break-inside-avoid print:break-after-avoid">
         <H
           id={id}
           className={cn(
@@ -69,7 +78,7 @@ export function Section({
 /** Đóng sẵn. Thẻ details mở được khi chưa có JavaScript, và trình duyệt tự mở khi tìm thấy chữ bên trong (Ctrl+F). */
 function ExampleCode({ title, code }: { title: string; code: string }) {
   return (
-    <details data-example-code className="group/code">
+    <details data-example-code className="group/code print:not-open:hidden">
       {/* Lùi trái bằng đệm của nút, để mũi tên thẳng mép với ví dụ. */}
       <summary
         className={cn(
@@ -83,7 +92,7 @@ function ExampleCode({ title, code }: { title: string; code: string }) {
         />
         Xem mã<span className="sr-only">: {title}</span>
       </summary>
-      <div className="pt-md [&_pre]:max-h-[min(36rem,70svh)]">
+      <div className="pt-md [&_pre]:max-h-[min(36rem,70svh)] print:[&_pre]:max-h-[none]">
         <CodeBlock code={code} />
       </div>
     </details>
@@ -95,12 +104,12 @@ export function CodeBlock({ code }: { code: string }) {
     <div dir="ltr" className="relative">
       <pre
         tabIndex={0}
-        className="overflow-auto rounded-lg bg-secondary p-xl pr-5xl font-mono text-sm text-secondary forced-edge"
+        className="overflow-auto rounded-lg bg-secondary p-xl pr-5xl font-mono text-sm text-secondary forced-edge print:overflow-visible print:pr-xl print:wrap-anywhere print:whitespace-pre-wrap"
       >
         <code>{code}</code>
       </pre>
       {/* Nền phủ kín góc, đúng hai dòng chữ: dòng dài chạy qua dưới nút không ló ra bên cạnh, không bị cắt nửa chữ. */}
-      <div className="absolute top-0 right-0 h-13 max-h-full rounded-r-lg bg-secondary p-md forced-colors:top-px forced-colors:right-px forced-colors:max-h-[calc(100%-2px)]">
+      <div className="absolute top-0 right-0 h-13 max-h-full rounded-r-lg bg-secondary p-md print:hidden forced-colors:top-px forced-colors:right-px forced-colors:max-h-[calc(100%-2px)]">
         <CopyButton text={code} />
       </div>
     </div>
@@ -143,7 +152,10 @@ export function StackedTable({
   rowClassName?: string
 }) {
   return (
-    <div tabIndex={0} className="relative overflow-x-auto">
+    <div
+      tabIndex={0}
+      className="relative overflow-x-auto print:overflow-visible"
+    >
       <table role="table" className="w-full text-left text-sm max-tablet:block">
         <caption className="sr-only">{caption}</caption>
         <thead role="rowgroup" className="text-tertiary max-tablet:sr-only">
@@ -166,7 +178,7 @@ export function StackedTable({
               key={key}
               role="row"
               className={cn(
-                "border-b border-secondary align-top max-tablet:flex max-tablet:flex-col max-tablet:gap-xs max-tablet:py-md",
+                "border-b border-secondary align-top max-tablet:flex max-tablet:flex-col max-tablet:gap-xs max-tablet:py-md print:break-inside-avoid",
                 rowClassName
               )}
             >
@@ -227,7 +239,10 @@ export function PropsTable({
       />
     )
   return (
-    <div tabIndex={0} className="relative overflow-x-auto">
+    <div
+      tabIndex={0}
+      className="relative overflow-x-auto print:overflow-visible"
+    >
       <table className="w-full text-left text-sm">
         <caption className="sr-only">{caption}</caption>
         <thead className="text-tertiary">
@@ -243,7 +258,7 @@ export function PropsTable({
           {rows.map(([name, text], i) => (
             <tr
               key={`${i}-${name}`}
-              className="border-b border-secondary align-top"
+              className="border-b border-secondary align-top print:break-inside-avoid"
             >
               <th
                 scope="row"

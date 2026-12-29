@@ -41,7 +41,7 @@ import {
 } from "@/registry/healing/ui/sidebar"
 
 // Demo trang Sidebar: khung cao 560 thay cho cả màn hình (SidebarProvider mặc định min-h-svh).
-const FRAME = "min-h-0 h-140 overflow-hidden rounded-xl border border-secondary"
+const FRAME = "min-h-0 h-140 overflow-hidden rounded-xl border border-secondary print:break-inside-avoid"
 
 function Brand() {
   const { state, isMobile } = useSidebar()

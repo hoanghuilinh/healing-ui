@@ -125,7 +125,10 @@ export function FeaturesLinks({
         </div>
         <ul className="grid gap-6xl tablet:grid-cols-2 tablet:gap-x-5xl tablet:gap-y-8xl desktop:grid-cols-3">
           {features.map((feature) => (
-            <li key={feature.title} className="flex flex-col gap-2xl">
+            <li
+              key={feature.title}
+              className="flex flex-col gap-2xl print:break-inside-avoid"
+            >
               <FeaturedIcon size="md" {...icon} className="tablet:hidden">
                 {feature.icon}
               </FeaturedIcon>

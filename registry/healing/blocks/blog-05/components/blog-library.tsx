@@ -142,7 +142,7 @@ function BlogPostCard({ post }: { post: BlogPost }) {
       <div aria-hidden="true" className="h-[240px] w-full bg-tertiary inset-ring inset-ring-(--color-border-secondary) tablet:aspect-[3/2] tablet:h-auto" />
       <div className="flex flex-col gap-3xl">
         <div className="flex flex-col gap-xl">
-          <p className="inline-flex h-7 w-fit max-w-full items-center gap-md rounded-full bg-utility-brand-50 py-xs pe-xl ps-xs text-xs font-medium whitespace-nowrap text-utility-brand-700 inset-ring inset-ring-utility-brand-200">
+          <p className="inline-flex h-7 w-fit max-w-full items-center gap-md rounded-full bg-utility-brand-50 py-xs pe-xl ps-xs text-xs font-medium whitespace-nowrap text-utility-brand-700 inset-ring inset-ring-utility-brand-200 print:break-inside-avoid">
             <Badge type="outline-pill" size="sm" color="brand" className="min-w-0 shrink">
               {post.category}
             </Badge>
@@ -183,7 +183,7 @@ function EmailCapture() {
   const [done, setDone] = React.useState(false)
   return (
     <form
-      className="flex w-full flex-col gap-2xl text-start tablet:w-[448px] tablet:flex-row tablet:items-start"
+      className="flex w-full flex-col gap-2xl text-start tablet:w-[448px] tablet:flex-row tablet:items-start print:break-inside-avoid"
       onSubmit={(event) => {
         event.preventDefault()
         setDone(true)
@@ -245,10 +245,10 @@ export function BlogLibrary({
         </div>
       </header>
       <section aria-label="Posts" className="relative -mt-8xl pb-8xl tablet:-mt-10xl tablet:pb-10xl">
-        <div className="mx-auto flex max-w-[1280px] flex-col gap-7xl px-2xl tablet:gap-8xl tablet:px-3xl">
+        <div className="mx-auto flex max-w-[1280px] flex-col gap-7xl px-2xl tablet:gap-8xl tablet:px-3xl print:block print:space-y-7xl">
           <ul className="grid grid-cols-1 gap-y-7xl tablet:grid-cols-2 tablet:gap-x-5xl desktop:grid-cols-3">
             {posts.map((p) => (
-              <li key={p.href} className="flex">
+              <li key={p.href} className="flex print:break-inside-avoid">
                 <BlogPostCard post={p} />
               </li>
             ))}

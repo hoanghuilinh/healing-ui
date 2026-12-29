@@ -98,7 +98,7 @@ export function PricingSingle({
         <div className="flex flex-col gap-7xl desktop:flex-row desktop:items-center desktop:gap-8xl">
           <ul className="flex flex-col gap-6xl tablet:gap-7xl desktop:w-[512px] desktop:shrink-0">
             {benefits.map((b) => (
-              <li key={b.title} className="flex gap-2xl">
+              <li key={b.title} className="flex gap-2xl print:break-inside-avoid">
                 <FeaturedIcon size="md" type="modern" color="gray" className="tablet:hidden">
                   {b.icon}
                 </FeaturedIcon>
@@ -112,7 +112,7 @@ export function PricingSingle({
               </li>
             ))}
           </ul>
-          <div className="flex flex-col overflow-hidden rounded-2xl bg-primary shadow-lg ring-1 ring-(--color-border-secondary-alt) desktop:min-w-0 desktop:flex-1">
+          <div className="flex flex-col overflow-hidden rounded-2xl bg-primary shadow-lg ring-1 ring-(--color-border-secondary-alt) desktop:min-w-0 desktop:flex-1 print:break-inside-avoid">
             <div className="flex flex-col-reverse gap-2xl px-4xl pt-4xl pb-5xl shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b tablet:flex-row tablet:flex-wrap tablet:justify-between tablet:gap-x-5xl tablet:px-5xl tablet:pt-5xl tablet:pb-4xl">
               <div className="flex flex-col gap-xs">
                 <div className="flex items-center gap-md">

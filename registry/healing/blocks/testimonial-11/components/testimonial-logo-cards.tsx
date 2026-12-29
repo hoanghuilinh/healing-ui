@@ -113,7 +113,7 @@ export function TestimonialLogoCards({
         <ul className="grid gap-3xl tablet:grid-cols-2 tablet:gap-4xl">
           {reviews.map((r) => (
             // Logo cạnh tên khi chính thẻ đủ rộng: hai cột ở máy tính bảng thì mỗi thẻ hẹp như trên điện thoại.
-            <li key={r.name} className="@container">
+            <li key={r.name} className="@container print:break-inside-avoid">
               <figure
                 className={cn(
                   "grid h-full grid-cols-[1fr_auto] grid-rows-[auto_1fr_auto] rounded-xl p-4xl forced-edge @[440px]:min-h-64 @[440px]:grid-rows-[1fr_auto] @[440px]:gap-x-xl @[440px]:p-5xl",

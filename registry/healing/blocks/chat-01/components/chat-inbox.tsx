@@ -47,7 +47,8 @@ export function ChatInbox() {
   }
 
   return (
-    <div className="flex h-dvh min-h-120 bg-primary">
+    // In ra giấy: hết cả hội thoại đang mở, không có danh sách và ô soạn.
+    <div className="flex h-dvh min-h-120 bg-primary print:block print:h-auto">
       <ConversationList
         ref={listRef}
         conversations={inbox.conversations}
@@ -56,7 +57,7 @@ export function ChatInbox() {
         onStart={(name) => showThread(() => inbox.start(name))}
         getComposer={() => composerRef.current}
         className={cn(
-          "w-full border-secondary tablet:w-80 tablet:shrink-0 tablet:border-e desktop:w-90",
+          "w-full border-secondary tablet:w-80 tablet:shrink-0 tablet:border-e desktop:w-90 print:hidden",
           screen === "thread" && "max-tablet:hidden"
         )}
       />
@@ -64,7 +65,7 @@ export function ChatInbox() {
         <section
           aria-label={selected.name}
           className={cn(
-            "flex min-w-0 flex-1 flex-col",
+            "flex min-w-0 flex-1 flex-col print:flex",
             screen === "list" && "max-tablet:hidden"
           )}
         >
@@ -119,7 +120,7 @@ function Composer({
     scrollToEnd()
   }
   return (
-    <div className="px-2xl pb-2xl tablet:px-3xl tablet:pb-3xl">
+    <div className="px-2xl pb-2xl tablet:px-3xl tablet:pb-3xl print:hidden">
       <MessageComposer
         ref={inputRef}
         to={to}

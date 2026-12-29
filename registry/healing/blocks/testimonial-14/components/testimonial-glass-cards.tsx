@@ -118,13 +118,13 @@ export function TestimonialGlassCards({
         <ul
           ref={trackRef}
           aria-label="Customer stories"
-          className="-my-xs flex snap-x snap-mandatory scroll-ps-2xl [scrollbar-width:none] gap-4xl overflow-x-auto py-xs ps-2xl pe-2xl tablet:scroll-ps-3xl tablet:gap-5xl tablet:ps-3xl tablet:pe-3xl desktop:scroll-ps-[max(20px,calc((100%-1240px)/2))] desktop:ps-[max(20px,calc((100%-1240px)/2))] [&::-webkit-scrollbar]:hidden"
+          className="-my-xs flex snap-x snap-mandatory scroll-ps-2xl [scrollbar-width:none] gap-4xl overflow-x-auto py-xs ps-2xl pe-2xl tablet:scroll-ps-3xl tablet:gap-5xl tablet:ps-3xl tablet:pe-3xl desktop:scroll-ps-[max(20px,calc((100%-1240px)/2))] desktop:ps-[max(20px,calc((100%-1240px)/2))] print:flex-wrap print:overflow-visible [&::-webkit-scrollbar]:hidden"
         >
           {testimonials.map((t) => (
             <li
               key={t.name}
               tabIndex={0}
-              className="group flex min-h-[384px] w-[288px] shrink-0 snap-start flex-col justify-end overflow-hidden bg-primary-solid outline-none focus-visible:shadow-focus-ring tablet:min-h-[480px] tablet:w-[360px]"
+              className="group flex min-h-[384px] w-[288px] shrink-0 snap-start flex-col justify-end overflow-hidden bg-primary-solid outline-none focus-visible:shadow-focus-ring tablet:min-h-[480px] tablet:w-[360px] print:break-inside-avoid"
             >
               <div
                 data-theme="dark"
@@ -141,7 +141,7 @@ export function TestimonialGlassCards({
                       : "px-2xl pt-2xl pb-3xl tablet:p-4xl"
                   )}
                 >
-                  <div className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-200 ease-enter group-focus-within:grid-rows-[1fr] group-hover:grid-rows-[1fr] motion-reduce:transition-none [@media(hover:none)]:grid-rows-[1fr]">
+                  <div className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-200 ease-enter group-focus-within:grid-rows-[1fr] group-hover:grid-rows-[1fr] motion-reduce:transition-none print:grid-rows-[1fr] [@media(hover:none)]:grid-rows-[1fr]">
                     <blockquote className="overflow-hidden text-xl font-semibold">
                       <p className="pb-4xl">{t.quote}</p>
                     </blockquote>
@@ -168,7 +168,7 @@ export function TestimonialGlassCards({
             </li>
           ))}
         </ul>
-        <div className="mx-auto w-full max-w-[1280px] px-2xl tablet:px-3xl">
+        <div className="mx-auto w-full max-w-[1280px] px-2xl tablet:px-3xl print:hidden">
           <div className="flex gap-2xl tablet:gap-5xl">
             <button
               type="button"

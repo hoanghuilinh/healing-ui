@@ -219,6 +219,8 @@ function ResourceSchedule({
       tabIndex={tabIndex}
       className={cn(
         "overflow-x-auto rounded-xl bg-primary inset-ring inset-ring-(--color-border-secondary) outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--color-focus-ring) focus-visible:outline-solid forced-colors:border",
+        // Trên giấy không cuộn ngang được: khung rộng ra cho đủ cột, trình duyệt tự thu trang cho vừa.
+        "print:w-fit print:min-w-full print:overflow-visible",
         "[--rs-col:--spacing(18)] [--rs-label:--spacing(16)] desktop:[--rs-col:--spacing(24)] desktop:[--rs-label:--spacing(50)]",
         className
       )}
@@ -243,7 +245,7 @@ function ResourceSchedule({
               role="columnheader"
               aria-current={isTodayCol(c) ? "date" : undefined}
               className={cn(
-                "flex h-10 items-center border-s border-secondary bg-secondary px-md text-xs font-medium whitespace-nowrap text-tertiary shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b",
+                "flex h-10 items-center border-s border-secondary bg-secondary px-md text-xs font-medium whitespace-nowrap text-tertiary shadow-[inset_0_-1px_0_var(--color-border-secondary)] print:break-inside-avoid forced-colors:border-b",
                 isTodayCol(c) && "font-semibold text-brand-secondary"
               )}
             >
@@ -266,7 +268,7 @@ function ResourceSchedule({
               <div
                 role="rowheader"
                 className={cn(
-                  "sticky start-0 z-20 flex h-16 min-w-0 items-center gap-md bg-primary px-xl",
+                  "sticky start-0 z-20 flex h-16 min-w-0 items-center gap-md bg-primary px-xl print:break-inside-avoid",
                   "max-desktop:flex-col max-desktop:justify-center max-desktop:gap-xs max-desktop:px-xs",
                   !last &&
                     "shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b"
@@ -310,7 +312,7 @@ function ResourceSchedule({
                 aria-colspan={n}
                 aria-label={list.length ? undefined : labels.empty(r.name)}
                 className={cn(
-                  "relative grid h-16",
+                  "relative grid h-16 print:break-inside-avoid",
                   !last &&
                     "shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b"
                 )}

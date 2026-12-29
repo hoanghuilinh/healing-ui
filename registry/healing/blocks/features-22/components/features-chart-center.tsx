@@ -54,7 +54,10 @@ function FeatureList({ features }: { features: Feature[] }) {
   return (
     <ul className="flex flex-col gap-6xl tablet:gap-7xl">
       {features.map((feature) => (
-        <li key={feature.title} className="flex flex-col gap-2xl">
+        <li
+          key={feature.title}
+          className="flex flex-col gap-2xl print:break-inside-avoid"
+        >
           <FeaturedIcon
             size="md"
             color="gray"
@@ -122,7 +125,7 @@ export function FeaturesChartCenter({
           <FeatureList features={features.slice(0, 2)} />
           <div
             aria-hidden="true"
-            className="relative mt-md h-[272px] max-desktop:order-last tablet:mt-0 desktop:order-none desktop:h-auto desktop:self-stretch"
+            className="relative mt-md h-[272px] max-desktop:order-last tablet:mt-0 desktop:order-none desktop:h-auto desktop:self-stretch print:break-inside-avoid max-desktop:print:box-content max-desktop:print:border-b-[40px] max-desktop:print:border-transparent"
           >
             <LineChartCard className="h-full desktop:h-[384px] desktop:w-[calc(100%+32px)]" />
             <div className="absolute end-[-64px] top-[120px] size-[192px] rounded-full bg-(--color-alpha-white-90) p-2xl backdrop-blur-sm desktop:end-[-56px] desktop:top-[272px] desktop:size-[232px]">

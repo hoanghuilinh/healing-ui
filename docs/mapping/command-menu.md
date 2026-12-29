@@ -46,3 +46,7 @@ Claude tự duyệt theo A13. Trang so Figma và code (actions, command-only, em
 ## Khi bị khoá (26/12/2026, Claude tự duyệt theo A13)
 
 - Mục khoá mờ 50%, chuột trỏ vào không có nền. Danh sách này giữ dấu ở mục trỏ gần nhất cả khi chuột đã đi chỗ khác, nên trước đó mục khoá vẫn sáng dù không bấm được. Đi bằng mũi tên tới thì vẫn có nền (`data-keyboard` trên khung cho biết đang dùng phím).
+
+## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
+
+Đang mở thì không in, trang phía sau vẫn in đủ: đây là ô tìm lệnh, không phải nội dung.

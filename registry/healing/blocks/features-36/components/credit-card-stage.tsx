@@ -30,7 +30,7 @@ const LAYOUTS: Record<
   { box: string; cards: Placement[] }
 > = {
   fan: {
-    box: "bg-tertiary desktop:h-[640px]",
+    box: "bg-tertiary desktop:h-[640px] desktop:print:border-y-[36px]",
     cards: [
       {
         theme: "brand-dark",
@@ -87,7 +87,7 @@ const LAYOUTS: Record<
     ],
   },
   spread: {
-    box: "bg-linear-150 from-(--color-brand-800) to-(--color-brand-700) desktop:h-[560px]",
+    box: "bg-linear-150 from-(--color-brand-800) to-(--color-brand-700) desktop:h-[560px] desktop:print:border-y-[56px]",
     cards: [
       {
         theme: "transparent-gradient",
@@ -140,7 +140,9 @@ export function CreditCardStage({
       aria-hidden="true"
       data-slot="credit-card-stage"
       className={cn(
-        "relative -mx-2xl h-[320px] tablet:-mx-3xl desktop:mx-0",
+        "relative -mx-2xl h-[320px] tablet:-mx-3xl desktop:mx-0 print:break-inside-avoid",
+        // Thẻ nhô ra ngoài ô: trên giấy thêm viền trong suốt để phần nhô nằm cùng tờ với ô.
+        "print:box-content print:border-y-[44px] print:border-transparent print:bg-clip-padding print:contain-size",
         layout.box,
         className
       )}

@@ -124,7 +124,7 @@ export function TestimonialCaseStudies({
         <ul
           ref={trackRef}
           aria-label="Case studies"
-          className="flex snap-x snap-mandatory scroll-ps-2xl [scrollbar-width:none] gap-4xl overflow-x-auto ps-2xl pe-2xl tablet:scroll-ps-3xl tablet:gap-5xl tablet:ps-3xl tablet:pe-3xl desktop:scroll-ps-[max(20px,calc((100%-1240px)/2))] desktop:ps-[max(20px,calc((100%-1240px)/2))] [&::-webkit-scrollbar]:hidden"
+          className="flex snap-x snap-mandatory scroll-ps-2xl [scrollbar-width:none] gap-4xl overflow-x-auto ps-2xl pe-2xl tablet:scroll-ps-3xl tablet:gap-5xl tablet:ps-3xl tablet:pe-3xl desktop:scroll-ps-[max(20px,calc((100%-1240px)/2))] desktop:ps-[max(20px,calc((100%-1240px)/2))] print:flex-wrap print:overflow-visible [&::-webkit-scrollbar]:hidden"
         >
           {caseStudies.map((c, i) => {
             const logo = COMPANY_LOGOS.find((l) => l.name === c.company)
@@ -134,7 +134,7 @@ export function TestimonialCaseStudies({
                 data-theme="light"
                 data-slot="testimonial-case-study"
                 className={cn(
-                  "flex h-[472px] w-[304px] shrink-0 snap-start flex-col justify-end gap-4xl p-4xl text-on-brand-solid forced-edge tablet:h-[504px] tablet:w-[384px] tablet:p-3xl",
+                  "flex h-[472px] w-[304px] shrink-0 snap-start flex-col justify-end gap-4xl p-4xl text-on-brand-solid forced-edge tablet:h-[504px] tablet:w-[384px] tablet:p-3xl print:break-inside-avoid",
                   c.tone
                 )}
               >
@@ -175,7 +175,7 @@ export function TestimonialCaseStudies({
             )
           })}
         </ul>
-        <div className="mx-auto w-full max-w-[1280px] px-2xl tablet:px-3xl">
+        <div className="mx-auto w-full max-w-[1280px] px-2xl tablet:px-3xl print:hidden">
           <div className="flex gap-2xl tablet:gap-5xl">
             <button
               type="button"

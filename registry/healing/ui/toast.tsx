@@ -490,7 +490,7 @@ function NotificationView({
       data-image={image != null ? "" : undefined}
       role={iconIntent === "error" ? "alert" : undefined}
       className={cn(
-        "pointer-events-auto relative w-full rounded-xl bg-primary-alt shadow-lg inset-ring inset-ring-(--color-border-secondary-alt)",
+        "pointer-events-auto relative w-full rounded-xl bg-primary-alt shadow-lg inset-ring inset-ring-(--color-border-secondary-alt) print:break-inside-avoid",
         image != null ? "@container max-w-124" : ["flex max-w-100 p-2xl", outline ? "gap-md" : "gap-2xl"],
         className
       )}
@@ -721,7 +721,7 @@ function Toaster({
   return (
     // Vùng thông báo là một thẻ rỗng trong trang: tách khỏi bố cục, không thì nó ăn mất một khe (gap) của khung nơi đặt Toaster.
     // Không z-index ở đây: có là toast bị nhốt dưới các lớp nổi khác.
-    <div data-slot="toaster" className="absolute">
+    <div data-slot="toaster" className="absolute print:hidden">
       <Sonner
         ref={region}
         dir={dir}

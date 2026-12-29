@@ -126,10 +126,10 @@ export function BlogSectionGrid({
           </h2>
           <p className="text-lg text-tertiary tablet:text-xl">{description}</p>
         </div>
-        <div className="flex flex-col gap-7xl tablet:gap-8xl">
+        <div className="flex flex-col gap-7xl tablet:gap-8xl print:block print:space-y-7xl">
           <ul className="grid grid-cols-1 gap-y-7xl tablet:grid-cols-2 tablet:gap-x-5xl">
             {posts.map((p) => (
-              <li key={p.href} className="flex">
+              <li key={p.href} className="flex print:break-inside-avoid">
                 <BlogPostCard post={p} />
               </li>
             ))}

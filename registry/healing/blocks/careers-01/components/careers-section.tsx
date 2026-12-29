@@ -206,7 +206,7 @@ export function CareersSection({
         <li
           key={job.href}
           className={cn(
-            "group/job relative flex flex-col gap-3xl pt-4xl",
+            "group/job relative flex flex-col gap-3xl pt-4xl print:break-inside-avoid",
             brand
               ? "shadow-[inset_0_1px_0_var(--color-border-brand-alt)] forced-colors:border-t"
               : "shadow-[inset_0_1px_0_var(--color-border-secondary)] forced-colors:border-t"
@@ -269,11 +269,11 @@ export function CareersSection({
     ) : type === "simple-04" ? (
       <>
         {header}
-        <div className="flex flex-col gap-7xl desktop:flex-row desktop:items-center desktop:gap-8xl">
+        <div className="flex flex-col gap-7xl desktop:flex-row desktop:items-center desktop:gap-8xl desktop:print:items-start">
           {list}
           <div
             aria-hidden
-            className="h-60 w-full bg-tertiary desktop:h-[624px] desktop:min-w-0 desktop:flex-1"
+            className="h-60 w-full bg-tertiary desktop:h-[624px] desktop:min-w-0 desktop:flex-1 desktop:print:h-[560px]"
           />
         </div>
       </>
@@ -289,7 +289,7 @@ export function CareersSection({
       data-theme={theme}
       data-slot="careers-section"
       className={cn(
-        "py-8xl tablet:py-10xl",
+        "py-8xl tablet:py-10xl desktop:print:py-7xl",
         brand ? "bg-brand-section" : "bg-primary",
         className
       )}

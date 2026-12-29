@@ -209,7 +209,7 @@ function QuestionPicker() {
 export function MessageScrollerQuestionsDemo() {
   return (
     <MessageScrollerProvider>
-      <div className="flex h-120 w-full max-w-160 flex-col overflow-hidden rounded-xl bg-secondary inset-ring inset-ring-(--color-border-secondary)">
+      <div className="flex print-frame h-120 w-full max-w-160 flex-col overflow-hidden rounded-xl bg-secondary inset-ring inset-ring-(--color-border-secondary)">
         <div className="shrink-0 border-b border-secondary p-xl">
           <QuestionPicker />
         </div>

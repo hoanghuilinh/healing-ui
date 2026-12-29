@@ -41,3 +41,16 @@ Vùng cuộn của lưới giờ có vòng trong 2 px, vẽ ở lớp trên cùn
 
 - `views` có một view thì ẩn Segmented control. Figma vẽ đủ bốn view nên không có trường hợp này.
 - `defaultView` không còn mặc định cứng: `views` không có month thì mở view đầu tiên. Trước đây `views={["week"]}` vẫn mở ở tháng, một view không có trong danh sách.
+
+## Lịch tháng trong khung thấp trên điện thoại (29/12/2026, Claude tự duyệt theo A13)
+
+Bản điện thoại xếp lưới ngày rồi tới danh sách sự kiện của ngày đang chọn. Khung thấp hơn tổng hai phần thì cả vùng cuộn, lưới ngày giữ đủ chiều cao (`shrink-0 grow`). Trước đó lưới bị ép, có khi còn 0 px, danh sách nằm đè lên: thấy ở ngay lịch tuần của trang docs khi đổi sang Month trên điện thoại.
+
+## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
+
+- Khung là `print:overflow-clip` thay cho `overflow-hidden`: khung `flex` có `overflow: hidden` dài hơn một tờ bị Firefox cắt ngang dòng chữ. Góc bo giữ nguyên.
+- Dạng danh sách: mỗi ngày là một hàng `flex` (cột ngày 160), sự kiện không bị chia đôi. Trên màn hình vẫn là lưới chung cột ngày.
+- Khung có chiều cao cố định thì in đúng khoảng giờ đang thấy, nguyên một khối, cả trên giấy ngang. Thêm `print:h-auto` cho khung cha để in cả ngày.
+- Lưới giờ (tuần, ngày) là hàng `flex` trên giấy thay cho lưới một hàng: Firefox đẩy cả hàng lưới sang tờ sau, khung thì đứng yên, nên trên giấy ngang chỉ còn chưa đầy hai giờ. Cột ngày vẫn thẳng với tên ngày (test đo ở cả hai dạng). Cột bên của lịch ngày là `print:overflow-clip`.
+- Lịch tháng đi cùng tiêu đề của nó, một tuần không bị chia đôi giữa hai tờ. Trên giấy ngang lưới tháng chia được giữa hai tuần, vì cả tháng cao hơn tờ giấy.
+- Khung không có chiều cao cố định (dạng danh sách, tháng) thì tự mở, chia được sang nhiều tờ: ngay trước khi in, lịch ghi `data-print-fit="true"` nếu không giấu gì.

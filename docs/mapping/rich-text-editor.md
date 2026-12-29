@@ -31,3 +31,9 @@ So ảnh 4 biến thể: khớp. Ô chọn cỡ chữ của Figma gộp vào ô 
 
 - Nhãn, gợi ý, lỗi của Field thuộc về ô soạn; nút trên thanh công cụ giữ tên riêng. Bấm nhãn đưa con trỏ vào ô soạn. `required` coi ô chỉ có dòng trống là chưa điền.
 - Khoá: khung mờ một lần, thanh công cụ rời khỏi thứ tự Tab, nội dung vẫn đọc được.
+
+## Chính sách bảo mật, con trỏ trước ảnh (29/12/2026, Claude tự duyệt theo A13)
+
+- Tiptap chèn một thẻ `style` lúc chạy, CSP chặt sẽ chặn: dấu cách gõ liền nhau bị gộp, con trỏ đứng giữa hai khối không hiện. Nay `injectCSS: false`, CSS đó nằm trong class của ô soạn (hằng `EDITOR_BASE`). So 81 phần tử của trang docs với bản cũ: kiểu tính ra giống hệt.
+- Con trỏ đứng trước ảnh, đường kẻ (gap cursor) lấy màu chữ. Bản gốc của Tiptap luôn đen, không thấy ở giao diện tối. Chỉ nhấp nháy khi người dùng không tắt chuyển động.
+- Con trỏ đó không còn đẩy khối đầu bài xuống: bản gốc làm mất quy tắc bỏ lề trên của khối đầu (ảnh nhích 8 px).

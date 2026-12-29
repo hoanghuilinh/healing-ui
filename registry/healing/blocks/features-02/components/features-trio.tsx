@@ -91,7 +91,7 @@ export function FeaturesTrio({
           {features.map((feature) => (
             <li
               key={feature.title}
-              className="flex flex-col items-center gap-2xl"
+              className="flex flex-col items-center gap-2xl print:break-inside-avoid"
             >
               <FeaturedIcon size="md" {...icon} className="tablet:hidden">
                 {feature.icon}

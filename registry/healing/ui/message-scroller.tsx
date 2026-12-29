@@ -5,6 +5,7 @@ import ArrowDownIcon from "@healing-icons/react/outline/arrow-down"
 
 import { useLabels } from "@/registry/healing/lib/labels"
 import { smoothScroll } from "@/registry/healing/lib/media-query"
+import { usePrintScroll } from "@/registry/healing/lib/print-scroll"
 import {
   spotAt,
   topOfSpot,
@@ -789,7 +790,7 @@ function MessageScroller({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="message-scroller"
       className={cn(
-        "group/message-scroller relative flex size-full min-h-0 flex-col overflow-hidden",
+        "group/message-scroller relative flex print-frame size-full min-h-0 flex-col overflow-hidden print:overflow-clip",
         // Trang chứa khung không lấy một dòng tin làm mốc giữ chỗ: dòng đó đổi cao hay khung cuộn đi thì Chrome đẩy cả trang theo vài trăm px.
         // Vùng cuộn bên trong vẫn tự giữ chỗ đọc của nó.
         "[overflow-anchor:none]",
@@ -828,6 +829,7 @@ function MessageScrollerViewport({
     () => scroller.setView(own.current!, spacer.current!),
     [scroller]
   )
+  usePrintScroll(own)
   return (
     <div
       ref={own}
@@ -837,7 +839,7 @@ function MessageScrollerViewport({
       aria-label={ariaLabel ?? labels.viewport}
       tabIndex={0}
       className={cn(
-        "relative isolate size-full min-h-0 min-w-0 [scrollbar-gutter:stable] overflow-y-auto overscroll-contain rounded-[inherit] outline-none",
+        "relative isolate print-frame-body size-full min-h-0 min-w-0 [scrollbar-gutter:stable] overflow-y-auto overscroll-contain rounded-[inherit] outline-none",
         // Vòng focus vẽ phía trong vì khung ngoài cắt phần tràn ra. Danh sách tin nằm lớp dưới (-z-1) nên không che vòng này.
         "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--color-focus-ring) focus-visible:outline-solid",
         // Đang ở cuối thì component tự giữ vị trí; để trình duyệt giữ thêm thì mỗi dòng mới giật một khung hình.
@@ -898,7 +900,7 @@ function MessageScrollerContent({
       aria-live="polite"
       aria-relevant="additions"
       className={cn(
-        "relative -z-1 flex h-max min-h-full shrink-0 flex-col gap-5xl",
+        "relative -z-1 print-frame-body flex h-max min-h-full shrink-0 flex-col gap-5xl",
         // Trước khi trang chạy, khung là flex: danh sách canh giữa bằng mx-auto vẫn rộng như lúc sau.
         "in-data-[opening=end]:w-full",
         className
@@ -1000,7 +1002,7 @@ function MessageScrollerButton({
     onClick: () =>
       direction === "end" ? scroller.scrollToEnd() : scroller.scrollToStart(),
     className: cn(
-      "absolute left-1/2 z-10 -translate-x-1/2 rounded-full shadow-md transition-[translate,scale,opacity] duration-200 motion-reduce:transition-none",
+      "absolute left-1/2 z-10 -translate-x-1/2 rounded-full shadow-md transition-[translate,scale,opacity] duration-200 motion-reduce:transition-none print:hidden",
       direction === "end" ? "bottom-2xl" : "top-2xl",
       active
         ? "translate-y-0 scale-100 opacity-100"

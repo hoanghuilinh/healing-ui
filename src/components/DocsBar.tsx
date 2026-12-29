@@ -67,7 +67,7 @@ export function DocsBar() {
     <div
       ref={bar}
       data-docs-bar=""
-      className="sticky top-0 z-40 -mx-(--container-padding) flex min-h-12 items-center justify-between border-b border-secondary bg-primary px-(--container-padding) desktop:hidden noscript:hidden"
+      className="sticky top-0 z-40 -mx-(--container-padding) flex min-h-12 items-center justify-between border-b border-secondary bg-primary px-(--container-padding) desktop:hidden print:hidden noscript:hidden"
     >
       <Button
         ref={menuButton}

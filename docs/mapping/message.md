@@ -63,3 +63,7 @@ Nguồn: `apps/v4/registry/bases/base/ui` của shadcn (không đổi từ 25/11
 - Khác shadcn: shadcn để tin theo chiều của trang. Lý do: trong một cuộc trò chuyện mỗi người viết một thứ tiếng, Apple khuyên canh đoạn văn theo ngôn ngữ của nó, không theo giao diện; GitHub đặt `dir="auto"` ở từng đoạn Markdown.
 - Chỉ chữ truyền thẳng được bọc. Phần tử của nơi dùng (đoạn Markdown) thì nơi dùng tự đặt, cách làm ở `/docs/rtl#own`.
 - Tin không có chữ cái nào ("+84 912…") thì đọc từ trái sang phải và đứng ở bên trái khung.
+
+## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
+
+- Ảnh, video trong tin là một khối; chữ của bong bóng dài thì chia được. Quy tắc chung: ui-rules B27.

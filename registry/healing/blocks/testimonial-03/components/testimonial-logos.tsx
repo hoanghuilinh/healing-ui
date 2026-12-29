@@ -78,7 +78,7 @@ export function TestimonialLogos({
       {...props}
     >
       <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-6xl px-2xl tablet:px-3xl desktop:gap-7xl">
-        <figure className="flex flex-col items-center gap-5xl text-center">
+        <figure className="flex flex-col items-center gap-5xl text-center print:break-inside-avoid">
           <blockquote
             className={cn(
               "text-display-md font-medium desktop:text-display-lg",

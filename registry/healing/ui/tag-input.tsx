@@ -274,8 +274,8 @@ function TagInput({
         }
       }}
       className={cn(
-        "flex w-full cursor-text rounded-md bg-primary shadow-xs",
-        multi ? "resize-y items-start gap-md overflow-auto" : "flex-wrap items-center",
+        "flex w-full cursor-text rounded-md bg-primary shadow-xs print:break-inside-avoid",
+        multi ? "resize-y items-start gap-md overflow-auto print:h-auto! print:overflow-visible" : "flex-wrap items-center",
         "inset-ring inset-ring-(--color-border-control) transition-[box-shadow] duration-100 motion-reduce:transition-none",
         "hover:inset-ring-(--color-border-control-hover)",
         "has-[input:focus]:inset-ring-2 has-[input:focus]:inset-ring-(--color-border-brand) has-[input:focus]:shadow-focus-ring-shadow-xs",

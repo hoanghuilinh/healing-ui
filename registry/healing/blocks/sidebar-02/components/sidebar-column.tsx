@@ -134,7 +134,7 @@ export function SidebarColumn({
   return (
     <div
       className={cn(
-        "sticky top-0 hidden max-h-svh shrink-0 self-stretch overflow-hidden duration-200 ease-out motion-reduce:transition-none",
+        "sticky top-0 hidden max-h-svh shrink-0 self-stretch overflow-hidden duration-200 ease-out motion-reduce:transition-none print:hidden",
         drawerBelow === "desktop" ? "desktop:flex" : "tablet:flex",
         // Mở ra là bấm, focus được ngay; đóng thì trượt hết mới ẩn.
         openTitle

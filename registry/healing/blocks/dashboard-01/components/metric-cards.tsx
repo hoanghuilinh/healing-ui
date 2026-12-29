@@ -31,7 +31,7 @@ export function MetricCards({
         className="grid grid-cols-2 gap-lg @md:gap-3xl @4xl:grid-cols-4"
       >
         {metrics.map((m) => (
-          <li key={m.label}>
+          <li key={m.label} className="print:break-inside-avoid">
             <MetricCard
               name={m.label}
               className="@max-md:rounded-lg @max-md:[--card-pad:12px]"

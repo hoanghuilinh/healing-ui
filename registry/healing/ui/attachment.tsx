@@ -175,7 +175,7 @@ function Attachment({
       data-type={type}
       data-status={status}
       className={cn(
-        "relative",
+        "relative print:break-inside-avoid",
         tile
           ? "size-14 shrink-0"
           : [

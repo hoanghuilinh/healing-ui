@@ -1,6 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 
 import { ready } from "./hydrated"
+import { inFullView } from "./full-view"
 
 // Message scroller, những tình huống khó, trên trang /review/message-scroller: khung cao 400 px, hàng rN chẵn là câu hỏi.
 
@@ -868,7 +869,7 @@ test("ô soạn cao lên: đang thấy đoạn cuối thì vẫn thấy, đang �
     .poll(() => view(frame).evaluate((el) => el.clientHeight))
     .toBe(238)
   await expect(frame.locator("[data-edges]")).toHaveText("false true")
-  await expect(frame.getByText("r121 dòng 10")).toBeInViewport({ ratio: 1 })
+  await inFullView(frame.getByText("r121 dòng 10"))
   await scrollTo(frame, 300)
   const id = await firstSeen(frame)
   expect(await film(frame, id, "Đổi chiều cao")).toHaveLength(1)
@@ -963,7 +964,7 @@ for (const [native, early] of [
       await expect(frame.locator("[data-edges]")).toHaveText("false true")
       if (name === "không đi theo") continue
       await press(frame, "Nhận tin")
-      await expect(frame.getByText("r120 dòng 3")).toBeInViewport({ ratio: 1 })
+      await inFullView(frame.getByText("r120 dòng 3"))
     }
   })
 }
@@ -982,7 +983,7 @@ test("nội dung ngắn lại đúng lúc người đọc kéo tới cuối: ở
   await expect(frame.locator("[data-edges]")).toHaveText("false true")
   expect(await left(frame)).toBeLessThanOrEqual(1)
   await press(frame, "Nhận tin")
-  await expect(frame.getByText("r120 dòng 3")).toBeInViewport({ ratio: 1 })
+  await inFullView(frame.getByText("r120 dòng 3"))
 })
 
 test("nơi dùng tự cuộn tới cuối đúng lúc nội dung dài ra: không bị đưa về chỗ cũ", async ({
@@ -1019,7 +1020,7 @@ test("bôi đen chữ ở cuối rồi nội dung ngắn lại: vẫn không b�
   // Tự về cuối thì đi theo lại.
   await scrollTo(frame, 99_999)
   await hit(frame, "Thêm dòng")
-  await expect(frame.getByText("r119 dòng 6")).toBeInViewport({ ratio: 1 })
+  await inFullView(frame.getByText("r119 dòng 6"))
 })
 
 /** Một đoạn văn dài, chữ nào cũng có số riêng để biết chữ nào đang nằm ở mép trên. tag: mỗi chữ một thẻ. */
@@ -1356,7 +1357,7 @@ test("chữ của câu trả lời đang đọc bị rút ngắn tại chỗ (tr
   await press(frame, "Về cuối")
   await expect(frame.locator("[data-edges]")).toHaveText("false true")
   await press(frame, "Nhận tin")
-  await expect(frame.getByText("r120 dòng 3")).toBeInViewport({ ratio: 1 })
+  await inFullView(frame.getByText("r120 dòng 3"))
   expect(errors).toEqual([])
 })
 
@@ -1465,13 +1466,17 @@ for (const early of [false, true])
   }) => {
     const frame = await open(page)
     await oldSafari(page)
-    await readInside(frame, ANSWERS["chữ trơn"], 0.9)
-    for (const [name, width, end] of [
-      ["Về đầu", 760, "true false"],
-      ["Về cuối", 340, "false true"],
-    ] as const) {
+    /** Bấm nút cho khung chạy, đổi bề rộng giữa đường. Trả về số khung mà chỗ cuộn vừa dời. */
+    const cutIn = async (name: "Về đầu" | "Về cuối", width: number) => {
+      await readInside(frame, ANSWERS["chữ trơn"], 0.9)
+      if (name === "Về cuối") {
+        await view(frame).evaluate((el) => {
+          el.parentElement!.parentElement!.style.width = "760px"
+        })
+        await scrollTo(frame, 0)
+      }
       await hit(frame, name)
-      const moved = await view(frame).evaluate(
+      return view(frame).evaluate(
         async (el, { width, early }) => {
           const { gap } = window as unknown as Reader
           // Vừa chạy được một đoạn. Đếm vài khung hình thì máy chậm đã tới nơi rồi.
@@ -1484,12 +1489,18 @@ for (const early of [false, true])
           const [top, before] = [el.scrollTop, gap()]
           el.parentElement!.parentElement!.style.width = `${width}px`
           el.scrollTop += gap() - before
-          return (el.scrollTop - top) / el.clientHeight
+          return Math.abs(el.scrollTop - top) / el.clientHeight
         },
         { width, early }
       )
-      // Dời xa hơn một phần tư khung thì mới giống bị chen ngang.
-      expect(Math.abs(moved), name).toBeGreaterThan(0.3)
+    }
+    for (const [name, width, end] of [
+      ["Về đầu", 760, "true false"],
+      ["Về cuối", 340, "false true"],
+    ] as const) {
+      // Dời xa hơn một phần tư khung thì mới giống bị chen ngang. Máy vừa đứng hình thì khung đã gần tới nơi, dời ít: làm lại.
+      for (let tries = 0; (await cutIn(name, width)) <= 0.3; tries++)
+        expect(tries, `${name}: lần nào cũng lỡ nhịp`).toBeLessThan(20)
       await expect(frame.locator("[data-edges]"), name).toHaveText(end)
     }
   })
@@ -1544,7 +1555,7 @@ test("khung bị ẩn rồi hiện lại (tab, trang giữ sẵn): đúng chỗ 
   await expect(frame.locator("[data-row=r120]")).toBeAttached()
   await press(frame, "Ẩn hiện")
   await expect.poll(() => left(frame)).toBeLessThanOrEqual(1)
-  await expect(frame.getByText("r120 dòng 3")).toBeInViewport({ ratio: 1 })
+  await inFullView(frame.getByText("r120 dòng 3"))
   await scrollTo(frame, 300)
   const id = await firstSeen(frame)
   const top = await rowTop(frame, id)

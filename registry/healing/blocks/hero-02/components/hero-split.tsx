@@ -74,7 +74,7 @@ function EmailCapture({ arrow = false }: { arrow?: boolean }) {
   return (
     <div className="flex flex-col gap-md">
       <form
-        className="relative flex w-full flex-col gap-2xl tablet:max-w-[448px] tablet:flex-row tablet:items-start"
+        className="relative flex w-full flex-col gap-2xl tablet:max-w-[448px] tablet:flex-row tablet:items-start print:break-inside-avoid"
         onSubmit={(event) => {
           event.preventDefault()
           setDone(true)
@@ -206,7 +206,7 @@ function BackgroundPattern({ kind }: { kind: "grid" | "dots" }) {
     <div
       aria-hidden
       className={cn(
-        "pointer-events-none absolute inset-x-0 top-0 h-[1440px] [mask-image:radial-gradient(ellipse_52%_100%_at_50%_0%,black,transparent_95%)]",
+        "pointer-events-none absolute inset-x-0 top-0 h-[1440px] [mask-image:radial-gradient(ellipse_52%_100%_at_50%_0%,black,transparent_95%)] print:max-h-full",
         kind === "grid"
           ? "bg-[linear-gradient(to_right,var(--color-border-secondary)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-border-secondary)_1px,transparent_1px)] bg-size-[96px_96px] bg-position-[calc(50%+48px)_0]"
           : "bg-[radial-gradient(var(--color-utility-neutral-300)_1.25px,transparent_1.75px)] bg-size-[23px_23px] bg-top"
@@ -234,7 +234,7 @@ export function HeroSplit({
       >
         <div className="mx-auto flex max-w-[1440px] flex-col gap-8xl py-8xl desktop:grid desktop:grid-cols-2 desktop:gap-0 desktop:py-0">
           <div className="relative z-10 flex desktop:items-center desktop:justify-end desktop:py-10xl">
-            <div className="w-full px-2xl tablet:px-3xl desktop:max-w-[576px]">
+            <div className="w-full px-2xl tablet:px-3xl desktop:max-w-[576px] print:break-inside-avoid">
               <div className="flex flex-col gap-5xl desktop:gap-7xl desktop:pe-5xl">
                 <div className="flex flex-col gap-2xl desktop:gap-4xl">
                   <div className="flex flex-col items-start gap-2xl">
@@ -279,7 +279,7 @@ export function HeroSplit({
               aria-hidden="true"
               className="h-[281px] w-full bg-tertiary desktop:absolute desktop:inset-y-0 desktop:-start-[40px] desktop:end-0 desktop:h-auto desktop:w-auto desktop:[clip-path:polygon(80px_0,100%_0,100%_100%,0_100%)] desktop:rtl:[clip-path:polygon(calc(100%-80px)_0,0_0,0_100%,100%_100%)]"
             />
-            <div className="hidden desktop:block desktop:min-h-[720px]" />
+            <div className="hidden desktop:block desktop:min-h-[720px] desktop:print:min-h-[560px]" />
           </div>
         </div>
       </section>
@@ -341,7 +341,7 @@ export function HeroSplit({
           <div
             aria-hidden="true"
             className={cn(
-              "w-full bg-tertiary desktop:h-[640px]",
+              "w-full bg-tertiary desktop:h-[640px] desktop:print:h-[560px]",
               wideImage ? "h-[280px]" : "h-[240px]",
               type === "split-image-03" &&
                 "rounded-ss-[64px] desktop:rounded-ss-[160px]",

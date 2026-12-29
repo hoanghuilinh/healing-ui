@@ -150,7 +150,7 @@ function SidebarProvider({
       <div
         data-slot="sidebar-wrapper"
         style={vars}
-        className={cn("group/sidebar-wrapper flex min-h-svh w-full", className)}
+        className={cn("group/sidebar-wrapper flex min-h-svh w-full print:min-h-0", className)}
         {...props}
       >
         {children}
@@ -241,7 +241,7 @@ function Sidebar({
           showCloseButton={false}
           style={{ "--sidebar-width": mobileWidth } as React.CSSProperties}
           // Nút X nằm ngoài khung, trên lớp phủ (Figma breakpoint mobile, open): khung không cắt, phần cuộn ở thẻ nav.
-          className={cn("w-(--sidebar-width) max-w-[85vw] overflow-visible", SURFACE_BG[surface])}
+          className={cn("w-(--sidebar-width) max-w-[85vw] overflow-visible print:hidden", SURFACE_BG[surface])}
         >
           <DrawerTitle className="sr-only">{ariaLabel}</DrawerTitle>
           <nav
@@ -740,7 +740,8 @@ function SidebarTrigger({ className, icon, accessibleLabel, onClick, ...props }:
 
 /** Phần nội dung cạnh thanh bên. */
 function SidebarInset({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="sidebar-inset" className={cn("flex min-w-0 flex-1 flex-col", className)} {...props} />
+  // print:block: khung cột nằm trong khung cột thì Chrome tính thiếu đầu bảng lặp lại ở mỗi tờ giấy, chân thẻ cuối trang bị cắt.
+  return <div data-slot="sidebar-inset" className={cn("flex min-w-0 flex-1 flex-col print:block", className)} {...props} />
 }
 
 export {

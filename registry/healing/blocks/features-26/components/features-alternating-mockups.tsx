@@ -65,13 +65,13 @@ const ROWS: Row[] = [
 function MobileMockup({ kind }: { kind: Row["mockup"] }) {
   if (kind === "screen") {
     return (
-      <div className="-mx-2xl flex justify-center bg-tertiary py-4xl tablet:-mx-3xl desktop:hidden">
+      <div className="-mx-2xl flex justify-center bg-tertiary py-4xl tablet:-mx-3xl desktop:hidden print:break-inside-avoid">
         <ScreenMockup className="w-[342px] [--mockup-scale:0.28125]" />
       </div>
     )
   }
   return (
-    <div className="-mx-2xl flex h-[360px] justify-center overflow-hidden bg-tertiary pt-4xl tablet:-mx-3xl desktop:hidden">
+    <div className="-mx-2xl flex h-[360px] justify-center overflow-hidden bg-tertiary pt-4xl tablet:-mx-3xl desktop:hidden print:break-inside-avoid print:contain-size">
       <IphoneMockup className="w-[284px] shrink-0 self-start desktop:w-[284px]">
         <MockupDashboard />
       </IphoneMockup>
@@ -139,7 +139,7 @@ export function FeaturesAlternatingMockups({
       )}
       {...props}
     >
-      <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-7xl px-2xl tablet:px-3xl desktop:gap-10xl">
+      <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-7xl px-2xl tablet:px-3xl desktop:gap-10xl print:block print:space-y-7xl">
         <div className="mx-auto flex max-w-[768px] flex-col gap-2xl text-center tablet:gap-3xl">
           <div className="flex flex-col gap-xl">
             <p className="text-sm font-semibold text-brand-secondary tablet:text-md">
@@ -187,7 +187,7 @@ export function FeaturesAlternatingMockups({
             <div
               aria-hidden="true"
               className={cn(
-                "desktop:relative desktop:h-[512px]",
+                "desktop:relative desktop:h-[512px] print:break-inside-avoid",
                 i % 2 === 1 && "desktop:order-first"
               )}
             >

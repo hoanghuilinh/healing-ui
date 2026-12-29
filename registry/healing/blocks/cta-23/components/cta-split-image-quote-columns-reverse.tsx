@@ -37,7 +37,10 @@ export function CtaSplitImageQuoteColumnsReverse({
   return (
     <section
       data-slot="cta-split-image-quote-columns-reverse"
-      className={cn("bg-primary py-8xl tablet:py-10xl", className)}
+      className={cn(
+        "bg-primary py-8xl tablet:py-10xl desktop:print:py-7xl",
+        className
+      )}
       {...props}
     >
       <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-7xl px-2xl tablet:px-3xl desktop:flex-row-reverse desktop:items-center desktop:gap-8xl">
@@ -57,7 +60,7 @@ export function CtaSplitImageQuoteColumnsReverse({
         </div>
         <QuoteImage
           variant="flush"
-          className="desktop:min-h-[720px] desktop:w-[588px] desktop:min-w-0"
+          className="desktop:min-h-[720px] desktop:w-[588px] desktop:min-w-0 desktop:print:min-h-[560px]"
         />
       </div>
     </section>

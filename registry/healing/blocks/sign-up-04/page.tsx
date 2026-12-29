@@ -8,7 +8,7 @@ import { Link } from "@/registry/healing/ui/link"
 // logomark trên tiêu đề, dòng Log in cuối như sign-up-01.
 export default function Page() {
   return (
-    <div className="flex min-h-svh flex-col items-center bg-primary pb-7xl">
+    <div className="flex min-h-svh flex-col items-center bg-primary pb-7xl print:min-h-0">
       <header className="hidden h-[72px] w-full max-w-[1280px] items-center justify-between gap-4xl px-3xl tablet:flex">
         <a
           href="#home"

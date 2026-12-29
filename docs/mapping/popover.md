@@ -33,3 +33,7 @@ Rộng 320, padding spacing-xl 12, các phần cách spacing-lg 10, bo radius-xl
 | `showHeader`, `showClose` | có hay không `PopoverHeader`, `PopoverClose` |
 | `showContent`, slot `content` | children |
 | `showFooter`, slot `actions` | `PopoverFooter` |
+
+## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
+
+Khung nổi đang mở thì không in: class `print:hidden` đặt ở phần định vị (Positioner), nên class của nơi dùng trên khung không bật lại được. Trước đó khung đứng sai chỗ, che mất chữ của trang (bản in dàn trang lại, khung giữ toạ độ của màn hình). shadcn không có quy tắc nào cho bản in.

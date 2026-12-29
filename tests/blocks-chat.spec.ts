@@ -3,7 +3,7 @@ import { expect, test, type Page } from "@playwright/test"
 
 import { allowCopy, pasted } from "./clipboard"
 import { ready } from "./hydrated"
-import { settled } from "./settled"
+import { clickItem, settled } from "./settled"
 
 // Block trò chuyện dựng từ các set Message call (18388:4079), Message media grid (18388:4099), Message action (9206:602532),
 // Conversation item (18390:4738), Assistant welcome (18369:1971).
@@ -204,7 +204,7 @@ test("chat-01: nhắn cho người mới từ danh bạ, focus vào ô soạn", 
   await open(page, "chat-01")
   await page.getByRole("button", { name: "New message" }).click()
   await expectNoViolations(page)
-  await page.getByRole("menuitem", { name: "Ava Wright" }).click()
+  await clickItem(page.getByRole("menuitem", { name: "Ava Wright" }))
   await expect(
     page.getByRole("heading", { name: "Say hello to Ava Wright" })
   ).toBeVisible()
@@ -263,6 +263,7 @@ test("chat-02: mở sẵn không lấy focus, bấm câu gợi ý là gửi, b�
   // Khung nổi đứng yên theo màn hình khi trang cuộn.
   await expect(chat.locator("..")).toHaveCSS("position", "fixed")
 
+  await settled(chat)
   await chat.getByRole("button", { name: "Where is my order?" }).click()
   await expect(
     chat.getByRole("group", { name: "Suggested questions" })
@@ -288,6 +289,7 @@ test("chat-02: có trả lời lúc khung đang đóng thì nút báo số tin m
   await composer.press("Enter")
   await expect(composer).toHaveValue("")
   await expect(composer).toBeFocused()
+  await settled(chat)
   await chat.getByRole("button", { name: "Close support chat" }).click()
   await expect(chat).toHaveCount(0)
 
@@ -321,7 +323,7 @@ test("chat-03: trích tin, chèn câu trả lời mẫu, đổi người gửi, 
   await page.getByRole("button", { name: "Shortcuts" }).click()
   await settled(page.getByRole("menu"))
   await expectNoViolations(page)
-  await page.getByRole("menuitem", { name: /^Invoice corrected/ }).click()
+  await clickItem(page.getByRole("menuitem", { name: /^Invoice corrected/ }))
   await expect(composer).toBeFocused()
   await page.keyboard.type(" Anything else?")
   const text =
@@ -329,7 +331,7 @@ test("chat-03: trích tin, chèn câu trả lời mẫu, đổi người gửi, 
   await expect(composer).toHaveValue(text)
 
   await page.getByRole("button", { name: "Reply as Lana Steiner" }).click()
-  await page.getByRole("menuitemradio", { name: "Support team" }).click()
+  await clickItem(page.getByRole("menuitemradio", { name: "Support team" }))
   await expect(
     page.getByRole("button", { name: "Reply as Support team" })
   ).toBeFocused()
@@ -549,6 +551,7 @@ test.describe("màn cảm ứng", () => {
     await expect(drawer).toBeVisible()
     await expect(drawer.getByRole("textbox")).not.toBeFocused()
     await expectNoViolations(page)
+    await settled(drawer)
     await drawer.getByRole("button", { name: "Draft a team update" }).tap()
     await expect(
       drawer.getByRole("article", { name: "Assistant said" })

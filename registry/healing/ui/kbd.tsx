@@ -15,7 +15,7 @@ import { cn } from "@/registry/healing/lib/utils"
 
 const kbdVariants = cva(
   [
-    "inline-flex shrink-0 items-center justify-center gap-xxs rounded-xs font-sans font-medium whitespace-nowrap",
+    "inline-flex shrink-0 items-center justify-center gap-xxs rounded-xs font-sans font-medium whitespace-nowrap print:break-inside-avoid",
     "text-quaternary inset-ring inset-ring-(--color-border-secondary) pointer-events-none select-none",
   ],
   {

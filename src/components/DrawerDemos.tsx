@@ -116,7 +116,7 @@ export function DrawerHeaderExtrasDemo() {
 export function DrawerPanelDemo() {
   const [open, setOpen] = React.useState(true)
   return (
-    <div className="flex h-[420px] w-full overflow-hidden rounded-xl border border-secondary">
+    <div className="print-frame flex h-[420px] w-full overflow-hidden rounded-xl border border-secondary">
       <div className={cn("flex min-w-0 flex-1 flex-col items-start gap-md p-2xl text-secondary", open && "max-tablet:hidden")}>
         Nội dung trang.
         {open ? null : (

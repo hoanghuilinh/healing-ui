@@ -248,7 +248,7 @@ function Metric({
       data-slot="metric"
       data-size={size}
       className={cn(
-        "flex min-w-0",
+        "flex min-w-0 print:break-inside-avoid",
         row ? "flex-row items-start" : "flex-col",
         ROOT_GAP[size],
         className

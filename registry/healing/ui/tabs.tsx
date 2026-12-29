@@ -519,7 +519,8 @@ function TabsContent({ className, ...props }: Omit<TabsPrimitive.Panel.Props, "c
       className={cn(
         "flex-1 rounded-md outline-none focus-visible:shadow-focus-ring",
         // Tab dọc có nhãn dài: nội dung vẫn giữ được một phần ba khung.
-        vertical ? "min-w-1/3" : "min-w-0",
+        // print:basis-auto: phần cao theo phần trăm trong cột thì Chrome không cho khung ngoài cao thêm khi vắt qua hai tờ, đoạn sau đè lên.
+        vertical ? "min-w-1/3" : "min-w-0 print:basis-auto",
         className
       )}
       {...props}

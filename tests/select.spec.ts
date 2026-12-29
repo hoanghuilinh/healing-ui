@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test"
 
 import { background, token } from "./colors"
 import { ready } from "./hydrated"
+import { clickItem } from "./settled"
 
 // Hành vi Select: tên từ FieldLabel, mở bằng phím, chọn bằng Enter, Esc trả focus, menu dưới ô cách 4 rộng bằng ô,
 // cỡ ô 32 đến 44, lỗi theo Field, chỉ đọc không đổi được. Số đo: docs/mapping/select.md.
@@ -62,7 +63,7 @@ test("select: Field lỗi thì aria-invalid và hiện icon; chỉ đọc mở x
   await expect(invalid.locator("[data-slot=select-error-icon]")).toBeVisible()
   const ro = page.getByRole("combobox", { name: "Chỉ đọc" })
   await ro.click()
-  await page.getByRole("option", { name: "Chuối" }).click()
+  await clickItem(page.getByRole("option", { name: "Chuối" }))
   await expect(ro).toHaveText("Táo")
 })
 
@@ -73,7 +74,7 @@ test("select variant inline, compact: cỡ theo Figma, mở chọn", async ({ pa
   expect((await inline.boundingBox())!.height).toBe(20)
   expect(await inline.evaluate((el) => getComputedStyle(el).boxShadow)).toBe("none")
   await inline.click()
-  await page.getByRole("option", { name: "Phổ biến" }).click()
+  await clickItem(page.getByRole("option", { name: "Phổ biến" }))
   await expect(page.getByRole("combobox", { name: "Sắp xếp theo: Phổ biến" })).toBeVisible()
 
   for (const [size, w, h] of [["xs", 54, 32], ["sm", 60, 36], ["md", 64, 40]] as const) {
@@ -84,7 +85,7 @@ test("select variant inline, compact: cỡ theo Figma, mở chọn", async ({ pa
   const lang = page.getByRole("combobox", { name: "Ngôn ngữ (md)" })
   await expect(lang).toContainText("Tiếng Việt")
   await lang.click()
-  await page.getByRole("option", { name: "English" }).click()
+  await clickItem(page.getByRole("option", { name: "English" }))
   await expect(lang).toContainText("English")
 })
 

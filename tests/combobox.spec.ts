@@ -1,8 +1,9 @@
 import { expect, test, type Locator } from "@playwright/test"
 
 import { background, token } from "./colors"
+import { fillIn } from "./fill-in"
 import { hydrated, ready } from "./hydrated"
-import { settled } from "./settled"
+import { clickItem, settled } from "./settled"
 
 // Combobox (docs/mapping/combobox.md): cỡ ô theo Figma, gõ để lọc, chọn bằng phím, menu cách 6 px rộng bằng ô,
 // chọn nhiều có chip xoá bằng nút X và Backspace.
@@ -45,7 +46,7 @@ test("combobox: cỡ ô, lọc, chọn bằng phím, menu dưới ô", async ({ 
   await input.press("Enter")
   await expect(input).toHaveValue("Đà Nẵng")
 
-  await input.fill("zzz")
+  await fillIn(input, "zzz")
   await expect(page.getByText("Không có thành phố khớp.").last()).toBeVisible()
   await input.press("Escape")
 })
@@ -62,7 +63,7 @@ test("combobox: chọn nhiều, chip có tên nút X, Backspace", async ({ page 
 
   const input = sec.getByRole("combobox", { name: "Người nhận" })
   await input.fill("Lê")
-  await page.getByRole("option", { name: "Lê An" }).click()
+  await clickItem(page.getByRole("option", { name: "Lê An" }))
   // Avatar 2xs (16 px) chỉ hiện chữ đầu của "NL", "LA".
   await expect(chips).toHaveText(["NNguyễn Lan", "LLê An"])
   await expect(input).toHaveAttribute("aria-expanded", "false")
@@ -78,7 +79,7 @@ test("combobox: chọn nhiều, chip xuống dòng thì icon vẫn đứng giữ
   const input = sec.getByRole("combobox", { name: "Người nhận" })
   for (const name of ["Lê An", "Phạm Hoa"]) {
     await input.fill(name)
-    await page.getByRole("option", { name }).click()
+    await clickItem(page.getByRole("option", { name }))
   }
   const box = async (el: Locator) => (await el.boundingBox())!
   const first = await box(chips.first())
@@ -110,7 +111,7 @@ test("combobox: chọn nhiều, Escape giữ lựa chọn, xoá chữ khi đóng
   await expect(page.locator("body")).toHaveAttribute("data-esc", String(before + 1))
   await expect(chips).toHaveCount(2)
 
-  await input.fill("Lê")
+  await fillIn(input, "Lê")
   await expect(input).toHaveAttribute("aria-expanded", "true")
   await input.press("Escape")
   await expect(input).toHaveAttribute("aria-expanded", "false")
@@ -127,11 +128,11 @@ test("combobox trong Dialog: chọn được, Escape đi từng bước rồi m�
   const input = dialog.getByRole("combobox", { name: "Chia sẻ với" })
   await expect(chips).toHaveCount(2)
   await input.fill("Lê")
-  await page.getByRole("option", { name: "Lê An" }).click()
+  await clickItem(page.getByRole("option", { name: "Lê An" }))
   await expect(chips).toHaveCount(3)
   await expect(input).toHaveAttribute("aria-expanded", "false")
 
-  await input.fill("Ph")
+  await fillIn(input, "Ph")
   await expect(input).toHaveAttribute("aria-expanded", "true")
   await input.press("Escape")
   await expect(input).toHaveAttribute("aria-expanded", "false")
@@ -173,6 +174,7 @@ test("combobox trigger: Áp dụng mới đổi, Huỷ và Esc bỏ nháp, chọ
   const dialog = page.getByRole("dialog", { name: "Quốc gia" })
   await trigger.press("Enter")
   await expect(dialog.getByRole("option", { name: "Việt Nam" })).toHaveAttribute("aria-selected", "true")
+  await settled(dialog)
   await dialog.getByRole("option", { name: "Singapore" }).click()
   await dialog.getByRole("option", { name: "Việt Nam" }).click()
   await expect(dialog).toBeVisible()
@@ -183,12 +185,14 @@ test("combobox trigger: Áp dụng mới đổi, Huỷ và Esc bỏ nháp, chọ
   await expect(trigger).toHaveText("Việt Nam+2, Nhật Bản, Hàn Quốc")
 
   await trigger.press("ArrowDown")
+  await settled(dialog)
   await dialog.getByRole("option", { name: "Việt Nam" }).click()
   await page.keyboard.press("Escape")
   await expect(dialog).toBeHidden()
   await expect(trigger).toHaveText("Việt Nam+2, Nhật Bản, Hàn Quốc")
 
   await trigger.click()
+  await settled(dialog)
   await dialog.getByRole("option", { name: "Việt Nam" }).click()
   await dialog.getByRole("option", { name: "Hàn Quốc" }).click()
   await dialog.getByRole("button", { name: "Áp dụng" }).click()
@@ -203,6 +207,7 @@ test("combobox trigger: phím mũi tên có viền focus, chuột thì không; k
   const dialog = page.getByRole("dialog", { name: "Quốc gia" })
   const search = dialog.getByPlaceholder("Tìm quốc gia")
   const list = dialog.getByRole("listbox")
+  await settled(dialog)
   await dialog.getByRole("option", { name: "Singapore" }).hover()
   await expect(list).not.toHaveAttribute("data-keyboard")
   await search.press("ArrowDown")
@@ -235,6 +240,7 @@ test("combobox trigger: chọn một thì đóng ngay; render Button giữ hình
   await add.click()
   const stops = page.getByRole("dialog", { name: "Thêm điểm dừng" })
   await expect(stops.getByRole("combobox", { name: "Tìm thành phố" })).toBeFocused()
+  await settled(stops)
   await stops.getByRole("option", { name: "Huế" }).click()
   await expect(add).toHaveText("Huế")
 })
@@ -255,7 +261,7 @@ test("combobox chọn một: Escape giữ giá trị và đóng được Dialog;
 
   // Đang gõ dở: Escape đóng danh sách, trả lại giá trị cũ; lần sau mới đóng hộp thoại.
   await open.click()
-  await input.fill("Trang")
+  await fillIn(input, "Trang")
   await expect(input).toHaveAttribute("aria-expanded", "true")
   await input.press("Escape")
   await expect(input).toHaveAttribute("aria-expanded", "false")
@@ -267,7 +273,7 @@ test("combobox chọn một: Escape giữ giá trị và đóng được Dialog;
   // Ngoài hộp thoại: giá trị còn sau nhiều lần Escape, xoá hết chữ thì bỏ chọn.
   const city = section(page, "basic").getByRole("combobox", { name: "Thành phố" })
   await city.fill("Hu")
-  await page.getByRole("option", { name: "Huế" }).click()
+  await clickItem(page.getByRole("option", { name: "Huế" }))
   await expect(city).toHaveAttribute("aria-expanded", "false")
   await city.press("Escape")
   await city.press("Escape")

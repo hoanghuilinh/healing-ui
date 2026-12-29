@@ -78,6 +78,9 @@ function ChartContainer({
             "[&_.recharts-surface]:[direction:ltr] [&_text]:[unicode-bidi:plaintext]",
             // Trước khi đo được khung, Recharts vẽ theo initialDimension: thu hình cho vừa, trang hẹp không cuộn ngang.
             "[&_.recharts-wrapper]:max-w-[100cqw]",
+            // Lúc in, trang rộng bằng tờ giấy mà ResizeObserver không chạy: hình (có viewBox) tự co giãn theo khung, không chia đôi
+            // giữa hai trang.
+            "print:h-auto! print:break-inside-avoid print:[&_.recharts-responsive-container>div]:size-auto! print:[&_.recharts-surface]:h-auto! print:[&_.recharts-wrapper]:h-auto! print:[&_.recharts-wrapper]:w-full!",
             "[&_.recharts-surface]:rounded-sm [&_.recharts-surface]:outline-none [&_.recharts-surface:focus-visible]:shadow-focus-ring",
             className
           )}

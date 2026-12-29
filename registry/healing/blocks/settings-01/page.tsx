@@ -28,7 +28,7 @@ export default function Page() {
           ))}
         </TabsList>
         {TABS.map((t) => (
-          <TabsContent key={t} value={t.toLowerCase()} className="min-w-0 flex-1">
+          <TabsContent key={t} value={t.toLowerCase()} className="min-w-0 flex-1 max-tablet:print:basis-auto">
             {t === "Notifications" ? (
               <NotificationSettings />
             ) : t === "Profile" ? (

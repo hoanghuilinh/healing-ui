@@ -74,7 +74,7 @@ export function MetricsImageCards({
           {metrics.map((metric) => (
             <li
               key={metric.label}
-              className="flex flex-col-reverse justify-end gap-xl rounded-2xl bg-overlay-control p-4xl text-center text-white ring-1 ring-(--color-border-overlay-card) backdrop-blur-lg ring-inset tablet:px-2xl desktop:px-4xl"
+              className="flex flex-col-reverse justify-end gap-xl rounded-2xl bg-overlay-control p-4xl text-center text-white ring-1 ring-(--color-border-overlay-card) backdrop-blur-lg ring-inset tablet:px-2xl desktop:px-4xl print:break-inside-avoid"
             >
               {/* Nhãn đứng trước số trong mã để trình đọc màn hình đọc nhãn trước số; số vẫn hiện bên trên. */}
               <div className="flex flex-col gap-xs">

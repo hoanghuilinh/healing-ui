@@ -38,3 +38,10 @@ Claude tự duyệt theo A13. Trang so Figma và code (2 hướng × 4 trạng t
 ## Kéo trên Safari (27/12/2026, Claude tự duyệt theo A13)
 
 - Kéo tay nắm không bôi đen chữ của hai vùng (`holdPointer` của `lib/hold-pointer`, lý do ở `docs/ui-rules.md` mục B23). Trước đó lần nhấn sau thành kéo thả đoạn chữ vừa bôi đen, tay nắm đứng yên.
+
+## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
+
+- Nhóm dọc có chiều cao do nơi dùng đặt: thêm `print:h-auto` thì mọi vùng mở hết. Khi đó vùng lấy chiều cao của nội dung (`print:basis-auto!`), nếu không thì xẹp về 0.
+- Nhóm ngang giữ tỉ lệ như trên màn hình.
+- Khung là `print:overflow-clip` thay cho `overflow-hidden`: khung `flex` có `overflow: hidden` dài hơn một tờ bị Firefox cắt ngang dòng chữ. Góc bo giữ nguyên.
+- Nhóm là một khối, không bị chia đôi giữa hai tờ, trừ khi được mở bằng `print:h-auto`.

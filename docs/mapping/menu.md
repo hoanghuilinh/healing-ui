@@ -81,3 +81,7 @@ Claude tự duyệt theo A13. Figma Menu item 11546:537565 `showTrailing` có Sw
 - Vì sao: Base UI mở menu lúc nhấn, rồi hỏi lúc thả chuột còn ở nút mở không; ra ngoài thì đóng (nhấn, kéo tới một mục rồi thả là cách chọn nhanh). Nó tính cỡ của `::before`, `::after` nhưng coi như luôn nằm giữa nút ([mã nguồn](https://github.com/mui/base-ui/blob/master/packages/react/src/utils/getPseudoElementBounds.ts)), nên vùng bấm lệch về một phía là tính sai.
 - Nay Menu, Select, Combobox hỏi thẳng trình duyệt dưới con trỏ có nút mở không (`releasedOnTrigger` của `lib/hit-area`), có thì giữ khung. Nhấn vào thẻ rồi kéo ra ngoài mới thả vẫn là đổi ý như cũ. Bao giờ Base UI sửa thì gỡ được.
 - Bộ test không thấy lỗi này suốt mấy tuần vì Playwright nhấn và thả trong cùng một khoảnh khắc: lúc thả thì khung chưa hiện. Người thật giữ chuột khoảng một phần mười giây.
+
+## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
+
+Khung nổi đang mở thì không in: class `print:hidden` đặt ở phần định vị (Positioner), nên class của nơi dùng trên khung không bật lại được. Trước đó khung đứng sai chỗ, che mất chữ của trang (bản in dàn trang lại, khung giữ toạ độ của màn hình). shadcn không có quy tắc nào cho bản in.

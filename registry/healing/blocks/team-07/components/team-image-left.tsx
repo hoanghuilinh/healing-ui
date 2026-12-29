@@ -171,7 +171,7 @@ export function TeamImageLeft({
           {members.map((m) => (
             <li
               key={m.name}
-              className="flex flex-col gap-2xl desktop:flex-row desktop:gap-4xl"
+              className="flex flex-col gap-2xl desktop:flex-row desktop:gap-4xl print:break-inside-avoid"
             >
               <div
                 aria-hidden="true"

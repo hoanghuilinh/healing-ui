@@ -76,7 +76,7 @@ export function NewsletterScreen({
           </div>
           <div className="flex flex-col gap-md">
             <form
-              className="flex w-full flex-col gap-2xl tablet:flex-row tablet:items-start desktop:w-[448px]"
+              className="flex w-full flex-col gap-2xl tablet:flex-row tablet:items-start desktop:w-[448px] print:break-inside-avoid"
               onSubmit={(event) => {
                 event.preventDefault()
                 setDone(true)
@@ -118,7 +118,7 @@ export function NewsletterScreen({
             </p>
           </div>
         </div>
-        <div className="flex justify-center desktop:h-[512px] desktop:w-[588px] desktop:justify-start">
+        <div className="flex justify-center desktop:h-[512px] desktop:w-[588px] desktop:justify-start print:break-inside-avoid">
           <ScreenMockup
             screen={screen}
             className="w-[343px] [--mockup-scale:calc(343/1216)] desktop:w-[1024px] desktop:[--mockup-scale:calc(1024/1216)]"

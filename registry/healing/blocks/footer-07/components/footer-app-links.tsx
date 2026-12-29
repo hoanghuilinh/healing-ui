@@ -167,7 +167,7 @@ export function FooterAppLinks({
         <div className="flex flex-col gap-7xl desktop:flex-row desktop:gap-8xl">
           <nav
             aria-label={navLabel}
-            className="order-2 grid flex-1 grid-cols-6 gap-5xl desktop:order-1 desktop:grid-cols-5"
+            className="order-2 grid flex-1 grid-cols-6 gap-5xl desktop:order-1 desktop:grid-cols-5 max-desktop:print:basis-auto"
           >
             {columns.map((column, i) => (
               <LinksColumn

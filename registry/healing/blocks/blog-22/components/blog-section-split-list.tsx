@@ -135,7 +135,7 @@ export function BlogSectionSplitList({
         <div className="flex min-w-0 flex-1 flex-col gap-7xl">
           <ul className="flex flex-col gap-7xl">
             {posts.map((p) => (
-              <li key={p.href} className="flex">
+              <li key={p.href} className="flex print:break-inside-avoid">
                 <BlogPostCard post={p} />
               </li>
             ))}

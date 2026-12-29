@@ -37,3 +37,7 @@ Claude tự duyệt theo A13. Trang so Figma và code (4 hàng, 57 mẫu): https
 ## Khi bị khoá (26/12/2026, Claude tự duyệt theo A13)
 
 - Thẻ khoá: nút X giữ nguyên màu khi trỏ vào.
+
+## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
+
+Hàng thẻ cuộn ngang xuống dòng trên giấy, hiện đủ thẻ.

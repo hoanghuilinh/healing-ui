@@ -34,3 +34,7 @@
 ## Lên Stable (16/12/2026)
 
 Trang so Figma và code 9 hàng (7 type, 6 size của 5 type, 12 màu của 3 type): https://claude.ai/artifact/5W4EJgefw7gicSr6uvLreZ. Khớp; lệch nhỏ: bóng modern-neue cỡ lớn bên Figma đậm hơn một chút. Bỏ viền border-secondary_alt mờ 10% của đĩa modern-neue (code tô nhầm màu chữ). Claude tự duyệt theo A13.
+
+## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
+
+- Là một khối, không bị chia đôi giữa hai tờ giấy (`print:break-inside-avoid`). Quy tắc chung: ui-rules B27.

@@ -121,7 +121,7 @@ function NavigationMenu({
             anchor={anchor}
             collisionPadding={collisionPadding}
             className={cn(
-              "isolate z-50 h-(--positioner-height) w-(--positioner-width) max-w-(--available-width)",
+              "isolate z-50 h-(--positioner-height) w-(--positioner-width) max-w-(--available-width) print:hidden",
               "transition-[top,left,right,bottom] duration-300 data-instant:transition-none motion-reduce:transition-none"
             )}
           >

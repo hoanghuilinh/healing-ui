@@ -126,7 +126,7 @@ function ArticleHeading({
   return (
     <h2
       className={cn(
-        "font-semibold text-primary",
+        "break-after-avoid font-semibold text-primary",
         size === "lg" && "pb-2xl text-display-sm tablet:pb-3xl",
         size === "lg" && spaced && "pt-5xl tablet:pt-6xl",
         size === "md" && "pt-5xl pb-xl text-display-xs tablet:pb-2xl",
@@ -177,11 +177,11 @@ function ArticleImage({
   caption: React.ReactNode
 }) {
   return (
-    <figure className="flex flex-col gap-xl py-6xl tablet:gap-2xl tablet:py-7xl">
+    <figure className="flex break-inside-avoid flex-col gap-xl py-6xl tablet:gap-2xl tablet:py-7xl">
       <div
         aria-hidden="true"
         className={cn(
-          "w-full rounded-xl bg-tertiary tablet:h-auto",
+          "w-full rounded-xl bg-tertiary tablet:h-auto desktop:print:max-h-[560px]",
           ratio === "landscape" && "h-[240px] tablet:aspect-[3/2]",
           ratio === "portrait" && "h-[480px] tablet:aspect-[3/4]",
           ratio === "square" && "h-[360px] tablet:aspect-square"
@@ -220,7 +220,10 @@ function ArticleQuote({
 }) {
   return (
     <figure
-      className={cn("pb-6xl tablet:pb-7xl", spaced && "pt-6xl tablet:pt-7xl")}
+      className={cn(
+        "break-inside-avoid pb-6xl tablet:pb-7xl",
+        spaced && "pt-6xl tablet:pt-7xl"
+      )}
     >
       <div
         className={cn(
@@ -282,7 +285,7 @@ function ArticleFeature({
 }) {
   return (
     <aside className="py-5xl tablet:py-7xl">
-      <div className="rounded-2xl bg-secondary px-3xl py-4xl forced-edge tablet:p-5xl">
+      <div className="rounded-2xl bg-secondary px-3xl py-4xl forced-edge tablet:p-5xl print:break-inside-avoid">
         <ArticleHeading size="sm">{title}</ArticleHeading>
         <ArticleText large>{children}</ArticleText>
       </div>
@@ -519,7 +522,7 @@ export function BlogPostBrand({
       <div className="mx-auto -mt-8xl w-full max-w-[1280px] px-2xl tablet:-mt-10xl tablet:px-3xl">
         <div
           aria-hidden="true"
-          className="h-[253px] w-full bg-tertiary tablet:h-[653px]"
+          className="h-[253px] w-full bg-tertiary tablet:h-[653px] desktop:print:h-[560px]"
         />
       </div>
       <div className="mx-auto w-full max-w-[1280px] px-2xl py-8xl tablet:px-3xl tablet:py-10xl">

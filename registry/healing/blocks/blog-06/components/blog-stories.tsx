@@ -171,7 +171,7 @@ function EmailCapture() {
   const [done, setDone] = React.useState(false)
   return (
     <form
-      className="flex w-full flex-col gap-2xl tablet:w-[448px] tablet:flex-row tablet:items-start"
+      className="flex w-full flex-col gap-2xl tablet:w-[448px] tablet:flex-row tablet:items-start print:break-inside-avoid"
       onSubmit={(event) => {
         event.preventDefault()
         setDone(true)
@@ -230,7 +230,7 @@ export function BlogStories({
             <p className="text-sm font-semibold text-brand-secondary tablet:text-md">{subheading}</p>
             <h1 className="text-display-lg font-semibold text-primary">{title}</h1>
           </div>
-          <p className="mt-2xl text-lg text-tertiary tablet:col-start-2 tablet:row-start-1 tablet:mt-0 desktop:row-span-2 tablet:pt-7xl tablet:text-xl">
+          <p className="mt-2xl text-lg text-tertiary tablet:col-start-2 tablet:row-start-1 tablet:mt-0 desktop:row-span-2 tablet:pt-7xl tablet:text-xl print:break-inside-avoid">
             {description}
           </p>
           <div className="mt-5xl tablet:col-span-2 desktop:col-span-1 desktop:col-start-1 desktop:row-start-2">
@@ -266,7 +266,7 @@ export function BlogStories({
                   {posts
                     .filter((p) => o.value === ALL || p.category === o.value)
                     .map((p) => (
-                      <li key={p.href} className="flex">
+                      <li key={p.href} className="flex print:break-inside-avoid">
                         <BlogPostCard post={p} />
                       </li>
                     ))}

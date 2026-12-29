@@ -337,7 +337,8 @@ function Carousel({
           onBlurCapture?.(e)
           if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false)
         }}
-        className={cn("group/carousel relative grid grid-cols-1 gap-y-2xl", className)}
+        // Trên giấy không lướt được: mọi slide hiện ra, hết chỗ thì xuống dòng, không in nút và chấm.
+        className={cn("group/carousel relative grid grid-cols-1 gap-y-2xl print:block", className)}
         {...props}
       >
         {children}
@@ -361,13 +362,13 @@ function CarouselContent({ className, children, ...props }: React.ComponentProps
       tabIndex={0}
       onScroll={onScroll}
       className={cn(
-        "col-start-1 row-start-1 snap-mandatory rounded-xl bg-tertiary outline-none focus-visible:shadow-focus-ring [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+        "col-start-1 row-start-1 snap-mandatory rounded-xl bg-tertiary outline-none focus-visible:shadow-focus-ring [scrollbar-width:none] print:overflow-visible print:bg-transparent [&::-webkit-scrollbar]:hidden",
         vertical
           ? "snap-y overflow-x-hidden overflow-y-auto overscroll-y-contain"
           : "snap-x overflow-x-auto overflow-y-hidden overscroll-x-contain"
       )}
     >
-      <div className={cn("flex", vertical && "flex-col", className)} {...props}>
+      <div className={cn("flex print:gap-y-5xl", vertical ? "flex-col print:h-auto" : "print:flex-wrap", className)} {...props}>
         {children}
       </div>
     </div>
@@ -383,14 +384,14 @@ function CarouselItem({ className, "aria-label": ariaLabel, ...props }: React.Co
       aria-label={ariaLabel}
       data-own-label={ariaLabel ? "" : undefined}
       data-slot="carousel-item"
-      className={cn("min-w-0 shrink-0 grow-0 basis-full snap-start", className)}
+      className={cn("min-w-0 shrink-0 grow-0 basis-full snap-start print:break-inside-avoid", className)}
       {...props}
     />
   )
 }
 
 const ARROW = [
-  "z-10 col-start-1 row-start-1 inline-flex items-center justify-center self-center rounded-full p-md",
+  "z-10 col-start-1 row-start-1 inline-flex items-center justify-center self-center rounded-full p-md print:hidden",
   "bg-alpha-white-90 text-fg-secondary backdrop-blur-md transition-opacity outline-none forced-edge",
   "hover:text-fg-secondary-hover focus-visible:shadow-focus-ring aria-disabled:cursor-default aria-disabled:opacity-50 aria-disabled:hover:text-fg-secondary",
   "disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:text-fg-secondary",
@@ -512,7 +513,7 @@ function CarouselIndicators({ variant = "dot", framed = false, surface = "defaul
       data-variant={variant}
       aria-hidden={measuring || undefined}
       className={cn(
-        "flex items-center justify-self-center",
+        "flex items-center justify-self-center print:hidden",
         measuring && "invisible",
         framed
           ? "z-10 col-start-1 row-start-1 mb-2xl self-end rounded-full bg-alpha-white-90 forced-edge backdrop-blur-md"

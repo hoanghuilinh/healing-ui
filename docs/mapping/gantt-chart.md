@@ -28,3 +28,9 @@ So ảnh desktop, mobile: khớp. Ví dụ dùng Avatar `color="blue"` cho giố
 ## Chữ dài (25/12/2026, Claude tự duyệt theo A13)
 
 - Tên mốc nằm bên trái hình thoi khi mốc ở nửa sau và tên không vừa phần còn lại. Thanh ngắn dưới 44 px không vẽ tên: tên đủ nằm ở cột đầu.
+
+## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
+
+Khung cuộn ngang mở ra, đủ mọi cột tuần; trình duyệt thu trang cho vừa giấy.
+
+- Mỗi hàng là một khối, không bị chia đôi giữa hai tờ giấy.

@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test"
 
 import { background, textColor, token } from "./colors"
+import { fillIn } from "./fill-in"
 import { hydrated, ready } from "./hydrated"
 import { settled } from "./settled"
 
@@ -60,6 +61,7 @@ test("color-input: mở picker, đổi màu; gõ sai báo lỗi", async ({ page 
   await page.getByRole("button", { name: "Open color picker" }).first().click()
   const dialog = page.getByRole("dialog")
   await expect(dialog).toBeVisible()
+  await settled(dialog)
   await dialog.getByRole("radio", { name: "Purple #9333EA" }).click()
   await expect(input).toHaveValue("#9333EA")
   await page.keyboard.press("Escape")
@@ -290,7 +292,7 @@ test("color-picker: dropdown 5 kiểu nút mở, đo, mở, đổi màu, Esc tr�
   expect(below === 8 || above === 8).toBe(true)
   expect(Math.round(pb.x + pb.width)).toBe(Math.round(bb.x + bb.width))
   const hex = popup.getByRole("textbox", { name: "Hex color" })
-  await hex.fill("12B76A")
+  await fillIn(hex, "12B76A")
   await hex.press("Enter")
   await expect(sec.getByTestId("color-popover-value")).toContainText("#12B76A")
   await page.keyboard.press("Escape")
@@ -367,6 +369,7 @@ test("color-picker modal: focus ô đang chọn, Esc trả focus, vừa mobile",
       return [Math.round(box.x), Math.round(box.width)]
     })
     .toEqual([16, 343])
+  await settled(dialog)
   await dialog.getByRole("button", { name: /^Green 600 / }).click()
   await expect(page.getByTestId("color-modal-value")).toContainText("#00A63E")
   await page.keyboard.press("Escape")

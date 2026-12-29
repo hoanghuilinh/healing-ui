@@ -111,7 +111,10 @@ export function FaqIconListImage({
         <div className="flex flex-col gap-7xl desktop:flex-row desktop:items-center desktop:gap-8xl">
           <ul className="flex flex-col gap-6xl tablet:gap-7xl desktop:w-[512px] desktop:shrink-0">
             {items.map((item) => (
-              <li key={item.question} className="flex items-start gap-2xl">
+              <li
+                key={item.question}
+                className="flex items-start gap-2xl print:break-inside-avoid"
+              >
                 <FeaturedIcon
                   size="lg"
                   color={brand ? "brand" : "gray"}

@@ -46,7 +46,7 @@ function EmailCapture({ centered }: { centered: boolean }) {
       )}
     >
       <form
-        className="flex w-full flex-col gap-2xl text-start tablet:max-w-[448px] tablet:flex-row tablet:items-start"
+        className="flex w-full flex-col gap-2xl text-start tablet:max-w-[448px] tablet:flex-row tablet:items-start print:break-inside-avoid"
         onSubmit={(event) => {
           event.preventDefault()
           setDone(true)
@@ -92,14 +92,14 @@ function EmailCapture({ centered }: { centered: boolean }) {
 function Charts({ split }: { split?: boolean }) {
   if (split) {
     return (
-      <div className="relative h-[508px] w-[864px]">
+      <div className="relative h-[508px] w-[864px] print:break-inside-avoid">
         <ChartCard className="absolute start-[64px] top-0 h-[460px] w-[800px]" />
         <GaugeCard className="absolute start-[8px] top-[228px] size-[272px]" />
       </div>
     )
   }
   return (
-    <div className="relative h-[272px] w-[341px] desktop:h-[492px] desktop:w-[800px]">
+    <div className="relative h-[272px] w-[341px] desktop:h-[492px] desktop:w-[800px] print:break-inside-avoid max-desktop:print:box-content max-desktop:print:border-b-[40px] max-desktop:print:border-transparent">
       <ChartCard className="absolute inset-x-0 top-0 h-[272px] desktop:h-[460px]" />
       <GaugeCard className="absolute start-[213px] top-[120px] size-[192px] desktop:start-[624px] desktop:top-[220px] desktop:size-[272px]" />
     </div>

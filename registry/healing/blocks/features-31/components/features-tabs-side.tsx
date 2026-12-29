@@ -55,7 +55,7 @@ function PhoneScreenMockup({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "h-[592px] w-[293px] shrink-0 rounded-[24px] bg-primary p-[3px] shadow-xl ring-1 ring-(--color-border-secondary-alt)",
+        "h-[592px] w-[293px] shrink-0 rounded-[24px] bg-primary p-[3px] shadow-xl ring-1 ring-(--color-border-secondary-alt) print:break-inside-avoid",
         className
       )}
     >
@@ -74,14 +74,14 @@ function PhoneScreenMockup({ className }: { className?: string }) {
 function DefaultMedia({ variant }: { variant: Variant }) {
   if (variant === "screen") {
     return (
-      <div className="relative -mx-2xl flex h-[276px] justify-center overflow-hidden bg-tertiary py-4xl tablet:-mx-3xl desktop:mx-0 desktop:block desktop:h-[528px] desktop:py-0">
+      <div className="relative -mx-2xl flex h-[276px] justify-center overflow-hidden bg-tertiary py-4xl tablet:-mx-3xl desktop:mx-0 desktop:block desktop:h-[528px] desktop:py-0 print:break-inside-avoid">
         <ScreenMockup className="w-[342px] [--mockup-scale:0.28125] desktop:absolute desktop:start-[48px] desktop:top-[51px] desktop:w-[640px] desktop:[--mockup-scale:0.5263]" />
       </div>
     )
   }
   if (variant === "screen-phone") {
     return (
-      <div className="relative flex h-[360px] justify-center overflow-hidden pt-px desktop:block desktop:h-[512px] desktop:overflow-visible desktop:pt-0">
+      <div className="relative flex h-[360px] justify-center overflow-hidden pt-px desktop:block desktop:h-[512px] desktop:overflow-visible desktop:pt-0 print:break-inside-avoid print:contain-size">
         <ScreenMockup className="hidden desktop:absolute desktop:start-[64px] desktop:top-0 desktop:block desktop:w-[1024px] desktop:[--mockup-scale:0.8421]" />
         <PhoneScreenMockup className="desktop:absolute desktop:start-0 desktop:top-[104px]" />
       </div>
@@ -95,7 +95,7 @@ function DefaultMedia({ variant }: { variant: Variant }) {
     )
   }
   return (
-    <div className="flex h-[230px] justify-center desktop:block desktop:h-[512px]">
+    <div className="flex h-[230px] justify-center desktop:block desktop:h-[512px] print:break-inside-avoid">
       <ScreenMockup className="w-[343px] [--mockup-scale:0.282] desktop:w-[1024px] desktop:[--mockup-scale:0.8421]" />
     </div>
   )
@@ -125,7 +125,7 @@ export function FeaturesTabsSide({
   return (
     <section
       className={cn(
-        "overflow-hidden bg-primary py-8xl tablet:py-10xl",
+        "overflow-hidden bg-primary py-8xl tablet:py-10xl desktop:print:py-7xl",
         className
       )}
       {...props}
@@ -146,7 +146,7 @@ export function FeaturesTabsSide({
           value={active}
           onValueChange={(value) => setActive(value as number)}
           orientation="vertical"
-          className="flex flex-col gap-7xl desktop:flex-row desktop:items-center desktop:gap-8xl"
+          className="flex flex-col gap-7xl desktop:flex-row desktop:items-center desktop:gap-8xl max-desktop:print:block max-desktop:print:space-y-7xl"
         >
           {/* Tablist chỉ chứa nút tab (ARIA); Link nằm ngoài tablist, xếp bằng grid ngay dưới tab của nó. */}
           <div className="grid desktop:w-[512px] desktop:shrink-0">

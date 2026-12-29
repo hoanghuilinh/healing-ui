@@ -217,7 +217,7 @@ function ChartMarks({
         if (!event.defaultPrevented) move(event)
       }}
       className={cn(
-        "relative rounded-sm outline-none focus-visible:shadow-focus-ring",
+        "relative rounded-sm outline-none focus-visible:shadow-focus-ring print:break-inside-avoid",
         // Hình SVG tự vẽ viền riêng: outline của chúng là khung chữ nhật.
         "[&_:is(span,div)[data-mark][data-active=key]]:outline-2 [&_:is(span,div)[data-mark][data-active=key]]:outline-offset-1 [&_:is(span,div)[data-mark][data-active=key]]:outline-(--color-fg-primary) [&_:is(span,div)[data-mark][data-active=key]]:outline-solid",
         className
@@ -250,7 +250,7 @@ function ChartMarks({
               sideOffset={follow ? 16 : 8}
               alignOffset={follow ? 16 : 0}
               collisionPadding={8}
-              className="pointer-events-none isolate z-50"
+              className="pointer-events-none isolate z-50 print:hidden"
             >
               <TooltipPrimitive.Popup aria-hidden>
                 {tooltip === "panel" ? (

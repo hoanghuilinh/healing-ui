@@ -99,7 +99,7 @@ export function PricingDualActionCards({
       {plans.map((plan) => (
         <li
           key={plan.name}
-          className="flex flex-col overflow-hidden rounded-2xl bg-primary shadow-lg ring-1 ring-(--color-border-secondary-alt)"
+          className="flex flex-col overflow-hidden rounded-2xl bg-primary shadow-lg ring-1 ring-(--color-border-secondary-alt) print:break-inside-avoid"
         >
           <div className="flex flex-col gap-5xl px-4xl pt-4xl pb-5xl shadow-[inset_0_-1px_0_var(--color-border-secondary)] tablet:p-5xl forced-colors:border-b">
             <div className="flex flex-col gap-2xl">
@@ -149,7 +149,7 @@ export function PricingDualActionCards({
               </Button>
             </div>
           </div>
-          <div className="flex flex-1 flex-col gap-4xl px-4xl pt-5xl pb-6xl tablet:px-5xl">
+          <div className="flex flex-1 flex-col gap-4xl px-4xl pt-5xl pb-6xl tablet:px-5xl print:basis-auto">
             <div className="flex flex-col gap-xs text-md">
               <h4 className="font-semibold text-primary">FEATURES</h4>
               <p className="text-tertiary">{plan.intro}</p>

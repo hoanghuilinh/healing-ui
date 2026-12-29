@@ -391,10 +391,10 @@ test("sidebar điện thoại: nút X cách mép trên 10, mép phải 12 ở m�
     await openView(page, "sidebar-01", width, 800)
     const menu = page.getByRole("button", { name: "Open menu" })
     await menu.click()
-    const close = page.getByRole("dialog").getByRole("button", { name: "Close menu" })
-    await expect(async () => {
-      expect(await boxOf(close), `${width}`).toEqual({ x: width - 48, y: 10, width: 36, height: 36 })
-    }).toPass()
+    const drawer = page.getByRole("dialog")
+    const close = drawer.getByRole("button", { name: "Close menu" })
+    await settled(drawer)
+    expect(await boxOf(close), `${width}`).toEqual({ x: width - 48, y: 10, width: 36, height: 36 })
     // Nút nằm ngoài khung của ngăn kéo: phải thấy được thật. Lệnh click không đủ, nó tự cuộn khung để lộ nút.
     const seen = await close.evaluate((el) => {
       const { x, y } = el.getBoundingClientRect()
@@ -404,10 +404,10 @@ test("sidebar điện thoại: nút X cách mép trên 10, mép phải 12 ở m�
     // Đứng trên lớp phủ tối ở cả hai giao diện nên icon luôn sáng.
     expect(await textColor(close), theme).toBe("rgb(255, 255, 255)")
     // Chân ngăn kéo: thẻ tài khoản cách đáy 16 (trên máy tính 20).
-    const card = await boxOf(page.getByRole("dialog").locator("[data-slot=sidebar-footer] > :last-child"))
+    const card = await boxOf(drawer.locator("[data-slot=sidebar-footer] > :last-child"))
     expect(800 - card.y - card.height, `${width}`).toBe(16)
     await close.click()
-    await expect(page.getByRole("dialog")).toHaveCount(0)
+    await expect(drawer).toHaveCount(0)
     await expect(menu).toBeFocused()
   }
 })
@@ -427,6 +427,7 @@ test("sidebar điện thoại: bấm liên kết thì ngăn kéo đóng, mở �
   await expect(drawer).toBeVisible()
   // Trang phía sau ngăn kéo đang ẩn với trình đọc màn hình nên getByRole không thấy tiêu đề.
   await expect(page.locator("h1")).toHaveText("Overview")
+  await settled(drawer)
   await drawer.getByRole("link", { name: "Analytics" }).click()
   await expect(drawer).toHaveCount(0)
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Analytics")

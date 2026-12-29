@@ -20,7 +20,7 @@ export function PageActions() {
   const { copied, copy } = useCopy()
 
   return (
-    <div className="-ml-(--button-padding-x-xs) flex flex-wrap items-center gap-xs">
+    <div className="-ml-(--button-padding-x-xs) flex flex-wrap items-center gap-xs print:hidden">
       {/* React đưa thẻ link lên head: công cụ đọc trang thấy ngay có bản Markdown. */}
       <link rel="alternate" type="text/markdown" href={href} />
       <Button

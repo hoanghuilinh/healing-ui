@@ -1,6 +1,8 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
+import { fillIn } from "./fill-in"
 import { ready } from "./hydrated"
-import { settled } from "./settled"
+import { clickItem, settled } from "./settled"
+import { inFullView } from "./full-view"
 
 // Date picker: cỡ lịch nổi theo Figma (.Date picker menu single-date 328 × 504, dual-dates 808 × 452),
 // chọn là nháp (Apply mới đổi, Cancel giữ nguyên), ô gõ ngày, preset.
@@ -147,7 +149,7 @@ test("date picker: phóng to 400% thì chân bảng cuộn cùng lịch, không 
     }
     const apply = content.getByRole("button", { name: "Apply" })
     await apply.scrollIntoViewIfNeeded()
-    await expect(apply).toBeInViewport({ ratio: 1 })
+    await inFullView(apply)
     await page.keyboard.press("Escape")
     await expect(content).toHaveCount(0)
   }
@@ -213,6 +215,7 @@ test("date picker: mở bằng phím hay chuột đều đứng ngay ở ngày �
     "data-selected",
     "true"
   )
+  await settled(dialog)
   await dialog.getByRole("button", { name: "Apply" }).click()
   await expect(trigger).toHaveText("Oct 29, 2026")
 
@@ -328,7 +331,7 @@ test("date picker: mobile một tháng, preset là Select", async ({ page }) => 
   await settled(dialog)
   const preset = dialog.getByRole("combobox", { name: "Date ranges" })
   await preset.click()
-  await page.getByRole("option", { name: "Last week" }).click()
+  await clickItem(page.getByRole("option", { name: "Last week" }))
   await expect(preset).toHaveText("Last week")
   await expect(dialog).toBeVisible()
   await expect(dialog.getByRole("textbox", { name: "Start date" })).toHaveValue(
@@ -546,7 +549,7 @@ test("date picker times: mobile, giờ là Select", async ({ page }) => {
   await expect(content.getByRole("radiogroup")).toHaveCount(0)
   await settled(content)
   await content.getByRole("combobox", { name: "Time" }).click()
-  await page.getByRole("option", { name: "12:00 PM" }).click()
+  await clickItem(page.getByRole("option", { name: "12:00 PM" }))
   await content.getByRole("button", { name: "Apply" }).click()
   await expect(
     page.getByRole("button", { name: "Oct 8, 2026 12:00 PM" })
@@ -622,7 +625,7 @@ test("date picker: ngày khoá trên lịch thì gõ tay cũng không Apply đư
     await expect(input).toHaveAttribute("aria-invalid", "true")
     await expect(apply).toBeDisabled()
   }
-  await input.fill("10/09/2026")
+  await fillIn(input, "10/09/2026")
   await expect(input).not.toHaveAttribute("aria-invalid", "true")
   await expect(apply).toBeEnabled()
   await page.keyboard.press("Escape")
@@ -713,7 +716,7 @@ test.describe("date picker sheet trên điện thoại", () => {
       await page.keyboard.press("PageUp")
       const day = sheet.getByRole("button", { name })
       await expect(day).toBeFocused()
-      await expect(day).toBeInViewport({ ratio: 1 })
+      await inFullView(day)
     }
     // Hết khoảng năm thì đứng lại.
     await page.keyboard.press("PageUp")
@@ -736,7 +739,7 @@ test.describe("date picker sheet trên điện thoại", () => {
     const chips = sheet.getByRole("group", { name: "Date ranges" })
     const lastYear = chips.getByRole("button", { name: "Last year" })
     await expect(lastYear).toHaveAttribute("aria-pressed", "true")
-    await expect(lastYear).toBeInViewport({ ratio: 1 })
+    await inFullView(lastYear)
     const footer = sheet.locator("[data-slot=drawer-footer]")
     // Khoảng của năm khác thì có ghi năm. Giờ trong giá trị (23:00) không làm lệch số ngày.
     await expect(footer).toContainText("Jan 1, 2025 – Dec 31, 2025")
@@ -749,7 +752,7 @@ test.describe("date picker sheet trên điện thoại", () => {
     await week.click()
     await expect(week).toHaveAttribute("aria-pressed", "true")
     await expect(lastYear).toHaveAttribute("aria-pressed", "false")
-    await expect(week).toBeInViewport({ ratio: 1 })
+    await inFullView(week)
     const october = sheet.getByRole("grid", { name: "October 2026" })
     await expect(october).toBeInViewport({ ratio: 0.9 })
     await expect(footer).toContainText("Oct 26 – Nov 1")

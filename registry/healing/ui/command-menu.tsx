@@ -46,7 +46,7 @@ function CommandMenu<Item>({ className, children, autoHighlight = "always", keep
       <div
         data-slot="command-menu"
         data-keyboard={keyboard || undefined}
-        className={cn("flex w-full min-w-0 flex-col overflow-hidden rounded-xl bg-primary text-primary", className)}
+        className={cn("print-frame flex w-full min-w-0 flex-col overflow-hidden rounded-xl bg-primary text-primary print:overflow-clip", className)}
       >
         {children}
       </div>
@@ -89,7 +89,7 @@ function CommandMenuList({ className, ...props }: AutocompletePrimitive.List.Pro
       // Danh sách cuộn được nhưng mục không nhận focus (focus ở ô tìm): tabIndex -1 để cuộn bằng chuột vẫn hợp lệ với axe.
       tabIndex={-1}
       aria-label={labels.results}
-      className={cn("flex max-h-[min(var(--visible-height,100dvh)*0.6,26.5rem)] in-data-short:max-h-[26.5rem] flex-col overflow-y-auto overscroll-contain scroll-py-md empty:hidden", className)}
+      className={cn("print-frame-body flex max-h-[min(var(--visible-height,100dvh)*0.6,26.5rem)] in-data-short:max-h-[26.5rem] flex-col overflow-y-auto overscroll-contain scroll-py-md empty:hidden", className)}
       {...props}
     />
   )
@@ -203,7 +203,7 @@ function CommandMenuStage({ children }: { children: React.ReactNode }) {
     <DialogPrimitive.Viewport
       ref={ref}
       data-slot="command-menu-viewport"
-      className="fixed inset-x-0 top-(--visible-top,0px) z-50 flex h-(--visible-height,100%) items-start justify-center px-xl pt-[calc(var(--visible-height,100dvh)*0.15)] pb-xl data-short:pt-xl"
+      className="fixed inset-x-0 top-(--visible-top,0px) z-50 flex h-(--visible-height,100%) items-start justify-center px-xl pt-[calc(var(--visible-height,100dvh)*0.15)] pb-xl data-short:pt-xl print:hidden"
     >
       {children}
     </DialogPrimitive.Viewport>
@@ -232,7 +232,7 @@ function CommandMenuDialog({ label, trigger, className, children, ...props }: Co
       <DialogPrimitive.Portal dir={dir}>
         <DialogPrimitive.Backdrop
           data-slot="command-menu-overlay"
-          className="fixed inset-0 z-50 bg-overlay/70 backdrop-blur-md transition-opacity duration-150 motion-reduce:transition-none data-starting-style:opacity-0 data-ending-style:opacity-0"
+          className="fixed inset-0 z-50 bg-overlay/70 backdrop-blur-md print:hidden transition-opacity duration-150 motion-reduce:transition-none data-starting-style:opacity-0 data-ending-style:opacity-0"
         />
         <CommandMenuStage>
           <DialogPrimitive.Popup

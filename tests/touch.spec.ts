@@ -106,6 +106,7 @@ test.describe("điện thoại", () => {
     await expect(edit).toBeVisible()
     await settled(page.getByRole("menu"))
     await expect(panel).toHaveCSS("opacity", "1")
+    await settled(edit)
     await edit.tap()
     await expect(page.getByRole("menu")).toHaveCount(0)
     // Chọn trong menu không phải là chạm vào tin.

@@ -48,3 +48,7 @@ Nguồn: `apps/v4/registry/bases/base/ui` của shadcn (không đổi từ 25/11
 ## Đọc theo ngôn ngữ của tin (27/12/2026, Claude tự duyệt theo A13)
 
 - Câu trong tin mang `dir="auto"`, lý do và giới hạn ở `message.md`. Tên người gửi của `BubbleGroup` cũng vậy.
+
+## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
+
+- Khung là `print:overflow-clip` thay cho `overflow-hidden`: khung `flex` có `overflow: hidden` dài hơn một tờ bị Firefox cắt ngang dòng chữ. Góc bo giữ nguyên.

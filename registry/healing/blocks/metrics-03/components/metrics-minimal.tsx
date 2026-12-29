@@ -53,7 +53,7 @@ export function MetricsMinimal({
           {metrics.map((metric) => (
             <li
               key={metric.label}
-              className="flex flex-col-reverse gap-xl text-center"
+              className="flex flex-col-reverse gap-xl text-center print:break-inside-avoid"
             >
               {/* Nhãn đứng trước số trong mã để trình đọc màn hình đọc "Projects completed, 400+"; số vẫn hiện bên trên. */}
               <p

@@ -88,3 +88,8 @@ Nguồn: `apps/v4/registry/bases/base/ui` của shadcn (không đổi từ 25/11
 ## Trang viết từ phải sang trái (27/12/2026, Claude tự duyệt theo A13)
 
 - Không đặt `position` thì toast ở góc cuối dòng: `bottom-right`, ở trang rtl là `bottom-left`. Sonner và shadcn giữ `bottom-right` ở mọi trang. Giá trị tự đặt là góc thật của màn hình.
+
+## In ra giấy, chính sách bảo mật (29/12/2026, Claude tự duyệt theo A13)
+
+- Toast không in: phần tử `fixed` được vẽ lại ở mỗi tờ, đè lên chữ.
+- sonner tự chèn CSS bằng thẻ `style`, không có cách truyền nonce. Website có CSP chặt thì nạp `sonner/dist/styles.css` ở layout: cùng một CSS, dạng tệp (docs, trang Installation).

@@ -88,7 +88,7 @@ export function PricingIconCards({
       {plans.map((plan) => (
         <li
           key={plan.name}
-          className="flex flex-col overflow-hidden rounded-2xl bg-primary shadow-lg ring-1 ring-(--color-border-secondary-alt)"
+          className="flex flex-col overflow-hidden rounded-2xl bg-primary shadow-lg ring-1 ring-(--color-border-secondary-alt) print:break-inside-avoid"
         >
           <div className="flex flex-col items-center gap-md px-4xl pt-4xl text-center tablet:px-5xl tablet:pt-5xl">
             <div className="flex flex-col items-center gap-2xl">
@@ -106,7 +106,7 @@ export function PricingIconCards({
           </div>
           <ul
             aria-label={`${plan.name} features`}
-            className="flex flex-1 flex-col gap-2xl px-4xl pt-5xl pb-4xl tablet:px-5xl tablet:pb-6xl"
+            className="flex flex-1 flex-col gap-2xl px-4xl pt-5xl pb-4xl tablet:px-5xl tablet:pb-6xl print:basis-auto"
           >
             {plan.features.map((feature) => (
               <li
@@ -159,7 +159,10 @@ export function PricingSection({
 }: PricingSectionProps) {
   return (
     <section
-      className={cn("bg-primary py-8xl tablet:py-10xl", className)}
+      className={cn(
+        "bg-primary py-8xl tablet:py-10xl desktop:print:py-7xl",
+        className
+      )}
       {...props}
     >
       <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-7xl px-2xl tablet:gap-8xl tablet:px-3xl">

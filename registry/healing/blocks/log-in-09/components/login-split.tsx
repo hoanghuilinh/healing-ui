@@ -200,8 +200,12 @@ export function LoginSplit({
   const formHalf = (
     <div
       className={cn(
-        "relative flex min-w-0 flex-1 flex-col items-center px-2xl pt-7xl pb-7xl desktop:w-1/2 desktop:flex-none desktop:justify-center desktop:px-3xl desktop:py-0",
-        variant === "image" && "desktop:pb-[96px]"
+        "relative flex min-w-0 flex-1 flex-col items-center px-2xl pt-7xl pb-7xl desktop:w-1/2 desktop:flex-none desktop:justify-center desktop:px-3xl",
+        // Chừa chỗ cho logo và dòng chân trang đặt nổi: cửa sổ thấp thì trang cuộn, form không chui xuống dưới chúng.
+        variant === "image"
+          ? "desktop:pt-5xl desktop:pb-[128px]"
+          : "desktop:py-9xl",
+        centered && "desktop:print:pt-0 desktop:print:pb-[96px]"
       )}
     >
       {column}
@@ -219,14 +223,17 @@ export function LoginSplit({
 
   return (
     <main
-      className={cn("relative flex min-h-svh bg-primary", className)}
+      className={cn(
+        "relative flex min-h-svh bg-primary print:min-h-0",
+        className
+      )}
       {...props}
     >
       {topLogo ? (
         <Logo className="absolute start-5xl top-5xl z-10 hidden desktop:flex" />
       ) : null}
       {variant === "quote" ? (
-        <div className="relative hidden w-1/2 items-center justify-center bg-secondary px-3xl desktop:flex">
+        <div className="relative hidden w-1/2 items-center justify-center bg-secondary px-3xl py-9xl desktop:flex">
           <QuotePanel />
           <p className="absolute start-5xl bottom-5xl text-sm text-tertiary">
             © Healing UI 2077

@@ -243,7 +243,12 @@ function SectionHeader({
     <div
       data-slot="section-header"
       data-size={size}
-      className={cn("flex w-full flex-col gap-3xl", divider && !tabs && "border-b border-secondary pb-3xl", className)}
+      className={cn(
+        // Khi in: tiêu đề không đứng một mình cuối tờ, nội dung của nó sang tờ sau thì nó sang theo.
+        "flex w-full flex-col gap-3xl print:break-inside-avoid print:break-after-avoid",
+        divider && !tabs && "border-b border-secondary pb-3xl",
+        className
+      )}
       {...props}
     >
       <div className="flex items-start gap-2xl">

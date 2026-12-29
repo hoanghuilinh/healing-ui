@@ -78,7 +78,7 @@ function Group({
 
 export default function TypographyPage() {
   return (
-    <div className="flex flex-col gap-6xl py-7xl">
+    <div className="flex flex-col gap-6xl py-7xl print:py-0">
       <header className="flex flex-col gap-md">
         <h1 className="text-display-sm font-semibold">Typography</h1>
         <p className="max-w-(--paragraph-max-width) text-tertiary">

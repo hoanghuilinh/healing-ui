@@ -76,7 +76,7 @@ export function MetricsCard({
           {metrics.map((metric) => (
             <li
               key={metric.label}
-              className="flex flex-1 flex-col-reverse gap-xl text-center"
+              className="flex flex-1 flex-col-reverse gap-xl text-center print:break-inside-avoid max-tablet:print:basis-auto"
             >
               {/* Nhãn đứng trước số trong mã để trình đọc màn hình đọc "Projects completed, 400+"; số vẫn hiện bên trên. */}
               <p

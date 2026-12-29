@@ -190,7 +190,7 @@ function SearchForm({ onSearch }: { onSearch?: (query: string) => void }) {
   return (
     <form
       role="search"
-      className="flex w-full flex-col gap-2xl tablet:w-[448px] tablet:flex-row"
+      className="flex w-full flex-col gap-2xl tablet:w-[448px] tablet:flex-row print:break-inside-avoid"
       onSubmit={(event) => {
         event.preventDefault()
         const data = new FormData(event.currentTarget)
@@ -281,17 +281,17 @@ export function NotFoundMedia({
         )}
       </div>
       {variant === "illustration" ? (
-        <div className="hidden h-[640px] items-center justify-center desktop:flex">
+        <div className="hidden h-[640px] items-center justify-center desktop:flex print:h-auto print:break-inside-avoid">
           <CloudIllustration className="w-[480px]" />
         </div>
       ) : null}
       {variant === "maintenance" ? (
-        <div className="hidden h-[640px] items-center justify-center desktop:flex">
+        <div className="hidden h-[640px] items-center justify-center desktop:flex print:h-auto print:break-inside-avoid">
           <Lines404 className="w-[514px]" />
         </div>
       ) : null}
       {screen ? (
-        <div className="flex h-[230px] justify-center desktop:relative desktop:block desktop:h-[598px]">
+        <div className="flex h-[230px] justify-center desktop:relative desktop:block desktop:h-[598px] print:break-inside-avoid">
           <ScreenMockup className="w-[343px] [--mockup-scale:0.28207] desktop:absolute desktop:start-0 desktop:top-[-45px] desktop:w-[1024px] desktop:[--mockup-scale:0.84211]" />
         </div>
       ) : null}

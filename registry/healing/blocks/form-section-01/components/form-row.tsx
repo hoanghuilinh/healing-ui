@@ -34,7 +34,7 @@ export function FormRow({
         className="@4xl:w-70 @4xl:shrink-0"
         {...label}
       />
-      <div className="flex min-w-0 flex-1 flex-col gap-2xl @4xl:max-w-160">
+      <div className="flex min-w-0 flex-1 flex-col gap-2xl @4xl:max-w-160 @max-4xl:print:basis-auto">
         {children}
       </div>
     </div>

@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test"
 
 import { ready } from "./hydrated"
+import { settled } from "./settled"
 
 // Hành vi Tour: mở thì focus vào Next, đi tới lui, neo cạnh đích, Esc trả focus về đích, Done gọi onFinish.
 const PAGE = "/docs/components/tour"
@@ -24,6 +25,7 @@ test("tour: focus vào Next, đi tới lui, khung 320 neo dưới đích", async
   const step2 = page.getByRole("dialog", { name: "Bộ lọc" })
   await expect(step2).toContainText("2 of 3")
   await expect(step2.getByRole("button", { name: "Next" })).toBeFocused()
+  await settled(step2)
   await step2.getByRole("button", { name: "Back" }).click()
   await expect(page.getByRole("dialog", { name: "Tìm nhanh" })).toBeVisible()
   await expect(page.getByRole("button", { name: "Next" })).toBeFocused()
@@ -63,6 +65,7 @@ test("tour: Done ở bước cuối gọi onFinish, Skip ẩn ở bước cuối
   await page.getByRole("button", { name: "Next" }).click()
   const tour = page.getByRole("dialog", { name: "Xuất dữ liệu" })
   await expect(tour.getByRole("button", { name: "Skip" })).toHaveCount(0)
+  await settled(tour)
   await tour.getByRole("button", { name: "Done" }).click()
   await expect(tour).toBeHidden()
   await expect(page.getByText("Đã xem hết tour.", { exact: true })).toBeVisible()

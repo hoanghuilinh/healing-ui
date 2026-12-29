@@ -140,7 +140,7 @@ const initials = (name: string) =>
 // Badge group pill-color brand dựng tĩnh (Badge group là nút, không lồng trong thẻ có link).
 function ReadTimeBadge({ label }: { label: string }) {
   return (
-    <p className="inline-flex h-7 w-fit max-w-full items-center gap-md rounded-full bg-utility-brand-50 py-xs pe-xl ps-xs text-xs font-medium whitespace-nowrap text-utility-brand-700 inset-ring inset-ring-utility-brand-200">
+    <p className="inline-flex h-7 w-fit max-w-full items-center gap-md rounded-full bg-utility-brand-50 py-xs pe-xl ps-xs text-xs font-medium whitespace-nowrap text-utility-brand-700 inset-ring inset-ring-utility-brand-200 print:break-inside-avoid">
       <Badge type="outline-pill" size="sm" color="brand" className="min-w-0 shrink">
         {label}
       </Badge>
@@ -226,7 +226,7 @@ function EmailCapture() {
   const [done, setDone] = React.useState(false)
   return (
     <form
-      className="flex w-full flex-col gap-2xl text-start tablet:w-[448px] tablet:flex-row tablet:items-start"
+      className="flex w-full flex-col gap-2xl text-start tablet:w-[448px] tablet:flex-row tablet:items-start print:break-inside-avoid"
       onSubmit={(event) => {
         event.preventDefault()
         setDone(true)
@@ -347,7 +347,7 @@ export function BlogFeaturedTabs({
                   {list.length === 0 ? <p className="py-5xl text-center text-md text-tertiary">No posts match your search.</p> : null}
                   <ul className="grid grid-cols-1 gap-y-7xl tablet:grid-cols-2 tablet:gap-x-5xl desktop:grid-cols-3">
                     {withFeatured ? (
-                      <li className="flex desktop:hidden">
+                      <li className="flex desktop:hidden print:break-inside-avoid">
                         <BlogPostCard post={featured} />
                       </li>
                     ) : null}
@@ -355,7 +355,7 @@ export function BlogFeaturedTabs({
                       <li
                         key={p.href}
                         data-first-more={i === INITIAL ? "" : undefined}
-                        className={cn("flex", !expanded && i >= MOBILE_POSTS && "hidden tablet:flex")}
+                        className={cn("flex print:break-inside-avoid", !expanded && i >= MOBILE_POSTS && "hidden print:flex tablet:flex print:break-inside-avoid")}
                       >
                         <BlogPostCard post={p} />
                       </li>

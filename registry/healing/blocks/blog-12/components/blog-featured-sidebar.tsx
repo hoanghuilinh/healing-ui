@@ -145,7 +145,7 @@ const PAGES = 10
 
 function FeaturedArticle({ post }: { post: BlogPost }) {
   return (
-    <article className="group/post relative hidden aspect-[1240/734] bg-overlay tablet:block">
+    <article className="group/post relative hidden aspect-[1240/734] bg-overlay tablet:block print:break-inside-avoid">
       <div aria-hidden="true" className="absolute top-0 start-0 size-20 bg-(--color-bg-primary-solid)">
         <div className="size-full bg-primary [clip-path:polygon(0_0,100%_0,0_100%)] rtl:-scale-x-100" />
       </div>
@@ -219,7 +219,7 @@ function PostTitle({ post, rounded }: { post: BlogPost; rounded?: boolean }) {
 // Thẻ simple-01 (bài nổi bật trên mobile).
 function FeaturedCard({ post }: { post: BlogPost }) {
   return (
-    <article className="group/post relative flex w-full flex-col gap-2xl">
+    <article className="group/post relative flex w-full flex-col gap-2xl print:break-inside-avoid">
       <div aria-hidden="true" className="h-[240px] w-full rounded-2xl bg-tertiary" />
       <div className="flex flex-col gap-3xl">
         <div className="flex flex-col gap-md">
@@ -239,7 +239,7 @@ function BlogPostCard({ post }: { post: BlogPost }) {
       <div aria-hidden="true" className="h-[240px] w-full bg-tertiary inset-ring inset-ring-(--color-border-secondary) tablet:aspect-[3/2] tablet:h-auto" />
       <div className="flex flex-col gap-3xl">
         <div className="flex flex-col gap-xl">
-          <p className="inline-flex h-7 w-fit max-w-full items-center gap-md rounded-full bg-utility-brand-50 py-xs pe-xl ps-xs text-xs font-medium whitespace-nowrap text-utility-brand-700 inset-ring inset-ring-utility-brand-200">
+          <p className="inline-flex h-7 w-fit max-w-full items-center gap-md rounded-full bg-utility-brand-50 py-xs pe-xl ps-xs text-xs font-medium whitespace-nowrap text-utility-brand-700 inset-ring inset-ring-utility-brand-200 print:break-inside-avoid">
             <Badge type="outline-pill" size="sm" color="brand" className="min-w-0 shrink">
               {post.category}
             </Badge>
@@ -336,7 +336,7 @@ export function BlogFeaturedSidebar({
                 </TabsList>
               </div>
             </div>
-            <div className="flex min-w-0 flex-1 flex-col gap-7xl tablet:gap-8xl">
+            <div className="flex min-w-0 flex-1 flex-col gap-7xl tablet:gap-8xl max-desktop:print:basis-auto">
               {[ALL, ...categories].map((category) => {
                 const list = visible(category)
                 return (
@@ -344,7 +344,7 @@ export function BlogFeaturedSidebar({
                     {list.length === 0 ? <p className="py-5xl text-center text-md text-tertiary">No posts match your search.</p> : null}
                     <ul className="grid grid-cols-1 gap-y-7xl desktop:grid-cols-2 desktop:gap-x-5xl">
                       {list.map((p) => (
-                        <li key={p.href} className="flex">
+                        <li key={p.href} className="flex print:break-inside-avoid">
                           <BlogPostCard post={p} />
                         </li>
                       ))}

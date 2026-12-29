@@ -6,6 +6,7 @@ import { normalize, SEARCH_ITEMS, searchDocs as searchIn } from "../src/lib/sear
 import { SECTION_ITEMS } from "../src/lib/search-sections"
 import { DOCS_NAV } from "../src/lib/site"
 import { allowCopy, pasted } from "./clipboard"
+import { fillIn } from "./fill-in"
 import { ready } from "./hydrated"
 import { THEMES } from "./pages"
 import { settled } from "./settled"
@@ -169,7 +170,7 @@ test("hộp tìm: danh sách mục chỉ tải khi sắp mở; tải hỏng thì
   const box = page.getByRole("combobox", { name: "Tên component hoặc tên khác" })
   await box.fill("button access")
   await expect(page.getByText("Không thấy “button access”.")).toBeVisible()
-  await box.fill("hộp thoại")
+  await fillIn(box, "hộp thoại")
   await expect(page.getByRole("option", { name: /^Dialog/ })).toBeVisible()
   // Mở lại thì tải lại.
   await page.unroute(/\.js(\?|$)/)

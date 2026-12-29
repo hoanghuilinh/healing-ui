@@ -82,7 +82,7 @@ export function InviteForm() {
               {rows.map((row, i) => (
                 <li
                   key={row.id}
-                  className="grid grid-cols-[1fr_auto] items-end gap-md @lg:grid-cols-[1fr_150px_auto] @lg:gap-xl"
+                  className="grid grid-cols-[1fr_auto] items-end gap-md @lg:grid-cols-[1fr_150px_auto] @lg:gap-xl print:break-inside-avoid"
                 >
                   <Field className="@max-lg:col-span-2">
                     <FieldLabel required className={i > 0 ? "sr-only" : ""}>

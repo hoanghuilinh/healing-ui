@@ -39,7 +39,7 @@ export function SocialProofCard({
       <div className="mx-auto max-w-[1280px] tablet:px-3xl">
         <div
           className={cn(
-            "flex flex-col gap-5xl px-4xl py-7xl tablet:rounded-2xl tablet:px-5xl tablet:py-8xl",
+            "flex flex-col gap-5xl px-4xl py-7xl tablet:rounded-2xl tablet:px-5xl tablet:py-8xl print:break-inside-avoid",
             brand ? "bg-brand-section" : "bg-secondary"
           )}
         >

@@ -103,7 +103,7 @@ export function AssistantLayout({
               triggerRef.current?.focus()
             }}
             // Máy chủ chưa biết cỡ màn hình: màn hẹp thì ẩn ngay từ đầu.
-            className="sticky top-0 h-dvh shrink-0 max-desktop:hidden"
+            className="sticky top-0 h-dvh shrink-0 max-desktop:hidden print:hidden"
           >
             {panel}
           </DrawerPanel>

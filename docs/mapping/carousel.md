@@ -45,3 +45,8 @@ Carousel image (Carousel với CarouselIndicators framed) Stable, Claude tự du
 ## Khi bị khoá (26/12/2026, Claude tự duyệt theo A13)
 
 - `disabled` do nơi dùng truyền cho nút Trước, Sau, Tự chạy trông như lúc nút tự khoá ở đầu, cuối: mờ 50%, trỏ vào không đổi màu.
+
+## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
+
+- Mọi slide hiện ra và xếp xuống dòng, cách hàng 32; slide không bị chia đôi; nút và chấm không in; nền khung trong suốt. Khác shadcn: shadcn chỉ in phần đang thấy.
+- Vì sao không để nguyên: slide khuất thì mất, và lớp `absolute` trong slide nằm ngoài mép làm Chrome thu cả trang còn hai phần ba.

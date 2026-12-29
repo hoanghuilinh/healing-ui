@@ -161,7 +161,7 @@ function PromptInput({
           data-slot="prompt-input-field"
           aria-disabled={disabled || undefined}
           className={cn(
-            "flex gap-md transition-[box-shadow] duration-100 motion-reduce:transition-none",
+            "flex gap-md transition-[box-shadow] duration-100 motion-reduce:transition-none print:break-inside-avoid",
             FIELD[layout][size],
             VARIANT[variant],
             disabled && "pointer-events-none opacity-50",
@@ -219,7 +219,7 @@ function PromptInputTextarea({ className, placeholder, onKeyDown, onChange, rows
         }
       }}
       className={cn(
-        "block max-h-60 w-full min-w-0 resize-none bg-transparent px-xs text-primary outline-none field-sizing-content",
+        "block max-h-60 print:max-h-[none] w-full min-w-0 resize-none bg-transparent px-xs text-primary outline-none field-sizing-content",
         listening ? "placeholder:text-tertiary" : "placeholder:text-placeholder",
         // Mỗi đoạn đọc và canh theo ngôn ngữ đang gõ; ô còn trống thì con trỏ đứng ở đầu ô của trang.
         "[unicode-bidi:plaintext] placeholder:[unicode-bidi:plaintext]",

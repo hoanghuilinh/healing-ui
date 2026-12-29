@@ -96,7 +96,7 @@ const PLANS: Plan[] = [
 
 const CONTAINER = "mx-auto w-full max-w-[1280px] px-2xl tablet:px-3xl"
 const CARD =
-  "flex flex-col overflow-hidden rounded-2xl bg-primary shadow-lg ring-1 ring-(--color-border-secondary-alt)"
+  "flex flex-col overflow-hidden rounded-2xl bg-primary shadow-lg ring-1 ring-(--color-border-secondary-alt) print:break-inside-avoid"
 
 type CheckStyle = "line-success" | "line-brand" | "filled-brand"
 
@@ -188,7 +188,7 @@ function BadgeCard({
   className?: string
 }) {
   return (
-    <li className={cn("flex flex-col", className)}>
+    <li className={cn("flex flex-col print:break-inside-avoid", className)}>
       <div className="flex flex-col gap-4xl px-4xl pt-4xl pb-5xl tablet:gap-2xl tablet:px-5xl tablet:pt-6xl">
         <div className="flex flex-col items-center gap-2xl text-center">
           <h3>
@@ -203,7 +203,7 @@ function BadgeCard({
         </div>
         <Actions plan={plan} sales />
       </div>
-      <div className="flex flex-1 flex-col gap-5xl px-4xl pb-6xl tablet:px-5xl">
+      <div className="flex flex-1 flex-col gap-5xl px-4xl pb-6xl tablet:px-5xl print:basis-auto">
         <hr className="border-secondary" />
         <Features plan={plan} check="line-success" />
       </div>
@@ -256,7 +256,7 @@ function PrimaryCard({
 }) {
   const note = billing === "annual" ? "Billed annually." : "Billed monthly."
   return (
-    <li className="flex flex-col bg-brand-primary-alt forced-edge">
+    <li className="flex flex-col bg-brand-primary-alt forced-edge print:break-inside-avoid">
       {icon ? (
         <div className="flex flex-col items-center gap-md px-4xl pt-4xl text-center tablet:px-5xl tablet:pt-5xl">
           <div className="flex flex-col items-center gap-2xl">
@@ -315,7 +315,7 @@ function BadgeGroupCard({ plan, billing }: { plan: Plan; billing: Billing }) {
           <p className="text-md text-tertiary">{plan.description}</p>
         </div>
       </div>
-      <div className="flex flex-1 flex-col gap-5xl px-4xl tablet:px-5xl">
+      <div className="flex flex-1 flex-col gap-5xl px-4xl tablet:px-5xl print:basis-auto">
         <hr className="border-secondary" />
         <Features plan={plan} check="line-brand" />
         <hr className="border-secondary" />

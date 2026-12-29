@@ -47,7 +47,7 @@ export function CtaCardCentered({
       <div className="mx-auto w-full max-w-[1280px] px-2xl tablet:px-3xl">
         <div
           className={cn(
-            "flex flex-col items-center gap-5xl rounded-2xl px-4xl py-6xl text-center tablet:p-8xl",
+            "flex flex-col items-center gap-5xl rounded-2xl px-4xl py-6xl text-center tablet:p-8xl print:break-inside-avoid",
             brand ? "bg-brand-section" : "bg-secondary"
           )}
         >

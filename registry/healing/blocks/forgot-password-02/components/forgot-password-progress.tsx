@@ -23,7 +23,7 @@ import { Step, Steps } from "@/registry/healing/ui/steps"
 export function ForgotPasswordProgress() {
   const [step, setStep] = useForgotPasswordStep()
   return (
-    <div className="flex min-h-svh bg-primary">
+    <div className="flex min-h-svh bg-primary print:min-h-0">
       <ProgressSidebar label="Password reset progress">
         <Steps
           layout="vertical"

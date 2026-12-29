@@ -3,7 +3,7 @@ import { expect, test, type Locator, type Page } from "@playwright/test"
 
 import { allowCopy, pasted } from "./clipboard"
 import { ready } from "./hydrated"
-import { settled } from "./settled"
+import { clickItem, settled } from "./settled"
 
 // Block Data table 01 đến 05 (Figma Table 1227:110587, Table cell editor 13806:22078): sắp xếp, chọn hàng, xoá có hoàn tác, lọc, phân
 // trang, xuất tệp, sửa tại ô. Sau mỗi thao tác focus phải ở chỗ dùng tiếp được, không rơi về đầu trang.
@@ -140,6 +140,7 @@ test("block data-table-01: hộp thoại mời và sửa báo lỗi từng ô, l
   await open(page, "data-table-01")
   const invite = page.getByRole("dialog", { name: "Invite member" })
   await button(page, "Invite member").click()
+  await settled(invite)
   const name = invite.getByRole("textbox", { name: "Name" })
   const email = invite.getByRole("textbox", { name: "Email" })
   await button(invite, "Send invite").click()
@@ -166,6 +167,7 @@ test("block data-table-01: hộp thoại mời và sửa báo lỗi từng ô, l
   // Đổi tên làm hàng sang trang khác: nút Edit không còn nên focus về bảng.
   await button(page, "Edit Alisa Hester").click()
   const edit = page.getByRole("dialog", { name: "Edit member" })
+  await settled(edit)
   await expect(edit.getByRole("textbox", { name: "Email" })).toHaveValue(
     "alisa@example.com"
   )
@@ -202,10 +204,11 @@ test("block data-table-01: lọc thì về trang đầu và đếm lại; không
   await button(page, "Filters").click()
   await button(page, "Add filter").click()
   const menu = page.getByRole("dialog", { name: "Filters" })
+  await settled(menu)
   await menu.getByRole("combobox", { name: "Field" }).click()
-  await page.getByRole("option", { name: "Team" }).click()
+  await clickItem(page.getByRole("option", { name: "Team" }))
   await menu.getByRole("combobox").last().click()
-  await page.getByRole("option", { name: "Finance" }).click()
+  await clickItem(page.getByRole("option", { name: "Finance" }))
   await button(page, "Apply").last().click()
   await expect(page.getByRole("option")).toHaveCount(0)
   await button(menu, "Apply").click()
@@ -225,9 +228,9 @@ test("block data-table-01: ẩn cột, tải lại, số hàng mỗi trang, gõ 
   await open(page, "data-table-01")
   const options = button(page, "Table options")
   await options.click()
-  await page.getByRole("menuitemcheckbox", { name: "Role" }).click()
+  await clickItem(page.getByRole("menuitemcheckbox", { name: "Role" }))
   await expect(column(page, "Role")).toHaveCount(0)
-  await page.getByRole("menuitem", { name: "Refresh" }).click()
+  await clickItem(page.getByRole("menuitem", { name: "Refresh" }))
   await expect(page.locator("table[aria-busy=true]")).toBeVisible()
   await expect(page.locator("table[aria-busy=true]")).toHaveCount(0)
   await expect(options).toBeFocused()
@@ -243,7 +246,7 @@ test("block data-table-01: ẩn cột, tải lại, số hàng mỗi trang, gõ 
   await expect(pages).toContainText("Page 5 of 5")
   await expect(next(page)).toBeDisabled()
   await page.getByRole("combobox", { name: "Rows per page" }).click()
-  await page.getByRole("option", { name: "20" }).click()
+  await clickItem(page.getByRole("option", { name: "20" }))
   // Hàng thứ 41 vẫn trong tầm mắt.
   await expect(pages).toContainText("Page 3 of 3")
   await expect(names(page)).toHaveCount(8)
@@ -266,7 +269,7 @@ test("block data-table-02: ô Sort by và tiêu đề cột là một; ô chọn
   const sort = page.getByRole("combobox", { name: "Sort by" })
   await expect(names(page).first()).toHaveText("#3066")
   await sort.click()
-  await page.getByRole("option", { name: "Highest amount" }).click()
+  await clickItem(page.getByRole("option", { name: "Highest amount" }))
   await expect(column(page, "Amount")).toHaveAttribute(
     "aria-sort",
     "descending"
@@ -279,7 +282,7 @@ test("block data-table-02: ô Sort by và tiêu đề cột là một; ô chọn
   const clear = button(page, "Clear")
   await expect(clear).toBeDisabled()
   await page.getByRole("combobox", { name: "Status" }).click()
-  await page.getByRole("option", { name: "Refunded" }).click()
+  await clickItem(page.getByRole("option", { name: "Refunded" }))
   await expect(count(page)).toHaveText(/^\d+ of 100 invoices$/)
   await expect(page.locator("tbody tr").first()).toContainText("Refunded")
   await clear.click()
@@ -304,7 +307,7 @@ test("block data-table-03: Today, khoảng có sẵn và lịch cùng một giá
   await button(page, "Today").click()
   await expect(since).toHaveText("Today")
   await since.click()
-  await page.getByRole("option", { name: "Last 365 days" }).click()
+  await clickItem(page.getByRole("option", { name: "Last 365 days" }))
   await expect(count(page)).toHaveText(/^\d+ of 34 companies$/)
   await button(page, "Clear").click()
   await expect(since).toHaveText("Any time")
@@ -328,7 +331,7 @@ test("block data-table-03: Today, khoảng có sẵn và lịch cùng một giá
   await expect(menuOf(shown[2])).toBeFocused()
   await page.keyboard.press("Enter")
   await menuOpen(page, shown[2])
-  await page.getByRole("menuitem", { name: "Delete" }).click()
+  await clickItem(page.getByRole("menuitem", { name: "Delete" }))
   await expect(count(page)).toHaveText("32 companies")
   await expect(menuOf(shown[3])).toBeFocused()
   await button(page, "Undo").click()
@@ -343,7 +346,7 @@ test.describe("data-table-04", () => {
   }) => {
     await open(page, "data-table-04")
     await page.getByRole("combobox", { name: "Type" }).click()
-    await page.getByRole("option", { name: "Design" }).click()
+    await clickItem(page.getByRole("option", { name: "Design" }))
     await expect(count(page)).toHaveText(/^\d+ of 36 files$/)
     const [chooser] = await Promise.all([
       page.waitForEvent("filechooser"),
@@ -362,7 +365,7 @@ test.describe("data-table-04", () => {
 
     await button(page, "Actions for notes.xyz").click()
     await menuOpen(page, "notes.xyz")
-    await page.getByRole("menuitem", { name: "Copy link" }).click()
+    await clickItem(page.getByRole("menuitem", { name: "Copy link" }))
     await expect(toasts(page)).toContainText("Link copied")
     expect(await pasted(page)).toMatch(/\/view\/data-table-04#f38$/)
 
@@ -403,7 +406,7 @@ test("block data-table-05: thêm một hàng và điền hết bằng bàn phím
   await page.keyboard.press("Tab")
   await expect(field).toHaveAccessibleName("Tags of Walnut side table")
   await page.keyboard.press("Enter")
-  await page.getByRole("option", { name: "Handmade" }).click()
+  await clickItem(page.getByRole("option", { name: "Handmade" }))
   await page.keyboard.press("Escape")
   await expect(field).toHaveText("Handmade")
 
@@ -467,7 +470,7 @@ test("block data-table-05: hoàn tác bằng phím và nút, nhân bản, xoá t
   await button(page, "Actions for Linen sofa").focus()
   await page.keyboard.press("Enter")
   await menuOpen(page, "Linen sofa")
-  await page.getByRole("menuitem", { name: "Duplicate" }).click()
+  await clickItem(page.getByRole("menuitem", { name: "Duplicate" }))
   await expect(count(page)).toHaveText("11 products")
   await expect(field).toHaveValue("Linen sofa copy")
   await expect(field).toHaveAccessibleName("Edit Product, row Linen sofa copy")
@@ -487,7 +490,7 @@ test("block data-table-05: hoàn tác bằng phím và nút, nhân bản, xoá t
       .first()
       .click()
     await settled(page.getByRole("menu"))
-    await page.getByRole("menuitem", { name: "Delete" }).click()
+    await clickItem(page.getByRole("menuitem", { name: "Delete" }))
     await expect(count(page)).toHaveText(
       `${left} product${left === 1 ? "" : "s"}`
     )
@@ -533,7 +536,7 @@ test("block data-table: điện thoại vẫn sắp xếp, lọc, bỏ lọc, đ
   await column(page, "Invoice").getByRole("button").click()
   await expect(names(page).first()).toHaveText("#2967")
   await button(page, "Table options").click()
-  await page.getByRole("menuitemradio", { name: "20" }).click()
+  await clickItem(page.getByRole("menuitemradio", { name: "20" }))
   await page.keyboard.press("Escape")
   await expect(names(page)).toHaveCount(20)
 

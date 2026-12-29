@@ -24,6 +24,7 @@ import {
   useNow,
   useToday,
 } from "@/registry/healing/lib/today"
+import { usePrintScroll } from "@/registry/healing/lib/print-scroll"
 import { cn } from "@/registry/healing/lib/utils"
 import { Badge } from "@/registry/healing/ui/badge"
 import { Button } from "@/registry/healing/ui/button"
@@ -296,6 +297,7 @@ function EventCalendar({
     if (timeView && scrollRef.current)
       scrollRef.current.scrollTop = scrollToHour * HOUR - 8
   }, [timeView, scrollToHour])
+  usePrintScroll(scrollRef)
   const setView = (v: EventCalendarView) => {
     if (viewProp === undefined) setViewInner(v)
     onViewChange?.(v)
@@ -492,7 +494,7 @@ function EventCalendar({
   const agendaItem = (e: CalendarEvent) => {
     const color = e.color ?? "gray"
     return (
-      <li key={e.id}>
+      <li key={e.id} className="print:break-inside-avoid">
         <ButtonRoot
           data-slot="event-calendar-agenda-item"
           aria-pressed={selectedEventId === e.id}
@@ -647,17 +649,17 @@ function EventCalendar({
         ref={gridRef}
         data-slot="event-calendar-time-grid"
         className={cn(
-          "flex min-h-0 flex-1 flex-col [--ec-label:--spacing(14)] desktop:@[640px]/calendar:[--ec-label:--spacing(18)]",
+          "print-frame-body flex min-h-0 flex-1 flex-col [--ec-label:--spacing(14)] desktop:@[640px]/calendar:[--ec-label:--spacing(18)]",
           view === "day"
             ? "[--ec-days:1]"
             : "[--ec-days:3] desktop:@[640px]/calendar:[--ec-days:7]"
         )}
       >
-        <div className="flex min-h-0 flex-1">
+        <div className="print-frame-body flex min-h-0 flex-1">
           <div className="flex min-h-0 min-w-0 flex-1 flex-col">
             <div
               className={cn(
-                "grid shrink-0 [scrollbar-gutter:stable] overflow-y-hidden shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b",
+                "grid shrink-0 [scrollbar-gutter:stable] overflow-y-hidden shadow-[inset_0_-1px_0_var(--color-border-secondary)] print:overflow-clip forced-colors:border-b",
                 view === "day" && WIDE_HIDDEN
               )}
               style={{
@@ -736,7 +738,7 @@ function EventCalendar({
             {hasAllDay ? (
               <div
                 className={cn(
-                  "grid shrink-0 [scrollbar-gutter:stable] overflow-y-hidden shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b",
+                  "grid shrink-0 [scrollbar-gutter:stable] overflow-y-hidden shadow-[inset_0_-1px_0_var(--color-border-secondary)] print:overflow-clip forced-colors:border-b",
                   shownIn(
                     allDay.some((g) => g.wide && g.list.length),
                     allDay.some((g) => g.narrow && g.list.length)
@@ -762,21 +764,22 @@ function EventCalendar({
               </div>
             ) : null}
             {/* Viền focus vẽ ở lớp trên cùng của khung bọc: nền cột giờ, sự kiện không che mất cạnh nào. */}
-            <div className="relative flex min-h-0 flex-1 flex-col after:pointer-events-none after:absolute after:inset-0 after:z-20 has-[>:focus-visible]:after:inset-ring-2 has-[>:focus-visible]:after:inset-ring-(--color-focus-ring)">
+            <div className="relative print-frame-body flex min-h-0 flex-1 flex-col after:pointer-events-none after:absolute after:inset-0 after:z-20 has-[>:focus-visible]:after:inset-ring-2 has-[>:focus-visible]:after:inset-ring-(--color-focus-ring)">
               <div
                 ref={scrollRef}
                 tabIndex={0}
                 role="region"
                 aria-label={labels.timeGrid}
-                className="relative min-h-0 flex-1 [scrollbar-gutter:stable] overflow-y-auto outline-none"
+                className="relative print-frame-body min-h-0 flex-1 [scrollbar-gutter:stable] overflow-y-auto outline-none"
               >
+                {/* print:flex: Firefox đẩy cả lưới một hàng sang tờ sau khi phần còn lại của tờ không đủ, hàng flex thì chia được. */}
                 <div
-                  className="relative grid pt-md"
+                  className="relative grid pt-md print:flex"
                   style={{ gridTemplateColumns: columns }}
                 >
                   <div
                     aria-hidden
-                    className="border-e border-secondary bg-secondary"
+                    className="border-e border-secondary bg-secondary print:w-(--ec-label) print:shrink-0"
                   >
                     {HOURS.map((h) => (
                       <div
@@ -804,6 +807,8 @@ function EventCalendar({
                         "relative bg-[repeating-linear-gradient(to_bottom,transparent_0,transparent_47px,var(--color-border-secondary)_47px,var(--color-border-secondary)_48px)]",
                         // Tương phản cao bỏ gradient: giữ lại đường giờ, còn sự kiện bên trong vẫn đổi màu như thường.
                         "forced-color-adjust-none *:forced-color-adjust-auto",
+                        // Ngày không có sự kiện là ô trống, tokens giữ ô trống nguyên khối: cột cao 24 giờ thì phải chia được.
+                        "print:min-w-0 print:flex-1 print:break-inside-auto",
                         columnEdge(i),
                         shownIn(g.wide, g.narrow)
                       )}
@@ -857,7 +862,7 @@ function EventCalendar({
             <aside
               aria-label={labels.details}
               className={cn(
-                "flex w-82 shrink-0 flex-col gap-2xl overflow-y-auto px-2xl py-xl shadow-[inset_1px_0_0_var(--color-border-secondary)] rtl:shadow-[inset_-1px_0_0_var(--color-border-secondary)] forced-colors:border-s",
+                "print-frame-body flex w-82 shrink-0 flex-col gap-2xl overflow-y-auto px-2xl py-xl shadow-[inset_1px_0_0_var(--color-border-secondary)] rtl:shadow-[inset_-1px_0_0_var(--color-border-secondary)] print:overflow-clip forced-colors:border-s",
                 NARROW_HIDDEN
               )}
             >
@@ -920,14 +925,15 @@ function EventCalendar({
     <section
       data-slot="event-calendar"
       data-view={view}
+      data-print-fit=""
       aria-labelledby={blank ? undefined : titleId}
       className={cn(
-        "@container/calendar flex h-full min-h-0 w-full flex-col overflow-hidden rounded-xl bg-primary inset-ring inset-ring-(--color-border-secondary) forced-colors:border",
+        "@container/calendar flex print-frame h-full min-h-0 w-full flex-col overflow-hidden rounded-xl bg-primary inset-ring inset-ring-(--color-border-secondary) print:overflow-clip forced-colors:border",
         className
       )}
     >
       {/* Header (Figma .Calendar header): desktop cao 96, đệm 20 24; mobile xếp ba hàng. */}
-      <header className="flex shrink-0 flex-wrap items-center gap-xl p-2xl shadow-[inset_0_-1px_0_var(--color-border-secondary)] desktop:@[640px]/calendar:gap-2xl desktop:@[640px]/calendar:px-4xl desktop:@[640px]/calendar:py-3xl forced-colors:border-b">
+      <header className="flex shrink-0 flex-wrap items-center gap-xl p-2xl shadow-[inset_0_-1px_0_var(--color-border-secondary)] desktop:@[640px]/calendar:gap-2xl desktop:@[640px]/calendar:px-4xl desktop:@[640px]/calendar:py-3xl print:break-inside-avoid print:break-after-avoid forced-colors:border-b">
         {/* flex-auto: tên tháng và khoảng ngày không đứng trọn trên một dòng cạnh cụm nút thì cụm nút xuống hàng riêng. */}
         <div className="flex min-w-0 flex-auto items-center gap-xl desktop:@[640px]/calendar:basis-75">
           {dateIcon(today ?? ANY_DAY, cn(NARROW_HIDDEN, !today && BLANK))}
@@ -1040,10 +1046,14 @@ function EventCalendar({
       </header>
 
       {view === "month" ? (
-        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+        <div
+          ref={scrollRef}
+          className="print-frame-body flex min-h-0 flex-1 flex-col overflow-y-auto print:overflow-visible"
+        >
+          {/* shrink-0: khung thấp hơn lưới ngày thì cả vùng cuộn, lưới không bị ép lại để danh sách bên dưới đè lên. */}
           <table
             aria-labelledby={blank ? undefined : titleId}
-            className="grid min-h-0 flex-1 grid-cols-7 desktop:@[640px]/calendar:auto-rows-[minmax(--spacing(39),1fr)] desktop:@[640px]/calendar:grid-rows-[auto]"
+            className="grid shrink-0 grow grid-cols-7 desktop:@[640px]/calendar:auto-rows-[minmax(--spacing(39),1fr)] desktop:@[640px]/calendar:grid-rows-[auto] print:break-inside-avoid desktop:@[640px]/calendar:print:break-inside-auto"
           >
             <thead className="contents">
               <tr className="contents">
@@ -1081,7 +1091,7 @@ function EventCalendar({
                         data-outside={outside || undefined}
                         data-today={isToday || undefined}
                         className={cn(
-                          "@container flex min-h-19 min-w-0 flex-col gap-xs border-b border-secondary p-md desktop:@[640px]/calendar:min-h-39",
+                          "@container flex min-h-19 min-w-0 flex-col gap-xs border-b border-secondary p-md desktop:@[640px]/calendar:min-h-39 print:break-inside-avoid",
                           i < 6 && "border-e",
                           w === weeks - 1 && "border-b-0",
                           outside && "bg-secondary-alt",
@@ -1206,10 +1216,14 @@ function EventCalendar({
         </div>
       ) : view === "agenda" ? (
         // Danh sách xếp theo bề rộng của chính khung lịch: lịch đặt trong cột hẹp trên màn rộng vẫn đủ chỗ cho tên sự kiện.
-        <div className="@container min-h-0 flex-1 overflow-y-auto px-2xl py-md desktop:@[640px]/calendar:px-4xl desktop:@[640px]/calendar:py-xl">
+        <div
+          ref={scrollRef}
+          className="@container print-frame-body min-h-0 flex-1 overflow-y-auto px-2xl py-md desktop:@[640px]/calendar:px-4xl desktop:@[640px]/calendar:py-xl"
+        >
           {agendaDays.length ? (
-            // Cột ngày chung cho cả danh sách: 160 như Figma, tên thứ dài hơn thì rộng thêm.
-            <div className="@[640px]:grid @[640px]:grid-cols-[minmax(160px,max-content)_minmax(0,1fr)] @[640px]:gap-x-4xl">
+            // Cột ngày chung cho cả danh sách: 160 như Figma, tên thứ dài hơn thì rộng thêm. Trên giấy mỗi ngày là một hàng flex: lưới dài
+            // hơn một tờ thì Firefox cắt ngang sự kiện ở mép tờ.
+            <div className="@[640px]:grid @[640px]:grid-cols-[minmax(160px,max-content)_minmax(0,1fr)] @[640px]:gap-x-4xl print:block">
               {agendaDays.map((d) => (
                 <section
                   key={dayKey(d)}
@@ -1218,15 +1232,15 @@ function EventCalendar({
                       ? fmt.full.format(d)
                       : `${dayLabel(d)}, ${fmt.full.format(d)}`
                   }
-                  className="flex flex-col gap-md border-b border-secondary py-xl @[640px]:col-span-2 @[640px]:grid @[640px]:grid-cols-subgrid @[640px]:gap-4xl"
+                  className="flex flex-col gap-md border-b border-secondary py-xl @[640px]:col-span-2 @[640px]:grid @[640px]:grid-cols-subgrid @[640px]:gap-4xl print:flex @[640px]:print:flex-row"
                 >
-                  <div className="flex items-center gap-xl @[640px]:self-start">
+                  <div className="flex items-center gap-xl @[640px]:self-start @[640px]:print:w-40 @[640px]:print:shrink-0">
                     {dateIcon(d)}
                     <h3 className="text-sm font-medium text-secondary">
                       {dayLabel(d)}
                     </h3>
                   </div>
-                  <ul className="flex min-w-0 flex-col gap-xs">
+                  <ul className="flex min-w-0 flex-col gap-xs @[640px]:print:flex-1">
                     {(byDay.get(dayKey(d)) ?? []).map(agendaItem)}
                   </ul>
                 </section>

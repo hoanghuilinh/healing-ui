@@ -121,6 +121,7 @@ test("Combobox trong ngăn kéo: chạm một lần là mở danh sách, chọn 
   await expect(city).toHaveAttribute("aria-expanded", "true")
   const option = page.getByRole("option", { name: "Hue" })
   await expectVisible(option)
+  await settled(option)
   await option.tap()
   await expect(city).toHaveValue("Hue")
   await expect(drawer).toBeVisible()

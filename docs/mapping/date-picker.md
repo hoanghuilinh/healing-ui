@@ -72,3 +72,7 @@ Claude tự duyệt theo A13. Đo trên Figma: single 506 + 34 vùng an toàn, m
 
 - `weekStartsOn` (0 đến 6, mặc định 1): lịch ở mọi khung, cùng khoảng This week, Last week. Khoảng tự viết nhận ngày đầu tuần ở tham số thứ hai: `range(today, weekStartsOn)`.
 - Chữ số và tên tháng theo ngôn ngữ: calendar.md.
+
+## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
+
+Lịch đang mở (khung nổi, hộp thoại, ngăn kéo trên điện thoại) không in, trang phía sau vẫn in đủ: người in cần ô ngày đã chọn, không cần lịch.

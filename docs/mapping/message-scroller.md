@@ -106,3 +106,9 @@ Quyết định:
 - `React.memo` cho hàng là việc của nơi dùng, vì chỉ nơi dùng biết tin nào đổi. Block trợ lý, chat và các mẫu trong docs đều làm sẵn; `tests/chat-renders.spec.ts` đếm số hàng bị vẽ lại.
 
 Giới hạn: Firefox, Safari vẽ đủ mọi hàng (mục Firefox, Safari). Giả lập trong Chromium thì 1.000 tin hiện ra sau 1,2 giây, cuộn 95% khung hình trong 28 ms; Firefox 162 thật: 1,3 giây. Từ vài trăm tin thì tải tin cũ từng trang. Quán tính vuốt mới giả lập, chưa thử trên iPhone, Android thật.
+
+## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
+
+Khung có chiều cao do nơi dùng đặt: thêm `print:h-auto` cho khung cha là in cả cuộc trò chuyện (docs, bảng prop). Nút nổi về cuối không in. Block chat, trợ lý đã đặt sẵn.
+- Khung là `print:overflow-clip` thay cho `overflow-hidden`: khung `flex` có `overflow: hidden` dài hơn một tờ bị Firefox cắt ngang dòng chữ. Góc bo giữ nguyên.
+- Không có `print:h-auto` thì in đúng những tin đang thấy, nguyên một khối, như Scroll area.

@@ -71,3 +71,8 @@ Dòng đang focus nổi lên trên (`relative z-10`): nền của dòng kế dư
 ## Khi bị khoá (26/12/2026, Claude tự duyệt theo A13)
 
 - Nút vuốt (`ListSwipeAction`) khoá: mờ 50%. Figma không vẽ trạng thái này: theo luật "disabled mờ 50% cả component" của Readme.
+
+## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
+
+- Khung là `print:overflow-clip` thay cho `overflow-hidden`: khung `flex` có `overflow: hidden` dài hơn một tờ bị Firefox cắt ngang dòng chữ. Góc bo giữ nguyên.
+- Mỗi mục là một khối, không bị chia đôi giữa hai tờ.

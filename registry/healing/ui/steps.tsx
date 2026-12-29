@@ -347,7 +347,7 @@ function Step({
       data-status={status}
       aria-current={status === "current" ? "step" : undefined}
       // relative: chữ ẩn (sr-only, absolute) nằm trong bước, không kéo dài trang khi danh sách ở trong khung cuộn.
-      className={cn("relative", cls, className)}
+      className={cn("relative print:break-inside-avoid", cls, className)}
       {...rest}
     >
       {content}
@@ -357,7 +357,7 @@ function Step({
   if (layout === "line") {
     return li(
       cn(
-        "min-w-0 flex-1 border-t-4", size === "md" ? "pt-xl" : "pt-md",
+        "min-w-0 flex-1 border-t-4 max-tablet:print:basis-auto", size === "md" ? "pt-xl" : "pt-md",
         // Tương phản cao: vạch rỗng (hai nét mảnh) cho bước chưa tới, vạch đặc cho bước đã qua.
         status === "incomplete" && "border-t-(--color-bg-quaternary) forced-colors:border-double forced-colors:border-t-[CanvasText]",
         reached && "border-t-(--color-fg-brand-primary-alt)",

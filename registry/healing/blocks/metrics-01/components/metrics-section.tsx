@@ -56,7 +56,7 @@ export function MetricsSection({
             <li
               key={metric.label}
               className={cn(
-                "flex flex-wrap items-end justify-between gap-2xl pt-2xl tablet:flex-col tablet:flex-nowrap tablet:items-start tablet:justify-start tablet:pt-0 tablet:ps-4xl",
+                "flex flex-wrap items-end justify-between gap-2xl pt-2xl tablet:flex-col tablet:flex-nowrap tablet:items-start tablet:justify-start tablet:pt-0 tablet:ps-4xl print:break-inside-avoid",
                 brand
                   ? "shadow-[inset_0_2px_0_var(--color-border-brand)] forced-colors:border-t-2 forced-colors:border-[Highlight] tablet:shadow-[inset_2px_0_0_var(--color-border-brand)] rtl:tablet:shadow-[inset_-2px_0_0_var(--color-border-brand)] forced-colors:tablet:border-t-0 forced-colors:tablet:border-s-2"
                   : "shadow-[inset_0_2px_0_var(--color-fg-brand-primary-alt)] forced-colors:border-t-2 forced-colors:border-[Highlight] tablet:shadow-[inset_2px_0_0_var(--color-fg-brand-primary-alt)] rtl:tablet:shadow-[inset_-2px_0_0_var(--color-fg-brand-primary-alt)] forced-colors:tablet:border-t-0 forced-colors:tablet:border-s-2"

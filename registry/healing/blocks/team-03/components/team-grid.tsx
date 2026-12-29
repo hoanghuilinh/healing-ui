@@ -182,7 +182,7 @@ export function TeamGrid({
           {members.map((m) => (
             <li
               key={m.name}
-              className="flex flex-col items-start gap-2xl tablet:gap-3xl"
+              className="flex flex-col items-start gap-2xl tablet:gap-3xl print:break-inside-avoid"
             >
               <Avatar
                 size="3xl"

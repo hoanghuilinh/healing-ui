@@ -153,7 +153,10 @@ export function ContactSidebarForm({
           </div>
           <ul className="flex flex-col gap-5xl">
             {channels.map((channel) => (
-              <li key={channel.title} className="flex gap-2xl">
+              <li
+                key={channel.title}
+                className="flex gap-2xl print:break-inside-avoid"
+              >
                 <span
                   aria-hidden
                   className="flex size-6 shrink-0 text-primary-on-brand [&_svg]:size-6"
@@ -224,7 +227,7 @@ export function ContactSidebarForm({
             }}
           >
             <div className="flex flex-col gap-4xl">
-              <div className="flex flex-col gap-4xl tablet:flex-row tablet:gap-5xl">
+              <div className="flex flex-col gap-4xl tablet:flex-row tablet:gap-5xl print:break-inside-avoid">
                 <Field className="flex-1">
                   <FieldLabel htmlFor={`${id}-first`} required>
                     First name

@@ -89,7 +89,7 @@ function InvoiceTable({ className }: { className?: string }) {
     <section
       aria-labelledby="invoices-title"
       className={cn(
-        "@container overflow-hidden rounded-xl bg-primary shadow-xs inset-ring inset-ring-(--color-border-secondary)",
+        "@container overflow-hidden rounded-xl bg-primary shadow-xs inset-ring inset-ring-(--color-border-secondary) print:overflow-visible",
         className
       )}
     >

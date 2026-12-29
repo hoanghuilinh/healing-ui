@@ -14,7 +14,7 @@ const LINK =
 /** Chân trang: giấy phép và các nơi nằm ngoài website. Mục của website đã có ở thanh trên. */
 export function SiteFooter() {
   return (
-    <footer data-site="" className="border-t border-secondary">
+    <footer data-site="" className="border-t border-secondary print:hidden">
       <div
         className={cn(
           CONTAINER,

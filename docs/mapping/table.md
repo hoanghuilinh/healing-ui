@@ -65,3 +65,12 @@ Vùng cuộn ngang có vòng trong 2 px. Bảng có khung thì vẽ ở lớp `:
 ## Chú thích canh giữa trên Firefox (27/12/2026, Claude tự duyệt theo A13)
 
 - Bảng rộng hơn khung: chú thích canh giữa từng bị đẩy ra ngoài mép (lệch 155 px), vì Firefox không tính lề âm của block thường khi tìm chỗ dính. Nay phần chữ là `float`, hai bên cách đều. Không đổi gì ở Chrome, Safari.
+
+## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
+
+shadcn không có quy tắc nào cho bản in. Bảng của Healing trên giấy: khung cuộn mở ra, bảng rộng theo nội dung nên đủ cột (trình duyệt tự thu trang cho vừa giấy), hàng không bị chia đôi giữa hai tờ. Nút sắp xếp ở tên cột là `print:contents`: Chrome không vẽ nút ở hàng tên cột lặp lại từ tờ thứ hai, nên tên cột từng biến mất; mũi tên sắp xếp vẫn nằm cạnh chữ.
+
+- `TableFooter` là `print:table-row-group`: để mặc định thì cả Chrome và Firefox in lại hàng tổng ở mọi tờ, người đọc dễ tưởng là tổng của riêng tờ đó.
+- Khung có viền là `border` thật thay cho lớp `::after`: Firefox vẽ lớp phủ hụt đúng bằng hàng tên cột lặp lại, viền không ôm hết bảng ở tờ sau.
+- Chú thích (`TableCaption`) đứng yên giữa bảng: phần dính theo mép khung cuộn (`sticky`, `float`) làm Firefox đẩy chữ ra ngoài lề giấy. Bảng dài nhiều tờ thì Firefox đặt chú thích ở tờ đầu, Chrome ở tờ cuối.
+- Hàng tên cột đi cùng hàng đầu tiên: bảng có chú thích `sr-only` làm Chrome để hàng tên cột một mình ở cuối tờ. Quy tắc nằm trong `tokens/base.css`, bảng HTML thường cũng được hưởng.

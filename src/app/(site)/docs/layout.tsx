@@ -15,11 +15,12 @@ export default function DocsLayout({
     <div
       className={cn(
         CONTAINER,
-        "flex flex-col desktop:flex-row desktop:gap-4xl"
+        // Trên giấy là khối thường: khung cuộn, bảng nằm trong cột của một hàng flex thì Chrome cắt mất dòng cuối ở mép tờ.
+        "flex flex-col desktop:flex-row desktop:gap-4xl print:block"
       )}
     >
       <DocsBar />
-      <aside className="overflow-y-auto max-desktop:hidden desktop:sticky desktop:top-0 desktop:h-svh desktop:w-56 desktop:shrink-0 desktop:border-r desktop:border-secondary desktop:py-7xl desktop:pr-xl noscript:max-desktop:block noscript:max-desktop:max-h-80 noscript:max-desktop:border-b noscript:max-desktop:border-secondary noscript:max-desktop:py-xl">
+      <aside className="overflow-y-auto max-desktop:hidden desktop:sticky desktop:top-0 desktop:h-svh desktop:w-56 desktop:shrink-0 desktop:border-r desktop:border-secondary desktop:py-7xl desktop:pr-xl print:hidden noscript:max-desktop:block noscript:max-desktop:max-h-80 noscript:max-desktop:border-b noscript:max-desktop:border-secondary noscript:max-desktop:py-xl">
         <DocsNav />
       </aside>
       {/* Màn hẹp: nội dung xếp lớp riêng để không ví dụ nào đè lên thanh dính. Màn rộng không có thanh thì không tách: cả nội dung

@@ -9,6 +9,7 @@ import {
 
 import { copyText } from "./clipboard"
 import { ready } from "./hydrated"
+import { settled } from "./settled"
 
 // Chữ số của ngôn ngữ khác: ô nào tự đọc số cũng nhận chữ số của bàn phím tiếng Ả Rập, Ba Tư, Nhật; lịch và giờ viết một kiểu
 // chữ số theo locale; tên tháng là của đúng các ô ngày đang vẽ; tuần bắt đầu từ ngày nào cũng được.
@@ -383,6 +384,7 @@ test("digits: Date picker theo ngày đầu tuần, khoảng tuần này và tu�
         "abbr",
         first
       )
+      await settled(popup)
       await popup.getByRole("button", { name: preset }).click()
       await expect(popup.getByRole("button", { name: preset })).toHaveAttribute(
         "aria-pressed",
@@ -408,6 +410,7 @@ test("digits: sheet chọn ngày trên điện thoại theo tiếng Ba Tư, Ả 
     "abbr",
     "شنبه"
   )
+  await settled(sheet)
   await sheet.locator("[data-slot=calendar-period]").first().click()
   await expect(
     sheet.getByRole("spinbutton", { name: "Month" })

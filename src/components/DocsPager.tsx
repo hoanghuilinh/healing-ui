@@ -26,7 +26,7 @@ export function DocsPager() {
     <nav
       aria-label="Trang trước, trang kế"
       // Trang component có cột "Trên trang này" ở bên phải: dừng ở mép phần nội dung.
-      className="flex flex-wrap justify-between gap-x-3xl gap-y-md border-t border-secondary pt-3xl pb-7xl text-sm min-[80rem]:group-has-data-page-toc/docs:me-52"
+      className="flex flex-wrap justify-between gap-x-3xl gap-y-md border-t border-secondary pt-3xl pb-7xl text-sm min-[80rem]:group-has-data-page-toc/docs:me-52 print:hidden"
     >
       {previous && (
         <Link href={previous.href} rel="prev" className={ROW}>

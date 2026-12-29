@@ -128,7 +128,7 @@ export function TeamCentered({
           {members.map((m) => (
             <li
               key={m.name}
-              className="flex flex-col items-center gap-2xl text-center tablet:gap-3xl"
+              className="flex flex-col items-center gap-2xl text-center tablet:gap-3xl print:break-inside-avoid"
             >
               <Avatar
                 size="3xl"

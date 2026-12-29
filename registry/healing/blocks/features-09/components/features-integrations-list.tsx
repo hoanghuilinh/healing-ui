@@ -113,7 +113,7 @@ export function FeaturesIntegrationsList({
           {integrations.map((item) => (
             <li
               key={item.name}
-              className="flex flex-col items-center gap-2xl text-center"
+              className="flex flex-col items-center gap-2xl text-center print:break-inside-avoid"
             >
               <span
                 aria-hidden="true"

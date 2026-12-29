@@ -8,7 +8,7 @@ import {
 } from "../registry/healing/lib/fill"
 import { ready } from "./hydrated"
 import { openPanel } from "./open-panel"
-import { settled } from "./settled"
+import { clickItem, settled } from "./settled"
 
 // Gradient picker, Image fill picker, Fill picker và các kiểu nhỏ của Color picker: phím, kéo, thêm xoá điểm màu, tải ảnh,
 // nhớ giá trị từng tab, bảng màu mở từ trong một popover khác, vừa màn điện thoại.
@@ -35,7 +35,7 @@ async function boxOf(target: Locator) {
 
 async function choose(page: Page, select: Locator, option: string) {
   await select.click()
-  await page.getByRole("option", { name: option, exact: true }).click()
+  await clickItem(page.getByRole("option", { name: option, exact: true }))
 }
 
 async function pickFile(

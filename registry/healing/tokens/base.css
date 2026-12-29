@@ -61,8 +61,14 @@
   }
 }
 
-/* Tối: class .dark (next-themes) hoặc data-theme="dark" trên một khung con. */
-@custom-variant dark (&:is(.dark *, [data-theme="dark"] *));
+/* Tối: class .dark (next-themes) hoặc data-theme="dark" trên một khung con. Trên giấy thì không: trang in ra luôn ở giao diện sáng. */
+@custom-variant dark {
+  @media not print {
+    &:is(.dark *, [data-theme="dark"] *) {
+      @slot;
+    }
+  }
+}
 
 /* Viết từ phải sang trái: theo dir gần nhất, nên khung dir="ltr" (khối mã, biểu đồ) trong trang tiếng Ả Rập không bị lật. */
 @custom-variant rtl (&:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *):not(:where([dir="rtl"] [dir="ltr"], [dir="rtl"] [dir="ltr"] *):not(:where([dir="rtl"] [dir="ltr"] [dir="rtl"], [dir="rtl"] [dir="ltr"] [dir="rtl"] *))));
@@ -76,5 +82,55 @@
     background-color: var(--color-bg-primary);
     color: var(--color-text-primary);
     font-family: var(--font-family-body);
+  }
+  /* Trình duyệt bỏ màu nền khi in: ô đã chọn thành ô trống, bản đồ nhiệt và thanh tiến độ mất hết số liệu. */
+  @media print {
+    :root {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    /*
+     * Hộp thoại, ngăn kéo đang mở che cả trang: in riêng nó, vì trang phía sau vốn đang mờ. Đã đóng, hay khung mang class print:hidden,
+     * thì in trang như thường.
+     */
+    body:has(> * > :is([data-slot="dialog-overlay"], [data-slot="drawer-overlay"])[data-open] ~ * > [data-open]:not(.print\:hidden)) > :not([data-base-ui-portal]) {
+      display: none !important;
+    }
+    /* Trình duyệt không có scrollbar-gutter (Safari trước 18.2): Base UI khoá trang cao đúng một màn hình khi có khung nổi, in ra chỉ còn một tờ. */
+    [data-base-ui-scroll-locked] > body {
+      position: static !important;
+      width: auto !important;
+      height: auto !important;
+      overflow: visible !important;
+    }
+    /*
+     * Khung cắt hay khung cuộn được mở hết trên giấy (print:h-auto): Chrome không cho khung như vậy cao thêm khi mép tờ đi qua nên mất
+     * mấy dòng cuối, và in xong thì đưa chỗ đang cuộn trên màn hình về đầu. clip vẫn cắt theo góc bo mà không mắc hai lỗi đó.
+     */
+    [class*="print:h-auto"]:is([class~="overflow-hidden"], [class~="overflow-auto"], [class~="overflow-y-auto"], [class~="overflow-scroll"], [class~="overflow-y-scroll"]):not([class*="print:overflow-"]) {
+      overflow: clip !important;
+    }
+    /* Ô trống (chỗ đặt ảnh, gạch trang trí), ô chỉ chứa một hình (logo, icon, ảnh): nằm trọn trong một tờ, như chính thẻ img. Hoạ tiết phủ sau nội dung (absolute) thì chia theo khung chứa nó. */
+    :is(div, span):is(:empty, :has(> :is(img, svg, picture, video):only-child)):not(.absolute) {
+      break-inside: avoid;
+    }
+    /* Bảng có <caption>, kể cả loại chỉ dành cho trình đọc màn hình: Chrome để hàng tên cột đứng một mình ở cuối tờ giấy. */
+    thead + tbody > tr:first-child {
+      break-before: avoid;
+    }
+    /*
+     * Firefox dàn trang ra giấy một lần rồi thôi, nên container query không kịp có hiệu lực: phần tử đổi display theo khung chứa bị mất khi
+     * in (bugzil.la/2003822). Trang rộng hơn tờ giấy 3 px thì Firefox dàn lại lần hai cho vừa giấy và mọi thứ đúng chỗ.
+     */
+    @supports (-moz-appearance: none) {
+      :root::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: calc(100% + 3px);
+        height: 1px;
+      }
+    }
   }
 }

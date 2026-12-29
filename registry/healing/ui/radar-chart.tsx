@@ -132,7 +132,7 @@ function RadarChart({
       data-slot="radar-chart"
       aria-label={label}
       className={cn(
-        "flex w-full min-w-0",
+        "flex w-full min-w-0 print:break-inside-avoid",
         legendPosition === "right"
           ? "flex-wrap items-start justify-center gap-2xl"
           : "flex-col items-center gap-2xl",

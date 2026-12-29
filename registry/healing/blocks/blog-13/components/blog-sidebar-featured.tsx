@@ -176,7 +176,7 @@ function PostTitle({ post }: { post: BlogPost }) {
 // Badge group pill-color brand dựng tĩnh (Badge group là nút, không lồng trong thẻ có link).
 function ReadTimeBadge({ post }: { post: BlogPost }) {
   return (
-    <p className="inline-flex h-7 w-fit max-w-full items-center gap-md rounded-full bg-utility-brand-50 py-xs pe-xl ps-xs text-xs font-medium whitespace-nowrap text-utility-brand-700 inset-ring inset-ring-utility-brand-200">
+    <p className="inline-flex h-7 w-fit max-w-full items-center gap-md rounded-full bg-utility-brand-50 py-xs pe-xl ps-xs text-xs font-medium whitespace-nowrap text-utility-brand-700 inset-ring inset-ring-utility-brand-200 print:break-inside-avoid">
       <Badge type="outline-pill" size="sm" color="brand" className="min-w-0 shrink">
         {post.category}
       </Badge>
@@ -322,11 +322,11 @@ export function BlogSidebarFeatured({
             {[ALL, ...categories].map((category) => {
               const list = visible(category)
               return (
-                <TabsContent key={category} value={category} className="min-w-0 flex-1">
+                <TabsContent key={category} value={category} className="min-w-0 flex-1 max-tablet:print:basis-auto">
                   {list.length === 0 ? <p className="py-5xl text-center text-md text-tertiary">No posts match your search.</p> : null}
                   <ul className="grid grid-cols-1 gap-y-7xl desktop:grid-cols-2 desktop:gap-x-5xl">
                     {list.map((p, i) => (
-                      <li key={p.href} className={cn("flex", i === 0 && "desktop:col-span-2")}>
+                      <li key={p.href} className={cn("flex print:break-inside-avoid", i === 0 && "desktop:col-span-2")}>
                         {i === 0 ? (
                           <>
                             <div className="hidden w-full desktop:flex">

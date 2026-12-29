@@ -91,7 +91,7 @@ function ContextMenuContent({
         <ContextMenuPrimitive.Backdrop
           data-slot="context-menu-overlay"
           className={cn(
-            "fixed inset-0 z-50 bg-overlay/50 backdrop-blur-md",
+            "fixed inset-0 z-50 bg-overlay/50 backdrop-blur-md print:hidden",
             "transition-opacity duration-150 motion-reduce:transition-none data-starting-style:opacity-0 data-ending-style:opacity-0"
           )}
         />
@@ -103,7 +103,7 @@ function ContextMenuContent({
         alignOffset={alignOffset}
         collisionPadding={collisionPadding}
         // Thẻ và menu xếp dọc, cách 8, cùng nằm gọn trong màn hình: màn thấp thì thẻ co trước, sau đó menu mới cuộn.
-        className={cn("isolate z-50 outline-none", hasPreview && "group/context-menu flex max-h-(--available-height) flex-col items-start gap-md data-[align=end]:items-end")}
+        className={cn("isolate z-50 outline-none print:hidden", hasPreview && "group/context-menu flex max-h-(--available-height) flex-col items-start gap-md data-[align=end]:items-end")}
       >
         {preview}
         <ContextMenuPrimitive.Popup

@@ -30,7 +30,7 @@ export function SidebarDualTier({ variant }: Pick<SidebarProps, "variant">) {
   const { isMobile } = useSidebar()
   return (
     <>
-      <Sidebar collapsible="none" variant={variant}>
+      <Sidebar collapsible="none" variant={variant} className="print:hidden">
         <SidebarHeader>
           <BrandLink />
           <AppSearchField />

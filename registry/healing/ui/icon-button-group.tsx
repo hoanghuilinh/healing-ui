@@ -92,7 +92,7 @@ function IconButtonGroup({
         data-slot="icon-button-group"
         data-orientation={orientation}
         className={cn(
-          "relative isolate inline-flex w-fit rounded-full",
+          "relative isolate inline-flex w-fit rounded-full print:break-inside-avoid",
           RIM,
           "before:z-10",
           orientation === "vertical" && "flex-col",

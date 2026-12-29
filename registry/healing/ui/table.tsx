@@ -67,9 +67,13 @@ function Table({
           data-slot="table-container"
           className={cn(
             "relative w-full",
+            // Trên giấy không cuộn ngang được: khung rộng ra cho đủ cột, trình duyệt tự thu trang cho vừa.
+            "print:w-fit print:min-w-full print:overflow-visible",
             // Viền vẽ ở lớp ::after trên cùng: nền hàng (chọn, sọc, chân bảng) không che viền khung.
             framed &&
               "overflow-hidden rounded-xl bg-primary shadow-xs after:pointer-events-none after:absolute after:inset-0 after:rounded-xl after:inset-ring after:inset-ring-(--color-border-secondary)",
+            // Bảng dài sang tờ sau: Firefox vẽ lớp ::after hụt đúng bằng hàng tên cột lặp lại, nên trên giấy dùng viền thường.
+            framed && "print:border print:border-secondary print:after:hidden",
             // Viền focus của vùng cuộn cũng vẽ ở lớp trên cùng, nếu không viền khung 1 px đè mất nửa ngoài.
             framed &&
               "has-[>[data-slot=table-scroll]:focus-visible]:after:inset-ring-2 has-[>[data-slot=table-scroll]:focus-visible]:after:inset-ring-(--color-focus-ring)",
@@ -78,7 +82,7 @@ function Table({
         >
           <div
             data-slot="table-scroll"
-            className="w-full overflow-x-auto rounded-[inherit] outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--color-focus-ring) focus-visible:outline-solid"
+            className="w-full overflow-x-auto rounded-[inherit] outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--color-focus-ring) focus-visible:outline-solid print:overflow-visible"
             tabIndex={grid ? undefined : 0}
             role={grid ? undefined : "region"}
             aria-labelledby={grid ? undefined : labelledBy}
@@ -118,11 +122,12 @@ function TableBody({ className, ...props }: React.ComponentProps<"tbody">) {
   return <tbody data-slot="table-body" className={cn(className)} {...props} />
 }
 
+/** Chân bảng, thường là hàng tổng. In ra giấy chỉ có một lần ở cuối bảng: để mặc định thì trình duyệt lặp hàng tổng ở mọi tờ. */
 function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
   return (
     <tfoot
       data-slot="table-footer"
-      className={cn("bg-secondary font-medium", className)}
+      className={cn("bg-secondary font-medium print:table-row-group", className)}
       {...props}
     />
   )
@@ -141,7 +146,7 @@ function TableRow({ className, selected, ...props }: TableRowProps) {
       data-selected={selected ? true : undefined}
       aria-selected={selected}
       className={cn(
-        "transition-colors data-selected:bg-selected [tbody_&]:hover:bg-secondary [tbody_&]:data-selected:hover:bg-selected",
+        "transition-colors data-selected:bg-selected print:break-inside-avoid [tbody_&]:hover:bg-secondary [tbody_&]:data-selected:hover:bg-selected",
         "forced-colors:data-selected:outline-2 forced-colors:data-selected:-outline-offset-2 forced-colors:data-selected:outline-[Highlight] forced-colors:data-selected:outline-solid",
         className
       )}
@@ -205,10 +210,11 @@ function TableHead({
           type="button"
           onClick={onSort}
           // align-top: ở cột canh phải (row-reverse) chân chữ tính theo icon, tên cột sẽ cao hơn các cột khác 2 px.
-          className="group/sort inline-flex cursor-pointer items-center gap-xs rounded-xs align-top outline-none hover:text-tertiary focus-visible:shadow-focus-ring [th:is(.text-end,.text-right)_&]:flex-row-reverse"
+          // print:contents: Chrome lặp đầu bảng ở mỗi tờ giấy nhưng bỏ mọi nút, tên cột sẽ mất từ tờ thứ hai.
+          className="group/sort inline-flex cursor-pointer items-center gap-xs rounded-xs align-top outline-none hover:text-tertiary focus-visible:shadow-focus-ring print:contents [th:is(.text-end,.text-right)_&]:flex-row-reverse"
         >
           {content}
-          <SortIcon aria-hidden="true" className="size-4 shrink-0" />
+          <SortIcon aria-hidden="true" className="size-4 shrink-0 print:ms-xs print:inline" />
         </button>
       ) : icon ? (
         <span className="inline-flex items-center gap-xs">{content}</span>
@@ -265,8 +271,8 @@ function TableCaption({
     >
       {/* Bảng rộng hơn khung: chú thích đứng yên trong phần đang thấy, không trôi theo bảng khi cuộn ngang. Canh giữa: neo
           đầu dòng vào giữa khung cuộn rồi lùi nửa bề rộng; lề âm để không bị chặn ở mép cuối của bảng (float vì Firefox bỏ qua
-          lề âm của block thường khi tính chỗ dính). */}
-      <span className="sticky inset-x-md inline-block max-w-[calc(100cqi-4rem)] group-[.text-center]/caption:start-1/2 group-[.text-center]/caption:float-start group-[.text-center]/caption:-me-[100%] group-[.text-center]/caption:-translate-x-1/2 rtl:group-[.text-center]/caption:translate-x-1/2">
+          lề âm của block thường khi tính chỗ dính). Trên giấy không có cuộn: trả về dòng chữ thường. */}
+      <span className="sticky inset-x-md inline-block max-w-[calc(100cqi-4rem)] group-[.text-center]/caption:start-1/2 group-[.text-center]/caption:float-start group-[.text-center]/caption:-me-[100%] group-[.text-center]/caption:-translate-x-1/2 rtl:group-[.text-center]/caption:translate-x-1/2 print:static print:float-none! print:me-0! print:max-w-full print:translate-none!">
         {asWritten(children)}
       </span>
     </caption>

@@ -35,3 +35,7 @@
 | showLabel, showHint | `FieldLabel`, `FieldDescription`, `FieldError` |
 | showCharacterCounter | `FieldDescription aside` |
 | showResizeHandle | tay kéo trình duyệt; tắt: `className="resize-none"` |
+
+## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
+
+Trên giấy ô cao bằng chữ, kể cả ô người dùng đã kéo thấp lại. Trình duyệt chưa có `field-sizing` thì giữ chiều cao đo được trên màn hình.

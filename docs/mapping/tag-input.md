@@ -39,3 +39,7 @@ Claude tự duyệt theo A13. Trang so Figma và code: https://claude.ai/artifac
 ## Khung nổi đóng lúc đang gõ dở (27/12/2026, Claude tự duyệt theo A13)
 
 - Đang gõ dở trong ô nằm ở Popover, Dialog, Drawer mà bấm Esc: chữ gõ dở bỏ đi, giá trị giữ nguyên, ở mọi trình duyệt. Trước đó trên Safari ô tự ghi (`leftByClosing` của `lib/field-scope`, lý do ở `docs/ui-rules.md` mục B23). Rời ô bằng Tab hay bấm chỗ khác thì chữ đang gõ vẫn thành thẻ.
+
+## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
+
+Kiểu nhiều dòng: trên giấy ô mở hết, hiện đủ thẻ.

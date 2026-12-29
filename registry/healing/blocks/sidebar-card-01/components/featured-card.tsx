@@ -54,7 +54,7 @@ export function FeaturedCard({
         role="group"
         aria-labelledby={titleId}
         className={cn(
-          "relative flex flex-col gap-2xl rounded-xl p-2xl",
+          "relative flex flex-col gap-2xl rounded-xl p-2xl print:break-inside-avoid",
           outline
             ? "bg-primary inset-ring inset-ring-(--color-border-secondary)"
             : "bg-secondary forced-edge",

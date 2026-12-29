@@ -102,7 +102,10 @@ function WorldMapChart({
     <figure
       data-slot="world-map-chart"
       aria-label={label}
-      className={cn("flex w-full min-w-0 flex-col gap-2xl", className)}
+      className={cn(
+        "flex w-full min-w-0 flex-col gap-2xl print:break-inside-avoid",
+        className
+      )}
       {...props}
     >
       <ChartMarks

@@ -79,14 +79,14 @@ export function MetricsActions({
           {metrics.map((metric) => (
             <li
               key={metric.label}
-              className="flex flex-col-reverse gap-xl text-center tablet:text-start"
+              className="flex flex-col-reverse gap-xl text-center tablet:text-start print:break-inside-avoid"
             >
               {/* Nhãn đứng trước số trong mã để trình đọc màn hình đọc nhãn trước số; số vẫn hiện bên trên. */}
               <div className="flex flex-col gap-xs">
                 <p className="text-lg font-semibold text-primary">
                   {metric.label}
                 </p>
-                <p className="hidden text-md text-tertiary tablet:block">
+                <p className="hidden text-md text-tertiary tablet:block print:block">
                   {metric.description}
                 </p>
               </div>

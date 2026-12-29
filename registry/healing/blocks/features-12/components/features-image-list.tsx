@@ -77,7 +77,10 @@ export function FeaturesImageList({
         <div className="flex flex-col gap-7xl desktop:flex-row desktop:items-center desktop:gap-8xl">
           <ul className="flex flex-col gap-6xl tablet:gap-7xl desktop:w-[512px] desktop:shrink-0">
             {features.map((feature) => (
-              <li key={feature.title} className="flex gap-2xl">
+              <li
+                key={feature.title}
+                className="flex gap-2xl print:break-inside-avoid"
+              >
                 <FeaturedIcon
                   size="md"
                   color="gray"
