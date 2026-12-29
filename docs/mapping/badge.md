@@ -2,7 +2,7 @@
 
 Đọc set [Badge 1046:3819](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1046-3819) ngày 12/12/2026: 1.530 biến thể, mặc định `size=sm, type=outline-pill, icon=false, color=gray`. Component con: [.Dot 1046:12310](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=1046-12310), [.Badge close X 4824:404158](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=4824-404158).
 
-**Stable 12/12/2026** (Linh duyệt theo đề xuất; trang duyệt Figma và code khớp). Linh duyệt 6 quyết định ngày 12/12/2026 (cuối file). Figma sửa ở CS-020; code: `registry/healing/ui/badge.tsx`, `badge-variants.ts`, trang `/docs/badge`.
+**Stable 12/12/2026** (Linh duyệt theo đề xuất; trang duyệt Figma và code khớp). Linh duyệt 6 quyết định ngày 12/12/2026 (cuối file). Figma sửa ở CS-020; code: `registry/healing/ui/badge.tsx`, `badge-variants.tsx`, trang `/docs/badge`.
 
 ## API đề xuất
 
@@ -39,7 +39,7 @@ Không bấm được: thẻ `<span>`. Badge bấm được thì dùng Tag hoặ
 | md | 24 | `spacing-lg` / `spacing-md` | `spacing-xxs` | Text sm/Medium | `radius-sm` | như trên |
 | lg | 28 | `spacing-xl` / `spacing-lg` | `spacing-xs` | Text sm/Medium | `radius-md` | như trên |
 
-- Bảng padding đầy đủ đọc từ Figma nằm ở `BADGE_PAD` trong `badge-variants.ts`. Quy luật: phía có icon hoặc chấm hẹp một bậc, phía chữ giữ nguyên. Các ô lệch (dáng bo góc sm icon-leading, icon-trailing; dot cả ba size) đã sửa trong Figma CS-029 (FB-25, Linh duyệt 12/12/2026), code đổi theo.
+- Bảng padding đầy đủ đọc từ Figma nằm ở `BADGE_PAD` trong `badge-variants.tsx`. Quy luật: phía có icon hoặc chấm hẹp một bậc, phía chữ giữ nguyên. Các ô lệch (dáng bo góc sm icon-leading, icon-trailing; dot cả ba size) đã sửa trong Figma CS-029 (FB-25, Linh duyệt 12/12/2026), code đổi theo.
 - Có nội dung phụ thì phía có icon hẹp lại một bậc, ví dụ md pill: dot `pl spacing-md`, `gap spacing-sm`; icon `pl spacing-md`, `gap spacing-xs`; nút xoá `pr spacing-xs`, `gap spacing-xxs`; avatar, cờ `pl spacing-xs`, `gap spacing-sm`; chỉ icon: vuông, padding `spacing-sm`. Code lấy đúng biến từng ô (bảng đầy đủ khi code, đọc từ Figma).
 - `icon=avatar` luôn bo `radius-full` kể cả type không pill (description: đồng tâm với avatar tròn).
 

@@ -64,7 +64,7 @@ Claude tự duyệt theo A13. Kiểm tra lúc rời ô (`validationMode="onBlur"
 
 Claude tự duyệt theo A13. Trước đó mọi control Base UI nằm trong một Field nhận chung một id, nên component có nhiều phần thì nhãn chỉ trỏ vào phần đầu: bấm nhãn Rating là chọn sao đầu tiên và mất điểm đang có, Select trong Input group trùng id với ô nhập, form nhận nhầm giá trị (đơn vị tiền thay cho số tiền, năm trên lịch thay cho ngày). Tìm ra nhờ trang thử có đủ 60 loại ô nhập trong Field, đọc qua cây trợ năng của trình duyệt và in ra đúng những gì Form nhận.
 
-`registry/healing/lib/field-scope.tsx` quyết phần nào nhận nhãn, gợi ý, lỗi và giá trị:
+`registry/healing/lib/field-scope.ts` quyết phần nào nhận nhãn, gợi ý, lỗi và giá trị:
 
 | Loại | Phần nhận nhãn, gợi ý, lỗi | Form nhận | Bấm nhãn |
 |---|---|---|---|

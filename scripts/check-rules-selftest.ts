@@ -23,8 +23,8 @@ function runCheck(): { code: number; out: string } {
   }
 }
 
-/** content: cả nội dung file (file mới thì xoá sau khi thử, file có sẵn thì hoàn lại); prepend, append: chèn vào đầu, cuối một file có sẵn rồi hoàn lại. reject: dòng không được báo (báo nhầm). */
-type Case = { name: string; file: string; content?: string; prepend?: string; append?: string; expect: string[]; reject?: string[] }
+/** content: cả nội dung file (file mới thì xoá sau khi thử, file có sẵn thì hoàn lại); prepend, append: chèn vào đầu, cuối một file có sẵn rồi hoàn lại; swap: thay một đoạn của file có sẵn. reject: dòng không được báo (báo nhầm). */
+type Case = { name: string; file: string; content?: string; prepend?: string; append?: string; swap?: [from: string, to: string]; expect: string[]; reject?: string[] }
 
 const CASES: Case[] = [
   {
@@ -422,6 +422,12 @@ export const E = () => <LinePattern className="absolute" />
     expect: ["registry/healing/lib/_selftest.ts  [registry.json]"],
   },
   {
+    name: "registry-files: config của base-monorepo lệch base",
+    file: "registry.json",
+    swap: ['"aliases": {\n          "lib": "@workspace/ui/lib"', '"rtl": true,\n        "aliases": {\n          "lib": "@workspace/ui/lib"'],
+    expect: ["registry.json base-monorepo  [registry.json]  config phải giống base"],
+  },
+  {
     name: "registry-files: ghi chú đứng trước câu lệnh đầu tiên",
     file: "registry/healing/lib/_selftest.ts",
     content: "// Nguồn dữ liệu\nexport {}\n",
@@ -439,6 +445,39 @@ export const E = () => <LinePattern className="absolute" />
     content: "/** Một số. */\nexport const a = 1\n\n/** Giấy phép CC BY 3.0 IGO. */\nexport const b = 2\n",
     expect: ["registry/healing/lib/_selftest.ts  [registry.json]"],
     reject: ["[ghi chú đầu tệp]"],
+  },
+  {
+    name: "registry-files: tệp lib đuôi .tsx",
+    file: "registry/healing/lib/_selftest.tsx",
+    content: "export const a = 1\n",
+    expect: ["registry/healing/lib/_selftest.tsx  [đuôi tệp]"],
+  },
+  {
+    name: "grep-rules: bề rộng theo tên trong registry (website dùng được, biến --width-md không tính)",
+    file: "registry/healing/blocks/_selftest.tsx",
+    content:
+      'export const a = "flex max-w-md"\nexport const b = "basis-2xs"\nexport const c = "max-h-none"\nexport const d = "max-w-(--width-md) w-full max-w-[none] group-w-md-x"\n',
+    expect: ["_selftest.tsx:1  [Bề rộng theo tên", "_selftest.tsx:2  [Bề rộng theo tên", "_selftest.tsx:3  [Bề rộng theo tên"],
+    reject: ["_selftest.tsx:4  [Bề rộng theo tên"],
+  },
+  {
+    name: "tailwind-names: token khoảng cách chen vào class của Tailwind",
+    file: "registry/healing/tokens/theme.css",
+    append: "\n@theme reference {\n  --max-width-md: initial;\n  --leading-none: initial;\n}\n",
+    expect: ["[tailwind-names]  max-w-md lấy token khoảng cách cùng tên, Tailwind: max-width: var(--container-md)", "[tailwind-names]  leading-none lấy"],
+    reject: ["[tailwind-names]  max-w-lg"],
+  },
+  {
+    name: "registry-files: tệp ui đuôi .ts",
+    file: "registry/healing/ui/_selftest.ts",
+    content: "export const a = 1\n",
+    expect: ["registry/healing/ui/_selftest.ts  [đuôi tệp]"],
+  },
+  {
+    name: "registry-files: tệp của block đuôi .ts",
+    file: "registry/healing/blocks/faq-01/components/_selftest.ts",
+    content: "export const a = 1\n",
+    expect: ["registry/healing/blocks/faq-01/components/_selftest.ts  [đuôi tệp]"],
   },
   {
     name: "registry-deps: file import gói npm chưa khai báo trong dependencies",
@@ -481,6 +520,23 @@ import { niceAxis } from "@/registry/healing/ui/chart-base"
       "registry/healing/ui/dot.tsx:3  [source-imports]  ChartSwatch khai báo ở ui/chart-base, đang nhập qua ui/chart",
     ],
     reject: ["ChartTooltip khai báo", "useChartText khai báo", "niceAxis khai báo"],
+  },
+  {
+    name: "source-imports: đường dẫn tương đối trong ui và lib (alias thì được)",
+    file: "registry/healing/ui/dot.tsx",
+    prepend: `import { cn as own } from "./badge"
+import "../lib/labels"
+export { kbd } from "./kbd"
+export const later = () => import("./table")
+import { cn as fromAlias } from "@/registry/healing/lib/utils"
+`,
+    expect: [
+      'registry/healing/ui/dot.tsx:1  [source-imports]  nhập "./badge" bằng đường dẫn tương đối',
+      'registry/healing/ui/dot.tsx:2  [source-imports]  nhập "../lib/labels" bằng đường dẫn tương đối',
+      'registry/healing/ui/dot.tsx:3  [source-imports]  nhập "./kbd" bằng đường dẫn tương đối',
+      'registry/healing/ui/dot.tsx:4  [source-imports]  nhập "./table" bằng đường dẫn tương đối',
+    ],
+    reject: ["registry/healing/ui/dot.tsx:5  [source-imports]"],
   },
   {
     name: "labels: chữ tiếng Việt trong component",
@@ -631,7 +687,8 @@ if (cases.length === 0) fail(`không có bài nào tên chứa "${only}"`)
 for (const c of cases) {
   const path = join(ROOT, c.file)
   const before = existsSync(path) ? readFileSync(path, "utf8") : null
-  writeFileSync(path, c.content ?? `${c.prepend ?? ""}${before ?? ""}${c.append ?? ""}`)
+  if (c.swap && before?.split(c.swap[0]).length !== 2) fail(`${c.name}: chuỗi cần thay phải có đúng một chỗ trong ${c.file}`)
+  writeFileSync(path, c.content ?? `${c.prepend ?? ""}${c.swap ? before!.replace(c.swap[0], () => c.swap![1]) : (before ?? "")}${c.append ?? ""}`)
   try {
     const r = runCheck()
     console.log(`${c.name}: exit ${r.code}`)

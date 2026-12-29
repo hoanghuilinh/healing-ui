@@ -18,11 +18,12 @@ import { check as registryFiles } from "./lib/check/registry-files.ts"
 import { check as registryNames } from "./lib/check/registry-names.ts"
 import { check as reviewSpecs } from "./lib/check/review-specs.ts"
 import { check as sourceImports } from "./lib/check/source-imports.ts"
+import { check as tailwindNames } from "./lib/check/tailwind-names.ts"
 import { check as testReady } from "./lib/check/test-ready.ts"
 import { check as testSettled } from "./lib/check/test-settled.ts"
 
 const ROOT = process.cwd()
-const CHECKS: Check[] = [classes, direction, docsProps, generated, grepRules, hoverOnly, iconImports, labels, oneLine, ownProps, registryDeps, registryFiles, registryNames, reviewSpecs, sourceImports, testReady, testSettled]
+const CHECKS: Check[] = [classes, direction, docsProps, generated, grepRules, hoverOnly, iconImports, labels, oneLine, ownProps, registryDeps, registryFiles, registryNames, reviewSpecs, sourceImports, tailwindNames, testReady, testSettled]
 
 let failures = 0
 const report = (line: string) => {

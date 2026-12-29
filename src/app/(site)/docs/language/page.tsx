@@ -187,7 +187,7 @@ export default function LanguagePage() {
         <LanguageDemo />
       </Section>
 
-      <Section id="setup" title="Cài đặt" note="Component cài qua shadcn đã kèm lib/labels.tsx. Thêm bộ chữ cần dùng (tiếng Nhật: @healing/labels-ja), rồi bọc ứng dụng trong LabelsProvider.">
+      <Section id="setup" title="Cài đặt" note="Component cài qua shadcn đã kèm lib/labels.ts. Thêm bộ chữ cần dùng (tiếng Nhật: @healing/labels-ja), rồi bọc ứng dụng trong LabelsProvider.">
         <PackageCommand command="shadcn@latest add @healing/labels-vi" />
         <InstallFirst />
         <CodeBlock code={LAYOUT} />

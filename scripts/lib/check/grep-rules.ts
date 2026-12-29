@@ -41,6 +41,8 @@ export const RULES: Rule[] = [
     roots: ["registry/healing/ui", "src/components", "src/app"],
     ext: /\.tsx$/,
     pattern: /#[0-9a-fA-F]{3,8}\b/,
+    // Dữ liệu vẽ logo: màu của hãng, không phải token.
+    except: "registry/healing/ui/social-logos.tsx",
   },
   {
     name: "oklch() trong tsx (dùng token)",
@@ -57,19 +59,12 @@ export const RULES: Rule[] = [
     except: HABITS,
   },
   {
-    // Tên spacing token (--spacing-xs … --spacing-12xl) chiếm class max-w-xs, max-w-6xl… (40px chứ không phải 1152px).
-    name: "max-w-/min-w- cỡ áo (dùng max-w-(--width-…) hoặc --container-…)",
-    roots: ["registry/healing/ui", "src"],
+    // max-w-md là 448 px từ 30/12/2026; trước đó token khoảng cách chen vào nên là 8 px, max-w-none là 0. Dự án đã cài token cũ mà chỉ thêm
+    // component mới thì vẫn hiểu theo nghĩa cũ: mã phát hành viết rõ biến. Website thì dùng tên ngắn được.
+    name: "Bề rộng theo tên trong registry (viết max-w-(--width-md), max-w-[none])",
+    roots: ["registry/healing"],
     ext: /\.tsx?$/,
-    pattern: /\b(max|min)-w-(xxs|xs|sm|md|lg|xl|[0-9]+xl)\b/,
-    except: HABITS,
-  },
-  {
-    // Token spacing --spacing-none (= 0) chiếm class max-h-none, max-w-none…: sidebar cao 0 (13/12/2026).
-    name: "max-/min- -none (dùng max-h-[none], max-w-[none])",
-    roots: ["registry/healing/ui", "src"],
-    ext: /\.tsx?$/,
-    pattern: /\b(max|min)-(h|w)-none\b/,
+    pattern: /\b((((max|min)-)?w|basis)-(xxs|[0-9]*xs|sm|md|lg|[0-9]*xl)|max-[hw]-none)(?![\w-])/,
   },
   {
     name: "Class màu dạng dài (viết text-primary, bg-primary, border-primary; tokens-plan mục 4)",

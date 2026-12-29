@@ -35,9 +35,7 @@ function LabelsProvider({ locale, labels, children }: LabelsProviderProps) {
       merged[component] = { ...merged[component], ...own }
     return { locale: locale ?? outer.locale, labels: merged }
   }, [outer, locale, labels])
-  return (
-    <LabelsContext.Provider value={value}>{children}</LabelsContext.Provider>
-  )
+  return React.createElement(LabelsContext.Provider, { value }, children)
 }
 
 /**

@@ -23,7 +23,7 @@
 | `showSupportingText` false | `iconOnly` | |
 | accessibleLabel | children (chữ), `aria-label` | mặc định "Sign in with <hãng>" |
 | `state` | CSS (hover, focus-visible, disabled) | |
-| Social icon | `SocialLogo` | `variant` color, mono; dữ liệu trong social-logos.ts |
+| Social icon | `SocialLogo` | `variant` color, mono; dữ liệu trong social-logos.tsx |
 | Social button group | `SocialButtonGroup` | role group, tên "Sign in options" |
 | group `style` | `layout` | |
 | group `size` | `size` | khe |

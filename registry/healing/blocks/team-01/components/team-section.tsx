@@ -11,7 +11,7 @@ import { SocialLogo } from "@/registry/healing/ui/social-button"
 // Dưới desktop hai khối xếp dọc cách 64 (mobile 48), thành viên 1 cột rồi 2 cột từ tablet.
 // Thành viên (Figma Team member simple-left): Avatar rounded 80 (mobile 64, cỡ 3xl) cách chữ 20 (mobile 16); tên Text lg Semibold,
 // chức danh Text md màu brand, giới thiệu Text md cách 8; logo mạng xã hội 20 xám cách 16, cách phần chữ 16.
-// Logo LinkedIn chưa có trong social-logos.ts (Social button chưa có LinkedIn) nên vẽ tại đây bằng đường SVG xuất từ Figma
+// Logo LinkedIn chưa có trong social-logos.tsx (Social button chưa có LinkedIn) nên vẽ tại đây bằng đường SVG xuất từ Figma
 // Social icon platform=linkedin grayscale=true, một màu currentColor.
 // Tiểu sử mẫu dùng tên công ty hư cấu (Figma ghi tên công ty thật).
 

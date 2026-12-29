@@ -51,7 +51,7 @@ Khung auto layout ngang, giữa; rộng tự giãn theo chữ, `minWidth` bằng
 | brand | `bg-brand-solid` | `text-on-brand-solid` | `utility-brand-100` | `utility-brand-700` |
 | gray | `bg-inverse-solid` | `text-primary_on-inverse` (CSS `--color-text-primary-on-inverse`) | `utility-neutral-100` | `utility-neutral-700` |
 
-Soft giống hệt Badge soft (không viền), dùng lại bảng màu trong `badge-variants.ts`. Ba cặp solid đã có trong `tokens:contrast`.
+Soft giống hệt Badge soft (không viền), dùng lại bảng màu trong `badge-variants.tsx`. Ba cặp solid đã có trong `tokens:contrast`.
 
 ## A11y (spec trong description)
 

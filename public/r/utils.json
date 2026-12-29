@@ -9,7 +9,7 @@
   "files": [
     {
       "path": "registry/healing/lib/utils.ts",
-      "content": "export { cn } from \"./cn-config\"\n\n// cn đã khai báo nhóm class token Healing (sinh bởi pnpm tokens:build).\n",
+      "content": "export { cn } from \"@/registry/healing/lib/cn-config\"\n\n// cn đã khai báo nhóm class token Healing (sinh bởi pnpm tokens:build).\n",
       "type": "registry:lib"
     },
     {

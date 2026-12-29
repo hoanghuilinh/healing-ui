@@ -49,6 +49,9 @@ const WORDS = /\p{L}[\s\S]*\s|\s[\s\S]*\p{L}/u
 const SYMBOL_AT_EDGE = /^[^\p{L}\p{M}\p{N}\p{Sc}]|[^\p{L}\p{M}\p{N}\p{Sc}%]$/u
 const SPACED_DIGITS = /^[^\p{L}\p{Sc}–]*\d\s[^\p{L}\p{Sc}–]*$/u
 
+const bdi = (text: string, dir?: "ltr") =>
+  React.createElement("bdi", { dir }, text)
+
 /**
  * Số có dấu và chữ liền một từ có ký hiệu ở đầu hay cuối ("+12%", "99+", "+84 912 345 678", "@olivia") hiện đúng như đã viết: ở
  * trang viết từ phải sang trái trình duyệt đưa ký hiệu sang đầu kia và đảo các cụm số. Chữ khác và phần tử giữ nguyên.
@@ -58,21 +61,15 @@ function asWritten(node: React.ReactNode, dir?: "ltr"): React.ReactNode {
   const parts = React.Children.toArray(node)
   if (!parts.length || !parts.every(isText)) return node
   const text = parts.join("")
-  if (dir) return <bdi dir={dir}>{text}</bdi>
-  if (DEGREES.test(text)) return <bdi>{text}</bdi>
-  const signed = SIGNED.exec(text)
-  if (signed)
-    return (
-      <span>
-        <bdi>{signed[1]}</bdi>
-        {signed[2]}
-      </span>
-    )
+  if (dir) return bdi(text, dir)
+  if (DEGREES.test(text)) return bdi(text)
+  const [, number, unit] = SIGNED.exec(text) ?? []
+  if (number) return React.createElement("span", null, bdi(number), unit)
   const shuffled =
     /[\p{L}\p{N}]/u.test(text) &&
     !WORDS.test(text) &&
     (SYMBOL_AT_EDGE.test(text) || SPACED_DIGITS.test(text))
-  return shuffled ? <bdi>{text}</bdi> : node
+  return shuffled ? bdi(text) : node
 }
 
 /**
@@ -104,13 +101,13 @@ function InlineText({
     else parts.push(String(node))
   }
   return parts.map((part, i) =>
-    typeof part === "string" && part.trim() ? (
-      <span key={`text-${i}`} dir={dir} className={cn(className)} {...props}>
-        {dir ? part : asWritten(part)}
-      </span>
-    ) : (
-      part
-    )
+    typeof part === "string" && part.trim()
+      ? React.createElement(
+          "span",
+          { key: `text-${i}`, dir, className: cn(className), ...props },
+          dir ? part : asWritten(part)
+        )
+      : part
   )
 }
 

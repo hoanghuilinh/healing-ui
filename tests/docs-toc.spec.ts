@@ -63,6 +63,21 @@ test("đánh dấu mục đang đọc: theo lúc cuộn, theo mục vừa bấm"
   await expect(reading(page)).toHaveAttribute("aria-current", "location")
 })
 
+test("đánh dấu ngay khi chưa cuộn: mở thẳng một mục, cửa sổ vừa đủ rộng", async ({
+  page,
+}) => {
+  await page.goto("/docs/theming#print")
+  await ready(page)
+  await expect(reading(page)).toHaveText("In ra giấy")
+  // Hẹp hơn đúng phần của danh sách (cột 176, khoảng cách 24): nội dung không xê dịch nên trình duyệt không báo cuộn.
+  await page.setViewportSize({ width: 1080, height: 800 })
+  await page.goto("/docs/installation#vite")
+  await ready(page)
+  await expect(pageToc(page)).toBeHidden()
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await expect(reading(page)).toHaveText("Vite")
+})
+
 test("cuối trang: các mục không lên tới đầu cửa sổ được vẫn đánh dấu đúng mục vừa bấm", async ({
   page,
 }) => {

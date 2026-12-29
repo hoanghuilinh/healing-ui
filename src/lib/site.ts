@@ -10,7 +10,7 @@ export const FIGMA_URL =
   "https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/-HL--Design-System"
 
 /** Khung nội dung chung của docs site. Giai đoạn 1 đổi padding theo mốc breakpoint của Figma. */
-// Khung trang theo token 5. Breakpoint của Figma. Không dùng class max-w cỡ áo: tên spacing token (--spacing-6xl) chiếm các class đó.
+// Khung trang theo token 5. Breakpoint của Figma.
 export const CONTAINER =
   "mx-auto w-full max-w-(--container-max-width-desktop) px-(--container-padding)"
 
@@ -136,6 +136,29 @@ export const DOCS_NAV: readonly NavGroup[] = [
           "cursor",
           "copilot",
           "codex",
+        ],
+      },
+      {
+        href: "/docs/monorepo",
+        label: "Monorepo",
+        keywords: [
+          "workspace",
+          "turborepo",
+          "packages/ui",
+          "nhiều app",
+          "dùng chung component",
+          "pnpm workspace",
+        ],
+      },
+      {
+        href: "/docs/javascript",
+        label: "JavaScript",
+        keywords: [
+          "js",
+          "jsx",
+          "không dùng typescript",
+          "tsx false",
+          "jsconfig",
         ],
       },
       {

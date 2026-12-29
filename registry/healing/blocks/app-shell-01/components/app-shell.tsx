@@ -21,10 +21,10 @@ import { SkipLink } from "@/registry/healing/ui/skip-link"
 // Từ 768: App header 64, Page header; vùng nội dung đệm 20, đầu trang cách 12, các khối cách 24; thanh bên 280 từ 1024, hẹp hơn là ngăn
 // kéo mở từ App header. Dưới 768 như bản mobile của Figma: nền xám, App bar, nội dung đệm 16 cách 12, Tab bar dính đáy.
 // In ra giấy: bỏ thanh bên, Tab bar và nền xám, nội dung chiếm hết bề ngang.
-// Thanh bên, bảng tìm (⌘K), menu tài khoản và dữ liệu của chúng dùng chung với các block sidebar: sửa ở nav-items.tsx, use-account.ts.
+// Thanh bên, bảng tìm (⌘K), menu tài khoản và dữ liệu của chúng dùng chung với các block sidebar: sửa ở nav-items.tsx, use-account.tsx.
 
 type AppShellProps = {
-  /** Địa chỉ của trang, là href của một mục trong nav-items.tsx: mục đó sáng lên. App có router thì bỏ trống được, xem use-current-path.ts. */
+  /** Địa chỉ của trang, là href của một mục trong nav-items.tsx: mục đó sáng lên. App có router thì bỏ trống được, xem use-current-path.tsx. */
   current?: string
   /** Mục đang chọn của Tab bar. */
   tab: AppTab

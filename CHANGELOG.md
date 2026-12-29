@@ -4,6 +4,24 @@ Mọi thay đổi của component cài qua registry `@healing` (`npx shadcn@late
 
 Muốn đọc nhanh: trang [Changelog](https://healing-ui.vercel.app/docs/changelog) chỉ có những điều đáng chú ý, kèm link tới hướng dẫn.
 
+## 30/12/2026
+
+- **Monorepo**: cài được vào monorepo tạo bằng `shadcn init --monorepo`, với npm và pnpm. Trước đây gói `ui` dùng chung không biên dịch được, vì CLI đặt các hàm dùng chung vào app. Từng bước cho dự án mới và monorepo đã có shadcn: trang [Monorepo](https://healing-ui.vercel.app/docs/monorepo). Lệnh cho dự án mới:
+
+  ```bash
+  npx shadcn@latest init --monorepo https://healing-ui.vercel.app/r/base-monorepo.json
+  ```
+
+- **JavaScript**: cả bộ cài và dựng được trong dự án không dùng TypeScript, có trang [hướng dẫn riêng](https://healing-ui.vercel.app/docs/javascript).
+- **Alias dạng `#components/*`** khai báo trong `package.json`: biên dịch được. Trước đây cài cả bộ thì có 605 lỗi không tìm thấy module.
+- **Cập nhật bản đã cài thì đọc mục này.** 58 file đổi đuôi theo cách đặt của shadcn: trong `lib` là `.ts`, trong `components` là `.tsx`. Đường dẫn import không đổi, nhưng CLI không xoá file cũ, mà hai file trùng tên thì dự án có thể chạy nhầm bản cũ. Ghi đè xong thì xoá file cũ; lệnh tìm chúng ở [Installation, mục Lấy bản mới](https://healing-ui.vercel.app/docs/installation#update).
+  - Trong `lib`: `field-scope`, `inline-text`, `labels`, `one-line` từ `.tsx` thành `.ts`.
+  - Trong `components/ui`: `badge-group-variants`, `badge-variants`, `button-variants`, `chart-labels`, `social-logos`, `vietnam-map-data`, `vietnam-province-data`, `world-map-data` từ `.ts` thành `.tsx`.
+  - Trong `components`: hook và dữ liệu mẫu đi kèm block, 46 file từ `.ts` thành `.tsx`.
+- **Class bề rộng theo tên** (`w-md`, `min-w-md`, `max-w-md`, `basis-md`…) lấy token Width, đúng thang của Tailwind: md là 448 px. Trước đây chúng lấy token khoảng cách cùng tên, `max-w-md` chỉ rộng 8 px. `max-w-none`, `max-h-none` bỏ giới hạn thay vì bằng 0; `leading-none` là dòng cao bằng cỡ chữ thay vì bằng 0. Cài lại `@healing/tokens` là có.
+- `@healing/base` cài kèm `@base-ui/react`, `class-variance-authority`: dự án tạo từ khuôn của shadcn biên dịch được ngay sau lệnh init.
+- Dự án bật `declaration` trong `tsconfig.json` (xuất tệp khai báo kiểu) biên dịch được. Trước đây có ba chỗ báo lỗi.
+
 ## 29/12/2026
 
 - **Ô nhập trong form**: mọi loại ô dùng được với React Hook Form, TanStack Form, Formisch, như với form của Base UI và Server Action. Cách nối từng loại ô và form mẫu: nhóm trang [Forms](https://healing-ui.vercel.app/docs/forms).

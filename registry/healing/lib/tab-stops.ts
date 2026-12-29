@@ -220,7 +220,7 @@ async function passFocusOn(
 }
 
 /** Gắn ref của nơi dùng (hàm hay đối tượng) vào phần tử, trả về hàm gỡ. */
-export function attach<T>(ref: React.Ref<T> | undefined, node: T) {
+export function attach<T>(ref: React.Ref<T> | undefined, node: T): () => void {
   if (typeof ref === "function") {
     const undo = ref(node)
     return typeof undo === "function" ? undo : () => void ref(null)

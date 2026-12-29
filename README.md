@@ -46,7 +46,7 @@ export default function Page() {
 }
 ```
 
-Dự án đã dùng shadcn, dự án Vite, cách cài tay và cách lấy bản mới: xem trang [Installation](https://healing-ui.vercel.app/docs/installation).
+Dự án đã dùng shadcn, dự án Vite, cách cài tay và cách lấy bản mới: xem trang [Installation](https://healing-ui.vercel.app/docs/installation). Có trang riêng cho [monorepo](https://healing-ui.vercel.app/docs/monorepo) và [dự án JavaScript](https://healing-ui.vercel.app/docs/javascript).
 
 ## Dùng với trợ lý AI
 

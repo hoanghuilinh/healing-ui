@@ -1,7 +1,7 @@
 {
   // Mã trong thư mục này được chép vào dự án của người dùng, nên phải biên dịch được cả ở dự án có cấu hình chặt hơn trang
   // docs này: create-next-app (target ES2017), create-vite (biến thừa, erasableSyntaxOnly), create-t3-app
-  // (noUncheckedIndexedAccess), React Router (lib ES2022).
+  // (noUncheckedIndexedAccess), React Router (lib ES2022), khuôn monorepo của shadcn (declaration: kiểu suy ra phải viết ra được).
   // Chạy trong `pnpm typecheck`; trình soạn thảo cũng dùng tệp này cho các tệp trong registry.
   "extends": "../tsconfig.json",
   "compilerOptions": {
@@ -14,7 +14,8 @@
     "noFallthroughCasesInSwitch": true,
     "noImplicitReturns": true,
     "noImplicitOverride": true,
-    "noUncheckedIndexedAccess": true
+    "noUncheckedIndexedAccess": true,
+    "declaration": true
   },
   "include": ["healing"]
 }
