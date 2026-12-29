@@ -15,7 +15,7 @@ import { VideoPlayer } from "@/registry/healing/ui/video-player"
 // thì dựng lại bằng bảng HTML và style inline theo cùng số đo.
 // Đầu (.Email template header left-aligned): đệm 24, logo md (logomark 32, chữ Text xl Bold), hàng link Text md Semibold cách 16
 // (chỉ simple-welcome-01), cách logo 32. Thân: đệm 32 trên dưới, 24 hai bên, các khối cách 32 (simple-welcome-01), 24 hoặc 48;
-// chữ Text md text-tertiary, nút md primary.
+// chữ Text md text-tertiary, các đoạn cách nhau một cỡ chữ, nút md primary.
 // Chân (.Email template footer left-aligned): đệm 32 24, chữ Text sm text-tertiary có link gạch chân text-brand-secondary, cách 48
 // hàng logo (logomark 24) và ba logo mạng xã hội 20 xám cách 16.
 // Block email-template-02, 06, 07, 09 (image-welcome, video-welcome-01, 02, 03): ảnh 528x320 là ô nền, video là Video player md
@@ -355,7 +355,7 @@ function Body({ type }: { type: EmailTemplateType }) {
             <h1 className="text-display-xs font-semibold text-primary">
               Introducing Healing UI
             </h1>
-            <div className="text-md text-tertiary">
+            <div className="space-y-[1em] text-md text-tertiary">
               <p>
                 We’re glad to have you onboard! You’re already on your way to
                 creating beautiful visual products.
@@ -420,7 +420,7 @@ function Body({ type }: { type: EmailTemplateType }) {
   if (type === "simple-welcome-01") {
     return (
       <div className="flex flex-col items-start gap-5xl px-4xl py-5xl text-md text-tertiary">
-        <div>
+        <div className="space-y-[1em]">
           <p>Hi Olivia,</p>
           <p>
             We’re glad to have you onboard! You’re already on your way to
@@ -447,7 +447,7 @@ function Body({ type }: { type: EmailTemplateType }) {
           <h1 className="text-display-xs font-semibold text-primary">
             Hi Olivia,
           </h1>
-          <div className="text-lg text-tertiary">
+          <div className="space-y-[1em] text-lg text-tertiary">
             <p>
               We’re glad to have you onboard! You’re already on your way to
               creating beautiful visual products.
@@ -469,7 +469,7 @@ function Body({ type }: { type: EmailTemplateType }) {
   if (type === "video-welcome-01") {
     return (
       <div className="flex flex-col gap-5xl px-4xl py-5xl text-md text-tertiary">
-        <div>
+        <div className="space-y-[1em]">
           <p>Hi Olivia,</p>
           <p>
             Welcome to Healing UI! You’re already on your way to creating
@@ -533,11 +533,10 @@ function Body({ type }: { type: EmailTemplateType }) {
   if (type === "simple-verification") {
     return (
       <div className="flex flex-col items-start gap-4xl px-4xl py-5xl text-md text-tertiary">
-        <p>
-          Hi Olivia,
-          <br />
-          This is your verification code:
-        </p>
+        <div className="space-y-[1em]">
+          <p>Hi Olivia,</p>
+          <p>This is your verification code:</p>
+        </div>
         <Code value="3066" />
         <p>
           This code will only be valid for the next 5 minutes. If the code does
@@ -553,12 +552,13 @@ function Body({ type }: { type: EmailTemplateType }) {
   if (type === "simple-invite") {
     return (
       <div className="flex flex-col items-start gap-4xl px-4xl py-5xl text-md text-tertiary">
-        <p>
-          Hi Olivia,
-          <br />
-          Alicia has invited you to join the team on{" "}
-          <span className="font-semibold">Healing UI.</span>
-        </p>
+        <div className="space-y-[1em]">
+          <p>Hi Olivia,</p>
+          <p>
+            Alicia has invited you to join the team on{" "}
+            <span className="font-semibold">Healing UI.</span>
+          </p>
+        </div>
         <Button size="md" render={<a href="#accept" />}>
           Accept the invite
         </Button>
@@ -574,7 +574,7 @@ function Body({ type }: { type: EmailTemplateType }) {
           <h1 className="text-display-xs font-semibold text-primary">
             Welcome to Healing UI
           </h1>
-          <div>
+          <div className="space-y-[1em]">
             <p>
               We’re excited to welcome you to Healing UI and we’re even more
               excited about what we’ve got planned. You’re already on your way
@@ -602,7 +602,7 @@ function Body({ type }: { type: EmailTemplateType }) {
           </React.Fragment>
         ))}
         <Divider />
-        <div>
+        <div className="space-y-[1em]">
           <p>
             Thanks for signing up. If you have any questions, send us a message
             at{" "}

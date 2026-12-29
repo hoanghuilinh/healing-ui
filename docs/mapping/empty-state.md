@@ -55,3 +55,7 @@ Claude tự duyệt theo A13. Đo `.Empty state pattern` 18134:5174 và Empty st
 ## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
 
 - Là một khối, không bị chia đôi giữa hai tờ giấy (`print:break-inside-avoid`). Quy tắc chung: ui-rules B27.
+
+## Đoạn văn, liên kết trong ô chữ (29/12/2026, Claude tự duyệt theo A13)
+
+- `EmptyStateDescription` là `div` (trước là `p`), như `EmptyDescription` của shadcn: chứa được đoạn văn, danh sách, cách nhau một cỡ chữ. Quy tắc chung: ui-rules B29.

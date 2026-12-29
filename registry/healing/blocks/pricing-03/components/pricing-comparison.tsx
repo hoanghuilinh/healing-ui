@@ -330,7 +330,7 @@ export function PricingComparison({
   ...props
 }: PricingComparisonProps) {
   return (
-    <section className={cn("bg-primary pt-8xl tablet:pt-10xl desktop:pb-10xl", className)} {...props}>
+    <section className={cn("bg-primary pt-8xl tablet:pt-10xl desktop:pb-10xl desktop:print:pb-7xl", className)} {...props}>
       <Tabs defaultValue={defaultBilling} className="mx-auto w-full max-w-[1280px] gap-8xl px-2xl tablet:gap-10xl tablet:px-3xl">
         <div className="flex flex-col items-center gap-5xl text-center tablet:gap-7xl">
           <div className="flex max-w-[768px] flex-col gap-2xl tablet:gap-4xl">

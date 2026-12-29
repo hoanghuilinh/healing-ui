@@ -4,7 +4,7 @@ import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
 
 // Block content-06, 07, 08 (Figma Content section 1431:222569, type split-image-01, 02, 03): đệm trên dưới 96 (mobile 64), khung
-// 1280 lề 20 (mobile 16), hai cột 588 cách 64. Đoạn văn theo Content item paragraph lg (Text lg, mobile md, các đoạn liền nhau),
+// 1280 lề 20 (mobile 16), hai cột 588 cách 64. Đoạn văn theo Content item paragraph lg (Text lg, mobile md, các đoạn cách nhau một cỡ chữ),
 // tiêu đề mục heading lg (Display sm, đệm 40 trên 20 dưới; mobile 32 và 16) hoặc md (24/32, đệm 32 và 16 ở mọi cỡ).
 // - split-image-01: đầu mục rộng 768 và nút Get started bên phải; cách 64 là bài viết trái, ảnh 588 x 560 phải.
 // - split-image-02: cột trái đầu mục, đường kẻ, bài viết, hai nút; ảnh 588 x 640 có thẻ tên ở đáy (Figma .Quote image bottom panel
@@ -17,7 +17,7 @@ export type ContentSplitImageType =
   "split-image-01" | "split-image-02" | "split-image-03"
 
 const BODY =
-  "text-md text-tertiary desktop:text-lg [&_h3]:font-semibold [&_h3]:text-primary"
+  "text-md text-tertiary desktop:text-lg [&_h3]:font-semibold [&_h3]:text-primary [&_p+p]:mt-[1em]"
 const H3_LG =
   "[&_h3]:pt-5xl [&_h3]:pb-2xl [&_h3]:text-display-sm desktop:[&_h3]:pt-6xl desktop:[&_h3]:pb-3xl"
 const H3_MD =

@@ -115,16 +115,16 @@ function CardTitle({ level = 3, className, children, ...props }: CardTitleProps)
   )
 }
 
-/** Text sm Regular text-tertiary, cách tiêu đề 2. */
-function CardDescription({ className, children, ...props }: React.ComponentProps<"p">) {
+/** Text sm Regular text-tertiary, cách tiêu đề 2. Chứa được vài đoạn văn, danh sách. */
+function CardDescription({ className, children, ...props }: React.ComponentProps<"div">) {
   return (
-    <p
+    <div
       data-slot="card-description"
       className={cn("mt-xxs text-sm text-(--card-fg,var(--color-text-tertiary))", className)}
       {...props}
     >
       {asWritten(children)}
-    </p>
+    </div>
   )
 }
 

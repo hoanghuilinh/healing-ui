@@ -4,19 +4,21 @@ import { cn } from "@/registry/healing/lib/utils"
 import { Avatar, AvatarFallback } from "@/registry/healing/ui/avatar"
 
 // Block content-02 đến 05 (Figma Content section 1431:222569, type simple-02, 03, 04, 05): đệm trên dưới 96 (mobile 64), khung
-// 1280 lề 20 (mobile 16). Đoạn văn theo Content item paragraph lg: Text lg (mobile md) text-tertiary, các đoạn liền nhau không cách.
+// 1280 lề 20 (mobile 16). Đoạn văn theo Content item paragraph lg: Text lg (mobile md) text-tertiary, các đoạn cách nhau một cỡ chữ.
 // - simple-02: cột trái 588 là đầu mục (dòng phụ brand, tiêu đề, mô tả) cách 40 (mobile 48) đường kẻ và đoạn văn; cột phải đoạn văn.
 // - simple-03: đầu mục rộng 768, cách 64 (mobile 48) là hai cột đoạn văn 588 cách 64.
 // - simple-04: chỉ hai cột đoạn văn.
 // - simple-05: trích dẫn căn giữa rộng 672 (Content item quote-center xl): câu Display xs Medium (mobile 20), ảnh đại diện, tên, vai trò.
-// Dưới desktop hai cột nối liền thành một dòng chữ (Figma mobile gộp hai đoạn văn vào một khối; riêng simple-02 Figma mobile bỏ
-// đoạn trái, code giữ đủ nội dung).
+// Dưới desktop hai cột nối thành một bài, cách nhau như hai đoạn văn (Figma mobile gộp hai cột vào một khối chữ).
 
 export type ContentSimpleType =
   "simple-02" | "simple-03" | "simple-04" | "simple-05"
 
 const TAIL =
   " Diam elit, orci, tincidunt aenean tempus. Quis velit eget ut tortor tellus. Sed vel, congue felis elit erat nam nibh orci."
+
+/** Một phần tử là một đoạn văn; mảng là danh sách gạch đầu dòng. */
+type Passage = string | string[]
 
 const LEFT = [
   "Mi tincidunt elit, id quisque ligula ac diam, amet. Vel etiam suspendisse morbi eleifend faucibus eget vestibulum felis. Dictum quis montes, sit sit. Tellus aliquam enim urna, etiam.",
@@ -27,15 +29,19 @@ const LEFT = [
 // Simple-02 dùng đoạn trái ngắn, đoạn phải dài; simple-03, 04 ngược lại (đúng chữ Figma từng type).
 const LEFT_SHORT = LEFT.map((text) => text.replace(TAIL, ""))
 
-const RIGHT = [
+const RIGHT: Passage[] = [
   "Sagittis et eu at elementum, quis in. Proin praesent volutpat egestas sociis sit lorem nunc nunc sit. Eget diam curabitur mi ac. Auctor rutrum lacus malesuada massa ornare et. Vulputate consectetur ac ultrices at diam dui eget fringilla tincidunt. Arcu sit dignissim massa erat cursus vulputate gravida id. Sed quis auctor vulputate hac elementum gravida cursus dis.",
-  "Lectus id duis vitae porttitor enim gravida morbi.",
-  "Eu turpis posuere semper feugiat volutpat elit, ultrices suspendisse. Auctor vel in vitae placerat.",
-  "Suspendisse maecenas ac donec scelerisque diam sed est duis purus.",
+  [
+    "Lectus id duis vitae porttitor enim gravida morbi.",
+    "Eu turpis posuere semper feugiat volutpat elit, ultrices suspendisse. Auctor vel in vitae placerat.",
+    "Suspendisse maecenas ac donec scelerisque diam sed est duis purus.",
+  ],
   "Ipsum sit mattis nulla quam nulla. Gravida id gravida ac enim mauris id. Non pellentesque congue eget consectetur turpis. Sapien, dictum molestie sem tempor. Diam elit, orci, tincidunt aenean tempus. Quis velit eget ut tortor tellus. Sed vel, congue felis elit erat nam nibh orci.",
 ]
 
-const RIGHT_SHORT = RIGHT.map((text) => text.replace(TAIL, ""))
+const RIGHT_SHORT = RIGHT.map((item) =>
+  typeof item === "string" ? item.replace(TAIL, "") : item
+)
 
 const HEADER: Record<
   "simple-02" | "simple-03",
@@ -59,19 +65,27 @@ function Paragraphs({
   items,
   className,
 }: {
-  items: string[]
+  items: Passage[]
   className?: string
 }) {
   return (
     <div
       className={cn(
-        "text-md text-tertiary desktop:flex-1 desktop:text-lg",
+        "space-y-[1em] text-md text-tertiary desktop:flex-1 desktop:text-lg",
         className
       )}
     >
-      {items.map((text) => (
-        <p key={text}>{text}</p>
-      ))}
+      {items.map((item) =>
+        typeof item === "string" ? (
+          <p key={item}>{item}</p>
+        ) : (
+          <ul key={item[0]} className="list-disc ps-[1.5em]">
+            {item.map((text) => (
+              <li key={text}>{text}</li>
+            ))}
+          </ul>
+        )
+      )}
     </div>
   )
 }
@@ -150,7 +164,7 @@ export function ContentSimple({
     >
       <div className="mx-auto max-w-[1280px] px-2xl tablet:px-3xl">
         {type === "simple-02" ? (
-          <div className="flex flex-col desktop:flex-row desktop:items-start desktop:gap-8xl">
+          <div className="flex flex-col gap-2xl desktop:flex-row desktop:items-start desktop:gap-8xl">
             <div className="flex flex-col gap-7xl desktop:flex-1 desktop:gap-6xl">
               {heading}
               <div className="border-t border-secondary pt-[31px] desktop:pb-[18px]">
@@ -164,7 +178,7 @@ export function ContentSimple({
             {heading ? (
               <div className="desktop:max-w-[768px]">{heading}</div>
             ) : null}
-            <div className="flex flex-col desktop:flex-row desktop:items-start desktop:gap-8xl">
+            <div className="flex flex-col gap-2xl desktop:flex-row desktop:items-start desktop:gap-8xl">
               <Paragraphs items={LEFT} />
               <Paragraphs items={RIGHT_SHORT} />
             </div>

@@ -151,7 +151,7 @@ export function ArticleHeading({
   )
 }
 
-/** Đoạn văn Text lg (mobile md), các đoạn liền nhau; trong khung nổi bật luôn Text lg. */
+/** Đoạn văn Text lg (mobile md), các đoạn cách nhau một cỡ chữ; trong khung nổi bật luôn Text lg. */
 export function ArticleText({
   large,
   children,
@@ -162,7 +162,7 @@ export function ArticleText({
   return (
     <div
       className={cn(
-        "text-tertiary",
+        "space-y-[1em] text-tertiary",
         large ? "text-lg" : "text-md tablet:text-lg"
       )}
     >

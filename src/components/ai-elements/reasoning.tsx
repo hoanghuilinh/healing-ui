@@ -33,7 +33,7 @@ export function ReasoningDemo() {
               </TraceTitle>
             </TraceLine>
           </TraceCollapsibleTrigger>
-          <TraceCollapsibleContent className="flex flex-col gap-md">
+          <TraceCollapsibleContent>
             <p>
               The error only happens on the first request after a deploy, so I
               looked at what a deploy resets.

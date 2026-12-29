@@ -423,3 +423,17 @@ Website của ngân hàng, cơ quan nhà nước hay đặt Content-Security-Pol
 - Thuộc tính `style` thì được: giá trị chỉ biết lúc chạy (phần trăm, màu của dữ liệu). Nơi dùng cần `style-src-attr 'unsafe-inline'`, trang Installation có ghi.
 - Ba thư viện vẫn tự chèn thẻ `style`: sonner (có tệp CSS để nạp thay), Base UI (hình không đổi khi bị chặn; tắt bằng `CSPProvider disableStyleElements`), next-themes (của nơi dùng, truyền `nonce`).
 - Test: `tests/strict-csp.spec.ts` mở trang với chính sách chặt, chỉ ba thư viện trên được phép bị chặn.
+
+## B29. Đoạn văn, liên kết trong ô chữ (29/12/2026, Claude tự duyệt theo A13)
+
+Tailwind bỏ khoảng cách mặc định của thẻ `p` và gạch chân của thẻ `a`. Chỗ nào chữ có hơn một đoạn mà quên đặt lại thì thành một khối chữ dính liền, và liên kết trông như chữ thường.
+
+- Hai đoạn văn, hay đoạn văn và danh sách, đứng liền nhau thì cách nhau một cỡ chữ: `space-y-[1em]` trên khung chứa bài viết trong block, text style `Paragraph/Text sm, md, lg, xl-Regular` ở Figma. Chữ ký, địa chỉ ở cuối thư đứng liền nhau.
+- Ô chữ của component không tự viết lại điều đó. `tokens/base.css` có hai luật chung: một cho các đoạn trong ô mô tả (`data-slot` kết thúc bằng `-description`), `AccordionContent`, `DialogBody`, `TraceCollapsibleContent`; một cho thẻ `a` không có class ở các ô mô tả, câu lỗi của Field, tiêu đề Alert, tin nhắn. Thêm ô nhận văn bản dài mà tên khác thì thêm vào hai luật đó.
+- Hai luật nằm ở lớp `base` nên class ở nơi dùng luôn thắng, và ô được nơi dùng xếp bằng `flex`, `grid` thì theo `gap` của họ. `Link`, `Button`, thẻ `a` đã có class giữ nguyên.
+- Khung chat (`message-body`, `bubble-body`, `assistant-message-body`) là cột `flex` có khe riêng: mỗi khung cộng thêm cho đủ 16 px.
+- Ô soạn của Rich text editor cũng theo một cỡ chữ. Có tiêu đề trong bài thì tiêu đề xa đoạn trước (20 px), gần đoạn sau (8 px).
+- Vùng chứa chung (Collapsible, Tabs, ô bảng, Popover, `CardContent`, `DrawerBody`) không đặt gì, nơi dùng tự xếp, như shadcn.
+- Ô mô tả nhận được vài đoạn thì là `div`: HTML không cho `p` nằm trong `p`.
+- Dòng Figma vẽ gạch đầu dòng thì code là `<ul>` thật. Dưới desktop, hai cột chữ của một bài nối tiếp nhau như hai đoạn văn.
+- Test: `stuckParagraphs` (`tests/cut-text.ts`) chạy ở mọi trang docs và block trong `tests/text-spacing.spec.ts`; `tests/text-slots.spec.ts` đo từng ô chữ.

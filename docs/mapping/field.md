@@ -93,3 +93,7 @@ Claude tự duyệt theo A13. Trước đó mọi control Base UI nằm trong m�
 ## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
 
 Nhãn, ô nhập, gợi ý, lỗi của một Field không bị tách sang hai tờ (`print:break-inside-avoid`).
+
+## Đoạn văn, liên kết trong ô chữ (29/12/2026, Claude tự duyệt theo A13)
+
+- Thẻ `a` trần trong `FieldDescription`, `FieldError` có gạch chân, như shadcn. Quy tắc chung: ui-rules B29.

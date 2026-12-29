@@ -30,7 +30,7 @@ export function PlanDemo() {
             <TraceDescription>3 steps</TraceDescription>
           </TraceLine>
         </TraceCollapsibleTrigger>
-        <TraceCollapsibleContent className="flex flex-col gap-md text-secondary">
+        <TraceCollapsibleContent className="text-secondary">
           <p>
             The theme moves from local storage to a cookie, so the page does not
             flash.

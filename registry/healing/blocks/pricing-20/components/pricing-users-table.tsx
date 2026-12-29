@@ -324,7 +324,7 @@ export function PricingUsersTable({
           formatValueLabel={(f) => `${f} users`}
         />
       </div>
-      <div className="mx-auto w-full max-w-[1280px] px-2xl pt-8xl tablet:px-3xl desktop:py-10xl">
+      <div className="mx-auto w-full max-w-[1280px] px-2xl pt-8xl tablet:px-3xl desktop:py-10xl desktop:print:pb-0">
         <DesktopTable
           plans={plans}
           groups={groups}

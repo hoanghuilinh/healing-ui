@@ -67,3 +67,7 @@ Nguồn: `apps/v4/registry/bases/base/ui` của shadcn (không đổi từ 25/11
 ## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
 
 - Ảnh, video trong tin là một khối; chữ của bong bóng dài thì chia được. Quy tắc chung: ui-rules B27.
+
+## Đoạn văn, liên kết trong ô chữ (29/12/2026, Claude tự duyệt theo A13)
+
+- Vài đoạn văn trong một tin (Message, Bubble, Assistant message) cách nhau 16 px, bằng cỡ chữ; trước là 6, 4, 8 px, chỉ là khe giữa chữ, ảnh và thẻ. Thẻ `a` trần có gạch chân. shadcn không có luật cho đoạn văn ở hai component này, nơi dùng tự đặt. Quy tắc chung: ui-rules B29.

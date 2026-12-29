@@ -1437,7 +1437,7 @@ test("block content-01: số đo Figma, hai cột desktop, mobile xếp dọc", 
   const section = page.getByRole("region", {
     name: "Beautiful analytics to grow smarter",
   })
-  expect(Math.round((await section.boundingBox())!.height)).toBe(682)
+  expect(Math.round((await section.boundingBox())!.height)).toBe(700)
   const sub = section.getByRole("heading", { name: "How we can help" })
   expect(Math.round((await sub.boundingBox())!.height)).toBe(98)
   await page.setViewportSize({ width: 393, height: 852 })
@@ -1448,7 +1448,7 @@ test("block content-01: số đo Figma, hai cột desktop, mobile xếp dọc", 
         .getByRole("region", { name: "Beautiful analytics to grow smarter" })
         .boundingBox())!.height
     )
-  ).toBe(932)
+  ).toBe(948)
 })
 
 test("block pricing-02: số đo Figma, thẻ gói 604 x 572, nút chuyển Annual đổi giá", async ({
@@ -2351,7 +2351,7 @@ test("block blog-post-01: số đo Figma từng khối thân bài, h1 duy nhất
   await page.goto("/view/blog-post-01")
   await ready(page)
   const root = page.locator("[data-slot=blog-post-large-image]")
-  expect(Math.round((await root.boundingBox())!.height)).toBe(5401)
+  expect(Math.round((await root.boundingBox())!.height)).toBe(5545)
   expect(Math.round((await root.locator("header").boundingBox())!.height)).toBe(
     1145
   )
@@ -2365,7 +2365,7 @@ test("block blog-post-01: số đo Figma từng khối thân bài, h1 duy nhất
       els.map((e) => Math.round(e.getBoundingClientRect().height))
     )
   expect(blocks).toEqual([
-    58, 224, 580, 112, 296, 364, 80, 224, 80, 252, 1028, 252, 538, 72,
+    58, 242, 580, 112, 296, 400, 80, 242, 80, 270, 1028, 270, 574, 72,
   ])
   await root.getByRole("button", { name: "Copy link" }).click()
   await expect(root.getByRole("button", { name: "Copied" })).toBeVisible()
@@ -2376,11 +2376,10 @@ test("block blog-post-01: số đo Figma từng khối thân bài, h1 duy nhất
     await expect(root.getByRole("button", { name })).toBeVisible()
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/blog-post-01")
-  expect(Math.round((await root.boundingBox())!.height)).toBe(5265)
+  expect(Math.round((await root.boundingBox())!.height)).toBe(5397)
 })
 
-// Trang bài viết blog (Figma Blog post page header): chiều cao trang, đầu trang và từng khối thân bài khớp Figma desktop;
-// mobile lệch FB-94 (khung nổi bật mobile trong Figma giãn đoạn 18).
+// Trang bài viết blog (Figma Blog post page header): chiều cao trang ở hai cỡ màn, đầu trang và từng khối thân bài khớp Figma.
 const BLOG_POSTS: {
   name: string
   slot: string
@@ -2392,106 +2391,105 @@ const BLOG_POSTS: {
   {
     name: "blog-post-02",
     slot: "blog-post-gallery",
-    desk: 5364,
+    desk: 5508,
     header: 1244,
-    blocks: [58, 224, 1028, 272, 364, 80, 224, 80, 252, 580, 252, 538, 72],
-    mob: 5152,
+    blocks: [58, 242, 1028, 272, 400, 80, 242, 80, 270, 580, 270, 574, 72],
+    mob: 5284,
   },
   {
     name: "blog-post-03",
     slot: "blog-post-centered",
-    desk: 5194,
+    desk: 5338,
     header: 1076,
     blocks: [
-      120, 32, 98, 224, 804, 310, 364, 80, 224, 80, 252, 580, 252, 538, 64,
+      120, 32, 98, 242, 804, 310, 400, 80, 242, 80, 270, 580, 270, 574, 64,
     ],
-    mob: 5135,
+    mob: 5267,
   },
   {
     name: "blog-post-04",
     slot: "blog-post-simple",
-    desk: 2722,
+    desk: 2830,
     header: 472,
-    blocks: [224, 98, 364, 98, 364, 80, 84, 80, 84, 80, 84, 98, 84, 80, 252],
-    mob: 3384,
+    blocks: [242, 98, 400, 98, 400, 80, 84, 80, 84, 80, 84, 98, 84, 80, 270],
+    mob: 3480,
   },
   {
     name: "blog-post-05",
     slot: "blog-post-sidebar",
-    desk: 4411,
+    desk: 4519,
     header: 1189,
-    blocks: [58, 224, 580, 112, 320, 364, 80, 224, 80, 252, 580, 252],
+    blocks: [58, 242, 580, 112, 320, 400, 80, 242, 80, 270, 580, 270],
     // Mobile: hàng nút chia sẻ xuống dưới hàng tác giả, cách 32 như Figma.
-    mob: 4571,
+    mob: 4667,
   },
   {
     name: "blog-post-06",
     slot: "blog-post-split",
-    desk: 4872,
+    desk: 5016,
     header: 720,
     blocks: [
-      120, 32, 98, 224, 804, 248, 364, 80, 224, 80, 252, 580, 252, 538, 64,
+      120, 32, 98, 242, 804, 248, 400, 80, 242, 80, 270, 580, 270, 574, 64,
     ],
-    mob: 4992,
+    mob: 5124,
   },
   {
     name: "blog-post-07",
     slot: "blog-post-story",
-    desk: 4888,
+    desk: 5032,
     header: 800,
     blocks: [
-      120, 32, 98, 224, 580, 112, 296, 364, 80, 224, 80, 252, 580, 252, 538, 64,
+      120, 32, 98, 242, 580, 112, 296, 400, 80, 242, 80, 270, 580, 270, 574, 64,
     ],
-    mob: 5208,
+    mob: 5340,
   },
   {
     name: "blog-post-08",
     slot: "blog-post-split-framed",
-    desk: 4456,
+    desk: 4600,
     header: 720,
-    blocks: [58, 224, 580, 248, 364, 80, 224, 80, 252, 580, 252, 538, 64],
-    mob: 4888,
+    blocks: [58, 242, 580, 248, 400, 80, 242, 80, 270, 580, 270, 574, 64],
+    mob: 5020,
   },
   {
     name: "blog-post-09",
     slot: "blog-post-toc",
-    desk: 5238,
+    desk: 5382,
     header: 800,
     blocks: [
-      120, 32, 98, 224, 580, 112, 358, 364, 80, 224, 80, 252, 1028, 252, 538, 0,
+      120, 32, 98, 242, 580, 112, 358, 400, 80, 242, 80, 270, 1028, 270, 574, 0,
     ],
-    mob: 5642,
+    mob: 5774,
   },
   {
     name: "blog-post-10",
     slot: "blog-post-sticky-image",
-    desk: 4936,
+    desk: 5080,
     header: 480,
     blocks: [
-      150, 32, 98, 280, 524, 112, 358, 420, 80, 280, 80, 308, 524, 280, 594, 48,
+      150, 32, 98, 298, 524, 112, 358, 456, 80, 298, 80, 326, 524, 298, 630, 48,
     ],
-    mob: 5166,
+    mob: 5298,
   },
   {
     name: "blog-post-11",
     slot: "blog-post-featured",
-    desk: 5328,
+    desk: 5472,
     header: 880,
     blocks: [
-      120, 32, 98, 224, 580, 112, 320, 364, 80, 224, 80, 252, 1028, 252, 538,
-      48,
+      120, 32, 98, 242, 580, 112, 320, 400, 80, 242, 80, 270, 1028, 270, 574, 48,
     ],
-    mob: 5592,
+    mob: 5724,
   },
   {
     name: "blog-post-12",
     slot: "blog-post-brand",
-    desk: 5673,
+    desk: 5817,
     header: 516,
     blocks: [
-      120, 32, 98, 224, 1028, 248, 364, 80, 224, 80, 252, 804, 252, 538, 64,
+      120, 32, 98, 242, 1028, 248, 400, 80, 242, 80, 270, 804, 270, 574, 64,
     ],
-    mob: 5293,
+    mob: 5425,
   },
   // blog-post:next
 ]
@@ -5723,23 +5721,30 @@ test("block hero-41 đến 44: chiều cao, tiêu đề và hình đúng Figma",
 
 test("block content-02 đến 05: chiều cao và đoạn văn đúng Figma", async ({
   page,
+  browserName,
 }) => {
-  // [tên, cao desktop (Figma), cao mobile]. Mobile simple-02, 03, 04 khác Figma vì Figma mobile dùng chữ khác bản desktop
-  // (02 bỏ đoạn trái, 03 và 04 dùng đoạn phải dài); code giữ cùng nội dung ở mọi cỡ (FB-128).
+  // Firefox vẽ dấu chấm bằng phông riêng: mỗi mục danh sách cỡ chữ 18 cao thêm 0,5, ba mục là 1,5.
+  const spare = browserName === "firefox" ? 2 : 0.5
+  // [tên, cao desktop, cao mobile] theo Figma.
   const cases: [string, number, number][] = [
-    ["content-02", 750, 1304],
-    ["content-03", 808, 1324],
-    ["content-04", 584, 1040],
+    ["content-02", 786, 1384],
+    ["content-03", 844, 1404],
+    ["content-04", 620, 1120],
     ["content-05", 454, 456],
   ]
   for (const [name, desktop, mobile] of cases) {
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto(`/view/${name}`)
     const section = page.locator("section").first()
-    expect([name, Math.round((await section.boundingBox())!.height)]).toEqual([
-      name,
-      desktop,
-    ])
+    // Ba dòng gạch đầu dòng của Figma là danh sách thật, trình đọc màn hình đếm được.
+    await expect(section.getByRole("listitem")).toHaveCount(
+      name === "content-05" ? 0 : 3
+    )
+    const { height } = (await section.boundingBox())!
+    expect(
+      Math.abs(height - desktop),
+      `${name} cao ${height}, Figma ${desktop}`
+    ).toBeLessThanOrEqual(spare)
     await page.setViewportSize({ width: 393, height: 812 })
     expect([name, Math.round((await section.boundingBox())!.height)]).toEqual([
       name,
@@ -5767,9 +5772,9 @@ test("block content-06 đến 08: chiều cao, ảnh và nút đúng Figma", asy
 }) => {
   // [tên, desktop: cao, [x, đỉnh, rộng, cao] ảnh; mobile: cao, đỉnh ảnh, đỉnh nút primary] theo Figma.
   const cases: [string, number, number[], number, number, number][] = [
-    ["content-06", 1020, [752, 364, 588, 560], 1302, 998, 342],
-    ["content-07", 864, [752, 96, 588, 640], 1544, 764, 1372],
-    ["content-08", 846, [752, 96, 588, 654], 1200, 896, 740],
+    ["content-06", 1020, [752, 364, 588, 560], 1318, 1014, 342],
+    ["content-07", 882, [752, 96, 588, 640], 1560, 780, 1388],
+    ["content-08", 862, [752, 104, 588, 654], 1248, 944, 788],
   ]
   const measure = () =>
     page.evaluate(() => {
@@ -5812,10 +5817,10 @@ test("block content-06 đến 08: chiều cao, ảnh và nút đúng Figma", asy
 test("block content-09, 10: chiều cao từng mục và cuối bài đúng Figma", async ({
   page,
 }) => {
-  // [tên, desktop: cao, mục đầu, mục cuối; mobile: cao] theo Figma (mobile content-09 thấp hơn 36: FB-129).
+  // [tên, desktop: cao, mục đầu, mục cuối; mobile: cao] theo Figma.
   const cases: [string, number, number[], number][] = [
-    ["content-09", 4544, [120, 32, 98, 224, 580], 4724],
-    ["content-10", 2346, [224, 98, 364, 98, 364], 3032],
+    ["content-09", 4688, [120, 32, 98, 242, 580], 4856],
+    ["content-10", 2454, [242, 98, 400, 98, 400], 3128],
   ]
   const measure = () =>
     page.evaluate(() => {
@@ -5984,16 +5989,16 @@ test("block email-template-01 đến 10: cao từng phần đúng Figma", async 
 }) => {
   // [tên, [cả email, đầu, thân, chân]] theo Figma Email template (rộng 640).
   const cases: [string, number[]][] = [
-    ["email-template-01", [724, 136, 328, 196]],
-    ["email-template-03", [730, 80, 390, 196]],
-    ["email-template-04", [588, 80, 248, 196]],
-    ["email-template-05", [1484, 80, 1144, 196]],
-    ["email-template-02", [1104, 80, 764, 196]],
+    ["email-template-01", [772, 136, 376, 196]],
+    ["email-template-03", [746, 80, 406, 196]],
+    ["email-template-04", [604, 80, 264, 196]],
+    ["email-template-05", [1516, 80, 1176, 196]],
+    ["email-template-02", [1140, 80, 800, 196]],
     // Chân center-aligned: chữ cam kết 3 dòng (Figma 4), thấp hơn Figma 20.
-    ["email-template-06", [1057, 80, 593, 320]],
+    ["email-template-06", [1089, 80, 625, 320]],
     ["email-template-07", [909, 80, 569, 196]],
     ["email-template-09", [1061, 80, 657, 260]],
-    ["email-template-08", [1204, 80, 704, 356]],
+    ["email-template-08", [1236, 80, 736, 356]],
     ["email-template-10", [1160, 80, 756, 260]],
   ]
   await page.setViewportSize({ width: 1440, height: 900 })

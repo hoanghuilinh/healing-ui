@@ -138,11 +138,11 @@ function EmptyStateTitle({ as: Tag = "h3", className, children, ...props }: Empt
   )
 }
 
-/** Mô tả: text-tertiary, 14 (xs, sm, md) hoặc 16 (lg); link bên trong gạch chân. */
-function EmptyStateDescription({ className, children, ...props }: React.ComponentProps<"p">) {
+/** Mô tả: text-tertiary, 14 (xs, sm, md) hoặc 16 (lg); link bên trong gạch chân. Chứa được vài đoạn văn, danh sách. */
+function EmptyStateDescription({ className, children, ...props }: React.ComponentProps<"div">) {
   const { size } = React.useContext(EmptyStateContext)
   return (
-    <p
+    <div
       data-slot="empty-state-description"
       className={cn(
         "max-w-full text-pretty text-tertiary [&_a]:rounded-xs [&_a]:box-decoration-clone [&_a]:underline [&_a]:underline-offset-4 [&_a]:outline-none [&_a:focus-visible]:shadow-focus-ring [&_a:hover]:text-secondary",
@@ -152,7 +152,7 @@ function EmptyStateDescription({ className, children, ...props }: React.Componen
       {...props}
     >
       {asWritten(children)}
-    </p>
+    </div>
   )
 }
 

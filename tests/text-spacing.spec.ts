@@ -7,6 +7,7 @@ import {
   doubleText,
   hiddenText,
   stickingOut,
+  stuckParagraphs,
   TEXT_SPACING,
   touchScreen,
   unreadable,
@@ -18,7 +19,8 @@ import { PAGES } from "./pages"
 // WCAG 1.4.12 Text spacing: người đọc khó khăn (loạn đọc, mắt kém) tự giãn dòng, giãn chữ, giãn từ bằng tiện ích của trình duyệt.
 // Chữ dài thêm khoảng một phần tư, dòng cao thêm: không chữ nào bị khung cắt mất, đè lên nhau, và nhãn phải rút gọn bằng dấu ba
 // chấm thì rê chuột vào đọc được đủ. Trang block còn thử thêm chữ dài gấp đôi: người dùng block luôn thay chữ mẫu bằng chữ của mình.
-// Mỗi bề ngang đo trang lúc chưa đổi gì trước, chỉ báo chỗ mới hỏng; riêng chữ, nút chìa ra ngoài ô chứa nó thì lúc nào cũng báo.
+// Mỗi bề ngang đo trang lúc chưa đổi gì trước, chỉ báo chỗ mới hỏng; riêng chữ, nút chìa ra ngoài ô chứa nó và hai đoạn văn
+// dính liền thì lúc nào cũng báo.
 const WIDTHS = [1280, 390]
 // 1024: bản máy tính ở chỗ chật nhất, Figma chỉ vẽ từ 1280 trở lên.
 const VIEW_WIDTHS = [1024, 768, 390]
@@ -98,7 +100,10 @@ for (const path of PAGES) {
       // Điện thoại không có chuột: chữ chỉ hiện khi trỏ vào thì ở đó hiện sẵn.
       if (width < 768 && browserName === "chromium") await touchScreen(page)
       const before = new Set((await measure()).map(place))
-      for (const error of await stickingOut(page, except))
+      for (const error of [
+        ...(await stickingOut(page, except)),
+        ...(await stuckParagraphs(page)),
+      ])
         errors.push(`${width} px: ${error}`)
       const changes = {
         "giãn chữ": () => spread(page),

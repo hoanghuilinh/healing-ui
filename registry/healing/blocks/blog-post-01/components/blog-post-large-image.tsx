@@ -18,7 +18,7 @@ import { SocialLogo } from "@/registry/healing/ui/social-button"
 // mô tả Text xl (mobile lg) cách 24 (mobile 16); hàng tag Badge md outline-pill cách 32; mobile thêm tác giả (Avatar 48, tên,
 // ngày). Ảnh bìa rộng cả khung, tỉ lệ 1240:653 (mobile cao 253).
 // Thân bài (Figma Rich text, các Content item; cột 672 giữa khung, đệm dưới 96, mobile 64): tiêu đề mục h2 (lg Display sm,
-// md Display xs đệm trên 32; cỡ Display tự nhỏ lại trên mobile theo token), đoạn văn Text lg text-tertiary liền nhau, ảnh 3:2 hoặc 3:4 bo 12 có chú thích
+// md Display xs đệm trên 32; cỡ Display tự nhỏ lại trên mobile theo token), đoạn văn Text lg text-tertiary cách nhau một cỡ chữ, ảnh 3:2 hoặc 3:4 bo 12 có chú thích
 // Text sm và icon liên kết (đệm trên dưới 48, mobile 40), trích dẫn có vạch trái 2 px fg-brand-primary_alt (Display xs Medium
 // nghiêng), khung nổi bật bg-secondary bo 16 đệm 32 (mobile 24 x 20). Cuối bài: vạch border-secondary, tác giả
 // và nút Copy link, chia sẻ X, Facebook, LinkedIn (Button, Icon button secondary md, logo xám).
@@ -60,7 +60,7 @@ function ArticleHeading({
   )
 }
 
-/** Đoạn văn Text lg (mobile md); trong khung nổi bật luôn Text lg. */
+/** Đoạn văn Text lg (mobile md), các đoạn cách nhau một cỡ chữ; trong khung nổi bật luôn Text lg. */
 function ArticleText({
   large,
   children,
@@ -71,7 +71,7 @@ function ArticleText({
   return (
     <div
       className={cn(
-        "text-tertiary",
+        "space-y-[1em] text-tertiary",
         large ? "text-lg" : "text-md tablet:text-lg"
       )}
     >

@@ -186,8 +186,9 @@ const RICH_TEXT_TOOLS = {
 
 /** Kiểu chữ của nội dung, dùng lại khi hiển thị HTML đã lưu (HTML từ người dùng phải lọc ở máy chủ trước). */
 const RICH_TEXT_CONTENT = [
-  "break-words [&>*+*]:mt-md",
-  "[&_h1]:text-xl [&_h1]:font-semibold [&_h2]:text-lg [&_h2]:font-semibold [&_h3]:text-md [&_h3]:font-semibold [&>:is(h1,h2,h3):not(:first-child)]:mt-2xl",
+  // Hai khối cách nhau một cỡ chữ, như bài viết đã đăng. Tiêu đề xa phần trước nó, gần phần sau nó.
+  "break-words [&>*+*]:mt-[1em] [&>:is(h1,h2,h3)+*]:mt-md",
+  "[&_h1]:text-xl [&_h1]:font-semibold [&_h2]:text-lg [&_h2]:font-semibold [&_h3]:text-md [&_h3]:font-semibold [&>:is(h1,h2,h3):not(:first-child)]:mt-3xl",
   "[&_ul]:list-disc [&_ul]:ps-3xl [&_ol]:list-decimal [&_ol]:ps-3xl [&_li+li]:mt-xs [&_li::marker]:text-tertiary",
   "[&_blockquote]:border-s-2 [&_blockquote]:border-(--color-border-primary) [&_blockquote]:ps-xl [&_blockquote]:text-tertiary",
   "[&_a]:text-brand-secondary [&_a]:underline [&_a]:underline-offset-2",
