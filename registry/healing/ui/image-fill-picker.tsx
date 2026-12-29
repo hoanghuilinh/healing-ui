@@ -170,12 +170,16 @@ function ImageFillPicker({
   // Form nhập lại trong lúc ảnh còn đang tải: ảnh đó của lượt điền trước, tải
   // xong cũng bỏ.
   const turn = React.useRef(0)
-  const own = useFormReset(ref, () => {
-    turn.current += 1
-    setState(defaultValue)
-    setError(null)
-    setBusy(false)
-  })
+  const own = useFormReset(
+    ref,
+    () => {
+      turn.current += 1
+      setState(defaultValue)
+      setError(null)
+      setBusy(false)
+    },
+    valueProp
+  )
 
   const take = async (file: File | undefined) => {
     if (!file || busy) return

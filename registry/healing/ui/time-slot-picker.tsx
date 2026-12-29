@@ -165,7 +165,7 @@ function TimeSlotPicker({
     useFormReset(ref, () => {
       setValueInner(defaultValue)
       setDayState(undefined)
-    }),
+    }, valueProp),
     slotToFocus
   )
   const shownDay = dayProp ?? dayState ?? today

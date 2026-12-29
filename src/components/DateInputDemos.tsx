@@ -28,17 +28,12 @@ export function DateInputFieldDemo() {
   const [date, setDate] = React.useState<Date | undefined>()
   const future = !!date && date > new Date(2026, 9, 30)
   return (
-    <Field
-      invalid={future}
-      validationMode="onBlur"
-      size="sm"
-      className="max-w-80"
-    >
+    <Field invalid={future} size="sm" className="max-w-80">
       <FieldLabel>Date of birth</FieldLabel>
       <DateInput autoComplete="bday" value={date} onValueChange={setDate} />
       <FieldDescription>Format MM/DD/YYYY.</FieldDescription>
       <FieldError>
-        {future ? "Date of birth can't be in the future." : null}
+        {future && "Date of birth can't be in the future."}
       </FieldError>
     </Field>
   )
@@ -50,7 +45,7 @@ export function DateInputRangeDemo() {
     to: new Date(2026, 9, 14),
   })
   return (
-    <Field validationMode="onBlur" size="sm" className="max-w-80">
+    <Field size="sm" className="max-w-80">
       <FieldLabel>Stay</FieldLabel>
       <DateInput mode="range" showIcon value={range} onValueChange={setRange} />
       <FieldDescription>
@@ -68,7 +63,7 @@ export function DateInputTimeDemo() {
     new Date(2026, 9, 8, 10, 30)
   )
   return (
-    <Field validationMode="onBlur" size="sm" className="max-w-80">
+    <Field size="sm" className="max-w-80">
       <FieldLabel>Meeting starts</FieldLabel>
       <DateInput showTime showIcon value={start} onValueChange={setStart}>
         <InputGroupAddon align="inline-end">

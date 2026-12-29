@@ -1,5 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 
+import { findUnreadable, shown, TYPED } from "./form-values"
 import { ready } from "./hydrated"
 import { settled } from "./settled"
 
@@ -294,7 +295,7 @@ const FILL: Record<string, Fill> = {
   "time-slot-group": press("ArrowRight"),
   "time-slot-picker": press("ArrowRight"),
   "tag-input": type("news", "Enter"),
-  "color-input": type("1570ef", "Enter"),
+  "color-input": press("ControlOrMeta+a", ..."1570ef", "Enter"),
   "color-picker": press("ArrowRight"),
   "color-picker-swatches": press("ArrowRight"),
   "color-picker-popover": inPopup("Enter", press("ArrowRight", "Escape")),
@@ -327,6 +328,84 @@ test("gửi khi còn trống rồi điền ngay bằng bàn phím: câu lỗi m�
         .toHaveText(/^[A-Z]+ đã điền$/)
     })
   expect(errors).toEqual([])
+})
+
+test("chữ không đọc được: ô nêu cách gõ đúng thay cho câu của thư viện; hỏi customError thì ra đúng ô đó", async ({
+  page,
+}) => {
+  const { errors } = await open(page)
+  for (const [name, [wrong, problem]] of Object.entries(TYPED)) {
+    const box = form(page, name)
+    const error = box.locator("[data-slot=field-error]")
+    await enter(page, box)
+    // Điểm dừng đầu của Color input là ô màu, ô chữ đứng sau.
+    if (name === "color-input") await page.keyboard.press("Tab")
+    await page.keyboard.press("ControlOrMeta+a")
+    await page.keyboard.type(wrong)
+    await send(box).click()
+    await expect(error, name).toHaveText(problem)
+    // Thư viện không biết ô có chữ sai: form hỏi trình duyệt trước khi hỏi thư viện.
+    await send(box).focus()
+    expect(await findUnreadable(box), name).toBe(true)
+    // Con trỏ ở ô chữ, không phải ở ô ẩn mang giá trị của Field.
+    const input = box
+      .locator("[data-slot=field] input:not([aria-hidden=true])")
+      .first()
+    await expect(input, name).toBeFocused()
+    await expect(input, name).toHaveAccessibleDescription(problem)
+    await page.keyboard.press("ControlOrMeta+a")
+    await page.keyboard.press("Backspace")
+    await send(box).focus()
+    await expect(error, name).toHaveText("Required here")
+    expect(await findUnreadable(box), `${name}: hết chữ sai`).toBe(false)
+  }
+  expect(errors).toEqual([])
+})
+
+/** React coi value undefined của ô gốc là "ô tự giữ chữ" (docs của React: dùng ""), và ô tải tệp không nhận value. */
+const NO_UNDEFINED = [
+  "input",
+  "textarea",
+  "input-group",
+  "password-input",
+  "inline-field",
+  "native-select",
+  "file-upload",
+  "image-upload",
+]
+
+test.describe("chạm nút nhập lại của thư viện (value thành undefined) khi còn đang ở trong ô", () => {
+  // Ngón tay: trình duyệt phát mousedown (focus rời ô), mouseup, click liền một mạch, nên ô phải báo rời đi trước cú click đó.
+  test.use({ hasTouch: true })
+
+  test("ô hiện như lúc chưa điền, không giữ lại lựa chọn cũ, không báo lỗi", async ({
+    page,
+  }) => {
+    test.slow()
+    const { names, errors } = await open(page)
+    page.on("console", (message) => {
+      if (message.type() === "error") errors.push(message.text())
+    })
+    for (const name of names.filter((name) => !NO_UNDEFINED.includes(name)))
+      await test.step(name, async () => {
+        const box = form(page, name)
+        const unset = box.getByRole("button", { name: "Unset", exact: true })
+        await unset.tap()
+        const start = await shown(box)
+        await send(box).press("Enter")
+        await (FILL[name] ?? type("12"))(page, box)
+        await expect(box, name).toHaveAttribute("data-filled", "true")
+        expect.soft(await shown(box), `${name}: đã đổi`).not.toBe(start)
+        await unset.tap()
+        await expect(box, name).not.toHaveAttribute("data-filled")
+        await expect
+          .soft(async () => {
+            expect(await shown(box)).toBe(start)
+          }, `${name}: như lúc đầu`)
+          .toPass({ timeout: 2000 })
+      })
+    expect(errors).toEqual([])
+  })
 })
 
 /** Gõ vào một ô chữ nằm giữa component, thay chữ đang có. */
@@ -403,21 +482,48 @@ test("errors của FieldError: một câu là một dòng, nhiều câu là danh
   await expect(list).toHaveCSS("list-style-type", "disc")
   await expect(list).not.toHaveCSS("padding-inline-start", "0px")
 
-  // Field có lỗi mà thư viện không kèm câu nào: không để lại một dòng chỉ có icon.
-  await expect(error("silent")).toHaveCount(0)
-  await expect(input("silent")).toHaveAttribute("aria-invalid", "true")
-  await expect(input("silent")).toHaveAccessibleDescription("Hint text")
+  // Field có lỗi mà không ai kèm câu nào: không để lại một dòng chỉ có icon.
+  for (const name of ["silent", "nothing", "blank text", "blank parts"]) {
+    await expect(error(name)).toHaveCount(0)
+    await expect(input(name)).toHaveAttribute("aria-invalid", "true")
+    await expect(input(name)).toHaveAccessibleDescription("Hint text")
+  }
 
-  await expect(error("not yet")).toHaveCount(0)
-  await expect(input("not yet")).toHaveAccessibleDescription("Hint text")
+  for (const name of ["not yet", "no error"]) {
+    await expect(error(name)).toHaveCount(0)
+    await expect(input(name)).toHaveAccessibleDescription("Hint text")
+  }
   await expect(error("on its own")).toHaveText("Too short")
+  await expect(error("own text")).toHaveText("Written here")
 
-  // Thư viện chưa báo gì thì câu của trình duyệt vẫn hiện như khi không truyền errors.
-  await expect(error("browser")).toHaveCount(0)
-  await input("browser").fill("a")
-  await input("browser").fill("")
-  await input("browser").blur()
-  await expect(error("browser")).toHaveText(/\S/)
+  // Thư viện chưa báo gì, children là false: câu của trình duyệt vẫn hiện như khi không truyền.
+  for (const name of ["browser", "blank, browser"]) {
+    await expect(error(name)).toHaveCount(0)
+    await input(name).fill("a")
+    await input(name).fill("")
+    await input(name).blur()
+    await expect(error(name)).toHaveText(/\S/)
+  }
+})
+
+test("câu riêng cho từng loại lỗi: chữ không đọc được chỉ hiện dòng của customError", async ({
+  page,
+}) => {
+  await page.goto("/review/form-library/errors")
+  await ready(page)
+  const field = page.locator('[data-case="by kind"]')
+  const input = field.getByRole("textbox")
+  const error = field.locator(
+    "[data-slot=field-error]:not([data-ending-style])"
+  )
+  await input.fill("99")
+  await input.blur()
+  await expect(error).toHaveText(["Enter a date as MM/DD/YYYY"])
+  await expect(input).toHaveAccessibleDescription("Enter a date as MM/DD/YYYY")
+  await input.fill("")
+  await input.blur()
+  await expect(error).toHaveCount(0)
+  await expect(input).toHaveAccessibleDescription("Hint text")
 })
 
 test("nơi dùng tự đặt tabIndex cho khung của nhóm: focus() dừng ở khung", async ({

@@ -655,6 +655,36 @@ test("block settings-01: tab Profile có ảnh, họ tên hai cột, Select ngô
   await expect(page.getByRole("button", { name: "Upload" })).toBeVisible()
 })
 
+test("block settings-01: Cancel ở tab Profile bỏ ảnh vừa chọn, trả chữ và lựa chọn về như cũ", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 960 })
+  await page.goto("/view/settings-01")
+  await ready(page)
+  await page.getByRole("tab", { name: "Profile" }).click()
+  const photo = page.getByRole("img", { name: "Your profile photo" })
+  const first = page.getByRole("textbox", { name: "First name" })
+  const language = page.getByRole("combobox", { name: "Language" })
+  await expect(photo).toHaveCount(0)
+  await page.locator("input[type=file]").setInputFiles({
+    name: "photo.png",
+    mimeType: "image/png",
+    buffer: Buffer.from(
+      "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+      "base64"
+    ),
+  })
+  await expect(photo).toBeVisible()
+  await first.fill("Phoenix")
+  await language.click()
+  await clickItem(page.getByRole("option", { name: "English (UK)" }))
+  await expect(language).toContainText("English (UK)")
+  await page.getByRole("button", { name: "Cancel" }).click()
+  await expect(photo).toHaveCount(0)
+  await expect(first).toHaveValue("Olivia")
+  await expect(language).toContainText("English (US)")
+})
+
 test("block settings-01: tab Security đo độ mạnh mật khẩu, báo mật khẩu nhập lại lệch, đăng xuất phiên khác", async ({
   page,
 }) => {

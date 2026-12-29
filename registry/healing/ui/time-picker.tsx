@@ -293,10 +293,14 @@ function TimePicker({
     locale,
     onChange: change,
   })
-  const box = useFormReset(inputRef, () => {
-    setInner(defaultValue)
-    field.edit(null)
-  })
+  const box = useFormReset(
+    inputRef,
+    () => {
+      setInner(defaultValue)
+      field.edit(null)
+    },
+    valueProp
+  )
   // Chữ không đọc được: đặt câu lỗi cho ô bằng setCustomValidity, nên trình duyệt không cho gửi form và FieldError hiện được
   // câu đó. Đặt ngay trong sự kiện vì Field đọc nó ở cùng sự kiện.
   const problem = (wrong: boolean) =>
@@ -390,6 +394,7 @@ function TimePicker({
       required={required && !readOnly}
       disabled={disabled}
       problem={problem(field.wrong)}
+      wrong
       inputRef={ownerRef}
     >
       {({ disabled, attrs, typed, input, frame }) => (

@@ -129,7 +129,7 @@ function PromptInput({
   const value = valueProp ?? inner
   const formRef = React.useRef<HTMLFormElement>(null)
   React.useImperativeHandle(ref, () => formRef.current!, [])
-  const form = useFormReset(formRef, () => setInner(defaultValue))
+  const form = useFormReset(formRef, () => setInner(defaultValue), valueProp)
   const setValue = React.useCallback(
     (v: string) => {
       if (valueProp === undefined) setInner(v)

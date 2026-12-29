@@ -840,9 +840,13 @@ function ColorPicker({
   const [hsva, setHsva] = React.useState(() =>
     hexToHsva(valueProp ?? defaultValue)
   )
-  const own = useFormReset(ref, () => {
-    if (valueProp === undefined) setHsva(hexToHsva(defaultValue))
-  })
+  const own = useFormReset(
+    ref,
+    () => {
+      if (valueProp === undefined) setHsva(hexToHsva(defaultValue))
+    },
+    valueProp
+  )
 
   // Giá trị từ ngoài đổi (không phải do chính picker phát ra): cập nhật HSV, giữ hue khi màu xám.
   const external = valueProp !== undefined ? normalizeHex(valueProp) : null

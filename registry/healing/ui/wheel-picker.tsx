@@ -189,13 +189,17 @@ function WheelPickerColumn({
   const frame = React.useRef(0)
   React.useEffect(() => () => cancelAnimationFrame(frame.current), [])
 
-  const box = useFormReset(own, () => {
-    // Cột đang trôi hay đang bị kéo cũng dừng: buông tay ra không chọn thêm gì.
-    cancelAnimationFrame(frame.current)
-    drag.current = null
-    setMoving(null)
-    if (valueProp === undefined) setInner(defaultValue ?? options[0]?.value)
-  })
+  const box = useFormReset(
+    own,
+    () => {
+      // Cột đang trôi hay đang bị kéo cũng dừng: buông tay ra không chọn thêm gì.
+      cancelAnimationFrame(frame.current)
+      drag.current = null
+      setMoving(null)
+      if (valueProp === undefined) setInner(defaultValue ?? options[0]?.value)
+    },
+    valueProp
+  )
 
   const clamp = (i: number) => Math.min(last, Math.max(0, i))
   const select = (i: number) => {

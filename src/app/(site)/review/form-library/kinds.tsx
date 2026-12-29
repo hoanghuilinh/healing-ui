@@ -112,6 +112,13 @@ const SLOTS = [
   { start: new Date(2026, 9, 9, 9, 30) },
 ]
 
+/**
+ * Ô lúc nào cũng có một giá trị (bảng màu, kiểu nền): form chưa có gì thì đưa giá trị đang vẽ, form vẫn coi là còn trống. undefined thì
+ * để nguyên, ô tự về giá trị của nó.
+ */
+const drawn = <Value,>(value: Value | null, start: Value) =>
+  value === null || value === "" ? start : value
+
 const fruits = (
   <SelectContent>
     {Object.entries(FRUITS).map(([value, label]) => (
@@ -190,7 +197,7 @@ export const KINDS: Record<string, React.ComponentType<KindProps>> = {
     <InlineField label="Fill">
       <InlineFieldColor
         {...f}
-        value={value || SAMPLE.blue}
+        value={drawn(value, SAMPLE.blue)}
         onValueChange={onChange}
       />
     </InlineField>
@@ -417,23 +424,26 @@ export const KINDS: Record<string, React.ComponentType<KindProps>> = {
   "color-input": kind("", ({ onChange, ...f }) => (
     <ColorInput {...f} onValueChange={onChange} />
   )),
-  // Bộ chọn màu lúc nào cũng có một màu: chưa chọn gì thì đưa màu đang vẽ, form vẫn coi là còn trống.
   "color-picker": kind("", ({ value, onChange, ...f }) => (
-    <ColorPicker {...f} value={value || SAMPLE.blue} onValueChange={onChange} />
+    <ColorPicker
+      {...f}
+      value={drawn(value, SAMPLE.blue)}
+      onValueChange={onChange}
+    />
   )),
   "color-picker-swatches": kind("", ({ value, onChange, ...f }) => (
     <ColorPicker
       variant="swatches"
       swatches={SAVED_COLORS}
       {...f}
-      value={value || SAMPLE.blue}
+      value={drawn(value, SAMPLE.blue)}
       onValueChange={onChange}
     />
   )),
   "color-picker-popover": kind("", ({ value, onChange, ...f }) => (
     <ColorPickerPopover
       {...f}
-      value={value || SAMPLE.blue}
+      value={drawn(value, SAMPLE.blue)}
       onValueChange={onChange}
     />
   )),
@@ -442,7 +452,7 @@ export const KINDS: Record<string, React.ComponentType<KindProps>> = {
     ({ value, onChange, ...f }) => (
       <GradientPicker
         {...f}
-        value={value ?? GRADIENT}
+        value={drawn(value, GRADIENT)}
         onValueChange={onChange}
       />
     )
@@ -451,7 +461,7 @@ export const KINDS: Record<string, React.ComponentType<KindProps>> = {
     <ImageFillPicker {...f} onValueChange={onChange} />
   )),
   "fill-picker": kind<Fill | null>(null, ({ value, onChange, ...f }) => (
-    <FillPicker {...f} value={value ?? SOLID} onValueChange={onChange} />
+    <FillPicker {...f} value={drawn(value, SOLID)} onValueChange={onChange} />
   )),
   "fill-picker-popover": kind<Fill | null>(
     null,
@@ -459,7 +469,7 @@ export const KINDS: Record<string, React.ComponentType<KindProps>> = {
       <FillPickerPopover
         trigger="button"
         {...f}
-        value={value ?? SOLID}
+        value={drawn(value, SOLID)}
         onValueChange={onChange}
       />
     )

@@ -3,9 +3,11 @@
 import * as React from "react"
 import { Form } from "@base-ui/react/form"
 
+import { SAMPLE } from "@/lib/color-samples"
 import { Button } from "@/registry/healing/ui/button"
 import { Checkbox } from "@/registry/healing/ui/checkbox"
 import { CheckboxGroup } from "@/registry/healing/ui/checkbox-group"
+import { ColorPicker } from "@/registry/healing/ui/color-picker"
 import {
   Combobox,
   ComboboxContent,
@@ -13,6 +15,7 @@ import {
   ComboboxItem,
   ComboboxList,
 } from "@/registry/healing/ui/combobox"
+import { DateInput } from "@/registry/healing/ui/date-input"
 import {
   Field,
   FieldError,
@@ -20,9 +23,11 @@ import {
   FieldItem,
   FieldLabel,
 } from "@/registry/healing/ui/field"
+import { ImageFillPicker } from "@/registry/healing/ui/image-fill-picker"
 import { Input } from "@/registry/healing/ui/input"
 import { NativeSelect } from "@/registry/healing/ui/native-select"
 import { NumberInput } from "@/registry/healing/ui/number-input"
+import { PasswordInput } from "@/registry/healing/ui/password-input"
 import { RadioGroup, RadioGroupItem } from "@/registry/healing/ui/radio-group"
 import {
   Select,
@@ -40,6 +45,10 @@ const CITIES = [
   { value: "han", label: "Hanoi" },
   { value: "hue", label: "Hue" },
 ]
+
+type FieldActions = NonNullable<
+  NonNullable<React.ComponentProps<typeof Field>["actionsRef"]>["current"]
+>
 
 type Values = {
   title: string
@@ -388,6 +397,136 @@ function Quick() {
   )
 }
 
+/** Luật riêng và lệnh kiểm đều do nơi dùng giữ: nhập lại chỉ bỏ câu lỗi, không gọi luật thêm lần nào. */
+function OwnRule() {
+  const actions = React.useRef<FieldActions>(null)
+  const [asked, setAsked] = React.useState(0)
+  return (
+    <form data-case="own-rule" className={FRAME}>
+      <Field
+        name="title"
+        actionsRef={actions}
+        validate={(value) => {
+          setAsked((times) => times + 1)
+          return value === "Weekly" ? null : "Only Weekly here."
+        }}
+      >
+        <FieldLabel>Title</FieldLabel>
+        <Input defaultValue="Monthly" />
+        <FieldError />
+      </Field>
+      <div className="flex gap-md">
+        <Button
+          size="xs"
+          hierarchy="secondary"
+          onClick={() => actions.current?.validate()}
+        >
+          Check
+        </Button>
+        <Button type="reset" size="xs" hierarchy="tertiary">
+          Reset
+        </Button>
+      </div>
+      <output data-asked>{asked}</output>
+    </form>
+  )
+}
+
+/** Những thứ không phải giá trị của ô: mật khẩu đang hiện chữ, ảnh đang tải lên, cách viết mã màu. */
+function Midway() {
+  const finish = React.useRef<() => void>(undefined)
+  return (
+    <form data-case="midway" className={FRAME}>
+      <Field name="password">
+        <FieldLabel>Password</FieldLabel>
+        <PasswordInput />
+      </Field>
+      <ImageFillPicker
+        name="photo"
+        aria-label="Photo"
+        upload={() =>
+          new Promise((resolve) => {
+            finish.current = () => resolve("/examples/landscape.svg")
+          })
+        }
+      />
+      <Button
+        size="xs"
+        hierarchy="secondary"
+        onClick={() => finish.current?.()}
+      >
+        Finish upload
+      </Button>
+      <ColorPicker
+        name="color"
+        aria-label="Color"
+        defaultValue={SAMPLE.brand}
+      />
+      <Buttons />
+    </form>
+  )
+}
+
+/** Khoảng ngày bắt buộc mà lúc đầu mới có ngày đi: rời ô thì báo thiếu ngày về, nhập lại thì thôi báo. */
+function OneWay() {
+  return (
+    <form data-case="one-way" className={FRAME}>
+      <Field name="trip">
+        <FieldLabel>Trip</FieldLabel>
+        <DateInput
+          mode="range"
+          required
+          defaultValue={{ from: new Date(2026, 9, 8) }}
+        />
+        <FieldError />
+      </Field>
+      <Buttons />
+    </form>
+  )
+}
+
+/** Không có Field nào bao quanh, trang giữ giá trị: nhập lại xong thì form vẫn gửi đúng thứ đang hiện. */
+function Bare() {
+  const [remind, setRemind] = React.useState(false)
+  const [quiet, setQuiet] = React.useState(true)
+  const [plan, setPlan] = React.useState("day")
+  const [extras, setExtras] = React.useState(["screen"])
+  return (
+    <form data-case="bare" className={FRAME}>
+      <Checkbox
+        name="remind"
+        aria-label="Remind"
+        checked={remind}
+        onCheckedChange={setRemind}
+      />
+      <Switch
+        name="quiet"
+        aria-label="Quiet"
+        checked={quiet}
+        onCheckedChange={setQuiet}
+      />
+      <RadioGroup
+        name="plan"
+        aria-label="Plan"
+        value={plan}
+        onValueChange={setPlan}
+      >
+        <RadioGroupItem value="day" aria-label="Day" />
+        <RadioGroupItem value="week" aria-label="Week" />
+      </RadioGroup>
+      <CheckboxGroup
+        aria-label="Extras"
+        value={extras}
+        onValueChange={setExtras}
+      >
+        <Checkbox name="extras" value="screen" aria-label="Screen" />
+        <Checkbox name="extras" value="tea" aria-label="Tea" />
+      </CheckboxGroup>
+      <Buttons />
+    </form>
+  )
+}
+
 /** Không tên, không Field: form không gửi gì từ ô này. Ô ẩn của nó giữ type hidden, trình quản lý mật khẩu không điền vào. */
 function Alone() {
   return (
@@ -408,6 +547,10 @@ export default function FormResetCasesPage() {
       <Outside />
       <Late />
       <Quick />
+      <OwnRule />
+      <Midway />
+      <OneWay />
+      <Bare />
       <Alone />
     </div>
   )

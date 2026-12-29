@@ -260,9 +260,13 @@ function GradientPicker({
   const rootRef = React.useRef<HTMLDivElement>(null)
   const { ref, ...rest } = props
   React.useImperativeHandle(ref, () => rootRef.current!, [])
-  const box = useFormReset(rootRef, () => {
-    if (!value) setState((now) => toState(defaultValue, now.next))
-  })
+  const box = useFormReset(
+    rootRef,
+    () => {
+      if (!value) setState((now) => toState(defaultValue, now.next))
+    },
+    value
+  )
   const goTo = React.useRef<string | null>(null)
   React.useLayoutEffect(() => {
     if (!goTo.current) return

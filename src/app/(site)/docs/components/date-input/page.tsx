@@ -85,7 +85,7 @@ export function Birthday() {
   const [date, setDate] = React.useState<Date | undefined>()
 
   return (
-    <Field validationMode="onBlur">
+    <Field>
       <FieldLabel>Date of birth</FieldLabel>
       <DateInput name="birthday" value={date} onValueChange={setDate} />
       <FieldError />

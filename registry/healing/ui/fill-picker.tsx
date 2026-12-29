@@ -149,12 +149,16 @@ function FillPicker({
     }
   }
 
-  const own = useFormReset(ref, () => {
-    if (valueProp) return
-    setTab(defaultValue.type)
-    setKept(keep(defaultValue))
-    setSent(defaultValue)
-  })
+  const own = useFormReset(
+    ref,
+    () => {
+      if (valueProp) return
+      setTab(defaultValue.type)
+      setKept(keep(defaultValue))
+      setSent(defaultValue)
+    },
+    valueProp
+  )
 
   const latest = useLatest({ tab, onValueChange })
   const change = (fill: Fill) => {
@@ -292,7 +296,7 @@ function FillPickerPopover({
   const labels = useLabels("fill-picker", LABELS, labelsProp)
   const [state, setState] = React.useState(defaultValue)
   const value = valueProp ?? state
-  const button = useFormReset(ref, () => setState(defaultValue))
+  const button = useFormReset(ref, () => setState(defaultValue), valueProp)
   const latest = useLatest(onValueChange)
   return (
     <PickerPopover

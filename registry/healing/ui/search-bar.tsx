@@ -96,7 +96,7 @@ function SearchBar({
   const rootRef = React.useRef<HTMLDivElement>(null)
   const inputRef = React.useRef<HTMLInputElement>(null)
   React.useImperativeHandle(ref, () => inputRef.current!, [])
-  const input = useFormReset(inputRef, () => setInner(defaultValue))
+  const input = useFormReset(inputRef, () => setInner(defaultValue), valueProp)
 
   const setValue = (v: string) => {
     if (valueProp === undefined) setInner(v)

@@ -388,7 +388,7 @@ function AudioPlayer({
           largeStep={15}
           value={at}
           getValueText={() => valueText}
-          onValueChange={(v) => seek(v as number)}
+          onValueChange={seek}
         />
       )}
 

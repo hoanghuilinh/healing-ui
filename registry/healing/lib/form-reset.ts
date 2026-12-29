@@ -49,10 +49,14 @@ function listen(node: Element, reset: () => void) {
  * Ref cho phần tử của ô (khung, hoặc ô ẩn mang giá trị): form chứa nó nhập lại thì gọi reset, để ô đưa giá trị tự giữ về defaultValue
  * và bỏ phần đang gõ dở. Như ô của trình duyệt, nhập lại không gọi onValueChange. reset chạy ngay trước khi trình duyệt nhập lại các ô
  * của chính nó.
+ *
+ * `value`: giá trị nơi dùng giữ. Từ có thành undefined là nơi dùng vừa xoá (thư viện form nhập lại một ô chưa đặt giá trị đầu): cũng
+ * gọi reset, không thì ô hiện lại giá trị nó tự giữ từ trước.
  */
 export function useFormReset<T extends Element>(
   ref: React.Ref<T> | undefined,
-  reset: (node: T) => void
+  reset: (node: T) => void,
+  value?: unknown
 ) {
   const latest = React.useRef(reset)
   // Không dùng useLayoutEffect: action xong, React nhập lại form ngay trong lượt
@@ -61,12 +65,21 @@ export function useFormReset<T extends Element>(
   React.useInsertionEffect(() => {
     latest.current = reset
   })
+  const field = React.useRef<T>(null)
+  const before = React.useRef(value)
+  React.useLayoutEffect(() => {
+    if (before.current !== undefined && value === undefined && field.current)
+      latest.current(field.current)
+    before.current = value
+  }, [value])
   return React.useCallback(
     (node: T | null) => {
       if (!node) return
+      field.current = node
       const leave = listen(node, () => latest.current(node))
       const detach = attach(ref, node)
       return () => {
+        field.current = null
         leave()
         detach()
       }

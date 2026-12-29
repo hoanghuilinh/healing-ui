@@ -34,7 +34,7 @@ export function AppointmentTime() {
   const [time, setTime] = React.useState<string | null>("09:30")
 
   return (
-    <Field validationMode="onBlur">
+    <Field>
       <FieldLabel>Giờ hẹn</FieldLabel>
       <TimePicker name="time" value={time} onValueChange={setTime} />
       <FieldError />

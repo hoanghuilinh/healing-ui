@@ -1,5 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 
+import { data, shown } from "./form-values"
 import { ready } from "./hydrated"
 import { clickItem, settled } from "./settled"
 
@@ -145,40 +146,6 @@ const CHANGE: Record<string, Change> = {
 const HELD = ["calendar", "calendar-multiple", "calendar-range"]
 const NOTHING = ["file-upload", "image-upload"]
 
-/** Những gì người dùng thấy (hay nghe) trong ô: chữ, tên của từng phần, chữ trong ô gõ, phần đang chọn. */
-const shown = (box: Locator) =>
-  box
-    .locator("[data-slot=field]")
-    .first()
-    .evaluate((field: HTMLElement) => {
-      const all = (selector: string) => [
-        ...field.querySelectorAll<HTMLInputElement>(selector),
-      ]
-      return JSON.stringify([
-        field.innerText,
-        all("[aria-label]").map((part) => part.ariaLabel),
-        all(
-          "input:not([aria-hidden=true], [type=hidden]), textarea:not([aria-hidden=true]), select"
-        ).map((input) => input.value),
-        all(
-          "[aria-checked], [aria-pressed], [aria-selected], [aria-valuenow]"
-        ).map(
-          (part) =>
-            part.ariaChecked ??
-            part.ariaPressed ??
-            part.ariaSelected ??
-            part.ariaValueNow
-        ),
-      ])
-    })
-
-/** Những gì form sẽ gửi. */
-const data = (box: Locator) =>
-  box.evaluate((el) =>
-    JSON.stringify([
-      ...new FormData(el.closest("form") ?? el.querySelector("form")!),
-    ])
-  )
 const both = async (box: Locator) => [await shown(box), await data(box)]
 
 const button = (box: Locator, name: string) =>
@@ -306,45 +273,94 @@ test("Enter ngay trong ô: gửi giá trị vừa gõ, ô về giá trị đầu
   expect(problems).toEqual([])
 })
 
+test.describe("chữ gõ dở, chưa thành giá trị: nhập lại là bỏ", () => {
+  test.use({ hasTouch: true })
+  const HALF: [name: string, half: Change][] = [
+    ["color-input", write("zz")],
+    ["date-input", write("99")],
+    ["date-input-time", write("99")],
+    // Ô giờ của cùng khung đó.
+    ["date-input-time", inOrder(press("Tab"), write("zz"))],
+    ["date-input-range", write("99")],
+    ["time-picker", write("zz")],
+    ["tag-input", write("ne")],
+    ["number-input", write("1")],
+    ["inline-field-number", write("1")],
+    ["slider-field", write("1")],
+  ]
+  const WAYS: Record<string, (box: Locator) => Promise<void>> = {
+    "bấm nút Reset": (box) => button(box, "Reset").click(),
+    "chạm nút Reset": (box) => button(box, "Reset").tap(),
+    "form.reset() lúc còn ở trong ô, sau đó mới rời ô": async (box) => {
+      await box.evaluate((form: HTMLFormElement) => form.reset())
+      await button(box, "Reset").focus()
+    },
+  }
+  for (const [way, reset] of Object.entries(WAYS))
+    test(way, async ({ page }) => {
+      const problems = await open(page, "/review/form-reset")
+      for (const [name, half] of HALF)
+        await test.step(name, async () => {
+          const box = page.locator(`[data-case="${name}"]`)
+          const wrong = box.locator("[aria-invalid=true], [data-invalid]")
+          const start = await both(box)
+          await box.locator("label").first().click()
+          // Slider field: bấm vào con số thì mới có ô để gõ.
+          const number = box.locator("[data-slot=slider-field-value]")
+          if (await number.count()) await number.click()
+          await half(page, box)
+          expect(await shown(box), "đã gõ").not.toBe(start[0])
+          await reset(box)
+          await expect.poll(() => both(box)).toEqual(start)
+          // Rời ô là lúc chữ đang gõ thành giá trị: nó không được quay lại sau khi form đã nhập lại.
+          await page.waitForTimeout(100)
+          expect(await both(box)).toEqual(start)
+          await expect(wrong).toHaveCount(0)
+        })
+      expect(problems).toEqual([])
+    })
+})
+
 const REQUIRED: Record<string, Change> = {
   ...CHANGE,
   "input-otp": write("12"),
   select: pick("B"),
 }
 
-test.describe("ô bắt buộc trống lại sau khi gửi xong thì không báo thiếu", () => {
-  const names = [
-    "input",
-    "input-group",
-    "textarea",
-    "number-input",
-    "inline-field",
-    "input-otp",
-    "search-bar",
-    "tag-input",
-    "native-select",
-    "select",
-    "combobox",
-    "date-input",
-    "date-input-time",
-    "date-input-range",
-    "date-picker",
-    "date-picker-range",
-    "time-picker",
-    "rating-input",
-    "segmented-control",
-    "color-swatch-group",
-    "time-slot-group",
-    "time-slot-picker",
-    "radio-group",
-    "toggle-group",
-    "chip-group",
-    "checkbox",
-    "switch",
-    "image-fill-picker",
-    "rich-text-editor",
-  ]
-  for (const part of inParts(names, 8))
+const REQUIRED_NAMES = [
+  "input",
+  "input-group",
+  "textarea",
+  "number-input",
+  "inline-field",
+  "input-otp",
+  "search-bar",
+  "tag-input",
+  "native-select",
+  "select",
+  "combobox",
+  "date-input",
+  "date-input-time",
+  "date-input-range",
+  "date-picker",
+  "date-picker-range",
+  "time-picker",
+  "rating-input",
+  "segmented-control",
+  "color-swatch-group",
+  "time-slot-group",
+  "time-slot-picker",
+  "radio-group",
+  "toggle-group",
+  "chip-group",
+  "checkbox",
+  "switch",
+  "image-fill-picker",
+  "rich-text-editor",
+]
+
+test.describe("ô bắt buộc: gửi xong, trống lại thì không báo thiếu; nhập lại thì câu lỗi mất", () => {
+  for (const part of inParts(REQUIRED_NAMES, 8))
     test(part.join(", "), async ({ page }) => {
       const problems = await open(page, "/review/form-reset/required")
       for (const name of part)
@@ -362,10 +378,41 @@ test.describe("ô bắt buộc trống lại sau khi gửi xong thì không báo
           await expect.poll(() => data(box)).toBe(empty)
           await expect(wrong).toHaveCount(0)
 
-          // Việc kiểm vẫn còn: gửi khi ô trống thì báo như thường.
-          await button(box, "Send").click()
-          await expect(box.locator("[data-slot=field-error]")).toBeVisible()
-          await button(box, "Reset").click()
+          // Việc kiểm vẫn còn: gửi khi ô trống thì báo như thường. Nhập lại thì câu lỗi mất, lần gửi sau lại báo.
+          for (let times = 0; times < 2; times++) {
+            await button(box, "Send").click()
+            await expect(box.locator("[data-slot=field-error]")).toBeVisible()
+            await button(box, "Reset").click()
+            await expect(wrong).toHaveCount(0)
+          }
+        })
+      expect(problems).toEqual([])
+    })
+})
+
+test.describe("kiểm lúc rời ô (onBlur), chạm nút nhập lại khi còn đang ở trong ô: form vừa xoá không báo thiếu", () => {
+  // Ngón tay: mousedown (focus rời ô), mouseup, click liền một mạch. Ô phải báo rời đi, Field phải kiểm xong trước cú click xoá form.
+  test.use({ hasTouch: true })
+  for (const part of inParts(REQUIRED_NAMES, 8))
+    test(part.join(", "), async ({ page }) => {
+      const problems = await open(page, "/review/form-reset/required")
+      await page.getByRole("button", { name: "Check on blur" }).click()
+      for (const name of part)
+        await test.step(name, async () => {
+          const box = page.locator(`[data-case="${name}"]`)
+          const empty = await data(box)
+          await box.locator("label").first().click()
+          await REQUIRED[name](page, box)
+          await expect.poll(() => data(box)).not.toBe(empty)
+          await button(box, "Reset").tap()
+          await expect.poll(() => data(box)).toBe(empty)
+          // Câu lỗi tới muộn thì tới ngay ở nhịp sau: chờ thêm một chút rồi mới xem.
+          await page.waitForTimeout(100)
+          await expect(
+            box.locator(
+              "[data-slot=field-error], [aria-invalid=true], [data-invalid]"
+            )
+          ).toHaveCount(0)
         })
       expect(problems).toEqual([])
     })
@@ -518,6 +565,127 @@ test.describe("các cách dùng form", () => {
     await expect(box.getByRole("combobox")).toHaveText("Choose")
     await expect(box.locator("[data-slot=field-error]")).toHaveCount(0)
     await expect(box.locator("[aria-invalid=true]")).toHaveCount(0)
+  })
+
+  test("luật riêng (validate) và actionsRef của nơi dùng: nhập lại bỏ câu lỗi, không gọi luật thêm", async ({
+    page,
+  }) => {
+    const { problems, box } = await openCase(page, "own-rule")
+    const error = box.locator("[data-slot=field-error]")
+    const input = box.getByRole("textbox", { name: "Title" })
+    for (const times of ["1", "2"]) {
+      await button(box, "Check").click()
+      await expect(error).toHaveText("Only Weekly here.")
+      await expect(input).toHaveAttribute("aria-invalid", "true")
+      await button(box, "Reset").click()
+      await expect(error).toHaveCount(0)
+      await expect(input).not.toHaveAttribute("aria-invalid")
+      await expect(box.locator("[data-asked]")).toHaveText(times)
+    }
+    // Ô không còn thuộc tính giả nào: trình duyệt vẫn kiểm nó như thường.
+    expect(
+      await input.evaluate((el: HTMLInputElement) => [
+        el.willValidate,
+        Object.hasOwn(el, "willValidate"),
+      ])
+    ).toEqual([true, false])
+    expect(problems).toEqual([])
+  })
+
+  test("đang làm dở mà nhập lại: mật khẩu thôi hiện chữ, ảnh đang tải lên bị bỏ, cách viết mã màu giữ nguyên", async ({
+    page,
+  }) => {
+    const { problems, box } = await openCase(page, "midway")
+    const start = await data(box)
+    const reset = button(box, "Reset")
+
+    const password = box.getByLabel("Password", { exact: true })
+    const eye = button(box, "Show password")
+    await password.fill("12")
+    await eye.click()
+    await expect(password).toHaveAttribute("type", "text")
+    await reset.click()
+    await expect(password).toHaveAttribute("type", "password")
+    await expect(eye).toHaveAttribute("aria-pressed", "false")
+    await expect(password).toHaveValue("")
+
+    const photo = box.getByRole("group", { name: "Photo" })
+    const upload = photo.getByRole("button", { name: "Click to upload" })
+    const send = () =>
+      photo.locator("input[type=file]").first().setInputFiles(PHOTO)
+    await send()
+    await expect(photo.locator("[aria-busy=true]")).toHaveCount(1)
+    await reset.click()
+    await expect(photo.locator("[aria-busy=true]")).toHaveCount(0)
+    await button(box, "Finish upload").click()
+    // Ảnh của lượt trước tới lúc này cũng không vào ô: khung vẫn mời chọn ảnh, form không gửi gì.
+    await page.waitForTimeout(100)
+    await expect(upload).toBeVisible()
+    expect(await data(box)).toBe(start)
+    // Lượt sau vẫn tải được như thường.
+    await send()
+    await expect(photo.locator("[aria-busy=true]")).toHaveCount(1)
+    await button(box, "Finish upload").click()
+    await expect.poll(() => data(box)).toContain("landscape.svg")
+
+    const color = box.getByRole("group", { name: "Color", exact: true })
+    const format = color.getByRole("combobox", { name: "Color format" })
+    await format.selectOption("rgb")
+    const red = color.getByRole("textbox", { name: "Red" })
+    const before = await red.inputValue()
+    await red.fill("12")
+    await red.press("Enter")
+    await expect(red).toHaveValue("12")
+    await reset.click()
+    await expect(red).toHaveValue(before)
+    await expect(format).toHaveValue("rgb")
+    await expect.poll(() => data(box)).toBe(start)
+    expect(problems).toEqual([])
+  })
+
+  test("khoảng ngày bắt buộc, lúc đầu mới có một ngày: rời ô thì báo thiếu ngày kia, nhập lại thì thôi báo", async ({
+    page,
+  }) => {
+    const { problems, box } = await openCase(page, "one-way")
+    const error = box.locator("[data-slot=field-error]")
+    const wrong = box.locator("[aria-invalid=true]")
+    const start = await data(box)
+    for (let times = 0; times < 2; times++) {
+      await box.getByRole("textbox").last().focus()
+      await expect(wrong).toHaveCount(0)
+      await page.keyboard.press("Tab")
+      await expect(error).toHaveText("Enter a date as MM/DD/YYYY")
+      await expect(wrong).not.toHaveCount(0)
+      await button(box, "Reset").click()
+      await expect(error).toHaveCount(0)
+      await expect(wrong).toHaveCount(0)
+      expect(await data(box)).toBe(start)
+    }
+    expect(problems).toEqual([])
+  })
+
+  test("ô chọn không nằm trong Field, trang giữ giá trị: nhập lại xong form vẫn gửi đúng thứ đang hiện", async ({
+    page,
+  }) => {
+    const { problems, box } = await openCase(page, "bare")
+    await box.getByRole("checkbox", { name: "Remind" }).click()
+    await box.getByRole("switch", { name: "Quiet" }).click()
+    await box.getByRole("radio", { name: "Week" }).click()
+    await box.getByRole("checkbox", { name: "Screen" }).click()
+    await box.getByRole("checkbox", { name: "Tea" }).click()
+    const chosen = JSON.stringify([
+      ["remind", "on"],
+      ["plan", "week"],
+      ["extras", "tea"],
+    ])
+    await expect.poll(() => data(box)).toBe(chosen)
+    const look = await seen(box)
+    await button(box, "Reset").click()
+    expect(await data(box)).toBe(chosen)
+    await box.evaluate((form: HTMLFormElement) => form.reset())
+    expect(await data(box)).toBe(chosen)
+    expect(await seen(box)).toBe(look)
+    expect(problems).toEqual([])
   })
 
   test("Select không tên, ngoài Field: ô ẩn giữ type hidden, trình quản lý mật khẩu không điền vào", async ({

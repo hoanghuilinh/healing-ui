@@ -125,7 +125,7 @@ function TagInput({
     setInner(defaultValue)
     setText("")
     setMessage("")
-  })
+  }, value)
 
   function commit(next: string[]) {
     if (value === undefined) setInner(next)

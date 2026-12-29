@@ -101,7 +101,7 @@ function SliderField({
     useFormReset(ref, () => {
       setInner(defaultValue ?? min)
       setDraft(String(valueProp ?? defaultValue ?? min))
-    })
+    }, valueProp)
   )
   const labelId = React.useId()
   const thumbRef = React.useRef<HTMLInputElement>(null)

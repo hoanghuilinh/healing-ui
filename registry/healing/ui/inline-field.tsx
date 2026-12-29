@@ -277,7 +277,7 @@ function InlineFieldColor({
   const hexId = React.useId()
   const [inner, setInner] = React.useState(() => normalizeHex(defaultValue) ?? defaultValue)
   const value = valueProp !== undefined ? (normalizeHex(valueProp) ?? valueProp) : inner
-  const own = useFormReset(ref, () => setInner(normalizeHex(defaultValue) ?? defaultValue))
+  const own = useFormReset(ref, () => setInner(normalizeHex(defaultValue) ?? defaultValue), valueProp)
   return (
     <FieldOwner id={controlId} aria-labelledby={labelId} name={name} value={value} disabled={fieldDisabled || ownDisabled} onBlur={onBlur}>
       {({ disabled, trigger, input, frame }) => (

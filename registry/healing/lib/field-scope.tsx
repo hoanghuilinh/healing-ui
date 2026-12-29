@@ -25,6 +25,13 @@ type FieldScope = {
   calm: boolean
   /** Báo cho nhãn: ô của Field là một nhóm, bấm nhãn thì đưa focus vào nhóm chứ không chọn gì. Trả về hàm thôi báo. */
   addGroup: () => () => void
+  /**
+   * Báo cho Field: có một Field nữa nằm bên trong (của ô phụ, của component nhiều phần), đây là lệnh kiểm của nó. Form nhập lại thì
+   * Field bỏ lỗi của cả hai. Trả về hàm thôi báo.
+   */
+  addInner: (check: () => void) => () => void
+  /** Câu lỗi ô đang tự báo (viền đỏ vì chữ gõ vào không đọc được): Field hiện ngay, không đợi lúc gửi. Rỗng là hết. */
+  report: (problem: string) => void
 }
 
 /** Chỗ đứng trong Field gần nhất; null khi ở ngoài mọi Field. */
@@ -66,6 +73,17 @@ function useFieldGroup(active: boolean | undefined = true) {
   )
 }
 
+/** Ref cho Field nằm bên trong: để Field bên ngoài gọi được lệnh kiểm của nó. */
+function useInnerActions(scope: FieldScope | null) {
+  const actions = React.useRef<FieldPrimitive.Root.Actions>(null)
+  const addInner = scope?.addInner
+  React.useLayoutEffect(
+    () => addInner?.(() => actions.current?.validate()),
+    [addInner]
+  )
+  return actions
+}
+
 /** Một lựa chọn trong nhóm (một ngôi sao, một đoạn, một ô màu): id và tên riêng thay vì dùng chung của Field. */
 function FieldPart({ children }: { children: React.ReactNode }) {
   const scope = React.useContext(FieldScopeContext)
@@ -99,15 +117,22 @@ function FieldSide({
   const scope = React.useContext(FieldScopeContext)
   const disabled = !!scope?.disabled
   const calm = !!scope?.calm
-  const side = React.useMemo<FieldScope>(
-    () => ({ kind: "side", disabled, calm, addGroup: () => () => undefined }),
-    [disabled, calm]
+  const actions = useInnerActions(scope)
+  const side = React.useMemo(
+    () =>
+      scope && {
+        ...scope,
+        kind: "side" as const,
+        addGroup: () => () => undefined,
+      },
+    [scope]
   )
   if (!scope || (auto && !APART[auto].includes(scope.kind))) return children
   return (
     <FieldPrimitive.Root
       disabled={disabled}
       validationMode={calm ? "onBlur" : undefined}
+      actionsRef={actions}
       render={() => (
         <FieldScopeContext.Provider value={side}>
           {children}
@@ -168,6 +193,30 @@ const onLeave = <E extends React.FocusEvent>(
 type Frame = Pick<React.DOMAttributes<Element>, "onFocus" | "onBlur">
 
 /**
+ * Hẹn một việc sang nhịp sau, nhưng xong trước cú bấm kế tiếp ở ngoài khung. Ngón tay chạm vào một nút thì trình duyệt phát mousedown
+ * (focus rời ô), mouseup, click liền một mạch, chưa tới nhịp sau: chỉ hẹn giờ thì ô báo rời đi sau khi nút Nhập lại đã xoá form, và câu
+ * lỗi hiện lên ngay trên form vừa xoá. Trả về hàm huỷ hẹn.
+ */
+function soon(box: Element, run: () => void) {
+  const appointment = new AbortController()
+  const { signal } = appointment
+  const go = () => {
+    appointment.abort()
+    run()
+  }
+  const timer = setTimeout(go)
+  signal.addEventListener("abort", () => clearTimeout(timer))
+  window.addEventListener(
+    "click",
+    ({ target }) => {
+      if (!box.contains(target as Node)) go()
+    },
+    { capture: true, signal }
+  )
+  return () => appointment.abort()
+}
+
+/**
  * Như onLeave, cho component có phần nổi vẽ ở cuối trang (lịch, bảng màu, danh sách): không hỏi được focus sang phần nào bằng cách
  * nhìn cây DOM, nên đợi một nhịp, phần kia nhận focus thì huỷ. Đặt cả hai hàm trả về ở khung và ở phần nổi.
  */
@@ -176,17 +225,18 @@ function useLeave(onBlur: React.FocusEventHandler<HTMLElement> | undefined) {
   React.useLayoutEffect(() => {
     latest.current = onBlur
   })
-  const leaving = React.useRef<ReturnType<typeof setTimeout>>(undefined)
-  React.useEffect(() => () => clearTimeout(leaving.current), [])
+  /** Hàm huỷ việc báo rời đi đang hẹn. */
+  const stay = React.useRef<() => void>(undefined)
+  React.useEffect(() => () => stay.current?.(), [])
   return React.useMemo<Required<Frame>>(
     () => ({
-      onFocus: () => clearTimeout(leaving.current),
+      onFocus: () => stay.current?.(),
       onBlur: (event) => {
         // Đổi cửa sổ trình duyệt: phần tử vẫn đang focus, chưa phải là rời đi.
         if (document.activeElement === event.target) return
-        clearTimeout(leaving.current)
+        stay.current?.()
         const box = event.currentTarget
-        leaving.current = setTimeout(() => {
+        stay.current = soon(box, () => {
           // React xoá currentTarget khi sự kiện đi qua xong: trả lại để nơi dùng đọc được như mọi onBlur khác.
           event.currentTarget = box
           latest.current?.(event as React.FocusEvent<HTMLElement>)
@@ -294,6 +344,8 @@ type FieldOwnerProps = FieldAttributes & {
   group?: boolean
   /** Câu lỗi của chính component (chữ gõ sai, ngày cuối trước ngày đầu); rỗng là không có lỗi. */
   problem?: string
+  /** Component đang tô đỏ vì problem: Field hiện câu đó ngay. Không đặt thì câu lỗi chờ tới lúc Field kiểm. */
+  wrong?: boolean
   /** Ô ẩn (ngoài Field thì null): để đặt câu lỗi bằng setCustomValidity ngay trong sự kiện, trước khi Field đọc. */
   inputRef?: React.RefObject<HTMLInputElement | null>
   /** Giá trị có xuống dòng. */
@@ -346,6 +398,7 @@ function FieldOwner({
   focus,
   group,
   problem,
+  wrong,
   inputRef,
   multiline,
   onBlur,
@@ -373,6 +426,7 @@ function FieldOwner({
     () => scope && { ...scope, kind: "nested", disabled },
     [scope, disabled]
   )
+  const innerActions = useInnerActions(scope)
   const leave = useLeave(onBlur)
   const draw = ({ frame, ...rest }: FieldLink) => {
     const link: FieldLink = {
@@ -383,6 +437,7 @@ function FieldOwner({
       <FieldPrimitive.Root
         disabled={disabled}
         validationMode={nested.calm ? "onBlur" : undefined}
+        actionsRef={innerActions}
         render={() => (
           <FieldScopeContext.Provider value={nested}>
             {children(link)}
@@ -422,6 +477,7 @@ function FieldOwner({
           focus={focus}
           group={group}
           problem={problem}
+          wrong={wrong}
           multiline={multiline}
         >
           {draw}
@@ -433,7 +489,7 @@ function FieldOwner({
 
 type LinkedProps = Pick<
   FieldOwnerProps,
-  "focus" | "group" | "problem" | "multiline" | "children"
+  "focus" | "group" | "problem" | "wrong" | "multiline" | "children"
 > & {
   control: React.ComponentProps<"input">
   disabled: boolean
@@ -447,6 +503,7 @@ function Linked({
   focus,
   group,
   problem,
+  wrong,
   multiline,
   children,
 }: LinkedProps) {
@@ -462,12 +519,20 @@ function Linked({
     onKeyDown,
   } = control
   const inside = React.useRef(false)
-  const leaving = React.useRef<ReturnType<typeof setTimeout>>(undefined)
-  React.useEffect(() => () => clearTimeout(leaving.current), [])
+  /** Hàm huỷ việc báo rời đi đang hẹn. */
+  const stay = React.useRef<() => void>(undefined)
+  React.useEffect(() => () => stay.current?.(), [])
   // Chạy trước phần xét lỗi của Field (thành phần cha), nên giá trị mới luôn đi cùng câu lỗi mới.
   React.useLayoutEffect(() => {
     if (problem !== undefined) elementRef.current?.setCustomValidity(problem)
   })
+  const report = React.useContext(FieldScopeContext)?.report
+  const told = wrong && !disabled ? problem : undefined
+  React.useLayoutEffect(() => {
+    if (!told) return undefined
+    report?.(told)
+    return () => report?.("")
+  }, [told, report])
   const hasValue = value !== undefined
   const Tag = (
     hasValue ? (multiline ? "textarea" : "input") : "span"
@@ -518,7 +583,7 @@ function Linked({
     ),
     frame: {
       onFocus: (event) => {
-        clearTimeout(leaving.current)
+        stay.current?.()
         if (inside.current) return
         inside.current = true
         onFocus?.(event as React.FocusEvent<HTMLInputElement>)
@@ -526,7 +591,7 @@ function Linked({
       onBlur: (event) => {
         // Đổi cửa sổ trình duyệt: phần tử vẫn đang focus, chưa phải là rời đi.
         if (document.activeElement === event.target) return
-        clearTimeout(leaving.current)
+        stay.current?.()
         const leave = () => {
           inside.current = false
           onBlur?.({
@@ -536,7 +601,7 @@ function Linked({
         // Phần vừa rời có chữ sai thì Field xét ngay. Không thì đợi một nhịp: người dùng có thể chỉ sang phần khác của component, kể
         // cả phần nổi, và onFocus của phần đó huỷ hẹn này.
         if (hasValue && elementRef.current?.validity.customError) leave()
-        else leaving.current = setTimeout(leave)
+        else stay.current = soon(event.currentTarget, leave)
       },
       onKeyDown: ({ key, target, defaultPrevented }) => {
         if (key === "Enter" && target instanceof HTMLInputElement)

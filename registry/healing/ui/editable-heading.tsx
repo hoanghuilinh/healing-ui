@@ -73,7 +73,7 @@ function EditableHeading({
     useFormReset(ref, () => {
       setInner(defaultValue)
       setDraft(controlled ? value : defaultValue)
-    })
+    }, value)
   )
 
   // Giá trị lưu đổi từ ngoài khi không đang sửa thì cập nhật chữ hiện.

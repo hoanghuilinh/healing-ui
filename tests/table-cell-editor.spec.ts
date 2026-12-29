@@ -508,6 +508,17 @@ test("trong Table thường: Tab tới từng ô sửa, ô readOnly không có n
   ).toHaveAttribute("scope", "row")
 })
 
+test("gõ xong bấm ra ngoài: giá trị tới nơi dùng trước, onBlur của ô nhập chạy sau", async ({
+  page,
+}) => {
+  await open(page, REVIEW)
+  const table = page.getByRole("table", { name: "Bảng thường" })
+  await table.getByRole("button", { name: "100" }).click()
+  await page.keyboard.type("5")
+  await page.getByRole("button", { name: "Sau bảng" }).click()
+  await expect(page.getByTestId("calls")).toHaveText("1005, rời ô")
+})
+
 test("số đo theo Figma: cao 48, 64, 72; ring bo 4, shadow bo 6, viền 2; màu đang đứng, đang gõ", async ({
   page,
 }) => {

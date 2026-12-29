@@ -127,7 +127,11 @@ const LABELS_VI = {
     removed: "Dòng bớt",
     highlighted: "Dòng nổi bật",
   },
-  "color-input": { open: "Mở bảng chọn màu", dialog: "Bảng chọn màu" },
+  "color-input": {
+    open: "Mở bảng chọn màu",
+    dialog: "Bảng chọn màu",
+    invalid: (example: string) => `Nhập mã màu dạng ${example}`,
+  },
   "color-picker": {
     area: "Màu",
     palette: "Bảng màu",

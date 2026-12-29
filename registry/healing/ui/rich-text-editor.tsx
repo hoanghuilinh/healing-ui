@@ -967,10 +967,14 @@ function EditorRoot({
     editor.commands.setContent(value, { emitUpdate: false })
   }, [editor, value])
 
-  const box = useFormReset(rootRef, () => {
-    if (value === undefined)
-      editor?.commands.setContent(defaultValue ?? "", { emitUpdate: false })
-  })
+  const box = useFormReset(
+    rootRef,
+    () => {
+      if (value === undefined)
+        editor?.commands.setContent(defaultValue ?? "", { emitUpdate: false })
+    },
+    value
+  )
 
   React.useImperativeHandle<HTMLElement | null, HTMLElement | null>(
     ref,

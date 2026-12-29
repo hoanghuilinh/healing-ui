@@ -33,13 +33,14 @@ const isEmpty = (value: unknown) =>
  * bấm gửi, như mode onTouched của React Hook Form.
  * - Send làm như React Hook Form: gọi focus() trên phần tử mà ref của ô đưa cho.
  * - Find làm như hướng dẫn của TanStack Form: tìm [aria-invalid=true] đầu tiên rồi gọi focus().
+ * - Unset làm như form.reset() của thư viện khi ô chưa có giá trị đầu: value thành undefined.
  */
 export function kind<Value>(
   empty: Value,
   draw: (field: Bound<Value>) => React.ReactNode
 ) {
   return function FormKind({ name, disabled }: KindProps) {
-    const [value, setValue] = React.useState(empty)
+    const [value, setValue] = React.useState<Value | undefined>(empty)
     // Thư viện form đọc giá trị ngay trong lúc ô báo rời đi, trước khi trang vẽ lại.
     const arrived = React.useRef(empty)
     // Mỗi lần ô báo rời đi: tên thẻ của currentTarget (sự kiện tới nơi dùng còn đủ), kèm "đã điền" khi giá trị đã tới trước đó.
@@ -51,7 +52,7 @@ export function kind<Value>(
     const bound: Bound<Value> = {
       name: "value",
       disabled,
-      value,
+      value: value as Value,
       onChange: (next) => {
         arrived.current = next
         setValue(next)
@@ -98,6 +99,17 @@ export function kind<Value>(
             }}
           >
             Find
+          </Button>
+          <Button
+            size="xs"
+            hierarchy="secondary"
+            onClick={() => {
+              setValue(undefined)
+              setLeft([])
+              setSent(false)
+            }}
+          >
+            Unset
           </Button>
         </div>
         {/* Cao sẵn một dòng: chữ hiện ra đúng lúc đang nhấn nút của form sau mà đẩy nút đi thì cú bấm trượt. */}

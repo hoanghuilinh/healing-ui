@@ -451,6 +451,7 @@ function DateInput(props: DateInputProps) {
       required={required && !readOnly}
       disabled={disabled}
       problem={firstProblem || lastProblem}
+      wrong
       inputRef={ownerRef}
       // Form còn lỗi: về đúng ô sai hoặc ô còn trống.
       focus={() =>

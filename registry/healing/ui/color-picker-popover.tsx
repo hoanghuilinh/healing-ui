@@ -258,7 +258,7 @@ function ColorPickerPopover({
   const label = useLabels("color-picker-popover", LABELS, labelProp === undefined ? undefined : { color: labelProp }).color
   const [state, setState] = React.useState(defaultValue)
   const value = normalizeHex(valueProp ?? state) ?? DEFAULT_COLOR
-  const button = useFormReset(ref, () => setState(defaultValue))
+  const button = useFormReset(ref, () => setState(defaultValue), valueProp)
   return (
     <PickerPopover
       {...{ trigger, open, defaultOpen, onOpenChange, disabled, align, id, name, className, ref: button, onBlur }}
