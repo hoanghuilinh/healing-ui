@@ -513,8 +513,8 @@ export default function InstallationPage() {
           Đã cài trước ngày 30/12/2026: một số file đổi đuôi, trong lib là .ts,
           trong components là .tsx. CLI không xoá file cũ, mà hai file trùng tên
           thì dự án có thể chạy nhầm bản cũ. Ghi đè xong, chạy lệnh này ở thư
-          mục gốc: nó in ra file cũ của từng cặp trùng tên, xoá các file đó. Dự
-          án JavaScript thì đổi tsx trong lệnh thành jsx.
+          mục gốc: nó in ra file cũ của từng cặp trùng tên. Xem lại rồi xoá các
+          file đó. Dự án JavaScript thì đổi tsx trong lệnh thành jsx.
         </p>
         <CodeBlock code={OLD_FILES} />
       </Section>

@@ -69,7 +69,7 @@ test("đánh dấu ngay khi chưa cuộn: mở thẳng một mục, cửa sổ v
   await page.goto("/docs/theming#print")
   await ready(page)
   await expect(reading(page)).toHaveText("In ra giấy")
-  // Hẹp hơn đúng phần của danh sách (cột 176, khoảng cách 24): nội dung không xê dịch nên trình duyệt không báo cuộn.
+  // Cửa sổ rộng ra không kèm sự kiện cuộn: danh sách vừa hiện là phải đánh dấu ngay.
   await page.setViewportSize({ width: 1080, height: 800 })
   await page.goto("/docs/installation#vite")
   await ready(page)

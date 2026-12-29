@@ -94,7 +94,7 @@ export default function MonorepoPage() {
             level={3}
             id="add"
             title="3. Thêm component"
-            note="Vẫn ở apps/web: component vào packages/ui, block vào app. Khuôn của shadcn có sẵn một Button, --overwrite thay nó bằng bản của Healing UI."
+            note="Vẫn ở apps/web: component vào packages/ui, block vào app. Khuôn của shadcn có sẵn một Button, cờ overwrite để ghi đè nó."
           >
             <PackageCommand command="shadcn@latest add @healing/button --overwrite" />
           </Section>
@@ -167,7 +167,7 @@ export default function MonorepoPage() {
       <Section
         id="update"
         title="Lấy bản mới"
-        note="Component: chạy lệnh add kèm --overwrite trong apps/web. Token: chạy trong packages/ui."
+        note="Component: chạy lệnh add kèm cờ overwrite trong apps/web. Token: chạy lệnh này trong packages/ui."
       >
         <PackageCommand command="shadcn@latest add @healing/tokens --overwrite" />
       </Section>

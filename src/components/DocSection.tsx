@@ -108,8 +108,14 @@ export function CodeBlock({ code }: { code: string }) {
       >
         <code>{code}</code>
       </pre>
-      {/* Nền phủ kín góc, đúng hai dòng chữ: dòng dài chạy qua dưới nút không ló ra bên cạnh, không bị cắt nửa chữ. */}
-      <div className="absolute top-0 right-0 h-13 max-h-full rounded-r-lg bg-secondary p-md print:hidden forced-colors:top-px forced-colors:right-px forced-colors:max-h-[calc(100%-2px)]">
+      {/* Nền phủ kín góc, đúng hai dòng chữ: dòng dài chạy qua dưới nút không ló ra bên cạnh, không bị cắt nửa chữ. Góc dưới chỉ bo khi
+          khối có một dòng: từ hai dòng trở lên góc đó nằm giữa mép phải, bo thì chữ ló ra. */}
+      <div
+        className={cn(
+          "absolute top-0 right-0 h-13 max-h-full rounded-tr-lg bg-secondary p-md print:hidden forced-colors:top-px forced-colors:right-px forced-colors:max-h-[calc(100%-2px)]",
+          !code.includes("\n") && "rounded-br-lg"
+        )}
+      >
         <CopyButton text={code} />
       </div>
     </div>
