@@ -6,6 +6,7 @@ import { Slider as SliderPrimitive } from "@base-ui/react/slider"
 
 import { plainDigits } from "@/registry/healing/lib/digits"
 import { FieldSide, onLeave, useFieldDisabled, useGroupRef } from "@/registry/healing/lib/field-scope"
+import { useFormReset } from "@/registry/healing/lib/form-reset"
 import { holdPointer } from "@/registry/healing/lib/hold-pointer"
 import { asWritten, titleWhenCut } from "@/registry/healing/lib/inline-text"
 import { useLocale } from "@/registry/healing/lib/labels"
@@ -87,7 +88,6 @@ function SliderField({
   ref,
   ...props
 }: SliderFieldProps) {
-  const own = useGroupRef(ref)
   // max bằng min thì không có gì để chọn: khoá, thanh tô ở 0 (Base UI chia cho max - min, để nguyên thì tô kín cả ô).
   const fixed = max <= min
   const disabled = useFieldDisabled(disabledProp) || fixed
@@ -97,6 +97,12 @@ function SliderField({
   const value = valueProp ?? inner
   const [editing, setEditing] = React.useState(false)
   const [draft, setDraft] = React.useState("")
+  const own = useGroupRef(
+    useFormReset(ref, () => {
+      setInner(defaultValue ?? min)
+      setDraft(String(valueProp ?? defaultValue ?? min))
+    })
+  )
   const labelId = React.useId()
   const thumbRef = React.useRef<HTMLInputElement>(null)
   const formatter = React.useMemo(() => new Intl.NumberFormat(locale, format), [locale, format])

@@ -12,11 +12,13 @@ import XmarkIcon from "@healing-icons/react/outline/xmark"
 import { localeSigned } from "@/registry/healing/lib/digits"
 import { toElement } from "@/registry/healing/lib/element"
 import {
+  FieldScopeContext,
   FieldSide,
   PopupField,
   usePopupFrame,
   usePopupTrigger,
 } from "@/registry/healing/lib/field-scope"
+import { useFormValue } from "@/registry/healing/lib/form-reset"
 import { releasedOnTrigger } from "@/registry/healing/lib/hit-area"
 import {
   asWritten,
@@ -86,12 +88,18 @@ type ComboboxProps<Value, Multiple extends boolean | undefined = false> = Combob
 /** Ô gõ để lọc danh sách gợi ý rồi chọn một (hoặc nhiều với `multiple`). Truyền `items` để Base UI tự lọc. */
 function Combobox<Value, Multiple extends boolean | undefined = false>({
   size = "md",
+  value,
+  defaultValue,
+  onValueChange,
+  inputRef,
   onItemHighlighted,
   onOpenChange,
   ...props
 }: ComboboxProps<Value, Multiple>) {
   const [hasTrigger, setHasTrigger] = React.useState(false)
   const [keyboard, setKeyboard] = React.useState(false)
+  const field = useFormValue(inputRef, value, defaultValue, (props.multiple ? [] : null) as typeof value | null)
+  const inField = React.useContext(FieldScopeContext) !== null
   const { items, itemToStringLabel } = props
   const context = React.useMemo<ComboboxRootContextValue>(
     () => ({
@@ -109,6 +117,10 @@ function Combobox<Value, Multiple extends boolean | undefined = false>({
           <PopupField>
             <ComboboxPrimitive.Root
               {...props}
+              value={field.value}
+              onValueChange={field.change(onValueChange)}
+              // Không có name, không ở trong Field thì ô ẩn là type="hidden", trình quản lý mật khẩu bỏ qua. Đưa ref vào là nó thành ô thật.
+              inputRef={inField || inputRef || props.name || props.required || props.autoComplete ? field.ref : undefined}
               onItemHighlighted={(value, details) => {
                 setKeyboard(details.reason === "keyboard")
                 onItemHighlighted?.(value, details)
@@ -135,6 +147,12 @@ function keepValueOnEscape(onKeyDown: ComboboxPrimitive.Input.Props["onKeyDown"]
     onKeyDown?.(event)
   }
 }
+
+/**
+ * Ô gõ không mang tên của Field: giá trị do ô ẩn của Combobox gửi đi. Hai ô cùng tên thì form nhận hai lần, và đọc theo tên lại ra chữ
+ * đang hiện chứ không phải giá trị.
+ */
+const unnamed = (props: React.ComponentProps<"input">) => <input {...props} name={undefined} />
 
 type ComboboxValueProps = ComboboxPrimitive.Value.Props & {
   /**
@@ -325,7 +343,12 @@ function ComboboxInput({
         </InputGroupAddon>
       ) : null}
       {/* Giữ data-slot input-group-control của InputGroupInput: khung dựa vào đó để vẽ viền focus, viền lỗi, khoảng cách icon. */}
-      <ComboboxPrimitive.Input disabled={disabled} render={<InputGroupInput />} onKeyDown={keepValueOnEscape(onKeyDown)} {...props} />
+      <ComboboxPrimitive.Input
+        disabled={disabled}
+        render={<InputGroupInput render={unnamed} />}
+        onKeyDown={keepValueOnEscape(onKeyDown)}
+        {...props}
+      />
       {shortcut != null || showClear || showTrigger ? (
         <InputGroupAddon align="inline-end" className="gap-xs">
           {shortcut != null ? (

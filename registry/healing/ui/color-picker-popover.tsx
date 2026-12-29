@@ -6,6 +6,7 @@ import ChevronDownIcon from "@healing-icons/react/outline/chevron-down"
 
 import { DEFAULT_COLOR, normalizeHex } from "@/registry/healing/lib/color"
 import { FieldOwner, type FieldLink } from "@/registry/healing/lib/field-scope"
+import { useFormReset } from "@/registry/healing/lib/form-reset"
 import { asWritten, ONE_LINE, titleWhenCut } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { usePortalDir } from "@/registry/healing/lib/rtl"
@@ -257,9 +258,10 @@ function ColorPickerPopover({
   const label = useLabels("color-picker-popover", LABELS, labelProp === undefined ? undefined : { color: labelProp }).color
   const [state, setState] = React.useState(defaultValue)
   const value = normalizeHex(valueProp ?? state) ?? DEFAULT_COLOR
+  const button = useFormReset(ref, () => setState(defaultValue))
   return (
     <PickerPopover
-      {...{ trigger, open, defaultOpen, onOpenChange, disabled, align, id, name, className, ref, onBlur }}
+      {...{ trigger, open, defaultOpen, onOpenChange, disabled, align, id, name, className, ref: button, onBlur }}
       value={value}
       label={label}
       shown={valueLabel ? valueLabel(value) : value}

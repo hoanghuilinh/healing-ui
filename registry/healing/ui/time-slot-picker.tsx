@@ -4,6 +4,7 @@ import * as React from "react"
 
 import { localeDigits } from "@/registry/healing/lib/digits"
 import { FieldOwner, firstStop, useGroupRef } from "@/registry/healing/lib/field-scope"
+import { useFormReset } from "@/registry/healing/lib/form-reset"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import {
   dateLocale,
@@ -112,7 +113,6 @@ function TimeSlotPicker({
   onBlur,
   ...aria
 }: TimeSlotPickerProps) {
-  const own = useGroupRef(ref, slotToFocus)
   const labels = useLabels("time-slot-picker", LABELS)
   const locale = dateLocale(useLocale(localeProp))
   const today = useToday(todayProp)
@@ -161,6 +161,13 @@ function TimeSlotPicker({
   const [dayState, setDayState] = React.useState(firstDay)
   // Giờ trống tải xong sau khi trang mở: lúc đó mới biết ngày đầu còn giờ, mở ngày đó rồi đứng yên.
   if (!dayState && firstDay) setDayState(firstDay)
+  const own = useGroupRef(
+    useFormReset(ref, () => {
+      setValueInner(defaultValue)
+      setDayState(undefined)
+    }),
+    slotToFocus
+  )
   const shownDay = dayProp ?? dayState ?? today
   /** Chưa biết ngày nào (HTML từ máy chủ, chưa có giờ trống nào): dải tuần đúng cỡ, số ngày để trống. */
   const blank = !shownDay

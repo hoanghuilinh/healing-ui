@@ -8,6 +8,13 @@ import { settled } from "./settled"
 // <loại>", gợi ý "Hint of <loại>". Ô nào cũng phải mang nhãn và gợi ý đó, bấm nhãn thì tới đúng ô mà không đổi giá trị, form nhận
 // đúng giá trị đang hiện, Field khoá thì khoá hết, Field lỗi thì đọc được câu lỗi.
 
+let errors: string[] = []
+test.beforeEach(({ page }) => {
+  errors = []
+  page.on("pageerror", (error) => errors.push(String(error)))
+})
+test.afterEach(() => expect(errors, "lỗi trang báo ra").toEqual([]))
+
 type Part = [role: Parameters<Page["getByRole"]>[0], name: string]
 
 type Case = {

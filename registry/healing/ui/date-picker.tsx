@@ -6,6 +6,7 @@ import CalendarIcon from "@healing-icons/react/outline/calendar"
 import ClockIcon from "@healing-icons/react/outline/clock"
 
 import { FieldOwner, type FieldLink } from "@/registry/healing/lib/field-scope"
+import { useFormReset } from "@/registry/healing/lib/form-reset"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import {
   matchesMedia,
@@ -591,6 +592,12 @@ function DatePicker(props: DatePickerProps) {
     setInner(props.value ?? undefined)
   }
   const value = props.value ?? inner
+  const own = useFormReset(ref, () =>
+    setInner(
+      (props.value === undefined ? props.defaultValue : props.value) ??
+        undefined
+    )
+  )
   const commit = (v: Date | DateRange | undefined) => {
     setInner(v)
     ;(
@@ -767,7 +774,7 @@ function DatePicker(props: DatePickerProps) {
   const opener = ({ trigger, frame, ...link }: FieldLink) => {
     const { id, ...names } = trigger(textId)
     return {
-      ref,
+      ref: own,
       id,
       disabled: link.disabled,
       children: <span id={textId}>{triggerText}</span>,

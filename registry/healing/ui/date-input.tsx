@@ -9,6 +9,7 @@ import {
   FieldSide,
   leftByClosing,
 } from "@/registry/healing/lib/field-scope"
+import { useFormReset } from "@/registry/healing/lib/form-reset"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import {
   formatTime,
@@ -198,6 +199,11 @@ function useDateText({ value, locale, onChange }: DateTextOptions) {
     },
     /** Gõ xong (rời ô, Enter): "2026/3/5" viết đủ thành "2026/03/05"; chữ chưa thành ngày thì báo lỗi. */
     settle: () => take(text, true),
+    /** Form nhập lại: bỏ chữ đang gõ dở hay gõ sai, viết lại theo ngày của lúc đầu. */
+    restore: (date: Date | undefined) => {
+      setText(formatDateText(date, locale))
+      setWrong(false)
+    },
   }
 }
 
@@ -374,6 +380,20 @@ function DateInput(props: DateInputProps) {
     ]
   }
   const [done, setDone] = React.useState(false)
+  const box = useFormReset(firstRef, () => {
+    const back =
+      (props.value === undefined ? props.defaultValue : props.value) ??
+      undefined
+    const days: DateRange | undefined = range
+      ? (back as DateRange | undefined)
+      : { from: back as Date | undefined }
+    setInner(back)
+    setHalf({})
+    setDone(false)
+    first.restore(days?.from)
+    second.restore(days?.to)
+    clock.edit(null)
+  })
   const [firstProblem, lastProblem] = problems(first, last, done)
   const report = ([a, b]: [string, string]) => {
     firstRef.current?.setCustomValidity(a)
@@ -493,7 +513,7 @@ function DateInput(props: DateInputProps) {
                 "aria-label": range.startLabel ?? labels.start,
                 "aria-labelledby": undefined,
               })}
-              ref={firstRef}
+              ref={box}
               disabled={disabled}
               autoComplete={single?.autoComplete ?? "off"}
               inputMode="numeric"

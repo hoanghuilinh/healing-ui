@@ -9,6 +9,7 @@ import ChevronDownIcon from "@healing-icons/react/outline/chevron-down"
 import { cva } from "class-variance-authority"
 
 import { FieldOwner, useGroupRef } from "@/registry/healing/lib/field-scope"
+import { useFormValue } from "@/registry/healing/lib/form-reset"
 import { localeDigits } from "@/registry/healing/lib/digits"
 import { asWritten, SHARE_ROW, titleWhenCut } from "@/registry/healing/lib/inline-text"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
@@ -199,7 +200,7 @@ function ChipGroup({
   layout = "wrap",
   size,
   type,
-  value: valueProp,
+  value,
   defaultValue,
   onValueChange,
   name,
@@ -214,9 +215,8 @@ function ChipGroup({
   const ctx = React.useMemo(() => ({ size, type }), [size, type])
   const own = React.useRef<HTMLDivElement>(null)
   React.useImperativeHandle(ref, () => own.current!, [])
-  const box = useGroupRef(own)
-  const [inner, setInner] = React.useState(defaultValue ?? [])
-  const value = valueProp ?? inner
+  const field = useFormValue<readonly string[], HTMLDivElement>(own, value, defaultValue, [])
+  const box = useGroupRef(field.ref)
   const scroll = layout === "scroll"
   // Mở ra là thấy chip đang chọn.
   React.useLayoutEffect(() => {
@@ -230,7 +230,7 @@ function ChipGroup({
         aria-labelledby={props["aria-labelledby"]}
         aria-describedby={props["aria-describedby"]}
         name={name}
-        value={value.join(",")}
+        value={field.value.join(",")}
         required={required}
         disabled={disabledProp}
         onBlur={onBlur}
@@ -256,11 +256,8 @@ function ChipGroup({
             {...mergeProps<typeof ToggleGroupPrimitive>(frame, props, attrs)}
             ref={box}
             disabled={disabled}
-            value={value}
-            onValueChange={(next, details) => {
-              onValueChange?.(next, details)
-              if (!details.isCanceled) setInner(next)
-            }}
+            value={field.value}
+            onValueChange={field.change(onValueChange)}
           >
             {children}
             {input}

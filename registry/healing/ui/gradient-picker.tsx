@@ -19,6 +19,7 @@ import {
   widestGap,
   wrapAngle,
 } from "@/registry/healing/lib/fill"
+import { useFormReset } from "@/registry/healing/lib/form-reset"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { useMediaQuery } from "@/registry/healing/lib/media-query"
 import { usePortalDir } from "@/registry/healing/lib/rtl"
@@ -259,6 +260,9 @@ function GradientPicker({
   const rootRef = React.useRef<HTMLDivElement>(null)
   const { ref, ...rest } = props
   React.useImperativeHandle(ref, () => rootRef.current!, [])
+  const box = useFormReset(rootRef, () => {
+    if (!value) setState((now) => toState(defaultValue, now.next))
+  })
   const goTo = React.useRef<string | null>(null)
   React.useLayoutEffect(() => {
     if (!goTo.current) return
@@ -378,7 +382,7 @@ function GradientPicker({
 
   return (
     <PickerFrame
-      ref={rootRef}
+      ref={box}
       data-slot="gradient-picker"
       value={JSON.stringify(toGradient(state))}
       text={stopsToCss(state.stops)}

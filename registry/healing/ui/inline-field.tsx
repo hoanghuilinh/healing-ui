@@ -20,6 +20,7 @@ import {
   useGroupRef,
   usePopupTrigger,
 } from "@/registry/healing/lib/field-scope"
+import { useFormReset, useFormValue, useFreshInput } from "@/registry/healing/lib/form-reset"
 import { asWritten, titleWhenCut } from "@/registry/healing/lib/inline-text"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { usePortalDir } from "@/registry/healing/lib/rtl"
@@ -155,6 +156,8 @@ function InlineFieldNumber({
   incrementLabel,
   disabled: disabledProp,
   locale,
+  value,
+  defaultValue,
   onValueChange,
   onValueCommitted,
   onBlur,
@@ -162,24 +165,28 @@ function InlineFieldNumber({
   ...props
 }: InlineFieldNumberProps) {
   const labels = useLabels("inline-field", LABELS)
-  const own = useGroupRef(ref)
+  const field = useFormValue<number | null, HTMLDivElement>(ref, value, defaultValue, null)
+  const fresh = useFreshInput(field.ref)
+  const own = useGroupRef(fresh.ref)
   const sharedLocale = useLocale()
   const { controlId, disabled, size } = useInlineField()
   return (
     <NumberFieldPrimitive.Root
+      key={fresh.key}
       id={controlId}
       data-slot="inline-field-number"
       disabled={disabled || disabledProp}
       locale={locale ?? sharedLocale}
       className={cn("flex min-w-0 flex-1 items-center justify-end", GAP[size], className)}
-      onValueChange={(next, details) => {
-        if (leftByClosing(details.event)) details.cancel()
-        else onValueChange?.(next, details)
-      }}
       onValueCommitted={(next, details) => {
         if (!leftByClosing(details.event)) onValueCommitted?.(next, details)
       }}
       {...props}
+      value={field.value}
+      onValueChange={field.change((next, details) => {
+        if (leftByClosing(details.event)) details.cancel()
+        else onValueChange?.(next, details)
+      })}
       ref={own}
       onBlur={onLeave(onBlur)}
     >
@@ -270,12 +277,13 @@ function InlineFieldColor({
   const hexId = React.useId()
   const [inner, setInner] = React.useState(() => normalizeHex(defaultValue) ?? defaultValue)
   const value = valueProp !== undefined ? (normalizeHex(valueProp) ?? valueProp) : inner
+  const own = useFormReset(ref, () => setInner(normalizeHex(defaultValue) ?? defaultValue))
   return (
     <FieldOwner id={controlId} aria-labelledby={labelId} name={name} value={value} disabled={fieldDisabled || ownDisabled} onBlur={onBlur}>
       {({ disabled, trigger, input, frame }) => (
         <PopoverPrimitive.Root>
           <PopoverPrimitive.Trigger
-            ref={ref}
+            ref={own}
             data-slot="inline-field-color"
             disabled={disabled}
             aria-haspopup="dialog"

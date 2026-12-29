@@ -4,6 +4,7 @@ import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { useFieldSizing } from "@/registry/healing/lib/field-sizing"
+import { useFormReset } from "@/registry/healing/lib/form-reset"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
@@ -62,13 +63,18 @@ function EditableHeading({
   ...props
 }: EditableHeadingProps) {
   const labels = useLabels("editable-heading", LABELS)
-  const box = useFieldSizing(ref)
   const controlled = value !== undefined
   const [inner, setInner] = React.useState(defaultValue)
   const saved = controlled ? value : inner
   const [draft, setDraft] = React.useState(saved)
   const editing = React.useRef(false)
   const cancelled = React.useRef(false)
+  const box = useFieldSizing(
+    useFormReset(ref, () => {
+      setInner(defaultValue)
+      setDraft(controlled ? value : defaultValue)
+    })
+  )
 
   // Giá trị lưu đổi từ ngoài khi không đang sửa thì cập nhật chữ hiện.
   React.useEffect(() => {

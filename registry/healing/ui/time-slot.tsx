@@ -5,6 +5,7 @@ import { Radio as RadioPrimitive } from "@base-ui/react/radio"
 import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group"
 
 import { FieldPart, FieldSide, onLeave, useFieldGroup, useGroupRef } from "@/registry/healing/lib/field-scope"
+import { useFormValue } from "@/registry/healing/lib/form-reset"
 import { asWritten } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
@@ -29,9 +30,21 @@ type TimeSlotGroupProps = Omit<RadioGroupPrimitive.Props, "className" | "render"
   label?: React.ReactNode
 }
 
-function TimeSlotGroup({ type = "wrap", size = "xs", label, className, onBlur, ref, ...props }: TimeSlotGroupProps) {
+function TimeSlotGroup({
+  type = "wrap",
+  size = "xs",
+  label,
+  className,
+  value,
+  defaultValue,
+  onValueChange,
+  onBlur,
+  ref,
+  ...props
+}: TimeSlotGroupProps) {
   const labelId = React.useId()
-  const own = useGroupRef(ref)
+  const field = useFormValue<unknown, HTMLDivElement>(ref, value, defaultValue, null)
+  const own = useGroupRef(field.ref)
   useFieldGroup(label == null)
   return (
     <SizeContext.Provider value={size}>
@@ -47,6 +60,8 @@ function TimeSlotGroup({ type = "wrap", size = "xs", label, className, onBlur, r
             {...(label != null && { "aria-labelledby": labelId })}
             className={cn(type === "column" ? "flex flex-col gap-md" : "grid grid-cols-[repeat(auto-fill,minmax(6rem,1fr))] gap-md")}
             {...props}
+            value={field.value}
+            onValueChange={field.change(onValueChange)}
             ref={own}
             onBlur={onLeave(onBlur)}
           />

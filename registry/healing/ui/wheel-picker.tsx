@@ -9,6 +9,7 @@ import {
   useFieldDisabled,
   useGroupRef,
 } from "@/registry/healing/lib/field-scope"
+import { useFormReset } from "@/registry/healing/lib/form-reset"
 import { holdPointer } from "@/registry/healing/lib/hold-pointer"
 import {
   asWritten,
@@ -188,6 +189,14 @@ function WheelPickerColumn({
   const frame = React.useRef(0)
   React.useEffect(() => () => cancelAnimationFrame(frame.current), [])
 
+  const box = useFormReset(own, () => {
+    // Cột đang trôi hay đang bị kéo cũng dừng: buông tay ra không chọn thêm gì.
+    cancelAnimationFrame(frame.current)
+    drag.current = null
+    setMoving(null)
+    if (valueProp === undefined) setInner(defaultValue ?? options[0]?.value)
+  })
+
   const clamp = (i: number) => Math.min(last, Math.max(0, i))
   const select = (i: number) => {
     const next = options[clamp(i)]
@@ -281,7 +290,7 @@ function WheelPickerColumn({
 
   return (
     <div
-      ref={own}
+      ref={box}
       role="spinbutton"
       tabIndex={disabled ? -1 : 0}
       aria-valuenow={index}

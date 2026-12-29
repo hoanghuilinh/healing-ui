@@ -5,6 +5,7 @@ import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
 
 import { BLACK, DEFAULT_COLOR, normalizeHex } from "@/registry/healing/lib/color"
 import { leftByClosing, useFieldDisabled, useLeave } from "@/registry/healing/lib/field-scope"
+import { useFormReset } from "@/registry/healing/lib/form-reset"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { usePortalDir } from "@/registry/healing/lib/rtl"
 import { cn } from "@/registry/healing/lib/utils"
@@ -88,6 +89,11 @@ function ColorInput({
     if (bad !== draftInvalid) onValidityChange?.(!bad)
     setDraftInvalidState(bad)
   }
+  const input = useFormReset(ref, () => {
+    setInner(normalizeHex(defaultValue) ?? BLACK)
+    setDraft(null)
+    setDraftInvalid(false)
+  })
   const [open, setOpen] = React.useState(false)
 
   const commit = (next: string) => {
@@ -154,7 +160,7 @@ function ColorInput({
         </PopoverPrimitive.Root>
       </InputGroupAddon>
       <InputGroupInput
-        ref={ref}
+        ref={input}
         id={id}
         name={name}
         value={draft ?? value}

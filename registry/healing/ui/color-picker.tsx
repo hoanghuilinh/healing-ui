@@ -39,6 +39,7 @@ import {
   leftByClosing,
   useGroupRef,
 } from "@/registry/healing/lib/field-scope"
+import { useFormReset } from "@/registry/healing/lib/form-reset"
 import { holdPointer } from "@/registry/healing/lib/hold-pointer"
 import { asWritten } from "@/registry/healing/lib/inline-text"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
@@ -823,6 +824,7 @@ function ColorPicker({
   defaultFormat,
   variant = "default",
   className,
+  ref,
   ...props
 }: ColorPickerProps) {
   const labels = useLabels("color-picker", LABELS, labelsProp)
@@ -838,6 +840,9 @@ function ColorPicker({
   const [hsva, setHsva] = React.useState(() =>
     hexToHsva(valueProp ?? defaultValue)
   )
+  const own = useFormReset(ref, () => {
+    if (valueProp === undefined) setHsva(hexToHsva(defaultValue))
+  })
 
   // Giá trị từ ngoài đổi (không phải do chính picker phát ra): cập nhật HSV, giữ hue khi màu xám.
   const external = valueProp !== undefined ? normalizeHex(valueProp) : null
@@ -1205,6 +1210,8 @@ function ColorPicker({
                 )}
               >
                 <select
+                  // Cách viết mã màu không thuộc form: form="" để form nhập lại thì danh sách này đứng yên.
+                  form=""
                   aria-label={labels.format}
                   value={format}
                   onChange={(e) => setFormat(e.target.value as ColorFormat)}
@@ -1294,6 +1301,7 @@ function ColorPicker({
         className
       )}
       {...props}
+      ref={own}
     >
       {content()}
     </PickerFrame>

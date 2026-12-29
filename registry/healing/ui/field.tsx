@@ -20,6 +20,7 @@ import {
   useGroupRef,
   type FieldScope,
 } from "@/registry/healing/lib/field-scope"
+import { useFormReset } from "@/registry/healing/lib/form-reset"
 import { asWritten } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 import { Label, type LabelProps } from "@/registry/healing/ui/label"
@@ -62,13 +63,13 @@ const FieldContext = React.createContext<FieldCtx>({
 const FieldSetContext = React.createContext(false)
 
 /** Chỗ đứng cho các component bên trong Field hoặc FieldItem, và số nhóm trong đó. */
-function useScope(kind: "field" | "item" | "choice", disabled: boolean) {
+function useScope(kind: "field" | "item" | "choice", disabled: boolean, calm: boolean) {
   const [groups, setGroups] = React.useState(0)
   const addGroup = React.useCallback(() => {
     setGroups((n) => n + 1)
     return () => setGroups((n) => n - 1)
   }, [])
-  const scope = React.useMemo<FieldScope>(() => ({ kind, disabled, addGroup }), [kind, disabled, addGroup])
+  const scope = React.useMemo<FieldScope>(() => ({ kind, disabled, calm, addGroup }), [kind, disabled, calm, addGroup])
   return { groups, scope }
 }
 
@@ -152,6 +153,8 @@ function Field({
   name: nameProp,
   invalid: invalidProp,
   disabled: disabledProp = false,
+  validationMode,
+  ref,
   ...props
 }: FieldProps) {
   const [errorCount, setErrorCount] = React.useState(0)
@@ -160,7 +163,14 @@ function Field({
   const invalid = invalidProp ?? group.invalid
   const inFieldSet = React.useContext(FieldSetContext)
   const disabled = useFieldDisabled(disabledProp || !!group.disabled || inFieldSet)
-  const { groups, scope } = useScope("field", disabled)
+  // Form nhập lại (React tự làm sau mỗi action gửi xong): ô bắt buộc lại trống. Base UI coi đó là người dùng vừa xoá giá trị nên báo
+  // thiếu ngay dưới lời cảm ơn. Lượt vẽ đó chỉ kiểm khi rời ô, mà không ai vừa rời ô nào, rồi trở lại như cũ.
+  const [calm, setCalm] = React.useState(false)
+  const box = useFormReset(ref, () => {
+    setCalm(true)
+    setTimeout(() => setCalm(false))
+  })
+  const { groups, scope } = useScope("field", disabled, calm)
   const ctx = React.useMemo(
     () => ({ inRoot: true, invalid, size, errorCount, setErrorCount, groups, setGroupState }),
     [invalid, size, errorCount, groups]
@@ -177,6 +187,8 @@ function Field({
           disabled={disabled}
           className={cn(fieldVariants({ orientation }), HELD, className)}
           {...props}
+          validationMode={calm ? "onBlur" : validationMode}
+          ref={box}
         />
       </FieldScopeContext.Provider>
     </FieldContext.Provider>
@@ -248,7 +260,7 @@ function FieldItem({ className, size, disabled, ...props }: FieldItemProps) {
   const ctx = React.useContext(FieldContext)
   const outer = React.useContext(FieldScopeContext)
   // Trong RadioGroup, CheckboxGroup, mục là một lựa chọn: ô khác đặt cạnh nó không gửi giá trị thay cả nhóm.
-  const { groups, scope } = useScope(outer?.kind === "choices" ? "choice" : "item", !!disabled || !!outer?.disabled)
+  const { groups, scope } = useScope(outer?.kind === "choices" ? "choice" : "item", !!disabled || !!outer?.disabled, !!outer?.calm)
   const text = ITEM_TEXT[size ?? ctx.itemSize ?? "sm"]
   const itemCtx = React.useMemo(() => ({ ...ctx, size: text.hint, labelSize: text.label, groups }), [ctx, text, groups])
   return (

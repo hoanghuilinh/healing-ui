@@ -21,7 +21,7 @@ const PROPS = [
   ["name", "gửi form giá trị \"HH:mm\"; đặt ở đây hay ở Field đều được", ""],
   ["labels", "tên menu, cột Hours, Minutes, Period, chữ AM, PM, câu lỗi invalid", "theo LabelsProvider, rồi tiếng Anh"],
   ["id, aria-label, aria-labelledby, aria-describedby", "nối với nhãn, mô tả bên ngoài; trong Field thì tự nối", ""],
-  ["ref", "ô gõ, để form đưa focus về khi báo lỗi", ""],
+  ["ref, onBlur", "ref: ô gõ, để form đưa focus về khi báo lỗi; onBlur: báo khi rời ô, menu đang mở thì chưa rời", ""],
 ] as const
 
 const CODE = `"use client"

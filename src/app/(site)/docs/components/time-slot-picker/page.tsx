@@ -17,7 +17,7 @@ const ROOT = [
   ["slots", "{ start: Date, disabled?: boolean }[]; giờ kín vẫn hiện", ""],
   [
     "value · defaultValue · onValueChange",
-    "giờ đang chọn (start của slot)",
+    "giờ đang chọn (start của slot); null là chưa chọn",
     "null",
   ],
   [
@@ -28,6 +28,11 @@ const ROOT = [
   ["name", 'tên khi gửi form, giá trị "2026-10-09T09:30"', ""],
   ["disabled, required", "khoá mọi giờ; bắt buộc chọn (trong Field)", "false"],
   ["aria-label", "tên của cả bộ chọn khi không nằm trong Field", ""],
+  [
+    "ref, onBlur",
+    "ref: khung của bộ chọn, ref.focus() đưa con trỏ vào giờ đang chọn hoặc giờ đầu còn trống; onBlur: báo khi rời cả bộ chọn",
+    "",
+  ],
   ["columns", "số cột ngày ở desktop", "5"],
   ["size", "xs 32 · 2xs 28, như Time slot", "xs"],
   [

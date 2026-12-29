@@ -9,11 +9,13 @@ import CircleWarningIcon from "@healing-icons/react/outline/circle-warning"
 import { cva } from "class-variance-authority"
 
 import {
+  FieldScopeContext,
   FieldSide,
   PopupField,
   usePopupFrame,
   usePopupTrigger,
 } from "@/registry/healing/lib/field-scope"
+import { useFormValue } from "@/registry/healing/lib/form-reset"
 import { releasedOnTrigger } from "@/registry/healing/lib/hit-area"
 import {
   asWritten,
@@ -43,9 +45,15 @@ type SelectProps<Value, Multiple extends boolean | undefined = false> = SelectPr
 
 function Select<Value, Multiple extends boolean | undefined = false>({
   size = "md",
+  value,
+  defaultValue,
+  onValueChange,
+  inputRef,
   onOpenChange,
   ...props
 }: SelectProps<Value, Multiple>) {
+  const field = useFormValue(inputRef, value, defaultValue, (props.multiple ? [] : null) as typeof value | null)
+  const inField = React.useContext(FieldScopeContext) !== null
   return (
     <SelectSizeContext.Provider value={size}>
       {/* Trong InputGroupAddon (đơn vị cạnh số tiền): giữ tên, giá trị riêng, không lấy của ô nhập. */}
@@ -53,6 +61,10 @@ function Select<Value, Multiple extends boolean | undefined = false>({
         <PopupField>
           <SelectPrimitive.Root
             {...props}
+            value={field.value}
+            onValueChange={field.change(onValueChange)}
+            // Không có name, không ở trong Field thì ô ẩn là type="hidden", trình quản lý mật khẩu bỏ qua. Đưa ref vào là nó thành ô thật.
+            inputRef={inField || inputRef || props.name || props.required || props.autoComplete ? field.ref : undefined}
             onOpenChange={(open, details) => {
               if (releasedOnTrigger(details)) details.cancel()
               else onOpenChange?.(open, details)

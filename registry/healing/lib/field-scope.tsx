@@ -21,6 +21,8 @@ type FieldScope = {
    */
   kind: "field" | "item" | "choices" | "choice" | "nested" | "side"
   disabled: boolean
+  /** Form vừa nhập lại: trong lượt vẽ đó không ô nào kiểm lại giá trị của mình (Field ghi vì sao). */
+  calm: boolean
   /** Báo cho nhãn: ô của Field là một nhóm, bấm nhãn thì đưa focus vào nhóm chứ không chọn gì. Trả về hàm thôi báo. */
   addGroup: () => () => void
 }
@@ -96,14 +98,16 @@ function FieldSide({
 }) {
   const scope = React.useContext(FieldScopeContext)
   const disabled = !!scope?.disabled
+  const calm = !!scope?.calm
   const side = React.useMemo<FieldScope>(
-    () => ({ kind: "side", disabled, addGroup: () => () => undefined }),
-    [disabled]
+    () => ({ kind: "side", disabled, calm, addGroup: () => () => undefined }),
+    [disabled, calm]
   )
   if (!scope || (auto && !APART[auto].includes(scope.kind))) return children
   return (
     <FieldPrimitive.Root
       disabled={disabled}
+      validationMode={calm ? "onBlur" : undefined}
       render={() => (
         <FieldScopeContext.Provider value={side}>
           {children}
@@ -378,6 +382,7 @@ function FieldOwner({
     return nested ? (
       <FieldPrimitive.Root
         disabled={disabled}
+        validationMode={nested.calm ? "onBlur" : undefined}
         render={() => (
           <FieldScopeContext.Provider value={nested}>
             {children(link)}

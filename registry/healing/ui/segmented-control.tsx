@@ -5,6 +5,7 @@ import { Radio as RadioPrimitive } from "@base-ui/react/radio"
 import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group"
 
 import { FieldPart, FieldSide, onLeave, useFieldGroup, useGroupRef } from "@/registry/healing/lib/field-scope"
+import { useFormValue } from "@/registry/healing/lib/form-reset"
 import { InlineText, ONE_LINE, titleWhenCut } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 
@@ -69,12 +70,23 @@ type SegmentedControlProps = Omit<RadioGroupPrimitive.Props, "className"> & {
  * Chọn đúng một trong 2 đến 5 lựa chọn: cách xem, kỳ, đơn vị của cùng nội dung. value, defaultValue, onValueChange
  * như Radio group. Đặt aria-label hoặc aria-labelledby. Chia đều bề ngang: className="w-full".
  */
-function SegmentedControl({ className, size = "xs", type = "default", onBlur, ref, ...props }: SegmentedControlProps) {
-  const value = React.useMemo(() => ({ size, type }), [size, type])
-  const own = useGroupRef(ref)
+function SegmentedControl({
+  className,
+  size = "xs",
+  type = "default",
+  value,
+  defaultValue,
+  onValueChange,
+  onBlur,
+  ref,
+  ...props
+}: SegmentedControlProps) {
+  const ctx = React.useMemo(() => ({ size, type }), [size, type])
+  const field = useFormValue<unknown, HTMLDivElement>(ref, value, defaultValue, null)
+  const own = useGroupRef(field.ref)
   useFieldGroup()
   return (
-    <Ctx.Provider value={value}>
+    <Ctx.Provider value={ctx}>
       <FieldSide auto="entry">
         <RadioGroupPrimitive
           data-slot="segmented-control"
@@ -89,6 +101,8 @@ function SegmentedControl({ className, size = "xs", type = "default", onBlur, re
             className
           )}
           {...props}
+          value={field.value}
+          onValueChange={field.change(onValueChange)}
           ref={own}
           onBlur={onLeave(onBlur)}
         />

@@ -8,6 +8,7 @@ import ClockIcon from "@healing-icons/react/outline/clock"
 
 import { plainDigits } from "@/registry/healing/lib/digits"
 import { FieldOwner, FieldSide } from "@/registry/healing/lib/field-scope"
+import { useFormReset } from "@/registry/healing/lib/form-reset"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { matchesMedia } from "@/registry/healing/lib/media-query"
 import { usePortalDir } from "@/registry/healing/lib/rtl"
@@ -292,6 +293,10 @@ function TimePicker({
     locale,
     onChange: change,
   })
+  const box = useFormReset(inputRef, () => {
+    setInner(defaultValue)
+    field.edit(null)
+  })
   // Chữ không đọc được: đặt câu lỗi cho ô bằng setCustomValidity, nên trình duyệt không cho gửi form và FieldError hiện được
   // câu đó. Đặt ngay trong sự kiện vì Field đọc nó ở cùng sự kiện.
   const problem = (wrong: boolean) =>
@@ -459,7 +464,7 @@ function TimePicker({
                 render={
                   <InputGroupInput
                     {...typed}
-                    ref={inputRef}
+                    ref={box}
                     role="combobox"
                     type="text"
                     // Màn cảm ứng: chọn giờ trong menu, không bật bàn phím ảo. Bàn phím thật vẫn gõ được.

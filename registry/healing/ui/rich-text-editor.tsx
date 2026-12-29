@@ -38,6 +38,7 @@ import {
   FieldScopeContext,
   type FieldLink,
 } from "@/registry/healing/lib/field-scope"
+import { useFormReset } from "@/registry/healing/lib/form-reset"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { focusIsFree } from "@/registry/healing/lib/tab-stops"
 import { cn } from "@/registry/healing/lib/utils"
@@ -258,13 +259,19 @@ function useRichTextEditor() {
   return context
 }
 
-/** Đọc trạng thái editor, chỉ vẽ lại khi kết quả đổi. */
+/**
+ * Đọc trạng thái editor, chỉ vẽ lại khi kết quả đổi. Tiptap chỉ đưa editor cho selector từ lần sửa đầu tiên, nên trước đó đọc thẳng:
+ * mở trang ra là nút nào đang bật, kiểu chữ gì đã đúng.
+ */
 function useTool<T>(select: (editor: Editor) => T, fallback: T): T {
   const { editor } = useRichTextEditor()
   return (
     useEditorState({
       editor,
-      selector: ({ editor: current }) => (current ? select(current) : fallback),
+      selector: ({ editor: changed }) => {
+        const current = changed ?? editor
+        return current ? select(current) : fallback
+      },
     }) ?? fallback
   )
 }
@@ -960,6 +967,11 @@ function EditorRoot({
     editor.commands.setContent(value, { emitUpdate: false })
   }, [editor, value])
 
+  const box = useFormReset(rootRef, () => {
+    if (value === undefined)
+      editor?.commands.setContent(defaultValue ?? "", { emitUpdate: false })
+  })
+
   React.useImperativeHandle<HTMLElement | null, HTMLElement | null>(
     ref,
     () => editor?.view.dom ?? null,
@@ -992,7 +1004,7 @@ function EditorRoot({
   return (
     <EditorContext.Provider value={context}>
       <div
-        ref={rootRef}
+        ref={box}
         data-slot="rich-text-editor"
         data-size={size}
         data-toolbar={toolbar}

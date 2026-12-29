@@ -7,6 +7,7 @@ import { cva } from "class-variance-authority"
 
 import { RadioSizeContext } from "@/registry/healing/lib/choice-size"
 import { FieldPart, FieldScopeContext } from "@/registry/healing/lib/field-scope"
+import { useFormValue } from "@/registry/healing/lib/form-reset"
 import { cn } from "@/registry/healing/lib/utils"
 import { FieldChoices } from "@/registry/healing/ui/field"
 
@@ -72,11 +73,15 @@ function RadioGroup({
   invalid,
   disabled,
   name,
+  value,
+  defaultValue,
+  onValueChange,
   onBlur,
   ref,
   children,
   ...props
 }: RadioGroupProps) {
+  const { ref: box, ...field } = useFormValue<unknown, HTMLDivElement>(ref, value, defaultValue, null)
   return (
     <RadioSizeContext.Provider value={size}>
       <FieldChoices
@@ -87,9 +92,17 @@ function RadioGroup({
         orientation={orientation}
         size={size}
         className={className}
-        ref={ref}
+        ref={box}
         onBlur={onBlur}
-        render={(fieldset) => <RadioGroupPrimitive {...fieldset} disabled={disabled} {...props} />}
+        render={(fieldset: React.ComponentProps<"div">) => (
+          <RadioGroupPrimitive
+            {...fieldset}
+            disabled={disabled}
+            {...props}
+            value={field.value}
+            onValueChange={field.change(onValueChange)}
+          />
+        )}
       >
         {children}
       </FieldChoices>

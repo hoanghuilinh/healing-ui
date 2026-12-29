@@ -5,6 +5,7 @@ import { Input as InputPrimitive } from "@base-ui/react/input"
 import CircleWarningIcon from "@healing-icons/react/outline/circle-warning"
 
 import { FieldOwner, FieldSide, FieldZone, leftByClosing, type FieldLink } from "@/registry/healing/lib/field-scope"
+import { useFormReset } from "@/registry/healing/lib/form-reset"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { flowKey } from "@/registry/healing/lib/rtl"
 import { cn } from "@/registry/healing/lib/utils"
@@ -120,6 +121,11 @@ function TagInput({
   // Đổi layout thì ô nhập dựng lại thành phần tử mới: trỏ lại ref của nơi dùng.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   React.useImperativeHandle(ref, () => inputRef.current!, [multi])
+  const input = useFormReset(inputRef, () => {
+    setInner(defaultValue)
+    setText("")
+    setMessage("")
+  })
 
   function commit(next: string[]) {
     if (value === undefined) setInner(next)
@@ -221,7 +227,7 @@ function TagInput({
     <FieldSide>
       <InputPrimitive
         {...typed}
-        ref={inputRef}
+        ref={input}
         data-slot="tag-input-control"
         value={text}
         onValueChange={(v) => setText(v)}
