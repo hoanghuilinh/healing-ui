@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test"
 
 import { copyText, pasted } from "./clipboard"
 import { ready } from "./hydrated"
-import { settled } from "./settled"
+import { clickItem, settled } from "./settled"
 
 // Table cell editor (docs/mapping/table-cell-editor.md): bảng là một điểm dừng Tab và đi bằng phím theo mẫu Grid của APG;
 // sửa bằng Enter, F2, gõ thẳng; Enter lưu, Esc huỷ (không đóng hộp thoại), Tab sang ô kế; chép, dán; kiểm lỗi; số đo Figma.
@@ -465,7 +465,7 @@ test("table cell editor: mũi tên không mở Select, Combobox; Enter, Alt + m�
   await expect(page.getByRole("listbox")).toHaveCount(0)
   await page.keyboard.press("ArrowUp")
   await page.keyboard.press("Alt+ArrowDown")
-  await page.getByRole("option", { name: "Nghiên cứu" }).click()
+  await clickItem(page.getByRole("option", { name: "Nghiên cứu" }))
   await expect(role).toHaveText("Nghiên cứu")
   await expect(role).toBeFocused()
 
@@ -478,7 +478,7 @@ test("table cell editor: mũi tên không mở Select, Combobox; Enter, Alt + m�
   await page.keyboard.press("F2")
   // Bấm lúc hộp còn đang mở thì Playwright cuộn trang để thử lại, ô tụt xuống cuối màn và hộp lật lên trên.
   await settled(page.getByRole("dialog"))
-  await page.getByRole("option", { name: "Kiểm thử" }).click()
+  await clickItem(page.getByRole("option", { name: "Kiểm thử" }))
   await expect(page.getByText("Đã lưu kỹ năng của Nguyễn An.")).toBeVisible()
   // Hộp chọn canh theo mép trái của ô, nằm ngay dưới ô.
   const box = (await skills.locator("xpath=ancestor::td").boundingBox())!

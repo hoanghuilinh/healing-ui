@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test"
 
 import { ready } from "./hydrated"
+import { clickItem } from "./settled"
 
 // Trang Create: đổi lựa chọn thì bản xem trước, mã và đường link cùng đổi; link mở lại đúng; giá trị lạ bị bỏ qua.
 
@@ -17,7 +18,7 @@ test("create: chọn màu, bo góc, font rồi về mặc định", async ({ pag
     .click()
   await page.getByRole("radio", { name: "Ultra rounded" }).click()
   await page.getByRole("combobox", { name: "Font" }).click()
-  await page.getByRole("option", { name: "Fraunces" }).click()
+  await clickItem(page.getByRole("option", { name: "Fraunces" }))
 
   await expect(preview).toHaveAttribute("data-brand", "violet")
   await expect(preview).toHaveAttribute("data-radius", "ultra-rounded")

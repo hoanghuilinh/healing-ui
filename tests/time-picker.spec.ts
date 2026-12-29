@@ -225,6 +225,7 @@ test("time-picker: trong Dialog, Esc đóng menu trước, rồi bỏ chữ đan
   await page.getByRole("button", { name: "Open dialog" }).click()
   const dialog = page.getByRole("dialog", { name: "New reminder" })
   const input = dialog.getByRole("combobox", { name: "Reminder time" })
+  await settled(dialog)
   await input.click()
   await expect(menuOf(page)).toBeVisible()
   await page.keyboard.press("Escape")
@@ -304,6 +305,7 @@ test.describe("màn cảm ứng", () => {
     await expect(
       menuOf(page).getByRole("listbox", { name: "Hours" })
     ).toBeFocused()
+    await settled(menuOf(page))
     await menuOf(page).getByRole("option", { name: "11" }).tap()
     await expect(input).toHaveValue("11:30 AM")
   })

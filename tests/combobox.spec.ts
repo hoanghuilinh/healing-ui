@@ -3,7 +3,7 @@ import { expect, test, type Locator } from "@playwright/test"
 import { background, token } from "./colors"
 import { fillIn } from "./fill-in"
 import { hydrated, ready } from "./hydrated"
-import { settled } from "./settled"
+import { clickItem, settled } from "./settled"
 
 // Combobox (docs/mapping/combobox.md): cỡ ô theo Figma, gõ để lọc, chọn bằng phím, menu cách 6 px rộng bằng ô,
 // chọn nhiều có chip xoá bằng nút X và Backspace.
@@ -63,7 +63,7 @@ test("combobox: chọn nhiều, chip có tên nút X, Backspace", async ({ page 
 
   const input = sec.getByRole("combobox", { name: "Người nhận" })
   await input.fill("Lê")
-  await page.getByRole("option", { name: "Lê An" }).click()
+  await clickItem(page.getByRole("option", { name: "Lê An" }))
   // Avatar 2xs (16 px) chỉ hiện chữ đầu của "NL", "LA".
   await expect(chips).toHaveText(["NNguyễn Lan", "LLê An"])
   await expect(input).toHaveAttribute("aria-expanded", "false")
@@ -79,7 +79,7 @@ test("combobox: chọn nhiều, chip xuống dòng thì icon vẫn đứng giữ
   const input = sec.getByRole("combobox", { name: "Người nhận" })
   for (const name of ["Lê An", "Phạm Hoa"]) {
     await input.fill(name)
-    await page.getByRole("option", { name }).click()
+    await clickItem(page.getByRole("option", { name }))
   }
   const box = async (el: Locator) => (await el.boundingBox())!
   const first = await box(chips.first())
@@ -128,7 +128,7 @@ test("combobox trong Dialog: chọn được, Escape đi từng bước rồi m�
   const input = dialog.getByRole("combobox", { name: "Chia sẻ với" })
   await expect(chips).toHaveCount(2)
   await input.fill("Lê")
-  await page.getByRole("option", { name: "Lê An" }).click()
+  await clickItem(page.getByRole("option", { name: "Lê An" }))
   await expect(chips).toHaveCount(3)
   await expect(input).toHaveAttribute("aria-expanded", "false")
 
@@ -273,7 +273,7 @@ test("combobox chọn một: Escape giữ giá trị và đóng được Dialog;
   // Ngoài hộp thoại: giá trị còn sau nhiều lần Escape, xoá hết chữ thì bỏ chọn.
   const city = section(page, "basic").getByRole("combobox", { name: "Thành phố" })
   await city.fill("Hu")
-  await page.getByRole("option", { name: "Huế" }).click()
+  await clickItem(page.getByRole("option", { name: "Huế" }))
   await expect(city).toHaveAttribute("aria-expanded", "false")
   await city.press("Escape")
   await city.press("Escape")

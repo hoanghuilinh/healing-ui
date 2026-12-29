@@ -2,6 +2,7 @@ import { expect, test, type Page } from "@playwright/test"
 
 import { ready } from "./hydrated"
 import { inFullView } from "./full-view"
+import { clickItem } from "./settled"
 
 // Nơi dùng truyền ref, sự kiện, style vào component: component vẫn chạy đủ, ref trỏ đúng phần tử, sự kiện của nơi dùng được gọi
 // và chặn được bằng preventDefault() (trang /review/own-props). Luật own-props của check:rules bắt lỗi này lúc viết mã.
@@ -272,7 +273,7 @@ test("own props: Tabs có nút cuộn, đổi tab bằng ô chọn trên điện
 
   await page.setViewportSize({ width: 393, height: 852 })
   await root.getByRole("combobox", { name: "Sections" }).click()
-  await page.getByRole("option", { name: "Section 5" }).click()
+  await clickItem(page.getByRole("option", { name: "Section 5" }))
   await expect(root.getByText("Panel 5")).toBeVisible()
 })
 

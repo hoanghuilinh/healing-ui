@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test"
 import { background, textColor, token } from "./colors"
 import { ready } from "./hydrated"
 import { openPanel } from "./open-panel"
+import { clickItem } from "./settled"
 
 // Tabs (docs/mapping/tabs.md): role tablist, mũi tên đổi tab và panel, bỏ qua tab tắt; đo theo Figma
 // (cao theo size, line gạch 2 px, line-filled cao 44, track rãnh padding 4), dọc dùng mũi tên xuống.
@@ -84,7 +85,7 @@ test("tabs: dưới 768 px hàng tab đổi thành Select, đổi ô là đổi 
   await expect(box).toHaveText(/Tổng quan/)
   expect(await box.evaluate((e) => (e as HTMLElement).offsetHeight)).toBe(40)
   await box.click()
-  await page.getByRole("option", { name: "Cài đặt" }).click()
+  await clickItem(page.getByRole("option", { name: "Cài đặt" }))
   await expect(openPanel(s)).toHaveText("Tên, quyền truy cập.")
   await expect(box).toHaveText(/Cài đặt/)
   await page.setViewportSize({ width: 1280, height: 800 })

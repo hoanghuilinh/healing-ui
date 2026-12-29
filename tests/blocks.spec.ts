@@ -11,7 +11,7 @@ import { BLOCK_GROUPS, BLOCK_VIEW_PAGES, BLOCKS } from "../src/lib/blocks"
 import { allowCopy, pasted } from "./clipboard"
 import { ready } from "./hydrated"
 import { openPanel } from "./open-panel"
-import { settled } from "./settled"
+import { clickItem, settled } from "./settled"
 
 // Blocks: mục lục /blocks, trang nhóm /blocks/<nhóm> (khung xem: đổi bề ngang, tab Mã) và block log-in-01 ở trang riêng /view/log-in-01.
 
@@ -627,7 +627,7 @@ test("block settings-01: tab Notifications mở sẵn, mô tả Switch cùng c�
   await page.setViewportSize({ width: 393, height: 812 })
   await expect(page.getByRole("tablist")).toBeHidden()
   await page.getByRole("combobox", { name: "Settings sections" }).click()
-  await page.getByRole("option", { name: "Billing" }).click()
+  await clickItem(page.getByRole("option", { name: "Billing" }))
   await expect(
     page.getByText("Manage your plan, payment method and invoices.")
   ).toBeVisible()
@@ -1308,7 +1308,7 @@ test("block careers-05 đến 08: cao đúng Figma (desktop, mobile), bộ lọc
   const trigger = page.getByRole("combobox", { name: "Location" })
   await expect(trigger).toContainText("Worldwide")
   await trigger.click()
-  await page.getByRole("option", { name: "Remote" }).click()
+  await clickItem(page.getByRole("option", { name: "Remote" }))
   await expect(trigger).toContainText("Remote")
   await expect(section.locator("li.group\\/job")).toHaveCount(5)
 })
@@ -1761,7 +1761,7 @@ test("block blog-02: số đo Figma, tab lọc, tìm kiếm, sắp xếp, mobile
   await expect(root.getByText("No posts match your search.")).toBeVisible()
   await page.getByRole("searchbox", { name: "Search posts" }).fill("")
   await root.getByRole("combobox", { name: "Sort posts" }).click()
-  await page.getByRole("option", { name: "Oldest first" }).click()
+  await clickItem(page.getByRole("option", { name: "Oldest first" }))
   await expect(
     root.getByRole("article").first().getByRole("heading")
   ).toHaveText("Podcast: Creating a better CX Community")
@@ -1905,7 +1905,7 @@ test("block blog-06: số đo Figma, thẻ ngang hai cột, mobile Select thay T
   // Figma mobile 3142: mô tả mobile của Figma là đoạn khác dài 5 dòng; code giữ một mô tả (3 dòng), lệch 56.
   expect(await phoneHeight(root, root.getByRole("article"), 5, 8)).toBe(3086)
   await root.getByRole("combobox", { name: "Categories" }).click()
-  await page.getByRole("option", { name: "Design" }).click()
+  await clickItem(page.getByRole("option", { name: "Design" }))
   await expect(
     openPanel(root).getByRole("article").filter({ visible: true })
   ).toHaveCount(3)
@@ -1988,7 +1988,7 @@ test("block blog-09: số đo Figma, thẻ lớn hai cột, Tabs pill-gray, mobi
   await ready(page)
   expect(await phoneHeight(root, root.getByRole("article"), 6, 8)).toBe(3314)
   await root.getByRole("combobox", { name: "Categories" }).click()
-  await page.getByRole("option", { name: "Product" }).click()
+  await clickItem(page.getByRole("option", { name: "Product" }))
   await expect(
     openPanel(root).getByRole("article").filter({ visible: true })
   ).toHaveCount(3)
@@ -2070,7 +2070,7 @@ test("block blog-13: số đo Figma, bài đầu nổi bật, Tabs dọc và Sel
   await ready(page)
   expect(await phoneHeight(root, visible, 6, 9)).toBe(3432)
   await root.getByRole("combobox", { name: "Blog categories" }).click()
-  await page.getByRole("option", { name: "Leadership" }).click()
+  await clickItem(page.getByRole("option", { name: "Leadership" }))
   await expect(visible).toHaveCount(1)
 })
 

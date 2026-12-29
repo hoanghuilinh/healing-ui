@@ -232,6 +232,7 @@ test("Combobox trong hộp thoại: danh sách mở trong phần còn thấy, ch
   await expectInside(dialog)
   const option = page.getByRole("option", { name: "Hue" })
   await expectVisible(option)
+  await settled(option)
   await option.tap()
   await expect(city).toHaveValue("Hue")
   await expect(dialog).toBeVisible()

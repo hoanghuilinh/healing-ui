@@ -1,7 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 
 import { hydrated } from "./hydrated"
-import { settled } from "./settled"
+import { clickItem, settled } from "./settled"
 
 // Thanh đầu ứng dụng app-header-01 đến 04 (Figma Header navigation 18266:7342): số đo, bàn phím, ngăn kéo dưới 1024 px.
 
@@ -202,7 +202,7 @@ test("app-header: trang không thuộc mục nào thì không có hàng trang co
 
   await open(page, "app-header-04")
   await header(page).getByRole("button", { name: "Account menu" }).click()
-  await page.getByRole("menuitem", { name: "Account settings" }).click()
+  await clickItem(page.getByRole("menuitem", { name: "Account settings" }))
   await expect(title(page)).toHaveText("Settings")
   await expect(header(page).getByRole("navigation")).toHaveCount(1)
   expect((await box(header(page))).height).toBe(64)
@@ -243,7 +243,7 @@ test("app-header: đổi tài khoản ở menu thì nút trên thanh đổi theo
     await expect(actions(page)).toContainText(before)
     const account = header(page).getByRole("button", { name: /account menu/i })
     await account.click()
-    await page.getByRole("menuitemradio", { name: "Sienna Hewitt" }).click()
+    await clickItem(page.getByRole("menuitemradio", { name: "Sienna Hewitt" }))
     await expect(page.getByRole("menu")).toHaveCount(0)
     await expect(actions(page)).toContainText(after)
     await expect(actions(page)).not.toContainText(before)

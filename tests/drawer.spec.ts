@@ -75,9 +75,9 @@ test("drawer: nhiều bước, header có icon và số đếm, panel inline", a
   await expect(dlg.getByRole("button", { name: "Bước trước" })).toHaveCount(0)
   await settled(dlg)
   await dlg.getByRole("button", { name: "Tiếp" }).click()
-  const back = page.getByRole("dialog", { name: "Thành viên" }).getByRole("button", { name: "Bước trước" })
-  await expect(back).toBeVisible()
-  await back.click()
+  const members = page.getByRole("dialog", { name: "Thành viên" })
+  await settled(members)
+  await members.getByRole("button", { name: "Bước trước" }).click()
   await expect(page.getByRole("dialog", { name: "Thông tin dự án" })).toBeVisible()
   // Chân cao 80 như Figma (kẻ trên vẽ phía trong).
   expect(Math.round((await dlg.locator("[data-slot=drawer-footer]").boundingBox())!.height)).toBe(80)

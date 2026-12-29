@@ -2,7 +2,7 @@ import { expect, test, type Locator, type Page } from "@playwright/test"
 
 import { ready } from "./hydrated"
 import { takeNext } from "./taken-key"
-import { settled } from "./settled"
+import { clickItem, settled } from "./settled"
 
 // Block ứng dụng dựng từ set Figma: Metric card (19005:4107), Activity feed (1254:128631), Filter bar (12232:376165), Section
 // label (5013:376534), Section footer (3275:372571), App shell (19136:1355), Dashboard page (17152:5002). Trang nhóm, khung xem và
@@ -222,7 +222,7 @@ test("block filter-bar-01: menu Filters bằng bàn phím, bản nháp chỉ áp
 
   // Chọn trường Total rồi gõ số; Enter trong ô số là Apply.
   await page.keyboard.press("Enter")
-  await page.getByRole("option", { name: "Total" }).click()
+  await clickItem(page.getByRole("option", { name: "Total" }))
   await menu.getByRole("textbox", { name: "Value" }).fill("1,000")
   await expect(count(page)).toHaveText("10 orders")
   await page.keyboard.press("Enter")
@@ -258,10 +258,10 @@ test("block filter-bar-01: ô chọn nhiều trong menu không làm menu đóng,
   const menu = page.getByRole("dialog", { name: "Filters" })
   await settled(menu)
   await menu.getByRole("combobox", { name: "Field" }).click()
-  await page.getByRole("option", { name: "Country" }).click()
+  await clickItem(page.getByRole("option", { name: "Country" }))
   await menu.getByRole("combobox", { name: "Value" }).click()
-  await page.getByRole("option", { name: "Canada" }).click()
-  await page.getByRole("option", { name: "Germany" }).click()
+  await clickItem(page.getByRole("option", { name: "Canada" }))
+  await clickItem(page.getByRole("option", { name: "Germany" }))
   await expect(menu).toBeVisible()
   const values = page.getByRole("dialog", { name: "Value" })
   await settled(values)
@@ -271,7 +271,7 @@ test("block filter-bar-01: ô chọn nhiều trong menu không làm menu đóng,
     "Canada+1"
   )
   await menu.getByRole("combobox", { name: "Condition" }).click()
-  await page.getByRole("option", { name: "is none of" }).click()
+  await clickItem(page.getByRole("option", { name: "is none of" }))
   await menu.getByRole("button", { name: "Apply" }).click()
   await expect(count(page)).toHaveText("6 orders")
 })
@@ -283,13 +283,13 @@ test("block filter-bar-02: ô chọn nhiều chỉ lọc khi Apply, Clear bỏ h
   const clear = page.getByRole("button", { name: "Clear", exact: true })
   await expect(clear).toHaveAttribute("aria-disabled", "true")
   await page.getByRole("combobox", { name: "Status" }).click()
-  await page.getByRole("option", { name: "Paid" }).click()
+  await clickItem(page.getByRole("option", { name: "Paid" }))
   await expect(count(page)).toHaveText("10 orders")
   await page.getByRole("button", { name: "Cancel" }).click()
   await expect(page.getByRole("dialog")).toHaveCount(0)
   await expect(count(page)).toHaveText("10 orders")
   await page.getByRole("combobox", { name: "Status" }).click()
-  await page.getByRole("option", { name: "Paid" }).click()
+  await clickItem(page.getByRole("option", { name: "Paid" }))
   await page.getByRole("button", { name: "Apply" }).click()
   await expect(count(page)).toHaveText("6 orders")
   await clear.click()
@@ -303,7 +303,7 @@ test("block filter-bar-03, 04: điều kiện trên thanh áp dụng ngay; màn 
   await openView(page, "filter-bar-03")
   const first = page.getByRole("group", { name: "Filter 1" })
   await first.getByRole("combobox", { name: "Field" }).click()
-  await page.getByRole("option", { name: "Customer" }).click()
+  await clickItem(page.getByRole("option", { name: "Customer" }))
   await first.getByRole("textbox", { name: "Value" }).fill("an")
   await expect(count(page)).toHaveText("5 orders")
   await page.getByRole("button", { name: "Add filter" }).click()
@@ -338,7 +338,7 @@ test("block filter-bar-05: ô chọn trên thanh và ngăn lọc chung một b�
   await openView(page, "filter-bar-05")
   await expect(page.getByRole("button", { name: "Last 30 days" })).toBeVisible()
   await page.getByRole("combobox", { name: "Channel" }).click()
-  await page.getByRole("option", { name: "Retail" }).click()
+  await clickItem(page.getByRole("option", { name: "Retail" }))
   await expect(count(page)).toHaveText("3 orders")
   // Trên thanh đã thấy kênh nên nút Filters chưa đếm; màn hẹp ẩn ô kênh thì nút đếm nó.
   await expect(filters(page)).toHaveAccessibleName("Filters")
@@ -372,7 +372,7 @@ test("block filter-bar-06, 08: Today, số ngày và khoảng ngày cùng một 
     page.getByRole("button", { name: "Jan 6, 2026 – Jan 6, 2026" })
   ).toBeVisible()
   await period.click()
-  await page.getByRole("option", { name: "7 days" }).click()
+  await clickItem(page.getByRole("option", { name: "7 days" }))
   await expect(count(page)).toHaveText("7 orders")
 
   await openView(page, "filter-bar-08", 393)
@@ -575,7 +575,7 @@ test("block form-section-01: lưu báo kết quả, sửa tiếp thì lời báo
   await page.getByRole("button", { name: "Save changes" }).click()
   await expect(status).toHaveText("Changes saved.")
   await starts.click()
-  await page.getByRole("option", { name: "07", exact: true }).click()
+  await clickItem(page.getByRole("option", { name: "07", exact: true }))
   await expect(status).toBeEmpty()
   await page.keyboard.press("Escape")
   await expect(starts).toHaveValue("07:30 PM")
@@ -615,7 +615,7 @@ test("block form-section-02: thêm, bớt dòng giữ chữ và chuyển focus �
   await expect(emails.nth(1)).toHaveValue("chi@example.com")
 
   await page.getByRole("combobox", { name: "Role 2" }).click()
-  await page.getByRole("option", { name: "Viewer" }).click()
+  await clickItem(page.getByRole("option", { name: "Viewer" }))
   await send.click()
   await expect(page.getByRole("status")).toHaveText("2 invites sent.")
   await expect(send).toBeFocused()
@@ -695,7 +695,7 @@ test("block app-shell-01: phím tắt vẽ ở ô tìm chạy thật, đổi tà
   }
 
   await header.getByRole("button", { name: "Account menu" }).click()
-  await page.getByRole("menuitemradio", { name: /Sienna Hewitt/ }).click()
+  await clickItem(page.getByRole("menuitemradio", { name: /Sienna Hewitt/ }))
   await expect(page.getByRole("menu")).toHaveCount(0)
   await expect(nav).toContainText("Sienna Hewitt")
   await expect(nav).not.toContainText("Olivia Rhye")
@@ -884,7 +884,7 @@ test("block dashboard-02: một bộ lọc cho cả trang, thẻ, phễu và dan
   await traffic.getByRole("radio", { name: "30 days" }).click()
 
   await page.getByRole("combobox", { name: "Channel" }).click()
-  await page.getByRole("option", { name: "Direct" }).click()
+  await clickItem(page.getByRole("option", { name: "Direct" }))
   await expect(metric(page, "Visitors")).toContainText("7,220")
   await expect(traffic).toContainText("7,220")
   await expect(funnel).toContainText("7,220")
@@ -928,10 +928,10 @@ test("block dashboard-02: điều kiện hai giá trị từ ngăn lọc hiện 
   await drawer.getByRole("button", { name: "Add filter" }).click()
   const rule = ruleRows(drawer).first()
   await rule.getByRole("combobox").first().click()
-  await page.getByRole("option", { name: "Channel" }).click()
+  await clickItem(page.getByRole("option", { name: "Channel" }))
   await rule.getByRole("combobox").last().click()
-  await page.getByRole("option", { name: "Direct" }).click()
-  await page.getByRole("option", { name: "Paid ads" }).click()
+  await clickItem(page.getByRole("option", { name: "Direct" }))
+  await clickItem(page.getByRole("option", { name: "Paid ads" }))
   // Apply của ô chọn, rồi Apply của ngăn lọc.
   await page.getByRole("button", { name: "Apply" }).last().click()
   await expect(page.getByRole("option")).toHaveCount(0)

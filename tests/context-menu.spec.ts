@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test"
 
 import { ready } from "./hydrated"
-import { settled } from "./settled"
+import { clickItem, settled } from "./settled"
 
 // Hành vi Context menu (docs/mapping/context-menu.md): chuột phải mở tại con trỏ, khung như Menu, Shift+F10 mở bằng phím,
 // Esc đóng; dòng md cao 36.
@@ -48,7 +48,7 @@ test("context-menu: checkbox đổi aria-checked", async ({ page }) => {
   await checkboxes(page).click({ button: "right" })
   const ruler = page.getByRole("menuitemcheckbox", { name: "Thước" })
   await expect(ruler).toHaveAttribute("aria-checked", "false")
-  await ruler.click()
+  await clickItem(ruler)
   await expect(ruler).toHaveAttribute("aria-checked", "true")
   await expect(page.getByRole("menuitemradio", { name: "100%" })).toHaveAttribute("aria-checked", "true")
 })
@@ -103,6 +103,7 @@ test("context menu có thẻ xem trước: thẻ 250 × 160 trên menu cách 8, 
   // Mở bằng chuột: rê qua các dòng chỉ đổi nền, không hiện viền focus của bàn phím.
   for (const name of ["Chia sẻ", "Tải về"]) {
     const item = page.getByRole("menuitem", { name })
+    await settled(item)
     await item.hover()
     await expect(item).toHaveAttribute("data-highlighted", "")
     expect(await item.evaluate((e) => e.matches(":focus-visible"))).toBe(false)

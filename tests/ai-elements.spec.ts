@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test"
 
 import { ready } from "./hydrated"
+import { clickItem } from "./settled"
 
 // Mẫu AI Elements có tương tác: kiểm hành vi của phần ghép (phần component đã có test riêng).
 
@@ -89,7 +90,7 @@ test("inline citation: liên kết có tên đủ nghĩa, focus thì xem trướ
 test("model selector: chọn xong thì đóng, nút đổi tên", async ({ page }) => {
   const demo = await open(page, "model-selector")
   await demo.getByRole("button", { name: "Model: Healing Medium" }).click()
-  await page.getByRole("menuitemradio", { name: /Healing Large/ }).click()
+  await clickItem(page.getByRole("menuitemradio", { name: /Healing Large/ }))
   await expect(page.getByRole("menu")).toHaveCount(0)
   await expect(
     demo.getByRole("button", { name: "Model: Healing Large" })

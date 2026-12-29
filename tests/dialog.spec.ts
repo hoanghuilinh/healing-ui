@@ -106,6 +106,7 @@ test("dialog: nhiều bước có nút quay lại, header inline icon cách ch�
   await expect(step2.getByText("Bước 2 trên 3")).toBeVisible()
   const back = step2.getByRole("button", { name: "Bước trước" })
   await expect(back).toHaveCSS("width", "24px")
+  await settled(step2)
   await back.click()
   await expect(page.getByRole("dialog", { name: "Chọn nhóm" })).toBeVisible()
 })

@@ -14,10 +14,16 @@ export async function settled(popup: Locator) {
       async () => {
         const now = await popup.evaluate(async (el) => {
           await new Promise(requestAnimationFrame)
+          // Tính cả phần bọc ngoài: đưa vào một mục của menu thì khung chứa nó mới là thứ đang chuyển động.
+          const running: Animation[] = []
+          for (let at: Element | null = el; at; at = at.parentElement)
+            running.push(
+              ...at.getAnimations().filter((a) => a.playState === "running")
+            )
           const still =
             el.checkVisibility({ opacityProperty: true }) &&
             !el.closest("[data-starting-style]") &&
-            el.getAnimations().every((a) => a.playState !== "running")
+            running.length === 0
           const { x, y, width, height } = el.getBoundingClientRect()
           return still ? [x, y, width, height].join(" ") : ""
         })
@@ -28,4 +34,10 @@ export async function settled(popup: Locator) {
       { intervals: [50, 50, 50, 100, 100, 250] }
     )
     .toBe(true)
+}
+
+/** Bấm một mục của menu, danh sách tìm thẳng từ trang: chờ khung chứa nó đứng yên rồi mới bấm. */
+export async function clickItem(item: Locator) {
+  await settled(item)
+  await item.click()
 }

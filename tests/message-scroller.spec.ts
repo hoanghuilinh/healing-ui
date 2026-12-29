@@ -3,6 +3,7 @@ import { expect, test, type Locator, type Page } from "@playwright/test"
 import { ready } from "./hydrated"
 import { safariFocus } from "./safari-focus"
 import { inFullView } from "./full-view"
+import { clickItem } from "./settled"
 
 // Message scroller, ba ví dụ của trang tài liệu: mở ở cuối, nút về cuối hiện khi cuộn lên, neo tin mới gần đỉnh, stream không
 // kéo người đọc; ô chọn câu hỏi đi theo chỗ đang đọc; mở ở tin chưa đọc, đếm tin còn lại, tải tin cũ.
@@ -234,7 +235,7 @@ test("nhảy giữa các câu hỏi: ô chọn đi theo chỗ đang đọc, ch�
   ])
 
   await picker.click()
-  await page.getByRole("option", { name: "What if it rains?" }).click()
+  await clickItem(page.getByRole("option", { name: "What if it rains?" }))
   // Ô chọn đổi ngay, không chạy qua các câu ở giữa trong lúc cuộn.
   await expect(picker).toHaveText("What if it rains?")
   await expect.poll(() => rowTop(view, "rain")).toBe(64)

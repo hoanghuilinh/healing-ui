@@ -520,8 +520,8 @@ test("khoảng ngày bắt buộc mới có ngày đầu: form báo thiếu ngà
   const pick = async (days: string[]) => {
     await picker.locator("[data-slot=date-picker-trigger]").click()
     const dialog = page.getByRole("dialog", { name: "Choose dates" })
-    for (const name of days) await day(dialog, name).click()
     await settled(dialog)
+    for (const name of days) await day(dialog, name).click()
     await dialog.getByRole("button", { name: "Apply" }).click()
   }
   await day(calendar, from).click()

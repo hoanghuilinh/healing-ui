@@ -1,7 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 import { fillIn } from "./fill-in"
 import { ready } from "./hydrated"
-import { settled } from "./settled"
+import { clickItem, settled } from "./settled"
 import { inFullView } from "./full-view"
 
 // Date picker: cỡ lịch nổi theo Figma (.Date picker menu single-date 328 × 504, dual-dates 808 × 452),
@@ -331,7 +331,7 @@ test("date picker: mobile một tháng, preset là Select", async ({ page }) => 
   await settled(dialog)
   const preset = dialog.getByRole("combobox", { name: "Date ranges" })
   await preset.click()
-  await page.getByRole("option", { name: "Last week" }).click()
+  await clickItem(page.getByRole("option", { name: "Last week" }))
   await expect(preset).toHaveText("Last week")
   await expect(dialog).toBeVisible()
   await expect(dialog.getByRole("textbox", { name: "Start date" })).toHaveValue(
@@ -549,7 +549,7 @@ test("date picker times: mobile, giờ là Select", async ({ page }) => {
   await expect(content.getByRole("radiogroup")).toHaveCount(0)
   await settled(content)
   await content.getByRole("combobox", { name: "Time" }).click()
-  await page.getByRole("option", { name: "12:00 PM" }).click()
+  await clickItem(page.getByRole("option", { name: "12:00 PM" }))
   await content.getByRole("button", { name: "Apply" }).click()
   await expect(
     page.getByRole("button", { name: "Oct 8, 2026 12:00 PM" })

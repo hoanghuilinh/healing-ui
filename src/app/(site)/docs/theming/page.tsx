@@ -1,6 +1,6 @@
 import Link from "next/link"
 
-import { CodeBlock, Section } from "@/components/DocSection"
+import { CodeBlock, Section, StackedTable } from "@/components/DocSection"
 import { PageActions } from "@/components/PageActions"
 import { ThemeScope } from "@/components/ThemeScope"
 import { docMetadata } from "@/lib/page-metadata"
@@ -70,6 +70,70 @@ export default function RootLayout({
     </html>
   )
 }`
+
+const PRINT_COLUMNS = [
+  { head: "Khi", className: "text-primary" },
+  { head: "Class", className: "font-mono text-secondary tablet:whitespace-nowrap" },
+  { head: "Đặt ở", className: "text-secondary" },
+]
+
+/** Khoá, rồi khi nào, class nào, đặt ở đâu. */
+const PRINT_CLASSES = [
+  [
+    "mở khung",
+    "Khung có chiều cao cố định chỉ in phần đang thấy, mà bạn cần in hết",
+    "print:h-auto",
+    "Khung đó hoặc khung bọc ngoài. Dùng được với Scroll area, Message scroller, Event calendar, Resizable, khung cuộn tự dựng.",
+  ],
+  [
+    "khung có tiêu đề",
+    "Khung tự dựng có tiêu đề đứng trên vùng cuộn",
+    "print-frame",
+    "Khung, kèm print:h-auto nếu cần in hết. Vùng cuộn bên trong thì thêm print-frame-body.",
+  ],
+  [
+    "phần tử nổi",
+    "Phần tử fixed: trình duyệt vẽ lại ở mỗi tờ, đè lên chữ",
+    "print:hidden",
+    "Nút nổi, thanh bên, thanh tab.",
+  ],
+  [
+    "in từ hộp thoại",
+    "Nút In nằm trong hộp thoại, mà bạn muốn in trang phía sau",
+    "print:hidden",
+    "DialogContent. Cách khác: đóng hộp thoại rồi mới gọi window.print().",
+  ],
+  [
+    "phần đang giấu",
+    "Phần giấu ở điện thoại hay chỉ hiện khi rê chuột: tờ A4 dọc theo bố cục điện thoại",
+    "print:block",
+    "Phần đó.",
+  ],
+  [
+    "trang cao bằng màn hình",
+    "Trang cao bằng màn hình: có thêm một thanh đầu trang là thừa một tờ trắng",
+    "print:min-h-0",
+    "Phần tử có min-h-svh.",
+  ],
+  [
+    "khối nhỏ",
+    "Khối nhỏ tự dựng bị chia đôi giữa hai tờ",
+    "print:break-inside-avoid",
+    "Khối đó, như cặp ô nhập hay biểu mẫu ngắn.",
+  ],
+  [
+    "thẻ dài",
+    "Thẻ dài hơn một tờ: có lúc Firefox bỏ mất phần sau tờ đầu",
+    "print:break-inside-auto",
+    "Card. Card chứa bảng đã có sẵn.",
+  ],
+  [
+    "cột flex dài",
+    "Khối dài có cột flex: ở mép tờ, Chrome để phần đứng sau nằm đè lên dòng cuối",
+    "print:basis-auto",
+    "Phần flex-1 bên trong. Phần h-full thì thêm print:h-auto.",
+  ],
+] as const
 
 const PRINT = `import PencilIcon from "@healing-icons/react/outline/pencil"
 
@@ -198,38 +262,16 @@ export default function ThemingPage() {
         note="Trang in ra, hay lưu thành PDF, luôn ở giao diện sáng và giữ màu nền: ô đã chọn, nhãn, thanh tiến độ, biểu đồ vẫn đọc được. Không cần thiết lập gì."
       >
         <p className="text-sm text-secondary">
-          Biểu đồ co theo bề rộng tờ giấy và không bị chia đôi giữa hai trang. Bảng rộng hiện đủ cột, tờ nào cũng có tên cột,
-          hàng tổng chỉ ra ở cuối bảng. Khối mã hiện hết dòng. Carousel hiện mọi slide, xếp xuống dòng.
+          Thẻ, biểu đồ, mục danh sách không bị chia đôi giữa hai tờ. Bảng rộng hiện đủ cột, tờ nào cũng có tên cột, hàng tổng chỉ
+          ra ở cuối bảng. Khối mã hiện hết dòng, Carousel hiện mọi slide.
         </p>
         <p className="text-sm text-secondary">
           Toast, menu, danh sách chọn, popover, tooltip đang mở thì không in. Dialog, Drawer đang mở thì in riêng, đủ nội dung,
-          không kèm trang phía sau. Nút In nằm trong hộp thoại mà muốn in trang: thêm print:hidden vào DialogContent, hoặc đóng
-          hộp thoại rồi mới gọi window.print().
+          không kèm trang phía sau.
         </p>
-        <p className="text-sm text-secondary">
-          Tờ A4 dọc hẹp hơn 768 px nên theo bố cục điện thoại: phần bạn giấu ở cỡ đó (max-tablet:hidden) mà vẫn cần trên giấy
-          thì thêm print:block. Phần chỉ hiện khi rê chuột cũng vậy.
-        </p>
-        <p className="text-sm text-secondary">
-          Khung có chiều cao cố định (Scroll area, Message scroller, Event calendar, Resizable) in đúng phần đang thấy, nguyên một
-          khối. Muốn in hết thì thêm print:h-auto vào khung đó, hay vào một khung bọc ngoài: mọi vùng cuộn bên trong mở theo.
-          Khung cuộn bạn tự dựng cũng mở như vậy; khung có tiêu đề đứng trên vùng cuộn thì thêm print-frame vào khung và
-          print-frame-body vào vùng cuộn.
-        </p>
-        <p className="text-sm text-secondary">
-          Thanh bên, thanh tab, nút nổi thì ẩn đi: phần tử fixed bị trình duyệt vẽ lại ở mỗi tờ, đè lên chữ. Trang cao bằng màn
-          hình (min-h-svh) thì thêm print:min-h-0: thiếu thì chỉ cần một thanh đầu trang là thừa một tờ trắng.
-        </p>
+        <p className="text-sm text-secondary">Phần bạn tự dựng, thêm class khi gặp một trong các trường hợp này:</p>
+        <StackedTable caption="Class cho bản in" columns={PRINT_COLUMNS} rows={PRINT_CLASSES} />
         <CodeBlock code={PRINT} />
-        <p className="text-sm text-secondary">
-          Thẻ, biểu đồ, mục danh sách không bị chia đôi giữa hai tờ. Khối nhỏ bạn tự dựng (cặp ô nhập, biểu mẫu ngắn) thì thêm
-          print:break-inside-avoid. Khối dài có cột flex thì phần flex-1 bên trong cần print:basis-auto, phần h-full cần
-          print:h-auto: thiếu thì ở mép tờ, Chrome để phần đứng sau nằm đè lên dòng cuối.
-        </p>
-        <p className="text-sm text-secondary">
-          Thẻ có thể dài hơn một tờ (nhiều đoạn chữ, danh sách dài) thì thêm print:break-inside-auto để nó chia sang tờ sau: gặp
-          khối dài mà không được chia, có lúc Firefox bỏ mất phần sau tờ đầu. Card chứa bảng đã chia được sẵn.
-        </p>
         <p className="text-sm text-secondary">
           Firefox có{" "}
           <a

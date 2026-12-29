@@ -3,7 +3,7 @@ import { expect, test, type Page } from "@playwright/test"
 
 import { allowCopy, pasted } from "./clipboard"
 import { ready } from "./hydrated"
-import { settled } from "./settled"
+import { clickItem, settled } from "./settled"
 
 // Block trò chuyện dựng từ các set Message call (18388:4079), Message media grid (18388:4099), Message action (9206:602532),
 // Conversation item (18390:4738), Assistant welcome (18369:1971).
@@ -204,7 +204,7 @@ test("chat-01: nhắn cho người mới từ danh bạ, focus vào ô soạn", 
   await open(page, "chat-01")
   await page.getByRole("button", { name: "New message" }).click()
   await expectNoViolations(page)
-  await page.getByRole("menuitem", { name: "Ava Wright" }).click()
+  await clickItem(page.getByRole("menuitem", { name: "Ava Wright" }))
   await expect(
     page.getByRole("heading", { name: "Say hello to Ava Wright" })
   ).toBeVisible()
@@ -323,7 +323,7 @@ test("chat-03: trích tin, chèn câu trả lời mẫu, đổi người gửi, 
   await page.getByRole("button", { name: "Shortcuts" }).click()
   await settled(page.getByRole("menu"))
   await expectNoViolations(page)
-  await page.getByRole("menuitem", { name: /^Invoice corrected/ }).click()
+  await clickItem(page.getByRole("menuitem", { name: /^Invoice corrected/ }))
   await expect(composer).toBeFocused()
   await page.keyboard.type(" Anything else?")
   const text =
@@ -331,7 +331,7 @@ test("chat-03: trích tin, chèn câu trả lời mẫu, đổi người gửi, 
   await expect(composer).toHaveValue(text)
 
   await page.getByRole("button", { name: "Reply as Lana Steiner" }).click()
-  await page.getByRole("menuitemradio", { name: "Support team" }).click()
+  await clickItem(page.getByRole("menuitemradio", { name: "Support team" }))
   await expect(
     page.getByRole("button", { name: "Reply as Support team" })
   ).toBeFocused()

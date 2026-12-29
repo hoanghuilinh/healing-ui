@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test"
 
 import { ready } from "./hydrated"
+import { clickItem } from "./settled"
 
 // Hành vi Input group (docs/mapping/input-group.md mục 10 đến 16): chiều cao 4 size, viền focus 2px trên khung,
 // lỗi đổi viền và hiện icon, nút mắt aria-pressed, nút xoá chỉ hiện khi có chữ, bấm addon focus ô.
@@ -143,7 +144,7 @@ test("input-group: dropdown (Select trong addon) không viền, rộng như Figm
   await expect(trigger).toBeFocused()
   await expect.poll(() => afterShadow(page, "phone-md")).toContain(`${brand} 0px 0px 0px 2px inset`)
   await page.keyboard.press("Enter")
-  await page.getByRole("option", { name: /US/ }).click()
+  await clickItem(page.getByRole("option", { name: /US/ }))
   await expect(trigger).toHaveText(/US/)
   await expect(page.locator("#phone-md")).toHaveAttribute("placeholder", "+1 912 345 678")
 })

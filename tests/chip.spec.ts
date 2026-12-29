@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test"
 
 import { ready } from "./hydrated"
+import { clickItem } from "./settled"
 
 // Chip (docs/mapping/chip.md): cao theo size Figma, bo tròn, chọn có aria-pressed, dấu check, chữ 600;
 // nhóm chọn một tắt chip cũ, mũi tên đi giữa các chip.
@@ -60,7 +61,7 @@ test("suggestion chip, dropdown chip: button thường, mở menu, chọn, xoá"
   const status = bar.getByRole("button", { name: "Trạng thái:" })
   expect((await status.boundingBox())!.height).toBe(32)
   await status.click()
-  await page.getByRole("menuitemradio", { name: "Đã xong" }).click()
+  await clickItem(page.getByRole("menuitemradio", { name: "Đã xong" }))
   await expect(bar.getByRole("button", { name: "Trạng thái: Đã xong" })).toBeVisible()
   await bar.getByRole("button", { name: "Xoá lọc trạng thái" }).click()
   await expect(bar.getByRole("button", { name: "Trạng thái:", exact: true })).toBeVisible()

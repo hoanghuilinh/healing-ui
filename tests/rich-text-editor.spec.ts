@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test"
 
 import { ready } from "./hydrated"
-import { settled } from "./settled"
+import { clickItem, settled } from "./settled"
 
 // Rich text editor: số đo Figma, nối Field, định dạng, liên kết, thanh nổi, bàn phím, form, khoá.
 
@@ -63,14 +63,14 @@ test("rich text editor: định dạng bằng nút, phím tắt, kiểu chữ v�
   await expect(italic).toHaveAttribute("aria-pressed", "false")
 
   await root.getByRole("combobox", { name: "Text style" }).click()
-  await page.getByRole("option", { name: "Heading 1" }).click()
+  await clickItem(page.getByRole("option", { name: "Heading 1" }))
   await expect(box.getByRole("heading", { level: 1 })).toContainText(
     "We shipped"
   )
   await expect(box).toBeFocused()
 
   await root.getByRole("button", { name: "Text color, Default" }).click()
-  await page.getByRole("menuitemradio", { name: "Red" }).click()
+  await clickItem(page.getByRole("menuitemradio", { name: "Red" }))
   await expect(
     root.getByRole("button", { name: "Text color, Red" })
   ).toBeVisible()
