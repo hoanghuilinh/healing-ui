@@ -5721,7 +5721,10 @@ test("block hero-41 đến 44: chiều cao, tiêu đề và hình đúng Figma",
 
 test("block content-02 đến 05: chiều cao và đoạn văn đúng Figma", async ({
   page,
+  browserName,
 }) => {
+  // Firefox vẽ dấu chấm bằng phông riêng: mỗi mục danh sách cỡ chữ 18 cao thêm 0,5, ba mục là 1,5.
+  const spare = browserName === "firefox" ? 2 : 0.5
   // [tên, cao desktop, cao mobile] theo Figma.
   const cases: [string, number, number][] = [
     ["content-02", 786, 1384],
@@ -5737,10 +5740,11 @@ test("block content-02 đến 05: chiều cao và đoạn văn đúng Figma", as
     await expect(section.getByRole("listitem")).toHaveCount(
       name === "content-05" ? 0 : 3
     )
-    expect([name, Math.round((await section.boundingBox())!.height)]).toEqual([
-      name,
-      desktop,
-    ])
+    const { height } = (await section.boundingBox())!
+    expect(
+      Math.abs(height - desktop),
+      `${name} cao ${height}, Figma ${desktop}`
+    ).toBeLessThanOrEqual(spare)
     await page.setViewportSize({ width: 393, height: 812 })
     expect([name, Math.round((await section.boundingBox())!.height)]).toEqual([
       name,
