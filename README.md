@@ -13,6 +13,7 @@ Thư viện component React cho dev và designer, dựng từ một hệ thống
 - **Hơn 100 component:** nút, form, ngày giờ, bảng, điều hướng, khung nổi, chat, trình phát video.
 - **Hơn 400 block:** trang và khối dựng sẵn như dashboard, đăng nhập, bảng giá, blog, trang giới thiệu.
 - **Hơn 20 loại biểu đồ**, có bản đồ Việt Nam theo 34 tỉnh, thành.
+- **Form:** mọi loại ô nhập dùng được với React Hook Form, TanStack Form, Formisch và Server Action. [Trang Forms](https://healing-ui.vercel.app/docs/forms) có form mẫu đầy đủ cho từng cách.
 - **Mẫu cho giao diện AI:** khung chat, ô nhập, các bước suy luận, nguồn trích dẫn.
 - **Chủ đề bằng thuộc tính HTML:** sáng, tối, màu thương hiệu, tông xám, bo góc, font. Thử ở trang [Create](https://healing-ui.vercel.app/create).
 - **Trợ năng:** bàn phím và trình đọc màn hình theo WAI-ARIA APG. Mọi trang được kiểm tự động ở mỗi pull request.
