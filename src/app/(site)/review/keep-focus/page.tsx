@@ -356,31 +356,48 @@ function Steps() {
 }
 
 /** Xoá dòng từ menu của dòng: xoá ngay, hoặc chờ máy chủ trả lời rồi mới xoá. */
+function RowMenu({ name, remove }: { name: string; remove: () => void }) {
+  const waiting = React.useRef(false)
+  return (
+    <Menu
+      onOpenChangeComplete={(open) => {
+        // Máy chủ trả lời sau khi menu đã khép hẳn, dù máy khép nhanh hay chậm.
+        if (!open && waiting.current) setTimeout(remove, 700)
+      }}
+    >
+      <MenuTrigger
+        render={
+          <IconButton
+            icon={<DotsIcon />}
+            accessibleLabel={`Actions for ${name}`}
+          />
+        }
+      />
+      <MenuContent>
+        <MenuItem onClick={remove}>Delete now</MenuItem>
+        <MenuItem
+          onClick={() => {
+            waiting.current = true
+          }}
+        >
+          Delete later
+        </MenuItem>
+      </MenuContent>
+    </Menu>
+  )
+}
+
 function RowMenus() {
   const [files, setFiles] = React.useState(FILES)
   return (
     <Case id="menu">
-      {files.map((name) => {
-        const remove = () => setFiles((now) => now.filter((n) => n !== name))
-        return (
-          <Menu key={name}>
-            <MenuTrigger
-              render={
-                <IconButton
-                  icon={<DotsIcon />}
-                  accessibleLabel={`Actions for ${name}`}
-                />
-              }
-            />
-            <MenuContent>
-              <MenuItem onClick={remove}>Delete now</MenuItem>
-              <MenuItem onClick={() => setTimeout(remove, 700)}>
-                Delete later
-              </MenuItem>
-            </MenuContent>
-          </Menu>
-        )
-      })}
+      {files.map((name) => (
+        <RowMenu
+          key={name}
+          name={name}
+          remove={() => setFiles((now) => now.filter((n) => n !== name))}
+        />
+      ))}
     </Case>
   )
 }

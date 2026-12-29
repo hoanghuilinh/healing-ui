@@ -13,7 +13,13 @@ const AXE = specs("a11y", "a11y-open")
 // Quét từng trang của cả website, mỗi trình duyệt hơn 40 phút trên máy 4 nhân: Safari, Firefox chỉ quét khi cần (.github/workflows/pages.yml).
 const PAGES = specs("first-paint", "focus-visible", "forced-colors", "reflow", "rtl-mirror", "text-spacing")
 
-const LAUNCH = process.env.PW_CHROMIUM_PATH ? { executablePath: process.env.PW_CHROMIUM_PATH } : {}
+// Chrome trên Linux có lúc đứng vĩnh viễn: việc tô hình chạy nền xong đúng lúc máy bận thì việc kế tiếp không bao giờ được gọi
+// (cc/raster/categorized_worker_pool.cc, có ở mọi bản từ 158 tới 162; docs/lessons.md, 30/12/2026). Cờ này để trình duyệt thử
+// không tô trước phần chưa cuộn tới, nên không vấp. Bỏ cờ khi Chromium sửa lỗi đó.
+const LAUNCH = {
+  args: ["--disable-best-effort-tasks"],
+  ...(process.env.PW_CHROMIUM_PATH ? { executablePath: process.env.PW_CHROMIUM_PATH } : {}),
+}
 
 export default defineConfig({
   testDir: "tests",
@@ -39,7 +45,7 @@ export default defineConfig({
         ...devices["Desktop Chrome"],
         // Font hinting mỗi máy một kiểu (CI là full) làm chữ rộng hẹp khác nhau, xuống dòng khác, chiều cao đo lệch 20 đến 56 px.
         // Tắt để máy nào cũng đo như nhau. Visual giữ nguyên vì ảnh gốc chụp với hinting của CI.
-        launchOptions: { ...LAUNCH, args: ["--font-render-hinting=none"] },
+        launchOptions: { ...LAUNCH, args: [...LAUNCH.args, "--font-render-hinting=none"] },
       },
     },
     // Cùng bộ test, chạy trên WebKit (bộ máy của Safari) và Firefox. Màn hình 1x như Chrome để các phép đo từng điểm ảnh dùng chung.

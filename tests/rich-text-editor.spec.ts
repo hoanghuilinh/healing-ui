@@ -145,10 +145,11 @@ test("rich text editor: thanh nổi hiện khi bôi chọn, đi bằng bàn phí
   await page.keyboard.press("Enter")
   await expect(box.locator("p em").first()).toBeVisible()
   await page.keyboard.press("Alt+F10")
-  // Esc đầu đóng tooltip của nút, Esc sau về ô soạn.
-  await expect(page.getByRole("tooltip")).toBeVisible()
+  // Esc đầu đóng tooltip của nút, Esc sau về ô soạn. Tooltip của nút vừa rời có thể còn đang khép.
+  const tooltip = page.locator("[data-slot=tooltip-content][data-open]")
+  await expect(tooltip).toBeVisible()
   await page.keyboard.press("Escape")
-  await expect(page.getByRole("tooltip")).toBeHidden()
+  await expect(tooltip).toHaveCount(0)
   await page.keyboard.press("Escape")
   await expect(box).toBeFocused()
   await box.press("ArrowRight")
