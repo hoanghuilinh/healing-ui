@@ -8,9 +8,9 @@ import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"
 // (mobile 16). Desktop hai cột bằng nhau cách 64; dưới desktop xếp dọc cách 48.
 // Cột trái: Featured icon soft brand xl (mobile lg) cách tiêu đề 20; tiêu đề Display md Semibold (36, mobile 30); mô tả Text xl
 // (mobile lg) cách 20 (mobile 16).
-// Cột phải (Figma Rich text, các Content item size lg): đoạn văn Text lg (mobile md) text-tertiary, các đoạn liền nhau không cách;
+// Cột phải (Figma Rich text, các Content item size lg): đoạn văn Text lg (mobile md) text-tertiary, các đoạn cách nhau một cỡ chữ;
 // tiêu đề mục Display sm Semibold (30, mobile 24) đệm trên 40 (mobile 32), dưới 20 (mobile 16).
-// Nội dung bài viết là children: dùng <h3> và <p> bình thường, block tự định dạng theo Content item.
+// Nội dung bài viết là children: dùng <h3>, <p>, <ul>, <ol> bình thường, block tự định dạng theo Content item.
 
 type ContentSectionProps = React.ComponentProps<"section"> & {
   icon?: React.ReactNode
@@ -74,6 +74,7 @@ export function ContentSection({
           data-slot="content-section-body"
           className={cn(
             "text-md text-tertiary tablet:text-lg desktop:flex-1",
+            "[&>:is(p,ul,ol)+:is(p,ul,ol)]:mt-[1em] [&>ol]:list-decimal [&>ol]:ps-[1.5em] [&>ul]:list-disc [&>ul]:ps-[1.5em]",
             "[&_h3]:pt-5xl [&_h3]:pb-2xl [&_h3]:text-display-sm [&_h3]:font-semibold [&_h3]:text-primary",
             "tablet:[&_h3]:pt-6xl tablet:[&_h3]:pb-3xl"
           )}
