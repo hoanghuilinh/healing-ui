@@ -337,11 +337,15 @@ test("own props: Wheel picker nghe phím, kéo; nơi dùng chặn được phím
   await expect(column).toHaveAttribute("aria-valuetext", "6")
   expect(await called(page, "wheel.onKeyDown")).toBe(2)
 
+  // Cột còn đang trượt mà bấm vào thì nó đứng lại ở giữa đường, kéo xong lệch một hàng.
+  await expect(column.locator("[style*=transform]")).toHaveCount(0)
   const box = (await column.boundingBox())!
   const x = box.x + box.width / 2
   await page.mouse.move(x, box.y + 80)
   await page.mouse.down()
   await page.mouse.move(x, box.y + 16, { steps: 4 })
+  // Cột tính đà theo 100 ms cuối: đứng tay lâu hơn thế rồi mới buông, không thì cột trôi tiếp tới cuối danh sách.
+  await page.waitForTimeout(120)
   await page.mouse.up()
   await expect(column).toHaveAttribute("aria-valuetext", "8")
   expect(await called(page, "wheel.onPointerDown")).toBe(1)
