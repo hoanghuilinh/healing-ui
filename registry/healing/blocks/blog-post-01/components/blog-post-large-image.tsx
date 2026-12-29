@@ -92,7 +92,7 @@ function ArticleImage({
       <div
         aria-hidden="true"
         className={cn(
-          "w-full rounded-xl bg-tertiary tablet:h-auto",
+          "w-full rounded-xl bg-tertiary tablet:h-auto desktop:print:max-h-[560px]",
           ratio === "landscape"
             ? "h-[240px] tablet:aspect-[3/2]"
             : "h-[480px] tablet:aspect-[3/4]"

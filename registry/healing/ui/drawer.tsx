@@ -835,7 +835,7 @@ function DrawerFooter({ className, layout = "stretch", ...props }: DrawerFooterP
       data-layout={layout}
       className={cn(
         // Kẻ trên vẽ phía trong: cao 80 như Figma.
-        "flex shrink-0 gap-2xl p-3xl shadow-[inset_0_1px_0_var(--color-border-secondary)] forced-colors:border-t",
+        "flex shrink-0 gap-2xl p-3xl shadow-[inset_0_1px_0_var(--color-border-secondary)] forced-colors:border-t print:break-inside-avoid",
         // Chữ nút dài không vừa một hàng: xếp hai hàng, nút chính (đặt cuối) nằm trên; có phần trái thì phần trái ở hàng trên.
         "flex-wrap-reverse has-data-[slot=drawer-footer-leading]:flex-wrap",
         layout === "stretch" ? "*:flex-1" : "justify-end",

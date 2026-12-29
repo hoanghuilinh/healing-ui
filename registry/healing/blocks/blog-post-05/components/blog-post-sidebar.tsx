@@ -162,7 +162,7 @@ function ArticleImage({
       <div
         aria-hidden="true"
         className={cn(
-          "w-full rounded-xl bg-tertiary tablet:h-auto",
+          "w-full rounded-xl bg-tertiary tablet:h-auto desktop:print:max-h-[560px]",
           ratio === "landscape" && "h-[240px] tablet:aspect-[3/2]",
           ratio === "portrait" && "h-[480px] tablet:aspect-[3/4]",
           ratio === "square" && "h-[360px] tablet:aspect-square"
@@ -513,7 +513,7 @@ export function BlogPostSidebar({
         <div className="flex flex-col gap-5xl">
           <div
             aria-hidden="true"
-            className="h-[253px] w-full bg-tertiary tablet:h-[653px]"
+            className="h-[253px] w-full bg-tertiary tablet:h-[653px] desktop:print:h-[560px]"
           />
           <div className="flex flex-wrap items-start justify-between gap-x-4xl gap-y-5xl">
             <div className="flex gap-7xl">

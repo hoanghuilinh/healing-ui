@@ -159,7 +159,10 @@ export function PricingSection({
 }: PricingSectionProps) {
   return (
     <section
-      className={cn("bg-primary py-8xl tablet:py-10xl", className)}
+      className={cn(
+        "bg-primary py-8xl tablet:py-10xl desktop:print:py-7xl",
+        className
+      )}
       {...props}
     >
       <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-7xl px-2xl tablet:gap-8xl tablet:px-3xl">

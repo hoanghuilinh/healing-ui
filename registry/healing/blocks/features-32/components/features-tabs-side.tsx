@@ -125,7 +125,7 @@ export function FeaturesTabsSide({
   return (
     <section
       className={cn(
-        "overflow-hidden bg-primary py-8xl tablet:py-10xl",
+        "overflow-hidden bg-primary py-8xl tablet:py-10xl desktop:print:py-7xl",
         className
       )}
       {...props}

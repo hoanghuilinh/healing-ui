@@ -136,7 +136,7 @@ function ArticleImage({
       <div
         aria-hidden="true"
         className={cn(
-          "w-full rounded-xl bg-tertiary tablet:h-auto",
+          "w-full rounded-xl bg-tertiary tablet:h-auto desktop:print:max-h-[560px]",
           ratio === "landscape" && "h-[240px] tablet:aspect-[3/2]",
           ratio === "portrait" && "h-[480px] tablet:aspect-[3/4]",
           ratio === "square" && "h-[360px] tablet:aspect-square"
@@ -482,7 +482,7 @@ export function BlogPostStickyImage({
         </header>
         <div
           aria-hidden="true"
-          className="h-[240px] bg-tertiary desktop:sticky desktop:top-8xl desktop:col-start-1 desktop:row-span-2 desktop:row-start-1 desktop:h-[640px] desktop:self-start"
+          className="h-[240px] bg-tertiary desktop:sticky desktop:top-8xl desktop:col-start-1 desktop:row-span-2 desktop:row-start-1 desktop:h-[640px] desktop:self-start desktop:print:h-[560px]"
         />
         <div className="flex max-w-[672px] min-w-0 flex-col desktop:col-start-2">
           {children}

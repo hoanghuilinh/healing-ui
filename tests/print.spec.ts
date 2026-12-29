@@ -3,7 +3,12 @@ import { expect, test, type Locator, type Page } from "@playwright/test"
 import { ready } from "./hydrated"
 import { eachPopup, POPUP_PAGES } from "./open-popups"
 import { settled } from "./settled"
-import { lostInFirefox, spillsInFirefox, stuckOnPaper } from "./stuck-on-paper"
+import {
+  lostInFirefox,
+  spillsInFirefox,
+  stuckOnPaper,
+  tornOnPaper,
+} from "./stuck-on-paper"
 
 // In trang ra giấy, lưu thành PDF: trình duyệt dàn lại trang theo bề rộng tờ giấy, ResizeObserver và sự kiện đổi cỡ đứng yên. Chrome có báo
 // media query đổi, useMediaQuery của thư viện bỏ qua lần báo đó (nhóm "in xong" ở cuối tệp in thật để canh việc này).
@@ -11,6 +16,7 @@ import { lostInFirefox, spillsInFirefox, stuckOnPaper } from "./stuck-on-paper"
 
 /** A4 dọc, lề 10 mm. */
 const PAPER = { width: 718, height: 1047 }
+const LANDSCAPE = { width: 1047, height: 718 }
 
 type Paper = Window & { onPaper?: boolean }
 
@@ -303,9 +309,130 @@ test("in: đầu bảng lặp lại ở tờ sau còn đủ tên cột", async (
   expect(box.y, "mũi tên cùng dòng với tên cột").toBeLessThan(line)
 })
 
+// Khung nhiều cột chia nội dung bằng đúng bộ máy chia tờ giấy của trình duyệt, mà đo được từng phần nằm ở đâu: mỗi cột là một tờ.
+test(
+  "in: hàng tên cột của bảng không đứng một mình ở cuối tờ giấy",
+  { tag: "@chromium" },
+  async ({ page }) => {
+    await open(page, "/docs/components/table")
+    await print(page, LANDSCAPE)
+    const tables = await page.evaluate(() => {
+      const HEIGHT = 600
+      const inUse = [
+        ...document.querySelectorAll<HTMLTableElement>("main table"),
+      ].filter((table) => table.tHead?.checkVisibility() && table.tBodies[0])
+      return inUse.map((table) => {
+        const { parentElement: home, nextSibling: next } = table
+        const width = Math.ceil(table.getBoundingClientRect().width)
+        const sheets = document.createElement("div")
+        const above = document.createElement("div")
+        sheets.style.cssText = `position: absolute; inset: 0 auto auto 0; width: ${3 * width}px; height: ${HEIGHT}px; columns: 3; column-gap: 0; column-fill: auto`
+        document.body.append(sheets)
+        sheets.append(above, table)
+        const sheet = (row: HTMLTableRowElement) => {
+          const text = document.createRange()
+          text.selectNodeContents(row.cells[0])
+          return Math.floor(text.getClientRects()[0].left / width) + 1
+        }
+        const head = new Set<number>()
+        let alone = 0
+        for (let top = HEIGHT - 160; top < HEIGHT; top += 4) {
+          above.style.height = `${top}px`
+          const own = sheet(table.tHead!.rows[0])
+          head.add(own)
+          if (own !== sheet(table.tBodies[0].rows[0])) alone++
+        }
+        home!.insertBefore(table, next)
+        sheets.remove()
+        return {
+          name: table.caption?.textContent ?? "không có caption",
+          alone,
+          sheets: [...head],
+        }
+      })
+    })
+    expect(tables.length).toBeGreaterThan(5)
+    for (const { name, alone, sheets } of tables) {
+      expect(sheets, `${name}: có lúc ở tờ đầu, có lúc sang tờ sau`).toEqual([
+        1, 2,
+      ])
+      expect(alone, `${name}: số vị trí tên cột đứng một mình`).toBe(0)
+    }
+  }
+)
+
 for (const [name, size] of [
   ["dọc", PAPER],
-  ["ngang", { width: 1047, height: 718 }],
+  ["ngang", LANDSCAPE],
+] as const)
+  test(
+    `in: bảng so sánh gói: hàng không bị chia đôi, tên nhóm đi cùng hàng đầu: giấy ${name}`,
+    { tag: "@chromium" },
+    async ({ page }) => {
+      for (const block of ["pricing-03", "pricing-20"]) {
+        await open(page, `/view/${block}`)
+        await print(page, size)
+        const seen = await page.evaluate(({ width, height }) => {
+          const sheets = document.createElement("div")
+          const above = document.createElement("div")
+          sheets.style.cssText = `position: absolute; inset: 0 auto auto 0; width: ${9 * width}px; height: ${height}px; columns: 9; column-gap: 0; column-fill: auto`
+          document.body.append(sheets)
+          sheets.append(above, document.getElementById("block")!)
+          const sheet = (el: Element) =>
+            Math.floor((el.getClientRects()[0].left + 1) / width) + 1
+          const tables = [...document.querySelectorAll("table")].filter(
+            (table) => table.checkVisibility()
+          )
+          const rows = tables.flatMap((table) =>
+            [...table.rows].filter((row) => row.parentElement !== table.tHead)
+          )
+          const groups = rows.filter((row) =>
+            row.querySelector("[scope=rowgroup]")
+          )
+          const cut = new Set<string>()
+          const parted = new Set<string>()
+          const nameless = new Set<number>()
+          const last = new Set<number>()
+          for (let top = 0; top < height; top += 53) {
+            above.style.height = `${top}px`
+            last.add(sheet(rows.at(-1)!))
+            for (const row of rows)
+              if (row.getClientRects().length > 1)
+                cut.add(row.cells[0].innerText.trim())
+            for (const table of tables)
+              if (
+                table.tHead &&
+                table.tHead.getClientRects().length !==
+                  new Set(rows.map(sheet)).size
+              )
+                nameless.add(top)
+            for (const group of groups)
+              if (sheet(group) !== sheet(group.nextElementSibling!))
+                parted.add(group.innerText.trim())
+          }
+          return {
+            rows: rows.length,
+            groups: groups.length,
+            moved: last.size,
+            cut: [...cut],
+            parted: [...parted],
+            nameless: [...nameless],
+          }
+        }, size)
+        expect(seen.rows, block).toBeGreaterThan(20)
+        expect(seen.groups, block).toBeGreaterThan(1)
+        expect(seen.moved, `${block}: hàng cuối có lúc sang tờ khác`).toBe(2)
+        expect(seen.cut, `${block}: hàng bị chia đôi`).toEqual([])
+        expect(seen.parted, `${block}: tên nhóm rời hàng đầu`).toEqual([])
+        // Bảng nhiều cột (giấy ngang): tên gói lặp lại ở mỗi tờ. Hàng này cao quá một phần tư tờ thì Chrome không lặp.
+        expect(seen.nameless, `${block}: có tờ thiếu tên gói`).toEqual([])
+      }
+    }
+  )
+
+for (const [name, size] of [
+  ["dọc", PAPER],
+  ["ngang", LANDSCAPE],
 ] as const)
   test(`in: dashboard trên giấy ${name} chỉ còn tiêu đề và nội dung, rộng hết tờ giấy`, async ({
     page,
@@ -1253,6 +1380,110 @@ test("in: lịch tháng: hàng đầu đi cùng lưới ngày, không tuần nà
   expect(await breaks("tbody td")).toEqual(["avoid auto"])
 })
 
+for (const view of ["week", "day"])
+  test(`in: lưới giờ của lịch xếp thành hàng flex, cột vẫn thẳng với tên ngày: ${view}`, async ({
+    page,
+  }) => {
+    await open(page, "/docs/components/event-calendar")
+    await print(page, LANDSCAPE)
+    const calendar = page
+      .locator(`[data-slot=event-calendar][data-view=${view}]`)
+      .first()
+    const found = await calendar.evaluate((root) => {
+      const hours = root.querySelector("[role=region] > div")!
+      const lefts = (row: Element) =>
+        [...row.children]
+          .filter(
+            (el) =>
+              el.checkVisibility() &&
+              getComputedStyle(el).position !== "absolute"
+          )
+          .map((el) => el.getBoundingClientRect())
+          .map((box) => [box.left, box.right])
+      // Hàng cả ngày luôn có đủ cột giờ và các cột ngày; ở lịch ngày, hàng tên ngày không in.
+      const days = [
+        ...root.querySelectorAll("[data-slot=event-calendar-time-grid] *"),
+      ].find(
+        (el) =>
+          el !== hours &&
+          getComputedStyle(el).display === "grid" &&
+          el.checkVisibility() &&
+          !hours.contains(el)
+      )!
+      const [a, b] = [lefts(hours), lefts(days)]
+      return {
+        display: getComputedStyle(hours).display,
+        columns: [a.length, b.length],
+        apart: Math.max(
+          ...a.flatMap((edges, i) =>
+            edges.map((x, side) => Math.abs(x - (b[i]?.[side] ?? Infinity)))
+          )
+        ),
+      }
+    })
+    // Firefox đẩy cả lưới một hàng sang tờ sau khi phần còn lại của tờ không đủ: khung đóng chỉ còn in ra khoảng trống.
+    expect(found.display).toBe("flex")
+    const count = view === "week" ? 8 : 2
+    expect(found.columns).toEqual([count, count])
+    expect(found.apart).toBeLessThan(1.5)
+  })
+
+test("in: khung ảnh có chữ của block nằm trọn trong một tờ giấy ngang", async ({
+  page,
+}) => {
+  test.slow()
+  for (const [name, part] of [
+    ["testimonial-07", "div.bg-primary-solid"],
+    ["testimonial-08", "div.bg-primary-solid"],
+    ["cta-20", "[data-slot=quote-image]"],
+    ["cta-21", "[data-slot=quote-image]"],
+    ["cta-22", "[data-slot=quote-image]"],
+    ["cta-23", "[data-slot=quote-image]"],
+    ["content-07", "figure"],
+  ] as const) {
+    await open(page, `/view/${name}`)
+    await print(page, LANDSCAPE)
+    const box = page.locator(`#block ${part}`).first()
+    expect.soft((await box.boundingBox())!.height, name).toBeCloseTo(560, 0)
+    await expect.soft(box, name).toHaveCSS("break-inside", "avoid")
+  }
+})
+
+test("in: lề dưới của block không thành tờ trắng trên giấy ngang", async ({
+  page,
+}) => {
+  test.slow()
+  // Lề dưới không vừa phần còn lại của tờ thì sang cả tờ sau. Các block này bớt lề thì vừa một tờ.
+  for (const name of [
+    "content-01",
+    "cta-08",
+    "cta-12",
+    "cta-17",
+    "cta-21",
+    "cta-23",
+    "log-in-09",
+    "log-in-13",
+    "log-in-14",
+    "newsletter-06",
+    "newsletter-10",
+    "pricing-04",
+    "pricing-08",
+    "sign-up-07",
+    "sign-up-12",
+    "sign-up-14",
+    "sign-up-15",
+    "sign-up-16",
+    "testimonial-08",
+    "testimonial-09",
+  ]) {
+    await open(page, `/view/${name}`)
+    await print(page, LANDSCAPE)
+    expect
+      .soft((await page.locator("#block").boundingBox())!.height, name)
+      .toBeLessThanOrEqual(LANDSCAPE.height)
+  }
+})
+
 test("in: hình máy vẽ bằng thẻ div là một khối liền, không bị chia đôi", async ({
   page,
 }) => {
@@ -1290,7 +1521,51 @@ test("in: thẻ nằm trọn trong một tờ, thẻ chứa bảng thì chia đ�
   expect(await values()).toEqual(["auto"])
 })
 
-const LANDSCAPE = { width: 1047, height: 718 }
+for (const [name, size, pages] of [
+  [
+    "component nhỏ",
+    PAPER,
+    "/docs/components/badge /docs/components/badge-group /docs/components/bar-list /docs/components/count-badge /docs/components/icon-button-group /docs/components/inline-field /docs/components/kbd /docs/components/progress /docs/components/search-bar /docs/components/segmented-control /docs/components/switch /docs/components/time-slot",
+  ],
+  [
+    "chỗ đặt ảnh, logo của block",
+    PAPER,
+    "blog-05 blog-post-05 careers-04 contact-15 cta-16 email-template-03 email-template-05 faq-08 hero-01 log-in-05 metrics-08 sign-up-17 testimonial-04",
+  ],
+  [
+    "chỗ đặt ảnh, logo của block trên giấy ngang",
+    LANDSCAPE,
+    "blog-16 blog-post-10 email-template-05 log-in-07 sign-up-18",
+  ],
+] as const)
+  test(
+    `in: hộp nhỏ không bị xé đôi ở mép tờ: ${name}`,
+    { tag: "@chromium" },
+    async ({ page }) => {
+      test.slow()
+      const found: string[] = []
+      for (const item of pages.split(" ")) {
+        const path = item.startsWith("/") ? item : `/view/${item}`
+        await open(page, path)
+        await print(page, size)
+        // Trang docs giữ cả ví dụ trong một tờ: gỡ ra để thử đúng component, như khi nó đứng trong trang của người dùng.
+        await page.addStyleTag({
+          content:
+            "main section > :not([data-slot], pre) { break-inside: auto !important }",
+        })
+        const { boxes, torn } = await tornOnPaper(
+          page,
+          size,
+          path.startsWith("/docs")
+            ? { tallest: 60, within: "[data-slot]" }
+            : { tallest: 400 }
+        )
+        expect(boxes, path).toBeGreaterThan(3)
+        for (const box of torn) found.push(`${path}: ${box}`)
+      }
+      expect(found).toEqual([])
+    }
+  )
 
 // Dòng chữ rơi trúng mép tờ thì sang tờ sau, khung phải cao thêm. Khung không cao thêm được thì phần đứng sau đè lên dòng cuối.
 for (const [name, size, pages] of [

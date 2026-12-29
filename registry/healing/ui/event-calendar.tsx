@@ -772,13 +772,14 @@ function EventCalendar({
                 aria-label={labels.timeGrid}
                 className="relative print-frame-body min-h-0 flex-1 [scrollbar-gutter:stable] overflow-y-auto outline-none"
               >
+                {/* print:flex: Firefox đẩy cả lưới một hàng sang tờ sau khi phần còn lại của tờ không đủ, hàng flex thì chia được. */}
                 <div
-                  className="relative grid pt-md"
+                  className="relative grid pt-md print:flex"
                   style={{ gridTemplateColumns: columns }}
                 >
                   <div
                     aria-hidden
-                    className="border-e border-secondary bg-secondary"
+                    className="border-e border-secondary bg-secondary print:w-(--ec-label) print:shrink-0"
                   >
                     {HOURS.map((h) => (
                       <div
@@ -806,6 +807,8 @@ function EventCalendar({
                         "relative bg-[repeating-linear-gradient(to_bottom,transparent_0,transparent_47px,var(--color-border-secondary)_47px,var(--color-border-secondary)_48px)]",
                         // Tương phản cao bỏ gradient: giữ lại đường giờ, còn sự kiện bên trong vẫn đổi màu như thường.
                         "forced-color-adjust-none *:forced-color-adjust-auto",
+                        // Ngày không có sự kiện là ô trống, tokens giữ ô trống nguyên khối: cột cao 24 giờ thì phải chia được.
+                        "print:min-w-0 print:flex-1 print:break-inside-auto",
                         columnEdge(i),
                         shownIn(g.wide, g.narrow)
                       )}
@@ -859,7 +862,7 @@ function EventCalendar({
             <aside
               aria-label={labels.details}
               className={cn(
-                "print-frame-body flex w-82 shrink-0 flex-col gap-2xl overflow-y-auto px-2xl py-xl shadow-[inset_1px_0_0_var(--color-border-secondary)] rtl:shadow-[inset_-1px_0_0_var(--color-border-secondary)] forced-colors:border-s",
+                "print-frame-body flex w-82 shrink-0 flex-col gap-2xl overflow-y-auto px-2xl py-xl shadow-[inset_1px_0_0_var(--color-border-secondary)] rtl:shadow-[inset_-1px_0_0_var(--color-border-secondary)] print:overflow-clip forced-colors:border-s",
                 NARROW_HIDDEN
               )}
             >
@@ -1050,7 +1053,7 @@ function EventCalendar({
           {/* shrink-0: khung thấp hơn lưới ngày thì cả vùng cuộn, lưới không bị ép lại để danh sách bên dưới đè lên. */}
           <table
             aria-labelledby={blank ? undefined : titleId}
-            className="grid shrink-0 grow grid-cols-7 desktop:@[640px]/calendar:auto-rows-[minmax(--spacing(39),1fr)] desktop:@[640px]/calendar:grid-rows-[auto] print:break-inside-avoid"
+            className="grid shrink-0 grow grid-cols-7 desktop:@[640px]/calendar:auto-rows-[minmax(--spacing(39),1fr)] desktop:@[640px]/calendar:grid-rows-[auto] print:break-inside-avoid desktop:@[640px]/calendar:print:break-inside-auto"
           >
             <thead className="contents">
               <tr className="contents">

@@ -359,7 +359,7 @@ function DialogFooter({
       data-orientation={orientation}
       data-variant={variant}
       className={cn(
-        "flex shrink-0 gap-xl",
+        "flex shrink-0 gap-xl print:break-inside-avoid",
         mobile
           ? [
               "w-full p-2xl pb-[max(var(--spacing-2xl),env(safe-area-inset-bottom))]",

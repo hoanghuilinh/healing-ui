@@ -309,7 +309,7 @@ function MessageActions({
         toolbarKeys(event)
       }}
       className={cn(
-        "flex items-center gap-sm rounded-md bg-primary-alt px-md py-sm shadow-xl forced-edge pointer-coarse:gap-xl",
+        "flex items-center gap-sm rounded-md bg-primary-alt px-md py-sm shadow-xl forced-edge print:break-inside-avoid pointer-coarse:gap-xl",
         className
       )}
       {...props}

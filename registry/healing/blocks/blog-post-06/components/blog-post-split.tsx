@@ -193,7 +193,7 @@ function ArticleImage({
       <div
         aria-hidden="true"
         className={cn(
-          "w-full rounded-xl bg-tertiary tablet:h-auto",
+          "w-full rounded-xl bg-tertiary tablet:h-auto desktop:print:max-h-[560px]",
           ratio === "landscape" && "h-[240px] tablet:aspect-[3/2]",
           ratio === "portrait" && "h-[480px] tablet:aspect-[3/4]",
           ratio === "square" && "h-[360px] tablet:aspect-square"
@@ -527,7 +527,7 @@ export function BlogPostSplit({
         </div>
         <div
           aria-hidden="true"
-          className="h-[240px] bg-tertiary desktop:h-[720px]"
+          className="h-[240px] bg-tertiary desktop:h-[720px] desktop:print:h-[560px]"
         />
       </header>
       <div className="mx-auto w-full max-w-[1280px] px-2xl pb-8xl tablet:px-3xl tablet:pb-10xl desktop:pt-10xl">

@@ -195,7 +195,7 @@ const FEATURED = {
 
 function FeaturedArticle({ post }: { post: typeof FEATURED }) {
   return (
-    <article className="group/post relative hidden aspect-[1240/734] rounded-2xl bg-overlay tablet:block">
+    <article className="group/post relative hidden aspect-[1240/734] rounded-2xl bg-overlay tablet:block print:break-inside-avoid">
       {/* Lớp phủ trùm cả thẻ: link kéo dài (after) và viền focus ôm trọn thẻ, không chỉ phần chữ. */}
       <div className="absolute inset-0 flex flex-col justify-end">
         <div data-theme="dark" className="rounded-b-2xl bg-(image:--gradient-overlay-scrim) pt-12xl">

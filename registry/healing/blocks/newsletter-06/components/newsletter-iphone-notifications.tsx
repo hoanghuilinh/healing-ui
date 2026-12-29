@@ -45,7 +45,7 @@ export function NewsletterIphoneNotifications({
     <section
       data-slot="newsletter-iphone-notifications"
       className={cn(
-        "overflow-hidden bg-primary pt-8xl desktop:py-10xl",
+        "overflow-hidden bg-primary pt-8xl desktop:py-10xl desktop:print:py-7xl",
         className
       )}
       {...props}

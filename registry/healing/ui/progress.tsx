@@ -82,7 +82,7 @@ function Progress({
       value={v}
       getAriaValueText={() => percent}
       aria-labelledby={label ? labelId : undefined}
-      className={cn(shape === "bar" ? "w-full" : "w-fit", className)}
+      className={cn("print:break-inside-avoid", shape === "bar" ? "w-full" : "w-fit", className)}
       {...props}
     >
       {shape === "bar" ? (

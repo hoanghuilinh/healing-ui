@@ -140,7 +140,7 @@ const initials = (name: string) =>
 // Badge group pill-color brand dựng tĩnh (Badge group là nút, không lồng trong thẻ có link).
 function ReadTimeBadge({ label }: { label: string }) {
   return (
-    <p className="inline-flex h-7 w-fit max-w-full items-center gap-md rounded-full bg-utility-brand-50 py-xs pe-xl ps-xs text-xs font-medium whitespace-nowrap text-utility-brand-700 inset-ring inset-ring-utility-brand-200">
+    <p className="inline-flex h-7 w-fit max-w-full items-center gap-md rounded-full bg-utility-brand-50 py-xs pe-xl ps-xs text-xs font-medium whitespace-nowrap text-utility-brand-700 inset-ring inset-ring-utility-brand-200 print:break-inside-avoid">
       <Badge type="outline-pill" size="sm" color="brand" className="min-w-0 shrink">
         {label}
       </Badge>

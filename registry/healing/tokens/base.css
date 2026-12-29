@@ -110,6 +110,14 @@
     [class*="print:h-auto"]:is([class~="overflow-hidden"], [class~="overflow-auto"], [class~="overflow-y-auto"], [class~="overflow-scroll"], [class~="overflow-y-scroll"]):not([class*="print:overflow-"]) {
       overflow: clip !important;
     }
+    /* Ô trống (chỗ đặt ảnh, gạch trang trí), ô chỉ chứa một hình (logo, icon, ảnh): nằm trọn trong một tờ, như chính thẻ img. Hoạ tiết phủ sau nội dung (absolute) thì chia theo khung chứa nó. */
+    :is(div, span):is(:empty, :has(> :is(img, svg, picture, video):only-child)):not(.absolute) {
+      break-inside: avoid;
+    }
+    /* Bảng có <caption>, kể cả loại chỉ dành cho trình đọc màn hình: Chrome để hàng tên cột đứng một mình ở cuối tờ giấy. */
+    thead + tbody > tr:first-child {
+      break-before: avoid;
+    }
     /*
      * Firefox dàn trang ra giấy một lần rồi thôi, nên container query không kịp có hiệu lực: phần tử đổi display theo khung chứa bị mất khi
      * in (bugzil.la/2003822). Trang rộng hơn tờ giấy 3 px thì Firefox dàn lại lần hai cho vừa giấy và mọi thứ đúng chỗ.

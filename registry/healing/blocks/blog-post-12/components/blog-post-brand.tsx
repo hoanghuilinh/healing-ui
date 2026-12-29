@@ -181,7 +181,7 @@ function ArticleImage({
       <div
         aria-hidden="true"
         className={cn(
-          "w-full rounded-xl bg-tertiary tablet:h-auto",
+          "w-full rounded-xl bg-tertiary tablet:h-auto desktop:print:max-h-[560px]",
           ratio === "landscape" && "h-[240px] tablet:aspect-[3/2]",
           ratio === "portrait" && "h-[480px] tablet:aspect-[3/4]",
           ratio === "square" && "h-[360px] tablet:aspect-square"
@@ -522,7 +522,7 @@ export function BlogPostBrand({
       <div className="mx-auto -mt-8xl w-full max-w-[1280px] px-2xl tablet:-mt-10xl tablet:px-3xl">
         <div
           aria-hidden="true"
-          className="h-[253px] w-full bg-tertiary tablet:h-[653px]"
+          className="h-[253px] w-full bg-tertiary tablet:h-[653px] desktop:print:h-[560px]"
         />
       </div>
       <div className="mx-auto w-full max-w-[1280px] px-2xl py-8xl tablet:px-3xl tablet:py-10xl">

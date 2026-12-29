@@ -190,6 +190,7 @@ function PlanActions({ plan, sales = true }: { plan: Plan; sales?: boolean }) {
 
 const RULE = "shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b"
 
+// thead chỉ có tên gói: khi in, trình duyệt lặp lại hàng này ở mỗi tờ. Thêm cả giá và nút thì quá cao, Chrome thôi lặp.
 function DesktopTable({ plans, groups, billing }: { plans: Plan[]; groups: FeatureGroup[]; billing: Billing }) {
   return (
     <table className="hidden w-full table-fixed border-collapse desktop:table">
@@ -210,7 +211,9 @@ function DesktopTable({ plans, groups, billing }: { plans: Plan[]; groups: Featu
             </th>
           ))}
         </tr>
-        <tr>
+      </thead>
+      <tbody>
+        <tr className="print:break-inside-avoid">
           <td className="p-0" />
           {plans.map((plan) => (
             <td key={plan.id} className="px-4xl pt-5xl pb-7xl align-top">
@@ -221,16 +224,16 @@ function DesktopTable({ plans, groups, billing }: { plans: Plan[]; groups: Featu
             </td>
           ))}
         </tr>
-      </thead>
+      </tbody>
       {groups.map((group, gi) => (
         <tbody key={group.title} className={cn("[&>tr:last-child>*]:shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:[&>tr:last-child>*]:border-b")}>
-          <tr>
+          <tr className="print:break-inside-avoid print:break-after-avoid">
             <th scope="rowgroup" colSpan={plans.length + 1} className={cn("h-10 px-4xl pb-2xl text-start align-bottom", gi > 0 && "h-20 pt-6xl")}>
               <GroupTitle>{group.title}</GroupTitle>
             </th>
           </tr>
           {group.features.map((f, i) => (
-            <tr key={f.label} className={cn(i % 2 === 0 && "bg-secondary")}>
+            <tr key={f.label} className={cn("print:break-inside-avoid", i % 2 === 0 && "bg-secondary")}>
               <th scope="row" className="h-16 px-4xl text-start text-sm font-medium text-primary">
                 <FeatureName feature={f} />
               </th>
@@ -244,7 +247,7 @@ function DesktopTable({ plans, groups, billing }: { plans: Plan[]; groups: Featu
         </tbody>
       ))}
       <tfoot className="print:table-row-group">
-        <tr>
+        <tr className="print:break-inside-avoid">
           <td className="p-0" />
           {plans.map((plan) => (
             <td key={plan.id} className="px-4xl pt-6xl pb-5xl align-top">
@@ -262,7 +265,7 @@ function MobilePlans({ plans, groups, billing }: { plans: Plan[]; groups: Featur
     <div className="flex flex-col desktop:hidden">
       {plans.map((plan, pi) => (
         <div key={plan.id} className="-mx-2xl flex flex-col gap-5xl pb-8xl tablet:-mx-3xl">
-          <div className="flex flex-col gap-2xl px-2xl tablet:px-3xl">
+          <div className="flex flex-col gap-2xl px-2xl tablet:px-3xl print:break-inside-avoid print:break-after-avoid">
             <div className="flex items-center gap-md">
               <h3 className="text-xl font-semibold text-primary">{plan.name}</h3>
               {plan.badge ? (
@@ -280,13 +283,13 @@ function MobilePlans({ plans, groups, billing }: { plans: Plan[]; groups: Featur
             <caption className="sr-only">{plan.name} features</caption>
             {groups.map((group, gi) => (
               <tbody key={group.title}>
-                <tr>
+                <tr className="print:break-inside-avoid print:break-after-avoid">
                   <th scope="rowgroup" colSpan={2} className={cn("h-10 px-2xl pb-2xl text-start align-bottom tablet:px-3xl", gi > 0 && "h-[72px] pt-5xl")}>
                     <GroupTitle>{group.title}</GroupTitle>
                   </th>
                 </tr>
                 {group.features.map((f, i) => (
-                  <tr key={f.label} className={cn(i % 2 === 0 && "bg-secondary")}>
+                  <tr key={f.label} className={cn("print:break-inside-avoid", i % 2 === 0 && "bg-secondary")}>
                     <th scope="row" className="h-14 ps-2xl text-start text-sm font-medium text-primary tablet:ps-3xl">
                       <FeatureName feature={f} />
                     </th>
@@ -298,7 +301,7 @@ function MobilePlans({ plans, groups, billing }: { plans: Plan[]; groups: Featur
               </tbody>
             ))}
           </table>
-          <div className="px-2xl tablet:px-3xl">
+          <div className="px-2xl tablet:px-3xl print:break-before-avoid print:break-inside-avoid">
             <PlanActions plan={plan} />
           </div>
         </div>

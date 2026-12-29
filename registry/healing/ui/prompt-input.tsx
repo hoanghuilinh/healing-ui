@@ -161,7 +161,7 @@ function PromptInput({
           data-slot="prompt-input-field"
           aria-disabled={disabled || undefined}
           className={cn(
-            "flex gap-md transition-[box-shadow] duration-100 motion-reduce:transition-none",
+            "flex gap-md transition-[box-shadow] duration-100 motion-reduce:transition-none print:break-inside-avoid",
             FIELD[layout][size],
             VARIANT[variant],
             disabled && "pointer-events-none opacity-50",

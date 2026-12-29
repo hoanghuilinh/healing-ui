@@ -645,7 +645,7 @@ export function HeroCardMockup({
           ? "desktop:pt-10xl desktop:pb-0"
           : config.layout === "split"
             ? "desktop:pt-8xl desktop:pb-10xl"
-            : "desktop:py-10xl",
+            : "desktop:py-10xl desktop:print:py-7xl",
         className
       )}
       {...props}

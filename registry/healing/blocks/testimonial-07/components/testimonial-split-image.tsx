@@ -167,7 +167,7 @@ export function TestimonialSplitImage({
         </div>
       </div>
       <div className="px-2xl tablet:px-3xl desktop:flex-1 desktop:px-0">
-        <div className="relative h-[560px] overflow-hidden bg-primary-solid desktop:h-[720px] print:break-inside-avoid">
+        <div className="relative h-[560px] overflow-hidden bg-primary-solid desktop:h-[720px] print:break-inside-avoid desktop:print:h-[560px]">
           <Stack
             className="absolute inset-x-0 bottom-0"
             items={testimonials}

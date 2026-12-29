@@ -51,5 +51,6 @@ Bản điện thoại xếp lưới ngày rồi tới danh sách sự kiện c�
 - Khung là `print:overflow-clip` thay cho `overflow-hidden`: khung `flex` có `overflow: hidden` dài hơn một tờ bị Firefox cắt ngang dòng chữ. Góc bo giữ nguyên.
 - Dạng danh sách: mỗi ngày là một hàng `flex` (cột ngày 160), sự kiện không bị chia đôi. Trên màn hình vẫn là lưới chung cột ngày.
 - Khung có chiều cao cố định thì in đúng khoảng giờ đang thấy, nguyên một khối, cả trên giấy ngang. Thêm `print:h-auto` cho khung cha để in cả ngày.
-- Lịch tháng đi cùng tiêu đề của nó, một tuần không bị chia đôi giữa hai tờ.
+- Lưới giờ (tuần, ngày) là hàng `flex` trên giấy thay cho lưới một hàng: Firefox đẩy cả hàng lưới sang tờ sau, khung thì đứng yên, nên trên giấy ngang chỉ còn chưa đầy hai giờ. Cột ngày vẫn thẳng với tên ngày (test đo ở cả hai dạng). Cột bên của lịch ngày là `print:overflow-clip`.
+- Lịch tháng đi cùng tiêu đề của nó, một tuần không bị chia đôi giữa hai tờ. Trên giấy ngang lưới tháng chia được giữa hai tuần, vì cả tháng cao hơn tờ giấy.
 - Khung không có chiều cao cố định (dạng danh sách, tháng) thì tự mở, chia được sang nhiều tờ: ngay trước khi in, lịch ghi `data-print-fit="true"` nếu không giấu gì.

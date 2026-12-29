@@ -128,7 +128,10 @@ export function TestimonialImagePanel({
       data-slot="testimonial-image-panel"
       aria-roledescription="carousel"
       aria-label={props["aria-label"] ?? "Testimonials"}
-      className={cn("bg-primary py-8xl tablet:py-10xl", className)}
+      className={cn(
+        "bg-primary py-8xl tablet:py-10xl desktop:print:py-7xl",
+        className
+      )}
       {...props}
     >
       <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-7xl px-2xl tablet:px-3xl desktop:flex-row desktop:items-center desktop:gap-8xl">
@@ -167,7 +170,7 @@ export function TestimonialImagePanel({
             <Arrows onPrev={() => step(-1)} onNext={() => step(1)} />
           </div>
         </div>
-        <div className="relative h-[560px] overflow-hidden bg-primary-solid desktop:h-[720px] desktop:flex-1 print:break-inside-avoid">
+        <div className="relative h-[560px] overflow-hidden bg-primary-solid desktop:h-[720px] desktop:flex-1 print:break-inside-avoid desktop:print:h-[560px]">
           <Stack
             className="absolute inset-x-0 bottom-0"
             items={testimonials}

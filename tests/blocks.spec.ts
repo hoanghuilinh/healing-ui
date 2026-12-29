@@ -5062,6 +5062,45 @@ test("block sign-up-13 đến 16: cột form đúng Figma, carousel trích dẫn
   await expect(page.getByText("Candice Wu")).toBeVisible()
 })
 
+test("block sign-up-16: mũi tên vẽ tay chỉ vào Log in ở mọi cỡ cửa sổ, không đè lên chữ nào", async ({
+  page,
+}) => {
+  await page.goto("/view/sign-up-16")
+  await ready(page)
+  for (const [width, height] of [
+    [1440, 960],
+    [1440, 789],
+    [1366, 620],
+    [1280, 720],
+    [1024, 700],
+  ]) {
+    await page.setViewportSize({ width, height })
+    const at = await page.evaluate(() => {
+      const box = (el: Element) => el.getBoundingClientRect()
+      const named = (selector: string, text: string) =>
+        [...document.querySelectorAll(selector)].find((el) => el.textContent!.trim() === text)!
+      // Hàng ngang của chữ bên phải: chữ bắt đầu ở đâu thì nét vẽ phải dừng trước đó.
+      const drawn = box(document.querySelector('path[fill="var(--color-fg-brand-primary)"]')!)
+      const head = box(document.querySelector('path[fill="var(--color-fg-brand-primary)"]')!.closest("svg")!)
+      const link = box(named("a", "Log in"))
+      return {
+        across: head.left - link.right,
+        down: head.top + head.height * 0.04 - (link.top + link.bottom) / 2,
+        underButton: head.top - box(named("button", "Sign up with GitHub")).bottom,
+        aboveFooter: box(named("a", "help@company.com")).top - drawn.bottom,
+        beforeText: box(named("p", "Start turning your ideas into reality.")).left - drawn.right,
+      }
+    })
+    const size = `${width} x ${height}`
+    expect(at.across, size).toBeGreaterThan(20)
+    expect(at.across, size).toBeLessThan(50)
+    expect(Math.abs(at.down), size).toBeLessThan(20)
+    expect(at.underButton, size).toBeGreaterThanOrEqual(0)
+    expect(at.aboveFooter, size).toBeGreaterThanOrEqual(4)
+    expect(at.beforeText, size).toBeGreaterThanOrEqual(12)
+  }
+})
+
 test("block sign-up-17 đến 21: form mật khẩu và Steps đúng Figma, điều kiện 8 ký tự đổi trạng thái", async ({
   page,
 }) => {
@@ -6115,10 +6154,16 @@ test("block pricing-20: bảng so sánh có thanh trượt người dùng, số 
   await page.goto("/view/pricing-20")
   await ready(page)
   const table = page.getByRole("table", { name: "Compare plans" })
-  expect(Math.round((await table.locator("thead").boundingBox())!.height)).toBe(
-    334
-  )
-  await expect(table.getByRole("row")).toHaveCount(1 + 6 + 1 + 8 + 1 + 4 + 1)
+  // Đầu cột gồm hai hàng: tên gói (đứng riêng trong thead để lặp lại ở mỗi tờ khi in) và giá.
+  const names = (await table.locator("thead").boundingBox())!.height
+  const prices = (await table.getByRole("row").nth(1).boundingBox())!.height
+  expect(Math.round(names + prices)).toBe(334)
+  await expect(table.getByRole("columnheader")).toHaveText([
+    "Basic plan",
+    "Business plan",
+    "Enterprise plan",
+  ])
+  await expect(table.getByRole("row")).toHaveCount(2 + 6 + 1 + 8 + 1 + 4 + 1)
   // Tiêu đề nhóm trải cả hàng, các cột gói không còn icon lẻ.
   const groups = table.locator('th[scope="rowgroup"]')
   await expect(groups).toHaveCount(2)

@@ -136,7 +136,7 @@ function ArticleImage({
       <div
         aria-hidden="true"
         className={cn(
-          "w-full rounded-xl bg-tertiary tablet:h-auto",
+          "w-full rounded-xl bg-tertiary tablet:h-auto desktop:print:max-h-[560px]",
           ratio === "landscape" && "h-[240px] tablet:aspect-[3/2]",
           ratio === "portrait" && "h-[480px] tablet:aspect-[3/4]",
           ratio === "square" && "h-[360px] tablet:aspect-square"
@@ -415,7 +415,8 @@ const GALLERY_TAGS: { label: string; color: BadgeColor }[] = [
 const GALLERY = [
   {
     label: "Studio entrance",
-    className: "h-[360px] w-[240px] tablet:h-[720px] tablet:w-[480px]",
+    className:
+      "h-[360px] w-[240px] tablet:h-[720px] tablet:w-[480px] desktop:print:h-[560px]",
   },
   {
     label: "Workshop table",

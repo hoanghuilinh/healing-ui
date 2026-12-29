@@ -26,7 +26,7 @@ const CONTROL = "[data-slot=input-group-control]"
 
 const inputGroupVariants = cva(
   [
-    "group/input-group relative isolate flex w-full min-w-0 items-center rounded-md bg-primary text-primary shadow-xs",
+    "group/input-group relative isolate flex w-full min-w-0 items-center rounded-md bg-primary text-primary shadow-xs print:break-inside-avoid",
     "transition-[box-shadow] duration-100 motion-reduce:transition-none",
     // Viền 1px trên cùng (như Input: inset-ring, focus lên 2px không đổi kích thước).
     "after:pointer-events-none after:absolute after:inset-0 after:z-10 after:rounded-[inherit] after:content-['']",

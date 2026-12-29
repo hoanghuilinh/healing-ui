@@ -23,6 +23,7 @@ import {
 // canh giữa: Featured icon md gray modern, tên Text xl Semibold brand, giá Display lg 48/60, ghi chú Text md; một nút xl
 // (đệm 24 24 40, khe 32). Nhóm tính năng cách 40, nhóm đầu không tiêu đề; tiêu đề nhóm trải cả hàng.
 // Dòng cao 64 xen kẽ nền bg-secondary. Cột gói nổi bật (Business) có viền brand 2, bo 16, bao cả chân (đệm 32 24).
+// thead chỉ có biểu tượng và tên gói: khi in, trình duyệt lặp lại hàng này ở mỗi tờ. Thêm cả giá và nút thì quá cao, Chrome thôi lặp.
 // Dưới desktop: từng gói xếp dọc canh trái (giá Display lg, mobile 36/44), bảng tràn rộng dòng cao 56, nhóm cách 32, mỗi gói cách 64.
 
 type Billing = "monthly" | "annual"
@@ -68,25 +69,28 @@ const TABLE_GROUPS: FeatureGroup[] = GROUPS.map((g, i) =>
   i === 0 ? { ...g, title: "" } : g
 )
 
-function PlanHeading({
+function PlanName({
   plan,
-  billing,
-  nameAs: Name = "span",
+  as: Name = "span",
 }: {
   plan: Plan
-  billing: Billing
-  nameAs?: "span" | "h2"
+  as?: "span" | "h2"
 }) {
   return (
+    <div className="flex flex-col gap-3xl max-desktop:items-start desktop:items-center">
+      <FeaturedIcon size="md" color="gray" type="modern">
+        {plan.icon}
+      </FeaturedIcon>
+      <Name className="text-xl font-semibold text-brand-secondary">
+        {plan.name}
+      </Name>
+    </div>
+  )
+}
+
+function PlanPrice({ plan, billing }: { plan: Plan; billing: Billing }) {
+  return (
     <div className="flex flex-col gap-md">
-      <div className="flex flex-col gap-3xl max-desktop:items-start desktop:items-center">
-        <FeaturedIcon size="md" color="gray" type="modern">
-          {plan.icon}
-        </FeaturedIcon>
-        <Name className="text-xl font-semibold text-brand-secondary">
-          {plan.name}
-        </Name>
-      </div>
       <p className="text-display-lg font-semibold text-primary">
         {plan.price[billing]}/mth
         <span className="sr-only">
@@ -137,20 +141,30 @@ function DesktopTable({
               <th
                 key={plan.id}
                 scope="col"
-                className="px-4xl pt-4xl pb-6xl text-center align-top font-normal"
+                className="px-4xl pt-4xl pb-md text-center align-top font-normal"
               >
-                <div className="flex flex-col gap-5xl">
-                  <PlanHeading plan={plan} billing={billing} />
-                  <GetStarted plan={plan} />
-                </div>
+                <PlanName plan={plan} />
               </th>
             ))}
           </tr>
         </thead>
+        <tbody>
+          <tr className="print:break-inside-avoid">
+            <td className="p-0" />
+            {plans.map((plan) => (
+              <td key={plan.id} className="px-4xl pb-6xl text-center align-top">
+                <div className="flex flex-col gap-5xl">
+                  <PlanPrice plan={plan} billing={billing} />
+                  <GetStarted plan={plan} />
+                </div>
+              </td>
+            ))}
+          </tr>
+        </tbody>
         {groups.map((group, gi) => (
           <tbody key={group.title || gi}>
             {group.title ? (
-              <tr>
+              <tr className="print:break-inside-avoid print:break-after-avoid">
                 <th
                   scope="rowgroup"
                   colSpan={cols}
@@ -161,7 +175,13 @@ function DesktopTable({
               </tr>
             ) : null}
             {group.features.map((f, i) => (
-              <tr key={f.label} className={cn(i % 2 === 0 && "bg-secondary")}>
+              <tr
+                key={f.label}
+                className={cn(
+                  "print:break-inside-avoid",
+                  i % 2 === 0 && "bg-secondary"
+                )}
+              >
                 <th
                   scope="row"
                   className="h-16 px-4xl text-start text-sm font-medium text-primary"
@@ -178,7 +198,7 @@ function DesktopTable({
           </tbody>
         ))}
         <tfoot className="print:table-row-group">
-          <tr>
+          <tr className="print:break-inside-avoid">
             <td className="p-0" />
             {plans.map((plan) => (
               <td key={plan.id} className="px-4xl py-5xl">
@@ -208,8 +228,11 @@ function MobilePlans({
           key={plan.id}
           className="-mx-2xl flex flex-col gap-5xl pb-8xl tablet:-mx-3xl"
         >
-          <div className="flex flex-col gap-5xl px-2xl tablet:px-3xl">
-            <PlanHeading plan={plan} billing={billing} nameAs="h2" />
+          <div className="flex flex-col gap-5xl px-2xl tablet:px-3xl print:break-inside-avoid print:break-after-avoid">
+            <div className="flex flex-col gap-md">
+              <PlanName plan={plan} as="h2" />
+              <PlanPrice plan={plan} billing={billing} />
+            </div>
             <GetStarted plan={plan} />
           </div>
           <table className="w-full border-collapse">
@@ -217,7 +240,7 @@ function MobilePlans({
             {groups.map((group, gi) => (
               <tbody key={group.title || gi}>
                 {group.title ? (
-                  <tr>
+                  <tr className="print:break-inside-avoid print:break-after-avoid">
                     <th
                       scope="rowgroup"
                       colSpan={2}
@@ -230,7 +253,10 @@ function MobilePlans({
                 {group.features.map((f, i) => (
                   <tr
                     key={f.label}
-                    className={cn(i % 2 === 0 && "bg-secondary")}
+                    className={cn(
+                      "print:break-inside-avoid",
+                      i % 2 === 0 && "bg-secondary"
+                    )}
                   >
                     <th
                       scope="row"
@@ -246,7 +272,7 @@ function MobilePlans({
               </tbody>
             ))}
           </table>
-          <div className="px-2xl tablet:px-3xl">
+          <div className="px-2xl tablet:px-3xl print:break-before-avoid print:break-inside-avoid">
             <GetStarted plan={plan} />
           </div>
         </div>

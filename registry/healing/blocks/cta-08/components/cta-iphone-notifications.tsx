@@ -43,7 +43,7 @@ export function CtaIphoneNotifications({
     <section
       data-slot="cta-iphone-notifications"
       className={cn(
-        "overflow-hidden bg-primary pt-8xl desktop:py-10xl",
+        "overflow-hidden bg-primary pt-8xl desktop:py-10xl desktop:print:py-7xl",
         className
       )}
       {...props}

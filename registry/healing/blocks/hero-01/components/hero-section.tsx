@@ -118,7 +118,7 @@ export function HeroSection({
         <div className="px-2xl tablet:px-3xl desktop:px-0">
           <div
             aria-hidden="true"
-            className="h-[280px] w-full bg-tertiary desktop:h-full desktop:min-h-[720px]"
+            className="h-[280px] w-full bg-tertiary desktop:h-full desktop:min-h-[720px] desktop:print:min-h-[560px]"
           />
         </div>
       </div>

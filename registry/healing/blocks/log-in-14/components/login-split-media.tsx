@@ -190,7 +190,7 @@ export function LoginSplitMedia({
     >
       <div
         className={cn(
-          "relative flex min-w-0 flex-1 flex-col items-center px-2xl pt-7xl pb-7xl desktop:flex-none desktop:justify-center desktop:px-3xl desktop:pt-5xl desktop:pb-[128px]",
+          "relative flex min-w-0 flex-1 flex-col items-center px-2xl pt-7xl pb-7xl desktop:flex-none desktop:justify-center desktop:px-3xl desktop:pt-5xl desktop:pb-[128px] desktop:print:pt-0 desktop:print:pb-5xl",
           variant === "carousel" && "desktop:w-1/2",
           variant === "mockup" && "desktop:w-[40%]",
           variant === "mockup-quote" && "desktop:w-[44.4444%]"
@@ -220,7 +220,7 @@ export function LoginSplitMedia({
             <SignUpPrompt />
           </div>
         </div>
-        <p className="absolute start-3xl bottom-5xl hidden text-sm text-tertiary desktop:block">
+        <p className="absolute start-3xl bottom-5xl hidden text-sm text-tertiary desktop:block desktop:print:bottom-0">
           © Healing UI 2077
         </p>
       </div>

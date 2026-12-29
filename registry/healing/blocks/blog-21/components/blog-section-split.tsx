@@ -52,7 +52,7 @@ const POSTS: BlogPost[] = [
 
 function ReadTimeBadge({ post }: { post: BlogPost }) {
   return (
-    <p className="inline-flex h-7 w-fit max-w-full items-center gap-md rounded-full bg-utility-brand-50 py-xs ps-xs pe-xl text-xs font-medium whitespace-nowrap text-utility-brand-700 inset-ring inset-ring-utility-brand-200">
+    <p className="inline-flex h-7 w-fit max-w-full items-center gap-md rounded-full bg-utility-brand-50 py-xs ps-xs pe-xl text-xs font-medium whitespace-nowrap text-utility-brand-700 inset-ring inset-ring-utility-brand-200 print:break-inside-avoid">
       <Badge
         type="outline-pill"
         size="sm"

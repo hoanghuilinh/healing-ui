@@ -53,7 +53,7 @@ export function PricingFeatured({
   ...props
 }: PricingFeaturedProps) {
   return (
-    <section className={cn("bg-primary py-8xl tablet:py-10xl", className)} {...props}>
+    <section className={cn("bg-primary py-8xl tablet:py-10xl desktop:print:py-7xl", className)} {...props}>
       <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-7xl px-2xl tablet:px-3xl desktop:flex-row desktop:gap-8xl">
         <div className="flex flex-col gap-2xl tablet:gap-3xl desktop:min-w-[220px] desktop:flex-1">
           <div className="flex flex-col gap-xl">

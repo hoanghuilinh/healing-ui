@@ -613,7 +613,7 @@ function CardFour({ id }: { id: string }) {
       </div>
       <div
         aria-hidden
-        className="-mx-2xl h-60 bg-tertiary tablet:mx-0 desktop:h-[720px]"
+        className="-mx-2xl h-60 bg-tertiary tablet:mx-0 desktop:h-[720px] desktop:print:h-[560px]"
       />
     </>
   )

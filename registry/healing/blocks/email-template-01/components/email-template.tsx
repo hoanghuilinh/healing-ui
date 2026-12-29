@@ -301,7 +301,7 @@ function Code({ value }: { value: string }) {
         <span
           key={i}
           aria-hidden
-          className="flex size-11.5 items-center justify-center rounded-lg bg-primary text-display-sm font-medium text-primary shadow-xs inset-ring-2 inset-ring-(--color-border-control)"
+          className="flex size-11.5 items-center justify-center rounded-lg bg-primary text-display-sm font-medium text-primary shadow-xs inset-ring-2 inset-ring-(--color-border-control) print:break-inside-avoid"
         >
           {digit}
         </span>

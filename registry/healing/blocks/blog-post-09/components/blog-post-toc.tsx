@@ -155,7 +155,7 @@ function ArticleImage({
       <div
         aria-hidden="true"
         className={cn(
-          "w-full rounded-xl bg-tertiary tablet:h-auto",
+          "w-full rounded-xl bg-tertiary tablet:h-auto desktop:print:max-h-[560px]",
           ratio === "landscape" && "h-[240px] tablet:aspect-[3/2]",
           ratio === "portrait" && "h-[480px] tablet:aspect-[3/4]",
           ratio === "square" && "h-[360px] tablet:aspect-square"
@@ -604,7 +604,7 @@ export function BlogPostToc({
           </div>
           <div
             aria-hidden="true"
-            className="h-[240px] bg-tertiary desktop:h-[640px] desktop:flex-1"
+            className="h-[240px] bg-tertiary desktop:h-[640px] desktop:flex-1 desktop:print:h-[560px]"
           />
         </div>
       </header>

@@ -45,7 +45,7 @@ export function MetricsImageLeft({
       data-theme={theme}
       aria-labelledby={props["aria-label"] ? undefined : headingId}
       className={cn(
-        "py-8xl tablet:py-10xl",
+        "py-8xl tablet:py-10xl desktop:print:py-7xl",
         brand ? "bg-brand-section" : "bg-primary",
         className
       )}

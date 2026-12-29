@@ -68,14 +68,15 @@ export function SignUpSplit({
         className={cn(
           "relative flex min-w-0 flex-1 flex-col items-center px-2xl pt-7xl pb-7xl desktop:flex-none desktop:justify-center desktop:px-3xl",
           // Chừa chỗ cho logo và chân trang đặt nổi: cửa sổ thấp thì trang cuộn, form không chui xuống dưới chúng.
-          !centered && "desktop:py-9xl",
+          !centered &&
+            "desktop:py-9xl desktop:print:pt-7xl desktop:print:pb-5xl",
           narrow ? "desktop:w-[40%]" : "desktop:w-1/2"
         )}
       >
         {!centered ? (
           <a
             href="#home"
-            className="absolute start-5xl top-5xl hidden items-center gap-md rounded-xs outline-none focus-visible:shadow-focus-ring desktop:flex"
+            className="absolute start-5xl top-5xl hidden items-center gap-md rounded-xs outline-none focus-visible:shadow-focus-ring desktop:flex desktop:print:top-0"
           >
             <Logomark />
             <span className="text-lg font-semibold text-primary">
@@ -114,7 +115,7 @@ export function SignUpSplit({
           <LogInPrompt />
         </div>
         {footer ? (
-          <div className="absolute inset-x-5xl bottom-5xl hidden items-center justify-between text-sm text-tertiary desktop:flex">
+          <div className="absolute inset-x-5xl bottom-5xl hidden items-center justify-between text-sm text-tertiary desktop:flex desktop:print:bottom-0">
             <p>© Healing UI 2077</p>
             <a
               href="mailto:help@company.com"

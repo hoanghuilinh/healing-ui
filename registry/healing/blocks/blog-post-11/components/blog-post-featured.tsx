@@ -174,7 +174,7 @@ function ArticleImage({
       <div
         aria-hidden="true"
         className={cn(
-          "w-full rounded-xl bg-tertiary tablet:h-auto",
+          "w-full rounded-xl bg-tertiary tablet:h-auto desktop:print:max-h-[560px]",
           ratio === "landscape" && "h-[240px] tablet:aspect-[3/2]",
           ratio === "portrait" && "h-[480px] tablet:aspect-[3/4]",
           ratio === "square" && "h-[360px] tablet:aspect-square"
@@ -585,7 +585,7 @@ export function BlogPostFeatured({
           </div>
           <div
             aria-hidden="true"
-            className="relative h-[400px] bg-tertiary desktop:h-[720px] desktop:w-[512px] print:break-inside-avoid"
+            className="relative h-[400px] bg-tertiary desktop:h-[720px] desktop:w-[512px] print:break-inside-avoid desktop:print:h-[560px]"
           >
             <div className="pointer-events-none absolute inset-0 hidden desktop:block rtl:-scale-x-100">
               <svg

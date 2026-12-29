@@ -208,3 +208,82 @@ export function spillsInFirefox(page: Page) {
       )
   })
 }
+
+/**
+ * Các hộp nhìn thấy được (có nền, viền hay bóng) thấp hơn `tallest` mà mép tờ giấy xé làm đôi (trang phải đang ở media print, đúng khổ giấy).
+ *
+ * Khung nhiều cột chia nội dung bằng đúng bộ máy chia tờ của trình duyệt: mỗi cột là một tờ, hộp bị xé có hai khung hình chữ nhật. Nội dung
+ * được đẩy xuống dần từng `step` px để mép tờ đi qua mọi chỗ. `within`: chỉ xét hộp nằm trong phần tử khớp bộ chọn này.
+ * Cách chữa: `print:break-inside-avoid`.
+ */
+export function tornOnPaper(
+  page: Page,
+  { width, height }: { width: number; height: number },
+  { tallest = 400, step = 17, within = "*" } = {}
+) {
+  return page.evaluate(
+    ({ width, height, tallest, step, within }) => {
+      const root =
+        document.getElementById("block") ?? document.querySelector("main")!
+      const count = Math.ceil(root.scrollHeight / height) + 5
+      const sheets = document.createElement("div")
+      const above = document.createElement("div")
+      sheets.style.cssText = `position: absolute; inset: 0 auto auto 0; width: ${count * width}px; height: ${height}px; columns: ${count}; column-gap: 0; column-fill: auto`
+      document.body.append(sheets)
+      sheets.append(above, root)
+      const isClear = (color: string) => /, 0\)$|\/ 0\)$/.test(color)
+      const isBox = (el: Element) => {
+        const s = getComputedStyle(el)
+        if (/^(inline|contents)$/.test(s.display)) return false
+        if (/absolute|fixed/.test(s.position)) return false
+        const sides = [
+          [s.borderTopWidth, s.borderTopColor],
+          [s.borderBottomWidth, s.borderBottomColor],
+        ]
+        return (
+          s.backgroundImage !== "none" ||
+          !isClear(s.backgroundColor) ||
+          sides.every(([w, color]) => parseFloat(w) > 0 && !isClear(color)) ||
+          // Lớp bóng để trống của Tailwind cũng nằm trong giá trị này.
+          s.boxShadow
+            .split(/,(?![^(]*\))/)
+            .some(
+              (layer) =>
+                !/(none|rgba\(0, 0, 0, 0\) 0px 0px 0px 0px)/.test(layer)
+            )
+        )
+      }
+      const isHidden = (el: Element) => {
+        for (let up: Element | null = el; up; up = up.parentElement)
+          if (getComputedStyle(up).opacity === "0") return true
+        return !el.checkVisibility()
+      }
+      const boxes = [...root.querySelectorAll<HTMLElement>("*")].filter(
+        // Đầu bảng lặp lại ở mỗi tờ nên cũng có nhiều khung chữ nhật.
+        (el) =>
+          !el.closest("svg, thead") &&
+          el.closest(within) &&
+          isBox(el) &&
+          !isHidden(el)
+      )
+      const torn = new Set<HTMLElement>()
+      for (let top = 0; top < height; top += step) {
+        above.style.height = `${top}px`
+        for (const el of boxes) {
+          const parts = [...el.getClientRects()].filter((r) => r.height > 1)
+          if (parts.length < 2) continue
+          if (parts.reduce((sum, r) => sum + r.height, 0) <= tallest)
+            torn.add(el)
+        }
+      }
+      return {
+        boxes: boxes.length,
+        torn: [...torn].map(
+          (el) =>
+            `${el.dataset.slot ?? el.tagName.toLowerCase()} "${(el.getAttribute("class") ?? "").slice(0, 100)}"`
+        ),
+      }
+    },
+    { width, height, tallest, step, within }
+  )
+}

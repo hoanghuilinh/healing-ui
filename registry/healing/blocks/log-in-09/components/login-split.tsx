@@ -203,8 +203,9 @@ export function LoginSplit({
         "relative flex min-w-0 flex-1 flex-col items-center px-2xl pt-7xl pb-7xl desktop:w-1/2 desktop:flex-none desktop:justify-center desktop:px-3xl",
         // Chừa chỗ cho logo và dòng chân trang đặt nổi: cửa sổ thấp thì trang cuộn, form không chui xuống dưới chúng.
         variant === "image"
-          ? "desktop:pt-5xl desktop:pb-[128px] desktop:print:pt-0 desktop:print:pb-[96px]"
-          : "desktop:py-9xl"
+          ? "desktop:pt-5xl desktop:pb-[128px]"
+          : "desktop:py-9xl",
+        centered && "desktop:print:pt-0 desktop:print:pb-[96px]"
       )}
     >
       {column}

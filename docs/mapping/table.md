@@ -73,3 +73,4 @@ shadcn không có quy tắc nào cho bản in. Bảng của Healing trên giấy
 - `TableFooter` là `print:table-row-group`: để mặc định thì cả Chrome và Firefox in lại hàng tổng ở mọi tờ, người đọc dễ tưởng là tổng của riêng tờ đó.
 - Khung có viền là `border` thật thay cho lớp `::after`: Firefox vẽ lớp phủ hụt đúng bằng hàng tên cột lặp lại, viền không ôm hết bảng ở tờ sau.
 - Chú thích (`TableCaption`) đứng yên giữa bảng: phần dính theo mép khung cuộn (`sticky`, `float`) làm Firefox đẩy chữ ra ngoài lề giấy. Bảng dài nhiều tờ thì Firefox đặt chú thích ở tờ đầu, Chrome ở tờ cuối.
+- Hàng tên cột đi cùng hàng đầu tiên: bảng có chú thích `sr-only` làm Chrome để hàng tên cột một mình ở cuối tờ. Quy tắc nằm trong `tokens/base.css`, bảng HTML thường cũng được hưởng.

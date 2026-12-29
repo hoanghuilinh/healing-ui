@@ -269,7 +269,7 @@ function GanttChart({
             <div
               key={c.getTime()}
               role="columnheader"
-              className="flex h-10 items-center border-s border-secondary bg-secondary px-md text-xs font-medium whitespace-nowrap text-tertiary shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b"
+              className="flex h-10 items-center border-s border-secondary bg-secondary px-md text-xs font-medium whitespace-nowrap text-tertiary shadow-[inset_0_-1px_0_var(--color-border-secondary)] print:break-inside-avoid forced-colors:border-b"
             >
               {first && fmt.week.format(c)}
             </div>

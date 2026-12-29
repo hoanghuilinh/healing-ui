@@ -245,7 +245,7 @@ function ResourceSchedule({
               role="columnheader"
               aria-current={isTodayCol(c) ? "date" : undefined}
               className={cn(
-                "flex h-10 items-center border-s border-secondary bg-secondary px-md text-xs font-medium whitespace-nowrap text-tertiary shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b",
+                "flex h-10 items-center border-s border-secondary bg-secondary px-md text-xs font-medium whitespace-nowrap text-tertiary shadow-[inset_0_-1px_0_var(--color-border-secondary)] print:break-inside-avoid forced-colors:border-b",
                 isTodayCol(c) && "font-semibold text-brand-secondary"
               )}
             >

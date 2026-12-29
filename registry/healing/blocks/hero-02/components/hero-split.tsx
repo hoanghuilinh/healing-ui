@@ -279,7 +279,7 @@ export function HeroSplit({
               aria-hidden="true"
               className="h-[281px] w-full bg-tertiary desktop:absolute desktop:inset-y-0 desktop:-start-[40px] desktop:end-0 desktop:h-auto desktop:w-auto desktop:[clip-path:polygon(80px_0,100%_0,100%_100%,0_100%)] desktop:rtl:[clip-path:polygon(calc(100%-80px)_0,0_0,0_100%,100%_100%)]"
             />
-            <div className="hidden desktop:block desktop:min-h-[720px]" />
+            <div className="hidden desktop:block desktop:min-h-[720px] desktop:print:min-h-[560px]" />
           </div>
         </div>
       </section>
@@ -341,7 +341,7 @@ export function HeroSplit({
           <div
             aria-hidden="true"
             className={cn(
-              "w-full bg-tertiary desktop:h-[640px]",
+              "w-full bg-tertiary desktop:h-[640px] desktop:print:h-[560px]",
               wideImage ? "h-[280px]" : "h-[240px]",
               type === "split-image-03" &&
                 "rounded-ss-[64px] desktop:rounded-ss-[160px]",
