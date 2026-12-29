@@ -1,6 +1,10 @@
 import { defineConfig, devices } from "@playwright/test"
+import { hardMode } from "./tests/hard-mode"
 
 const PORT = 3100
+// HARD=closing, freeze, press, slow: kéo dài những lúc máy chậm hay làm bài thử đỏ (tests/hard-mode.ts). Mỗi ca được thêm thời gian.
+hardMode(process.env.HARD)
+const seconds = (n: number) => n * 1000 * (process.env.HARD ? 4 : 1)
 const specs = (...names: string[]) => names.map((name) => `**/${name}.spec.ts`)
 // Có lệnh riêng: pnpm test:visual, pnpm test:shots.
 const OWN_COMMAND = specs("visual", "shots")
@@ -13,6 +17,7 @@ const LAUNCH = process.env.PW_CHROMIUM_PATH ? { executablePath: process.env.PW_C
 
 export default defineConfig({
   testDir: "tests",
+  timeout: seconds(30),
   // github: dòng lỗi hiện ngay trên PR. list: thời gian từng ca trong nhật ký.
   reporter: process.env.CI ? [["github"], ["list"]] : "list",
   use: {
@@ -53,13 +58,13 @@ export default defineConfig({
       }
       return [
         // Trên CI hai bộ máy này chậm hơn Chrome hai, ba lần: ca dài cần quá 30 giây mặc định.
-        { ...shared, name, timeout: 60_000, testIgnore: [...OWN_COMMAND, ...AXE, ...PAGES] },
+        { ...shared, name, timeout: seconds(60), testIgnore: [...OWN_COMMAND, ...AXE, ...PAGES] },
         {
           ...shared,
           name: `${name}-pages`,
           testMatch: PAGES,
           // Trang dài chụp hàng trăm ảnh, WebKit chụp chậm hơn Chrome: Color picker, Event calendar mất khoảng một phút rưỡi trên CI.
-          timeout: 180_000,
+          timeout: seconds(180),
           // Playwright chưa giả được chế độ tương phản cao trong WebKit.
           testIgnore: name === "webkit" ? specs("forced-colors") : [],
         },
