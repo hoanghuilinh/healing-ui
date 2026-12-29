@@ -97,3 +97,24 @@ Nhãn, ô nhập, gợi ý, lỗi của một Field không bị tách sang hai t
 ## Đoạn văn, liên kết trong ô chữ (29/12/2026, Claude tự duyệt theo A13)
 
 - Thẻ `a` trần trong `FieldDescription`, `FieldError` có gạch chân, như shadcn. Quy tắc chung: ui-rules B29.
+
+## Trong form (29/12/2026, Claude tự duyệt theo A13)
+
+Đo bằng ba thư viện thật (React Hook Form 7.94, TanStack Form 1.33, Formisch 1.2) và form của Base UI, mỗi loại ô một lần, ngoài repo. Docs: nhóm Forms trên website.
+
+| Việc | Trước | Nay |
+|---|---|---|
+| Thư viện đưa con trỏ tới ô sai (`ref.focus()`, hoặc tìm `[aria-invalid=true]`) | 18 trên 38 loại ô không nhận với React Hook Form, 16 loại với TanStack Form | cả 38 loại |
+| `onBlur` | 4 loại không báo, 6 loại báo khi con trỏ còn ở trong ô, Select báo ngay lúc mở danh sách | một lần, khi con trỏ rời cả ô, kể cả phần nổi |
+| Form nhập lại (nút `type="reset"`, `form.reset()`, React sau mỗi action) | 50 trên 60 loại ô đứng yên, 12 loại hiện một đằng gửi một nẻo | ô nào giữ giá trị cũng về `defaultValue` |
+| Câu lỗi sau khi nhập lại | còn nguyên trên form đã trống | mất theo |
+
+- `FieldError errors`: mảng lỗi của thư viện (chuỗi, đối tượng có `message`, chỗ trống), như `errors` của shadcn và nhận thêm chuỗi. Một câu là một dòng, nhiều câu thành danh sách, câu trùng hiện một lần, không có câu nào thì giữ gợi ý.
+- `children` của FieldError là `false`, `null`, `""` hoặc mảng toàn những thứ đó thì coi như không truyền: viết `{error && "…"}` mà chưa có lỗi thì câu của trình duyệt vẫn hiện, không còn dòng chỉ có icon.
+- Ô tự báo sai (chữ gõ vào Date input, Time picker, Color input không đọc được) thì Field hiện câu của ô ngay khi rời ô, không đợi lúc gửi, và câu đó đứng trước câu của thư viện: thư viện chỉ biết ô chưa có giá trị.
+- Lỗi từ máy chủ (`errors` của Form) còn lại chừng nào giá trị bị từ chối còn trong ô. Action trả lại `values` thì giữ được cả hai.
+- Khác shadcn: mẫu của họ không truyền `ref`, `onBlur` cho Select, Radio group, Checkbox, Switch, và Base UI không theo form nhập lại (có hẳn một bài thử cho Switch nói vậy). Radix, React Aria, Headless UI, Ark UI đều cho ô về giá trị đầu; ba thư viện đầu còn gọi `onValueChange`, Healing thì không, như ô của trình duyệt: form đã có `onReset`.
+
+Giới hạn đã chấp nhận: Select, Combobox không có `name` và đứng ngoài Field thì không theo form nhập lại (nó cũng không gửi gì); ô ghép mất lỗi máy chủ khi action không trả lại `values`; nhập lại xong, form kiểu `onSubmit` kiểm ngay khi gõ tiếp (Base UI vẫn nhớ là đã gửi một lần); ô đang tải ảnh dở thì bỏ ảnh đó.
+
+Test: `tests/form-library.spec.ts` (thư viện thu nhỏ, mọi loại ô), `tests/form-reset.spec.ts` (ba đường nhập lại, bấm chuột và chạm), `tests/field-controls.spec.ts` (chữ không đọc được).

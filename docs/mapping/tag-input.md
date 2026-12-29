@@ -43,3 +43,8 @@ Claude tự duyệt theo A13. Trang so Figma và code: https://claude.ai/artifac
 ## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
 
 Kiểu nhiều dòng: trên giấy ô mở hết, hiện đủ thẻ.
+
+## Trong form (29/12/2026, Claude tự duyệt theo A13)
+
+- Rời ô khi còn chữ gõ dở: thẻ được thêm trước, `onBlur` chạy sau, nên thư viện kiểm đúng danh sách mới. Trước đây thứ tự ngược lại.
+- Quy tắc chung cho mọi ô nhập: `docs/ui-rules.md` mục B30.

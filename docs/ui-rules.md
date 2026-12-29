@@ -437,3 +437,17 @@ Tailwind bỏ khoảng cách mặc định của thẻ `p` và gạch chân củ
 - Ô mô tả nhận được vài đoạn thì là `div`: HTML không cho `p` nằm trong `p`.
 - Dòng Figma vẽ gạch đầu dòng thì code là `<ul>` thật. Dưới desktop, hai cột chữ của một bài nối tiếp nhau như hai đoạn văn.
 - Test: `stuckParagraphs` (`tests/cut-text.ts`) chạy ở mọi trang docs và block trong `tests/text-spacing.spec.ts`; `tests/text-slots.spec.ts` đo từng ô chữ.
+
+## B30. Ô nhập trong form (29/12/2026, Claude tự duyệt theo A13)
+
+Ô nhập phải chạy đúng trong bốn loại form: form thường của trình duyệt, Form của Base UI, Server Action của React, và thư viện form (React Hook Form, TanStack Form, Formisch). Thêm component có giá trị thì đủ các việc dưới đây.
+
+- **Con trỏ tới ô sai**: `ref` trỏ tới phần mà gọi `focus()` là vào đúng chỗ điền được. Nhóm nhiều phần dùng `useGroupRef`; phần nhìn thấy hoặc ô ẩn của `FieldOwner` mang `aria-invalid`, để nơi tìm `[aria-invalid=true]` cũng gặp.
+- **`onBlur` chạy một lần**, khi con trỏ rời cả ô, kể cả phần nổi vẽ ở cuối trang: `onLeave` (ô không có phần nổi), `useLeave` hoặc prop `onBlur` của `FieldOwner` (có phần nổi). Ghi giá trị trước, gọi `onBlur` sau. Hẹn giờ thì dùng `soon`, đừng `setTimeout` trần: chạm bằng ngón tay thì cú click tới trước cả hẹn giờ 0 ms.
+- **Form nhập lại**: ô giữ giá trị bằng React dùng `useFormValue` (gốc là component của Base UI) hoặc `useFormReset` (tự giữ giá trị), trả về `defaultValue` đang có, bỏ phần gõ dở, không gọi `onValueChange`. `value` thành `undefined` cũng là xoá.
+- **Chữ không đọc được**: ô chữ và ô ẩn cùng đặt `setCustomValidity` ngay trong sự kiện, `FieldOwner` nhận `problem` và `wrong` để Field hiện câu đó cùng lúc với viền đỏ. `wrong` chỉ dành cho ô đang tô đỏ: khoảng ngày mới chọn một đầu là còn đang chọn, để Field kiểm lúc gửi. Ô chữ không mang `name`: mang thì form gửi đi nguyên chữ sai.
+- Danh sách chỉ để đổi cách xem (dạng mã màu) có `form=""`: không gửi đi, không bị nhập lại.
+- `FieldError`: kiểm `children` bằng `isBlank`, không dùng `??`. `{error && "…"}` cho ra `false` chứ không phải `undefined`.
+- Field nằm trong Field (`FieldSide`, `FieldOwner`) đăng ký lệnh kiểm của nó với Field ngoài qua `addInner`, không thì nhập lại xong ô phụ còn đỏ.
+- Mỗi loại ô mới thêm vào bốn trang thử: `/review/form-library`, `/review/form-reset`, `/review/field-controls` và `/review/field-controls/required`. Test chạy qua mọi loại ô có trong trang.
+- Câu nào trong docs nói về một thư viện form thì phải chạy thử với thư viện thật trước. Mẫu mã được kiểm kiểu bằng tệp rút gọn trong `scripts/lib/docs/*.d.ts`; đổi mẫu thì kiểm lại với gói thật, ngoài repo.

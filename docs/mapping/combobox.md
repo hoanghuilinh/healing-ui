@@ -82,3 +82,9 @@ Thanh lọc (Figma Filter bar) dùng Multi-select: ô bấm như Select, bảng 
 ## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
 
 Khung nổi đang mở thì không in: class `print:hidden` đặt ở phần định vị (Positioner), nên class của nơi dùng trên khung không bật lại được. Trước đó khung đứng sai chỗ, che mất chữ của trang (bản in dàn trang lại, khung giữ toạ độ của màn hình). shadcn không có quy tắc nào cho bản in.
+
+## Trong form (29/12/2026, Claude tự duyệt theo A13)
+
+- Form nhận giá trị một lần. Trước đây trong Field có `name`, ô chữ cũng mang tên đó nên form nhận thêm nhãn đang hiện.
+- `ref`, `onBlur` đặt ở `ComboboxInput`, `ComboboxChipsInput` hoặc `ComboboxTrigger`, tuỳ phần nào người dùng bấm vào. Chưa chọn là `null`; `""` bị coi là đã chọn.
+- Quy tắc chung cho mọi ô nhập: `docs/ui-rules.md` mục B30.

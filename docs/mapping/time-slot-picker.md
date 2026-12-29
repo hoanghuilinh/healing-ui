@@ -27,3 +27,8 @@ Như [Event calendar](event-calendar.md): hai bố cục đều có trong HTML, 
 ## Khi bị khoá (26/12/2026, Claude tự duyệt theo A13)
 
 - `disabled` khoá luôn các nút ngày: mờ 50%, trỏ vào không có nền.
+
+## Trong form (29/12/2026, Claude tự duyệt theo A13)
+
+- Thêm `ref`, `onBlur`; `ref.focus()` vào khung giờ đang chọn, chưa chọn thì vào khung đầu tiên. Nhập lại thì dải ngày cũng về đầu.
+- Quy tắc chung cho mọi ô nhập: `docs/ui-rules.md` mục B30.

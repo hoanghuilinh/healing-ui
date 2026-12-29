@@ -42,3 +42,9 @@ So ảnh 4 biến thể: khớp. Ô chọn cỡ chữ của Figma gộp vào ô 
 
 - Đoạn văn, danh sách, trích dẫn, khối mã, ảnh cách nhau một cỡ chữ: 14 px ở sm, 16 px ở md (trước là 8 px ở cả hai). Mỗi biến thể trong Figma chỉ có một đoạn văn nên không nói gì về khoảng cách này; theo quy tắc chung của bài viết (`docs/ui-rules.md` B29) để chữ đang soạn trông như lúc đã đăng.
 - Tiêu đề cách phần trước nó 20 px, phần sau nó 8 px: mắt thấy ngay tiêu đề thuộc về đoạn nào.
+
+## Trong form (29/12/2026, Claude tự duyệt theo A13)
+
+- `onBlur` chạy khi rời cả khung, gồm thanh công cụ và bảng màu. Nhập lại thì bài về nội dung đầu; Ctrl+Z ngay sau đó còn lấy lại được chữ vừa mất.
+- Thanh công cụ đúng ngay từ đầu (nút canh trái sáng khi mở trang): trước lần bấm đầu tiên Tiptap chưa báo trạng thái, nên component đọc thẳng từ editor.
+- Quy tắc chung cho mọi ô nhập: `docs/ui-rules.md` mục B30.

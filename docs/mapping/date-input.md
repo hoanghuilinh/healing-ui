@@ -34,3 +34,10 @@ Claude tự duyệt theo A13.
 ## Khung nổi đóng lúc đang gõ dở (27/12/2026, Claude tự duyệt theo A13)
 
 - Đang gõ dở trong ô nằm ở Popover, Dialog, Drawer mà bấm Esc: chữ gõ dở bỏ đi, giá trị giữ nguyên, ở mọi trình duyệt. Trước đó trên Safari ô tự ghi (`leftByClosing` của `lib/field-scope`, lý do ở `docs/ui-rules.md` mục B23). Ngày gõ đủ thì đã ghi từ lúc gõ, không đổi.
+
+## Trong form (29/12/2026, Claude tự duyệt theo A13)
+
+- `ref` ở ô đầu, `onBlur` chạy khi rời cả khung (hai ô của khoảng ngày, ô giờ và các nút trong `children` là một).
+- `value`, `defaultValue` nhận `null`: chưa có ngày. `onValueChange` vẫn trả `undefined` khi xoá.
+- Gõ sai rồi rời ô: Field hiện câu nêu cách gõ ngay, không cần `validationMode="onBlur"`. Ngày cuối trước ngày đầu thì hiện ngay khi gõ đủ ngày, cùng lúc với viền đỏ.
+- Quy tắc chung cho mọi ô nhập: `docs/ui-rules.md` mục B30.

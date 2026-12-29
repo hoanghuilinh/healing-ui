@@ -34,3 +34,9 @@
 ## Khung nổi đóng lúc đang gõ dở (27/12/2026, Claude tự duyệt theo A13)
 
 - Đang gõ dở trong ô nằm ở Popover, Dialog, Drawer mà bấm Esc: chữ gõ dở bỏ đi, giá trị giữ nguyên, ở mọi trình duyệt. Trước đó trên Safari ô tự ghi (`leftByClosing` của `lib/field-scope`, lý do ở `docs/ui-rules.md` mục B23). Bảng tồn kho của block data-table-05 từng mở lại khung vừa đóng vì vậy.
+
+## Trong form (29/12/2026, Claude tự duyệt theo A13)
+
+- `InlineFieldColor` có `disabled` riêng và `onBlur`. Trước đây khoá cả form thì ô màu vẫn mở được.
+- Có danh sách thì `ref`, `onBlur` đặt ở `InlineFieldSelectTrigger`.
+- Quy tắc chung cho mọi ô nhập: `docs/ui-rules.md` mục B30.

@@ -35,6 +35,18 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **Mọi lệnh sửa description phải giải mã trước khi gán, kể cả chỉ nối thêm một dòng.** CS-031 đến CS-038 nối dòng vào chuỗi getter (đã mã hoá) rồi gán lại: 88 description bị mã hoá thêm lớp, phát hiện ở lần quét A9 (CS-039). Mẫu bắt buộc: `const dec=s=>{let p;do{p=s;s=s.replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&")}while(s!==p);return s}`, rồi `n.description = dec(n.description) + "\n…"`. Sau mỗi đợt chạy `scripts/figma/scan-descriptions.js` (count phải 0) ngay trong đợt đó, không để đến lần quét sau.
 ## Code (Tailwind, Base UI, Next)
 
+- **Ô nhập trong form: những chỗ trình duyệt, React và Base UI không khớp nhau (29/12/2026).**
+  - Form nhập lại thì trình duyệt chỉ đưa ô của chính nó về đầu: ô ẩn của Checkbox, Radio đổi mà hình bên ngoài đứng yên. Kiểm cả thứ đang hiện lẫn thứ form gửi đi.
+  - Giá trị trả về khi nhập lại bị Base UI coi là người dùng vừa sửa (nó so theo tham chiếu, mảng mới cùng nội dung cũng là khác), nên báo "thiếu" ngay dưới lời cảm ơn.
+  - Đặt `ref` vào ô ẩn của Select là nó thành ô chữ thật, trình quản lý mật khẩu sẽ đọc tới. `Field.Control` nằm trong một component khác của Base UI nhận `name` của Field thêm lần nữa: Combobox gửi cả nhãn lẫn giá trị.
+  - Ô số của Base UI không nhận giá trị từ ngoài khi đang gõ dở. `useEditorState` của Tiptap không biết editor cho tới giao dịch đầu tiên.
+  - Ô có tên trong form thành thuộc tính của phần tử form: ô tên `reset` che mất `form.reset()`.
+- **Ô hiện chữ đang gõ dở thì không mang `name` của form (29/12/2026).** Color input mang `name` ở ô chữ, nên gõ "zzz" là form gửi đi "zzz". Ô ẩn mang giá trị đã đọc được, ô chữ chỉ báo lỗi.
+- **`{error && "…"}` cho ra `false`, không phải `undefined` (29/12/2026).** `children ?? câuMặcĐịnh` không bắt được: còn lại một dòng lỗi chỉ có icon. Kiểm có chữ hay không, đừng kiểm có truyền hay không.
+- **Viền đỏ thì phải có câu giải thích cùng lúc (29/12/2026).** Ô ngày, giờ, màu tự đỏ khi rời ô, còn câu nêu cách gõ đúng thì chờ tới lúc gửi form.
+- **Chặn gửi thì người dùng phải thấy lý do (29/12/2026).** Mẫu chặn form viết lần đầu hỏi mọi ô có `customError`: khoảng ngày bắt buộc mới chọn một đầu cũng bị chặn, mà không dòng nào nói vì sao. Chỉ chặn vì ô đang đỏ, phần còn lại để thư viện form kiểm và nói.
+- **Hẹn giờ 0 ms vẫn tới sau cú click (29/12/2026).** Ngón tay chạm vào nút: trình duyệt phát mousedown (focus rời ô), mouseup, click liền một mạch, `setTimeout(0)` chưa kịp chạy. Ô báo "đã rời" sau khi nút Nhập lại đã xoá form, và câu lỗi hiện lên trên form trống.
+- **Cột bảng rộng theo phần trăm chỉ đặt từ tablet (29/12/2026).** `w-[30%]` trên điện thoại còn khoảng 100 px, tên component bị bẻ giữa chữ.
 - **Component nhận nội dung của người khác thì thử bằng nội dung thật (29/12/2026):** hai đoạn văn, một danh sách, một liên kết viết bằng thẻ `a` trần. Trang mẫu nào cũng chỉ có một câu ngắn nên không ai thấy các đoạn trong Accordion, Alert, Dialog dính liền nhau, liên kết trông như chữ thường. shadcn đã có hai luật đó từ trước.
 - **Cụm Charts (23/12/2026), những chỗ dễ sai khi vẽ biểu đồ:**
   - Recharts 3 vẽ theo lớp z-index, không theo thứ tự trong JSX: con trỏ ở lớp 200 nên nền hover đè lên hình tự vẽ. Hình tự vẽ (hộp, nến, đường nối) bọc trong `PlotLayer` của `cartesian-frame`.
@@ -91,6 +103,12 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **`has-disabled:` bắt cả phần tử con bị tắt (17/12/2026, Native select).** Khung bọc `<select>` có `has-disabled:opacity-50` thì option gợi ý `disabled` bên trong cũng khớp, cả ô mờ 50% và axe báo tương phản 1,96:1. Ghi rõ phần tử: `has-[select:disabled]:`.
 
 ## Kiểm thử, so ảnh
+- **Nói về thư viện của người khác thì chạy thử trên thư viện thật (29/12/2026).** Suýt đưa vào docs rằng `form.reset(value)` của TanStack Form giữ chữ vừa lưu (nó về giá trị cũ, trừ khi `defaultValues` nằm trong state). Mẫu mã cũng vậy: kiểu rút gọn trong repo chỉ chép lại, bản kiểm thật là gói thật ở dự án thử ngoài repo. `v.string()` của Formisch nhận cả ô chưa chọn, phải dùng danh sách cố định.
+- **Thử cả bằng `tap()`, không chỉ `click()` (29/12/2026).** Mười lăm loại ô báo rời đi sau cú chạm vào nút Nhập lại; bấm chuột có quãng dừng giữa nhấn và nhả nên không lộ.
+- **So "ô hiện gì" thì đọc cả tên đọc (`aria-label`), không chỉ chữ (29/12/2026).** Ô màu, ngôi sao không có chữ nào.
+- **Đang chạy test thì không sửa tệp mà test nhập vào (29/12/2026)**, kể cả `src/lib/site.ts`: gặp một ca đỏ là tiến trình test khởi động lại và đọc bản đang sửa dở.
+- **Thả Wheel picker là cột còn trôi (29/12/2026).** Đứng yên 120 ms trước khi nhả chuột, và chờ cột dừng hẳn rồi mới đọc giá trị.
+- **Ca chạy sát giới hạn thời gian thì ghi `test.slow()` kèm số đo (29/12/2026).** Máy CI chậm hơn một chút là đỏ, dù mã không sai.
 - **Nhiều trang cùng hỏng một lúc thì xem máy có đứng hình không trước khi trách trang (29/12/2026).** Bốn bài viết in bằng Firefox mất phần cuối, cả bốn xong cùng một giây, ngay sau một quãng máy đứng 23 giây. Firefox có [đồng hồ canh 10 giây](https://github.com/mozilla-firefox/firefox/blob/main/layout/printing/nsPagePrintTimer.cpp): quá hạn thì bỏ dở bản in mà vẫn báo xong. In lại 66 lần đều đủ chữ. Đừng sửa mã, build hay chạy việc nặng bên cạnh một lượt in.
 - **Viết con số thì đếm lại đã (29/12/2026).** "Mọi ca in đều đỏ trên bản cũ" chạy thật ra 142 trên 145; "mười mẫu email cao bằng Figma" thật ra là chín.
 - **Câu chữ trong tài liệu và thẻ mẫu cũng phải kiểm như code (23/12/2026).** Khi viết test cho cụm Charts lộ ra: thẻ ghi "90 ngày" nhưng điện thoại chỉ vẽ 30 ô, "màu càng đậm" sai ở chế độ tối vì thang màu đảo chiều, số trung bình ghi tay không khớp dữ liệu. Số trong chữ thì tính từ dữ liệu; câu mô tả hình thì đọc lại ở khung hẹp, khung rộng và chế độ tối.

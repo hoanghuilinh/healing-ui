@@ -44,3 +44,9 @@ Slider field Stable, Claude tự duyệt theo A13. Trang so 10 hàng (4 size × 
 ## Kéo trên Firefox, Safari (27/12/2026, Claude tự duyệt theo A13)
 
 - Thanh trong ô tự giữ con trỏ lúc kéo như Slider (`holdPointer` của `lib/hold-pointer`, lý do ở `docs/ui-rules.md` mục B23).
+
+## Trong form (29/12/2026, Claude tự duyệt theo A13)
+
+- Nhấn vào con số để gõ không còn làm rơi con trỏ một nhịp (thư viện form tưởng là đã rời ô).
+- Đang gõ dở con số mà form nhập lại thì ô gõ hiện lại giá trị đầu.
+- Quy tắc chung cho mọi ô nhập: `docs/ui-rules.md` mục B30.

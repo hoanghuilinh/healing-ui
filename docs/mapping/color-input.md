@@ -20,3 +20,11 @@ Claude tự duyệt theo A13. Trang so Figma và code (4 cỡ, hover, focused, d
 ## Khung nổi đóng lúc đang gõ dở (27/12/2026, Claude tự duyệt theo A13)
 
 - Đang gõ dở trong ô nằm ở Popover, Dialog, Drawer mà bấm Esc: chữ gõ dở bỏ đi, giá trị giữ nguyên, ở mọi trình duyệt. Trước đó trên Safari ô tự ghi (`leftByClosing` của `lib/field-scope`, lý do ở `docs/ui-rules.md` mục B23).
+
+## Trong form (29/12/2026, Claude tự duyệt theo A13)
+
+- Mã không đọc được nay chặn form, như Date input và Time picker: ô báo "Enter a color code like #2970FF" (nhãn `invalid`), Field hiện câu đó khi rời ô. Trước đây form nhận nguyên chữ sai ("zzz") làm giá trị. Đây là sửa hành vi, không đổi prop nào.
+- `onValueChange` vẫn chỉ chạy khi mã đọc được, `onValidityChange` vẫn báo lúc đúng, lúc sai. Không gọi `onValueChange("")` cho chữ sai: nơi dùng đưa thẳng giá trị vào màu đang vẽ sẽ mất màu.
+- Xoá hết chữ rồi rời ô vẫn là sai, trừ khi ô vốn đang trống.
+- Gửi giá trị qua ô ẩn của `FieldOwner` (đứng ngoài Field: `input` ẩn có `name`), ô chữ không mang `name`. Bài thử tìm ô bằng `getByRole("textbox")`.
+- Quy tắc chung cho mọi ô nhập: `docs/ui-rules.md` mục B30.

@@ -77,3 +77,9 @@ Hai phần shadcn có mà Healing còn thiếu, hình theo lịch sẵn có. Fig
 ## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
 
 - Mỗi tháng là một khối, không bị chia đôi giữa hai tờ giấy (`print:break-inside-avoid`). Quy tắc chung: ui-rules B27.
+
+## Trong form (29/12/2026, Claude tự duyệt theo A13)
+
+- `onBlur` chạy một lần, khi rời cả lịch; trước đây chạy mỗi lần đổi ngày. `ref.focus()` đưa con trỏ vào ngày đang chọn, chưa chọn thì vào hôm nay.
+- `selected` (chọn một ngày) nhận `null`. `disabled` nhận `true` để khoá cả lịch.
+- Quy tắc chung cho mọi ô nhập: `docs/ui-rules.md` mục B30.
