@@ -1,6 +1,6 @@
 # HANDOFF
 
-## Chờ Linh (26/12/2026)
+## Chờ Linh (30/12/2026)
 
 Cùng danh sách với trang tiến độ. Việc nào xong thì xoá ở cả hai nơi.
 
@@ -15,6 +15,7 @@ Cùng danh sách với trang tiến độ. Việc nào xong thì xoá ở cả h
 9. Bỏ gói `tw-animate-css`: không component nào dùng nữa, còn trong `package.json` vì nằm trong stack A3.
 10. Điền mô tả và chủ đề cho kho GitHub: đang để trống nên khó tìm thấy; chữ soạn sẵn ở cùng trang đó.
 11. Cho website dùng thư viện form thật (React Hook Form, TanStack Form, Formisch, kèm Zod, Valibot, `@hookform/resolvers`): trang docs của từng thư viện có form bấm thử được, bài thử lâu dài chạy trên bản thật thay cho bản thu nhỏ. Chỉ website dùng, không vào registry. Chưa làm vì thêm thư viện cần Linh duyệt.
+12. Cho người ngoài xem được file Figma: chân trang và hơn 140 trang docs có link tới file, nhưng người chưa được mời bấm vào thì Figma không cho mở (kiểm ngày 29/12/2026: file trả mã 403, một file công khai trả 200). Đề xuất đổi Share của file thành "Anyone with the link, can view" sau khi xem lại trong file có gì chưa muốn công khai; không muốn mở thì Claude bỏ link khỏi website. Mở rồi thì docs thêm được trang Figma như shadcn: tên trong Figma ứng với gì trong code, đổi chủ đề ở hai bên.
 
 ## Chuyển sang tài khoản Claude khác (14/12/2026)
 
