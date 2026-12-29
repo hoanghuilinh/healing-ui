@@ -8,7 +8,7 @@ import CheckIcon from "@healing-icons/react/outline/check"
 import ChevronDownIcon from "@healing-icons/react/outline/chevron-down"
 import { cva } from "class-variance-authority"
 
-import { FieldOwner } from "@/registry/healing/lib/field-scope"
+import { FieldOwner, useGroupRef } from "@/registry/healing/lib/field-scope"
 import { localeDigits } from "@/registry/healing/lib/digits"
 import { asWritten, SHARE_ROW, titleWhenCut } from "@/registry/healing/lib/inline-text"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
@@ -206,6 +206,7 @@ function ChipGroup({
   required,
   disabled: disabledProp,
   onClick,
+  onBlur,
   ref,
   children,
   ...props
@@ -213,6 +214,7 @@ function ChipGroup({
   const ctx = React.useMemo(() => ({ size, type }), [size, type])
   const own = React.useRef<HTMLDivElement>(null)
   React.useImperativeHandle(ref, () => own.current!, [])
+  const box = useGroupRef(own)
   const [inner, setInner] = React.useState(defaultValue ?? [])
   const value = valueProp ?? inner
   const scroll = layout === "scroll"
@@ -231,6 +233,7 @@ function ChipGroup({
         value={value.join(",")}
         required={required}
         disabled={disabledProp}
+        onBlur={onBlur}
       >
         {({ disabled, attrs, input, frame }) => (
           <ToggleGroupPrimitive
@@ -251,7 +254,7 @@ function ChipGroup({
               className
             )}
             {...mergeProps<typeof ToggleGroupPrimitive>(frame, props, attrs)}
-            ref={own}
+            ref={box}
             disabled={disabled}
             value={value}
             onValueChange={(next, details) => {

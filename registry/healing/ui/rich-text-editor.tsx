@@ -754,6 +754,7 @@ function RichTextEditor({
   "aria-label": label,
   "aria-labelledby": labelledBy,
   "aria-describedby": describedBy,
+  onBlur,
   ...props
 }: RichTextEditorProps) {
   const [editor, setEditor] = React.useState<Editor | null>(null)
@@ -777,6 +778,7 @@ function RichTextEditor({
       required={required}
       disabled={disabled}
       focus={() => editor?.view.dom}
+      onBlur={onBlur}
     >
       {(link) => (
         <EditorRoot

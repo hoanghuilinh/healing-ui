@@ -14,8 +14,10 @@ import {
   FieldScopeContext,
   FieldZone,
   firstStop,
+  onLeave,
   useFieldDisabled,
   useFieldGroup,
+  useGroupRef,
   type FieldScope,
 } from "@/registry/healing/lib/field-scope"
 import { asWritten } from "@/registry/healing/lib/inline-text"
@@ -354,6 +356,12 @@ function FieldDescription({
 
 type FieldErrorProps = Omit<FieldPrimitive.Error.Props, "className"> & {
   className?: string
+  /**
+   * Lỗi do thư viện form trả về: chuỗi, hoặc đối tượng có message (fieldState.error của React Hook Form, field.state.meta.errors của
+   * TanStack Form). Có câu nào thì hiện câu đó, trùng nhau chỉ hiện một lần, từ hai câu thì thành danh sách. Field có
+   * invalid={false} thì chưa hiện.
+   */
+  errors?: readonly (string | { message?: string } | null | undefined)[]
   size?: HintSize
   /** Icon circle-warning trước chữ. Mặc định true (Figma bật sẵn). */
   icon?: boolean
@@ -372,15 +380,30 @@ function HintAside({ className, children }: { className?: string; children: Reac
 
 /**
  * Dòng lỗi (Figma .Hint text invalid=true). Hiện khi Field có invalid, khi ô không qua kiểm tra
- * của trình duyệt hoặc validate, hoặc theo match (ví dụ match="valueMissing"). Không có children thì
+ * của trình duyệt hoặc validate, hoặc theo match (ví dụ match="valueMissing"). Không có children, errors thì
  * hiện thông báo của trình duyệt, của validate, hoặc của errors trong Form (Base UI) theo name của Field.
  */
-function FieldError({ className, size, icon = true, match, aside, children, render, ...props }: FieldErrorProps) {
+function FieldError({ className, errors, size, icon = true, match, aside, children: childrenProp, render, ...props }: FieldErrorProps) {
   const ctx = React.useContext(FieldContext)
+  const messages = [...new Set(errors?.map((error) => (typeof error === "string" ? error : error?.message)).filter(Boolean))]
+  const children =
+    childrenProp ??
+    (messages.length > 1 ? (
+      <ul>
+        {messages.map((message) => (
+          <li key={message}>{asWritten(message)}</li>
+        ))}
+      </ul>
+    ) : (
+      messages[0]
+    ))
+  const invalid = ctx.invalid ?? messages.length > 0
+  // Field đang lỗi mà thư viện form không kèm câu nào: không để lại một dòng chỉ có icon.
+  if (errors && invalid && children == null && match === undefined) return null
   return (
     <FieldPrimitive.Error
       data-slot="field-error"
-      match={match ?? (ctx.invalid ? true : undefined)}
+      match={match ?? (invalid ? true : undefined)}
       className={cn(hintVariants({ size: size ?? ctx.size }), "text-error-primary", className)}
       {...props}
       render={({ children: message, ...line }, state) => (
@@ -414,7 +437,8 @@ function ErrorLine({ render, icon, aside, children, ...props }: ErrorLineProps) 
       children: (
         <>
           {icon && <HintIcon icon={CircleWarningIcon} className="text-fg-error-secondary" />}
-          <span className="min-w-0">{asWritten(children)}</span>
+          {/* Nhiều câu lỗi (từ errors, validate, Form) là một danh sách ul. */}
+          <div className="min-w-0 [&>ul]:flex [&>ul]:list-disc [&>ul]:flex-col [&>ul]:gap-xs [&>ul]:ps-2xl">{asWritten(children)}</div>
           {aside != null && <HintAside>{aside}</HintAside>}
         </>
       ),
@@ -512,7 +536,8 @@ function FieldItemSize({ size, hint, children }: { size: "sm" | "md"; hint?: Hin
   return <FieldContext.Provider value={value}>{children}</FieldContext.Provider>
 }
 
-type FieldChoicesProps = GroupState & {
+type FieldChoicesProps = GroupState &
+  Pick<React.ComponentProps<"div">, "ref" | "onBlur"> & {
   "data-slot": "checkbox-group" | "radio-group"
   className?: string
   orientation: "vertical" | "horizontal" | "responsive"
@@ -526,7 +551,20 @@ type FieldChoicesProps = GroupState & {
  * Khung chung của CheckboxGroup và RadioGroup. Đứng một mình thì nhóm tự là một Field. Đặt thẳng trong một Field có sẵn thì nhóm là ô
  * của Field đó: mang tên là nhãn, đọc kèm gợi ý, gửi giá trị theo name của Field.
  */
-function FieldChoices({ name, invalid, disabled, className, orientation, size, children, render, ...props }: FieldChoicesProps) {
+function FieldChoices({
+  name,
+  invalid,
+  disabled,
+  className,
+  orientation,
+  size,
+  children,
+  render,
+  onBlur,
+  ref,
+  ...props
+}: FieldChoicesProps) {
+  const own = useGroupRef(ref)
   const joined = React.useContext(FieldScopeContext)?.kind === "field"
   const { setGroupState } = React.useContext(FieldContext)
   React.useLayoutEffect(() => {
@@ -543,9 +581,14 @@ function FieldChoices({ name, invalid, disabled, className, orientation, size, c
         disabled={disabled}
         className={cn(choiceGroupVariants({ orientation }), className)}
         {...props}
-        // Không có FieldLegend thì fieldset để trống tên: bỏ hẳn, để nhóm lấy nhãn của Field.
         render={({ "aria-labelledby": legendId, ...fieldset }) =>
-          render(legendId ? { ...fieldset, "aria-labelledby": legendId } : fieldset)
+          render({
+            ...fieldset,
+            // Không có FieldLegend thì fieldset để trống tên: bỏ hẳn, để nhóm lấy nhãn của Field.
+            ...(legendId && { "aria-labelledby": legendId }),
+            ref: own,
+            onBlur: onLeave(onBlur),
+          })
         }
       >
         <FieldZone kind="choices">{children}</FieldZone>

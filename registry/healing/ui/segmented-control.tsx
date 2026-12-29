@@ -4,7 +4,7 @@ import * as React from "react"
 import { Radio as RadioPrimitive } from "@base-ui/react/radio"
 import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group"
 
-import { FieldPart, FieldSide, useFieldGroup } from "@/registry/healing/lib/field-scope"
+import { FieldPart, FieldSide, onLeave, useFieldGroup, useGroupRef } from "@/registry/healing/lib/field-scope"
 import { InlineText, ONE_LINE, titleWhenCut } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 
@@ -69,8 +69,9 @@ type SegmentedControlProps = Omit<RadioGroupPrimitive.Props, "className"> & {
  * Chọn đúng một trong 2 đến 5 lựa chọn: cách xem, kỳ, đơn vị của cùng nội dung. value, defaultValue, onValueChange
  * như Radio group. Đặt aria-label hoặc aria-labelledby. Chia đều bề ngang: className="w-full".
  */
-function SegmentedControl({ className, size = "xs", type = "default", ...props }: SegmentedControlProps) {
+function SegmentedControl({ className, size = "xs", type = "default", onBlur, ref, ...props }: SegmentedControlProps) {
   const value = React.useMemo(() => ({ size, type }), [size, type])
+  const own = useGroupRef(ref)
   useFieldGroup()
   return (
     <Ctx.Provider value={value}>
@@ -88,6 +89,8 @@ function SegmentedControl({ className, size = "xs", type = "default", ...props }
             className
           )}
           {...props}
+          ref={own}
+          onBlur={onLeave(onBlur)}
         />
       </FieldSide>
     </Ctx.Provider>

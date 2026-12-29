@@ -6,7 +6,7 @@ import ChevronUpIcon from "@healing-icons/react/outline/chevron-up"
 import MinusIcon from "@healing-icons/react/outline/minus"
 import PlusIcon from "@healing-icons/react/outline/plus"
 
-import { FieldSide, leftByClosing } from "@/registry/healing/lib/field-scope"
+import { FieldSide, leftByClosing, onLeave, useGroupRef } from "@/registry/healing/lib/field-scope"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 import { ButtonRoot } from "@/registry/healing/ui/button-root"
@@ -101,9 +101,12 @@ function NumberInput({
   "aria-label": label,
   "aria-labelledby": labelledBy,
   "aria-describedby": describedBy,
+  onBlur,
+  ref,
   ...props
 }: NumberInputProps) {
   const labels = useLabels("number-input", LABELS)
+  const own = useGroupRef(ref)
   const sharedLocale = useLocale()
   const horizontal = controls === "horizontal"
   const input = (
@@ -140,6 +143,8 @@ function NumberInput({
           if (!leftByClosing(details.event)) onValueCommitted?.(next, details)
         }}
         {...props}
+        ref={own}
+        onBlur={onLeave(onBlur)}
       >
         <NumberFieldPrimitive.Group
           data-slot="number-input-group"

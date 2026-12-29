@@ -34,6 +34,8 @@ function CheckboxGroup({
   invalid,
   disabled,
   name,
+  onBlur,
+  ref,
   children,
   ...props
 }: CheckboxGroupProps) {
@@ -47,6 +49,8 @@ function CheckboxGroup({
         orientation={orientation}
         size={size}
         className={className}
+        ref={ref}
+        onBlur={onBlur}
         render={(fieldset) => <CheckboxGroupPrimitive {...fieldset} disabled={disabled} {...props} />}
       >
         {children}

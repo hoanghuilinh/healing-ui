@@ -42,6 +42,8 @@ type PickerPopoverProps = {
   className?: string
   /** Nút mở. */
   ref?: React.Ref<HTMLButtonElement>
+  /** Focus rời cả nút mở lẫn bảng chọn. */
+  onBlur?: React.FocusEventHandler<HTMLElement>
 }
 
 type ColorPickerPopoverProps = PickerPopoverProps &
@@ -99,9 +101,9 @@ type PickerPopoverOwnProps = {
 }
 
 /** Nút mở kèm popover chứa một bảng chọn; children nhận hàm đóng popover. Trong Field thì nút mở là ô của Field, gửi đi value. */
-function PickerPopover({ id, name, value, disabled, ...props }: PickerPopoverProps & PickerPopoverOwnProps & { value: string }) {
+function PickerPopover({ id, name, value, disabled, onBlur, ...props }: PickerPopoverProps & PickerPopoverOwnProps & { value: string }) {
   return (
-    <FieldOwner id={id} name={name} value={value} disabled={disabled}>
+    <FieldOwner id={id} name={name} value={value} disabled={disabled} onBlur={onBlur}>
       {(link) => <PickerPopoverParts {...props} link={link} />}
     </FieldOwner>
   )
@@ -120,7 +122,7 @@ function PickerPopoverParts({
   className,
   ref,
   children,
-}: Omit<PickerPopoverProps, "id" | "name" | "disabled"> & PickerPopoverOwnProps & { link: FieldLink }) {
+}: Omit<PickerPopoverProps, "id" | "name" | "disabled" | "onBlur"> & PickerPopoverOwnProps & { link: FieldLink }) {
   const dir = usePortalDir()
   const { linked, disabled, input, frame } = link
   const [openState, setOpenState] = React.useState(defaultOpen)
@@ -249,6 +251,7 @@ function ColorPickerPopover({
   name,
   className,
   ref,
+  onBlur,
   ...pickerProps
 }: ColorPickerPopoverProps) {
   const label = useLabels("color-picker-popover", LABELS, labelProp === undefined ? undefined : { color: labelProp }).color
@@ -256,7 +259,7 @@ function ColorPickerPopover({
   const value = normalizeHex(valueProp ?? state) ?? DEFAULT_COLOR
   return (
     <PickerPopover
-      {...{ trigger, open, defaultOpen, onOpenChange, disabled, align, id, name, className, ref }}
+      {...{ trigger, open, defaultOpen, onOpenChange, disabled, align, id, name, className, ref, onBlur }}
       value={value}
       label={label}
       shown={valueLabel ? valueLabel(value) : value}

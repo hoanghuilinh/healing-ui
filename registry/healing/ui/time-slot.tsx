@@ -4,7 +4,7 @@ import * as React from "react"
 import { Radio as RadioPrimitive } from "@base-ui/react/radio"
 import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group"
 
-import { FieldPart, FieldSide, useFieldGroup } from "@/registry/healing/lib/field-scope"
+import { FieldPart, FieldSide, onLeave, useFieldGroup, useGroupRef } from "@/registry/healing/lib/field-scope"
 import { asWritten } from "@/registry/healing/lib/inline-text"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
@@ -29,8 +29,9 @@ type TimeSlotGroupProps = Omit<RadioGroupPrimitive.Props, "className" | "render"
   label?: React.ReactNode
 }
 
-function TimeSlotGroup({ type = "wrap", size = "xs", label, className, ...props }: TimeSlotGroupProps) {
+function TimeSlotGroup({ type = "wrap", size = "xs", label, className, onBlur, ref, ...props }: TimeSlotGroupProps) {
   const labelId = React.useId()
+  const own = useGroupRef(ref)
   useFieldGroup(label == null)
   return (
     <SizeContext.Provider value={size}>
@@ -46,6 +47,8 @@ function TimeSlotGroup({ type = "wrap", size = "xs", label, className, ...props 
             {...(label != null && { "aria-labelledby": labelId })}
             className={cn(type === "column" ? "flex flex-col gap-md" : "grid grid-cols-[repeat(auto-fill,minmax(6rem,1fr))] gap-md")}
             {...props}
+            ref={own}
+            onBlur={onLeave(onBlur)}
           />
         </FieldSide>
       </div>

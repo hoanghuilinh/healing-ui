@@ -37,6 +37,7 @@ import {
   FieldPart,
   FieldSide,
   leftByClosing,
+  useGroupRef,
 } from "@/registry/healing/lib/field-scope"
 import { holdPointer } from "@/registry/healing/lib/hold-pointer"
 import { asWritten } from "@/registry/healing/lib/inline-text"
@@ -218,10 +219,13 @@ function PickerFrame({
   required,
   disabled: disabledProp,
   className,
+  onBlur,
+  ref,
   children,
   ...props
 }: React.ComponentProps<"div"> &
   PickerFormProps & { value: string; text?: string; required?: boolean }) {
+  const own = useGroupRef(ref)
   return (
     <FieldOwner
       group
@@ -232,6 +236,7 @@ function PickerFrame({
       value={value}
       required={required}
       disabled={disabledProp}
+      onBlur={onBlur}
     >
       {({ disabled, attrs, input, frame }) => (
         <div
@@ -243,6 +248,7 @@ function PickerFrame({
           aria-disabled={disabled || undefined}
           className={cn(disabled && "cursor-not-allowed opacity-50", className)}
           {...mergeProps<"div">(frame, props, attrs)}
+          ref={own}
         >
           {/* inert khoá mọi thứ bên trong, kể cả nút nơi dùng đặt vào. Trình đọc không vào được đó nữa nên đọc giá trị ở dòng dưới. */}
           <div inert={disabled || undefined} className="contents">

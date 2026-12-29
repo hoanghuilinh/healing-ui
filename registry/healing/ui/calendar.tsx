@@ -8,7 +8,7 @@ import ChevronLeftIcon from "@healing-icons/react/outline/chevron-left"
 import ChevronRightIcon from "@healing-icons/react/outline/chevron-right"
 
 import { localeDigits } from "@/registry/healing/lib/digits"
-import { FieldOwner } from "@/registry/healing/lib/field-scope"
+import { FieldOwner, useGroupRef } from "@/registry/healing/lib/field-scope"
 import { asWritten, titleWhenCut } from "@/registry/healing/lib/inline-text"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { flowKey } from "@/registry/healing/lib/rtl"
@@ -71,8 +71,8 @@ type CalendarBaseProps = Omit<
    * header="static" và className="flex-col gap-3xl".
    */
   numberOfMonths?: number
-  /** Ngày không chọn được. */
-  disabled?: (date: Date) => boolean
+  /** Ngày không chọn được; true là khoá cả lịch. */
+  disabled?: boolean | ((date: Date) => boolean)
   /** Ngày đầu tuần: 1 Thứ hai (mặc định, như Figma) · 0 Chủ nhật · 6 Thứ bảy. */
   weekStartsOn?: WeekStart
   /** Ngày có sự kiện: hiện chấm brand dưới số, trình đọc màn hình nghe thêm "has events". */
@@ -109,7 +109,8 @@ type CalendarBaseProps = Omit<
 
 type CalendarSingleProps = CalendarBaseProps & {
   mode?: "single"
-  selected?: Date
+  /** null cũng là chưa chọn ngày nào. */
+  selected?: Date | null
   onSelect?: (date: Date) => void
   max?: never
 }
@@ -345,6 +346,10 @@ function PeriodSelect({
   )
 }
 
+/** Ngày mà phím Tab dừng: form còn lỗi, bấm nhãn, gọi focus() trên ref đều đưa người dùng tới đó. */
+const dayToFocus = (box: Element | null) =>
+  box?.querySelector<HTMLElement>("[data-day][tabindex='0']")
+
 function Calendar(props: CalendarProps) {
   const {
     // Không đặt mặc định ở đây: TypeScript dựa vào mode để biết selected, onSelect thuộc kiểu nào.
@@ -371,6 +376,7 @@ function Calendar(props: CalendarProps) {
     name,
     required,
     className,
+    onBlur,
     ref,
     ...rest
   } = props
@@ -379,7 +385,7 @@ function Calendar(props: CalendarProps) {
   const id = React.useId()
   const today = useToday(todayProp)
   // Chỉ so theo ngày: nơi dùng có thể truyền ngày kèm giờ.
-  const day = (d?: Date) => d && startOfDay(d)
+  const day = (d?: Date | null) => (d ? startOfDay(d) : undefined)
   const range: DateRange =
     mode === "range" ? { from: day(selected?.from), to: day(selected?.to) } : {}
   // Các ngày có nền brand: ngày đang chọn, hoặc hai đầu khoảng.
@@ -424,6 +430,7 @@ function Calendar(props: CalendarProps) {
   const [focusDate, setFocusDate] = React.useState<Date | null>(null)
   const gridRef = React.useRef<HTMLDivElement>(null)
   React.useImperativeHandle(ref, () => gridRef.current!, [])
+  const box = useGroupRef(gridRef, dayToFocus)
   const wantFocus = React.useRef(false)
   const visible = (d: Date) => {
     const diff = monthDiff(month, d)
@@ -447,7 +454,7 @@ function Calendar(props: CalendarProps) {
   })
 
   const isDisabled = (d: Date) =>
-    (disabled?.(d) ?? false) || (full && !isPicked(d))
+    (typeof disabled === "function" && disabled(d)) || (full && !isPicked(d))
 
   function moveFocus(next: Date) {
     if (next < start || monthDiff(next, end) < 0) return
@@ -560,15 +567,15 @@ function Calendar(props: CalendarProps) {
       aria-describedby={rest["aria-describedby"]}
       name={name}
       required={required}
+      disabled={disabled === true}
       problem={required && range.from && !range.to ? labels.selectEnd : ""}
       value={
         mode === "range"
           ? isoRangeText(range)
           : picked.map((d) => isoDateText(d)).join(",")
       }
-      focus={() =>
-        gridRef.current?.querySelector<HTMLElement>("[data-day][tabindex='0']")
-      }
+      focus={dayToFocus}
+      onBlur={onBlur}
     >
       {({ disabled: locked, attrs, input, frame }) => (
         <div
@@ -582,7 +589,7 @@ function Calendar(props: CalendarProps) {
               : "[--calendar-columns:7]",
             className
           )}
-          ref={gridRef}
+          ref={box}
           {...mergeProps<"div">(
             {
               // Có tên (nhãn của Field, aria-label) thì mới là một nhóm.

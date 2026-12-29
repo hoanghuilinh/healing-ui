@@ -4,7 +4,7 @@ import * as React from "react"
 import { DirectionProvider } from "@base-ui/react/direction-provider"
 import { Slider as SliderPrimitive } from "@base-ui/react/slider"
 
-import { FieldSide, useFieldGroup } from "@/registry/healing/lib/field-scope"
+import { FieldSide, onLeave, useFieldGroup, useGroupRef } from "@/registry/healing/lib/field-scope"
 import { holdPointer } from "@/registry/healing/lib/hold-pointer"
 import { asWritten } from "@/registry/healing/lib/inline-text"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
@@ -93,7 +93,10 @@ const TONE: Record<SliderTone, { track: string; indicator: string; tick: string;
   },
 }
 
-type SliderProps = Omit<SliderPrimitive.Root.Props<number | readonly number[]>, "className" | "children" | "dir"> & {
+/** Một số, hoặc một khoảng: value là số thì onValueChange cũng nhận số. */
+type SliderValue = number | readonly number[]
+
+type SliderProps<Value extends SliderValue = SliderValue> = Omit<SliderPrimitive.Root.Props<Value>, "className" | "children" | "dir"> & {
   className?: string
   /** sm (rãnh 4, núm 16, mặc định) · md (rãnh 8, núm 24). */
   size?: SliderSize
@@ -121,14 +124,14 @@ type SliderProps = Omit<SliderPrimitive.Root.Props<number | readonly number[]>, 
 }
 
 /** Khoảng chưa chọn gì (mảng rỗng) là cả dải. */
-const wholeRange = <V,>(value: V, min: number, max: number) =>
-  Array.isArray(value) && !value.length ? [min, max] : value
+const wholeRange = <V extends SliderValue>(value: V | undefined, min: number, max: number) =>
+  Array.isArray(value) && !value.length ? ([min, max] as unknown as V) : value
 
 /**
  * Thanh trượt chọn một giá trị hoặc một khoảng trong dải liên tục. Cần nhãn trường thì bọc trong Field
  * (FieldLabel nối tên cho núm). Cần số chính xác: Number input.
  */
-function Slider({
+function Slider<Value extends SliderValue = SliderValue>({
   size = "sm",
   tone = "brand",
   orientation = "horizontal",
@@ -150,8 +153,11 @@ function Slider({
   "aria-label": ariaLabel,
   "aria-labelledby": ariaLabelledBy,
   "aria-describedby": describedBy,
+  onBlur,
+  ref,
   ...props
-}: SliderProps) {
+}: SliderProps<Value>) {
+  const own = useGroupRef(ref)
   // Không truyền thì theo LabelsProvider: để trống, server và trình duyệt viết số mỗi nơi một kiểu.
   const sharedLocale = useLocale()
   const locale = localeProp ?? sharedLocale
@@ -210,6 +216,8 @@ function Slider({
           className,
         )}
         {...props}
+        ref={own}
+        onBlur={onLeave(onBlur)}
       >
         {valueLabel === "top-floating" && space}
         <SliderPrimitive.Control

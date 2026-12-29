@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { Combobox as ComboboxPrimitive } from "@base-ui/react/combobox"
+import { mergeProps } from "@base-ui/react/merge-props"
 import CheckIcon from "@healing-icons/react/outline/check"
 import ChevronDownIcon from "@healing-icons/react/outline/chevron-down"
 import CircleWarningIcon from "@healing-icons/react/outline/circle-warning"
@@ -10,7 +11,12 @@ import XmarkIcon from "@healing-icons/react/outline/xmark"
 
 import { localeSigned } from "@/registry/healing/lib/digits"
 import { toElement } from "@/registry/healing/lib/element"
-import { FieldSide } from "@/registry/healing/lib/field-scope"
+import {
+  FieldSide,
+  PopupField,
+  usePopupFrame,
+  usePopupTrigger,
+} from "@/registry/healing/lib/field-scope"
 import { releasedOnTrigger } from "@/registry/healing/lib/hit-area"
 import {
   asWritten,
@@ -100,17 +106,19 @@ function Combobox<Value, Multiple extends boolean | undefined = false>({
     <ComboboxSizeContext.Provider value={size}>
       <ComboboxRootContext.Provider value={context}>
         <FieldSide auto="entry">
-          <ComboboxPrimitive.Root
-            {...props}
-            onItemHighlighted={(value, details) => {
-              setKeyboard(details.reason === "keyboard")
-              onItemHighlighted?.(value, details)
-            }}
-            onOpenChange={(open, details) => {
-              if (releasedOnTrigger(details)) details.cancel()
-              else onOpenChange?.(open, details)
-            }}
-          />
+          <PopupField>
+            <ComboboxPrimitive.Root
+              {...props}
+              onItemHighlighted={(value, details) => {
+                setKeyboard(details.reason === "keyboard")
+                onItemHighlighted?.(value, details)
+              }}
+              onOpenChange={(open, details) => {
+                if (releasedOnTrigger(details)) details.cancel()
+                else onOpenChange?.(open, details)
+              }}
+            />
+          </PopupField>
         </FieldSide>
       </ComboboxRootContext.Provider>
     </ComboboxSizeContext.Provider>
@@ -176,9 +184,11 @@ type ComboboxTriggerProps = Omit<ComboboxPrimitive.Trigger.Props, "className"> &
  * Ô bấm mở bảng có ô tìm bên trong (Figma Multi-select; shadcn ComboboxTrigger): cùng cỡ, viền, lỗi như Select.
  * children thường là <ComboboxValue placeholder max />. Truyền render (Button, Chip) thì giữ nguyên hình phần tử đó.
  * Bấm, Enter, Space, mũi tên lên xuống đều mở; focus vào ô tìm, đóng thì trả về ô bấm. Cần tên: FieldLabel hoặc aria-label.
+ * onBlur chạy khi focus rời cả ô bấm lẫn bảng, không chạy lúc bảng vừa mở.
  */
-function ComboboxTrigger({ className, children, render, ...props }: ComboboxTriggerProps) {
+function ComboboxTrigger({ className, children, render, onFocus, onBlur, ...props }: ComboboxTriggerProps) {
   const size = React.useContext(ComboboxSizeContext)
+  const frame = usePopupTrigger({ onFocus, onBlur })
   const { setHasTrigger } = React.useContext(ComboboxRootContext)
   React.useLayoutEffect(() => {
     setHasTrigger(true)
@@ -186,7 +196,7 @@ function ComboboxTrigger({ className, children, render, ...props }: ComboboxTrig
   }, [setHasTrigger])
   if (render) {
     return (
-      <ComboboxPrimitive.Trigger data-slot="combobox-trigger" render={render} className={className} {...props}>
+      <ComboboxPrimitive.Trigger data-slot="combobox-trigger" render={render} className={className} {...props} {...frame}>
         {children}
       </ComboboxPrimitive.Trigger>
     )
@@ -197,6 +207,7 @@ function ComboboxTrigger({ className, children, render, ...props }: ComboboxTrig
       data-size={size}
       className={cn(selectTriggerVariants({ size }), "group/combobox-trigger", className)}
       {...props}
+      {...frame}
     >
       <span
         data-slot="combobox-trigger-value"
@@ -520,6 +531,7 @@ function ComboboxContent({
   const dir = usePortalDir()
   const size = React.useContext(ComboboxSizeContext)
   const { hasTrigger } = React.useContext(ComboboxRootContext)
+  const frame = usePopupFrame()
   return (
     <ComboboxPrimitive.Portal dir={dir}>
       <ComboboxPrimitive.Positioner
@@ -542,7 +554,7 @@ function ComboboxContent({
             hasTrigger && CONTENT_SEARCH[size],
             className
           )}
-          {...props}
+          {...mergeProps<typeof ComboboxPrimitive.Popup>(frame, props)}
         >
           <ComboboxPopupContext.Provider value={true}>{children}</ComboboxPopupContext.Provider>
         </ComboboxPrimitive.Popup>

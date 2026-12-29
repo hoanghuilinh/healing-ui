@@ -2,8 +2,9 @@
 
 import * as React from "react"
 import { Field as FieldPrimitive } from "@base-ui/react/field"
+import { mergeProps } from "@base-ui/react/merge-props"
 
-import { tabStops } from "@/registry/healing/lib/tab-stops"
+import { attach, tabStops } from "@/registry/healing/lib/tab-stops"
 
 // Field (Base UI) coi mọi ô nhập bên trong là một: cùng id, cùng tên đọc là nhãn của Field, ô gắn vào sau cùng là ô gửi giá trị. Đúng
 // khi Field có một ô. Component nhiều phần (sao chấm điểm, nhóm lựa chọn, ngày kèm giờ, lịch) thì phải nói rõ từng phần là gì:
@@ -119,6 +120,121 @@ function firstStop(box: Element | null, selector?: string) {
   )
 }
 
+/**
+ * Ref cho khung của một nhóm (các lựa chọn, sao, thanh trượt, lịch): vẫn là phần tử của khung như cũ, chỉ khác là gọi focus() thì đi
+ * tiếp vào phần bên trong mà bấm nhãn cũng tới. Khung không tự nhận focus được, nên để nguyên thì thư viện form (React Hook Form gọi
+ * ref.focus(), nơi khác tìm [aria-invalid=true] rồi gọi focus()) không đưa được người dùng tới chỗ còn lỗi, và cũng không báo gì.
+ * find là phần nhận focus; mặc định là phần đầu tiên dừng được bằng phím Tab.
+ */
+function useGroupRef<T extends HTMLElement>(
+  ref: React.Ref<T> | undefined,
+  find: (box: Element) => HTMLElement | null | undefined = firstStop
+) {
+  const target = React.useRef(find)
+  React.useLayoutEffect(() => {
+    target.current = find
+  })
+  return React.useCallback(
+    (box: T | null) => {
+      if (!box) return
+      box.focus = (options) => {
+        // Nơi dùng tự đặt tabIndex cho khung thì khung nhận focus như mọi phần tử.
+        if (box.hasAttribute("tabindex"))
+          HTMLElement.prototype.focus.call(box, options)
+        else target.current(box)?.focus(options)
+      }
+      return attach(ref, box)
+    },
+    [ref]
+  )
+}
+
+/**
+ * onBlur của một nhóm: chỉ chạy khi focus rời cả nhóm. Trong React sự kiện blur của từng phần nổi lên tới khung, nên để nguyên thì đi
+ * từ lựa chọn này sang lựa chọn kia, từ ô mã này sang ô kế, cũng bị tính là đã rời: form báo lỗi trong lúc người dùng còn đang điền.
+ */
+const onLeave = <E extends React.FocusEvent>(
+  onBlur: ((event: E) => void) | undefined
+) =>
+  onBlur &&
+  ((event: E) => {
+    if (!event.currentTarget.contains(event.relatedTarget)) onBlur(event)
+  })
+
+type Frame = Pick<React.DOMAttributes<Element>, "onFocus" | "onBlur">
+
+/**
+ * Như onLeave, cho component có phần nổi vẽ ở cuối trang (lịch, bảng màu, danh sách): không hỏi được focus sang phần nào bằng cách
+ * nhìn cây DOM, nên đợi một nhịp, phần kia nhận focus thì huỷ. Đặt cả hai hàm trả về ở khung và ở phần nổi.
+ */
+function useLeave(onBlur: React.FocusEventHandler<HTMLElement> | undefined) {
+  const latest = React.useRef(onBlur)
+  React.useLayoutEffect(() => {
+    latest.current = onBlur
+  })
+  const leaving = React.useRef<ReturnType<typeof setTimeout>>(undefined)
+  React.useEffect(() => () => clearTimeout(leaving.current), [])
+  return React.useMemo<Required<Frame>>(
+    () => ({
+      onFocus: () => clearTimeout(leaving.current),
+      onBlur: (event) => {
+        // Đổi cửa sổ trình duyệt: phần tử vẫn đang focus, chưa phải là rời đi.
+        if (document.activeElement === event.target) return
+        clearTimeout(leaving.current)
+        const box = event.currentTarget
+        leaving.current = setTimeout(() => {
+          // React xoá currentTarget khi sự kiện đi qua xong: trả lại để nơi dùng đọc được như mọi onBlur khác.
+          event.currentTarget = box
+          latest.current?.(event as React.FocusEvent<HTMLElement>)
+        })
+      },
+    }),
+    []
+  )
+}
+
+type PopupFieldLink = {
+  frame: Frame
+  setOnBlur: (onBlur: Frame["onBlur"]) => void
+}
+
+const PopupFieldContext = React.createContext<PopupFieldLink | null>(null)
+
+/**
+ * Nút mở và danh sách nổi của nó đứng ở hai component (Select, Combobox có nút mở) mà vẫn là một ô: đặt ở component gốc, bao cả hai.
+ * onBlur viết ở nút mở chạy khi focus rời cả ô, không chạy lúc danh sách vừa mở ra và nhận focus.
+ */
+function PopupField({ children }: { children: React.ReactNode }) {
+  const own = React.useRef<Frame["onBlur"]>(undefined)
+  const frame = useLeave((event) => own.current?.(event))
+  const link = React.useMemo<PopupFieldLink>(
+    () => ({
+      frame,
+      setOnBlur: (onBlur) => {
+        own.current = onBlur
+      },
+    }),
+    [frame]
+  )
+  return (
+    <PopupFieldContext.Provider value={link}>
+      {children}
+    </PopupFieldContext.Provider>
+  )
+}
+
+/** Ở nút mở: nhận onFocus, onBlur của nơi dùng, trả về hai hàm đặt vào nút thay cho chúng. */
+function usePopupTrigger(given: Frame): Frame {
+  const link = React.useContext(PopupFieldContext)
+  React.useLayoutEffect(() => link?.setOnBlur(given.onBlur))
+  return link
+    ? mergeProps<"div">(link.frame, { onFocus: given.onFocus })
+    : given
+}
+
+/** Ở danh sách nổi: hai hàm đặt vào khung của nó. */
+const usePopupFrame = () => React.useContext(PopupFieldContext)?.frame
+
 type FieldAttributes = Pick<
   React.AllHTMLAttributes<Element>,
   "id" | "aria-label" | "aria-labelledby" | "aria-describedby" | "aria-invalid"
@@ -178,6 +294,8 @@ type FieldOwnerProps = FieldAttributes & {
   inputRef?: React.RefObject<HTMLInputElement | null>
   /** Giá trị có xuống dòng. */
   multiline?: boolean
+  /** onBlur của nơi dùng: chạy một lần, khi focus rời cả component, kể cả phần nổi có đặt frame. */
+  onBlur?: React.FocusEventHandler<HTMLElement>
   children: (link: FieldLink) => React.ReactElement
 }
 
@@ -226,6 +344,7 @@ function FieldOwner({
   problem,
   inputRef,
   multiline,
+  onBlur,
   children,
   ...aria
 }: FieldOwnerProps) {
@@ -250,8 +369,13 @@ function FieldOwner({
     () => scope && { ...scope, kind: "nested", disabled },
     [scope, disabled]
   )
-  const draw = (link: FieldLink) =>
-    nested ? (
+  const leave = useLeave(onBlur)
+  const draw = ({ frame, ...rest }: FieldLink) => {
+    const link: FieldLink = {
+      ...rest,
+      frame: onBlur ? mergeProps<"div">(frame, leave) : frame,
+    }
+    return nested ? (
       <FieldPrimitive.Root
         disabled={disabled}
         render={() => (
@@ -263,6 +387,7 @@ function FieldOwner({
     ) : (
       children(link)
     )
+  }
   if (scope?.kind !== "field" && scope?.kind !== "item")
     return draw({
       linked: false,
@@ -381,6 +506,8 @@ function Linked({
         }}
         tabIndex={-1}
         aria-hidden="true"
+        // Trình đọc không tới đây. Để nơi tìm ô lỗi bằng [aria-invalid=true] gặp được cả component không có ô gõ hay nút chính.
+        aria-invalid={names["aria-invalid"]}
         className="sr-only"
       />
     ),
@@ -403,7 +530,7 @@ function Linked({
         }
         // Phần vừa rời có chữ sai thì Field xét ngay. Không thì đợi một nhịp: người dùng có thể chỉ sang phần khác của component, kể
         // cả phần nổi, và onFocus của phần đó huỷ hẹn này.
-        if (elementRef.current?.validity.customError) leave()
+        if (hasValue && elementRef.current?.validity.customError) leave()
         else leaving.current = setTimeout(leave)
       },
       onKeyDown: ({ key, target, defaultPrevented }) => {
@@ -443,7 +570,13 @@ export {
   FieldSide,
   FieldZone,
   leftByClosing,
+  onLeave,
+  PopupField,
   useFieldDisabled,
   useFieldGroup,
+  useGroupRef,
+  useLeave,
+  usePopupFrame,
+  usePopupTrigger,
 }
 export type { FieldLink, FieldOwnerProps, FieldScope }

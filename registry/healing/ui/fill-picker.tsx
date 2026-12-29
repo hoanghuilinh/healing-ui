@@ -273,6 +273,7 @@ function FillPickerPopover({
   name,
   className,
   ref,
+  onBlur,
   types,
   solidProps,
   gradientProps,
@@ -295,6 +296,7 @@ function FillPickerPopover({
         name,
         className,
         ref,
+        onBlur,
       }}
       value={JSON.stringify(value)}
       label={label ?? labels.fill}

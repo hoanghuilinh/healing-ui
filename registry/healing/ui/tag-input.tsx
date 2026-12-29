@@ -235,8 +235,9 @@ function TagInput({
           }
         }}
         onBlur={(e) => {
-          onBlur?.(e)
+          // Thẻ đang gõ dở vào danh sách trước, nơi dùng nghe báo rời đi sau: thư viện form kiểm lúc này thì đã có thẻ đó.
           if (text.trim() && !leftByClosing(e.nativeEvent)) add(text)
+          onBlur?.(e)
         }}
         disabled={disabled}
         // Bắt buộc là phải có thẻ, không phải ô gõ phải có chữ.

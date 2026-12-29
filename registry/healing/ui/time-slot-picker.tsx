@@ -3,7 +3,7 @@
 import * as React from "react"
 
 import { localeDigits } from "@/registry/healing/lib/digits"
-import { FieldOwner, firstStop } from "@/registry/healing/lib/field-scope"
+import { FieldOwner, firstStop, useGroupRef } from "@/registry/healing/lib/field-scope"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import {
   dateLocale,
@@ -52,6 +52,10 @@ type TimeSlotPickerProps = {
   /** Bắt buộc chọn giờ. Dùng trong Field: chưa chọn thì Form báo lỗi và đưa focus tới giờ đầu tiên còn trống. */
   required?: boolean
   className?: string
+  /** Khung của picker. Gọi focus() thì tới giờ đang chọn, hoặc giờ đầu tiên còn trống. */
+  ref?: React.Ref<HTMLDivElement>
+  /** Focus rời cả picker. */
+  onBlur?: React.FocusEventHandler<HTMLElement>
   /** Tên của cả picker. Trong Field thì lấy nhãn của Field. */
   "aria-label"?: string
   "aria-labelledby"?: string
@@ -80,6 +84,12 @@ const PERIODS = [
   { name: "evening", from: 17, to: 24 },
 ] as const
 
+/** Giờ đang chọn, không có thì giờ đầu tiên còn trống; hết giờ thì phần đầu tiên dừng được. */
+const slotToFocus = (box: Element | null) =>
+  firstStop(box, "[role=radio][aria-checked=true]") ??
+  firstStop(box, "[role=radio]") ??
+  firstStop(box)
+
 /** Chọn khung giờ đặt hẹn: cột theo ngày ở desktop, dải tuần và các buổi ở mobile. */
 function TimeSlotPicker({
   slots,
@@ -98,8 +108,11 @@ function TimeSlotPicker({
   name,
   required,
   className,
+  ref,
+  onBlur,
   ...aria
 }: TimeSlotPickerProps) {
+  const own = useGroupRef(ref, slotToFocus)
   const labels = useLabels("time-slot-picker", LABELS)
   const locale = dateLocale(useLocale(localeProp))
   const today = useToday(todayProp)
@@ -306,14 +319,12 @@ function TimeSlotPicker({
       value={isoDateText(value ?? undefined, true)}
       required={required}
       disabled={disabledProp}
-      focus={(box) =>
-        firstStop(box, "[role=radio][aria-checked=true]") ??
-        firstStop(box, "[role=radio]") ??
-        firstStop(box)
-      }
+      focus={slotToFocus}
+      onBlur={onBlur}
     >
       {({ disabled, attrs, input, frame }) => (
         <div
+          ref={own}
           data-slot="time-slot-picker"
           role={
             attrs["aria-label"] || attrs["aria-labelledby"]

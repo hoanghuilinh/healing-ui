@@ -4,7 +4,7 @@ import * as React from "react"
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover"
 
 import { BLACK, DEFAULT_COLOR, normalizeHex } from "@/registry/healing/lib/color"
-import { leftByClosing, useFieldDisabled } from "@/registry/healing/lib/field-scope"
+import { leftByClosing, useFieldDisabled, useLeave } from "@/registry/healing/lib/field-scope"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { usePortalDir } from "@/registry/healing/lib/rtl"
 import { cn } from "@/registry/healing/lib/utils"
@@ -44,6 +44,8 @@ type ColorInputProps = {
   className?: string
   /** Ô gõ mã màu, để form đưa focus về khi báo lỗi. */
   ref?: React.Ref<HTMLInputElement>
+  /** Focus rời cả khung, kể cả bảng màu đang mở. */
+  onBlur?: React.FocusEventHandler<HTMLElement>
   "aria-label"?: string
   "aria-labelledby"?: string
   "aria-describedby"?: string
@@ -71,9 +73,11 @@ function ColorInput({
   placeholder = BLACK,
   className,
   ref,
+  onBlur,
   ...aria
 }: ColorInputProps) {
   const dir = usePortalDir()
+  const frame = useLeave(onBlur)
   const labels = useLabels("color-input", LABELS)
   const disabled = useFieldDisabled(disabledProp)
   const [inner, setInner] = React.useState(() => normalizeHex(defaultValue) ?? BLACK)
@@ -106,7 +110,7 @@ function ColorInput({
   const isInvalid = invalid || draftInvalid
 
   return (
-    <InputGroup size={size} disabled={disabled} data-slot="color-input" className={className}>
+    <InputGroup size={size} disabled={disabled} data-slot="color-input" className={className} {...frame}>
       <InputGroupAddon align="inline-start">
         <PopoverPrimitive.Root open={open && !disabled && !readOnly} onOpenChange={setOpen}>
           <PopoverPrimitive.Trigger

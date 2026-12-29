@@ -89,6 +89,8 @@ type TimePickerProps = {
   className?: string
   /** Ô gõ, để form đưa focus về khi báo lỗi. */
   ref?: React.Ref<HTMLInputElement>
+  /** Focus rời cả ô lẫn menu giờ. */
+  onBlur?: React.FocusEventHandler<HTMLElement>
   "aria-label"?: string
   "aria-labelledby"?: string
   "aria-describedby"?: string

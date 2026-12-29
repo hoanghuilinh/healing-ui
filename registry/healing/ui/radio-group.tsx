@@ -72,6 +72,8 @@ function RadioGroup({
   invalid,
   disabled,
   name,
+  onBlur,
+  ref,
   children,
   ...props
 }: RadioGroupProps) {
@@ -85,6 +87,8 @@ function RadioGroup({
         orientation={orientation}
         size={size}
         className={className}
+        ref={ref}
+        onBlur={onBlur}
         render={(fieldset) => <RadioGroupPrimitive {...fieldset} disabled={disabled} {...props} />}
       >
         {children}

@@ -6,7 +6,7 @@ import { mergeProps } from "@base-ui/react/merge-props"
 import { OTPField as OTPFieldPrimitive } from "@base-ui/react/otp-field"
 
 import { plainDigits } from "@/registry/healing/lib/digits"
-import { FieldSide } from "@/registry/healing/lib/field-scope"
+import { FieldSide, onLeave, useGroupRef } from "@/registry/healing/lib/field-scope"
 import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
@@ -90,9 +90,12 @@ function InputOTP({
   length,
   invalid,
   slotLabel: slotLabelProp,
+  onBlur,
+  ref,
   children,
   ...props
 }: InputOTPProps) {
+  const own = useGroupRef(ref)
   const { onChangeCapture, onCompositionEndCapture, onPasteCapture } = props
   const plainDigitProps: PlainDigitProps = mergeProps<"div">(PLAIN_DIGITS, {
     onChangeCapture,
@@ -145,6 +148,8 @@ function InputOTP({
             )}
             {...props}
             {...(props.validationType !== "none" && plainDigitProps)}
+            ref={own}
+            onBlur={onLeave(onBlur)}
           >
             {auto}
           </OTPFieldPrimitive.Root>

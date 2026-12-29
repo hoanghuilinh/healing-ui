@@ -5,7 +5,7 @@ import { Radio as RadioPrimitive } from "@base-ui/react/radio"
 import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group"
 import CircleWarningIcon from "@healing-icons/react/outline/circle-warning"
 
-import { FieldPart, FieldSide, useFieldGroup } from "@/registry/healing/lib/field-scope"
+import { FieldPart, FieldSide, onLeave, useFieldGroup, useGroupRef } from "@/registry/healing/lib/field-scope"
 import { asWritten } from "@/registry/healing/lib/inline-text"
 import { cn } from "@/registry/healing/lib/utils"
 import { ColorSwatch } from "@/registry/healing/ui/color-swatch"
@@ -31,9 +31,10 @@ type ColorSwatchGroupProps = Omit<RadioGroupPrimitive.Props, "className" | "rend
   invalid?: boolean
 }
 
-function ColorSwatchGroup({ size = "sm", label, hint, invalid = false, className, children, ...props }: ColorSwatchGroupProps) {
+function ColorSwatchGroup({ size = "sm", label, hint, invalid = false, className, onBlur, ref, children, ...props }: ColorSwatchGroupProps) {
   const labelId = React.useId()
   const hintId = React.useId()
+  const own = useGroupRef(ref)
   useFieldGroup(label == null)
   return (
     <SizeContext.Provider value={size}>
@@ -51,6 +52,8 @@ function ColorSwatchGroup({ size = "sm", label, hint, invalid = false, className
             aria-invalid={invalid || undefined}
             className="flex flex-wrap gap-md"
             {...props}
+            ref={own}
+            onBlur={onLeave(onBlur)}
           >
             {children}
           </RadioGroupPrimitive>

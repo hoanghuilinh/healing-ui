@@ -246,6 +246,8 @@ type DatePickerBaseProps = {
   id?: string
   /** Nút mở, để form đưa focus về khi báo lỗi. */
   ref?: React.Ref<HTMLButtonElement>
+  /** Focus rời cả nút mở lẫn khung lịch. */
+  onBlur?: React.FocusEventHandler<HTMLElement>
   /** Tên khi không có nhãn; ngày đang chọn được đọc theo sau. */
   "aria-label"?: string
   "aria-labelledby"?: string
@@ -254,8 +256,9 @@ type DatePickerBaseProps = {
 
 type DatePickerSingleProps = DatePickerBaseProps & {
   mode?: "single"
-  value?: Date
-  defaultValue?: Date
+  /** null cũng là chưa có ngày, như giá trị trống mà các thư viện form dùng. */
+  value?: Date | null
+  defaultValue?: Date | null
   onValueChange?: (value: Date | undefined) => void
   /**
    * Chọn thêm giờ (Figma available-times): danh sách giờ "HH:mm", hoặc hàm trả danh sách theo ngày đang chọn.
@@ -569,6 +572,7 @@ function DatePicker(props: DatePickerProps) {
     className,
     id,
     ref,
+    onBlur,
   } = props
   const labels = useLabels("date-picker", LABELS)
   const locale = dateLocale(useLocale(localeProp))
@@ -578,13 +582,13 @@ function DatePicker(props: DatePickerProps) {
   const today = knownToday ?? ANY_DAY
 
   const [inner, setInner] = React.useState<Date | DateRange | undefined>(
-    props.defaultValue
+    props.defaultValue ?? undefined
   )
   const [seen, setSeen] = React.useState(props.value)
   // Nơi dùng đổi value, kể cả xoá về undefined: nút mở đổi theo.
   if (seen !== props.value) {
     setSeen(props.value)
-    setInner(props.value)
+    setInner(props.value ?? undefined)
   }
   const value = props.value ?? inner
   const commit = (v: Date | DateRange | undefined) => {
@@ -821,6 +825,7 @@ function DatePicker(props: DatePickerProps) {
       disabled={disabled}
       // Khoảng ngày bắt buộc mà mới có ngày đầu.
       problem={required && r.from && !r.to ? labels.selectEnd : ""}
+      onBlur={onBlur}
     >
       {draw}
     </FieldOwner>

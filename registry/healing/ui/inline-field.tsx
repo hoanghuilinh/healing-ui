@@ -10,7 +10,16 @@ import MinusIcon from "@healing-icons/react/outline/minus"
 import PlusIcon from "@healing-icons/react/outline/plus"
 
 import { DEFAULT_COLOR, normalizeHex } from "@/registry/healing/lib/color"
-import { FieldOwner, FieldPart, leftByClosing, useFieldDisabled, useFieldGroup } from "@/registry/healing/lib/field-scope"
+import {
+  FieldOwner,
+  FieldPart,
+  leftByClosing,
+  onLeave,
+  useFieldDisabled,
+  useFieldGroup,
+  useGroupRef,
+  usePopupTrigger,
+} from "@/registry/healing/lib/field-scope"
 import { asWritten, titleWhenCut } from "@/registry/healing/lib/inline-text"
 import { useLabels, useLocale } from "@/registry/healing/lib/labels"
 import { usePortalDir } from "@/registry/healing/lib/rtl"
@@ -85,6 +94,8 @@ function InlineField({ label, size = "xs", disabled: disabledProp, className, on
           "in-data-invalid:inset-ring-(--color-border-error) in-data-invalid:not-data-disabled:hover:inset-ring-(--color-border-error-hover)",
           "in-data-invalid:focus-within:inset-ring-(--color-border-error) in-data-invalid:focus-within:shadow-focus-ring-error-shadow-xs in-data-invalid:not-data-disabled:hover:focus-within:inset-ring-(--color-border-error)",
           "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+          // Chỉ khoá phần giá trị (thư viện form đưa disabled vào đó): cả ô vẫn mờ như khi khoá InlineField.
+          "has-[[data-slot=inline-field-value]>[data-disabled]]:cursor-not-allowed has-[[data-slot=inline-field-value]>[data-disabled]]:opacity-50 has-[[data-slot=inline-field-value]>[data-disabled]]:hover-off",
           FRAME[size],
           className,
         )}
@@ -146,9 +157,12 @@ function InlineFieldNumber({
   locale,
   onValueChange,
   onValueCommitted,
+  onBlur,
+  ref,
   ...props
 }: InlineFieldNumberProps) {
   const labels = useLabels("inline-field", LABELS)
+  const own = useGroupRef(ref)
   const sharedLocale = useLocale()
   const { controlId, disabled, size } = useInlineField()
   return (
@@ -166,6 +180,8 @@ function InlineFieldNumber({
         if (!leftByClosing(details.event)) onValueCommitted?.(next, details)
       }}
       {...props}
+      ref={own}
+      onBlur={onLeave(onBlur)}
     >
       <NumberFieldPrimitive.Input
         placeholder={placeholder}
@@ -187,8 +203,15 @@ function InlineFieldNumber({
 }
 
 /** type=select: nút mở danh sách, giá trị căn phải và chevron 16. Đặt trong Select (cùng SelectContent, SelectItem). */
-function InlineFieldSelectTrigger({ className, placeholder, ...props }: Omit<SelectPrimitive.Trigger.Props, "id"> & { placeholder?: React.ReactNode }) {
+function InlineFieldSelectTrigger({
+  className,
+  placeholder,
+  onFocus,
+  onBlur,
+  ...props
+}: Omit<SelectPrimitive.Trigger.Props, "id"> & { placeholder?: React.ReactNode }) {
   const { controlId, labelId, disabled } = useInlineField()
+  const frame = usePopupTrigger({ onFocus, onBlur })
   const valueId = React.useId()
   return (
     <SelectPrimitive.Trigger
@@ -201,6 +224,7 @@ function InlineFieldSelectTrigger({ className, placeholder, ...props }: Omit<Sel
         className,
       )}
       {...props}
+      {...frame}
     >
       <SelectPrimitive.Value id={valueId} placeholder={placeholder} className="truncate text-end data-placeholder:text-placeholder" onPointerEnter={titleWhenCut} />
       <ChevronDownIcon aria-hidden="true" className="size-4 shrink-0 text-fg-quaternary" />
@@ -215,24 +239,39 @@ type InlineFieldColorProps = {
   onValueChange?: (value: string) => void
   /** Tên khi gửi form, giá trị là mã màu. Trong Field có name thì không cần. */
   name?: string
+  disabled?: boolean
   alpha?: boolean
   swatches?: ColorPickerProps["swatches"]
   pickerLabels?: ColorPickerProps["labels"]
   className?: string
   /** Nút mở Color picker. */
   ref?: React.Ref<HTMLButtonElement>
+  /** Focus rời cả ô, kể cả bảng màu đang mở. */
+  onBlur?: React.FocusEventHandler<HTMLElement>
 }
 
 /** type=color: ô màu 16 và mã hex; bấm mở Color picker. */
-function InlineFieldColor({ value: valueProp, defaultValue = DEFAULT_COLOR, onValueChange, name, alpha = false, swatches, pickerLabels, className, ref }: InlineFieldColorProps) {
+function InlineFieldColor({
+  value: valueProp,
+  defaultValue = DEFAULT_COLOR,
+  onValueChange,
+  name,
+  disabled: ownDisabled,
+  alpha = false,
+  swatches,
+  pickerLabels,
+  className,
+  ref,
+  onBlur,
+}: InlineFieldColorProps) {
   const dir = usePortalDir()
   const labels = useLabels("inline-field", LABELS)
-  const { controlId, labelId, disabled: disabledProp } = useInlineField()
+  const { controlId, labelId, disabled: fieldDisabled } = useInlineField()
   const hexId = React.useId()
   const [inner, setInner] = React.useState(() => normalizeHex(defaultValue) ?? defaultValue)
   const value = valueProp !== undefined ? (normalizeHex(valueProp) ?? valueProp) : inner
   return (
-    <FieldOwner id={controlId} aria-labelledby={labelId} name={name} value={value} disabled={disabledProp}>
+    <FieldOwner id={controlId} aria-labelledby={labelId} name={name} value={value} disabled={fieldDisabled || ownDisabled} onBlur={onBlur}>
       {({ disabled, trigger, input, frame }) => (
         <PopoverPrimitive.Root>
           <PopoverPrimitive.Trigger

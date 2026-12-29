@@ -7,6 +7,7 @@ import { flushSync } from "react-dom"
 import {
   FieldOwner,
   useFieldDisabled,
+  useGroupRef,
 } from "@/registry/healing/lib/field-scope"
 import { holdPointer } from "@/registry/healing/lib/hold-pointer"
 import {
@@ -63,14 +64,18 @@ function WheelPicker({
   className,
   children,
   onPointerDown,
+  onBlur,
+  ref,
   ...props
 }: React.ComponentProps<"div">) {
+  const own = useGroupRef(ref)
   return (
     <FieldOwner
       group
       aria-label={props["aria-label"]}
       aria-labelledby={props["aria-labelledby"]}
       aria-describedby={props["aria-describedby"]}
+      onBlur={onBlur}
     >
       {({ attrs, input, frame }) => (
         <div
@@ -102,6 +107,7 @@ function WheelPicker({
             )
           }}
           {...mergeProps<"div">(frame, props, attrs)}
+          ref={own}
         >
           <div
             aria-hidden

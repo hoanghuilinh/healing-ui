@@ -218,13 +218,16 @@ type DateInputBaseProps = {
   className?: string
   /** Ô gõ ngày (khoảng ngày: ô đầu), để form đưa focus về khi báo lỗi. */
   ref?: React.Ref<HTMLInputElement>
+  /** Focus rời cả khung: đi từ ô này sang ô kia trong cùng khung thì chưa tính. */
+  onBlur?: React.FocusEventHandler<HTMLElement>
   "aria-describedby"?: string
 }
 
 type DateInputSingleProps = DateInputBaseProps & {
   mode?: "single"
-  value?: Date
-  defaultValue?: Date
+  /** null cũng là chưa có ngày, như giá trị trống mà các thư viện form dùng. */
+  value?: Date | null
+  defaultValue?: Date | null
   onValueChange?: (value: Date | undefined) => void
   /** Thêm ô giờ sau ngày (Figma showTimeSelector). Value gồm cả giờ, và chỉ có khi đã đủ ngày và giờ. */
   showTime?: boolean
@@ -272,6 +275,7 @@ function DateInput(props: DateInputProps) {
     children,
     className,
     ref,
+    onBlur,
   } = props
   const labels = useLabels("date-input", LABELS)
   const locale = useLocale(props.locale)
@@ -281,13 +285,13 @@ function DateInput(props: DateInputProps) {
   const timeFormat = single?.timeFormat ?? timeFormatOf(locale)
 
   const [inner, setInner] = React.useState<Date | DateRange | undefined>(
-    props.defaultValue
+    props.defaultValue ?? undefined
   )
   const [seen, setSeen] = React.useState(props.value)
   // Nơi dùng đổi value, kể cả xoá về undefined: ô đổi theo.
   if (seen !== props.value) {
     setSeen(props.value)
-    setInner(props.value)
+    setInner(props.value ?? undefined)
   }
   const value = props.value ?? inner
   const commit = (next: Date | DateRange | undefined) => {
@@ -434,6 +438,7 @@ function DateInput(props: DateInputProps) {
           (input) => input && !(input.value && input.validity.valid)
         ) ?? firstRef.current
       }
+      onBlur={onBlur}
     >
       {({ disabled, attrs, typed, input, frame }) => (
         <InputGroup

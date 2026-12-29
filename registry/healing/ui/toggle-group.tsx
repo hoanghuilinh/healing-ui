@@ -4,7 +4,7 @@ import * as React from "react"
 import { mergeProps } from "@base-ui/react/merge-props"
 import { ToggleGroup as ToggleGroupPrimitive } from "@base-ui/react/toggle-group"
 
-import { FieldOwner } from "@/registry/healing/lib/field-scope"
+import { FieldOwner, useGroupRef } from "@/registry/healing/lib/field-scope"
 import { cn } from "@/registry/healing/lib/utils"
 import { Toggle, ToggleSizeContext, type ToggleProps, type ToggleSize } from "@/registry/healing/ui/toggle"
 
@@ -36,9 +36,12 @@ function ToggleGroup({
   name,
   required,
   disabled: disabledProp,
+  onBlur,
+  ref,
   children,
   ...props
 }: ToggleGroupProps) {
+  const own = useGroupRef(ref)
   const [inner, setInner] = React.useState(defaultValue ?? [])
   const value = valueProp ?? inner
   return (
@@ -52,6 +55,7 @@ function ToggleGroup({
         value={value.join(",")}
         required={required}
         disabled={disabledProp}
+        onBlur={onBlur}
       >
         {({ disabled, attrs, input, frame }) => (
           <ToggleGroupPrimitive
@@ -65,6 +69,7 @@ function ToggleGroup({
               className
             )}
             {...mergeProps<typeof ToggleGroupPrimitive>(frame, props, attrs)}
+            ref={own}
             disabled={disabled}
             value={value}
             onValueChange={(next, details) => {
