@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test"
 
 import { ready } from "./hydrated"
+import { inFullView } from "./full-view"
 
 // Nơi dùng truyền ref, sự kiện, style vào component: component vẫn chạy đủ, ref trỏ đúng phần tử, sự kiện của nơi dùng được gọi
 // và chặn được bằng preventDefault() (trang /review/own-props). Luật own-props của check:rules bắt lỗi này lúc viết mã.
@@ -266,7 +267,7 @@ test("own props: Tabs có nút cuộn, đổi tab bằng ô chọn trên điện
     await root.getByRole("button", { name: "Toggle scroll buttons" }).click()
     await expect(right).toHaveCount(buttons)
     // Vị trí cuộn là số nguyên, bề rộng tab có phần lẻ: thiếu chưa tới 1 px vẫn là thấy đủ.
-    await expect(last).toBeInViewport({ ratio: 0.98 })
+    await inFullView(last)
   }
 
   await page.setViewportSize({ width: 393, height: 852 })

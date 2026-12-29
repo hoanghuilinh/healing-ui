@@ -2,6 +2,7 @@ import { expect, test, type Locator, type Page } from "@playwright/test"
 
 import { ready } from "./hydrated"
 import { takeNext } from "./taken-key"
+import { settled } from "./settled"
 
 // Block ứng dụng dựng từ set Figma: Metric card (19005:4107), Activity feed (1254:128631), Filter bar (12232:376165), Section
 // label (5013:376534), Section footer (3275:372571), App shell (19136:1355), Dashboard page (17152:5002). Trang nhóm, khung xem và
@@ -232,6 +233,7 @@ test("block filter-bar-01: menu Filters bằng bàn phím, bản nháp chỉ áp
 
   // Esc bỏ thay đổi: thêm một dòng rồi thoát, bộ lọc vẫn như cũ.
   await page.keyboard.press("Enter")
+  await settled(menu)
   await menu.getByRole("button", { name: "Add filter" }).click()
   await expect(ruleRows(menu)).toHaveCount(2)
   await page.keyboard.press("Escape")
@@ -241,6 +243,7 @@ test("block filter-bar-01: menu Filters bằng bàn phím, bản nháp chỉ áp
   // Gỡ điều kiện cuối là bỏ lọc ngay.
   await page.keyboard.press("Enter")
   await expect(ruleRows(menu)).toHaveCount(1)
+  await settled(menu)
   await menu.getByRole("button", { name: "Remove filter 1" }).click()
   await expect(page.getByText("No filters yet")).toBeVisible()
   await expect(count(page)).toHaveText("10 orders")
@@ -253,16 +256,16 @@ test("block filter-bar-01: ô chọn nhiều trong menu không làm menu đóng,
   await filters(page).click()
   await page.getByRole("button", { name: "Add filter" }).click()
   const menu = page.getByRole("dialog", { name: "Filters" })
+  await settled(menu)
   await menu.getByRole("combobox", { name: "Field" }).click()
   await page.getByRole("option", { name: "Country" }).click()
   await menu.getByRole("combobox", { name: "Value" }).click()
   await page.getByRole("option", { name: "Canada" }).click()
   await page.getByRole("option", { name: "Germany" }).click()
   await expect(menu).toBeVisible()
-  await page
-    .getByRole("dialog", { name: "Value" })
-    .getByRole("button", { name: "Apply" })
-    .click()
+  const values = page.getByRole("dialog", { name: "Value" })
+  await settled(values)
+  await values.getByRole("button", { name: "Apply" }).click()
   await expect(menu).toBeVisible()
   await expect(menu.getByRole("combobox", { name: "Value" })).toContainText(
     "Canada+1"
@@ -319,6 +322,7 @@ test("block filter-bar-03, 04: điều kiện trên thanh áp dụng ngay; màn 
   await filters(page).click()
   const drawer = page.getByRole("dialog", { name: "Filters" })
   await expect(ruleRows(drawer)).toHaveCount(3)
+  await settled(drawer)
   await drawer.getByRole("button", { name: "Remove filter 3" }).click()
   await expect(drawer.getByRole("button", { name: "Add filter" })).toBeFocused()
   await expect(count(page)).toHaveCount(0)
@@ -376,6 +380,7 @@ test("block filter-bar-06, 08: Today, số ngày và khoảng ngày cùng một 
   await page.getByRole("button", { name: "Select dates" }).click()
   const sheet = page.getByRole("dialog", { name: "Select dates" })
   await expect(sheet).toHaveAttribute("data-type", "sheet")
+  await settled(sheet)
   await sheet
     .getByRole("group", { name: "Date ranges" })
     .getByRole("button", { name: "Last year" })
@@ -919,6 +924,7 @@ test("block dashboard-02: điều kiện hai giá trị từ ngăn lọc hiện 
   await openView(page, "dashboard-02", 393)
   await filters(page).click()
   const drawer = page.getByRole("dialog", { name: "Filters" })
+  await settled(drawer)
   await drawer.getByRole("button", { name: "Add filter" }).click()
   const rule = ruleRows(drawer).first()
   await rule.getByRole("combobox").first().click()

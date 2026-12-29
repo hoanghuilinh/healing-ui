@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test"
 
 import { ready } from "./hydrated"
+import { settled } from "./settled"
 
 // Khung bọc nghe cú bấm, phím của phần bên trong. Khung nổi mở từ trong khung bọc nằm nơi khác trên trang nhưng trong cây React
 // vẫn là con, nên sự kiện của nó cũng tới khung bọc: khung bọc phải để yên. Phần bên trong đã dùng phím thì khung bọc cũng để yên.
@@ -18,6 +19,7 @@ for (const title of ["Referral code", "Tax number", "Country"]) {
     await open(page)
     await page.getByRole("button", { name: `Help: ${title}` }).click()
     const popup = page.getByRole("dialog", { name: title })
+    await settled(popup)
     await popup.getByText("Six characters").click()
     await expect(popup).toBeVisible()
     await expect(popup).toBeFocused()
@@ -32,7 +34,7 @@ test("bấm vào chữ của tooltip mở từ phần cuối ô nhập: ô khôn
   const tip = page.locator("[data-slot=tooltip-content]", {
     hasText: "Clear email",
   })
-  await expect(tip).toBeVisible()
+  await settled(tip)
   await tip.click()
   await expect(page.getByRole("textbox", { name: "Email" })).not.toBeFocused()
 })

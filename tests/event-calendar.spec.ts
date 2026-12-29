@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test"
 
 import { hydrated, ready } from "./hydrated"
+import { settled } from "./settled"
 
 // Event calendar: ô tháng theo Figma (183×157 ở 1280), chip, +N more, agenda, bố cục mobile.
 
@@ -32,6 +33,7 @@ test("event calendar: lưới tháng desktop", async ({ page }) => {
   await expect(
     pop.getByRole("button", { name: /^Usability tests/ })
   ).toHaveAttribute("aria-pressed", "true")
+  await settled(pop)
   await pop
     .getByRole("button", { name: "Yoga class 6:00 PM Thursday, October 8" })
     .click()

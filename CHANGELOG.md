@@ -23,6 +23,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
   - **Textarea**, **Tag input** nhiều dòng, **Rich text editor** đã bị kéo thấp lại vẫn in đủ chữ. **Timeline** ngang xuống dòng, hiện đủ mốc. **Field** không tách nhãn với ô sang hai tờ.
   - **Typeset**: mã xuống dòng, bảng rộng hiện đủ cột, tiêu đề đi cùng đoạn sau nó.
   - **Toast**, nút nổi của **Message scroller**, thanh cuộn của **Scroll area**, thanh "đã chọn" của block bảng không in.
+  - Trang cao bằng màn hình (**Sidebar**, các block đăng nhập, đăng ký, 404) chỉ dài bằng nội dung trên giấy. Trước đây có thêm một thanh đầu trang là thừa một tờ trắng.
   - Block thanh bên, dashboard, cài đặt: bỏ cột thanh bên, nội dung rộng hết tờ giấy. `chat-01`, `assistant-01`: in cả cuộc trò chuyện.
   - In trọn một khung cuộn có chiều cao cố định, hoặc cho trình duyệt bỏ màu nền để đỡ tốn mực: trang [Theming](https://healing-ui.vercel.app/docs/theming#print).
   - Dự án đã chạy lệnh `init` từ trước mà có tự viết class `dark:` thì đổi dòng `@custom-variant dark` trong `globals.css` thành khối dưới đây, để class đó không chạy trên giấy:
@@ -38,6 +39,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
     ```
 
 - **Chính sách bảo mật nội dung (CSP)**: website cấm thẻ `style` chèn thêm vẫn dùng được mọi component, không phải truyền nonce. **Rich text editor** và **Scroll area** nay mang CSS của mình trong class, trước đây phải chèn thẻ `style` lúc chạy. Cần khai báo gì: trang [Installation](https://healing-ui.vercel.app/docs/installation#csp).
+- Các block đăng nhập, đăng ký chia đôi màn hình (`log-in-09` đến `16`, `sign-up-07` đến `16`): ở cửa sổ thấp như laptop 1366 x 768, trang cuộn được, biểu mẫu không còn chạm mép trên hay nằm dưới logo, chân trang.
 - **Event calendar** trên điện thoại: xem theo tháng trong khung thấp hơn nội dung thì cả tháng cuộn. Trước đây lưới ngày bị ép lại, danh sách sự kiện của ngày đang chọn nằm đè lên.
 - **Rich text editor**: con trỏ đứng trước tấm ảnh đầu bài nay thấy được ở giao diện tối (trước đây luôn màu đen), và không đẩy ảnh xuống.
 

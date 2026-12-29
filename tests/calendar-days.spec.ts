@@ -3,6 +3,7 @@ import { weekOfYear } from "../registry/healing/lib/time"
 import { textColor } from "./colors"
 import { ready } from "./hydrated"
 import { settled } from "./settled"
+import { inFullView } from "./full-view"
 
 // Calendar, Date picker: cột số tuần và nội dung riêng trong ô ngày. Trang thử: /review/calendar-days.
 
@@ -333,12 +334,12 @@ test("Date picker: khung nổi, hai lịch của khoảng ngày và sheet rộng
   await close()
 
   const sheet = await open("sheet range")
-  await expect(
+  await inFullView(
     sheet.getByRole("button", {
       name: "Thursday, October 8, 2026, selected, $80",
       exact: true,
     })
-  ).toBeInViewport({ ratio: 1 })
+  )
 })
 
 test("màn 320: số tuần và giá vẫn đủ chữ, lịch không tràn khung", async ({

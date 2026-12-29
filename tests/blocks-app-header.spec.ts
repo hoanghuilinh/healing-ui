@@ -1,6 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 
 import { hydrated } from "./hydrated"
+import { settled } from "./settled"
 
 // Thanh đầu ứng dụng app-header-01 đến 04 (Figma Header navigation 18266:7342): số đo, bàn phím, ngăn kéo dưới 1024 px.
 
@@ -303,6 +304,7 @@ test("app-header: chọn một trang trong ngăn kéo thì ngăn kéo đóng", a
   await page.getByRole("button", { name: "Open menu" }).click()
   const drawer = page.getByRole("dialog")
   // Mỗi mục lớn là một nhóm có tên.
+  await settled(drawer)
   await drawer
     .getByRole("list", { name: "Projects" })
     .getByRole("link", { name: "Website" })

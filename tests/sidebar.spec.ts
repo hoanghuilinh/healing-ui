@@ -427,6 +427,7 @@ test("sidebar điện thoại: bấm liên kết thì ngăn kéo đóng, mở �
   await expect(drawer).toBeVisible()
   // Trang phía sau ngăn kéo đang ẩn với trình đọc màn hình nên getByRole không thấy tiêu đề.
   await expect(page.locator("h1")).toHaveText("Overview")
+  await settled(drawer)
   await drawer.getByRole("link", { name: "Analytics" }).click()
   await expect(drawer).toHaveCount(0)
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Analytics")

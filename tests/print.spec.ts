@@ -1359,7 +1359,7 @@ for (const [name, size] of [
   }) => {
     test.slow()
     const found: string[] = []
-    for (const block of "cta-07 cta-09 features-18 features-19 features-20 features-28 features-30 hero-05 hero-07 hero-15 hero-29 newsletter-10".split(
+    for (const block of "cta-07 cta-09 features-18 features-19 features-20 features-28 features-30 hero-05 hero-07 hero-15 hero-29 newsletter-10 not-found-03 not-found-06 not-found-07".split(
       " "
     )) {
       await open(page, `/view/${block}`)
@@ -1372,7 +1372,7 @@ for (const [name, size] of [
 
 test.describe("in xong", { tag: "@chromium" }, () => {
   /** In ra PDF, rồi chờ trang xử lý xong các sự kiện của lần in. Trả về số tờ. */
-  async function printForReal(page: Page) {
+  async function printForReal(page: Page, landscape = false) {
     // open() đặt cứng media là màn hình: còn đặt thì tờ giấy cũng ra theo màn hình.
     await page.emulateMedia({ media: null })
     await page.evaluate(() => {
@@ -1383,12 +1383,30 @@ test.describe("in xong", { tag: "@chromium" }, () => {
       )
       Object.assign(window, { printed })
     })
-    const pdf = await page.pdf({ format: "A4" })
+    const pdf = await page.pdf({ format: "A4", landscape })
     await page.evaluate(
       () => (window as unknown as { printed: Promise<void> }).printed
     )
     return pdf.toString("latin1").match(/\/Type\s*\/Page\b/g)?.length
   }
+
+  for (const [name, landscape, blocks] of [
+    ["giấy dọc", false, "app-shell-01 log-in-01 not-found-07 sign-up-16"],
+    ["giấy ngang", true, "not-found-07 not-found-12"],
+  ] as const)
+    test(`trang cao bằng màn hình có thêm thanh đầu trang thì không ra thêm tờ trắng: ${name}`, async ({
+      page,
+    }) => {
+      for (const block of blocks.split(" ")) {
+        await open(page, `/view/${block}`)
+        await page.evaluate(() => {
+          const bar = document.createElement("div")
+          bar.style.height = "80px"
+          document.body.prepend(bar)
+        })
+        expect(await printForReal(page, landscape), block).toBe(1)
+      }
+    })
 
   for (const view of ["agenda", "month"])
     test(`khung để nguyên mà phần khuất rất dài thì không ra thêm tờ trắng: ${view}`, async ({

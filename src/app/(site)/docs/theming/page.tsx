@@ -217,7 +217,8 @@ export default function ThemingPage() {
           print-frame-body vào vùng cuộn.
         </p>
         <p className="text-sm text-secondary">
-          Thanh bên, thanh tab, nút nổi thì ẩn đi: phần tử fixed bị trình duyệt vẽ lại ở mỗi tờ, đè lên chữ.
+          Thanh bên, thanh tab, nút nổi thì ẩn đi: phần tử fixed bị trình duyệt vẽ lại ở mỗi tờ, đè lên chữ. Trang cao bằng màn
+          hình (min-h-svh) thì thêm print:min-h-0: thiếu thì chỉ cần một thanh đầu trang là thừa một tờ trắng.
         </p>
         <CodeBlock code={PRINT} />
         <p className="text-sm text-secondary">

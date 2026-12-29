@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test"
 import { background, token } from "./colors"
 import { ready } from "./hydrated"
 import { settled } from "./settled"
+import { inFullView } from "./full-view"
 
 // Drawer (docs/mapping/drawer.md): rộng theo size, dính cạnh phải, header cao 92; dialog có tên; Esc đóng, focus về nút mở.
 
@@ -51,6 +52,7 @@ test("drawer: tên, focus, đóng", async ({ page }) => {
   await expect(dlg).toBeFocused()
   await page.keyboard.press("Tab")
   await expect(dlg.getByRole("textbox", { name: "Tên hiển thị" })).toBeFocused()
+  await settled(dlg)
   await dlg.getByRole("button", { name: "Close" }).click()
   await expect(dlg).toHaveCount(0)
   await expect(trigger).toBeFocused()
@@ -71,6 +73,7 @@ test("drawer: nhiều bước, header có icon và số đếm, panel inline", a
   await section(page, "steps").getByRole("button", { name: "Tạo dự án" }).click()
   const dlg = page.getByRole("dialog", { name: "Thông tin dự án" })
   await expect(dlg.getByRole("button", { name: "Bước trước" })).toHaveCount(0)
+  await settled(dlg)
   await dlg.getByRole("button", { name: "Tiếp" }).click()
   const back = page.getByRole("dialog", { name: "Thành viên" }).getByRole("button", { name: "Bước trước" })
   await expect(back).toBeVisible()
@@ -297,7 +300,7 @@ test("ví dụ nhiều nấc cao: đang xem cuối danh sách mà gửi bình lu
   await settled(sheet)
   const last = sheet.getByRole("listitem").last()
   await last.scrollIntoViewIfNeeded()
-  await expect(last).toBeInViewport({ ratio: 1 })
+  await inFullView(last)
 
   // Tên của sheet đổi theo số bình luận nên tìm ô nhập trong cả trang.
   const input = page.getByRole("textbox", { name: "Bình luận của bạn" })
@@ -307,7 +310,7 @@ test("ví dụ nhiều nấc cao: đang xem cuối danh sách mà gửi bình lu
   await input.press("Enter")
   const after = page.getByRole("dialog", { name: "7 bình luận" })
   await expect(after.getByRole("listitem").first()).toContainText("Tối nay mình gửi nhé.")
-  await expect(after.getByRole("listitem").first()).toBeInViewport({ ratio: 1 })
+  await inFullView(after.getByRole("listitem").first())
   await expect(input).toHaveValue("")
   await expect(input).toBeFocused()
 })
@@ -333,6 +336,7 @@ for (const [width, side] of [
       await expect(field).toHaveValue("12345")
     }
     await expect(guide).toBeVisible()
+    await settled(guide)
     await guide.getByRole("button", { name: "Close" }).click()
     await expect(guide).toHaveCount(0)
   })

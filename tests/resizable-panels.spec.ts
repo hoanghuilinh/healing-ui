@@ -12,6 +12,7 @@ import {
 } from "../registry/healing/lib/resizable-layout"
 import { ready } from "./hydrated"
 import { settled } from "./settled"
+import { inFullView } from "./full-view"
 
 // Resizable: cỡ px, bố cục được nhớ, menu của tay nắm (WCAG 2.5.7), khung hẹp, RTL, lồng nhau. Phím, kéo cơ bản ở resizable.spec.ts.
 const PAGE = "/review/resizable-panels"
@@ -242,6 +243,7 @@ test("mọi vùng đều đặt px: cùng lớn thêm để lấp khung; vùng m
   await between.press("Enter")
   await expect.poll(() => sizes(page, "hai px")).toEqual([361, 461])
   await between.press("Space")
+  await settled(menu)
   await menu.getByRole("menuitem", { name: "Collapse right panel" }).click()
   await expect.poll(() => sizes(page, "hai px")).toEqual([822, 0])
   await between.press("Enter")
@@ -377,7 +379,7 @@ test.describe("menu của tay nắm (WCAG 2.5.7: đổi cỡ mà không cần k�
       await bar.click()
       const menu = page.getByRole("menu")
       await settled(menu)
-      await expect(menu).toBeInViewport({ ratio: 1 })
+      await inFullView(menu)
       const [box, grip] = [
         (await menu.boundingBox())!,
         (await bar.locator("> span").nth(1).boundingBox())!,

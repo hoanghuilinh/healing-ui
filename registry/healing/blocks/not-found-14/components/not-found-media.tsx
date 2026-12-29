@@ -281,12 +281,12 @@ export function NotFoundMedia({
         )}
       </div>
       {variant === "illustration" ? (
-        <div className="hidden h-[640px] items-center justify-center desktop:flex print:break-inside-avoid">
+        <div className="hidden h-[640px] items-center justify-center desktop:flex print:h-auto print:break-inside-avoid">
           <CloudIllustration className="w-[480px]" />
         </div>
       ) : null}
       {variant === "maintenance" ? (
-        <div className="hidden h-[640px] items-center justify-center desktop:flex print:break-inside-avoid">
+        <div className="hidden h-[640px] items-center justify-center desktop:flex print:h-auto print:break-inside-avoid">
           <Lines404 className="w-[514px]" />
         </div>
       ) : null}

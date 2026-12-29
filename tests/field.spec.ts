@@ -32,7 +32,8 @@ test("field: invalid hiện lỗi, ẩn gợi ý, ô có aria-invalid", async ({
 
 test("field: kiểm tra khi rời ô hiện đúng lỗi theo match", async ({ page }) => {
   const input = page.locator(`${sec("validation")} input`)
-  const error = page.locator(`${sec("validation")} [data-slot=field-error]`)
+  // Dòng lỗi cũ còn trong trang tới đầu khung hình sau, Base UI gỡ nó trước khi vẽ.
+  const error = page.locator(`${sec("validation")} [data-slot=field-error]:not([data-ending-style])`)
   await expect(error).toHaveCount(0)
   await input.fill("ab")
   await input.blur()

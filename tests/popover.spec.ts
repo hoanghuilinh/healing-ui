@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test"
 
 import { ready } from "./hydrated"
+import { settled } from "./settled"
 
 // Hành vi Popover: mở bằng bấm, tên và mô tả, focus vào khung, Esc đóng và trả focus, nút X và Huỷ đóng,
 // rộng 320, mũi tên. Số đo: docs/mapping/popover.md.
@@ -27,9 +28,11 @@ test("popover: nút X tên Close và nút Huỷ đóng khung", async ({ page }) 
   const trigger = page.locator("section:has(#basic) button").filter({ hasText: "Chia sẻ" }).first()
   await trigger.click()
   const dialog = page.getByRole("dialog", { name: "Chia sẻ bản thiết kế" })
+  await settled(dialog)
   await dialog.getByRole("button", { name: "Close" }).click()
   await expect(dialog).toBeHidden()
   await trigger.click()
+  await settled(dialog)
   await dialog.getByRole("button", { name: "Huỷ" }).click()
   await expect(dialog).toBeHidden()
 })

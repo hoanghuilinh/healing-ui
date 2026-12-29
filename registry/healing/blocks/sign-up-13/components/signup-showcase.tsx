@@ -327,7 +327,10 @@ function HandDrawnArrow({ className }: { className?: string }) {
 }
 
 const SHELL =
-  "relative flex min-w-0 flex-1 flex-col items-center px-2xl pt-7xl pb-7xl desktop:flex-none desktop:justify-center desktop:px-3xl desktop:py-0"
+  "relative flex min-w-0 flex-1 flex-col items-center px-2xl pt-7xl pb-7xl desktop:flex-none desktop:justify-center desktop:px-3xl"
+
+/** Cột có logo và chân trang đặt nổi: chừa chỗ cho chúng, cửa sổ thấp thì trang cuộn. */
+const CORNERS = "desktop:py-9xl"
 
 export function SignUpShowcase({
   variant = "quote-carousel",
@@ -344,8 +347,8 @@ export function SignUpShowcase({
 
   if (variant === "quote-carousel") {
     return (
-      <main className={cn("flex min-h-svh bg-primary", className)} {...props}>
-        <div className="relative hidden w-1/2 items-center justify-center bg-secondary px-3xl desktop:flex">
+      <main className={cn("flex min-h-svh bg-primary print:min-h-0", className)} {...props}>
+        <div className={cn("relative hidden w-1/2 items-center justify-center bg-secondary px-3xl desktop:flex", CORNERS)}>
           <Logo />
           <QuoteCarousel />
           <Footer />
@@ -359,7 +362,7 @@ export function SignUpShowcase({
 
   if (variant === "image-background") {
     return (
-      <main className={cn("flex min-h-svh bg-primary", className)} {...props}>
+      <main className={cn("flex min-h-svh bg-primary print:min-h-0", className)} {...props}>
         <div className="relative hidden w-[64.4444%] items-center justify-center overflow-hidden bg-primary-solid px-3xl desktop:flex">
           {photo}
           <div className="absolute inset-0 bg-brand-section opacity-90" />
@@ -387,8 +390,8 @@ export function SignUpShowcase({
 
   if (variant === "app-mockup") {
     return (
-      <main className={cn("flex min-h-svh bg-primary", className)} {...props}>
-        <div className={cn(SHELL, "desktop:w-1/2")}>
+      <main className={cn("flex min-h-svh bg-primary print:min-h-0", className)} {...props}>
+        <div className={cn(SHELL, CORNERS, "desktop:w-1/2")}>
           <Logo />
           <FormColumn />
           <Footer />
@@ -403,8 +406,8 @@ export function SignUpShowcase({
   }
 
   return (
-    <main className={cn("flex min-h-svh bg-primary", className)} {...props}>
-      <div className={cn(SHELL, "desktop:w-1/2")}>
+    <main className={cn("flex min-h-svh bg-primary print:min-h-0", className)} {...props}>
+      <div className={cn(SHELL, CORNERS, "desktop:w-1/2")}>
         <Logo />
         <FormColumn description={false} tight />
         <HandDrawnArrow className="absolute top-[63.5%] start-[69%] z-10 hidden w-[288px] desktop:block rtl:-scale-x-100" />

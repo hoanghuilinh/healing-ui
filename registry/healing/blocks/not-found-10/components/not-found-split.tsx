@@ -100,7 +100,7 @@ function CirclesPattern() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute top-1/2 left-1/2 -z-10 size-[768px] -translate-x-1/2 -translate-y-1/2 bg-[repeating-radial-gradient(circle,transparent_0_47px,var(--color-border-secondary)_47px_48px)] [mask-image:radial-gradient(closest-side,black,transparent)]"
+      className="pointer-events-none absolute top-1/2 left-1/2 -z-10 -mt-[384px] size-[768px] -translate-x-1/2 bg-[repeating-radial-gradient(circle,transparent_0_47px,var(--color-border-secondary)_47px_48px)] [mask-image:radial-gradient(closest-side,black,transparent)]"
     />
   )
 }
@@ -266,7 +266,7 @@ export function NotFoundSplit({
         {content}
         <div
           data-slot="not-found-image"
-          className="h-[280px] overflow-hidden desktop:h-[800px]"
+          className="h-[280px] overflow-hidden desktop:h-[800px] desktop:print:h-[560px]"
         >
           {media}
         </div>
@@ -278,7 +278,7 @@ export function NotFoundSplit({
     <section
       data-variant={variant}
       className={cn(
-        "isolate grid w-full gap-8xl py-8xl desktop:min-h-svh desktop:grid-cols-2 desktop:gap-0 desktop:py-0",
+        "isolate grid w-full gap-8xl py-8xl desktop:min-h-svh desktop:grid-cols-2 desktop:gap-0 desktop:py-0 desktop:print:min-h-[560px]",
         className
       )}
       {...props}

@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test"
 
 import { ready } from "./hydrated"
 import { settled } from "./settled"
+import { inFullView } from "./full-view"
 
 // Hành vi Dialog (docs/mapping/dialog.md): role dialog có tên, focus vào ô đầu, Tab giữ trong hộp thoại, Esc đóng và trả focus;
 // rộng theo size; khung kính padding 4, bo 20, bên trong bo 16; nút X Close button 24 px cách góc 16.
@@ -33,9 +34,11 @@ test("dialog: Tab chỉ đi trong hộp thoại; nút Huỷ và nút X đóng", 
     // Base UI đưa focus từ chốt chặn (focus guard) về đầu hộp thoại sau một nhịp: đợi bằng poll.
     await expect.poll(() => page.evaluate(() => !!document.activeElement?.closest("[role=dialog]"))).toBe(true)
   }
+  await settled(dialog)
   await dialog.getByRole("button", { name: "Huỷ" }).click()
   await expect(dialog).toBeHidden()
   await trigger.click()
+  await settled(dialog)
   await dialog.getByRole("button", { name: "Close" }).click()
   await expect(dialog).toBeHidden()
 })
@@ -202,7 +205,7 @@ test("dialog: cột phụ rộng 256 bên trái, cách phần chính 4; hộp th
       expect(b.main.x - b.aside.x - b.aside.w).toBe(4)
       await expect(dialog.getByRole("list", { name: "Các bước tạo dự án" })).toBeVisible()
     }
-    for (const name of ["Tiếp", "Quay lại", "Close"]) await expect(dialog.getByRole("button", { name })).toBeInViewport({ ratio: 1 })
+    for (const name of ["Tiếp", "Quay lại", "Close"]) await inFullView(dialog.getByRole("button", { name }))
     await page.keyboard.press("Escape")
     await expect(dialog).toHaveCount(0)
   }
@@ -212,7 +215,7 @@ test("dialog: cột phụ rộng 256 bên trái, cách phần chính 4; hộp th
   await section.getByRole("button", { name: "Có gì mới" }).click()
   const dialog = page.getByRole("dialog", { name: "Album chung" })
   await settled(dialog)
-  for (const name of ["Tạo album", "Để sau", "Close"]) await expect(dialog.getByRole("button", { name })).toBeInViewport({ ratio: 1 })
+  for (const name of ["Tạo album", "Để sau", "Close"]) await inFullView(dialog.getByRole("button", { name }))
   expect(await dialog.locator("[data-slot=dialog-body]").evaluate((e) => e.scrollHeight - e.clientHeight)).toBeGreaterThan(20)
 })
 

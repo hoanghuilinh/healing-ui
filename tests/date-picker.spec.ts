@@ -2,6 +2,7 @@ import { expect, test, type Locator, type Page } from "@playwright/test"
 import { fillIn } from "./fill-in"
 import { ready } from "./hydrated"
 import { settled } from "./settled"
+import { inFullView } from "./full-view"
 
 // Date picker: cỡ lịch nổi theo Figma (.Date picker menu single-date 328 × 504, dual-dates 808 × 452),
 // chọn là nháp (Apply mới đổi, Cancel giữ nguyên), ô gõ ngày, preset.
@@ -148,7 +149,7 @@ test("date picker: phóng to 400% thì chân bảng cuộn cùng lịch, không 
     }
     const apply = content.getByRole("button", { name: "Apply" })
     await apply.scrollIntoViewIfNeeded()
-    await expect(apply).toBeInViewport({ ratio: 1 })
+    await inFullView(apply)
     await page.keyboard.press("Escape")
     await expect(content).toHaveCount(0)
   }
@@ -214,6 +215,7 @@ test("date picker: mở bằng phím hay chuột đều đứng ngay ở ngày �
     "data-selected",
     "true"
   )
+  await settled(dialog)
   await dialog.getByRole("button", { name: "Apply" }).click()
   await expect(trigger).toHaveText("Oct 29, 2026")
 
@@ -714,7 +716,7 @@ test.describe("date picker sheet trên điện thoại", () => {
       await page.keyboard.press("PageUp")
       const day = sheet.getByRole("button", { name })
       await expect(day).toBeFocused()
-      await expect(day).toBeInViewport({ ratio: 1 })
+      await inFullView(day)
     }
     // Hết khoảng năm thì đứng lại.
     await page.keyboard.press("PageUp")
@@ -737,7 +739,7 @@ test.describe("date picker sheet trên điện thoại", () => {
     const chips = sheet.getByRole("group", { name: "Date ranges" })
     const lastYear = chips.getByRole("button", { name: "Last year" })
     await expect(lastYear).toHaveAttribute("aria-pressed", "true")
-    await expect(lastYear).toBeInViewport({ ratio: 1 })
+    await inFullView(lastYear)
     const footer = sheet.locator("[data-slot=drawer-footer]")
     // Khoảng của năm khác thì có ghi năm. Giờ trong giá trị (23:00) không làm lệch số ngày.
     await expect(footer).toContainText("Jan 1, 2025 – Dec 31, 2025")
@@ -750,7 +752,7 @@ test.describe("date picker sheet trên điện thoại", () => {
     await week.click()
     await expect(week).toHaveAttribute("aria-pressed", "true")
     await expect(lastYear).toHaveAttribute("aria-pressed", "false")
-    await expect(week).toBeInViewport({ ratio: 1 })
+    await inFullView(week)
     const october = sheet.getByRole("grid", { name: "October 2026" })
     await expect(october).toBeInViewport({ ratio: 0.9 })
     await expect(footer).toContainText("Oct 26 – Nov 1")

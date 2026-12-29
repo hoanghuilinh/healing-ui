@@ -9,7 +9,7 @@ import {
 // Mobile: card tràn hai mép, đệm 32 16, không bo, không bóng; đệm trên 48.
 export default function Page() {
   return (
-    <main className="flex min-h-svh flex-col items-center bg-secondary pt-7xl pb-7xl tablet:px-3xl tablet:pt-10xl">
+    <main className="flex min-h-svh flex-col items-center bg-secondary pt-7xl pb-7xl tablet:px-3xl tablet:pt-10xl print:min-h-0">
       <div className="flex w-full flex-col gap-5xl tablet:max-w-[440px]">
         <SignUpHeader
           description="Start your 30-day free trial."

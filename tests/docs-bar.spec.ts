@@ -5,6 +5,7 @@ import { DOCS_PAGES } from "../src/lib/site"
 import { hydrated, ready } from "./hydrated"
 import { THEMES } from "./pages"
 import { settled } from "./settled"
+import { inFullView } from "./full-view"
 
 // Docs trên màn hẹp: mục lục và danh sách mục của trang mở bằng hai nút, trên một thanh dính ở đầu màn hình (DocsBar).
 // Cuối mỗi trang có link sang trang trước, trang kế (DocsPager).
@@ -44,7 +45,7 @@ test("Mục lục: mở ra ở dòng của trang đang xem, chọn trang khác t
   const current = menu(page).getByRole("link", { name: "Tracker", exact: true })
   await expect(current).toHaveAttribute("aria-current", "page")
   await expect(current).toBeFocused()
-  await expect(current).toBeInViewport({ ratio: 1 })
+  await inFullView(current)
 
   await menu(page).getByRole("link", { name: "Treemap", exact: true }).click()
   await expect(page).toHaveURL(/\/docs\/components\/treemap$/)

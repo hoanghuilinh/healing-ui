@@ -153,6 +153,7 @@ test("block data-table-01: hộp thoại mời và sửa báo lỗi từng ô, l
     "Enter an email like name@example.com."
   )
   await expect(email).toBeFocused()
+  await settled(invite)
   await invite.getByRole("checkbox", { name: "Design" }).click()
   await email.fill("aaron@example.com")
   await page.keyboard.press("Enter")
@@ -202,6 +203,7 @@ test("block data-table-01: lọc thì về trang đầu và đếm lại; không
   await button(page, "Filters").click()
   await button(page, "Add filter").click()
   const menu = page.getByRole("dialog", { name: "Filters" })
+  await settled(menu)
   await menu.getByRole("combobox", { name: "Field" }).click()
   await page.getByRole("option", { name: "Team" }).click()
   await menu.getByRole("combobox").last().click()

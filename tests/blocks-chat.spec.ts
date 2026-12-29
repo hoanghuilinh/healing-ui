@@ -263,6 +263,7 @@ test("chat-02: mở sẵn không lấy focus, bấm câu gợi ý là gửi, b�
   // Khung nổi đứng yên theo màn hình khi trang cuộn.
   await expect(chat.locator("..")).toHaveCSS("position", "fixed")
 
+  await settled(chat)
   await chat.getByRole("button", { name: "Where is my order?" }).click()
   await expect(
     chat.getByRole("group", { name: "Suggested questions" })
@@ -288,6 +289,7 @@ test("chat-02: có trả lời lúc khung đang đóng thì nút báo số tin m
   await composer.press("Enter")
   await expect(composer).toHaveValue("")
   await expect(composer).toBeFocused()
+  await settled(chat)
   await chat.getByRole("button", { name: "Close support chat" }).click()
   await expect(chat).toHaveCount(0)
 
@@ -549,6 +551,7 @@ test.describe("màn cảm ứng", () => {
     await expect(drawer).toBeVisible()
     await expect(drawer.getByRole("textbox")).not.toBeFocused()
     await expectNoViolations(page)
+    await settled(drawer)
     await drawer.getByRole("button", { name: "Draft a team update" }).tap()
     await expect(
       drawer.getByRole("article", { name: "Assistant said" })

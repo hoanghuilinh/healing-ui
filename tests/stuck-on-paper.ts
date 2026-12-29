@@ -177,15 +177,23 @@ export function lostInFirefox(page: Page, sheetHeight: number) {
  *
  * Trên màn hình phần thò ra bị khung che. Khi in, Firefox vẫn chia phần đó sang tờ sau, thành tờ trắng ở cuối. Cách chữa: khung có chiều
  * cao đặt sẵn thì `print:contain-size`, hoạ tiết nền thì `print:max-h-full`. `overflow: clip`, `contain: paint` không có tác dụng.
+ * Hình bị transform dời lên thì tính theo chỗ trước khi dời: căn giữa bằng `-translate-y-1/2` cũng thò xuống, căn bằng margin âm thì không.
  */
 export function spillsInFirefox(page: Page) {
   return page.evaluate(() => {
     const whole = (el: Element) => /size/.test(getComputedStyle(el).contain)
+    const beforeMoving = (el: HTMLElement) => {
+      const { transform, translate } = el.style
+      Object.assign(el.style, { transform: "none", translate: "none" })
+      const box = el.getBoundingClientRect()
+      Object.assign(el.style, { transform, translate })
+      return box
+    }
     return [...document.querySelectorAll<HTMLElement>("body *")]
       .filter((el) => {
         if (getComputedStyle(el).position !== "absolute") return false
         if (!el.checkVisibility() || whole(el)) return false
-        const box = el.getBoundingClientRect()
+        const box = beforeMoving(el)
         if (box.height < 40) return false
         for (let up = el.parentElement; up; up = up.parentElement) {
           if (whole(up) || up === document.body) return false

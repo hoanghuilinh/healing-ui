@@ -435,6 +435,7 @@ test("Esc khi đang sửa chỉ huỷ sửa, không đóng hộp thoại (ô b�
   await stillOpen()
   await expect(search).toHaveValue("")
 
+  await settled(dialog)
   await dialog.getByRole("button", { name: "An", exact: true }).click()
   await page.keyboard.type("x")
   await page.keyboard.press("Escape")

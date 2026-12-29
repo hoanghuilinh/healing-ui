@@ -3,6 +3,7 @@ import { expect, test, type Page } from "@playwright/test"
 import { readTime } from "../registry/healing/lib/time"
 
 import { ready } from "./hydrated"
+import { settled } from "./settled"
 
 // Time picker: ô gõ được (combobox mở hộp thoại). Gõ thẳng, menu cột Giờ, Phút, Buổi, câu lỗi khi gõ sai, gửi form.
 const PAGE = "/docs/components/time-picker"
@@ -124,6 +125,7 @@ test("time-picker: Esc bỏ chữ đang gõ; bấm nhãn chỉ đưa con trỏ v
   await expect(input).toHaveValue("09:30 AM")
 
   await input.click()
+  await settled(menuOf(page))
   await menuOf(page)
     .getByRole("listbox", { name: "Hours" })
     .getByRole("option", { name: "07" })

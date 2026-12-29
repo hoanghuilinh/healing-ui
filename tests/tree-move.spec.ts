@@ -9,6 +9,7 @@ import {
 import { ready } from "./hydrated"
 import { settled } from "./settled"
 import { standOn } from "./stand-on"
+import { inFullView } from "./full-view"
 
 // Chuyển chỗ một mục của Tree view: kéo tay kéo, Alt cùng phím mũi tên, menu của tay kéo (WCAG 2.5.7), và dữ liệu cây ở lib/tree.
 const PAGE = "/review/tree-view-move"
@@ -517,7 +518,7 @@ test("kéo tới mép khung cuộn thì khung tự cuộn, trang đứng yên", 
     /^Mục 2 moved to ((2\d|30) of 30|1 of 1 in Mục (2\d|30))$/
   )
   // Thả ngay ở hàng đang khuất một phần: khung cuộn thêm để thấy trọn mục vừa tới.
-  await expect(rowOf(tree, "Mục 2")).toBeInViewport({ ratio: 1 })
+  await inFullView(rowOf(tree, "Mục 2"))
 })
 
 test("chuyển bằng menu ra khỏi phần đang thấy: khung cuộn theo mục, menu đứng yên", async ({
@@ -535,7 +536,7 @@ test("chuyển bằng menu ra khỏi phần đang thấy: khung cuộn theo mụ
   for (const place of [8, 9, 10]) {
     await menu.getByRole("menuitem", { name: "Move down" }).click()
     await expect(said(tree)).toHaveText(`Mục 7 moved to ${place} of 30`)
-    await expect(rowOf(tree, "Mục 7")).toBeInViewport({ ratio: 1 })
+    await inFullView(rowOf(tree, "Mục 7"))
   }
   // Bề rộng theo chữ ("Move into Mục 10" dài hơn "Move into Mục 6"), chỗ đứng thì không đổi.
   expect(await menu.boundingBox()).toMatchObject({ x, y })

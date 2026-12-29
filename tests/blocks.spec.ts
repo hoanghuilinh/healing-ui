@@ -6165,3 +6165,46 @@ test("block blog: bấm trúng ảnh tác giả trong thẻ vẫn mở bài vi�
     expect(new Set(covered), name).toEqual(new Set(["link"]))
   }
 })
+
+// Logo và dòng chân trang của các trang này đặt nổi ở góc, form canh giữa theo chiều cao. Laptop 1366 x 768 chỉ còn khoảng 620 px cho trang.
+test("trang đăng nhập, đăng ký: cửa sổ thấp thì form không nằm dưới logo, chân trang, không sát mép trên", async ({
+  page,
+}) => {
+  test.slow()
+  await page.setViewportSize({ width: 1366, height: 600 })
+  const wrong: string[] = []
+  for (const { name } of BLOCKS) {
+    if (!/^(log-in|sign-up)-\d+$/.test(name)) continue
+    await page.goto(`/view/${name}`)
+    const found = await page.evaluate(() => {
+      const main = document.querySelector("main")!
+      let column: Element = main.querySelector("form")!
+      while (!column.querySelector("h1")) column = column.parentElement!
+      const form = column.getBoundingClientRect()
+      const corners = [...main.querySelectorAll("*")].filter(
+        (el) =>
+          getComputedStyle(el).position === "absolute" &&
+          el.checkVisibility() &&
+          /Healing UI/.test(el.textContent) &&
+          !el.contains(column)
+      )
+      const covering = corners
+        .flatMap((corner) =>
+          corner.children.length ? [...corner.children] : corner
+        )
+        .filter((part) => {
+          const box = part.getBoundingClientRect()
+          return (
+            box.right > form.left &&
+            box.left < form.right &&
+            box.bottom > form.top &&
+            box.top < form.bottom
+          )
+        })
+        .map((part) => part.textContent)
+      return [...covering, ...(form.top < 24 ? [`sát mép ${form.top}`] : [])]
+    })
+    if (found.length) wrong.push(`${name}: ${found.join(", ")}`)
+  }
+  expect(wrong).toEqual([])
+})
