@@ -16,6 +16,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 - **Combobox** trong Field có `name`: form nhận giá trị đúng một lần. Trước đây nhận thêm cả nhãn đang hiện.
 - **Date input**, **Date picker**, **Calendar** nhận `null` khi chưa có ngày. **Calendar** nhận `disabled` là `true` để khoá cả lịch. **Slider**: `onValueChange` có kiểu đúng theo `value`, một số hay mảng số.
 - **Tag input** và ô chữ của **Table cell editor** lưu chữ đang gõ trước khi gọi `onBlur`.
+- **Inline field color** trên Safari: gõ dở mã màu trong bảng màu rồi bấm Esc thì màu giữ nguyên, như ở các trình duyệt khác.
 - **Rich text editor**: thanh công cụ đúng trạng thái ngay khi mở trang, trước đây phải bấm một lần nút mới sáng.
 - Block `settings-01`: nút Cancel bỏ cả ảnh đại diện vừa chọn.
 - **In ra giấy, lưu PDF**: trang in ra giữ đủ thông tin, không phải thiết lập gì. Cài lại `@healing/tokens` và các component dưới đây là có.

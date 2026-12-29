@@ -4,6 +4,11 @@ import * as React from "react"
 
 import { SAMPLE } from "@/lib/color-samples"
 import { Button } from "@/registry/healing/ui/button"
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/registry/healing/ui/collapsible"
 import { ColorInput } from "@/registry/healing/ui/color-input"
 import { ColorPicker } from "@/registry/healing/ui/color-picker"
 import { DateInput } from "@/registry/healing/ui/date-input"
@@ -42,6 +47,7 @@ import { TagInput } from "@/registry/healing/ui/tag-input"
 const SAVED = {
   stock: 4,
   width: 320,
+  depth: 60,
   tags: ["Oak"],
   accent: SAMPLE.green,
   fill: SAMPLE.blue,
@@ -88,6 +94,19 @@ function useDraft() {
         <InlineField label="Height">
           <InlineFieldNumber defaultValue={90} onValueCommitted={wrote} />
         </InlineField>
+        {/* Khối thu gọn đang đóng, khung nổi thì đang mở: ô nằm ngoài phần đóng vẫn là ô đang dùng. */}
+        <Collapsible className="flex flex-col gap-xl">
+          <NumberInput
+            aria-label="Depth"
+            value={values.depth}
+            onValueChange={(depth) => change({ depth: depth ?? 0 })}
+            onValueCommitted={wrote}
+          />
+          <CollapsibleTrigger render={<Button hierarchy="tertiary" />}>
+            More about depth
+          </CollapsibleTrigger>
+          <CollapsibleContent>Measured without the handle.</CollapsibleContent>
+        </Collapsible>
         <TagInput
           aria-label="Tags"
           value={values.tags}

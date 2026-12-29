@@ -109,6 +109,7 @@ Nhãn, ô nhập, gợi ý, lỗi của một Field không bị tách sang hai t
 | Form nhập lại (nút `type="reset"`, `form.reset()`, React sau mỗi action) | 50 trên 60 loại ô đứng yên, 12 loại hiện một đằng gửi một nẻo | ô nào giữ giá trị cũng về `defaultValue` |
 | Câu lỗi sau khi nhập lại | còn nguyên trên form đã trống | mất theo |
 
+- Bấm Esc trong ô chữ của danh sách, bảng màu, lịch đang mở: chưa tính là rời ô, ở mọi trình duyệt. Trên Safari Base UI bỏ focus khỏi ô chữ đó ngay lúc phần nổi bắt đầu đóng, đóng xong mới đưa về nút mở; bản đầu của phần này báo rời ô trong khoảng giữa, ở 7 loại ô. Người dùng đi hẳn sang chỗ khác trong khoảng đó thì ô vẫn báo.
 - `FieldError errors`: mảng lỗi của thư viện (chuỗi, đối tượng có `message`, chỗ trống), như `errors` của shadcn và nhận thêm chuỗi. Một câu là một dòng, nhiều câu thành danh sách, câu trùng hiện một lần, không có câu nào thì giữ gợi ý.
 - `children` của FieldError là `false`, `null`, `""` hoặc mảng toàn những thứ đó thì coi như không truyền: viết `{error && "…"}` mà chưa có lỗi thì câu của trình duyệt vẫn hiện, không còn dòng chỉ có icon.
 - Ô tự báo sai (chữ gõ vào Date input, Time picker, Color input không đọc được) thì Field hiện câu của ô ngay khi rời ô, không đợi lúc gửi, và câu đó đứng trước câu của thư viện: thư viện chỉ biết ô chưa có giá trị.

@@ -1,7 +1,9 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 
+import { fillIn } from "./fill-in"
 import { findUnreadable, shown, TYPED } from "./form-values"
 import { ready } from "./hydrated"
+import { safariEngine } from "./safari-engine"
 import { settled } from "./settled"
 
 // Mọi loại ô nối với một thư viện form (React Hook Form, TanStack Form). Trang /review/form-library có mỗi loại một form do một thư
@@ -34,6 +36,13 @@ const popup = (page: Page) =>
   page
     .locator("[data-base-ui-portal]")
     .locator("[role=dialog], [role=listbox], [role=menu]")
+    .filter({ visible: true })
+    .first()
+
+/** Ô gõ chữ trong phần nổi đang mở. */
+const popupText = (page: Page) =>
+  popup(page)
+    .locator("input:not([type=range], [aria-hidden=true]), textarea")
     .filter({ visible: true })
     .first()
 
@@ -133,25 +142,62 @@ const OPEN: Record<string, string[]> = {
   "rich-text-editor": ["ArrowRight", "ArrowRight", "ArrowRight", "Enter"],
 }
 
-test("mở phần nổi rồi đóng: chưa tính là rời ô, tới khi đi khỏi ô mới báo", async ({
-  page,
-}) => {
-  test.slow()
-  const { errors } = await open(page)
-  for (const [name, keys] of Object.entries(OPEN)) {
-    const box = form(page, name)
-    await enter(page, box)
-    for (const key of keys) await page.keyboard.press(key)
-    await settled(popup(page))
-    await expect.soft(left(box), `${name}: đang mở`).toBeEmpty()
-    await page.keyboard.press("Escape")
-    await expect(popup(page), name).toBeHidden()
-    await expect.soft(left(box), `${name}: vừa đóng`).toBeEmpty()
-    await leave(page, box)
-    await expect.soft(left(box), `${name}: đã rời`).toHaveText(/^[A-Z]+$/)
-  }
-  expect(errors).toEqual([])
-})
+for (const engine of ["", ", trả lời như Safari"])
+  test(`mở phần nổi rồi đóng: chưa tính là rời ô, tới khi đi khỏi ô mới báo${engine}`, async ({
+    page,
+  }) => {
+    test.slow()
+    // Safari: khung nổi vừa bắt đầu đóng là ô chữ bên trong mất focus, đóng xong focus mới về nút mở.
+    if (engine) await safariEngine(page)
+    const { errors } = await open(page)
+    for (const [name, keys] of Object.entries(OPEN)) {
+      const box = form(page, name)
+      await enter(page, box)
+      for (const key of keys) await page.keyboard.press(key)
+      await settled(popup(page))
+      if (await popupText(page).count()) await fillIn(popupText(page), "7A5AF8")
+      await expect.soft(left(box), `${name}: đang mở`).toBeEmpty()
+      await page.keyboard.press("Escape")
+      await expect(popup(page), name).toBeHidden()
+      await expect.soft(left(box), `${name}: vừa đóng`).toBeEmpty()
+      await expect
+        .soft(box, `${name}: chữ gõ dở không thành giá trị`)
+        .not.toHaveAttribute("data-filled")
+      await leave(page, box)
+      await expect.soft(left(box), `${name}: đã rời`).toHaveText(/^[A-Z]+$/)
+    }
+    expect(errors).toEqual([])
+  })
+
+// Trên Safari ô chữ mất focus ngay khi phần nổi bắt đầu khép. Người dùng có thể đi luôn sang chỗ khác trước khi khép xong; ở đó bấm
+// một nút không đưa focus vào nút, chỉ có cú bấm cho biết họ đã sang chỗ khác.
+for (const [act, names] of [
+  ["focus", ["combobox-trigger", "color-picker-popover"]],
+  ["click", ["inline-field-color", "fill-picker-popover"]],
+] as const)
+  test(`phần nổi đang khép mà đi ngay sang nút khác (${act}): báo rời ô, đúng một lần`, async ({
+    page,
+  }) => {
+    await safariEngine(page)
+    const { errors } = await open(page)
+    for (const name of names) {
+      const box = form(page, name)
+      await enter(page, box)
+      for (const key of OPEN[name]) await page.keyboard.press(key)
+      await settled(popup(page))
+      await popupText(page).focus()
+      await send(box).evaluate((button: HTMLElement, act) => {
+        const go = () => setTimeout(() => button[act]())
+        addEventListener("focusout", go, { capture: true, once: true })
+      }, act)
+      await page.keyboard.press("Escape")
+      await expect(left(box), name).toHaveText(/^[A-Z]+$/)
+      await expect(popup(page), name).toBeHidden()
+      if (act === "focus") await expect(send(box), name).toBeFocused()
+      await expect(left(box), name).toHaveText(/^[A-Z]+$/)
+    }
+    expect(errors).toEqual([])
+  })
 
 test("Tab ngay trong danh sách đang mở của Select: ra khỏi ô, báo một lần", async ({
   page,

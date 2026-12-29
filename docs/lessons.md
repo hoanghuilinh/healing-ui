@@ -46,6 +46,7 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **Viền đỏ thì phải có câu giải thích cùng lúc (29/12/2026).** Ô ngày, giờ, màu tự đỏ khi rời ô, còn câu nêu cách gõ đúng thì chờ tới lúc gửi form.
 - **Chặn gửi thì người dùng phải thấy lý do (29/12/2026).** Mẫu chặn form viết lần đầu hỏi mọi ô có `customError`: khoảng ngày bắt buộc mới chọn một đầu cũng bị chặn, mà không dòng nào nói vì sao. Chỉ chặn vì ô đang đỏ, phần còn lại để thư viện form kiểm và nói.
 - **Hẹn giờ 0 ms vẫn tới sau cú click (29/12/2026).** Ngón tay chạm vào nút: trình duyệt phát mousedown (focus rời ô), mouseup, click liền một mạch, `setTimeout(0)` chưa kịp chạy. Ô báo "đã rời" sau khi nút Nhập lại đã xoá form, và câu lỗi hiện lên trên form trống.
+- **Khung nổi có đang đóng không: hỏi trạng thái có ngay, ở phần tử ngoài cùng (29/12/2026).** `data-ending-style` của Base UI có khung tới trễ một lần vẽ (Combobox có nút mở, ô màu của Inline field): trên Safari Esc giữa lúc gõ mã màu thành "ghi" dù đã có hàm chặn. `data-closed` có ngay, nhưng khối thu gọn trong khung còn mở cũng mang. Dùng `isClosing` của `lib/tab-stops`.
 - **Cột bảng rộng theo phần trăm chỉ đặt từ tablet (29/12/2026).** `w-[30%]` trên điện thoại còn khoảng 100 px, tên component bị bẻ giữa chữ.
 - **Component nhận nội dung của người khác thì thử bằng nội dung thật (29/12/2026):** hai đoạn văn, một danh sách, một liên kết viết bằng thẻ `a` trần. Trang mẫu nào cũng chỉ có một câu ngắn nên không ai thấy các đoạn trong Accordion, Alert, Dialog dính liền nhau, liên kết trông như chữ thường. shadcn đã có hai luật đó từ trước.
 - **Cụm Charts (23/12/2026), những chỗ dễ sai khi vẽ biểu đồ:**
@@ -104,6 +105,7 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 
 ## Kiểm thử, so ảnh
 - **Nói về thư viện của người khác thì chạy thử trên thư viện thật (29/12/2026).** Suýt đưa vào docs rằng `form.reset(value)` của TanStack Form giữ chữ vừa lưu (nó về giá trị cũ, trừ khi `defaultValues` nằm trong state). Mẫu mã cũng vậy: kiểu rút gọn trong repo chỉ chép lại, bản kiểm thật là gói thật ở dự án thử ngoài repo. `v.string()` của Formisch nhận cả ô chưa chọn, phải dùng danh sách cố định.
+- **Việc đụng tới focus thì thử cả với cách trả lời của Safari, và đứng ở ô chữ trong phần nổi (29/12/2026).** Đo trên Chromium thấy 38 loại ô đều báo rời đúng một lần; CI trên WebKit đỏ một loại, còn cho Chromium trả lời như Safari (`tests/safari-engine.ts`, chạy một phút) rồi đứng ở ô chữ thì lộ bảy loại. Base UI có nhánh riêng cho Safari, đọc mã của nó trước khi kết luận.
 - **Thử cả bằng `tap()`, không chỉ `click()` (29/12/2026).** Mười lăm loại ô báo rời đi sau cú chạm vào nút Nhập lại; bấm chuột có quãng dừng giữa nhấn và nhả nên không lộ.
 - **So "ô hiện gì" thì đọc cả tên đọc (`aria-label`), không chỉ chữ (29/12/2026).** Ô màu, ngôi sao không có chữ nào.
 - **Đang chạy test thì không sửa tệp mà test nhập vào (29/12/2026)**, kể cả `src/lib/site.ts`: gặp một ca đỏ là tiến trình test khởi động lại và đọc bản đang sửa dở.

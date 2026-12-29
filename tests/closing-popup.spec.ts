@@ -14,6 +14,7 @@ const FIELDS: [name: string, typed: string, saved: string][] = [
   ["Width", "480", "320"],
   ["Seats", "8", "2"],
   ["Height", "200", "90"],
+  ["Depth", "75", "60"],
   ["Tags", "Walnut", ""],
   ["Due", "06/2", "05/12/2026"],
   ["Accent", "#7A5AF8", "#16A34A"],

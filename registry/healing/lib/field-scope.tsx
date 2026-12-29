@@ -4,7 +4,7 @@ import * as React from "react"
 import { Field as FieldPrimitive } from "@base-ui/react/field"
 import { mergeProps } from "@base-ui/react/merge-props"
 
-import { attach, tabStops } from "@/registry/healing/lib/tab-stops"
+import { attach, isClosing, tabStops } from "@/registry/healing/lib/tab-stops"
 
 // Field (Base UI) coi mọi ô nhập bên trong là một: cùng id, cùng tên đọc là nhãn của Field, ô gắn vào sau cùng là ô gửi giá trị. Đúng
 // khi Field có một ô. Component nhiều phần (sao chấm điểm, nhóm lựa chọn, ngày kèm giờ, lịch) thì phải nói rõ từng phần là gì:
@@ -193,18 +193,37 @@ const onLeave = <E extends React.FocusEvent>(
 type Frame = Pick<React.DOMAttributes<Element>, "onFocus" | "onBlur">
 
 /**
- * Hẹn một việc sang nhịp sau, nhưng xong trước cú bấm kế tiếp ở ngoài khung. Ngón tay chạm vào một nút thì trình duyệt phát mousedown
- * (focus rời ô), mouseup, click liền một mạch, chưa tới nhịp sau: chỉ hẹn giờ thì ô báo rời đi sau khi nút Nhập lại đã xoá form, và câu
- * lỗi hiện lên ngay trên form vừa xoá. Trả về hàm huỷ hẹn.
+ * Ô mất focus vì khung nổi chứa nó đang đóng, không phải vì người dùng rời ô: chữ đang gõ dở thì bỏ, đừng ghi. Chỉ Safari có lần mất
+ * focus này: ở đó Base UI bỏ focus khỏi ô nhập ngay lúc khung bắt đầu đóng, đóng xong mới đưa về nút mở. Trình duyệt khác gỡ ô cùng
+ * với khung.
  */
-function soon(box: Element, run: () => void) {
+const leftByClosing = ({ type, target }: Event) =>
+  type === "focusout" && isClosing(target as Element)
+
+/**
+ * Focus vừa rời một phần của ô: hẹn việc báo rời đi sang nhịp sau, nhưng xong trước cú bấm kế tiếp ở ngoài khung. Ngón tay chạm vào một
+ * nút thì trình duyệt phát mousedown (focus rời ô), mouseup, click liền một mạch, chưa tới nhịp sau: chỉ hẹn giờ thì ô báo rời đi sau
+ * khi nút Nhập lại đã xoá form, và câu lỗi hiện lên ngay trên form vừa xoá. Khung nổi đang đóng thì đợi tới khi focus đến một nơi: về
+ * nút mở là còn ở trong ô. Trả về hàm huỷ hẹn.
+ */
+function soon(box: Element, left: Event, run: () => void) {
   const appointment = new AbortController()
   const { signal } = appointment
   const go = () => {
     appointment.abort()
     run()
   }
-  const timer = setTimeout(go)
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const next = () => {
+    timer = setTimeout(go)
+  }
+  if (leftByClosing(left))
+    window.addEventListener("focusin", next, {
+      capture: true,
+      once: true,
+      signal,
+    })
+  else next()
   signal.addEventListener("abort", () => clearTimeout(timer))
   window.addEventListener(
     "click",
@@ -236,7 +255,7 @@ function useLeave(onBlur: React.FocusEventHandler<HTMLElement> | undefined) {
         if (document.activeElement === event.target) return
         stay.current?.()
         const box = event.currentTarget
-        stay.current = soon(box, () => {
+        stay.current = soon(box, event.nativeEvent, () => {
           // React xoá currentTarget khi sự kiện đi qua xong: trả lại để nơi dùng đọc được như mọi onBlur khác.
           event.currentTarget = box
           latest.current?.(event as React.FocusEvent<HTMLElement>)
@@ -601,7 +620,7 @@ function Linked({
         // Phần vừa rời có chữ sai thì Field xét ngay. Không thì đợi một nhịp: người dùng có thể chỉ sang phần khác của component, kể
         // cả phần nổi, và onFocus của phần đó huỷ hẹn này.
         if (hasValue && elementRef.current?.validity.customError) leave()
-        else stay.current = soon(event.currentTarget, leave)
+        else stay.current = soon(event.currentTarget, event.nativeEvent, leave)
       },
       onKeyDown: ({ key, target, defaultPrevented }) => {
         if (key === "Enter" && target instanceof HTMLInputElement)
@@ -615,15 +634,6 @@ function Linked({
   }
   return <Draw link={link}>{children}</Draw>
 }
-
-/**
- * Ô mất focus vì khung nổi chứa nó đang đóng (Esc), không phải vì người dùng rời ô: bỏ chữ đang gõ dở, đừng ghi.
- * Chỉ Safari có lần mất focus này: ở đó Base UI bỏ focus khỏi ô nhập ngay lúc khung bắt đầu đóng. Trình duyệt khác gỡ ô
- * cùng với khung, không báo gì.
- */
-const leftByClosing = ({ type, target }: Event) =>
-  type === "focusout" &&
-  (target as Element).closest("[data-ending-style]") !== null
 
 function Draw({
   link,

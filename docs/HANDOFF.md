@@ -14,6 +14,7 @@ Cùng danh sách với trang tiến độ. Việc nào xong thì xoá ở cả h
 8. Đưa Healing UI vào danh bạ registry của shadcn: khi đó `npx shadcn@latest add @healing/button` chạy ngay, không phải sửa `components.json`. Cần một PR vào repo của shadcn đứng tên Linh; mục cần thêm, logo và từng bước đã soạn sẵn ở trang riêng "Nội dung chờ gửi" (https://claude.ai/artifact/LHCgx3dXVfHL4ErmoH53Ay).
 9. Bỏ gói `tw-animate-css`: không component nào dùng nữa, còn trong `package.json` vì nằm trong stack A3.
 10. Điền mô tả và chủ đề cho kho GitHub: đang để trống nên khó tìm thấy; chữ soạn sẵn ở cùng trang đó.
+11. Cho website dùng thư viện form thật (React Hook Form, TanStack Form, Formisch, kèm Zod, Valibot, `@hookform/resolvers`): trang docs của từng thư viện có form bấm thử được, bài thử lâu dài chạy trên bản thật thay cho bản thu nhỏ. Chỉ website dùng, không vào registry. Chưa làm vì thêm thư viện cần Linh duyệt.
 
 ## Chuyển sang tài khoản Claude khác (14/12/2026)
 
