@@ -40,3 +40,7 @@ Từ tháng 10/2026 shadcn không còn Conversation, MessageBranch, MessageActio
 
 - Chữ truyền thẳng vào mang `dir="auto"` và `unicode-bidi: plaintext`, nên mỗi đoạn trong một câu trả lời có thể một chiều. Lý do và giới hạn ở `message.md`.
 - Block `assistant-01` đặt `dir="auto"` ở từng đoạn `<p>`, vì đó là phần tử của nơi dùng.
+
+## Đoạn văn, liên kết trong ô chữ (29/12/2026, Claude tự duyệt theo A13)
+
+- Như Message: xem `message.md`. Câu trả lời dài viết bằng Markdown thì bọc Typeset, có đủ tiêu đề, bảng, mã.

@@ -35,3 +35,7 @@ Panel chỉ cắt nội dung trong lúc trượt, bằng `clip-path: inset(-4px)
 ## Khi bị khoá (26/12/2026, Claude tự duyệt theo A13)
 
 - `AccordionItem disabled` mờ cả mục 50% một lần như Figma; `AccordionTrigger disabled` chỉ mờ tiêu đề, nội dung đang mở vẫn đọc được. Trỏ vào không đổi màu.
+
+## Đoạn văn, liên kết trong ô chữ (29/12/2026, Claude tự duyệt theo A13)
+
+- `AccordionContent` nhận vài đoạn văn, danh sách: cách nhau một cỡ chữ (sm 14, md 16, lg 18 px). shadcn đặt 16 px cho thẻ `p`; ở đây theo cỡ chữ, cùng quy tắc với bài viết của Figma. Liên kết viết bằng thẻ `a` trần có gạch chân, như shadcn. Quy tắc chung: ui-rules B29.

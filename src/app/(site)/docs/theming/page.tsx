@@ -174,7 +174,7 @@ const OVERRIDE = `/* app/globals.css, sau dòng @import tokens.css */
 export default function ThemingPage() {
   return (
     <div className="flex max-w-prose flex-col gap-6xl py-7xl print:py-0">
-      <header className="flex flex-col gap-md">
+      <header className="flex flex-col gap-md [&>p+p]:mt-md">
         <h1 className="text-display-sm font-semibold">Theming</h1>
         <p className="text-md text-tertiary">
           Component chỉ dùng token (biến CSS sinh từ Figma), không có màu viết

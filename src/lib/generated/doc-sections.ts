@@ -490,6 +490,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Mã"
   },
   {
+    "page": "Typography",
+    "href": "/docs/typography",
+    "id": "paragraphs",
+    "title": "Đoạn văn, liên kết trong component"
+  },
+  {
     "page": "Accordion",
     "href": "/docs/components/accordion",
     "id": "installation",

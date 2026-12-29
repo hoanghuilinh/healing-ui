@@ -83,6 +83,18 @@
     color: var(--color-text-primary);
     font-family: var(--font-family-body);
   }
+  /*
+   * Ô chữ của component: vài đoạn văn, danh sách trong một ô cách nhau một cỡ chữ, liên kết viết bằng thẻ a trần có gạch chân. Tailwind
+   * bỏ hai kiểu đó của trình duyệt nên không đặt lại thì các đoạn dính liền, liên kết trông như chữ thường. Class đặt ở nơi dùng luôn
+   * thắng; ô được nơi dùng xếp bằng flex, grid thì theo gap của nơi dùng.
+   */
+  :where([data-slot$="-description"], [data-slot="accordion-content"] > *, [data-slot="dialog-body"], [data-slot="trace-collapsible-content-inner"]):where(:not(.flex, .grid)) > :is(p, ul, ol) + :is(p, ul, ol) {
+    margin-top: 1em;
+  }
+  :where([data-slot$="-description"], [data-slot="accordion-content"], [data-slot="alert-title"], [data-slot="field-error"], [data-slot="bubble-body"], [data-slot="message-body"], [data-slot="assistant-message-body"]) a:not([class]) {
+    text-decoration-line: underline;
+    text-underline-offset: 4px;
+  }
   /* Trình duyệt bỏ màu nền khi in: ô đã chọn thành ô trống, bản đồ nhiệt và thanh tiến độ mất hết số liệu. */
   @media print {
     :root {

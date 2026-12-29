@@ -112,7 +112,8 @@ function AssistantMessage({
         <div
           data-slot="assistant-message-body"
           className={cn(
-            "flex min-w-0 flex-col gap-md text-md text-primary",
+            // Vài đoạn văn không qua Typeset: cách nhau 16 (gap 8 cộng 8), bằng cỡ chữ.
+            "flex min-w-0 flex-col gap-md text-md text-primary [&>:is(p,ul,ol)+:is(p,ul,ol)]:mt-md",
             user ? "max-w-[min(100%,560px)] rounded-4xl bg-secondary forced-edge px-2xl py-xl break-words whitespace-pre-wrap" : "w-full"
           )}
         >

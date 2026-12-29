@@ -220,7 +220,8 @@ function Message({
             <div
               data-slot="message-body"
               className={cn(
-                "flex w-full flex-col gap-sm text-md wrap-break-word text-primary",
+                // Vài đoạn văn trong một tin: cách nhau 16 (gap 6 cộng 10), bằng cỡ chữ.
+                "flex w-full flex-col gap-sm text-md wrap-break-word text-primary [&>:is(p,ul,ol)+:is(p,ul,ol)]:mt-lg",
                 type !== "video" &&
                   type !== "image" && [
                     "rounded-md inset-ring inset-ring-(--color-border-secondary)",

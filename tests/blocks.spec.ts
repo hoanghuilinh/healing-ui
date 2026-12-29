@@ -1448,7 +1448,7 @@ test("block content-01: số đo Figma, hai cột desktop, mobile xếp dọc", 
         .getByRole("region", { name: "Beautiful analytics to grow smarter" })
         .boundingBox())!.height
     )
-  ).toBe(932)
+  ).toBe(948)
 })
 
 test("block pricing-02: số đo Figma, thẻ gói 604 x 572, nút chuyển Annual đổi giá", async ({
@@ -5733,6 +5733,10 @@ test("block content-02 đến 05: chiều cao và đoạn văn đúng Figma", as
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto(`/view/${name}`)
     const section = page.locator("section").first()
+    // Ba dòng gạch đầu dòng của Figma là danh sách thật, trình đọc màn hình đếm được.
+    await expect(section.getByRole("listitem")).toHaveCount(
+      name === "content-05" ? 0 : 3
+    )
     expect([name, Math.round((await section.boundingBox())!.height)]).toEqual([
       name,
       desktop,
@@ -5764,9 +5768,9 @@ test("block content-06 đến 08: chiều cao, ảnh và nút đúng Figma", asy
 }) => {
   // [tên, desktop: cao, [x, đỉnh, rộng, cao] ảnh; mobile: cao, đỉnh ảnh, đỉnh nút primary] theo Figma.
   const cases: [string, number, number[], number, number, number][] = [
-    ["content-06", 1020, [752, 364, 588, 560], 1302, 998, 342],
-    ["content-07", 864, [752, 96, 588, 640], 1544, 764, 1372],
-    ["content-08", 846, [752, 96, 588, 654], 1200, 896, 740],
+    ["content-06", 1020, [752, 364, 588, 560], 1318, 1014, 342],
+    ["content-07", 882, [752, 96, 588, 640], 1560, 780, 1388],
+    ["content-08", 862, [752, 104, 588, 654], 1248, 944, 788],
   ]
   const measure = () =>
     page.evaluate(() => {

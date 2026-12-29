@@ -80,7 +80,8 @@ function Bubble({ type = "text", sent: sentProp, position = "single", time, reac
         <div
           data-slot="bubble-body"
           className={cn(
-            "flex min-w-0 flex-col gap-xs overflow-hidden rounded-3xl print:overflow-clip",
+            // Vài đoạn văn trong một tin: cách nhau 16 (gap 4 cộng 12), bằng cỡ chữ.
+            "flex min-w-0 flex-col gap-xs overflow-hidden rounded-3xl print:overflow-clip [&>:is(p,ul,ol)+:is(p,ul,ol)]:mt-xl",
             type === "text" && "px-xl py-md text-md wrap-anywhere",
             type === "text" && (sent ? "bg-brand-solid text-on-brand-solid" : "bg-secondary text-primary forced-edge"),
             CORNER[side][position]

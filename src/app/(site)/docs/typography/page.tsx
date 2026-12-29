@@ -1,9 +1,15 @@
 import Link from "next/link"
 
-import { Section } from "@/components/DocSection"
+import { CodeBlock, Section } from "@/components/DocSection"
 import { PageActions } from "@/components/PageActions"
 import { TypeSample } from "@/components/TypeSample"
 import { docMetadata } from "@/lib/page-metadata"
+import {
+  Alert,
+  AlertDescription,
+  AlertText,
+  AlertTitle,
+} from "@/registry/healing/ui/alert"
 
 export const metadata = docMetadata("/docs/typography")
 
@@ -48,6 +54,25 @@ const WEIGHTS = [
   ["font-semibold", "font-semibold"],
   ["font-bold", "font-bold"],
 ] as const
+
+const PARAGRAPHS = `import {
+  Alert,
+  AlertDescription,
+  AlertText,
+  AlertTitle,
+} from "@/components/ui/alert"
+
+<Alert intent="information">
+  <AlertText>
+    <AlertTitle>Gói Pro sắp hết hạn</AlertTitle>
+    <AlertDescription>
+      <p>Hết hạn thì dữ liệu vẫn còn, chỉ không thêm dự án mới được.</p>
+      <p>
+        Muốn dùng tiếp thì <a href="/billing">gia hạn</a> trước ngày 31.
+      </p>
+    </AlertDescription>
+  </AlertText>
+</Alert>`
 
 function Group({
   id,
@@ -122,6 +147,38 @@ export default function TypographyPage() {
             text="pnpm tokens:build --gradient-brand-600-500-90deg"
           />
         </ul>
+      </Section>
+      <Section
+        id="paragraphs"
+        title="Đoạn văn, liên kết trong component"
+        note="Accordion, Alert, Card, Empty state, Dialog, Trace và khung chat nhận được vài đoạn văn, danh sách: các đoạn cách nhau một cỡ chữ. Liên kết viết bằng thẻ a không có class thì có gạch chân."
+      >
+        <Alert intent="information" className="max-w-(--paragraph-max-width)">
+          <AlertText>
+            <AlertTitle>Gói Pro sắp hết hạn</AlertTitle>
+            <AlertDescription>
+              <p>Hết hạn thì dữ liệu vẫn còn, chỉ không thêm dự án mới được.</p>
+              <p>
+                Muốn dùng tiếp thì <a href="#paragraphs">gia hạn</a> trước ngày
+                31.
+              </p>
+            </AlertDescription>
+          </AlertText>
+        </Alert>
+        <CodeBlock code={PARAGRAPHS} />
+        <p className="max-w-(--paragraph-max-width) text-sm text-secondary">
+          Muốn khác thì đặt class ngay ở chỗ dùng, ví dụ <code>mt-xs</code> cho
+          một đoạn; ô bạn tự xếp bằng <code>flex</code> hay <code>grid</code>{" "}
+          thì theo <code>gap</code> của bạn. Bài viết dài, HTML từ Markdown hay
+          CMS thì bọc{" "}
+          <Link
+            href="/typeset"
+            className="text-brand-secondary underline underline-offset-2"
+          >
+            Typeset
+          </Link>
+          .
+        </p>
       </Section>
     </div>
   )

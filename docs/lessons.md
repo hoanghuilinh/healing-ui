@@ -35,6 +35,7 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **Mọi lệnh sửa description phải giải mã trước khi gán, kể cả chỉ nối thêm một dòng.** CS-031 đến CS-038 nối dòng vào chuỗi getter (đã mã hoá) rồi gán lại: 88 description bị mã hoá thêm lớp, phát hiện ở lần quét A9 (CS-039). Mẫu bắt buộc: `const dec=s=>{let p;do{p=s;s=s.replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&")}while(s!==p);return s}`, rồi `n.description = dec(n.description) + "\n…"`. Sau mỗi đợt chạy `scripts/figma/scan-descriptions.js` (count phải 0) ngay trong đợt đó, không để đến lần quét sau.
 ## Code (Tailwind, Base UI, Next)
 
+- **Component nhận nội dung của người khác thì thử bằng nội dung thật (29/12/2026):** hai đoạn văn, một danh sách, một liên kết viết bằng thẻ `a` trần. Trang mẫu nào cũng chỉ có một câu ngắn nên không ai thấy các đoạn trong Accordion, Alert, Dialog dính liền nhau, liên kết trông như chữ thường. shadcn đã có hai luật đó từ trước.
 - **Cụm Charts (23/12/2026), những chỗ dễ sai khi vẽ biểu đồ:**
   - Recharts 3 vẽ theo lớp z-index, không theo thứ tự trong JSX: con trỏ ở lớp 200 nên nền hover đè lên hình tự vẽ. Hình tự vẽ (hộp, nến, đường nối) bọc trong `PlotLayer` của `cartesian-frame`.
   - Không rải `{...sector}` hay `{...props}` của Recharts vào phần tử: dữ liệu của người dùng lẫn trong đó, có khoá `key` thì React báo lỗi. Chỉ truyền thuộc tính cần.
@@ -90,6 +91,8 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **`has-disabled:` bắt cả phần tử con bị tắt (17/12/2026, Native select).** Khung bọc `<select>` có `has-disabled:opacity-50` thì option gợi ý `disabled` bên trong cũng khớp, cả ô mờ 50% và axe báo tương phản 1,96:1. Ghi rõ phần tử: `has-[select:disabled]:`.
 
 ## Kiểm thử, so ảnh
+- **Nhiều trang cùng hỏng một lúc thì xem máy có đứng hình không trước khi trách trang (29/12/2026).** Bốn bài viết in bằng Firefox mất phần cuối, cả bốn xong cùng một giây, ngay sau một quãng máy đứng 23 giây. Firefox có [đồng hồ canh 10 giây](https://github.com/mozilla-firefox/firefox/blob/main/layout/printing/nsPagePrintTimer.cpp): quá hạn thì bỏ dở bản in mà vẫn báo xong. In lại 66 lần đều đủ chữ. Đừng sửa mã, build hay chạy việc nặng bên cạnh một lượt in.
+- **Viết con số thì đếm lại đã (29/12/2026).** "Mọi ca in đều đỏ trên bản cũ" chạy thật ra 142 trên 145; "mười mẫu email cao bằng Figma" thật ra là chín.
 - **Câu chữ trong tài liệu và thẻ mẫu cũng phải kiểm như code (23/12/2026).** Khi viết test cho cụm Charts lộ ra: thẻ ghi "90 ngày" nhưng điện thoại chỉ vẽ 30 ô, "màu càng đậm" sai ở chế độ tối vì thang màu đảo chiều, số trung bình ghi tay không khớp dữ liệu. Số trong chữ thì tính từ dữ liệu; câu mô tả hình thì đọc lại ở khung hẹp, khung rộng và chế độ tối.
 - **Đổi component dùng chung thì tìm mọi test đọc chữ của nó.** Avatar 2xs bớt một chữ làm đỏ test của Combobox (đọc cả chữ trong avatar). Trước khi chạy cả bộ: `grep` tên component và chữ mẫu trong `tests/`.
 - **Lỗi hydration ngay sau khi sửa file ở `next dev` có thể là module cũ.** Tải lại trang hoặc khởi động lại server dev rồi mới kết luận.

@@ -36,3 +36,7 @@ Trang so Figma và code (style, size, selected, footer và menu góc): https://c
 
 Card có bảng bên trong thì rộng theo bảng trên giấy, nếu không cột cuối bị khung `overflow-hidden` cắt. Thẻ là một khối (`print:break-inside-avoid`), thẻ chứa bảng thì chia được. Lý do: thẻ nằm trong lưới hay hàng `flex` mà bị mép tờ cắt ngang thì Chrome có thể in thiếu dòng cuối, có khi chỉ in khung trống. Thẻ cao hơn một tờ vẫn được chia.
 - Khung là `print:overflow-clip` thay cho `overflow-hidden`: khung `flex` có `overflow: hidden` dài hơn một tờ bị Firefox cắt ngang dòng chữ. Góc bo giữ nguyên.
+
+## Đoạn văn, liên kết trong ô chữ (29/12/2026, Claude tự duyệt theo A13)
+
+- `CardDescription` là `div` (trước là `p`), như shadcn: chứa được đoạn văn, danh sách. Các đoạn cách nhau một cỡ chữ, thẻ `a` trần có gạch chân. Kiểu TypeScript không đổi với nơi dùng. Quy tắc chung: ui-rules B29.

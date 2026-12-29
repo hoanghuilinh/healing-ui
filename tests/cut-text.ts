@@ -311,6 +311,46 @@ export const unreadable = (page: Page, root = "body", except = "") =>
   )
 
 /**
+ * Hai đoạn văn (hay đoạn văn và danh sách) liền nhau, cùng kiểu chữ, mà gần như không có khoảng cách: Tailwind bỏ khoảng cách mặc
+ * định của thẻ p nên quên đặt thì cả bài thành một khối chữ.
+ */
+export const stuckParagraphs = (page: Page) =>
+  page.evaluate(() => {
+    const look = (el: Element) => {
+      const { fontSize, color, fontWeight } = getComputedStyle(el)
+      return [fontSize, color, fontWeight].join()
+    }
+    const stuck: string[] = []
+    for (const next of document.querySelectorAll(
+      ":is(p, ul, ol) + p, p + :is(ul, ol)"
+    )) {
+      const previous = next.previousElementSibling!
+      const [a, b] = [previous, next].map((el) => el.getBoundingClientRect())
+      const style = getComputedStyle(next)
+      const line = parseFloat(style.lineHeight)
+      if (
+        !a.height ||
+        !b.height ||
+        // Đứng cạnh nhau, hoặc chữ chỉ dành cho trình đọc màn hình.
+        b.top < a.bottom - 1 ||
+        [previous, next].some(
+          (el) => getComputedStyle(el).position === "absolute"
+        ) ||
+        // Tên và chức danh, địa chỉ hai dòng: đứng sát là đúng.
+        look(previous) !== look(next) ||
+        Math.max(a.height, b.height) < line * 1.5
+      )
+        continue
+      const gap = b.top - a.bottom
+      if (gap < parseFloat(style.fontSize) * 0.7)
+        stuck.push(
+          `"${next.textContent.trim().slice(0, 40)}" chỉ cách đoạn trên ${Math.round(gap)} px`
+        )
+    }
+    return stuck
+  })
+
+/**
  * Từ bị bẻ đôi vì ô hẹp hơn chính từ đó ("100 / %", "Warpspee / d"): tắt việc bẻ từ thì số dòng của chữ đổi. Bộ token cho
  * bẻ từ dài để chữ không tràn, nên ô cố định hơi hẹp thành lỗi nhìn thấy được.
  */

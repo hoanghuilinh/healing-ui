@@ -22,7 +22,10 @@ export default function IntroductionPage() {
         </p>
         <PageActions />
       </header>
-      <section className="flex flex-col gap-md" aria-labelledby="h-what">
+      <section
+        className="flex flex-col gap-md [&>p+p]:mt-md"
+        aria-labelledby="h-what"
+      >
         <h2 id="h-what" className="text-xl font-semibold">
           Thư viện độc lập
         </h2>

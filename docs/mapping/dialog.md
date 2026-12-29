@@ -86,3 +86,7 @@ Claude tự duyệt theo A13. Figma Base dialog 18924:12587 `showAside`: cột 2
 - Đang mở mà in: chỉ ra hộp thoại, một lần, đủ nội dung dài nhiều tờ; lớp phủ và nút X không in. Trước đó trình duyệt vẽ khung `fixed` lại ở mọi tờ, phần cuộn khuất thì mất. shadcn không có quy tắc nào cho bản in.
 - Quy tắc nằm ở `tokens/base.css` (trang phía sau ẩn đi) và class `PRINTED`, `PRINTED_FRAME` của `ui/dialog.tsx` (khung thành khối thường). Đang đóng dở thì in trang.
 - Nút In nằm trong hộp thoại mà muốn in trang: `className="print:hidden"` trên `DialogContent`. Quy tắc CSS nhận ra class này, không cần prop riêng.
+
+## Đoạn văn, liên kết trong ô chữ (29/12/2026, Claude tự duyệt theo A13)
+
+- `DialogBody` nhận vài đoạn văn, danh sách: cách nhau 14 px, bằng cỡ chữ; nơi dùng xếp bằng `flex gap-…` thì theo gap đó. shadcn không có phần này: nội dung là con trực tiếp của khung lưới có khe sẵn. Thẻ `a` trần trong `DialogDescription` có gạch chân, như shadcn. Quy tắc chung: ui-rules B29.
