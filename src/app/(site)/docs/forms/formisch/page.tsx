@@ -7,6 +7,7 @@ import {
   Section,
   StackedTable,
 } from "@/components/DocSection"
+import { DocsPage } from "@/components/DocsPage"
 import { PackageCommand } from "@/components/PackageCommand"
 import { PageActions } from "@/components/PageActions"
 import { docMetadata } from "@/lib/page-metadata"
@@ -367,7 +368,7 @@ const LIST = "flex list-disc flex-col gap-xs pl-xl text-sm text-secondary"
 
 export default function FormischPage() {
   return (
-    <div className="flex flex-col gap-6xl py-7xl print:py-0">
+    <DocsPage path="/docs/forms/formisch">
       <header className="flex max-w-prose flex-col gap-md">
         <h1 className="text-display-sm font-semibold">Formisch</h1>
         <p className="text-md text-tertiary">
@@ -536,6 +537,6 @@ export default function FormischPage() {
           </li>
         </ul>
       </Section>
-    </div>
+    </DocsPage>
   )
 }

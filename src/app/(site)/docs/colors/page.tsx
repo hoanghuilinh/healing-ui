@@ -2,6 +2,7 @@ import BookmarkIcon from "@healing-icons/react/outline/bookmark"
 import Link from "next/link"
 
 import { Section } from "@/components/DocSection"
+import { DocsPage } from "@/components/DocsPage"
 import { PageActions } from "@/components/PageActions"
 import { ThemeScope } from "@/components/ThemeScope"
 import colorTokens from "@/lib/generated/color-tokens.json"
@@ -214,38 +215,9 @@ function UseTable({
   )
 }
 
-function OnPhoto() {
-  return (
-    <Section
-      id="on-photo"
-      title="Màu trên ảnh, video"
-      note={
-        <>
-          Ảnh không đổi theo giao diện, nên màu đặt trên ảnh cũng không đổi:
-          dùng nhóm overlay. Hai nhóm alpha-white, alpha-black đảo màu ở giao
-          diện tối, chỉ dùng trên nền của hệ thống. Ba gradient cho ảnh xem ở{" "}
-          <Link
-            href="/docs/gradients#overlay"
-            className="text-brand-secondary underline underline-offset-2"
-          >
-            trang Gradients
-          </Link>
-          .
-        </>
-      }
-    >
-      <div className="flex flex-col gap-xl tablet:flex-row">
-        <PhotoCard theme="light" />
-        <PhotoCard theme="dark" />
-      </div>
-      <UseTable caption="Chọn màu trên ảnh, video" rows={ON_PHOTO} />
-    </Section>
-  )
-}
-
 export default function ColorsPage() {
   return (
-    <div className="flex flex-col gap-6xl py-7xl print:py-0">
+    <DocsPage path="/docs/colors">
       <header className="flex flex-col gap-md">
         <h1 className="text-display-sm font-semibold">Colors</h1>
         <p className="max-w-(--paragraph-max-width) text-tertiary">
@@ -274,7 +246,30 @@ export default function ColorsPage() {
         <UseTable caption="Chọn màu khi trỏ chuột" rows={HOVER} />
       </Section>
 
-      <OnPhoto />
+      <Section
+        id="on-photo"
+        title="Màu trên ảnh, video"
+        note={
+          <>
+            Ảnh không đổi theo giao diện, nên màu đặt trên ảnh cũng không đổi:
+            dùng nhóm overlay. Hai nhóm alpha-white, alpha-black đảo màu ở giao
+            diện tối, chỉ dùng trên nền của hệ thống. Ba gradient cho ảnh xem ở{" "}
+            <Link
+              href="/docs/gradients#overlay"
+              className="text-brand-secondary underline underline-offset-2"
+            >
+              trang Gradients
+            </Link>
+            .
+          </>
+        }
+      >
+        <div className="flex flex-col gap-xl tablet:flex-row">
+          <PhotoCard theme="light" />
+          <PhotoCard theme="dark" />
+        </div>
+        <UseTable caption="Chọn màu trên ảnh, video" rows={ON_PHOTO} />
+      </Section>
 
       <ThemeScope>
         <div className="flex flex-col gap-6xl">
@@ -288,6 +283,6 @@ export default function ColorsPage() {
           <Group id="utility" title="Utility" />
         </div>
       </ThemeScope>
-    </div>
+    </DocsPage>
   )
 }

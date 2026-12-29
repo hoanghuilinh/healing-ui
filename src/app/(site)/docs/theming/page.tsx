@@ -1,6 +1,7 @@
 import Link from "next/link"
 
 import { CodeBlock, Section, StackedTable } from "@/components/DocSection"
+import { DocsPage } from "@/components/DocsPage"
 import { PageActions } from "@/components/PageActions"
 import { ThemeScope } from "@/components/ThemeScope"
 import { docMetadata } from "@/lib/page-metadata"
@@ -173,7 +174,7 @@ const OVERRIDE = `/* app/globals.css, sau dòng @import tokens.css */
 
 export default function ThemingPage() {
   return (
-    <div className="flex max-w-prose flex-col gap-6xl py-7xl print:py-0">
+    <DocsPage path="/docs/theming" className="max-w-prose">
       <header className="flex flex-col gap-md [&>p+p]:mt-md">
         <h1 className="text-display-sm font-semibold">Theming</h1>
         <p className="text-md text-tertiary">
@@ -294,6 +295,6 @@ export default function ThemingPage() {
       >
         <CodeBlock code={OVERRIDE} />
       </Section>
-    </div>
+    </DocsPage>
   )
 }

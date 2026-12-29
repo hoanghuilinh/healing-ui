@@ -280,14 +280,15 @@ const OPTIONAL: Record<string, string> = {
   "shadcn-diff": "shadcnDiff",
   "figma-diff": "figmaDiff",
 }
-type DocSection = { page: string; href: string; id: string; title: string }
+type DocSection = { page: string; href: string; id: string; title: string; nested?: true }
 const sections: DocSection[] = []
 /** Thêm các mục viết bằng <Section id="…" title="…">, <Group id="…" title="…"> của một trang. */
 const addSections = (src: string, page: string, href: string) => {
   for (const m of src.matchAll(/<(?:Section|Group)\b([^>]*?)>/gs)) {
     const id = m[1].match(/\bid="([^"]+)"/)?.[1]
     const title = m[1].match(/\btitle="([^"]+)"/)?.[1]
-    if (id && title) sections.push({ page, href, id, title })
+    const nested = !href.startsWith("/docs/components/") && /\blevel=\{3\}/.test(m[1])
+    if (id && title) sections.push({ page, href, id, title, ...(nested && { nested }) })
   }
 }
 // Trang mở đầu và Foundations (Theming, Language, Accessibility…), tên trang lấy ở mục lục.
@@ -296,11 +297,12 @@ const docsSlugs = readdirSync("src/app/(site)/docs", { recursive: true })
   .map((file) => String(file).replaceAll("\\", "/"))
   .flatMap((file) => (file.endsWith("/page.tsx") ? [file.slice(0, -"/page.tsx".length)] : []))
   .filter((slug) => !/^components(\/|$)/.test(slug))
-for (const slug of docsSlugs.sort()) {
+const addPage = (slug: string) => {
   const file = `src/app/(site)/docs/${slug}/page.tsx`
   const page = nav.match(new RegExp(`href: "/docs/${slug}",\\s*label: "([^"]+)"`))?.[1]
   if (page) addSections(readFileSync(file, "utf8"), page, `/docs/${slug}`)
 }
+for (const slug of docsSlugs.sort()) if (slug !== "changelog") addPage(slug)
 for (const e of withPage.filter((x) => x.hasPage)) {
   const src = readFileSync(`src/app/(site)/docs/components/${e.slug}/page.tsx`, "utf8")
   const href = `/docs/components/${e.slug}`
@@ -311,11 +313,14 @@ for (const e of withPage.filter((x) => x.hasPage)) {
   }
   addSections(src, e.name, href)
 }
+// Tin đã ra đứng cuối: cùng khớp chữ gõ thì hướng dẫn hiện trước.
+addPage("changelog")
 save(
   SECTIONS_OUT,
   `// File sinh ra bởi scripts/mapping-build.ts từ các trang src/app/(site)/docs/**/page.tsx. Không sửa tay.
 
-export type DocSection = { page: string; href: string; id: string; title: string }
+/** nested: mục con. Ví dụ của trang component cũng là mục con mà không ghi: ComponentDoc tự biết. */
+export type DocSection = { page: string; href: string; id: string; title: string; nested?: true }
 
 export const DOC_SECTIONS: readonly DocSection[] = ${JSON.stringify(sections, null, 2)}
 `,

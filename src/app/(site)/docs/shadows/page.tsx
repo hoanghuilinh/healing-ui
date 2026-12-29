@@ -1,4 +1,5 @@
 import { Section } from "@/components/DocSection"
+import { DocsPage } from "@/components/DocsPage"
 import { PageActions } from "@/components/PageActions"
 import { ThemeScope } from "@/components/ThemeScope"
 import effectTokens from "@/lib/generated/effect-tokens.json"
@@ -159,7 +160,7 @@ function Group({
 
 export default function ShadowsPage() {
   return (
-    <div className="flex flex-col gap-6xl py-7xl print:py-0">
+    <DocsPage path="/docs/shadows">
       <header className="flex flex-col gap-md">
         <h1 className="text-display-sm font-semibold">Shadows</h1>
         <p className="max-w-(--paragraph-max-width) text-tertiary">
@@ -190,6 +191,6 @@ export default function ShadowsPage() {
           />
         </div>
       </ThemeScope>
-    </div>
+    </DocsPage>
   )
 }

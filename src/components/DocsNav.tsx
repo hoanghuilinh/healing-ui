@@ -4,6 +4,7 @@ import * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 
+import { showRow } from "@/lib/show-row"
 import { DOCS_NAV } from "@/lib/site"
 import { cn } from "@/registry/healing/lib/utils"
 
@@ -16,15 +17,11 @@ export function DocsNav() {
   const pathname = usePathname()
   const nav = React.useRef<HTMLElement>(null)
 
-  // Mở thẳng một trang (ô tìm, link từ Figma): cuộn mục lục tới dòng đang mở. Dòng đã thấy sẵn thì đứng yên.
+  // Mở thẳng một trang (ô tìm, link từ Figma): cuộn mục lục tới dòng đang mở.
   React.useEffect(() => {
     const frame = nav.current?.parentElement
     const link = nav.current?.querySelector("[aria-current=page]")
-    if (!frame || !link) return
-    const box = frame.getBoundingClientRect()
-    const row = link.getBoundingClientRect()
-    if (row.top < box.top || row.bottom > box.bottom)
-      frame.scrollTop += row.top - box.top - (box.height - row.height) / 2
+    if (frame && link) showRow(frame, link)
   }, [pathname])
 
   return (

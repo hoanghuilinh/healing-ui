@@ -138,6 +138,20 @@ export const DOCS_NAV: readonly NavGroup[] = [
           "codex",
         ],
       },
+      {
+        href: "/docs/changelog",
+        label: "Changelog",
+        keywords: [
+          "có gì mới",
+          "tin mới",
+          "bản mới",
+          "cập nhật",
+          "thay đổi",
+          "what's new",
+          "release notes",
+          "rss",
+        ],
+      },
     ],
   },
   {

@@ -1,6 +1,7 @@
 // Sinh phần docs đọc được bằng máy, từ chính các trang docs (scripts/lib/docs). Chạy trong pnpm build, không commit:
 //   public/docs/**/*.md                       bản Markdown của từng trang: thêm .md vào cuối đường dẫn trang
 //   public/llms.txt, public/blocks.md         mục lục cho trợ lý AI; mọi block kèm lệnh cài
+//   public/rss.xml                            kênh RSS của trang Changelog, mỗi mục một tin
 //   src/lib/generated/examples/<slug>.json    mã của từng ví dụ, cho nút "Xem mã" (ComponentDoc)
 //   src/lib/generated/intros.json             câu giới thiệu từng trang, cho máy tìm kiếm và thẻ xem trước (src/lib/page-metadata.ts)
 // --if-missing: chỉ chạy khi chưa có (pnpm dev sau khi vừa tải kho về). Sửa ví dụ thì chạy lại để thấy mã mới.
@@ -65,11 +66,12 @@ function opening(text: string, marks: string) {
   return text.replace(/\.$/, "")
 }
 
-/** Các câu đầu của đoạn mở đầu, trọn câu và không quá 160 chữ cái (câu đầu dài hơn thì vẫn giữ trọn). Chữ trơn, không có dấu Markdown. */
+/** Chữ trơn, không còn dấu Markdown của link, mã, chữ đậm. */
+const plain = (markdown: string) => markdown.replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/`|\*\*|\\(?=<)/g, "")
+
+/** Các câu đầu của đoạn mở đầu, trọn câu và không quá 160 chữ cái (câu đầu dài hơn thì vẫn giữ trọn). */
 function intro(summary: string) {
-  let rest = summary
-    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
-    .replace(/`|\*\*|\\(?=<)/g, "")
+  let rest = plain(summary)
   let text = ""
   while (rest) {
     const sentence = opening(rest, ".")
@@ -133,6 +135,43 @@ write(
     "## Registry",
     `- [registry.json](${SITE_URL}/r/registry.json): danh sách mọi item, định dạng của shadcn.\n- Một item: \`${SITE_URL}/r/<tên>.json\`, ví dụ ${SITE_URL}/r/button.json.`,
   ].join("\n\n")}\n`
+)
+
+const CHANGELOG = "/docs/changelog"
+const escaped = (text: string) => text.replace(/[&<>]/g, (char) => `&#${char.charCodeAt(0)};`)
+const news = [...pages.get(CHANGELOG)!.sections].map(([id, markdown]) => {
+  const [, title, day, month, year, body] = /^## (.+)\n\n(\d\d)\/(\d\d)\/(\d{4})\n\n([^]+)$/.exec(markdown) ?? []
+  if (!body) throw new Error(`${CHANGELOG}: mục "${id}" thiếu ngày hoặc nội dung`)
+  const url = `${SITE_URL}${CHANGELOG}#${id}`
+  // Kênh tin chỉ cần chữ: bỏ khung lệnh, dấu đầu dòng.
+  const text = plain(body.replace(/```[^]*?```/g, "").replace(/^- /gm, "")).replace(/\s+/g, " ").trim()
+  return { title, url, date: new Date(`${year}-${month}-${day}`).toUTCString(), text }
+})
+write(
+  join(PUBLIC, "rss.xml"),
+  `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>${SITE_NAME} Changelog</title>
+<link>${SITE_URL}${CHANGELOG}</link>
+<atom:link href="${SITE_URL}/rss.xml" rel="self" type="application/rss+xml"/>
+<description>${escaped(intro(pages.get(CHANGELOG)!.summary))}</description>
+<language>vi</language>
+<lastBuildDate>${news[0].date}</lastBuildDate>
+${news
+  .map(
+    (item) => `<item>
+<title>${escaped(item.title)}</title>
+<link>${item.url}</link>
+<guid>${item.url}</guid>
+<pubDate>${item.date}</pubDate>
+<description>${escaped(item.text)}</description>
+</item>`
+  )
+  .join("\n")}
+</channel>
+</rss>
+`
 )
 
 console.log(`docs-build: ${pages.size} trang Markdown, mã của ${[...codes.values()].reduce((n, page) => n + page.size, 0)} ví dụ, ${BLOCKS.length} block`)

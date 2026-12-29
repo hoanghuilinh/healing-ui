@@ -1,6 +1,7 @@
 // File sinh ra bởi scripts/mapping-build.ts từ các trang src/app/(site)/docs/**/page.tsx. Không sửa tay.
 
-export type DocSection = { page: string; href: string; id: string; title: string }
+/** nested: mục con. Ví dụ của trang component cũng là mục con mà không ghi: ComponentDoc tự biết. */
+export type DocSection = { page: string; href: string; id: string; title: string; nested?: true }
 
 export const DOC_SECTIONS: readonly DocSection[] = [
   {
@@ -60,12 +61,6 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Colors",
     "href": "/docs/colors",
-    "id": "on-photo",
-    "title": "Màu trên ảnh, video"
-  },
-  {
-    "page": "Colors",
-    "href": "/docs/colors",
     "id": "nested",
     "title": "Đổi chủ đề trên một khung con"
   },
@@ -74,6 +69,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/colors",
     "id": "hover",
     "title": "Màu khi trỏ chuột"
+  },
+  {
+    "page": "Colors",
+    "href": "/docs/colors",
+    "id": "on-photo",
+    "title": "Màu trên ảnh, video"
   },
   {
     "page": "Colors",
@@ -325,25 +326,29 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "page": "Installation",
     "href": "/docs/installation",
     "id": "create",
-    "title": "1. Tạo dự án Next.js"
+    "title": "1. Tạo dự án Next.js",
+    "nested": true
   },
   {
     "page": "Installation",
     "href": "/docs/installation",
     "id": "init",
-    "title": "2. Cài Healing UI"
+    "title": "2. Cài Healing UI",
+    "nested": true
   },
   {
     "page": "Installation",
     "href": "/docs/installation",
     "id": "add",
-    "title": "3. Thêm component"
+    "title": "3. Thêm component",
+    "nested": true
   },
   {
     "page": "Installation",
     "href": "/docs/installation",
     "id": "first-page",
-    "title": "4. Thay trang mẫu"
+    "title": "4. Thay trang mẫu",
+    "nested": true
   },
   {
     "page": "Installation",
@@ -13658,5 +13663,173 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/wheel-picker",
     "id": "duration",
     "title": "Khoảng thời gian"
+  },
+  {
+    "page": "Changelog",
+    "href": "/docs/changelog",
+    "id": "forms",
+    "title": "Dùng được với thư viện form"
+  },
+  {
+    "page": "Changelog",
+    "href": "/docs/changelog",
+    "id": "print",
+    "title": "In ra giấy, lưu PDF"
+  },
+  {
+    "page": "Changelog",
+    "href": "/docs/changelog",
+    "id": "paragraphs",
+    "title": "Đoạn văn, link trong component"
+  },
+  {
+    "page": "Changelog",
+    "href": "/docs/changelog",
+    "id": "csp",
+    "title": "Chính sách bảo mật nội dung chặt (CSP)"
+  },
+  {
+    "page": "Changelog",
+    "href": "/docs/changelog",
+    "id": "browsers",
+    "title": "Chạy thử trên Firefox và WebKit"
+  },
+  {
+    "page": "Changelog",
+    "href": "/docs/changelog",
+    "id": "long-text",
+    "title": "Chữ dài, bản dịch dài"
+  },
+  {
+    "page": "Changelog",
+    "href": "/docs/changelog",
+    "id": "unit-tests",
+    "title": "Test đơn vị, React Compiler"
+  },
+  {
+    "page": "Changelog",
+    "href": "/docs/changelog",
+    "id": "rtl",
+    "title": "Viết từ phải sang trái"
+  },
+  {
+    "page": "Changelog",
+    "href": "/docs/changelog",
+    "id": "long-chats",
+    "title": "Hội thoại hàng nghìn tin"
+  },
+  {
+    "page": "Changelog",
+    "href": "/docs/changelog",
+    "id": "lighter",
+    "title": "Cài về gọn hơn"
+  },
+  {
+    "page": "Changelog",
+    "href": "/docs/changelog",
+    "id": "one-command",
+    "title": "Cài bằng một lệnh"
+  },
+  {
+    "page": "Changelog",
+    "href": "/docs/changelog",
+    "id": "ai-docs",
+    "title": "Docs cho trợ lý AI"
+  },
+  {
+    "page": "Changelog",
+    "href": "/docs/changelog",
+    "id": "app-shell",
+    "title": "Thanh bên, thanh đầu ứng dụng"
+  },
+  {
+    "page": "Changelog",
+    "href": "/docs/changelog",
+    "id": "drawer-toast-slider",
+    "title": "Drawer nhiều nấc, toast.promise, Slider dọc"
+  },
+  {
+    "page": "Changelog",
+    "href": "/docs/changelog",
+    "id": "touch-keyboard",
+    "title": "Màn cảm ứng, bàn phím"
+  },
+  {
+    "page": "Changelog",
+    "href": "/docs/changelog",
+    "id": "color-tree-video",
+    "title": "Color picker, Tree view, Video player"
+  },
+  {
+    "page": "Changelog",
+    "href": "/docs/changelog",
+    "id": "data-tables",
+    "title": "Bảng dữ liệu, sửa ngay tại ô"
+  },
+  {
+    "page": "Changelog",
+    "href": "/docs/changelog",
+    "id": "high-contrast",
+    "title": "Chế độ tương phản cao của Windows"
+  },
+  {
+    "page": "Changelog",
+    "href": "/docs/changelog",
+    "id": "language",
+    "title": "Đổi ngôn ngữ ở một nơi"
+  },
+  {
+    "page": "Changelog",
+    "href": "/docs/changelog",
+    "id": "chat-blocks",
+    "title": "Block trò chuyện, trợ lý AI"
+  },
+  {
+    "page": "Changelog",
+    "href": "/docs/changelog",
+    "id": "application-blocks",
+    "title": "Block cho ứng dụng"
+  },
+  {
+    "page": "Changelog",
+    "href": "/docs/changelog",
+    "id": "more-charts",
+    "title": "18 loại biểu đồ mới"
+  },
+  {
+    "page": "Changelog",
+    "href": "/docs/changelog",
+    "id": "ai-elements",
+    "title": "AI Elements"
+  },
+  {
+    "page": "Changelog",
+    "href": "/docs/changelog",
+    "id": "chart-editor-audio",
+    "title": "Chart, Rich text editor, Audio player"
+  },
+  {
+    "page": "Changelog",
+    "href": "/docs/changelog",
+    "id": "typeset-create",
+    "title": "Typeset, Create"
+  },
+  {
+    "page": "Changelog",
+    "href": "/docs/changelog",
+    "id": "scheduling",
+    "title": "Chọn ngày, đặt hẹn, lập lịch"
+  },
+  {
+    "page": "Changelog",
+    "href": "/docs/changelog",
+    "id": "marketing-blocks",
+    "title": "Block cho website giới thiệu"
+  },
+  {
+    "page": "Changelog",
+    "href": "/docs/changelog",
+    "id": "first-components",
+    "title": "Những component đầu tiên"
   }
 ]

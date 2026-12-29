@@ -1,4 +1,5 @@
 import { Section, StackedTable } from "@/components/DocSection"
+import { DocsPage } from "@/components/DocsPage"
 import { PageActions } from "@/components/PageActions"
 import { readCssTokens, resolveToken, type CssToken } from "@/lib/css-tokens"
 import { docMetadata } from "@/lib/page-metadata"
@@ -88,7 +89,7 @@ function TokenTable({
 
 export default function SpacingPage() {
   return (
-    <div className="flex flex-col gap-6xl py-7xl print:py-0">
+    <DocsPage path="/docs/spacing">
       <header className="flex flex-col gap-md">
         <h1 className="text-display-sm font-semibold">Spacing</h1>
         <p className="max-w-(--paragraph-max-width) text-tertiary">
@@ -150,6 +151,6 @@ export default function SpacingPage() {
           bar="width"
         />
       </Section>
-    </div>
+    </DocsPage>
   )
 }

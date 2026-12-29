@@ -1,4 +1,5 @@
 import { Section } from "@/components/DocSection"
+import { DocsPage } from "@/components/DocsPage"
 import { PageActions } from "@/components/PageActions"
 import { readCssTokens } from "@/lib/css-tokens"
 import { docMetadata } from "@/lib/page-metadata"
@@ -87,7 +88,7 @@ function ComponentTable({
 
 export default function RadiusPage() {
   return (
-    <div className="flex flex-col gap-6xl py-7xl print:py-0">
+    <DocsPage path="/docs/radius">
       <header className="flex flex-col gap-md">
         <h1 className="text-display-sm font-semibold">Radius</h1>
         <p className="max-w-(--paragraph-max-width) text-tertiary">
@@ -126,6 +127,6 @@ export default function RadiusPage() {
       >
         <ComponentTable caption="Token radius avatar" tokens={AVATAR} />
       </Section>
-    </div>
+    </DocsPage>
   )
 }

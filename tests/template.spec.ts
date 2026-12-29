@@ -6,9 +6,10 @@ import { expect, test } from "@playwright/test"
 import { TEMPLATE_SECTIONS } from "../src/lib/template-sections"
 import { ready } from "./hydrated"
 import { openPanel } from "./open-panel"
+import { tocMatches } from "./page-toc"
 
 // Mọi trang component dựng bằng template ComponentDoc (CLAUDE.md A12):
-// đủ mục bắt buộc, đúng thứ tự, mục lục bên phải khớp các mục trên trang.
+// đủ mục bắt buộc, đúng thứ tự, cột "Trên trang này" khớp các mục trên trang.
 
 // Playwright chạy từ gốc repo.
 const DIR = join(process.cwd(), "src/app/(site)/docs/components")
@@ -53,11 +54,7 @@ for (const slug of SLUGS) {
       expect(body.text.length + body.media, `${slug}: mục ${id} rỗng`).toBeGreaterThan(0)
       expect(body.text, `${slug}: mục ${id} còn chữ giữ chỗ`).not.toMatch(/\b(TODO|TBD|FIXME|Lorem ipsum)\b/i)
     }
-    const toc = await page
-      .getByRole("navigation", { name: "Trên trang này" })
-      .locator("a")
-      .evaluateAll((els) => els.map((e) => e.getAttribute("href")))
-    expect(toc, `${slug}: mục lục lệch`).toEqual(tpl.map((id) => `#${id}`))
+    await tocMatches(page)
   })
 }
 

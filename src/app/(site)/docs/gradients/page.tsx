@@ -3,6 +3,7 @@ import type { ReactNode } from "react"
 import BookmarkIcon from "@healing-icons/react/outline/bookmark"
 
 import { Section } from "@/components/DocSection"
+import { DocsPage } from "@/components/DocsPage"
 import { PageActions } from "@/components/PageActions"
 import { ThemeScope } from "@/components/ThemeScope"
 import gradientTokens from "@/lib/generated/gradient-tokens.json"
@@ -115,7 +116,7 @@ function Group({
 
 export default function GradientsPage() {
   return (
-    <div className="flex flex-col gap-6xl py-7xl print:py-0">
+    <DocsPage path="/docs/gradients">
       <header className="flex flex-col gap-md">
         <h1 className="text-display-sm font-semibold">Gradients</h1>
         <p className="max-w-(--paragraph-max-width) text-tertiary">
@@ -151,6 +152,6 @@ export default function GradientsPage() {
           />
         </div>
       </ThemeScope>
-    </div>
+    </DocsPage>
   )
 }

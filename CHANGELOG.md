@@ -495,7 +495,7 @@ Muốn đọc nhanh: trang [Changelog](https://healing-ui.vercel.app/docs/change
 - **Empty state**: thêm `size="xs"` cho menu, popover. Link trong hàng nút canh giữa trên điện thoại (trước đây dính mép trái).
 - **Metric**: `MetricTrend` thêm `direction` cho chỉ số giảm mới là tốt (tỉ lệ thoát ↓ màu xanh). `size="sm"` cách nhãn và giá trị 10 như Figma (trước 8).
 - **Select**: chữ dài hơn ô kết thúc bằng "…" (trước đây bị cắt ngang chữ).
-- **Component**: 18 biểu đồ mới (mới), mỗi loại cài riêng:
+- **Component**: 18 biểu đồ mới, mỗi loại cài riêng:
   - Phân bố: `histogram`, `box-plot`, `scatter-chart` (thêm `size` thành biểu đồ bong bóng), `heatmap` (ma trận và lịch).
   - Thành phần, xếp hạng: `treemap`, `funnel-chart`, `category-bar`, `bar-list`.
   - Thay đổi, so mục tiêu: `waterfall-chart`, `candlestick-chart`, `bullet-chart`, `delta-bar`, `radar-chart`, `activity-gauge`.
@@ -711,7 +711,7 @@ Muốn đọc nhanh: trang [Changelog](https://healing-ui.vercel.app/docs/change
 - **Blocks**: thêm `sign-up-01` (Figma Sign up page, simple); form của `log-in-01` đổi tên thành `AuthForm` (`components/auth-form.tsx`, prop `defaultMode`) và tab Sign up có điều kiện mật khẩu.
 - **Blocks**: thêm `email-verification-01` (Figma Email verification page): kiểm tra hộp thư, nhập mã 4 số bằng InputOTP (lỗi khi thiếu số), đã xác minh.
 - **Blocks**: thêm `forgot-password-01` (Figma Forgot password page, step 1 đến 4): nhập email, kiểm tra hộp thư, đặt mật khẩu mới có điều kiện (RequirementList), thành công; focus về tiêu đề mỗi bước.
-- **Blocks** (mới, giai đoạn 5): trang `/blocks` (xem trước theo bề ngang, xem mã, lệnh cài) và block đầu tiên `log-in-01` (Figma Log in page, type simple): `npx shadcn add @healing/log-in-01`.
+- **Blocks** (mới): trang `/blocks` (xem trước theo bề ngang, xem mã, lệnh cài) và block đầu tiên `log-in-01` (Figma Log in page, type simple): `npx shadcn add @healing/log-in-01`.
 - **Color picker popover** (mới): `ColorPickerPopover` (Figma Color picker dropdown): nút mở swatch-sm, swatch-md, button, link, select rồi bảng Color picker thả xuống; tên đọc gồm nhãn và màu.
 - **List**: `ListItem` thêm `leadingActions`, `trailingActions` và phần con `ListSwipeAction` (Figma Cell swipe actions): vuốt dòng lộ nút 72 (gray, brand, danger); Tab vào nút thì dòng tự mở, Esc đóng.
 - **Attachment** (mới): `Attachments`, `Attachment` (Figma Prompt attachment): tệp đính kèm trong Prompt input hoặc tin đã gửi; type file, image; nút gỡ có tên.

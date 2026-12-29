@@ -62,6 +62,11 @@ test("searchDocs: trang mở đầu và nền tảng tìm được bằng tiến
   expect(first("biểu mẫu")).toBe("/docs/forms")
   expect(first("rhf")).toBe("/docs/forms/react-hook-form")
   expect(first("useActionState")).toBe("/docs/forms")
+  expect(first("có gì mới")).toBe("/docs/changelog")
+  // Tin ở trang Changelog trùng tên với hướng dẫn: hướng dẫn đứng trước.
+  const print = searchDocs("in ra giấy").map((h) => h.href)
+  expect(print[0]).toBe("/docs/theming#print")
+  expect(print).toContain("/docs/changelog#print")
   // Trang mới cũng phải có từ khoá và viết mục bằng Section, không thì search không thấy.
   const pages = DOCS_NAV.slice(0, 3).flatMap((group) => group.items)
   expect(pages.length).toBeGreaterThan(10)

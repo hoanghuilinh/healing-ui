@@ -14,8 +14,8 @@ async function download(href: string) {
   return new Blob([await response.text()], { type: "text/plain" })
 }
 
-// Đưa trang docs cho trợ lý AI: chép hoặc mở bản Markdown của trang đang xem (scripts/docs-build.ts sinh sẵn).
-export function PageActions() {
+// Đưa trang docs cho trợ lý AI: chép hoặc mở bản Markdown của trang đang xem (scripts/docs-build.ts sinh sẵn). children: nút riêng của trang.
+export function PageActions({ children }: { children?: React.ReactNode }) {
   const href = `${usePathname()}.md`
   const { copied, copy } = useCopy()
 
@@ -44,6 +44,7 @@ export function PageActions() {
       >
         Mở bản Markdown
       </Button>
+      {children}
     </div>
   )
 }

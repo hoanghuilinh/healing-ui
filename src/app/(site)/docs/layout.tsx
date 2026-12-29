@@ -1,6 +1,5 @@
 import { DocsBar } from "@/components/DocsBar"
 import { DocsNav } from "@/components/DocsNav"
-import { DocsPager } from "@/components/DocsPager"
 import { CONTAINER } from "@/lib/site"
 import { cn } from "@/registry/healing/lib/utils"
 
@@ -25,10 +24,7 @@ export default function DocsLayout({
       </aside>
       {/* Màn hẹp: nội dung xếp lớp riêng để không ví dụ nào đè lên thanh dính. Màn rộng không có thanh thì không tách: cả nội dung
           sang một lớp vẽ trong suốt là chữ mất làm mịn theo điểm ảnh con ở màn 1x. */}
-      <div className="group/docs min-w-0 flex-1 max-desktop:isolate">
-        {children}
-        <DocsPager />
-      </div>
+      <div className="min-w-0 flex-1 max-desktop:isolate">{children}</div>
     </div>
   )
 }
