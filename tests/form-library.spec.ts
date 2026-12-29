@@ -378,3 +378,55 @@ test("gõ xong đi luôn, không bấm Enter: giá trị tới form trước, ô
     })
   expect(errors).toEqual([])
 })
+
+test("errors của FieldError: một câu là một dòng, nhiều câu là danh sách không lặp, không có câu nào thì giữ gợi ý", async ({
+  page,
+}) => {
+  await page.goto("/review/form-library/errors")
+  await ready(page)
+  const field = (name: string) => page.locator(`[data-case="${name}"]`)
+  const input = (name: string) => field(name).getByRole("textbox")
+  const error = (name: string) =>
+    field(name).locator("[data-slot=field-error]:not([data-ending-style])")
+
+  await expect(error("one")).toHaveText("Too short")
+  await expect(error("one").locator("ul")).toHaveCount(0)
+  await expect(input("one")).toHaveAccessibleDescription("Too short")
+
+  await expect(error("many").getByRole("listitem")).toHaveText([
+    "Too short",
+    "No digit",
+  ])
+  await expect(input("many")).toHaveAccessibleDescription("Too short No digit")
+  // Dấu đầu dòng nằm trong phần đệm của danh sách, không tràn sang icon.
+  const list = error("many").getByRole("list")
+  await expect(list).toHaveCSS("list-style-type", "disc")
+  await expect(list).not.toHaveCSS("padding-inline-start", "0px")
+
+  // Field có lỗi mà thư viện không kèm câu nào: không để lại một dòng chỉ có icon.
+  await expect(error("silent")).toHaveCount(0)
+  await expect(input("silent")).toHaveAttribute("aria-invalid", "true")
+  await expect(input("silent")).toHaveAccessibleDescription("Hint text")
+
+  await expect(error("not yet")).toHaveCount(0)
+  await expect(input("not yet")).toHaveAccessibleDescription("Hint text")
+  await expect(error("on its own")).toHaveText("Too short")
+
+  // Thư viện chưa báo gì thì câu của trình duyệt vẫn hiện như khi không truyền errors.
+  await expect(error("browser")).toHaveCount(0)
+  await input("browser").fill("a")
+  await input("browser").fill("")
+  await input("browser").blur()
+  await expect(error("browser")).toHaveText(/\S/)
+})
+
+test("nơi dùng tự đặt tabIndex cho khung của nhóm: focus() dừng ở khung", async ({
+  page,
+}) => {
+  await page.goto("/review/form-library/errors")
+  await ready(page)
+  await page.getByRole("button", { name: "Focus the frame" }).click()
+  await expect(
+    page.getByRole("radiogroup", { name: "Own tabIndex" })
+  ).toBeFocused()
+})

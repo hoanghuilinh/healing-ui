@@ -183,8 +183,8 @@ export const FIELD_SHADCN_MAP: readonly ShadcnMapRow[] = [
   ],
   [
     "<FieldError errors={errors} />",
-    '<FieldError match="valueMissing">…</FieldError>',
-    "Hiện theo lỗi của Base UI; có icon",
+    "<FieldError errors={errors} />",
+    "Thêm icon; không có errors thì hiện thông báo của trình duyệt, hoặc theo match",
   ],
   ["<FieldTitle>", "<FieldLabel> hoặc tiêu đề thường", "Không làm FieldTitle"],
   [

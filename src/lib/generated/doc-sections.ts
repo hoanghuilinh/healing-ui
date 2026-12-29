@@ -5772,6 +5772,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Field",
     "href": "/docs/components/field",
+    "id": "errors",
+    "title": "Nhiều lỗi một lúc"
+  },
+  {
+    "page": "Field",
+    "href": "/docs/components/field",
     "id": "size",
     "title": "Size"
   },

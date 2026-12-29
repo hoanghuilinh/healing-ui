@@ -32,6 +32,7 @@ const PROPS = [
   ["disabled", "boolean: khoá mọi phần bên trong (kể cả nút phụ, Field con) và đổi màu nhãn; FieldSet khoá thì Field bên trong khoá theo", "false"],
   ["name", "tên của giá trị khi gửi form; mỗi loại ô gửi gì xem bảng Form nhận gì", "không có"],
   ["validate, validationMode", "như Base UI Field: kiểm tra giá trị, hiện lỗi khi nào", "không có"],
+  ["touched, dirty", "boolean: đã vào ô, đã đổi giá trị chưa; chỉ truyền khi thư viện form giữ giá trị (trang Forms)", "Field tự biết"],
 ] as const
 
 const SENT = [
@@ -62,10 +63,11 @@ const DESC_PROPS = [
 ] as const
 
 const ERROR_PROPS = [
+  ["errors", "mảng lỗi thư viện form đưa ra: chuỗi hoặc { message }; một câu là một dòng, nhiều câu thành danh sách, câu trùng chỉ hiện một lần", "không có"],
   ["match", 'true · tên lỗi trình duyệt ("valueMissing", "typeMismatch"...): hiện khi nào', "khi Field lỗi"],
   ["icon", "boolean: icon circle-warning trước chữ", "true"],
   ["size", "sm · md · lg · xl; mặc định theo Field", "theo Field"],
-  ["children", "chữ lỗi; bỏ trống thì hiện thông báo của trình duyệt, của validate, hoặc của errors trong Form (Base UI) theo name của Field", "thông báo trình duyệt"],
+  ["children", "chữ lỗi; bỏ trống thì hiện thông báo của trình duyệt, của validate, hoặc của errors trong Form (Base UI) theo name của Field", "theo errors, rồi thông báo trình duyệt"],
   ["aside", "ReactNode: phần canh phải cùng hàng, như FieldDescription; bộ đếm ký tự vẫn hiện (màu lỗi) khi dòng lỗi thay gợi ý", "không có"],
 ] as const
 
@@ -160,6 +162,20 @@ export default function FieldPage() {
               <FieldDescription>Ít nhất 3 ký tự.</FieldDescription>
               <FieldError match="valueMissing">Nhập tên hiển thị.</FieldError>
               <FieldError match="tooShort">Tên cần ít nhất 3 ký tự.</FieldError>
+            </Field>
+          </Section>
+
+          <Section
+            level={3}
+            id="errors"
+            title="Nhiều lỗi một lúc"
+            note="errors nhận thẳng lỗi của thư viện form: một câu là một dòng, từ hai câu thì thành danh sách, câu trùng chỉ hiện một lần."
+          >
+            <Field invalid className="max-w-80">
+              <FieldLabel required>Mật khẩu</FieldLabel>
+              <Input type="password" autoComplete="new-password" defaultValue="healing" />
+              <FieldDescription>Dùng để đăng nhập.</FieldDescription>
+              <FieldError errors={[{ message: "Cần ít nhất 8 ký tự." }, { message: "Cần có một chữ số." }]} />
             </Field>
           </Section>
 
