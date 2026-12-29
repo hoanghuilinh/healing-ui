@@ -47,7 +47,7 @@ Thay đổi của component phát hành qua registry `@healing` (cài bằng `np
 - **Chính sách bảo mật nội dung (CSP)**: website cấm thẻ `style` chèn thêm vẫn dùng được mọi component, không phải truyền nonce. **Rich text editor** và **Scroll area** nay mang CSS của mình trong class, trước đây phải chèn thẻ `style` lúc chạy. Cần khai báo gì: trang [Installation](https://healing-ui.vercel.app/docs/installation#csp).
 - Các block đăng nhập, đăng ký chia đôi màn hình (`log-in-09` đến `16`, `sign-up-07` đến `16`): ở cửa sổ thấp như laptop 1366 x 768, trang cuộn được, biểu mẫu không còn chạm mép trên hay nằm dưới logo, chân trang. Mũi tên vẽ tay của `sign-up-16` luôn chỉ vào "Log in"; trước đây cửa sổ thấp thì nó chỉ vào nút GitHub.
 - **Event calendar** trên điện thoại: xem theo tháng trong khung thấp hơn nội dung thì cả tháng cuộn. Trước đây lưới ngày bị ép lại, danh sách sự kiện của ngày đang chọn nằm đè lên.
-- **Rich text editor**: con trỏ đứng trước tấm ảnh đầu bài nay thấy được ở giao diện tối (trước đây luôn màu đen), và không đẩy ảnh xuống.
+- **Rich text editor**: con trỏ đứng trước tấm ảnh đầu bài nay thấy được ở giao diện tối (trước đây luôn màu đen), và không đẩy ảnh xuống. Các đoạn văn, danh sách trong ô soạn cách nhau một cỡ chữ (trước là 8 px), như lúc bài đã đăng.
 
 ## 28/12/2026
 

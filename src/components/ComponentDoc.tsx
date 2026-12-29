@@ -127,27 +127,29 @@ export async function ComponentDoc({
             <Badge color={STATUS_COLOR[status]}>{status}</Badge>
           </div>
           <div className="max-w-prose text-md text-tertiary">{description}</div>
-          {entry.aliases.length > 0 && (
-            <p className="text-sm text-tertiary">
-              Tên khác: {entry.aliases.join(", ")}
-            </p>
-          )}
-          <p className="text-sm text-tertiary">
-            {figma ? (
-              <>
-                Nguồn:{" "}
-                <a
-                  className="text-brand-secondary underline underline-offset-2"
-                  href={figma}
-                >
-                  {entry.name}
-                </a>{" "}
-                trong Figma.
-              </>
-            ) : (
-              "Figma không có hình riêng: dựng theo hành vi (APG, Base UI) và token."
+          <div className="flex flex-col gap-xl">
+            {entry.aliases.length > 0 && (
+              <p className="text-sm text-tertiary">
+                Tên khác: {entry.aliases.join(", ")}
+              </p>
             )}
-          </p>
+            <p className="text-sm text-tertiary">
+              {figma ? (
+                <>
+                  Nguồn:{" "}
+                  <a
+                    className="text-brand-secondary underline underline-offset-2"
+                    href={figma}
+                  >
+                    {entry.name}
+                  </a>{" "}
+                  trong Figma.
+                </>
+              ) : (
+                "Figma không có hình riêng: dựng theo hành vi (APG, Base UI) và token."
+              )}
+            </p>
+          </div>
           <PageActions />
         </header>
 

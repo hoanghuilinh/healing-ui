@@ -432,6 +432,7 @@ Tailwind bỏ khoảng cách mặc định của thẻ `p` và gạch chân củ
 - Ô chữ của component không tự viết lại điều đó. `tokens/base.css` có hai luật chung: một cho các đoạn trong ô mô tả (`data-slot` kết thúc bằng `-description`), `AccordionContent`, `DialogBody`, `TraceCollapsibleContent`; một cho thẻ `a` không có class ở các ô mô tả, câu lỗi của Field, tiêu đề Alert, tin nhắn. Thêm ô nhận văn bản dài mà tên khác thì thêm vào hai luật đó.
 - Hai luật nằm ở lớp `base` nên class ở nơi dùng luôn thắng, và ô được nơi dùng xếp bằng `flex`, `grid` thì theo `gap` của họ. `Link`, `Button`, thẻ `a` đã có class giữ nguyên.
 - Khung chat (`message-body`, `bubble-body`, `assistant-message-body`) là cột `flex` có khe riêng: mỗi khung cộng thêm cho đủ 16 px.
+- Ô soạn của Rich text editor cũng theo một cỡ chữ. Có tiêu đề trong bài thì tiêu đề xa đoạn trước (20 px), gần đoạn sau (8 px).
 - Vùng chứa chung (Collapsible, Tabs, ô bảng, Popover, `CardContent`, `DrawerBody`) không đặt gì, nơi dùng tự xếp, như shadcn.
 - Ô mô tả nhận được vài đoạn thì là `div`: HTML không cho `p` nằm trong `p`.
 - Dòng Figma vẽ gạch đầu dòng thì code là `<ul>` thật. Dưới desktop, hai cột chữ của một bài nối tiếp nhau như hai đoạn văn.

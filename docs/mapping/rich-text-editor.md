@@ -37,3 +37,8 @@ So ảnh 4 biến thể: khớp. Ô chọn cỡ chữ của Figma gộp vào ô 
 - Tiptap chèn một thẻ `style` lúc chạy, CSP chặt sẽ chặn: dấu cách gõ liền nhau bị gộp, con trỏ đứng giữa hai khối không hiện. Nay `injectCSS: false`, CSS đó nằm trong class của ô soạn (hằng `EDITOR_BASE`). So 81 phần tử của trang docs với bản cũ: kiểu tính ra giống hệt.
 - Con trỏ đứng trước ảnh, đường kẻ (gap cursor) lấy màu chữ. Bản gốc của Tiptap luôn đen, không thấy ở giao diện tối. Chỉ nhấp nháy khi người dùng không tắt chuyển động.
 - Con trỏ đó không còn đẩy khối đầu bài xuống: bản gốc làm mất quy tắc bỏ lề trên của khối đầu (ảnh nhích 8 px).
+
+## Khoảng cách giữa các khối (29/12/2026, Claude tự duyệt theo A13)
+
+- Đoạn văn, danh sách, trích dẫn, khối mã, ảnh cách nhau một cỡ chữ: 14 px ở sm, 16 px ở md (trước là 8 px ở cả hai). Mỗi biến thể trong Figma chỉ có một đoạn văn nên không nói gì về khoảng cách này; theo quy tắc chung của bài viết (`docs/ui-rules.md` B29) để chữ đang soạn trông như lúc đã đăng.
+- Tiêu đề cách phần trước nó 20 px, phần sau nó 8 px: mắt thấy ngay tiêu đề thuộc về đoạn nào.
