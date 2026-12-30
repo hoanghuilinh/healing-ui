@@ -131,6 +131,48 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "title": "Utility"
   },
   {
+    "page": "Figma",
+    "href": "/docs/figma",
+    "id": "find",
+    "title": "Tìm component"
+  },
+  {
+    "page": "Figma",
+    "href": "/docs/figma",
+    "id": "props",
+    "title": "Thuộc tính thành prop"
+  },
+  {
+    "page": "Figma",
+    "href": "/docs/figma",
+    "id": "variables",
+    "title": "Biến thành class"
+  },
+  {
+    "page": "Figma",
+    "href": "/docs/figma",
+    "id": "styles",
+    "title": "Style thành class"
+  },
+  {
+    "page": "Figma",
+    "href": "/docs/figma",
+    "id": "modes",
+    "title": "Mode thành thuộc tính HTML"
+  },
+  {
+    "page": "Figma",
+    "href": "/docs/figma",
+    "id": "example",
+    "title": "Ví dụ: từ khung tới mã"
+  },
+  {
+    "page": "Figma",
+    "href": "/docs/figma",
+    "id": "assistants",
+    "title": "Dùng với trợ lý AI"
+  },
+  {
     "page": "Forms",
     "href": "/docs/forms",
     "id": "base-ui-form",
@@ -763,6 +805,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/theming",
     "id": "dark-mode",
     "title": "Sáng tối"
+  },
+  {
+    "page": "Theming",
+    "href": "/docs/theming",
+    "id": "font",
+    "title": "Font riêng"
   },
   {
     "page": "Theming",
@@ -13813,6 +13861,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/wheel-picker",
     "id": "duration",
     "title": "Khoảng thời gian"
+  },
+  {
+    "page": "Changelog",
+    "href": "/docs/changelog",
+    "id": "figma",
+    "title": "Từ bản thiết kế Figma sang mã"
   },
   {
     "page": "Changelog",

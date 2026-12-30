@@ -164,6 +164,22 @@ export const DOCS_NAV: readonly NavGroup[] = [
         ],
       },
       {
+        href: "/docs/figma",
+        label: "Figma",
+        keywords: [
+          "thiết kế",
+          "designer",
+          "dev mode",
+          "variable",
+          "text style",
+          "effect style",
+          "bàn giao",
+          "handoff",
+          "design to code",
+          "mcp",
+        ],
+      },
+      {
         href: "/docs/changelog",
         label: "Changelog",
         keywords: [

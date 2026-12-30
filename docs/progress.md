@@ -4,11 +4,12 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- `claude/skill` (đang mở): skill cho trợ lý AI, bản Markdown từng nhóm block; Field mỗi lúc một câu lỗi.
-- `claude/figma-docs` (kế tiếp): trang docs Figma, ô tìm hiểu tên set trong Figma; tiêu đề đổi theo font tiêu đề.
+- `claude/figma-docs` (đang mở): trang docs Figma, ô tìm hiểu tên set trong Figma; tiêu đề đổi theo font tiêu đề.
+- `claude/figma-tokens` (kế tiếp): so token từng block, từng component giữa Figma và mã.
 
 ## Chuỗi đã xong
 
+- 30/12/2026: #476 skill cho trợ lý AI (`npx skills add`), bản Markdown từng nhóm block; Field mỗi lúc một câu lỗi.
 - 30/12/2026: #475 cài được vào monorepo, dự án JavaScript, dự án dùng alias `#components/*`; class bề rộng theo tên (`max-w-md`) đúng thang của Tailwind và Figma; trang docs Monorepo, JavaScript; bài thử không còn phụ thuộc tốc độ máy.
 - 30/12/2026: #474 bài thử không còn đỏ vì phần đang khép; tránh một lỗi của Chrome trên Linux làm trang đứng hẳn; công cụ chạy cả bộ thử trong điều kiện khó; Video player kéo nhanh thì hình chạy theo.
 - 30/12/2026: #473 trang Changelog trên website, RSS, dòng tin ở trang chủ; cột "Trên trang này" ở mọi trang docs; `CHANGELOG.md` không còn ghi chú nội bộ.
