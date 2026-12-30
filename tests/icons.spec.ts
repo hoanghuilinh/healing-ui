@@ -16,6 +16,7 @@ const both = (host: string, icon: string, color: string): Row => [
 ]
 
 const BUTTON = "[data-slot=button-icon] svg"
+const ADDON = "[data-slot=input-group-addon] > svg"
 const COLORS: Record<string, Row[]> = {
   "/review/button": [
     ...["secondary", "secondary-subtle", "tertiary"].flatMap((name) => [
@@ -145,6 +146,9 @@ const COLORS: Record<string, Row[]> = {
       "fg-tertiary",
     ],
   ],
+  "/docs/components/table": [
+    both("main [data-slot=table-head] button", "svg", "fg-quaternary"),
+  ],
   "/review/inline-select": [
     both("#default button", "[data-icon=plus]", "fg-quaternary"),
     both("#default button", "[data-slot=select-icon] svg", "fg-quaternary"),
@@ -193,6 +197,104 @@ for (const [url, rows] of Object.entries(COLORS))
         .poll(now, { message: `${host} ${icon}, đang trỏ` })
         .toBe(await token(page, `--color-${hover}`))
     }
+  })
+
+// Cỡ icon theo size, đọc từ Figma (bảng ở docs/ui-rules.md B31). Trang nêu ở đây phải có đủ các size: thiếu thì ca thử báo.
+type Sizes = Record<string, number>
+const FIELD: Sizes = { xs: 16, sm: 16, md: 20, lg: 20 }
+const BUTTONS: Sizes = { "2xs": 16, xs: 16, sm: 20, md: 20, lg: 20, xl: 20 }
+const CHIP: Sizes = { "3xs": 16, xs: 16, sm: 16, md: 20 }
+const slot = (name: string) => `[data-slot=${name}]`
+const SIZES: [url: string, host: string, icon: string, sizes: Sizes][] = [
+  ["/review/button", slot("button"), BUTTON, BUTTONS],
+  ["/review/icon-button", slot("icon-button"), BUTTON, BUTTONS],
+  [
+    "/review/button-utility",
+    slot("button-utility"),
+    "svg",
+    { "4xs": 16, "3xs": 16, "2xs": 16, xs: 20 },
+  ],
+  [
+    "/review/close-button",
+    slot("close-button"),
+    "svg",
+    {
+      ...{ "5xs": 12, "4xs": 12, "3xs": 16, "2xs": 16, xs: 16 },
+      ...{ sm: 20, md: 20, lg: 20, xl: 24 },
+    },
+  ],
+  ["/review/toggle", slot("toggle"), "svg", { xs: 16, sm: 20, md: 20, lg: 20 }],
+  ["/review/input-group", slot("input-group"), "[data-icon=magnifier]", FIELD],
+  ["/review/input-group", slot("password-input"), "[aria-pressed] svg", FIELD],
+  [
+    "/review/input-group",
+    slot("input-group"),
+    `${slot("select-icon")} svg`,
+    { xs: 12, sm: 12, md: 16, lg: 16 },
+  ],
+  ["/docs/components/date-input", "[data-date-input]", ADDON, FIELD],
+  [
+    "/docs/components/password-input",
+    slot("password-input"),
+    "[aria-pressed] svg",
+    FIELD,
+  ],
+  ["/review/combobox", slot("combobox-input-group"), ADDON, FIELD],
+  [
+    "/review/number-input",
+    `${slot("number-input")}[data-controls=horizontal]`,
+    "button svg",
+    { xs: 16, sm: 20, md: 20, lg: 20 },
+  ],
+  [
+    "/review/number-input",
+    `${slot("number-input")}[data-controls=vertical]`,
+    "button svg",
+    { xs: 12, sm: 12, md: 12, lg: 14 },
+  ],
+  [
+    "/review/select",
+    slot("select-trigger"),
+    `${slot("select-icon")} svg`,
+    { xs: 16, sm: 16, md: 16, lg: 20 },
+  ],
+  [
+    "/review/inline-select",
+    slot("select-trigger"),
+    "[data-icon=plus]",
+    { sm: 16, md: 20 },
+  ],
+  ["/review/chip", slot("chip"), slot("chip-check"), CHIP],
+  ["/review/chip", slot("suggestion-chip"), "svg", CHIP],
+  [
+    "/review/chip",
+    slot("dropdown-chip"),
+    `${slot("dropdown-chip-clear")} svg`,
+    { "3xs": 12, xs: 12, sm: 12, md: 16 },
+  ],
+  [
+    "/review/tab",
+    slot("tabs-list"),
+    `${slot("tabs-trigger")} svg`,
+    { sm: 16, md: 16, lg: 20 },
+  ],
+]
+
+for (const url of new Set(SIZES.map(([at]) => at)))
+  test(`cỡ icon theo size như trong Figma: ${url}`, async ({ page }) => {
+    await page.goto(url)
+    await ready(page)
+    for (const [, host, icon, sizes] of SIZES.filter(([at]) => at === url))
+      for (const [size, width] of Object.entries(sizes))
+        expect(
+          await page
+            .locator(`${host}[data-size="${size}"]`)
+            .locator(icon)
+            .evaluateAll((all) => [
+              ...new Set(all.map((el) => getComputedStyle(el).width)),
+            ]),
+          `${host} ${icon}, size ${size}`
+        ).toEqual([`${width}px`])
   })
 
 test("mũi tên giữa hai phím bấm lần lượt: 16 px, không lật ở trang viết từ phải sang trái", async ({

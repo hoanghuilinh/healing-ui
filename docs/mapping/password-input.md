@@ -45,4 +45,4 @@ Claude tự duyệt theo A13. Trang so Figma và code (5 mức độ mạnh): ht
 
 Đọc lại Figma kèm các ô icon đang ẩn, sửa code cho khớp. Bảng chung: ui-rules B31.
 
-- Con mắt `fg-tertiary`, đậm hơn icon của Icon button tertiary một bậc.
+- Con mắt `fg-tertiary`, đậm hơn icon của Icon button tertiary một bậc; 16 px ở xs, sm, 20 px ở md, lg.

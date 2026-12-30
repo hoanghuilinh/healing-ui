@@ -13872,7 +13872,7 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "page": "Changelog",
     "href": "/docs/changelog",
     "id": "icon-color",
-    "title": "Icon có màu riêng, như trong Figma"
+    "title": "Icon đúng màu, đúng cỡ như trong Figma"
   },
   {
     "page": "Changelog",

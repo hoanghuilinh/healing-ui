@@ -84,7 +84,7 @@ export default function NumberInputPage() {
             </Field>
           </Section>
 
-          <Section level={3} id="size" title="Size" note="xs, sm, md, lg cao 32, 36, 40, 44 như Input; chữ sm ở xs, sm và md ở md, lg.">
+          <Section level={3} id="size" title="Size" note="xs, sm, md, lg cao 32, 36, 40, 44 như Input; chữ sm ở xs, sm và md ở md, lg; icon −, + 16 px ở xs, 20 px ở các cỡ khác.">
             <div className="flex flex-col gap-xl">
               {SIZES.map((size) => (
                 <div key={size} className="grid max-w-120 grid-cols-2 gap-xl">

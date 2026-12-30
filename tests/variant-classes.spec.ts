@@ -5,40 +5,42 @@ import { join } from "node:path"
 import { expect, test } from "@playwright/test"
 
 import { loadInstalled } from "../scripts/lib/class-css"
+// Không dùng createRequire cho tệp của kho: Playwright nhớ bản đã dịch theo tên tệp, bài thử khác cùng lượt đã import
+// tệp đó dạng ESM thì require nhận lại đúng bản ESM ấy và báo lỗi cú pháp.
+import { load, replaced } from "../scripts/lib/docs/load"
 
 // buttonVariants, badgeVariants… được gắn thẳng lên thẻ a như ở shadcn: <a className={buttonVariants({ … })}>.
 // Khi đó không có cn gộp class, nên hai class cùng đặt một thứ thì class đứng sau trong file CSS thắng, có thể là class sai.
 const root = process.cwd()
 const UI = join(root, "registry/healing/ui")
-const load = createRequire(join(root, "tests/variant-classes.spec.ts"))
 
 type Props = Record<string, string | boolean>
 type Config = { variants?: Record<string, Record<string, unknown>> }
 
-/** Nạp các file có cva; ghi lại cấu hình của từng file để biết có những giá trị nào. */
+/** Mọi hàm …Variants, …Style cùng mọi bộ giá trị của nó: cấu hình lấy từ các lệnh cva nằm trong chính tệp đó. */
 function exported() {
-  const id = load.resolve("class-variance-authority")
-  const real = load(id) as { cva: (base: unknown, config?: Config) => unknown }
-  const cached = load.cache[id]!
-  let configs: Config[] = []
-  cached.exports = {
+  const real = createRequire(join(root, "package.json"))(
+    "class-variance-authority"
+  ) as { cva: (base: unknown, config?: Config) => unknown }
+  const configs = new Map<string, Config[]>()
+  replaced.set("class-variance-authority", (file) => ({
     ...real,
     cva: (base: unknown, config: Config = {}) => {
-      configs.push(config)
+      configs.set(file, [...(configs.get(file) ?? []), config])
       return real.cva(base, config)
     },
-  }
+  }))
   const found: {
     name: string
     run: (props: Props) => string
     combos: Props[]
   }[] = []
-  for (const file of readdirSync(UI)) {
-    if (!readFileSync(join(UI, file), "utf8").includes("= cva(")) continue
-    configs = []
-    const all = load(join(UI, file)) as Record<string, unknown>
+  for (const name of readdirSync(UI)) {
+    const file = join(UI, name)
+    if (!readFileSync(file, "utf8").includes("= cva(")) continue
+    const all = load(file)
     let combos: Props[] = [{}]
-    for (const [key, values] of configs.flatMap((c) =>
+    for (const [key, values] of (configs.get(file) ?? []).flatMap((c) =>
       Object.entries(c.variants ?? {})
     ))
       combos = combos.flatMap((c) =>
@@ -51,7 +53,6 @@ function exported() {
       if (/(Variants|Style)$/.test(name))
         found.push({ name, run: value as (props: Props) => string, combos })
   }
-  cached.exports = real
   return found
 }
 

@@ -40,13 +40,13 @@ const OUTLINED = [
   "data-pressed:inset-ring-[1.5px] data-pressed:inset-ring-(--color-border-brand) data-pressed:bg-brand-primary-alt data-pressed:text-brand-secondary",
   "data-pressed:hover:bg-brand-secondary data-pressed:active:bg-brand-secondary",
   "[&_[data-slot=chip-icon]]:text-fg-quaternary data-pressed:[&_[data-slot=chip-icon]]:text-fg-brand-secondary",
-  "[&_[data-slot=chip-check]]:text-fg-brand-primary hover:[&_[data-slot=chip-check]]:text-fg-brand-secondary-hover active:[&_[data-slot=chip-check]]:text-fg-brand-secondary-hover",
+  "[&_[data-slot=chip-check]]:text-fg-brand-primary hover:not-data-disabled:[&_[data-slot=chip-check]]:text-fg-brand-secondary-hover active:not-data-disabled:[&_[data-slot=chip-check]]:text-fg-brand-secondary-hover",
   "data-disabled:bg-disabled-subtle data-disabled:inset-ring-(--color-border-disabled-subtle) data-disabled:text-disabled",
-  "data-disabled:hover:bg-disabled-subtle data-disabled:active:bg-disabled-subtle data-disabled:[&_[data-slot=chip-icon]]:text-fg-disabled",
+  "data-disabled:hover:bg-disabled-subtle data-disabled:active:bg-disabled-subtle data-disabled:[&_[data-slot=chip-icon]]:text-fg-disabled data-disabled:[&_[data-slot=chip-check]]:text-fg-disabled",
   // Đã chọn mà khoá: Figma bỏ màu brand (nền, viền 1,5 và chữ disabled), giữ dấu check.
   "data-pressed:data-disabled:bg-disabled-subtle data-pressed:data-disabled:inset-ring-(--color-border-disabled-subtle) data-pressed:data-disabled:text-disabled",
   "data-pressed:data-disabled:hover:bg-disabled-subtle data-pressed:data-disabled:active:bg-disabled-subtle",
-  "data-pressed:data-disabled:[&_[data-slot=chip-icon]]:text-fg-disabled data-pressed:data-disabled:[&_[data-slot=chip-check]]:text-fg-disabled",
+  "data-pressed:data-disabled:[&_[data-slot=chip-icon]]:text-fg-disabled",
 ]
 
 const chipVariants = cva(
@@ -420,8 +420,9 @@ function DropdownChip({
           onClick={onClear}
           disabled={disabled}
           className={cn(
-            "shrink-0 rounded-full text-fg-brand-primary hover:text-fg-brand-secondary-hover active:text-fg-brand-secondary-hover data-disabled:text-fg-quaternary [&_svg]:size-3!",
+            "shrink-0 rounded-full text-fg-brand-primary hover:text-fg-brand-secondary-hover active:text-fg-brand-secondary-hover data-disabled:text-fg-quaternary",
             "group-has-data-popup-open/chip:text-fg-brand-secondary-hover",
+            s !== "md" && "[&_svg]:size-3!",
             pad.clear
           )}
         />

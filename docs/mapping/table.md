@@ -5,7 +5,7 @@
 ## Đo từ Figma
 
 - Khung: bo 12, nền bg-primary, viền border-secondary, đổ bóng xs. Ô cuối mỗi cột không kẻ dưới.
-- Tiêu đề: cao 32, 40, 44 (xs, sm, md), đệm ngang 16, khe 12, kẻ dưới border-secondary; chữ Text xs Semibold text-quaternary (hover text-tertiary); mũi tên 16 (arrow-up, arrow-down, chevron-expand-y).
+- Tiêu đề: cao 32, 40, 44 (xs, sm, md), đệm ngang 16, khe 12, kẻ dưới border-secondary; chữ Text xs Semibold text-quaternary (hover text-tertiary); mũi tên 16 (arrow-up, arrow-down, chevron-expand-y) và icon trợ giúp màu fg-quaternary, hover fg-quaternary_hover (30/12/2026; trước đó mũi tên lấy màu chữ).
 - Ô: cao 48, 64, 72, đệm ngang 16, kẻ dưới border-secondary; chữ Text sm, text-primary (dòng chính Medium, dòng phụ text-tertiary). number canh phải Regular. hover nền bg-secondary, selected nền bg-selected. striped: hàng lẻ bg-secondary.
 
 ## Ánh xạ

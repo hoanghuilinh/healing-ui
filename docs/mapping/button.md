@@ -64,6 +64,7 @@ Biến `Button/padding-*`, `Button/radius-*` nằm ở 4.1 Spacing, 4.2 Radius (
 
 - Viền gradient (nền đậm): CSS không có `border` gradient bo góc, nên dùng lớp giả `::before` có `background: var(--gradient-skeuomorphic-border)` và `mask` để chỉ chừa viền 2 px (control dưới 24 px: 1 px). Chiều cao không đổi vì viền nằm trong (INSIDE).
 - Icon trên nền đậm (primary, primary-neutral, primary + danger) mờ 0,6, hover và active 0,7, ở mọi state (đọc lại 11/12/2026; FB-22 hiểu nhầm là riêng disabled). disabled: cả nút `opacity: 0.5`. Hai ngoại lệ B2 đã ghi vào `ui-rules.md`.
+- Thẻ có `data-hierarchy`, `data-size` (30/12/2026), như `data-variant`, `data-size` của shadcn: để component khác, CSS của dự án và bài thử nhận ra kiểu nút.
 - Icon trên nền nhạt có màu riêng (30/12/2026), nhạt hơn chữ một bậc, hover và active đậm lên: secondary, secondary-subtle, tertiary, elevated, glass `fg-quaternary` → `fg-quaternary_hover`; secondary-brand, tertiary-brand `fg-brand-secondary` → `_hover`; danger trên nền nhạt `fg-error-secondary` → `fg-error-primary`. overlay theo màu chữ. Icon tự mang class màu thì giữ màu của nó. Bảng này nằm ở `button-variants.tsx`, Icon button dùng chung (chỉ khác glass).
 - `buttonVariants(…)` trả về class đã gộp bằng `cn`: gắn thẳng lên thẻ `a` thì `tone="danger"` vẫn đè đúng màu của hierarchy. Trước đó phải tự gọi `cn`, không thì nút đỏ ra màu xám.
 - Viền: mọi viền vẽ bằng `::before` nằm trong nút (như stroke INSIDE), nên viền 1 px không làm nút rộng thêm 2 px.

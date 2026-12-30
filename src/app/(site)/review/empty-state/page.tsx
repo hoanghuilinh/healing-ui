@@ -17,8 +17,11 @@ import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"
 
 import spec from "../../../../../scripts/review/empty-state.json"
 
+// Cỡ Featured icon theo cỡ Empty state (Figma).
+const ICON = { xs: "sm", sm: "lg", md: "lg", lg: "xl" } as const
+
 // Hàng mẫu cùng thứ tự với khung tạm trong Figma: cả hai đọc scripts/review/empty-state.json.
-// Figma rộng 512, icon=featured-icon (magnifier), nút "Clear search" và "New project" (icon plus).
+// Figma rộng 512 (cỡ xs 320), icon=featured-icon (magnifier), nút "Clear search" và "New project" (icon plus).
 // Hàng cuối: icon=pattern ở ba cỡ.
 export default function EmptyStateReview() {
   return (
@@ -29,11 +32,11 @@ export default function EmptyStateReview() {
             const size = v.size as EmptyStateSize
             const error = v.tone === "error"
             return (
-              <div key={i} className="w-128">
+              <div key={i} className={size === "xs" ? "w-80" : "w-128"}>
                 <EmptyState size={size} align={v.align as EmptyStateAlign}>
                   <EmptyStateHeader>
                     <EmptyStateMedia>
-                      <FeaturedIcon size={size === "lg" ? "xl" : "lg"} color={error ? "error" : "gray"} type={error ? "soft" : "modern"}>
+                      <FeaturedIcon size={ICON[size]} color={error ? "error" : "gray"} type={error ? "soft" : "modern"}>
                         <MagnifierIcon />
                       </FeaturedIcon>
                     </EmptyStateMedia>
@@ -61,7 +64,7 @@ export default function EmptyStateReview() {
               <EmptyStateHeader>
                 <EmptyStateMedia>
                   <EmptyStatePattern>
-                    <FeaturedIcon size={size === "lg" ? "xl" : "lg"} color="gray" type="modern">
+                    <FeaturedIcon size={ICON[size]} color="gray" type="modern">
                       <MagnifierIcon />
                     </FeaturedIcon>
                   </EmptyStatePattern>

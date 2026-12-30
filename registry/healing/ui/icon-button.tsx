@@ -114,6 +114,7 @@ function IconButton({
     <ButtonRoot
       data-slot="icon-button"
       data-hierarchy={hierarchy ?? "primary"}
+      data-size={size}
       type={type}
       aria-label={accessibleLabel}
       disabled={disabled || loading}

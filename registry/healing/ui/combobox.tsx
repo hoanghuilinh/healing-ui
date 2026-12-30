@@ -340,7 +340,7 @@ function ComboboxInput({
       className={className}
     >
       {leading != null ? (
-        <InputGroupAddon align="inline-start" className={size === "sm" ? "[&_svg]:size-4!" : undefined}>
+        <InputGroupAddon align="inline-start">
           {leading}
         </InputGroupAddon>
       ) : null}
@@ -431,10 +431,10 @@ function ComboboxChips({ className, icon, shortcut, disabled, children, ...props
   )
 }
 
-// Icon, phím tắt, icon lỗi nằm giữa dòng chip đầu tiên (chip xuống dòng thì không trôi theo). Cỡ sm: icon 16 như ComboboxInput.
+// Icon, phím tắt, icon lỗi nằm giữa dòng chip đầu tiên (chip xuống dòng thì không trôi theo).
 const FIRST_ROW: Record<ComboboxSize, string> = {
   xs: "[--first-row:var(--control-height-xs)]",
-  sm: "[--first-row:var(--control-height-sm)] [&>[data-align=inline-start]_svg]:size-4!",
+  sm: "[--first-row:var(--control-height-sm)]",
   md: "[--first-row:var(--control-height-md)]",
   lg: "[--first-row:var(--control-height-lg)]",
 }

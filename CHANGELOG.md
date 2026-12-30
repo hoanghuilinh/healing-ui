@@ -6,9 +6,12 @@ Muốn đọc nhanh: trang [Changelog](https://healing-ui.vercel.app/docs/change
 
 ## 30/12/2026
 
-- **Icon có màu riêng, như trong Figma**: icon trong Button, Link xám, Chip, Tag, Button group, Select kiểu inline và compact, Sidebar, Navigation menu, Metric trend, File upload, Drawer, Alert dạng banner, Password input thường nhạt hơn chữ một bậc; ở nút, link, mục điều hướng thì đậm lên khi trỏ vào. Trước đây icon trong nút phụ và link lấy luôn màu chữ. Cách dùng không đổi; icon tự mang class màu thì giữ màu đó.
+- **Icon có màu riêng, như trong Figma**: icon trong Button, Link xám, Chip, Tag, Button group, Select kiểu inline và compact, Sidebar, Navigation menu, Metric trend, File upload, Drawer, Alert dạng banner, Password input, mũi tên sắp xếp của Table thường nhạt hơn chữ một bậc; ở nút, link, mục điều hướng thì đậm lên khi trỏ vào. Trước đây icon trong nút phụ và link lấy luôn màu chữ. Cách dùng không đổi; icon tự mang class màu thì giữ màu đó.
+- **Icon đúng cỡ ở mọi size**: ô nhập cỡ `sm` (Input group, Password input, Date input) dùng icon 16 px, trước là 20; nút − + của Number input cỡ `sm` 20 px, trước là 16; nút xoá của Dropdown chip cỡ `md` 16 px, trước là 12.
+- **Input group**: khoảng giữa phần đầu và chữ gõ theo từng cỡ như Figma: sau chữ như "$" 6 px ở cỡ `xs`, `sm`; sau ô chọn 10 px ở `md`, 12 px ở `lg`. Trước đây 8 px ở mọi chỗ.
 - **Icon của component nằm bên trong giữ nguyên cỡ và màu**: Badge, Kbd, Checkbox, nút đặt trong Tabs, Accordion, Menu, Segmented control, Breadcrumb, Input group, Sidebar, Navigation menu… Trước đây component ngoài phóng to và đổi màu luôn icon của chúng. Dự án tự viết `[&_svg]:size-…` ở `className` thì class đó vẫn thắng như cũ.
 - **Card nền brand**: nút ⋮ (`hierarchy="tertiary"`) trong `CardAction`, `CardCornerAction` có icon trắng và nền rê chuột trong suốt; icon của Badge, nút nền trắng giữ màu của chúng. Trước đây mọi icon trong thẻ đều thành trắng. Mẫu: [Trên nền brand](https://healing-ui.vercel.app/docs/components/card#brand).
+- **Button, Icon button** có thuộc tính `data-hierarchy`, `data-size` trên thẻ, để CSS hay bài thử của dự án nhận ra kiểu nút (shadcn có `data-variant`, `data-size`).
 - **KbdGroup**: icon mũi tên giữa hai phím bấm lần lượt là 16 px như Figma (trước là 20 trong Command menu, 24 khi đứng riêng).
 - **Accordion**: rê vào thì mũi tên đậm lên.
 - **`buttonVariants` gắn thẳng lên thẻ `a`**: `tone="danger"` ra đúng màu đỏ. Trước đây phải gọi thêm `cn`, không thì nút ra màu xám. `avatarVariants`, `dotVariants` cũng trả về class đã gộp. Icon trong link đó nhận màu như trong Button khi có `data-slot="button-icon"`.

@@ -75,7 +75,7 @@ export default function ChangelogPage() {
 
       <Section
         id="icon-color"
-        title="Icon có màu riêng, như trong Figma"
+        title="Icon đúng màu, đúng cỡ như trong Figma"
         note={<Day of="2026-12-30" />}
       >
         <P>
@@ -87,6 +87,11 @@ export default function ChangelogPage() {
           <li>
             Muốn icon màu khác thì đặt class màu ngay trên icon. Các kiểu nút:{" "}
             <A href="/docs/components/button#hierarchy">Button</A>.
+          </li>
+          <li>
+            Ô nhập cỡ sm dùng icon 16 px, trước là 20:{" "}
+            <A href="/docs/components/input-group#size">Input group</A>,
+            Password input, Date input.
           </li>
           <li>
             Badge, Kbd, Checkbox, nút đặt trong Tabs, Menu, Accordion, Input

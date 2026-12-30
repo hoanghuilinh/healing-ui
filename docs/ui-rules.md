@@ -460,7 +460,7 @@ Tailwind bỏ khoảng cách mặc định của thẻ `p` và gạch chân củ
 - Mỗi loại ô mới thêm vào bốn trang thử: `/review/form-library`, `/review/form-reset`, `/review/field-controls` và `/review/field-controls/required`. Test chạy qua mọi loại ô có trong trang.
 - Câu nào trong docs nói về một thư viện form thì phải chạy thử với thư viện thật trước. Mẫu mã được kiểm kiểu bằng tệp rút gọn trong `scripts/lib/docs/*.d.ts`; đổi mẫu thì kiểm lại với gói thật, ngoài repo.
 
-## B31. Màu icon trong component (30/12/2026, Claude tự duyệt theo A13)
+## B31. Màu và cỡ icon trong component (30/12/2026, Claude tự duyệt theo A13)
 
 Icon không mặc nhiên lấy màu của chữ đứng cạnh. Figma gắn cho icon một biến `fg-*` riêng, thường nhạt hơn chữ một bậc, để mắt đọc chữ trước.
 
@@ -475,6 +475,25 @@ Icon không mặc nhiên lấy màu của chữ đứng cạnh. Figma gắn cho 
 | Icon trạng thái: có nền nhạt cùng màu, hoặc đứng cạnh chữ cùng màu | `fg-success-primary`, `fg-error-primary` | như default |
 | Icon trạng thái trên nền trang | `fg-success-secondary`, `fg-error-secondary` | như default |
 | Icon trên nền đậm | theo chữ, mờ 0,6 | mờ 0,7 |
+
+Cỡ icon theo size, đọc từ Figma. Ô nhập nhỏ hơn nút một bậc: cùng size `sm`, nút dùng icon 20, ô nhập dùng 16.
+
+| Component | 16 px | 20 px | Khác |
+|---|---|---|---|
+| Button, Icon button | 2xs, xs | sm, md, lg, xl | |
+| Button utility | 4xs, 3xs, 2xs | xs | |
+| Close button | 3xs, 2xs, xs | sm, md, lg | 5xs, 4xs: 12; xl: 24 |
+| Toggle, Toggle group | xs | sm, md, lg | |
+| Link | xs | sm, md | |
+| Input group, Password, Date input, Combobox, Time picker | xs, sm | md, lg | icon lỗi, trợ giúp luôn 16 |
+| Select | icon: xs, sm; mũi tên: xs, sm, md | icon: md, lg; mũi tên: lg | mũi tên của Select nằm trong Input group: xs, sm 12 |
+| Inline select | sm | md | |
+| Number input | xs | sm, md, lg | mũi tên chồng dọc: 12, lg 14 |
+| Chip, Dropdown chip, Suggestion chip | 3xs, xs, sm | md | nút xoá: 12, md 16 |
+| Segmented control | xs, sm | md, lg | |
+| Tabs | sm, md | lg | |
+
+`tests/icons.spec.ts` đo bảng này trên trang có đủ mọi size. Trang duyệt của một component phải có hàng cho từng size: thiếu một size là lệch không ai thấy (Input group `sm` sai từ 14/12 tới 30/12/2026 vì vậy).
 
 - **Luật của component chỉ áp cho icon của chính nó.** Viết `[&_svg]:size-5` ở nơi nhận nội dung tuỳ ý (tab, mục menu, ô nhập, nút) thì icon của Badge, Kbd, Checkbox nằm bên trong cũng bị phóng to, đổi màu. Cách viết:
   - cỡ: `[&_:where(svg:not(&_[data-slot]:not([data-slot=<phần riêng>],[data-slot=spinner],&)_svg))]:size-4`

@@ -89,6 +89,33 @@
      "tone": "error"
     }
    ]
+  },
+  {
+   "id": "xs",
+   "label": "featured-icon, xs, center và left, default và error",
+   "note": "Khung 320 như Figma: Featured icon sm (32, icon 16), khoảng cách icon tới chữ 12, tiêu đề tới mô tả 2, chữ tới nút 12; nút xs.",
+   "variants": [
+    {
+     "size": "xs",
+     "align": "center",
+     "tone": "default"
+    },
+    {
+     "size": "xs",
+     "align": "center",
+     "tone": "error"
+    },
+    {
+     "size": "xs",
+     "align": "left",
+     "tone": "default"
+    },
+    {
+     "size": "xs",
+     "align": "left",
+     "tone": "error"
+    }
+   ]
   }
  ],
  "questions": []

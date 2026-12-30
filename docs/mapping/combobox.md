@@ -5,7 +5,7 @@
 ## Đo từ Figma
 
 - Ô như Input: cao 32, 36, 40, 44; padding xs 6/8, sm 6/12, md 8/12, lg 10/12; bo 8; khe 8.
-- Đầu ô: icon magnifier-outline 16 (xs), 20 (sm, md, lg). Cuối ô: Shortcut (chữ xs, viền, bo 2 hoặc 4).
+- Đầu ô: icon magnifier-outline 16 (xs, sm), 20 (md, lg). Cuối ô: Shortcut (chữ xs, viền, bo 2 hoặc 4).
 - multiple: chip là Tag action=x-close, icon=avatar; Tag sm ở xs, sm; Tag md ở md, lg; khe 6; một dòng.
 - open: danh sách cách ô 6, rộng bằng ô, lùi 4 (xs, sm) hoặc 6 (md, lg), bo 10 hoặc 12, cao 224 (xs) đến 256 (md); dòng .Select menu item cùng cỡ như Select.
 

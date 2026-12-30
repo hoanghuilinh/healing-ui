@@ -73,6 +73,7 @@ function Button({
     <ButtonRoot
       data-slot="button"
       data-hierarchy={hierarchy ?? "primary"}
+      data-size={size ?? "md"}
       type={type}
       disabled={disabled || loading}
       focusableWhenDisabled={loading || focusableWhenDisabled}

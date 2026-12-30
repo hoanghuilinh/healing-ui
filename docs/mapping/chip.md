@@ -46,7 +46,7 @@
 | Suggestion chip type gray · white, size, iconLeading | `SuggestionChip` type, size, icon | Base UI Button, không aria-pressed; hình như Chip chưa chọn |
 | Dropdown chip selected | `DropdownChip` value, count, selected | Viền brand 1,5, nền bg-brand-primary_alt; tiêu chí text-secondary Medium, giá trị Semibold text-brand-secondary |
 | state open | data-popup-open từ Menu | Nền bg-tertiary, mũi tên quay lên |
-| clearButton, showClear | `onClear`, `clearLabel` | Nút riêng cạnh nút mở (không lồng, không chồng); 24 px thay 16, 20 của Figma để đạt vùng bấm 24 (WCAG 2.5.8), icon 12 giữ như Figma, màu fg-brand-primary, trỏ hoặc đang mở fg-brand-secondary_hover (sửa 30/12/2026) |
+| clearButton, showClear | `onClear`, `clearLabel` | Nút riêng cạnh nút mở (không lồng, không chồng); 24 px thay 16, 20 của Figma để đạt vùng bấm 24 (WCAG 2.5.8), icon 12, ở md 16, như Figma, màu fg-brand-primary, trỏ hoặc đang mở fg-brand-secondary_hover (sửa 30/12/2026) |
 | showCount | `count` | Badge strong brand sm |
 | leading avatar | (chưa) | Thêm khi cần |
 | Filter chip | `DropdownChip` | Trùng Dropdown chip (bảng mapping) |
@@ -54,7 +54,7 @@
 ## Lên Stable (17/12/2026)
 
 Claude tự duyệt theo A13. Trang so Figma và code (11 hàng: Chip 5 type, trạng thái, avatar; Suggestion chip; Dropdown chip): https://claude.ai/artifact/11cehnJ5jRARc155qsLKJ2
-- Sửa: Chip (gray, white, solid) đã chọn mà khoá bỏ màu brand như Figma (nền, viền disabled_subtle, chữ disabled); icon nút xoá của Dropdown chip 12 ở mọi size. Có test.
+- Sửa: Chip (gray, white, solid) đã chọn mà khoá bỏ màu brand như Figma (nền, viền disabled_subtle, chữ disabled); icon nút xoá của Dropdown chip 12 (md 16, đọc lại 30/12/2026). Có test.
 - Giữ có lý do: nút xoá 24 px (WCAG 2.5.8); icon đầu khi khoá màu fg-disabled (Figma để brand ở Dropdown chip).
 - Chờ: mũi tên chevron nhỏ (FB-62).
 

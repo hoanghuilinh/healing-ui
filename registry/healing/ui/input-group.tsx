@@ -47,8 +47,8 @@ const inputGroupVariants = cva(
     // Addon trên, dưới ô: xếp dọc. Có textarea: cao theo nội dung.
     "has-[>[data-align=block-start]]:flex-col has-[>[data-align=block-end]]:flex-col",
     "has-[>[data-align=block-start]]:items-stretch has-[>[data-align=block-end]]:items-stretch",
-    // Addon đầu, cuối không phải segment: ô bớt padding phía đó, chừa khoảng 8 px sau icon hoặc chữ.
-    "has-[>[data-align=inline-start]:not([data-variant=segment])]:[&>[data-slot=input-group-control]]:ps-md",
+    // Addon đầu, cuối không phải segment: ô bớt padding phía đó, chừa khoảng 8 px sau icon hoặc chữ; vài cỡ khác 8 đặt --start-gap.
+    "has-[>[data-align=inline-start]:not([data-variant=segment])]:[&>[data-slot=input-group-control]]:ps-(--start-gap,var(--spacing-md))",
     "has-[>[data-align=inline-end]:not([data-variant=segment])]:[&>[data-slot=input-group-control]]:pe-md",
   ],
   {
@@ -56,10 +56,10 @@ const inputGroupVariants = cva(
       size: {
         // Cỡ icon mặc định, độ ưu tiên 0: icon có class cỡ riêng, hoặc nằm trong component tự đặt cỡ (Button, Checkbox, Badge), thì giữ nguyên.
         // Máy cảm ứng: chữ gõ là 16 px (typography.css) nên chữ đi kèm cũng 16.
-        xs: "text-sm pointer-coarse:text-md [:where(&)_:where(svg:not([class*=size-]))]:size-4",
-        sm: "text-sm pointer-coarse:text-md [:where(&)_:where(svg:not([class*=size-]))]:size-5",
-        md: "text-md [:where(&)_:where(svg:not([class*=size-]))]:size-5",
-        lg: "text-md [:where(&)_:where(svg:not([class*=size-]))]:size-5",
+        xs: "text-sm pointer-coarse:text-md [:where(&)_:where(svg:not([class*=size-]))]:size-4 has-[>[data-align=inline-start]>[data-slot=input-group-text]]:[--start-gap:var(--spacing-sm)]",
+        sm: "text-sm pointer-coarse:text-md [:where(&)_:where(svg:not([class*=size-]))]:size-4 has-[>[data-align=inline-start]>[data-slot=input-group-text]]:[--start-gap:var(--spacing-sm)]",
+        md: "text-md [:where(&)_:where(svg:not([class*=size-]))]:size-5 has-[>[data-align=inline-start]>[data-slot=select-trigger]]:[--start-gap:var(--spacing-lg)]",
+        lg: "text-md [:where(&)_:where(svg:not([class*=size-]))]:size-5 has-[>[data-align=inline-start]>[data-slot=select-trigger]]:[--start-gap:var(--spacing-xl)]",
       },
     },
     defaultVariants: { size: "md" },
@@ -293,7 +293,7 @@ function InputGroupButton(props: InputGroupButtonProps) {
   const btnSize = variant === "segment" ? size : INLINE_SIZE[size]
   const hierarchy = rest.hierarchy ?? (variant === "segment" ? "secondary" : "tertiary")
   // Nút trong ô: icon bằng cỡ icon của nhóm.
-  const cls = cn(variant === "segment" ? SEGMENT : size === "xs" ? "[&_svg]:size-4" : "[&_svg]:size-5", className)
+  const cls = cn(variant === "segment" ? SEGMENT : size === "xs" || size === "sm" ? "[&_svg]:size-4" : "[&_svg]:size-5", className)
   const shared = { "data-variant": variant, size: btnSize, hierarchy, className: cls, disabled: rest.disabled ?? groupDisabled }
   if ("icon" in rest && rest.icon !== undefined) {
     return <IconButton {...({ ...rest, ...shared } as IconButtonProps)} />
