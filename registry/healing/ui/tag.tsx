@@ -21,13 +21,14 @@ type TagSize = "sm" | "md" | "lg"
 
 // Icon cảnh báo invalid: 12 ở sm, md, 16 ở lg (Figma circle-warning-outline).
 // Cao 20, 24, 28; bo 6, 8, 10; padding trái 6, 8, 10, phải 6, 8, 10 (có nút X hoặc số: 2, 4, 4); chữ xs, sm, sm Medium.
+// Padding đã gồm viền 1 px (Figma vẽ viền phía trong).
 const SIZE: Record<
   TagSize,
   { box: string; text: string; padR: string; padRAction: string; padLAvatar: string; icon: string; warn: string; action: string; maxW: string }
 > = {
-  sm: { box: "h-5 rounded-sm py-xxs ps-sm", text: "text-xs", padR: "pe-sm", padRAction: "pe-xxs", padLAvatar: "ps-xxs", icon: "[&>svg]:size-3", warn: "[&>svg]:size-3", action: "size-4 rounded-xs [&>svg]:size-3", maxW: "max-w-40" },
-  md: { box: "h-6 rounded-md py-xxs ps-md", text: "text-sm", padR: "pe-md", padRAction: "pe-xs", padLAvatar: "ps-xs", icon: "[&>svg]:size-4", warn: "[&>svg]:size-3", action: "size-4 rounded-xs [&>svg]:size-3", maxW: "max-w-50" },
-  lg: { box: "h-7 rounded-lg py-xs ps-lg", text: "text-sm", padR: "pe-lg", padRAction: "pe-xs", padLAvatar: "ps-sm", icon: "[&>svg]:size-4", warn: "[&>svg]:size-4", action: "size-5 rounded-sm [&>svg]:size-4", maxW: "max-w-50" },
+  sm: { box: "h-5 rounded-sm py-xxs ps-[calc(var(--spacing-sm)-1px)]", text: "text-xs", padR: "pe-[calc(var(--spacing-sm)-1px)]", padRAction: "pe-[calc(var(--spacing-xxs)-1px)]", padLAvatar: "ps-[calc(var(--spacing-xxs)-1px)]", icon: "[&>svg]:size-3", warn: "[&>svg]:size-3", action: "size-4 rounded-xs [&>svg]:size-3", maxW: "max-w-40" },
+  md: { box: "h-6 rounded-md py-xxs ps-[calc(var(--spacing-md)-1px)]", text: "text-sm", padR: "pe-[calc(var(--spacing-md)-1px)]", padRAction: "pe-[calc(var(--spacing-xs)-1px)]", padLAvatar: "ps-[calc(var(--spacing-xs)-1px)]", icon: "[&>svg]:size-4", warn: "[&>svg]:size-3", action: "size-4 rounded-xs [&>svg]:size-3", maxW: "max-w-50" },
+  lg: { box: "h-7 rounded-lg py-xs ps-[calc(var(--spacing-lg)-1px)]", text: "text-sm", padR: "pe-[calc(var(--spacing-lg)-1px)]", padRAction: "pe-[calc(var(--spacing-xs)-1px)]", padLAvatar: "ps-[calc(var(--spacing-sm)-1px)]", icon: "[&>svg]:size-4", warn: "[&>svg]:size-4", action: "size-5 rounded-sm [&>svg]:size-4", maxW: "max-w-50" },
 }
 
 type TagProps = Omit<React.ComponentProps<"span">, "children"> & {

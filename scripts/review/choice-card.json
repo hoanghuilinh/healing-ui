@@ -95,6 +95,104 @@
      "breakpoint": "desktop"
     }
    ]
+  },
+  {
+   "id": "icon",
+   "label": "icon-simple sm, md; avatar sm, md",
+   "note": "Đã sửa 30/12/2026: icon cách chữ 12 ở cả hai cỡ (trước sm là 8); radio ngang mép trên của icon (trước thấp hơn 3 px). Figma avatar md desktop vẽ khe 16, các kiểu khác và mobile 12: code dùng 12.",
+   "variants": [
+    {
+     "selected": "false",
+     "size": "sm",
+     "state": "default",
+     "type": "icon-simple",
+     "breakpoint": "desktop"
+    },
+    {
+     "selected": "false",
+     "size": "md",
+     "state": "default",
+     "type": "icon-simple",
+     "breakpoint": "desktop"
+    },
+    {
+     "selected": "false",
+     "size": "sm",
+     "state": "default",
+     "type": "avatar",
+     "breakpoint": "desktop"
+    },
+    {
+     "selected": "false",
+     "size": "md",
+     "state": "default",
+     "type": "avatar",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "payment",
+   "label": "payment-icon sm, md, có hàng link",
+   "note": "Đã sửa 30/12/2026: hàng link cách mô tả 8 (md 12, trước 10). Figma md desktop vẽ khe icon 16, mobile 12: code dùng 12.",
+   "variants": [
+    {
+     "selected": "false",
+     "size": "sm",
+     "state": "default",
+     "type": "payment-icon",
+     "breakpoint": "desktop"
+    },
+    {
+     "selected": "false",
+     "size": "md",
+     "state": "default",
+     "type": "payment-icon",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "media",
+   "label": "media sm, md",
+   "note": "Khớp: hình cao 120, 160, cách hàng chữ 12. Đã sửa 30/12/2026: radio ngang mép trên của tiêu đề (trước thấp hơn 2 px).",
+   "variants": [
+    {
+     "selected": "false",
+     "size": "sm",
+     "state": "default",
+     "type": "media",
+     "breakpoint": "desktop"
+    },
+    {
+     "selected": "false",
+     "size": "md",
+     "state": "default",
+     "type": "media",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "icon-card",
+   "label": "icon-card sm, md",
+   "note": "Đã sửa 30/12/2026: tiêu đề text-secondary, sm chữ Text md; giá và mô tả cách 4 ở sm.",
+   "variants": [
+    {
+     "selected": "false",
+     "size": "sm",
+     "state": "default",
+     "type": "icon-card",
+     "breakpoint": "desktop"
+    },
+    {
+     "selected": "false",
+     "size": "md",
+     "state": "default",
+     "type": "icon-card",
+     "breakpoint": "desktop"
+    }
+   ]
   }
  ]
 }

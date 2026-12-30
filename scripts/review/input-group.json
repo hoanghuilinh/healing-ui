@@ -5,7 +5,7 @@
   {
    "id": "placeholder",
    "label": "8 type, md, placeholder",
-   "note": "Khớp 6/8 type. payment-input: Figma logo Mastercard (component Payment method icon), code dùng icon credit-card vì chưa có bộ logo thanh toán. phone-number: Figma chỉ có cờ, code là dropdown mã vùng (bộ icon chưa có cờ; đã chốt ở bảng mapping mục 14). Ô nhập cách dropdown 8, Figma 12 ở md (lệch nhỏ đã ghi).",
+   "note": "Khớp 6/8 type. payment-input: Figma logo Mastercard (component Payment method icon), code dùng icon credit-card vì chưa có bộ logo thanh toán. phone-number: Figma chỉ có cờ, code là dropdown mã vùng (bộ icon chưa có cờ; đã chốt ở bảng mapping mục 14). Ô nhập cách dropdown 8, Figma 12 ở md (lệch nhỏ đã ghi). Đã sửa 30/12/2026: đoạn chữ đầu, cuối ô đệm đã gồm vạch ngăn (trước rộng hơn 1 px).",
    "props": {
     "showLabel": false
    },
@@ -63,7 +63,7 @@
   {
    "id": "filled",
    "label": "8 type, md, có giá trị",
-   "note": "Khớp 6/8 type. payment-input: Figma logo Mastercard (component Payment method icon), code dùng icon credit-card vì chưa có bộ logo thanh toán. phone-number: Figma chỉ có cờ, code là dropdown mã vùng (bộ icon chưa có cờ; đã chốt ở bảng mapping mục 14). Ô nhập cách dropdown 8, Figma 12 ở md (lệch nhỏ đã ghi).",
+   "note": "Khớp 6/8 type. payment-input: Figma logo Mastercard (component Payment method icon), code dùng icon credit-card vì chưa có bộ logo thanh toán. phone-number: Figma chỉ có cờ, code là dropdown mã vùng (bộ icon chưa có cờ; đã chốt ở bảng mapping mục 14). Ô nhập cách dropdown 8, Figma 12 ở md (lệch nhỏ đã ghi). Đã sửa 30/12/2026: đoạn chữ đầu, cuối ô đệm đã gồm vạch ngăn (trước rộng hơn 1 px).",
    "props": {
     "showLabel": false
    },

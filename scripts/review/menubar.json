@@ -5,7 +5,7 @@
   {
    "id": "sm",
    "label": "size sm: 5 mục Label",
-   "note": "Khớp: thanh 40, đệm 4, khe 2, bo 8, viền border-secondary. Mỗi mục hẹp hơn Figma dưới 1 px do chữ Inter trình duyệt đo lẻ (Figma làm tròn).",
+   "note": "Khớp: thanh 40, đệm 4, khe 2, bo 8, viền border-secondary. Mỗi mục hẹp hơn Figma dưới 1 px do chữ Inter trình duyệt đo lẻ (Figma làm tròn). Đã sửa 30/12/2026: đệm 4 đã gồm viền (trước mục đầu cách mép 5).",
    "variants": [
     {
      "size": "sm"

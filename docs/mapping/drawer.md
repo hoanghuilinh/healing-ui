@@ -160,3 +160,9 @@ Figma không thêm biến thể cho nấc: nấc nào cũng là Bottom sheet, h�
 Đọc lại Figma kèm các ô icon đang ẩn, sửa code cho khớp. Bảng chung: ui-rules B31.
 
 - `DrawerHeader icon` và `DrawerHeaderIcon`: `fg-tertiary`.
+
+## Đường viền không chiếm chỗ (30/12/2026, Claude tự duyệt theo A13)
+
+- Viền ở mép khung vẽ bằng lớp `after:` phủ lên (Figma vẽ viền ngoài bố cục): bề rộng trong khung, chỗ của chữ và nút X đúng như Figma, trước lệch 1 px. DrawerPanel, thanh bên làm giống vậy.
+- Muốn bỏ viền thì thêm `after:hidden` (trước là `border-0`, `border-s-0`).
+- Lớp viền nằm trên nội dung và thanh cuộn, không nhận chuột; ở chế độ tương phản cao đổi màu theo hệ thống; khi in thì ẩn.

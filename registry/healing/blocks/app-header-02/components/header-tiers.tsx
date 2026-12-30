@@ -80,7 +80,16 @@ export function PageLinks({ section, variant }: PageLinksProps) {
               active={link.href === path}
             >
               {link.title}
-              <HeaderCount item={link} />
+              <HeaderCount
+                item={link}
+                tab={
+                  variant === "line"
+                    ? link.href === path
+                      ? "active"
+                      : "idle"
+                    : undefined
+                }
+              />
             </NavigationMenuLink>
           </NavigationMenuItem>
         ))}

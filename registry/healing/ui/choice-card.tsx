@@ -36,7 +36,7 @@ type ChoiceCardProps = Omit<React.ComponentProps<typeof FieldItem>, "children" |
   controlPosition?: "start" | "end"
   /**
    * inline (mặc định): icon, chữ, control một hàng · stacked (Figma Radio card type icon-card): đầu thẻ icon, tiêu đề
-   * Text lg, control, kẻ dưới; thân thẻ là mô tả và children. Gói giá, gói dịch vụ.
+   * Text lg (sm: Text md), control, kẻ dưới; thân thẻ là mô tả và children, Badge ở góc phải (điện thoại: ở trên). Gói giá, gói dịch vụ.
    */
   layout?: "inline" | "stacked"
   /** Nội dung thêm dưới mô tả: giá, Badge, hàng link (Default, Edit). Phần tử bấm được nằm trên lớp nhãn phủ thẻ. */
@@ -69,8 +69,14 @@ function ChoiceCard({
     <span
       data-slot="choice-card-control"
       className={cn(
-        "relative z-10 flex shrink-0 items-center",
-        size === "md" ? "min-h-6" : "min-h-5",
+        // Lề 2 px mà ô chọn tự thêm trong Field thì bỏ: ở thẻ, khung này đặt chỗ cho nó.
+        "relative z-10 flex shrink-0 [&>[data-slot]]:mt-0",
+        // Đầu thẻ: giữa dòng tiêu đề. Cuối thẻ: ngang mép trên của icon, tiêu đề; ô chọn cách chữ 4, Switch cách 12.
+        layout === "stacked"
+          ? "items-center"
+          : position === "start"
+            ? cn("items-center", size === "md" ? "min-h-6" : "min-h-5")
+            : "items-start not-has-[>[data-slot=switch]]:-ms-md",
         // Rê chuột lên thẻ thì control cũng hiện hover (Figma Radio card, Checkbox card state=hover).
         "group-hover/choice-card:[&>:not([data-checked]):not([data-disabled]):not([aria-invalid])]:inset-ring-(--color-border-control-hover)",
         "group-hover/choice-card:[&>[data-checked]:not([data-disabled]):not([aria-invalid])]:bg-brand-control-hover"
@@ -87,14 +93,14 @@ function ChoiceCard({
       className={cn(
         // Thẻ hẹp: chữ phụ, Badge xuống dòng thay vì đẩy control ra ngoài thẻ.
         "cursor-pointer flex-wrap gap-y-0 text-secondary after:absolute after:inset-0 after:rounded-[inherit] after:content-[''] in-data-disabled:cursor-not-allowed",
-        layout === "stacked" && "text-lg font-semibold text-primary"
+        layout === "stacked" && cn("font-semibold", size === "md" ? "text-lg" : "text-md")
       )}
     >
       {title}
     </FieldLabel>
   )
   // Link, nút trong thẻ nằm trên lớp nhãn phủ (z-10) để bấm được mà không chọn thẻ.
-  const extra = children && <div className="relative z-10 flex flex-col items-start gap-xl pt-md">{children}</div>
+  const extra = children && <div className={cn("relative z-10 flex flex-col items-start gap-xl", size === "md" ? "pt-lg" : "pt-md")}>{children}</div>
   if (layout === "stacked") {
     const stacked = (
       <FieldItem
@@ -127,9 +133,9 @@ function ChoiceCard({
           </div>
           {ctrl}
         </div>
-        {/* Thân thẻ đệm 16; Badge góc phải (Figma icon-card showBadge cách mép 16), đặt trong hàng để thẻ hẹp không đè chữ. */}
-        <div data-slot="choice-card-body" className="flex items-start gap-xs p-2xl">
-          <FieldContent className="min-w-0 flex-1 gap-md">
+        {/* Thân thẻ đệm 16; Badge góc phải (Figma icon-card showBadge cách mép 16), đặt trong hàng để không đè chữ; điện thoại: trên chữ, cách 16. */}
+        <div data-slot="choice-card-body" className="flex flex-col-reverse items-start gap-2xl p-2xl tablet:flex-row tablet:gap-xs">
+          <FieldContent className={cn("w-full tablet:w-auto", size === "md" ? "gap-md" : "gap-xs")}>
             {description && <FieldDescription>{description}</FieldDescription>}
             {children && <div className="relative z-10 flex flex-col items-start gap-md">{children}</div>}
           </FieldContent>
@@ -139,7 +145,8 @@ function ChoiceCard({
     )
     return inRoot ? stacked : <Field className="w-auto">{stacked}</Field>
   }
-  const gap = size === "md" ? "gap-xl" : "gap-md"
+  // Ô chọn cỡ sm ở đầu thẻ cách chữ 8; mọi khe khác 12.
+  const gap = size === "sm" && position === "start" && !icon ? "gap-md" : "gap-xl"
   const row = (
     <>
       {position === "start" && ctrl}
@@ -184,8 +191,7 @@ function ChoiceCard({
           >
             {media}
           </div>
-          {/* Figma: chữ và control cách 4 khi control ở cuối dòng. */}
-          <div className={cn("flex items-start", position === "end" && !icon ? "gap-xs" : gap)}>{row}</div>
+          <div className={cn("flex items-start", gap)}>{row}</div>
         </>
       ) : (
         row

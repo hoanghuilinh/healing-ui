@@ -10,7 +10,7 @@
   {
    "id": "default",
    "label": "Chưa chọn, md (8 kiểu)",
-   "note": "Từ trái: pill-brand, pill-gray, line, line-filled-brand, line-filled-gray, line-outline, track, track-compact. Icon 16, chữ, số đếm 2. Tab đứng riêng (danh sách code bỏ nền, viền đáy).",
+   "note": "Từ trái: pill-brand, pill-gray, line, line-filled-brand, line-filled-gray, line-outline, track, track-compact. Icon 16, chữ, số đếm 2. Tab đứng riêng (danh sách code bỏ nền, viền đáy). Đã sửa 30/12/2026: icon đầu tab lùi ra 2 px như Figma, lg icon cách chữ 8 (trước 6).",
    "variants": [
     {
      "selected": "false",

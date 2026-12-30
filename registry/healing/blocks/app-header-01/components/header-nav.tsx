@@ -6,6 +6,7 @@ import type {
 } from "@/registry/healing/blocks/sidebar-01/components/nav-items"
 import { linkProps } from "@/registry/healing/blocks/sidebar-01/components/sidebar-nav"
 import { useCurrentPath } from "@/registry/healing/blocks/sidebar-01/components/use-current-path"
+import { Badge } from "@/registry/healing/ui/badge"
 import { CountBadge } from "@/registry/healing/ui/count-badge"
 import {
   NavigationMenu,
@@ -71,14 +72,31 @@ export function HeaderNav({ items }: { items: readonly SidebarNavItem[] }) {
   )
 }
 
-type HeaderCountProps = { item: Pick<SidebarNavLink, "count" | "countLabel"> }
+type HeaderCountProps = {
+  item: Pick<SidebarNavLink, "count" | "countLabel">
+  /** Hàng liên kết trông như tab: số là Badge viên tròn như ở Tabs, mục đang mở thì màu brand. */
+  tab?: "active" | "idle"
+}
 
 /** Số đếm sau tên mục, đọc kèm đơn vị: "Tasks 8 open". */
-export function HeaderCount({ item: { count, countLabel } }: HeaderCountProps) {
+export function HeaderCount({
+  item: { count, countLabel },
+  tab,
+}: HeaderCountProps) {
   if (!count) return null
   return (
     <>
-      <CountBadge count={count} size="md" color="gray" type="soft" />
+      {tab ? (
+        <Badge
+          size="sm"
+          type="outline-pill"
+          color={tab === "active" ? "brand" : "gray"}
+        >
+          {count}
+        </Badge>
+      ) : (
+        <CountBadge count={count} size="md" color="gray" type="soft" />
+      )}
       <span className="sr-only">{countLabel}</span>
     </>
   )

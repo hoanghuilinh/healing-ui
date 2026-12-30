@@ -107,7 +107,7 @@ export function TablePagination<Row>({
           <PageInput page={page} pages={pages} onPageChange={setPage} />
           of {pages}
         </label>
-        <Separator orientation="vertical" className="h-4 self-center" />
+        <Separator orientation="vertical" className="-me-px h-4 self-center" />
         <RowsPerPage table={table} />
       </div>
       <div className="flex gap-md tablet:ms-auto">

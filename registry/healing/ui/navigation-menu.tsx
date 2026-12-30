@@ -62,6 +62,8 @@ const navigationMenuTriggerStyle = cva(
         ],
         line: [
           "h-9 gap-xs border-b-2 border-transparent px-xxs pt-xs pb-lg font-medium text-quaternary",
+          // Badge sau chữ thì cách mép 4 như chữ (Figma Tab: đệm 2 bên trong bọc cả chữ lẫn Badge).
+          "has-[>[data-slot=navigation-menu-label]~[data-slot=badge]]:pe-xs",
           "hover:border-primary hover:text-secondary data-popup-open:text-secondary",
           "data-active:border-(--color-fg-brand-primary) data-active:font-semibold data-active:text-brand-secondary data-active:hover:border-(--color-fg-brand-primary) data-active:hover:text-brand-secondary-hover",
           "data-disabled:hover:border-transparent data-disabled:hover:text-quaternary",

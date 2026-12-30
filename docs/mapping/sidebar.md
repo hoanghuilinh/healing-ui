@@ -130,3 +130,8 @@ Làm cùng block sidebar-01 đến 06. Đo từng phần của sáu `type`, cả
 - `SidebarProvider` bỏ `min-h-svh` trên giấy (`print:min-h-0`): 100svh ở đó là cả một tờ, nội dung ngắn thì ra thêm tờ trắng.
 - Thanh bên không tự ẩn: component giữ trung tính như shadcn. Block và website thêm `print:hidden`.
 - In xong, nhóm menu đang mở, focus và chữ đang gõ ở khung bên còn nguyên: Chrome so lại media query với bề rộng tờ giấy rồi báo cho trang, nên `useMediaQuery` bỏ qua lần báo lúc đang in. Trước đó thanh bên bị dựng lại như trên điện thoại.
+
+## Đường viền, vạch ngăn (30/12/2026, Claude tự duyệt theo A13)
+
+- Viền của thanh vẽ bằng lớp `after:` ở khung ngoài, không chiếm chỗ: mục, logo, thẻ tài khoản cách mép đúng như Figma (flush 20, 24; floating thêm 4). Muốn bỏ thì thêm `after:hidden`.
+- Vạch ngăn chiếm đúng 16 px kể cả vạch (Figma); trước 17.

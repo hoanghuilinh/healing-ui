@@ -5,8 +5,8 @@
 ## Đo từ Figma
 
 - Thẻ: đệm 16, bo 12, nền bg-primary, viền 1 border-secondary. Chọn: viền 2 border-brand. focused: focus-ring. disabled: nền bg-disabled_subtle, viền border-disabled_subtle.
-- md: khe 12, control 20, tiêu đề Text md Medium text-secondary, mô tả Text md text-tertiary cách 2.
-- sm: khe 8, control 16, tiêu đề Text sm Medium, mô tả Text sm, cách 0.
+- md: khe 12 (control hoặc icon tới chữ), control 20, tiêu đề Text md Medium text-secondary, mô tả Text md text-tertiary cách 2.
+- sm: control cách chữ 8, icon cách chữ 12, control 16, tiêu đề Text sm Medium, mô tả Text sm, cách 0.
 - type icon-simple: Featured icon md modern gray đầu thẻ, control cuối thẻ. Switch card: switch cuối thẻ.
 - Nhóm: xếp dọc, khe 12.
 
@@ -45,7 +45,7 @@ Claude tự duyệt theo A13 (thêm không phá API Stable). Đo Figma Radio car
 
 ## Thẻ có hình minh hoạ (24/12/2026)
 
-Claude tự duyệt theo A13 (thêm prop, không phá API Stable). Figma Radio card và Checkbox card type=media: đệm 16, hình bo 4 nền bg-secondary cao 160 (sm 120), cách hàng chữ 12; chữ và control cách 4, control cuối hàng ngang dòng tiêu đề.
+Claude tự duyệt theo A13 (thêm prop, không phá API Stable). Figma Radio card và Checkbox card type=media: đệm 16, hình bo 4 nền bg-secondary cao 160 (sm 120), cách hàng chữ 12; chữ và control cách 4, control cuối hàng, mép trên ngang mép trên của tiêu đề.
 
 - Checkbox card có type media từ 26/12/2026 (CS-347). Switch card không vẽ kiểu này (bật tắt một thiết lập ít khi có ảnh); code vẫn nhận vì cùng một khung thẻ.
 - `media` nhận `img`, `video` (phủ kín khung) hoặc hình vẽ bằng phần tử (canh giữa). Bấm vào hình cũng chọn thẻ vì nhãn phủ cả thẻ.
@@ -55,3 +55,11 @@ Claude tự duyệt theo A13 (thêm prop, không phá API Stable). Figma Radio c
 ## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
 
 - Là một khối, không bị chia đôi giữa hai tờ giấy (`print:break-inside-avoid`). Quy tắc chung: ui-rules B27.
+
+## Đo lại từng kiểu thẻ (30/12/2026, Claude tự duyệt theo A13)
+
+- Trang so trước đây chỉ có thẻ chữ, nên thẻ có icon, ảnh, logo thanh toán, hình và kiểu xếp dọc lệch vài px mà không ai thấy. Nay trang so có đủ các kiểu của ba set, ở cả hai cỡ.
+- Control đứng đầu: giữa dòng tiêu đề. Control đứng cuối: mép trên ngang mép trên của icon hoặc tiêu đề, cách chữ 4 (Switch 12).
+- Icon, ảnh, logo cách chữ 12 ở cả hai cỡ (trước cỡ sm là 8). Bốn khung md desktop của Figma vẽ 16 (avatar, payment-icon), khung điện thoại cùng kiểu và mọi kiểu khác 12: giữ 12.
+- `children` (hàng link) cách mô tả 8 ở sm, 12 ở md (trước 10).
+- Kiểu xếp dọc: tiêu đề và giá `text-secondary` (trước text-primary); sm: đầu thẻ cao 56, tiêu đề Text md, giá cách mô tả 4. Điện thoại: `badge` nằm trên giá, cách 16.

@@ -449,7 +449,8 @@ function NotificationView({
   const text = (
     <div className="flex flex-col gap-xs pe-5xl text-sm">
       <p data-slot="notification-title" className="flex flex-wrap items-baseline gap-x-md">
-        <span className="min-w-0 font-semibold text-primary">{asWritten(title)}</span>
+        {/* Tiêu đề chiếm hết phần còn lại nên giờ đứng cuối dòng (Figma); không đủ chỗ thì giờ xuống dòng. */}
+        <span className="min-w-0 grow font-semibold text-primary">{asWritten(title)}</span>
         {time != null ? <span className="min-w-0 text-quaternary">{time}</span> : null}
       </p>
       {description != null ? (

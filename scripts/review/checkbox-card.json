@@ -43,6 +43,48 @@
      "breakpoint": "desktop"
     }
    ]
+  },
+  {
+   "id": "icon",
+   "label": "icon-simple sm, md",
+   "note": "Đã sửa 30/12/2026 như Radio card: icon cách chữ 12, ô chọn ngang mép trên của icon.",
+   "variants": [
+    {
+     "checked": "false",
+     "size": "sm",
+     "state": "default",
+     "type": "icon-simple",
+     "breakpoint": "desktop"
+    },
+    {
+     "checked": "false",
+     "size": "md",
+     "state": "default",
+     "type": "icon-simple",
+     "breakpoint": "desktop"
+    }
+   ]
+  },
+  {
+   "id": "media",
+   "label": "media sm, md",
+   "note": "Khớp như Radio card.",
+   "variants": [
+    {
+     "checked": "false",
+     "size": "sm",
+     "state": "default",
+     "type": "media",
+     "breakpoint": "desktop"
+    },
+    {
+     "checked": "false",
+     "size": "md",
+     "state": "default",
+     "type": "media",
+     "breakpoint": "desktop"
+    }
+   ]
   }
  ]
 }

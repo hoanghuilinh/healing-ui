@@ -126,7 +126,7 @@ export function DrawerPanelDemo() {
         )}
       </div>
       {open ? (
-        <DrawerPanel size="sm" className="max-tablet:w-full max-tablet:border-s-0" onClose={() => setOpen(false)} closeLabel="Đóng chi tiết">
+        <DrawerPanel size="sm" className="max-tablet:w-full max-tablet:after:hidden" onClose={() => setOpen(false)} closeLabel="Đóng chi tiết">
           <DrawerHeader>
             <DrawerTitle>Chi tiết</DrawerTitle>
             <DrawerDescription>Đơn hàng số 1024</DrawerDescription>

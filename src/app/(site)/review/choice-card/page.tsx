@@ -4,10 +4,10 @@ import { ChoiceCard } from "@/registry/healing/ui/choice-card"
 import { RadioGroup, RadioGroupItem } from "@/registry/healing/ui/radio-group"
 
 import spec from "../../../../../scripts/review/choice-card.json"
+import { cardProps } from "./parts"
 
 // Hàng mẫu cùng thứ tự với khung tạm trong Figma (Radio card): cả hai đọc scripts/review/choice-card.json.
 // Mỗi thẻ rộng 768 như Figma, nằm trong RadioGroup riêng để đặt chọn từng thẻ. Chữ như Figma.
-const DESC = "Description text goes here. It can wrap onto more lines when it needs more room."
 
 export default function ChoiceCardReview() {
   return (
@@ -23,13 +23,7 @@ export default function ChoiceCardReview() {
               disabled={v.state === "disabled"}
               className="w-192"
             >
-              <ChoiceCard
-                size={v.size as "sm" | "md"}
-                control={<RadioGroupItem value="a" />}
-                title="Title"
-                subtext="Subtext"
-                description={DESC}
-              />
+              <ChoiceCard control={<RadioGroupItem value="a" />} {...cardProps(v.type, v.size as "sm" | "md")} />
             </RadioGroup>
           ))}
         </div>

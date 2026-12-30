@@ -209,8 +209,19 @@ const inputGroupAddonVariants = cva(
       // Addon có nút nằm trong ô: sát mép hơn để nút cân giữa chiều cao ô.
       { variant: "default", align: "inline-start", class: "has-[>button:not([data-slot=select-trigger])]:ps-xs" },
       { variant: "default", align: "inline-end", class: "has-[>button:not([data-slot=select-trigger])]:pe-xs" },
-      { variant: "segment", align: "inline-start", class: "border-e border-(--color-border-control)" },
-      { variant: "segment", align: "inline-end", class: "border-s border-(--color-border-control)" },
+      // Vạch ngăn nằm trong đệm (Figma: chữ, 12, vạch, 12, chữ trong ô).
+      {
+        variant: "segment",
+        align: "inline-start",
+        class:
+          "border-e border-(--color-border-control) pe-[calc(var(--spacing-xl)-1px)] group-data-[size=xs]/input-group:pe-[calc(var(--spacing-md)-1px)]",
+      },
+      {
+        variant: "segment",
+        align: "inline-end",
+        class:
+          "border-s border-(--color-border-control) ps-[calc(var(--spacing-xl)-1px)] group-data-[size=xs]/input-group:ps-[calc(var(--spacing-md)-1px)]",
+      },
     ],
     defaultVariants: { align: "inline-start", variant: "default" },
   }

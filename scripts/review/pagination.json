@@ -437,7 +437,7 @@
   {
    "id": "card-advanced",
    "label": "Pagination type=card-advanced, desktop, size sm",
-   "note": "Mới (trước chưa làm): ghép Input sm rộng 36, Separator dọc cao 16, Select sm rộng 64; First, Last đổi sang chevron đôi như Figma; nút icon sm (36) qua prop size ở từng nút, ô số xs. Lệch còn lại: khử răng cưa chữ.",
+   "note": "Mới (trước chưa làm): ghép Input sm rộng 36, Separator dọc cao 16, Select sm rộng 64; First, Last đổi sang chevron đôi như Figma; nút icon sm (36) qua prop size ở từng nút, ô số xs. Lệch còn lại: khử răng cưa chữ. Đã sửa 30/12/2026: vạch dọc không chiếm chỗ.",
    "variants": [
     {
      "type": "card-advanced",

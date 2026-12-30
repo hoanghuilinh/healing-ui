@@ -124,6 +124,8 @@ const KEEP: Record<string, string[]> = {
   "tour.tsx": ["border-l", "border-r"],
   // side là trái, phải thật do nơi dùng chọn.
   "drawer.tsx": [
+    "left-0",
+    "right-0",
     "border-l",
     "border-r",
     "shadow-[32px_0_0_var(--color-bg-primary),var(--shadow-xl)]",

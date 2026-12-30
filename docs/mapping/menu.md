@@ -90,3 +90,7 @@ Khung nổi đang mở thì không in: class `print:hidden` đặt ở phần đ
 
 - Icon 20 px, fg-quaternary; mục danger fg-error-primary.
 - Icon của component khác đặt bên trong (Badge, Kbd, Checkbox, nút) giữ cỡ, màu của nó; icon có class màu riêng thì giữ màu đó (ui-rules B31).
+
+## Mũi tên của nút mở (30/12/2026, Claude tự duyệt theo A13)
+
+- Set Menu vẽ nút mở kiểu button-simple với mũi tên 16 px, còn set Button cỡ sm dùng icon 20 px. Mã theo set Button (nút mở là Button thật), nên mũi tên 20 px: một cỡ nút chỉ có một cỡ icon.

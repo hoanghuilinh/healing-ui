@@ -48,3 +48,7 @@ Trang so Figma và code 2 hàng (8 type, md, placeholder và có giá trị): ht
 - Icon fg-quaternary, 16 px ở xs, sm; 20 px ở md, lg. Icon có class cỡ riêng thì giữ cỡ đó.
 - Trước đó cỡ sm để icon 20 px vì trang duyệt chỉ có cỡ md. Combobox và Time picker từng tự sửa riêng ở chỗ của mình; nay sửa ở Input group nên Password input, Date input, ô tìm trong block cũng đúng, hai chỗ vá kia bỏ đi. Trang duyệt có thêm ba hàng xs, sm, lg.
 - Icon của component khác đặt bên trong (Badge, Kbd, Checkbox, nút) giữ cỡ, màu của nó; icon có class màu riêng thì giữ màu đó (ui-rules B31).
+
+## Đoạn chữ ở đầu, cuối ô (30/12/2026, Claude tự duyệt theo A13)
+
+- Đoạn chữ có nền riêng (https://, .com): đệm phía có vạch ngăn đã gồm vạch 1 px, nên bề rộng đoạn chữ và chỗ bắt đầu của ô gõ đúng như Figma.

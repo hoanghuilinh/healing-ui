@@ -48,7 +48,7 @@ Claude tự duyệt theo A13. Trang so Figma và code: Nav button https://claude
 
 ## Hàng liên kết trông như tab (26/12/2026, Claude tự duyệt theo A13)
 
-`variant="line"` (thêm, không phá API) theo Tab type line, size md: cao 36, đệm 4 / 2 / 10 và viền dưới 2, chữ thêm đệm 2 mỗi bên, khe 12; chữ Text sm Medium text-quaternary, mục hiện tại Semibold text-brand-secondary, gạch fg-brand-primary; đường kẻ border-secondary chạy suốt hàng.
+`variant="line"` (thêm, không phá API) theo Tab type line, size md: cao 36, đệm 4 / 2 / 10 và viền dưới 2, chữ thêm đệm 2 mỗi bên (Badge đứng sau chữ thì mép cuối cũng cách 4), khe 12; chữ Text sm Medium text-quaternary, mục hiện tại Semibold text-brand-secondary, gạch fg-brand-primary; đường kẻ border-secondary chạy suốt hàng.
 
 - Vì sao không dùng Tabs: mỗi mục ở hàng này là một trang có địa chỉ riêng. Tabs có role tablist, phím mũi tên đổi khung nội dung; ở đây cần thẻ nav, liên kết mở được trong thẻ mới, aria-current. Các hệ thống khác cũng tách hai thứ: Radix Themes có [Tab Nav](https://www.radix-ui.com/themes/docs/components/tab-nav) dựng trên Navigation Menu, Primer có [UnderlineNav](https://primer.style/components/underline-nav) bên cạnh UnderlinePanels. shadcn chưa có.
 - Hàng dài hơn khung thì cuộn ngang (ẩn thanh cuộn), trang hiện tại được đưa vào khung khi mở trang và khi sang trang khác; vòng focus vẽ vào trong để không bị cắt. Khác Tabs: không có nút cuộn, vì hàng này thường ngắn và liên kết tự cuộn vào khi nhận focus.
