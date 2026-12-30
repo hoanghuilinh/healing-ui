@@ -20,17 +20,17 @@ import { Kbd } from "@/registry/healing/ui/kbd"
 // Mẫu APG "combobox có listbox": focus nằm ở ô nhập, mũi tên đổi mục đang chọn (aria-activedescendant), Enter mở trang.
 // Nhãn phím tắt theo hệ điều hành (Kbd mod): máy Apple ghi ⌘K, còn lại Ctrl K.
 
-// Mục trong trang chỉ vẽ chừng này: gõ "a" khớp khoảng 1.900 mục, vẽ hết thì mỗi phím bấm đều khựng.
+// Mục trong trang và tên trong Figma chỉ vẽ chừng này: gõ "a" khớp khoảng 1.900 mục, vẽ hết thì mỗi phím bấm đều khựng.
 const MAX_SECTIONS = 30
 
 let sectionsLoad: Promise<readonly SearchItem[]> | undefined
 /**
- * Danh sách mục trong trang: tải khi rê hay focus vào nút, hoặc khi mở bằng phím. Chưa tới thì đã tìm được trang; tải hỏng (mất mạng,
+ * Danh sách mục trong trang và tên trong Figma: tải khi rê hay focus vào nút, hoặc khi mở bằng phím. Chưa tới thì đã tìm được trang; tải hỏng (mất mạng,
  * website vừa lên bản mới) thì vẫn tìm được trang, lần mở sau tải lại.
  */
 const loadSections = () =>
   (sectionsLoad ??= import("@/lib/search-sections").then(
-    (m) => m.SECTION_ITEMS,
+    (m) => m.DEEP_ITEMS,
     () => {
       sectionsLoad = undefined
       return []
@@ -64,8 +64,9 @@ export function SiteSearch({ extra = [] }: { extra?: readonly SearchItem[] }) {
   // Lấy theo nhóm để mũi tên đi đúng thứ tự đang hiện.
   const selectable = useMemo(() => groups.flatMap(([, items]) => items).filter((h) => h.href), [groups])
   const current = selectable[active]
+  // Nhiều tên trong Figma cùng dẫn tới một trang, nên id có cả tên.
   const optionId = (h: SearchHit) =>
-    `${id}-${h.group}-${h.href ?? h.label}`.replace(/[^\w-]+/g, "-")
+    `${id}-${h.group}-${h.href}-${h.label}`.replace(/[^\w-]+/g, "-")
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -203,7 +204,7 @@ export function SiteSearch({ extra = [] }: { extra?: readonly SearchItem[] }) {
                     const selected = h === current
                     return (
                       <div
-                        key={h.href ?? h.label}
+                        key={optionId(h)}
                         id={optionId(h)}
                         role="option"
                         aria-selected={selected}
@@ -249,7 +250,7 @@ export function SiteSearch({ extra = [] }: { extra?: readonly SearchItem[] }) {
               role="status"
               className="border-t border-secondary px-lg py-md text-xs text-tertiary empty:sr-only"
             >
-              {hidden > 0 && `Còn ${hidden.toLocaleString("vi-VN")} mục trong trang, gõ thêm chữ để thu hẹp.`}
+              {hidden > 0 && `Còn ${hidden.toLocaleString("vi-VN")} kết quả, gõ thêm chữ để thu hẹp.`}
             </p>
           </Dialog.Popup>
         </DialogViewport>

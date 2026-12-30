@@ -62,7 +62,7 @@ export function ThemePreview() {
   return (
     <div className="grid gap-xl tablet:grid-cols-2 tablet:gap-3xl">
       <div className="flex flex-col gap-md tablet:col-span-2">
-        <h3 className="font-display text-display-sm font-semibold">
+        <h3 className="text-display-sm font-semibold">
           Không gian làm việc của nhóm
         </h3>
         <p className="text-tertiary">

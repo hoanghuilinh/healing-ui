@@ -17,6 +17,7 @@ Trang docs nào cũng có bản Markdown: thêm `.md` vào cuối đường dẫ
    - Chưa có `@healing`: cài theo [Installation](https://healing-ui.vercel.app/docs/installation.md), [Monorepo](https://healing-ui.vercel.app/docs/monorepo.md) hoặc [JavaScript](https://healing-ui.vercel.app/docs/javascript.md).
    - Dự án đang dùng component của shadcn: hỏi người dùng trước, vì lệnh init làm chúng đổi giao diện.
 2. **Tìm thứ có sẵn.** Cả trang hay một phần của trang: tìm block. Phần nhỏ hơn: bảng "Cần gì, dùng gì". Không thấy thì xem mục lục [llms.txt](https://healing-ui.vercel.app/llms.txt). Không có thứ nào hợp mới tự dựng, vẫn bằng component và token.
+   - Dựng theo bản thiết kế Figma: mô tả của mỗi component trong khung có dòng `Code` trỏ tới trang docs hay block của nó, dùng đúng thứ đó, đừng chép mã mẫu Figma đưa ra. Lớp còn lại đổi tên biến thành class theo trang [Figma](https://healing-ui.vercel.app/docs/figma.md).
 3. **Đọc trang của từng component sẽ dùng** trước khi viết: có mã chép được của từng ví dụ, bảng props, mục So sánh (dùng cái nào), mục Khác shadcn. Đừng đoán tên prop, tên phần con.
 4. **Cài.** `npx shadcn@latest add @healing/button @healing/field`, đổi `npx` theo trình quản lý gói của dự án. Thứ phụ thuộc được cài kèm. Tệp đã có mà khác bản mới thì CLI hỏi ghi đè; không ai trả lời thì nó dừng giữa chừng, mã thoát vẫn là 0. Vì vậy:
    - Xem trước bằng `--dry-run`: tệp nào mới, tệp nào sẽ bị ghi đè.

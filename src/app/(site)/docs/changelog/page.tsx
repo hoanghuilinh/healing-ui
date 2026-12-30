@@ -74,6 +74,32 @@ export default function ChangelogPage() {
       </header>
 
       <Section
+        id="figma"
+        title="Từ bản thiết kế Figma sang mã"
+        note={<Day of="2026-12-30" />}
+      >
+        <P>
+          Có bản thiết kế dựng bằng thư viện Figma thì viết lại được bằng đúng
+          component và class: trang mới chỉ cách đọc thuộc tính, biến, style,
+          mode, kèm một ví dụ đi từng lớp.
+        </P>
+        <Points>
+          <li>
+            Bảng đổi tên và ví dụ: <A href="/docs/figma">Figma</A>.
+          </li>
+          <li>
+            Ô tìm hiểu cả tên trong Figma: gõ Nav item ra Sidebar, gõ Base
+            dialog ra Dialog.
+          </li>
+          <li>
+            Tiêu đề đổi theo font tiêu đề. Trước đây chọn Fraunces, Bricolage
+            Grotesque hay tự đặt font tiêu đề thì tiêu đề vẫn giữ font thân bài.
+            Cách đặt: <A href="/docs/theming#font">Font</A>.
+          </li>
+        </Points>
+      </Section>
+
+      <Section
         id="skill"
         title="Skill cho trợ lý AI"
         note={<Day of="2026-12-30" />}

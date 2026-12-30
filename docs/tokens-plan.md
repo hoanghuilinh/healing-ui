@@ -151,6 +151,7 @@ Chỉ để khung shadcn, Base UI chạy; component Healing UI không dùng. B�
 | `--sidebar-accent`, `--sidebar-accent-foreground` | `--color-bg-primary-hover`, `--color-text-primary` |
 | `--sidebar-border`, `--sidebar-ring` | `--color-border-secondary`, `--color-focus-ring` |
 | `--radius` | `--radius-lg` (10 px, gần mặc định 0.625rem của shadcn) |
+| `--font-heading` (class `font-heading` ở tiêu đề của component shadcn) | `--font-family-display` |
 
 ## 7. Đơn vị
 
@@ -185,7 +186,7 @@ Khác với bản kế hoạch ở mục 3, 4 (đã thử bằng build thật):
 - **Cỡ chữ** `--font-size-text-sm` → class `text-sm` (bỏ chữ `text-` lặp); `--font-size-display-sm` → `text-display-sm`. `cn` biết `text-sm` là cỡ chữ, `text-primary` là màu (`scripts/cn-check.ts`, 12 trường hợp).
 - **D11:** `--accent`, `--sidebar-accent` trỏ `bg-tertiary` (nền mục menu khi rê chuột rõ hơn `bg-primary-hover` trên popover trắng).
 - **Effect style:** `scripts/figma/export-effects.js` → `pnpm tokens:import` → `tokens/styles/effects.json` (DTCG `shadow`, `dimension`; 23 style có dòng `Code:`). `tokens:build` sinh `effects.css`: `--shadow-xs` … `--shadow-3xl`, `--shadow-xs-skeuomorphic`, 11 `--shadow-focus-ring*` (khai báo lại trong phạm vi chủ đề như 3. Color, test kiểm khe focus ring lấy `bg-primary` của khung Dark lồng), `--blur-sm` … `--blur-xl`. Class: `shadow-xs`, `focus-visible:shadow-focus-ring`, `backdrop-blur-md`. Thứ tự lớp đảo (Figma xếp từ dưới lên, CSS từ trên xuống). Blur CSS = bán kính Figma / 2 (như Dev Mode). Style ghép `backdrop-blur-lg-shadow-lg*` không có `Code:` nên không xuất: dùng `backdrop-blur-lg shadow-lg`. Tailwind mặc định `shadow-*`, `inset-shadow-*`, `blur-*` bị tắt.
-- **Font:** token font family viết `var(--font-<tên>, "<Tên>")` (ví dụ `var(--font-inter, "Inter")`). App nạp font bằng `next/font` với `variable: "--font-inter"`; app khác không đặt biến thì dùng tên gốc. Docs site nạp Inter (latin, vietnamese, có italic) và Geist Mono (latin, latin-ext; chưa có subset vietnamese). Font khác của `[data-font]` chỉ nạp khi trang cần; Allo cần file (`next/font/local`).
+- **Font:** token font family viết `var(--font-<tên>, "<Tên>")` (ví dụ `var(--font-inter, "Inter")`). App nạp font bằng `next/font` với `variable: "--font-inter"`; app khác không đặt biến thì dùng tên gốc. Docs site nạp Inter (latin, vietnamese, có italic) và Geist Mono (latin, latin-ext; chưa có subset vietnamese). Class `text-display-*` tự dùng `--font-family-display` như style Display của Figma (đặt bằng `:where()`, nên `font-mono`, `font-body` viết cùng chỗ vẫn thắng); bộ nào dùng chung một font thì `--font-family-display` trỏ về `--font-family-body`, dự án chỉ đổi font thân bài là tiêu đề đổi theo. Font khác của `[data-font]` chỉ nạp khi trang cần; Allo cần file (`next/font/local`).
 - **Archive:** nhóm `Archive/` đầu tên biến trong Figma (14 biến E4) bị `scripts/lib/tokens.ts` bỏ qua: không sinh CSS, không đo tương phản.
 - **FB-13:** `Control/hover-dark`, `pressed-dark` giữ bậc default (trừ Yellow, Rose); `tokens:contrast` không còn cặp "đã biết", thêm đo `brand-control_pressed`.
 

@@ -23,7 +23,7 @@ const AXES = [
   [
     "data-font",
     "inter · m-plus-2 · geist-mono · tasa-orbiter · mona-sans · archivo · allo · fraunces · onest · bricolage-grotesque",
-    "6. Typography: bộ font. Font phải được nạp (next/font) mới hiện đúng.",
+    "6. Typography: bộ font. Fraunces, Bricolage Grotesque chỉ đổi tiêu đề. Font phải được nạp (next/font) mới hiện đúng.",
   ],
 ] as const
 
@@ -167,6 +167,37 @@ const PRINT_ECONOMY = `/* app/globals.css, sau dòng @import tokens.css */
   print-color-adjust: economy;
 }`
 
+const OWN_FONT = `// app/layout.tsx
+import { Be_Vietnam_Pro, Lora } from "next/font/google"
+
+const body = Be_Vietnam_Pro({
+  subsets: ["latin", "vietnamese"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-be-vietnam",
+})
+const display = Lora({
+  subsets: ["latin", "vietnamese"],
+  variable: "--font-lora",
+})
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
+  return (
+    <html lang="vi" className={\`\${body.variable} \${display.variable}\`}>
+      <body>{children}</body>
+    </html>
+  )
+}`
+
+const OWN_FONT_CSS = `/* app/globals.css, sau dòng @import tokens.css */
+:root {
+  --font-family-body: var(--font-be-vietnam), sans-serif;
+  --font-family-display: var(--font-lora), serif;
+}`
+
 const OVERRIDE = `/* app/globals.css, sau dòng @import tokens.css */
 :root {
   --button-radius-md: 6px;
@@ -255,6 +286,19 @@ export default function ThemingPage() {
         note='Dùng next-themes với attribute="class" (lớp .dark), hoặc đặt data-theme="dark". Token tự đổi, không viết dark: cho màu.'
       >
         <CodeBlock code={DARK_MODE} />
+      </Section>
+
+      <Section
+        id="font"
+        title="Font riêng"
+        note="Ngoài các bộ font có sẵn của data-font, dự án dùng được font bất kỳ. Các cỡ text-display-* là tiêu đề, dùng font tiêu đề; chữ còn lại dùng font thân bài."
+      >
+        <CodeBlock code={OWN_FONT} />
+        <CodeBlock code={OWN_FONT_CSS} />
+        <p className="text-sm text-secondary">
+          Không cần font riêng cho tiêu đề thì bỏ dòng --font-family-display:
+          tiêu đề dùng luôn font thân bài. Font mã đổi bằng --font-family-mono.
+        </p>
       </Section>
 
       <Section

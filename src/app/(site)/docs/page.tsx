@@ -84,6 +84,12 @@ export default function IntroductionPage() {
             : {BLOCKS.length} khối và trang dựng sẵn từ component.
           </li>
           <li>
+            <Link href="/docs/figma" className={LINK}>
+              Figma
+            </Link>
+            : đọc bản thiết kế rồi dựng bằng đúng component và class.
+          </li>
+          <li>
             <Link href="/docs/accessibility" className={LINK}>
               Accessibility
             </Link>

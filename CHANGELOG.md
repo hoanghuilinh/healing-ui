@@ -6,6 +6,10 @@ Muốn đọc nhanh: trang [Changelog](https://healing-ui.vercel.app/docs/change
 
 ## 30/12/2026
 
+- **Từ bản thiết kế Figma sang mã**: trang [Figma](https://healing-ui.vercel.app/docs/figma) chỉ cách đổi thuộc tính, biến, style, mode trong Figma thành prop, class, thuộc tính HTML, kèm một ví dụ đi từng lớp. Ô tìm của website hiểu cả tên trong Figma: gõ "Nav item" thì ra Sidebar.
+- **Font tiêu đề**: class `text-display-*` dùng `--font-family-display`, như style Display trong Figma. Trước đây chọn `data-font="fraunces"`, `data-font="bricolage-grotesque"` hay tự đặt font tiêu đề thì tiêu đề vẫn giữ font thân bài. Font mặc định không đổi gì; dự án chỉ đặt `--font-family-body` thì tiêu đề theo font đó như cũ. Muốn một chỗ cỡ display giữ font thân bài: thêm class `font-body`. Cài lại `@healing/tokens` là có. Cách đặt font riêng: [Theming](https://healing-ui.vercel.app/docs/theming#font).
+- **`data-font` đặt trên một khung**: chữ bên trong khung đổi font theo. Trước đây chỉ đặt trên cả trang mới có tác dụng.
+- Class `font-heading` ở tiêu đề của component shadcn dùng font tiêu đề của Healing UI.
 - **Skill cho trợ lý AI**: `npx skills add hoanghuilinh/healing-ui` cho Claude Code, Cursor, Codex, GitHub Copilot và các trợ lý khác biết chọn component, block nào, đọc trang docs nào, cài sao cho không ghi đè mã bạn đã sửa. Cách dùng: trang [AI assistants](https://healing-ui.vercel.app/docs/ai-assistants#skill).
 - **Bản Markdown cho từng nhóm block**, ví dụ [/blocks/log-in.md](https://healing-ui.vercel.app/blocks/log-in.md): tên, mô tả, lệnh cài, chỗ trang mẫu được đặt vào. Trước đây trợ lý AI phải đọc cả danh sách 460 block trong một tệp 69 KB.
 - **Field**: mỗi lúc chỉ nêu một câu lỗi. Trước đây, từ lần gửi form đầu tiên, ô vừa vướng luật của trình duyệt vừa vướng `validate` thì hiện hai câu một lúc. Nay câu viết riêng cho luật của trình duyệt (`match="valueMissing"`, `match="typeMismatch"`…) đứng trước, sửa xong mới tới câu của `validate`. `match={true}` vẫn luôn hiện. Mẫu: [Luật của bạn](https://healing-ui.vercel.app/docs/components/field#own-rule).

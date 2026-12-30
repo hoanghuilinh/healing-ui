@@ -2,8 +2,9 @@ import AxeBuilder from "@axe-core/playwright"
 import { expect, test } from "@playwright/test"
 
 import { DOC_SECTIONS } from "../src/lib/generated/doc-sections"
+import { FIGMA_SETS } from "../src/lib/generated/figma-sets"
 import { normalize, SEARCH_ITEMS, searchDocs as searchIn } from "../src/lib/search"
-import { SECTION_ITEMS } from "../src/lib/search-sections"
+import { DEEP_ITEMS } from "../src/lib/search-sections"
 import { DOCS_NAV } from "../src/lib/site"
 import { allowCopy, pasted } from "./clipboard"
 import { fillIn } from "./fill-in"
@@ -13,7 +14,7 @@ import { settled } from "./settled"
 
 // Search Cmd+K (giai đoạn 3b): tìm theo tên và alias của bảng mapping.
 
-const searchDocs = (query: string) => searchIn(query, SEARCH_ITEMS, SECTION_ITEMS)
+const searchDocs = (query: string) => searchIn(query, SEARCH_ITEMS, DEEP_ITEMS)
 
 test("searchDocs: alias, bỏ dấu, thứ tự", () => {
   const modal = searchDocs("modal")
@@ -91,6 +92,32 @@ test("searchDocs: gõ có dấu thì chỗ khớp cả dấu đứng trước, g
   expect(searchDocs("chủ đề").some((h) => h.page === "Code block")).toBe(false)
 })
 
+test("searchDocs: gõ tên set trong Figma ra trang của nó; mới gõ một phần thì đứng sau mục trong trang", () => {
+  expect(searchDocs("Nav item")[0]).toMatchObject({
+    href: "/docs/components/sidebar",
+    page: "Sidebar",
+    group: "Tên trong Figma",
+  })
+  expect(searchDocs("cell swipe actions")[0]?.href).toBe("/docs/components/list#swipe")
+  expect(searchDocs("hero header section")[0]?.page).toBe("Block Hero")
+  // Set nội bộ có dấu chấm ở đầu tên, gõ không cần dấu chấm.
+  expect(searchDocs("hint text")[0]?.href).toBe("/docs/components/field")
+  expect(FIGMA_SETS.length).toBeGreaterThan(200)
+  for (const { name, href } of FIGMA_SETS) {
+    const hits = searchDocs(name.replace(/^\./, ""))
+    // Trang luôn đứng trước ("Progress" ra trang Progress rồi mới tới Meter), nên xem ba dòng đầu của mỗi phần.
+    const seen = [...hits.filter((h) => !h.page).slice(0, 3), ...hits.filter((h) => h.page).slice(0, 3)]
+    expect(seen.map((h) => h.href?.split("#")[0]), name).toContain(href.split("#")[0])
+  }
+  const cell = searchDocs("cell").filter((h) => h.page)
+  const figma = cell.findIndex((h) => h.figma && normalize(h.label) !== "cell")
+  expect(figma).toBeGreaterThan(0)
+  expect(cell.slice(figma).every((h) => h.figma)).toBe(true)
+  // Mục đã mang đúng tên set thì không hiện hai lần.
+  const places = DEEP_ITEMS.map((h) => `${h.href} ${h.label.toLowerCase()}`)
+  expect(places.filter((p, i) => places.indexOf(p) !== i)).toEqual([])
+})
+
 test("Ctrl+K mở hộp tìm, mũi tên và Enter mở trang", async ({ page }) => {
   await page.goto("/docs")
   await ready(page)
@@ -155,7 +182,7 @@ test("hộp tìm: mục trong trang chỉ vẽ 30 dòng, báo số còn lại; g
   const sections = page.getByRole("group", { name: "Mục trong trang" }).getByRole("option")
   await expect(sections).toHaveCount(30)
   const more = page.getByRole("dialog").getByRole("status")
-  await expect(more).toHaveText(/^Còn [\d.]+ mục trong trang/)
+  await expect(more).toHaveText(/^Còn [\d.]+ kết quả/)
   await box.fill("button access")
   await expect(page.getByRole("option", { name: "Accessibility Button", exact: true })).toBeVisible()
   await expect(more).toHaveText("")
@@ -202,6 +229,19 @@ test("CodeBlock: nút Chép code", async ({ page, context }) => {
   await expect(section.getByRole("button", { name: "Đã chép" })).toBeVisible()
   await expect(page.getByRole("status").filter({ hasText: "Đã chép vào bộ nhớ tạm" })).toHaveCount(1)
   expect(await pasted(page)).toBe(code)
+})
+
+test("hộp tìm: gõ tên set trong Figma, dòng kết quả ghi trang của nó, Enter mở trang đó", async ({ page }) => {
+  await page.goto("/docs")
+  await ready(page)
+  await page.keyboard.press("Control+k")
+  await page.getByRole("combobox", { name: "Tên component hoặc tên khác" }).fill("nav item")
+  const first = page.locator('[role="option"]:not([aria-disabled])').first()
+  await expect(first).toContainText("Nav item")
+  await expect(first).toContainText("Sidebar")
+  await expect(first).toHaveAttribute("aria-selected", "true")
+  await page.keyboard.press("Enter")
+  await expect(page).toHaveURL(/\/docs\/components\/sidebar$/)
 })
 
 test("nhóm Blocks và trang Create tìm được; mũi tên theo thứ tự đang hiện", async ({ page }) => {

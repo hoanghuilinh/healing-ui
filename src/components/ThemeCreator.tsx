@@ -182,7 +182,7 @@ export function ThemeCreator() {
             data-radius={choice.radius}
             data-font={choice.font}
             data-theme={choice.theme === "auto" ? undefined : choice.theme}
-            className="rounded-3xl border border-secondary bg-secondary p-xl font-body text-primary tablet:p-3xl"
+            className="rounded-3xl border border-secondary bg-secondary p-xl text-primary tablet:p-3xl"
           >
             <ThemePreview />
           </div>

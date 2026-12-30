@@ -11,6 +11,8 @@ export type SearchItem = {
   keywords: readonly string[]
   /** Mục trong trang: tên trang chứa mục (hiện cạnh tiêu đề mục). */
   page?: string
+  /** Tên set trong file Figma. */
+  figma?: boolean
 }
 
 export type SearchHit = SearchItem & {
@@ -50,8 +52,9 @@ const LOOSE = 100
  * tên chứa từ khoá 3, nguyên từ khoá theo việc 4, alias bắt đầu 5, alias chứa 6, từ khoá theo việc bắt đầu 7, chứa 8.
  * Mục trong trang luôn xếp sau các trang: tiêu đề khớp nguyên 10, bắt đầu 11, chứa 12; mỗi chữ gõ là đầu một chữ trong
  * "trang + tiêu đề" 13 (gõ "button access" ra Accessibility của Button). Cùng hạng thì giữ thứ tự mục lục.
+ * Tên set trong Figma: gõ đúng cả tên thì ngang tiêu đề khớp nguyên (10), mới khớp một phần thì sau mọi mục trong trang (14 tới 16).
  * Gõ có dấu thì chỗ khớp cả dấu đứng trước: "chữ" ra "kiểu chữ", rồi mới tới "chủ đề".
- * Từ khoá rỗng: trả về toàn bộ mục lục, không kèm mục trong trang (sections: SECTION_ITEMS của ./search-sections).
+ * Từ khoá rỗng: trả về toàn bộ mục lục, không kèm mục trong trang (sections: DEEP_ITEMS của ./search-sections).
  */
 export function searchDocs(
   query: string,
@@ -90,10 +93,11 @@ export function searchDocs(
     if (best.rank !== Infinity) scored.push({ ...best, index })
   })
   sections.forEach((item, i) => {
-    let rank = rankOf(item.label, 10, 11, 12)
+    const later = item.figma ? 3 : 0
+    let rank = rankOf(item.label, 10, 11 + later, 12 + later)
     if (rank === Infinity) {
       const hay = `${item.page} ${item.label}`
-      if (everyWord(normalize(hay), q)) rank = 13 + loose(hay, everyWord)
+      if (everyWord(normalize(hay), q)) rank = 13 + later + loose(hay, everyWord)
     }
     if (rank !== Infinity) scored.push({ hit: item, rank, index: items.length + i })
   })

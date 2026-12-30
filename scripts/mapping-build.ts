@@ -10,6 +10,7 @@ import { PACKS, readDefaults, readPack } from "./lib/labels.ts"
 
 const SECTIONS_OUT = "src/lib/generated/doc-sections.ts"
 const LABELS_OUT = "src/lib/generated/labels.ts"
+const FIGMA_OUT = "src/lib/generated/figma-sets.ts"
 
 const CHECK_ONLY = process.argv.includes("--check")
 /** Ghi file sinh ra; chế độ --check thì chỉ báo file nào khác. */
@@ -327,6 +328,48 @@ export type DocSection = { page: string; href: string; id: string; title: string
 export const DOC_SECTIONS: readonly DocSection[] = ${JSON.stringify(sections, null, 2)}
 `,
   `${sections.length} mục trong trang`
+)
+
+// Tên set trong file Figma khác tên trang của nó ("Nav item" nằm ở trang Sidebar): người đang xem bản thiết kế gõ đúng tên đó vào ô tìm.
+// Nguồn là link docs trong description của từng set (bản chụp của pnpm figma:scan, CI kiểm link bằng pnpm figma:links).
+const places = [
+  ...withPage
+    .filter((e) => e.hasPage)
+    .map((e) => ({ href: `/docs/components/${e.slug}`, page: e.name }))
+    .sort((a, b) => a.page.localeCompare(b.page, "en")),
+  ...BLOCK_GROUPS.map((g) => ({ href: `/blocks/${g.slug}`, page: g.title, block: true })),
+]
+const { links } = JSON.parse(readFileSync("docs/figma-doc-links.json", "utf8")) as {
+  links: { name: string; path: string }[]
+}
+const figmaSets = places.flatMap(({ href, page, ...rest }) => {
+  const paths = new Map<string, Set<string>>()
+  for (const { name, path } of links)
+    // Set đã cất vào Archive (tên bắt đầu bằng dấu cảnh báo) không còn ai dùng cho thiết kế mới.
+    if (path.split("#")[0] === href && !name.startsWith("⚠️") && norm(name) !== norm(page))
+      paths.set(name, (paths.get(name) ?? new Set()).add(path))
+  return [...paths]
+    .sort(([a], [b]) => a.replace(/^\./, "").localeCompare(b.replace(/^\./, ""), "en"))
+    // Một set vẽ nhiều block của cùng nhóm thì dẫn tới cả nhóm.
+    .map(([name, to]) => ({ name, href: to.size === 1 ? [...to][0] : href, page, ...rest }))
+})
+save(
+  FIGMA_OUT,
+  `// File sinh ra bởi scripts/mapping-build.ts từ docs/figma-doc-links.json. Không sửa tay.
+
+export type FigmaSet = {
+  /** Tên set đúng như trong file Figma. Dấu chấm ở đầu: phần dựng sẵn bên trong, không có trong Assets. */
+  name: string
+  href: string
+  /** Tên trang component, hoặc tên nhóm block. */
+  page: string
+  block?: true
+}
+
+/** Các set có tên khác tên trang của nó. */
+export const FIGMA_SETS: readonly FigmaSet[] = ${JSON.stringify(figmaSets, null, 2)}
+`,
+  `${figmaSets.length} tên set Figma`
 )
 
 // Bảng chữ có sẵn của từng component (mục "Chữ có sẵn" ở trang component, trang Language): đọc thẳng từ code nên không lệch.
