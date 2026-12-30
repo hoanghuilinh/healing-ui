@@ -60,6 +60,6 @@ Claude tự duyệt theo A13 (thêm prop, không phá API Stable). Figma Radio c
 
 - Trang so trước đây chỉ có thẻ chữ, nên thẻ có icon, ảnh, logo thanh toán, hình và kiểu xếp dọc lệch vài px mà không ai thấy. Nay trang so có đủ các kiểu của ba set, ở cả hai cỡ.
 - Control đứng đầu: giữa dòng tiêu đề. Control đứng cuối: mép trên ngang mép trên của icon hoặc tiêu đề, cách chữ 4 (Switch 12).
-- Icon, ảnh, logo cách chữ 12 ở cả hai cỡ (trước cỡ sm là 8). Bốn khung md desktop của Figma vẽ 16 (avatar, payment-icon), khung điện thoại cùng kiểu và mọi kiểu khác 12: giữ 12.
+- Icon, ảnh, logo cách chữ 12 ở cả hai cỡ (trước cỡ sm là 8). Khung md desktop kiểu avatar, payment-icon của Figma từng vẽ 16, khung điện thoại cùng kiểu và mọi kiểu khác 12: giữ 12, Figma đã sửa theo (CS-356).
 - `children` (hàng link) cách mô tả 8 ở sm, 12 ở md (trước 10).
 - Kiểu xếp dọc: tiêu đề và giá `text-secondary` (trước text-primary); sm: đầu thẻ cao 56, tiêu đề Text md, giá cách mô tả 4. Điện thoại: `badge` nằm trên giá, cách 16.

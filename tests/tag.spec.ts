@@ -16,19 +16,21 @@ test("tag: đo theo Figma", async ({ page }) => {
     .evaluateAll((els) =>
       els.map((e) => {
         const cs = getComputedStyle(e)
-        return [Math.round(e.getBoundingClientRect().height), cs.borderTopLeftRadius, cs.paddingLeft, cs.paddingRight, cs.fontSize]
+        // Đệm của Figma tính từ mép ngoài, đã gồm viền 1 px.
+        const pad = (side: "Left" | "Right") => parseFloat(cs[`padding${side}`]) + parseFloat(cs[`border${side}Width`])
+        return [Math.round(e.getBoundingClientRect().height), cs.borderTopLeftRadius, pad("Left"), pad("Right"), cs.fontSize]
       })
     )
   expect(m).toEqual([
-    [20, "6px", "6px", "6px", "12px"],
-    [20, "6px", "6px", "2px", "12px"],
-    [24, "8px", "8px", "8px", "14px"],
-    [24, "8px", "8px", "4px", "14px"],
-    [28, "10px", "10px", "10px", "14px"],
-    [28, "10px", "10px", "4px", "14px"],
+    [20, "6px", 6, 6, "12px"],
+    [20, "6px", 6, 2, "12px"],
+    [24, "8px", 8, 8, "14px"],
+    [24, "8px", 8, 4, "14px"],
+    [28, "10px", 10, 10, "14px"],
+    [28, "10px", 10, 4, "14px"],
   ])
   const avatarTag = section(page, "leading").locator("[data-slot=tag]").nth(2)
-  await expect(avatarTag).toHaveCSS("padding-left", "4px")
+  await expect(avatarTag).toHaveCSS("padding-left", "3px")
 })
 
 test("tag: xoá, focus, nhóm", async ({ page }) => {

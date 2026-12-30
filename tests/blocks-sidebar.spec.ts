@@ -45,7 +45,7 @@ const bottom = ({ y, height }: Box) => y + height
 test("sidebar: vị trí từng phần theo Figma ở 1280", async ({ page }) => {
   // Mở nhiều trang: máy bận thì 30 giây không đủ.
   test.slow()
-  // Thanh bắt đầu ở x nào, rộng bao nhiêu; y của ô tìm và của mục đầu tiên. Ô tìm và các mục đều cao 36, mục sau cách mục trước 38.
+  // Thanh bắt đầu ở x nào, rộng bao nhiêu; y của ô tìm và của mục đầu tiên. Ô tìm và các mục đều cao 36, xếp liền nhau; riêng thanh chỉ có icon cách nhau 2.
   const layout = {
     "sidebar-01": { x: 0, width: 280, search: 64, first: 120 },
     "sidebar-02": { x: 0, width: 280, search: 64, first: 120 },
@@ -68,7 +68,9 @@ test("sidebar: vị trí từng phần theo Figma ở 1280", async ({ page }) =>
       y: first,
       height: 36,
     })
-    expect((await box(rows.nth(1))).y, name).toBe(first + 38)
+    expect((await box(rows.nth(1))).y, name).toBe(
+      first + (name === "sidebar-05" ? 38 : 36)
+    )
     // Phần tử cuối của chân thanh cách đáy 20, ở cột icon là 16.
     const last = bar(page).locator("[data-slot=sidebar-footer] > :last-child")
     expect(bottom(await box(last)), name).toBe(
