@@ -6,7 +6,7 @@
 
 - Thanh: rãnh bg-tertiary bo tròn, cao 4 (sm) hoặc 8 (md); đoạn tô fg-brand-primary, fg-quaternary (neutral), fg-success-primary, fg-warning-primary, fg-error-primary. Rộng mặc định 320, Fill theo vùng chứa.
 - Chữ: sm Text xs Medium, md Text sm Medium; phần trăm text-secondary, nhãn text-primary.
-- right: phần trăm rộng 40 căn phải, cách 12. top: hàng nhãn trái, phần trăm phải, cách thanh 8. bottom: phần trăm dưới căn phải, cách 8. top-floating, bottom-floating: bong bóng 50 × 32 (padding 8 / 12, bo 8, nền bg-primary_alt, viền border-secondary_alt, shadow-lg, chữ Text xs Semibold text-secondary) giữa tâm nằm ở đầu đoạn tô, cách thanh 10, chừa khoảng 40.
+- right: phần trăm rộng 40 căn phải, cách 12. top: hàng nhãn trái, phần trăm phải, cách thanh 8. bottom: phần trăm dưới căn phải, cách 8. top-floating, bottom-floating: bong bóng 50 × 32 (padding 8 / 12, bo 8, nền bg-primary_alt, viền border-secondary_alt, shadow-lg, chữ Text xs Semibold text-secondary) giữa tâm nằm ở đầu đoạn tô, cách thanh 8 (như Slider; bản top trong Figma từng cách 10 do mũi tên ẩn, CS-356), chừa 40.
 - Vòng: 3xs vòng 20 (nét 2) cùng hàng số Text sm Semibold text-primary và nhãn Text sm Medium text-tertiary, cách 8. 2xs vòng 64 (nét 6), số Text sm Semibold ở giữa, nhãn Text xs dưới, cách 4. xs, sm, md, lg: khung 160, 200, 240, 280; vòng 144, 180, 216, 252; nét 16, 20, 24, 28; số Display xs, sm, md, lg Semibold; nhãn Text xs (xs, sm) hoặc Text sm (md, lg) ở trên số. Đầu nét tròn; vòng bắt đầu ở đỉnh, nửa vòng bắt đầu bên trái.
 - A11y Figma: role=progressbar, aria-valuenow, min 0, max 100, aria-valuetext "60%"; tên bằng nhãn hoặc aria-label.
 

@@ -7,7 +7,7 @@ import { cn } from "@/registry/healing/lib/utils"
 import { Badge } from "@/registry/healing/ui/badge"
 
 // Block contact-17 (Figma Contact section 1438:267698, type tabs-map-01): phần đầu căn giữa có Badge, bản đồ, hàng tab cửa hàng.
-// Đệm trên dưới 96 (mobile 64), khung 1280 lề 20 (mobile 16). Badge lg outline-pill gray cách tiêu đề 16, tiêu đề Display md,
+// Đệm trên dưới 96 (mobile 64), khung 1280 lề 20 (mobile 16). Badge lg (điện thoại md) outline-pill gray cách tiêu đề 16, tiêu đề Display md,
 // mô tả Text xl (mobile lg) cách 20 (mobile 16). Đầu cách bản đồ 64 (mobile 48); bản đồ cao 480 (mobile 240), cách hàng tab 80
 // (mobile 48). Tab (Feature tab vertical): viền trên 4 (đang chọn border-brand, còn lại border-tertiary), đệm trên 20, chữ giữa:
 // tên Text lg Semibold, địa chỉ Text md hai dòng cách 4. Desktop 3 tab chia đều, mobile xếp dọc cách 40.

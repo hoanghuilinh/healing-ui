@@ -53,12 +53,13 @@ const SIDE_BUTTON: Record<NumberInputSize, string> = {
   lg: "w-11 [&_svg]:size-5",
 }
 
-// Cột mũi tên: rộng 28 (lg 30), icon 12 (lg 14).
+// Cột mũi tên: rộng 28 (lg 30), icon 12 (lg 14). Hai mũi tên quay vào vạch ngăn, cách giữa vạch 2 px (lg 4), như Figma;
+// --stack-pad trừ nửa vạch để icon rơi đúng pixel.
 const STACK: Record<NumberInputSize, string> = {
-  xs: "w-7 [&_svg]:size-3",
-  sm: "w-7 [&_svg]:size-3",
-  md: "w-7 [&_svg]:size-3",
-  lg: "w-7.5 [&_svg]:size-3.5",
+  xs: "w-7 [--stack-pad:1.5px] [&_svg]:size-3",
+  sm: "w-7 [--stack-pad:1.5px] [&_svg]:size-3",
+  md: "w-7 [--stack-pad:1.5px] [&_svg]:size-3",
+  lg: "w-7.5 [--stack-pad:3.5px] [&_svg]:size-3.5",
 }
 
 const BUTTON = [
@@ -192,7 +193,7 @@ function NumberInput({
                   data-slot="number-input-increment"
                   render={<ButtonRoot />}
                   aria-label={incrementLabel ?? labels.increase}
-                  className={cn(BUTTON, "flex-1 rounded-se-md")}
+                  className={cn(BUTTON, "flex-1 items-end rounded-se-md pb-(--stack-pad)")}
                 >
                   <ChevronUpIcon aria-hidden="true" />
                 </NumberFieldPrimitive.Increment>
@@ -201,7 +202,7 @@ function NumberInput({
                   data-slot="number-input-decrement"
                   render={<ButtonRoot />}
                   aria-label={decrementLabel ?? labels.decrease}
-                  className={cn(BUTTON, "flex-1 rounded-ee-md")}
+                  className={cn(BUTTON, "flex-1 items-start rounded-ee-md pt-(--stack-pad)")}
                 >
                   <ChevronDownIcon aria-hidden="true" />
                 </NumberFieldPrimitive.Decrement>

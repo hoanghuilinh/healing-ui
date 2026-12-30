@@ -14,7 +14,7 @@ import {
   type CardSize,
   type CardVariant,
 } from "@/registry/healing/ui/card"
-import { IconButton } from "@/registry/healing/ui/icon-button"
+import { ButtonUtility } from "@/registry/healing/ui/button-utility"
 
 import spec from "../../../../../scripts/review/card.json"
 
@@ -25,7 +25,7 @@ const DESC = "Description text goes here. It can wrap to a second line when need
 type V = { style: string; size: string; selected?: boolean; footer?: boolean; header?: boolean; corner?: boolean }
 
 function Menu24() {
-  return <IconButton size="2xs" hierarchy="tertiary" icon={<DotsVerticalIcon />} accessibleLabel="Thêm" />
+  return <ButtonUtility size="3xs" hierarchy="tertiary" icon={<DotsVerticalIcon />} accessibleLabel="Thêm" />
 }
 
 export default function CardReview() {

@@ -134,8 +134,8 @@ function Bar({
           data-slot="progress-bubble"
           style={{ insetInlineStart: `${value}%` }}
           className={cn(
-            "absolute -translate-x-1/2 rtl:translate-x-1/2 rounded-md border border-secondary-alt bg-primary-alt px-xl py-md text-xs font-semibold whitespace-nowrap text-secondary shadow-lg tabular-nums",
-            position === "top-floating" ? "bottom-[calc(100%+10px)]" : "top-[calc(100%+10px)]"
+            "absolute -translate-x-1/2 rtl:translate-x-1/2 rounded-md border border-secondary-alt bg-primary-alt px-[11px] py-[7px] text-xs font-semibold whitespace-nowrap text-secondary shadow-lg tabular-nums",
+            position === "top-floating" ? "bottom-[calc(100%+8px)]" : "top-[calc(100%+8px)]"
           )}
         >
           {written}
@@ -171,7 +171,7 @@ function Bar({
     return (
       <div className="flex flex-col gap-md">
         {track}
-        <span className="self-end">{percent}</span>
+        <span className="flex self-end">{percent}</span>
         {labelEl && <span className="sr-only">{labelEl}</span>}
       </div>
     )
@@ -183,14 +183,14 @@ function Bar({
   )
 }
 
-// Vòng: khung, nét, chữ số giữa và nhãn theo Figma.
-const CIRCLE: Record<ProgressCircleSize, { box: number; ring: number; stroke: number; number: string; label: string }> = {
-  "3xs": { box: 20, ring: 18, stroke: 2, number: "text-sm", label: "text-sm" },
-  "2xs": { box: 64, ring: 58, stroke: 6, number: "text-sm", label: "text-xs" },
-  xs: { box: 160, ring: 144, stroke: 16, number: "text-display-xs", label: "text-xs" },
-  sm: { box: 200, ring: 180, stroke: 20, number: "text-display-sm", label: "text-xs" },
-  md: { box: 240, ring: 216, stroke: 24, number: "text-display-md", label: "text-sm" },
-  lg: { box: 280, ring: 252, stroke: 28, number: "text-display-lg", label: "text-sm" },
+// Vòng: khung, nét, chữ số giữa và nhãn theo Figma. half: chữ của nửa vòng cách đáy khung.
+const CIRCLE: Record<ProgressCircleSize, { box: number; ring: number; stroke: number; number: string; label: string; half: string }> = {
+  "3xs": { box: 20, ring: 18, stroke: 2, number: "text-sm", label: "text-sm", half: "" },
+  "2xs": { box: 64, ring: 58, stroke: 6, number: "text-sm", label: "text-xs", half: "bottom-0" },
+  xs: { box: 160, ring: 144, stroke: 16, number: "text-display-xs", label: "text-xs", half: "bottom-[3px]" },
+  sm: { box: 200, ring: 180, stroke: 20, number: "text-display-sm", label: "text-xs", half: "bottom-[5px]" },
+  md: { box: 240, ring: 216, stroke: 24, number: "text-display-md", label: "text-sm", half: "bottom-xs" },
+  lg: { box: 280, ring: 252, stroke: 28, number: "text-display-lg", label: "text-sm", half: "bottom-xs" },
 }
 
 function Circle({
@@ -272,10 +272,10 @@ function Circle({
     )
   if (size === "2xs")
     return (
-      <div className="flex w-16 flex-col items-center gap-xs text-center">
+      <div className={cn("flex w-16 flex-col items-center text-center", !isHalf && "gap-xs")}>
         <div className="relative grid place-items-center">
           {ring}
-          <span className="absolute">{number}</span>
+          <span className={cn("absolute flex", isHalf && c.half)}>{number}</span>
         </div>
         {labelEl}
       </div>
@@ -283,7 +283,7 @@ function Circle({
   return (
     <div className="relative grid place-items-center" style={{ width: c.box, height: h }}>
       {ring}
-      <div className={cn("absolute flex flex-col items-center text-center", isHalf && "bottom-0")}>
+      <div className={cn("absolute flex flex-col items-center text-center", isHalf && c.half)}>
         {labelEl}
         {number}
       </div>

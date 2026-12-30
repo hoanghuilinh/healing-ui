@@ -278,8 +278,7 @@ function FileUploadItem({
         className={cn(
           "flex shrink-0",
           status === "error" && !icon ? "text-fg-error-secondary" : "text-fg-quaternary",
-          icon ? "[&_img]:size-10 [&_img]:rounded-md [&_img]:object-cover" : "[&_svg]:size-5",
-          type === "fill" && !icon && "pt-xxs"
+          icon ? "[&_img]:size-10 [&_img]:rounded-md [&_img]:object-cover" : "[&_svg]:size-5"
         )}
       >
         {icon ?? <FileIcon aria-hidden="true" />}

@@ -41,7 +41,7 @@
   {
    "id": "fill-in-progress",
    "label": "fill, in-progress",
-   "note": "Khớp.",
+   "note": "Đã sửa 30/12/2026: icon tệp ngang dòng tên (trước thấp hơn 2 px).",
    "variants": [
     {
      "type": "progress-fill",

@@ -69,7 +69,7 @@
   {
    "id": "label-sm",
    "label": "5 vị trí chữ, sm",
-   "note": "right, top, bottom khớp. top-floating, bottom-floating: bong bóng bên Figma tràn khỏi khung instance (không chiếm chỗ) nên ảnh Figma bị cắt; code chừa khoảng 40 cho bong bóng (đã ghi ở bảng mapping). Vị trí bong bóng theo đầu đoạn tô khớp.",
+   "note": "right, top khớp. Đã sửa 30/12/2026: bottom cao 28, 36 như Figma (phần trăm trước nằm trong dòng cao 24, thừa 8 và 4 px); bong bóng cao 32 (trước 34), cách thanh 8. top-floating, bottom-floating: bong bóng bên Figma tràn khỏi khung instance (không chiếm chỗ) nên ảnh Figma bị cắt; code chừa 40 cho bong bóng. Vị trí theo đầu đoạn tô khớp.",
    "variants": [
     {
      "size": "sm",

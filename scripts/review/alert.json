@@ -135,7 +135,7 @@
   {
    "id": "full-stroke-neutral",
    "label": "neutral, stroke, full-width, desktop",
-   "note": "Đã sửa hai chỗ: đường kẻ đáy 1 px nằm trong khung (trước cộng thêm thành 65), và Featured icon cách chữ 16 như Figma (trước 8). Mô tả lệch 1 đến 2 px theo chiều ngang do bề rộng chữ Title (Figma khung chữ cố định 31).",
+   "note": "Đã sửa hai chỗ: đường kẻ đáy 1 px nằm trong khung (trước cộng thêm thành 65), và Featured icon cách chữ 16 (trước 8). Figma: neutral 16, bốn intent còn lại sót 8, đã chỉnh về 16 ở CS-356. Mô tả lệch 1 đến 2 px theo chiều ngang do bề rộng chữ Title (Figma khung chữ cố định 31).",
    "variants": [
     {
      "intent": "neutral",
@@ -148,7 +148,7 @@
   {
    "id": "full-stroke-error",
    "label": "error, stroke, full-width, desktop",
-   "note": "Đã sửa hai chỗ: đường kẻ đáy 1 px nằm trong khung (trước cộng thêm thành 65), và Featured icon cách chữ 16 như Figma (trước 8). Mô tả lệch 1 đến 2 px theo chiều ngang do bề rộng chữ Title (Figma khung chữ cố định 31).",
+   "note": "Đã sửa hai chỗ: đường kẻ đáy 1 px nằm trong khung (trước cộng thêm thành 65), và Featured icon cách chữ 16 (trước 8). Figma: neutral 16, bốn intent còn lại sót 8, đã chỉnh về 16 ở CS-356. Mô tả lệch 1 đến 2 px theo chiều ngang do bề rộng chữ Title (Figma khung chữ cố định 31).",
    "variants": [
     {
      "intent": "error",

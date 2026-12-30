@@ -5,7 +5,7 @@
   {
    "id": "vertical",
    "label": "vertical sm và md, 4 mốc default",
-   "note": "Khớp từng mốc (sm cao 64, md cao 74, cột mốc 24/32, nối dày 2). Lệch có chủ đích: Figma giữ đệm dưới 20 ở mốc cuối nên khung cao hơn 20; code bỏ đệm mốc cuối (group-last pb-0) để danh sách không có khoảng trắng thừa ở đáy.",
+   "note": "Khớp từng mốc (sm cao 64, md cao 74, cột mốc 24/32, nối dày 2). Lệch có chủ đích: Figma giữ đệm dưới 20 ở mốc cuối nên khung cao hơn 20; code bỏ đệm mốc cuối (group-last pb-0) để danh sách không có khoảng trắng thừa ở đáy. Giờ bên phải canh theo chân chữ của tiêu đề (Figma sửa ở CS-356, trước canh đỉnh nên cao hơn 2 px).",
    "variants": [
     {
      "orientation": "vertical",
