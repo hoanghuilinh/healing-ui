@@ -145,7 +145,8 @@ function CommandMenuItem({ className, icon, description, stacked, shortcut, chil
         "data-highlighted:bg-primary-hover",
         // Khoá: chuột trỏ vào không sáng lên; mũi tên tới thì vẫn có nền.
         "data-disabled:cursor-not-allowed data-disabled:opacity-50 not-in-data-keyboard:data-disabled:data-highlighted:bg-transparent",
-        "[&_svg:not([class*='size-'])]:size-5",
+        // Icon 20 (trong shortcut 16); icon có class cỡ riêng, icon của component khác (Kbd, Badge, Avatar) giữ nguyên.
+        "[&_:where(svg:not([class*='size-'],&_[data-slot]_svg))]:size-5",
         className
       )}
       {...props}
@@ -155,7 +156,7 @@ function CommandMenuItem({ className, icon, description, stacked, shortcut, chil
         <span className="truncate font-medium text-primary" onPointerEnter={titleWhenCut}>{asWritten(children)}</span>
         {description && <span className="truncate text-tertiary" onPointerEnter={titleWhenCut}>{asWritten(description)}</span>}
       </span>
-      {shortcut && <span dir="ltr" className="-my-xxs flex shrink-0 items-center gap-xs text-fg-quaternary [&_svg]:size-4">{shortcut}</span>}
+      {shortcut && <span data-slot="command-menu-shortcut" dir="ltr" className="-my-xxs flex shrink-0 items-center gap-xs text-fg-quaternary [&_:where(svg:not(&_[data-slot]_svg))]:size-4">{shortcut}</span>}
     </AutocompletePrimitive.Item>
   )
 }

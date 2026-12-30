@@ -111,6 +111,24 @@
      "corner": true
     }
    ]
+  },
+  {
+   "id": "brand",
+   "label": "brand: footer; không header, menu góc (md)",
+   "note": "Đã sửa: nút ⋮ có icon trắng, khi rê nền trắng 20% (trước là icon trắng trên nền xám nhạt). Footer theo Figma: nút phụ overlay, nút chính secondary, icon giữ màu của nút.",
+   "variants": [
+    {
+     "style": "brand",
+     "size": "md",
+     "footer": true
+    },
+    {
+     "style": "brand",
+     "size": "md",
+     "header": false,
+     "corner": true
+    }
+   ]
   }
  ],
  "questions": []

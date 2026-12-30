@@ -49,10 +49,12 @@ export default function CardReview() {
               <CardContent className="h-30" />
               {v.footer && (
                 <CardFooter>
-                  <Button hierarchy="secondary" size="sm">
+                  <Button hierarchy={v.style === "brand" ? "overlay" : "secondary"} size="sm">
                     Cancel
                   </Button>
-                  <Button size="sm">Save</Button>
+                  <Button hierarchy={v.style === "brand" ? "secondary" : "primary"} size="sm">
+                    Save
+                  </Button>
                 </CardFooter>
               )}
               {v.corner && (

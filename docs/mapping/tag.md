@@ -32,7 +32,7 @@
 Claude tự duyệt theo A13. Trang so Figma và code (4 hàng, 57 mẫu): https://claude.ai/artifact/Cx12zgi4iie4mo3XwLMXM3
 - Sửa: icon cảnh báo invalid ở lg từ 12 thành 16 theo Figma (circle-warning-outline 16); sm, md giữ 12. Có test.
 - Giữ có lý do: Figma state=hover đổi nền cả thẻ; code chỉ đổi nền khi trỏ vào nút X (phần bấm được duy nhất), tránh gợi ý cả thẻ bấm được.
-- Lệch nhỏ: chữ rộng hơn 0 đến 1px (khử răng cưa); chấm dot nhỏ hơn 1px; cờ và avatar là ảnh mẫu.
+- Lệch nhỏ: chữ rộng hơn 0 đến 1px (khử răng cưa); cờ và avatar là ảnh mẫu. Chấm 6 px nằm trong khung 8 px như `.Dot` (từ 30/12/2026).
 
 ## Khi bị khoá (26/12/2026, Claude tự duyệt theo A13)
 
@@ -41,3 +41,9 @@ Claude tự duyệt theo A13. Trang so Figma và code (4 hàng, 57 mẫu): https
 ## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
 
 Hàng thẻ cuộn ngang xuống dòng trên giấy, hiện đủ thẻ.
+
+## Màu icon (30/12/2026, Claude tự duyệt theo A13)
+
+Đọc lại Figma kèm các ô icon đang ẩn, sửa code cho khớp. Bảng chung: ui-rules B31.
+
+- invalid: nút X `fg-error-secondary` như icon cảnh báo, trỏ vào giữ nguyên.

@@ -87,6 +87,7 @@ function ExampleCode({ title, code }: { title: string; code: string }) {
         )}
       >
         <ChevronRightIcon
+          data-slot="button-icon"
           aria-hidden="true"
           className="transition-transform group-open/code:rotate-90 motion-reduce:transition-none"
         />

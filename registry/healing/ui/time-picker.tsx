@@ -451,14 +451,7 @@ function TimePicker({
               show(!matchesMedia("(pointer: coarse)"))
             }}
           >
-            <InputGroupAddon
-              data-slot="time-picker-icon"
-              className={
-                size === "md"
-                  ? undefined
-                  : "[&_svg:not([class*='size-'])]:size-4!"
-              }
-            >
+            <InputGroupAddon data-slot="time-picker-icon">
               {icon ?? <ClockIcon aria-hidden />}
             </InputGroupAddon>
             <FieldSide>

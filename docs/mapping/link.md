@@ -26,7 +26,7 @@ Màu chữ: color text-brand-secondary (hover text-brand-secondary_hover); gray 
 | 4 | Hierarchy | Button link một màu | color · gray · white | Giữ tên `hierarchy` như Button. |
 | 5 | Trạng thái | | state | Hover, focus là trạng thái thật; focus chỉ khi dùng phím; khoá bằng `disabled`. |
 | 6 | Khoá thẻ a | | disabled | Bỏ href, `role="link"`, `aria-disabled`; button thì `disabled`. Đang đứng ở đó bằng bàn phím thì giữ focus tới khi đi chỗ khác (26/12/2026). |
-| 7 | Icon | | showIcon + iconLeading, iconTrailing | `iconLeading`, `iconTrailing` (ReactNode) như Button; icon theo màu chữ, aria-hidden. |
+| 7 | Icon | | showIcon + iconLeading, iconTrailing | `iconLeading`, `iconTrailing` (ReactNode) như Button, aria-hidden. Màu (sửa 30/12/2026): color `fg-brand-secondary`, bằng màu chữ; gray `fg-quaternary`, hover `fg-quaternary_hover`; white theo chữ; khoá theo chữ. |
 | 8 | Mở tab mới | | A11y ghi "(opens in a new tab)" | `target="_blank"` tự thêm `rel="noopener noreferrer"` và chữ đọc ẩn; đổi bằng `newTabLabel`. |
 | 9 | Next Link | Button render | | `render={<NextLink href />}`. |
 | 10 | Gạch chân | chỉ khi hover | luôn | Luôn gạch chân như Figma. |

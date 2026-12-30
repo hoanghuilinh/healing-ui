@@ -129,7 +129,7 @@ export default function SpacingPage() {
       <Section
         id="icon-size"
         title="Icon size"
-        note="Cỡ icon @healing-icons/react. Nút 2xs, xs dùng 16 px; từ sm dùng 20 px."
+        note="Cỡ icon @healing-icons/react. Nút 2xs, xs dùng 16 px; từ sm dùng 20 px. Icon đặt trong component thì component tự lo cỡ và màu; muốn màu khác thì đặt class màu ngay trên icon."
       >
         <TokenTable
           caption="Token icon size"

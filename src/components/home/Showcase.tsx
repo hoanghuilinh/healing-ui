@@ -107,7 +107,11 @@ export function Showcase() {
         })}
       >
         <span className="px-xxs">Chỉnh cả bo góc, phông chữ</span>
-        <ArrowRightIcon aria-hidden className="rtl:-scale-x-100" />
+        <ArrowRightIcon
+          data-slot="button-icon"
+          aria-hidden
+          className="rtl:-scale-x-100"
+        />
       </Link>
     </section>
   )

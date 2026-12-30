@@ -95,7 +95,7 @@ export default function LinkPage() {
             </div>
           </Section>
 
-          <Section level={3} id="icon" title="Có icon" note="iconLeading, iconTrailing; icon theo màu chữ.">
+          <Section level={3} id="icon" title="Có icon" note="iconLeading, iconTrailing. Icon cùng màu chữ; riêng gray thì nhạt hơn chữ một bậc.">
             <div className="flex flex-wrap items-center gap-xl">
               <Link href="#icon" iconTrailing={<ChevronRightIcon className="rtl:-scale-x-100" />}>
                 Xem tất cả

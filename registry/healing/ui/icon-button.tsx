@@ -33,29 +33,9 @@ type IconButtonTone =
   /** Figma Tactile icon button: tròn; tone default (brand), neutral (gray), success (green), danger (red). */
   | { hierarchy: "tactile"; tone?: TactileTone }
 
-// Màu icon riêng của Icon button (Figma gắn biến fg-* cho icon; Button để icon theo màu chữ).
-// Nền đậm (primary, primary-neutral, primary + danger) và overlay giữ như Button: icon theo màu chữ, mờ 0,6.
-// hover và active cùng biến *_hover; focused, disabled như default.
-// Viết đủ từng class (không ghép chuỗi) để Tailwind quét thấy.
-const ICON_COLOR: Partial<Record<IconButtonHierarchy, string>> = {
-  secondary:
-    "[&_[data-slot=button-icon]]:text-fg-quaternary hover:[&_[data-slot=button-icon]]:text-fg-quaternary-hover active:[&_[data-slot=button-icon]]:text-fg-quaternary-hover",
-  "secondary-brand":
-    "[&_[data-slot=button-icon]]:text-fg-brand-secondary hover:[&_[data-slot=button-icon]]:text-fg-brand-secondary-hover active:[&_[data-slot=button-icon]]:text-fg-brand-secondary-hover",
-  "secondary-subtle":
-    "[&_[data-slot=button-icon]]:text-fg-quaternary hover:[&_[data-slot=button-icon]]:text-fg-quaternary-hover active:[&_[data-slot=button-icon]]:text-fg-quaternary-hover",
-  tertiary:
-    "[&_[data-slot=button-icon]]:text-fg-quaternary hover:[&_[data-slot=button-icon]]:text-fg-quaternary-hover active:[&_[data-slot=button-icon]]:text-fg-quaternary-hover",
-  "tertiary-brand":
-    "[&_[data-slot=button-icon]]:text-fg-brand-secondary hover:[&_[data-slot=button-icon]]:text-fg-brand-secondary-hover active:[&_[data-slot=button-icon]]:text-fg-brand-secondary-hover",
-  elevated:
-    "[&_[data-slot=button-icon]]:text-fg-quaternary hover:[&_[data-slot=button-icon]]:text-fg-quaternary-hover active:[&_[data-slot=button-icon]]:text-fg-quaternary-hover",
-  glass:
-    "[&_[data-slot=button-icon]]:text-fg-secondary hover:[&_[data-slot=button-icon]]:text-fg-secondary-hover active:[&_[data-slot=button-icon]]:text-fg-secondary-hover",
-}
-// tone="danger" trên nền nhạt: fg-error-secondary, hover và active fg-error-primary.
-const ICON_DANGER =
-  "[&_[data-slot=button-icon]]:text-fg-error-secondary hover:[&_[data-slot=button-icon]]:text-fg-error-primary active:[&_[data-slot=button-icon]]:text-fg-error-primary"
+// Icon màu theo hierarchy như Button (buttonVariants); riêng glass đậm hơn vì không có chữ đứng cạnh (Figma: fg-secondary).
+const GLASS_ICON =
+  "[&_[data-slot=button-icon]]:text-fg-secondary hover:[&_[data-slot=button-icon]]:text-fg-secondary-hover active:[&_[data-slot=button-icon]]:text-fg-secondary-hover"
 
 // Khung vuông: rộng bằng chiều cao, padding đều. Số đếm dài (10, 99+) giãn sang phải, vượt mép nút chứ không bị cắt.
 const SQUARE: Record<IconButtonSize, string> = {
@@ -133,6 +113,8 @@ function IconButton({
   const button = (
     <ButtonRoot
       data-slot="icon-button"
+      data-hierarchy={hierarchy ?? "primary"}
+      data-size={size}
       type={type}
       aria-label={accessibleLabel}
       disabled={disabled || loading}
@@ -142,9 +124,7 @@ function IconButton({
       data-tactile-tone={hierarchy === "tactile" ? TACTILE_TONE[tone ?? "default"] : undefined}
       className={cn(
         buttonVariants({ size, hierarchy, tone }),
-        tone === "danger"
-          ? hierarchy !== "primary" && hierarchy !== "tactile" && ICON_DANGER
-          : ICON_COLOR[hierarchy ?? "primary"],
+        hierarchy === "glass" && GLASS_ICON,
         SQUARE[size],
         className
       )}
@@ -155,7 +135,7 @@ function IconButton({
       ) : (
         <span
           data-slot="button-icon"
-          className="inline-flex"
+          className="inline-flex transition-[color,opacity] duration-100 motion-reduce:transition-none"
           aria-hidden="true"
         >
           {icon}

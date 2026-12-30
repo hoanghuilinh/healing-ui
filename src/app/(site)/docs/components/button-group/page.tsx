@@ -119,11 +119,11 @@ export default function ButtonGroupPage() {
               </ButtonGroup>
               <ButtonGroup aria-label="Lọc theo trạng thái">
                 <ButtonGroupItem>
-                  <Dot color="success" />
+                  <Dot size="md" color="success" />
                   Đang chạy
                 </ButtonGroupItem>
                 <ButtonGroupItem>
-                  <Dot color="gray" />
+                  <Dot size="md" color="gray" />
                   Đã dừng
                 </ButtonGroupItem>
               </ButtonGroup>

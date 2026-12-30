@@ -9,7 +9,7 @@
 | # | Mục | Quyết định |
 |---|---|---|
 | 10 | Cấu trúc | Như shadcn: `InputGroup` vẽ viền, bóng, vòng focus (chung token với Input; focus bằng `has-[:focus]`), Input bên trong bỏ viền. Đủ 6 phần: `InputGroup`, `InputGroupInput`, `InputGroupTextarea`, `InputGroupAddon` (align inline-start · inline-end · block-start · block-end), `InputGroupText`, `InputGroupButton`. `size` đặt ở InputGroup (xs đến lg như Input) truyền xuống ô, chữ, nút. Một component cho cả 8 type (type nào cũng là ghép addon). |
-| 11 | Icon, chữ đầu cuối | Icon: `<InputGroupAddon><MagnifierIcon /></InputGroupAddon>`, icon HL 16 hoặc 20 theo size, màu `fg-quaternary`, aria-hidden. leading-text: `InputGroupText` trong addon `variant="segment"` (vạch ngăn và nền như Figma). payment-input là ví dụ trong docs (icon thẻ), không thành prop. |
+| 11 | Icon, chữ đầu cuối | Icon: `<InputGroupAddon><MagnifierIcon /></InputGroupAddon>`, icon HL 16 (xs, sm) hoặc 20 (md, lg), màu `fg-quaternary`, aria-hidden. leading-text: `InputGroupText` trong addon `variant="segment"` (vạch ngăn và nền như Figma). payment-input là ví dụ trong docs (icon thẻ), không thành prop. |
 | 12 | Nút trong ô | `InputGroupButton` là Button hoặc Icon button của Healing, size tự theo InputGroup. Hai kiểu: nút nằm trong ô (hierarchy tertiary) và nút dính cạnh phải (`variant="segment"`, như Figma trailing-button). |
 | 13 | Password, search | Ô mật khẩu có thước đo và ô tìm kiếm đầy đủ là component riêng: Password input, Search bar. Input group giữ hai ví dụ ghép tay. Nút mắt: Icon button `aria-pressed`, tên "Show password", icon eye, eye-slash. search: `type="search"`, nút xoá là Icon button chỉ hiện khi có chữ. Phím tắt đặt Kbd trong InputGroupText. |
 | 14 | Dropdown, số điện thoại | leading-dropdown, trailing-dropdown, phone-number để sau khi có Select: lúc đó thêm ví dụ, không đổi API. **Đã làm 16/12/2026 (Claude tự duyệt theo A13):** Select đặt trong InputGroupAddon; nhóm tự bỏ viền, nền, bóng, padding ô Select, chữ text-tertiary cách mũi tên 2, mũi tên 12 (xs, sm) hoặc 16; phím focus vào Select thì khung viền brand. Không thêm phần con. Bọc Field được từ 25/12/2026: nhãn, gợi ý, lỗi, giá trị của Field thuộc về ô gõ, Select giữ tên và giá trị riêng ([field.md](field.md)). phone-number Figma chỉ có cờ: bộ icon chưa có cờ nên ví dụ dùng dropdown mã vùng. |
@@ -26,13 +26,13 @@
 
 - Viền vẽ ở lớp `::after` của InputGroup (nằm trên phần con), để nút segment có nền không che viền ngoài.
 - Nút inline nhỏ hơn ô một bậc: ô xs, sm dùng nút 2xs (28); md dùng xs (32); lg dùng sm (36). Nút segment cùng size với ô, bỏ bóng, chỉ còn vạch ngăn trái.
-- Addon không segment: ô bớt padding phía đó còn 8 px (spacing-md); addon chứa nút sát mép 4 px (spacing-xs).
+- Addon không segment: ô bớt padding phía đó còn 8 px (spacing-md); addon chứa nút sát mép 4 px (spacing-xs), nên nền của nút khi trỏ vào cách đều ba mép; icon vì thế cách mép phải 10 px ở xs, sm, md, Figma 8, 12, 12 (giữ).
 - Khoá: thêm prop `disabled` ở InputGroup (không có trong 16 mục; Linh duyệt 14/12/2026 qua "Duyệt tất cả theo đề xuất"): đặt `aria-disabled` cho nhóm và khoá ô, nút bên trong. Lý do: axe báo chữ trong addon của nhóm khoá thiếu tương phản; `aria-disabled` cho biết cả nhóm đang khoá (shadcn dùng `data-disabled` trên nhóm cho cùng việc).
 - Icon lỗi: luôn có trong DOM, chỉ hiện khi ô có `aria-invalid` hoặc Field cha lỗi; ẩn với ô `type=password` và khi có addon block.
 - InputGroupTextarea dùng chung kiểu với Textarea (`textareaVariants` kèm `bare`: bỏ viền, nền, bóng, vòng focus), từ khi có Textarea.
 - `InputGroupTextarea rows` là số dòng tối thiểu, khi cần cao hơn mức tối thiểu của cỡ, như Textarea ([textarea.md](textarea.md), 26/12/2026).
 - Bộ đếm ký tự (mục 15): `FieldDescription` prop `aside`, ví dụ "Bộ đếm ký tự" trên trang (aria-live polite khi còn 10 ký tự).
-- Dropdown, số điện thoại: xong 16/12/2026 (mục 14). Help icon: InputGroupButton có icon circle-question mở Popover (26/12/2026; trước đó Icon button tự hiện Tooltip). Phím tắt: đã dùng Kbd (14/12/2026). Lệch nhỏ còn lại: ô nhập cách phần dropdown 8 (Figma 8, 8, 10, 12 theo cỡ).
+- Dropdown, số điện thoại: xong 16/12/2026 (mục 14). Help icon: InputGroupButton có icon circle-question mở Popover (26/12/2026; trước đó Icon button tự hiện Tooltip). Phím tắt: đã dùng Kbd (14/12/2026). Khoảng giữa phần đầu và chữ gõ như Figma từ 30/12/2026: sau icon 8; sau ô chọn 8, 8, 10, 12 theo cỡ; sau chữ như "$" 6, 6, 8, 8 (trước đó 8 ở mọi chỗ).
 
 ## Lên Stable (17/12/2026)
 
@@ -42,3 +42,9 @@ Trang so Figma và code 2 hàng (8 type, md, placeholder và có giá trị): ht
 
 - Số điện thoại, số thẻ, địa chỉ web, tên có @: cả khung đặt `dir="ltr"`, theo hướng dẫn của Wikimedia Codex (giữ mã vùng ở chỗ cũ, giữ nguyên cách viết địa chỉ). Không tự đoán theo nội dung: khung không biết phần đầu là mã vùng hay đơn vị tiền.
 - Ô rời kiểu tel, email, url, number có luật chung trong tokens (`typedNumbers`): chữ giữ thứ tự, đứng ở đầu dòng của trang.
+
+## Màu và cỡ icon (30/12/2026, Claude tự duyệt theo A13)
+
+- Icon fg-quaternary, 16 px ở xs, sm; 20 px ở md, lg. Icon có class cỡ riêng thì giữ cỡ đó.
+- Trước đó cỡ sm để icon 20 px vì trang duyệt chỉ có cỡ md. Combobox và Time picker từng tự sửa riêng ở chỗ của mình; nay sửa ở Input group nên Password input, Date input, ô tìm trong block cũng đúng, hai chỗ vá kia bỏ đi. Trang duyệt có thêm ba hàng xs, sm, lg.
+- Icon của component khác đặt bên trong (Badge, Kbd, Checkbox, nút) giữ cỡ, màu của nó; icon có class màu riêng thì giữ màu đó (ui-rules B31).

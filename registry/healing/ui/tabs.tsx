@@ -282,40 +282,48 @@ function TabsSelect({ items, size = "md", className, "aria-label": ariaLabel }: 
   )
 }
 
-// Khung chữ, icon của tab: cao 32, 36, 40; chữ sm (lg: md); icon 16 (lg: 20).
+// Khung chữ của tab: cao 32, 36, 40; chữ sm (lg: md).
 const BOX: Record<TabsSize, string> = {
-  sm: "h-8 px-lg text-sm [&_svg]:size-4",
-  md: "h-9 px-xl text-sm [&_svg]:size-4",
-  lg: "h-10 px-xl text-md [&_svg]:size-5",
+  sm: "h-8 px-lg text-sm",
+  md: "h-9 px-xl text-sm",
+  lg: "h-10 px-xl text-md",
 }
 // line: gạch dưới 2 px, padding trên 4, dưới 8 (sm) hoặc 12 đã gồm cả gạch.
 const LINE_BOX: Record<TabsSize, string> = {
-  sm: "h-8 px-sm pt-xs pb-sm text-sm [&_svg]:size-4",
-  md: "h-9 px-xs pt-xs pb-lg text-sm [&_svg]:size-4",
-  lg: "h-10 px-xs pt-xs pb-lg text-md [&_svg]:size-5",
+  sm: "h-8 px-sm pt-xs pb-sm text-sm",
+  md: "h-9 px-xs pt-xs pb-lg text-sm",
+  lg: "h-10 px-xs pt-xs pb-lg text-md",
 }
 // line dọc: gạch trái 2 px; cao 20, 24, 32.
 const LINE_V_BOX: Record<TabsSize, string> = {
-  sm: "min-h-5 px-lg text-sm [&_svg]:size-4",
-  md: "min-h-6 px-xl py-xxs text-sm [&_svg]:size-4",
-  lg: "min-h-8 px-xl py-xs text-md [&_svg]:size-5",
+  sm: "min-h-5 px-lg text-sm",
+  md: "min-h-6 px-xl py-xxs text-sm",
+  lg: "min-h-8 px-xl py-xs text-md",
+}
+
+// Icon của tab 16 (lg: 20). Icon của component khác nằm trong tab (Badge, Kbd, Avatar) giữ cỡ, màu của nó; icon có class màu riêng giữ màu đó.
+const ICON: Record<TabsSize, string> = {
+  sm: "[&_:where(svg:not(&_[data-slot]:not([data-slot=tabs-trigger-content],[data-slot=spinner],&)_svg))]:size-4",
+  md: "[&_:where(svg:not(&_[data-slot]:not([data-slot=tabs-trigger-content],[data-slot=spinner],&)_svg))]:size-4",
+  lg: "[&_:where(svg:not(&_[data-slot]:not([data-slot=tabs-trigger-content],[data-slot=spinner],&)_svg))]:size-5",
 }
 
 const TRIGGER_BASE =
   "group/tab relative inline-flex shrink-0 cursor-pointer items-center gap-sm whitespace-nowrap font-medium text-quaternary outline-none transition-colors select-none " +
   "data-active:font-semibold data-disabled:cursor-not-allowed data-disabled:opacity-50 " +
-  "[&_svg]:shrink-0 [&_svg]:text-fg-quaternary hover:[&_svg]:text-fg-quaternary-hover"
+  "[&_svg]:shrink-0 [&_:where(svg:not([class*='text-'],&_[data-slot]:not([data-slot=tabs-trigger-content],[data-slot=spinner],&)_svg))]:text-(--tab-icon) " +
+  "[--tab-icon:var(--color-fg-quaternary)] hover:[--tab-icon:var(--color-fg-quaternary-hover)]"
 
-// Chữ, icon của tab đang chọn. Biến thể data-active nằm trong :where nên không cộng độ ưu tiên: luật hover luôn thắng,
+// Chữ, icon (--tab-icon) của tab đang chọn. Biến thể data-active nằm trong :where nên không cộng độ ưu tiên: luật hover luôn thắng,
 // vì vậy màu khi trỏ vào tab đang chọn phải ghi riêng, không thì tab mất màu chọn.
 const ACTIVE_BRAND =
-  "data-active:text-brand-secondary data-active:hover:text-brand-secondary-hover data-active:[&_svg]:text-fg-brand-secondary-hover data-active:hover:[&_svg]:text-fg-brand-secondary-hover"
-const ACTIVE_GRAY = "data-active:text-secondary data-active:[&_svg]:text-fg-quaternary-hover"
+  "data-active:text-brand-secondary data-active:hover:text-brand-secondary-hover data-active:[--tab-icon:var(--color-fg-brand-secondary-hover)] data-active:hover:[--tab-icon:var(--color-fg-brand-secondary-hover)]"
+const ACTIVE_GRAY = "data-active:text-secondary data-active:[--tab-icon:var(--color-fg-quaternary-hover)]"
 
 // Kiểu khung (pill, track): tab là khung bo.
 const PILL: Partial<Record<TabsType, string>> = {
   "pill-brand": cn(
-    "rounded-sm hover:forced-hover hover:bg-brand-primary-alt hover:text-brand-secondary hover:[&_svg]:text-fg-brand-secondary-hover",
+    "rounded-sm hover:forced-hover hover:bg-brand-primary-alt hover:text-brand-secondary hover:[--tab-icon:var(--color-fg-brand-secondary-hover)]",
     "data-active:forced-highlight data-active:bg-brand-primary-alt",
     ACTIVE_BRAND
   ),
@@ -382,9 +390,9 @@ const FILLED_OUTER: Record<TabsOrientation, Record<TabsSize, string>> = {
 }
 // Khung trong của tab dọc: không có lớp đệm chữ 2 px như tab ngang (sm cao 28, đệm 8; md, lg đệm 10).
 const FILLED_V_BOX: Record<TabsSize, string> = {
-  sm: "h-7 px-md text-sm [&_svg]:size-4",
-  md: "h-9 px-lg text-sm [&_svg]:size-4",
-  lg: "h-10 px-lg text-md [&_svg]:size-5",
+  sm: "h-7 px-md text-sm",
+  md: "h-9 px-lg text-sm",
+  lg: "h-10 px-lg text-md",
 }
 
 /** Tab bị khoá không đổi gì khi trỏ (Figma không có trạng thái đó): bỏ mọi class hover, đỡ phải viết luật đè lại từng kiểu. */
@@ -425,6 +433,7 @@ function TabsTrigger({ className, iconOnly, children, ...props }: TabsTriggerPro
   }
   cls = cn(
     TRIGGER_BASE,
+    ICON[size],
     !vertical && !filled && "justify-center",
     cls,
     // Chỉ icon (đặt sau cls để thắng đệm theo cỡ): tab vuông; Figma line chỉ icon rộng 36, đệm 10 hai bên.
@@ -480,7 +489,7 @@ function TabsBadge({ className, ...props }: React.ComponentProps<"span">) {
     <span
       data-slot="tabs-badge"
       className={cn(
-        "inline-flex h-5 shrink-0 items-center text-xs font-medium tabular-nums",
+        "inline-flex h-5 shrink-0 items-center text-xs font-medium tabular-nums [&_svg]:size-3",
         BADGE[box ? "box" : "pill"],
         !box && !gray && BADGE_ACTIVE_BRAND,
         className

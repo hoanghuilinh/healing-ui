@@ -78,6 +78,9 @@ const FONTS = new Proxy(
   { get: () => () => ({ className: "", variable: "", style: {} }) }
 )
 
+/** Gói npm thay bằng bản khác cho tệp đang nạp. tests/variant-classes.spec.ts ghi lại cấu hình cva của từng tệp bằng cách này. */
+export const replaced = new Map<string, (file: string) => unknown>()
+
 export function load(file: string): Record<string, unknown> {
   const known = cache.get(file)
   if (known) return known
@@ -108,6 +111,8 @@ export function load(file: string): Record<string, unknown> {
     // Câu giới thiệu của trang do chính bước này sinh ra (docs-build.ts), lúc này chưa có.
     if (id === "@/lib/page-metadata")
       return { docMetadata: () => ({}), pageMetadata: () => ({}) }
+    const other = replaced.get(id)
+    if (other) return other(file)
     const source = sourceFile(file, id)
     if (source?.endsWith(".json"))
       return JSON.parse(readFileSync(source, "utf8"))

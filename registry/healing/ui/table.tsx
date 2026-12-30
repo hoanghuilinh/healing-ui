@@ -184,7 +184,7 @@ function TableHead({
   const content = (
     <>
       {icon && (
-        <span className="flex shrink-0 text-fg-quaternary [&_svg]:size-4">
+        <span className="flex shrink-0 text-fg-quaternary group-hover/sort:text-fg-quaternary-hover [&_svg]:size-4">
           {icon}
         </span>
       )}
@@ -214,7 +214,7 @@ function TableHead({
           className="group/sort inline-flex cursor-pointer items-center gap-xs rounded-xs align-top outline-none hover:text-tertiary focus-visible:shadow-focus-ring print:contents [th:is(.text-end,.text-right)_&]:flex-row-reverse"
         >
           {content}
-          <SortIcon aria-hidden="true" className="size-4 shrink-0 print:ms-xs print:inline" />
+          <SortIcon aria-hidden="true" className="size-4 shrink-0 text-fg-quaternary group-hover/sort:text-fg-quaternary-hover print:ms-xs print:inline" />
         </button>
       ) : icon ? (
         <span className="inline-flex items-center gap-xs">{content}</span>

@@ -45,10 +45,10 @@ const HEIGHT: Record<NumberInputSize, string> = { xs: "h-8", sm: "h-9", md: "h-1
 const TEXT: Record<NumberInputSize, string> = { xs: "text-sm", sm: "text-sm", md: "text-md", lg: "text-md" }
 const PAD: Record<NumberInputSize, string> = { xs: "px-md", sm: "px-xl", md: "px-xl", lg: "px-xl" }
 
-// Nút − và +: vuông bằng chiều cao, icon 16 (xs, sm), 20 (md, lg), fg-quaternary; hover nền bg-primary_hover.
+// Nút − và +: vuông bằng chiều cao, icon 16 (xs), 20 (sm, md, lg) như Icon button, fg-quaternary; hover nền bg-primary_hover.
 const SIDE_BUTTON: Record<NumberInputSize, string> = {
   xs: "w-8 [&_svg]:size-4",
-  sm: "w-9 [&_svg]:size-4",
+  sm: "w-9 [&_svg]:size-5",
   md: "w-10 [&_svg]:size-5",
   lg: "w-11 [&_svg]:size-5",
 }

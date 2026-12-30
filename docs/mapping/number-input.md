@@ -5,7 +5,7 @@
 ## Đo từ Figma
 
 - Khung như Input: cao 32, 36, 40, 44; bg-primary, viền 1 border-control, shadow-xs, bo 8; hover border-control_hover; focused viền 2 border-brand, focus-ring-shadow-xs; invalid border-error; disabled mờ 50%; read-only nền bg-secondary.
-- horizontal: Icon button tertiary cùng size hai bên (vuông 32 đến 44, icon minus, plus 16 hoặc 20 fg-quaternary); số căn giữa, chữ Text sm (xs, sm) hoặc Text md (md, lg).
+- horizontal: Icon button tertiary cùng size hai bên (vuông 32 đến 44, icon minus, plus 16 ở xs, 20 ở sm, md, lg, fg-quaternary); số căn giữa, chữ Text sm (xs, sm) hoặc Text md (md, lg).
 - vertical: số căn trái, padding như Input; cột mũi tên rộng 28 (lg 30), viền trái border-control, hai nút chia đôi, ngăn bằng viền; icon chevron-up-small, chevron-down-small 12 (lg 14).
 
 ## Ánh xạ

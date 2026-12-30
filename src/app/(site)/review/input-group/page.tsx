@@ -1,6 +1,5 @@
 import CloneIcon from "@healing-icons/react/outline/clone"
 import CreditCardIcon from "@healing-icons/react/outline/credit-card"
-import EyeIcon from "@healing-icons/react/outline/eye"
 import MagnifierIcon from "@healing-icons/react/outline/magnifier"
 
 import {
@@ -9,16 +8,18 @@ import {
   InputGroupButton,
   InputGroupInput,
   InputGroupText,
+  type InputGroupSize,
 } from "@/registry/healing/ui/input-group"
+import { PasswordInput } from "@/registry/healing/ui/password-input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/registry/healing/ui/select"
 
 import spec from "../../../../../scripts/review/input-group.json"
 
 // Hàng mẫu cùng thứ tự với khung tạm trong Figma: cả hai đọc scripts/review/input-group.json.
 // Mỗi type dựng như ví dụ trên trang docs; Figma tắt nhãn; rộng 320 (trailing-button 400).
-function Dropdown({ value, label }: { value: string; label: string }) {
+function Dropdown({ value, label, size }: { value: string; label: string; size: InputGroupSize }) {
   return (
-    <Select items={[{ value, label: value }]} defaultValue={value}>
+    <Select size={size} items={[{ value, label: value }]} defaultValue={value}>
       <SelectTrigger aria-label={label}>
         <SelectValue />
       </SelectTrigger>
@@ -29,28 +30,15 @@ function Dropdown({ value, label }: { value: string; label: string }) {
   )
 }
 
-function Sample({ type, filled }: { type: string; filled: boolean }) {
-  const input = (
-    <InputGroupInput
-      aria-label="Input"
-      placeholder="Placeholder"
-      defaultValue={filled ? "Value" : undefined}
-      type={type === "password" ? "password" : type === "search" ? "search" : "text"}
-    />
-  )
+function Sample({ type, size, filled }: { type: string; size: InputGroupSize; filled: boolean }) {
+  const shared = { "aria-label": "Input", placeholder: "Placeholder", defaultValue: filled ? "Value" : undefined }
+  const input = <InputGroupInput {...shared} type={type === "search" ? "search" : "text"} />
   switch (type) {
     case "password":
-      return (
-        <InputGroup>
-          {input}
-          <InputGroupAddon align="inline-end">
-            <InputGroupButton icon={<EyeIcon />} accessibleLabel="Show password" aria-pressed={false} tooltip={false} />
-          </InputGroupAddon>
-        </InputGroup>
-      )
+      return <PasswordInput size={size} {...shared} />
     case "payment-input":
       return (
-        <InputGroup>
+        <InputGroup size={size}>
           <InputGroupAddon>
             <CreditCardIcon />
           </InputGroupAddon>
@@ -59,25 +47,25 @@ function Sample({ type, filled }: { type: string; filled: boolean }) {
       )
     case "phone-number":
       return (
-        <InputGroup>
+        <InputGroup size={size}>
           <InputGroupAddon>
-            <Dropdown value="VN" label="Country" />
+            <Dropdown value="VN" label="Country" size={size} />
           </InputGroupAddon>
           {input}
         </InputGroup>
       )
     case "leading-dropdown":
       return (
-        <InputGroup>
+        <InputGroup size={size}>
           <InputGroupAddon>
-            <Dropdown value="US" label="Country" />
+            <Dropdown value="US" label="Country" size={size} />
           </InputGroupAddon>
           {input}
         </InputGroup>
       )
     case "leading-text":
       return (
-        <InputGroup>
+        <InputGroup size={size}>
           <InputGroupAddon variant="segment">
             <InputGroupText>https://</InputGroupText>
           </InputGroupAddon>
@@ -86,7 +74,7 @@ function Sample({ type, filled }: { type: string; filled: boolean }) {
       )
     case "trailing-button":
       return (
-        <InputGroup>
+        <InputGroup size={size}>
           {input}
           <InputGroupButton variant="segment" iconLeading={<CloneIcon />}>
             Button
@@ -95,19 +83,19 @@ function Sample({ type, filled }: { type: string; filled: boolean }) {
       )
     case "trailing-dropdown":
       return (
-        <InputGroup>
+        <InputGroup size={size}>
           <InputGroupAddon>
             <InputGroupText>$</InputGroupText>
           </InputGroupAddon>
           {input}
           <InputGroupAddon align="inline-end">
-            <Dropdown value="USD" label="Currency" />
+            <Dropdown value="USD" label="Currency" size={size} />
           </InputGroupAddon>
         </InputGroup>
       )
     default:
       return (
-        <InputGroup>
+        <InputGroup size={size}>
           <InputGroupAddon>
             <MagnifierIcon />
           </InputGroupAddon>
@@ -124,7 +112,7 @@ export default function InputGroupReview() {
         <div key={r.id} id={r.id} data-review-row className="inline-flex w-fit items-center gap-md bg-primary p-xl">
           {r.variants.map((v, i) => (
             <div key={i} className={v.type === "trailing-button" ? "w-100" : "w-80"}>
-              <Sample type={v.type} filled={v.state === "filled"} />
+              <Sample type={v.type} size={v.size as InputGroupSize} filled={v.state === "filled"} />
             </div>
           ))}
         </div>

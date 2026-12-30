@@ -61,3 +61,10 @@ System banner (Alert layout="banner") Stable, Claude tự duyệt theo A13. Tran
 ## Đoạn văn, liên kết trong ô chữ (29/12/2026, Claude tự duyệt theo A13)
 
 - `AlertDescription` nhận vài đoạn văn, danh sách: cách nhau 14 px, bằng cỡ chữ (shadcn 16 px). Thẻ `a` trần trong tiêu đề và mô tả có gạch chân, như shadcn. Quy tắc chung: ui-rules B29.
+
+## Màu icon (30/12/2026, Claude tự duyệt theo A13)
+
+Đọc lại Figma kèm các ô icon đang ẩn, sửa code cho khớp. Bảng chung: ui-rules B31.
+
+- Banner variant light: nút X `fg-tertiary`, trỏ vào `fg-tertiary_hover`.
+- Hai chỗ bên Figma lệch với chính các intent còn lại (icon success kiểu lighter, nút X của information) đã sửa ở Figma (CS-355); code đúng từ trước.

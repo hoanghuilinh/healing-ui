@@ -453,7 +453,9 @@ const MENU_BUTTON = cn(
   "hover:text-secondary-hover focus-visible:relative focus-visible:z-10 focus-visible:shadow-focus-ring",
   "disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50",
   "data-active:font-semibold data-active:text-primary data-active:hover:text-primary data-active:forced-highlight",
-  "[&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-fg-quaternary hover:[&>svg]:text-fg-quaternary-hover data-active:[&>svg]:text-fg-secondary data-active:hover:[&>svg]:text-fg-secondary",
+  "[&>svg]:size-5 [&>svg]:shrink-0 [&>:where(svg:not([class*='text-']))]:text-fg-quaternary",
+  // Chỉ icon đầu dòng đổi màu khi trỏ vào, khi là trang đang xem; mũi tên cuối dòng giữ nguyên (Figma). Icon có class màu riêng giữ màu đó.
+  "hover:[&>svg:first-child:not([class*='text-'])]:text-fg-quaternary-hover data-active:[&>svg:first-child:not([class*='text-'])]:text-fg-secondary data-active:hover:[&>svg:first-child:not([class*='text-'])]:text-fg-secondary",
   // Nhãn (span của người dùng hoặc chữ trần) co lại có dấu ba chấm, kể cả khi còn huy hiệu, mũi tên đứng sau.
   "[&>span:not([data-slot])]:truncate",
   // Mũi tên cách huy hiệu 12 (Figma Content gap).
@@ -530,13 +532,14 @@ function collectText(node: React.ReactNode): string {
 const RAIL_BUTTON = cn(
   "group/rail-button flex min-w-0 flex-col items-center gap-xs text-xs font-medium text-secondary outline-none transition-colors",
   "disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50",
-  "data-active:font-semibold data-active:text-primary [&_svg]:shrink-0 [&_svg]:text-fg-quaternary"
+  "data-active:font-semibold data-active:text-primary",
+  "[&_svg]:shrink-0 [&_:where(svg:not([class*='text-'],&_[data-slot]:not([data-slot=sidebar-rail-icon],[data-slot=spinner],&)_svg))]:text-fg-quaternary"
 )
 const RAIL_VARIANT = {
   /** Figma style full-active: cả ô đổi nền, icon 20. */
-  full: "w-full rounded-md p-md hover:bg-primary-hover focus-visible:shadow-focus-ring data-active:bg-tertiary data-active:hover:bg-tertiary data-active:forced-highlight [&_svg]:size-5",
+  full: "w-full rounded-md p-md hover:bg-primary-hover focus-visible:shadow-focus-ring data-active:bg-tertiary data-active:hover:bg-tertiary data-active:forced-highlight [&_:where(svg:not(&_[data-slot]:not([data-slot=sidebar-rail-icon],[data-slot=spinner],&)_svg))]:size-5",
   /** Figma style icon-active: chỉ khung icon 40 nổi lên (RAISED), icon 24; hợp thanh nền xám. */
-  icon: "w-full [&_svg]:size-6",
+  icon: "w-full [&_:where(svg:not(&_[data-slot]:not([data-slot=sidebar-rail-icon],[data-slot=spinner],&)_svg))]:size-6",
 } as const
 
 type SidebarRailButtonProps = useRender.ComponentProps<"button"> & {

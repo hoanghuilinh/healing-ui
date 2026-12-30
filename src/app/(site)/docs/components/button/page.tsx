@@ -42,7 +42,7 @@ const PROPS = [
     "default",
   ],
   ["size", "2xs · xs · sm · md · lg · xl", "md (Figma 2xs)"],
-  ["iconLeading, iconTrailing", "ReactNode: truyền icon là hiện", "không có"],
+  ["iconLeading, iconTrailing", "ReactNode: truyền icon là hiện; màu theo hierarchy, muốn màu khác thì đặt class màu ngay trên icon", "không có"],
   ["loading", "boolean: spinner, chặn bấm, vẫn giữ focus", "false"],
   ["loadingLabel", "string: chữ khi loading, cũng là tên đọc", '"Loading..."'],
   ["showLoadingText", "boolean: false thì chỉ còn spinner", "true"],
@@ -265,7 +265,7 @@ export default function ButtonPage() {
             <Section level={3}
               id="link"
               title="Link có hình nút"
-              note="Truyền render là thẻ có href (a, Link của Next): Button thành link thật, đúng vai trò, bấm giữa mở tab mới, icon giữ nguyên chỗ. Trong trang server cần gắn thẳng lên thẻ a thì dùng buttonVariants."
+              note="Truyền render là thẻ có href (a, Link của Next): Button thành link thật, đúng vai trò, bấm giữa mở tab mới, icon giữ nguyên chỗ. Trong trang server cần gắn thẳng lên thẻ a thì dùng buttonVariants, icon trong đó có data-slot button-icon để nhận màu như trong Button."
             >
               <div className="flex flex-wrap items-center gap-md">
                 <Button
@@ -277,6 +277,7 @@ export default function ButtonPage() {
                 </Button>
                 <a href="#size" className={buttonVariants({ hierarchy: "tertiary" })}>
                   <span className="px-xxs">Xem các size</span>
+                  <ArrowRightIcon data-slot="button-icon" aria-hidden className="rtl:-scale-x-100" />
                 </a>
               </div>
             </Section>

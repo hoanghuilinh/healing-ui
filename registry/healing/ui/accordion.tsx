@@ -16,11 +16,11 @@ type AccordionSize = "sm" | "md" | "lg"
 
 const Ctx = React.createContext<{ type: AccordionType; size: AccordionSize }>({ type: "divider", size: "sm" })
 
-/** Đo từ Figma: padding dọc 8, 12, 16; ngang card, filled 16, 16, 20; khoảng cách 8, 8, 12; icon 16, 20, 24. */
+/** Đo từ Figma: padding dọc 8, 12, 16; ngang card, filled 16, 16, 20; khoảng cách 8, 8, 12; icon 16, 20, 24 (icon trong Badge, Kbd giữ cỡ của nó). */
 const SIZE: Record<AccordionSize, { item: string; x: string; radius: string; gap: string; title: string; content: string; icon: string; indent: string }> = {
-  sm: { item: "py-md", x: "px-2xl", radius: "rounded-xl", gap: "gap-md", title: "text-sm", content: "text-sm", icon: "[&_svg]:size-4", indent: "pe-6 group-has-[[data-has-icon]]/accordion-item:ps-6" },
-  md: { item: "py-xl", x: "px-2xl", radius: "rounded-xl", gap: "gap-md", title: "text-md", content: "text-md", icon: "[&_svg]:size-5", indent: "pe-7 group-has-[[data-has-icon]]/accordion-item:ps-7" },
-  lg: { item: "py-2xl", x: "px-3xl", radius: "rounded-2xl", gap: "gap-xl", title: "text-lg", content: "text-lg", icon: "[&_svg]:size-6", indent: "pe-9 group-has-[[data-has-icon]]/accordion-item:ps-9" },
+  sm: { item: "py-md", x: "px-2xl", radius: "rounded-xl", gap: "gap-md", title: "text-sm", content: "text-sm", icon: "[&_:where(svg:not(&_[data-slot]:not([data-slot=accordion-chevron],[data-slot=spinner],&)_svg))]:size-4", indent: "pe-6 group-has-[[data-has-icon]]/accordion-item:ps-6" },
+  md: { item: "py-xl", x: "px-2xl", radius: "rounded-xl", gap: "gap-md", title: "text-md", content: "text-md", icon: "[&_:where(svg:not(&_[data-slot]:not([data-slot=accordion-chevron],[data-slot=spinner],&)_svg))]:size-5", indent: "pe-7 group-has-[[data-has-icon]]/accordion-item:ps-7" },
+  lg: { item: "py-2xl", x: "px-3xl", radius: "rounded-2xl", gap: "gap-xl", title: "text-lg", content: "text-lg", icon: "[&_:where(svg:not(&_[data-slot]:not([data-slot=accordion-chevron],[data-slot=spinner],&)_svg))]:size-6", indent: "pe-9 group-has-[[data-has-icon]]/accordion-item:ps-9" },
 }
 
 type AccordionProps = Omit<React.ComponentProps<typeof AccordionPrimitive.Root>, "className"> & {
@@ -93,7 +93,8 @@ function AccordionTrigger({ className, icon, headingLevel = 3, children, ...prop
           s.gap,
           s.title,
           s.icon,
-          "[&_svg]:shrink-0 [&_svg]:text-fg-quaternary hover:[&>[data-slot=accordion-chevron]]:text-fg-quaternary-hover",
+          // Rê chuột thì chỉ mũi tên đậm lên (Figma). Icon có class màu riêng, icon của component khác giữ màu của nó.
+          "[&_svg]:shrink-0 [&_:where(svg:not([class*='text-'],&_[data-slot]:not([data-slot=spinner],&)_svg))]:text-fg-quaternary hover:[&>[data-slot=accordion-chevron]]:text-fg-quaternary-hover",
           // Khoá riêng nút này (không khoá cả mục): mờ ở đây. Cả mục khoá thì mục đã mờ, nút không mờ thêm.
           "data-disabled:opacity-50 data-disabled:hover-off",
           // divider: vòng focus quanh hàng tiêu đề; card, filled: quanh cả thẻ (ở AccordionItem).

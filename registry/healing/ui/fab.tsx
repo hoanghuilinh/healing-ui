@@ -23,18 +23,18 @@ const fabVariants = cva(
   {
     variants: {
       size: {
-        sm: "h-10 gap-md rounded-(--button-radius-xl) text-sm [&_svg]:size-6",
-        md: "h-14 gap-xl rounded-(--button-radius-2xl) text-md [&_svg]:size-6",
-        lg: "h-24 gap-2xl rounded-(--fab-radius) text-display-xs [&_svg]:size-9",
+        sm: "h-10 gap-md rounded-(--button-radius-xl) text-sm [&_:where(svg:not(&_[data-slot]:not([data-slot=spinner],&)_svg))]:size-6",
+        md: "h-14 gap-xl rounded-(--button-radius-2xl) text-md [&_:where(svg:not(&_[data-slot]:not([data-slot=spinner],&)_svg))]:size-6",
+        lg: "h-24 gap-2xl rounded-(--fab-radius) text-display-xs [&_:where(svg:not(&_[data-slot]:not([data-slot=spinner],&)_svg))]:size-9",
       },
       kind: {
         brand: [
-          "bg-brand-solid text-on-brand-solid hover:bg-brand-solid-hover forced-action [&_svg]:text-fg-on-brand-solid",
+          "bg-brand-solid text-on-brand-solid hover:bg-brand-solid-hover forced-action",
           "before:bg-(image:--gradient-skeuomorphic-border) before:p-xxs",
           RIM_GRADIENT,
         ],
         secondary:
-          "bg-brand-primary text-brand-secondary before:border before:border-brand-subtle hover:bg-primary-hover [&_svg]:text-fg-brand-primary",
+          "bg-brand-primary text-brand-secondary before:border before:border-brand-subtle hover:bg-primary-hover [&_:where(svg:not([class*='text-'],&_[data-slot]:not([data-slot=spinner],&)_svg))]:text-fg-brand-primary",
       },
       extended: {
         false: "",

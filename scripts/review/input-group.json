@@ -117,6 +117,180 @@
      "state": "filled"
     }
    ]
+  },
+  {
+   "id": "xs",
+   "label": "8 type, xs",
+   "note": "Icon 16 px. Cỡ của ô, chữ, icon, nút đều theo size của khung.",
+   "props": {
+    "showLabel": false
+   },
+   "variants": [
+    {
+     "size": "xs",
+     "type": "password",
+     "invalid": "false",
+     "state": "placeholder"
+    },
+    {
+     "size": "xs",
+     "type": "payment-input",
+     "invalid": "false",
+     "state": "placeholder"
+    },
+    {
+     "size": "xs",
+     "type": "phone-number",
+     "invalid": "false",
+     "state": "placeholder"
+    },
+    {
+     "size": "xs",
+     "type": "leading-dropdown",
+     "invalid": "false",
+     "state": "placeholder"
+    },
+    {
+     "size": "xs",
+     "type": "leading-text",
+     "invalid": "false",
+     "state": "placeholder"
+    },
+    {
+     "size": "xs",
+     "type": "trailing-button",
+     "invalid": "false",
+     "state": "placeholder"
+    },
+    {
+     "size": "xs",
+     "type": "trailing-dropdown",
+     "invalid": "false",
+     "state": "placeholder"
+    },
+    {
+     "size": "xs",
+     "type": "search",
+     "invalid": "false",
+     "state": "placeholder"
+    }
+   ]
+  },
+  {
+   "id": "sm",
+   "label": "8 type, sm",
+   "note": "Icon 16 px. Cỡ của ô, chữ, icon, nút đều theo size của khung.",
+   "props": {
+    "showLabel": false
+   },
+   "variants": [
+    {
+     "size": "sm",
+     "type": "password",
+     "invalid": "false",
+     "state": "placeholder"
+    },
+    {
+     "size": "sm",
+     "type": "payment-input",
+     "invalid": "false",
+     "state": "placeholder"
+    },
+    {
+     "size": "sm",
+     "type": "phone-number",
+     "invalid": "false",
+     "state": "placeholder"
+    },
+    {
+     "size": "sm",
+     "type": "leading-dropdown",
+     "invalid": "false",
+     "state": "placeholder"
+    },
+    {
+     "size": "sm",
+     "type": "leading-text",
+     "invalid": "false",
+     "state": "placeholder"
+    },
+    {
+     "size": "sm",
+     "type": "trailing-button",
+     "invalid": "false",
+     "state": "placeholder"
+    },
+    {
+     "size": "sm",
+     "type": "trailing-dropdown",
+     "invalid": "false",
+     "state": "placeholder"
+    },
+    {
+     "size": "sm",
+     "type": "search",
+     "invalid": "false",
+     "state": "placeholder"
+    }
+   ]
+  },
+  {
+   "id": "lg",
+   "label": "8 type, lg",
+   "note": "Icon 20 px. Cỡ của ô, chữ, icon, nút đều theo size của khung.",
+   "props": {
+    "showLabel": false
+   },
+   "variants": [
+    {
+     "size": "lg",
+     "type": "password",
+     "invalid": "false",
+     "state": "placeholder"
+    },
+    {
+     "size": "lg",
+     "type": "payment-input",
+     "invalid": "false",
+     "state": "placeholder"
+    },
+    {
+     "size": "lg",
+     "type": "phone-number",
+     "invalid": "false",
+     "state": "placeholder"
+    },
+    {
+     "size": "lg",
+     "type": "leading-dropdown",
+     "invalid": "false",
+     "state": "placeholder"
+    },
+    {
+     "size": "lg",
+     "type": "leading-text",
+     "invalid": "false",
+     "state": "placeholder"
+    },
+    {
+     "size": "lg",
+     "type": "trailing-button",
+     "invalid": "false",
+     "state": "placeholder"
+    },
+    {
+     "size": "lg",
+     "type": "trailing-dropdown",
+     "invalid": "false",
+     "state": "placeholder"
+    },
+    {
+     "size": "lg",
+     "type": "search",
+     "invalid": "false",
+     "state": "placeholder"
+    }
+   ]
   }
  ],
  "questions": []

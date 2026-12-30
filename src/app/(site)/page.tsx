@@ -162,7 +162,8 @@ export default function HomePage() {
         aria-labelledby="hero"
         className="flex flex-col items-center gap-4xl"
       >
-        <div className="flex flex-col items-center gap-xl text-center">
+        {/* w-full: tên tin dài hơn màn hình thì kết thúc bằng "…", không đẩy cả cột ra ngoài. */}
+        <div className="flex w-full flex-col items-center gap-xl text-center">
           <BadgeGroup href="/docs/changelog" label="Mới" color="brand">
             {news.title}
           </BadgeGroup>
@@ -184,7 +185,11 @@ export default function HomePage() {
             className={buttonVariants({ size: "xl" })}
           >
             <span className="px-xxs">Bắt đầu</span>
-            <ArrowRightIcon aria-hidden className="rtl:-scale-x-100" />
+            <ArrowRightIcon
+              data-slot="button-icon"
+              aria-hidden
+              className="rtl:-scale-x-100"
+            />
           </Link>
           <Link
             href="/docs/components"

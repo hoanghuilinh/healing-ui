@@ -40,3 +40,9 @@ Card có bảng bên trong thì rộng theo bảng trên giấy, nếu không c�
 ## Đoạn văn, liên kết trong ô chữ (29/12/2026, Claude tự duyệt theo A13)
 
 - `CardDescription` là `div` (trước là `p`), như shadcn: chứa được đoạn văn, danh sách. Các đoạn cách nhau một cỡ chữ, thẻ `a` trần có gạch chân. Kiểu TypeScript không đổi với nơi dùng. Quy tắc chung: ui-rules B29.
+
+## Màu icon (30/12/2026, Claude tự duyệt theo A13)
+
+- Thẻ brand: chỉ nút `hierarchy="tertiary"` trong `CardAction`, `CardCornerAction` đổi sang icon trắng (nền khi rê, focus `bg-overlay-ghost_hover`, vòng focus đảo màu). Trước đó mọi icon trong thẻ thành trắng: dấu của Badge nền trắng, icon của nút phụ không nhìn thấy, nút ⋮ rê vào thì icon trắng trên nền xám nhạt.
+- Footer của thẻ brand theo Figma: nút phụ `hierarchy="overlay"`, nút chính `hierarchy="secondary"`. Nút khác tự đặt trên nền brand: `overlay-ghost`.
+- Nhận ra nút bằng `data-hierarchy` ở Button, Icon button (thuộc tính mới, thêm không phá).

@@ -118,7 +118,7 @@ export default function SelectPage() {
           <Section level={3} id="basic" title="Cơ bản" note="Đặt trong Field để có nhãn, gợi ý. items cho SelectValue hiện nhãn của giá trị.">
             <BasicExample />
           </Section>
-          <Section level={3} id="sizes" title="Cỡ" note="size ở Select: ô cao 32, 36, 40, 44 như Input; menu lùi 4 (xs, sm) hoặc 6 (md, lg), bo 10 hoặc 12.">
+          <Section level={3} id="sizes" title="Cỡ" note="size ở Select: ô cao 32, 36, 40, 44 như Input; icon trong ô và trong menu 16 px ở xs, sm, 20 px ở md, lg; menu lùi 4 (xs, sm) hoặc 6 (md, lg), bo 10 hoặc 12.">
             <SizesExample />
           </Section>
           <Section level={3} id="description" title="Icon và chữ phụ" note="Figma type icon-leading, showDescription: icon đặt trước chữ trong SelectItem, description là chữ phụ; SelectValue nhận hàm để hiện giống vậy trong ô.">

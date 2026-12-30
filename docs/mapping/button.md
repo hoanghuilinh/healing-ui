@@ -64,8 +64,11 @@ Biến `Button/padding-*`, `Button/radius-*` nằm ở 4.1 Spacing, 4.2 Radius (
 
 - Viền gradient (nền đậm): CSS không có `border` gradient bo góc, nên dùng lớp giả `::before` có `background: var(--gradient-skeuomorphic-border)` và `mask` để chỉ chừa viền 2 px (control dưới 24 px: 1 px). Chiều cao không đổi vì viền nằm trong (INSIDE).
 - Icon trên nền đậm (primary, primary-neutral, primary + danger) mờ 0,6, hover và active 0,7, ở mọi state (đọc lại 11/12/2026; FB-22 hiểu nhầm là riêng disabled). disabled: cả nút `opacity: 0.5`. Hai ngoại lệ B2 đã ghi vào `ui-rules.md`.
+- Thẻ có `data-hierarchy`, `data-size` (30/12/2026), như `data-variant`, `data-size` của shadcn: để component khác, CSS của dự án và bài thử nhận ra kiểu nút.
+- Icon trên nền nhạt có màu riêng (30/12/2026), nhạt hơn chữ một bậc, hover và active đậm lên: secondary, secondary-subtle, tertiary, elevated, glass `fg-quaternary` → `fg-quaternary_hover`; secondary-brand, tertiary-brand `fg-brand-secondary` → `_hover`; danger trên nền nhạt `fg-error-secondary` → `fg-error-primary`. overlay theo màu chữ. Icon tự mang class màu thì giữ màu của nó. Bảng này nằm ở `button-variants.tsx`, Icon button dùng chung (chỉ khác glass).
+- `buttonVariants(…)` trả về class đã gộp bằng `cn`: gắn thẳng lên thẻ `a` thì `tone="danger"` vẫn đè đúng màu của hierarchy. Trước đó phải tự gọi `cn`, không thì nút đỏ ra màu xám.
 - Viền: mọi viền vẽ bằng `::before` nằm trong nút (như stroke INSIDE), nên viền 1 px không làm nút rộng thêm 2 px.
-- loading: spinner thay cả hai icon, chữ là `loadingLabel`, nút rõ 100% (không mờ như disabled). Spinner dùng `Loader6Icon` (cung 1/4) của [HL] Icons xoay bằng `motion-safe:animate-spin`; Figma Button loading icon (8993:429278) có thêm vòng nền mờ mà bộ icon chưa có.
+- loading: spinner thay cả hai icon, theo màu chữ chứ không theo màu icon, chữ là `loadingLabel`, nút rõ 100% (không mờ như disabled). Spinner dùng `Loader6Icon` (cung 1/4) của [HL] Icons xoay bằng `motion-safe:animate-spin`; Figma Button loading icon (8993:429278) có thêm vòng nền mờ mà bộ icon chưa có.
 
 ## Bàn phím, a11y (APG Button)
 
@@ -87,4 +90,10 @@ Biến `Button/padding-*`, `Button/radius-*` nằm ở 4.1 Spacing, 4.2 Radius (
 
 Tactile button (Button hierarchy tactile) Stable, Claude tự duyệt theo A13. Trang so 6 hàng: https://claude.ai/artifact/4JqgciMt7wwGyfvVXo81Nh
 - Sửa: icon mờ 60% như Figma.
+
+## Màu icon (30/12/2026, Claude tự duyệt theo A13)
+
+Trước đó code để icon theo màu chữ, và ghi chú của Icon button nói Figma cũng vậy. Sai: trong Figma hai ô icon gắn biến màu riêng theo hierarchy, nhưng mặc định ẩn nên lần đọc cũ không thấy (công cụ bỏ qua phần bên trong instance đang ẩn). Đọc lại với `figma.skipInvisibleInstanceChildren = false`. Trang so sánh: `/review/button`, 9 hàng.
+
+- Figma còn sót `fg-quaternary` ở tertiary-brand và ở secondary-subtle danger, trong khi Icon button của chính Figma là `fg-brand-secondary` và `fg-error-secondary`. Code theo Icon button; Figma sửa ở CS-355 (FB-217).
 - Giữ: quầng sáng hover mép sáng hơn Figma vì Figma pha gradient tới màu tối trong suốt không nhân alpha; hình và cỡ quầng khớp.

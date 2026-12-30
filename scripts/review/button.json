@@ -1,0 +1,481 @@
+{
+ "component": "Button",
+ "figmaSet": "3287:427074",
+ "hoverSelector": "[data-slot=button]",
+ "rows": [
+  {
+   "id": "hierarchy",
+   "label": "9 hierarchy trên nền sáng, md, default",
+   "note": "Icon có màu fg-* riêng: xám fg-quaternary, brand fg-brand-secondary; nền đậm thì theo chữ và mờ 0,6. Figma để fg-quaternary ở tertiary-brand (sót, Icon button của chính Figma là fg-brand-secondary).",
+   "props": {
+    "showIconLeading": true,
+    "showIconTrailing": true
+   },
+   "variants": [
+    {
+     "size": "md",
+     "hierarchy": "primary",
+     "state": "default",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "primary-neutral",
+     "state": "default",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "secondary",
+     "state": "default",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "secondary-brand",
+     "state": "default",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "secondary-subtle",
+     "state": "default",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "tertiary",
+     "state": "default",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "tertiary-brand",
+     "state": "default",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "elevated",
+     "state": "default",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "glass",
+     "state": "default",
+     "tone": "default"
+    }
+   ]
+  },
+  {
+   "id": "hover",
+   "label": "Hover",
+   "note": "Icon đậm lên một bậc cùng chữ.",
+   "hover": true,
+   "props": {
+    "showIconLeading": true,
+    "showIconTrailing": true
+   },
+   "variants": [
+    {
+     "size": "md",
+     "hierarchy": "primary",
+     "state": "hover",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "primary-neutral",
+     "state": "hover",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "secondary",
+     "state": "hover",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "secondary-brand",
+     "state": "hover",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "secondary-subtle",
+     "state": "hover",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "tertiary",
+     "state": "hover",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "tertiary-brand",
+     "state": "hover",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "elevated",
+     "state": "hover",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "glass",
+     "state": "hover",
+     "tone": "default"
+    }
+   ]
+  },
+  {
+   "id": "focused",
+   "label": "Focused",
+   "note": "Icon như default.",
+   "focus": true,
+   "props": {
+    "showIconLeading": true,
+    "showIconTrailing": true
+   },
+   "variants": [
+    {
+     "size": "md",
+     "hierarchy": "primary",
+     "state": "focused",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "primary-neutral",
+     "state": "focused",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "secondary",
+     "state": "focused",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "secondary-brand",
+     "state": "focused",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "secondary-subtle",
+     "state": "focused",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "tertiary",
+     "state": "focused",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "tertiary-brand",
+     "state": "focused",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "elevated",
+     "state": "focused",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "glass",
+     "state": "focused",
+     "tone": "default"
+    }
+   ]
+  },
+  {
+   "id": "disabled",
+   "label": "Disabled",
+   "note": "Cả nút mờ 50%, icon như default.",
+   "props": {
+    "showIconLeading": true,
+    "showIconTrailing": true
+   },
+   "variants": [
+    {
+     "size": "md",
+     "hierarchy": "primary",
+     "state": "disabled",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "primary-neutral",
+     "state": "disabled",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "secondary",
+     "state": "disabled",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "secondary-brand",
+     "state": "disabled",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "secondary-subtle",
+     "state": "disabled",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "tertiary",
+     "state": "disabled",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "tertiary-brand",
+     "state": "disabled",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "elevated",
+     "state": "disabled",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "glass",
+     "state": "disabled",
+     "tone": "default"
+    }
+   ]
+  },
+  {
+   "id": "loading",
+   "label": "Loading",
+   "note": "Vòng quay theo màu chữ, thay cả hai icon.",
+   "props": {
+    "showIconLeading": true,
+    "showIconTrailing": true
+   },
+   "variants": [
+    {
+     "size": "md",
+     "hierarchy": "primary",
+     "state": "loading",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "primary-neutral",
+     "state": "loading",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "secondary",
+     "state": "loading",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "secondary-brand",
+     "state": "loading",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "secondary-subtle",
+     "state": "loading",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "tertiary",
+     "state": "loading",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "tertiary-brand",
+     "state": "loading",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "elevated",
+     "state": "loading",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "glass",
+     "state": "loading",
+     "tone": "default"
+    }
+   ]
+  },
+  {
+   "id": "danger",
+   "label": "tone danger, default",
+   "note": "fg-error-secondary; nền đậm theo chữ, mờ 0,6. Figma để fg-quaternary ở secondary-subtle (sót).",
+   "props": {
+    "showIconLeading": true,
+    "showIconTrailing": true
+   },
+   "variants": [
+    {
+     "size": "md",
+     "hierarchy": "primary",
+     "state": "default",
+     "tone": "danger"
+    },
+    {
+     "size": "md",
+     "hierarchy": "secondary",
+     "state": "default",
+     "tone": "danger"
+    },
+    {
+     "size": "md",
+     "hierarchy": "secondary-subtle",
+     "state": "default",
+     "tone": "danger"
+    },
+    {
+     "size": "md",
+     "hierarchy": "tertiary",
+     "state": "default",
+     "tone": "danger"
+    }
+   ]
+  },
+  {
+   "id": "danger-hover",
+   "label": "tone danger, hover",
+   "note": "fg-error-primary.",
+   "hover": true,
+   "props": {
+    "showIconLeading": true,
+    "showIconTrailing": true
+   },
+   "variants": [
+    {
+     "size": "md",
+     "hierarchy": "primary",
+     "state": "hover",
+     "tone": "danger"
+    },
+    {
+     "size": "md",
+     "hierarchy": "secondary",
+     "state": "hover",
+     "tone": "danger"
+    },
+    {
+     "size": "md",
+     "hierarchy": "secondary-subtle",
+     "state": "hover",
+     "tone": "danger"
+    },
+    {
+     "size": "md",
+     "hierarchy": "tertiary",
+     "state": "hover",
+     "tone": "danger"
+    }
+   ]
+  },
+  {
+   "id": "size",
+   "label": "6 size, secondary",
+   "note": "Icon 16 px (2xs, xs), 20 px (sm trở lên).",
+   "props": {
+    "showIconLeading": true,
+    "showIconTrailing": true
+   },
+   "variants": [
+    {
+     "size": "2xs",
+     "hierarchy": "secondary",
+     "state": "default",
+     "tone": "default"
+    },
+    {
+     "size": "xs",
+     "hierarchy": "secondary",
+     "state": "default",
+     "tone": "default"
+    },
+    {
+     "size": "sm",
+     "hierarchy": "secondary",
+     "state": "default",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "secondary",
+     "state": "default",
+     "tone": "default"
+    },
+    {
+     "size": "lg",
+     "hierarchy": "secondary",
+     "state": "default",
+     "tone": "default"
+    },
+    {
+     "size": "xl",
+     "hierarchy": "secondary",
+     "state": "default",
+     "tone": "default"
+    }
+   ]
+  },
+  {
+   "id": "overlay",
+   "label": "Trên ảnh hoặc nền tối",
+   "note": "overlay, overlay-ghost: icon trắng; overlay-light: icon đen, như chữ.",
+   "props": {
+    "showIconLeading": true,
+    "showIconTrailing": true
+   },
+   "variants": [
+    {
+     "size": "md",
+     "hierarchy": "overlay",
+     "state": "default",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "overlay-ghost",
+     "state": "default",
+     "tone": "default"
+    },
+    {
+     "size": "md",
+     "hierarchy": "overlay-light",
+     "state": "default",
+     "tone": "default"
+    }
+   ]
+  }
+ ]
+}

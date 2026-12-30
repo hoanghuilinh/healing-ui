@@ -94,16 +94,15 @@ const selectTriggerVariants = cva(
     "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:hover-off",
     "data-readonly:cursor-default data-readonly:bg-secondary data-readonly:shadow-none data-readonly:hover-off",
     "data-readonly:focus-visible:shadow-focus-ring",
-    // Phần đứng trước giá trị (icon 20, chấm, avatar): icon không đặt size thì 20 px.
-    "[&_[data-slot=select-value]_svg:not([class*='size-'])]:size-5",
   ],
   {
     variants: {
+      // Icon đứng trước giá trị: 16 (xs, sm), 20 (md, lg) như Input. Icon có class cỡ riêng, icon của component khác (Avatar, Badge) giữ cỡ của nó.
       size: {
-        xs: "h-(--control-height-xs) pe-md ps-md text-sm",
-        sm: "h-(--control-height-sm) pe-lg ps-xl text-sm",
-        md: "h-(--control-height-md) pe-xl ps-xl text-md",
-        lg: "h-(--control-height-lg) pe-xl ps-xl text-md",
+        xs: "h-(--control-height-xs) pe-md ps-md text-sm [&_:where([data-slot=select-value]_svg:not([class*='size-'],[data-slot=select-value]_[data-slot]_svg))]:size-4",
+        sm: "h-(--control-height-sm) pe-lg ps-xl text-sm [&_:where([data-slot=select-value]_svg:not([class*='size-'],[data-slot=select-value]_[data-slot]_svg))]:size-4",
+        md: "h-(--control-height-md) pe-xl ps-xl text-md [&_:where([data-slot=select-value]_svg:not([class*='size-'],[data-slot=select-value]_[data-slot]_svg))]:size-5",
+        lg: "h-(--control-height-lg) pe-xl ps-xl text-md [&_:where([data-slot=select-value]_svg:not([class*='size-'],[data-slot=select-value]_[data-slot]_svg))]:size-5",
       },
     },
     defaultVariants: { size: "md" },
@@ -118,13 +117,14 @@ const INLINE_BASE = [
   "focus-visible:bg-primary focus-visible:shadow-focus-ring",
   "hover:[&_[data-slot=select-icon]]:text-fg-quaternary-hover data-popup-open:[&_[data-slot=select-icon]]:rotate-180",
   "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:hover-off data-disabled:[&_[data-slot=select-value]]:text-placeholder",
-  "[&_[data-slot=select-value]]:flex-none [&_[data-slot=select-value]_svg]:text-fg-quaternary [&>svg]:shrink-0 [&>svg]:text-fg-quaternary",
+  "[&_[data-slot=select-value]]:flex-none [&>svg]:shrink-0 [&_:where([data-slot=select-value]_svg:not([class*='text-'],[data-slot=select-value]_[data-slot]_svg))]:text-(--select-icon) [&>:where(svg:not([class*='text-']))]:text-(--select-icon)",
+  "[--select-icon:var(--color-fg-quaternary)] hover:[--select-icon:var(--color-fg-quaternary-hover)]",
 ]
 const INLINE_SIZE: Record<SelectSize, string> = {
-  xs: "h-5 text-sm [&>svg]:me-xxs [&>svg:not([class*='size-'])]:size-4 [&_[data-slot=select-value]]:gap-xs [&_[data-slot=select-value]_svg:not([class*='size-'])]:size-4",
-  sm: "h-5 text-sm [&>svg]:me-xxs [&>svg:not([class*='size-'])]:size-4 [&_[data-slot=select-value]]:gap-xs [&_[data-slot=select-value]_svg:not([class*='size-'])]:size-4",
-  md: "h-6 text-md [&>svg]:me-xs [&>svg:not([class*='size-'])]:size-5 [&_[data-slot=select-value]]:gap-sm [&_[data-slot=select-value]_svg:not([class*='size-'])]:size-5",
-  lg: "h-6 text-md [&>svg]:me-xs [&>svg:not([class*='size-'])]:size-5 [&_[data-slot=select-value]]:gap-sm [&_[data-slot=select-value]_svg:not([class*='size-'])]:size-5",
+  xs: "h-5 text-sm [&>svg]:me-xxs [&>svg:not([class*='size-'])]:size-4 [&_[data-slot=select-value]]:gap-xs [&_:where([data-slot=select-value]_svg:not([class*='size-'],[data-slot=select-value]_[data-slot]_svg))]:size-4",
+  sm: "h-5 text-sm [&>svg]:me-xxs [&>svg:not([class*='size-'])]:size-4 [&_[data-slot=select-value]]:gap-xs [&_:where([data-slot=select-value]_svg:not([class*='size-'],[data-slot=select-value]_[data-slot]_svg))]:size-4",
+  md: "h-6 text-md [&>svg]:me-xs [&>svg:not([class*='size-'])]:size-5 [&_[data-slot=select-value]]:gap-sm [&_:where([data-slot=select-value]_svg:not([class*='size-'],[data-slot=select-value]_[data-slot]_svg))]:size-5",
+  lg: "h-6 text-md [&>svg]:me-xs [&>svg:not([class*='size-'])]:size-5 [&_[data-slot=select-value]]:gap-sm [&_:where([data-slot=select-value]_svg:not([class*='size-'],[data-slot=select-value]_[data-slot]_svg))]:size-5",
 }
 
 // Figma Compact select (14485:92143): ô thu gọn chỉ icon, cờ hoặc chữ ngắn; chữ Text sm, icon và chevron 20.
@@ -140,8 +140,9 @@ const COMPACT_BASE = [
   "data-invalid:inset-ring-(--color-border-error) aria-invalid:inset-ring-(--color-border-error)",
   "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:hover-off data-disabled:hover:bg-primary",
   "hover:[&_[data-slot=select-icon]]:text-fg-quaternary-hover [&_[data-slot=select-icon]_svg]:size-5",
-  "[&_[data-slot=select-value]]:flex-none [&_[data-slot=select-value]_svg:not([class*='size-'])]:size-5",
-  "[&>svg]:shrink-0 [&>svg]:text-fg-quaternary [&>svg:not([class*='size-'])]:size-5 not-data-placeholder:[&>svg]:text-fg-primary",
+  "[&_[data-slot=select-value]]:flex-none [&_:where([data-slot=select-value]_svg:not([class*='size-'],[data-slot=select-value]_[data-slot]_svg))]:size-5",
+  "[&>svg]:shrink-0 [&>svg:not([class*='size-'])]:size-5 [&>:where(svg:not([class*='text-']))]:text-(--select-icon)",
+  "[--select-icon:var(--color-fg-quaternary)] data-placeholder:hover:[--select-icon:var(--color-fg-quaternary-hover)] not-data-placeholder:[--select-icon:var(--color-fg-primary)]",
   "data-popup-open:[&_[data-slot=select-icon]]:rotate-180",
 ]
 const COMPACT_SIZE: Record<SelectSize, string> = {
@@ -215,6 +216,8 @@ function SelectValue({ className, children, onPointerEnter, ...props }: SelectPr
       className={cn(
         // Chỉ có chữ thì là khối để chữ dài kết thúc bằng "…"; có icon, ảnh thì thành hàng.
         "min-w-0 flex-1 truncate has-[>:not(bdi)]:flex has-[>:not(bdi)]:items-center has-[>:not(bdi)]:gap-md data-placeholder:text-placeholder",
+        // Chấm trước chữ có khung 1 px mỗi bên như .Dot của Figma.
+        "*:data-[slot=dot]:p-px",
         className
       )}
       onPointerEnter={(event) => {
@@ -296,12 +299,12 @@ function SelectContent({
   )
 }
 
-// Dòng menu (.Select menu item): ô xs, sm dùng dòng sm (36, Text sm); md dòng md (40, Text md); lg dòng lg (44).
+// Dòng menu (.Select menu item): ô xs, sm dùng dòng sm (36, Text sm, icon 16); md dòng md (40, Text md, icon 20); lg dòng lg (44, icon 20).
 const ITEM: Record<SelectSize, string> = {
-  xs: "min-h-9 p-md text-sm",
-  sm: "min-h-9 p-md text-sm",
-  md: "min-h-10 p-md text-md",
-  lg: "min-h-11 py-lg pe-lg ps-md text-md",
+  xs: "min-h-9 p-md text-sm [&_:where(svg:not([class*='size-'],&_[data-slot]:not([data-slot^=select-item],&)_svg))]:size-4",
+  sm: "min-h-9 p-md text-sm [&_:where(svg:not([class*='size-'],&_[data-slot]:not([data-slot^=select-item],&)_svg))]:size-4",
+  md: "min-h-10 p-md text-md [&_:where(svg:not([class*='size-'],&_[data-slot]:not([data-slot^=select-item],&)_svg))]:size-5",
+  lg: "min-h-11 py-lg pe-lg ps-md text-md [&_:where(svg:not([class*='size-'],&_[data-slot]:not([data-slot^=select-item],&)_svg))]:size-5",
 }
 
 type SelectItemProps = SelectPrimitive.Item.Props & {
@@ -327,7 +330,7 @@ function SelectItem({ className, children, description, ...props }: SelectItemPr
         "focus-visible:inset-ring-2 focus-visible:inset-ring-(--color-focus-ring)",
         // Khoá: chuột trỏ vào không sáng lên, trừ nền của mục đang chọn; mũi tên tới thì vẫn có nền, viền.
         "data-disabled:cursor-not-allowed data-disabled:opacity-50 not-data-[selected]:data-disabled:hover:bg-transparent",
-        "[&_svg:not([class*='size-'])]:size-5 [&_svg]:shrink-0",
+        "[&_svg]:shrink-0 *:data-[slot=dot]:p-px",
         ITEM[size],
         className
       )}

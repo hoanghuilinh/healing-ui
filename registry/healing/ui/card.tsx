@@ -18,15 +18,26 @@ const SIZE: Record<CardSize, string> = {
   lg: "rounded-3xl [--card-pad:24px] [--card-gap:12px]",
 }
 
+// Trên nền brand: nút trong suốt ở góc header (menu ⋮) có chữ, icon màu trắng như Figma, rê chuột thì sáng lên. Phần có nền riêng (Badge, Featured
+// icon, nút khác) giữ màu của nó; icon đặt thẳng trong thẻ theo màu chữ.
+const ON_BRAND = [
+  "[&_:is([data-slot=card-action],[data-slot=card-corner-action])_[data-hierarchy=tertiary]]:text-(--color-text-on-brand-solid) [&_:is([data-slot=card-action],[data-slot=card-corner-action])_[data-hierarchy=tertiary]_[data-slot=button-icon]]:text-(--color-fg-on-brand-solid)",
+  "[&_:is([data-slot=card-action],[data-slot=card-corner-action])_[data-hierarchy=tertiary]]:hover:bg-overlay-ghost-hover [&_:is([data-slot=card-action],[data-slot=card-corner-action])_[data-hierarchy=tertiary]]:active:bg-overlay-ghost-hover",
+  "[&_:is([data-slot=card-action],[data-slot=card-corner-action])_[data-hierarchy=tertiary]]:focus-visible:bg-overlay-ghost-hover [&_:is([data-slot=card-action],[data-slot=card-corner-action])_[data-hierarchy=tertiary]]:focus-visible:shadow-focus-ring-inverse",
+]
+
 /** Nền, viền, bóng; hover chỉ khi interactive (cả thẻ bấm được). */
-const VARIANT: Record<CardVariant, { base: string; hover: string }> = {
+const VARIANT: Record<CardVariant, { base: string | string[]; hover: string }> = {
   outline: { base: "border border-secondary bg-primary [--card-bw:1px]", hover: "hover:border-(--color-border-primary-hover)" },
   elevated: { base: "border border-secondary bg-primary shadow-sm [--card-bw:1px]", hover: "hover:shadow-md" },
   filled: { base: "bg-secondary forced-edge", hover: "hover:bg-(--color-bg-secondary-hover)" },
   plain: { base: "bg-primary forced-edge", hover: "hover:shadow-sm" },
   tinted: { base: "bg-brand-primary forced-edge", hover: "hover:bg-(--color-bg-brand-secondary)" },
   brand: {
-    base: "bg-brand-solid text-(--color-text-on-brand-solid) [--card-fg:var(--color-text-on-brand-solid)] [&_svg]:text-(--color-fg-on-brand-solid) [&_[data-slot=card-footer]]:border-(--color-bg-brand-solid-hover) [&_[data-slot=card-header]]:border-(--color-bg-brand-solid-hover)",
+    base: [
+      "bg-brand-solid text-(--color-text-on-brand-solid) [--card-fg:var(--color-text-on-brand-solid)] [&_[data-slot=card-footer]]:border-(--color-bg-brand-solid-hover) [&_[data-slot=card-header]]:border-(--color-bg-brand-solid-hover)",
+      ...ON_BRAND,
+    ],
     hover: "",
   },
 }

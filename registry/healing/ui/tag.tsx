@@ -106,7 +106,7 @@ function Tag({
         </span>
       ) : null}
       {dot != null ? (
-        <span aria-hidden className="flex shrink-0">
+        <span aria-hidden className="flex shrink-0 *:data-[slot=dot]:p-px">
           {dot}
         </span>
       ) : null}
@@ -150,8 +150,9 @@ function Tag({
             }
           }}
           className={cn(
-            "relative flex shrink-0 cursor-pointer items-center justify-center p-xxs text-fg-quaternary outline-none",
-            "hover:bg-primary-hover hover:text-fg-quaternary-hover data-disabled:cursor-not-allowed data-disabled:text-fg-disabled data-disabled:hover:bg-transparent data-disabled:hover:text-fg-disabled",
+            "relative flex shrink-0 cursor-pointer items-center justify-center p-xxs outline-none",
+            invalid ? "text-fg-error-secondary" : "text-fg-quaternary hover:text-fg-quaternary-hover",
+            "hover:bg-primary-hover data-disabled:cursor-not-allowed data-disabled:text-fg-disabled data-disabled:hover:bg-transparent data-disabled:hover:text-fg-disabled",
             // Vùng bấm tối thiểu 24 (WCAG 2.5.8).
             "before:absolute before:-inset-1",
             s.action,

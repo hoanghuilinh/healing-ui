@@ -23,7 +23,7 @@ const AvatarContext = React.createContext<AvatarContextValue>({ size: "md", shap
 // AvatarGroup (avatar-group.tsx) đặt cỡ chung cho mọi Avatar bên trong; prop size của Avatar vẫn thắng.
 const AvatarGroupContext = React.createContext<{ size: AvatarSize } | null>(null)
 
-const avatarVariants = cva(
+const variants = cva(
   "group/avatar relative inline-flex shrink-0 select-none align-middle after:pointer-events-none after:absolute after:inset-(--avatar-inset) after:rounded-(--avatar-radius) after:inset-ring-(--color-border-image) after:content-['']",
   {
     variants: {
@@ -93,6 +93,9 @@ const FALLBACK_COLOR: Record<AvatarColor, string> = {
   pink: "bg-utility-pink-200 text-utility-pink-800",
   orange: "bg-utility-orange-200 text-utility-orange-800",
 }
+
+/** Class của avatar, đã gộp bằng cn: số đo của ring thắng số đo theo cỡ. */
+const avatarVariants = (props?: Parameters<typeof variants>[0]) => cn(variants(props))
 
 type AvatarProps = AvatarPrimitive.Root.Props & {
   /** 2xs 16 px đến 6xl 160 px. Mặc định md (32 px), hoặc cỡ của AvatarGroup bao ngoài. */

@@ -42,7 +42,7 @@ function Instance({ v }: { v: V }) {
     v.type === "icon-leading" ? (
       <UserIcon aria-hidden="true" className="text-fg-quaternary" />
     ) : v.type === "dot-leading" ? (
-      <Dot size="md" color="success" aria-hidden="true" />
+      <Dot size={size === "xs" || size === "sm" ? "sm" : "md"} color="success" aria-hidden="true" />
     ) : undefined
   return (
     <Field invalid={v.invalid === "true"} className="w-80 shrink-0">

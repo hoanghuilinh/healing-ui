@@ -241,7 +241,7 @@ function Step({
     const cls = cn(
       GROUP_CELL,
       "inline-flex max-w-full cursor-pointer items-center gap-xs px-xl text-sm font-semibold text-secondary hover:text-secondary-hover",
-      "[&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-fg-quaternary",
+      "[&>svg]:size-5 [&>svg]:shrink-0 [&>:where(svg:not([class*='text-']))]:text-fg-quaternary",
       // Figma state=disabled: cả ô mờ 50%.
       "data-disabled:pointer-events-none data-disabled:opacity-50",
       className

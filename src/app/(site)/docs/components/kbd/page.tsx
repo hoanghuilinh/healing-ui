@@ -1,3 +1,4 @@
+import ArrowRightIcon from "@healing-icons/react/outline/arrow-right"
 import MagnifierIcon from "@healing-icons/react/outline/magnifier"
 
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
@@ -19,7 +20,7 @@ const KBD_PROPS = [
 
 const GROUP_PROPS = [
   ["size", "sm · md: truyền xuống các Kbd bên trong", "theo từng Kbd"],
-  ["children", "các Kbd của tổ hợp phím, cách 4 px", "không có"],
+  ["children", "các Kbd của tổ hợp phím, cách 4 px; giữa hai phím bấm lần lượt đặt một icon mũi tên (16 px)", "không có"],
 ] as const
 
 const CODE = `import { Kbd, KbdGroup } from "@/components/ui/kbd"
@@ -92,7 +93,7 @@ export default function KbdPage() {
             </div>
           </Section>
 
-          <Section level={3} id="group" title="Tổ hợp phím" note="KbdGroup đặt các Kbd cách nhau 4 px.">
+          <Section level={3} id="group" title="Tổ hợp phím" note="KbdGroup đặt các Kbd cách nhau 4 px. Bấm phím này rồi tới phím kia: đặt mũi tên ở giữa, thêm chữ ẩn cho trình đọc màn hình.">
             <div className="flex flex-col items-start gap-md text-sm text-tertiary">
               <p className="flex items-center gap-md">
                 Mở bảng lệnh
@@ -111,6 +112,15 @@ export default function KbdPage() {
                 để chọn,
                 <Kbd>↵</Kbd>
                 để mở
+              </p>
+              <p className="flex items-center gap-md">
+                Tạo việc mới
+                <KbdGroup>
+                  <Kbd mod>K</Kbd>
+                  <ArrowRightIcon aria-hidden />
+                  <span className="sr-only">rồi</span>
+                  <Kbd>N</Kbd>
+                </KbdGroup>
               </p>
             </div>
           </Section>

@@ -232,6 +232,31 @@ export default function CardPage() {
             </div>
           </Section>
 
+          <Section level={3} id="brand" title="Trên nền brand" note="Nút ⋮ hierarchy tertiary trong CardAction, CardCornerAction tự đổi sang icon trắng. Footer: overlay cho nút phụ, secondary cho nút chính.">
+            <div className="max-w-(--width-md)">
+              <Card variant="brand">
+                <CardHeader>
+                  <CardHeading>
+                    <CardTitle>Lời mời đang chờ</CardTitle>
+                    <CardDescription>3 người chưa nhận lời mời vào nhóm.</CardDescription>
+                  </CardHeading>
+                  <CardAction>
+                    <MoreMenu name="Lời mời đang chờ" />
+                  </CardAction>
+                </CardHeader>
+                <CardContent>Lời mời hết hạn sau 7 ngày kể từ lúc gửi.</CardContent>
+                <CardFooter>
+                  <Button hierarchy="overlay" size="sm">
+                    Để sau
+                  </Button>
+                  <Button hierarchy="secondary" size="sm">
+                    Gửi lại
+                  </Button>
+                </CardFooter>
+              </Card>
+            </div>
+          </Section>
+
           <Section level={3} id="interactive" title="Bấm được và đang chọn" note="interactive: liên kết trong CardTitle phủ cả thẻ, hover và focus theo variant. selected: viền border-brand 2 px.">
             <div className="grid gap-2xl tablet:grid-cols-2">
               <Card interactive>

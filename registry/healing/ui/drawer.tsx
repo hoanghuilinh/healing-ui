@@ -618,7 +618,7 @@ function DrawerHeader({
       <span
         data-slot="drawer-header-icon"
         className={cn(
-          "flex shrink-0 text-fg-quaternary [&>svg]:size-6",
+          "flex shrink-0 text-fg-tertiary [&>svg]:size-6",
           type === "default" && "has-[>svg]:h-7 has-[>svg]:items-center"
         )}
       >
@@ -731,7 +731,7 @@ function DrawerHeaderIcon({ className, ...props }: React.ComponentProps<"span">)
     <span
       data-slot="drawer-header-icon-frame"
       className={cn(
-        "flex size-12 shrink-0 items-center justify-center rounded-full border border-secondary bg-primary text-fg-quaternary shadow-xs [&>svg]:size-6",
+        "flex size-12 shrink-0 items-center justify-center rounded-full border border-secondary bg-primary text-fg-tertiary shadow-xs [&>svg]:size-6",
         className
       )}
       {...props}
@@ -857,7 +857,7 @@ function DrawerFooterLeading({ className, ...props }: React.ComponentProps<"div"
     <div
       data-slot="drawer-footer-leading"
       className={cn(
-        "me-auto flex max-w-max min-w-0 flex-[1_1_10rem] items-center gap-sm self-center text-sm text-primary [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-fg-quaternary",
+        "me-auto flex max-w-max min-w-0 flex-[1_1_10rem] items-center gap-sm self-center text-sm text-primary [&>svg]:size-5 [&>svg]:shrink-0 [&>:where(svg:not([class*='text-']))]:text-fg-quaternary",
         className
       )}
       {...props}
@@ -1032,7 +1032,7 @@ function DrawerActionItem({
         <span
           className={cn(
             "flex items-center gap-md [&>svg]:size-5 [&>svg]:shrink-0",
-            tone === "danger" ? "[&>svg]:text-fg-error-primary" : "[&>svg]:text-fg-quaternary"
+            tone === "danger" ? "[&>:where(svg:not([class*='text-']))]:text-fg-error-primary" : "[&>:where(svg:not([class*='text-']))]:text-fg-quaternary"
           )}
         >
           <InlineText>{children}</InlineText>

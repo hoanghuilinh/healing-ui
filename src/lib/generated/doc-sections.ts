@@ -2951,6 +2951,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Card",
     "href": "/docs/components/card",
+    "id": "brand",
+    "title": "Trên nền brand"
+  },
+  {
+    "page": "Card",
+    "href": "/docs/components/card",
     "id": "interactive",
     "title": "Bấm được và đang chọn"
   },
@@ -13861,6 +13867,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/wheel-picker",
     "id": "duration",
     "title": "Khoảng thời gian"
+  },
+  {
+    "page": "Changelog",
+    "href": "/docs/changelog",
+    "id": "icon-color",
+    "title": "Icon đúng màu, đúng cỡ như trong Figma"
   },
   {
     "page": "Changelog",

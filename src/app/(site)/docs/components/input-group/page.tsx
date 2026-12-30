@@ -137,7 +137,7 @@ export default function InputGroupPage() {
       comparison={<ComparisonList current="input-group" items={COMPARE} />}
       examples={
         <>
-          <Section level={3} id="icon" title="Icon" note="Icon đầu hoặc cuối ô, màu fg-quaternary; 16 px ở xs, 20 px từ sm. Icon có cỡ riêng (size-*) hoặc nằm trong component khác thì giữ nguyên.">
+          <Section level={3} id="icon" title="Icon" note="Icon đầu hoặc cuối ô, màu fg-quaternary; 16 px ở xs, sm và 20 px ở md, lg. Icon có class cỡ, class màu riêng hoặc nằm trong component khác (Badge, Kbd) thì giữ nguyên.">
             <div className="flex flex-col gap-xl">
               <Row>
                 <Label htmlFor="ic-email">Email</Label>
@@ -259,7 +259,7 @@ export default function InputGroupPage() {
             </Row>
           </Section>
 
-          <Section level={3} id="password" title="Mật khẩu" note="Ví dụ chép được: nút mắt bật tắt hiện mật khẩu (aria-pressed).">
+          <Section level={3} id="password" title="Mật khẩu" note="Ví dụ chép được: ghép một nút bật tắt (aria-pressed) vào ô. Cần ô mật khẩu thì dùng Password input, có sẵn nút mắt và thước đo độ mạnh.">
             <PasswordDemo />
           </Section>
 
@@ -267,7 +267,7 @@ export default function InputGroupPage() {
             <SearchDemo />
           </Section>
 
-          <Section level={3} id="size" title="Size" note="size đặt ở InputGroup; ô, chữ, icon, nút theo cùng cỡ.">
+          <Section level={3} id="size" title="Size" note="size đặt ở InputGroup; ô, chữ, nút theo cùng cỡ, icon 16 px ở xs, sm và 20 px ở md, lg.">
             <div className="flex flex-col gap-xl">
               {SIZES.map((s) => (
                 <Row key={s}>

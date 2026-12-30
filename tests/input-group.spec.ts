@@ -54,6 +54,29 @@ test("input-group: Field lỗi thì viền border-error, icon lỗi hiện; ô t
   await expect(page.locator("#st-invalid")).toHaveAccessibleDescription("Email chưa đúng định dạng.")
 })
 
+// Đo từ Figma: khoảng từ phần đầu (icon, ô chọn, chữ) tới chữ gõ ở từng cỡ.
+const GAPS = {
+  search: ["svg", { xs: 8, sm: 8, md: 8, lg: 8 }],
+  "leading-dropdown": ["[data-slot=select-icon] svg", { xs: 8, sm: 8, md: 10, lg: 12 }],
+  "trailing-dropdown": ["[data-slot=input-group-text]", { xs: 6, sm: 6, md: 8, lg: 8 }],
+} as const
+
+test("input-group: khoảng giữa phần đầu và chữ gõ theo cỡ như Figma", async ({ page }) => {
+  await page.goto("/review/input-group")
+  await ready(page)
+  const types = ["password", "payment-input", "phone-number", "leading-dropdown", "leading-text", "trailing-button", "trailing-dropdown", "search"]
+  for (const [type, [part, gaps]] of Object.entries(GAPS))
+    for (const [size, gap] of Object.entries(gaps)) {
+      const cell = page.locator(`#${size === "md" ? "placeholder" : size} > div`).nth(types.indexOf(type))
+      const found = await cell.evaluate((el, part) => {
+        const input = el.querySelector("input[data-slot=input-group-control]")!
+        const lead = el.querySelector(`[data-align=inline-start] ${part}`)!
+        return input.getBoundingClientRect().left + parseFloat(getComputedStyle(input).paddingLeft) - lead.getBoundingClientRect().right
+      }, part)
+      expect(found, `${type}, size ${size}`).toBeCloseTo(gap, 1)
+    }
+})
+
 test("input-group: disabled ở nhóm khoá ô, aria-disabled, mờ 50%; chỉ đọc nền bg-secondary", async ({ page }) => {
   await page.goto(PAGE)
   await ready(page)

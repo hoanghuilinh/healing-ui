@@ -71,9 +71,11 @@ function BreadcrumbItem({ className, ...props }: React.ComponentProps<"li">) {
   return <li data-slot="breadcrumb-item" className={cn("inline-flex min-w-0 items-center", className)} {...props} />
 }
 
-// Chữ Text sm Medium text-quaternary, rê chuột text-tertiary_hover; icon 16 fg-quaternary. button: padding 4/8 (có icon 4), bo 6.
+// Chữ Text sm Medium text-quaternary, rê chuột text-tertiary_hover; icon 16 fg-quaternary (--crumb-icon). button: padding 4/8 (có icon 4), bo 6.
+// Icon có class màu riêng, icon của component khác (Badge, Avatar) giữ nguyên.
 const LINK_BASE =
-  "inline-flex min-w-0 items-center gap-xs rounded-xs font-medium outline-none transition-colors duration-100 motion-reduce:transition-none focus-visible:shadow-focus-ring [&_svg]:size-4 [&_svg]:shrink-0"
+  "inline-flex min-w-0 items-center gap-xs rounded-xs font-medium outline-none transition-colors duration-100 motion-reduce:transition-none focus-visible:shadow-focus-ring " +
+  "[&_svg]:shrink-0 [&_:where(svg:not(&_[data-slot]:not([data-slot=spinner],&)_svg))]:size-4 [&_:where(svg:not([class*='text-'],&_[data-slot]:not([data-slot=spinner],&)_svg))]:text-(--crumb-icon)"
 
 function itemClass(type: BreadcrumbType) {
   return type === "button" ? "h-7 rounded-sm px-md py-xs has-[>svg:only-child]:px-xs" : ""
@@ -98,7 +100,7 @@ function BreadcrumbLink({ className, render, children, ...props }: BreadcrumbLin
         className: cn(
           LINK_BASE,
           itemClass(type),
-          "text-quaternary hover:text-tertiary-hover [&_svg]:text-fg-quaternary hover:[&_svg]:text-fg-quaternary-hover",
+          "text-quaternary hover:text-tertiary-hover [--crumb-icon:var(--color-fg-quaternary)] hover:[--crumb-icon:var(--color-fg-quaternary-hover)]",
           type === "button" && "hover:bg-primary-hover",
           className
         ),
@@ -119,7 +121,7 @@ function BreadcrumbPage({ className, children, ...props }: React.ComponentProps<
       className={cn(
         LINK_BASE,
         itemClass(type),
-        "font-semibold text-primary [&_svg]:text-fg-primary",
+        "font-semibold text-primary [--crumb-icon:var(--color-fg-primary)]",
         type === "button" && "bg-quaternary forced-edge",
         className
       )}
@@ -233,7 +235,7 @@ function BreadcrumbBack({ className, render, children, ...props }: BreadcrumbBac
         className: cn(
           LINK_BASE,
           // flex (không inline-flex): nằm riêng trong nav, không bị dòng chữ 24 của nav kéo cao thành 24.
-          "flex w-fit max-w-full text-sm text-quaternary hover:text-tertiary-hover [&_svg]:text-fg-quaternary",
+          "flex w-fit max-w-full text-sm text-quaternary hover:text-tertiary-hover [--crumb-icon:var(--color-fg-quaternary)]",
           type === "button" && "h-7 rounded-sm px-md py-xs hover:bg-primary-hover",
           className
         ),

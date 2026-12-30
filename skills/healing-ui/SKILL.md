@@ -48,6 +48,7 @@ Trang docs nào cũng có bản Markdown: thêm `.md` vào cuối đường dẫ
 
 - **Màu, khoảng cách, bo góc, đổ bóng đi qua token.** Không mã màu viết tay, không `style` để đổi màu. Chữ: `text-primary`, `text-secondary`, `text-tertiary`. Nền: `bg-primary` (trang, thẻ), `bg-secondary` (vùng phụ), `bg-brand-solid` (nhấn mạnh). Tên khoảng cách tính theo px: `xs` 4, `sm` 6, `md` 8, `lg` 10, `xl` 12, `2xl` 16, `3xl` 20, `4xl` 24, `5xl` 32, `6xl` 40. Độ đậm: `font-normal` (Figma ghi Regular), `font-medium`, `font-semibold`.
 - **`className` chỉ để xếp chỗ**: rộng, lưới, khe. Đổi màu, cỡ, kiểu của component thì dùng prop của nó.
+- **Icon trong component không cần class cỡ, màu**: component tự đặt. Muốn màu khác thì đặt class màu ngay trên icon: `<CheckIcon className="text-fg-success-primary" />`.
 - **Ô nhập nằm trong `Field`** cùng `FieldLabel`, `FieldDescription`, `FieldError`; nhiều ô thì bọc `FieldGroup`. Form trong hộp thoại: chép mẫu ở trang [Dialog](https://healing-ui.vercel.app/docs/components/dialog.md). Có Server Action hay thư viện form: đọc [Forms](https://healing-ui.vercel.app/docs/forms.md).
 - **Dialog, Alert dialog, Drawer luôn có Title.**
 - **Lề theo hướng chữ**: `ps-md`, `me-md`, `start-0`, `text-start`, không `pl-md`, `mr-md`, `left-0`, `text-left`.

@@ -700,6 +700,7 @@
 /* Ô bị khoá hoặc chỉ đọc: trỏ vào không đổi màu. Dùng: data-disabled:hover-off. */
 @utility hover-off {
   --color-fg-quaternary-hover: var(--color-fg-quaternary);
+  --color-fg-tertiary-hover: var(--color-fg-tertiary);
   --color-border-control-hover: var(--color-border-control);
   --color-border-primary-hover: var(--color-border-primary);
   --color-border-error-hover: var(--color-border-error);

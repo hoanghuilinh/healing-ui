@@ -112,7 +112,10 @@ function ButtonGroupItem({ className, pressed, iconOnly, children, ...props }: B
         "aria-pressed:bg-primary-hover aria-pressed:text-secondary-hover aria-pressed:inset-ring-[1.5px] aria-pressed:inset-ring-(--color-border-control) aria-pressed:forced-highlight",
         "data-disabled:cursor-not-allowed data-disabled:hover-off data-disabled:hover:bg-primary data-disabled:hover:text-secondary data-disabled:*:opacity-50",
         "aria-pressed:data-disabled:hover:bg-primary-hover aria-pressed:data-disabled:hover:text-secondary-hover",
-        "[&_svg]:size-5 [&_svg]:shrink-0 [&_svg]:text-fg-quaternary hover:[&_svg]:text-fg-quaternary-hover data-[icon-only]:[&_svg]:text-fg-tertiary",
+        // Icon 20, màu --group-icon (chỉ có icon thì đậm hơn một bậc). Icon có class màu riêng, icon của component khác (Badge, Kbd) giữ nguyên.
+        "[&_svg]:shrink-0 [&_:where(svg:not(&_[data-slot]:not([data-slot=button-group-item-content],[data-slot=spinner],&)_svg))]:size-5 [&_:where(svg:not([class*='text-'],&_[data-slot]:not([data-slot=button-group-item-content],[data-slot=spinner],&)_svg))]:text-(--group-icon)",
+        "[--group-icon:var(--color-fg-quaternary)] hover:[--group-icon:var(--color-fg-quaternary-hover)]",
+        "data-[icon-only]:[--group-icon:var(--color-fg-tertiary)] data-[icon-only]:hover:[--group-icon:var(--color-fg-tertiary-hover)]",
         ITEM_SIZE[size],
         DIVIDER[orientation],
         CORNER[orientation],
@@ -122,7 +125,7 @@ function ButtonGroupItem({ className, pressed, iconOnly, children, ...props }: B
     >
       <span
         data-slot="button-group-item-content"
-        className="inline-flex min-w-0 items-center gap-sm has-data-[slot=dot]:gap-md"
+        className="inline-flex min-w-0 items-center gap-sm has-data-[slot=dot]:gap-md *:data-[slot=dot]:p-px"
       >
         <InlineText className={ONE_LINE} onPointerEnter={titleWhenCut}>{children}</InlineText>
       </span>

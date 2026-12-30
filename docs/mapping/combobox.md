@@ -5,7 +5,7 @@
 ## Đo từ Figma
 
 - Ô như Input: cao 32, 36, 40, 44; padding xs 6/8, sm 6/12, md 8/12, lg 10/12; bo 8; khe 8.
-- Đầu ô: icon magnifier-outline 16 (xs), 20 (sm, md, lg). Cuối ô: Shortcut (chữ xs, viền, bo 2 hoặc 4).
+- Đầu ô: icon magnifier-outline 16 (xs, sm), 20 (md, lg). Cuối ô: Shortcut (chữ xs, viền, bo 2 hoặc 4).
 - multiple: chip là Tag action=x-close, icon=avatar; Tag sm ở xs, sm; Tag md ở md, lg; khe 6; một dòng.
 - open: danh sách cách ô 6, rộng bằng ô, lùi 4 (xs, sm) hoặc 6 (md, lg), bo 10 hoặc 12, cao 224 (xs) đến 256 (md); dòng .Select menu item cùng cỡ như Select.
 
@@ -89,3 +89,7 @@ Khung nổi đang mở thì không in: class `print:hidden` đặt ở phần đ
 - Form nhận giá trị một lần. Trước đây trong Field có `name`, ô chữ cũng mang tên đó nên form nhận thêm nhãn đang hiện.
 - `ref`, `onBlur` đặt ở `ComboboxInput`, `ComboboxChipsInput` hoặc `ComboboxTrigger`, tuỳ phần nào người dùng bấm vào. Chưa chọn là `null`; `""` bị coi là đã chọn.
 - Quy tắc chung cho mọi ô nhập: `docs/ui-rules.md` mục B30.
+
+## Cỡ icon (30/12/2026, Claude tự duyệt theo A13)
+
+- Icon trong ô bấm (`ComboboxTrigger`) và icon trong dòng danh sách 16 px ở xs, sm, 20 px ở md, lg, như Select. Trước đây 20 px ở mọi cỡ. Bảng chung: ui-rules B31.

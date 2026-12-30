@@ -56,7 +56,7 @@ Quy luật: Dot lệch phải icon 2 px, lên trên 2 px (`right = pad - 2`, `to
 
 ## Màu icon (trang duyệt 12/12/2026)
 
-Figma gắn biến màu riêng cho icon của Icon button (Button để icon theo màu chữ). Code tô theo bảng này; hover, active dùng biến `_hover`; focused, disabled như default. Giống nhau ở mọi size.
+Figma gắn biến màu riêng cho icon. Button dùng cùng bảng (từ 30/12/2026, `button-variants.tsx`), chỉ khác glass: Button `fg-quaternary`, Icon button `fg-secondary` vì không có chữ đứng cạnh. Hover, active dùng biến `_hover`; focused, disabled như default; loading: vòng quay theo màu icon (Button theo màu chữ). Giống nhau ở mọi size.
 
 | hierarchy | icon | hover, active |
 |---|---|---|
