@@ -5,13 +5,41 @@ import { Form } from "@base-ui/react/form"
 
 import { Button } from "@/registry/healing/ui/button"
 import { DatePicker } from "@/registry/healing/ui/date-picker"
-import { Field, FieldError, FieldLabel } from "@/registry/healing/ui/field"
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+} from "@/registry/healing/ui/field"
+import { Input } from "@/registry/healing/ui/input"
 import { NumberInput } from "@/registry/healing/ui/number-input"
 import {
   SegmentedControl,
   SegmentedControlItem,
 } from "@/registry/healing/ui/segmented-control"
 import { TimePicker } from "@/registry/healing/ui/time-picker"
+
+/** Luật của bạn đứng cạnh luật của trình duyệt. Mỗi lúc một câu, câu của trình duyệt trước. */
+export function FieldRuleDemo() {
+  return (
+    <Field
+      validationMode="onBlur"
+      validate={(value) =>
+        String(value).endsWith("@vidu.com")
+          ? null
+          : "Dùng email công ty, đuôi @vidu.com."
+      }
+      className="max-w-80"
+    >
+      <FieldLabel required>Email công ty</FieldLabel>
+      <Input type="email" required placeholder="ten@vidu.com" />
+      <FieldDescription>Dùng để đăng nhập.</FieldDescription>
+      <FieldError match="valueMissing">Nhập email công ty.</FieldError>
+      <FieldError match="typeMismatch">Email có dạng ten@vidu.com.</FieldError>
+      <FieldError match="customError" />
+    </Field>
+  )
+}
 
 /** Form của Base UI: gom giá trị theo name của từng Field, đưa focus về ô lỗi đầu tiên. */
 export function FieldFormDemo() {

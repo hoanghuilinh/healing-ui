@@ -43,6 +43,41 @@ test("dialog: Tab chỉ đi trong hộp thoại; nút Huỷ và nút X đóng", 
   await expect(dialog).toBeHidden()
 })
 
+test("dialog: form trong hộp thoại: Enter gửi, còn ô sai thì ở lại, gửi được mới đóng; bấm ra ngoài không mất chữ đang gõ", async ({ page }) => {
+  await page.goto(PAGE)
+  await ready(page)
+  const section = page.locator('section[aria-labelledby="form"]')
+  const trigger = section.getByRole("button", { name: "Mời bằng email" })
+  await trigger.click()
+  const dialog = page.getByRole("dialog", { name: "Mời vào nhóm" })
+  const email = dialog.getByRole("textbox", { name: "Email" })
+  const error = dialog.locator("[data-slot=field-error]:not([data-ending-style])")
+  await expect(email).toBeFocused()
+  await settled(dialog)
+  // Còn ô sai: nút gửi hay phím Enter đều giữ hộp thoại lại, con trỏ về ô đó.
+  await dialog.getByRole("button", { name: "Gửi lời mời" }).click()
+  await expect(error).toHaveText("Nhập email.")
+  await expect(email).toBeFocused()
+  await page.keyboard.type("lan")
+  await page.keyboard.press("Enter")
+  await expect(error).toHaveText("Email có dạng ten@vidu.com.")
+  await expect(dialog).toBeVisible()
+  // Lớp phủ kín màn hình: bấm vào góc là bấm ra ngoài hộp thoại.
+  await page.mouse.click(5, 5)
+  await expect(email).toHaveValue("lan")
+  await expect(dialog).toBeVisible()
+  await email.fill("lan@vidu.com")
+  await expect(error).toHaveCount(0)
+  await email.press("Enter")
+  await expect(dialog).toBeHidden()
+  await expect(trigger).toBeFocused()
+  await expect(section.getByRole("status")).toHaveText("Đã gửi lời mời tới lan@vidu.com.")
+  // Mở lại là một form mới.
+  await trigger.click()
+  await expect(email).toHaveValue("")
+  await expect(error).toHaveCount(0)
+})
+
 test("dialog: rộng theo size, khung kính và nút X theo Figma", async ({ page }) => {
   await page.goto(PAGE)
   await ready(page)

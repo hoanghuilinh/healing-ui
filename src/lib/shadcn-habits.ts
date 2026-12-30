@@ -48,6 +48,6 @@ export const SHADCN_HABITS: readonly ShadcnMapRow[] = [
   [
     "md:grid-cols-2 lg:grid-cols-3",
     "tablet:grid-cols-2 desktop:grid-cols-3",
-    "Chỉ có hai mốc: 768 và 1024 px.",
+    "Chỉ có hai mốc: 768 và 1024 px. Dưới mốc thì max-tablet:, max-desktop:.",
   ],
 ]

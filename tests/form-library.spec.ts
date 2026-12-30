@@ -583,6 +583,55 @@ test("câu riêng cho từng loại lỗi: chữ không đọc được chỉ hi
   await input.blur()
   await expect(error).toHaveCount(0)
   await expect(input).toHaveAccessibleDescription("Hint text")
+  // Gửi rồi thì ô trống là thiếu, còn chữ sai vẫn là chữ sai chứ không phải thiếu.
+  await page.getByRole("button", { name: "Send" }).click()
+  await expect(error).toHaveText(["Written for empty"])
+  await input.fill("99")
+  await input.blur()
+  await expect(error).toHaveText(["Enter a date as MM/DD/YYYY"])
+})
+
+test("mỗi lúc một câu lỗi: câu viết riêng cho luật của trình duyệt đứng trước, rồi mới tới validate, thư viện", async ({
+  page,
+}) => {
+  await page.goto("/review/form-library/errors")
+  await ready(page)
+  await page.getByRole("button", { name: "Send" }).click()
+  const general = {
+    "custom line": "Use your work email",
+    "plain line": "Use your work email",
+    "library line": "From the library",
+  }
+  for (const [name, message] of Object.entries(general)) {
+    const field = page.locator(`[data-case="${name}"]`)
+    const input = field.getByRole("textbox")
+    const one = async (text: string) => {
+      await expect(
+        field.locator("[data-slot=field-error]:not([data-ending-style])"),
+        name
+      ).toHaveText([text])
+      await expect(input, name).toHaveAccessibleDescription(text)
+      await expect(field.getByText("Hint text"), name).toHaveCount(0)
+    }
+    await one("Written for empty")
+    await input.fill("olivia")
+    await one("Written for a wrong email")
+    await input.fill("olivia@example.com")
+    await one(message)
+    await input.fill("")
+    await one("Written for empty")
+  }
+  // Đúng hết thì gợi ý trở lại.
+  const custom = page.locator('[data-case="custom line"]')
+  await custom.getByRole("textbox").fill("olivia@company.com")
+  await expect(custom.locator("[data-slot=field-error]")).toHaveCount(0)
+  await expect(custom.getByRole("textbox")).toHaveAccessibleDescription(
+    "Hint text"
+  )
+  // Nơi dùng tự nói lúc hiện thì không ai giấu.
+  await expect(
+    page.locator('[data-case="always line"] [data-slot=field-error]')
+  ).toHaveText(["Written for empty", "Always here"])
 })
 
 test("nơi dùng tự đặt tabIndex cho khung của nhóm: focus() dừng ở khung", async ({

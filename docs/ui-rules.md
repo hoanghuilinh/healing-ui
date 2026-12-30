@@ -455,6 +455,7 @@ Tailwind bỏ khoảng cách mặc định của thẻ `p` và gạch chân củ
 - **Chữ không đọc được**: ô chữ và ô ẩn cùng đặt `setCustomValidity` ngay trong sự kiện, `FieldOwner` nhận `problem` và `wrong` để Field hiện câu đó cùng lúc với viền đỏ. `wrong` chỉ dành cho ô đang tô đỏ: khoảng ngày mới chọn một đầu là còn đang chọn, để Field kiểm lúc gửi. Ô chữ không mang `name`: mang thì form gửi đi nguyên chữ sai.
 - Danh sách chỉ để đổi cách xem (dạng mã màu) có `form=""`: không gửi đi, không bị nhập lại.
 - `FieldError`: kiểm `children` bằng `isBlank`, không dùng `??`. `{error && "…"}` cho ra `false` chứ không phải `undefined`.
+- Mỗi lúc một câu lỗi (30/12/2026): dòng có `match` là luật của trình duyệt đứng trước, dòng của `validate` và dòng không có `match` nhường chỗ. Lý do, giới hạn: [docs/mapping/field.md](mapping/field.md).
 - Field nằm trong Field (`FieldSide`, `FieldOwner`) đăng ký lệnh kiểm của nó với Field ngoài qua `addInner`, không thì nhập lại xong ô phụ còn đỏ.
 - Mỗi loại ô mới thêm vào bốn trang thử: `/review/form-library`, `/review/form-reset`, `/review/field-controls` và `/review/field-controls/required`. Test chạy qua mọi loại ô có trong trang.
 - Câu nào trong docs nói về một thư viện form thì phải chạy thử với thư viện thật trước. Mẫu mã được kiểm kiểu bằng tệp rút gọn trong `scripts/lib/docs/*.d.ts`; đổi mẫu thì kiểm lại với gói thật, ngoài repo.

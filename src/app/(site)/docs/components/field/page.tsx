@@ -15,7 +15,7 @@ import {
 } from "@/registry/healing/ui/field"
 import { Checkbox } from "@/registry/healing/ui/checkbox"
 import { Input } from "@/registry/healing/ui/input"
-import { FieldFormDemo } from "@/components/FieldDemos"
+import { FieldFormDemo, FieldRuleDemo } from "@/components/FieldDemos"
 
 export const metadata = docMetadata("/docs/components/field")
 
@@ -31,7 +31,8 @@ const PROPS = [
   ["invalid", "boolean: Field lỗi; viền ô, dấu *, FieldError đổi theo", "false"],
   ["disabled", "boolean: khoá mọi phần bên trong (kể cả nút phụ, Field con) và đổi màu nhãn; FieldSet khoá thì Field bên trong khoá theo", "false"],
   ["name", "tên của giá trị khi gửi form; mỗi loại ô gửi gì xem bảng Form nhận gì", "không có"],
-  ["validate, validationMode", "như Base UI Field: kiểm tra giá trị, hiện lỗi khi nào", "không có"],
+  ["validate", "luật của bạn: nhận giá trị, trả về câu lỗi, đúng thì null; ô trống cũng được kiểm", "không có"],
+  ["validationMode", "onSubmit: kiểm khi gửi form, từ đó kiểm lại mỗi lần sửa · onBlur: khi rời ô · onChange: ngay khi sửa", "onSubmit"],
   ["touched, dirty", "boolean: đã vào ô, đã đổi giá trị chưa; chỉ truyền khi thư viện form giữ giá trị (trang Forms)", "Field tự biết"],
 ] as const
 
@@ -64,7 +65,7 @@ const DESC_PROPS = [
 
 const ERROR_PROPS = [
   ["errors", "mảng lỗi thư viện form đưa ra: chuỗi hoặc { message }; một câu là một dòng, nhiều câu thành danh sách, câu trùng chỉ hiện một lần", "không có"],
-  ["match", 'true · tên lỗi trình duyệt ("valueMissing", "typeMismatch"...): hiện khi nào', "khi Field lỗi"],
+  ["match", 'tên lỗi của trình duyệt ("valueMissing", "typeMismatch"...): câu riêng cho lỗi đó · "customError": câu của validate · true: luôn hiện. Mỗi lúc một câu: có câu riêng đang hiện thì dòng của validate và dòng không có match nhường chỗ', "khi Field lỗi"],
   ["icon", "boolean: icon circle-warning trước chữ", "true"],
   ["size", "sm · md · lg · xl; mặc định theo Field", "theo Field"],
   ["children", "chữ lỗi của bạn; bỏ trống, false hay null thì lấy câu có sẵn, theo thứ tự: câu ô tự nêu khi chữ gõ không đọc được (ngày, giờ, mã màu), errors, errors của Form (Base UI) theo name, câu của validate hoặc của trình duyệt", "câu có sẵn"],
@@ -163,6 +164,15 @@ export default function FieldPage() {
               <FieldError match="valueMissing">Nhập tên hiển thị.</FieldError>
               <FieldError match="tooShort">Tên cần ít nhất 3 ký tự.</FieldError>
             </Field>
+          </Section>
+
+          <Section
+            level={3}
+            id="own-rule"
+            title="Luật của bạn"
+            note='validate nhận giá trị, trả về câu lỗi hoặc null; FieldError match="customError" hiện câu đó. Mỗi lúc chỉ một câu: lỗi của trình duyệt (để trống, sai dạng) đứng trước. Trình duyệt coi a@b là email đúng, cần chặt hơn thì kiểm ở đây. Ô không bắt buộc: chữ rỗng thì trả về null.'
+          >
+            <FieldRuleDemo />
           </Section>
 
           <Section
@@ -307,7 +317,7 @@ export default function FieldPage() {
           <li>Khoảng cách trong Field 6 px (spacing-sm) theo Figma thay cho 12.</li>
           <li>FieldDescription có tone warning, success, icon và nền on-brand; FieldError có icon, size theo Field.</li>
           <li>Khi Field có lỗi đang hiện, dòng gợi ý ẩn (như Figma); shadcn hiện cả hai.</li>
-          <li>FieldError errors nhận cả chuỗi. Để trống thì hiện câu của ô, của máy chủ hoặc của trình duyệt.</li>
+          <li>FieldError errors nhận cả chuỗi. Để trống thì hiện câu của ô, của máy chủ hoặc của trình duyệt. match viết câu riêng cho từng lỗi của trình duyệt, mỗi lúc hiện một câu.</li>
           <li>Mọi loại ô nhận ref, onBlur và về giá trị đầu khi form nhập lại; shadcn không truyền cho Select, Radio group, Checkbox, Switch.</li>
           <li>Không có FieldTitle (dùng Label) và FieldSeparator (dùng Separator có children).</li>
         </>

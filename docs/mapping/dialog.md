@@ -90,3 +90,10 @@ Claude tự duyệt theo A13. Figma Base dialog 18924:12587 `showAside`: cột 2
 ## Đoạn văn, liên kết trong ô chữ (29/12/2026, Claude tự duyệt theo A13)
 
 - `DialogBody` nhận vài đoạn văn, danh sách: cách nhau 14 px, bằng cỡ chữ; nơi dùng xếp bằng `flex gap-…` thì theo gap đó. shadcn không có phần này: nội dung là con trực tiếp của khung lưới có khe sẵn. Thẻ `a` trần trong `DialogDescription` có gạch chân, như shadcn. Quy tắc chung: ui-rules B29.
+
+## Form trong hộp thoại (30/12/2026, Claude tự duyệt theo A13)
+
+- Docs có thêm mẫu `#form`: `Form` của Base UI nằm trong `DialogContent`, bọc `DialogHeader`, `DialogBody`, `DialogFooter`, class `flex min-h-0 flex-col` để thân vẫn cuộn riêng. Cùng cách với block `data-table-01`. Không cần prop hay phần con mới.
+- shadcn (`examples/base/dialog-demo.tsx`, đọc ngày 30/12/2026) đặt `<form>` ngoài `DialogContent`. Nội dung hộp thoại vẽ ở cuối trang nên trong trang thật nút `type="submit"` không thuộc form nào: `button.form` là `null`, bấm không gửi (thử bằng Vitest với jsdom). Mục Khác shadcn trên trang docs nhắc điều này.
+- Mẫu đặt `disablePointerDismissal`: form đang gõ dở mà bấm nhầm ra ngoài thì không mất chữ. Esc, nút X, nút Huỷ vẫn đóng.
+- Lý do có mẫu này: hai trợ lý AI dựng thử trang thành viên đều phải tự nghĩ ra cách ghép form với hộp thoại vì docs chưa có.

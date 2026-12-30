@@ -22,7 +22,7 @@ Trang docs nào cũng có bản Markdown: thêm `.md` vào cuối đường dẫ
    - Xem trước bằng `--dry-run`: tệp nào mới, tệp nào sẽ bị ghi đè.
    - Giữ tệp đã có, chỉ thêm tệp mới: `yes n | npx shadcn@latest add @healing/field --yes`.
    - Ghi đè bằng `--overwrite` chỉ khi người dùng đồng ý: mã trong dự án có thể đã được sửa.
-5. **Soát.** Biên dịch. Mở trang ở 390 px và ở máy tính, giao diện sáng và tối, đi hết bằng phím Tab.
+5. **Soát.** Chạy lệnh build của dự án, không chỉ kiểm kiểu dữ liệu: tên icon viết sai chỉ lộ ra lúc build. Mở trang ở 390 px và ở máy tính, giao diện sáng và tối, đi hết bằng phím Tab.
 
 ## Quy ước khác shadcn
 
@@ -39,24 +39,25 @@ Trang docs nào cũng có bản Markdown: thêm `.md` vào cuối đường dẫ
 | `bg-blue-600 text-gray-500` | `bg-brand-solid text-tertiary` | Bảng màu có sẵn của Tailwind đã tắt: class không sinh ra gì. |
 | `dark:bg-zinc-900` | `bg-primary` | Token tự đổi theo giao diện sáng, tối. Không viết dark: cho màu. |
 | `text-base text-2xl` | `text-md text-display-xs` | Tên cỡ chữ của Figma. |
-| `md:grid-cols-2 lg:grid-cols-3` | `tablet:grid-cols-2 desktop:grid-cols-3` | Chỉ có hai mốc: 768 và 1024 px. |
+| `md:grid-cols-2 lg:grid-cols-3` | `tablet:grid-cols-2 desktop:grid-cols-3` | Chỉ có hai mốc: 768 và 1024 px. Dưới mốc thì max-tablet:, max-desktop:. |
 
 <!-- habits:end -->
 
 ## Luật chung
 
-- **Màu, khoảng cách, bo góc, đổ bóng đi qua token.** Không mã màu viết tay, không `style` để đổi màu. Chữ: `text-primary`, `text-secondary`, `text-tertiary`. Nền: `bg-primary` (trang, thẻ), `bg-secondary` (vùng phụ), `bg-brand-solid` (nhấn mạnh). Tên khoảng cách tính theo px: `xs` 4, `sm` 6, `md` 8, `lg` 10, `xl` 12, `2xl` 16, `3xl` 20, `4xl` 24, `5xl` 32, `6xl` 40.
+- **Màu, khoảng cách, bo góc, đổ bóng đi qua token.** Không mã màu viết tay, không `style` để đổi màu. Chữ: `text-primary`, `text-secondary`, `text-tertiary`. Nền: `bg-primary` (trang, thẻ), `bg-secondary` (vùng phụ), `bg-brand-solid` (nhấn mạnh). Tên khoảng cách tính theo px: `xs` 4, `sm` 6, `md` 8, `lg` 10, `xl` 12, `2xl` 16, `3xl` 20, `4xl` 24, `5xl` 32, `6xl` 40. Độ đậm: `font-normal` (Figma ghi Regular), `font-medium`, `font-semibold`.
 - **`className` chỉ để xếp chỗ**: rộng, lưới, khe. Đổi màu, cỡ, kiểu của component thì dùng prop của nó.
-- **Ô nhập nằm trong `Field`** cùng `FieldLabel`, `FieldDescription`, `FieldError`; nhiều ô thì bọc `FieldGroup`. Có Server Action hay thư viện form: đọc [Forms](https://healing-ui.vercel.app/docs/forms.md).
+- **Ô nhập nằm trong `Field`** cùng `FieldLabel`, `FieldDescription`, `FieldError`; nhiều ô thì bọc `FieldGroup`. Form trong hộp thoại: chép mẫu ở trang [Dialog](https://healing-ui.vercel.app/docs/components/dialog.md). Có Server Action hay thư viện form: đọc [Forms](https://healing-ui.vercel.app/docs/forms.md).
 - **Dialog, Alert dialog, Drawer luôn có Title.**
 - **Lề theo hướng chữ**: `ps-md`, `me-md`, `start-0`, `text-start`, không `pl-md`, `mr-md`, `left-0`, `text-left`.
 - **Chữ có sẵn trong component là tiếng Anh** (nút đóng, câu cho trình đọc màn hình, thông báo lỗi). Giao diện tiếng khác: đặt `LabelsProvider` một lần ở layout, xem [Language](https://healing-ui.vercel.app/docs/language.md).
+- **Giao diện tối** bật bằng class `dark` trên thẻ html, không tự theo máy người dùng. Xem dự án đã có `next-themes` hay theme provider chưa: khuôn của shadcn có sẵn, create-next-app thì không. Chưa có thì làm theo mục Sáng tối ở [Theming](https://healing-ui.vercel.app/docs/theming.md).
 - **Tra tên icon** trước khi viết: `ls node_modules/@healing-icons/react/dist/outline | grep trash`.
 - **`"use client"`** chỉ khi chính tệp đó dùng state, effect hoặc truyền hàm xử lý sự kiện. Component tương tác đã tự có.
 
 ## Block
 
-Một block là một trang mẫu cùng các phần của nó: `npx shadcn@latest add @healing/log-in-01`. Trang vào `app/`, các phần vào `components/`; dự án Vite chỉ nhận các phần. Chữ, ảnh, số liệu là mẫu: thay hết, kể cả link.
+Một block là một trang mẫu cùng các phần của nó: `npx shadcn@latest add @healing/log-in-01`. Trang vào `app/`, các phần vào `components/`; dự án Vite chỉ nhận các phần. `--dry-run` của một block liệt kê dài vì kèm mọi component nó dùng, đừng vì vậy mà bỏ block. Chữ, ảnh, số liệu là mẫu: thay hết, kể cả link.
 
 Các nhóm và số block. Mô tả từng block của một nhóm: `https://healing-ui.vercel.app/blocks/<nhóm>.md`, ví dụ https://healing-ui.vercel.app/blocks/log-in.md.
 
