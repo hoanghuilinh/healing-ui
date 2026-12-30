@@ -66,30 +66,40 @@ const RESOURCES: NotFoundResource[] = [
 
 const COPY: Record<
   NotFoundCenterVariant,
-  { title: string; description: string; home: string }
+  { title: string; description: React.ReactNode; home: string }
 > = {
   icon: {
     title: "Page not found",
-    description:
-      "The page you are looking for doesn't exist. Here are some helpful links:",
+    description: (
+      <>
+        The page you are looking for doesn’t exist.{" "}
+        <br className="max-tablet:hidden" />
+        Here are some helpful links:
+      </>
+    ),
     home: "Take me home",
   },
   cards: {
     title: "We lost this page",
-    description:
-      "We searched high and low, but couldn’t find what you’re looking for. Let’s find a better place for you to go.",
+    description: (
+      <>
+        We searched high and low, but couldn’t find what you’re looking for.{" "}
+        <br className="max-tablet:hidden" />
+        Let’s find a better place for you to go.
+      </>
+    ),
     home: "Go home",
   },
   search: {
     title: "We lost this page",
     description:
-      "The page you are looking for doesn't exist or has been moved.",
+      "The page you are looking for doesn’t exist or has been moved.",
     home: "Go home",
   },
   list: {
     title: "We can’t find this page",
     description:
-      "The page you are looking for doesn't exist or has been moved.",
+      "The page you are looking for doesn’t exist or has been moved.",
     home: "Go home",
   },
 }
@@ -222,7 +232,7 @@ export function NotFoundCenter({
   if (variant === "icon") {
     top = (
       <div className="flex flex-col items-center gap-2xl tablet:gap-4xl">
-        <div className="relative">
+        <div className="relative flex">
           <GridPattern />
           <FeaturedIcon
             size="lg"
@@ -251,7 +261,7 @@ export function NotFoundCenter({
     top = (
       <div className="flex flex-col items-center gap-2xl tablet:gap-4xl">
         <div className="flex flex-col items-center gap-2xl">
-          <div className="relative">
+          <div className="relative flex">
             <GridPattern />
             <Badge type="modern" size="lg" color="brand" dot>
               404 error

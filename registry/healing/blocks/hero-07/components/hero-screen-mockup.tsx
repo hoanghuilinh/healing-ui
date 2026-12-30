@@ -52,7 +52,7 @@ const BUDGET =
   "Powerful, self-serve product and growth analytics to help you budget, forecast, and save."
 
 type Config = {
-  title: string
+  title: React.ReactNode
   description: string
   pattern: HeroPattern
   badge?: "dashboard" | "hiring-pill" | "hiring-modern"
@@ -94,7 +94,12 @@ const CONFIG: Record<HeroScreenMockupType, Config> = {
     badge: "dashboard",
   },
   "screen-mockup-08": {
-    title: BANKING,
+    title: (
+      <>
+        Beautiful banking <br className="max-desktop:hidden" />
+        to grow smarter
+      </>
+    ),
     description: BUDGET,
     pattern: "grid-dot",
     badge: "hiring-modern",

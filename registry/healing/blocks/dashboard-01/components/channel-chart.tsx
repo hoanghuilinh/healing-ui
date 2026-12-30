@@ -41,7 +41,7 @@ export function ChannelChart() {
         centerLabel="Total"
         centerValue="1,284"
         legendPosition="bottom"
-        className="m-auto"
+        className="mx-auto"
       />
     </ChartCard>
   )

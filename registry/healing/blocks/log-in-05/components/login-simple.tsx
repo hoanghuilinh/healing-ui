@@ -99,6 +99,18 @@ function LoginIllustration({ className }: { className?: string }) {
           filterUnits="userSpaceOnUse"
         >
           <feDropShadow
+            dy="3"
+            stdDeviation="1.5"
+            floodColor="var(--color-black)"
+            floodOpacity="0.04"
+          />
+          <feDropShadow
+            dy="8"
+            stdDeviation="4"
+            floodColor="var(--color-black)"
+            floodOpacity="0.03"
+          />
+          <feDropShadow
             dy="20"
             stdDeviation="12"
             floodColor="var(--color-black)"

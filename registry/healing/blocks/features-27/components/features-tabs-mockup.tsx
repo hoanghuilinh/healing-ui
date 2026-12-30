@@ -207,7 +207,7 @@ export function FeaturesTabsMockup({
               <Tabs.Tab
                 key={feature.title}
                 value={i}
-                className="flex cursor-pointer flex-col gap-xs border-t-4 border-tertiary pt-4xl text-center outline-none focus-visible:shadow-focus-ring desktop:px-2xl desktop:pt-[20px] data-active:border-brand"
+                className="flex cursor-pointer flex-col gap-xs border-t-4 border-tertiary pt-3xl pb-xs text-center outline-none focus-visible:shadow-focus-ring desktop:px-2xl desktop:pb-0 data-active:border-brand"
               >
                 <span className="text-lg font-semibold text-primary">
                   {feature.title}

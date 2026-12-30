@@ -67,7 +67,7 @@ export function EmailVerificationFlow({ email = "you@example.com", className, ..
         <FeaturedIcon size="lg" type="modern" color="gray">
           {step === 3 ? <FlagCheckeredIcon /> : <EnvelopeIcon />}
         </FeaturedIcon>
-        <div className="flex flex-col gap-xl">
+        <div className="flex flex-col gap-md tablet:gap-xl">
           <h1 ref={headingRef} tabIndex={-1} className="text-display-xs font-semibold text-primary outline-none">
             {step === 3 ? "Email verified" : "Check your email"}
           </h1>

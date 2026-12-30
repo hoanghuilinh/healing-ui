@@ -30,7 +30,7 @@ export function NotFoundLinks({
     <section className={cn("mx-auto w-full max-w-[1280px] px-2xl tablet:px-3xl", className)} {...props}>
       <div className="flex max-w-[768px] flex-col gap-5xl tablet:gap-7xl">
         <div className="flex flex-col gap-2xl tablet:gap-4xl">
-          <div className="flex flex-col items-start gap-2xl">
+          <div className="flex flex-col items-start gap-xl tablet:gap-2xl">
             <Badge type="modern" size="lg" color="brand" dot>
               404 error
             </Badge>

@@ -371,7 +371,7 @@ function SidebarSeparator({ className, ...props }: React.ComponentProps<"hr">) {
   return (
     <hr
       data-slot="sidebar-separator"
-      className={cn("mx-xs -my-xs shrink-0 self-stretch border-0 border-t border-secondary", className)}
+      className={cn("mx-xs -mt-xs -mb-[5px] shrink-0 self-stretch border-0 border-t border-secondary", className)}
       {...props}
     />
   )

@@ -180,13 +180,7 @@ function ArticleImage({
           ratio === "square" && "h-[360px] tablet:aspect-square"
         )}
       />
-      <figcaption className="flex items-start gap-sm text-sm text-tertiary">
-        <LinkIcon
-          aria-hidden="true"
-          className="mt-0.5 size-4 shrink-0 text-fg-quaternary"
-        />
-        <span>{caption}</span>
-      </figcaption>
+      <figcaption className="text-sm text-tertiary">{caption}</figcaption>
     </figure>
   )
 }

@@ -122,7 +122,19 @@ function AbstractAngles({ className, ...props }: React.ComponentProps<"div">) {
         >
           <div className="flex max-w-[768px] flex-col items-center gap-2xl tablet:gap-4xl">
             <div className="flex flex-col items-center gap-2xl">
-              <Badge type="outline-pill" size="lg" color="brand">
+              <Badge
+                type="outline-pill"
+                color="brand"
+                className="tablet:hidden"
+              >
+                Pricing plans
+              </Badge>
+              <Badge
+                type="outline-pill"
+                size="lg"
+                color="brand"
+                className="hidden tablet:inline-flex"
+              >
                 Pricing plans
               </Badge>
               <h1

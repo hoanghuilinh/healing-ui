@@ -129,13 +129,13 @@ function ChartCard({
       className={cn("min-w-0 print:break-inside-avoid", className)}
       {...props}
     >
-      {/* Dưới 768 như Card size sm (padding 16, bo 12). overflow-visible để tooltip vượt được mép thẻ. */}
+      {/* Dưới 768 như Card size sm (padding 16, bo 12). Viền nằm trong padding (khác Card), như Figma. overflow-visible để tooltip vượt được mép thẻ. */}
       <Card
         size="lg"
-        className="h-full gap-2xl overflow-visible p-(--card-pad) max-tablet:rounded-xl max-tablet:[--card-pad:16px] tablet:gap-3xl"
+        className="h-full gap-3xl overflow-visible p-[calc(var(--card-pad)-var(--card-bw))] max-tablet:rounded-xl max-tablet:[--card-pad:16px]"
       >
         {/* Tiêu đề giữ đủ chỗ cho từ dài nhất của nó; không đủ thì period xuống dòng dưới. */}
-        <div className="flex flex-wrap items-start gap-xl">
+        <div className="flex flex-wrap items-start gap-x-xl gap-y-3xl">
           <div className="flex max-w-full flex-1 flex-col">
             <div className="flex items-start gap-md">
               {icon && (
@@ -160,7 +160,7 @@ function ChartCard({
           {action && <div className="flex shrink-0 items-center">{action}</div>}
         </div>
         {value != null && (
-          <div className="flex flex-wrap items-center gap-x-md gap-y-xs">
+          <div className="flex flex-wrap items-baseline gap-x-md gap-y-xs">
             <span className="text-display-xs font-semibold text-primary">
               {asWritten(value)}
             </span>

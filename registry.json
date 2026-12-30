@@ -13112,7 +13112,8 @@
           "path": "registry/healing/blocks/testimonial-15/components/testimonial-glass-grid.tsx",
           "type": "registry:component"
         }
-      ]
+      ],
+      "dependencies": ["@healing-icons/react"]
     },
     {
       "name": "testimonial-16",

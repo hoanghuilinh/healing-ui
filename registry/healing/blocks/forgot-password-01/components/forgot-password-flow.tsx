@@ -17,7 +17,7 @@ import { PasswordInput } from "@/registry/healing/ui/password-input"
 import { RequirementItem, RequirementList } from "@/registry/healing/ui/requirement-list"
 
 // Block Forgot password 01 theo Figma Forgot password page 1269:1186 (step 1 đến 4): cột 360 giữa trang, các phần cách 32;
-// đầu trang Featured icon lg gray modern, tiêu đề, mô tả cách nhau 24 và 12; form ô lg cách 20; nút lg; link gray "Back to log in".
+// đầu trang Featured icon lg gray modern, tiêu đề, mô tả cách nhau 24 và 12 (mobile 8); form ô lg cách 20; nút lg; link gray "Back to log in".
 // Bước 3 (đặt mật khẩu mới) thường mở từ link trong email: trang đọc ?step=3 (thay bằng route và token thật của sản phẩm).
 
 const STEPS = [1, 2, 3, 4] as const
@@ -87,7 +87,7 @@ export function ForgotPasswordFlow({ step: stepProp, onStepChange, className, ..
         <FeaturedIcon size="lg" type="modern" color="gray">
           {HEAD[step].icon}
         </FeaturedIcon>
-        <div className="flex flex-col gap-xl">
+        <div className="flex flex-col gap-md tablet:gap-xl">
           <h1 ref={headingRef} tabIndex={-1} className="text-display-xs font-semibold text-primary outline-none">
             {HEAD[step].title}
           </h1>

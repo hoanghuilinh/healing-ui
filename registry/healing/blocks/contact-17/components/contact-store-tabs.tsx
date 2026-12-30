@@ -86,7 +86,15 @@ export function ContactStoreTabs({
       <div className="mx-auto flex w-full max-w-[1280px] flex-col px-2xl tablet:px-3xl">
         <div className="mx-auto flex max-w-[768px] flex-col items-center gap-2xl text-center tablet:gap-3xl">
           <div className="flex flex-col items-center gap-2xl">
-            <Badge type="outline-pill" size="lg" color="gray">
+            <Badge type="outline-pill" color="gray" className="tablet:hidden">
+              {badge}
+            </Badge>
+            <Badge
+              type="outline-pill"
+              size="lg"
+              color="gray"
+              className="hidden tablet:inline-flex"
+            >
               {badge}
             </Badge>
             <h2 className="text-display-md font-semibold text-primary">
