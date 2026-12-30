@@ -225,7 +225,7 @@ function Desktop({ type }: { type: string }) {
         <Pagination className={CARD}>
           <div className="flex items-center gap-2xl">
             {page}
-            <Separator orientation="vertical" className="h-4 self-center" />
+            <Separator orientation="vertical" className="-me-px h-4 self-center" />
             {rows}
           </div>
           {nav}

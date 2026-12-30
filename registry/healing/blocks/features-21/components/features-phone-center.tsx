@@ -1,8 +1,8 @@
 import * as React from "react"
 import BoltIcon from "@healing-icons/react/outline/bolt"
-import ChartBarIcon from "@healing-icons/react/outline/chart-bar"
-import ChatBubbleIcon from "@healing-icons/react/outline/chat-bubble"
-import InboxIcon from "@healing-icons/react/outline/inbox"
+import MsgSmileIcon from "@healing-icons/react/outline/msg-smile"
+import MsgsIcon from "@healing-icons/react/outline/msgs"
+import SquareChartLineIcon from "@healing-icons/react/outline/square-chart-line"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"
@@ -10,7 +10,7 @@ import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"
 import { IphoneMockup } from "./iphone-mockup"
 import { MockupDashboard } from "./mockup-dashboard"
 
-// Block features-21 (Figma Features section 1344:104, type icons-and-mockup-04): chữ đầu căn giữa, cách 64 (mobile 48) là thân. Desktop ba cột 332, 448, 332
+// Block features-21 (Figma Features section 1344:104, type icons-and-mockup-04): chữ đầu căn giữa (mobile căn trái), cách 64 (mobile 48) là thân. Desktop ba cột 332, 448, 332
 // (dưới 1280 co theo cùng tỉ lệ) cách 64: hai bên mỗi bên 2 tính năng (icon trên, như features-18) cách 48; giữa là mảng nền giọt 532 x 480 (lệch xuống 80) và
 // khung iPhone 314 căn giữa. Mobile: 4 tính năng xếp dọc cách 40, cuối là vùng cao 360 có mảng nền và khung iPhone 284 bị cắt đáy
 // (như features-20), section không đệm dưới. Chữ mẫu Figma có "Untitled’s": code đổi thành "our".
@@ -25,7 +25,7 @@ type Feature = {
 
 const FEATURES: Feature[] = [
   {
-    icon: <InboxIcon />,
+    icon: <MsgsIcon />,
     title: "Share team inboxes",
     description:
       "Whether you have a team of 2 or 200, our shared team inboxes keep everyone on the same page and in the loop.",
@@ -37,13 +37,13 @@ const FEATURES: Feature[] = [
       "An all-in-one customer service platform that helps you balance everything your customers need to be happy.",
   },
   {
-    icon: <ChartBarIcon />,
+    icon: <SquareChartLineIcon />,
     title: "Manage your team with reports",
     description:
       "Measure what matters with our easy-to-use reports. You can filter, export, and drilldown on the data in a couple clicks.",
   },
   {
-    icon: <ChatBubbleIcon />,
+    icon: <MsgSmileIcon />,
     title: "Connect with customers",
     description:
       "Solve a problem or close a sale in real-time with chat. If no one is available, customers are seamlessly routed to email without confusion.",
@@ -77,7 +77,7 @@ export function FeaturesPhoneCenter({
       {...props}
     >
       <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-7xl px-2xl tablet:gap-8xl tablet:px-3xl">
-        <div className="mx-auto flex max-w-[768px] flex-col gap-2xl text-center tablet:gap-3xl">
+        <div className="mx-auto flex max-w-[768px] flex-col gap-2xl tablet:gap-3xl tablet:text-center">
           <div className="flex flex-col gap-xl">
             <p className="text-sm font-semibold text-brand-secondary tablet:text-md">
               {subheading}

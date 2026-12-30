@@ -1,5 +1,5 @@
 import * as React from "react"
-import BoltIcon from "@healing-icons/react/outline/bolt"
+import BoltSpeedIcon from "@healing-icons/react/outline/bolt-speed"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"
@@ -39,7 +39,7 @@ const SAMPLE = (
 )
 
 export function ContentSection({
-  icon = <BoltIcon />,
+  icon = <BoltSpeedIcon />,
   title = "Beautiful analytics to grow smarter",
   description = "Powerful, self-serve product and growth analytics to help you convert, engage, and retain more users.",
   children = SAMPLE,

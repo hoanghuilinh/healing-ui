@@ -9,7 +9,7 @@ import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"
 import { Link } from "@/registry/healing/ui/link"
 
 // Block contact-08 (Figma Contact section 1438:267698, type icon-cards-03): phần đầu căn giữa, ảnh rộng, 3 thẻ liên hệ.
-// Đệm trên dưới 96 (mobile 64), khung 1280 lề 20 (mobile 16). Đầu rộng tối đa 768: Badge lg outline-pill brand cách tiêu đề 16,
+// Đệm trên dưới 96 (mobile 64), khung 1280 lề 20 (mobile 16). Đầu rộng tối đa 768: Badge lg (điện thoại md) outline-pill brand cách tiêu đề 16,
 // tiêu đề Display md Semibold, mô tả Text xl (mobile lg) cách 20 (mobile 16). Đầu cách ảnh 64, ảnh cách thẻ 96 (mobile đều 48).
 // Ảnh cao 560 (mobile 240), không bo góc; là ô nền trang trí aria-hidden để thay bằng ảnh thật.
 // Thẻ như contact-06 (nền bg-secondary, đệm 24, Featured icon lg brand solid cách nội dung 64, mobile 48), 3 cột cách 32, mobile cách 24.
@@ -36,7 +36,7 @@ const CARDS: Card[] = [
     title: "Visit us",
     description: "Visit our office HQ.",
     action: (
-      <span className="desktop:whitespace-pre-line">
+      <span className="whitespace-pre-line">
         {"100 Smith Street\nCollingwood VIC 3066 AU"}
       </span>
     ),
@@ -74,7 +74,15 @@ export function ContactImageCards({
       <div className="mx-auto flex w-full max-w-[1280px] flex-col px-2xl tablet:px-3xl">
         <div className="mx-auto flex max-w-[768px] flex-col items-center gap-2xl text-center tablet:gap-3xl">
           <div className="flex flex-col items-center gap-2xl">
-            <Badge type="outline-pill" size="lg" color="brand">
+            <Badge type="outline-pill" color="brand" className="tablet:hidden">
+              {badge}
+            </Badge>
+            <Badge
+              type="outline-pill"
+              size="lg"
+              color="brand"
+              className="hidden tablet:inline-flex"
+            >
               {badge}
             </Badge>
             <h2 className="text-display-md font-semibold text-primary">

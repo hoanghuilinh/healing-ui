@@ -154,7 +154,7 @@
   {
    "id": "outer-md",
    "label": "outer md: filled",
-   "note": "Khớp: thẻ 24, cách nhau 8. Khoảng ô và hàng thẻ do khung chứa (Field) quyết.",
+   "note": "Đã sửa 30/12/2026: thẻ 24, cách nhau 6 (Figma spacing-sm; trước 8). Khoảng ô và hàng thẻ do khung chứa (Field) quyết.",
    "props": {
     "showLabel": false,
     "showHint": false,

@@ -73,7 +73,7 @@ export function ContactSplitForm({
 }: ContactSplitFormProps) {
   return (
     <section className={cn("flex bg-primary", className)} {...props}>
-      <div className="flex flex-1 justify-center px-2xl py-8xl tablet:px-3xl tablet:py-10xl">
+      <div className="flex flex-1 justify-center px-2xl py-8xl tablet:px-3xl tablet:py-10xl desktop:w-1/2 desktop:flex-none">
         <div className="flex w-full flex-col gap-7xl tablet:w-[448px]">
           <div className="flex flex-col gap-2xl tablet:gap-3xl">
             <h2 className="text-display-md font-semibold text-primary">

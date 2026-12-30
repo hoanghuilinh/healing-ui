@@ -479,7 +479,7 @@ test("sidebar: danh sách ngoài Sidebar lấy màu theo surface của nó", asy
   }
 })
 
-test("sidebar: số đếm là Count badge md, vạch ngăn cách hai bên 8, nhóm có tên cách nhau 20, trong ngăn kéo 12", async ({ page }) => {
+test("sidebar: số đếm là Count badge md, vạch ngăn chiếm đúng 16, nhóm có tên cách nhau 20, trong ngăn kéo 12", async ({ page }) => {
   await openView(page, "sidebar-01", 1280, 1200)
   const count = mainNav(page).locator("[data-slot=sidebar-menu-badge]", { hasText: "5" }).or(mainNav(page).locator("[data-slot=sidebar-menu-badge]", { hasText: "8" }))
   expect(await boxOf(count)).toMatchObject({ width: 20, height: 20 })
@@ -495,7 +495,7 @@ test("sidebar: số đếm là Count badge md, vạch ngăn cách hai bên 8, nh
   const rows = mainNav(page).locator("[data-slot=sidebar-content] li > :is(a, button)")
   const line = await boxOf(mainNav(page).locator("[data-slot=sidebar-separator]").first())
   const [above, below] = [await boxOf(rows.nth(2)), await boxOf(rows.nth(3))]
-  expect([line.y - (above.y + above.height), below.y - (line.y + 1)]).toEqual([8, 8])
+  expect([line.y - (above.y + above.height), below.y - (above.y + above.height)]).toEqual([8, 16])
   expect([line.x - above.x, above.width - line.width]).toEqual([4, 8])
 
   for (const [width, gap] of [

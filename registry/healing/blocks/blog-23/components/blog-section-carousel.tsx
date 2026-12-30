@@ -139,7 +139,7 @@ const POSTS: BlogPost[] = [
 function BlogPostCard({ post }: { post: BlogPost }) {
   return (
     <article className="flex w-full flex-col gap-2xl">
-      <div className="relative aspect-[3/2] w-full overflow-hidden bg-overlay">
+      <div className="relative aspect-[3/2] w-full overflow-hidden bg-overlay outline-1 -outline-offset-1 outline-(--color-alpha-black-10) outline-solid">
         <div
           data-theme="dark"
           className="absolute inset-x-0 bottom-0 bg-(image:--gradient-overlay-shade)"

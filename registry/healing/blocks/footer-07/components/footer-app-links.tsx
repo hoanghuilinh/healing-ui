@@ -6,10 +6,11 @@ import { Button } from "@/registry/healing/ui/button"
 
 // Block footer-07 (Figma Footer 1517:334473, type large-03): đệm trên 64 dưới 48 (mobile 48, 48), hai khối cách 64 (mobile 48).
 // Desktop: 5 cột liên kết (rộng 183, cách 32) và cột "Get the app" cách 64; mobile cột app lên đầu (hai nút một hàng
-// cách 16), 5 cột liên kết thành hàng 3 rồi hàng 2. Hai nút iOS app, Android app là
-// Button secondary sm trung tính, không dùng huy hiệu thương hiệu.
+// cách 16), 5 cột liên kết thành hàng 3 rồi hàng 2. Tiêu đề cột text-primary, liên kết text-brand-secondary. Hai nút iOS app,
+// Android app là Button secondary sm trung tính, không dùng huy hiệu thương hiệu.
 // Hàng dưới kẻ trên border-secondary, đệm trên 32: logo trái, bản quyền phải; mobile xếp dọc cách 24.
 // theme brand: nền bg-brand-section, chữ on-brand, kẻ border-brand-alt (vẽ bằng bóng inset như nét trong của Figma).
+// Từ 768 px (Figma không vẽ cỡ này): năm cột liên kết một hàng dưới hai nút tải ứng dụng, dòng cuối nằm ngang.
 
 type FooterColumn = { title: string; links: { label: string; href: string }[] }
 
@@ -71,7 +72,7 @@ const linkClass = (brand: boolean) =>
     "rounded-xs text-sm font-semibold transition-colors outline-none focus-visible:shadow-focus-ring motion-reduce:transition-none",
     brand
       ? "text-secondary-on-brand hover:text-primary-on-brand"
-      : "text-tertiary hover:text-tertiary-hover"
+      : "text-brand-secondary hover:text-brand-secondary-hover"
   )
 
 function LinksColumn({
@@ -88,7 +89,7 @@ function LinksColumn({
       <h2
         className={cn(
           "text-sm font-semibold",
-          brand ? "text-quaternary-on-brand" : "text-quaternary"
+          brand ? "text-quaternary-on-brand" : "text-primary"
         )}
       >
         {column.title}
@@ -126,7 +127,7 @@ function FooterLogo({ brand }: { brand: boolean }) {
       </span>
       <span
         className={cn(
-          "text-lg font-semibold",
+          "text-lg font-bold",
           brand ? "text-primary-on-brand" : "text-primary"
         )}
       >
@@ -167,7 +168,7 @@ export function FooterAppLinks({
         <div className="flex flex-col gap-7xl desktop:flex-row desktop:gap-8xl">
           <nav
             aria-label={navLabel}
-            className="order-2 grid flex-1 grid-cols-6 gap-5xl desktop:order-1 desktop:grid-cols-5 max-desktop:print:basis-auto"
+            className="order-2 grid flex-1 grid-cols-6 gap-5xl tablet:grid-cols-5 desktop:order-1 max-desktop:print:basis-auto"
           >
             {columns.map((column, i) => (
               <LinksColumn
@@ -176,7 +177,7 @@ export function FooterAppLinks({
                 brand={brand}
                 className={cn(
                   i < 3 ? "col-span-2" : "col-span-3",
-                  "desktop:col-span-1"
+                  "tablet:col-span-1"
                 )}
               />
             ))}
@@ -206,7 +207,7 @@ export function FooterAppLinks({
         </div>
         <div
           className={cn(
-            "flex flex-col gap-4xl pt-5xl desktop:flex-row desktop:items-center desktop:justify-between",
+            "flex flex-col gap-4xl pt-5xl tablet:flex-row tablet:items-center tablet:justify-between",
             brand
               ? "shadow-[inset_0_1px_0_var(--color-border-brand-alt)] forced-colors:border-t"
               : "shadow-[inset_0_1px_0_var(--color-border-secondary)] forced-colors:border-t"

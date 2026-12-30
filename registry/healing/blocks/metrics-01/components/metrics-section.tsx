@@ -1,6 +1,6 @@
 import * as React from "react"
 import ArrowRightIcon from "@healing-icons/react/outline/arrow-right"
-import BoltIcon from "@healing-icons/react/outline/bolt"
+import BoltSpeedIcon from "@healing-icons/react/outline/bolt-speed"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"
@@ -8,9 +8,9 @@ import { Link } from "@/registry/healing/ui/link"
 
 // Block metrics-01 (Figma Metrics section 1369:702, type simple-accent-line): đệm trên dưới 96 (mobile 64), hai khối cách 64
 // (mobile 48), khung 1280 lề 20 (mobile 16). Đầu: Featured icon xl (default gray modern, brand solid) cách tiêu đề 24 (mobile 16),
-// tiêu đề Display md Semibold, mô tả Text xl (mobile lg) cách 20 (mobile 16), tối đa 768.
+// tiêu đề Display md Semibold, mô tả Text xl (mobile lg) cách 20 (mobile 16), tối đa 768, căn giữa.
 // Số liệu (.Metrics section item small-accent-line): desktop 4 cột cách 32, vạch trái 2 và đệm trái 24, số 48 Semibold (Display lg desktop; mobile Figma vẫn 48 nên dùng Display 2xl, bản mobile của token đó là 48),
-// nhãn Text lg Semibold cách 4, link md có mũi tên cách 16. Mobile xếp dọc cách 40, vạch trên 2 và đệm trên 16, link nằm bên phải.
+// nhãn Text lg Semibold cách 4, link md có mũi tên cách 16. Mobile xếp dọc cách 40, vạch trên 2 và đệm trên 16, link ở góc trên bên phải.
 // Vạch vẽ bằng bóng inset (nét bên trong như Figma) để không cộng vào kích thước. Tablet 2 cột.
 // theme brand: nền bg-brand-section, vạch border-brand, chữ on-brand.
 
@@ -42,10 +42,10 @@ export function MetricsSection({
   return (
     <section data-theme={theme} className={cn("py-8xl tablet:py-10xl", brand ? "bg-brand-section" : "bg-primary", className)} {...props}>
       <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-7xl px-2xl tablet:gap-8xl tablet:px-3xl">
-        <div className="flex max-w-[768px] flex-col gap-2xl tablet:gap-3xl">
-          <div className="flex flex-col gap-2xl tablet:gap-4xl">
+        <div className="mx-auto flex max-w-[768px] flex-col gap-2xl text-center tablet:gap-3xl">
+          <div className="flex flex-col items-center gap-2xl tablet:gap-4xl">
             <FeaturedIcon size="xl" color={brand ? "brand" : "gray"} type={brand ? "solid" : "modern"}>
-              <BoltIcon />
+              <BoltSpeedIcon />
             </FeaturedIcon>
             <h2 className={cn("text-display-md font-semibold", brand ? "text-primary-on-brand" : "text-primary")}>{title}</h2>
           </div>
@@ -56,7 +56,7 @@ export function MetricsSection({
             <li
               key={metric.label}
               className={cn(
-                "flex flex-wrap items-end justify-between gap-2xl pt-2xl tablet:flex-col tablet:flex-nowrap tablet:items-start tablet:justify-start tablet:pt-0 tablet:ps-4xl print:break-inside-avoid",
+                "flex flex-wrap items-start justify-between gap-2xl pt-2xl tablet:flex-col tablet:flex-nowrap tablet:items-start tablet:justify-start tablet:pt-0 tablet:ps-4xl print:break-inside-avoid",
                 brand
                   ? "shadow-[inset_0_2px_0_var(--color-border-brand)] forced-colors:border-t-2 forced-colors:border-[Highlight] tablet:shadow-[inset_2px_0_0_var(--color-border-brand)] rtl:tablet:shadow-[inset_-2px_0_0_var(--color-border-brand)] forced-colors:tablet:border-t-0 forced-colors:tablet:border-s-2"
                   : "shadow-[inset_0_2px_0_var(--color-fg-brand-primary-alt)] forced-colors:border-t-2 forced-colors:border-[Highlight] tablet:shadow-[inset_2px_0_0_var(--color-fg-brand-primary-alt)] rtl:tablet:shadow-[inset_-2px_0_0_var(--color-fg-brand-primary-alt)] forced-colors:tablet:border-t-0 forced-colors:tablet:border-s-2"

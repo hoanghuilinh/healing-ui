@@ -1,5 +1,5 @@
 import * as React from "react"
-import BoltIcon from "@healing-icons/react/outline/bolt"
+import BoltSpeedIcon from "@healing-icons/react/outline/bolt-speed"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"
@@ -56,7 +56,7 @@ export function MetricsCentered({
               color="brand"
               type={brand ? "solid" : "soft"}
             >
-              <BoltIcon />
+              <BoltSpeedIcon />
             </FeaturedIcon>
             <h2
               id={headingId}

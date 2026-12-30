@@ -3,7 +3,7 @@
 import * as React from "react"
 import CircleCheckIcon from "@healing-icons/react/outline/circle-check"
 import EnvelopeIcon from "@healing-icons/react/outline/envelope"
-import LayersIcon from "@healing-icons/react/outline/layers"
+import Layers2Icon from "@healing-icons/react/outline/layers-2"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
@@ -19,17 +19,17 @@ import { Link } from "@/registry/healing/ui/link"
 import { PaymentMethodIcon } from "@/registry/healing/ui/payment-method-icon"
 
 // Block inline-cta-01 đến 07 (Figma Inline CTA 1255:131915): khối kêu gọi hành động chèn giữa nội dung ứng dụng. Khung
-// rộng tối đa 768, viền border-secondary bo 12; tiêu đề Text md Semibold (h3), mô tả Text sm tertiary, cách 2; nội dung cách 20.
+// rộng tối đa 768, viền border-secondary bo 12, bóng xs; tiêu đề Text md Semibold (h3), mô tả Text sm tertiary, cách 2; nội dung cách 20.
 // Từ tablet là bản desktop của Figma: nút xếp ngang (phụ trước, chính sau), cỡ sm. Mobile: nút rộng đầy, nút chính lên trên.
 // image: ảnh trái 239 (mobile trên, cao 200), chữ và nút phải, đệm 24 (mobile 20 dọc, 16 ngang).
 // actions: chữ và hai nút, đệm 24 (mobile 16).
 // email-field: ô email có nhãn (Input group md, icon thư) và nút md, rộng 400 (mobile xếp dọc, cách 12).
-// change-plan: thẻ gói (viền bo 8): đầu thẻ Featured icon sm và tên gói, có vạch dưới; thân thẻ giá Display sm, mô tả, hai nút.
+// change-plan: thẻ gói (viền bo 8, từ tablet nền bg-primary-alt): đầu thẻ Featured icon sm và tên gói, có vạch dưới; thân thẻ giá Display sm, mô tả, hai nút.
 // upgrade-plan: ba dòng lợi ích (icon tròn có dấu tích màu success, tên, mô tả Text md), hai nút.
 // payment-method: thẻ phương thức thanh toán: logo 46 x 32, tên, hạn, email nhận hoá đơn; nút Edit (mobile là link).
 // receipt: tệp hoá đơn (icon tệp 40, tên, dung lượng) và hai nút; mobile bỏ khung thẻ, nút xuống dưới.
 // Đệm mobile Figma khác nhau theo type (16, 20, 24): code theo đúng từng type để khớp chiều cao.
-// Ảnh là ô nền (bg-tertiary).
+// Ảnh là ô nền (bg-tertiary). Thay bằng <img> thì giữ các class của ô: viền ảnh vẽ bằng outline nên hiện cả trên ảnh.
 
 export type InlineCtaType =
   | "image"
@@ -89,7 +89,7 @@ function Heading({
   )
 }
 
-const INNER = "rounded-lg inset-ring-1 inset-ring-(--color-border-secondary)"
+const INNER = "rounded-md inset-ring-1 inset-ring-(--color-border-secondary)"
 
 function EmailForm() {
   const id = React.useId()
@@ -196,17 +196,22 @@ function Body({ type }: { type: InlineCtaType }) {
       return <EmailForm />
     case "change-plan":
       return (
-        <div className={cn("flex flex-col", INNER)}>
+        <div
+          className={cn(
+            "flex flex-col bg-primary tablet:bg-primary-alt",
+            INNER
+          )}
+        >
           <div className="flex items-center gap-xl py-xl ps-2xl pe-3xl shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b">
             <FeaturedIcon size="sm" type="soft" color="brand">
-              <LayersIcon />
+              <Layers2Icon />
             </FeaturedIcon>
-            <p className="text-md font-semibold text-primary">Basic plan</p>
+            <p className="text-md font-semibold text-secondary">Basic plan</p>
           </div>
           <div className="flex flex-col gap-3xl p-2xl">
             <div className="flex flex-col gap-xs">
               <p className="flex items-end gap-xs">
-                <span className="text-display-md font-semibold text-primary tablet:text-display-sm">
+                <span className="text-display-md font-semibold text-secondary tablet:text-display-sm">
                   $10
                 </span>
                 <span className="text-sm text-tertiary">per month</span>
@@ -227,10 +232,10 @@ function Body({ type }: { type: InlineCtaType }) {
               <li key={b.title} className="flex items-start gap-xl">
                 <CircleCheckIcon
                   aria-hidden
-                  className="size-6 shrink-0 text-fg-success-primary"
+                  className="size-6 shrink-0 text-(--color-check-icon-fg-success)"
                 />
                 <div className="flex flex-col text-md">
-                  <p className="font-medium text-primary">{b.title}</p>
+                  <p className="font-medium text-secondary">{b.title}</p>
                   <p className="text-tertiary">{b.text}</p>
                 </div>
               </li>
@@ -246,7 +251,9 @@ function Body({ type }: { type: InlineCtaType }) {
           <div className="flex min-w-0 flex-1 flex-col gap-md">
             <div className="flex items-start justify-between gap-md">
               <div className="flex flex-col text-sm">
-                <p className="font-medium text-primary">Card ending in 1234</p>
+                <p className="font-medium text-secondary">
+                  Card ending in 1234
+                </p>
                 <p className="text-tertiary">Expires 06/2028</p>
               </div>
               <Button
@@ -265,7 +272,10 @@ function Body({ type }: { type: InlineCtaType }) {
               </Link>
             </div>
             <p className="flex items-center gap-sm text-sm text-tertiary">
-              <EnvelopeIcon aria-hidden className="size-3 shrink-0" />
+              <EnvelopeIcon
+                aria-hidden
+                className="size-3 shrink-0 text-fg-quaternary"
+              />
               billing@example.com
             </p>
           </div>
@@ -273,7 +283,7 @@ function Body({ type }: { type: InlineCtaType }) {
       )
     case "receipt":
       return (
-        <div className="flex flex-col gap-3xl tablet:flex-row tablet:items-center tablet:justify-between tablet:gap-2xl tablet:rounded-lg tablet:p-2xl tablet:inset-ring-1 tablet:inset-ring-(--color-border-secondary)">
+        <div className="flex flex-col gap-3xl tablet:flex-row tablet:items-center tablet:justify-between tablet:gap-2xl tablet:rounded-md tablet:p-2xl tablet:inset-ring-1 tablet:inset-ring-(--color-border-secondary)">
           <div className="flex min-w-0 items-center gap-xl">
             <FileTypeIcon format="pdf" />
             <div className="flex flex-col text-sm">
@@ -314,7 +324,7 @@ export function InlineCta({
       data-slot="inline-cta"
       data-type={type}
       className={cn(
-        "flex w-full max-w-[768px] flex-col overflow-hidden rounded-xl bg-primary inset-ring-1 inset-ring-(--color-border-secondary) print:break-inside-avoid",
+        "flex w-full max-w-[768px] flex-col overflow-hidden rounded-xl bg-primary shadow-xs inset-ring-1 inset-ring-(--color-border-secondary) print:break-inside-avoid",
         type === "image" && "tablet:flex-row",
         className
       )}
@@ -323,7 +333,7 @@ export function InlineCta({
       {type === "image" ? (
         <div
           aria-hidden
-          className="h-[200px] shrink-0 bg-tertiary tablet:h-auto tablet:w-[239px]"
+          className="h-[200px] shrink-0 rounded-t-xl bg-tertiary outline-1 -outline-offset-1 outline-(--color-border-image) outline-solid tablet:h-auto tablet:w-[239px] tablet:rounded-none tablet:rounded-s-xl"
         />
       ) : null}
       {inner}

@@ -32,7 +32,7 @@ test("progress: aria và đo thanh", async ({ page }) => {
   const track = bubble.locator("xpath=..")
   const [b, t] = await Promise.all([bubble.boundingBox(), track.boundingBox()])
   expect(Math.abs(b!.x + b!.width / 2 - (t!.x + t!.width * 0.6))).toBeLessThanOrEqual(1)
-  expect(Math.round(t!.y - (b!.y + b!.height))).toBe(10)
+  expect(Math.round(t!.y - (b!.y + b!.height))).toBe(8)
 })
 
 test("progress: vòng theo size", async ({ page }) => {

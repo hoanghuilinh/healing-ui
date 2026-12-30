@@ -1,5 +1,5 @@
 import * as React from "react"
-import ChartBarIcon from "@healing-icons/react/outline/chart-bar"
+import BoltSpeedIcon from "@healing-icons/react/outline/bolt-speed"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"
@@ -80,7 +80,7 @@ export function FeaturesSideText({
               type={brand ? "solid" : "soft"}
               className="tablet:hidden"
             >
-              <ChartBarIcon />
+              <BoltSpeedIcon />
             </FeaturedIcon>
             <FeaturedIcon
               size="xl"
@@ -88,7 +88,7 @@ export function FeaturesSideText({
               type={brand ? "solid" : "soft"}
               className="hidden tablet:inline-flex"
             >
-              <ChartBarIcon />
+              <BoltSpeedIcon />
             </FeaturedIcon>
             <h2
               className={cn(

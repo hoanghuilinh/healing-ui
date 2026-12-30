@@ -444,11 +444,12 @@ const FIRST_ROW: Record<ComboboxSize, string> = {
 }
 
 // Chip giống Tag action=x-close: sm (ô xs, sm) cao 20; md (ô md, lg) cao 24.
+// Đệm ngang như Tag, đã gồm viền 1 px.
 const CHIP: Record<ComboboxSize, { box: string; remove: string }> = {
-  xs: { box: "h-5 rounded-sm py-xxs pe-xxs ps-sm text-xs", remove: "size-4 rounded-xs [&_svg]:size-3" },
-  sm: { box: "h-5 rounded-sm py-xxs pe-xxs ps-sm text-xs", remove: "size-4 rounded-xs [&_svg]:size-3" },
-  md: { box: "h-6 rounded-md py-xxs pe-xs ps-md text-sm", remove: "size-4 rounded-xs [&_svg]:size-3" },
-  lg: { box: "h-6 rounded-md py-xxs pe-xs ps-md text-sm", remove: "size-4 rounded-xs [&_svg]:size-3" },
+  xs: { box: "h-5 rounded-sm py-xxs ps-[calc(var(--spacing-sm)-1px)] pe-[calc(var(--spacing-xxs)-1px)] text-xs", remove: "size-4 rounded-xs [&_svg]:size-3" },
+  sm: { box: "h-5 rounded-sm py-xxs ps-[calc(var(--spacing-sm)-1px)] pe-[calc(var(--spacing-xxs)-1px)] text-xs", remove: "size-4 rounded-xs [&_svg]:size-3" },
+  md: { box: "h-6 rounded-md py-xxs ps-[calc(var(--spacing-md)-1px)] pe-[calc(var(--spacing-xs)-1px)] text-sm", remove: "size-4 rounded-xs [&_svg]:size-3" },
+  lg: { box: "h-6 rounded-md py-xxs ps-[calc(var(--spacing-md)-1px)] pe-[calc(var(--spacing-xs)-1px)] text-sm", remove: "size-4 rounded-xs [&_svg]:size-3" },
 }
 
 type ComboboxChipProps = ComboboxPrimitive.Chip.Props & {
@@ -474,8 +475,8 @@ function ComboboxChip({ className, children, avatar, showRemove = true, removeLa
         // Khoá thì cả khung đã mờ, thẻ giữ màu thường.
         "focus-visible:shadow-focus-ring-shadow-xs not-data-disabled:has-[[data-slot=combobox-chip-remove]:hover]:bg-primary-hover",
         s.box,
-        !showRemove && (size === "md" || size === "lg" ? "pe-md" : "pe-sm"),
-        avatar != null && (size === "md" || size === "lg" ? "ps-xs" : "ps-xxs"),
+        !showRemove && (size === "md" || size === "lg" ? "pe-[calc(var(--spacing-md)-1px)]" : "pe-[calc(var(--spacing-sm)-1px)]"),
+        avatar != null && (size === "md" || size === "lg" ? "ps-[calc(var(--spacing-xs)-1px)]" : "ps-[calc(var(--spacing-xxs)-1px)]"),
         className
       )}
       {...props}

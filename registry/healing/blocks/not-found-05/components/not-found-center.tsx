@@ -4,9 +4,9 @@ import * as React from "react"
 import ArrowLeftIcon from "@healing-icons/react/outline/arrow-left"
 import ArrowRightIcon from "@healing-icons/react/outline/arrow-right"
 import BookOpenIcon from "@healing-icons/react/outline/book-open"
-import ChatBubbleIcon from "@healing-icons/react/outline/chat-bubble"
-import CodeIcon from "@healing-icons/react/outline/code"
 import MagnifierIcon from "@healing-icons/react/outline/magnifier"
+import MsgsIcon from "@healing-icons/react/outline/msgs"
+import SquareCodeIcon from "@healing-icons/react/outline/square-code"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { Badge } from "@/registry/healing/ui/badge"
@@ -45,7 +45,7 @@ export type NotFoundResource = {
 
 const RESOURCES: NotFoundResource[] = [
   {
-    icon: <CodeIcon />,
+    icon: <SquareCodeIcon />,
     title: "Documentation",
     description: "Dive in to learn all about our product.",
     href: "#docs",
@@ -57,7 +57,7 @@ const RESOURCES: NotFoundResource[] = [
     href: "#blog",
   },
   {
-    icon: <ChatBubbleIcon />,
+    icon: <MsgsIcon />,
     title: "Chat to us",
     description: "Can’t find what you’re looking for?",
     href: "#support",
@@ -66,30 +66,40 @@ const RESOURCES: NotFoundResource[] = [
 
 const COPY: Record<
   NotFoundCenterVariant,
-  { title: string; description: string; home: string }
+  { title: string; description: React.ReactNode; home: string }
 > = {
   icon: {
     title: "Page not found",
-    description:
-      "The page you are looking for doesn't exist. Here are some helpful links:",
+    description: (
+      <>
+        The page you are looking for doesn’t exist.{" "}
+        <br className="max-tablet:hidden" />
+        Here are some helpful links:
+      </>
+    ),
     home: "Take me home",
   },
   cards: {
     title: "We lost this page",
-    description:
-      "We searched high and low, but couldn’t find what you’re looking for. Let’s find a better place for you to go.",
+    description: (
+      <>
+        We searched high and low, but couldn’t find what you’re looking for.{" "}
+        <br className="max-tablet:hidden" />
+        Let’s find a better place for you to go.
+      </>
+    ),
     home: "Go home",
   },
   search: {
     title: "We lost this page",
     description:
-      "The page you are looking for doesn't exist or has been moved.",
+      "The page you are looking for doesn’t exist or has been moved.",
     home: "Go home",
   },
   list: {
     title: "We can’t find this page",
     description:
-      "The page you are looking for doesn't exist or has been moved.",
+      "The page you are looking for doesn’t exist or has been moved.",
     home: "Go home",
   },
 }
@@ -193,7 +203,7 @@ export function NotFoundCenter({
 }: NotFoundCenterProps) {
   const copy = COPY[variant]
   const heading = (
-    <h1 className="text-display-md font-semibold text-primary tablet:text-display-xl">
+    <h1 className="text-display-lg font-semibold text-primary tablet:text-display-xl">
       {title ?? copy.title}
     </h1>
   )
@@ -222,7 +232,7 @@ export function NotFoundCenter({
   if (variant === "icon") {
     top = (
       <div className="flex flex-col items-center gap-2xl tablet:gap-4xl">
-        <div className="relative">
+        <div className="relative flex">
           <GridPattern />
           <FeaturedIcon
             size="lg"
@@ -251,7 +261,7 @@ export function NotFoundCenter({
     top = (
       <div className="flex flex-col items-center gap-2xl tablet:gap-4xl">
         <div className="flex flex-col items-center gap-2xl">
-          <div className="relative">
+          <div className="relative flex">
             <GridPattern />
             <Badge type="modern" size="lg" color="brand" dot>
               404 error

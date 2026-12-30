@@ -1,3 +1,5 @@
+import * as React from "react"
+
 import { cn } from "@/registry/healing/lib/utils"
 
 // Thẻ biểu đồ mẫu "Users over time" và vòng Activity gauge (Figma Line chart và Activity gauge trong Features section
@@ -37,6 +39,53 @@ function toPath(y: number, points: number[]) {
     .join(" ")
 }
 
+/** Trục và ba đường. Có trục đọc từ trái sang phải ở mọi trang: nhãn tháng phải đứng đúng dưới đường vẽ. */
+export function LineChartPlot({ className }: { className?: string }) {
+  return (
+    <div dir="ltr" className={cn("flex", className)}>
+      <div className="flex min-w-[40px] shrink-0 flex-col pe-md pb-[22px]">
+        <div className="flex flex-1 flex-col justify-between text-end text-xs text-quaternary">
+          {TICKS.map((tick) => (
+            <span key={tick}>{tick}</span>
+          ))}
+        </div>
+      </div>
+      <div className="flex min-w-0 flex-1 flex-col">
+        <svg
+          viewBox="0 0 376 254"
+          preserveAspectRatio="none"
+          className="min-h-0 w-full flex-1"
+          fill="none"
+        >
+          {GRID_Y.map((y) => (
+            <path
+              key={y}
+              d={`M0 ${y} H376`}
+              className="stroke-(--color-border-secondary)"
+              vectorEffect="non-scaling-stroke"
+            />
+          ))}
+          {SERIES.map((s) => (
+            <path
+              key={s.className}
+              d={toPath(s.y, s.points)}
+              className={s.className}
+              strokeWidth="2"
+              strokeLinejoin="round"
+              strokeLinecap="round"
+              vectorEffect="non-scaling-stroke"
+            />
+          ))}
+        </svg>
+        <div className="flex h-[22px] items-end justify-between text-xs text-quaternary">
+          <span>Jan</span>
+          <span>Dec</span>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export function LineChartCard({
   title = "Users over time",
   className,
@@ -54,96 +103,83 @@ export function LineChartCard({
       <p className="text-sm font-semibold text-primary desktop:text-lg">
         {title}
       </p>
-      {/* Biểu đồ có trục đọc từ trái sang phải ở mọi trang: nhãn tháng phải đứng đúng dưới đường vẽ. */}
-      <div dir="ltr" className="flex h-[196px] desktop:h-[276px]">
-        <div className="flex min-w-[40px] shrink-0 flex-col pe-md pb-[22px]">
-          <div className="flex flex-1 flex-col justify-between text-end text-xs text-quaternary">
-            {TICKS.map((tick) => (
-              <span key={tick}>{tick}</span>
-            ))}
-          </div>
-        </div>
-        <div className="flex min-w-0 flex-1 flex-col">
-          <svg
-            viewBox="0 0 376 254"
-            preserveAspectRatio="none"
-            className="min-h-0 w-full flex-1"
-            fill="none"
-          >
-            {GRID_Y.map((y) => (
-              <path
-                key={y}
-                d={`M0 ${y} H376`}
-                className="stroke-(--color-border-secondary)"
-                vectorEffect="non-scaling-stroke"
-              />
-            ))}
-            {SERIES.map((s) => (
-              <path
-                key={s.className}
-                d={toPath(s.y, s.points)}
-                className={s.className}
-                strokeWidth="2"
-                strokeLinejoin="round"
-                strokeLinecap="round"
-                vectorEffect="non-scaling-stroke"
-              />
-            ))}
-          </svg>
-          <div className="flex h-[22px] items-end justify-between text-xs text-quaternary">
-            <span>Jan</span>
-            <span>Dec</span>
-          </div>
-        </div>
-      </div>
+      <LineChartPlot className="h-[196px] desktop:h-[276px]" />
     </div>
   )
 }
 
-// Ba vòng: bán kính tâm nét (khung 200, nét 12) và phần trăm cung chỉ số theo Figma.
-const RINGS = [
-  { r: 88, value: 86.6, className: "stroke-(--color-chart-1)" },
-  { r: 71, value: 77.4, className: "stroke-(--color-chart-2)" },
-  { r: 55, value: 66.1, className: "stroke-(--color-chart-3)" },
+// Ba vòng theo Figma Activity gauge, quy về khung 200: bán kính tâm nét và độ dày nét. sm vẽ ở khung 160 (nét 8), md ở khung 200 (nét 12).
+const RINGS = {
+  sm: { width: 10, radii: [95, 80, 65] },
+  md: { width: 12, radii: [94, 77, 61] },
+}
+// Phần trăm và màu của cung chỉ số, từ vòng ngoài vào.
+const ARCS = [
+  { value: 86.6, className: "stroke-(--color-chart-1)" },
+  { value: 77.5, className: "stroke-(--color-chart-2)" },
+  { value: 66.1, className: "stroke-(--color-chart-3)" },
 ]
 
+function Rings({
+  size,
+  className,
+}: {
+  size: keyof typeof RINGS
+  className?: string
+}) {
+  const { width, radii } = RINGS[size]
+  return (
+    <g className={className} strokeWidth={width}>
+      {ARCS.map((arc, i) => (
+        <React.Fragment key={arc.value}>
+          <circle
+            cx="100"
+            cy="100"
+            r={radii[i]}
+            className="stroke-(--color-utility-neutral-100)"
+          />
+          <circle
+            cx="100"
+            cy="100"
+            r={radii[i]}
+            pathLength="100"
+            strokeDasharray={`${arc.value} 100`}
+            strokeLinecap="round"
+            className={arc.className}
+          />
+        </React.Fragment>
+      ))}
+    </g>
+  )
+}
+
+/** size sm: khung 160. md (mặc định): khung 200 từ 1024, dưới đó vẽ như sm. */
 export function ActivityGauge({
   label = "Active users",
   value = "1,000",
+  size = "md",
   className,
 }: {
   label?: string
   value?: string
+  size?: keyof typeof RINGS
   className?: string
 }) {
+  const md = size === "md"
   return (
     <div className={cn("relative aspect-square", className)}>
       <svg viewBox="0 0 200 200" className="size-full -rotate-90" fill="none">
-        {RINGS.map((ring) => (
-          <g key={ring.r}>
-            <circle
-              cx="100"
-              cy="100"
-              r={ring.r}
-              strokeWidth="12"
-              className="stroke-(--color-utility-neutral-100)"
-            />
-            <circle
-              cx="100"
-              cy="100"
-              r={ring.r}
-              strokeWidth="12"
-              pathLength="100"
-              strokeDasharray={`${ring.value} 100`}
-              strokeLinecap="round"
-              className={ring.className}
-            />
-          </g>
-        ))}
+        <Rings size="sm" className={cn(md && "desktop:hidden")} />
+        {md ? <Rings size="md" className="hidden desktop:inline" /> : null}
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
         <span className="text-xs font-medium text-tertiary">{label}</span>
-        <span className="text-display-xs font-semibold text-primary">
+        <span
+          className={cn(
+            "text-xl font-semibold text-primary",
+            md && "desktop:text-display-xs"
+          )}
+        >
           {value}
         </span>
       </div>

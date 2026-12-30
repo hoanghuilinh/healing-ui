@@ -5,7 +5,7 @@
   {
    "id": "styles",
    "label": "style, md",
-   "note": "Khớp khung 400, padding header 16/20, chữ, menu 24, đường kẻ. Đã sửa: thẻ brand kẻ header, footer màu bg-brand-solid_hover như Figma (trước là border-secondary). Lệch còn lại: khử răng cưa chữ dưới 1 px.",
+   "note": "Khớp khung 400, padding header 16/20, chữ, nút ba chấm 24 (Button utility 3xs), đường kẻ. Đã sửa: thẻ brand kẻ header, footer màu bg-brand-solid_hover như Figma (trước là border-secondary). Lệch còn lại: khử răng cưa chữ dưới 1 px.",
    "variants": [
     {
      "style": "outline",

@@ -300,7 +300,7 @@
   {
    "id": "text",
    "label": "Có nhãn và mô tả (text=true), 3 size",
-   "note": "Code: Field ngang + FieldContent. Ô lùi 2 px để giữa dòng nhãn đầu; ô md, lg cách chữ 12 px; mô tả cùng cỡ nhãn. Code FieldContent cách nhãn và mô tả 2 px ở cả 3 size (Figma sm 0 px).",
+   "note": "Code: Field ngang + FieldContent. Ô lùi 2 px để giữa dòng nhãn đầu; ô md, lg cách chữ 12 px; mô tả cùng cỡ nhãn. Nhãn và mô tả cách 2 px ở md, lg, liền nhau ở sm (Figma). Đã sửa 30/12/2026: trước cách 2 px ở cả ba size.",
    "variants": [
     {
      "checked": "false",

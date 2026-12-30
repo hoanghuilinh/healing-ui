@@ -102,6 +102,41 @@
      "breakpoint": "desktop"
     }
    ]
+  },
+  {
+   "id": "icon",
+   "label": "icon-simple sm, md; avatar sm, md",
+   "note": "Đã sửa 30/12/2026: icon cách chữ 12 ở cả hai cỡ (trước sm là 8). Figma avatar md desktop từng vẽ khe 16, đã sửa về 12 (CS-356).",
+   "variants": [
+    {
+     "checked": "false",
+     "size": "sm",
+     "state": "default",
+     "type": "icon-simple",
+     "breakpoint": "desktop"
+    },
+    {
+     "checked": "false",
+     "size": "md",
+     "state": "default",
+     "type": "icon-simple",
+     "breakpoint": "desktop"
+    },
+    {
+     "checked": "false",
+     "size": "sm",
+     "state": "default",
+     "type": "avatar",
+     "breakpoint": "desktop"
+    },
+    {
+     "checked": "false",
+     "size": "md",
+     "state": "default",
+     "type": "avatar",
+     "breakpoint": "desktop"
+    }
+   ]
   }
  ]
 }

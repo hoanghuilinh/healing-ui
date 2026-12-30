@@ -14,12 +14,16 @@ import {
   LoginForm,
   SignUpPrompt,
 } from "@/registry/healing/blocks/log-in-02/components/login-form"
-import { Avatar, AvatarFallback } from "@/registry/healing/ui/avatar"
+import {
+  Avatar,
+  AvatarBadge,
+  AvatarFallback,
+} from "@/registry/healing/ui/avatar"
 import { Rating } from "@/registry/healing/ui/rating"
 
 // Block log-in-09 đến 13 (Figma Log in page 1267:132397, type split-image, split-quote, split-quote-image-01, 02, 03).
 // Desktop (từ 1024): hai nửa 50/50 cao hết màn hình. Nửa form: cột 360 căn giữa (split-image chừa 96 chân trang), © Healing UI
-// góc dưới trái cách đáy 32; split-quote và split-quote-image-01, 02 có logo góc trên trái 32. Nửa còn lại: ảnh, trích dẫn hoặc ảnh
+// góc dưới trái cách đáy 32 (split-quote-image-03 không có); split-quote và split-quote-image-01, 02 có logo góc trên trái 32. Nửa còn lại: ảnh, trích dẫn hoặc ảnh
 // kèm thẻ trích dẫn. Dưới 1024: chỉ còn cột form (đệm trên 48, lề 16), như bản mobile của Figma.
 // Cột form: logomark 32 cách chữ 24, tiêu đề Welcome back (Display xs, mobile Text xl) cách mô tả 12 (mobile 8); form như log-in-02;
 // dòng Sign up cuối; các khối cách 32. split-image và split-quote-image-03 căn giữa, còn lại căn trái.
@@ -49,12 +53,12 @@ function Logo({ className }: { className?: string }) {
       )}
     >
       <Logomark />
-      <span className="text-lg font-semibold text-primary">Healing UI</span>
+      <span className="text-xl font-bold text-primary">Healing UI</span>
     </a>
   )
 }
 
-/** Trích dẫn trên nền bg-secondary (split-quote): chữ Display sm Medium, ảnh đại diện 48, tên, chức danh, 5 sao. */
+/** Trích dẫn trên nền bg-secondary (split-quote): chữ Display sm Medium, ảnh đại diện 48 có chấm online (trang trí), tên, chức danh, 5 sao. */
 function QuotePanel() {
   return (
     <figure className="flex max-w-[512px] flex-col items-center gap-5xl text-center">
@@ -67,12 +71,15 @@ function QuotePanel() {
       <figcaption className="flex flex-col items-center gap-2xl">
         <Avatar size="xl" shape="rounded">
           <AvatarFallback>PW</AvatarFallback>
+          <AvatarBadge status="online" label="" />
         </Avatar>
         <span className="flex flex-col gap-xs">
           <span className="text-md font-semibold text-primary">
             Pippa Wilkinson
           </span>
-          <span className="text-sm text-tertiary">Head of Design, Layers</span>
+          <span className="text-sm font-medium text-tertiary">
+            Head of Design, Layers
+          </span>
         </span>
       </figcaption>
       <Rating value={5} size="md" showValue={false} label="Rated 5 out of 5" />
@@ -120,8 +127,8 @@ function QuoteOverImage({ image }: { image?: React.ReactNode }) {
               <div className="flex flex-col gap-xl">
                 <p className="text-display-xs font-semibold">{t.name}</p>
                 <p className="flex flex-col gap-xxs pe-[156px]">
-                  <span className="text-lg">{t.role}</span>
-                  <span className="text-md">{t.team}</span>
+                  <span className="text-lg font-semibold">{t.role}</span>
+                  <span className="text-md font-medium">{t.team}</span>
                 </p>
               </div>
             </div>
@@ -209,15 +216,16 @@ export function LoginSplit({
       )}
     >
       {column}
-      <p
-        className={cn(
-          "absolute bottom-5xl hidden text-sm text-tertiary desktop:block",
-          variant === "image" ? "start-3xl" : "start-5xl",
-          variant === "quote" && "desktop:hidden"
-        )}
-      >
-        © Healing UI 2077
-      </p>
+      {variant === "quote" || variant === "quote-image-03" ? null : (
+        <p
+          className={cn(
+            "absolute bottom-5xl hidden text-sm text-tertiary desktop:block",
+            variant === "image" ? "start-3xl" : "start-5xl"
+          )}
+        >
+          © Healing UI 2077
+        </p>
+      )}
     </div>
   )
 

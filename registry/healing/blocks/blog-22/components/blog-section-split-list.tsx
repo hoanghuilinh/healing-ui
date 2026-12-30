@@ -51,7 +51,7 @@ function BlogPostCard({ post }: { post: BlogPost }) {
     <article className="group/post relative flex w-full flex-col gap-2xl tablet:flex-row">
       <div
         aria-hidden="true"
-        className="h-[240px] w-full shrink-0 rounded-2xl bg-tertiary tablet:aspect-[3/2] tablet:h-auto tablet:w-auto tablet:min-w-0 tablet:flex-1"
+        className="h-[240px] w-full shrink-0 rounded-2xl bg-tertiary outline-1 -outline-offset-1 outline-(--color-alpha-black-10) outline-solid tablet:aspect-[3/2] tablet:h-auto tablet:w-auto tablet:min-w-0 tablet:flex-1"
       />
       <div className="flex min-w-0 flex-1 flex-col gap-3xl">
         <div className="flex flex-col gap-md">
@@ -106,7 +106,7 @@ export function BlogSectionSplitList({
   const action = (
     <Button
       size="xl"
-      className="w-full desktop:w-auto"
+      className="w-full tablet:w-auto"
       render={<a href={allPostsHref} />}
     >
       View all posts

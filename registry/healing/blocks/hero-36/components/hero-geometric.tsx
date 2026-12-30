@@ -127,7 +127,7 @@ export function HeroGeometric({
           ) : null}
           <h1
             id={headingId}
-            className="w-full text-display-lg font-semibold text-primary desktop:text-display-xl"
+            className="w-full text-display-lg font-medium text-primary desktop:text-display-xl"
           >
             Creating stylish, functional and memorable spaces
           </h1>

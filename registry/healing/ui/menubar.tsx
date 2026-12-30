@@ -28,7 +28,7 @@ import {
   type MenuProps,
 } from "@/registry/healing/ui/menu"
 
-// Figma: Menubar (17018:4362, size sm 40 · md 48: khung bo radius-md, bg-primary, viền border-secondary, đệm 4, khe 2)
+// Figma: Menubar (17018:4362, size sm 40 · md 48: khung bo radius-md, bg-primary, viền border-secondary, đệm 4 đã gồm viền, khe 2)
 // và Menubar item (17018:4339: sm 32 Text sm, md 40 Text md; Medium text-secondary; hover bg-primary_hover;
 // open bg-active text-primary). Menu mở ra dùng lại Menu. Khung shadcn Menubar (bản Base UI).
 // Bảng ánh xạ: docs/mapping/menubar.md.
@@ -50,7 +50,7 @@ function Menubar({ size = "sm", className, ...props }: MenubarProps) {
         data-slot="menubar"
         data-size={size}
         className={cn(
-          "flex w-fit max-w-full items-center gap-xxs rounded-md border border-secondary bg-primary p-xs",
+          "flex w-fit max-w-full items-center gap-xxs rounded-md border border-secondary bg-primary p-[calc(var(--spacing-xs)-1px)]",
           size === "md" ? "h-12" : "h-10",
           className
         )}

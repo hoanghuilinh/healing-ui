@@ -51,7 +51,7 @@ type ChartCardProps = Omit<React.ComponentProps<"section">, "title"> & {
   note?: React.ReactNode
   /** Nguồn dữ liệu, giờ cập nhật. */
   footer?: React.ReactNode
-  /** Chiều cao tối thiểu của vùng nội dung, px. Mặc định 294 (dưới 768 là 254); đặt nhỏ hơn cho nội dung thấp như Bar list, phễu ngang. */
+  /** Chiều cao tối thiểu của vùng nội dung, px. Mặc định 294 (dưới 768 là 222); đặt nhỏ hơn cho nội dung thấp như Bar list, phễu ngang. */
   contentMinHeight?: number
   /** Lấy từ trạng thái truy vấn: đang tải, lỗi, rỗng, lọc không ra kết quả. */
   state?: ChartCardState
@@ -129,13 +129,13 @@ function ChartCard({
       className={cn("min-w-0 print:break-inside-avoid", className)}
       {...props}
     >
-      {/* Dưới 768 như Card size sm (padding 16, bo 12). overflow-visible để tooltip vượt được mép thẻ. */}
+      {/* Dưới 768 như Card size sm (padding 16, bo 12). Viền nằm trong padding (khác Card), như Figma. overflow-visible để tooltip vượt được mép thẻ. */}
       <Card
         size="lg"
-        className="h-full gap-2xl overflow-visible p-(--card-pad) max-tablet:rounded-xl max-tablet:[--card-pad:16px] tablet:gap-3xl"
+        className="h-full gap-3xl overflow-visible p-[calc(var(--card-pad)-var(--card-bw))] max-tablet:rounded-xl max-tablet:[--card-pad:16px]"
       >
         {/* Tiêu đề giữ đủ chỗ cho từ dài nhất của nó; không đủ thì period xuống dòng dưới. */}
-        <div className="flex flex-wrap items-start gap-xl">
+        <div className="flex flex-wrap items-start gap-x-xl gap-y-3xl">
           <div className="flex max-w-full flex-1 flex-col">
             <div className="flex items-start gap-md">
               {icon && (
@@ -160,7 +160,7 @@ function ChartCard({
           {action && <div className="flex shrink-0 items-center">{action}</div>}
         </div>
         {value != null && (
-          <div className="flex flex-wrap items-center gap-x-md gap-y-xs">
+          <div className="flex flex-wrap items-baseline gap-x-md gap-y-xs">
             <span className="text-display-xs font-semibold text-primary">
               {asWritten(value)}
             </span>
@@ -185,7 +185,8 @@ function ChartCard({
           ref={contentRef}
           data-slot="chart-card-content"
           tabIndex={-1}
-          className="flex min-h-[254px] flex-1 flex-col outline-none tablet:min-h-[294px]"
+          // Dưới 768 biểu đồ trong thẻ thấp hơn khi đứng riêng 32 px (Figma: vùng nội dung 222, từ 768 là 294).
+          className="flex min-h-[222px] flex-1 flex-col outline-none max-tablet:[--chart-height-small:190px] tablet:min-h-[294px]"
           style={{ minHeight: contentMinHeight }}
         >
           {/* Có sẵn từ đầu nên trình đọc màn hình đọc được lúc state đổi; biểu đồ nằm ngoài để không đọc cả bảng số. */}
@@ -196,7 +197,10 @@ function ChartCard({
             {state === "loading" && (
               <div className="flex flex-1 flex-col justify-end gap-md">
                 <span className="sr-only">{names.loading}</span>
-                <div aria-hidden className="flex h-47 items-end gap-md">
+                <div
+                  aria-hidden
+                  className="flex h-40 items-end gap-md tablet:h-[190px]"
+                >
                   {BARS.map((height, i) => (
                     <Skeleton
                       key={i}

@@ -9,7 +9,7 @@
 | # | Mục | Quyết định |
 |---|---|---|
 | 1 | Thành phần | `Kbd` (thẻ kbd) và `KbdGroup` (kbd bọc nhiều Kbd), cách spacing-xs 4 px. |
-| 2 | Size | `size` sm (mặc định) · md: cao control-height-4xs · 3xs (20 · 24), tối thiểu vuông, padding spacing-xs · spacing-sm, Text xs · sm Medium. |
+| 2 | Size | `size` sm (mặc định) · md: cao control-height-4xs · 3xs (20 · 24), tối thiểu vuông, padding spacing-xs · spacing-sm cộng 1 px viền mỗi bên (Figma strokesIncludedInLayout, sửa 30/12/2026), Text xs · sm Medium. Chuỗi như ⌘K viết liền, `mod` ghi "⌘K" hoặc "Ctrl K"; khe 2 px chỉ giữa icon của người dùng và chữ. |
 | 3 | Màu, viền | Không nền, viền 1 px `border-secondary` (inset-ring), chữ `text-quaternary`. |
 | 4 | Bo góc | `radius-xs` cả hai size. |
 | 5 | Chữ | font chữ thường (sans), Medium. |

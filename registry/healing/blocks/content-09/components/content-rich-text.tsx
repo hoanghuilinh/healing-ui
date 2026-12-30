@@ -124,7 +124,7 @@ const RICH_TEXT_01 = (
     <ArticleText>
       <p>{IPSUM}</p>
     </ArticleText>
-    <ArticleQuote cite="Olivia Rhye, Product Designer" bar={false}>
+    <ArticleQuote cite="Olivia Rhye, Product Designer">
       <p>
         “In a world older and more complete than ours they move finished and
         complete, gifted with extensions of the senses we have lost or never

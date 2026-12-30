@@ -1,8 +1,8 @@
 import * as React from "react"
 import BoltIcon from "@healing-icons/react/outline/bolt"
-import ChartBarIcon from "@healing-icons/react/outline/chart-bar"
-import ChatBubbleIcon from "@healing-icons/react/outline/chat-bubble"
-import InboxIcon from "@healing-icons/react/outline/inbox"
+import MsgSmileIcon from "@healing-icons/react/outline/msg-smile"
+import MsgsIcon from "@healing-icons/react/outline/msgs"
+import SquareChartLineIcon from "@healing-icons/react/outline/square-chart-line"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"
@@ -20,7 +20,7 @@ type Feature = { icon: React.ReactNode; title: string; description: string }
 
 const FEATURES: Feature[] = [
   {
-    icon: <InboxIcon />,
+    icon: <MsgsIcon />,
     title: "Share team inboxes",
     description:
       "Whether you have a team of 2 or 200, our shared team inboxes keep everyone on the same page and in the loop.",
@@ -32,13 +32,13 @@ const FEATURES: Feature[] = [
       "An all-in-one customer service platform that helps you balance everything your customers need to be happy.",
   },
   {
-    icon: <ChartBarIcon />,
+    icon: <SquareChartLineIcon />,
     title: "Manage your team with reports",
     description:
       "Measure what matters with our easy-to-use reports. You can filter, export, and drilldown on the data in a couple clicks.",
   },
   {
-    icon: <ChatBubbleIcon />,
+    icon: <MsgSmileIcon />,
     title: "Connect with customers",
     description:
       "Solve a problem or close a sale in real-time with chat. If no one is available, customers are seamlessly routed to email without confusion.",
@@ -132,10 +132,10 @@ export function FeaturesLaptopGrid({
             ))}
           </ul>
           <div className="relative -mx-2xl tablet:-mx-3xl desktop:mx-0 desktop:h-[560px] desktop:flex-1 print:break-inside-avoid">
-            <div className="flex h-[286px] justify-center overflow-hidden bg-tertiary py-4xl desktop:absolute desktop:start-0 desktop:top-0 desktop:block desktop:h-[560px] desktop:w-[768px] desktop:rounded-4xl desktop:py-0 print:break-inside-avoid">
-              <LaptopMockup className="w-[407px] [--mockup-scale:0.53] desktop:absolute desktop:start-6xl desktop:top-[56px] desktop:w-[768px] desktop:[--mockup-scale:1]" />
+            <div className="flex h-[286px] justify-center overflow-hidden bg-tertiary py-4xl tablet:h-[424px] desktop:absolute desktop:start-0 desktop:top-0 desktop:block desktop:h-[560px] desktop:w-[768px] desktop:rounded-4xl desktop:py-0 print:break-inside-avoid">
+              <LaptopMockup className="w-[407px] [--mockup-scale:0.53] tablet:w-[640px] tablet:[--mockup-scale:calc(640/768)] desktop:absolute desktop:start-6xl desktop:top-[56px] desktop:w-[768px] desktop:[--mockup-scale:1]" />
             </div>
-            <LaptopArrow className="pointer-events-none absolute start-[113px] top-[-141px] hidden text-fg-brand-primary desktop:block rtl:-scale-x-100" />
+            <LaptopArrow className="pointer-events-none absolute start-[113px] top-[-141px] hidden text-fg-brand-primary min-[1280px]:block rtl:-scale-x-100" />
           </div>
         </div>
       </div>

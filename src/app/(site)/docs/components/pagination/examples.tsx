@@ -163,7 +163,7 @@ export function AdvancedExample() {
           />
           of {TOTAL}
         </label>
-        <Separator orientation="vertical" className="h-4 self-center" />
+        <Separator orientation="vertical" className="-me-px h-4 self-center" />
         <div className="flex items-center gap-md">
           <span id="rows-label">Rows per page</span>
           <Select size="sm" items={ROWS} defaultValue="10">

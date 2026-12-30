@@ -12,7 +12,7 @@ import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"
 
 // Block faq-07 (Figma FAQ section 1360:3728, type simple-02): đệm trên dưới 96 (mobile 64), các khối cách 64 (mobile 48); khung 1280 lề 20 (mobile 16).
 // Như faq-06 nhưng căn trái (Figma Feature text featured-icon-top-left), tiêu đề "FAQs" và thẻ liên hệ ngang như faq-05
-// (desktop chữ trái nút phải, mobile xếp dọc cách 24). theme brand: nền bg-brand-section, chữ on-brand, Featured icon brand solid.
+// (desktop chữ trái, nút phải ngang tiêu đề; mobile xếp dọc cách 24). theme brand: nền bg-brand-section, chữ on-brand, Featured icon brand solid.
 
 type FaqEntry = {
   icon: React.ReactNode
@@ -69,7 +69,19 @@ type FaqIconGridProps = React.ComponentProps<"section"> & {
 export function FaqIconGrid({
   theme = "default",
   title = "FAQs",
-  description = "Everything you need to know about the product and billing. Can’t find the answer you’re looking for? Please chat to our friendly team.",
+  description = (
+    <>
+      Everything you need to know about the product and billing. Can’t find the
+      answer you’re looking for? Please{" "}
+      <a
+        href="#contact"
+        className="rounded-xs box-decoration-clone underline underline-offset-2 outline-none focus-visible:shadow-focus-ring"
+      >
+        chat to our friendly team
+      </a>
+      .
+    </>
+  ),
   items = FAQS,
   className,
   ...props
@@ -147,7 +159,7 @@ export function FaqIconGrid({
 
         <div
           className={cn(
-            "flex flex-col gap-4xl rounded-2xl px-3xl py-5xl tablet:flex-row tablet:items-center tablet:justify-between tablet:gap-5xl tablet:px-5xl print:break-inside-avoid",
+            "flex flex-col gap-4xl rounded-2xl px-3xl py-5xl tablet:flex-row tablet:items-start tablet:justify-between tablet:gap-5xl tablet:px-5xl print:break-inside-avoid",
             brand ? "bg-brand-section-subtle" : "bg-secondary"
           )}
         >

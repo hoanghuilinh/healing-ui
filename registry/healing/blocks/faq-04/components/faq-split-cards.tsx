@@ -6,12 +6,13 @@ import CircleMinusIcon from "@healing-icons/react/outline/circle-minus"
 import CirclePlusIcon from "@healing-icons/react/outline/circle-plus"
 
 import { cn } from "@/registry/healing/lib/utils"
+import { Link } from "@/registry/healing/ui/link"
 
 // Block faq-04 (Figma FAQ section 1360:3728, type accordion-04): bố cục hai cột như faq-03, mục hỏi đáp dạng thẻ như faq-02.
 // Đệm trên dưới 96 (mobile 64); khung 1280 lề 20 (mobile 16). Desktop (từ 1024) hai cột 588 cách 64; dưới desktop xếp dọc cách 48.
 // Cột chữ: "Support" Text md Semibold brand (mobile sm) cách tiêu đề 12, h2 Display md Semibold, mô tả Text lg cách 20 (mobile 16).
 // Cột hỏi đáp: mục cách 16, mỗi mục là thẻ bo 16 đệm 24 (mobile 20), mục đang mở có nền bg-secondary (brand: bg-brand-section-subtle);
-// icon 24 bên trái cách câu hỏi 16, trả lời thụt trái 40. Dùng Base UI Accordion như faq-01. theme brand: nền bg-brand-section.
+// icon 24 bên phải cách câu hỏi 16 (mobile 8), trả lời lùi phải theo icon. Dùng Base UI Accordion như faq-01. theme brand: nền bg-brand-section.
 
 type FaqEntry = { question: string; answer: React.ReactNode; href?: string }
 
@@ -61,7 +62,19 @@ export function FaqSplitCards({
   theme = "default",
   subheading = "Support",
   title = "FAQs",
-  description = "Everything you need to know about the product and billing. Can’t find the answer you’re looking for? Please chat to our friendly team.",
+  description = (
+    <>
+      Everything you need to know about the product and billing. Can’t find the
+      answer you’re looking for? Please{" "}
+      <a
+        href="#contact"
+        className="rounded-xs box-decoration-clone underline underline-offset-2 outline-none focus-visible:shadow-focus-ring"
+      >
+        chat to our friendly team
+      </a>
+      .
+    </>
+  ),
   items = FAQS,
   className,
   ...props
@@ -127,7 +140,15 @@ export function FaqSplitCards({
               )}
             >
               <Accordion.Header render={<h3 />} className="flex">
-                <Accordion.Trigger className="group/faq-trigger flex flex-1 cursor-pointer items-start gap-2xl rounded-xs text-start outline-none focus-visible:shadow-focus-ring">
+                <Accordion.Trigger className="group/faq-trigger flex flex-1 cursor-pointer items-start gap-md rounded-xs text-start outline-none focus-visible:shadow-focus-ring tablet:gap-2xl">
+                  <span
+                    className={cn(
+                      "flex-1 text-md font-semibold",
+                      brand ? "text-primary-on-brand" : "text-primary"
+                    )}
+                  >
+                    {item.question}
+                  </span>
                   <span
                     aria-hidden
                     className={cn(
@@ -138,19 +159,11 @@ export function FaqSplitCards({
                     <CirclePlusIcon className="group-data-panel-open/faq-trigger:hidden" />
                     <CircleMinusIcon className="hidden group-data-panel-open/faq-trigger:block" />
                   </span>
-                  <span
-                    className={cn(
-                      "flex-1 text-md font-semibold",
-                      brand ? "text-primary-on-brand" : "text-primary"
-                    )}
-                  >
-                    {item.question}
-                  </span>
                 </Accordion.Trigger>
               </Accordion.Header>
               <Accordion.Panel className="flow-root h-(--accordion-panel-height) transition-[height,clip-path] [transition-behavior:normal,allow-discrete] duration-200 ease-[var(--easing-enter),step-end] data-ending-style:h-0 data-ending-style:ease-[var(--easing-enter),step-start] data-ending-style:[clip-path:inset(-4px)] data-starting-style:h-0 data-starting-style:[clip-path:inset(-4px)] motion-reduce:transition-none">
-                {/* Thụt trái theo icon (24 + 16) như Figma. */}
-                <div className="flex flex-col items-start gap-xs ps-6xl pt-xs">
+                {/* Lùi phải theo icon (24 và khoảng cách) như Figma: chữ trả lời không chạy dưới icon. */}
+                <div className="flex flex-col items-start gap-xs pe-5xl pt-xs tablet:pe-6xl">
                   <p
                     className={cn(
                       "text-md",
@@ -160,21 +173,16 @@ export function FaqSplitCards({
                     {item.answer}
                   </p>
                   {item.href && (
-                    <a
+                    <Link
                       href={item.href}
-                      className={cn(
-                        "rounded-xs text-sm font-semibold outline-none hover:underline focus-visible:shadow-focus-ring",
-                        brand
-                          ? "text-secondary-on-brand"
-                          : "text-brand-secondary"
-                      )}
+                      hierarchy={brand ? "white" : "color"}
                     >
                       Learn more
                       <span className="sr-only">
                         {" "}
                         about {item.question.replace(/\?$/, "").toLowerCase()}
                       </span>
-                    </a>
+                    </Link>
                   )}
                 </div>
               </Accordion.Panel>

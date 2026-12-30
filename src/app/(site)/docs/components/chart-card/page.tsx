@@ -21,7 +21,7 @@ const PROPS = [
   [
     "contentMinHeight",
     "chiều cao tối thiểu của vùng nội dung, px; đặt nhỏ hơn cho nội dung thấp như Bar list, phễu ngang",
-    "294, dưới 768 là 254",
+    "294, dưới 768 là 222",
   ],
   ["footer", "nguồn dữ liệu, giờ cập nhật", ""],
   [

@@ -20,7 +20,7 @@ export default function Page() {
           >
             <AsteriskIcon className="size-5" />
           </span>
-          <span className="text-lg font-semibold text-primary">Healing UI</span>
+          <span className="text-xl font-bold text-primary">Healing UI</span>
         </a>
         <p className="flex gap-xs text-md text-tertiary">
           Don’t have an account?

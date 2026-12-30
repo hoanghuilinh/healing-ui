@@ -8,12 +8,13 @@ import CirclePlusIcon from "@healing-icons/react/outline/circle-plus"
 import { cn } from "@/registry/healing/lib/utils"
 import { Avatar, AvatarFallback } from "@/registry/healing/ui/avatar"
 import { Button } from "@/registry/healing/ui/button"
+import { Link } from "@/registry/healing/ui/link"
 
 // Block faq-01 (Figma FAQ section 1360:3728, type accordion-01): đệm trên dưới 96 (mobile 64), ba khối cách 64 (mobile 48).
 // Đầu trang chữ giữa tối đa 768: Display md Semibold (36, mobile 30), mô tả Text xl (mobile lg) cách 20 (mobile 16).
 // Danh sách hỏi đáp rộng 768, mục cách 32; từ mục thứ hai có viền trên và đệm trên 24 (Figma FAQ item divider=true;
 // viền vẽ bằng bóng inset để không cộng 1 px chiều cao, như nét viền bên trong của Figma).
-// Mục: câu hỏi Text md Semibold, trả lời Text md cách 4, link sm; icon 24 bên phải (cộng khi đóng, trừ khi mở), cách 16.
+// Mục: câu hỏi Text md Semibold, trả lời Text md cách 4, link sm; icon 24 bên phải (cộng khi đóng, trừ khi mở), cách 16 (mobile 8).
 // Dùng Base UI Accordion (nút bấm có aria-expanded, panel gắn với nút) vì Accordion của thư viện chỉ có kiểu chevron.
 // Thẻ liên hệ: nền bg-secondary bo 16, đệm 32 32 40 (mobile 32 20), các phần cách 32 (mobile 24), avatar 48 56 48 chồng 16, chữ cách 8, nút xl.
 // theme brand: nền bg-brand-section, thẻ bg-brand-section-subtle, chữ on-brand, viền border-brand-alt.
@@ -92,7 +93,7 @@ export function FaqSection({
                 ])}
             >
               <Accordion.Header render={<h3 />} className="flex">
-                <Accordion.Trigger className="group/faq-trigger flex flex-1 cursor-pointer items-start gap-2xl rounded-xs text-start outline-none focus-visible:shadow-focus-ring">
+                <Accordion.Trigger className="group/faq-trigger flex flex-1 cursor-pointer items-start gap-md rounded-xs text-start tablet:gap-2xl outline-none focus-visible:shadow-focus-ring">
                   <span className={cn("flex-1 text-md font-semibold", brand ? "text-primary-on-brand" : "text-primary")}>
                     {item.question}
                   </span>
@@ -103,19 +104,13 @@ export function FaqSection({
                 </Accordion.Trigger>
               </Accordion.Header>
               <Accordion.Panel className="flow-root h-(--accordion-panel-height) transition-[height,clip-path] duration-200 [transition-behavior:normal,allow-discrete] ease-[var(--easing-enter),step-end] motion-reduce:transition-none data-ending-style:h-0 data-ending-style:ease-[var(--easing-enter),step-start] data-ending-style:[clip-path:inset(-4px)] data-starting-style:h-0 data-starting-style:[clip-path:inset(-4px)]">
-                {/* Lùi phải theo icon (24 + 16) như Figma: chữ trả lời không chạy dưới icon. */}
-                <div className="flex flex-col items-start gap-xs pe-6xl pt-xs">
+                {/* Lùi phải theo icon (24 và khoảng cách) như Figma: chữ trả lời không chạy dưới icon. */}
+                <div className="flex flex-col items-start gap-xs pe-5xl pt-xs tablet:pe-6xl">
                   <p className={cn("text-md", brand ? "text-tertiary-on-brand" : "text-tertiary")}>{item.answer}</p>
                   {item.href && (
-                    <a
-                      href={item.href}
-                      className={cn(
-                        "rounded-xs text-sm font-semibold outline-none hover:underline focus-visible:shadow-focus-ring",
-                        brand ? "text-secondary-on-brand" : "text-brand-secondary"
-                      )}
-                    >
+                    <Link href={item.href} hierarchy={brand ? "white" : "color"}>
                       Learn more<span className="sr-only"> about {item.question.replace(/\?$/, "").toLowerCase()}</span>
-                    </a>
+                    </Link>
                   )}
                 </div>
               </Accordion.Panel>

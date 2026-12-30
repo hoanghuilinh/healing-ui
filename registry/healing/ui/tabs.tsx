@@ -282,23 +282,29 @@ function TabsSelect({ items, size = "md", className, "aria-label": ariaLabel }: 
   )
 }
 
-// Khung chữ của tab: cao 32, 36, 40; chữ sm (lg: md).
+// Khung chữ của tab: cao 32, 36, 40; chữ sm (lg: md). --lead: icon đứng đầu tab gần mép hơn chữ 2 px (LEAD).
 const BOX: Record<TabsSize, string> = {
-  sm: "h-8 px-lg text-sm",
-  md: "h-9 px-xl text-sm",
-  lg: "h-10 px-xl text-md",
+  sm: "h-8 ps-[calc(var(--spacing-lg)-var(--lead,0px))] pe-lg text-sm",
+  md: "h-9 ps-[calc(var(--spacing-xl)-var(--lead,0px))] pe-xl text-sm",
+  lg: "h-10 ps-[calc(var(--spacing-xl)-var(--lead,0px))] pe-xl text-md",
 }
 // line: gạch dưới 2 px, padding trên 4, dưới 8 (sm) hoặc 12 đã gồm cả gạch.
 const LINE_BOX: Record<TabsSize, string> = {
-  sm: "h-8 px-sm pt-xs pb-sm text-sm",
-  md: "h-9 px-xs pt-xs pb-lg text-sm",
-  lg: "h-10 px-xs pt-xs pb-lg text-md",
+  sm: "h-8 ps-[calc(var(--spacing-sm)-var(--lead,0px))] pe-sm pt-xs pb-sm text-sm",
+  md: "h-9 ps-[calc(var(--spacing-xs)-var(--lead,0px))] pe-xs pt-xs pb-lg text-sm",
+  lg: "h-10 ps-[calc(var(--spacing-xs)-var(--lead,0px))] pe-xs pt-xs pb-lg text-md",
 }
-// line dọc: gạch trái 2 px; cao 20, 24, 32.
+// line dọc: gạch trái 2 px nằm trong đệm (chữ cách mép 10, 12, 12); cao 20, 24, 32.
 const LINE_V_BOX: Record<TabsSize, string> = {
-  sm: "min-h-5 px-lg text-sm",
-  md: "min-h-6 px-xl py-xxs text-sm",
-  lg: "min-h-8 px-xl py-xs text-md",
+  sm: "min-h-5 ps-md pe-lg text-sm",
+  md: "min-h-6 ps-lg pe-xl py-xxs text-sm",
+  lg: "min-h-8 ps-lg pe-xl py-xs text-md",
+}
+// Tab ngang mở đầu bằng icon (Figma): đệm đầu bớt 2; ở lg icon cách chữ 8 thay vì 6. Đặt trên phần tử chứa trực tiếp icon và chữ.
+const LEAD: Record<TabsSize, string> = {
+  sm: "has-[>svg:first-child]:[--lead:var(--spacing-xxs)]",
+  md: "has-[>svg:first-child]:[--lead:var(--spacing-xxs)]",
+  lg: "has-[>svg:first-child]:[--lead:var(--spacing-xxs)] [&>svg:first-child]:me-xxs",
 }
 
 // Icon của tab 16 (lg: 20). Icon của component khác nằm trong tab (Badge, Kbd, Avatar) giữ cỡ, màu của nó; icon có class màu riêng giữ màu đó.
@@ -415,6 +421,8 @@ function TabsTrigger({ className, iconOnly, children, ...props }: TabsTriggerPro
   const filled = isFilled(type)
   const line = isLine(type)
   const ring = scrolls ? "in" : "out"
+  // :first-child bỏ qua chữ rời, nên tab mở đầu bằng chữ rồi mới tới icon phải loại ở đây.
+  const lead = !vertical && !iconOnly && typeof React.Children.toArray(children)[0] === "object" && LEAD[size]
 
   let cls: string
   if (line) {
@@ -436,6 +444,7 @@ function TabsTrigger({ className, iconOnly, children, ...props }: TabsTriggerPro
     ICON[size],
     !vertical && !filled && "justify-center",
     cls,
+    !filled && lead,
     // Chỉ icon (đặt sau cls để thắng đệm theo cỡ): tab vuông; Figma line chỉ icon rộng 36, đệm 10 hai bên.
     iconOnly && !filled && !line && "aspect-square justify-center px-0",
     iconOnly && line && !vertical && "px-lg"
@@ -459,6 +468,7 @@ function TabsTrigger({ className, iconOnly, children, ...props }: TabsTriggerPro
             "inline-flex w-full min-w-0 items-center gap-sm rounded-sm transition-colors",
             !vertical && "justify-center",
             vertical ? FILLED_V_BOX[size] : BOX[size],
+            lead,
             iconOnly && "aspect-square justify-center px-0"
           )}
         >

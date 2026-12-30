@@ -93,3 +93,7 @@ Nguồn: `apps/v4/registry/bases/base/ui` của shadcn (không đổi từ 25/11
 
 - Toast không in: phần tử `fixed` được vẽ lại ở mỗi tờ, đè lên chữ.
 - sonner tự chèn CSS bằng thẻ `style`, không có cách truyền nonce. Website có CSP chặt thì nạp `sonner/dist/styles.css` ở layout: cùng một CSS, dạng tệp (docs, trang Installation).
+
+## Giờ của Notification (30/12/2026, Claude tự duyệt theo A13)
+
+- `time` đứng cuối dòng tiêu đề như Figma (tiêu đề giãn hết phần còn lại); tiêu đề dài, không còn chỗ thì giờ xuống dòng dưới.

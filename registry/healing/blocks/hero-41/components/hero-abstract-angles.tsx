@@ -31,14 +31,14 @@ function Media({ type }: { type: HeroAbstractAnglesType }) {
   if (type === "abstract-angles-03") {
     return (
       <div className="flex justify-center desktop:h-[682px]">
-        <ScreenPlain className="w-[342px] [--mockup-scale:calc(342/1200)] desktop:w-[1024px] desktop:[--mockup-scale:calc(1024/1200)]" />
+        <ScreenPlain size="xl" className="before:shadow-xl" />
       </div>
     )
   }
   if (type === "abstract-angles-04") {
     return (
-      <div className="flex h-[202px] items-start justify-center overflow-hidden desktop:h-[416px]">
-        <LaptopMockup className="w-[342px] [--mockup-scale:calc(342/768)] desktop:w-[1024px] desktop:[--mockup-scale:calc(1024/768)]" />
+      <div className="flex h-[202px] items-start justify-center overflow-hidden tablet:h-[376px] desktop:h-[416px]">
+        <LaptopMockup className="w-[342px] [--mockup-scale:calc(342/768)] tablet:w-[640px] tablet:[--mockup-scale:calc(640/768)] desktop:w-[1024px] desktop:[--mockup-scale:calc(1024/768)]" />
       </div>
     )
   }
@@ -50,7 +50,7 @@ function Media({ type }: { type: HeroAbstractAnglesType }) {
       src="/examples/sample-video.webm"
       poster="/examples/sample-video-poster.jpg"
       preload="metadata"
-      className="mx-auto max-w-[960px] max-tablet:rounded-md"
+      className="mx-auto max-w-[960px] max-tablet:rounded-md desktop:shadow-3xl"
     />
   )
 }
@@ -99,8 +99,8 @@ export function HeroAbstractAngles({
                 id={headingId}
                 className="w-full text-display-lg font-semibold text-brand-primary desktop:text-display-xl"
               >
-                High-performing remote teams.{" "}
-                <br className="hidden desktop:inline" />
+                High-performing remote teams.
+                <br />
                 The future of work.
               </h1>
             </div>

@@ -6,6 +6,7 @@ import CircleMinusIcon from "@healing-icons/react/outline/circle-minus"
 import CirclePlusIcon from "@healing-icons/react/outline/circle-plus"
 
 import { cn } from "@/registry/healing/lib/utils"
+import { Link } from "@/registry/healing/ui/link"
 
 // Block faq-03 (Figma FAQ section 1360:3728, type accordion-03): đệm trên dưới 96 (mobile 64); khung 1280 lề 20 (mobile 16).
 // Desktop (từ 1024) hai cột 588 cách 64; dưới desktop xếp dọc cách 48. Cột chữ: dòng phụ "Support" Text md Semibold brand (mobile sm)
@@ -61,7 +62,19 @@ export function FaqSplit({
   theme = "default",
   subheading = "Support",
   title = "FAQs",
-  description = "Everything you need to know about the product and billing. Can’t find the answer you’re looking for? Please chat to our friendly team.",
+  description = (
+    <>
+      Everything you need to know about the product and billing. Can’t find the
+      answer you’re looking for? Please{" "}
+      <a
+        href="#contact"
+        className="rounded-xs box-decoration-clone underline underline-offset-2 outline-none focus-visible:shadow-focus-ring"
+      >
+        chat to our friendly team
+      </a>
+      .
+    </>
+  ),
   items = FAQS,
   className,
   ...props
@@ -151,21 +164,16 @@ export function FaqSplit({
                     {item.answer}
                   </p>
                   {item.href && (
-                    <a
+                    <Link
                       href={item.href}
-                      className={cn(
-                        "rounded-xs text-sm font-semibold outline-none hover:underline focus-visible:shadow-focus-ring",
-                        brand
-                          ? "text-secondary-on-brand"
-                          : "text-brand-secondary"
-                      )}
+                      hierarchy={brand ? "white" : "color"}
                     >
                       Learn more
                       <span className="sr-only">
                         {" "}
                         about {item.question.replace(/\?$/, "").toLowerCase()}
                       </span>
-                    </a>
+                    </Link>
                   )}
                 </div>
               </Accordion.Panel>

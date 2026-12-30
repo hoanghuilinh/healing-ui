@@ -132,6 +132,8 @@ const fieldVariants = cva("group/field flex w-full gap-sm data-disabled:cursor-n
         "has-[>[data-slot=checkbox][data-size=md]]:gap-xl has-[>[data-slot=checkbox][data-size=lg]]:gap-xl",
         "has-[>[data-slot=radio-group-item][data-size=md]]:gap-xl has-[>[data-slot=radio-group-item][data-size=lg]]:gap-xl",
         "has-[>[data-slot=switch][data-size=md]]:gap-xl has-[>[data-slot=switch][data-size=lg]]:gap-xl",
+        // Cỡ sm: mô tả nằm liền dưới nhãn; md, lg cách 2 px (Figma). Class gap-… đặt ở FieldContent vẫn thắng.
+        "has-[>:is([data-slot=checkbox],[data-slot=radio-group-item],[data-slot=switch])[data-size=sm]]:[--field-content-gap:0px]",
         // Nhãn dài xuống dòng thì ô vẫn ngang dòng đầu (Figma canh trên, ô lùi 2 px): canh theo chân chữ. Ô không có chữ nên
         // mang thêm một ký tự vô hình rộng 0, cùng cỡ chữ với nhãn (sm, md, lg), làm mốc; nhãn một dòng không đổi vị trí.
         "has-[>[data-slot=field-label]]:has-[>:is([data-slot=checkbox],[data-slot=radio-group-item],[data-slot=switch])]:items-baseline",
@@ -530,7 +532,7 @@ function ErrorLine({ render, exact, icon, aside, children, ...props }: ErrorLine
 
 /** Khối nhãn và gợi ý đặt cạnh Checkbox, Switch trong Field horizontal. */
 function FieldContent({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="field-content" className={cn("flex min-w-0 flex-1 flex-col gap-xxs", className)} {...props} />
+  return <div data-slot="field-content" className={cn("flex min-w-0 flex-1 flex-col gap-(--field-content-gap,var(--spacing-xxs))", className)} {...props} />
 }
 
 /** Xếp nhiều Field (cách nhau spacing-3xl, 20 px); là khung container cho orientation responsive. */

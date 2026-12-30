@@ -1,9 +1,10 @@
 import * as React from "react"
 import ArrowRightIcon from "@healing-icons/react/outline/arrow-right"
 import BoltIcon from "@healing-icons/react/outline/bolt"
-import ChartBarIcon from "@healing-icons/react/outline/chart-bar"
-import ChatBubbleIcon from "@healing-icons/react/outline/chat-bubble"
-import InboxIcon from "@healing-icons/react/outline/inbox"
+import BoltSpeedIcon from "@healing-icons/react/outline/bolt-speed"
+import MsgSmileIcon from "@healing-icons/react/outline/msg-smile"
+import MsgsIcon from "@healing-icons/react/outline/msgs"
+import SquareChartLineIcon from "@healing-icons/react/outline/square-chart-line"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"
@@ -22,7 +23,7 @@ type Feature = {
 
 const CARDS: Feature[] = [
   {
-    icon: <InboxIcon />,
+    icon: <MsgsIcon />,
     title: "Share team inboxes",
     description:
       "Whether you have a team of 2 or 200, our shared team inboxes keep everyone on the same page and in the loop.",
@@ -34,13 +35,13 @@ const CARDS: Feature[] = [
       "An all-in-one customer service platform that helps you balance everything your customers need to be happy.",
   },
   {
-    icon: <ChatBubbleIcon />,
+    icon: <MsgSmileIcon />,
     title: "Connect with customers",
     description:
       "Solve a problem or close a sale in real-time with chat. If no one is available, customers are seamlessly routed to email.",
   },
   {
-    icon: <ChartBarIcon />,
+    icon: <SquareChartLineIcon />,
     title: "Manage your team",
     description:
       "Measure what matters with our easy-to-use reports. You can filter, export, and drilldown on the data.",
@@ -74,7 +75,7 @@ export function FeaturesSideCards({
               type="soft"
               className="tablet:hidden"
             >
-              <ChartBarIcon />
+              <BoltSpeedIcon />
             </FeaturedIcon>
             <FeaturedIcon
               size="xl"
@@ -82,7 +83,7 @@ export function FeaturesSideCards({
               type="soft"
               className="hidden tablet:inline-flex"
             >
-              <ChartBarIcon />
+              <BoltSpeedIcon />
             </FeaturedIcon>
             <h2 className="text-display-md font-semibold text-primary">
               {title}

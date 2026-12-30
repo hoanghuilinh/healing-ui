@@ -9,7 +9,7 @@ import { Link } from "@/registry/healing/ui/link"
 
 import { LaptopMockup } from "./laptop-mockup"
 import { MockupDashboard } from "./mockup-dashboard"
-import { ScreenMockup } from "./screen-mockup"
+import { ScreenMockup, ScreenPlain } from "./screen-mockup"
 
 // Block features-31 đến 34 (Figma Features section 1344:104, type tabs-mockup-05 đến 08): chữ đầu căn trái như features-12,
 // cách 64 (mobile 48) là khối Tabs. Desktop hai cột cách 64: trái 512 là 3 tab dọc giữa theo chiều dọc, phải 664 là hình;
@@ -18,7 +18,7 @@ import { ScreenMockup } from "./screen-mockup"
 // 4, cách 16 là Link md "Learn more". Link nằm ngoài tablist (tablist chỉ chứa tab theo ARIA), grid xếp nó ngay dưới tab.
 // variant "screen" (05): ô bg-tertiary 664 x 528 cắt, Modern screen mockup 640 ở (48, 51); mobile ô tràn ngang cao 276 đệm 24.
 // "screen-phone" (06): screen mockup 1024 ở (64, 0) và mockup điện thoại kiểu modern 293 x 592 ở (0, 104), tràn và bị
-// section cắt; mobile chỉ mockup điện thoại trong khung 360. "laptop" (07): laptop 959 x 560 tràn phải; mobile 407.
+// section cắt; mobile chỉ mockup điện thoại, khung chừa 360, máy chạy tới đáy section. "laptop" (07): laptop 959 x 560 tràn phải; mobile 407.
 // "screen-bleed" (08): screen mockup 1024 ở (0, 0) tràn phải; mobile 343. Prop media thay hình (tabs-mockup-09 đến 12 dùng
 // hai iPhone, thẻ ngân hàng). Figma chỉ có theme default.
 
@@ -55,7 +55,7 @@ function PhoneScreenMockup({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "h-[592px] w-[293px] shrink-0 rounded-[24px] bg-primary p-[3px] shadow-xl ring-1 ring-(--color-border-secondary-alt) print:break-inside-avoid",
+        "h-[592px] w-[293px] shrink-0 rounded-[24px] bg-primary p-[3px] shadow-lg ring-1 ring-(--color-border-secondary-alt) print:break-inside-avoid",
         className
       )}
     >
@@ -74,14 +74,17 @@ function PhoneScreenMockup({ className }: { className?: string }) {
 function DefaultMedia({ variant }: { variant: Variant }) {
   if (variant === "screen") {
     return (
-      <div className="relative -mx-2xl flex h-[276px] justify-center overflow-hidden bg-tertiary py-4xl tablet:-mx-3xl desktop:mx-0 desktop:block desktop:h-[528px] desktop:py-0 print:break-inside-avoid">
-        <ScreenMockup className="w-[342px] [--mockup-scale:0.28125] desktop:absolute desktop:start-[48px] desktop:top-[51px] desktop:w-[640px] desktop:[--mockup-scale:0.5263]" />
+      <div className="relative -mx-2xl flex h-[276px] justify-center overflow-hidden bg-tertiary py-4xl tablet:-mx-3xl tablet:h-[476px] desktop:mx-0 desktop:block desktop:h-[528px] desktop:py-0 print:break-inside-avoid">
+        <ScreenPlain
+          size="md"
+          className="desktop:absolute desktop:start-[48px] desktop:top-[51px]"
+        />
       </div>
     )
   }
   if (variant === "screen-phone") {
     return (
-      <div className="relative flex h-[360px] justify-center overflow-hidden pt-px desktop:block desktop:h-[512px] desktop:overflow-visible desktop:pt-0 print:break-inside-avoid print:contain-size">
+      <div className="relative flex h-[360px] items-start justify-center desktop:block desktop:h-[512px] print:break-inside-avoid print:contain-size">
         <ScreenMockup className="hidden desktop:absolute desktop:start-[64px] desktop:top-0 desktop:block desktop:w-[1024px] desktop:[--mockup-scale:0.8421]" />
         <PhoneScreenMockup className="desktop:absolute desktop:start-0 desktop:top-[104px]" />
       </div>
@@ -89,14 +92,14 @@ function DefaultMedia({ variant }: { variant: Variant }) {
   }
   if (variant === "laptop") {
     return (
-      <div className="flex h-[238px] justify-center desktop:block desktop:h-[560px]">
-        <LaptopMockup className="w-[407px] [--mockup-scale:0.53] desktop:w-[959px] desktop:[--mockup-scale:1.2487]" />
+      <div className="flex h-[238px] justify-center tablet:h-[376px] desktop:block desktop:h-[560px]">
+        <LaptopMockup className="w-[407px] [--mockup-scale:0.53] tablet:w-[640px] tablet:[--mockup-scale:calc(640/768)] desktop:w-[959px] desktop:[--mockup-scale:1.2487]" />
       </div>
     )
   }
   return (
-    <div className="flex h-[230px] justify-center desktop:block desktop:h-[512px] print:break-inside-avoid">
-      <ScreenMockup className="w-[343px] [--mockup-scale:0.282] desktop:w-[1024px] desktop:[--mockup-scale:0.8421]" />
+    <div className="flex h-[230px] justify-center tablet:h-[430px] desktop:block desktop:h-[512px] print:break-inside-avoid">
+      <ScreenMockup className="w-[343px] [--mockup-scale:0.282] tablet:w-[640px] tablet:[--mockup-scale:calc(640/1216)] desktop:w-[1024px] desktop:[--mockup-scale:0.8421]" />
     </div>
   )
 }

@@ -19,7 +19,7 @@ import { SocialLogo } from "@/registry/healing/ui/social-button"
 // đăng ký bản tin. Đầu trang (đệm trên dưới 96, mobile 64; khung 1280 lề 20, mobile 16; chữ cách ảnh 64): Badge group pill-color
 // brand md (chủ đề, thời gian đọc; liên kết tới chủ đề) cách tiêu đề 16, h1 Display lg Semibold, mô tả Text xl (mobile lg) cách 24
 // (mobile 16), chữ trái tối đa 768. Ảnh bìa rộng đầy khung cao 653 (mobile 253); dưới ảnh cách 32 hàng "Written by" và
-// "Published on" (nhãn Text sm Semibold brand, giá trị Text lg Semibold, cách 12; hai cột cách 48) và nút Copy link, chia sẻ ở bên
+// "Published on" (nhãn Text sm Semibold brand, giá trị Text lg Medium, cách 12; hai cột cách 48) và nút Copy link, chia sẻ ở bên
 // phải (mobile xuống dưới, cách 32).
 // Thân (đệm dưới 96, mobile 64): desktop hai cột cách 96 giữa khung: Rich text 672 và cột 384 có thẻ "Weekly newsletter" (nền
 // bg-secondary, bo 16, đệm 32, mobile 24: Featured icon xl gray modern, tiêu đề Text xl Semibold, mô tả Text md cách 4, ô email
@@ -401,7 +401,7 @@ function SubscribeCard() {
   const id = React.useId()
   const [done, setDone] = React.useState(false)
   return (
-    <div className="flex w-full flex-col gap-4xl rounded-2xl bg-secondary p-4xl forced-edge tablet:p-5xl print:break-inside-avoid">
+    <div className="flex w-full flex-col gap-4xl rounded-2xl bg-secondary p-4xl shadow-xs inset-ring inset-ring-(--color-border-secondary) tablet:p-5xl print:break-inside-avoid">
       <FeaturedIcon type="modern" color="gray" size="xl">
         <PaperPlaneIcon className="rtl:-scale-x-100" />
       </FeaturedIcon>
@@ -446,7 +446,7 @@ function SubscribeCard() {
   )
 }
 
-/** Một cột thông tin dưới ảnh bìa: nhãn Text sm Semibold brand, giá trị Text lg Semibold, cách 12. */
+/** Một cột thông tin dưới ảnh bìa: nhãn Text sm Semibold brand, giá trị Text lg Medium, cách 12. */
 function Meta({
   label,
   children,
@@ -456,8 +456,8 @@ function Meta({
 }) {
   return (
     <div className="flex flex-col gap-xl">
-      <p className="text-sm font-semibold text-brand-secondary">{label}</p>
-      <p className="text-lg font-semibold text-primary">{children}</p>
+      <p className="text-sm font-semibold text-brand-tertiary">{label}</p>
+      <p className="text-lg font-medium text-primary">{children}</p>
     </div>
   )
 }
@@ -500,6 +500,7 @@ export function BlogPostSidebar({
               type="pill-color"
               color="brand"
               size="md"
+              showIcon={false}
               label={category}
             >
               {readTime}

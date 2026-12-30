@@ -5,7 +5,7 @@
   {
    "id": "default",
    "label": "⌘K, sm và md",
-   "note": "Mặc định của Figma. Cao 20, 24 px; padding 4, 6 px; Text xs, sm Medium; viền border-secondary, chữ text-quaternary, bo radius-xs. Code đọc ⌘ là Command (chữ ẩn). Code có khe nhỏ giữa ⌘ và K vì ⌘ là phần tử riêng (để đọc tên Command).",
+   "note": "Mặc định của Figma. Cao 20, 24 px; padding 4, 6 px; Text xs, sm Medium; viền border-secondary, chữ text-quaternary, bo radius-xs. Code đọc ⌘ là Command (chữ ẩn). ⌘ và K viết liền như trong Figma. Đã sửa 30/12/2026: viền 1 px tính thêm vào đệm (Figma strokesIncludedInLayout), phím rộng thêm 2 px.",
    "props": {
     "key": "⌘K"
    },
@@ -37,7 +37,7 @@
   {
    "id": "word",
    "label": "Chữ (Ctrl)",
-   "note": "Phím chữ dài hơn, padding giữ nguyên. Đo ảnh: mỗi phím code hẹp hơn Figma khoảng 2 px (padding giống nhau 4, 6 px; khác do cách trình duyệt và Figma vẽ chữ).",
+   "note": "Phím chữ dài hơn, đệm giữ nguyên. Đã sửa 30/12/2026: trước đó hẹp hơn Figma 2 px vì chưa tính viền 1 px hai bên.",
    "props": {
     "key": "Ctrl"
    },
@@ -68,7 +68,7 @@
   {
    "id": "enter",
    "label": "Ký hiệu ↵ (Enter)",
-   "note": "Code đọc là Enter (chữ ẩn), ký hiệu hiện ra là chữ của font. Đo ảnh: Figma ↵ rộng hơn ô vuông khoảng 2 px, code giữ vuông 20, 24 px.",
+   "note": "Code đọc là Enter (chữ ẩn), ký hiệu hiện ra là chữ của font. Rộng 22, 28 px như Figma (đệm 4, 6 cộng viền 1 mỗi bên).",
    "props": {
     "key": "↵"
    },

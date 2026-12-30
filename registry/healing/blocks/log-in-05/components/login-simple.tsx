@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import AsteriskIcon from "@healing-icons/react/outline/asterisk"
+import RectLoginIcon from "@healing-icons/react/outline/rect-login"
 
 import { cn } from "@/registry/healing/lib/utils"
 import {
@@ -45,7 +46,7 @@ function Logo() {
       className="flex w-fit items-center gap-md rounded-xs outline-none focus-visible:shadow-focus-ring"
     >
       <Logomark />
-      <span className="text-lg font-semibold text-primary">Healing UI</span>
+      <span className="text-xl font-bold text-primary">Healing UI</span>
     </a>
   )
 }
@@ -85,10 +86,8 @@ function LoginIllustration({ className }: { className?: string }) {
         <circle cx="110.6" cy="57.6" r="22.4" fill={`url(#${id}-g2)`} />
       </g>
       <circle cx="77" cy="86" r="24" fill="var(--color-alpha-black-20)" />
-      <g fill="var(--color-white)">
-        <path d="M69 87.75V86.25C69 85.84 69.34 85.5 69.75 85.5C70.16 85.5 70.5 85.84 70.5 86.25V87.75C70.5 88.44 71.06 89 71.75 89H77.25C77.94 89 78.5 88.44 78.5 87.75V78.25C78.5 77.56 77.94 77 77.25 77H71.75C71.06 77 70.5 77.56 70.5 78.25V79.75C70.5 80.16 70.16 80.5 69.75 80.5C69.34 80.5 69 80.16 69 79.75V78.25C69 76.73 70.23 75.5 71.75 75.5H77.25C78.77 75.5 80 76.73 80 78.25V87.75C80 89.27 78.77 90.5 77.25 90.5H71.75C70.23 90.5 69 89.27 69 87.75Z" />
-        <path d="M71.97 79.72C72.26 79.43 72.74 79.43 73.03 79.72L75.78 82.47C76.07 82.76 76.07 83.24 75.78 83.53L73.03 86.28C72.74 86.57 72.26 86.57 71.97 86.28C71.68 85.99 71.68 85.51 71.97 85.22L74.19 83L71.97 80.78C71.68 80.49 71.68 80.01 71.97 79.72Z" />
-        <path d="M75.25 82.25C75.66 82.25 76 82.59 76 83C76 83.41 75.66 83.75 75.25 83.75H66.75C66.34 83.75 66 83.41 66 83C66 82.59 66.34 82.25 66.75 82.25H75.25Z" />
+      <g className="origin-center [transform-box:fill-box] rtl:-scale-x-100">
+        <RectLoginIcon x="65" y="74" color="var(--color-white)" />
       </g>
       <defs>
         <filter
@@ -99,6 +98,18 @@ function LoginIllustration({ className }: { className?: string }) {
           height="111"
           filterUnits="userSpaceOnUse"
         >
+          <feDropShadow
+            dy="3"
+            stdDeviation="1.5"
+            floodColor="var(--color-black)"
+            floodOpacity="0.04"
+          />
+          <feDropShadow
+            dy="8"
+            stdDeviation="4"
+            floodColor="var(--color-black)"
+            floodOpacity="0.03"
+          />
           <feDropShadow
             dy="20"
             stdDeviation="12"

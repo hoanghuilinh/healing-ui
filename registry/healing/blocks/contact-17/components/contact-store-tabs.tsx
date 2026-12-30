@@ -7,7 +7,7 @@ import { cn } from "@/registry/healing/lib/utils"
 import { Badge } from "@/registry/healing/ui/badge"
 
 // Block contact-17 (Figma Contact section 1438:267698, type tabs-map-01): phần đầu căn giữa có Badge, bản đồ, hàng tab cửa hàng.
-// Đệm trên dưới 96 (mobile 64), khung 1280 lề 20 (mobile 16). Badge lg outline-pill gray cách tiêu đề 16, tiêu đề Display md,
+// Đệm trên dưới 96 (mobile 64), khung 1280 lề 20 (mobile 16). Badge lg (điện thoại md) outline-pill gray cách tiêu đề 16, tiêu đề Display md,
 // mô tả Text xl (mobile lg) cách 20 (mobile 16). Đầu cách bản đồ 64 (mobile 48); bản đồ cao 480 (mobile 240), cách hàng tab 80
 // (mobile 48). Tab (Feature tab vertical): viền trên 4 (đang chọn border-brand, còn lại border-tertiary), đệm trên 20, chữ giữa:
 // tên Text lg Semibold, địa chỉ Text md hai dòng cách 4. Desktop 3 tab chia đều, mobile xếp dọc cách 40.
@@ -86,7 +86,15 @@ export function ContactStoreTabs({
       <div className="mx-auto flex w-full max-w-[1280px] flex-col px-2xl tablet:px-3xl">
         <div className="mx-auto flex max-w-[768px] flex-col items-center gap-2xl text-center tablet:gap-3xl">
           <div className="flex flex-col items-center gap-2xl">
-            <Badge type="outline-pill" size="lg" color="gray">
+            <Badge type="outline-pill" color="gray" className="tablet:hidden">
+              {badge}
+            </Badge>
+            <Badge
+              type="outline-pill"
+              size="lg"
+              color="gray"
+              className="hidden tablet:inline-flex"
+            >
               {badge}
             </Badge>
             <h2 className="text-display-md font-semibold text-primary">

@@ -2,13 +2,14 @@ import * as React from "react"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
+import { Rating } from "@/registry/healing/ui/rating"
 
 // Block content-06, 07, 08 (Figma Content section 1431:222569, type split-image-01, 02, 03): đệm trên dưới 96 (mobile 64), khung
 // 1280 lề 20 (mobile 16), hai cột 588 cách 64. Đoạn văn theo Content item paragraph lg (Text lg, mobile md, các đoạn cách nhau một cỡ chữ),
 // tiêu đề mục heading lg (Display sm, đệm 40 trên 20 dưới; mobile 32 và 16) hoặc md (24/32, đệm 32 và 16 ở mọi cỡ).
 // - split-image-01: đầu mục rộng 768 và nút Get started bên phải; cách 64 là bài viết trái, ảnh 588 x 560 phải.
-// - split-image-02: cột trái đầu mục, đường kẻ, bài viết, hai nút; ảnh 588 x 640 có thẻ tên ở đáy (Figma .Quote image bottom panel
-//   full-width, không có câu trích dẫn). Mobile hai nút xuống dưới ảnh.
+// - split-image-02: cột trái đầu mục, đường kẻ, bài viết, hai nút; ảnh 588 x 640 có thẻ tên và năm sao ở đáy (Figma .Quote image
+//   bottom panel full-width, không có câu trích dẫn; mobile sao nằm trên tên). Mobile hai nút xuống dưới ảnh.
 // - split-image-03: cột trái căn giữa dọc theo ảnh 588 x 654: đầu mục, bài viết, hai nút cách 48 (mobile 32).
 // Mobile ảnh xuống cuối (cao 240; 02 cao 560). Ảnh là ô nền bg-tertiary (02: nền tối bg-primary-solid để chữ trắng đọc được);
 // thay bằng <img> khi có ảnh thật.
@@ -85,13 +86,21 @@ function ImageWithName() {
         data-theme="dark"
         className="bg-(image:--gradient-overlay-shade) pt-8xl desktop:pt-10xl"
       >
-        <div className="flex flex-col gap-md border-t border-overlay-card bg-overlay-control px-3xl pt-4xl pb-5xl text-white backdrop-blur-lg desktop:p-4xl">
-          <span className="text-xl font-semibold desktop:text-display-xs">
-            Lulu Meyers
+        <div className="flex flex-col gap-sm border-t border-overlay-card bg-overlay-control px-2xl pt-2xl pb-3xl text-white backdrop-blur-lg desktop:gap-md desktop:p-4xl">
+          <span className="flex flex-col gap-2xl desktop:flex-row-reverse desktop:items-center desktop:justify-between">
+            <Rating
+              value={5}
+              size="md"
+              showValue={false}
+              label="Rated 5 out of 5"
+            />
+            <span className="text-xl font-semibold desktop:text-display-xs">
+              Lulu Meyers
+            </span>
           </span>
           <span className="flex flex-col gap-xxs">
             <span className="text-md font-semibold">PM, Hourglass</span>
-            <span className="text-sm">Web Design Agency</span>
+            <span className="text-sm font-medium">Web Design Agency</span>
           </span>
         </div>
       </figcaption>
@@ -126,7 +135,11 @@ export function ContentSplitImage({
                 description="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec ullamcorper mattis lorem non."
               />
             </div>
-            <Button size="xl" render={<a href="#get-started" />}>
+            <Button
+              size="xl"
+              className="tablet:self-start"
+              render={<a href="#get-started" />}
+            >
               Get started
             </Button>
           </div>

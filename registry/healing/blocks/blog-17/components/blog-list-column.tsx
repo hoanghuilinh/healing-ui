@@ -137,7 +137,7 @@ const PAGES = 10
 function BlogPostCard({ post }: { post: BlogPost }) {
   return (
     <article className="group/post relative flex w-full flex-col gap-2xl tablet:flex-row">
-      <div aria-hidden="true" className="h-[240px] w-full shrink-0 rounded-2xl bg-tertiary tablet:aspect-[3/2] tablet:h-auto tablet:w-auto tablet:min-w-0 tablet:flex-1" />
+      <div aria-hidden="true" className="h-[240px] w-full shrink-0 rounded-2xl bg-tertiary outline-1 -outline-offset-1 outline-solid outline-(--color-alpha-black-10) tablet:aspect-[3/2] tablet:h-auto tablet:w-auto tablet:min-w-0 tablet:flex-1" />
       <div className="flex min-w-0 flex-col gap-3xl tablet:flex-1">
         <div className="flex flex-col gap-md">
           <p className="text-sm font-semibold text-brand-secondary">{post.category}</p>

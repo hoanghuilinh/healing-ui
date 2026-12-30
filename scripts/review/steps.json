@@ -119,7 +119,7 @@
   {
    "id": "mic-check",
    "label": "minimal-icons-connected / check (minimal, dot), sm và md",
-   "note": "Đã sửa: đường nối rộng cố định 50 (md 52), sát icon, cả cụm canh giữa (trước giãn hết chiều ngang). Lệch có chủ đích: Figma để cụm canh trái trong khung 320 nên lệch 37 px so với canh giữa thật; code canh giữa thật.",
+   "note": "Đã sửa: đường nối rộng cố định 50 (md 52), sát icon, cả cụm canh giữa (trước giãn hết chiều ngang). Figma từng để cụm canh trái trong khung 320, đã canh giữa (CS-356).",
    "variants": [
     {
      "layout": "minimal-icons-connected",

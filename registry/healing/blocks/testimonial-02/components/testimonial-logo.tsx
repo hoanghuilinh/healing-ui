@@ -49,6 +49,7 @@ export function TestimonialLogo({
       <div className="mx-auto w-full max-w-[1280px] px-2xl tablet:px-3xl">
         <figure className="flex flex-col items-center gap-5xl text-center print:break-inside-avoid">
           <svg
+            fill="none"
             role="img"
             aria-label={logo.name}
             viewBox={logo.viewBox}

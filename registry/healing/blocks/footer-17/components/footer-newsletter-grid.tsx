@@ -16,6 +16,7 @@ import { Input } from "@/registry/healing/ui/input"
 // xếp dọc dưới cách 32). Giữa: 6 cột liên kết rộng 180 (mobile 3 cột, hai hàng). Dưới: kẻ trên, đệm trên 32, logo trái và bản
 // quyền phải (mobile xếp dọc cách 24).
 // theme brand: nền bg-brand-section, chữ on-brand, kẻ border-brand-alt (bóng inset); ẩn huy hiệu như Figma; ô nhập giữ nền trắng.
+// Từ 768 px (Figma không vẽ cỡ này): ô đăng ký 360 đứng cạnh lời mời, sáu cột liên kết một hàng, dòng cuối nằm ngang.
 
 type FooterColumn = { title: string; links: { label: string; href: string }[] }
 
@@ -129,7 +130,7 @@ function SocialProofBadge() {
   return (
     <a
       href="#customers"
-      className="flex w-max max-w-full items-center gap-xl rounded-full bg-primary-alt tablet:max-w-[calc(100%+var(--spacing-xs))] py-sm pe-md ps-sm shadow-[inset_0_0_0_1px_var(--color-border-secondary-alt)] forced-colors:border outline-none focus-visible:shadow-focus-ring"
+      className="flex w-max max-w-full items-center gap-md rounded-full bg-primary-alt py-sm pe-md ps-sm shadow-xs ring-1 ring-(--color-border-secondary-alt) outline-none focus-visible:shadow-focus-ring forced-colors:border"
     >
       <AvatarGroup size="sm" aria-hidden>
         {PEOPLE.map((p) => (
@@ -138,9 +139,8 @@ function SocialProofBadge() {
           </Avatar>
         ))}
       </AvatarGroup>
-      <span aria-hidden className="h-4 w-px shrink-0 bg-(--color-border-primary)" />
-      {/* Figma: nhãn rộng hơn cột 320 vài px mà vẫn một dòng; chữ dài hơn nữa thì xuống dòng. */}
-      <span className="flex items-center gap-sm text-sm font-medium text-primary">
+      <span aria-hidden className="-me-px h-4 w-px shrink-0 bg-(--color-border-primary)" />
+      <span className="flex items-center gap-sm text-sm font-semibold text-primary">
         Join 2,000+ companies
         <ChevronRightIcon aria-hidden className="size-4 shrink-0 text-fg-quaternary rtl:-scale-x-100" />
       </span>
@@ -163,7 +163,7 @@ function FooterLogo({ brand }: { brand: boolean }) {
       </span>
       <span
         className={cn(
-          "text-lg font-semibold",
+          "text-lg font-bold",
           brand ? "text-primary-on-brand" : "text-primary"
         )}
       >
@@ -207,13 +207,13 @@ export function FooterNewsletterGrid({
       <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-7xl px-2xl tablet:px-3xl desktop:gap-8xl">
         <div
           className={cn(
-            "flex flex-col gap-5xl desktop:flex-row desktop:justify-between desktop:pb-8xl",
+            "flex flex-col gap-5xl tablet:flex-row tablet:justify-between desktop:pb-8xl",
             brand
               ? "desktop:shadow-[inset_0_-1px_0_var(--color-border-brand-alt)] forced-colors:desktop:border-b"
               : "desktop:shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:desktop:border-b"
           )}
         >
-          <div className="flex flex-col gap-4xl desktop:w-[768px]">
+          <div className="flex flex-col gap-4xl tablet:min-w-0 tablet:flex-1 desktop:w-[768px] desktop:flex-initial">
             <div className="flex flex-col gap-md">
               <h2
                 className={cn(
@@ -235,7 +235,7 @@ export function FooterNewsletterGrid({
             {brand ? null : <SocialProofBadge />}
           </div>
           <form
-            className="flex flex-col gap-2xl desktop:w-[400px]"
+            className="flex flex-col gap-2xl tablet:w-[360px] desktop:w-[400px]"
             onSubmit={(event) => {
               event.preventDefault()
               setSent(true)
@@ -244,7 +244,7 @@ export function FooterNewsletterGrid({
             <label htmlFor={`${id}-email`} className="sr-only">
               Email address
             </label>
-            <div className="flex flex-col gap-2xl desktop:flex-row">
+            <div className="flex flex-col gap-2xl tablet:flex-row">
               <Input
                 id={`${id}-email`}
                 name="email"
@@ -253,7 +253,7 @@ export function FooterNewsletterGrid({
                 placeholder="Enter your email"
                 autoComplete="email"
                 required
-                className="desktop:flex-1"
+                className="tablet:flex-1"
               />
               <Button type="submit" size="lg">
                 Subscribe
@@ -280,13 +280,13 @@ export function FooterNewsletterGrid({
               key={column.title}
               column={column}
               brand={brand}
-              className="flex-1 basis-1/4 desktop:basis-0"
+              className="flex-1 basis-1/4 tablet:basis-0"
             />
           ))}
         </nav>
         <div
           className={cn(
-            "flex flex-col gap-4xl pt-5xl desktop:flex-row desktop:items-center desktop:justify-between",
+            "flex flex-col gap-4xl pt-5xl tablet:flex-row tablet:items-center tablet:justify-between",
             brand
               ? "shadow-[inset_0_1px_0_var(--color-border-brand-alt)] forced-colors:border-t"
               : "shadow-[inset_0_1px_0_var(--color-border-secondary)] forced-colors:border-t"

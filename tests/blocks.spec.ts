@@ -570,8 +570,8 @@ test("block not-found-01: chữ theo Figma, nút xl cạnh nhau trên desktop, x
   expect(Math.round(back.height)).toBe(48)
   expect(Math.round(home.x - back.x - back.width)).toBe(12)
   await page.setViewportSize({ width: 393, height: 812 })
-  // Display md trên mobile theo token breakpoint là 30 (Figma khung mobile chưa đặt mode mobile nên hiện 36).
-  expect(await h1.evaluate((el) => getComputedStyle(el).fontSize)).toBe("30px")
+  // Khung điện thoại của Figma để tiêu đề 36.
+  expect(await h1.evaluate((el) => getComputedStyle(el).fontSize)).toBe("36px")
   expect(
     Math.round(
       (await page.getByRole("link", { name: "Take me home" }).boundingBox())!
@@ -1855,7 +1855,15 @@ test("block blog-04: số đo Figma, thanh bên Tabs dọc lọc chủ đề, t�
   expect(Math.round((await root.boundingBox())!.height)).toBe(2632)
   const tabs = root.getByRole("tablist", { name: "Blog categories" })
   const tb = (await tabs.boundingBox())!
-  expect([Math.round(tb.x), Math.round(tb.width)]).toEqual([100, 280])
+  // Danh sách rộng bằng nhãn dài nhất, mọi tab rộng bằng nhau.
+  const tabWidths = await tabs
+    .getByRole("tab")
+    .evaluateAll((els) =>
+      els.map((e) => Math.round(e.getBoundingClientRect().width))
+    )
+  expect(Math.round(tb.x)).toBe(100)
+  expect(new Set(tabWidths)).toEqual(new Set([Math.round(tb.width)]))
+  expect(tb.width).toBeLessThan(280)
   const art = (await root.getByRole("article").first().boundingBox())!
   expect([
     Math.round(art.x),
@@ -1877,7 +1885,10 @@ test("block blog-04: số đo Figma, thanh bên Tabs dọc lọc chủ đề, t�
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/blog-04")
   expect(await phoneHeight(root, root.getByRole("article"), 6, 8)).toBe(3546)
-  expect(Math.round((await tabs.boundingBox())!.width)).toBe(361)
+  // Khung điện thoại của Figma cũng để danh sách rộng bằng nhãn dài nhất.
+  expect(Math.round((await tabs.boundingBox())!.width)).toBe(
+    Math.round(tb.width)
+  )
 })
 
 test("block blog-05: số đo Figma, lưới đè nền xám, Badge group tĩnh, mobile đủ bài", async ({
@@ -2836,7 +2847,7 @@ test("block metrics-05, metrics-06: mobile nút chính lên trên, rộng hết;
 
 for (const [name, slot, desk, mob, count] of [
   ["metrics-07", "metrics-split-image", 976, 1382, 4],
-  ["metrics-08", "metrics-image-left", 752, 1198, 4],
+  ["metrics-08", "metrics-image-left", 752, 1236, 4],
   ["metrics-09", "metrics-image-cards", 734, 1058, 3],
   ["metrics-10", "metrics-brand-image-cards", 806, 1186, 3],
 ] as const) {
@@ -3451,8 +3462,7 @@ for (const [name, slot, desk, mob, wDesk, wMob] of [
   ["newsletter-09", "newsletter-screen", 704, 816, 1024, 343],
   ["newsletter-10", "newsletter-screen-iphone", 760, 834, 768, 0],
   ["newsletter-11", "newsletter-screen-centered", 806, 768, 1216, 343],
-  // Figma mobile 770: mô tả 3 dòng ở 313; Chrome xuống 4 dòng nên cao hơn 28.
-  ["newsletter-12", "newsletter-screen-card", 672, 798, 768, 342],
+  ["newsletter-12", "newsletter-screen-card", 672, 770, 768, 342],
 ] as const) {
   test(`block ${name}: cao khớp Figma; khung màn hình thu nhỏ đúng cỡ; gửi email báo trạng thái`, async ({
     page,
@@ -3671,8 +3681,8 @@ for (const [name, label, desk, mob, h3] of [
           .nth(i)
           .boundingBox()
           .then((b) => Math.round(b!.x))
-      expect(await x(0)).toBe(524)
-      expect(await x(1)).toBe(908)
+      expect(await x(0)).toBe(580)
+      expect(await x(1)).toBe(964)
     } else {
       await expect(
         sec.getByRole("link", { name: "hi@company.com" })
@@ -3687,7 +3697,7 @@ for (const [name, label, desk, mob, h3] of [
 for (const [name, label, desk, mob, cards] of [
   ["contact-06", "We’d love to hear from you", 676, 1384, 4],
   ["contact-07", "Get in touch", 664, 1162, 4],
-  ["contact-08", "We’d love to hear from you", 1340, 1420, 3],
+  ["contact-08", "We’d love to hear from you", 1340, 1416, 3],
 ] as const) {
   test(`block ${name}: cao khớp Figma, thẻ liên hệ có link mailto và tel`, async ({
     page,
@@ -3720,7 +3730,7 @@ for (const [name, label, desk, mob, submit] of [
     "Get started",
   ],
   ["contact-11", "Level up your brand", 1040, 1768, "Get started"],
-  ["contact-12", "Contact form", 960, 1494, "Send message"],
+  ["contact-12", "Contact form", 960, 1502, "Send message"],
 ] as const) {
   test(`block ${name}: cao khớp Figma ở desktop, gửi form báo trạng thái`, async ({
     page,
@@ -3801,8 +3811,8 @@ for (const [name, label, desk, mob, brandMob] of [
 }
 
 for (const [name, label, desk, mob] of [
-  ["contact-17", "Our locations", 1058, 1010],
-  ["contact-18", "Visit our stores", 842, 942],
+  ["contact-17", "Our locations", 1058, 1006],
+  ["contact-18", "Visit our stores", 842, 1062],
 ] as const) {
   test(`block ${name}: cao khớp Figma ở desktop, tab cửa hàng theo APG đổi nhãn bản đồ`, async ({
     page,
@@ -3834,7 +3844,6 @@ for (const [name, label, desk, mob] of [
     await expect(tabs.first()).toHaveAttribute("aria-selected", "true")
     await page.setViewportSize({ width: 393, height: 900 })
     await page.reload()
-    // contact-17 mobile cao hơn 4 (Figma khung tiêu đề 34 thay vì 38); contact-18 thấp hơn 120 vì bỏ link trong tab (FB-106).
     expect(Math.round((await sec.boundingBox())!.height)).toBe(mob)
   })
 }
@@ -3917,13 +3926,14 @@ test("block footer-02: 6 liên kết một hàng desktop, 2 cột mobile", async
   expect((await links.nth(0).boundingBox())!.y).toBe(
     (await links.nth(5).boundingBox())!.y
   )
+  // Điện thoại: hai cột, đọc hết cột đầu rồi sang cột sau.
   await page.setViewportSize({ width: 393, height: 852 })
-  expect((await links.nth(0).boundingBox())!.y).toBe(
-    (await links.nth(1).boundingBox())!.y
+  const [first, second, , fourth] = await links.evaluateAll((els) =>
+    els.map((e) => e.getBoundingClientRect().toJSON() as DOMRect)
   )
-  expect((await links.nth(2).boundingBox())!.y).toBeGreaterThan(
-    (await links.nth(0).boundingBox())!.y
-  )
+  expect([second!.x, fourth!.y]).toEqual([first!.x, first!.y])
+  expect(second!.y).toBeGreaterThan(first!.y)
+  expect(fourth!.x).toBeGreaterThan(first!.x)
 })
 
 test("block footer-04: 5 liên kết mạng xã hội có tên truy cập", async ({
@@ -4105,8 +4115,9 @@ test("block footer-15: hai nút kêu gọi, mobile tràn rộng xếp dọc", as
   const demo = footer.getByRole("link", { name: "View demo" })
   const start = footer.getByRole("link", { name: "Get started" })
   expect(Math.round((await demo.boundingBox())!.width)).toBe(361)
-  expect((await start.boundingBox())!.y).toBeGreaterThan(
-    (await demo.boundingBox())!.y
+  // Nút chính đứng trên.
+  expect((await demo.boundingBox())!.y).toBeGreaterThan(
+    (await start.boundingBox())!.y
   )
   await page.setViewportSize({ width: 1440, height: 900 })
   expect((await start.boundingBox())!.y).toBe((await demo.boundingBox())!.y)
@@ -4399,7 +4410,7 @@ test("block features-16: Learn more có tên hàng, họa tiết nét chỉ desk
   await expect(
     page.getByRole("link", { name: "Learn more about share team inboxes" })
   ).toBeVisible()
-  const pattern = page.locator("svg[width='298']").first()
+  const pattern = page.locator('svg[viewBox="0 0 298 408"]').first()
   await expect(pattern).toBeVisible()
   await page.setViewportSize({ width: 393, height: 900 })
   await expect(pattern).toBeHidden()
@@ -4452,7 +4463,7 @@ test("block features-22 đến 26: chiều cao Figma desktop và mobile", async 
     ["features-23", [1056], [1310]],
     ["features-24", [976], [1310]],
     ["features-25", [976], [1310]],
-    ["features-26", [2176], [2818]],
+    ["features-26", [2176], [2816]],
   ]
   for (const [name, desk, mob] of cases) {
     expect(await sectionHeights(page, name, 1440)).toEqual(desk)
@@ -4802,8 +4813,11 @@ test("block not-found-12 đến 14: hình minh hoạ bên phải (desktop) hoặ
       expect(screen!.x).toBeGreaterThan(h1!.x + 500)
       expect(screen!.x + screen!.width).toBeGreaterThan(1440)
     } else {
+      // Đám mây trên điện thoại là hình vẽ riêng 152 x 118.
       const art = page
-        .locator('svg[viewBox="0 0 480 350"], svg[viewBox="0 0 514 164"]')
+        .locator(
+          'svg[viewBox="0 0 480 350"], svg[viewBox="0 0 152 118"], svg[viewBox="0 0 514 164"]'
+        )
         .filter({ visible: true })
       await expect(art).toHaveCount(1)
       const box = await art.boundingBox()
@@ -4893,7 +4907,10 @@ test("block log-in-09 đến 13: cột form đúng vị trí Figma, dưới 1024
       Math.round(box.y),
       Math.round(box.height),
     ]).toEqual([name, left, top, h])
-    await expect(page.getByText("© Healing UI 2077").first()).toBeVisible()
+    // Figma: riêng log-in-13 không có dòng bản quyền.
+    const rights = page.getByText("© Healing UI 2077")
+    if (name === "log-in-13") await expect(rights).toHaveCount(0)
+    else await expect(rights.first()).toBeVisible()
     await page.setViewportSize({ width: 393, height: 812 })
     box = (await col.boundingBox())!
     expect([name, Math.round(box.y), Math.round(box.height)]).toEqual([
@@ -5881,13 +5898,13 @@ test("block content-09, 10: chiều cao từng mục và cuối bài đúng Figm
   await expect(page.getByRole("button", { name: "Copy link" })).toBeVisible()
 })
 
-test("block press-01: chiều cao, logo 32 và màu theo theme đúng Figma", async ({
+test("block press-01: chiều cao, cỡ logo và màu theo theme đúng Figma", async ({
   page,
 }) => {
-  // Figma Press mentions section: desktop 280 (logo một hàng ở đỉnh 152), mobile 456 (logo xếp dọc cách 16).
-  for (const [w, h, tops] of [
-    [1440, 280, [152, 152]],
-    [393, 456, [120, 168]],
+  // Figma Press mentions section: desktop 288 (logo 40 một hàng ở đỉnh 152), mobile 480 (logo 36 xếp dọc cách 16).
+  for (const [w, h, tops, logo] of [
+    [1440, 288, [152, 152], 40],
+    [393, 480, [120, 172], 36],
   ] as const) {
     await page.setViewportSize({ width: w, height: 900 })
     await page.goto("/view/press-01")
@@ -5906,15 +5923,23 @@ test("block press-01: chiều cao, logo 32 và màu theo theme đúng Figma", as
         }
       })
     )
-    for (const s of d) expect(s).toEqual({ height: h, tops, heights: [32] })
+    for (const s of d) expect(s).toEqual({ height: h, tops, heights: [logo] })
   }
-  const colors = await page.evaluate(() =>
+  // Nền sáng giữ màu của từng logo, nền brand thì mọi logo một màu.
+  const paints = await page.evaluate(() =>
     [
-      ...document.querySelectorAll('[data-slot="press-mentions-section"] ul'),
-    ].map((u) => getComputedStyle(u).color)
+      ...document.querySelectorAll('[data-slot="press-mentions-section"]'),
+    ].map(
+      (s) =>
+        new Set(
+          [...s.querySelectorAll("li svg :is(path, rect)")].map(
+            (e) => getComputedStyle(e).fill
+          )
+        ).size
+    )
   )
-  expect(colors[0]).toBe("rgb(64, 64, 64)")
-  expect(colors[1]).toContain("/ 0.84")
+  expect(paints[0]).toBeGreaterThan(2)
+  expect(paints[1]).toBe(1)
 })
 
 test("block contact-21 đến 23: đầu trang Liên hệ cao đúng Figma", async ({
@@ -6027,8 +6052,7 @@ test("block email-template-01 đến 10: cao từng phần đúng Figma", async 
     ["email-template-04", [604, 80, 264, 196]],
     ["email-template-05", [1516, 80, 1176, 196]],
     ["email-template-02", [1140, 80, 800, 196]],
-    // Chân center-aligned: chữ cam kết 3 dòng (Figma 4), thấp hơn Figma 20.
-    ["email-template-06", [1089, 80, 625, 320]],
+    ["email-template-06", [1109, 80, 625, 340]],
     ["email-template-07", [909, 80, 569, 196]],
     ["email-template-09", [1061, 80, 657, 260]],
     ["email-template-08", [1236, 80, 736, 356]],

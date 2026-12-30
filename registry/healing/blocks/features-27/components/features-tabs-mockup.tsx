@@ -4,19 +4,20 @@ import * as React from "react"
 import { Tabs } from "@base-ui/react/tabs"
 
 import { cn } from "@/registry/healing/lib/utils"
+import { Avatar, AvatarFallback } from "@/registry/healing/ui/avatar"
 import { Badge } from "@/registry/healing/ui/badge"
 
 import { IphoneMockup } from "./iphone-mockup"
 import { MockupDashboard } from "./mockup-dashboard"
-import { ScreenMockup } from "./screen-mockup"
+import { ScreenPlain } from "./screen-mockup"
 
 // Block features-27 đến 30 (Figma Features section 1344:104, type tabs-mockup-01 đến 04): chữ đầu căn giữa có Badge
 // outline-pill brand lg (mobile md), cách 64 (mobile 48) là khối Tabs: hình ở trên, cách 80 (mobile 48) là 3 tab tính năng.
 // Tab (Figma "Feature tab"): vạch trên 4 (đang chọn border-brand, còn lại border-tertiary), đệm trên 24 (desktop thêm 16 hai
-// bên, chữ căn giữa), tên Text lg Semibold, mô tả Text md cách 4. Desktop 3 cột bằng nhau, mobile xếp dọc cách 40.
+// bên), chữ căn giữa ở mọi cỡ, tên Text lg Semibold, mô tả Text md cách 4. Desktop 3 cột bằng nhau, mobile xếp dọc cách 40.
 // variant "screen" (01): Modern screen mockup 768 x 512 (mobile 342 x 228). "phones" (02): khung 512 cắt dưới, hai iPhone
 // 314 so le. "phone" (03): một iPhone giữa. "notifications" (04): nền vòm bg-tertiary 512 x 640, iPhone lùi 80 cắt ở đáy vòm,
-// 4 thông báo kính mờ mờ dần đè bên trái (avatar là ô tròn giữ chỗ ảnh). Mobile 02 đến 04: khung 416 cắt, iPhone 284 giữa (04 thêm vòm 498 x 376 cách 80).
+// 4 thông báo đè bên trái (cùng kiểu với notification-queue của hero-18). Mobile 02 đến 04: khung 416 cắt, iPhone 284 giữa (04 thêm vòm 498 x 376 cách 80).
 // Figma vẽ cùng một hình cho mọi tab; truyền media riêng cho từng tab khi dùng thật. Figma chỉ có theme default.
 
 type Feature = {
@@ -93,8 +94,8 @@ function Phone({ className }: { className?: string }) {
 function DefaultMedia({ variant }: { variant: Variant }) {
   if (variant === "screen") {
     return (
-      <div className="flex h-[228px] justify-center desktop:h-[512px] print:break-inside-avoid">
-        <ScreenMockup className="w-[342px] [--mockup-scale:0.28125] desktop:w-[768px] desktop:[--mockup-scale:0.6316]" />
+      <div className="flex h-[228px] justify-center tablet:h-[428px] desktop:h-[512px] print:break-inside-avoid">
+        <ScreenPlain />
       </div>
     )
   }
@@ -109,13 +110,11 @@ function DefaultMedia({ variant }: { variant: Variant }) {
           {NOTIFICATIONS.map((item, i) => (
             <li
               key={item.initials}
-              className={cn(
-                "flex gap-xl rounded-md bg-(--color-alpha-white-90) p-2xl ring-1 ring-(--color-alpha-white-100) backdrop-blur-sm ring-inset",
-                i === 2 && "opacity-75",
-                i === 3 && "opacity-50"
-              )}
+              className="flex gap-xl rounded-md bg-primary p-2xl shadow-lg ring-1 ring-(--color-border-secondary-alt) forced-edge ring-inset"
             >
-              <span className="size-10 shrink-0 rounded-full bg-tertiary ring-1 ring-(--color-border-secondary) ring-inset" />
+              <Avatar size="lg" className="shrink-0">
+                <AvatarFallback>{item.initials}</AvatarFallback>
+              </Avatar>
               <p className="text-sm text-secondary">
                 {item.parts.map(([text, strong], j) =>
                   strong ? (
@@ -139,7 +138,7 @@ function DefaultMedia({ variant }: { variant: Variant }) {
     )
   }
   return (
-    <div className="relative flex h-[416px] justify-center overflow-hidden pt-px desktop:h-[512px] desktop:pt-0 print:break-inside-avoid print:contain-size">
+    <div className="relative flex h-[416px] items-start justify-center overflow-hidden pt-px desktop:h-[512px] desktop:pt-0 print:break-inside-avoid print:contain-size">
       {variant === "phones" ? (
         <>
           <Phone className="hidden desktop:absolute desktop:start-1/2 desktop:top-[64px] desktop:ms-[-288px] desktop:block" />
@@ -211,7 +210,7 @@ export function FeaturesTabsMockup({
               <Tabs.Tab
                 key={feature.title}
                 value={i}
-                className="flex cursor-pointer flex-col gap-xs border-t-4 border-tertiary pt-4xl text-start outline-none focus-visible:shadow-focus-ring desktop:px-2xl desktop:pt-[20px] desktop:text-center data-active:border-brand"
+                className="flex cursor-pointer flex-col gap-xs border-t-4 border-tertiary pt-3xl pb-xs text-center outline-none focus-visible:shadow-focus-ring desktop:px-2xl desktop:pb-0 data-active:border-brand"
               >
                 <span className="text-lg font-semibold text-primary">
                   {feature.title}

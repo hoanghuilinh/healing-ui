@@ -6,8 +6,9 @@ import { cn } from "@/registry/healing/lib/utils"
 // Block footer-02 (Figma Footer 1517:334473, type small-01): một hàng logo, liên kết, bản quyền.
 // Đệm trên dưới 48, khung 1280 lề 20 (mobile 16). Desktop: logo trái (khung 160), 6 liên kết (Footer link Text sm Semibold
 // text-tertiary) cách 32 ở giữa, bản quyền Text sm text-quaternary phải (khung 160, căn phải). Mobile: logo, cách 32 là liên kết
-// 2 cột (hàng cách 12, cột cách 32), cách 48 là bản quyền (Figma mobile lặp chữ "Overview": code dùng đúng 6 liên kết).
+// 2 cột đọc từ trên xuống (hàng cách 12, cột cách 32), cách 48 là bản quyền.
 // theme brand: nền bg-brand-section, liên kết text-secondary-on-brand, bản quyền text-quaternary-on-brand.
+// Từ 768 px (Figma không vẽ cỡ này): các liên kết đứng một hàng dưới logo.
 
 const l = (label: string) => ({ label, href: `#${label.toLowerCase()}` })
 const LINKS = [
@@ -34,7 +35,7 @@ function FooterLogo({ brand }: { brand: boolean }) {
       </span>
       <span
         className={cn(
-          "text-lg font-semibold",
+          "text-lg font-bold",
           brand ? "text-primary-on-brand" : "text-primary"
         )}
       >
@@ -76,7 +77,13 @@ export function FooterSimpleLinks({
             <FooterLogo brand={brand} />
           </div>
           <nav aria-label={navLabel}>
-            <ul className="grid grid-cols-2 gap-x-5xl gap-y-xl desktop:flex desktop:gap-5xl">
+            {/* Mobile xếp hết cột trái rồi mới sang cột phải, đúng thứ tự đọc trong mã. */}
+            <ul
+              className="grid grid-flow-col grid-cols-2 gap-x-5xl gap-y-xl tablet:flex tablet:flex-wrap"
+              style={{
+                gridTemplateRows: `repeat(${Math.ceil(links.length / 2)}, auto)`,
+              }}
+            >
               {links.map((link) => (
                 <li key={link.label} className="flex">
                   <a

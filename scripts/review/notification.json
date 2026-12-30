@@ -71,7 +71,7 @@
   {
    "id": "avatar",
    "label": "type avatar, breakpoint desktop",
-   "note": "Khớp.",
+   "note": "Khớp. Đã sửa 30/12/2026: giờ đứng cuối dòng tiêu đề (trước liền sau tên).",
    "variants": [
     {
      "type": "avatar",

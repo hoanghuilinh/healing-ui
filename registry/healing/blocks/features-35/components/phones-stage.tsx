@@ -6,7 +6,7 @@ import { MockupDashboard } from "./mockup-dashboard"
 
 export function PhonesStage() {
   return (
-    <div className="relative flex h-[416px] justify-center overflow-hidden pt-px desktop:block desktop:h-[560px] desktop:w-[720px] desktop:pt-0 print:break-inside-avoid print:contain-size">
+    <div className="relative flex h-[416px] items-start justify-center overflow-hidden pt-px desktop:block desktop:h-[560px] desktop:w-[720px] desktop:pt-0 print:break-inside-avoid print:contain-size">
       <IphoneMockup className="hidden desktop:absolute desktop:start-0 desktop:top-[64px] desktop:block">
         <MockupDashboard />
       </IphoneMockup>

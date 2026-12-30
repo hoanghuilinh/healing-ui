@@ -47,3 +47,8 @@ Hàng thẻ cuộn ngang xuống dòng trên giấy, hiện đủ thẻ.
 Đọc lại Figma kèm các ô icon đang ẩn, sửa code cho khớp. Bảng chung: ui-rules B31.
 
 - invalid: nút X `fg-error-secondary` như icon cảnh báo, trỏ vào giữ nguyên.
+
+## Đệm trong (30/12/2026, Claude tự duyệt theo A13)
+
+- Figma không tính viền vào bố cục (`strokesIncludedInLayout` tắt), CSS thì có: đệm trong mã trừ đi 1 px của viền, nên chữ, icon đứng đúng chỗ. Trước đây mỗi bên thừa 1 px, thẻ rộng hơn Figma 2 px.
+- Chip trong Combobox (`multiple`) dùng cùng số.

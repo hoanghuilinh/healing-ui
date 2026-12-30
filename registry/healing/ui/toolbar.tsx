@@ -62,8 +62,8 @@ function ToolbarSeparator({ className, ...props }: ToolbarPrimitive.Separator.Pr
       data-slot="toolbar-separator"
       className={cn(
         "shrink-0 bg-(--color-border-secondary)",
-        "data-[orientation=vertical]:mx-sm data-[orientation=vertical]:h-5 data-[orientation=vertical]:w-px",
-        "data-[orientation=horizontal]:my-sm data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-5",
+        "data-[orientation=vertical]:ms-[5px] data-[orientation=vertical]:me-sm data-[orientation=vertical]:h-5 data-[orientation=vertical]:w-px",
+        "data-[orientation=horizontal]:mt-[5px] data-[orientation=horizontal]:mb-sm data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-5",
         className
       )}
       {...props}

@@ -29,7 +29,7 @@ type NewsletterScreenCardProps = React.ComponentProps<"section"> & {
 
 export function NewsletterScreenCard({
   title = "We’ll send you a nice letter once per week",
-  description = "No spam. Just the latest releases and tips, interesting articles, and exclusive interviews with great people.",
+  description = "No spam. Just the latest releases and tips, interesting articles, and exclusive interviews.",
   screen = <MockupDesktopDashboard />,
   className,
   ...props
@@ -97,10 +97,10 @@ export function NewsletterScreenCard({
               </p>
             </div>
           </div>
-          <div className="relative h-[208px] desktop:h-auto desktop:flex-1 print:break-inside-avoid">
+          <div className="relative h-[208px] tablet:h-[400px] desktop:h-auto desktop:flex-1 print:break-inside-avoid">
             <ScreenMockup
               screen={screen}
-              className="absolute start-[24px] top-0 w-[342px] [--mockup-scale:calc(342/1216)] desktop:start-[48px] desktop:top-[48px] desktop:w-[768px] desktop:[--mockup-scale:calc(768/1216)]"
+              className="absolute start-[24px] top-0 w-[342px] [--mockup-scale:calc(342/1216)] tablet:w-[1024px] tablet:[--mockup-scale:calc(1024/1216)] desktop:start-[48px] desktop:top-[48px] desktop:w-[768px] desktop:[--mockup-scale:calc(768/1216)]"
             />
           </div>
         </div>

@@ -8,6 +8,7 @@ import { cn } from "@/registry/healing/lib/utils"
 // "Move faster with Healing UI" Text lg Semibold và mô tả Text md text-tertiary cách 4 (rộng 768) trái, bản quyền phải căn đáy;
 // mobile xếp dọc cách 32.
 // theme brand: nền bg-brand-section, chữ on-brand, kẻ border-brand-alt (vẽ bằng bóng inset như nét trong của Figma).
+// Từ 768 px (Figma không vẽ cỡ này): xếp như desktop; câu giới thiệu nhường chỗ để bản quyền luôn nằm một dòng.
 
 type FooterColumn = { title: string; links: { label: string; href: string }[] }
 
@@ -102,7 +103,7 @@ function FooterLogo({ brand }: { brand: boolean }) {
       </span>
       <span
         className={cn(
-          "text-lg font-semibold",
+          "text-lg font-bold",
           brand ? "text-primary-on-brand" : "text-primary"
         )}
       >
@@ -142,11 +143,11 @@ export function FooterTagline({
       {...props}
     >
       <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-7xl px-2xl tablet:px-3xl desktop:gap-8xl">
-        <div className="flex flex-col gap-7xl desktop:flex-row desktop:items-start desktop:justify-between">
+        <div className="flex flex-col gap-7xl tablet:flex-row tablet:items-start tablet:justify-between">
           <FooterLogo brand={brand} />
           <nav
             aria-label={navLabel}
-            className="grid grid-cols-3 gap-5xl desktop:w-[576px]"
+            className="grid grid-cols-3 gap-5xl tablet:max-w-[576px] tablet:flex-1"
           >
             {COLUMNS.map((column) => (
               <LinksColumn key={column.title} column={column} brand={brand} />
@@ -155,13 +156,13 @@ export function FooterTagline({
         </div>
         <div
           className={cn(
-            "flex flex-col gap-5xl pt-5xl desktop:flex-row desktop:items-end desktop:justify-between",
+            "flex flex-col gap-5xl pt-5xl tablet:flex-row tablet:items-end tablet:justify-between",
             brand
               ? "shadow-[inset_0_1px_0_var(--color-border-brand-alt)] forced-colors:border-t"
               : "shadow-[inset_0_1px_0_var(--color-border-secondary)] forced-colors:border-t"
           )}
         >
-          <div className="flex flex-col gap-xs desktop:w-[768px]">
+          <div className="flex flex-col gap-xs tablet:max-w-[768px] tablet:flex-1">
             <p
               className={cn(
                 "text-lg font-semibold",

@@ -462,6 +462,7 @@ export function BlogPostStickyImage({
                 type="badge-modern"
                 color="brand"
                 size="md"
+                showIcon={false}
                 label={<time dateTime={dateTime}>{date}</time>}
               >
                 {category}

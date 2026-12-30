@@ -9,7 +9,7 @@ import { IphoneMockup } from "./iphone-mockup"
 import { MockupDashboard } from "./mockup-dashboard"
 import { ScreenPlain } from "./screen-mockup"
 
-// Block cta-12 (Figma CTA section 1365:198723, type screen-mockup-02; chỉ có theme default): chữ trái 588 (tiêu
+// Block cta-12 (Figma CTA section 1365:198723, type screen-mockup-02; chỉ có theme default): cột trái 588, chữ rộng 480 (tiêu
 // đề Display lg, mô tả Text xl cách 24, hai nút xl (Learn more, Get started; mobile xếp dọc tràn rộng, nút chính lên trên) cách 48); cột phải cao 568: màn hình phẳng 3:2 rộng 768 ở (96, 0) tràn ra phải bị cắt
 // ở mép section, khung iPhone 244 ở (0, 72) đè lên. Mobile giống cta-07: mảng nền bg-secondary và khung iPhone 284, vùng cao 360.
 
@@ -53,7 +53,7 @@ export function CtaScreenIphone({
     >
       <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-8xl px-2xl tablet:px-3xl desktop:flex-row desktop:items-center">
         <div className="flex flex-col gap-5xl desktop:w-[588px] desktop:gap-7xl">
-          <div className="flex flex-col gap-2xl desktop:gap-4xl">
+          <div className="flex flex-col gap-2xl desktop:w-[480px] desktop:gap-4xl">
             <h2 className="text-display-md font-semibold text-primary desktop:text-display-lg">
               {title}
             </h2>
@@ -73,7 +73,7 @@ export function CtaScreenIphone({
           />
           <ScreenPlain
             screen={screen}
-            className="absolute start-[96px] top-0 hidden w-[768px] [--mockup-scale:0.64] desktop:block"
+            className="absolute start-[96px] top-0 hidden desktop:block"
           />
           <IphoneMockup className="absolute top-0 left-1/2 -translate-x-1/2 desktop:start-0 desktop:top-[72px] desktop:w-[244px] desktop:translate-x-0">
             {phoneScreen}

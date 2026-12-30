@@ -9,7 +9,7 @@ import { ScreenMockup } from "./screen-mockup"
 
 // Block cta-13 (Figma CTA section 1365:198721, type screen-mockup-03; chỉ có theme default): desktop đệm trên 96,
 // dưới 0; chữ căn giữa rộng 768 (tiêu đề Display md, mô tả Text xl cách 20), hai nút xl (Learn more, Get started; mobile xếp dọc tràn rộng, nút chính lên trên) giữa cách 32; cách 64 là khung màn hình cỡ
-// gốc 1216 bị cắt còn 400 ở mép dưới section. Mobile: đệm trên dưới 64, chữ căn trái, khung màn hình 343 trọn vẹn.
+// gốc 1216 bị cắt còn 400 ở mép dưới section. Mobile: đệm trên dưới 64, chữ cũng căn giữa, khung màn hình 343 trọn vẹn.
 
 type CtaScreenCenteredProps = Omit<React.ComponentProps<"section">, "title"> & {
   primaryAction?: React.ReactNode
@@ -51,7 +51,7 @@ export function CtaScreenCentered({
       {...props}
     >
       <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-8xl px-2xl tablet:px-3xl">
-        <div className="flex flex-col gap-5xl desktop:mx-auto desktop:w-[768px] desktop:items-center desktop:text-center">
+        <div className="mx-auto flex w-full max-w-[768px] flex-col items-center gap-5xl text-center">
           <div className="flex flex-col gap-2xl desktop:gap-3xl">
             <h2 className="text-display-md font-semibold text-primary">
               {title}
@@ -65,10 +65,10 @@ export function CtaScreenCentered({
             {primaryAction}
           </div>
         </div>
-        <div className="flex justify-center desktop:h-[400px] desktop:overflow-hidden print:break-inside-avoid">
+        <div className="flex items-start justify-center desktop:h-[400px] desktop:overflow-hidden print:break-inside-avoid">
           <ScreenMockup
             screen={screen}
-            className="w-[343px] [--mockup-scale:calc(343/1216)] desktop:w-[1216px] desktop:[--mockup-scale:1]"
+            className="w-[343px] [--mockup-scale:calc(343/1216)] tablet:w-[640px] tablet:[--mockup-scale:calc(640/1216)] desktop:w-[1216px] desktop:[--mockup-scale:1]"
           />
         </div>
       </div>

@@ -1,9 +1,9 @@
 "use client"
 
 import * as React from "react"
-import ChatBubbleSmileIcon from "@healing-icons/react/outline/chat-bubble-smile"
 import EnvelopeIcon from "@healing-icons/react/outline/envelope"
 import LocationIcon from "@healing-icons/react/outline/location"
+import MsgsIcon from "@healing-icons/react/outline/msgs"
 import PhoneIcon from "@healing-icons/react/outline/phone"
 
 import { cn } from "@/registry/healing/lib/utils"
@@ -42,7 +42,7 @@ const CHANNELS: Channel[] = [
     href: "mailto:hi@company.com",
   },
   {
-    icon: <ChatBubbleSmileIcon />,
+    icon: <MsgsIcon />,
     title: "Live chat",
     description: "Our friendly team is here to help.",
     action: "Start new chat",

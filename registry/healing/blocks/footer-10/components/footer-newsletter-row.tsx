@@ -12,6 +12,7 @@ import { Input } from "@/registry/healing/ui/input"
 // logo, liên kết 2 cột, khối bản tin (nút tràn rộng) cách 48.
 // Hàng dưới kẻ trên, đệm trên 32: bản quyền trái, 3 liên kết pháp lý phải cách 12 (mobile liên kết trên, cách 16).
 // theme brand: nền bg-brand-section, chữ on-brand, kẻ border-brand-alt (bóng inset); ô nhập giữ nền trắng.
+// Từ 768 px (Figma không vẽ cỡ này): liên kết một hàng, ô đăng ký rộng 448 ở dưới, dòng cuối nằm ngang.
 
 type FooterLink = { label: string; href: string }
 
@@ -52,8 +53,8 @@ function LinksRow({
     <nav aria-label={label}>
       <ul
         className={cn(
-          "grid grid-flow-col grid-cols-2 grid-rows-3 gap-x-5xl gap-y-xl desktop:flex desktop:gap-5xl",
-          center && "desktop:justify-center"
+          "grid grid-flow-col grid-cols-2 grid-rows-3 gap-x-5xl gap-y-xl tablet:flex tablet:flex-wrap",
+          center && "tablet:justify-center"
         )}
       >
         {LINKS.map((link) => (
@@ -111,7 +112,7 @@ function FooterLogo({ brand }: { brand: boolean }) {
       </span>
       <span
         className={cn(
-          "text-lg font-semibold",
+          "text-lg font-bold",
           brand ? "text-primary-on-brand" : "text-primary"
         )}
       >
@@ -155,7 +156,7 @@ export function FooterNewsletterRow({
             <LinksRow brand={brand} label={navLabel} />
           </div>
           <form
-            className="flex flex-col gap-2xl desktop:w-[360px]"
+            className="flex flex-col gap-2xl tablet:w-[448px] desktop:w-[360px]"
             onSubmit={(event) => {
               event.preventDefault()
               setSent(true)
@@ -170,7 +171,7 @@ export function FooterNewsletterRow({
             >
               Stay up to date
             </label>
-            <div className="flex flex-col gap-2xl desktop:flex-row">
+            <div className="flex flex-col gap-2xl tablet:flex-row">
               <Input
                 id={`${id}-email`}
                 name="email"
@@ -179,7 +180,7 @@ export function FooterNewsletterRow({
                 placeholder="Enter your email"
                 autoComplete="email"
                 required
-                className="desktop:flex-1"
+                className="tablet:flex-1"
               />
               <Button type="submit" size="lg">
                 Subscribe
@@ -198,13 +199,13 @@ export function FooterNewsletterRow({
         </div>
         <div
           className={cn(
-            "flex flex-col gap-2xl pt-5xl desktop:flex-row desktop:items-center desktop:justify-between",
+            "flex flex-col gap-2xl pt-5xl tablet:flex-row tablet:items-center tablet:justify-between",
             brand
               ? "shadow-[inset_0_1px_0_var(--color-border-brand-alt)] forced-colors:border-t"
               : "shadow-[inset_0_1px_0_var(--color-border-secondary)] forced-colors:border-t"
           )}
         >
-          <LegalLinks brand={brand} className="desktop:order-2" />
+          <LegalLinks brand={brand} className="tablet:order-2" />
           <p
             className={cn(
               "text-sm",

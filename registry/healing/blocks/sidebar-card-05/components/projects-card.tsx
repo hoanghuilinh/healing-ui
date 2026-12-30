@@ -26,7 +26,7 @@ export function ProjectsCard() {
               href={project.href}
               className="group/project relative flex items-center gap-md rounded-xs text-sm font-medium text-tertiary outline-none before:absolute before:inset-x-0 before:-inset-y-xs hover:text-tertiary-hover focus-visible:shadow-focus-ring"
             >
-              <Dot color={project.color} />
+              <Dot size="md" color={project.color} className="p-px" />
               <OneLine dir="auto" className={cn(OWN_NAME, "min-w-0 flex-1")}>
                 {project.name}
               </OneLine>

@@ -278,8 +278,7 @@ function FileUploadItem({
         className={cn(
           "flex shrink-0",
           status === "error" && !icon ? "text-fg-error-secondary" : "text-fg-quaternary",
-          icon ? "[&_img]:size-10 [&_img]:rounded-md [&_img]:object-cover" : "[&_svg]:size-5",
-          type === "fill" && !icon && "pt-xxs"
+          icon ? "[&_img]:size-10 [&_img]:rounded-md [&_img]:object-cover" : "[&_svg]:size-5"
         )}
       >
         {icon ?? <FileIcon aria-hidden="true" />}
@@ -290,13 +289,13 @@ function FileUploadItem({
             {name}
           </span>
           {/* Vạch ngăn nằm bên trái trạng thái, ngoài mép khung khi trạng thái đứng đầu dòng: xuống dòng thì vạch tự mất. */}
-          <span className="flex flex-wrap items-center gap-x-[17px] overflow-x-clip text-sm text-tertiary">
+          <span className="flex flex-wrap items-center gap-x-2xl overflow-x-clip text-sm text-tertiary">
             {size && <span className="min-w-0">{size}</span>}
             <span
               role={status === "error" ? "alert" : undefined}
               className={cn(
                 "relative flex min-w-0 items-start gap-xs [&_svg]:h-lh [&_svg]:w-4 [&_svg]:shrink-0",
-                "before:absolute before:-start-[9px] before:top-1 before:h-3 before:w-px before:bg-(--color-border-primary)",
+                "before:absolute before:-start-md before:top-1 before:h-3 before:w-px before:bg-(--color-border-primary)",
                 status === "error" ? "font-medium text-error-primary" : status === "complete" ? "font-medium text-success-primary" : "text-tertiary"
               )}
             >

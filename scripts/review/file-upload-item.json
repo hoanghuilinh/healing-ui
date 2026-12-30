@@ -17,7 +17,7 @@
   {
    "id": "bar-complete",
    "label": "bar, complete",
-   "note": "Khớp.",
+   "note": "Khớp. Đã sửa 30/12/2026: vạch ngăn trong dòng phụ không chiếm chỗ (trước lệch 1 px).",
    "variants": [
     {
      "type": "progress-bar",
@@ -41,7 +41,7 @@
   {
    "id": "fill-in-progress",
    "label": "fill, in-progress",
-   "note": "Khớp.",
+   "note": "Đã sửa 30/12/2026: icon tệp ngang dòng tên (trước thấp hơn 2 px).",
    "variants": [
     {
      "type": "progress-fill",

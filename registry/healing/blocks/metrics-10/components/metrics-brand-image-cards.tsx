@@ -1,4 +1,5 @@
 import * as React from "react"
+import CirclePlayIcon from "@healing-icons/react/outline/circle-play"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
@@ -76,7 +77,12 @@ export function MetricsBrandImageCards({
             <Button size="xl" render={<a href="#get-started" />}>
               Get started
             </Button>
-            <Button size="xl" hierarchy="secondary" render={<a href="#demo" />}>
+            <Button
+              size="xl"
+              hierarchy="secondary"
+              iconLeading={<CirclePlayIcon />}
+              render={<a href="#demo" />}
+            >
               Demo
             </Button>
           </div>
@@ -88,7 +94,7 @@ export function MetricsBrandImageCards({
             <li
               key={metric.label}
               data-theme="light"
-              className="flex flex-1 flex-col-reverse gap-xl rounded-2xl bg-alpha-white-80 p-4xl text-center ring-1 ring-alpha-white-60 backdrop-blur-lg ring-inset print:break-inside-avoid forced-colors:ring-[CanvasText]"
+              className="flex flex-1 flex-col-reverse gap-xl rounded-2xl bg-alpha-white-80 p-4xl text-center ring-1 ring-alpha-white-60 backdrop-blur-md ring-inset print:break-inside-avoid forced-colors:ring-[CanvasText]"
             >
               {/* Nhãn đứng trước số trong mã để trình đọc màn hình đọc nhãn trước số; số vẫn hiện bên trên. */}
               <div className="flex flex-col gap-xs">

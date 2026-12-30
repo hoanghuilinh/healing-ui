@@ -51,13 +51,14 @@ export function LoginHeader({
 
 /**
  * Form đăng nhập: email, mật khẩu (cách 20); hàng Remember · Forgot password; nút lg và Google, GitHub (cách 16). Các khối
- * cách 24. Nối API đăng nhập qua onSubmit, hoặc action (Server Action).
+ * cách 24. Nối API đăng nhập qua onSubmit, hoặc action (Server Action). required: dấu bắt buộc ở nhãn Email (log-in-03).
  */
 export function LoginForm({
+  required = false,
   className,
   onSubmit,
   ...props
-}: React.ComponentProps<"form">) {
+}: React.ComponentProps<"form"> & { required?: boolean }) {
   const id = React.useId()
   return (
     <form
@@ -71,7 +72,9 @@ export function LoginForm({
     >
       <div className="flex flex-col gap-3xl">
         <Field size="md">
-          <FieldLabel htmlFor={`${id}-email`}>Email</FieldLabel>
+          <FieldLabel htmlFor={`${id}-email`} required={required}>
+            Email
+          </FieldLabel>
           <Input
             id={`${id}-email`}
             name="email"

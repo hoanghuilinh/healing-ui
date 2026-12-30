@@ -51,7 +51,8 @@ export function HeaderIconLink({
       count={count}
       accessibleLabel={count ? `${title}, ${count} ${countLabel}` : title}
       aria-current={useCurrentPath() === href ? "page" : undefined}
-      className="aria-[current=page]:bg-secondary aria-[current=page]:hover:bg-secondary-hover"
+      // Số đếm ở góc trên nút, cách hai mép 2 px (Figma Nav button, iconOnly).
+      className="aria-[current=page]:bg-secondary aria-[current=page]:hover:bg-secondary-hover *:data-[slot=count-badge]:start-auto *:data-[slot=count-badge]:end-xxs *:data-[slot=count-badge]:top-xxs"
     />
   )
 }

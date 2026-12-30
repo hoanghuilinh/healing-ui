@@ -10,6 +10,7 @@ import { CARD_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Avatar, AvatarFallback } from "@/registry/healing/ui/avatar"
 import { Badge } from "@/registry/healing/ui/badge"
 import { Button } from "@/registry/healing/ui/button"
+import { ButtonUtility } from "@/registry/healing/ui/button-utility"
 import {
   Card,
   CardAction,
@@ -24,7 +25,6 @@ import {
   type CardSize,
   type CardVariant,
 } from "@/registry/healing/ui/card"
-import { IconButton } from "@/registry/healing/ui/icon-button"
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "@/registry/healing/ui/menu"
 
 export const metadata = docMetadata("/docs/components/card")
@@ -92,7 +92,7 @@ const COMPARE: readonly ComparisonItem[] = [
 function MoreMenu({ name }: { name: string }) {
   return (
     <Menu>
-      <MenuTrigger render={<IconButton size="2xs" hierarchy="tertiary" icon={<DotsVerticalIcon />} accessibleLabel={`Thêm hành động cho ${name}`} />} />
+      <MenuTrigger render={<ButtonUtility size="3xs" hierarchy="tertiary" icon={<DotsVerticalIcon />} accessibleLabel={`Thêm hành động cho ${name}`} />} />
       <MenuContent align="end">
         <MenuItem>
           <PencilIcon />

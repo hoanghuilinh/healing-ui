@@ -286,7 +286,8 @@ function AudioPlayer({
         onPlay={(e) => {
           if (current && current !== e.currentTarget) current.pause()
           current = e.currentTarget
-          ran.current = true
+          // Máy bận thì sự kiện play có thể tới lúc đã dừng, thậm chí sau cả cú tua: hỏi thẳng thẻ audio.
+          ran.current = !e.currentTarget.paused
           setPlaying(true)
           onPlay?.(e)
         }}

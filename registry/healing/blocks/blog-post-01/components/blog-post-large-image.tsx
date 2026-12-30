@@ -13,7 +13,7 @@ import { IconButton } from "@/registry/healing/ui/icon-button"
 import { SocialLogo } from "@/registry/healing/ui/social-button"
 
 // Block blog-post-01 (Figma Blog post page header 1429:223090, type large-image-01): trang bài viết blog, ảnh bìa lớn.
-// Đầu trang (đệm trên dưới 96, mobile 64; khung 1280 lề 20, mobile 16; cách ảnh 64, mobile 48): chữ trái tối đa 768:
+// Đầu trang (đệm trên dưới 96, mobile 64; khung 1280 lề 20, mobile 16; cách ảnh 64, mobile 48): chữ căn giữa tối đa 768:
 // "Published <ngày>" Text md Semibold brand (mobile sm) cách tiêu đề 12, tiêu đề h1 Display lg Semibold,
 // mô tả Text xl (mobile lg) cách 24 (mobile 16); hàng tag Badge md outline-pill cách 32; mobile thêm tác giả (Avatar 48, tên,
 // ngày). Ảnh bìa rộng cả khung, tỉ lệ 1240:653 (mobile cao 253).
@@ -438,7 +438,7 @@ export function BlogPostLargeImage({
     >
       <header className="flex flex-col gap-7xl py-8xl tablet:gap-8xl tablet:py-10xl">
         <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-5xl px-2xl tablet:px-3xl">
-          <div className="flex max-w-[768px] flex-col gap-2xl tablet:gap-4xl">
+          <div className="mx-auto flex max-w-[768px] flex-col gap-2xl text-center tablet:gap-4xl">
             <div className="flex flex-col gap-xl">
               <p className="text-sm font-semibold text-brand-secondary tablet:text-md">
                 Published <time dateTime={dateTime}>{date}</time>
@@ -451,7 +451,10 @@ export function BlogPostLargeImage({
               {description}
             </p>
           </div>
-          <ul aria-label="Tags" className="flex flex-wrap gap-md">
+          <ul
+            aria-label="Tags"
+            className="flex flex-wrap justify-center gap-md"
+          >
             {tags.map((t) => (
               <li key={t.label} className="flex max-w-full">
                 <Badge type="outline-pill" size="md" color={t.color}>
@@ -460,7 +463,7 @@ export function BlogPostLargeImage({
               </li>
             ))}
           </ul>
-          <div className="tablet:hidden">
+          <div className="flex justify-center tablet:hidden">
             <AuthorLabel
               name={author.name}
               detail={<time dateTime={dateTime}>{date}</time>}

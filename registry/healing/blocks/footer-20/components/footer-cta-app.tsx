@@ -8,9 +8,10 @@ import { SocialLogo } from "@/registry/healing/ui/social-button"
 
 // Block footer-20 (Figma Footer 1517:334473, type large-11): đệm trên 64 dưới 48 (mobile 48, 48), các khối cách 64 (mobile 48).
 // Khối kêu gọi căn giữa: tiêu đề Display sm Semibold, mô tả Text xl (mobile md), hai Button xl (View demo secondary có icon
-// phát, Get started primary); đệm dưới 64 (mobile 32) và kẻ dưới. Giữa như footer-09: logo, mô tả, hàng 6 liên kết và cột
+// phát, Get started primary; mobile nút chính trên); đệm dưới 64 (mobile 32) và kẻ dưới. Giữa như footer-09: logo, mô tả, hàng 6 liên kết và cột
 // "Get the app" (mobile khối riêng). Dưới: bản quyền và 5 mạng xã hội (Figma hàng này rộng 1216 thay vì 1240).
 // theme brand: nền bg-brand-section, chữ on-brand, kẻ border-brand-alt (vẽ bằng bóng inset như nét trong của Figma).
+// Từ 768 px (Figma không vẽ cỡ này): xếp như desktop, cách nhau gọn hơn.
 
 type FooterLink = { label: string; href: string }
 
@@ -50,8 +51,8 @@ function LinksRow({
     <nav aria-label={label}>
       <ul
         className={cn(
-          "grid grid-flow-col grid-cols-2 grid-rows-3 gap-x-5xl gap-y-xl desktop:flex desktop:gap-5xl",
-          center && "desktop:justify-center"
+          "grid grid-flow-col grid-cols-2 grid-rows-3 gap-x-5xl gap-y-xl tablet:flex tablet:flex-wrap",
+          center && "tablet:justify-center"
         )}
       >
         {LINKS.map((link) => (
@@ -138,7 +139,7 @@ function FooterLogo({ brand }: { brand: boolean }) {
       </span>
       <span
         className={cn(
-          "text-lg font-semibold",
+          "text-lg font-bold",
           brand ? "text-primary-on-brand" : "text-primary"
         )}
       >
@@ -206,7 +207,7 @@ export function FooterCtaApp({
               {description}
             </p>
           </div>
-          <div className="flex w-full flex-col gap-xl desktop:w-auto desktop:flex-row">
+          <div className="flex w-full flex-col-reverse gap-xl tablet:w-auto tablet:flex-row">
             <Button
               size="xl"
               hierarchy="secondary"
@@ -220,9 +221,9 @@ export function FooterCtaApp({
             </Button>
           </div>
         </div>
-        <div className="flex flex-col gap-7xl desktop:flex-row desktop:justify-between desktop:gap-5xl">
+        <div className="flex flex-col gap-7xl tablet:flex-row tablet:justify-between tablet:gap-5xl">
           <div className="flex flex-col gap-5xl">
-            <div className="flex flex-col gap-4xl desktop:w-[320px] desktop:gap-5xl">
+            <div className="flex flex-col gap-4xl tablet:w-[320px] desktop:gap-5xl">
               <FooterLogo brand={brand} />
               <p
                 className={cn(
@@ -235,16 +236,16 @@ export function FooterCtaApp({
             </div>
             <LinksRow brand={brand} label={navLabel} />
           </div>
-          <div className="flex flex-col gap-2xl desktop:shrink-0">
+          <div className="flex flex-col gap-2xl tablet:shrink-0">
             <h2
               className={cn(
                 "text-sm font-semibold",
-                brand ? "text-primary-on-brand" : "text-primary"
+                brand ? "text-primary-on-brand" : "text-brand-secondary"
               )}
             >
               Get the app
             </h2>
-            <div className="flex gap-2xl desktop:flex-col">
+            <div className="flex gap-2xl tablet:flex-col">
               {APPS.map((app) => (
                 <Button
                   key={app.label}
@@ -260,13 +261,13 @@ export function FooterCtaApp({
         </div>
         <div
           className={cn(
-            "flex flex-col gap-4xl pt-5xl desktop:flex-row desktop:items-center desktop:justify-between",
+            "flex flex-col gap-4xl pt-5xl tablet:flex-row tablet:items-center tablet:justify-between",
             brand
               ? "shadow-[inset_0_1px_0_var(--color-border-brand-alt)] forced-colors:border-t"
               : "shadow-[inset_0_1px_0_var(--color-border-secondary)] forced-colors:border-t"
           )}
         >
-          <SocialLinks brand={brand} className="desktop:order-2" />
+          <SocialLinks brand={brand} className="tablet:order-2" />
           <p
             className={cn(
               "text-sm",

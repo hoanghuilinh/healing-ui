@@ -20,7 +20,7 @@ import { ScreenMockup } from "./screen-mockup"
 // variant illustration: hình mây có kính lúp (Figma Illustration style cloud, lg 480 x 349, mobile sm 152 x 118 nằm trên chữ cách
 // 32); hai nút Go back, Take me home. Cột chữ và cột hình mỗi bên 604 cách 32.
 // variant screen: cột chữ 512; Modern screen mockup 1024 x 687 lệch lên 45 và tràn ra mép phải màn hình (bị cắt); mobile màn hình
-// 343 x 230 dưới chữ cách 64; hai nút Go back, Go home.
+// 343 x 230 dưới chữ cách 64, chữ căn giữa cho tới desktop; hai nút Go back, Go home.
 // variant maintenance: hình nét chữ 404 (514 x 164, mobile 280 x 89 nằm trên chữ cách 32, nét fg-quaternary); ô tìm có nút primary.
 // Hình đều là SVG trang trí (aria-hidden), màu theo token nên đổi theo theme.
 
@@ -28,12 +28,17 @@ export type NotFoundMediaVariant = "illustration" | "screen" | "maintenance"
 
 const COPY: Record<
   NotFoundMediaVariant,
-  { title: string; description: string }
+  { title: string; description: React.ReactNode }
 > = {
   illustration: {
     title: "Page not found",
-    description:
-      "Sorry, the page you are looking for doesn't exist. Here are some helpful links:",
+    description: (
+      <>
+        Sorry, the page you are looking for doesn’t exist.{" "}
+        <br className="max-tablet:hidden" />
+        Here are some helpful links:
+      </>
+    ),
   },
   screen: {
     title: "Under maintenance",
@@ -43,7 +48,7 @@ const COPY: Record<
   maintenance: {
     title: "Under maintenance",
     description:
-      "Sorry, the page you are looking for doesn't exist or has been moved. Try searching our site:",
+      "Sorry, the page you are looking for doesn’t exist or has been moved. Try searching our site:",
   },
 }
 
@@ -55,10 +60,35 @@ type NotFoundMediaProps = React.ComponentProps<"section"> & {
   onSearch?: (query: string) => void
 }
 
-// Figma Illustration style cloud (vector xuất từ Figma, đổi màu sang token; bỏ lớp blur nền dưới kính lúp).
-function CloudIllustration({ className }: { className?: string }) {
+// Các chấm quanh mây (cx, cy, r). Cỡ nhỏ của Figma không phải bản thu nhỏ đều: kính lúp to hơn so với mây.
+const CLOUD_DOTS = [
+  [240, 174.5, 174.5],
+  [56.7, 43.6, 17.5],
+  [432, 274.9, 13.1],
+  [54.5, 301.1, 21.8],
+  [458.2, 100.4, 21.8],
+  [416.7, 24, 15.3],
+] as const
+const CLOUD_DOTS_SM = [
+  [76, 52, 52],
+  [21, 19, 5],
+  [18, 109, 7],
+  [145, 35, 7],
+  [134, 8, 4],
+] as const
+
+// Figma Illustration style cloud (vector xuất từ Figma, đổi màu sang token; bỏ lớp blur nền dưới kính lúp). small là cỡ sm 152 x 118.
+function CloudIllustration({
+  small = false,
+  className,
+}: {
+  small?: boolean
+  className?: string
+}) {
   const id = React.useId()
   const g = (n: number) => `${id}-g${n}`
+  // Bóng shadow-xl của Figma, ở cỡ lớn phóng theo hình.
+  const k = small ? 1 : 2.18
   const stops = (
     <>
       <stop stopColor="var(--color-utility-neutral-200)" />
@@ -68,31 +98,38 @@ function CloudIllustration({ className }: { className?: string }) {
   return (
     <svg
       aria-hidden="true"
-      viewBox="0 0 480 350"
+      viewBox={small ? "0 0 152 118" : "0 0 480 350"}
       fill="none"
       className={cn("h-auto", className)}
     >
       <g fill="var(--color-bg-tertiary)">
-        <circle cx="240" cy="174.5" r="174.5" />
-        <circle cx="56.7" cy="43.6" r="17.5" />
-        <circle cx="432" cy="274.9" r="13.1" />
-        <circle cx="54.5" cy="301.1" r="21.8" />
-        <circle cx="458.2" cy="100.4" r="21.8" />
-        <circle cx="416.7" cy="24" r="15.3" />
+        {(small ? CLOUD_DOTS_SM : CLOUD_DOTS).map(([cx, cy, r]) => (
+          <circle key={cx} cx={cx} cy={cy} r={r} />
+        ))}
       </g>
       <g filter={`url(#${id}-shadow)`}>
-        <path
-          d="M247.6 34.9C292.3 34.9 330.6 61.9 347.3 100.5C350.2 100.2 353.1 100 356.1 100C398 100 432 134 432 175.9C432 217.5 398.5 251.3 357.1 251.8L356.1 251.8H139.1L138 251.8C90.6 251.2 52.4 212.6 52.4 165.1C52.4 117.1 91.2 78.3 139.1 78.3C146 78.3 152.7 79.1 159.1 80.6C178.8 53 211.1 34.9 247.6 34.9Z"
-          fill="var(--color-bg-secondary)"
-          stroke="var(--color-alpha-black-10)"
-          strokeWidth="2"
-        />
-        <circle cx="139.1" cy="165.1" r="86.8" fill={`url(#${g(0)})`} />
-        <circle cx="247.6" cy="143.4" r="108.5" fill={`url(#${g(1)})`} />
-        <circle cx="356.1" cy="175.9" r="75.9" fill={`url(#${g(2)})`} />
+        <g transform={small ? "translate(4.5 5.7) scale(.295)" : undefined}>
+          <path
+            d="M247.6 34.9C292.3 34.9 330.6 61.9 347.3 100.5C350.2 100.2 353.1 100 356.1 100C398 100 432 134 432 175.9C432 217.5 398.5 251.3 357.1 251.8L356.1 251.8H139.1L138 251.8C90.6 251.2 52.4 212.6 52.4 165.1C52.4 117.1 91.2 78.3 139.1 78.3C146 78.3 152.7 79.1 159.1 80.6C178.8 53 211.1 34.9 247.6 34.9Z"
+            fill="var(--color-bg-secondary)"
+            stroke="var(--color-alpha-black-10)"
+            strokeWidth={small ? 3.4 : 2}
+          />
+          <circle cx="139.1" cy="165.1" r="86.8" fill={`url(#${g(0)})`} />
+          <circle cx="247.6" cy="143.4" r="108.5" fill={`url(#${g(1)})`} />
+          <circle cx="356.1" cy="175.9" r="75.9" fill={`url(#${g(2)})`} />
+        </g>
       </g>
-      <circle cx="240" cy="244.4" r="61.1" fill="var(--color-alpha-black-20)" />
-      <g fill="var(--color-white)">
+      <circle
+        cx={small ? 76 : 240}
+        cy={small ? 86 : 244.4}
+        r={small ? 24 : 61.1}
+        fill="var(--color-alpha-black-20)"
+      />
+      <g
+        fill="var(--color-white)"
+        transform={small ? "translate(-18.3 -10) scale(.393)" : undefined}
+      >
         <path d="M247.2 251.5C248.2 250.5 249.8 250.5 250.8 251.5L264.7 265.5C265.7 266.5 265.7 268.1 264.7 269.1C263.7 270.1 262.1 270.1 261.1 269.1L247.2 255.1C246.2 254.1 246.2 252.5 247.2 251.5Z" />
         <path
           fillRule="evenodd"
@@ -103,14 +140,26 @@ function CloudIllustration({ className }: { className?: string }) {
         <filter
           id={`${id}-shadow`}
           x="0"
-          y="20"
-          width="480"
-          height="330"
+          y="0"
+          width={small ? 152 : 480}
+          height={small ? 118 : 350}
           filterUnits="userSpaceOnUse"
         >
           <feDropShadow
-            dy="18"
-            stdDeviation="14"
+            dy={3 * k}
+            stdDeviation={1.5 * k}
+            floodColor="var(--color-black)"
+            floodOpacity="0.04"
+          />
+          <feDropShadow
+            dy={8 * k}
+            stdDeviation={4 * k}
+            floodColor="var(--color-black)"
+            floodOpacity="0.03"
+          />
+          <feDropShadow
+            dy={20 * k}
+            stdDeviation={12 * k}
             floodColor="var(--color-black)"
             floodOpacity="0.08"
           />
@@ -242,9 +291,14 @@ export function NotFoundMedia({
       )}
       {...props}
     >
-      <div className="flex flex-col gap-5xl tablet:gap-7xl">
+      <div
+        className={cn(
+          "flex flex-col gap-5xl tablet:gap-7xl",
+          screen && "max-desktop:items-center max-desktop:text-center"
+        )}
+      >
         {variant === "illustration" ? (
-          <CloudIllustration className="w-[152px] desktop:hidden" />
+          <CloudIllustration small className="w-[152px] desktop:hidden" />
         ) : null}
         {variant === "maintenance" ? (
           <Lines404 className="w-[280px] desktop:hidden" />
@@ -254,7 +308,7 @@ export function NotFoundMedia({
             <p className="text-md font-semibold text-brand-secondary">
               404 error
             </p>
-            <h1 className="text-display-md font-semibold text-primary tablet:text-display-xl">
+            <h1 className="text-display-lg font-semibold text-primary tablet:text-display-xl">
               {title ?? copy.title}
             </h1>
           </div>
@@ -291,8 +345,8 @@ export function NotFoundMedia({
         </div>
       ) : null}
       {screen ? (
-        <div className="flex h-[230px] justify-center desktop:relative desktop:block desktop:h-[598px] print:break-inside-avoid">
-          <ScreenMockup className="w-[343px] [--mockup-scale:0.28207] desktop:absolute desktop:start-0 desktop:top-[-45px] desktop:w-[1024px] desktop:[--mockup-scale:0.84211]" />
+        <div className="flex h-[230px] justify-center tablet:h-[430px] desktop:relative desktop:block desktop:h-[598px] print:break-inside-avoid">
+          <ScreenMockup className="w-[343px] [--mockup-scale:0.28207] tablet:w-[640px] tablet:[--mockup-scale:calc(640/1216)] desktop:absolute desktop:start-0 desktop:top-[-45px] desktop:w-[1024px] desktop:[--mockup-scale:0.84211]" />
         </div>
       ) : null}
     </section>

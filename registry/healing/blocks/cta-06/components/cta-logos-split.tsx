@@ -7,7 +7,7 @@ import { COMPANY_LOGOS, type CompanyLogo } from "./company-logos-cta-06"
 
 // Block cta-06 (Figma CTA section 1365:198684, type simple-logos-02): đệm trên dưới 96 (mobile 64), khung 1280 lề 20 (mobile 16).
 // Desktop: hai cột 588 cách 64; trái là chữ (tiêu đề Display md, mô tả Text xl cách 20) và hai nút xl cách 48; phải là 9 logo cao 40
-// căn giữa (cách ngang 32, dọc 24), giữa theo chiều dọc. Mobile: chữ, nút cách 32, rồi 6 logo cao 36 (cách dọc 16) cách 48.
+// căn giữa (cách ngang 32, dọc 24), bắt đầu ngang dòng đầu của tiêu đề. Mobile: chữ, nút cách 32, rồi 6 logo cao 36 (cách dọc 16) cách 48.
 // Logo như social-proof-01 (ảnh có tên; dark mode và brand một màu currentColor). theme brand: nền bg-brand-section, chữ on-brand.
 type CtaLogosSplitProps = React.ComponentProps<"section"> & {
   theme?: "default" | "brand"
@@ -75,10 +75,10 @@ export function CtaLogosSplit({
         <ul
           aria-label="Customers"
           className={cn(
-            "mt-7xl flex flex-wrap items-center justify-center gap-x-5xl gap-y-2xl desktop:col-start-2 desktop:row-span-2 desktop:row-start-1 desktop:mt-0 desktop:content-center desktop:gap-y-4xl print:break-inside-avoid",
+            "mt-7xl flex flex-wrap items-center justify-center gap-x-5xl gap-y-2xl desktop:col-start-2 desktop:row-span-2 desktop:row-start-1 desktop:mt-0 desktop:content-start desktop:gap-x-3xl desktop:gap-y-4xl min-[1280px]:gap-x-5xl print:break-inside-avoid",
             brand
-              ? "text-primary-on-brand [&_path]:fill-current [&_rect]:fill-current"
-              : "text-primary dark:[&_path]:fill-current dark:[&_rect]:fill-current"
+              ? "text-primary-on-brand [&_:is(path,rect):not([stroke])]:fill-current [&_[stroke]]:stroke-current"
+              : "text-primary dark:[&_:is(path,rect):not([stroke])]:fill-current dark:[&_[stroke]]:stroke-current"
           )}
         >
           {logos.map((logo, index) => (
@@ -87,12 +87,13 @@ export function CtaLogosSplit({
               className={cn("flex", index >= 6 && "hidden tablet:flex")}
             >
               <svg
+                fill="none"
                 role="img"
                 aria-label={logo.name}
                 viewBox={logo.viewBox}
                 width={logo.width}
                 height={48}
-                className="h-9 w-auto tablet:h-10"
+                className="h-9 w-auto tablet:h-10 desktop:h-8 min-[1280px]:h-10"
                 dangerouslySetInnerHTML={{ __html: logo.markup }}
               />
             </li>

@@ -1,15 +1,15 @@
 import * as React from "react"
-import BoltIcon from "@healing-icons/react/outline/bolt"
-import ChartBarIcon from "@healing-icons/react/outline/chart-bar"
+import BoltSpeedIcon from "@healing-icons/react/outline/bolt-speed"
 import CircleCheckIcon from "@healing-icons/react/outline/circle-check"
-import InboxIcon from "@healing-icons/react/outline/inbox"
+import MsgsIcon from "@healing-icons/react/outline/msgs"
+import SquareChartLineIcon from "@healing-icons/react/outline/square-chart-line"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"
 
 import { IphoneMockup } from "./iphone-mockup"
 import { MockupDashboard } from "./mockup-dashboard"
-import { ScreenMockup } from "./screen-mockup"
+import { ScreenPlain } from "./screen-mockup"
 // Block features-26 (Figma Features section 1344:104, type alternating-layout-03): chữ và nhịp như features-15, khác ở cột hình:
 // ô nền bg-tertiary 768 x 512 tràn ra mép section (bị cắt), trong ô là mockup lệch vào 48. Hàng 1: Modern screen mockup 768.
 // Hàng 2 (ô đổi bên, căn phải với cột): hai iPhone 314 ở (208, 112) và (406, 48). Hàng 3: screen mockup ở (200, 48) và iPhone
@@ -26,7 +26,7 @@ type Row = {
 const ROWS: Row[] = [
   {
     mockup: "screen",
-    icon: <InboxIcon />,
+    icon: <MsgsIcon />,
     title: "Share team inboxes",
     description:
       "Whether you have a team of 2 or 200, our shared team inboxes keep everyone on the same page and in the loop.",
@@ -38,7 +38,7 @@ const ROWS: Row[] = [
   },
   {
     mockup: "phones",
-    icon: <BoltIcon />,
+    icon: <BoltSpeedIcon />,
     title: "Deliver instant answers",
     description:
       "An all-in-one customer service platform that helps you balance everything your customers need to be happy.",
@@ -50,7 +50,7 @@ const ROWS: Row[] = [
   },
   {
     mockup: "screen-phone",
-    icon: <ChartBarIcon />,
+    icon: <SquareChartLineIcon />,
     title: "Manage your team with reports",
     description:
       "Measure what matters with our easy-to-use reports. You can filter, export, and drilldown on the data in a couple clicks.",
@@ -66,7 +66,7 @@ function MobileMockup({ kind }: { kind: Row["mockup"] }) {
   if (kind === "screen") {
     return (
       <div className="-mx-2xl flex justify-center bg-tertiary py-4xl tablet:-mx-3xl desktop:hidden print:break-inside-avoid">
-        <ScreenMockup className="w-[342px] [--mockup-scale:0.28125]" />
+        <ScreenPlain />
       </div>
     )
   }
@@ -99,9 +99,9 @@ function DesktopMockup({ kind }: { kind: Row["mockup"] }) {
         </>
       ) : (
         <>
-          <ScreenMockup
+          <ScreenPlain
             className={cn(
-              "absolute top-[48px] w-[768px] [--mockup-scale:0.6316]",
+              "absolute top-[48px]",
               kind === "screen" ? "start-[48px]" : "start-[200px]"
             )}
           />
@@ -175,7 +175,7 @@ export function FeaturesAlternatingMockups({
                   <li key={check} className="flex gap-xl">
                     <CircleCheckIcon
                       aria-hidden="true"
-                      className="size-7 shrink-0 text-fg-brand-primary"
+                      className="size-7 shrink-0 text-(--color-check-icon-fg-brand)"
                     />
                     <span className="pt-xxs text-md text-tertiary tablet:pt-0 tablet:text-lg">
                       {check}

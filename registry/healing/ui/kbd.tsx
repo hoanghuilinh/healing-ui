@@ -11,6 +11,7 @@ import { useLabels } from "@/registry/healing/lib/labels"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Kbd theo Figma Kbd 16465:4201 (docs/mapping/kbd.md).
+// Viền 1 px (inset-ring) tính thêm vào đệm ngang như Figma: 4 + 1 (sm), 6 + 1 (md).
 // Chỉ để nhìn: không bấm, không chọn. Ký hiệu phím có tên đọc ẩn (thẻ kbd không có vai trò nên không dùng aria-label).
 
 const kbdVariants = cva(
@@ -21,8 +22,8 @@ const kbdVariants = cva(
   {
     variants: {
       size: {
-        sm: "h-(--control-height-4xs) min-w-(--control-height-4xs) px-xs text-xs [&_svg]:size-3",
-        md: "h-(--control-height-3xs) min-w-(--control-height-3xs) px-sm text-sm [&_svg]:size-3.5",
+        sm: "h-(--control-height-4xs) min-w-(--control-height-4xs) px-[calc(var(--spacing-xs)+1px)] text-xs [&_svg]:size-3",
+        md: "h-(--control-height-3xs) min-w-(--control-height-3xs) px-[calc(var(--spacing-sm)+1px)] text-sm [&_svg]:size-3.5",
       },
     },
     defaultVariants: { size: "sm" },
@@ -63,7 +64,7 @@ function withKeyNames(node: React.ReactNode, names: Record<string, string>): Rea
     if (typeof child !== "string") return child
     const parts = child.split(/([⌘⌥⇧⌃↵⏎⌫⌦⇥⎋↑↓←→])/u).filter(Boolean)
     if (parts.length === 1 && !names[parts[0]!]) return child
-    return parts.map((p, i) =>
+    const keys = parts.map((p, i) =>
       names[p] ? (
         <React.Fragment key={i}>
           {KEY_ICONS[p] ? (
@@ -77,6 +78,8 @@ function withKeyNames(node: React.ReactNode, names: Record<string, string>): Rea
         p
       )
     )
+    // Một chuỗi ("⌘K") viết liền như chữ; khe gap-xxs chỉ đứng giữa hai phần tử khác nhau (icon của người dùng và chữ).
+    return parts.length === 1 ? keys : <span className="inline-flex items-center">{keys}</span>
   })
 }
 
@@ -102,13 +105,16 @@ function Kbd({ className, size, mod, children, ...props }: KbdProps) {
   const groupSize = React.useContext(KbdSizeContext)
   const s = size ?? groupSize ?? "sm"
   const apple = useIsApple()
+  const modKey = apple ? "⌘" : "Ctrl"
+  // Phím bổ trợ và chữ của phím là một chuỗi: "⌘K", "Ctrl K".
+  const joined = typeof children === "string" || typeof children === "number"
   return (
     <kbd data-slot="kbd" data-size={s} className={cn(kbdVariants({ size: s }), className)} {...props}>
       {mod || children != null ? (
         // Phím tắt đọc từ trái sang phải ở mọi ngôn ngữ (⌘K như Ctrl K). dir đặt ở lớp trong: đặt ở kbd thì lề ms-, me- của nơi dùng đổi bên.
         <span dir="ltr" className="inline-flex min-w-0 items-center gap-[inherit]">
-          {mod && (apple ? withKeyNames("⌘", labels) : children != null ? "Ctrl " : "Ctrl")}
-          {withKeyNames(children, labels)}
+          {mod && !joined && withKeyNames(modKey, labels)}
+          {withKeyNames(mod && joined ? `${modKey}${apple ? "" : " "}${children}` : children, labels)}
         </span>
       ) : null}
     </kbd>

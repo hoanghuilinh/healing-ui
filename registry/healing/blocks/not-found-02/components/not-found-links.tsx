@@ -30,15 +30,15 @@ export function NotFoundLinks({
     <section className={cn("mx-auto w-full max-w-[1280px] px-2xl tablet:px-3xl", className)} {...props}>
       <div className="flex max-w-[768px] flex-col gap-5xl tablet:gap-7xl">
         <div className="flex flex-col gap-2xl tablet:gap-4xl">
-          <div className="flex flex-col items-start gap-2xl">
+          <div className="flex flex-col items-start gap-xl tablet:gap-2xl">
             <Badge type="modern" size="lg" color="brand" dot>
               404 error
             </Badge>
-            <h1 className="text-display-md font-semibold text-primary tablet:text-display-xl">Page not found</h1>
+            <h1 className="text-display-lg font-semibold text-primary tablet:text-display-xl">Page not found</h1>
           </div>
           <p className="text-lg text-tertiary tablet:text-xl">Sorry, the page you are looking for doesn’t exist.</p>
         </div>
-        <div className="flex flex-col gap-xl tablet:flex-row">
+        <div className="flex flex-col-reverse gap-xl tablet:flex-row">
           <Button size="xl" hierarchy="secondary" iconLeading={<ArrowLeftIcon className="rtl:-scale-x-100" aria-hidden />} onClick={() => window.history.back()}>
             Go back
           </Button>

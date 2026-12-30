@@ -4,11 +4,10 @@ import { cn } from "@/registry/healing/lib/utils"
 
 // Block metrics-08 (Figma Metrics section 1369:702, type split-image-02): đệm trên dưới 96 (mobile 64), khung 1280 lề 20 (mobile 16).
 // Desktop: ảnh 664 x 560 bên trái, cột chữ 512 bên phải cách 64, giữa theo chiều dọc: dòng phụ Text md Semibold brand cách tiêu đề 12,
-// tiêu đề Display lg Semibold 48, mô tả Text xl cách 20; cách 64 là lưới 2 x 2 số liệu căn trái (cột 240 cách 32, hàng cách 48):
+// tiêu đề Display lg Semibold 48; cách 64 là lưới 2 x 2 số liệu căn trái (cột 240 cách 32, hàng cách 48):
 // số Display xl Semibold 60, nhãn Text lg Semibold cách 12.
-// Mobile (Figma): đầu, số liệu xếp dọc cách 32 (số 48), rồi ảnh cao 280 ở cuối; các khối cách 48.
-// Figma desktop có tiêu đề khác ("Build great products, faster than ever") và không có mô tả; code dùng một nội dung cho mọi
-// breakpoint, cao desktop vẫn khớp vì cột chữ nằm giữa ảnh 560.
+// Mobile (Figma): đầu (thêm mô tả Text lg cách 16), số liệu xếp dọc cách 32 (số 48), rồi ảnh cao 280 ở cuối; các khối cách 48.
+// Từ desktop không có mô tả (Figma): tiêu đề hai dòng rồi tới số liệu.
 // Ảnh là ô nền bg-tertiary; thay bằng <img> khi có ảnh thật. theme brand: nền bg-brand-section, chữ on-brand, ô ảnh bg-brand-section-subtle.
 
 type Metric = { value: string; label: string }
@@ -24,14 +23,15 @@ type MetricsImageLeftProps = React.ComponentProps<"section"> & {
   theme?: "default" | "brand"
   subheading?: React.ReactNode
   title?: React.ReactNode
+  /** Chỉ hiện dưới desktop. */
   description?: React.ReactNode
   metrics?: Metric[]
 }
 
 export function MetricsImageLeft({
   theme = "default",
-  subheading = "Launch faster",
-  title = "Build something great",
+  subheading = "Build better, launch faster",
+  title = "Build great products, faster than ever",
   description = "Everything you need to build modern UI and great products. We’ve done all the heavy lifting so you don’t have to, the perfect starting point for any project.",
   metrics = METRICS,
   className,
@@ -82,7 +82,7 @@ export function MetricsImageLeft({
             </div>
             <p
               className={cn(
-                "text-lg tablet:text-xl",
+                "text-lg tablet:text-xl desktop:hidden",
                 brand ? "text-tertiary-on-brand" : "text-tertiary"
               )}
             >

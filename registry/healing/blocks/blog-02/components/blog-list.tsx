@@ -144,7 +144,7 @@ const PAGES = 10
 function BlogPostCard({ post }: { post: BlogPost }) {
   return (
     <article className="group/post relative flex w-full flex-col gap-2xl">
-      <div aria-hidden="true" className="h-[240px] w-full rounded-2xl bg-tertiary tablet:aspect-[3/2] tablet:h-auto" />
+      <div aria-hidden="true" className="h-[240px] w-full rounded-2xl bg-tertiary outline-1 -outline-offset-1 outline-solid outline-(--color-alpha-black-10) tablet:aspect-[3/2] tablet:h-auto" />
       <div className="flex flex-col gap-3xl">
         <div className="flex flex-col gap-md">
           <p className="text-sm font-semibold text-brand-secondary">{post.category}</p>
@@ -181,7 +181,7 @@ function SubscribeCard() {
   const id = React.useId()
   const [done, setDone] = React.useState(false)
   return (
-    <div className="flex w-full flex-col gap-4xl rounded-2xl bg-secondary p-4xl inset-ring inset-ring-(--color-border-secondary) tablet:p-5xl print:break-inside-avoid">
+    <div className="flex w-full flex-col gap-4xl rounded-2xl bg-secondary p-4xl shadow-xs inset-ring inset-ring-(--color-border-secondary) tablet:p-5xl print:break-inside-avoid">
       <FeaturedIcon type="modern" color="gray" size="xl">
         <PaperPlaneIcon className="rtl:-scale-x-100" />
       </FeaturedIcon>

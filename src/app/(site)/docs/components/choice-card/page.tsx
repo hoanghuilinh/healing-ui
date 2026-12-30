@@ -24,7 +24,7 @@ const PROPS = [
   ["control", "<Checkbox />, <RadioGroupItem value=\"…\" /> hoặc <Switch />", ""],
   ["title", "tiêu đề, là tên đọc của control", ""],
   ["subtext", "chữ phụ sau tiêu đề (giá, kỳ hạn)", ""],
-  ["badge", "Badge sau tiêu đề (stacked: góc phải thân thẻ)", ""],
+  ["badge", "Badge sau tiêu đề (stacked: góc phải thân thẻ, trên điện thoại đứng trên giá)", ""],
   ["description", "mô tả dưới tiêu đề (aria-describedby)", ""],
   ["icon", "Featured icon, Avatar, icon thẻ thanh toán ở đầu thẻ", ""],
   ["media", "hình minh hoạ phía trên, rộng hết thẻ, cao 160 (sm 120), bo 4: img, video phủ kín khung, hình khác canh giữa; chỉ cho layout inline", ""],
@@ -204,7 +204,7 @@ export default function ChoiceCardPage() {
             </CheckboxGroup>
           </Section>
 
-          <Section level={3} id="stacked" title="Thẻ gói giá (stacked)" note="layout stacked (Figma Radio card type icon-card): đầu thẻ Featured icon, tiêu đề Text lg, radio, kẻ dưới; thân đệm 16 có giá Display md, mô tả; badge góc phải thân thẻ.">
+          <Section level={3} id="stacked" title="Thẻ gói giá (stacked)" note="layout stacked (Figma Radio card type icon-card): đầu thẻ Featured icon, tiêu đề Text lg, radio, kẻ dưới; thân đệm 16 có giá Display md, mô tả; badge ở góc phải thân thẻ, trên điện thoại đứng trên giá.">
             <RadioGroup aria-label="Gói thanh toán" defaultValue="basic" className="grid gap-2xl tablet:grid-cols-2">
               {[
                 { value: "basic", title: "Basic plan", price: "$10", hint: "Up to 10 users, 20 GB storage and basic reporting.", current: true, Icon: UsersIcon },
@@ -230,8 +230,8 @@ export default function ChoiceCardPage() {
                   description={
                     <span className="flex flex-col gap-md">
                       <span className="flex items-end gap-xs">
-                        <span className="text-display-md font-semibold text-primary">{p.price}</span>
-                        <span className="pb-xs">per month</span>
+                        <span className="text-display-md font-semibold text-secondary">{p.price}</span>
+                        <span>per month</span>
                       </span>
                       <span>{p.hint}</span>
                     </span>

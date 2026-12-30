@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import ArrowDownIcon from "@healing-icons/react/outline/arrow-down"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
@@ -146,6 +147,7 @@ export function TestimonialGlassGrid({
             <Button
               size="xl"
               hierarchy="secondary"
+              iconLeading={<ArrowDownIcon />}
               className="desktop:hidden print:hidden"
               onClick={loadMore}
             >

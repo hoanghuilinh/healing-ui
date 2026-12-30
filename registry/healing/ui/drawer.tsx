@@ -241,12 +241,14 @@ const PLACE: Record<DrawerSide, { viewport: string; popup: string; hidden: strin
   },
 }
 
-// default: dính cạnh, viền phía trong; floating: cách mép 8, bo 16, viền quanh.
+// Viền là một lớp phủ 1 px nằm trong khung: đệm của nội dung tính từ mép khung như Figma; ảnh, thanh cuộn sát mép không che mất viền.
+const LINE = "after:pointer-events-none after:absolute after:border-(--color-border-secondary-alt)"
+// default: dính cạnh, viền ở phía giáp trang; floating: cách mép 8, bo 16, viền quanh.
 const EDGE: Record<DrawerSide, string> = {
-  right: "border-l",
-  left: "border-r",
-  bottom: "border-t rounded-t-2xl",
-  top: "border-b rounded-b-2xl",
+  right: "after:inset-y-0 after:left-0 after:border-l",
+  left: "after:inset-y-0 after:right-0 after:border-r",
+  bottom: "rounded-t-2xl after:inset-x-0 after:top-0 after:h-2xl after:rounded-t-2xl after:border-t",
+  top: "rounded-b-2xl after:inset-x-0 after:bottom-0 after:h-2xl after:rounded-b-2xl after:border-b",
 }
 
 // Kéo ngược hướng đóng, ngăn vẫn nhích theo tay một chút (Base UI: căn bậc hai của quãng kéo). Bóng đặc cùng màu nền nối ngăn dài ra ngoài
@@ -278,7 +280,7 @@ const STEPPED = cn(
 // Trên giấy ngăn kéo đứng trong dòng chảy của trang và cao hết nội dung: phần tử fixed bị trình duyệt vẽ lại ở mỗi tờ và chỉ có phần đang
 // thấy. Trang phía sau không in khi ngăn có lớp phủ (tokens base.css). Đang đóng dở lúc gọi window.print() thì không in ngăn nữa.
 const PRINTED =
-  "print:mx-auto print:h-auto print:max-h-[none] print:[transform:none] print:overflow-visible print:border-0 print:pb-0 print:shadow-none print:data-closed:hidden"
+  "print:mx-auto print:h-auto print:max-h-[none] print:[transform:none] print:overflow-visible print:pb-0 print:after:hidden print:shadow-none print:data-closed:hidden"
 
 /**
  * Chạm vào ô nhập: Base UI tự đặt focus (để trang không bị đẩy) rồi chỉ bắn lại `click`, chuỗi sự kiện chuột mất.
@@ -475,7 +477,7 @@ function DrawerContent({
             initialFocus={initialFocus ?? (actionSheet || sheet ? focusAction : undefined)}
             className={cn(
               "relative flex flex-col text-sm text-primary outline-none",
-              !actionSheet && "overflow-hidden border-(--color-border-secondary-alt) bg-primary",
+              !actionSheet && cn("overflow-hidden bg-primary", LINE),
               type === "floating" && "shadow-xl",
               (type === "default" || sheet) && EXTENDED[side],
               "transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none data-swiping:duration-0 data-swiping:select-none",
@@ -490,12 +492,13 @@ function DrawerContent({
               p.swipe,
               steps ? STEPPED : p.hidden,
               horizontal && !sheet && !actionSheet && WIDTH[size],
-              type === "floating" && "rounded-2xl border",
+              type === "floating" && "rounded-2xl after:inset-0 after:rounded-2xl after:border",
               type === "default" && EDGE[side],
               // Sheet: bo trên 20, không viền; chừa vùng an toàn đáy (thanh home của iOS). Không có lớp phủ, hoặc tương phản cao, thì sheet
               // cùng màu với trang nên kẻ mép trên.
               sheet && "rounded-t-3xl pb-[max(var(--drawer-lift),var(--drawer-hidden,0px)+env(safe-area-inset-bottom))]",
-              sheet && (modal ? "forced-colors:border-t" : "border-t"),
+              sheet && "after:inset-x-0 after:top-0 after:h-3xl after:rounded-t-3xl",
+              sheet && (modal ? "forced-colors:after:border-t" : "after:border-t"),
               sheet && (!!steps || detent === "large") && "h-[calc(100dvh-69px)]",
               // Action sheet: thẻ và nút Huỷ cách nhau 8, cách mép 8; rộng tối đa 480 trên màn lớn.
               actionSheet && "max-w-[480px] gap-md px-md pb-[max(var(--drawer-lift)+var(--spacing-md),env(safe-area-inset-bottom))]",
@@ -1085,8 +1088,9 @@ function DrawerPanel({ className, size = "md", side = "right", onClose, closeLab
         data-size={size}
         aria-labelledby={titleId.id}
         className={cn(
-          "relative print-frame flex h-full max-w-full flex-col border-(--color-border-secondary-alt) bg-primary text-sm text-primary",
-          side === "right" ? "border-s" : "border-e",
+          "relative print-frame flex h-full max-w-full flex-col bg-primary text-sm text-primary",
+          LINE,
+          side === "right" ? "after:inset-y-0 after:start-0 after:border-s" : "after:inset-y-0 after:end-0 after:border-e",
           WIDTH[size],
           className
         )}

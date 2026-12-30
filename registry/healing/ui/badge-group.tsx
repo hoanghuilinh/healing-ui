@@ -35,7 +35,7 @@ type BadgeGroupProps = Omit<
 > & {
   /** Chữ của Badge lồng bên trong. */
   label: React.ReactNode
-  /** Câu thông báo (Figma: message). */
+  /** Câu thông báo (Figma: message). Để trống thì chỉ còn Badge, lề đều bốn phía. */
   children: React.ReactNode
   /** Vị trí Badge so với câu. Mặc định leading. */
   badge?: BadgeGroupPosition
@@ -67,6 +67,11 @@ function BadgeGroup({
   const [own] = useKeepFocus(ref)
   const modern = type === "badge-modern"
   const sizes = SIZE[size]
+  const text =
+    children != null && children !== "" && typeof children !== "boolean"
+  const arrow = badge === "leading" && showIcon
+  const dot = badge === "trailing" && modern
+  const alone = !text && !arrow && !dot
 
   const inner = modern ? (
     badge === "leading" ? (
@@ -115,7 +120,7 @@ function BadgeGroup({
         badge === "leading" ? "gap-xs" : sizes.dotGap
       )}
     >
-      {modern && badge === "trailing" ? (
+      {dot ? (
         <Dot
           variant="highlighted"
           size={sizes.dot}
@@ -123,10 +128,12 @@ function BadgeGroup({
           className="p-px"
         />
       ) : null}
-      <InlineText className={ONE_LINE} onPointerEnter={titleWhenCut}>
-        {children}
-      </InlineText>
-      {badge === "leading" && showIcon ? (
+      {text ? (
+        <InlineText className={ONE_LINE} onPointerEnter={titleWhenCut}>
+          {children}
+        </InlineText>
+      ) : null}
+      {arrow ? (
         <ArrowRightIcon
           aria-hidden="true"
           className={cn(
@@ -138,10 +145,12 @@ function BadgeGroup({
     </span>
   )
 
-  const content = (
+  const content = alone ? (
+    inner
+  ) : (
     <>
       {badge === "leading" ? inner : message}
-      <span className="sr-only">: </span>
+      {text ? <span className="sr-only">: </span> : null}
       {badge === "leading" ? message : inner}
     </>
   )
@@ -158,6 +167,9 @@ function BadgeGroup({
           "disabled:cursor-not-allowed disabled:opacity-50",
           sizes.box,
           PAD[badge][type][size],
+          // Chữ đứng cuối cần lề rộng hơn mũi tên; không có câu thì Badge cách đều bốn phía.
+          badge === "leading" && !showIcon && "pe-xl",
+          alone && "ps-xs pe-xs",
           TYPE[type],
           !modern && PILL[color].box,
           className

@@ -284,7 +284,11 @@ function Sidebar({
         drawerBelow === "desktop" ? "desktop:flex" : "tablet:flex",
         "w-(--sidebar-width) transition-[width] duration-200 ease-out motion-reduce:transition-none",
         collapsed && "w-(--sidebar-width-icon)",
-        variant === "floating" && "py-xs ps-xs",
+        // Viền là lớp phủ của khung ngoài: đệm bên trong tính từ mép thanh như Figma, thanh cuộn không che mất viền.
+        "after:pointer-events-none after:absolute after:border-secondary",
+        variant === "floating"
+          ? "py-xs ps-xs after:inset-y-xs after:start-xs after:end-0 after:rounded-xl after:border"
+          : "after:inset-y-0 after:end-0 after:border-e",
         className
       )}
       {...props}
@@ -298,12 +302,12 @@ function Sidebar({
         className={cn(
           "group/sidebar flex min-h-0 w-full flex-col overflow-x-hidden overflow-y-auto [scrollbar-width:thin]",
           SURFACE_BG[surface],
-          variant === "flush" ? "border-e border-secondary" : "rounded-xl border border-secondary shadow-xs",
+          variant === "floating" && "rounded-xl shadow-xs",
           // Bề ngang bên trong khi đã thu gọn. Các phần đặt đúng cỡ này ngay từ đầu, nên lúc thanh trượt hẹp lại logo, icon
           // đứng yên ở chỗ của chúng thay vì nhảy ra giữa thanh rồi trượt về.
           variant === "flush"
             ? "[--sidebar-collapsed:var(--sidebar-width-icon)]"
-            : "[--sidebar-collapsed:calc(var(--sidebar-width-icon)-var(--spacing-xs)-2px)]"
+            : "[--sidebar-collapsed:calc(var(--sidebar-width-icon)-var(--spacing-xs))]"
         )}
       >
         <SurfaceContext.Provider value={surface}>
@@ -371,7 +375,7 @@ function SidebarSeparator({ className, ...props }: React.ComponentProps<"hr">) {
   return (
     <hr
       data-slot="sidebar-separator"
-      className={cn("mx-xs -my-xs shrink-0 self-stretch border-0 border-t border-secondary", className)}
+      className={cn("mx-xs -mt-xs -mb-[5px] shrink-0 self-stretch border-0 border-t border-secondary", className)}
       {...props}
     />
   )
@@ -418,12 +422,12 @@ type SidebarMenuProps = React.ComponentProps<"ul"> & {
   surface?: SidebarSurface
 }
 
-/** Danh sách mục (ul), khe 2. */
+/** Danh sách mục (ul): các mục liền nhau, lúc thanh chỉ còn icon thì cách 2. */
 function SidebarMenu({ surface, className, ...props }: SidebarMenuProps) {
   const inherited = React.useContext(SurfaceContext)
   return (
     <SurfaceContext.Provider value={surface ?? inherited}>
-      <ul data-slot="sidebar-menu" className={cn("flex w-full list-none flex-col gap-xxs p-0", className)} {...props} />
+      <ul data-slot="sidebar-menu" className={cn("flex w-full list-none flex-col p-0 group-data-collapsed/sidebar:gap-xxs", className)} {...props} />
     </SurfaceContext.Provider>
   )
 }
@@ -644,7 +648,7 @@ function SidebarMenuSub({ className, ...props }: React.ComponentProps<"ul">) {
   return (
     <ul
       data-slot="sidebar-menu-sub"
-      className={cn("flex list-none flex-col p-0 pt-xxs group-data-collapsed/sidebar:hidden", className)}
+      className={cn("flex list-none flex-col p-0 pb-xs group-data-collapsed/sidebar:hidden", className)}
       {...props}
     />
   )

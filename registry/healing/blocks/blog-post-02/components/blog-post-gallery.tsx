@@ -3,7 +3,6 @@
 import * as React from "react"
 import ArrowLeftIcon from "@healing-icons/react/outline/arrow-left"
 import ArrowRightIcon from "@healing-icons/react/outline/arrow-right"
-import LinkIcon from "@healing-icons/react/outline/link"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { Avatar, AvatarFallback } from "@/registry/healing/ui/avatar"
@@ -142,13 +141,7 @@ function ArticleImage({
           ratio === "square" && "h-[360px] tablet:aspect-square"
         )}
       />
-      <figcaption className="flex items-start gap-sm text-sm text-tertiary">
-        <LinkIcon
-          aria-hidden="true"
-          className="mt-0.5 size-4 shrink-0 text-fg-quaternary"
-        />
-        <span>{caption}</span>
-      </figcaption>
+      <figcaption className="text-sm text-tertiary">{caption}</figcaption>
     </figure>
   )
 }

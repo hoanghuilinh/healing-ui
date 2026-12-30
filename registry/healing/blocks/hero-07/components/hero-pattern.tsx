@@ -1,5 +1,7 @@
 import * as React from "react"
 
+import { cn } from "@/registry/healing/lib/utils"
+
 // Nền họa tiết của Hero header section (Figma Background pattern 4932:397713), vẽ bằng CSS theo số đo Figma:
 // grid-md: lưới 1px ô 96 · grid-sm: lưới 1px ô 80 · grid-dot: chấm 3 cách 23 · grid-check: lưới 96 kèm ô tô nền rải rác
 // · tech-grid: chấm 6 cách 12, ba độ đậm xen kẽ. Mặt nạ elip mờ dần từ giữa mép trên xuống hết chiều cao (Figma
@@ -106,13 +108,22 @@ const STYLES: Record<HeroPattern, React.CSSProperties> = {
 }
 
 /** Nền họa tiết, mờ dần từ trên xuống theo hình elip (Figma _Background mask). */
-export function BackgroundPattern({ pattern }: { pattern: HeroPattern }) {
+export function BackgroundPattern({
+  pattern,
+  className,
+}: {
+  pattern: HeroPattern
+  className?: string
+}) {
   return (
     <div
       aria-hidden
       data-slot="hero-pattern"
       style={STYLES[pattern]}
-      className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[960px] [mask-image:radial-gradient(ellipse_52%_100%_at_50%_0%,black,transparent_95%)] desktop:h-[1440px] rtl:-scale-x-100 print:max-h-full"
+      className={cn(
+        "pointer-events-none absolute inset-x-0 top-0 -z-10 h-[960px] [mask-image:radial-gradient(ellipse_52%_100%_at_50%_0%,black,transparent_95%)] desktop:h-[1440px] rtl:-scale-x-100 print:max-h-full",
+        className
+      )}
     />
   )
 }

@@ -32,13 +32,14 @@
 - minimal-icons (không nối) và dòng "Step 3 of 4" là `connected={false}` kèm `progressLabel`.
 - inline từ 768 px: đường nối dài 144 như Figma khi đủ chỗ, khung hẹp thì mọi đường nối ngắn lại đều nhau, tối thiểu 16 (lưới cột `minmax(1rem, 1fr)`). minimal: đường nối cũng co được. Trước 22/12/2026 bốn bước làm trang cuộn ngang ở 768 và 1024.
 - Đường nối dọc của kiểu số trong Figma là nét đứt; code dùng nét liền cho mọi kiểu (ít biến thể, dễ đọc).
+- Vòng tròn quanh bước hiện tại nằm trên đường nối (`relative` ở ô tròn), không bị nửa sau của đường nối cắt ngang; Figma từng vẽ bị cắt, đã sửa ở CS-358 (30/12/2026). Đường nối chạm icon hoặc chạm nửa kia thì đầu phẳng (horizontal, minimal); đường nối đứng rời hai đầu thì đầu tròn (vertical, inline).
 
 ## Lên Stable (17/12/2026)
 
 Claude tự duyệt theo A13. Trang so Figma và code (12 hàng, đủ 6 layout): https://claude.ai/artifact/6fhHVX4BafxkYQBMNCcGc2
 - Sửa: số đo theo Figma (khoảng cách rail, đệm chữ, đường nối inline dài 144, minimal nối dài 50/52, line viền 4 px).
 - Thêm prop connected (minimal không nối, kèm chữ Bước n trên N) và progressLabel.
-- Giữ: cụm minimal không nối căn giữa thật (Figma lệch trái trong khung 320); đường nối Figma vẽ cao hơn 1 px do vector.
+- Cụm minimal căn giữa thật, nối hay không nối (Figma từng lệch trái trong khung 320, đã sửa ở CS-356); đường nối Figma vẽ cao hơn 1 px do vector.
 
 ## Set con trong Figma (17/12/2026)
 

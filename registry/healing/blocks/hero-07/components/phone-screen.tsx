@@ -9,7 +9,7 @@ export function PhoneScreen({ className }: { className?: string }) {
       aria-hidden="true"
       data-slot="screen-mockup"
       className={cn(
-        "h-[592px] w-[293px] shrink-0 rounded-[24px] bg-primary p-[3px] shadow-xl ring-1 ring-(--color-border-secondary-alt) select-none",
+        "h-[592px] w-[293px] shrink-0 rounded-[24px] bg-primary p-[3px] shadow-lg ring-1 ring-(--color-border-secondary-alt) select-none",
         className
       )}
     >

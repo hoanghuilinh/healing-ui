@@ -1,6 +1,6 @@
 import * as React from "react"
-import ArrowRotateAnticlockwiseIcon from "@healing-icons/react/outline/arrow-rotate-anticlockwise"
 import CheckIcon from "@healing-icons/react/outline/check"
+import UndoIcon from "@healing-icons/react/outline/undo"
 import XmarkIcon from "@healing-icons/react/outline/xmark"
 
 import type { InvoiceStatus } from "@/registry/healing/blocks/dashboard-01/components/invoices"
@@ -11,7 +11,7 @@ const LOOK: Record<
   { color: BadgeColor; icon: React.ReactNode }
 > = {
   Paid: { color: "success", icon: <CheckIcon /> },
-  Refunded: { color: "gray", icon: <ArrowRotateAnticlockwiseIcon /> },
+  Refunded: { color: "gray", icon: <UndoIcon className="rtl:-scale-x-100" /> },
   Cancelled: { color: "error", icon: <XmarkIcon /> },
 }
 

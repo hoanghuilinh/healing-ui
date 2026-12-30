@@ -14,7 +14,7 @@ export const metadata = docMetadata("/docs/components/badge-group")
 
 const PROPS = [
   ["label", "ReactNode: chữ của Badge bên trong (bắt buộc)", "không có"],
-  ["children", "ReactNode: câu thông báo (Figma message)", "không có"],
+  ["children", "ReactNode: câu thông báo (Figma message); để trống thì chỉ còn Badge", "không có"],
   ["badge", "leading · trailing: Badge trước hoặc sau câu", "leading"],
   ["type", "pill-color · badge-modern", "pill-color"],
   ["color", "gray · brand · error · warning · success", "gray"],

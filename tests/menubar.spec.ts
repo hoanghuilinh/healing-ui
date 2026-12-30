@@ -39,6 +39,8 @@ test("menubar: mục đang mở nền bg-active chữ text-primary (Figma open)"
   // Nền đổi dần (transition): chờ tới khi khác, không đọc ngay một lần.
   await expect(file).not.toHaveCSS("background-color", before)
   const bar = page.getByRole("menubar").first()
-  expect(await bar.evaluate((el) => getComputedStyle(el).padding)).toBe("4px")
+  // Mục đầu cách mép ngoài 4, đã gồm viền 1 px.
+  const [frame, first] = [(await bar.boundingBox())!, (await file.boundingBox())!]
+  expect([first.x - frame.x, first.y - frame.y]).toEqual([4, 4])
   await page.keyboard.press("Escape")
 })

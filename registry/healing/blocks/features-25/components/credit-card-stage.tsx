@@ -87,7 +87,7 @@ const LAYOUTS: Record<
     ],
   },
   spread: {
-    box: "bg-linear-150 from-(--color-brand-800) to-(--color-brand-700) desktop:h-[560px] desktop:print:border-y-[56px]",
+    box: "bg-linear-[23deg] from-(--color-brand-800) from-8% to-(--color-brand-700) to-92% desktop:h-[560px] desktop:print:border-y-[56px]",
     cards: [
       {
         theme: "transparent-gradient",

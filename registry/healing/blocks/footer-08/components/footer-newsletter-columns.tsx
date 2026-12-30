@@ -14,8 +14,10 @@ import { Input } from "@/registry/healing/ui/input"
 // Desktop: logo, mô tả Text md text-tertiary rộng 320 và huy hiệu "Join 2,000+ companies" (pill nền bg-primary_alt viền
 // border-secondary_alt, 5 avatar 24, kẻ dọc, mũi tên) bên trái; bên phải 2 cột liên kết (144, cách 32) và khối "Stay up to
 // date" rộng 360 (Input lg và Button lg Subscribe cách 16). Mobile: logo, bản tin (nút tràn rộng), 2 cột liên kết.
-// Hàng dưới kẻ trên border-secondary, đệm trên 32: bản quyền và 3 liên kết pháp lý cách 12 (mobile liên kết trên, cách 16).
+// Tiêu đề cột text-primary, liên kết text-brand-secondary.
+// Hàng dưới kẻ trên border-secondary, đệm trên 32: bản quyền trái, 3 liên kết pháp lý cách 12 bên phải (mobile liên kết trên, cách 16).
 // theme brand: nền bg-brand-section, chữ on-brand, ẩn huy hiệu như Figma, kẻ border-brand-alt (vẽ bằng bóng inset như nét trong của Figma); ô nhập giữ nền trắng.
+// Từ 768 px (Figma không vẽ cỡ này): hai cột liên kết và ô đăng ký đứng cạnh nhau dưới phần giới thiệu, dòng cuối nằm ngang.
 
 type FooterColumn = { title: string; links: { label: string; href: string }[] }
 
@@ -54,7 +56,7 @@ const linkClass = (brand: boolean) =>
     "rounded-xs text-sm font-semibold transition-colors outline-none focus-visible:shadow-focus-ring motion-reduce:transition-none",
     brand
       ? "text-secondary-on-brand hover:text-primary-on-brand"
-      : "text-tertiary hover:text-tertiary-hover"
+      : "text-brand-secondary hover:text-brand-secondary-hover"
   )
 
 function LinksColumn({
@@ -71,7 +73,7 @@ function LinksColumn({
       <h2
         className={cn(
           "text-sm font-semibold",
-          brand ? "text-quaternary-on-brand" : "text-quaternary"
+          brand ? "text-quaternary-on-brand" : "text-primary"
         )}
       >
         {column.title}
@@ -107,7 +109,7 @@ function FooterLogo({ brand }: { brand: boolean }) {
       </span>
       <span
         className={cn(
-          "text-lg font-semibold",
+          "text-lg font-bold",
           brand ? "text-primary-on-brand" : "text-primary"
         )}
       >
@@ -121,7 +123,7 @@ function SocialProofBadge() {
   return (
     <a
       href="#customers"
-      className="flex w-max max-w-full items-center gap-xl rounded-full bg-primary-alt tablet:max-w-[calc(100%+var(--spacing-xs))] py-sm pe-md ps-sm shadow-[inset_0_0_0_1px_var(--color-border-secondary-alt)] forced-colors:border outline-none focus-visible:shadow-focus-ring"
+      className="flex w-max max-w-full items-center gap-md rounded-full bg-primary-alt py-sm pe-md ps-sm shadow-xs ring-1 ring-(--color-border-secondary-alt) outline-none focus-visible:shadow-focus-ring forced-colors:border"
     >
       <AvatarGroup size="sm" aria-hidden>
         {PEOPLE.map((p) => (
@@ -130,9 +132,8 @@ function SocialProofBadge() {
           </Avatar>
         ))}
       </AvatarGroup>
-      <span aria-hidden className="h-4 w-px shrink-0 bg-(--color-border-primary)" />
-      {/* Figma: nhãn rộng hơn cột 320 vài px mà vẫn một dòng; chữ dài hơn nữa thì xuống dòng. */}
-      <span className="flex items-center gap-sm text-sm font-medium text-primary">
+      <span aria-hidden className="-me-px h-4 w-px shrink-0 bg-(--color-border-primary)" />
+      <span className="flex items-center gap-sm text-sm font-semibold text-primary">
         Join 2,000+ companies
         <ChevronRightIcon aria-hidden className="size-4 shrink-0 text-fg-quaternary rtl:-scale-x-100" />
       </span>
@@ -185,17 +186,17 @@ export function FooterNewsletterColumns({
             </p>
             {brand ? null : <SocialProofBadge />}
           </div>
-          <div className="flex flex-col gap-7xl desktop:w-[712px] desktop:min-w-0 desktop:flex-row desktop:gap-5xl">
+          <div className="flex flex-col gap-7xl tablet:flex-row tablet:gap-5xl desktop:w-[712px] desktop:min-w-0">
             <nav
               aria-label={navLabel}
-              className="order-2 grid grid-cols-2 gap-5xl desktop:order-1 desktop:w-[320px]"
+              className="order-2 grid grid-cols-2 gap-5xl tablet:order-1 tablet:flex-1 desktop:w-[320px] desktop:flex-initial"
             >
               {columns.map((column) => (
                 <LinksColumn key={column.title} column={column} brand={brand} />
               ))}
             </nav>
             <form
-              className="order-1 flex flex-col gap-2xl desktop:order-2 desktop:w-[360px]"
+              className="order-1 flex flex-col gap-2xl tablet:order-2 tablet:w-[360px]"
               onSubmit={(event) => {
                 event.preventDefault()
                 setSent(true)
@@ -210,7 +211,7 @@ export function FooterNewsletterColumns({
               >
                 Stay up to date
               </label>
-              <div className="flex flex-col gap-2xl desktop:flex-row">
+              <div className="flex flex-col gap-2xl tablet:flex-row">
                 <Input
                   id={`${id}-email`}
                   name="email"
@@ -220,7 +221,7 @@ export function FooterNewsletterColumns({
                   autoComplete="email"
                   required
                   aria-describedby={`${id}-status`}
-                  className="desktop:flex-1"
+                  className="tablet:flex-1"
                 />
                 <Button type="submit" size="lg">
                   Subscribe
@@ -241,13 +242,13 @@ export function FooterNewsletterColumns({
         </div>
         <div
           className={cn(
-            "flex flex-col gap-2xl pt-5xl desktop:flex-row desktop:items-center desktop:gap-5xl",
+            "flex flex-col gap-2xl pt-5xl tablet:flex-row tablet:items-center tablet:justify-between tablet:gap-5xl",
             brand
               ? "shadow-[inset_0_1px_0_var(--color-border-brand-alt)] forced-colors:border-t"
               : "shadow-[inset_0_1px_0_var(--color-border-secondary)] forced-colors:border-t"
           )}
         >
-          <ul className="flex gap-xl desktop:order-2" aria-label="Legal">
+          <ul className="flex gap-xl tablet:order-2" aria-label="Legal">
             {LEGAL.map((link) => (
               <li key={link.label} className="flex">
                 <a

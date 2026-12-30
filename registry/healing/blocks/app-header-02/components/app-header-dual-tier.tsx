@@ -41,7 +41,7 @@ export function AppHeaderDualTier() {
       {isMobile ? (
         <SidebarSimple footerItems={[UPGRADE, ...SHORT_FOOTER_ITEMS]} />
       ) : null}
-      <SidebarMobileBar brand={<BrandLink />} />
+      <SidebarMobileBar />
       <header className="bg-primary max-desktop:hidden">
         <HeaderRow>
           <BrandLink className="shrink-0" />

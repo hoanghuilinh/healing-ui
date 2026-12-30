@@ -220,6 +220,7 @@ const CONFIG: Record<HeroCardMockupType, Config> = {
     action: "email",
     pattern: "grid-dot",
     bg: "bg-primary",
+    box: "bg-secondary",
     height: ["", "h-[320px]"],
   },
 }
@@ -303,7 +304,7 @@ function EmailCapture() {
   )
 }
 
-/** Ba dòng check (Figma Check item text lg, màu success): biểu tượng tròn 28 và chữ lg. */
+/** Ba dòng check (Figma Check item text lg, màu success): biểu tượng tròn 32 (mobile 28) và chữ lg. */
 function CheckItems({ className }: { className?: string }) {
   return (
     <ul
@@ -313,11 +314,11 @@ function CheckItems({ className }: { className?: string }) {
         <li key={check} className="flex gap-xl">
           <span
             aria-hidden="true"
-            className="flex size-7 shrink-0 items-center justify-center rounded-full bg-success-secondary text-fg-success-primary"
+            className="flex size-7 shrink-0 items-center justify-center rounded-full bg-success-secondary text-(--color-check-icon-fg-success) desktop:size-8"
           >
-            <CheckIcon className="size-4" />
+            <CheckIcon className="size-4.5" />
           </span>
-          <span className="text-lg text-tertiary">{check}</span>
+          <span className="text-lg text-tertiary desktop:pt-xxs">{check}</span>
         </li>
       ))}
     </ul>
@@ -331,16 +332,16 @@ function transform([, width, [a, c, tx, b, d, ty]]: CardPlacement) {
 
 // Bóng mờ dưới chồng thẻ (Figma Shadow: khung 316 x 190 neutral-900, mờ 32): 09 dưới cả chồng, 08 dưới thẻ trên cùng.
 const SHADOWS: Partial<
-  Record<string, { at: number; opacity: string; card: CardPlacement }>
+  Record<string, { at: number; look: string; card: CardPlacement }>
 > = {
   "09d": {
     at: 0,
-    opacity: "opacity-15",
+    look: "rounded-[17px] opacity-15 blur-[13.5px]",
     card: ["gray-dark", 375.345, [0.866, -0.866, 237, 0.5, 0.5, 272], ""],
   },
   "09m": {
     at: 0,
-    opacity: "opacity-15",
+    look: "rounded-[17px] opacity-15 blur-[13.5px]",
     card: [
       "gray-dark",
       258.74,
@@ -350,7 +351,7 @@ const SHADOWS: Partial<
   },
   "08d": {
     at: 24,
-    opacity: "opacity-25",
+    look: "rounded-3xl opacity-25 blur-[16px]",
     card: [
       "transparent",
       316,
@@ -360,7 +361,7 @@ const SHADOWS: Partial<
   },
   "08m": {
     at: 24,
-    opacity: "opacity-25",
+    look: "rounded-3xl opacity-25 blur-[16px]",
     card: [
       "transparent",
       147.388,
@@ -378,6 +379,16 @@ const ACCENTS: Partial<Record<string, string>> = {
   "06m": "top-[-126px] left-[-35px] h-[358px] w-[640px] opacity-50",
   "07d": "top-[192px] left-[-596px] h-[720px] w-[1280px] opacity-50",
   "07m": "top-[90px] left-[-237px] h-[358px] w-[640px] opacity-50",
+}
+
+// Góc thẻ ở cỡ gốc 316 theo từng khung (Figma đặt riêng); khung không có tên ở đây giữ 16.
+const RADIUS: Partial<Record<string, string>> = {
+  "01d": "rounded-5xl",
+  "02d": "rounded-4xl",
+  "03d": "rounded-5xl",
+  "05d": "rounded-5xl",
+  "06d": "rounded-5xl",
+  "08m": "rounded-md",
 }
 
 /**
@@ -401,7 +412,7 @@ function CardStage({
         {accent ? (
           <div
             className={cn(
-              "absolute bg-[radial-gradient(closest-side,var(--color-white),transparent)]",
+              "absolute bg-radial-[closest-side] from-(--color-white)/90 to-transparent",
               layoutKey.startsWith("05") && "dark:opacity-10",
               accent
             )}
@@ -412,8 +423,8 @@ function CardStage({
             {shadow?.at === index ? (
               <span
                 className={cn(
-                  "absolute top-0 left-0 h-[190px] w-[316px] origin-[0_0] rounded-2xl bg-(--color-neutral-900) blur-[32px]",
-                  shadow.opacity
+                  "absolute top-0 left-0 h-[190px] w-[316px] origin-[0_0] bg-(--color-neutral-900)",
+                  shadow.look
                 )}
                 style={{ transform: transform(shadow.card) }}
               />
@@ -423,6 +434,7 @@ function CardStage({
               cardholder={card[3]}
               className={cn(
                 "absolute top-0 left-0 origin-[0_0]",
+                RADIUS[layoutKey],
                 lift && "shadow-xs"
               )}
               style={{ transform: transform(card) }}
@@ -464,8 +476,7 @@ function Media({ type }: { type: HeroCardMockupType }) {
         n === "08" || n === "10" || n === "09"
           ? "desktop:rounded-2xl"
           : undefined,
-        config.layout === "half" &&
-          "desktop:h-full desktop:bg-secondary desktop:print:border-y-0"
+        config.layout === "half" && "desktop:h-full desktop:print:border-y-0"
       )}
     >
       <div
@@ -620,7 +631,10 @@ export function HeroCardMockup({
         )}
         {...props}
       >
-        <BackgroundPattern pattern={config.pattern} />
+        <BackgroundPattern
+          pattern={config.pattern}
+          className={onBrand ? "opacity-20" : undefined}
+        />
         <div className="flex px-2xl tablet:px-3xl desktop:justify-end desktop:px-0 desktop:pt-[128px] desktop:pb-10xl">
           <div className="w-full min-w-0 desktop:w-[576px] desktop:px-3xl desktop:pe-[52px]">
             {text}
@@ -650,7 +664,10 @@ export function HeroCardMockup({
       )}
       {...props}
     >
-      <BackgroundPattern pattern={config.pattern} />
+      <BackgroundPattern
+        pattern={config.pattern}
+        className={onBrand ? "opacity-20" : undefined}
+      />
       <div
         className={cn(
           "mx-auto flex max-w-[1280px] flex-col gap-8xl desktop:px-3xl",

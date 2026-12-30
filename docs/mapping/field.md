@@ -28,7 +28,7 @@
 | .Hint text `surface` on-brand | VARIANT | `FieldDescription surface="on-brand"` | Chỉ với tone default |
 | .Hint text `showIcon` | BOOLEAN | `icon` | FieldError mặc định true |
 | (không có) | | `orientation` vertical · horizontal · responsive | Như shadcn |
-| (không có) | | `FieldSet`, `FieldLegend`, `FieldGroup`, `FieldContent` | Base UI Fieldset; FieldGroup gap 20 (`spacing-3xl`) |
+| (không có) | | `FieldSet`, `FieldLegend`, `FieldGroup`, `FieldContent` | Base UI Fieldset; FieldGroup gap 20 (`spacing-3xl`); FieldContent gap 2, bằng 0 khi cạnh Checkbox, Radio, Switch cỡ sm |
 
 ## Hành vi
 

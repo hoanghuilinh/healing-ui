@@ -32,7 +32,7 @@ Claude tự duyệt theo A13 (17/12/2026). Nguồn: Figma Sidebar (18273:24635),
 |---|---|
 | Thanh | rộng 280 (Sidebar/width), thu gọn 68 (width-slim); flush: bg-primary, viền phải border-secondary; floating: lùi 4 ở trái, trên, dưới (sát phải, phần nội dung tự có đệm), bo radius-xl, viền border-secondary, shadow-xs |
 | Header | đệm 20, khe 20; thu gọn đệm ngang 12, khe 12; ngăn kéo đệm ngang, trên 16 |
-| Content | đệm ngang 16 (thu gọn 12); mục cách 2; vạch ngăn cách hai bên 8, lùi vào mỗi bên 4; nhóm có tên cách nhau 20 (ngăn kéo 12); cao ít nhất 160 |
+| Content | đệm ngang 16 (thu gọn 12); mục liền nhau (thu gọn cách 2), nhóm đang mở chừa 4 dưới mục con cuối; vạch ngăn cách hai bên 8, lùi vào mỗi bên 4; nhóm có tên cách nhau 20 (ngăn kéo 12); cao ít nhất 160 |
 | Footer | đệm trên 12, ngang 16, dưới 20, khe 12; thu gọn đệm ngang 12, dưới 16; ngăn kéo dưới 16 |
 | Nút X của ngăn kéo | 36, cách mép trên 10, mép phải màn hình 12: đúng chỗ nút mở ở đầu trang điện thoại |
 | Nav item | cao 36 (sm 32), đệm 8, khe 8, bo radius-md; icon 20 fg-quaternary (hover fg-quaternary-hover); Text sm Medium text-secondary; hover bg-primary-hover, chữ text-secondary-hover; current bg-secondary (trỏ bg-secondary-hover), Semibold text-primary, icon đầu dòng fg-secondary, mũi tên cuối dòng giữ fg-quaternary (sửa 30/12/2026). Màu theo surface: mục 24/12/2026 bên dưới |
@@ -130,3 +130,8 @@ Làm cùng block sidebar-01 đến 06. Đo từng phần của sáu `type`, cả
 - `SidebarProvider` bỏ `min-h-svh` trên giấy (`print:min-h-0`): 100svh ở đó là cả một tờ, nội dung ngắn thì ra thêm tờ trắng.
 - Thanh bên không tự ẩn: component giữ trung tính như shadcn. Block và website thêm `print:hidden`.
 - In xong, nhóm menu đang mở, focus và chữ đang gõ ở khung bên còn nguyên: Chrome so lại media query với bề rộng tờ giấy rồi báo cho trang, nên `useMediaQuery` bỏ qua lần báo lúc đang in. Trước đó thanh bên bị dựng lại như trên điện thoại.
+
+## Đường viền, vạch ngăn (30/12/2026, Claude tự duyệt theo A13)
+
+- Viền của thanh vẽ bằng lớp `after:` ở khung ngoài, không chiếm chỗ: mục, logo, thẻ tài khoản cách mép đúng như Figma (flush 20, 24; floating thêm 4). Muốn bỏ thì thêm `after:hidden`.
+- Vạch ngăn chiếm đúng 16 px kể cả vạch (Figma); trước 17.

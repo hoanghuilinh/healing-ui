@@ -57,17 +57,17 @@ const RESOURCES: NotFoundSplitResource[] = [
 ]
 
 const SEARCH_COPY =
-  "Sorry, the page you are looking for doesn't exist or has been moved. Try searching our site:"
+  "Sorry, the page you are looking for doesn’t exist or has been moved. Try searching our site:"
 
 const COPY: Record<
   NotFoundSplitVariant,
-  { title: string; description: string }
+  { title: string; description: React.ReactNode }
 > = {
   "icon-search": { title: "404 error", description: SEARCH_COPY },
   photo: {
     title: "Page not found",
     description:
-      "Sorry, the page you are looking for doesn't exist or has been moved. Here are some helpful links:",
+      "Sorry, the page you are looking for doesn’t exist or has been moved. Here are some helpful links:",
   },
   search: {
     title: "Uh oh, we can’t find that page...",
@@ -75,12 +75,17 @@ const COPY: Record<
   },
   badge: {
     title: "Page not found",
-    description:
-      "Sorry, the page you are looking for doesn't exist. Here are some helpful links:",
+    description: (
+      <>
+        Sorry, the page you are looking for doesn’t exist.{" "}
+        <br className="max-tablet:hidden" />
+        Here are some helpful links:
+      </>
+    ),
   },
   resources: {
     title: "We lost this page",
-    description: "Sorry, the page you are looking for doesn't exist.",
+    description: "Sorry, the page you are looking for doesn’t exist.",
   },
 }
 
@@ -156,7 +161,7 @@ export function NotFoundSplit({
   const heading = (
     <h1
       className={cn(
-        "text-display-md font-semibold text-primary tablet:text-display-xl",
+        "text-display-lg font-semibold text-primary tablet:text-display-xl",
         variant === "search" && "desktop:max-w-[480px]"
       )}
     >

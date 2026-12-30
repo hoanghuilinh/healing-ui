@@ -3,23 +3,28 @@ import * as React from "react"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Thẻ ngân hàng mẫu (Figma "Credit card mockup" 1291:157837, khung gốc 316 x 190, bo 16). Dựng 4 theme mà section Features
-// dùng: brand-dark, gray-dark (nền chuyển màu 900 sang 700), transparent (kính mờ: nền đen 10%, lớp trắng mờ dần, blur nền
-// 12) và transparent-gradient (kính mờ thêm đốm 4 màu nhoè ở góc trên trái). Chữ luôn trắng như Figma.
-// Logo hãng thẻ của Figma (logo thương hiệu thật) thay bằng hình chip trung tính. Chỉ là hình minh hoạ, đặt trong khung aria-hidden;
-// thẻ giữ chiều trái sang phải ở trang viết từ phải sang trái (dir).
+// dùng: brand-dark, gray-dark (chuyển màu 900 sang 700 từ góc dưới trái lên góc trên phải), transparent (kính mờ: nền đen 10%, lớp
+// trắng 30% nhạt dần, nhoè nền 6) và transparent-gradient (kính mờ thêm đốm tròn 160 bốn màu biểu đồ đậm 30%, nhoè 64, ở góc trên
+// trái). Chữ, chip và sóng không chạm luôn trắng như Figma. Chỉ là hình minh hoạ, đặt trong khung aria-hidden; thẻ giữ chiều trái
+// sang phải ở trang viết từ phải sang trái (dir).
 
 export type CreditCardTheme =
   "brand-dark" | "gray-dark" | "transparent" | "transparent-gradient"
 
 const THEMES: Record<CreditCardTheme, string> = {
-  "brand-dark": "bg-linear-45 from-(--color-brand-900) to-(--color-brand-700)",
+  "brand-dark":
+    "bg-linear-to-tr from-(--color-brand-900) to-(--color-brand-700)",
   "gray-dark":
-    "bg-linear-45 from-(--color-neutral-900) to-(--color-neutral-700)",
+    "bg-linear-to-tr from-(--color-neutral-900) to-(--color-neutral-700)",
   transparent:
-    "bg-(--color-black)/10 bg-linear-150 from-(--color-white)/30 to-transparent backdrop-blur-md",
+    "bg-(--color-black)/10 bg-linear-125 from-(--color-white)/30 from-3% to-transparent to-[112%] backdrop-blur-[6px]",
   "transparent-gradient":
-    "bg-(--color-black)/10 bg-linear-150 from-(--color-white)/30 to-transparent backdrop-blur-md",
+    "bg-(--color-black)/10 bg-linear-125 from-(--color-white)/30 from-3% to-transparent to-[112%] backdrop-blur-[6px]",
 }
+
+// Viền trong 1px: trắng 30% ở góc trên trái nhạt dần còn 6% ở góc dưới phải, vẽ bằng lớp phủ có mặt nạ rỗng ruột.
+const EDGE =
+  "after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:bg-linear-122 after:from-(--color-white)/30 after:to-(--color-white)/6 after:p-px after:[mask-image:linear-gradient(black,black),linear-gradient(black,black)] after:[mask-clip:content-box,border-box] after:[mask-composite:exclude]"
 
 type CreditCardProps = React.ComponentProps<"div"> & {
   theme?: CreditCardTheme
@@ -43,7 +48,8 @@ export function CreditCard({
       data-slot="credit-card"
       dir="ltr"
       className={cn(
-        "relative h-[190px] w-[316px] overflow-hidden rounded-2xl text-fg-white ring-1 ring-(--color-white)/30 ring-inset",
+        "relative h-[190px] w-[316px] overflow-hidden rounded-2xl text-fg-white",
+        EDGE,
         THEMES[theme],
         // Tương phản cao: thẻ kính chồng lên nhau phải đặc, nếu không chữ của thẻ sau hiện lẫn vào.
         "forced-colors:bg-[Canvas] forced-colors:backdrop-blur-none",
@@ -52,11 +58,11 @@ export function CreditCard({
       {...props}
     >
       {theme === "transparent-gradient" ? (
-        <div className="absolute top-[-16px] left-[-16px] grid size-[160px] grid-cols-2 blur-[64px]">
-          <span className="bg-(--color-pink-500)" />
-          <span className="bg-(--color-orange-600)" />
-          <span className="bg-(--color-blue-600)" />
-          <span className="bg-(--color-teal-600)" />
+        <div className="absolute top-[-16px] left-[-16px] grid size-[160px] grid-cols-2 overflow-hidden rounded-full blur-[64px]">
+          <span className="bg-(--color-chart-5)/30" />
+          <span className="bg-(--color-chart-3)/30" />
+          <span className="bg-(--color-chart-1)/30" />
+          <span className="bg-(--color-chart-2)/30" />
         </div>
       ) : null}
       <svg
@@ -64,12 +70,10 @@ export function CreditCard({
         className="absolute top-[20px] right-[20px] h-[24px] w-[20px]"
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.6"
+        strokeWidth="2.571"
         strokeLinecap="round"
       >
-        <path d="M5 8.5a5 5 0 0 1 0 7" />
-        <path d="M9 6a9 9 0 0 1 0 12" />
-        <path d="M13 3.5a13 13 0 0 1 0 17" />
+        <path d="M15.14 1.29C17.02 4.54 18.01 8.24 18.01 12S17.02 19.46 15.14 22.71M10.43 3.64C11.9 6.18 12.67 9.07 12.67 12S11.9 17.82 10.43 20.36M5.93 5.81C6.99 7.66 7.55 9.77 7.55 11.91S6.99 16.16 5.93 18.02M1.43 8.14C2.19 9.3 2.6 10.64 2.6 12S2.19 14.7 1.43 15.86" />
       </svg>
       {/* Chữ vẽ bằng SVG: thẻ là hình minh hoạ (chữ trắng trên kính mờ như Figma), không phải nội dung để đọc. */}
       <svg
@@ -101,13 +105,25 @@ export function CreditCard({
           {cardNumber}
         </text>
       </svg>
-      <span className="absolute top-[142px] left-[255px] flex h-[32px] w-[45px] items-center justify-center rounded-xs bg-(--color-white)/10">
-        <span className="grid h-[18px] w-[24px] grid-cols-3 gap-px rounded-[4px] p-[3px] ring-1 ring-(--color-white)/70 ring-inset">
-          <span className="rounded-[1px] bg-(--color-white)/50" />
-          <span className="rounded-[1px] bg-(--color-white)/30" />
-          <span className="rounded-[1px] bg-(--color-white)/50" />
-        </span>
-      </span>
+      {/* Chip: nền trắng 30%, đường tiếp xúc trắng 60%. */}
+      <svg
+        viewBox="0 0 36 26"
+        className="absolute top-[145px] left-[264px] h-[26px] w-[36px]"
+        fill="none"
+      >
+        <rect
+          width="36"
+          height="26"
+          rx="6"
+          fill="currentColor"
+          fillOpacity="0.3"
+        />
+        <g stroke="currentColor" strokeOpacity="0.6">
+          <rect x="0.5" y="0.5" width="35" height="25" rx="5.5" />
+          <rect x="12.5" y="7.5" width="11" height="11" rx="2.5" />
+          <path d="M1 13h11M24 13h11M18 1v6M18 19v6" />
+        </g>
+      </svg>
     </div>
   )
 }

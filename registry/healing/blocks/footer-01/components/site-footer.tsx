@@ -77,7 +77,7 @@ export function SiteFooter({
             <span aria-hidden className="flex size-7 items-center justify-center rounded-md bg-brand-solid text-fg-white">
               <AsteriskIcon className="size-[18px]" />
             </span>
-            <span className={cn("text-lg font-semibold", brand ? "text-primary-on-brand" : "text-primary")}>Healing UI</span>
+            <span className={cn("text-lg font-bold", brand ? "text-primary-on-brand" : "text-primary")}>Healing UI</span>
           </a>
           <p className={cn("text-sm", brand ? "text-quaternary-on-brand" : "text-quaternary")}>{copyright}</p>
         </div>

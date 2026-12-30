@@ -29,7 +29,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/healing/ui/
 // Dưới bài nổi bật cách 64 (mobile 48): thanh bên rộng 280 (mobile rộng đầy) gồm ô tìm Input lg, rồi "Blog categories"
 // (Text sm Semibold brand) cách Tabs dọc line lg 20; cột bài cách thanh bên 64: lưới 2 cột thẻ simple-02 cách 32, hàng cách 48
 // (tablet và mobile 1 cột, đủ bài như blog-02), phân trang cách 64 (mobile 48).
-// Thẻ simple-02: ảnh 3:2 không bo, viền 1 vẽ phía trong (mobile cao 240); Badge group brand tĩnh (chủ đề và thời gian đọc).
+// Thẻ simple-02: ảnh 3:2 không bo, viền 1 vẽ phía trong (mobile cao 240); nhãn tĩnh kiểu Badge group badge-modern (chủ đề và thời gian đọc).
 // Phân trang page-minimal-center-aligned shape square: Previous, Next là Button secondary hai đầu; mobile nút icon.
 // Ảnh là ô nền (bg-overlay tối dưới chữ trắng, bg-tertiary ở thẻ), ảnh mẫu của Figma không đưa vào registry.
 
@@ -145,7 +145,7 @@ const PAGES = 10
 
 function FeaturedArticle({ post }: { post: BlogPost }) {
   return (
-    <article className="group/post relative hidden aspect-[1240/734] bg-overlay tablet:block print:break-inside-avoid">
+    <article className="group/post relative hidden aspect-[1240/734] bg-overlay outline-1 -outline-offset-1 outline-solid outline-(--color-alpha-black-10) tablet:block print:break-inside-avoid">
       <div aria-hidden="true" className="absolute top-0 start-0 size-20 bg-(--color-bg-primary-solid)">
         <div className="size-full bg-primary [clip-path:polygon(0_0,100%_0,0_100%)] rtl:-scale-x-100" />
       </div>
@@ -220,7 +220,7 @@ function PostTitle({ post, rounded }: { post: BlogPost; rounded?: boolean }) {
 function FeaturedCard({ post }: { post: BlogPost }) {
   return (
     <article className="group/post relative flex w-full flex-col gap-2xl print:break-inside-avoid">
-      <div aria-hidden="true" className="h-[240px] w-full rounded-2xl bg-tertiary" />
+      <div aria-hidden="true" className="h-[240px] w-full rounded-2xl bg-tertiary outline-1 -outline-offset-1 outline-solid outline-(--color-alpha-black-10)" />
       <div className="flex flex-col gap-3xl">
         <div className="flex flex-col gap-md">
           <p className="text-sm font-semibold text-brand-secondary">{post.category}</p>
@@ -236,11 +236,11 @@ function FeaturedCard({ post }: { post: BlogPost }) {
 function BlogPostCard({ post }: { post: BlogPost }) {
   return (
     <article className="group/post relative flex w-full flex-col gap-2xl">
-      <div aria-hidden="true" className="h-[240px] w-full bg-tertiary inset-ring inset-ring-(--color-border-secondary) tablet:aspect-[3/2] tablet:h-auto" />
+      <div aria-hidden="true" className="h-[240px] w-full bg-tertiary outline-1 -outline-offset-1 outline-solid outline-(--color-alpha-black-10) tablet:aspect-[3/2] tablet:h-auto" />
       <div className="flex flex-col gap-3xl">
         <div className="flex flex-col gap-xl">
-          <p className="inline-flex h-7 w-fit max-w-full items-center gap-md rounded-full bg-utility-brand-50 py-xs pe-xl ps-xs text-xs font-medium whitespace-nowrap text-utility-brand-700 inset-ring inset-ring-utility-brand-200 print:break-inside-avoid">
-            <Badge type="outline-pill" size="sm" color="brand" className="min-w-0 shrink">
+          <p className="inline-flex h-7 w-fit max-w-full items-center gap-md rounded-lg bg-primary py-xs ps-xs pe-xl text-xs font-medium whitespace-nowrap text-secondary shadow-xs inset-ring inset-ring-(--color-border-primary) print:break-inside-avoid">
+            <Badge type="modern" size="sm" color="brand" dot className="min-w-0 shrink [&_[data-slot=badge-dot]]:before:ring-3 forced-colors:[&_[data-slot=badge-dot]]:before:ring-0">
               {post.category}
             </Badge>
             <span className="sr-only">, </span>
@@ -326,7 +326,7 @@ export function BlogFeaturedSidebar({
               </InputGroup>
               <div className="flex flex-col gap-3xl">
                 <p className="text-sm font-semibold text-brand-secondary">Blog categories</p>
-                <TabsList type="line" size="lg" aria-label="Blog categories" className="data-[orientation=vertical]:w-full">
+                <TabsList type="line" size="lg" aria-label="Blog categories">
                   <TabsTrigger value={ALL}>View all</TabsTrigger>
                   {categories.map((c) => (
                     <TabsTrigger key={c} value={c}>

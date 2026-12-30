@@ -11,7 +11,7 @@ import DuplicateIcon from "@healing-icons/react/outline/duplicate"
 import PillowIcon from "@healing-icons/react/outline/pillow"
 import PlantIcon from "@healing-icons/react/outline/plant"
 import PlusIcon from "@healing-icons/react/outline/plus"
-import TrashIcon from "@healing-icons/react/outline/trash"
+import Trash2Icon from "@healing-icons/react/outline/trash-2"
 
 import { exportCsv } from "@/registry/healing/blocks/data-table-01/components/export-csv"
 import { LEAD_COLUMN } from "@/registry/healing/blocks/data-table-01/components/lead-cell"
@@ -303,7 +303,7 @@ export function ProductsTable() {
                           tone="danger"
                           onClick={() => remove(product, index)}
                         >
-                          <TrashIcon aria-hidden />
+                          <Trash2Icon aria-hidden />
                           Delete
                         </MenuItem>
                       </RowMenu>

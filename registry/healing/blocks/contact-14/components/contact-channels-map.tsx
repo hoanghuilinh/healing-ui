@@ -1,5 +1,6 @@
 import * as React from "react"
 import EnvelopeIcon from "@healing-icons/react/outline/envelope"
+import LocationIcon from "@healing-icons/react/outline/location"
 import MapPinIcon from "@healing-icons/react/outline/map-pin"
 import PhoneIcon from "@healing-icons/react/outline/phone"
 
@@ -32,7 +33,7 @@ const CHANNELS: Channel[] = [
     href: "mailto:hi@company.com",
   },
   {
-    icon: <MapPinIcon />,
+    icon: <LocationIcon />,
     title: "Office",
     description: "Come say hello at our office HQ.",
     action: "hi@company.com",

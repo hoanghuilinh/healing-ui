@@ -11,6 +11,7 @@ import { Input } from "@/registry/healing/ui/input"
 // logo trái, liên kết 2 cột). Hàng dưới kẻ trên, đệm trên 32: ô đăng ký rộng 400 (Input lg và Button lg cách 16, nhãn ẩn
 // "Email address") trái, bản quyền phải; mobile ô nhập và nút tràn rộng xếp dọc, bản quyền dưới cách 32.
 // theme brand: nền bg-brand-section, chữ on-brand, kẻ border-brand-alt (bóng inset); ô nhập giữ nền trắng.
+// Từ 768 px (Figma không vẽ cỡ này): xếp như desktop.
 
 type FooterLink = { label: string; href: string }
 
@@ -50,8 +51,8 @@ function LinksRow({
     <nav aria-label={label}>
       <ul
         className={cn(
-          "grid grid-flow-col grid-cols-2 grid-rows-3 gap-x-5xl gap-y-xl desktop:flex desktop:gap-5xl",
-          center && "desktop:justify-center"
+          "grid grid-flow-col grid-cols-2 grid-rows-3 gap-x-5xl gap-y-xl tablet:flex tablet:flex-wrap",
+          center && "tablet:justify-center"
         )}
       >
         {LINKS.map((link) => (
@@ -81,7 +82,7 @@ function FooterLogo({ brand }: { brand: boolean }) {
       </span>
       <span
         className={cn(
-          "text-lg font-semibold",
+          "text-lg font-bold",
           brand ? "text-primary-on-brand" : "text-primary"
         )}
       >
@@ -119,20 +120,20 @@ export function FooterCenteredSubscribe({
       {...props}
     >
       <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-7xl px-2xl tablet:px-3xl desktop:gap-8xl">
-        <div className="flex flex-col gap-5xl desktop:items-center">
+        <div className="flex flex-col gap-5xl tablet:items-center">
           <FooterLogo brand={brand} />
           <LinksRow brand={brand} label={navLabel} center />
         </div>
         <div
           className={cn(
-            "flex flex-col gap-5xl pt-5xl desktop:flex-row desktop:items-start desktop:justify-between",
+            "flex flex-col gap-5xl pt-5xl tablet:flex-row tablet:items-start tablet:justify-between",
             brand
               ? "shadow-[inset_0_1px_0_var(--color-border-brand-alt)] forced-colors:border-t"
               : "shadow-[inset_0_1px_0_var(--color-border-secondary)] forced-colors:border-t"
           )}
         >
           <form
-            className="flex flex-col gap-2xl desktop:w-[400px]"
+            className="flex flex-col gap-2xl tablet:w-[400px]"
             onSubmit={(event) => {
               event.preventDefault()
               setSent(true)
@@ -141,7 +142,7 @@ export function FooterCenteredSubscribe({
             <label htmlFor={`${id}-email`} className="sr-only">
               Email address
             </label>
-            <div className="flex flex-col gap-2xl desktop:flex-row">
+            <div className="flex flex-col gap-2xl tablet:flex-row">
               <Input
                 id={`${id}-email`}
                 name="email"
@@ -150,7 +151,7 @@ export function FooterCenteredSubscribe({
                 placeholder="Enter your email"
                 autoComplete="email"
                 required
-                className="desktop:flex-1"
+                className="tablet:flex-1"
               />
               <Button type="submit" size="lg">
                 Subscribe
@@ -166,9 +167,10 @@ export function FooterCenteredSubscribe({
               {sent ? "Thanks for subscribing." : ""}
             </p>
           </form>
+          {/* Đệm trên 12: dòng chữ ngang giữa ô nhập cao 44; câu báo hiện ra bên dưới ô không đẩy nó xuống. */}
           <p
             className={cn(
-              "text-sm",
+              "text-sm tablet:pt-xl",
               brand ? "text-quaternary-on-brand" : "text-quaternary"
             )}
           >

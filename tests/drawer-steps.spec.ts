@@ -125,7 +125,8 @@ test.describe("chuột và bàn phím", () => {
           const foot = (await drawer
             .locator("[data-slot=drawer-footer]")
             .boundingBox())!
-          const gap = SCREEN - foot.y - foot.height
+          // Lẻ dưới một phần mười px là sai số khi đổi rem ra px.
+          const gap = Math.round((SCREEN - foot.y - foot.height) * 10) / 10
           expect(gap).toBeGreaterThanOrEqual(name === "Ba nấc" ? -7 : 0)
           expect(gap).toBeLessThanOrEqual(below)
           const last = drawer.getByText("Dòng 24", { exact: true })
@@ -459,11 +460,18 @@ test.describe("không chặn trang", () => {
       const drawer = await open(page, name)
       await expect(page.locator("[data-slot=drawer-overlay]")).toHaveCount(0)
       await expect(drawer).not.toHaveAttribute("aria-modal", "true")
-      // Ngăn cùng màu với trang: không có lớp phủ thì phải có nét kẻ ở mép ngăn.
-      await expect(drawer).toHaveCSS(
-        name === "Không chặn trang" ? "border-top-width" : "border-left-width",
-        "1px"
+      // Ngăn cùng màu với trang: không có lớp phủ thì phải có nét kẻ ở mép ngăn. Nét là lớp phủ, không chiếm chỗ của nội dung.
+      const line = await drawer.evaluate(
+        (el, side) => {
+          const css = getComputedStyle(el, "::after")
+          return {
+            drawn: css.content !== "none" && css.getPropertyValue(side),
+            own: getComputedStyle(el).getPropertyValue(side),
+          }
+        },
+        name === "Không chặn trang" ? "border-top-width" : "border-left-width"
       )
+      expect(line).toEqual({ drawn: "1px", own: "0px" })
       const press = page.getByRole("button", { name: "Nút của trang" })
       await press.click()
       await expect(page.locator("[data-page]")).toHaveText("1")

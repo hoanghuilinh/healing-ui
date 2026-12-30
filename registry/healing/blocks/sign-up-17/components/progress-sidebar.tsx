@@ -54,7 +54,7 @@ export function ProgressSidebar({
           <Logomark />
           <span
             className={cn(
-              "text-lg font-semibold",
+              "text-xl font-bold",
               onBrand ? "text-primary-on-brand" : "text-primary"
             )}
           >
@@ -77,7 +77,10 @@ export function ProgressSidebar({
             onBrand ? "hover:text-primary-on-brand" : "hover:text-secondary"
           )}
         >
-          <EnvelopeIcon aria-hidden className="size-4" />
+          <EnvelopeIcon
+            aria-hidden
+            className={cn("size-4", !onBrand && "text-fg-quaternary")}
+          />
           help@company.com
         </a>
       </div>

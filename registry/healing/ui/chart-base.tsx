@@ -365,7 +365,7 @@ function ChartLegendList({
       data-slot="chart-legend"
       className={cn(
         "flex max-w-full min-w-0 gap-xxs",
-        vertical ? "flex-col items-start" : "flex-wrap items-center",
+        vertical ? "flex-col items-start" : "flex-wrap items-center gap-y-xs",
         className
       )}
       {...props}

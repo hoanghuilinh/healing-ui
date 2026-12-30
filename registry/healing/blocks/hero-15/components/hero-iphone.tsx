@@ -128,7 +128,7 @@ function Reviews() {
             showValue={false}
             label="Rated 5 out of 5"
           />
-          <span className="text-md font-semibold text-primary">5.0</span>
+          <span className="text-md font-semibold text-secondary">5.0</span>
         </div>
         <p className="text-md font-medium text-tertiary">from 200+ reviews</p>
       </div>
@@ -258,7 +258,7 @@ function Media({ type }: { type: HeroIphoneType }) {
       return (
         <div className="relative -mx-2xl h-[360px] overflow-hidden tablet:-mx-3xl desktop:mx-0 desktop:h-[568px] desktop:min-w-0 desktop:flex-1 desktop:overflow-visible print:break-inside-avoid print:contain-size">
           <Blob className="start-[calc(50%-210px)] top-[94px] h-[380px] w-[420px] desktop:hidden" />
-          <ScreenPlain className="absolute start-[96px] top-0 hidden w-[768px] [--mockup-scale:0.64] desktop:block" />
+          <ScreenPlain className="absolute start-[96px] top-0 hidden desktop:block" />
           <Phone className="absolute top-px left-1/2 -translate-x-1/2 desktop:start-0 desktop:top-[72px] desktop:w-[244px] desktop:translate-x-0" />
         </div>
       )
@@ -308,7 +308,11 @@ export function HeroIphone({
     <section
       aria-labelledby={headingId}
       data-slot="hero-iphone"
-      className={cn("relative isolate overflow-hidden bg-primary", className)}
+      className={cn(
+        "relative isolate overflow-hidden",
+        type === "iphone-mockup-02" ? "bg-secondary" : "bg-primary",
+        className
+      )}
       {...props}
     >
       <BackgroundPattern pattern={config.pattern} />

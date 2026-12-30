@@ -184,6 +184,7 @@ export function TestimonialMasonry({
                 >
                   <div className="flex flex-col items-start gap-xl">
                     <svg
+                      fill="none"
                       role="img"
                       aria-label={r.logo.name}
                       viewBox={r.logo.viewBox}
@@ -198,7 +199,7 @@ export function TestimonialMasonry({
                     <blockquote
                       className={cn(
                         "text-md",
-                        brand ? "text-primary-on-brand" : "text-primary"
+                        brand ? "text-tertiary-on-brand" : "text-tertiary"
                       )}
                     >
                       <p>{r.quote}</p>

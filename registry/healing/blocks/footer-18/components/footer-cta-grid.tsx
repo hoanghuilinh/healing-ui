@@ -6,9 +6,10 @@ import { Button } from "@/registry/healing/ui/button"
 
 // Block footer-18 (Figma Footer 1517:334473, type large-09): đệm trên 64 dưới 48 (mobile 48, 48), ba khối cách 64 (mobile 48).
 // Khối kêu gọi căn giữa: tiêu đề Display sm Semibold, mô tả Text xl (mobile md) text-tertiary cách 16 (mobile 8), cách 48 (mobile
-// 32) là hai Button xl cách 12: Chat to us (secondary) và Get started (primary); mobile hai nút tràn rộng xếp dọc.
+// 32) là hai Button xl cách 12: Chat to us (secondary) và Get started (primary); mobile hai nút tràn rộng xếp dọc, nút chính trên.
 // Giữa: 6 cột liên kết rộng 180 (mobile 3 cột, hai hàng). Dưới: kẻ trên, đệm trên 32, logo trái và bản quyền phải.
 // theme brand: nền bg-brand-section, chữ on-brand, kẻ border-brand-alt (vẽ bằng bóng inset như nét trong của Figma).
+// Từ 768 px (Figma không vẽ cỡ này): hai nút một hàng, sáu cột liên kết một hàng, dòng cuối nằm ngang.
 
 type FooterColumn = { title: string; links: { label: string; href: string }[] }
 
@@ -131,7 +132,7 @@ function FooterLogo({ brand }: { brand: boolean }) {
       </span>
       <span
         className={cn(
-          "text-lg font-semibold",
+          "text-lg font-bold",
           brand ? "text-primary-on-brand" : "text-primary"
         )}
       >
@@ -190,7 +191,7 @@ export function FooterCtaGrid({
               {description}
             </p>
           </div>
-          <div className="flex w-full flex-col gap-xl desktop:w-auto desktop:flex-row">
+          <div className="flex w-full flex-col-reverse gap-xl tablet:w-auto tablet:flex-row">
             <Button
               size="xl"
               hierarchy="secondary"
@@ -210,13 +211,13 @@ export function FooterCtaGrid({
               key={column.title}
               column={column}
               brand={brand}
-              className="flex-1 basis-1/4 desktop:basis-0"
+              className="flex-1 basis-1/4 tablet:basis-0"
             />
           ))}
         </nav>
         <div
           className={cn(
-            "flex flex-col gap-4xl pt-5xl desktop:flex-row desktop:items-center desktop:justify-between",
+            "flex flex-col gap-4xl pt-5xl tablet:flex-row tablet:items-center tablet:justify-between",
             brand
               ? "shadow-[inset_0_1px_0_var(--color-border-brand-alt)] forced-colors:border-t"
               : "shadow-[inset_0_1px_0_var(--color-border-secondary)] forced-colors:border-t"

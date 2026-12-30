@@ -809,14 +809,15 @@ test("block dashboard-01: thẻ đúng cỡ Figma ở máy tính và điện tho
   await openView(page, "dashboard-01", 1440)
   await expect
     .poll(() => cardSizes(page))
-    .toEqual([...Array(4).fill("265x140"), "696x462", "400x462"])
+    .toEqual([...Array(4).fill("265x140"), "696x460", "400x460"])
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "Welcome back, Olivia"
   )
   await page.setViewportSize({ width: 393, height: 900 })
+  // Thẻ biểu đồ của Figma cao 428: số to trên điện thoại là 20/30 theo token, khung Figma vẽ 24/32.
   await expect
     .poll(async () => (await cardSizes(page)).slice(0, 5))
-    .toEqual([...Array(4).fill("176x112"), "361x444"])
+    .toEqual([...Array(4).fill("176x112"), "361x426"])
 })
 
 test("block dashboard-01: đổi kỳ của biểu đồ thì đọc lại tổng, mới mở trang thì im lặng", async ({

@@ -42,7 +42,7 @@
   {
    "id": "half-circle",
    "label": "Nửa vòng, 5 size (Figma không có 3xs)",
-   "note": "Khớp sau Figma CS-118: cung tô nửa vòng trong Figma là 144° (80% nửa vòng) dù chữ ghi 40%; sửa thành 72°. Code cũng sửa bán kính như hàng trên; cao nửa vòng = nửa khung + nửa nét (lg 154). Chữ 2xs bên code cao hơn vài px (lệch nhỏ).",
+   "note": "Khớp sau Figma CS-118: cung tô nửa vòng trong Figma là 144° (80% nửa vòng) dù chữ ghi 40%; sửa thành 72°. Code cũng sửa bán kính như hàng trên; cao nửa vòng = nửa khung + nửa nét (lg 154). Đã sửa 30/12/2026: chữ trong nửa vòng cách đáy khung 3, 5, 4, 4 px (xs, sm, md, lg; trước sát đáy); 2xs số nằm sát đáy vòng, nhãn liền dưới (cao 67).",
    "variants": [
     {
      "size": "2xs",

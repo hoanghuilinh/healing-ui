@@ -99,16 +99,20 @@ function Charts({ split }: { split?: boolean }) {
     )
   }
   return (
-    <div className="relative h-[272px] w-[341px] desktop:h-[492px] desktop:w-[800px] print:break-inside-avoid max-desktop:print:box-content max-desktop:print:border-b-[40px] max-desktop:print:border-transparent">
-      <ChartCard className="absolute inset-x-0 top-0 h-[272px] desktop:h-[460px]" />
-      <GaugeCard className="absolute start-[213px] top-[120px] size-[192px] desktop:start-[624px] desktop:top-[220px] desktop:size-[272px]" />
+    <div className="relative h-[272px] w-[341px] tablet:h-[432px] tablet:w-[640px] desktop:h-[492px] desktop:w-[800px] print:break-inside-avoid max-tablet:print:box-content max-tablet:print:border-b-[40px] max-tablet:print:border-transparent">
+      <ChartCard className="absolute inset-x-0 top-0 h-[272px] tablet:h-[400px] desktop:h-[460px]" />
+      <GaugeCard className="absolute start-[213px] top-[120px] size-[192px] tablet:start-[488px] tablet:top-[240px] desktop:start-[624px] desktop:top-[220px] desktop:size-[272px]" />
     </div>
   )
 }
 
-function Plain() {
+/** Màn hình nằm trên thẻ màu brand nên viền máy màu trắng mờ; bản nằm bên phải thẻ (split) không có bóng. */
+function Plain({ split }: { split?: boolean }) {
   return (
-    <ScreenPlain className="w-[342px] [--mockup-scale:calc(342/1200)] desktop:w-[768px] desktop:[--mockup-scale:0.64]" />
+    <ScreenPlain
+      shadow={!split}
+      className="[--mockup-bezel-color:var(--color-alpha-white-50)]"
+    />
   )
 }
 
@@ -178,8 +182,8 @@ export function HeroColorCard({
       <div className="relative mx-auto max-w-[1280px] desktop:px-3xl desktop:pt-5xl">
         {centered ? (
           <>
-            <LinePattern className="absolute -start-[190px] top-[426px] hidden desktop:block rtl:-scale-x-100" />
-            <LinePattern className="absolute start-[1026px] top-[754px] hidden -scale-x-100 desktop:block rtl:scale-x-100" />
+            <LinePattern className="absolute -start-[190px] top-[426px] hidden text-fg-brand-secondary opacity-30 desktop:block rtl:-scale-x-100" />
+            <LinePattern className="absolute -end-[44px] top-[754px] hidden text-fg-brand-secondary opacity-30 desktop:block rtl:-scale-x-100" />
           </>
         ) : null}
         <div
@@ -211,7 +215,7 @@ export function HeroColorCard({
                   charts ? "top-[66px]" : "top-[64px]"
                 )}
               >
-                {charts ? <Charts split /> : <Plain />}
+                {charts ? <Charts split /> : <Plain split />}
               </div>
             </div>
           ) : null}

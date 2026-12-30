@@ -52,7 +52,7 @@ const PLAN: Plan = {
   description: "Our most popular plan for small teams.",
   price: "10",
   period: "per month",
-  intro: "Everything in our free plan plus....",
+  intro: "Everything in our free plan plus…",
   features: [
     "Access to basic features",
     "Basic reporting + analytics",
@@ -142,8 +142,8 @@ export function PricingSingle({
               >
                 {plan.features.map((feature) => (
                   <li key={feature} className="flex items-start gap-xl text-md text-tertiary">
-                    <span aria-hidden className="flex size-6 shrink-0 items-center justify-center rounded-full bg-success-secondary text-fg-success-primary">
-                      <CheckIcon className="size-3" />
+                    <span aria-hidden className="flex size-6 shrink-0 items-center justify-center rounded-full bg-success-secondary text-(--color-check-icon-fg-success)">
+                      <CheckIcon className="size-3.5" />
                     </span>
                     {feature}
                   </li>

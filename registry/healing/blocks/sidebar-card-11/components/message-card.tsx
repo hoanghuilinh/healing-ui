@@ -12,7 +12,7 @@ export function MessageCard() {
     <FeaturedCard
       outline
       title="Lana Steiner"
-      aside={<span className="text-tertiary">5 min ago</span>}
+      aside={<span className="text-quaternary">5 min ago</span>}
       description={
         <span className="text-secondary">
           Can you check the new navigation before the demo?

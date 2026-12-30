@@ -2,9 +2,9 @@
 
 import * as React from "react"
 import ArrowDownIcon from "@healing-icons/react/outline/arrow-down"
-import ArrowRotateAnticlockwiseIcon from "@healing-icons/react/outline/arrow-rotate-anticlockwise"
 import CheckIcon from "@healing-icons/react/outline/check"
 import LayoutTopIcon from "@healing-icons/react/outline/layout-top"
+import UndoIcon from "@healing-icons/react/outline/undo"
 import UsersIcon from "@healing-icons/react/outline/users"
 import XmarkIcon from "@healing-icons/react/outline/xmark"
 
@@ -48,7 +48,7 @@ type Status = "paid" | "refunded" | "failed"
 
 const STATUS: Record<Status, { label: string; color: "success" | "gray" | "error"; icon: React.ReactNode }> = {
   paid: { label: "Paid", color: "success", icon: <CheckIcon /> },
-  refunded: { label: "Refunded", color: "gray", icon: <ArrowRotateAnticlockwiseIcon /> },
+  refunded: { label: "Refunded", color: "gray", icon: <UndoIcon className="rtl:-scale-x-100" /> },
   failed: { label: "Failed", color: "error", icon: <XmarkIcon /> },
 }
 
@@ -103,8 +103,8 @@ export function BillingSettings() {
               description={
                 <span className="flex flex-col gap-md">
                   <span className="flex items-end gap-xs">
-                    <span className="text-display-md font-semibold text-primary">{p.price}</span>
-                    <span className="pb-xs whitespace-nowrap">per month</span>
+                    <span className="text-display-md font-semibold text-secondary">{p.price}</span>
+                    <span className="whitespace-nowrap">per month</span>
                   </span>
                   <span>{p.hint}</span>
                 </span>

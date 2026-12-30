@@ -1199,7 +1199,7 @@ export const BLOCKS: readonly Block[] = [
     name: "features-30",
     title: "Features 30",
     description:
-      "iPhone trên nền vòm kèm 4 thông báo kính mờ, 3 tab tính năng (Figma tabs-mockup-04).",
+      "iPhone trên nền vòm kèm 4 thẻ thông báo, 3 tab tính năng (Figma tabs-mockup-04).",
     category: "marketing",
     figma: "1344:104",
   },

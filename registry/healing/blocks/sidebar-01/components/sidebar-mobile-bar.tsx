@@ -9,7 +9,7 @@ import { IconButton } from "@/registry/healing/ui/icon-button"
 import { useSidebar } from "@/registry/healing/ui/sidebar"
 
 type SidebarMobileBarProps = {
-  /** Mặc định là dấu logo, không có tên. */
+  /** Mặc định là logo kèm tên. */
   brand?: ReactNode
   className?: string
 }
@@ -17,7 +17,7 @@ type SidebarMobileBarProps = {
 // Đầu trang khi thanh bên là ngăn kéo (Figma Sidebar, breakpoint mobile, đang đóng): cao 56, logo và nút mở; hiện đúng ở những bề rộng
 // mà SidebarProvider dùng ngăn kéo.
 export function SidebarMobileBar({
-  brand = <BrandLink compact />,
+  brand = <BrandLink />,
   className,
 }: SidebarMobileBarProps) {
   const { openMobile, setOpenMobile, drawerBelow } = useSidebar()
@@ -38,8 +38,8 @@ export function SidebarMobileBar({
         accessibleLabel="Open menu"
         aria-expanded={openMobile}
         onClick={() => setOpenMobile(true)}
-        // Vùng chạm 44 quanh nút 36.
-        className="pointer-coarse:after:absolute pointer-coarse:after:-inset-xs"
+        // Icon đậm hơn nút thường (Figma .Nav menu button); vùng chạm 44 quanh nút 36.
+        className="pointer-coarse:after:absolute pointer-coarse:after:-inset-xs [&_[data-slot=button-icon]]:text-fg-secondary hover:[&_[data-slot=button-icon]]:text-fg-secondary-hover active:[&_[data-slot=button-icon]]:text-fg-secondary-hover"
       />
     </header>
   )

@@ -68,7 +68,7 @@ export default function ImageUploadPage() {
         <>
           <li>Cả khối là role group, tên từ title. Nút Upload mở hộp chọn tệp (input file ẩn); Tab đi qua Upload rồi Remove. Trong Field, nút Upload nhận nhãn, gợi ý và lỗi.</li>
           <li>Ảnh có alt; ảnh chỉ để trang trí cạnh tiêu đề thì để alt rỗng.</li>
-          <li>Đang tải: aria-busy trên ảnh, vùng aria-live đọc Uploading....</li>
+          <li>Đang tải: aria-busy trên ảnh, vùng aria-live đọc &quot;Uploading...&quot;.</li>
           <li>Lỗi: icon kèm chữ, role alert, nối aria-describedby với nút Upload. Chữ lỗi nêu nguyên nhân và cách sửa.</li>
         </>
       }

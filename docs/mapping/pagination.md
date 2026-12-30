@@ -39,3 +39,7 @@ Claude tự duyệt theo A13. Trang so Figma và code (16 hàng: Pagination item
 - card-advanced, card-minimal: ghép Input, Select, Separator có sẵn (demo), không thành prop.
 - Giữ có lý do: chữ số tabular-nums (bản gọn rộng hơn Figma khoảng 5 px mỗi chữ phạm vi), để độ rộng không nhảy khi đổi trang.
 - Bo góc ô số (23/12/2026): token của nút (`--button-radius-md`), nên mode ultra-rounded đổi được như Button; kiểu nhóm liền giữ góc của khung (`rounded-md`) như Button group.
+
+## Vạch ngăn giữa các phần (30/12/2026, Claude tự duyệt theo A13)
+
+- Vạch dọc trong kiểu card-advanced không chiếm chỗ (`-me-px`), như Figma: chữ, vạch, ô chọn cách đều 12.

@@ -40,13 +40,14 @@ export function SocialProofSection({
         </p>
         <ul
           className={cn(
-            "flex flex-wrap justify-center gap-x-5xl gap-y-2xl tablet:gap-y-5xl",
-            brand ? "text-primary-on-brand [&_path]:fill-current [&_rect]:fill-current" : "text-primary dark:[&_path]:fill-current dark:[&_rect]:fill-current"
+            "flex flex-wrap justify-center gap-x-5xl gap-y-2xl tablet:gap-y-5xl tablet:mx-auto tablet:max-w-[600px] min-[1280px]:max-w-[none]",
+            brand ? "text-primary-on-brand [&_:is(path,rect):not([stroke])]:fill-current [&_[stroke]]:stroke-current" : "text-primary dark:[&_:is(path,rect):not([stroke])]:fill-current dark:[&_[stroke]]:stroke-current"
           )}
         >
           {logos.map((logo) => (
             <li key={logo.name} className="flex">
               <svg
+                fill="none"
                 role="img"
                 aria-label={logo.name}
                 viewBox={`0 0 ${logo.width} 48`}

@@ -159,6 +159,7 @@ export function TestimonialLogoCards({
                   </span>
                 </figcaption>
                 <svg
+                  fill="none"
                   role="img"
                   aria-label={r.logo.name}
                   viewBox={r.logo.viewBox}

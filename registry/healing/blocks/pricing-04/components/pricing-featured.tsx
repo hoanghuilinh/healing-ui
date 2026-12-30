@@ -1,7 +1,7 @@
 import * as React from "react"
 import BoltIcon from "@healing-icons/react/outline/bolt"
 import CheckIcon from "@healing-icons/react/outline/check"
-import LayersIcon from "@healing-icons/react/outline/layers"
+import Layers2Icon from "@healing-icons/react/outline/layers-2"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
@@ -28,7 +28,7 @@ const PLANS: Plan[] = [
     href: "#basic",
   },
   {
-    icon: <LayersIcon />,
+    icon: <Layers2Icon />,
     name: "Business plan",
     price: "$20/mth",
     note: "Billed annually.",
@@ -81,8 +81,8 @@ export function PricingFeatured({
               <ul aria-label={`${plan.name} features`} className="flex flex-1 flex-col gap-2xl px-4xl pt-5xl pb-4xl tablet:px-5xl tablet:pb-6xl print:basis-auto">
                 {plan.features.map((feature) => (
                   <li key={feature} className="flex items-start gap-xl text-md text-tertiary">
-                    <span aria-hidden className="flex size-6 shrink-0 items-center justify-center rounded-full bg-brand-primary text-fg-brand-primary">
-                      <CheckIcon className="size-4" />
+                    <span aria-hidden className="flex size-6 shrink-0 items-center justify-center rounded-full bg-brand-primary text-(--color-check-icon-fg-brand)">
+                      <CheckIcon className="size-3.5" />
                     </span>
                     {feature}
                   </li>

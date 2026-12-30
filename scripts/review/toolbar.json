@@ -5,7 +5,7 @@
   {
    "id": "floating",
    "label": "floating, simple",
-   "note": "Đã sửa: viền thanh nổi vẽ phía trong (trước viền ngoài làm thanh lớn hơn 2px). Figma CS-120: biến thể simple bị ghim chế độ Dark, đã gỡ (FB-80).",
+   "note": "Đã sửa: viền thanh nổi vẽ phía trong (trước viền ngoài làm thanh lớn hơn 2px). Figma CS-120: biến thể simple bị ghim chế độ Dark, đã gỡ (FB-80). Đã sửa 30/12/2026: vạch ngăn chiếm đúng 12 px (trước 13).",
    "variants": [
     {
      "type": "simple"

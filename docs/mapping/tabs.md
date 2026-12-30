@@ -81,3 +81,9 @@ Tab divider (TabsSeparator) Stable, Claude tự duyệt theo A13. Trang so 3 c�
 
 - Icon theo màu của kiểu tab, đậm lên khi rê, khi chọn.
 - Icon của component khác đặt bên trong (Badge, Kbd, Checkbox, nút) giữ cỡ, màu của nó; icon có class màu riêng thì giữ màu đó (ui-rules B31).
+
+## Icon đầu tab, viền tab dọc (30/12/2026, Claude tự duyệt theo A13)
+
+- Tab ngang có icon đứng trước chữ: icon lùi ra phía mép 2 px so với chỗ chữ đứng (Figma: đệm ngoài bớt 2, phần chữ có đệm 2 riêng); icon cách chữ 6, riêng lg 8. Có Badge ở cuối thì đệm cuối vẫn như chữ.
+- Tab dọc kiểu line: đệm trái đã gồm vạch 2 px (chữ cách mép 10 ở sm, 12 ở md và lg); tab dọc không có chỗ lùi 2 px.
+- Mã nhận ra icon bằng con đầu tiên là phần tử (không phải chữ): `:first-child` của CSS bỏ qua chữ đứng trước, nên icon đứng sau chữ cũng bị tính.

@@ -1,10 +1,10 @@
 import * as React from "react"
 import BoltIcon from "@healing-icons/react/outline/bolt"
-import ChartBarIcon from "@healing-icons/react/outline/chart-bar"
-import ChatBubbleIcon from "@healing-icons/react/outline/chat-bubble"
-import InboxIcon from "@healing-icons/react/outline/inbox"
-import PuzzlePieceIcon from "@healing-icons/react/outline/puzzle-piece"
-import UsersIcon from "@healing-icons/react/outline/users"
+import CommandIcon from "@healing-icons/react/outline/command"
+import MsgHeartIcon from "@healing-icons/react/outline/msg-heart"
+import MsgSmileIcon from "@healing-icons/react/outline/msg-smile"
+import MsgsIcon from "@healing-icons/react/outline/msgs"
+import SquareChartLineIcon from "@healing-icons/react/outline/square-chart-line"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"
@@ -20,7 +20,7 @@ type Feature = { icon: React.ReactNode; title: string; description: string }
 
 const FEATURES: Feature[] = [
   {
-    icon: <InboxIcon />,
+    icon: <MsgsIcon />,
     title: "Share team inboxes",
     description: "Whether you have a team of 2 or 200, our shared team inboxes keep everyone on the same page and in the loop.",
   },
@@ -30,22 +30,22 @@ const FEATURES: Feature[] = [
     description: "An all-in-one customer service platform that helps you balance everything your customers need to be happy.",
   },
   {
-    icon: <ChartBarIcon />,
+    icon: <SquareChartLineIcon />,
     title: "Manage your team with reports",
     description: "Measure what matters with our easy-to-use reports. You can filter, export, and drilldown on the data in a couple clicks.",
   },
   {
-    icon: <ChatBubbleIcon />,
+    icon: <MsgSmileIcon />,
     title: "Connect with customers",
     description: "Solve a problem or close a sale in real-time with chat. If no one is available, customers are seamlessly routed to email without confusion.",
   },
   {
-    icon: <PuzzlePieceIcon />,
+    icon: <CommandIcon />,
     title: "Connect the tools you already use",
     description: "Explore 100+ integrations that make your day-to-day workflow more efficient and familiar. Plus, our extensive developer tools.",
   },
   {
-    icon: <UsersIcon />,
+    icon: <MsgHeartIcon />,
     title: "Our people make the difference",
     description: "We’re an extension of your customer service team, and all of our resources are free. Chat to our friendly team 24/7 when you need help.",
   },

@@ -1,8 +1,12 @@
 import { expect, test } from "@playwright/test"
 
+import { logEvents, saveEvents } from "./event-log"
 import { ready } from "./hydrated"
 
 // Audio player: tên, thanh tua, phát dừng, một trình phát một lúc, tốc độ, dạng sóng co theo khung.
+
+test.beforeEach(({ page }) => logEvents(page))
+test.afterEach(({ page }, info) => saveEvents(page, info))
 
 test("audio player: tên, số đo, tua bằng phím", async ({ page }) => {
   await page.goto("/docs/components/audio-player")
@@ -128,11 +132,13 @@ test("audio player: tua tới cuối lúc đang dừng thì đứng ở cuối d
   const play = player.getByRole("button", { name: "Play", exact: true })
   const pause = player.getByRole("button", { name: "Pause" })
 
-  const seekToEnd = async () => {
+  const seekToEnd = async (late: string[] = []) => {
     await seek.focus()
     await page.keyboard.press("End")
     await expect(seek).toHaveAttribute("aria-valuetext", "0:14 of 0:14")
-    await audio.evaluate((a) => void a.dispatchEvent(new Event("ended")))
+    await audio.evaluate((a, types) => {
+      for (const type of types) a.dispatchEvent(new Event(type))
+    }, late.concat("ended"))
     await expect(audio).toHaveJSProperty("currentTime", 14)
     await expect(seek).toHaveAttribute("aria-valuetext", "0:14 of 0:14")
     await page.keyboard.press("Home")
@@ -153,6 +159,8 @@ test("audio player: tua tới cuối lúc đang dừng thì đứng ở cuối d
   )
   await pause.click()
   await seekToEnd()
+  // Bận hơn nữa: cả sự kiện play cũng tới sau cú tua.
+  await seekToEnd(["play"])
 
   await play.click()
   await audio.evaluate((a) => void a.dispatchEvent(new Event("error")))

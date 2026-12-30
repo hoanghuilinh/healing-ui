@@ -15,3 +15,7 @@ Khác shadcn: thêm `size`; mục menu là MenuItem của Healing (tone, descrip
 
 Claude tự duyệt theo A13. Trang so Figma và code: Menubar https://claude.ai/artifact/2QCLXwxN9trNGThFmTMEFw; Menubar item https://claude.ai/artifact/EBWrMwc9NnmFkcs6mGPvir
 - Khớp, không đổi code. Mỗi mục hẹp hơn Figma dưới 1 px do trình duyệt đo chữ lẻ.
+
+## Đệm trong (30/12/2026, Claude tự duyệt theo A13)
+
+- Đệm 4 đã gồm viền 1 px (Figma không tính viền vào bố cục): mục đầu cách mép ngoài 4, trước là 5.

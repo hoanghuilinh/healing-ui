@@ -89,7 +89,7 @@
      "size": "md"
     }
    ],
-   "note": "Mới: DrawerPanel (Figma type=inline): aside trong trang, viền trái border-secondary_alt, không bóng, không lớp phủ; dùng chung header, body, footer. Khớp vị trí tiêu đề, nút X, chân. type default, floating là hộp thoại nổi (đã kiểm ở test, trang docs)."
+   "note": "Mới: DrawerPanel (Figma type=inline): aside trong trang, viền trái border-secondary_alt, không bóng, không lớp phủ; dùng chung header, body, footer. Khớp vị trí tiêu đề, nút X, chân. type default, floating là hộp thoại nổi (đã kiểm ở test, trang docs). Đã sửa 30/12/2026: viền không chiếm chỗ, nội dung đúng cột như Figma (trước lệch 1 px)."
   }
  ],
  "questions": [],

@@ -63,3 +63,7 @@ Claude tự duyệt theo A13. Trang so Figma và code: vùng thả https://claud
 Đọc lại Figma kèm các ô icon đang ẩn, sửa code cho khớp. Bảng chung: ui-rules B31.
 
 - Icon trạng thái cạnh dung lượng: đang tải `fg-quaternary`, xong `fg-success-primary`, lỗi `fg-error-primary`. Icon của nút Thử lại theo Button.
+
+## Vạch ngăn trong dòng tệp (30/12/2026, Claude tự duyệt theo A13)
+
+- Dòng phụ: cỡ tệp và trạng thái cách nhau 16, vạch 1 px đứng giữa và không chiếm chỗ (Figma vẽ vạch rộng 0). Trước là 17.

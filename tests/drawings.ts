@@ -15,7 +15,7 @@ const UNSEEN = [
   // Ảnh chụp, trình phát, trang nhúng.
   "img, video, canvas, iframe",
   // Hình minh hoạ đứng nguyên: chữ số 404 vẽ tay, kính lúp có tay cầm bên phải như mọi kính lúp.
-  'svg[viewBox="0 0 880 357"], svg[viewBox="0 0 514 164"], svg[viewBox="0 0 480 350"], svg[viewBox="0 0 154 121"]',
+  'svg[viewBox="0 0 880 357"], svg[viewBox="0 0 514 164"], svg[viewBox="0 0 480 350"], svg[viewBox="0 0 152 118"], svg[viewBox="0 0 154 121"]',
   // Vòng và cung tròn chạy theo chiều kim đồng hồ, trong block là hình bắt đầu ở 12 giờ (-rotate-90).
   'svg[class*="animate-spin"], [data-slot=progress-ring], [data-slot=meter] svg, [data-slot=activity-gauge] svg, svg[class*="-rotate-90"]',
   // Phím, chip nguồn, nét gạch dưới ở giữa câu chữ: đi theo từ đứng cạnh. Hình đặt cạnh câu (absolute) thì phải lật.
@@ -36,7 +36,7 @@ const STYLE = `
     caret-color: transparent !important;
   }
   /* Ảnh nền, dải màu nghiêng của thương hiệu: đứng nguyên như ảnh chụp. */
-  [class*="url("], [class*="deg)"], [style*="deg)"], [class*="bg-linear-45"], [class*="bg-linear-150"] {
+  [class*="url("], [class*="deg)"], [style*="deg)"], [class*="bg-linear-45"], [class*="bg-linear-150"], [class*="bg-linear-["] {
     background-image: none !important;
   }
 `

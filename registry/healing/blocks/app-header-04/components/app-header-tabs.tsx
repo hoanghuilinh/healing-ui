@@ -36,7 +36,7 @@ export function AppHeaderTabs() {
   return (
     <>
       {isMobile ? <SidebarSubheadings sections={SECTIONS} /> : null}
-      <SidebarMobileBar brand={<BrandLink />} />
+      <SidebarMobileBar />
       <header className="bg-primary max-desktop:hidden">
         <HeaderRow divider={!hasTabs}>
           <BrandLink className="shrink-0" />
