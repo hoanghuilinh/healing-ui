@@ -181,12 +181,12 @@ const CASES: Case[] = [
     reject: ["_selftest.tsx:2  [Cao tối thiểu", "_selftest.tsx:3  [Cao tối thiểu"],
   },
   {
-    name: "grep-rules: test chờ mạng im, test đọc bộ nhớ tạm bằng quyền của Chrome, test đòi hiện trọn 100%",
+    name: "grep-rules: test chờ mạng im, test đọc bộ nhớ tạm bằng quyền của Chrome, test đòi hiện trọn 100%, giới hạn viết bằng số thô",
     file: "tests/_selftest.ts",
     content:
-      'export const a = (page) => page.goto("/", { waitUntil: "networkidle" })\nexport const b = (context) => context.grantPermissions(["clipboard-read"])\nexport const c = () => navigator.clipboard.readText()\nexport const d = (box) => expect(box).toBeInViewport({ ratio: 1 })\nexport const e = (box) => expect(box).toBeInViewport({ ratio: 0.9 })\n',
-    expect: ["_selftest.ts:1  [Test chờ mạng im", "_selftest.ts:2  [Test đọc bộ nhớ tạm", "_selftest.ts:3  [Test đọc bộ nhớ tạm", "_selftest.ts:4  [Test đòi hiện trọn"],
-    reject: ["_selftest.ts:5  [Test đòi hiện trọn"],
+      'export const a = (page) => page.goto("/", { waitUntil: "networkidle" })\nexport const b = (context) => context.grantPermissions(["clipboard-read"])\nexport const c = () => navigator.clipboard.readText()\nexport const d = (box) => expect(box).toBeInViewport({ ratio: 1 })\nexport const e = (box) => expect(box).toBeInViewport({ ratio: 0.9 })\nexport const f = () => test.setTimeout(90_000)\nexport const g = () => test.setTimeout(seconds(90))\n',
+    expect: ["_selftest.ts:1  [Test chờ mạng im", "_selftest.ts:2  [Test đọc bộ nhớ tạm", "_selftest.ts:3  [Test đọc bộ nhớ tạm", "_selftest.ts:4  [Test đòi hiện trọn", "_selftest.ts:6  [Giới hạn thời gian"],
+    reject: ["_selftest.ts:5  [Test đòi hiện trọn", "_selftest.ts:7  [Giới hạn thời gian"],
   },
   {
     name: "test-ready: bấm, sửa chữ của trang khi trang chưa chắc đã chạy (cả qua hàm của tệp, hàm nhập vào; bài chỉ đọc, bài sau, phần tử đo tạm thì không tính)",

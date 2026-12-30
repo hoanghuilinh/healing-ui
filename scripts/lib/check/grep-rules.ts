@@ -241,6 +241,13 @@ export const RULES: Rule[] = [
     except: "tests/full-view.ts",
   },
   {
+    // Viết số thô thì ca đó không được thêm giờ khi chạy ở chế độ làm khó (HARD=late nghỉ sau từng thao tác): đỏ vì hết giờ, không vì lỗi.
+    name: "Giới hạn thời gian của ca viết bằng số thô (dùng seconds của tests/hard-mode)",
+    roots: ["tests"],
+    ext: /\.ts$/,
+    pattern: /\btest\.setTimeout\(\s*[\d_]/,
+  },
+  {
     // React Compiler 1.0 dịch x.y++ thành tăng trước rồi mới đọc (facebook/react#35205, còn mở ngày 28/12/2026): mã hàng của
     // data-table-05 lệch một số ở dự án bật trình dịch đó. Đứng một mình thành một dòng thì không sao.
     name: "Đọc giá trị của x.y++ (đọc ra biến trước, rồi x.y += 1)",

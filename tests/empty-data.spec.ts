@@ -1,6 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 
 import { background, token } from "./colors"
+import { seconds } from "./hard-mode"
 import { ready } from "./hydrated"
 
 // Trang /review/empty-data vẽ mọi component nhận danh sách lúc chưa có gì, có một phần tử, toàn số 0, ô trống: đang tải, tài khoản
@@ -90,7 +91,7 @@ for (let part = 0; part < PARTS; part++) {
   test(`bấm phím ở mọi điểm dừng cũng không hỏng (${part + 1}/${PARTS})`, async ({
     page,
   }) => {
-    test.setTimeout(150_000)
+    test.setTimeout(seconds(150))
     const found = errors(page)
     await open(page)
     const names = await page

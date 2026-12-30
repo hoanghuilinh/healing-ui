@@ -6,6 +6,7 @@ import {
   type Page,
 } from "@playwright/test"
 
+import { seconds } from "./hard-mode"
 import { ready } from "./hydrated"
 import { settled } from "./settled"
 
@@ -19,7 +20,7 @@ const CONTROL =
 
 /** Hơn 150 cặp, mỗi cặp phải trỏ và nhấn thật: chia đều các cặp, chạy song song. Gộp cả thì trên Safari quá ba phút. */
 const PARTS = 3
-const LONG = 180_000
+const LONG = seconds(180)
 
 async function open(page: Page) {
   await page.setViewportSize({ width: 1280, height: 900 })

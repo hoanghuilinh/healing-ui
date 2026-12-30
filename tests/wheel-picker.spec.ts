@@ -1,6 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 
 import { ready } from "./hydrated"
+import { holdClock } from "./page-clock"
 
 test("Wheel picker: spinbutton, phím, bấm hàng lân cận", async ({ page }) => {
   await page.goto("/docs/components/wheel-picker")
@@ -131,16 +132,24 @@ test("Wheel picker: hất tay thì cột trôi tiếp rồi dừng đúng hàng"
 })
 
 test("Wheel picker: chạm vào cột đang trôi là giữ nó lại", async ({ page }) => {
-  const { minute, x, y } = await minuteColumn(page)
+  const { minute, x, y } = await holdClock(page, () => minuteColumn(page))
+  const gliding = () => minute.locator("[style*=transform]").count()
   await page.mouse.move(x, y)
   await page.mouse.down()
-  await page.mouse.move(x, y - 40, { steps: 2 })
+  for (const pulled of [20, 40]) {
+    await page.clock.runFor(16)
+    await page.mouse.move(x, y - pulled)
+  }
   await page.mouse.up()
+  // Vừa trôi được ba khung hình thì chạm vào.
+  await page.clock.runFor(48)
+  expect(await gliding()).toBeGreaterThan(0)
   await page.mouse.down()
   const caught = await minute.getAttribute("aria-valuetext")
-  await page.waitForTimeout(400)
+  await page.clock.runFor(1000)
   await expect(minute).toHaveAttribute("aria-valuetext", caught!)
   await page.mouse.up()
+  await page.clock.runFor(1000)
   await still(minute)
   await expect(minute).toHaveAttribute("aria-valuetext", caught!)
 })

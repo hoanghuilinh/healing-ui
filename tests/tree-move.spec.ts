@@ -7,6 +7,7 @@ import {
   type TreeMove,
 } from "../registry/healing/lib/tree"
 import { ready } from "./hydrated"
+import { holdClock } from "./page-clock"
 import { settled } from "./settled"
 import { standOn } from "./stand-on"
 import { inFullView } from "./full-view"
@@ -466,7 +467,7 @@ test("kéo bằng chuột: thả ngoài cây, thả tại chỗ, Escape thì kh�
   await expect(itemOf(tree, "B")).toHaveAttribute("aria-expanded", "false")
 })
 
-test("kéo bằng chuột: không vào được mục khoá và mục con của chính nó; dừng trên nhánh đóng thì nhánh mở", async ({
+test("kéo bằng chuột: không vào được mục khoá và mục con của chính nó", async ({
   page,
 }) => {
   const tree = await open(page)
@@ -485,13 +486,21 @@ test("kéo bằng chuột: không vào được mục khoá và mục con của 
   await expect(drop(tree)).toHaveCount(0)
   await page.keyboard.press("Escape")
   await page.mouse.up()
+})
 
+test("kéo bằng chuột: dừng trên nhánh đóng 0,6 giây thì nhánh mở, đặt được vào trong", async ({
+  page,
+}) => {
+  const tree = await holdClock(page, () => open(page))
   await carry(page, tree, "E", await on(tree, "B", 0.5))
+  await page.clock.runFor(550)
   await expect(itemOf(tree, "B")).toHaveAttribute("aria-expanded", "false")
+  await page.clock.runFor(150)
   await expect(itemOf(tree, "B")).toHaveAttribute("aria-expanded", "true")
   // Đưa tiếp vào trước mục con vừa hiện ra.
   const child = await on(tree, "B1", 0.1)
   await page.mouse.move(child.x, child.y, { steps: 3 })
+  await page.clock.runFor(50)
   await expect(drop(tree)).toHaveAttribute("data-position", "before")
   await page.mouse.up()
   await expect
@@ -587,11 +596,13 @@ test("trong Dialog: Escape chỉ huỷ lần kéo, lần sau mới đóng Dialog
 test("dữ liệu đổi trễ: vẫn báo khi mục tới nơi, không giật focus của người đã sang chỗ khác", async ({
   page,
 }) => {
-  const tree = await open(page, "Đổi trễ")
+  const tree = await holdClock(page, () => open(page, "Đổi trễ"))
+  const later = () => page.clock.runFor(500)
   await itemOf(tree, "E").focus()
   await page.keyboard.press("Alt+ArrowUp")
   await expect(moves(tree)).toHaveText("E before D")
   await expect(said(tree)).toHaveText("")
+  await later()
   await expect(said(tree)).toHaveText("E moved to 4 of 5")
   await expect(itemOf(tree, "E")).toBeFocused()
 
@@ -601,6 +612,7 @@ test("dữ liệu đổi trễ: vẫn báo khi mục tới nơi, không giật f
   await page.keyboard.press("Alt+ArrowLeft")
   const other = page.getByRole("button", { name: "Mở Dialog" })
   await other.focus()
+  await later()
   await expect(said(tree)).toHaveText("A2 moved to 2 of 6")
   await expect(other).toBeFocused()
 })

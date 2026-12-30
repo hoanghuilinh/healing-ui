@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test"
 
 import { ready } from "./hydrated"
+import { holdClock } from "./page-clock"
 import { safariEngine } from "./safari-engine"
 import { standOn } from "./stand-on"
 
@@ -11,6 +12,10 @@ async function open(page: Page) {
   await page.goto("/review/keep-focus")
   await ready(page)
 }
+
+/** Mở trang mà việc hẹn "một lúc sau" của nó chỉ tới khi bài thử gọi `later`: máy chậm tới đâu cũng kịp xem lúc trước đó. */
+const openHeld = (page: Page) => holdClock(page, () => open(page))
+const later = (page: Page) => page.clock.runFor(1000)
 
 /** Tên phần tử đang focus. Chuỗi rỗng: focus đã rơi về trang. */
 const focused = (page: Page) =>
@@ -89,11 +94,12 @@ test.describe("nút bị khoá", () => {
   test("đang đứng bằng Tab, chưa bấm: dữ liệu tải lại làm nút bị khoá thì vẫn giữ focus", async ({
     page,
   }) => {
-    await open(page)
+    await openHeld(page)
     await press(page, "Refresh soon")
     await page.keyboard.press("Tab")
     await page.keyboard.press("Tab")
     await expect(button(page, "Open two")).toBeFocused()
+    await later(page)
     await expect(button(page, "Open one")).toHaveCount(0)
     await expect(button(page, "Open two")).toBeDisabled()
     await expect(button(page, "Open two")).toBeFocused()
@@ -102,9 +108,10 @@ test.describe("nút bị khoá", () => {
   test("vừa hiện ra đã nhận focus (autoFocus), sau đó mới bị khoá", async ({
     page,
   }) => {
-    await open(page)
+    await openHeld(page)
     await press(page, "Show late button")
     await expect(button(page, "Late button")).toBeFocused()
+    await later(page)
     await expect(button(page, "Late button")).toBeDisabled()
     await expect(button(page, "Late button")).toBeFocused()
   })
@@ -424,12 +431,13 @@ test.describe("nút biến mất", () => {
   test("sang cửa sổ khác trong lúc chờ gỡ: quay lại vẫn thấy focus ở nút kế", async ({
     page,
   }) => {
-    await open(page)
+    await openHeld(page)
     await press(page, "Remove slowly")
     const removing = button(page, "Removing")
     await expect(removing).toBeFocused()
     // Cửa sổ mất focus thì trình duyệt báo blur, còn nút vẫn là phần tử đang focus của trang.
     await removing.evaluate((el) => el.dispatchEvent(new FocusEvent("blur")))
+    await later(page)
     await expect(removing).toHaveCount(0)
     await expect(button(page, "Count refs")).toBeFocused()
   })
@@ -437,12 +445,13 @@ test.describe("nút biến mất", () => {
   test("ref của nơi dùng: hàm mới ở mỗi lần vẽ, hàm thường, hàm trả về hàm dọn, đối tượng", async ({
     page,
   }) => {
-    await open(page)
+    await openHeld(page)
     const seen = page.locator("#refs output")
     await button(page, "Count refs").click()
     await expect(seen).toHaveText("1 1 1 Object")
     await press(page, "Remove slowly")
     await expect(button(page, "Removing")).toBeFocused()
+    await later(page)
     await expect(button(page, "Removing")).toHaveCount(0)
     await expect(button(page, "Count refs")).toBeFocused()
     await page.keyboard.press("Enter")
@@ -701,24 +710,36 @@ test.describe("những lúc không được chuyển focus", () => {
     expect(await focused(page)).toBe("")
   })
 
-  test("dòng tự mất vì dữ liệu tải lại, người dùng chỉ đang đứng ở đó", async ({
-    page,
-  }) => {
-    await open(page)
-    await press(page, "Refresh soon")
-    await page.keyboard.press("Tab")
-    await expect(button(page, "Open one")).toBeFocused()
-    await expect(button(page, "Open one")).toHaveCount(0)
-    expect(await focused(page)).toBe("")
-  })
+  for (const back of [false, true])
+    test(`dòng tự mất vì dữ liệu tải lại, người dùng chỉ đang đứng ở đó${back ? ", vừa bấm Tab ra thanh địa chỉ rồi quay lại" : ""}`, async ({
+      page,
+    }) => {
+      await openHeld(page)
+      await press(page, "Refresh soon")
+      await page.keyboard.press("Tab")
+      const one = button(page, "Open one")
+      await expect(one).toBeFocused()
+      if (back) {
+        // Trình duyệt chạy thử không có thanh địa chỉ. Thứ trang thấy là phím Tab bấm ở nút mà focus không sang phần tử nào khác.
+        await one.evaluate((el) =>
+          el.addEventListener("keydown", (event) => event.preventDefault())
+        )
+        await page.keyboard.press("Tab")
+        await expect(one).toBeFocused()
+      }
+      await later(page)
+      await expect(one).toHaveCount(0)
+      expect(await focused(page)).toBe("")
+    })
 
   test("khung tự ẩn sau một lúc, người dùng chỉ đang đứng ở nút bên trong", async ({
     page,
   }) => {
-    await open(page)
+    await openHeld(page)
     await press(page, "Hide soon")
     await page.keyboard.press("Tab")
     await expect(button(page, "Inside the panel")).toBeFocused()
+    await later(page)
     await expect(button(page, "Inside the panel")).toHaveCount(0)
     await expect.poll(() => focused(page)).toBe("")
   })
@@ -726,10 +747,11 @@ test.describe("những lúc không được chuyển focus", () => {
   test("bấm nút của dòng rồi sang ô khác trong dòng, dòng tự mất sau đó", async ({
     page,
   }) => {
-    await open(page)
+    await openHeld(page)
     await press(page, "Archive row")
     await page.keyboard.press("Tab")
     await expect(page.getByLabel("Note of the row")).toBeFocused()
+    await later(page)
     await expect(page.getByLabel("Note of the row")).toHaveCount(0)
     expect(await focused(page)).toBe("")
   })

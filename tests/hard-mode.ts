@@ -94,6 +94,9 @@ function holdLikeAPerson(page: Page) {
   hold(page.keyboard, "press", 1, 50)
 }
 
+/** Giới hạn thời gian của một ca, tính bằng mili giây. Chạy ở chế độ làm khó thì được gấp bốn. */
+export const seconds = (n: number) => n * 1000 * (process.env.HARD ? 4 : 1)
+
 /** playwright.config.ts gọi ở mọi tiến trình chạy thử. */
 export function hardMode(name: string | undefined) {
   if (!name) return
