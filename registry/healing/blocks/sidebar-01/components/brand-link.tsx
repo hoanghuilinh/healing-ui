@@ -26,10 +26,7 @@ export function BrandLink({ compact = false, className }: BrandLinkProps) {
         <AsteriskIcon className="size-4" />
       </span>
       <span
-        className={cn(
-          "text-md font-bold text-primary",
-          compact && "sr-only"
-        )}
+        className={cn("text-md font-bold text-primary", compact && "sr-only")}
       >
         Healing UI
       </span>

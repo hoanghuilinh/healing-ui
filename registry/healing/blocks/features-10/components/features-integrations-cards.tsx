@@ -112,7 +112,7 @@ export function FeaturesIntegrationsCards({
               <div className="relative flex h-full flex-col gap-xs rounded-2xl bg-secondary px-4xl pt-[42px] pb-4xl text-center forced-edge tablet:pt-[52px] tablet:pb-5xl print:break-inside-avoid">
                 <span
                   aria-hidden="true"
-                  className="absolute top-0 left-1/2 flex size-[52px] -translate-x-1/2 -translate-y-1/2 rounded-md bg-primary items-center justify-center shadow-xs-skeuomorphic inset-ring inset-ring-(--color-border-primary) tablet:size-16 tablet:rounded-xl"
+                  className="absolute top-0 left-1/2 flex size-[52px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-md bg-primary shadow-xs-skeuomorphic inset-ring inset-ring-(--color-border-primary) tablet:size-16 tablet:rounded-xl"
                 >
                   <AppIcon color={item.color}>{item.icon}</AppIcon>
                 </span>

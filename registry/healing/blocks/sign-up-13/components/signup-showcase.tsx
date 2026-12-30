@@ -13,7 +13,11 @@ import {
   LogInPrompt,
   SignUpForm,
 } from "@/registry/healing/blocks/sign-up-02/components/signup-form"
-import { Avatar, AvatarBadge, AvatarFallback } from "@/registry/healing/ui/avatar"
+import {
+  Avatar,
+  AvatarBadge,
+  AvatarFallback,
+} from "@/registry/healing/ui/avatar"
 import { AvatarGroup } from "@/registry/healing/ui/avatar-group"
 import { IconButton } from "@/registry/healing/ui/icon-button"
 import { Rating } from "@/registry/healing/ui/rating"
@@ -53,11 +57,9 @@ const CHECKED_GRID: React.CSSProperties = {
     "0 0",
     ...CHECKS.map(([column, row]) => `${column * 96}px ${row * 96}px`),
   ].join(", "),
-  backgroundRepeat: [
-    "repeat",
-    "repeat",
-    ...CHECKS.map(() => "no-repeat"),
-  ].join(", "),
+  backgroundRepeat: ["repeat", "repeat", ...CHECKS.map(() => "no-repeat")].join(
+    ", "
+  ),
 }
 
 export type SignUpShowcaseVariant =
@@ -78,7 +80,7 @@ function Logo() {
   return (
     <a
       href="#home"
-      className="absolute top-5xl start-5xl z-10 hidden items-center gap-md rounded-xs outline-none focus-visible:shadow-focus-ring desktop:flex desktop:print:top-0"
+      className="absolute start-5xl top-5xl z-10 hidden items-center gap-md rounded-xs outline-none focus-visible:shadow-focus-ring desktop:flex desktop:print:top-0"
     >
       <Logomark />
       <span className="text-xl font-bold text-primary">Healing UI</span>
@@ -309,7 +311,9 @@ function QuoteCarousel() {
                 <span className="text-md font-semibold text-primary">
                   {q.name}
                 </span>
-                <span className="text-sm font-medium text-tertiary">{q.role}</span>
+                <span className="text-sm font-medium text-tertiary">
+                  {q.role}
+                </span>
               </span>
             </figcaption>
           </figure>
@@ -334,7 +338,7 @@ function QuoteCarousel() {
               className={cn(
                 "h-2 rounded-full outline-none focus-visible:shadow-focus-ring",
                 i === index
-                  ? "w-4 bg-brand-solid forced-highlight"
+                  ? "w-4 forced-highlight bg-brand-solid"
                   : "w-2 bg-quaternary forced-edge hover:bg-(--color-border-primary)"
               )}
             />
@@ -373,8 +377,7 @@ const SHELL =
   "relative flex min-w-0 flex-1 flex-col items-center px-2xl pt-7xl pb-7xl desktop:flex-none desktop:justify-center desktop:px-3xl"
 
 /** Cột có logo và chân trang đặt nổi: chừa chỗ cho chúng, cửa sổ thấp thì trang cuộn. */
-const CORNERS =
-  "desktop:py-9xl desktop:print:pt-7xl desktop:print:pb-5xl"
+const CORNERS = "desktop:py-9xl desktop:print:pt-7xl desktop:print:pb-5xl"
 
 export function SignUpShowcase({
   variant = "quote-carousel",
@@ -391,8 +394,16 @@ export function SignUpShowcase({
 
   if (variant === "quote-carousel") {
     return (
-      <main className={cn("flex min-h-svh bg-primary print:min-h-0", className)} {...props}>
-        <div className={cn("relative hidden w-1/2 items-center justify-center bg-secondary px-3xl desktop:flex", CORNERS)}>
+      <main
+        className={cn("flex min-h-svh bg-primary print:min-h-0", className)}
+        {...props}
+      >
+        <div
+          className={cn(
+            "relative hidden w-1/2 items-center justify-center bg-secondary px-3xl desktop:flex",
+            CORNERS
+          )}
+        >
           <Logo />
           <QuoteCarousel />
           <Footer />
@@ -406,7 +417,10 @@ export function SignUpShowcase({
 
   if (variant === "image-background") {
     return (
-      <main className={cn("flex min-h-svh bg-primary print:min-h-0", className)} {...props}>
+      <main
+        className={cn("flex min-h-svh bg-primary print:min-h-0", className)}
+        {...props}
+      >
         <div className="relative hidden w-[64.4444%] items-center justify-center overflow-hidden bg-primary-solid px-3xl desktop:flex">
           {photo}
           <div className="absolute inset-0 bg-brand-section opacity-90" />
@@ -425,7 +439,12 @@ export function SignUpShowcase({
             <Reviews tone="on-brand" />
           </div>
         </div>
-        <div className={cn(SHELL, "desktop:flex-1 desktop:px-5xl desktop:print:py-xl")}>
+        <div
+          className={cn(
+            SHELL,
+            "desktop:flex-1 desktop:px-5xl desktop:print:py-xl"
+          )}
+        >
           <FormColumn logoDesktop />
         </div>
       </main>
@@ -434,7 +453,10 @@ export function SignUpShowcase({
 
   if (variant === "app-mockup") {
     return (
-      <main className={cn("flex min-h-svh bg-primary print:min-h-0", className)} {...props}>
+      <main
+        className={cn("flex min-h-svh bg-primary print:min-h-0", className)}
+        {...props}
+      >
         <div className={cn(SHELL, CORNERS, "desktop:w-1/2")}>
           <Logo />
           <FormColumn />
@@ -450,7 +472,10 @@ export function SignUpShowcase({
   }
 
   return (
-    <main className={cn("flex min-h-svh bg-primary print:min-h-0", className)} {...props}>
+    <main
+      className={cn("flex min-h-svh bg-primary print:min-h-0", className)}
+      {...props}
+    >
       {/* Hàng dưới chừa chỗ cho mũi tên và chân trang; cửa sổ cao thì hai hàng 1fr bằng nhau, form nằm giữa. */}
       <div
         className={cn(

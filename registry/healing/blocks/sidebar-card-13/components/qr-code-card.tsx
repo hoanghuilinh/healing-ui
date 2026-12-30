@@ -38,6 +38,7 @@ export function QrCodeCard() {
             role="img"
             aria-label={`QR code for ${APP_URL}`}
             viewBox={`-4 -4 ${SIZE + 8} ${SIZE + 8}`}
+            fill="none"
             shapeRendering="crispEdges"
             className="size-24 bg-(--color-white) text-black forced-color-adjust-none"
           >

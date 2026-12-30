@@ -22,7 +22,8 @@ export type CreditCardTheme =
   | "gradient-strip-vertical"
 
 const THEMES: Record<CreditCardTheme, string> = {
-  "brand-dark": "bg-linear-to-tr from-(--color-brand-900) to-(--color-brand-700)",
+  "brand-dark":
+    "bg-linear-to-tr from-(--color-brand-900) to-(--color-brand-700)",
   "gray-dark":
     "bg-linear-to-tr from-(--color-neutral-900) to-(--color-neutral-700)",
   transparent:

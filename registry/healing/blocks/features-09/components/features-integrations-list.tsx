@@ -128,7 +128,7 @@ export function FeaturesIntegrationsList({
             >
               <span
                 aria-hidden="true"
-                className="flex size-[52px] rounded-md bg-primary items-center justify-center shadow-xs-skeuomorphic inset-ring inset-ring-(--color-border-primary) tablet:size-16 tablet:rounded-xl"
+                className="flex size-[52px] items-center justify-center rounded-md bg-primary shadow-xs-skeuomorphic inset-ring inset-ring-(--color-border-primary) tablet:size-16 tablet:rounded-xl"
               >
                 <AppIcon color={item.color}>{item.icon}</AppIcon>
               </span>

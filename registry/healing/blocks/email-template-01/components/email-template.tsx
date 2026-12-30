@@ -350,7 +350,7 @@ function Body({ type }: { type: EmailTemplateType }) {
   if (type === "mockup-01") {
     return (
       <div className="flex flex-col items-start gap-7xl px-4xl py-5xl">
-        <div className="flex h-[152px] w-full justify-center tablet:h-[304px] print:contain-size">
+        <div className="flex h-[152px] w-full items-start justify-center tablet:h-[304px] print:contain-size">
           <LaptopMockup className="w-[263px] [--mockup-scale:0.3424] tablet:w-[528px] tablet:[--mockup-scale:0.6875]" />
         </div>
         <div className="flex flex-col items-start gap-5xl">
