@@ -142,12 +142,12 @@ export default function SpacingPage() {
       <Section
         id="width"
         title="Width"
-        note="Bề rộng tối đa của khối nội dung, hộp thoại, menu. Thanh mẫu bị cắt theo bề rộng cột."
+        note="Bề rộng của khối nội dung, hộp thoại, menu, cùng thang với Tailwind. Dùng với w-, min-w-, max-w-, basis-: ví dụ max-w-md. Thanh mẫu bị cắt theo bề rộng cột."
       >
         <TokenTable
           caption="Token width"
           tokens={WIDTH}
-          cls={(n) => `max-w-(${n})`}
+          cls={(n) => `max-w-${n.slice("--width-".length)}`}
           bar="width"
         />
       </Section>

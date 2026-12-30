@@ -1,5 +1,6 @@
 // Cài thử mọi component của registry @healing vào một dự án Next trống, đúng các lệnh ở trang Installation, rồi build
 // (CLAUDE.md A10, giai đoạn 4). Class của component phải ra đúng CSS như trên website.
+// Sau đó cài lại cả bộ vào một monorepo mới, theo trang Monorepo, và biên dịch cả hai gói.
 // Chạy sau `pnpm build` (cần public/r/*.json). Dùng: node --experimental-strip-types scripts/registry-smoke.ts
 // Giữ thư mục thử để xem: SMOKE_KEEP=1. Mỗi component ui có một dòng render trong SAMPLES; component mới
 // chưa có mẫu vẫn được import (build bắt lỗi import, type), và script nhắc thêm mẫu.
@@ -441,6 +442,8 @@ const ui = items.filter((i) => i.type === "registry:ui")
 const blocks = items.filter((i) => i.type === "registry:block")
 // Bộ chữ dịch: không component nào kéo theo, người dùng tự cài khi cần.
 const packs = ["labels-vi", "labels-ja"]
+const all = [...ui, ...blocks].map((i) => i.name).concat(packs)
+const wanted = all.map((name) => `@healing/${name}`)
 
 if (!existsSync(join(PUBLIC_R, "button.json"))) {
   console.error("registry-smoke: thiếu public/r: chạy pnpm build trước")
@@ -513,8 +516,21 @@ function strictTypes(app: string) {
 /** Giấy phép buộc giữ phần ghi nguồn khi chép tệp: bản cài về phải còn. */
 function keepsCredit(app: string) {
   for (const name of ["vietnam-map-data", "vietnam-province-data"])
-    if (!readFileSync(join(app, `components/ui/${name}.ts`), "utf8").includes("CC BY 3.0 IGO"))
-      throw new Error(`${name}.ts cài về mất phần ghi nguồn (lệnh cài bỏ chú thích đứng trước câu lệnh đầu tiên)`)
+    if (!readFileSync(join(app, `components/ui/${name}.tsx`), "utf8").includes("CC BY 3.0 IGO"))
+      throw new Error(`${name}.tsx cài về mất phần ghi nguồn (lệnh cài bỏ chú thích đứng trước câu lệnh đầu tiên)`)
+}
+
+/**
+ * Monorepo của shadcn: gói ui chỉ mở "./lib/*" tới tệp .ts, "./components/*" tới .tsx, và CLI đặt từng tệp theo alias của app. Sai đuôi tệp,
+ * sai alias hay thiếu gói là một trong hai gói không biên dịch được, dù dự án một gói ở trên vẫn chạy.
+ */
+async function monorepo(shadcn: string) {
+  await run(shadcn, ["init", "--monorepo", `${origin}/r/base-monorepo.json`, "--template", "next", "--name", "mono"])
+  const root = join(dir, "mono")
+  const web = join(root, "apps", "web")
+  await run("pnpm", ["add", "@base-ui/react", "@healing-icons/react"], web)
+  await run(shadcn, ["add", ...wanted, "--overwrite"], web)
+  await run("pnpm", ["typecheck"], root)
 }
 
 let ok = false
@@ -541,7 +557,7 @@ try {
   await run(shadcn, ["init", `${origin}/r/base.json`], app)
   await sameLook(app)
   strictTypes(app)
-  await run(shadcn, ["add", ...[...ui, ...blocks].map((i) => i.name).concat(packs).map((name) => `@healing/${name}`)], app)
+  await run(shadcn, ["add", ...wanted], app)
   keepsCredit(app)
   const missing = ui.filter((i) => !SAMPLES[i.name]).map((i) => i.name)
   const lines = ui.map((i) =>
@@ -584,6 +600,7 @@ export default function Layout({ children }: { children: ReactNode }) {
     const html = readFileSync(join(app, ".next", "server", "app", file), "utf8")
     if (!html.includes(text)) throw new Error(`${file} không có chữ "${text}": LabelsProvider không tới được component ở server`)
   }
+  await monorepo(shadcn)
   // Phần nền (khung trục của area, line, bar…; khung của hai bản đồ Việt Nam): chỉ dùng bên trong biểu đồ, đã dựng cùng chúng.
   const remind = missing.filter((name) => !["cartesian-frame", "vietnam-map-base"].includes(name))
   if (remind.length)
@@ -591,7 +608,7 @@ export default function Layout({ children }: { children: ReactNode }) {
       `registry-smoke: chưa có mẫu render cho ${remind.join(", ")} (thêm vào SAMPLES)`
     )
   console.log(
-    `registry-smoke: đạt, cài và build ${[...ui, ...blocks].map((i) => i.name).concat(packs).join(", ")}`
+    `registry-smoke: đạt, cài và build ${all.join(", ")}`
   )
   ok = true
 } finally {

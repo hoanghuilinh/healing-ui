@@ -1,5 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 
+import { seconds } from "./hard-mode"
 import { ready } from "./hydrated"
 
 // Biểu đồ có trục (Recharts) và Chart card: số đo Figma, tooltip chuột và bàn phím, chú thích bật tắt, mốc trục tròn,
@@ -509,7 +510,7 @@ for (const width of [1440, 375])
   test(`biểu đồ có trục: nhãn của cột đang trỏ đọc trọn, không chồng lên nhãn khác (${width} px)`, async ({
     page,
   }) => {
-    test.setTimeout(60_000)
+    test.setTimeout(seconds(60))
     for (const slug of [
       "line-chart",
       "area-chart",
@@ -560,7 +561,7 @@ for (const width of [1440, 375])
 test("biểu đồ có trục: nhãn trục X đọc trọn và cách nhau ở mọi bề rộng", async ({
   page,
 }) => {
-  test.setTimeout(90_000)
+  test.setTimeout(seconds(90))
   for (const slug of [
     "line-chart",
     "bar-chart",

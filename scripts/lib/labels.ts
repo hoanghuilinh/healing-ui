@@ -6,9 +6,9 @@ import ts from "typescript"
 
 export const UI = "registry/healing/ui"
 export const LIB = "registry/healing/lib"
-export const LABELS_LIB = `${LIB}/labels.tsx`
+export const LABELS_LIB = `${LIB}/labels.ts`
 export const PACKS = { vi: `${LIB}/labels-vi.ts`, ja: `${LIB}/labels-ja.ts` } as const
-const CHART_PACK = `${UI}/chart-labels.ts`
+const CHART_PACK = `${UI}/chart-labels.tsx`
 /** Tệp dịch: được phép có tiếng Việt, không khai báo LABELS. */
 export const TRANSLATIONS = new Set<string>([...Object.values(PACKS), CHART_PACK])
 

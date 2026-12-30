@@ -612,6 +612,11 @@ const lightHex = (t: Token) =>
 const spacingNames = tokensOf("spacing")
   .map((t) => t.codeSyntax!)
   .filter((s) => s.startsWith("--spacing-"))
+// Bề rộng theo tên (w-, min-w-, max-w-, basis-) lấy token Width của Figma, md = 448 px: đúng thang Tailwind và shadcn dùng cho các class
+// này. Không khai báo thì Tailwind lấy token khoảng cách cùng tên, max-w-md thành 8 px; Figma chỉ cho token khoảng cách làm gap.
+const widthNames = tokensOf("width")
+  .map((t) => t.codeSyntax!)
+  .filter((s) => s.startsWith("--width-"))
 const radiusNames = tokensOf("radius")
   .map((t) => t.codeSyntax!)
   .filter((s) => s.startsWith("--radius-"))
@@ -648,6 +653,12 @@ files["theme.css"] =
     .map(([ns, name, t]) => `  --${ns}-${name}: var(${t.codeSyntax});`)
     .join("\n") +
   "\n}\n\n" +
+  `/* Giữ nghĩa của Tailwind cho class trùng tên token khoảng cách: max-w-md rộng 448 px, max-w-none không giới hạn, leading-none cao bằng cỡ chữ. */\n` +
+  `@theme inline reference {\n` +
+  ["width", "min-width", "max-width", "flex-basis"]
+    .flatMap((ns) => widthNames.map((s) => `  --${ns}-${s.replace("--width-", "")}: var(${s});`))
+    .join("\n") +
+  `\n  --max-width-none: none;\n  --max-height-none: none;\n  --leading-none: 1;\n}\n\n` +
   `@theme inline {\n  --text-*: initial;\n` +
   sizeNames
     .map(

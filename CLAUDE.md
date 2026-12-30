@@ -118,7 +118,7 @@ pnpm figma:links       # kiểm link docs, block trong Figma (bản chụp docs/
 pnpm mapping:build     # bảng mapping -> src/lib/generated/components.ts (sidebar, trang Components, search); CI dừng nếu lệch, nếu component có set Figma mà chưa có từ khoá (mục 16), từ khoá trùng tên, tên khác của component khác, hoặc lệch dòng "Từ khoá:" trong Figma (bản chụp docs/figma-keywords.json; lệch chờ đợt CS ghi ở pending thì chỉ cảnh báo)
 pnpm registry:build    # shadcn build -> public/r/*.json (pnpm build chạy sẵn); check:rules dừng nếu registry.json thiếu file
 pnpm registry:validate # registry.json đúng định dạng của shadcn (CI chạy)
-pnpm registry:smoke    # sau build: tạo dự án Next trống, cài theo đúng trang Installation (init base.json, rồi mọi component), so CSS với token, build (CI chạy)
+pnpm registry:smoke    # sau build: tạo dự án Next trống, cài theo đúng trang Installation (init base.json, rồi mọi component), so CSS với token, build; rồi cài vào một monorepo mới, biên dịch hai gói (CI chạy)
 pnpm blocks:views      # mỗi block một route xem riêng ở src/app/view; pnpm dev và pnpm build tự chạy, không commit kết quả
 pnpm docs:build        # trang docs -> bản Markdown, llms.txt, blocks.md và mã của từng ví dụ; pnpm dev và pnpm build tự chạy, không commit kết quả
 pnpm docs:samples      # biên dịch mọi đoạn code mẫu trong docs với component trong registry (CI chạy); --write định dạng lại

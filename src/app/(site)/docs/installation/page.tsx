@@ -130,6 +130,10 @@ const ICONS = `import CheckIcon from "@healing-icons/react/outline/check"
 import CreditCardIcon from "@healing-icons/react/outline/credit-card"
 import CircleCheckFillIcon from "@healing-icons/react/fill/circle-check"`
 
+const OLD_FILES = `find . -name node_modules -prune -o -name "*.tsx" -print | while read -r f; do
+  [ -f "\${f%x}" ] && case "$f" in */lib/*) echo "$f" ;; *) echo "\${f%x}" ;; esac
+done`
+
 const JEST_NEXT = `import type { NextConfig } from "next"
 
 const nextConfig: NextConfig = {
@@ -183,7 +187,24 @@ export default function InstallationPage() {
         <PageActions />
       </header>
 
-      <Section id="new" title="Dự án mới">
+      <Section
+        id="new"
+        title="Dự án mới"
+        note={
+          <>
+            Next.js, một app, viết bằng TypeScript. Nhiều app dùng chung
+            component: trang{" "}
+            <Link href="/docs/monorepo" className={LINK}>
+              Monorepo
+            </Link>
+            . Không dùng TypeScript: trang{" "}
+            <Link href="/docs/javascript" className={LINK}>
+              JavaScript
+            </Link>
+            .
+          </>
+        }
+      >
         <div className="flex flex-col gap-4xl">
           <Section
             level={3}
@@ -313,6 +334,29 @@ export default function InstallationPage() {
         <p className="text-sm text-secondary">
           Khối mã cần thêm Geist Mono như với Vite. Block có cả trang thì trang
           nằm trong app/routes: khai báo đường dẫn cho nó ở app/routes.ts.
+        </p>
+      </Section>
+
+      <Section
+        id="package-imports"
+        title="Alias bắt đầu bằng #"
+        note={
+          <>
+            Dự án khai báo alias bằng imports trong package.json, ví dụ
+            #components/*, thay cho @/ trong tsconfig.json: khai báo theo{" "}
+            <a
+              href="https://ui.shadcn.com/docs/package-imports"
+              className={LINK}
+            >
+              hướng dẫn của shadcn
+            </a>
+            .
+          </>
+        }
+      >
+        <p className="text-sm text-secondary">
+          Chạy cùng lệnh init. CLI tự nhận alias và ghi import trong component
+          theo đúng kiểu đó.
         </p>
       </Section>
 
@@ -465,6 +509,14 @@ export default function InstallationPage() {
           bạn chưa sửa. Chọn y; bản mới chỉ khác dòng &quot;use client&quot;,
           không có tác dụng ở hai loại dự án này.
         </p>
+        <p className="text-sm text-secondary">
+          Đã cài trước ngày 30/12/2026: một số file đổi đuôi, trong lib là .ts,
+          trong components là .tsx. CLI không xoá file cũ, mà hai file trùng tên
+          thì dự án có thể chạy nhầm bản cũ. Ghi đè xong, chạy lệnh này ở thư
+          mục gốc: nó in ra file cũ của từng cặp trùng tên. Xem lại rồi xoá các
+          file đó. Dự án JavaScript thì đổi tsx trong lệnh thành jsx.
+        </p>
+        <CodeBlock code={OLD_FILES} />
       </Section>
 
       <Section id="browsers" title="Trình duyệt">

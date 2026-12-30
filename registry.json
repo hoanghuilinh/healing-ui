@@ -9,7 +9,11 @@
       "type": "registry:base",
       "title": "Healing UI",
       "description": "Bộ nền của Healing UI cho dự án Next.js: token, hàm cn, font Inter, dòng import trong globals.css và registry @healing trong components.json.",
-      "dependencies": ["@healing-icons/react"],
+      "dependencies": [
+        "@base-ui/react",
+        "@healing-icons/react",
+        "class-variance-authority"
+      ],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -54,6 +58,28 @@
         }
       },
       "docs": "Docs: https://healing-ui.vercel.app/docs/installation"
+    },
+    {
+      "name": "base-monorepo",
+      "extends": "none",
+      "type": "registry:base",
+      "title": "Healing UI cho monorepo",
+      "description": "Bộ nền của Healing UI cho monorepo tạo bằng shadcn init --monorepo: đủ mọi thứ của base, thêm font Geist Mono và alias lib trỏ vào gói ui dùng chung.",
+      "registryDependencies": ["@healing/base", "@healing/font-geist-mono"],
+      "config": {
+        "style": "base-nova",
+        "iconLibrary": "lucide",
+        "tailwind": {
+          "baseColor": "neutral"
+        },
+        "registries": {
+          "@healing": "https://healing-ui.vercel.app/r/{name}.json"
+        },
+        "aliases": {
+          "lib": "@workspace/ui/lib"
+        }
+      },
+      "docs": "Docs: https://healing-ui.vercel.app/docs/monorepo"
     },
     {
       "name": "font-inter",
@@ -198,7 +224,7 @@
       "docs": "Docs: https://healing-ui.vercel.app/docs/language",
       "files": [
         {
-          "path": "registry/healing/lib/labels.tsx",
+          "path": "registry/healing/lib/labels.ts",
           "type": "registry:lib"
         }
       ],
@@ -417,7 +443,7 @@
       "dependencies": ["@base-ui/react"],
       "files": [
         {
-          "path": "registry/healing/lib/field-scope.tsx",
+          "path": "registry/healing/lib/field-scope.ts",
           "type": "registry:lib"
         }
       ],
@@ -457,7 +483,7 @@
       "docs": "Docs: https://healing-ui.vercel.app/docs/accessibility#long-text",
       "files": [
         {
-          "path": "registry/healing/lib/inline-text.tsx",
+          "path": "registry/healing/lib/inline-text.ts",
           "type": "registry:lib"
         }
       ]
@@ -471,7 +497,7 @@
       "docs": "Docs: https://healing-ui.vercel.app/docs/accessibility#long-text",
       "files": [
         {
-          "path": "registry/healing/lib/one-line.tsx",
+          "path": "registry/healing/lib/one-line.ts",
           "type": "registry:lib"
         }
       ]
@@ -2089,7 +2115,7 @@
       "docs": "Docs: https://healing-ui.vercel.app/docs/components/chart",
       "files": [
         {
-          "path": "registry/healing/ui/chart-labels.ts",
+          "path": "registry/healing/ui/chart-labels.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2520,7 +2546,7 @@
           "type": "registry:ui"
         },
         {
-          "path": "registry/healing/ui/world-map-data.ts",
+          "path": "registry/healing/ui/world-map-data.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2538,7 +2564,7 @@
           "type": "registry:ui"
         },
         {
-          "path": "registry/healing/ui/vietnam-map-data.ts",
+          "path": "registry/healing/ui/vietnam-map-data.tsx",
           "type": "registry:ui"
         }
       ]
@@ -2563,7 +2589,7 @@
           "type": "registry:ui"
         },
         {
-          "path": "registry/healing/ui/vietnam-province-data.ts",
+          "path": "registry/healing/ui/vietnam-province-data.tsx",
           "type": "registry:ui"
         }
       ]
@@ -3200,7 +3226,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/sidebar-01/components/use-account.ts",
+          "path": "registry/healing/blocks/sidebar-01/components/use-account.tsx",
           "type": "registry:component"
         },
         {
@@ -3212,7 +3238,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/sidebar-01/components/use-current-path.ts",
+          "path": "registry/healing/blocks/sidebar-01/components/use-current-path.tsx",
           "type": "registry:component"
         },
         {
@@ -3272,11 +3298,11 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/dashboard-01/components/invoices.ts",
+          "path": "registry/healing/blocks/dashboard-01/components/invoices.tsx",
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/data-table-01/components/page-links.ts",
+          "path": "registry/healing/blocks/data-table-01/components/page-links.tsx",
           "type": "registry:component"
         },
         {
@@ -3288,7 +3314,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/dashboard-01/components/revenue.ts",
+          "path": "registry/healing/blocks/dashboard-01/components/revenue.tsx",
           "type": "registry:component"
         }
       ]
@@ -3365,7 +3391,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/sidebar-01/components/use-account.ts",
+          "path": "registry/healing/blocks/sidebar-01/components/use-account.tsx",
           "type": "registry:component"
         },
         {
@@ -3377,7 +3403,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/sidebar-01/components/use-current-path.ts",
+          "path": "registry/healing/blocks/sidebar-01/components/use-current-path.tsx",
           "type": "registry:component"
         },
         {
@@ -3433,15 +3459,15 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/dashboard-02/components/traffic.ts",
+          "path": "registry/healing/blocks/dashboard-02/components/traffic.tsx",
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/filter-bar-01/components/date-ranges.ts",
+          "path": "registry/healing/blocks/filter-bar-01/components/date-ranges.tsx",
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/filter-bar-01/components/filter-rules.ts",
+          "path": "registry/healing/blocks/filter-bar-01/components/filter-rules.tsx",
           "type": "registry:component"
         },
         {
@@ -3461,11 +3487,11 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/filter-bar-01/components/use-filter-draft.ts",
+          "path": "registry/healing/blocks/filter-bar-01/components/use-filter-draft.tsx",
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/filter-bar-01/components/filter-shortcuts.ts",
+          "path": "registry/healing/blocks/filter-bar-01/components/filter-shortcuts.tsx",
           "type": "registry:component"
         },
         {
@@ -3537,7 +3563,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/sidebar-01/components/use-account.ts",
+          "path": "registry/healing/blocks/sidebar-01/components/use-account.tsx",
           "type": "registry:component"
         },
         {
@@ -3549,7 +3575,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/sidebar-01/components/use-current-path.ts",
+          "path": "registry/healing/blocks/sidebar-01/components/use-current-path.tsx",
           "type": "registry:component"
         },
         {
@@ -3623,7 +3649,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/sidebar-01/components/use-current-path.ts",
+          "path": "registry/healing/blocks/sidebar-01/components/use-current-path.tsx",
           "type": "registry:component"
         },
         {
@@ -3647,7 +3673,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/sidebar-01/components/use-account.ts",
+          "path": "registry/healing/blocks/sidebar-01/components/use-account.tsx",
           "type": "registry:component"
         },
         {
@@ -3705,7 +3731,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/sidebar-01/components/use-current-path.ts",
+          "path": "registry/healing/blocks/sidebar-01/components/use-current-path.tsx",
           "type": "registry:component"
         },
         {
@@ -3729,7 +3755,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/sidebar-01/components/use-account.ts",
+          "path": "registry/healing/blocks/sidebar-01/components/use-account.tsx",
           "type": "registry:component"
         },
         {
@@ -3788,7 +3814,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/sidebar-01/components/use-current-path.ts",
+          "path": "registry/healing/blocks/sidebar-01/components/use-current-path.tsx",
           "type": "registry:component"
         },
         {
@@ -3812,7 +3838,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/sidebar-01/components/use-account.ts",
+          "path": "registry/healing/blocks/sidebar-01/components/use-account.tsx",
           "type": "registry:component"
         },
         {
@@ -3859,7 +3885,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/sidebar-01/components/use-current-path.ts",
+          "path": "registry/healing/blocks/sidebar-01/components/use-current-path.tsx",
           "type": "registry:component"
         },
         {
@@ -3887,7 +3913,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/sidebar-01/components/use-account.ts",
+          "path": "registry/healing/blocks/sidebar-01/components/use-account.tsx",
           "type": "registry:component"
         },
         {
@@ -3934,7 +3960,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/sidebar-01/components/use-current-path.ts",
+          "path": "registry/healing/blocks/sidebar-01/components/use-current-path.tsx",
           "type": "registry:component"
         },
         {
@@ -3962,7 +3988,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/sidebar-01/components/use-account.ts",
+          "path": "registry/healing/blocks/sidebar-01/components/use-account.tsx",
           "type": "registry:component"
         },
         {
@@ -4017,7 +4043,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/sidebar-01/components/use-current-path.ts",
+          "path": "registry/healing/blocks/sidebar-01/components/use-current-path.tsx",
           "type": "registry:component"
         },
         {
@@ -4045,7 +4071,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/sidebar-01/components/use-account.ts",
+          "path": "registry/healing/blocks/sidebar-01/components/use-account.tsx",
           "type": "registry:component"
         },
         {
@@ -4504,7 +4530,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/sidebar-01/components/use-account.ts",
+          "path": "registry/healing/blocks/sidebar-01/components/use-account.tsx",
           "type": "registry:component"
         },
         {
@@ -4516,7 +4542,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/sidebar-01/components/use-current-path.ts",
+          "path": "registry/healing/blocks/sidebar-01/components/use-current-path.tsx",
           "type": "registry:component"
         },
         {
@@ -4597,7 +4623,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/sidebar-01/components/use-account.ts",
+          "path": "registry/healing/blocks/sidebar-01/components/use-account.tsx",
           "type": "registry:component"
         },
         {
@@ -4609,7 +4635,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/sidebar-01/components/use-current-path.ts",
+          "path": "registry/healing/blocks/sidebar-01/components/use-current-path.tsx",
           "type": "registry:component"
         },
         {
@@ -4694,7 +4720,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/sidebar-01/components/use-account.ts",
+          "path": "registry/healing/blocks/sidebar-01/components/use-account.tsx",
           "type": "registry:component"
         },
         {
@@ -4706,7 +4732,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/sidebar-01/components/use-current-path.ts",
+          "path": "registry/healing/blocks/sidebar-01/components/use-current-path.tsx",
           "type": "registry:component"
         },
         {
@@ -4787,7 +4813,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/sidebar-01/components/use-account.ts",
+          "path": "registry/healing/blocks/sidebar-01/components/use-account.tsx",
           "type": "registry:component"
         },
         {
@@ -4799,7 +4825,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/sidebar-01/components/use-current-path.ts",
+          "path": "registry/healing/blocks/sidebar-01/components/use-current-path.tsx",
           "type": "registry:component"
         },
         {
@@ -4923,7 +4949,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/cta-05/components/company-logos-cta-05.ts",
+          "path": "registry/healing/blocks/cta-05/components/company-logos-cta-05.tsx",
           "type": "registry:component"
         }
       ]
@@ -4950,7 +4976,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/cta-06/components/company-logos-cta-06.ts",
+          "path": "registry/healing/blocks/cta-06/components/company-logos-cta-06.tsx",
           "type": "registry:component"
         }
       ]
@@ -5555,7 +5581,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/sidebar-01/components/use-account.ts",
+          "path": "registry/healing/blocks/sidebar-01/components/use-account.tsx",
           "type": "registry:component"
         },
         {
@@ -5567,7 +5593,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/sidebar-01/components/use-current-path.ts",
+          "path": "registry/healing/blocks/sidebar-01/components/use-current-path.tsx",
           "type": "registry:component"
         },
         {
@@ -5679,7 +5705,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/sidebar-01/components/use-account.ts",
+          "path": "registry/healing/blocks/sidebar-01/components/use-account.tsx",
           "type": "registry:component"
         },
         {
@@ -5691,7 +5717,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/sidebar-01/components/use-current-path.ts",
+          "path": "registry/healing/blocks/sidebar-01/components/use-current-path.tsx",
           "type": "registry:component"
         },
         {
@@ -8180,7 +8206,7 @@
           "type": "registry:ui"
         },
         {
-          "path": "registry/healing/ui/social-logos.ts",
+          "path": "registry/healing/ui/social-logos.tsx",
           "type": "registry:ui"
         }
       ]
@@ -8638,7 +8664,7 @@
           "type": "registry:ui"
         },
         {
-          "path": "registry/healing/ui/button-variants.ts",
+          "path": "registry/healing/ui/button-variants.tsx",
           "type": "registry:ui"
         }
       ]
@@ -8798,7 +8824,7 @@
           "type": "registry:ui"
         },
         {
-          "path": "registry/healing/ui/badge-variants.ts",
+          "path": "registry/healing/ui/badge-variants.tsx",
           "type": "registry:ui"
         }
       ]
@@ -8824,7 +8850,7 @@
           "type": "registry:ui"
         },
         {
-          "path": "registry/healing/ui/badge-group-variants.ts",
+          "path": "registry/healing/ui/badge-group-variants.tsx",
           "type": "registry:ui"
         }
       ]
@@ -12723,7 +12749,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/testimonial-02/components/company-logos-testimonial-02.ts",
+          "path": "registry/healing/blocks/testimonial-02/components/company-logos-testimonial-02.tsx",
           "type": "registry:component"
         }
       ]
@@ -12751,7 +12777,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/testimonial-03/components/company-logos-testimonial-03.ts",
+          "path": "registry/healing/blocks/testimonial-03/components/company-logos-testimonial-03.tsx",
           "type": "registry:component"
         }
       ]
@@ -12949,7 +12975,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/testimonial-11/components/company-logos-testimonial-11.ts",
+          "path": "registry/healing/blocks/testimonial-11/components/company-logos-testimonial-11.tsx",
           "type": "registry:component"
         }
       ]
@@ -13002,7 +13028,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/testimonial-13/components/company-logos-testimonial-13.ts",
+          "path": "registry/healing/blocks/testimonial-13/components/company-logos-testimonial-13.tsx",
           "type": "registry:component"
         }
       ]
@@ -13084,7 +13110,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/testimonial-16/components/company-logos-testimonial-16.ts",
+          "path": "registry/healing/blocks/testimonial-16/components/company-logos-testimonial-16.tsx",
           "type": "registry:component"
         }
       ]
@@ -13685,7 +13711,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/hero-07/components/company-logos-hero-07.ts",
+          "path": "registry/healing/blocks/hero-07/components/company-logos-hero-07.tsx",
           "type": "registry:component"
         }
       ]
@@ -13738,7 +13764,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/hero-07/components/company-logos-hero-07.ts",
+          "path": "registry/healing/blocks/hero-07/components/company-logos-hero-07.tsx",
           "type": "registry:component"
         }
       ]
@@ -13791,7 +13817,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/hero-07/components/company-logos-hero-07.ts",
+          "path": "registry/healing/blocks/hero-07/components/company-logos-hero-07.tsx",
           "type": "registry:component"
         }
       ]
@@ -13844,7 +13870,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/hero-07/components/company-logos-hero-07.ts",
+          "path": "registry/healing/blocks/hero-07/components/company-logos-hero-07.tsx",
           "type": "registry:component"
         }
       ]
@@ -13897,7 +13923,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/hero-07/components/company-logos-hero-07.ts",
+          "path": "registry/healing/blocks/hero-07/components/company-logos-hero-07.tsx",
           "type": "registry:component"
         }
       ]
@@ -13950,7 +13976,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/hero-07/components/company-logos-hero-07.ts",
+          "path": "registry/healing/blocks/hero-07/components/company-logos-hero-07.tsx",
           "type": "registry:component"
         }
       ]
@@ -14003,7 +14029,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/hero-07/components/company-logos-hero-07.ts",
+          "path": "registry/healing/blocks/hero-07/components/company-logos-hero-07.tsx",
           "type": "registry:component"
         }
       ]
@@ -14056,7 +14082,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/hero-07/components/company-logos-hero-07.ts",
+          "path": "registry/healing/blocks/hero-07/components/company-logos-hero-07.tsx",
           "type": "registry:component"
         }
       ]
@@ -14491,7 +14517,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/hero-23/components/card-layouts.ts",
+          "path": "registry/healing/blocks/hero-23/components/card-layouts.tsx",
           "type": "registry:component"
         },
         {
@@ -14530,7 +14556,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/hero-23/components/card-layouts.ts",
+          "path": "registry/healing/blocks/hero-23/components/card-layouts.tsx",
           "type": "registry:component"
         },
         {
@@ -14569,7 +14595,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/hero-23/components/card-layouts.ts",
+          "path": "registry/healing/blocks/hero-23/components/card-layouts.tsx",
           "type": "registry:component"
         },
         {
@@ -14608,7 +14634,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/hero-23/components/card-layouts.ts",
+          "path": "registry/healing/blocks/hero-23/components/card-layouts.tsx",
           "type": "registry:component"
         },
         {
@@ -14647,7 +14673,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/hero-23/components/card-layouts.ts",
+          "path": "registry/healing/blocks/hero-23/components/card-layouts.tsx",
           "type": "registry:component"
         },
         {
@@ -14686,7 +14712,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/hero-23/components/card-layouts.ts",
+          "path": "registry/healing/blocks/hero-23/components/card-layouts.tsx",
           "type": "registry:component"
         },
         {
@@ -14725,7 +14751,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/hero-23/components/card-layouts.ts",
+          "path": "registry/healing/blocks/hero-23/components/card-layouts.tsx",
           "type": "registry:component"
         },
         {
@@ -14764,7 +14790,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/hero-23/components/card-layouts.ts",
+          "path": "registry/healing/blocks/hero-23/components/card-layouts.tsx",
           "type": "registry:component"
         },
         {
@@ -14803,7 +14829,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/hero-23/components/card-layouts.ts",
+          "path": "registry/healing/blocks/hero-23/components/card-layouts.tsx",
           "type": "registry:component"
         },
         {
@@ -14842,7 +14868,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/hero-23/components/card-layouts.ts",
+          "path": "registry/healing/blocks/hero-23/components/card-layouts.tsx",
           "type": "registry:component"
         },
         {
@@ -14881,7 +14907,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/hero-23/components/card-layouts.ts",
+          "path": "registry/healing/blocks/hero-23/components/card-layouts.tsx",
           "type": "registry:component"
         },
         {
@@ -15321,7 +15347,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/social-proof-01/components/company-logos-social-proof-01.ts",
+          "path": "registry/healing/blocks/social-proof-01/components/company-logos-social-proof-01.tsx",
           "type": "registry:component"
         }
       ]
@@ -15344,7 +15370,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/social-proof-02/components/company-logos-social-proof-02.ts",
+          "path": "registry/healing/blocks/social-proof-02/components/company-logos-social-proof-02.tsx",
           "type": "registry:component"
         }
       ]
@@ -15367,7 +15393,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/social-proof-03/components/company-logos-social-proof-03.ts",
+          "path": "registry/healing/blocks/social-proof-03/components/company-logos-social-proof-03.tsx",
           "type": "registry:component"
         }
       ]
@@ -15390,7 +15416,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/social-proof-04/components/company-logos-social-proof-04.ts",
+          "path": "registry/healing/blocks/social-proof-04/components/company-logos-social-proof-04.tsx",
           "type": "registry:component"
         }
       ]
@@ -15413,7 +15439,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/social-proof-05/components/company-logos-social-proof-05.ts",
+          "path": "registry/healing/blocks/social-proof-05/components/company-logos-social-proof-05.tsx",
           "type": "registry:component"
         }
       ]
@@ -15436,7 +15462,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/social-proof-01/components/company-logos-social-proof-01.ts",
+          "path": "registry/healing/blocks/social-proof-01/components/company-logos-social-proof-01.tsx",
           "type": "registry:component"
         }
       ]
@@ -16636,11 +16662,11 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/data-table-01/components/use-data-table.ts",
+          "path": "registry/healing/blocks/data-table-01/components/use-data-table.tsx",
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/data-table-01/components/export-csv.ts",
+          "path": "registry/healing/blocks/data-table-01/components/export-csv.tsx",
           "type": "registry:component"
         },
         {
@@ -16652,11 +16678,11 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/data-table-01/components/members.ts",
+          "path": "registry/healing/blocks/data-table-01/components/members.tsx",
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/filter-bar-01/components/filter-rules.ts",
+          "path": "registry/healing/blocks/filter-bar-01/components/filter-rules.tsx",
           "type": "registry:component"
         },
         {
@@ -16668,7 +16694,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/data-table-01/components/table-filters.ts",
+          "path": "registry/healing/blocks/data-table-01/components/table-filters.tsx",
           "type": "registry:component"
         },
         {
@@ -16680,19 +16706,19 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/data-table-01/components/page-links.ts",
+          "path": "registry/healing/blocks/data-table-01/components/page-links.tsx",
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/data-table-01/components/use-refresh.ts",
+          "path": "registry/healing/blocks/data-table-01/components/use-refresh.tsx",
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/data-table-01/components/use-undoable-delete.ts",
+          "path": "registry/healing/blocks/data-table-01/components/use-undoable-delete.tsx",
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/filter-bar-01/components/date-ranges.ts",
+          "path": "registry/healing/blocks/filter-bar-01/components/date-ranges.tsx",
           "type": "registry:component"
         },
         {
@@ -16712,7 +16738,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/filter-bar-01/components/use-filter-draft.ts",
+          "path": "registry/healing/blocks/filter-bar-01/components/use-filter-draft.tsx",
           "type": "registry:component"
         },
         {
@@ -16782,7 +16808,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/dashboard-01/components/invoices.ts",
+          "path": "registry/healing/blocks/dashboard-01/components/invoices.tsx",
           "type": "registry:component"
         },
         {
@@ -16790,11 +16816,11 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/data-table-01/components/use-data-table.ts",
+          "path": "registry/healing/blocks/data-table-01/components/use-data-table.tsx",
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/data-table-01/components/export-csv.ts",
+          "path": "registry/healing/blocks/data-table-01/components/export-csv.tsx",
           "type": "registry:component"
         },
         {
@@ -16810,11 +16836,11 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/data-table-01/components/table-filters.ts",
+          "path": "registry/healing/blocks/data-table-01/components/table-filters.tsx",
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/filter-bar-01/components/filter-rules.ts",
+          "path": "registry/healing/blocks/filter-bar-01/components/filter-rules.tsx",
           "type": "registry:component"
         },
         {
@@ -16826,15 +16852,15 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/data-table-01/components/page-links.ts",
+          "path": "registry/healing/blocks/data-table-01/components/page-links.tsx",
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/data-table-01/components/use-refresh.ts",
+          "path": "registry/healing/blocks/data-table-01/components/use-refresh.tsx",
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/data-table-01/components/use-undoable-delete.ts",
+          "path": "registry/healing/blocks/data-table-01/components/use-undoable-delete.tsx",
           "type": "registry:component"
         },
         {
@@ -16846,7 +16872,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/filter-bar-01/components/date-ranges.ts",
+          "path": "registry/healing/blocks/filter-bar-01/components/date-ranges.tsx",
           "type": "registry:component"
         },
         {
@@ -16866,11 +16892,11 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/filter-bar-01/components/use-filter-draft.ts",
+          "path": "registry/healing/blocks/filter-bar-01/components/use-filter-draft.tsx",
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/filter-bar-01/components/filter-shortcuts.ts",
+          "path": "registry/healing/blocks/filter-bar-01/components/filter-shortcuts.tsx",
           "type": "registry:component"
         },
         {
@@ -16940,11 +16966,11 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/data-table-01/components/use-data-table.ts",
+          "path": "registry/healing/blocks/data-table-01/components/use-data-table.tsx",
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/data-table-01/components/export-csv.ts",
+          "path": "registry/healing/blocks/data-table-01/components/export-csv.tsx",
           "type": "registry:component"
         },
         {
@@ -16960,11 +16986,11 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/data-table-01/components/table-filters.ts",
+          "path": "registry/healing/blocks/data-table-01/components/table-filters.tsx",
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/filter-bar-01/components/filter-rules.ts",
+          "path": "registry/healing/blocks/filter-bar-01/components/filter-rules.tsx",
           "type": "registry:component"
         },
         {
@@ -16976,23 +17002,23 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/data-table-01/components/page-links.ts",
+          "path": "registry/healing/blocks/data-table-01/components/page-links.tsx",
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/data-table-01/components/use-refresh.ts",
+          "path": "registry/healing/blocks/data-table-01/components/use-refresh.tsx",
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/data-table-01/components/use-undoable-delete.ts",
+          "path": "registry/healing/blocks/data-table-01/components/use-undoable-delete.tsx",
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/data-table-03/components/companies.ts",
+          "path": "registry/healing/blocks/data-table-03/components/companies.tsx",
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/data-table-01/components/members.ts",
+          "path": "registry/healing/blocks/data-table-01/components/members.tsx",
           "type": "registry:component"
         },
         {
@@ -17000,7 +17026,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/filter-bar-01/components/date-ranges.ts",
+          "path": "registry/healing/blocks/filter-bar-01/components/date-ranges.tsx",
           "type": "registry:component"
         },
         {
@@ -17020,7 +17046,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/filter-bar-01/components/use-filter-draft.ts",
+          "path": "registry/healing/blocks/filter-bar-01/components/use-filter-draft.tsx",
           "type": "registry:component"
         },
         {
@@ -17096,7 +17122,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/data-table-01/components/use-data-table.ts",
+          "path": "registry/healing/blocks/data-table-01/components/use-data-table.tsx",
           "type": "registry:component"
         },
         {
@@ -17112,11 +17138,11 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/data-table-01/components/table-filters.ts",
+          "path": "registry/healing/blocks/data-table-01/components/table-filters.tsx",
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/filter-bar-01/components/filter-rules.ts",
+          "path": "registry/healing/blocks/filter-bar-01/components/filter-rules.tsx",
           "type": "registry:component"
         },
         {
@@ -17128,15 +17154,15 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/data-table-01/components/page-links.ts",
+          "path": "registry/healing/blocks/data-table-01/components/page-links.tsx",
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/data-table-01/components/use-refresh.ts",
+          "path": "registry/healing/blocks/data-table-01/components/use-refresh.tsx",
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/data-table-01/components/use-undoable-delete.ts",
+          "path": "registry/healing/blocks/data-table-01/components/use-undoable-delete.tsx",
           "type": "registry:component"
         },
         {
@@ -17148,7 +17174,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/filter-bar-01/components/date-ranges.ts",
+          "path": "registry/healing/blocks/filter-bar-01/components/date-ranges.tsx",
           "type": "registry:component"
         },
         {
@@ -17168,11 +17194,11 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/filter-bar-01/components/use-filter-draft.ts",
+          "path": "registry/healing/blocks/filter-bar-01/components/use-filter-draft.tsx",
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/filter-bar-01/components/filter-shortcuts.ts",
+          "path": "registry/healing/blocks/filter-bar-01/components/filter-shortcuts.tsx",
           "type": "registry:component"
         },
         {
@@ -17188,7 +17214,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/data-table-04/components/files.ts",
+          "path": "registry/healing/blocks/data-table-04/components/files.tsx",
           "type": "registry:component"
         },
         {
@@ -17242,7 +17268,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/data-table-01/components/export-csv.ts",
+          "path": "registry/healing/blocks/data-table-01/components/export-csv.tsx",
           "type": "registry:component"
         },
         {
@@ -17270,11 +17296,11 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/data-table-05/components/products.ts",
+          "path": "registry/healing/blocks/data-table-05/components/products.tsx",
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/data-table-05/components/use-history.ts",
+          "path": "registry/healing/blocks/data-table-05/components/use-history.tsx",
           "type": "registry:component"
         }
       ]
@@ -17775,7 +17801,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/filter-bar-01/components/date-ranges.ts",
+          "path": "registry/healing/blocks/filter-bar-01/components/date-ranges.tsx",
           "type": "registry:component"
         },
         {
@@ -17787,7 +17813,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/filter-bar-01/components/filter-rules.ts",
+          "path": "registry/healing/blocks/filter-bar-01/components/filter-rules.tsx",
           "type": "registry:component"
         },
         {
@@ -17799,7 +17825,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/filter-bar-01/components/use-filter-draft.ts",
+          "path": "registry/healing/blocks/filter-bar-01/components/use-filter-draft.tsx",
           "type": "registry:component"
         },
         {
@@ -17807,7 +17833,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/filter-bar-01/components/orders.ts",
+          "path": "registry/healing/blocks/filter-bar-01/components/orders.tsx",
           "type": "registry:component"
         },
         {
@@ -17858,11 +17884,11 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/filter-bar-01/components/orders.ts",
+          "path": "registry/healing/blocks/filter-bar-01/components/orders.tsx",
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/filter-bar-01/components/filter-rules.ts",
+          "path": "registry/healing/blocks/filter-bar-01/components/filter-rules.tsx",
           "type": "registry:component"
         },
         {
@@ -17919,7 +17945,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/filter-bar-01/components/filter-rules.ts",
+          "path": "registry/healing/blocks/filter-bar-01/components/filter-rules.tsx",
           "type": "registry:component"
         },
         {
@@ -17931,11 +17957,11 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/filter-bar-01/components/use-filter-draft.ts",
+          "path": "registry/healing/blocks/filter-bar-01/components/use-filter-draft.tsx",
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/filter-bar-01/components/orders.ts",
+          "path": "registry/healing/blocks/filter-bar-01/components/orders.tsx",
           "type": "registry:component"
         },
         {
@@ -17976,7 +18002,7 @@
           "target": "app/filter-bar-04/page.tsx"
         },
         {
-          "path": "registry/healing/blocks/filter-bar-01/components/filter-rules.ts",
+          "path": "registry/healing/blocks/filter-bar-01/components/filter-rules.tsx",
           "type": "registry:component"
         },
         {
@@ -18000,11 +18026,11 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/filter-bar-01/components/use-filter-draft.ts",
+          "path": "registry/healing/blocks/filter-bar-01/components/use-filter-draft.tsx",
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/filter-bar-01/components/orders.ts",
+          "path": "registry/healing/blocks/filter-bar-01/components/orders.tsx",
           "type": "registry:component"
         },
         {
@@ -18053,7 +18079,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/filter-bar-01/components/date-ranges.ts",
+          "path": "registry/healing/blocks/filter-bar-01/components/date-ranges.tsx",
           "type": "registry:component"
         },
         {
@@ -18065,7 +18091,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/filter-bar-01/components/filter-rules.ts",
+          "path": "registry/healing/blocks/filter-bar-01/components/filter-rules.tsx",
           "type": "registry:component"
         },
         {
@@ -18077,15 +18103,15 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/filter-bar-01/components/use-filter-draft.ts",
+          "path": "registry/healing/blocks/filter-bar-01/components/use-filter-draft.tsx",
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/filter-bar-01/components/filter-shortcuts.ts",
+          "path": "registry/healing/blocks/filter-bar-01/components/filter-shortcuts.tsx",
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/filter-bar-01/components/orders.ts",
+          "path": "registry/healing/blocks/filter-bar-01/components/orders.tsx",
           "type": "registry:component"
         },
         {
@@ -18144,7 +18170,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/filter-bar-01/components/date-ranges.ts",
+          "path": "registry/healing/blocks/filter-bar-01/components/date-ranges.tsx",
           "type": "registry:component"
         },
         {
@@ -18156,7 +18182,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/filter-bar-01/components/filter-rules.ts",
+          "path": "registry/healing/blocks/filter-bar-01/components/filter-rules.tsx",
           "type": "registry:component"
         },
         {
@@ -18168,7 +18194,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/filter-bar-01/components/use-filter-draft.ts",
+          "path": "registry/healing/blocks/filter-bar-01/components/use-filter-draft.tsx",
           "type": "registry:component"
         },
         {
@@ -18176,7 +18202,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/filter-bar-01/components/orders.ts",
+          "path": "registry/healing/blocks/filter-bar-01/components/orders.tsx",
           "type": "registry:component"
         },
         {
@@ -18234,7 +18260,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/filter-bar-01/components/filter-rules.ts",
+          "path": "registry/healing/blocks/filter-bar-01/components/filter-rules.tsx",
           "type": "registry:component"
         },
         {
@@ -18246,11 +18272,11 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/filter-bar-01/components/use-filter-draft.ts",
+          "path": "registry/healing/blocks/filter-bar-01/components/use-filter-draft.tsx",
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/filter-bar-01/components/orders.ts",
+          "path": "registry/healing/blocks/filter-bar-01/components/orders.tsx",
           "type": "registry:component"
         },
         {
@@ -18300,7 +18326,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/filter-bar-01/components/date-ranges.ts",
+          "path": "registry/healing/blocks/filter-bar-01/components/date-ranges.tsx",
           "type": "registry:component"
         },
         {
@@ -18312,7 +18338,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/filter-bar-01/components/filter-rules.ts",
+          "path": "registry/healing/blocks/filter-bar-01/components/filter-rules.tsx",
           "type": "registry:component"
         },
         {
@@ -18324,11 +18350,11 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/filter-bar-01/components/use-filter-draft.ts",
+          "path": "registry/healing/blocks/filter-bar-01/components/use-filter-draft.tsx",
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/filter-bar-01/components/orders.ts",
+          "path": "registry/healing/blocks/filter-bar-01/components/orders.tsx",
           "type": "registry:component"
         },
         {
@@ -18474,11 +18500,11 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/chat-01/components/conversations.ts",
+          "path": "registry/healing/blocks/chat-01/components/conversations.tsx",
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/chat-01/components/names.ts",
+          "path": "registry/healing/blocks/chat-01/components/names.tsx",
           "type": "registry:component"
         },
         {
@@ -18518,11 +18544,11 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/chat-01/components/picked-files.ts",
+          "path": "registry/healing/blocks/chat-01/components/picked-files.tsx",
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/chat-01/components/use-inbox.ts",
+          "path": "registry/healing/blocks/chat-01/components/use-inbox.tsx",
           "type": "registry:component"
         }
       ]
@@ -18559,7 +18585,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/chat-02/components/use-support-chat.ts",
+          "path": "registry/healing/blocks/chat-02/components/use-support-chat.tsx",
           "type": "registry:component"
         }
       ]
@@ -18597,7 +18623,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/chat-01/components/names.ts",
+          "path": "registry/healing/blocks/chat-01/components/names.tsx",
           "type": "registry:component"
         },
         {
@@ -18605,7 +18631,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/chat-03/components/ticket.ts",
+          "path": "registry/healing/blocks/chat-03/components/ticket.tsx",
           "type": "registry:component"
         },
         {
@@ -18613,7 +18639,7 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/chat-01/components/picked-files.ts",
+          "path": "registry/healing/blocks/chat-01/components/picked-files.tsx",
           "type": "registry:component"
         }
       ]
@@ -18657,11 +18683,11 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/assistant-01/components/has-hover.ts",
+          "path": "registry/healing/blocks/assistant-01/components/has-hover.tsx",
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/chat-01/components/picked-files.ts",
+          "path": "registry/healing/blocks/chat-01/components/picked-files.tsx",
           "type": "registry:component"
         },
         {
@@ -18669,11 +18695,11 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/assistant-01/components/use-assistant.ts",
+          "path": "registry/healing/blocks/assistant-01/components/use-assistant.tsx",
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/assistant-01/components/stream-answer.ts",
+          "path": "registry/healing/blocks/assistant-01/components/stream-answer.tsx",
           "type": "registry:component"
         }
       ]
@@ -18712,19 +18738,19 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/assistant-01/components/has-hover.ts",
+          "path": "registry/healing/blocks/assistant-01/components/has-hover.tsx",
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/assistant-01/components/use-assistant.ts",
+          "path": "registry/healing/blocks/assistant-01/components/use-assistant.tsx",
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/assistant-01/components/stream-answer.ts",
+          "path": "registry/healing/blocks/assistant-01/components/stream-answer.tsx",
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/chat-01/components/picked-files.ts",
+          "path": "registry/healing/blocks/chat-01/components/picked-files.tsx",
           "type": "registry:component"
         },
         {
@@ -18744,11 +18770,11 @@
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/assistant-02/components/launch.ts",
+          "path": "registry/healing/blocks/assistant-02/components/launch.tsx",
           "type": "registry:component"
         },
         {
-          "path": "registry/healing/blocks/assistant-02/components/page-answers.ts",
+          "path": "registry/healing/blocks/assistant-02/components/page-answers.tsx",
           "type": "registry:component"
         },
         {

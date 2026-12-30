@@ -74,6 +74,35 @@ export default function ChangelogPage() {
       </header>
 
       <Section
+        id="monorepo"
+        title="Cài vào monorepo và dự án JavaScript"
+        note={<Day of="2026-12-30" />}
+      >
+        <P>
+          Một lệnh tạo monorepo có sẵn Healing UI: component nằm trong gói ui
+          cho mọi app dùng chung, block vào từng app. Dự án không dùng
+          TypeScript, hay khai báo alias dạng <C>#components/*</C>, cũng cài
+          được trọn bộ.
+        </P>
+        <Points>
+          <li>
+            Từng bước cho dự án mới và dự án đã có:{" "}
+            <A href="/docs/monorepo">Monorepo</A>,{" "}
+            <A href="/docs/javascript">JavaScript</A>.
+          </li>
+          <li>
+            <C>max-w-md</C>, <C>w-sm</C>, <C>basis-lg</C> rộng đúng như trong
+            Tailwind. Trước đây <C>max-w-md</C> chỉ rộng 8 px. Cả thang ở trang{" "}
+            <A href="/docs/spacing#width">Spacing</A>.
+          </li>
+          <li>
+            Đã cài từ trước: một số file đổi đuôi, lần cập nhật tới cần dọn file
+            cũ. Cách làm: <A href="/docs/installation#update">Lấy bản mới</A>.
+          </li>
+        </Points>
+      </Section>
+
+      <Section
         id="forms"
         title="Dùng được với thư viện form"
         note={<Day of="2026-12-29" />}

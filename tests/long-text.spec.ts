@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test"
 
+import { seconds } from "./hard-mode"
 import { ready } from "./hydrated"
 import { measureCases, measureLongText } from "./long-text"
 import { settled } from "./settled"
@@ -46,7 +47,7 @@ for (const [path, width, least, texts] of PAGES) {
   test(`chữ dài không vỡ component: ${path} ở ${width} px`, async ({
     page,
   }) => {
-    test.setTimeout(60_000)
+    test.setTimeout(seconds(60))
     await open(page, path, width)
     await drawn(page, texts)
     // Nhãn trục còn sắp lại sau lần vẽ đầu nên đo lại tới khi yên.
@@ -126,7 +127,7 @@ for (const width of [1360, 320])
     test(`chữ dài không vỡ khung nổi (${kind}) ở ${width} px`, async ({
       page,
     }) => {
-      test.setTimeout(120_000)
+      test.setTimeout(seconds(120))
       await open(page, "/review/long-text/popups", width)
       const cases = page.locator(`[data-text=${kind}] [data-case]`)
       const names = await cases.evaluateAll((els) =>

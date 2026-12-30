@@ -127,6 +127,9 @@ const options: ts.CompilerOptions = {
     "@/components/ui/*": ["./registry/healing/ui/*"],
     "@/lib/*": ["./registry/healing/lib/*"],
     "@/registry/*": ["./registry/*"],
+    // Trang Monorepo: gói ui dùng chung, tên như khuôn của shadcn.
+    "@workspace/ui/components/*": ["./registry/healing/ui/*"],
+    "@workspace/ui/lib/*": ["./registry/healing/lib/*"],
     // Thư viện mẫu có dùng mà dự án không cài.
     "@tanstack/react-virtual": ["./scripts/lib/docs/react-virtual.d.ts"],
     "react-hook-form": ["./scripts/lib/docs/react-hook-form.d.ts"],

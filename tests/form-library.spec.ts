@@ -170,7 +170,8 @@ for (const engine of ["", ", trả lời như Safari"])
   })
 
 // Trên Safari ô chữ mất focus ngay khi phần nổi bắt đầu khép. Người dùng có thể đi luôn sang chỗ khác trước khi khép xong; ở đó bấm
-// một nút không đưa focus vào nút, chỉ có cú bấm cho biết họ đã sang chỗ khác.
+// một nút không đưa focus vào nút, chỉ có cú bấm cho biết họ đã sang chỗ khác. Phần nổi được giữ ở lúc đang khép tới khi đã sang nút
+// kia: máy bận thì việc hẹn trong trang tới trễ hơn cả lúc khép xong, focus đã về nút mở, và đó là một tình huống khác.
 for (const [act, names] of [
   ["focus", ["combobox-trigger", "color-picker-popover"]],
   ["click", ["inline-field-color", "fill-picker-popover"]],
@@ -187,7 +188,19 @@ for (const [act, names] of [
       await settled(popup(page))
       await popupText(page).focus()
       await send(box).evaluate((button: HTMLElement, act) => {
-        const go = () => setTimeout(() => button[act]())
+        const hold = new CSSStyleSheet()
+        hold.replaceSync(
+          `@keyframes hold-closing { to { --hold-closing: 1 } }
+          [data-ending-style] { animation: hold-closing 3600s !important }`
+        )
+        document.adoptedStyleSheets = [...document.adoptedStyleSheets, hold]
+        const go = () =>
+          setTimeout(() => {
+            button[act]()
+            for (const run of document.getAnimations())
+              if ((run as CSSAnimation).animationName === "hold-closing")
+                run.finish()
+          })
         addEventListener("focusout", go, { capture: true, once: true })
       }, act)
       await page.keyboard.press("Escape")

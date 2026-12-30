@@ -18,6 +18,7 @@ import { cn } from "@/registry/healing/lib/utils"
 
 type Trend = "positive" | "negative" | "neutral"
 type Direction = "up" | "down" | "flat"
+type TrendType = "arrow" | "trend" | "outline" | "soft"
 type Surface = "default" | "on-brand"
 
 const DIRECTION: Record<Trend, Direction> = {
@@ -32,7 +33,7 @@ const LABELS: Record<Direction, string> = {
 }
 
 // Icon theo type và hướng (Figma): arrow mũi tên thẳng, trend mũi tên xu hướng, outline, soft mũi tên chéo, thẳng.
-const TREND_ICON = {
+const TREND_ICON: Record<TrendType, Record<Direction, typeof ArrowUpIcon>> = {
   arrow: { up: ArrowUpIcon, down: ArrowDownIcon, flat: ArrowRightIcon },
   trend: {
     up: ArrowTrendUpIcon,
@@ -45,7 +46,7 @@ const TREND_ICON = {
     flat: ArrowRightIcon,
   },
   soft: { up: ArrowUpIcon, down: ArrowDownIcon, flat: ArrowRightIcon },
-} as const
+}
 
 // Màu: chữ và icon theo hướng (arrow, trend, soft); outline chữ xám, icon màu secondary.
 const TREND_TEXT: Record<Trend, string> = {
@@ -75,7 +76,7 @@ type MetricTrendProps = Omit<React.ComponentProps<"span">, "children"> & {
    */
   direction?: Direction
   /** arrow (mặc định) · trend · outline (khung viền, chữ xám) · soft (viên thuốc nền nhạt). */
-  type?: keyof typeof TREND_ICON
+  type?: TrendType
   /** Câu so sánh, ví dụ "vs last month" (Figma showComparison). */
   comparison?: React.ReactNode
   /** on-brand: trên nền bg-brand-section. */

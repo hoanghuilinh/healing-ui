@@ -53,7 +53,7 @@ pnpm build
 pnpm test:a11y tests/button.spec.ts
 ```
 
-Phần còn lại CI chạy: trợ năng ở mọi trang, sáng và tối, cả bộ ca thử trên WebKit (bộ máy của Safari) và Firefox, ảnh so, cài thử vào một dự án Next.js trống. Ca nào cần thứ chỉ Chrome có, như giả ngón tay, thì gắn nhãn `{ tag: "@chromium" }` và ghi vì sao. Ảnh so khác bản gốc vì bạn cố ý đổi hình thì ghi trong pull request, người quản lý repo sẽ cập nhật ảnh gốc.
+Phần còn lại CI chạy: trợ năng ở mọi trang, sáng và tối, cả bộ ca thử trên WebKit (bộ máy của Safari) và Firefox, ảnh so, cài thử vào một dự án Next.js trống và một monorepo mới. Ca nào cần thứ chỉ Chrome có, như giả ngón tay, thì gắn nhãn `{ tag: "@chromium" }` và ghi vì sao. Ảnh so khác bản gốc vì bạn cố ý đổi hình thì ghi trong pull request, người quản lý repo sẽ cập nhật ảnh gốc.
 
 ### Ca thử lúc xanh lúc đỏ
 
@@ -69,6 +69,8 @@ HARD=closing pnpm test:a11y tests/button.spec.ts
 | `freeze` | Trang đứng hình 3 giây ngay khi khung nổi đầu tiên hiện ra |
 | `press` | Chuột giữ 90 ms, phím giữ 50 ms như người thật |
 | `slow` | Trang chạy chậm đi bốn lần (chỉ Chrome) |
-| `late` | Mỗi thao tác xong nghỉ thêm 0,7 giây: chữ "Đã chép", toast, phim mẫu 12 giây có thể đã hết trước lúc ca thử tới xem |
+| `late` | Mỗi thao tác xong nghỉ thêm 0,7 giây: chữ "Đã chép", toast, đồng hồ đếm vài giây có thể đã qua trước lúc ca thử tới xem |
+
+Trang tự đổi sau một lúc (dữ liệu tới trễ, dòng tự mất, cột đang trôi) thì mở trang qua `holdClock` của `tests/page-clock.ts`: giờ của trang đứng yên, chỉ trôi khi ca thử gọi `page.clock.runFor(ms)`. Phần đang khép thì giữ lại ở lúc đó cho tới khi thao tác xong, xem ca "phần nổi đang khép mà đi ngay sang nút khác" trong `tests/form-library.spec.ts`.
 
 Cả bộ ca thử, trên trình duyệt nào, lặp mấy lần: workflow [Chạy tay](https://github.com/hoanghuilinh/healing-ui/actions/workflows/pages.yml).

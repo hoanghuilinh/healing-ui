@@ -31,7 +31,7 @@ import { DatePicker } from "@/registry/healing/ui/date-picker"
 import { Field, FieldLabel } from "@/registry/healing/ui/field"
 
 // Thanh lọc đủ công cụ (Figma Filter bar type dropdowns-and-date-picker): ba ô chọn có nhãn và Clear bên trái; khoảng ngày, ngăn lọc,
-// tìm kiếm bên phải. Màn hẹp chỉ còn ngày, ngăn lọc, tìm kiếm; ngăn lọc khi đó giữ cả điều kiện của ba ô chọn (xem filter-shortcuts.ts).
+// tìm kiếm bên phải. Màn hẹp chỉ còn ngày, ngăn lọc, tìm kiếm; ngăn lọc khi đó giữ cả điều kiện của ba ô chọn (xem filter-shortcuts.tsx).
 
 const RANGES = [7, 30, 90].map((days) => ({
   label: `Last ${days} days`,

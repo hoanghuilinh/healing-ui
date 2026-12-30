@@ -53,18 +53,18 @@ for (const [i, q] of ((spec.questions ?? []) as Question[]).entries())
 // backdrop-filter): mỗi hiệu ứng thành một mục "nhìn bằng mắt" trên trang duyệt.
 // Code của component có backdrop-blur mà spec thiếu "effects" thì dừng, để không sót.
 const kebab = spec.component.toLowerCase().replace(/[^a-z0-9]+/g, "-")
-const src = [`${kebab}.tsx`, `${kebab}-variants.ts`, "button-variants.ts"]
+const src = [`${kebab}.tsx`, `${kebab}-variants.tsx`, "button-variants.tsx"]
   .map((f) => join(ROOT, "registry", "healing", "ui", f))
   .filter((p) => existsSync(p))
 const own = join(ROOT, "registry", "healing", "ui", `${kebab}.tsx`)
-// File dùng chung (button-variants.ts) chỉ tính khi component import nó.
+// File dùng chung (button-variants.tsx) chỉ tính khi component import nó.
 const uses = (p: string) =>
   p === own ||
   (existsSync(own) &&
     readFileSync(own, "utf8").includes(
       `/${p.split("/").pop()!.replace(/\.tsx?$/, "")}"`
     ))
-// Blur trong button-variants.ts chỉ ở hierarchy glass, overlay*: component cố định hierarchy khác (Toggle: tertiary) thì không tính.
+// Blur trong button-variants.tsx chỉ ở hierarchy glass, overlay*: component cố định hierarchy khác (Toggle: tertiary) thì không tính.
 const BLUR_HIERARCHY = /^(glass|overlay(-light|-ghost)?)$/
 const fixedHierarchies = existsSync(own)
   ? [...readFileSync(own, "utf8").matchAll(/hierarchy: "([a-z-]+)"/g)].map((m) => m[1])
@@ -72,7 +72,7 @@ const fixedHierarchies = existsSync(own)
 // Chỉ lấy hằng viền (RIM, RIM_GRADIENT) mà không dùng buttonVariants (Rating scale) thì cũng không tính.
 const importsButtonVariants = existsSync(own) && /\bbuttonVariants\b/.test(readFileSync(own, "utf8"))
 const skipShared = (p: string) =>
-  p.endsWith("button-variants.ts") &&
+  p.endsWith("button-variants.tsx") &&
   (!importsButtonVariants ||
     (fixedHierarchies.length > 0 &&
       !fixedHierarchies.some((h) => BLUR_HIERARCHY.test(h))))

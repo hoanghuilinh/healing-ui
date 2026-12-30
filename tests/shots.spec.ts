@@ -1,5 +1,6 @@
 import { test } from "@playwright/test"
 
+import { seconds } from "./hard-mode"
 import { PAGES, THEMES } from "./pages"
 
 // Chụp mọi trang ở 375px và 1280px, sáng và tối, vào thư mục screenshots/ (không commit).
@@ -13,7 +14,7 @@ test.describe.configure({ mode: "parallel" })
 // Mỗi trang mở một lần rồi đổi chế độ sáng tối và bề ngang: mở lại 4 lần tốn 12 phút CI cho 556 trang (22/12/2026).
 for (const path of PAGES) {
   test(`shot: ${path}`, async ({ page }) => {
-    test.setTimeout(240_000)
+    test.setTimeout(seconds(240))
     await page.emulateMedia({ colorScheme: THEMES[0], reducedMotion: "reduce" })
     await page.setViewportSize({ width: WIDTHS[0], height: 900 })
     await page.goto(path)

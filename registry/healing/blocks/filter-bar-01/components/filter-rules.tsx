@@ -1,7 +1,7 @@
 import { plainDigits } from "@/registry/healing/lib/digits"
 
 // Điều kiện lọc dùng chung cho Filter menu, Filter drawer và thanh lọc nâng cao: kiểu dữ liệu và phép so, không có giao diện.
-// Dùng cho bảng của bạn: khai lại các trường (xem ORDER_FIELDS trong orders.ts); lọc ở máy chủ thì gửi rules đi thay cho matchesRules.
+// Dùng cho bảng của bạn: khai lại các trường (xem ORDER_FIELDS trong orders.tsx); lọc ở máy chủ thì gửi rules đi thay cho matchesRules.
 
 export type FilterField = {
   /** Tên cột của dòng dữ liệu. */

@@ -377,6 +377,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Installation",
     "href": "/docs/installation",
+    "id": "package-imports",
+    "title": "Alias bắt đầu bằng #"
+  },
+  {
+    "page": "Installation",
+    "href": "/docs/installation",
     "id": "icons",
     "title": "Icon"
   },
@@ -427,6 +433,52 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/installation",
     "id": "next",
     "title": "Tiếp theo"
+  },
+  {
+    "page": "JavaScript",
+    "href": "/docs/javascript",
+    "id": "new",
+    "title": "Dự án mới"
+  },
+  {
+    "page": "JavaScript",
+    "href": "/docs/javascript",
+    "id": "create",
+    "title": "1. Tạo dự án Next.js",
+    "nested": true
+  },
+  {
+    "page": "JavaScript",
+    "href": "/docs/javascript",
+    "id": "layout",
+    "title": "2. Đổi tên layout.js thành layout.jsx",
+    "nested": true
+  },
+  {
+    "page": "JavaScript",
+    "href": "/docs/javascript",
+    "id": "init",
+    "title": "3. Cài Healing UI",
+    "nested": true
+  },
+  {
+    "page": "JavaScript",
+    "href": "/docs/javascript",
+    "id": "add",
+    "title": "4. Thêm component",
+    "nested": true
+  },
+  {
+    "page": "JavaScript",
+    "href": "/docs/javascript",
+    "id": "existing",
+    "title": "Dự án có sẵn"
+  },
+  {
+    "page": "JavaScript",
+    "href": "/docs/javascript",
+    "id": "samples",
+    "title": "Đọc mã mẫu"
   },
   {
     "page": "Language",
@@ -493,6 +545,86 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/language",
     "id": "api",
     "title": "API"
+  },
+  {
+    "page": "Monorepo",
+    "href": "/docs/monorepo",
+    "id": "new",
+    "title": "Dự án mới"
+  },
+  {
+    "page": "Monorepo",
+    "href": "/docs/monorepo",
+    "id": "create",
+    "title": "1. Tạo monorepo",
+    "nested": true
+  },
+  {
+    "page": "Monorepo",
+    "href": "/docs/monorepo",
+    "id": "app-packages",
+    "title": "2. Thêm hai gói vào app",
+    "nested": true
+  },
+  {
+    "page": "Monorepo",
+    "href": "/docs/monorepo",
+    "id": "add",
+    "title": "3. Thêm component",
+    "nested": true
+  },
+  {
+    "page": "Monorepo",
+    "href": "/docs/monorepo",
+    "id": "use",
+    "title": "4. Dùng trong app",
+    "nested": true
+  },
+  {
+    "page": "Monorepo",
+    "href": "/docs/monorepo",
+    "id": "existing",
+    "title": "Monorepo đã có shadcn"
+  },
+  {
+    "page": "Monorepo",
+    "href": "/docs/monorepo",
+    "id": "registry",
+    "title": "1. Khai báo registry",
+    "nested": true
+  },
+  {
+    "page": "Monorepo",
+    "href": "/docs/monorepo",
+    "id": "alias",
+    "title": "2. Trỏ alias lib vào gói ui",
+    "nested": true
+  },
+  {
+    "page": "Monorepo",
+    "href": "/docs/monorepo",
+    "id": "tokens",
+    "title": "3. Cài token và font",
+    "nested": true
+  },
+  {
+    "page": "Monorepo",
+    "href": "/docs/monorepo",
+    "id": "components",
+    "title": "4. Thêm gói và component",
+    "nested": true
+  },
+  {
+    "page": "Monorepo",
+    "href": "/docs/monorepo",
+    "id": "files",
+    "title": "File nằm ở đâu"
+  },
+  {
+    "page": "Monorepo",
+    "href": "/docs/monorepo",
+    "id": "update",
+    "title": "Lấy bản mới"
   },
   {
     "page": "Radius",
@@ -13663,6 +13795,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/wheel-picker",
     "id": "duration",
     "title": "Khoảng thời gian"
+  },
+  {
+    "page": "Changelog",
+    "href": "/docs/changelog",
+    "id": "monorepo",
+    "title": "Cài vào monorepo và dự án JavaScript"
   },
   {
     "page": "Changelog",

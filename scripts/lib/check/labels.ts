@@ -1,4 +1,4 @@
-// Chữ có sẵn trong component (registry/healing/lib/labels.tsx): mặc định tiếng Anh, khai báo trong LABELS ở đầu file, đọc bằng useLabels
+// Chữ có sẵn trong component (registry/healing/lib/labels.ts): mặc định tiếng Anh, khai báo trong LABELS ở đầu file, đọc bằng useLabels
 // hoặc LabelText với tên nhóm trùng tên file. Module này chặn ba lỗi: viết thẳng tiếng Việt trong component; gọi sai tên nhóm;
 // bộ chữ labels-vi.ts, labels-ja.ts thiếu, thừa hoặc sai kiểu (chữ hay hàm) so với LABELS.
 import ts from "typescript"
@@ -8,7 +8,7 @@ import type { Check, Report } from "./common.ts"
 /** Tên riêng giữ tiếng Việt ở mọi ngôn ngữ. */
 const PROPER_NAMES = /Quần đảo (Hoàng|Trường) Sa/
 /** Tệp dữ liệu chỉ có tên riêng (tên tỉnh, thành). */
-const NAME_FILES = new Set(["registry/healing/ui/vietnam-province-data.ts"])
+const NAME_FILES = new Set(["registry/healing/ui/vietnam-province-data.tsx"])
 const VIETNAMESE = /[ăâđêôơưĂÂĐÊÔƠƯ\u0300\u0301\u0303\u0309\u0323]/
 
 function checkVietnamese(source: ts.SourceFile, file: string, report: Report) {

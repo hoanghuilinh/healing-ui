@@ -18,5 +18,5 @@ export function OneLine<T extends React.ElementType = "span">(
   props: OneLineProps<T>
 ) {
   const { as: Tag = "span", ...rest }: { as?: React.ElementType } = props
-  return <Tag onPointerEnter={titleWhenCut} {...rest} />
+  return React.createElement(Tag, { onPointerEnter: titleWhenCut, ...rest })
 }

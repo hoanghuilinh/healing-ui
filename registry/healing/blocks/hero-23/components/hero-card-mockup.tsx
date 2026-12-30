@@ -23,7 +23,7 @@ import { CARD_LAYOUTS, type CardPlacement } from "./card-layouts"
 import { CreditCard } from "./credit-card-hero-23"
 
 // Block hero-23 đến 33 (Figma Hero header section 1316:3622, type card-mockup-01 đến 11, phần Section; thanh điều hướng là
-// block navbar riêng). Hình là các thẻ ngân hàng (CreditCard) đặt nghiêng theo ma trận lấy từ Figma (card-layouts.ts):
+// block navbar riêng). Hình là các thẻ ngân hàng (CreditCard) đặt nghiêng theo ma trận lấy từ Figma (card-layouts.tsx):
 // - Giữa (01, 03, 05, 06): chữ căn giữa (tiêu đề 1024 hoặc 768), hai nút, cách 64 là khung thẻ rộng 1240 sát đáy section.
 //   01 nền khung bg-quaternary, 03 bg-brand-section (5 thẻ xoè), 05 và 06 không nền, có vầng sáng trắng (Light accent).
 // - Chia đôi (02, 04, 07, 09): chữ trái 588 (09: 604) căn giữa dọc, khung thẻ phải 588 (09: 604, bo 16).

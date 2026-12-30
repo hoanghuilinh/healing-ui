@@ -1,8 +1,8 @@
-// Sinh dữ liệu cho hai bản đồ Việt Nam (vietnam-map-data.ts, vietnam-province-data.ts). Chỉ chạy lại khi địa giới đổi.
+// Sinh dữ liệu cho hai bản đồ Việt Nam (vietnam-map-data.tsx, vietnam-province-data.tsx). Chỉ chạy lại khi địa giới đổi.
 //   1. Tải vnm_admin1.geojson trong gói GeoJSON ở https://data.humdata.org/dataset/cod-ab-vnm
 //   2. Ở một thư mục tạm ngoài repo: npm i topojson-server topojson-simplify topojson-client
 //   3. node scripts/vietnam-map-build.mjs <vnm_admin1.geojson> <thư mục tạm>
-//   4. npx prettier --write registry/healing/ui/vietnam-province-data.ts, rồi chạy tests/vietnam-map.spec.ts
+//   4. npx prettier --write registry/healing/ui/vietnam-province-data.tsx, rồi chạy tests/vietnam-map.spec.ts
 import { readFileSync, writeFileSync } from "node:fs"
 import { createRequire } from "node:module"
 import { join, resolve } from "node:path"
@@ -115,7 +115,7 @@ const NOTE = `// Sinh bằng script, không sửa tay.
 // phía tây). Để minh hoạ số liệu, không dùng để xác định địa giới.
 `
 writeFileSync(
-  join(OUT, "vietnam-map-data.ts"),
+  join(OUT, "vietnam-map-data.tsx"),
   `const VIETNAM_LAND =
   // Đất liền và đảo, dùng chung cho hai bản đồ.
 ${NOTE.replace(/^\/\//gm, "  //")}  // Hoàng Sa và Trường Sa quá nhỏ ở tỉ lệ này nên vietnam-map-base vẽ bằng ký hiệu và tên, luôn hiện.
@@ -125,7 +125,7 @@ export { VIETNAM_LAND }
 `
 )
 writeFileSync(
-  join(OUT, "vietnam-province-data.ts"),
+  join(OUT, "vietnam-province-data.tsx"),
   `const VIETNAM_PROVINCES: readonly { code: string; name: string }[] = [
   // Mã và tên 34 tỉnh, thành từ 01/07/2025 (Quyết định 19/2025/QĐ-TTg). Dùng được cho cả ô chọn tỉnh.
 ${units.map(({ code, name }) => `  { code: "${code}", name: "${name}" },`).join("\n")}

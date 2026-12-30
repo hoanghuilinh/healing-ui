@@ -52,7 +52,7 @@ function languageOf(code: string) {
   if (/[├└]/.test(code)) return "text"
   if (/^\s*[{[]/.test(code)) return "json"
   if (/^\s*(\/\*|@import|@theme|:root|\.[a-z])/.test(code)) return "css"
-  if (/^(pnpm|npm|npx|yarn|bun)\b/.test(code)) return "bash"
+  if (/^(pnpm|npm|npx|yarn|bun|mv|find) /.test(code)) return "bash"
   return /^\s*(import|<|"use client"|export|const|function|\/\/)/m.test(code)
     ? "tsx"
     : "text"

@@ -3,7 +3,7 @@ import { expect, test, type Page } from "@playwright/test"
 import { ready } from "./hydrated"
 import { clickItem } from "./settled"
 
-// Chữ có sẵn trong component (registry/healing/lib/labels.tsx): mặc định tiếng Anh, đổi cả trang bằng LabelsProvider; prop
+// Chữ có sẵn trong component (registry/healing/lib/labels.ts): mặc định tiếng Anh, đổi cả trang bằng LabelsProvider; prop
 // thắng LabelsProvider, chữ thiếu bản dịch lấy ở LabelsProvider bên ngoài rồi tới tiếng Anh. Trang thử: /docs/language.
 
 const PAGE = "/docs/language"

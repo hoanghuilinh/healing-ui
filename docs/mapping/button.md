@@ -1,6 +1,6 @@
 # Button: bảng ánh xạ prop (F5 bước 1, 2)
 
-Đọc set [Button 3287:427074](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3287-427074) ngày 11/12/2026: 576 biến thể, mặc định `size=2xs, hierarchy=primary, state=default, tone=default`. Linh duyệt 11/12/2026 (mặc định `md`, bỏ prop `show*`). Figma đã sửa FB-18 đến FB-21 (CS-017); FB-22 đóng: không phải lỗi (xem mục Màu). Code: `registry/healing/ui/button.tsx`, style `button-variants.ts`, trang `/docs/button`.
+Đọc set [Button 3287:427074](https://www.figma.com/design/RCHSdihNFoRAU45jXRv6Jd/?node-id=3287-427074) ngày 11/12/2026: 576 biến thể, mặc định `size=2xs, hierarchy=primary, state=default, tone=default`. Linh duyệt 11/12/2026 (mặc định `md`, bỏ prop `show*`). Figma đã sửa FB-18 đến FB-21 (CS-017); FB-22 đóng: không phải lỗi (xem mục Màu). Code: `registry/healing/ui/button.tsx`, style `button-variants.tsx`, trang `/docs/button`.
 
 ## API
 

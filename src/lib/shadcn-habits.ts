@@ -43,11 +43,6 @@ export const SHADCN_HABITS: readonly ShadcnMapRow[] = [
     "bg-primary",
     "Token tự đổi theo giao diện sáng, tối. Không viết dark: cho màu.",
   ],
-  [
-    "max-w-md",
-    "max-w-(--width-md)",
-    "Tên md thuộc về token khoảng cách: max-w-md ở đây là 8 px.",
-  ],
   ["text-base text-2xl", "text-md text-display-xs", "Tên cỡ chữ của Figma."],
   [
     "md:grid-cols-2 lg:grid-cols-3",

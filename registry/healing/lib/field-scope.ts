@@ -47,10 +47,10 @@ function FieldZone({
 }) {
   const scope = React.useContext(FieldScopeContext)
   const zone = React.useMemo(() => scope && { ...scope, kind }, [scope, kind])
-  return (
-    <FieldScopeContext.Provider value={zone}>
-      {children}
-    </FieldScopeContext.Provider>
+  return React.createElement(
+    FieldScopeContext.Provider,
+    { value: zone },
+    children
   )
 }
 
@@ -88,12 +88,10 @@ function useInnerActions(scope: FieldScope | null) {
 function FieldPart({ children }: { children: React.ReactNode }) {
   const scope = React.useContext(FieldScopeContext)
   if (!scope) return children
-  return (
-    <FieldPrimitive.Item
-      disabled={scope.disabled}
-      render={() => <>{children}</>}
-    />
-  )
+  return React.createElement(FieldPrimitive.Item, {
+    disabled: scope.disabled,
+    render: () => React.createElement(React.Fragment, null, children),
+  })
 }
 
 /** Chỗ mà ô có sẵn của Healing không thể là ô của Field: trong InputGroupAddon, component nhiều phần, nhóm lựa chọn. */
@@ -128,18 +126,17 @@ function FieldSide({
     [scope]
   )
   if (!scope || (auto && !APART[auto].includes(scope.kind))) return children
-  return (
-    <FieldPrimitive.Root
-      disabled={disabled}
-      validationMode={calm ? "onBlur" : undefined}
-      actionsRef={actions}
-      render={() => (
-        <FieldScopeContext.Provider value={side}>
-          {children}
-        </FieldScopeContext.Provider>
-      )}
-    />
-  )
+  return React.createElement(FieldPrimitive.Root, {
+    disabled,
+    validationMode: calm ? "onBlur" : undefined,
+    actionsRef: actions,
+    render: () =>
+      React.createElement(
+        FieldScopeContext.Provider,
+        { value: side },
+        children
+      ),
+  })
 }
 
 /** Phần đầu tiên trong khung dừng được bằng phím Tab và đang nhìn thấy: nơi đưa focus tới khi bấm nhãn của một nhóm. */
@@ -158,7 +155,7 @@ function firstStop(box: Element | null, selector?: string) {
 function useGroupRef<T extends HTMLElement>(
   ref: React.Ref<T> | undefined,
   find: (box: Element) => HTMLElement | null | undefined = firstStop
-) {
+): React.RefCallback<T> {
   const target = React.useRef(find)
   React.useLayoutEffect(() => {
     target.current = find
@@ -289,10 +286,10 @@ function PopupField({ children }: { children: React.ReactNode }) {
     }),
     [frame]
   )
-  return (
-    <PopupFieldContext.Provider value={link}>
-      {children}
-    </PopupFieldContext.Provider>
+  return React.createElement(
+    PopupFieldContext.Provider,
+    { value: link },
+    children
   )
 }
 
@@ -374,6 +371,10 @@ type FieldOwnerProps = FieldAttributes & {
   children: (link: FieldLink) => React.ReactElement
 }
 
+/** Input của Base UI chỉ nhận id sau khi JavaScript chạy: đặt id thẳng ở thẻ thì nhãn trong HTML từ máy chủ trỏ đúng chỗ. */
+const inputWith = (id: string | undefined) =>
+  React.createElement("input", { id })
+
 /** Nhãn nằm ở bất cứ đâu trên trang: chỉ biết được bằng cách đọc trang đã vẽ, server không biết. */
 function readLabels(id: string, done: (ids: string) => void) {
   const button = document.getElementById(id)
@@ -452,20 +453,18 @@ function FieldOwner({
       ...rest,
       frame: onBlur ? mergeProps<"div">(frame, leave) : frame,
     }
-    return nested ? (
-      <FieldPrimitive.Root
-        disabled={disabled}
-        validationMode={nested.calm ? "onBlur" : undefined}
-        actionsRef={innerActions}
-        render={() => (
-          <FieldScopeContext.Provider value={nested}>
-            {children(link)}
-          </FieldScopeContext.Provider>
-        )}
-      />
-    ) : (
-      children(link)
-    )
+    if (!nested) return children(link)
+    return React.createElement(FieldPrimitive.Root, {
+      disabled,
+      validationMode: nested.calm ? "onBlur" : undefined,
+      actionsRef: innerActions,
+      render: () =>
+        React.createElement(
+          FieldScopeContext.Provider,
+          { value: nested },
+          children(link)
+        ),
+    })
   }
   if (scope?.kind !== "field" && scope?.kind !== "item")
     return draw({
@@ -474,45 +473,47 @@ function FieldOwner({
       invalid: false,
       attrs: given,
       trigger: triggerNames(triggerId, given, nativeLabel),
-      typed: id && scope ? { ...given, render: <input id={id} /> } : given,
-      input: name ? (
-        <input type="hidden" name={name} value={value} disabled={disabled} />
-      ) : null,
+      typed: id && scope ? { ...given, render: inputWith(id) } : given,
+      input: name
+        ? React.createElement("input", {
+            type: "hidden",
+            name,
+            value,
+            disabled,
+          })
+        : null,
       frame: {},
     })
-  return (
-    <FieldPrimitive.Control
-      {...given}
-      ref={ref}
-      value={value === undefined ? undefined : value || draft}
-      name={name}
-      required={required}
-      disabled={disabled}
-      render={(control, state) => (
-        <Linked
-          control={control}
-          disabled={state.disabled}
-          elementRef={ref}
-          focus={focus}
-          group={group}
-          problem={problem}
-          wrong={wrong}
-          multiline={multiline}
-        >
-          {draw}
-        </Linked>
-      )}
-    />
-  )
+  return React.createElement(FieldPrimitive.Control, {
+    ...given,
+    ref,
+    value: value === undefined ? undefined : value || draft,
+    name,
+    required,
+    disabled,
+    render: (control, state) =>
+      React.createElement(Linked, {
+        control,
+        disabled: state.disabled,
+        elementRef: ref,
+        focus,
+        group,
+        problem,
+        wrong,
+        multiline,
+        draw,
+      }),
+  })
 }
 
 type LinkedProps = Pick<
   FieldOwnerProps,
-  "focus" | "group" | "problem" | "wrong" | "multiline" | "children"
+  "focus" | "group" | "problem" | "wrong" | "multiline"
 > & {
   control: React.ComponentProps<"input">
   disabled: boolean
   elementRef: React.RefObject<HTMLInputElement | null>
+  draw: FieldOwnerProps["children"]
 }
 
 function Linked({
@@ -524,7 +525,7 @@ function Linked({
   problem,
   wrong,
   multiline,
-  children,
+  draw,
 }: LinkedProps) {
   const {
     ref,
@@ -568,38 +569,35 @@ function Linked({
     invalid: !!names["aria-invalid"],
     attrs: group ? { ...names, "aria-invalid": undefined } : { id, ...names },
     trigger: triggerNames(id!, names),
-    // Đặt id thẳng ở thẻ input: Input của Base UI chỉ nhận id sau khi JavaScript chạy, HTML từ máy chủ sẽ có nhãn trỏ vào chỗ trống.
-    typed: { ...names, render: <input id={id} /> },
-    input: (
-      <Tag
-        ref={ref}
-        {...(hasValue && {
-          id: group ? id : undefined,
-          name,
-          value,
-          required,
-          disabled,
-          onChange,
-          autoComplete: "off",
-        })}
-        // Form đưa focus vào đây khi còn lỗi, như ô ẩn của Select; bấm nhãn của một group cũng vậy: chuyển tiếp tới phần nhìn thấy.
-        onFocus={(event) => {
-          const box = event.currentTarget.parentElement
-          const target = focus
-            ? focus(box)
-            : group
-              ? firstStop(box)
-              : document.getElementById(id!)
-          target?.focus()
-          if (target instanceof HTMLInputElement) target.select()
-        }}
-        tabIndex={-1}
-        aria-hidden="true"
-        // Trình đọc không tới đây. Để nơi tìm ô lỗi bằng [aria-invalid=true] gặp được cả component không có ô gõ hay nút chính.
-        aria-invalid={names["aria-invalid"]}
-        className="sr-only"
-      />
-    ),
+    typed: { ...names, render: inputWith(id) },
+    input: React.createElement(Tag, {
+      ref,
+      ...(hasValue && {
+        id: group ? id : undefined,
+        name,
+        value,
+        required,
+        disabled,
+        onChange,
+        autoComplete: "off",
+      }),
+      // Form đưa focus vào đây khi còn lỗi, như ô ẩn của Select; bấm nhãn của một group cũng vậy: chuyển tiếp tới phần nhìn thấy.
+      onFocus: (event) => {
+        const box = event.currentTarget.parentElement
+        const target = focus
+          ? focus(box)
+          : group
+            ? firstStop(box)
+            : document.getElementById(id!)
+        target?.focus()
+        if (target instanceof HTMLInputElement) target.select()
+      },
+      tabIndex: -1,
+      "aria-hidden": "true",
+      // Trình đọc không tới đây. Để nơi tìm ô lỗi bằng [aria-invalid=true] gặp được cả component không có ô gõ hay nút chính.
+      "aria-invalid": names["aria-invalid"],
+      className: "sr-only",
+    }),
     frame: {
       onFocus: (event) => {
         stay.current?.()
@@ -632,14 +630,11 @@ function Linked({
       },
     },
   }
-  return <Draw link={link}>{children}</Draw>
+  return React.createElement(Draw, { link, draw })
 }
 
-function Draw({
-  link,
-  children,
-}: Pick<FieldOwnerProps, "children"> & { link: FieldLink }) {
-  return children(link)
+function Draw({ link, draw }: Pick<LinkedProps, "draw"> & { link: FieldLink }) {
+  return draw(link)
 }
 
 export {

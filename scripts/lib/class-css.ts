@@ -3,7 +3,11 @@
 import { createRequire } from "node:module"
 import { join } from "node:path"
 
-type Design = { candidatesToCss: (classes: string[]) => (string | null)[] }
+type Design = {
+  candidatesToCss: (classes: string[]) => (string | null)[]
+  /** Mọi class có tên sẵn, như VS Code gợi ý. */
+  getClassList: () => [name: string, meta: unknown][]
+}
 
 /** `base`: thư mục của file CSS, để tìm các @import bên trong. */
 export async function loadDesign(root: string, css: string, base: string): Promise<Design> {
