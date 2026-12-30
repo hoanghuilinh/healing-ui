@@ -37,8 +37,8 @@ function Media({ type }: { type: HeroAbstractAnglesType }) {
   }
   if (type === "abstract-angles-04") {
     return (
-      <div className="flex h-[202px] items-start justify-center overflow-hidden desktop:h-[416px]">
-        <LaptopMockup className="w-[342px] [--mockup-scale:calc(342/768)] desktop:w-[1024px] desktop:[--mockup-scale:calc(1024/768)]" />
+      <div className="flex h-[202px] items-start justify-center overflow-hidden tablet:h-[376px] desktop:h-[416px]">
+        <LaptopMockup className="w-[342px] [--mockup-scale:calc(342/768)] tablet:w-[640px] tablet:[--mockup-scale:calc(640/768)] desktop:w-[1024px] desktop:[--mockup-scale:calc(1024/768)]" />
       </div>
     )
   }

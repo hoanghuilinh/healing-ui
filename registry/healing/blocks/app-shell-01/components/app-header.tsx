@@ -18,8 +18,8 @@ import { IconButton } from "@/registry/healing/ui/icon-button"
 import { SidebarTrigger } from "@/registry/healing/ui/sidebar"
 
 // App header của khung ứng dụng (Figma App header 19135:9225): cao 64; trái breadcrumb; phải ô tìm sm 280, nút Help, Notifications (chấm
-// đỏ), avatar 32 mở menu tài khoản; các phần cách nhau 12, nhóm nút cách 4. Dưới 1024: thêm nút mở thanh bên ở đầu hàng. Dưới 768: thay
-// bằng MobileAppBar.
+// đỏ), avatar 32 mở menu tài khoản; các phần cách nhau 12, nhóm nút cách 4. Dưới 1280: ô tìm còn 200 để breadcrumb bốn cấp vẫn nằm trên
+// một dòng. Dưới 1024: thêm nút mở thanh bên ở đầu hàng. Dưới 768: thay bằng MobileAppBar.
 
 type AppHeaderProps = {
   /** Các cấp cha trong breadcrumb. */
@@ -55,7 +55,7 @@ export function AppHeader({ trail, page, className }: AppHeaderProps) {
           </BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumb>
-      <AppSearchField className="w-70" />
+      <AppSearchField className="w-[200px] min-[1280px]:w-70" />
       <div className="flex items-center gap-md">
         <div className="flex items-center gap-xs">
           <IconButton

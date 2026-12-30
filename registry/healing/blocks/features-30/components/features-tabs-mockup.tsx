@@ -4,6 +4,7 @@ import * as React from "react"
 import { Tabs } from "@base-ui/react/tabs"
 
 import { cn } from "@/registry/healing/lib/utils"
+import { Avatar, AvatarFallback } from "@/registry/healing/ui/avatar"
 import { Badge } from "@/registry/healing/ui/badge"
 
 import { IphoneMockup } from "./iphone-mockup"
@@ -16,7 +17,7 @@ import { ScreenPlain } from "./screen-mockup"
 // bên), chữ căn giữa ở mọi cỡ, tên Text lg Semibold, mô tả Text md cách 4. Desktop 3 cột bằng nhau, mobile xếp dọc cách 40.
 // variant "screen" (01): Modern screen mockup 768 x 512 (mobile 342 x 228). "phones" (02): khung 512 cắt dưới, hai iPhone
 // 314 so le. "phone" (03): một iPhone giữa. "notifications" (04): nền vòm bg-tertiary 512 x 640, iPhone lùi 80 cắt ở đáy vòm,
-// 4 thông báo kính mờ mờ dần đè bên trái (avatar là ô tròn giữ chỗ ảnh). Mobile 02 đến 04: khung 416 cắt, iPhone 284 giữa (04 thêm vòm 498 x 376 cách 80).
+// 4 thông báo đè bên trái (cùng kiểu với notification-queue của hero-18). Mobile 02 đến 04: khung 416 cắt, iPhone 284 giữa (04 thêm vòm 498 x 376 cách 80).
 // Figma vẽ cùng một hình cho mọi tab; truyền media riêng cho từng tab khi dùng thật. Figma chỉ có theme default.
 
 type Feature = {
@@ -93,7 +94,7 @@ function Phone({ className }: { className?: string }) {
 function DefaultMedia({ variant }: { variant: Variant }) {
   if (variant === "screen") {
     return (
-      <div className="flex h-[228px] justify-center desktop:h-[512px] print:break-inside-avoid">
+      <div className="flex h-[228px] justify-center tablet:h-[428px] desktop:h-[512px] print:break-inside-avoid">
         <ScreenPlain />
       </div>
     )
@@ -109,9 +110,11 @@ function DefaultMedia({ variant }: { variant: Variant }) {
           {NOTIFICATIONS.map((item, i) => (
             <li
               key={item.initials}
-              className="flex gap-xl rounded-md bg-primary p-2xl ring-1 ring-(--color-alpha-white-100) ring-inset"
+              className="flex gap-xl rounded-md bg-primary p-2xl shadow-lg ring-1 ring-(--color-border-secondary-alt) forced-edge ring-inset"
             >
-              <span className="size-10 shrink-0 rounded-full bg-tertiary ring-1 ring-(--color-border-secondary) ring-inset" />
+              <Avatar size="lg" className="shrink-0">
+                <AvatarFallback>{item.initials}</AvatarFallback>
+              </Avatar>
               <p className="text-sm text-secondary">
                 {item.parts.map(([text, strong], j) =>
                   strong ? (

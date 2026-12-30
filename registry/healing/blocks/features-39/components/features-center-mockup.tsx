@@ -65,8 +65,8 @@ type FeaturesCenterMockupProps = React.ComponentProps<"section"> & {
 function DefaultMedia({ variant }: { variant: FeaturesCenterMockupVariant }) {
   if (variant === "screen") {
     return (
-      <div className="flex h-[230px] justify-center desktop:h-[816px] print:break-inside-avoid">
-        <ScreenMockup className="w-[343px] [--mockup-scale:0.28207] desktop:w-[1216px] desktop:[--mockup-scale:1]" />
+      <div className="flex h-[230px] justify-center tablet:h-[430px] desktop:h-[816px] print:break-inside-avoid">
+        <ScreenMockup className="w-[343px] [--mockup-scale:0.28207] tablet:w-[640px] tablet:[--mockup-scale:calc(640/1216)] desktop:w-[1216px] desktop:[--mockup-scale:1]" />
       </div>
     )
   }
@@ -163,7 +163,7 @@ export function FeaturesCenterMockup({
         </div>
         <div className="flex flex-col gap-7xl desktop:gap-10xl">
           {media ?? <DefaultMedia variant={variant} />}
-          <ul className="grid gap-6xl tablet:grid-cols-2 tablet:gap-x-5xl tablet:gap-y-7xl desktop:grid-cols-3">
+          <ul className="grid gap-6xl tablet:grid-cols-3 tablet:gap-x-5xl tablet:gap-y-7xl">
             {features.map((feature) => (
               <li
                 key={feature.title}

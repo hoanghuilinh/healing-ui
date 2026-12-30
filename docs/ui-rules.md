@@ -382,6 +382,20 @@ Ai dùng block cũng thay chữ mẫu bằng chữ của mình, tiếng Đức h
 - Test: `tests/text-spacing.spec.ts` nhân đôi chữ của cả 460 block, báo chữ bị cắt, chữ hay nút chìa ra ngoài ô chứa nó quá 4 px, từ bị gãy, trang rộng hơn màn. Thanh điều hướng ở đúng 1024 px được miễn chữ gấp đôi (dài thêm nửa vẫn đủ chỗ).
 - **Phần đặt nổi ở góc** (logo, dòng chân trang của trang đăng nhập): cột canh giữa theo chiều cao phải có `py` đủ chỗ cho chúng. `py-0` thì ở cửa sổ thấp (laptop 1366 x 768 chỉ còn khoảng 620 px) logo nằm đè lên tiêu đề.
 
+### Máy tính bảng và laptop nhỏ (30/12/2026)
+
+Figma không có khung nào giữa 393 và 1440 px, nên ở 768 và 1024 px phải mở từng block ra nhìn. Trước đợt này nhiều block ở 768 px vẫn mang dáng điện thoại. Từ 768 px:
+
+- **Màn hình mẫu** rộng 640 (đúng nấc md của Screen mockup 3:2, riêng cỡ sm là 480), laptop và Modern screen cũng 640, ô chứa cao theo. Điện thoại giữ cỡ và đứng giữa ô: `tablet:start-[calc(50%-246px)]`, không tính từ mép trái.
+- **Footer**: năm hay sáu cột liên kết một hàng, ô đăng ký 360 đứng cạnh lời mời ngắn (tiêu đề Display thì để ô ở dưới, rộng 448), dòng cuối nằm ngang.
+- **Nút** không kéo dài cả hàng: `w-full tablet:w-auto`, `flex-col-reverse tablet:flex-row`.
+- **Ba mục ngắn** (icon, tên, một câu) xếp ba cột. Ba thẻ nhiều chữ như bảng giá thì hai cột.
+- **Hàng logo**: giới hạn bề rộng của hàng để chia đều, sáu logo thành 3 + 3 (`tablet:max-w-[600px]`), mười hai logo thành bốn hàng ba rồi ba hàng bốn. Từ 1280 px trở lại như Figma (`min-[1280px]:max-w-[none]`).
+- **Thẻ cạnh nhau có nút hay đường kẻ ở giữa thẻ**: thẻ mượn hàng của lưới ngoài (`tablet:grid tablet:grid-rows-subgrid tablet:row-span-2 tablet:gap-0`, trên giấy `print:row-auto print:flex`), nhờ vậy mô tả một dòng và hai dòng vẫn thẳng nút. Thẻ nào bắt đầu ở hàng khác thì mọi thẻ phải có `row-start` rõ ràng, thiếu là lưới đẩy thẻ đó sang cột cuối.
+- **Hình trang trí nối hai cột** (mũi tên vẽ tay, thẻ nổi lấn sang cột chữ) chỉ hiện đủ từ 1280 px: `min-[1280px]:block`. Ở 1024 px chữ xuống dòng khác đi, mũi tên sẽ chạy qua chữ.
+- Giấy A4 dọc rộng khoảng 794 px nên bản in dùng bố cục máy tính bảng: sửa `tablet:` thì xem lại cả bản in.
+- Trước khi coi một chỗ chồng nhau là lỗi, đọc ghi chú đầu tệp: tiêu đề của hero-05, hero-06 lấn sang ảnh 120 px là chủ ý của Figma.
+
 ## B27. Trang in ra giấy không mất thông tin (29/12/2026, Claude tự duyệt theo A13)
 
 Trình duyệt bỏ màu nền khi in, và giữ nguyên chiều cao của khung cuộn. Người xem in hoá đơn, bảng số liệu, đoạn chat để lưu, nên thứ gì chỉ thể hiện bằng màu nền hay nằm trong phần bị cuộn khuất là mất.

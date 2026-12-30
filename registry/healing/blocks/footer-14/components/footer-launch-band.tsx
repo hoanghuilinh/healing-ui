@@ -16,6 +16,7 @@ import { SocialLogo } from "@/registry/healing/ui/social-button"
 // Phần dưới như footer-08: logo, mô tả, huy hiệu "Join 2,000+ companies", 5 cột liên kết; hàng bản quyền và 5 mạng xã hội.
 // Figma desktop để mạng xã hội sát bản quyền (thiếu space-between): code đặt mạng xã hội bên phải như các type khác.
 // theme brand: dải cùng nền bg-brand-section, kẻ dưới border-brand-alt; chữ on-brand; ẩn huy hiệu như Figma; ô nhập giữ nền trắng.
+// Từ 768 px (Figma không vẽ cỡ này): ô đăng ký rộng 448 dưới lời mời, năm cột liên kết một hàng, dòng cuối nằm ngang.
 
 type FooterColumn = { title: string; links: { label: string; href: string }[] }
 
@@ -266,7 +267,7 @@ export function FooterLaunchBand({
             </p>
           </div>
           <form
-            className="flex flex-col gap-2xl desktop:w-[400px]"
+            className="flex flex-col gap-2xl tablet:w-[448px] desktop:w-[400px]"
             onSubmit={(event) => {
               event.preventDefault()
               setSent(true)
@@ -275,7 +276,7 @@ export function FooterLaunchBand({
             <label htmlFor={`${id}-email`} className="sr-only">
               Email address
             </label>
-            <div className="flex flex-col gap-2xl desktop:flex-row">
+            <div className="flex flex-col gap-2xl tablet:flex-row">
               <Input
                 id={`${id}-email`}
                 name="email"
@@ -284,7 +285,7 @@ export function FooterLaunchBand({
                 placeholder="Enter your email"
                 autoComplete="email"
                 required
-                className="desktop:flex-1"
+                className="tablet:flex-1"
               />
               <Button type="submit" size="lg">
                 Subscribe
@@ -318,7 +319,7 @@ export function FooterLaunchBand({
           </div>
           <nav
             aria-label={navLabel}
-            className="grid flex-1 grid-cols-6 gap-5xl desktop:grid-cols-5 max-desktop:print:basis-auto"
+            className="grid flex-1 grid-cols-6 gap-5xl tablet:grid-cols-5 max-desktop:print:basis-auto"
           >
             {COLUMNS.map((column, i) => (
               <LinksColumn
@@ -327,7 +328,7 @@ export function FooterLaunchBand({
                 brand={brand}
                 className={cn(
                   i < 3 ? "col-span-2" : "col-span-3",
-                  "desktop:col-span-1"
+                  "tablet:col-span-1"
                 )}
               />
             ))}
@@ -335,13 +336,13 @@ export function FooterLaunchBand({
         </div>
         <div
           className={cn(
-            "flex flex-col gap-4xl pt-5xl desktop:flex-row desktop:items-center desktop:justify-between",
+            "flex flex-col gap-4xl pt-5xl tablet:flex-row tablet:items-center tablet:justify-between",
             brand
               ? "shadow-[inset_0_1px_0_var(--color-border-brand-alt)] forced-colors:border-t"
               : "shadow-[inset_0_1px_0_var(--color-border-secondary)] forced-colors:border-t"
           )}
         >
-          <SocialLinks brand={brand} className="desktop:order-2" />
+          <SocialLinks brand={brand} className="tablet:order-2" />
           <p
             className={cn(
               "text-sm",

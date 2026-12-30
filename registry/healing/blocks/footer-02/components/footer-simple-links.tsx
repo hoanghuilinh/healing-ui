@@ -8,6 +8,7 @@ import { cn } from "@/registry/healing/lib/utils"
 // text-tertiary) cách 32 ở giữa, bản quyền Text sm text-quaternary phải (khung 160, căn phải). Mobile: logo, cách 32 là liên kết
 // 2 cột đọc từ trên xuống (hàng cách 12, cột cách 32), cách 48 là bản quyền.
 // theme brand: nền bg-brand-section, liên kết text-secondary-on-brand, bản quyền text-quaternary-on-brand.
+// Từ 768 px (Figma không vẽ cỡ này): các liên kết đứng một hàng dưới logo.
 
 const l = (label: string) => ({ label, href: `#${label.toLowerCase()}` })
 const LINKS = [
@@ -78,7 +79,7 @@ export function FooterSimpleLinks({
           <nav aria-label={navLabel}>
             {/* Mobile xếp hết cột trái rồi mới sang cột phải, đúng thứ tự đọc trong mã. */}
             <ul
-              className="grid grid-flow-col grid-cols-2 gap-x-5xl gap-y-xl desktop:flex desktop:gap-5xl"
+              className="grid grid-flow-col grid-cols-2 gap-x-5xl gap-y-xl tablet:flex tablet:flex-wrap"
               style={{
                 gridTemplateRows: `repeat(${Math.ceil(links.length / 2)}, auto)`,
               }}

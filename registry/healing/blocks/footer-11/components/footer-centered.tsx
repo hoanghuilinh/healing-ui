@@ -7,6 +7,7 @@ import { cn } from "@/registry/healing/lib/utils"
 // Desktop: logo và hàng 6 liên kết căn giữa, cách 32. Mobile: logo trái, liên kết 2 cột 3 dòng.
 // Hàng dưới kẻ trên, đệm trên 32: bản quyền trái, 3 liên kết pháp lý phải cách 12 (mobile liên kết trên, cách 16).
 // theme brand: nền bg-brand-section, chữ on-brand, kẻ border-brand-alt (vẽ bằng bóng inset như nét trong của Figma).
+// Từ 768 px (Figma không vẽ cỡ này): xếp như desktop.
 
 type FooterLink = { label: string; href: string }
 
@@ -47,8 +48,8 @@ function LinksRow({
     <nav aria-label={label}>
       <ul
         className={cn(
-          "grid grid-flow-col grid-cols-2 grid-rows-3 gap-x-5xl gap-y-xl desktop:flex desktop:gap-5xl",
-          center && "desktop:justify-center"
+          "grid grid-flow-col grid-cols-2 grid-rows-3 gap-x-5xl gap-y-xl tablet:flex tablet:flex-wrap",
+          center && "tablet:justify-center"
         )}
       >
         {LINKS.map((link) => (
@@ -142,19 +143,19 @@ export function FooterCentered({
       {...props}
     >
       <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-7xl px-2xl tablet:px-3xl desktop:gap-8xl">
-        <div className="flex flex-col gap-5xl desktop:items-center">
+        <div className="flex flex-col gap-5xl tablet:items-center">
           <FooterLogo brand={brand} />
           <LinksRow brand={brand} label={navLabel} center />
         </div>
         <div
           className={cn(
-            "flex flex-col gap-2xl pt-5xl desktop:flex-row desktop:items-center desktop:justify-between",
+            "flex flex-col gap-2xl pt-5xl tablet:flex-row tablet:items-center tablet:justify-between",
             brand
               ? "shadow-[inset_0_1px_0_var(--color-border-brand-alt)] forced-colors:border-t"
               : "shadow-[inset_0_1px_0_var(--color-border-secondary)] forced-colors:border-t"
           )}
         >
-          <LegalLinks brand={brand} className="desktop:order-2" />
+          <LegalLinks brand={brand} className="tablet:order-2" />
           <p
             className={cn(
               "text-sm",

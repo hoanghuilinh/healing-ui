@@ -250,7 +250,7 @@ export function HeroSplitForm({
         >
           {one ? (
             <div className="desktop:relative desktop:w-[440px] desktop:rounded-2xl desktop:bg-secondary desktop:px-6xl desktop:py-5xl desktop:forced-edge">
-              <HandDrawnArrow className="absolute start-[-336px] top-[305px] hidden w-[360px] desktop:block rtl:-scale-x-100" />
+              <HandDrawnArrow className="absolute start-[-336px] top-[305px] hidden w-[360px] min-[1280px]:block rtl:-scale-x-100" />
               <SignUpCard headingId={formHeadingId} />
             </div>
           ) : (

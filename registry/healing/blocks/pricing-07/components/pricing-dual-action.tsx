@@ -99,9 +99,10 @@ export function PricingDualActionCards({
       {plans.map((plan) => (
         <li
           key={plan.name}
-          className="flex flex-col overflow-hidden rounded-2xl bg-primary shadow-lg ring-1 ring-(--color-border-secondary-alt) print:break-inside-avoid"
+          // Từ 768 px thẻ mượn hàng của lưới ngoài: nút và đường kẻ của các thẻ cạnh nhau thẳng hàng dù mô tả dài ngắn khác nhau.
+          className="flex flex-col overflow-hidden rounded-2xl bg-primary shadow-lg ring-1 ring-(--color-border-secondary-alt) tablet:row-span-2 tablet:grid tablet:grid-cols-1 tablet:grid-rows-subgrid tablet:gap-0 print:row-auto print:flex print:break-inside-avoid"
         >
-          <div className="flex flex-col gap-5xl px-4xl pt-4xl pb-5xl shadow-[inset_0_-1px_0_var(--color-border-secondary)] tablet:p-5xl forced-colors:border-b">
+          <div className="flex flex-col justify-between gap-5xl px-4xl pt-4xl pb-5xl shadow-[inset_0_-1px_0_var(--color-border-secondary)] tablet:p-5xl forced-colors:border-b">
             <div className="flex flex-col gap-2xl">
               <div className="flex items-center justify-between gap-2xl">
                 <h3 className="text-lg font-semibold text-tertiary">

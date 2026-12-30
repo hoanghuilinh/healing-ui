@@ -38,7 +38,7 @@ export function FeaturesLargeScreen({
         "overflow-hidden bg-primary py-8xl tablet:py-10xl desktop:pb-0",
         // Kiểu plain: nền xám nhạt từ mép trên tới khoảng giữa màn hình mẫu.
         variant === "plain" &&
-          "relative isolate before:absolute before:inset-x-0 before:top-0 before:bottom-[228px] before:-z-1 before:bg-secondary tablet:before:bottom-[260px] desktop:before:bottom-[464px]",
+          "relative isolate before:absolute before:inset-x-0 before:top-0 before:bottom-[228px] before:-z-1 before:bg-secondary tablet:before:bottom-[428px] desktop:before:bottom-[464px]",
         className
       )}
       {...props}
@@ -56,14 +56,14 @@ export function FeaturesLargeScreen({
           <p className="text-lg text-tertiary tablet:text-xl">{description}</p>
         </div>
         {variant === "modern" ? (
-          <div className="flex h-[230px] items-start justify-center desktop:h-[560px] print:break-inside-avoid">
+          <div className="flex h-[230px] items-start justify-center tablet:h-[430px] desktop:h-[560px] print:break-inside-avoid">
             <ScreenMockup
               {...screenProps}
-              className="w-[343px] [--mockup-scale:0.28207] desktop:w-[1216px] desktop:[--mockup-scale:1]"
+              className="w-[343px] [--mockup-scale:0.28207] tablet:w-[640px] tablet:[--mockup-scale:calc(640/1216)] desktop:w-[1216px] desktop:[--mockup-scale:1]"
             />
           </div>
         ) : (
-          <div className="flex h-[228px] items-start justify-center desktop:h-[560px] print:break-inside-avoid">
+          <div className="flex h-[228px] items-start justify-center tablet:h-[428px] desktop:h-[560px] print:break-inside-avoid">
             <ScreenPlain {...screenProps} size="2xl" shadow={false} />
           </div>
         )}

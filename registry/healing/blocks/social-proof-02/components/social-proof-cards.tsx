@@ -55,7 +55,8 @@ export function SocialProofCards({
   const brand = theme === "brand"
   const id = React.useId()
   const titleId = `${id}-title`
-  const mono = "[&_path]:fill-current [&_rect]:fill-current"
+  const mono =
+    "[&_:is(path,rect):not([stroke])]:fill-current [&_[stroke]]:stroke-current"
   return (
     <section
       aria-labelledby={props["aria-label"] ? undefined : titleId}

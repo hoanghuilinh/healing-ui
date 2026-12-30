@@ -65,11 +65,11 @@ export function CtaIphoneNotifications({
         </div>
         <div className="relative -mx-2xl h-[360px] tablet:-mx-3xl desktop:mx-0 desktop:h-[560px] desktop:w-[588px] print:break-inside-avoid print:contain-size">
           <div className="absolute inset-0 overflow-hidden bg-tertiary">
-            <IphoneMockup className="absolute top-[24px] left-1/2 -translate-x-1/2 desktop:start-[230px] desktop:top-[68px] desktop:translate-x-0">
+            <IphoneMockup className="absolute top-[24px] left-1/2 -translate-x-1/2 desktop:start-[270px] desktop:top-[68px] desktop:translate-x-0 min-[1280px]:start-[230px]">
               {screen}
             </IphoneMockup>
           </div>
-          <NotificationQueue className="absolute -start-[80px] top-[204px] hidden desktop:flex" />
+          <NotificationQueue className="absolute -start-[40px] top-[204px] hidden desktop:flex min-[1280px]:-start-[80px]" />
         </div>
       </div>
     </section>

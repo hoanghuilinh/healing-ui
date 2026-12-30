@@ -84,7 +84,8 @@ const BILLING: { value: Billing; label: string }[] = [
 
 function PlanCard({ plan, billing }: { plan: Plan; billing: Billing }) {
   return (
-    <li className="flex flex-col overflow-hidden rounded-2xl bg-primary shadow-lg ring-1 ring-(--color-border-secondary-alt) print:break-inside-avoid">
+    // Từ 768 px thẻ mượn hàng của lưới ngoài: đầu thẻ, danh sách và nút của hai thẻ thẳng hàng dù mô tả dài ngắn khác nhau.
+    <li className="flex flex-col overflow-hidden rounded-2xl bg-primary shadow-lg ring-1 ring-(--color-border-secondary-alt) tablet:row-span-3 tablet:grid tablet:grid-cols-1 tablet:grid-rows-subgrid tablet:gap-0 print:row-auto print:flex print:break-inside-avoid">
       <div className="flex flex-col-reverse gap-2xl px-4xl pt-4xl pb-5xl shadow-[inset_0_-1px_0_var(--color-border-secondary)] forced-colors:border-b tablet:flex-row tablet:flex-wrap tablet:justify-between tablet:gap-x-5xl tablet:px-5xl tablet:pt-5xl tablet:pb-4xl">
         <div className="flex flex-col gap-xs">
           <div className="flex items-center gap-md">

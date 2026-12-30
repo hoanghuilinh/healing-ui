@@ -106,7 +106,7 @@ export function BlogSectionSplitList({
   const action = (
     <Button
       size="xl"
-      className="w-full desktop:w-auto"
+      className="w-full tablet:w-auto"
       render={<a href={allPostsHref} />}
     >
       View all posts

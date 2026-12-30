@@ -132,10 +132,10 @@ export function FeaturesLaptopGrid({
             ))}
           </ul>
           <div className="relative -mx-2xl tablet:-mx-3xl desktop:mx-0 desktop:h-[560px] desktop:flex-1 print:break-inside-avoid">
-            <div className="flex h-[286px] justify-center overflow-hidden bg-tertiary py-4xl desktop:absolute desktop:start-0 desktop:top-0 desktop:block desktop:h-[560px] desktop:w-[768px] desktop:rounded-4xl desktop:py-0 print:break-inside-avoid">
-              <LaptopMockup className="w-[407px] [--mockup-scale:0.53] desktop:absolute desktop:start-6xl desktop:top-[56px] desktop:w-[768px] desktop:[--mockup-scale:1]" />
+            <div className="flex h-[286px] justify-center overflow-hidden bg-tertiary py-4xl tablet:h-[424px] desktop:absolute desktop:start-0 desktop:top-0 desktop:block desktop:h-[560px] desktop:w-[768px] desktop:rounded-4xl desktop:py-0 print:break-inside-avoid">
+              <LaptopMockup className="w-[407px] [--mockup-scale:0.53] tablet:w-[640px] tablet:[--mockup-scale:calc(640/768)] desktop:absolute desktop:start-6xl desktop:top-[56px] desktop:w-[768px] desktop:[--mockup-scale:1]" />
             </div>
-            <LaptopArrow className="pointer-events-none absolute start-[113px] top-[-141px] hidden text-fg-brand-primary desktop:block rtl:-scale-x-100" />
+            <LaptopArrow className="pointer-events-none absolute start-[113px] top-[-141px] hidden text-fg-brand-primary min-[1280px]:block rtl:-scale-x-100" />
           </div>
         </div>
       </div>

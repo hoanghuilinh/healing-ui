@@ -51,7 +51,7 @@ type ChartCardProps = Omit<React.ComponentProps<"section">, "title"> & {
   note?: React.ReactNode
   /** Nguồn dữ liệu, giờ cập nhật. */
   footer?: React.ReactNode
-  /** Chiều cao tối thiểu của vùng nội dung, px. Mặc định 294 (dưới 768 là 254); đặt nhỏ hơn cho nội dung thấp như Bar list, phễu ngang. */
+  /** Chiều cao tối thiểu của vùng nội dung, px. Mặc định 294 (dưới 768 là 222); đặt nhỏ hơn cho nội dung thấp như Bar list, phễu ngang. */
   contentMinHeight?: number
   /** Lấy từ trạng thái truy vấn: đang tải, lỗi, rỗng, lọc không ra kết quả. */
   state?: ChartCardState

@@ -13,6 +13,7 @@ import { SocialLogo } from "@/registry/healing/ui/social-button"
 // hội trên, cách 24).
 // theme brand: nền bg-brand-section, mô tả text-tertiary-on-brand, vòng nguyệt quế fg-white, chữ huy hiệu on-brand, kẻ border-brand-alt (vẽ bằng bóng inset như nét trong của Figma).
 // Trên nền brand, sao ghim giao diện tối (vàng sáng, đủ 3:1 trên nền đậm).
+// Từ 768 px (Figma không vẽ cỡ này): năm cột liên kết một hàng dưới phần giới thiệu, dòng cuối nằm ngang.
 
 type FooterColumn = { title: string; links: { label: string; href: string }[] }
 
@@ -273,7 +274,7 @@ export function FooterRatings({
         </div>
         <nav
           aria-label={navLabel}
-          className="grid flex-1 grid-cols-6 gap-5xl desktop:grid-cols-5 max-desktop:print:basis-auto"
+          className="grid flex-1 grid-cols-6 gap-5xl tablet:grid-cols-5 max-desktop:print:basis-auto"
         >
           {columns.map((column, i) => (
             <LinksColumn
@@ -282,7 +283,7 @@ export function FooterRatings({
               brand={brand}
               className={cn(
                 i < 3 ? "col-span-2" : "col-span-3",
-                "desktop:col-span-1"
+                "tablet:col-span-1"
               )}
             />
           ))}
@@ -295,8 +296,8 @@ export function FooterRatings({
             : "bg-secondary-alt forced-colors:border-t"
         }
       >
-        <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-4xl px-2xl py-6xl tablet:px-3xl desktop:flex-row desktop:items-center desktop:justify-between desktop:py-7xl">
-          <SocialLinks brand={brand} className="desktop:order-2" />
+        <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-4xl px-2xl py-6xl tablet:flex-row tablet:items-center tablet:justify-between tablet:px-3xl desktop:py-7xl">
+          <SocialLinks brand={brand} className="tablet:order-2" />
           <p
             className={cn(
               "text-sm",

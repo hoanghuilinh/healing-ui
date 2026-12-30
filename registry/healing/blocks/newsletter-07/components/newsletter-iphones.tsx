@@ -106,11 +106,11 @@ export function NewsletterIphones({
             </p>
           </div>
         </div>
-        <div className="relative -mx-2xl h-[360px] overflow-hidden bg-tertiary tablet:-mx-3xl desktop:mx-0 desktop:h-[512px] desktop:w-[588px] print:break-inside-avoid print:contain-size">
-          <IphoneMockup className="absolute start-[16px] top-[56px] w-[268px] desktop:start-[48px] desktop:top-[112px] desktop:w-[314px]">
+        <div className="relative -mx-2xl h-[360px] overflow-hidden bg-tertiary tablet:-mx-3xl tablet:h-[512px] desktop:mx-0 desktop:w-[588px] print:break-inside-avoid print:contain-size">
+          <IphoneMockup className="absolute start-[calc(50%-180.5px)] top-[56px] w-[268px] tablet:start-[calc(50%-246px)] tablet:top-[112px] tablet:w-[314px] desktop:start-[48px]">
             {backScreen}
           </IphoneMockup>
-          <IphoneMockup className="absolute start-[109px] top-[24px] w-[268px] desktop:start-[226px] desktop:top-[48px] desktop:w-[314px]">
+          <IphoneMockup className="absolute start-[calc(50%-87.5px)] top-[24px] w-[268px] tablet:start-[calc(50%-68px)] tablet:top-[48px] tablet:w-[314px] desktop:start-[226px]">
             {screen}
           </IphoneMockup>
         </div>

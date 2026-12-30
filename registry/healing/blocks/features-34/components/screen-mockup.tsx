@@ -47,17 +47,29 @@ export function ScreenMockup({
   )
 }
 
+// Máy tính bảng (từ 768 px): rộng 640, đúng một nấc cỡ của Figma. Figma không vẽ khung nào ở giữa 393 và 1440.
+const TABLET =
+  "tablet:w-[640px] tablet:rounded-md tablet:[--mockup-scale:calc(640/1200)] tablet:before:inset-x-4xl"
+
 const PLAIN = {
-  sm: "desktop:w-[480px] desktop:rounded-sm desktop:[--mockup-scale:0.4] desktop:before:inset-x-3xl",
-  md: "desktop:w-[640px] desktop:rounded-md desktop:[--mockup-scale:calc(640/1200)] desktop:before:inset-x-4xl",
-  lg: "desktop:w-[768px] desktop:rounded-lg desktop:[--mockup-scale:0.64] desktop:before:inset-x-[28px] desktop:before:shadow-3xl",
-  xl: "desktop:w-[1024px] desktop:rounded-xl desktop:[--mockup-bezel:6px] desktop:[--mockup-scale:calc(1024/1200)] desktop:before:inset-x-md desktop:before:shadow-3xl",
-  "2xl":
+  sm: "tablet:w-[480px] tablet:rounded-sm tablet:[--mockup-scale:0.4] tablet:before:inset-x-3xl",
+  md: TABLET,
+  lg: [
+    TABLET,
+    "desktop:w-[768px] desktop:rounded-lg desktop:[--mockup-scale:0.64] desktop:before:inset-x-[28px] desktop:before:shadow-3xl",
+  ],
+  xl: [
+    TABLET,
+    "desktop:w-[1024px] desktop:rounded-xl desktop:[--mockup-bezel:6px] desktop:[--mockup-scale:calc(1024/1200)] desktop:before:inset-x-md desktop:before:shadow-3xl",
+  ],
+  "2xl": [
+    TABLET,
     "desktop:w-[1216px] desktop:rounded-xl desktop:[--mockup-bezel:8px] desktop:[--mockup-scale:calc(1216/1200)] desktop:before:inset-x-md desktop:before:shadow-3xl",
+  ],
 }
 
 type PlainProps = MockupProps & {
-  /** Cỡ ở màn từ 1024 px: rộng 480, 640, 768, 1024 hoặc 1216. Màn hẹp hơn thì luôn rộng 342. */
+  /** Cỡ ở màn từ 1024 px: rộng 480, 640, 768, 1024 hoặc 1216. Từ 768 px rộng 640 (cỡ sm 480), hẹp hơn nữa thì 342. */
   size?: keyof typeof PLAIN
   /** Bóng đổ phía sau màn hình. */
   shadow?: boolean

@@ -101,7 +101,7 @@ export function NewsletterScreenCentered({
         <div className="flex items-start justify-center desktop:h-[400px] desktop:overflow-hidden print:break-inside-avoid">
           <ScreenMockup
             screen={screen}
-            className="w-[343px] [--mockup-scale:calc(343/1216)] desktop:w-[1216px] desktop:[--mockup-scale:1]"
+            className="w-[343px] [--mockup-scale:calc(343/1216)] tablet:w-[640px] tablet:[--mockup-scale:calc(640/1216)] desktop:w-[1216px] desktop:[--mockup-scale:1]"
           />
         </div>
       </div>

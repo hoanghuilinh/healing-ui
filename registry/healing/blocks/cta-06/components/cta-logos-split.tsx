@@ -75,10 +75,10 @@ export function CtaLogosSplit({
         <ul
           aria-label="Customers"
           className={cn(
-            "mt-7xl flex flex-wrap items-center justify-center gap-x-5xl gap-y-2xl desktop:col-start-2 desktop:row-span-2 desktop:row-start-1 desktop:mt-0 desktop:content-start desktop:gap-y-4xl print:break-inside-avoid",
+            "mt-7xl flex flex-wrap items-center justify-center gap-x-5xl gap-y-2xl desktop:col-start-2 desktop:row-span-2 desktop:row-start-1 desktop:mt-0 desktop:content-start desktop:gap-x-3xl desktop:gap-y-4xl min-[1280px]:gap-x-5xl print:break-inside-avoid",
             brand
-              ? "text-primary-on-brand [&_path]:fill-current [&_rect]:fill-current"
-              : "text-primary dark:[&_path]:fill-current dark:[&_rect]:fill-current"
+              ? "text-primary-on-brand [&_:is(path,rect):not([stroke])]:fill-current [&_[stroke]]:stroke-current"
+              : "text-primary dark:[&_:is(path,rect):not([stroke])]:fill-current dark:[&_[stroke]]:stroke-current"
           )}
         >
           {logos.map((logo, index) => (
@@ -93,7 +93,7 @@ export function CtaLogosSplit({
                 viewBox={logo.viewBox}
                 width={logo.width}
                 height={48}
-                className="h-9 w-auto tablet:h-10"
+                className="h-9 w-auto tablet:h-10 desktop:h-8 min-[1280px]:h-10"
                 dangerouslySetInnerHTML={{ __html: logo.markup }}
               />
             </li>

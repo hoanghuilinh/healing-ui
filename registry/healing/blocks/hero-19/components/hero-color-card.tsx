@@ -99,9 +99,9 @@ function Charts({ split }: { split?: boolean }) {
     )
   }
   return (
-    <div className="relative h-[272px] w-[341px] desktop:h-[492px] desktop:w-[800px] print:break-inside-avoid max-desktop:print:box-content max-desktop:print:border-b-[40px] max-desktop:print:border-transparent">
-      <ChartCard className="absolute inset-x-0 top-0 h-[272px] desktop:h-[460px]" />
-      <GaugeCard className="absolute start-[213px] top-[120px] size-[192px] desktop:start-[624px] desktop:top-[220px] desktop:size-[272px]" />
+    <div className="relative h-[272px] w-[341px] tablet:h-[432px] tablet:w-[640px] desktop:h-[492px] desktop:w-[800px] print:break-inside-avoid max-tablet:print:box-content max-tablet:print:border-b-[40px] max-tablet:print:border-transparent">
+      <ChartCard className="absolute inset-x-0 top-0 h-[272px] tablet:h-[400px] desktop:h-[460px]" />
+      <GaugeCard className="absolute start-[213px] top-[120px] size-[192px] tablet:start-[488px] tablet:top-[240px] desktop:start-[624px] desktop:top-[220px] desktop:size-[272px]" />
     </div>
   )
 }

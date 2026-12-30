@@ -74,7 +74,7 @@ function PhoneScreenMockup({ className }: { className?: string }) {
 function DefaultMedia({ variant }: { variant: Variant }) {
   if (variant === "screen") {
     return (
-      <div className="relative -mx-2xl flex h-[276px] justify-center overflow-hidden bg-tertiary py-4xl tablet:-mx-3xl desktop:mx-0 desktop:block desktop:h-[528px] desktop:py-0 print:break-inside-avoid">
+      <div className="relative -mx-2xl flex h-[276px] justify-center overflow-hidden bg-tertiary py-4xl tablet:-mx-3xl tablet:h-[476px] desktop:mx-0 desktop:block desktop:h-[528px] desktop:py-0 print:break-inside-avoid">
         <ScreenPlain
           size="md"
           className="desktop:absolute desktop:start-[48px] desktop:top-[51px]"
@@ -92,14 +92,14 @@ function DefaultMedia({ variant }: { variant: Variant }) {
   }
   if (variant === "laptop") {
     return (
-      <div className="flex h-[238px] justify-center desktop:block desktop:h-[560px]">
-        <LaptopMockup className="w-[407px] [--mockup-scale:0.53] desktop:w-[959px] desktop:[--mockup-scale:1.2487]" />
+      <div className="flex h-[238px] justify-center tablet:h-[376px] desktop:block desktop:h-[560px]">
+        <LaptopMockup className="w-[407px] [--mockup-scale:0.53] tablet:w-[640px] tablet:[--mockup-scale:calc(640/768)] desktop:w-[959px] desktop:[--mockup-scale:1.2487]" />
       </div>
     )
   }
   return (
-    <div className="flex h-[230px] justify-center desktop:block desktop:h-[512px] print:break-inside-avoid">
-      <ScreenMockup className="w-[343px] [--mockup-scale:0.282] desktop:w-[1024px] desktop:[--mockup-scale:0.8421]" />
+    <div className="flex h-[230px] justify-center tablet:h-[430px] desktop:block desktop:h-[512px] print:break-inside-avoid">
+      <ScreenMockup className="w-[343px] [--mockup-scale:0.282] tablet:w-[640px] tablet:[--mockup-scale:calc(640/1216)] desktop:w-[1024px] desktop:[--mockup-scale:0.8421]" />
     </div>
   )
 }

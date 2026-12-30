@@ -10,6 +10,7 @@ import { Button } from "@/registry/healing/ui/button"
 // Android app là Button secondary sm trung tính, không dùng huy hiệu thương hiệu.
 // Hàng dưới kẻ trên border-secondary, đệm trên 32: logo trái, bản quyền phải; mobile xếp dọc cách 24.
 // theme brand: nền bg-brand-section, chữ on-brand, kẻ border-brand-alt (vẽ bằng bóng inset như nét trong của Figma).
+// Từ 768 px (Figma không vẽ cỡ này): năm cột liên kết một hàng dưới hai nút tải ứng dụng, dòng cuối nằm ngang.
 
 type FooterColumn = { title: string; links: { label: string; href: string }[] }
 
@@ -167,7 +168,7 @@ export function FooterAppLinks({
         <div className="flex flex-col gap-7xl desktop:flex-row desktop:gap-8xl">
           <nav
             aria-label={navLabel}
-            className="order-2 grid flex-1 grid-cols-6 gap-5xl desktop:order-1 desktop:grid-cols-5 max-desktop:print:basis-auto"
+            className="order-2 grid flex-1 grid-cols-6 gap-5xl tablet:grid-cols-5 desktop:order-1 max-desktop:print:basis-auto"
           >
             {columns.map((column, i) => (
               <LinksColumn
@@ -176,7 +177,7 @@ export function FooterAppLinks({
                 brand={brand}
                 className={cn(
                   i < 3 ? "col-span-2" : "col-span-3",
-                  "desktop:col-span-1"
+                  "tablet:col-span-1"
                 )}
               />
             ))}
@@ -206,7 +207,7 @@ export function FooterAppLinks({
         </div>
         <div
           className={cn(
-            "flex flex-col gap-4xl pt-5xl desktop:flex-row desktop:items-center desktop:justify-between",
+            "flex flex-col gap-4xl pt-5xl tablet:flex-row tablet:items-center tablet:justify-between",
             brand
               ? "shadow-[inset_0_1px_0_var(--color-border-brand-alt)] forced-colors:border-t"
               : "shadow-[inset_0_1px_0_var(--color-border-secondary)] forced-colors:border-t"

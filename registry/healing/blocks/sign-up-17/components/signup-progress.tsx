@@ -145,7 +145,7 @@ function SidebarSteps({ onBrand }: { onBrand: boolean }) {
       aria-label="Sign up steps"
     >
       <Step title="Title" description="Description" />
-      <Step title="Choose a password" description="password" />
+      <Step title="Choose a password" description="Choose a secure password" />
       <Step
         title="Invite your team"
         description="Start collaborating with your team"

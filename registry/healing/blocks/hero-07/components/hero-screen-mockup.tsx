@@ -176,7 +176,7 @@ function Logos({ className }: { className?: string }) {
     <ul
       aria-label="Customers"
       className={cn(
-        "flex flex-wrap items-center text-primary dark:[&_path]:fill-current dark:[&_rect]:fill-current",
+        "flex flex-wrap items-center text-primary dark:[&_:is(path,rect):not([stroke])]:fill-current dark:[&_[stroke]]:stroke-current",
         className
       )}
     >
@@ -209,11 +209,11 @@ function CenterMedia({ type }: { type: HeroScreenMockupType }) {
       return (
         <div
           className={cn(
-            "flex h-[230px] items-start justify-center desktop:h-[496px] print:break-inside-avoid",
+            "flex h-[230px] items-start justify-center tablet:h-[430px] desktop:h-[496px] print:break-inside-avoid",
             CLIP_BOTTOM
           )}
         >
-          <ScreenMockup className="w-[343px] [--mockup-scale:calc(343/1216)] desktop:w-[1064px] desktop:[--mockup-scale:calc(1064/1216)]" />
+          <ScreenMockup className="w-[343px] [--mockup-scale:calc(343/1216)] tablet:w-[640px] tablet:[--mockup-scale:calc(640/1216)] desktop:w-[1064px] desktop:[--mockup-scale:calc(1064/1216)]" />
         </div>
       )
     case "screen-mockup-03":
@@ -240,11 +240,11 @@ function CenterMedia({ type }: { type: HeroScreenMockupType }) {
       return (
         <div
           className={cn(
-            "flex h-[230px] items-start justify-center desktop:h-[560px] print:break-inside-avoid",
+            "flex h-[230px] items-start justify-center tablet:h-[430px] desktop:h-[560px] print:break-inside-avoid",
             CLIP_BOTTOM
           )}
         >
-          <ScreenMockup className="w-[343px] [--mockup-scale:calc(343/1216)] desktop:w-[1216px] desktop:[--mockup-scale:1]" />
+          <ScreenMockup className="w-[343px] [--mockup-scale:calc(343/1216)] tablet:w-[640px] tablet:[--mockup-scale:calc(640/1216)] desktop:w-[1216px] desktop:[--mockup-scale:1]" />
         </div>
       )
   }
@@ -259,13 +259,13 @@ function SplitMedia({ type }: { type: HeroScreenMockupType }) {
       return (
         <div
           className={cn(
-            "flex h-[202px] justify-center desktop:block",
+            "flex h-[202px] justify-center tablet:h-[376px] desktop:block",
             big ? "desktop:h-[708px]" : "desktop:h-[598px]"
           )}
         >
           <LaptopMockup
             className={cn(
-              "w-[343px] [--mockup-scale:calc(343/768)]",
+              "w-[343px] [--mockup-scale:calc(343/768)] tablet:w-[640px] tablet:[--mockup-scale:calc(640/768)]",
               big
                 ? "desktop:w-[1216px] desktop:[--mockup-scale:calc(1216/768)]"
                 : "desktop:w-[1024px] desktop:[--mockup-scale:calc(1024/768)]"
@@ -287,12 +287,12 @@ function SplitMedia({ type }: { type: HeroScreenMockupType }) {
       return (
         <div
           className={cn(
-            "flex h-[230px] justify-center desktop:block desktop:h-[512px] print:break-inside-avoid",
+            "flex h-[230px] justify-center tablet:h-[430px] desktop:block desktop:h-[512px] print:break-inside-avoid",
             CLIP_BOTTOM,
             "desktop:[clip-path:none] desktop:rtl:[clip-path:none]"
           )}
         >
-          <ScreenMockup className="w-[343px] [--mockup-scale:calc(343/1216)] desktop:w-[1024px] desktop:[--mockup-scale:calc(1024/1216)]" />
+          <ScreenMockup className="w-[343px] [--mockup-scale:calc(343/1216)] tablet:w-[640px] tablet:[--mockup-scale:calc(640/1216)] desktop:w-[1024px] desktop:[--mockup-scale:calc(1024/1216)]" />
         </div>
       )
   }
@@ -445,7 +445,8 @@ export function HeroScreenMockup({
           <p className="text-md font-medium text-tertiary">
             Trusted by 4,000+ companies
           </p>
-          <Logos className="justify-center gap-x-5xl gap-y-2xl" />
+          {/* 600 px: ba logo một hàng, không rơi lẻ một logo. */}
+          <Logos className="justify-center gap-x-5xl gap-y-2xl tablet:mx-auto tablet:max-w-[600px]" />
         </div>
       ) : null}
     </section>

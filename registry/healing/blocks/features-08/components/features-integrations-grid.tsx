@@ -56,7 +56,7 @@ const APPS: Integration[] = [
 
 function IntegrationGridTile({ name, icon, color }: Integration) {
   return (
-    <li className="flex size-[68px] items-center justify-center rounded-md bg-primary shadow-xs inset-ring inset-ring-(--color-border-primary) *:size-[45px] tablet:size-[88px] tablet:rounded-xl tablet:*:size-14 print:break-inside-avoid">
+    <li className="flex size-[68px] items-center justify-center rounded-md bg-primary shadow-xs inset-ring inset-ring-(--color-border-primary) *:first:size-[45px] tablet:size-[88px] tablet:rounded-xl tablet:*:first:size-14 print:break-inside-avoid">
       <AppIcon color={color}>{icon}</AppIcon>
       <span className="sr-only">{name}</span>
     </li>

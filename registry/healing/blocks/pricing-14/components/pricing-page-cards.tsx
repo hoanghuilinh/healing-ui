@@ -98,6 +98,10 @@ const CONTAINER = "mx-auto w-full max-w-[1280px] px-2xl tablet:px-3xl"
 const CARD =
   "flex flex-col overflow-hidden rounded-2xl bg-primary shadow-lg ring-1 ring-(--color-border-secondary-alt) print:break-inside-avoid"
 
+// Từ 768 px thẻ mượn hàng của lưới ngoài: nút và đường kẻ của các thẻ cạnh nhau thẳng hàng dù mô tả dài ngắn khác nhau.
+const LEVEL =
+  "tablet:grid tablet:grid-cols-1 tablet:grid-rows-subgrid tablet:gap-0 print:row-auto print:flex"
+
 type CheckStyle = "line-success" | "line-brand" | "filled-brand"
 
 function Features({
@@ -190,8 +194,15 @@ function BadgeCard({
   className?: string
 }) {
   return (
-    <li className={cn("flex flex-col print:break-inside-avoid", className)}>
-      <div className="flex flex-col gap-4xl px-4xl pt-4xl pb-5xl tablet:gap-2xl tablet:px-5xl tablet:pt-6xl">
+    <li
+      className={cn(
+        "flex flex-col print:break-inside-avoid",
+        LEVEL,
+        "tablet:row-span-2",
+        className
+      )}
+    >
+      <div className="flex flex-col justify-between gap-4xl px-4xl pt-4xl pb-5xl tablet:gap-2xl tablet:px-5xl tablet:pt-6xl">
         <div className="flex flex-col items-center gap-2xl text-center">
           <h3>
             <Badge type="outline-pill" size="lg" color="brand">
@@ -218,8 +229,11 @@ function BannerCard({ plan, billing }: { plan: Plan; billing: Billing }) {
     <li
       className={cn(
         CARD,
-        "desktop:self-end",
-        plan.popular ? "" : "desktop:mt-[44px]"
+        // Hàng đầu của lưới dành cho dải, hai thẻ kia bắt đầu từ hàng hai: giá, tên, danh sách và nút của ba thẻ luôn thẳng nhau.
+        "desktop:grid desktop:grid-cols-1 desktop:grid-rows-subgrid",
+        plan.popular
+          ? "desktop:row-span-4 desktop:row-start-1"
+          : "desktop:row-span-3 desktop:row-start-2"
       )}
     >
       {/* Tương phản cao: khung thẻ đã kẻ ba cạnh trên, trái, phải của dải, dải chỉ kẻ cạnh dưới. */}
@@ -297,7 +311,7 @@ function PrimaryCard({
 
 function BadgeGroupCard({ plan, billing }: { plan: Plan; billing: Billing }) {
   return (
-    <li className={CARD}>
+    <li className={cn(CARD, LEVEL, "tablet:row-span-3")}>
       <div className="flex flex-col items-center gap-4xl p-4xl pb-5xl text-center tablet:p-5xl">
         {/* Chữ giãn ra thì nhãn lấn vào lề thẻ chứ không bị cắt. */}
         <h3 className="max-w-[calc(100%+2*var(--spacing-3xl))]">
@@ -321,7 +335,12 @@ function BadgeGroupCard({ plan, billing }: { plan: Plan; billing: Billing }) {
       </div>
       <div className="flex flex-1 flex-col gap-5xl px-4xl tablet:px-5xl print:basis-auto">
         <hr className="border-secondary" />
-        <Features plan={plan} check="line-brand" brandText={false} />
+        <Features
+          plan={plan}
+          check="line-brand"
+          brandText={false}
+          className="flex-1 print:basis-auto"
+        />
         <hr className="border-secondary" />
       </div>
       <div className="p-4xl pb-5xl tablet:p-5xl">
@@ -354,7 +373,7 @@ export function PricingPageCards({
           aria-hidden
           className="h-2 forced-highlight bg-brand-solid max-desktop:hidden"
         />
-        <ul className="grid gap-2xl desktop:grid-cols-3 desktop:gap-0 desktop:divide-x desktop:divide-(--color-border-secondary) desktop:bg-primary">
+        <ul className="grid gap-2xl tablet:grid-cols-2 tablet:gap-5xl desktop:grid-cols-3 desktop:gap-0 desktop:divide-x desktop:divide-(--color-border-secondary) desktop:bg-primary">
           {PLANS.map((plan) => (
             <BadgeCard
               key={plan.name}
@@ -368,7 +387,7 @@ export function PricingPageCards({
     )
   } else {
     cards = (
-      <ul className={cn(grid, type === "simple-banner" && "desktop:items-end")}>
+      <ul className={cn(grid, type === "simple-banner" && "desktop:gap-y-0")}>
         {PLANS.map((plan) =>
           type === "gray-badge" ? (
             <BadgeCard

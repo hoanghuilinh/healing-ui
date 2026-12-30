@@ -17,6 +17,7 @@ import { Input } from "@/registry/healing/ui/input"
 // Tiêu đề cột text-primary, liên kết text-brand-secondary.
 // Hàng dưới kẻ trên border-secondary, đệm trên 32: bản quyền trái, 3 liên kết pháp lý cách 12 bên phải (mobile liên kết trên, cách 16).
 // theme brand: nền bg-brand-section, chữ on-brand, ẩn huy hiệu như Figma, kẻ border-brand-alt (vẽ bằng bóng inset như nét trong của Figma); ô nhập giữ nền trắng.
+// Từ 768 px (Figma không vẽ cỡ này): hai cột liên kết và ô đăng ký đứng cạnh nhau dưới phần giới thiệu, dòng cuối nằm ngang.
 
 type FooterColumn = { title: string; links: { label: string; href: string }[] }
 
@@ -185,17 +186,17 @@ export function FooterNewsletterColumns({
             </p>
             {brand ? null : <SocialProofBadge />}
           </div>
-          <div className="flex flex-col gap-7xl desktop:w-[712px] desktop:min-w-0 desktop:flex-row desktop:gap-5xl">
+          <div className="flex flex-col gap-7xl tablet:flex-row tablet:gap-5xl desktop:w-[712px] desktop:min-w-0">
             <nav
               aria-label={navLabel}
-              className="order-2 grid grid-cols-2 gap-5xl desktop:order-1 desktop:w-[320px]"
+              className="order-2 grid grid-cols-2 gap-5xl tablet:order-1 tablet:flex-1 desktop:w-[320px] desktop:flex-initial"
             >
               {columns.map((column) => (
                 <LinksColumn key={column.title} column={column} brand={brand} />
               ))}
             </nav>
             <form
-              className="order-1 flex flex-col gap-2xl desktop:order-2 desktop:w-[360px]"
+              className="order-1 flex flex-col gap-2xl tablet:order-2 tablet:w-[360px]"
               onSubmit={(event) => {
                 event.preventDefault()
                 setSent(true)
@@ -210,7 +211,7 @@ export function FooterNewsletterColumns({
               >
                 Stay up to date
               </label>
-              <div className="flex flex-col gap-2xl desktop:flex-row">
+              <div className="flex flex-col gap-2xl tablet:flex-row">
                 <Input
                   id={`${id}-email`}
                   name="email"
@@ -220,7 +221,7 @@ export function FooterNewsletterColumns({
                   autoComplete="email"
                   required
                   aria-describedby={`${id}-status`}
-                  className="desktop:flex-1"
+                  className="tablet:flex-1"
                 />
                 <Button type="submit" size="lg">
                   Subscribe
@@ -241,13 +242,13 @@ export function FooterNewsletterColumns({
         </div>
         <div
           className={cn(
-            "flex flex-col gap-2xl pt-5xl desktop:flex-row desktop:items-center desktop:justify-between desktop:gap-5xl",
+            "flex flex-col gap-2xl pt-5xl tablet:flex-row tablet:items-center tablet:justify-between tablet:gap-5xl",
             brand
               ? "shadow-[inset_0_1px_0_var(--color-border-brand-alt)] forced-colors:border-t"
               : "shadow-[inset_0_1px_0_var(--color-border-secondary)] forced-colors:border-t"
           )}
         >
-          <ul className="flex gap-xl desktop:order-2" aria-label="Legal">
+          <ul className="flex gap-xl tablet:order-2" aria-label="Legal">
             {LEGAL.map((link) => (
               <li key={link.label} className="flex">
                 <a

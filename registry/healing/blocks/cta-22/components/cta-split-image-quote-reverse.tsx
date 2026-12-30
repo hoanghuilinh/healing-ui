@@ -51,7 +51,7 @@ export function CtaSplitImageQuoteReverse({
       )}
       {...props}
     >
-      <div className="flex px-2xl tablet:px-3xl desktop:w-1/2 desktop:justify-center desktop:px-0 desktop:py-10xl">
+      <div className="flex px-2xl tablet:px-3xl desktop:w-1/2 desktop:justify-center desktop:py-10xl desktop:ps-0 min-[1280px]:pe-0">
         <div className="flex w-full min-w-0 flex-col gap-5xl desktop:w-[576px] desktop:justify-center desktop:gap-7xl desktop:ps-5xl">
           <div className="flex flex-col gap-5xl">
             <h2 className="text-display-md font-semibold text-primary desktop:text-display-lg">

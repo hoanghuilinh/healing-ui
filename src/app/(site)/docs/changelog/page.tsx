@@ -74,6 +74,48 @@ export default function ChangelogPage() {
       </header>
 
       <Section
+        id="blocks-like-figma"
+        title="Block khớp bản thiết kế, có bố cục máy tính bảng"
+        note={<Day of="2026-12-30" />}
+      >
+        <P>
+          Hơn 450 block được đặt cạnh khung của chính nó trong Figma rồi sửa tới
+          khi khớp: canh chữ, khoảng cách, bóng, họa tiết, thứ tự trên điện
+          thoại. Từ 768 px, block có bố cục riêng, không còn là bản điện thoại
+          kéo rộng.
+        </P>
+        <Points>
+          <li>
+            Màn hình mẫu trong khung máy tính, laptop, điện thoại là hình vẽ
+            SVG, nét ở mọi cỡ: <A href="/blocks/hero">Hero</A>,{" "}
+            <A href="/blocks/features">Features</A>.
+          </li>
+          <li>
+            Ở máy tính bảng, footer xếp các cột liên kết một hàng, ô đăng ký
+            đứng cạnh lời mời: <A href="/blocks/footer">Footer</A>.
+          </li>
+          <li>
+            Các thẻ bảng giá cạnh nhau luôn thẳng nút, thẳng đường kẻ, dù mô tả
+            dài ngắn khác nhau: <A href="/blocks/pricing">Pricing</A>.
+          </li>
+          <li>
+            Khoảng cách trong component đúng từng pixel như Figma: Tag, Tabs,
+            Choice card, Kbd, Progress, Number input, Sidebar. Class khoảng cách
+            bạn tự đặt vẫn thắng.
+          </li>
+          <li>
+            Nét kẻ ở mép của <A href="/docs/components/drawer">Drawer</A>,
+            Sidebar giờ là một lớp phủ. Dự án đang bỏ nét đó bằng{" "}
+            <C>border-0</C> thì đổi thành <C>after:hidden</C>.
+          </li>
+          <li>
+            Cài lại thì mới có. Cách cập nhật mà không mất mã bạn đã sửa:{" "}
+            <A href="/docs/installation#update">Lấy bản mới</A>.
+          </li>
+        </Points>
+      </Section>
+
+      <Section
         id="icon-color"
         title="Icon đúng màu, đúng cỡ như trong Figma"
         note={<Day of="2026-12-30" />}

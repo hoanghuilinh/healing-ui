@@ -3,7 +3,7 @@ import * as React from "react"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Icon ứng dụng mẫu (Figma "Company logo", style badge): ô vuông màu bo 25%, sáng dần xuống đáy, viền và bóng nổi, hình trắng ở giữa.
-// Màu cố định, không đổi theo dark mode như logo thật. Cỡ do ô chứa đặt cho con của nó, nên thay cả component bằng
+// Màu cố định, không đổi theo dark mode như logo thật. Cỡ do ô chứa đặt cho con đầu tiên của nó, nên thay cả component bằng
 // <img alt=""> của logo thật thì không phải sửa gì thêm.
 
 const COLORS = {

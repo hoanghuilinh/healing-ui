@@ -126,13 +126,13 @@ export function FeaturesAlternatingChecks({
             </div>
             <div
               className={cn(
-                "relative flex h-[230px] justify-center desktop:h-[512px] print:break-inside-avoid",
+                "relative flex h-[230px] justify-center tablet:h-[430px] desktop:h-[512px] print:break-inside-avoid",
                 i % 2 === 1 && "desktop:order-first"
               )}
             >
               <ScreenMockup
                 className={cn(
-                  "w-[343px] [--mockup-scale:0.282] desktop:absolute desktop:top-0 desktop:w-[763px] desktop:[--mockup-scale:0.6275]",
+                  "w-[343px] [--mockup-scale:0.282] tablet:w-[640px] tablet:[--mockup-scale:calc(640/1216)] desktop:absolute desktop:top-0 desktop:w-[763px] desktop:[--mockup-scale:0.6275]",
                   i % 2 === 1 ? "desktop:end-0" : "desktop:start-0"
                 )}
               />

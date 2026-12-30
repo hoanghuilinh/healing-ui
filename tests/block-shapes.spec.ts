@@ -3,10 +3,11 @@ import { expect, test } from "@playwright/test"
 import { BLOCK_VIEW_PAGES } from "../src/lib/blocks"
 import { hydrated } from "./hydrated"
 
-// Phần hình của block không có chữ nên phép thử về chữ, về chiều cao trang không thấy khi nó hỏng. Ba lỗi từng nằm im nhiều tuần:
+// Phần hình của block không có chữ nên phép thử về chữ, về chiều cao trang không thấy khi nó hỏng. Bốn lỗi từng nằm im nhiều tuần:
 // 1. Khung điện thoại, thẻ có tỉ lệ riêng (aspect-ratio) đứng trong hàng flex thì bị ép cao bằng hàng: phải có items-start.
 // 2. Logo, hình vẽ chỉ có nét (stroke) mà cả thẻ svg lẫn hình không đặt fill thì trình duyệt tô đen phần trong.
 // 3. Hai nửa flex-1 mà một bên có đệm thì không bằng nhau: dùng grid hai cột, hoặc w-1/2 kèm flex-none.
+// 4. Luật đổi cả logo sang một màu (giao diện tối, nền brand) tô luôn phần trong của hình chỉ có nét: tách luật fill và stroke.
 const WIDTHS = [1440, 768, 393]
 const GROUPS = 10
 
@@ -112,6 +113,34 @@ for (let group = 0; group < GROUPS; group++) {
             return out
           }, width === WIDTHS[0])
           wrong.push(...new Set(found.map((f) => `${path} ${width}: ${f}`)))
+        }
+        for (const theme of ["light", "dark"]) {
+          const filled = await page.evaluate((theme) => {
+            document.documentElement.classList.toggle("dark", theme === "dark")
+            return [...document.querySelectorAll("#block svg [stroke]")]
+              .filter((el) => {
+                if (el.closest("defs, clipPath, mask, pattern, symbol"))
+                  return false
+                for (
+                  let at: Element | null = el;
+                  at && at.tagName !== "svg";
+                  at = at.parentElement
+                )
+                  if (
+                    at.hasAttribute("fill") ||
+                    (at as SVGElement).style.fill ||
+                    /\bfill-/.test(at.getAttribute("class") ?? "")
+                  )
+                    return false
+                return getComputedStyle(el).fill !== "none"
+              })
+              .map((el) => el.closest("svg")!.outerHTML.slice(0, 90))
+          }, theme)
+          wrong.push(
+            ...new Set(
+              filled.map((f) => `${path} ${theme}, nét bị tô đặc: ${f}`)
+            )
+          )
         }
       }
       expect(wrong).toEqual([])

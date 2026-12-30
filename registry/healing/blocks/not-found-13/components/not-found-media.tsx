@@ -345,8 +345,8 @@ export function NotFoundMedia({
         </div>
       ) : null}
       {screen ? (
-        <div className="flex h-[230px] justify-center desktop:relative desktop:block desktop:h-[598px] print:break-inside-avoid">
-          <ScreenMockup className="w-[343px] [--mockup-scale:0.28207] desktop:absolute desktop:start-0 desktop:top-[-45px] desktop:w-[1024px] desktop:[--mockup-scale:0.84211]" />
+        <div className="flex h-[230px] justify-center tablet:h-[430px] desktop:relative desktop:block desktop:h-[598px] print:break-inside-avoid">
+          <ScreenMockup className="w-[343px] [--mockup-scale:0.28207] tablet:w-[640px] tablet:[--mockup-scale:calc(640/1216)] desktop:absolute desktop:start-0 desktop:top-[-45px] desktop:w-[1024px] desktop:[--mockup-scale:0.84211]" />
         </div>
       ) : null}
     </section>

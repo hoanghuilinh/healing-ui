@@ -13,7 +13,7 @@ Muốn đọc nhanh: trang [Changelog](https://healing-ui.vercel.app/docs/change
   - **Checkbox**, **Radio**, **Switch** cỡ `sm` trong Field: dòng mô tả nằm liền dưới nhãn, trước cách 2 px.
   - **Input group**: đoạn chữ gắn ở hai đầu ("https://") cách vạch ngăn đúng bằng chữ gõ vào. **Number input** kiểu mũi tên dọc: hai mũi tên quay vào vạch ngăn.
   - **Progress**: phần trăm nằm dưới cách thanh 8 px, bong bóng cao 32 và cách thanh 8 px, chữ trong nửa vòng tròn đứng đúng chỗ. **Steps** kiểu `line`: trên điện thoại các bước cách nhau 20 px.
-  - **Tag input**: thẻ nằm dưới ô cách nhau 6 px ở mọi cỡ. **Sidebar**: các mục xếp liền nhau, thanh chỉ còn icon giữ 2 px. **Chart card** thấp đi 2 px, chú thích xuống dòng thì hai hàng cách nhau 4 px.
+  - **Tag input**: thẻ nằm dưới ô cách nhau 6 px ở mọi cỡ. **Sidebar**: các mục xếp liền nhau, thanh chỉ còn icon giữ 2 px. **Chart card** thấp đi 2 px, trên điện thoại phần biểu đồ thấp đi 32 px; chú thích xuống dòng thì hai hàng cách nhau 4 px.
   - **Toast** dạng thông báo: giờ đứng cuối dòng tiêu đề. **Navigation menu** kiểu `line`: mục có Badge kết thúc cách Badge 4 px. **Toolbar**: vạch ngăn chiếm 12 px.
 - **Drawer, Sidebar: nét kẻ ở mép là một lớp phủ** (`::after`), không chiếm chỗ của nội dung. Dự án đang bỏ nét đó bằng `border-0` thì đổi thành `after:hidden`.
 - **Badge group**: không có câu (để trống `children`) thì chỉ còn Badge, lề đều bốn phía; bỏ mũi tên (`showIcon={false}`) thì chữ cách mép cuối 12 px.
@@ -22,6 +22,9 @@ Muốn đọc nhanh: trang [Changelog](https://healing-ui.vercel.app/docs/change
   - Màn hình mẫu trong khung máy tính, laptop, điện thoại là hình vẽ SVG, nét ở mọi cỡ, đúng tỉ lệ. Khung điện thoại vẽ theo đường viền của bản thiết kế, không còn bị kéo méo ở vài block tính năng.
   - Trên điện thoại: canh chữ, thứ tự ảnh và chữ, chỗ đứng của nút, cỡ tiêu đề theo khung điện thoại ở khoảng ba mươi block giới thiệu, đăng nhập, đăng ký. 14 trang 404 cư xử như nhau: nội dung ở giữa màn hình rộng, bắt đầu từ trên ở điện thoại, nút chính đứng trước.
   - Nền, họa tiết, bóng, màu chữ, độ đậm, biểu đồ vòng, thẻ tín dụng mẫu, logo khách hàng đúng như bản thiết kế; ảnh trong bài viết có đường viền mờ.
+  - Máy tính bảng và laptop nhỏ có bố cục riêng, không còn là bản điện thoại kéo rộng: từ 768 px màn hình mẫu rộng 640 px, footer xếp các cột liên kết một hàng, nút không kéo dài cả hàng, logo chia đều các hàng; ở 1024 px hình trang trí không còn đè lên chữ.
+  - Bảng giá: nút và đường kẻ của các thẻ cạnh nhau luôn thẳng hàng, kể cả khi mô tả của một thẻ dài hơn (`pricing-02`, `07`, `12`, `14`, `15`, `17`, `19`).
+  - Thẻ thông báo trong các block Hero, Features, CTA, Newsletter có viền mảnh và bóng như Toast. Logo khách hàng vẽ bằng nét không bị tô đặc ở giao diện tối và trên nền brand.
   - Nhiều block đổi sang đúng icon của bản thiết kế.
   - Bổ sung phần còn thiếu: gói thứ ba của `pricing-11`, link "View store" của `contact-18`, hình minh hoạ riêng của `sign-up-12`, vạch trích dẫn của `content-09`.
 - **Icon có màu riêng, như trong Figma**: icon trong Button, Link xám, Chip, Tag, Button group, Select kiểu inline và compact, Sidebar, Navigation menu, Metric trend, File upload, Drawer, Alert dạng banner, Password input, mũi tên sắp xếp của Table thường nhạt hơn chữ một bậc; ở nút, link, mục điều hướng thì đậm lên khi trỏ vào. Trước đây icon trong nút phụ và link lấy luôn màu chữ. Cách dùng không đổi; icon tự mang class màu thì giữ màu đó.

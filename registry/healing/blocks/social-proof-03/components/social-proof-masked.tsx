@@ -58,8 +58,8 @@ export function SocialProofMasked({
           className={cn(
             "flex flex-col items-center gap-2xl overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_80px,black_calc(100%-80px),transparent)] tablet:flex-row tablet:justify-center tablet:gap-5xl tablet:[mask-image:linear-gradient(to_right,transparent,black_200px,black_calc(100%-200px),transparent)]",
             brand
-              ? "text-primary-on-brand [&_path]:fill-current [&_rect]:fill-current"
-              : "text-primary dark:[&_path]:fill-current dark:[&_rect]:fill-current"
+              ? "text-primary-on-brand [&_:is(path,rect):not([stroke])]:fill-current [&_[stroke]]:stroke-current"
+              : "text-primary dark:[&_:is(path,rect):not([stroke])]:fill-current dark:[&_[stroke]]:stroke-current"
           )}
         >
           {[logos.slice(0, half), logos.slice(half)].map((row, r) => (

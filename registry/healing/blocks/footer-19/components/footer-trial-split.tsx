@@ -10,6 +10,7 @@ import { SocialLogo } from "@/registry/healing/ui/social-button"
 // secondary, Get started primary) bên phải; đệm dưới 64 (mobile 32) và kẻ dưới; mobile nút tràn rộng xếp dọc dưới cách 32, nút chính trên.
 // Giữa: logo và mô tả cách 32 (mobile 24), rộng 320; 5 cột liên kết (mobile hàng 3 rồi hàng 2). Dưới: bản quyền và 5 mạng xã hội.
 // theme brand: nền bg-brand-section, chữ on-brand, kẻ border-brand-alt (vẽ bằng bóng inset như nét trong của Figma).
+// Từ 768 px (Figma không vẽ cỡ này): hai nút một hàng dưới câu mời, năm cột liên kết một hàng, dòng cuối nằm ngang.
 
 type FooterColumn = { title: string; links: { label: string; href: string }[] }
 
@@ -241,7 +242,7 @@ export function FooterTrialSplit({
               {description}
             </p>
           </div>
-          <div className="flex flex-col-reverse gap-xl desktop:shrink-0 desktop:flex-row">
+          <div className="flex flex-col-reverse gap-xl tablet:flex-row desktop:shrink-0">
             <Button
               size="xl"
               hierarchy="secondary"
@@ -268,7 +269,7 @@ export function FooterTrialSplit({
           </div>
           <nav
             aria-label={navLabel}
-            className="grid flex-1 grid-cols-6 gap-5xl desktop:grid-cols-5 max-desktop:print:basis-auto"
+            className="grid flex-1 grid-cols-6 gap-5xl tablet:grid-cols-5 max-desktop:print:basis-auto"
           >
             {COLUMNS.map((column, i) => (
               <LinksColumn
@@ -277,7 +278,7 @@ export function FooterTrialSplit({
                 brand={brand}
                 className={cn(
                   i < 3 ? "col-span-2" : "col-span-3",
-                  "desktop:col-span-1"
+                  "tablet:col-span-1"
                 )}
               />
             ))}
@@ -285,13 +286,13 @@ export function FooterTrialSplit({
         </div>
         <div
           className={cn(
-            "flex flex-col gap-4xl pt-5xl desktop:flex-row desktop:items-center desktop:justify-between",
+            "flex flex-col gap-4xl pt-5xl tablet:flex-row tablet:items-center tablet:justify-between",
             brand
               ? "shadow-[inset_0_1px_0_var(--color-border-brand-alt)] forced-colors:border-t"
               : "shadow-[inset_0_1px_0_var(--color-border-secondary)] forced-colors:border-t"
           )}
         >
-          <SocialLinks brand={brand} className="desktop:order-2" />
+          <SocialLinks brand={brand} className="tablet:order-2" />
           <p
             className={cn(
               "text-sm",

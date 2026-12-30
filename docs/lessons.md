@@ -4,6 +4,13 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 
 ## Figma (Plugin API qua MCP `use_figma`)
 
+- **Đọc viền trước khi chép đệm (30/12/2026).** Khung có `strokesIncludedInLayout` tắt (phần lớn set) thì viền nằm trong đệm, mã phải trừ viền; bật thì viền cộng thêm (Kbd). Đường kẻ dọc rộng 0 trong bố cục Figma, còn trong mã chiếm 1 px. Lệch đều 1 hay 2 px ở component nhỏ gần như luôn là viền, đừng đổ cho font.
+- **Một biến thể không nói thay cả set.** Đệm và khe đổi theo size, type, trạng thái: đọc đúng ô đang so. Ngưỡng 2,6 px đặt cho bề rộng chữ đã che lệch 1 đến 2 px ở Tag, Menubar, Tabs nhiều tuần; so khe thì dùng ngưỡng 0,7 px.
+- **Biến thể mobile trong các set block vẫn ở mode Breakpoint desktop**: style tên Display md nhưng nhìn thấy là 36 px. Lấy cỡ nhìn thấy, đừng dịch theo tên style.
+- **Sửa khung block hay sửa mã?** Component lồng trong khung block mang chỗ đè cũ thì bộ gốc đúng, sửa khung. Khung đứng lệch tâm đúng nửa một số tròn thường là sót lại của cỡ khung cũ. Khung desktop và mobile của cùng một type trái nhau thì theo các khung còn lại.
+- **Ghi xong phải nhìn ảnh.** `setRangeFontName` tháo text style của đoạn chữ (đặt lại bằng `setRangeTextStyleIdAsync`); `resize` không có tác dụng trên instance nằm trong instance; đổi bề rộng khung có ảnh thì ảnh bị cắt mép khác đi; bản Tabs ngang giữ bề rộng cũ vì Scroll area bên trong đặt FILL.
+- **Chụp cả component set một lần rồi cắt theo toạ độ từng biến thể**: 43 lần chụp ra đủ 869 khung block, không phải gọi 869 lần. Cỡ nửa là đủ để so từng dòng chữ.
+- Khớp Figma tuyệt đối có thể chép luôn chỗ yếu của bản vẽ: thẻ trắng không viền nằm trên màn hình trắng. So xong thì nhìn lại bằng mắt của khách.
 - Đọc icon lồng trong khung: gom hết cỡ, tên, cha của từng layer trong một vòng đồng bộ trước, rồi mới `await getMainComponentAsync()`. Đọc cha hay cỡ sau một `await` trong cùng vòng lặp thì gần như ra rỗng. Tên icon là tên main component, tên layer chỉ là "base icon", "placeholder" (30/12/2026).
 - **Mặc định `use_figma` bỏ qua mọi thứ nằm trong instance đang ẩn (30/12/2026).** Ô icon của Button, Link, Input đều ẩn sẵn, nên các lần đọc trước báo "khớp Figma" mà không hề thấy icon: 15 loại component có màu icon lệch suốt hai tuần. Đọc màu, cỡ của phần ẩn thì đặt `figma.skipInvisibleInstanceChildren = false` ở dòng đầu, và đếm xem có thấy đủ ô icon không trước khi kết luận.
   - Đọc nhanh: `variant.findAllWithCriteria({ types: ["INSTANCE"] })`, chỉ một cỡ, 3 đến 12 set mỗi lệnh, tự dừng sau 18 giây.
@@ -39,6 +46,11 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **Mọi lệnh sửa description phải giải mã trước khi gán, kể cả chỉ nối thêm một dòng.** CS-031 đến CS-038 nối dòng vào chuỗi getter (đã mã hoá) rồi gán lại: 88 description bị mã hoá thêm lớp, phát hiện ở lần quét A9 (CS-039). Mẫu bắt buộc: `const dec=s=>{let p;do{p=s;s=s.replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&")}while(s!==p);return s}`, rồi `n.description = dec(n.description) + "\n…"`. Sau mỗi đợt chạy `scripts/figma/scan-descriptions.js` (count phải 0) ngay trong đợt đó, không để đến lần quét sau.
 ## Code (Tailwind, Base UI, Next)
 
+- **Thẻ cạnh nhau có nút ở giữa thẻ: cho thẻ mượn hàng của lưới ngoài (30/12/2026).** `grid-rows-subgrid` cộng `row-span-N`, `gap-0`. Thẻ nào bắt đầu ở hàng hai thì mọi thẻ phải có `row-start`; để một thẻ tự xếp là lưới đẩy nó sang cột cuối, kể cả khi trong mã nó đứng giữa.
+- **SVG tự vẽ phải có `fill="none"` ở thẻ `svg`**, không thì hình chỉ có nét bị tô đen. Đổi logo sang một màu thì tách hai luật: hình có `stroke` chỉ đổi `stroke`, hình còn lại đổi `fill`. Nhìn cả giao diện tối và nền brand, ở nền sáng lỗi này không lộ.
+- **Khung có `aspect-ratio` nằm trong hàng flex cần `items-start`**, không thì bị kéo cao bằng hàng và hình bên trong méo. Hai nửa `flex-1` mà một bên có đệm thì không bằng nhau: dùng lưới hai cột.
+- **Màn hình mẫu trong khung máy là một tấm ảnh**: vẽ bằng SVG ở cỡ thật của ảnh gốc rồi co cả tấm. Dựng bằng HTML thì chữ, khe, viền co lệch nhau.
+- `:last-child` hỏng khi sau nó còn một dòng chữ ẩn cho trình đọc màn hình: viết theo anh em, ví dụ `has-[>[data-slot=label]~[data-slot=badge]]:pe-xs`.
 - **`[&_svg]:…` chạm tới icon của mọi component nằm bên trong (30/12/2026).** Badge trong tab phình icon từ 12 lên 16 px, dấu tích của Checkbox trong ô nhập thành xám, Featured icon trên Card brand thành trắng trên nền nhạt. Khung chỉ đặt màu, cỡ cho icon của chính nó: `[&_:where(svg:not(&_[data-slot]:not(<phần riêng>,&)_svg))]:size-4` (B31). `check:rules` mục `icon-scope` giữ luật này.
   - `:where` để className của nơi dùng luôn thắng; `&` ở cuối danh sách để hai khung cùng kiểu lồng nhau không loại trừ lẫn nhau.
   - Bốn lần sửa đầu đều có chỗ sai mà đọc mã không thấy (mũi tên giữa hai phím phình ra, khung lồng khung mất cỡ, con mắt mật khẩu không đổi màu). Đặt thử từng component vào từng khung rồi đo mới lộ ra.
@@ -122,6 +134,12 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **`has-disabled:` bắt cả phần tử con bị tắt (17/12/2026, Native select).** Khung bọc `<select>` có `has-disabled:opacity-50` thì option gợi ý `disabled` bên trong cũng khớp, cả ô mờ 50% và axe báo tương phản 1,96:1. Ghi rõ phần tử: `has-[select:disabled]:`.
 
 ## Kiểm thử, so ảnh
+- **Chiều cao bằng nhau không nói gì về hình bên trong (30/12/2026).** Block khớp chiều cao từng pixel mà vẫn canh lề sai, đảo thứ tự nút, thiếu một thẻ, logo đặc đen, điện thoại bị ép dẹt. Thứ tự soát đáng tin: đặt ảnh cạnh ảnh, tìm từng dòng chữ của trang trong ảnh Figma, so lề và khe, sau cùng mới tới chiều cao.
+- **Thấy một lỗi thì quét cả 460 block tìm lỗi cùng loại, rồi giữ phép quét thành bài thử**: `block-shapes` (hình méo, logo tô đen, hai nửa lệch), `block-tablet` (dáng điện thoại ở máy tính bảng, thẻ giá lệch nút, logo rớt lẻ).
+- **Bề rộng Figma không vẽ thì phải tự mở ra nhìn**: 768 và 1024 px không có ảnh để so nên lỗi nằm im lâu nhất.
+- Bài thử chiều cao đỏ sau khi sửa giao diện: đối chiếu số mới với Figma rồi mới ghi vào bài thử. Một ca như vậy lộ ra lỗi thật (Chart card trên điện thoại cao hơn khung 32 px).
+- Ca chỉ đỏ trên CI, chạy lại hàng trăm lần không gặp: cho bài thử ghi nhật ký sự kiện cạnh ảnh (`tests/event-log.ts`), để lần đỏ sau có bằng chứng. Muốn lặp lại lần phát ĐẦU TIÊN của audio, video thì gọi `load()` trước mỗi vòng.
+- Bài thử chờ câu trả lời mẫu viết dần thì cho 30 giây: máy CI bận viết chậm hơn máy mình nhiều.
 - Bài thử không `require()` tệp của kho qua `createRequire`: Playwright nhớ bản đã dịch theo tên tệp, bài khác cùng worker đã `import` tệp đó dạng ESM thì `require` nhận lại bản ESM và báo "Unexpected token 'export'". Chạy riêng thì xanh, chạy cả bộ mới đỏ (tái hiện: `digits` cùng `variant-classes`). Cần chạy mã của kho trong Node thì dùng `load()` của `scripts/lib/docs/load.ts` (30/12/2026).
 - Trang duyệt và bài thử phải đi qua mọi size, không chỉ size mặc định: icon của Input group cỡ `sm` sai nửa tháng vì trang duyệt chỉ có `md` (30/12/2026). Đo cả 366 trang docs và trang duyệt vẫn sót Select cỡ nhỏ có icon, vì không trang nào bày đúng tổ hợp đó: phép đo trên trang phải đi kèm một lượt đọc mã, tìm luật cỡ nào không đổi theo `size`.
 - Dòng tin ở trang chủ là tên mục mới nhất của trang Changelog. Tên dài làm cả cột đầu trang rộng hơn màn hình khi người đọc giãn chữ (CI bắt được ở `text-spacing`): khung chứa câu lấy từ nơi khác phải có `w-full` hoặc `max-w-full` thì dấu ba chấm mới có chỗ để làm việc (30/12/2026).

@@ -135,7 +135,11 @@ export function ContentSplitImage({
                 description="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec ullamcorper mattis lorem non."
               />
             </div>
-            <Button size="xl" render={<a href="#get-started" />}>
+            <Button
+              size="xl"
+              className="tablet:self-start"
+              render={<a href="#get-started" />}
+            >
               Get started
             </Button>
           </div>

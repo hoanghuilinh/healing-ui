@@ -13871,6 +13871,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Changelog",
     "href": "/docs/changelog",
+    "id": "blocks-like-figma",
+    "title": "Block khớp bản thiết kế, có bố cục máy tính bảng"
+  },
+  {
+    "page": "Changelog",
+    "href": "/docs/changelog",
     "id": "icon-color",
     "title": "Icon đúng màu, đúng cỡ như trong Figma"
   },

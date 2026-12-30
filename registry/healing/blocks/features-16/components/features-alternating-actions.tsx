@@ -126,7 +126,7 @@ export function FeaturesAlternatingActions({
             </div>
             <div
               className={cn(
-                "relative -mx-2xl flex h-[276px] items-center justify-center bg-tertiary tablet:-mx-3xl desktop:mx-0 desktop:h-[400px] desktop:p-5xl print:break-inside-avoid",
+                "relative -mx-2xl flex h-[276px] items-center justify-center bg-tertiary tablet:-mx-3xl tablet:h-[400px] desktop:mx-0 desktop:p-5xl print:break-inside-avoid",
                 i % 2 === 1
                   ? "desktop:order-first desktop:justify-end"
                   : "desktop:justify-start"

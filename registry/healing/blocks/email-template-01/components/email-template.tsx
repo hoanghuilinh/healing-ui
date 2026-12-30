@@ -534,7 +534,7 @@ function Body({ type }: { type: EmailTemplateType }) {
             you!
           </p>
         </div>
-        <div className="flex gap-xl">
+        <div className="flex flex-wrap justify-center gap-xl">
           <Button
             size="md"
             hierarchy="secondary"

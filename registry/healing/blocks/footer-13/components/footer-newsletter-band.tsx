@@ -15,6 +15,7 @@ import { SocialLogo } from "@/registry/healing/ui/social-button"
 // Phần dưới như footer-06: logo, mô tả, huy hiệu đánh giá, 5 cột liên kết; hàng bản quyền và 5 mạng xã hội (bỏ AngelList, Layers).
 // theme brand: dải bản tin cùng nền bg-brand-section, kẻ dưới border-brand-alt; chữ on-brand; ô nhập giữ nền trắng.
 // Trên nền brand, sao ghim giao diện tối (vàng sáng, đủ 3:1 trên nền đậm).
+// Từ 768 px (Figma không vẽ cỡ này): ô đăng ký 360 đứng cạnh lời mời, năm cột liên kết một hàng, dòng cuối nằm ngang.
 
 type FooterColumn = { title: string; links: { label: string; href: string }[] }
 
@@ -268,8 +269,8 @@ export function FooterNewsletterBand({
             : "bg-secondary-alt"
         )}
       >
-        <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-5xl px-2xl tablet:px-3xl desktop:flex-row desktop:justify-between">
-          <div className="flex flex-col gap-md desktop:w-[768px]">
+        <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-5xl px-2xl tablet:flex-row tablet:justify-between tablet:px-3xl">
+          <div className="flex flex-col gap-md tablet:flex-1 desktop:w-[768px] desktop:flex-initial">
             <h2
               className={cn(
                 "text-lg font-semibold desktop:text-xl",
@@ -288,7 +289,7 @@ export function FooterNewsletterBand({
             </p>
           </div>
           <form
-            className="flex flex-col gap-2xl desktop:w-[400px]"
+            className="flex flex-col gap-2xl tablet:w-[360px] desktop:w-[400px]"
             onSubmit={(event) => {
               event.preventDefault()
               setSent(true)
@@ -297,7 +298,7 @@ export function FooterNewsletterBand({
             <label htmlFor={`${id}-email`} className="sr-only">
               Email address
             </label>
-            <div className="flex flex-col gap-2xl desktop:flex-row">
+            <div className="flex flex-col gap-2xl tablet:flex-row">
               <Input
                 id={`${id}-email`}
                 name="email"
@@ -306,7 +307,7 @@ export function FooterNewsletterBand({
                 placeholder="Enter your email"
                 autoComplete="email"
                 required
-                className="desktop:flex-1"
+                className="tablet:flex-1"
               />
               <Button type="submit" size="lg">
                 Subscribe
@@ -340,7 +341,7 @@ export function FooterNewsletterBand({
           </div>
           <nav
             aria-label={navLabel}
-            className="grid flex-1 grid-cols-6 gap-5xl desktop:grid-cols-5 max-desktop:print:basis-auto"
+            className="grid flex-1 grid-cols-6 gap-5xl tablet:grid-cols-5 max-desktop:print:basis-auto"
           >
             {COLUMNS.map((column, i) => (
               <LinksColumn
@@ -349,7 +350,7 @@ export function FooterNewsletterBand({
                 brand={brand}
                 className={cn(
                   i < 3 ? "col-span-2" : "col-span-3",
-                  "desktop:col-span-1"
+                  "tablet:col-span-1"
                 )}
               />
             ))}
@@ -357,13 +358,13 @@ export function FooterNewsletterBand({
         </div>
         <div
           className={cn(
-            "flex flex-col gap-4xl pt-5xl desktop:flex-row desktop:items-center desktop:justify-between",
+            "flex flex-col gap-4xl pt-5xl tablet:flex-row tablet:items-center tablet:justify-between",
             brand
               ? "shadow-[inset_0_1px_0_var(--color-border-brand-alt)] forced-colors:border-t"
               : "shadow-[inset_0_1px_0_var(--color-border-secondary)] forced-colors:border-t"
           )}
         >
-          <SocialLinks brand={brand} className="desktop:order-2" />
+          <SocialLinks brand={brand} className="tablet:order-2" />
           <p
             className={cn(
               "text-sm",
