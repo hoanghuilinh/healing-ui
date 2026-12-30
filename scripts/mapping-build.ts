@@ -3,6 +3,8 @@
 // Chạy: pnpm mapping:build. CI chạy lại và dừng nếu file sinh ra lệch bảng. Thêm --check thì chỉ so, không ghi: in tên file cũ ra stdout
 // (check:rules gọi cách này, nên quên chạy là biết ngay ở máy).
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs"
+import { BLOCK_CATEGORIES, BLOCK_GROUPS } from "../src/lib/blocks.ts"
+import { SHADCN_HABITS } from "../src/lib/shadcn-habits.ts"
 import { TEMPLATE_SECTIONS } from "../src/lib/template-sections.ts"
 import { PACKS, readDefaults, readPack } from "./lib/labels.ts"
 
@@ -349,3 +351,27 @@ ${Object.entries(labels)
 `,
   `${Object.values(labels).flat().length} chữ của ${Object.keys(labels).length} component`
 )
+
+// Skill cho trợ lý AI (npx skills add) viết tay, riêng phần nằm giữa hai dấu <!-- tên:start --> và <!-- tên:end --> là sinh ra: cùng dữ
+// liệu với trang docs nên không lệch.
+const SKILL = "skills/healing-ui/SKILL.md"
+const cell = (text: string) => text.replaceAll("|", "\\|")
+const skillParts: Record<string, string[]> = {
+  habits: [
+    "| shadcn | Healing UI | Ghi chú |",
+    "| --- | --- | --- |",
+    ...SHADCN_HABITS.map(([from, to, note = ""]) => `| \`${cell(from)}\` | \`${cell(to)}\` | ${cell(note)} |`),
+  ],
+  blocks: BLOCK_CATEGORIES.map(({ slug, title }) => {
+    const groups = BLOCK_GROUPS.filter((group) => group.category === slug)
+    return `- ${title}: ${groups.map((group) => `\`${group.slug}\` ${group.blocks.length}`).join(", ")}`
+  }),
+}
+let skill = readFileSync(SKILL, "utf8")
+for (const [name, lines] of Object.entries(skillParts)) {
+  const [start, end] = [`<!-- ${name}:start -->`, `<!-- ${name}:end -->`]
+  const [from, to] = [skill.indexOf(start), skill.indexOf(end)]
+  if (from < 0 || to < from) throw new Error(`${SKILL}: thiếu cặp dấu ${start}, ${end}`)
+  skill = `${skill.slice(0, from)}${start}\n\n${lines.join("\n")}\n\n${skill.slice(to)}`
+}
+save(SKILL, skill, `${SHADCN_HABITS.length} quy ước, ${BLOCK_GROUPS.length} nhóm block`)

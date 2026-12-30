@@ -1,6 +1,7 @@
 import type { ShadcnMapRow } from "@/lib/shadcn-map"
 
-// Những chỗ trợ lý AI, và người quen shadcn, hay viết sai khi dùng Healing UI. Hiện ở /docs/ai-assistants và /llms.txt.
+// Những chỗ trợ lý AI, và người quen shadcn, hay viết sai khi dùng Healing UI. Hiện ở /docs/ai-assistants, /llms.txt và
+// trong skill (skills/healing-ui/SKILL.md, sửa xong chạy pnpm mapping:build).
 // Cột đầu cố ý là cách viết sai: scripts/lib/check/grep-rules.ts miễn riêng tệp này cho các luật về class và icon.
 export const SHADCN_HABITS: readonly ShadcnMapRow[] = [
   [

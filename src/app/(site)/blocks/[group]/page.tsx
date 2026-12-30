@@ -42,6 +42,7 @@ export default async function BlockGroupPage({ params }: Props) {
   const next = BLOCK_GROUPS[at + 1]
   return (
     <div className={cn(CONTAINER, "flex flex-col gap-6xl py-6xl")}>
+      <link rel="alternate" type="text/markdown" href={`/blocks/${group}.md`} />
       <header className="flex flex-col items-start gap-md">
         <Link href="/blocks" className={LINK}>
           <ArrowLeftIcon aria-hidden="true" />

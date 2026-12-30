@@ -115,12 +115,12 @@ pnpm test:visual       # so ảnh mọi trang component (phần Examples, bản 
 pnpm test:visual:from-ci <PR> # đổi giao diện có chủ đích: lấy ảnh CI vừa chụp làm ảnh gốc, xem rồi commit
 pnpm figma:scan        # in đoạn quét Figma (description, Code syntax, link, từ khoá) để dán vào MCP use_figma; phải ok: true (A9). pnpm figma:scan <tệp kết quả> ghi hai bản chụp docs/figma-doc-links.json, docs/figma-keywords.json
 pnpm figma:links       # kiểm link docs, block trong Figma (bản chụp docs/figma-doc-links.json), cả mục sau dấu #: link hỏng thì CI dừng, link cũ còn redirect thì cảnh báo
-pnpm mapping:build     # bảng mapping -> src/lib/generated/components.ts (sidebar, trang Components, search); CI dừng nếu lệch, nếu component có set Figma mà chưa có từ khoá (mục 16), từ khoá trùng tên, tên khác của component khác, hoặc lệch dòng "Từ khoá:" trong Figma (bản chụp docs/figma-keywords.json; lệch chờ đợt CS ghi ở pending thì chỉ cảnh báo)
+pnpm mapping:build     # bảng mapping -> src/lib/generated/components.ts (sidebar, trang Components, search), bảng quy ước và danh sách block trong skills/healing-ui/SKILL.md; CI dừng nếu lệch, nếu component có set Figma mà chưa có từ khoá (mục 16), từ khoá trùng tên, tên khác của component khác, hoặc lệch dòng "Từ khoá:" trong Figma (bản chụp docs/figma-keywords.json; lệch chờ đợt CS ghi ở pending thì chỉ cảnh báo)
 pnpm registry:build    # shadcn build -> public/r/*.json (pnpm build chạy sẵn); check:rules dừng nếu registry.json thiếu file
 pnpm registry:validate # registry.json đúng định dạng của shadcn (CI chạy)
 pnpm registry:smoke    # sau build: tạo dự án Next trống, cài theo đúng trang Installation (init base.json, rồi mọi component), so CSS với token, build; rồi cài vào một monorepo mới, biên dịch hai gói (CI chạy)
 pnpm blocks:views      # mỗi block một route xem riêng ở src/app/view; pnpm dev và pnpm build tự chạy, không commit kết quả
-pnpm docs:build        # trang docs -> bản Markdown, llms.txt, blocks.md và mã của từng ví dụ; pnpm dev và pnpm build tự chạy, không commit kết quả
+pnpm docs:build        # trang docs, danh sách block, skill -> bản Markdown, llms.txt, chỗ cài skill từ website, mã của từng ví dụ; pnpm dev và pnpm build tự chạy, không commit kết quả
 pnpm docs:samples      # biên dịch mọi đoạn code mẫu trong docs với component trong registry (CI chạy); --write định dạng lại
 pnpm review:figma|shots|build <tên> # trang duyệt Figma và code (scripts/review/README.md)
 pnpm check:rules:selftest # bài thử check:rules: cài tạm lỗi cho từng module trong scripts/lib/check/, phải báo đúng; bỏ lời gọi module nào thì chốt chặn phải báo (CI chạy)

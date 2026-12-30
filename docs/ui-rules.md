@@ -105,11 +105,15 @@ Figma là chuẩn cho tên component, property, giá trị (AI Guide spec 6 mụ
   - Có state hay ref thì viết trọn component, mở đầu bằng `"use client"`. Việc của riêng ứng dụng (gửi, xoá) viết `console.log("…")`.
   - Nhiều tệp trong một đoạn: `// handbook.tsx` ở đầu mỗi tệp.
   - `usage` là cách dùng ngắn nhất; cách dùng nâng cao đặt cạnh ví dụ của nó trong phần Examples.
-- Mã của từng ví dụ (nút "Xem mã"), bản Markdown của mỗi trang (`/docs/….md`), `/blocks.md`, `/llms.txt` sinh từ chính trang docs lúc build (`pnpm docs:build`), không viết tay. Để đọc được trang (26/12/2026, Claude tự duyệt theo A13):
+- Mã của từng ví dụ (nút "Xem mã"), bản Markdown của mỗi trang (`/docs/….md`, `/blocks/<nhóm>.md`), `/blocks.md`, `/llms.txt` sinh từ chính trang docs, danh sách block và registry lúc build (`pnpm docs:build`), không viết tay. Để đọc được trang (26/12/2026, Claude tự duyệt theo A13):
   - Mỗi ví dụ là một `<Section level={3} id="…" title="…">` viết thẳng trong trang, `id` là chữ cố định, không sinh bằng `.map()`. Hằng số dùng trong ví dụ không đổi tên khi import.
   - Ghi chú trong mã mẫu viết cho người dùng thư viện. Ghi chú cho người làm trong repo (có chữ "trang duyệt", "ảnh so", mã FB-, CS-, eslint) tự bị bỏ khi hiện ra.
   - Ví dụ nào thiếu mã trong bản Markdown thì build dừng.
-  - Quy ước khác shadcn nằm ở `src/lib/shadcn-habits.ts`: trang AI assistants và `llms.txt` cùng đọc.
+  - Quy ước khác shadcn nằm ở `src/lib/shadcn-habits.ts`: trang AI assistants, `llms.txt` và skill cùng đọc.
+- Skill cho trợ lý AI (`skills/healing-ui/SKILL.md`; 30/12/2026, Claude tự duyệt theo A13): một tệp, viết cho trợ lý đang làm trong dự án của người khác, chỉ giữ điều trợ lý hay sai và chỗ đọc tiếp, không chép lại docs.
+  - Bảng quy ước khác shadcn, danh sách block nằm giữa cặp dấu `<!-- …:start -->`, `<!-- …:end -->`: `pnpm mapping:build` ghi, không sửa tay.
+  - Thêm component thì xem có cần một dòng ở bảng "Cần gì, dùng gì" không; tên trong bảng phải cài được và có trang docs (`check:rules`, module `skill`).
+  - Website phát cùng tệp đó ở `/.well-known/agent-skills/` để cài được cả khi không tới được GitHub.
 
 ## B8. Chữ dài, khung hẹp (25/12/2026, Claude tự duyệt theo A13)
 

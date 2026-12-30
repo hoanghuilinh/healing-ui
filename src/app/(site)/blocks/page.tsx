@@ -17,6 +17,7 @@ export const metadata = pageMetadata(
 export default function BlocksPage() {
   return (
     <div className={cn(CONTAINER, "flex flex-col gap-6xl py-6xl")}>
+      <link rel="alternate" type="text/markdown" href="/blocks.md" />
       <BlockHashRedirect groups={BLOCK_GROUPS.map(({ slug }) => slug)} />
       <header className="flex flex-col gap-md">
         <h1 className="text-display-sm font-semibold">Blocks</h1>

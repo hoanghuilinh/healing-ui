@@ -1,11 +1,14 @@
 // Sinh phần docs đọc được bằng máy, từ chính các trang docs (scripts/lib/docs). Chạy trong pnpm build, không commit:
 //   public/docs/**/*.md                       bản Markdown của từng trang: thêm .md vào cuối đường dẫn trang
-//   public/llms.txt, public/blocks.md         mục lục cho trợ lý AI; mọi block kèm lệnh cài
+//   public/llms.txt                           mục lục cho trợ lý AI
+//   public/blocks/<nhóm>.md, public/blocks.md block của từng nhóm, và mọi block trong một tệp, kèm lệnh cài
+//   public/.well-known/agent-skills/          skills/healing-ui và mục lục, để cài skill thẳng từ website
 //   public/rss.xml                            kênh RSS của trang Changelog, mỗi mục một tin
 //   src/lib/generated/examples/<slug>.json    mã của từng ví dụ, cho nút "Xem mã" (ComponentDoc)
 //   src/lib/generated/intros.json             câu giới thiệu từng trang, cho máy tìm kiếm và thẻ xem trước (src/lib/page-metadata.ts)
 // --if-missing: chỉ chạy khi chưa có (pnpm dev sau khi vừa tải kho về). Sửa ví dụ thì chạy lại để thấy mã mới.
-import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs"
+import { createHash } from "node:crypto"
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { dirname, join, resolve } from "node:path"
 
 import registry from "../registry.json" with { type: "json" }
@@ -36,6 +39,7 @@ const write = (file: string, text: string) => {
 
 rmSync(EXAMPLES, { recursive: true, force: true })
 rmSync(join(PUBLIC, "docs"), { recursive: true, force: true })
+rmSync(join(PUBLIC, "blocks"), { recursive: true, force: true })
 
 const codes = new Map<string, Map<string, string>>()
 for (const { slug, id, code } of await docsExamples()) {
@@ -94,16 +98,37 @@ const about = (href: string) => {
 }
 const install = (name: string) => `npx shadcn@latest add @healing/${name}`
 
+const blockLines = (blocks: typeof BLOCKS, note: (name: string) => string = () => "") =>
+  blocks.map((block) => `- \`@healing/${block.name}\`: ${block.description}${note(block.name)}`).join("\n")
+/** Trang mẫu của block vào chỗ nào trong dự án; `<tên>` là tên block. */
+const pageOf = (name: string) => {
+  const files: { type: string; target?: string }[] = registry.items.find((item) => item.name === name)?.files ?? []
+  const target = files.find((file) => file.type === "registry:page")?.target
+  if (!target) throw new Error(`${name}: registry.json không có tệp registry:page`)
+  return target.replace(name, "<tên>")
+}
+for (const group of BLOCK_GROUPS) {
+  const [first] = group.blocks
+  const targets = new Set(group.blocks.map((block) => pageOf(block.name)))
+  const target = targets.size === 1 ? [...targets][0] : undefined
+  write(
+    join(PUBLIC, `blocks/${group.slug}.md`),
+    `${[
+      `# ${group.title}`,
+      `Trang gốc: ${SITE_URL}/blocks/${group.slug}`,
+      `${group.blocks.length} block. Cài một block là cài luôn các component nó dùng: \`${install(first.name)}\`.`,
+      `Trang mẫu vào ${target ? `\`${target}\`` : "đường dẫn ghi ở cuối mỗi dòng"}, các phần của nó vào \`components/\`. Xem trước: ${SITE_URL}/view/${first.name}, đổi tên block ở cuối.`,
+      blockLines(group.blocks, (name) => (target ? "" : ` Trang mẫu: \`${pageOf(name)}\`.`)),
+    ].join("\n\n")}\n`
+  )
+}
 write(
   join(PUBLIC, "blocks.md"),
   `${[
     "# Blocks",
     `Trang gốc: ${SITE_URL}/blocks`,
-    `${BLOCKS.length} block ghép sẵn từ component Healing UI. Cài một block là cài luôn các component nó dùng: \`${install("log-in-01")}\`.`,
-    ...BLOCK_GROUPS.flatMap((group) => [
-      `## [${group.title}](${SITE_URL}/blocks/${group.slug})`,
-      group.blocks.map((block) => `- \`@healing/${block.name}\`: ${block.description}`).join("\n"),
-    ]),
+    `${BLOCKS.length} block ghép sẵn từ component Healing UI. Cài một block là cài luôn các component nó dùng: \`${install("log-in-01")}\`. Mỗi nhóm có tệp riêng, nhẹ hơn: ${SITE_URL}/blocks/log-in.md.`,
+    ...BLOCK_GROUPS.flatMap((group) => [`## [${group.title}](${SITE_URL}/blocks/${group.slug})`, blockLines(group.blocks)]),
   ].join("\n\n")}\n`
 )
 
@@ -131,10 +156,38 @@ write(
       ].join("\n\n")
     ),
     "## Blocks",
-    `- [Blocks](${SITE_URL}/blocks.md): ${BLOCKS.length} khối giao diện ghép sẵn: ${BLOCK_GROUPS.map((group) => group.title).join(", ")}.`,
+    `${BLOCKS.length} khối giao diện ghép sẵn, chia ${BLOCK_GROUPS.length} nhóm. Tất cả trong một tệp: [blocks.md](${SITE_URL}/blocks.md).`,
+    BLOCK_GROUPS.map((group) => `- [${group.title}](${SITE_URL}/blocks/${group.slug}.md): ${group.blocks.length} block.`).join("\n"),
     "## Registry",
     `- [registry.json](${SITE_URL}/r/registry.json): danh sách mọi item, định dạng của shadcn.\n- Một item: \`${SITE_URL}/r/<tên>.json\`, ví dụ ${SITE_URL}/r/button.json.`,
   ].join("\n\n")}\n`
+)
+
+// Địa chỉ và định dạng theo Agent Skills Discovery 0.2.0: `npx skills add healing-ui.vercel.app` đọc index.json rồi so mã băm của tệp tải về.
+const SKILL = "healing-ui"
+const skill = readFileSync(join(ROOT, `skills/${SKILL}/SKILL.md`), "utf8")
+const described = /^description: (".+")$/m.exec(skill)?.[1]
+if (!described) throw new Error(`skills/${SKILL}/SKILL.md: thiếu description trên một dòng, trong ngoặc kép`)
+const SKILLS = ".well-known/agent-skills"
+write(join(PUBLIC, SKILLS, SKILL, "SKILL.md"), skill)
+write(
+  join(PUBLIC, SKILLS, "index.json"),
+  `${JSON.stringify(
+    {
+      $schema: "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+      skills: [
+        {
+          name: SKILL,
+          type: "skill-md",
+          description: JSON.parse(described),
+          url: `/${SKILLS}/${SKILL}/SKILL.md`,
+          digest: `sha256:${createHash("sha256").update(skill).digest("hex")}`,
+        },
+      ],
+    },
+    null,
+    2
+  )}\n`
 )
 
 const CHANGELOG = "/docs/changelog"

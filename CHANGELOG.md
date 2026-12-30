@@ -6,6 +6,8 @@ Muốn đọc nhanh: trang [Changelog](https://healing-ui.vercel.app/docs/change
 
 ## 30/12/2026
 
+- **Skill cho trợ lý AI**: `npx skills add hoanghuilinh/healing-ui` cho Claude Code, Cursor, Codex, GitHub Copilot và các trợ lý khác biết chọn component, block nào, đọc trang docs nào, cài sao cho không ghi đè mã bạn đã sửa. Cách dùng: trang [AI assistants](https://healing-ui.vercel.app/docs/ai-assistants#skill).
+- **Bản Markdown cho từng nhóm block**, ví dụ [/blocks/log-in.md](https://healing-ui.vercel.app/blocks/log-in.md): tên, mô tả, lệnh cài, chỗ trang mẫu được đặt vào. Trước đây trợ lý AI phải đọc cả danh sách 460 block trong một tệp 69 KB.
 - **Monorepo**: cài được vào monorepo tạo bằng `shadcn init --monorepo`, với npm và pnpm. Trước đây gói `ui` dùng chung không biên dịch được, vì CLI đặt các hàm dùng chung vào app. Từng bước cho dự án mới và monorepo đã có shadcn: trang [Monorepo](https://healing-ui.vercel.app/docs/monorepo). Lệnh cho dự án mới:
 
   ```bash

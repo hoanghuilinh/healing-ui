@@ -1,10 +1,17 @@
-// Docs cho máy đọc (scripts/docs-build.ts): bản Markdown của mọi trang, llms.txt, blocks.md; và mã của từng ví dụ trên website.
+// Docs cho máy đọc (scripts/docs-build.ts): bản Markdown của mọi trang docs và trang block, llms.txt, skill; và mã của từng ví dụ trên
+// website.
+import { createHash } from "node:crypto"
 import { readdirSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 
 import { expect, test, type APIRequestContext } from "@playwright/test"
 
-import { BLOCK_VIEW_PAGES } from "../src/lib/blocks"
+import registry from "../registry.json" with { type: "json" }
+import {
+  BLOCK_GROUP_PAGES,
+  BLOCK_GROUPS,
+  BLOCK_VIEW_PAGES,
+} from "../src/lib/blocks"
 import { DOCS_PAGES, SITE_URL } from "../src/lib/site"
 import { allowCopy, pasted } from "./clipboard"
 import { ready } from "./hydrated"
@@ -32,13 +39,15 @@ const text = async (request: APIRequestContext, path: string) => {
   return response.text()
 }
 
+/** Trang có bản Markdown. */
+const WITH_MARKDOWN = [...DOCS_PAGES, "/blocks", ...BLOCK_GROUP_PAGES]
 const markdownPages = (request: APIRequestContext) =>
-  each(DOCS_PAGES, async (path) => ({
+  each(WITH_MARKDOWN, async (path) => ({
     path,
     markdown: await text(request, `${path}.md`),
   }))
 
-test("mọi trang docs có bản Markdown, và trang HTML chỉ tới bản đó", async ({
+test("trang docs và trang block nào cũng có bản Markdown, và trang HTML chỉ tới bản đó", async ({
   request,
 }) => {
   const type = (await request.get("/docs.md")).headers()["content-type"]
@@ -48,7 +57,7 @@ test("mọi trang docs có bản Markdown, và trang HTML chỉ tới bản đó
     expect.soft(markdown, path).toMatch(/^# \S/)
     expect.soft(markdown, path).toContain(`Trang gốc: ${SITE_URL}${path}\n`)
   }
-  await each(DOCS_PAGES, async (path) => {
+  await each(WITH_MARKDOWN, async (path) => {
     expect
       .soft(await text(request, path), path)
       .toMatch(
@@ -76,12 +85,65 @@ test("trang component dạng Markdown đủ lệnh cài, cách dùng, ví dụ, 
   })
 })
 
-test("mọi link trong llms.txt, blocks.md và các trang Markdown mở được", async ({
+test("bản Markdown của mỗi nhóm block đủ block, nói đúng chỗ trang mẫu được cài vào", async ({
+  request,
+}) => {
+  await each(BLOCK_GROUPS, async ({ slug, blocks }) => {
+    const markdown = await text(request, `/blocks/${slug}.md`)
+    for (const { name, description } of blocks) {
+      expect
+        .soft(markdown, name)
+        .toContain(`- \`@healing/${name}\`: ${description}`)
+      const files: { type: string; target?: string }[] =
+        registry.items.find((item) => item.name === name)?.files ?? []
+      const target = files.find(
+        (file) => file.type === "registry:page"
+      )!.target!
+      expect
+        .soft(markdown, name)
+        .toContain(`\`${target.replace(name, "<tên>")}\``)
+    }
+  })
+})
+
+test("skill cài được thẳng từ website, và địa chỉ nào nêu trong đó cũng mở được bản cho máy đọc", async ({
+  request,
+}) => {
+  const index = JSON.parse(
+    await text(request, "/.well-known/agent-skills/index.json")
+  )
+  expect(index.skills).toHaveLength(1)
+  const [skill] = index.skills
+  expect(skill).toMatchObject({ name: "healing-ui", type: "skill-md" })
+  const file = await text(request, skill.url)
+  expect(file).toBe(
+    readFileSync(
+      join(import.meta.dirname, "../skills/healing-ui/SKILL.md"),
+      "utf8"
+    )
+  )
+  // Công cụ cài so mã băm: lệch một chữ là từ chối.
+  expect(skill.digest).toBe(
+    `sha256:${createHash("sha256").update(file).digest("hex")}`
+  )
+  expect(file).toContain(JSON.stringify(skill.description))
+  const paths = [
+    ...file.matchAll(/https:\/\/healing-ui\.vercel\.app([^\s)`,]*)/g),
+  ]
+    .map((m) => m[1].replace(/\.$/, ""))
+    .filter((path) => path && !path.includes("<"))
+  expect(paths.length).toBeGreaterThan(5)
+  await each([...new Set(paths)], async (path) => {
+    expect.soft(path).toMatch(/\.(md|txt)$/)
+    expect.soft((await request.get(path)).status(), path).toBe(200)
+  })
+})
+
+test("mọi link trong llms.txt và các trang Markdown mở được", async ({
   request,
 }) => {
   const files = [
     await text(request, "/llms.txt"),
-    await text(request, "/blocks.md"),
     ...(await markdownPages(request)).map((page) => page.markdown),
   ]
   const links = new Set(
@@ -92,8 +154,8 @@ test("mọi link trong llms.txt, blocks.md và các trang Markdown mở được
   const own = [...links]
     .filter((link) => link.startsWith(SITE_URL))
     .map((link) => link.slice(SITE_URL.length).replace(/#.*/, ""))
-  // Mọi trang docs đều có trong mục lục.
-  for (const path of DOCS_PAGES)
+  // Mọi trang docs, mọi nhóm block đều có trong mục lục.
+  for (const path of WITH_MARKDOWN)
     if (path !== "/docs/components") expect.soft(own).toContain(`${path}.md`)
   await each([...new Set(own)], async (path) => {
     expect.soft((await request.get(path || "/")).status(), path).toBe(200)
@@ -119,7 +181,6 @@ test("bản cho máy đọc không lẫn ghi chú nội bộ hay chữ hỏng", 
 }) => {
   const files = [
     { path: "/llms.txt", markdown: await text(request, "/llms.txt") },
-    { path: "/blocks.md", markdown: await text(request, "/blocks.md") },
     ...(await markdownPages(request)),
   ]
   const found = (text: string, wrong: RegExp) =>

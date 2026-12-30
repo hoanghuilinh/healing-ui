@@ -50,6 +50,8 @@ next-env.d.ts
 /public/docs/
 /public/docs.md
 /public/blocks.md
+/public/blocks/
+/public/.well-known/
 /public/llms.txt
 /public/rss.xml
 /src/lib/generated/examples/

@@ -43,6 +43,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "AI assistants",
     "href": "/docs/ai-assistants",
+    "id": "skill",
+    "title": "Cài skill"
+  },
+  {
+    "page": "AI assistants",
+    "href": "/docs/ai-assistants",
     "id": "mcp",
     "title": "Nối với registry (MCP)"
   },
@@ -13795,6 +13801,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
     "href": "/docs/components/wheel-picker",
     "id": "duration",
     "title": "Khoảng thời gian"
+  },
+  {
+    "page": "Changelog",
+    "href": "/docs/changelog",
+    "id": "skill",
+    "title": "Skill cho trợ lý AI"
   },
   {
     "page": "Changelog",
