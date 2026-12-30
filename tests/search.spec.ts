@@ -198,9 +198,10 @@ test("CodeBlock: nút Chép code", async ({ page, context }) => {
   const section = page.locator('section[aria-labelledby="usage"]')
   const code = (await section.locator("pre").first().textContent()) ?? ""
   await section.getByRole("button", { name: "Chép code" }).first().click()
+  // Lời báo chỉ ở lại 2 giây, mà dán là mở thêm một trang: xem lời báo trước.
   await expect(section.getByRole("button", { name: "Đã chép" })).toBeVisible()
-  expect(await pasted(page)).toBe(code)
   await expect(page.getByRole("status").filter({ hasText: "Đã chép vào bộ nhớ tạm" })).toHaveCount(1)
+  expect(await pasted(page)).toBe(code)
 })
 
 test("nhóm Blocks và trang Create tìm được; mũi tên theo thứ tự đang hiện", async ({ page }) => {
