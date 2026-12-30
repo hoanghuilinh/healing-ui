@@ -144,7 +144,7 @@ export default function MenuPage() {
           <Section level={3} id="basic" title="Cơ bản" note="Nút secondary có chevron; dòng có icon 16 fg-quaternary, phím tắt; tone danger đặt cuối sau vạch ngăn.">
             <BasicExample />
           </Section>
-          <Section level={3} id="icon-trigger" title="Nút ba chấm" note="Figma type icon-simple: IconButton tertiary dots-vertical, menu canh phải (align end).">
+          <Section level={3} id="icon-trigger" title="Nút ba chấm" note="Figma type icon-simple: IconButton tertiary dots-vertical, menu canh phải (align end). Trong hàng của bảng, thẻ nhỏ: Button utility 3xs tertiary.">
             <IconTriggerExample />
           </Section>
           <Section level={3} id="groups" title="Nhóm, chữ phụ, dòng khoá" note="MenuGroup + MenuLabel (Menu header subheading); description dưới nhãn; disabled mờ 50%.">

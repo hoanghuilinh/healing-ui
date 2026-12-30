@@ -47,6 +47,28 @@ test("field: kiểm tra khi rời ô hiện đúng lỗi theo match", async ({ p
   await expect(error).toHaveCount(0)
 })
 
+test("field: luật của bạn (validate) hiện sau luật của trình duyệt, mỗi lúc một câu; đúng thì gợi ý trở lại", async ({ page }) => {
+  const input = page.locator(`${sec("own-rule")} input`)
+  const error = page.locator(`${sec("own-rule")} [data-slot=field-error]:not([data-ending-style])`)
+  const hint = page.locator(`${sec("own-rule")} [data-slot=field-description]`)
+  const STEPS = [
+    ["ten", "Email có dạng ten@vidu.com."],
+    ["a@b", "Dùng email công ty, đuôi @vidu.com."],
+    ["", "Nhập email công ty."],
+  ] as const
+  for (const [text, line] of STEPS) {
+    await input.fill(text)
+    await input.blur()
+    await expect(error).toHaveText(line)
+    await expect(input).toHaveAccessibleDescription(line)
+    await expect(hint).toHaveCount(0)
+  }
+  await input.fill("lan@vidu.com")
+  await input.blur()
+  await expect(error).toHaveCount(0)
+  await expect(hint).toHaveText("Dùng để đăng nhập.")
+})
+
 test("field: tone warning, success luôn có icon; size sm chữ 12 px, md 14 px", async ({ page }) => {
   await expect(page.locator(`${sec("tone")} [data-slot=field-description] > [aria-hidden=true]`)).toHaveCount(2)
   const sizes = await page

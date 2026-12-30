@@ -50,6 +50,12 @@ Dự án đã dùng shadcn, dự án Vite, cách cài tay và cách lấy bản 
 
 ## Dùng với trợ lý AI
 
+Skill hướng dẫn Claude Code, Cursor, Codex, Copilot chọn component, block, đọc đúng trang docs và cài mà không ghi đè mã đã sửa:
+
+```bash
+npx skills add hoanghuilinh/healing-ui
+```
+
 Mọi trang docs có bản Markdown (thêm `.md` vào cuối đường dẫn), mục lục ở [llms.txt](https://healing-ui.vercel.app/llms.txt). Cách nối Claude Code, Cursor, VS Code, Codex với registry: trang [AI assistants](https://healing-ui.vercel.app/docs/ai-assistants).
 
 ## Chạy trang docs ở máy

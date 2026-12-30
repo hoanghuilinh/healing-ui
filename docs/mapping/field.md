@@ -119,3 +119,16 @@ Nhãn, ô nhập, gợi ý, lỗi của một Field không bị tách sang hai t
 Giới hạn đã chấp nhận: Select, Combobox không có `name` và đứng ngoài Field thì không theo form nhập lại (nó cũng không gửi gì); ô ghép mất lỗi máy chủ khi action không trả lại `values`; nhập lại xong, form kiểu `onSubmit` kiểm ngay khi gõ tiếp (Base UI vẫn nhớ là đã gửi một lần); ô đang tải ảnh dở thì bỏ ảnh đó.
 
 Test: `tests/form-library.spec.ts` (thư viện thu nhỏ, mọi loại ô), `tests/form-reset.spec.ts` (ba đường nhập lại, bấm chuột và chạm), `tests/field-controls.spec.ts` (chữ không đọc được).
+
+## Mỗi lúc một câu lỗi (30/12/2026, Claude tự duyệt theo A13)
+
+743. Ô vừa vướng luật của trình duyệt vừa vướng `validate` thì chỉ hiện một câu. Dòng viết riêng cho luật của trình duyệt (`match="valueMissing"`, `"typeMismatch"`…) đứng trước; dòng `match="customError"` và dòng không có `match` (câu của `validate`, thư viện form, máy chủ) nhường chỗ. `match={true}` không nhường: nơi dùng đã nói rõ là luôn hiện.
+
+- Gặp khi nào: lúc rời ô, Base UI chỉ chạy `validate` khi ô đã qua luật của trình duyệt. Từ lần gửi đầu thì nó chạy cả hai (`useFieldValidation.js`, `shouldValidateOnChange`), nên hai `match` cùng đúng và hai dòng cùng hiện. Hai trợ lý AI dựng thử cùng một form đều ra hai câu giống nhau dưới ô email.
+- Vì sao câu của trình duyệt trước: đó là thứ tự Base UI dùng lúc rời ô, và để trống hay sai dạng thì phải sửa trước khi luật riêng có nghĩa.
+- Ô không có dòng `match` nào cho luật của trình duyệt thì như cũ.
+- Dòng nhường chỗ còn lại một phần tử rỗng mang `id`, vì Base UI nối `aria-describedby` tới nó; để chữ ẩn trong đó thì trình đọc màn hình vẫn đọc.
+- Giới hạn đã chấp nhận: hai dòng cùng viết cho luật của trình duyệt (`tooShort` và `patternMismatch`) mà cùng đúng thì vẫn hiện cả hai.
+- shadcn: `FieldError` không có `match`, chỉ hiện thứ nơi dùng đưa vào.
+
+Test: `tests/form-library.spec.ts` (mỗi lúc một câu lỗi), trang thử `/review/form-library/errors`. Mẫu trong docs: `#own-rule`.

@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { Form } from "@base-ui/react/form"
 import UsersIcon from "@healing-icons/react/outline/users"
 import CircleInfoIcon from "@healing-icons/react/fill/circle-info"
 
@@ -20,9 +21,71 @@ import {
   DialogTrigger,
 } from "@/registry/healing/ui/dialog"
 import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"
-import { Field, FieldDescription, FieldLabel } from "@/registry/healing/ui/field"
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/registry/healing/ui/field"
 import { Input } from "@/registry/healing/ui/input"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/registry/healing/ui/select"
 import { Step, Steps } from "@/registry/healing/ui/steps"
+
+const ROLES = { admin: "Quản trị", editor: "Biên tập", viewer: "Chỉ xem" }
+
+/** Form bọc cả phần đầu, thân và chân. Còn ô sai thì hộp thoại ở lại, gửi được mới đóng. */
+export function DialogFormDemo() {
+  const [open, setOpen] = React.useState(false)
+  const [invited, setInvited] = React.useState("")
+  return (
+    <div className="flex flex-wrap items-center gap-lg">
+      <Dialog open={open} onOpenChange={setOpen} disablePointerDismissal>
+        <DialogTrigger render={<Button hierarchy="secondary" size="sm" />}>Mời bằng email</DialogTrigger>
+        <DialogContent>
+          <Form<{ email: string; role: string }>
+            onFormSubmit={({ email }) => {
+              setInvited(email)
+              setOpen(false)
+            }}
+            className="flex min-h-0 flex-col"
+          >
+            <DialogHeader>
+              <DialogTitle>Mời vào nhóm</DialogTitle>
+              <DialogDescription>Người được mời nhận email có đường dẫn tham gia.</DialogDescription>
+            </DialogHeader>
+            <DialogBody>
+              <FieldGroup>
+                <Field name="email">
+                  <FieldLabel required>Email</FieldLabel>
+                  <Input type="email" required autoComplete="off" placeholder="ten@vidu.com" />
+                  <FieldError match="valueMissing">Nhập email.</FieldError>
+                  <FieldError match="typeMismatch">Email có dạng ten@vidu.com.</FieldError>
+                </Field>
+                <Field name="role">
+                  <FieldLabel>Vai trò</FieldLabel>
+                  <Select items={ROLES} defaultValue="viewer">
+                    <SelectTrigger>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {Object.entries(ROLES).map(([value, label]) => (
+                        <SelectItem key={value} value={value}>
+                          {label}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </Field>
+              </FieldGroup>
+            </DialogBody>
+            <DialogFooter>
+              <DialogClose render={<Button hierarchy="secondary" />}>Huỷ</DialogClose>
+              <Button type="submit">Gửi lời mời</Button>
+            </DialogFooter>
+          </Form>
+        </DialogContent>
+      </Dialog>
+      <p role="status" className="text-sm text-tertiary">
+        {invited && `Đã gửi lời mời tới ${invited}.`}
+      </p>
+    </div>
+  )
+}
 
 const STEPS = [
   ["Chọn nhóm", "Ai được xem dự án này?"],

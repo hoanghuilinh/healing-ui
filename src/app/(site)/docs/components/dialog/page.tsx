@@ -4,7 +4,7 @@ import CircleInfoIcon from "@healing-icons/react/fill/circle-info"
 import { ComparisonList, type ComparisonItem } from "@/components/ComparisonList"
 import { ComponentDoc } from "@/components/ComponentDoc"
 import { Section } from "@/components/DocSection"
-import { DialogAsideDemo, DialogFooterLeadingDemo, DialogStepsDemo } from "@/components/DialogDemos"
+import { DialogAsideDemo, DialogFooterLeadingDemo, DialogFormDemo, DialogStepsDemo } from "@/components/DialogDemos"
 import { docMetadata } from "@/lib/page-metadata"
 import { DIALOG_SHADCN_MAP } from "@/lib/shadcn-map"
 import { Avatar, AvatarFallback } from "@/registry/healing/ui/avatar"
@@ -182,6 +182,15 @@ export default function DialogPage() {
         <>
           <Section level={3} id="basic" title="Cơ bản" note="Header (tiêu đề, mô tả, nút X), DialogBody, footer hai nút canh phải. Nút chính đặt cuối.">
             <RenameDialog label="Đổi tên" />
+          </Section>
+
+          <Section
+            level={3}
+            id="form"
+            title="Form trong hộp thoại"
+            note="Form nằm trong DialogContent, bọc phần đầu, thân và chân; class flex min-h-0 flex-col để thân cuộn riêng khi form dài. Enter trong ô nhập cũng gửi. Còn ô sai thì con trỏ về ô đó, hộp thoại ở lại; gửi được mới đóng. disablePointerDismissal: bấm nhầm ra ngoài không mất chữ đang gõ. Lỗi từ máy chủ, thư viện form: trang Forms."
+          >
+            <DialogFormDemo />
           </Section>
 
           <Section level={3} id="size" title="Size" note="sm 384 · md 448 (mặc định) · lg 576 · xl 768 px. Form nhiều cột dùng lg, xl.">
@@ -363,6 +372,7 @@ export default function DialogPage() {
           <li>DialogHeader có alignment, icon, divider; DialogFooter có orientation, divider; màn hẹp nút xếp dọc rộng hết khung như shadcn.</li>
           <li>Nút X là CloseButton 3xs; DialogClose không có children là nút X.</li>
           <li>Bỏ showCloseButton của DialogFooter (nút Close chữ): đặt DialogClose render Button.</li>
+          <li>Form đặt trong DialogContent, không bọc ra ngoài: nội dung hộp thoại được vẽ ở cuối trang, nút gửi nằm ngoài form thì bấm không có tác dụng.</li>
           <li>Đang mở mà in ra giấy: chỉ ra hộp thoại, đủ nội dung dài nhiều tờ. shadcn không có quy tắc riêng cho bản in.</li>
         </>
       }

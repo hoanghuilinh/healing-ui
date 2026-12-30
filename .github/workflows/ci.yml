@@ -27,13 +27,13 @@ jobs:
       - name: docs:samples (đoạn code mẫu trong docs phải biên dịch được)
         run: pnpm docs:samples
       - run: pnpm figma:links
-      - name: tokens:build, tokens:contrast, mapping:build (file sinh ra phải khớp tokens/*.json và bảng mapping)
+      - name: tokens:build, tokens:contrast, mapping:build (file sinh ra phải khớp tokens/*.json, bảng mapping, danh sách block)
         run: |
           pnpm tokens:build
           pnpm tokens:contrast
           pnpm mapping:build
-          git add -N registry/healing src/lib/generated docs/contrast.md
-          git diff --exit-code registry/healing src/lib/generated docs/contrast.md
+          git add -N registry/healing src/lib/generated skills docs/contrast.md
+          git diff --exit-code registry/healing src/lib/generated skills docs/contrast.md
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm build

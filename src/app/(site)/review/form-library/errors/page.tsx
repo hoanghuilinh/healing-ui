@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { Form } from "@base-ui/react/form"
 
 import { Button } from "@/registry/healing/ui/button"
 import { DateInput } from "@/registry/healing/ui/date-input"
@@ -76,6 +77,46 @@ function ByKind() {
   )
 }
 
+/**
+ * Luật của trình duyệt cùng một luật riêng (validate): từ lần gửi đầu cả hai cùng chạy, nhưng mỗi lúc chỉ một câu. Dòng cuối là dòng chung,
+ * trừ always: match={true} là nơi dùng tự quyết định lúc hiện.
+ */
+const GENERAL: Record<string, Partial<ErrorProps>> = {
+  "custom line": { match: "customError" },
+  "plain line": {},
+  "library line": { errors: ["From the library"] },
+  "always line": { match: true, children: "Always here" },
+}
+
+function OneAtATime() {
+  return (
+    <>
+      {Object.entries(GENERAL).map(([name, line]) => (
+        <Field
+          key={name}
+          data-case={name}
+          name={name}
+          validate={(value) =>
+            String(value).endsWith("@company.com")
+              ? null
+              : "Use your work email"
+          }
+          className="max-w-80"
+        >
+          <FieldLabel>{`Label of ${name}`}</FieldLabel>
+          <Input type="email" required />
+          <FieldDescription>Hint text</FieldDescription>
+          <FieldError match="valueMissing">Written for empty</FieldError>
+          <FieldError match="typeMismatch">
+            Written for a wrong email
+          </FieldError>
+          <FieldError {...line} />
+        </Field>
+      ))}
+    </>
+  )
+}
+
 export default function FieldErrorsPage() {
   return (
     <div className="flex flex-col gap-3xl p-4xl">
@@ -94,7 +135,13 @@ export default function FieldErrorsPage() {
           <FieldError errors={errors}>{children}</FieldError>
         </Field>
       ))}
-      <ByKind />
+      <Form className="flex flex-col items-start gap-3xl">
+        <ByKind />
+        <OneAtATime />
+        <Button type="submit" size="xs">
+          Send
+        </Button>
+      </Form>
       <OwnTabIndex />
     </div>
   )

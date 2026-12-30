@@ -74,6 +74,29 @@ export default function ChangelogPage() {
       </header>
 
       <Section
+        id="skill"
+        title="Skill cho trợ lý AI"
+        note={<Day of="2026-12-30" />}
+      >
+        <P>
+          Một lệnh dạy Claude Code, Cursor, Codex, GitHub Copilot dùng Healing
+          UI: chọn component, block nào, đọc trang docs nào, cài sao cho không
+          ghi đè mã bạn đã sửa.
+        </P>
+        <PackageCommand command="skills add hoanghuilinh/healing-ui" />
+        <Points>
+          <li>
+            Trong skill có gì, cách lấy bản mới:{" "}
+            <A href="/docs/ai-assistants#skill">AI assistants</A>.
+          </li>
+          <li>
+            Mỗi nhóm block có bản Markdown riêng, ví dụ <C>/blocks/log-in.md</C>
+            , để trợ lý đọc vài KB thay vì cả danh sách.
+          </li>
+        </Points>
+      </Section>
+
+      <Section
         id="monorepo"
         title="Cài vào monorepo và dự án JavaScript"
         note={<Day of="2026-12-30" />}

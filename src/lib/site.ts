@@ -129,6 +129,8 @@ export const DOCS_NAV: readonly NavGroup[] = [
         label: "AI assistants",
         keywords: [
           "trợ lý ai",
+          "skill",
+          "agent skills",
           "mcp",
           "llms.txt",
           "markdown",

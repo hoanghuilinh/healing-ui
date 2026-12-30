@@ -137,7 +137,7 @@ export default function TypographyPage() {
       <Group
         id="weight"
         title="Độ đậm"
-        note="Mẫu ở cỡ text-md."
+        note="Mẫu ở cỡ text-md. Độ đậm Regular của Figma là font-normal."
         rows={WEIGHTS.map(([l, c]) => [l, `text-md ${c}`] as const)}
       />
       <Section id="mono" title="Mã">

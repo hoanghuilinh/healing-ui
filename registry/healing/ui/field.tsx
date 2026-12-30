@@ -47,7 +47,10 @@ type FieldCtx = {
   itemSize?: "sm" | "md"
   /** Số FieldError đang hiện: > 0 thì FieldDescription gỡ khỏi trang (không chỉ ẩn, để trình đọc không đọc). */
   errorCount: number
-  setErrorCount: React.Dispatch<React.SetStateAction<number>>
+  /** Trong số đó, bao nhiêu dòng viết cho đúng một luật của trình duyệt (match="valueMissing"): > 0 thì dòng chung nhường. */
+  exactCount: number
+  /** Báo một dòng vừa hiện; trả về hàm báo dòng đó đã đi. */
+  addError: (exact: boolean) => () => void
   /** Số nhóm (sao, đoạn, lựa chọn) đang là ô của Field hoặc FieldItem này: > 0 thì nhãn không trỏ tới một ô nào. */
   groups: number
   setGroupState: (state: GroupState) => void
@@ -56,7 +59,8 @@ type FieldCtx = {
 const FieldContext = React.createContext<FieldCtx>({
   size: "md",
   errorCount: 0,
-  setErrorCount: () => undefined,
+  exactCount: 0,
+  addError: () => () => undefined,
   groups: 0,
   setGroupState: () => undefined,
 })
@@ -180,6 +184,15 @@ function Field({
   ...props
 }: FieldProps) {
   const [errorCount, setErrorCount] = React.useState(0)
+  const [exactCount, setExactCount] = React.useState(0)
+  const addError = React.useCallback((exact: boolean) => {
+    const count = (by: number) => {
+      setErrorCount((n) => n + by)
+      if (exact) setExactCount((n) => n + by)
+    }
+    count(1)
+    return () => count(-1)
+  }, [])
   const [group, setGroupState] = React.useState<GroupState>({})
   const name = nameProp ?? group.name
   const invalid = invalidProp ?? group.invalid
@@ -210,8 +223,8 @@ function Field({
   })
   const { groups, scope } = useScope({ kind: "field", disabled, calm, addInner, report: setProblem })
   const ctx = React.useMemo(
-    () => ({ inRoot: true, invalid: problem ? true : invalid, problem, size, errorCount, setErrorCount, groups, setGroupState }),
-    [invalid, problem, size, errorCount, groups]
+    () => ({ inRoot: true, invalid: problem ? true : invalid, problem, size, errorCount, exactCount, addError, groups, setGroupState }),
+    [invalid, problem, size, errorCount, exactCount, addError, groups]
   )
   React.useEffect(watchPresses, [])
   return (
@@ -462,6 +475,9 @@ function FieldError({ className, errors, size, icon = true, match, aside, childr
     messages[0]
   )
   const invalid = ctx.invalid ?? messages.length > 0
+  const exact = typeof match === "string" && match !== "customError"
+  // Từ lần gửi đầu, Base UI chạy cả luật của trình duyệt lẫn validate nên hai dòng cùng khớp: để lại câu viết riêng cho luật đó.
+  const yields = !exact && match !== true && ctx.exactCount > 0
   return (
     <FieldPrimitive.Error
       data-slot="field-error"
@@ -472,10 +488,11 @@ function FieldError({ className, errors, size, icon = true, match, aside, childr
       render={({ children: message, ...line }, state) => {
         const text = children ?? message
         // Field đang lỗi mà không ai kèm câu nào: không để lại một dòng chỉ có icon, gợi ý ở lại. Base UI vẫn cần phần tử mang id.
-        if (isBlank(text)) return <div ref={line.ref} id={line.id} hidden />
+        if (yields || isBlank(text)) return <div ref={line.ref} id={line.id} hidden />
         return (
           <ErrorLine
             {...line}
+            exact={exact}
             render={typeof render === "function" ? (div) => render(div, state) : render}
             icon={icon}
             aside={aside}
@@ -488,15 +505,12 @@ function FieldError({ className, errors, size, icon = true, match, aside, childr
   )
 }
 
-type ErrorLineProps = useRender.ComponentProps<"div"> & Pick<FieldErrorProps, "icon" | "aside">
+type ErrorLineProps = useRender.ComponentProps<"div"> & Pick<FieldErrorProps, "icon" | "aside"> & { exact: boolean }
 
-/** Base UI chỉ dựng dòng này khi lỗi đang hiện: báo cho Field để FieldDescription nhường chỗ. */
-function ErrorLine({ render, icon, aside, children, ...props }: ErrorLineProps) {
-  const { setErrorCount } = React.useContext(FieldContext)
-  React.useLayoutEffect(() => {
-    setErrorCount((n) => n + 1)
-    return () => setErrorCount((n) => n - 1)
-  }, [setErrorCount])
+/** Base UI chỉ dựng dòng này khi lỗi đang hiện: báo cho Field để FieldDescription, và dòng chung nếu có, nhường chỗ. */
+function ErrorLine({ render, exact, icon, aside, children, ...props }: ErrorLineProps) {
+  const { addError } = React.useContext(FieldContext)
+  React.useLayoutEffect(() => addError(exact), [addError, exact])
   return useRender({
     defaultTagName: "div",
     render,

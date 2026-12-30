@@ -437,6 +437,34 @@ export const E = () => <LinePattern className="absolute" />
     expect: ["registry.json base-monorepo  [registry.json]  config phải giống base"],
   },
   {
+    name: "skill: nêu tên không cài được, tên không có trang docs",
+    file: "skills/healing-ui/SKILL.md",
+    swap: ["| `button`; `icon-button`; `button-utility` |", "| `button`; `icon-buton`; `button-utility` |"],
+    expect: [
+      '"icon-buton" không có trang docs /docs/components/icon-buton',
+      '"icon-buton" không có trong registry.json nên không cài được bằng tên này',
+    ],
+  },
+  {
+    name: "skill: mẫu ghép chỉ chép ở trang docs mà xếp vào hàng cài được",
+    file: "skills/healing-ui/SKILL.md",
+    swap: ["| `prompt-input`; `assistant-message`; `trace` |", "| `prompt-input`; `assistant-message`; `tool` |"],
+    expect: ['"tool" không có trong registry.json nên không cài được bằng tên này'],
+    reject: ['"tool" không có trang docs'],
+  },
+  {
+    name: "skill: lệnh cài một block không có",
+    file: "skills/healing-ui/SKILL.md",
+    swap: ["npx shadcn@latest add @healing/log-in-01`", "npx shadcn@latest add @healing/log-in-99`"],
+    expect: ["không có @healing/log-in-99 trong registry.json"],
+  },
+  {
+    name: "skill: name lệch tên thư mục",
+    file: "skills/healing-ui/SKILL.md",
+    swap: ["name: healing-ui\n", "name: healing\n"],
+    expect: ['skills/healing-ui/SKILL.md:2  [skill]  name phải là "healing-ui"'],
+  },
+  {
     name: "registry-files: ghi chú đứng trước câu lệnh đầu tiên",
     file: "registry/healing/lib/_selftest.ts",
     content: "// Nguồn dữ liệu\nexport {}\n",
