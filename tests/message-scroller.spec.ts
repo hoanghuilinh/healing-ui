@@ -1,5 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 
+import { seconds } from "./hard-mode"
 import { ready } from "./hydrated"
 import { safariFocus } from "./safari-focus"
 import { inFullView } from "./full-view"
@@ -9,6 +10,9 @@ import { clickItem } from "./settled"
 // kéo người đọc; ô chọn câu hỏi đi theo chỗ đang đọc; mở ở tin chưa đọc, đếm tin còn lại, tải tin cũ.
 
 const URL = "/docs/components/message-scroller"
+
+/** Nút gửi mở lại khi câu trả lời mẫu đã chạy hết: khoảng 4 giây, máy CI đang bận kéo dài tới hơn 10 giây. */
+const ANSWERED = seconds(30)
 
 const section = (page: Page, id: string) =>
   page.locator(`section[aria-labelledby="${id}"]`)
@@ -55,6 +59,7 @@ test("message scroller: mở ở cuối, nút về cuối, scrollToItem", async 
 test("message scroller: tin mới neo gần đỉnh, câu trả lời stream", async ({
   page,
 }) => {
+  test.setTimeout(seconds(60))
   await page.goto(URL)
   await ready(page)
   const vp = page.getByRole("region", { name: "Checkout conversation" })
@@ -70,7 +75,7 @@ test("message scroller: tin mới neo gần đỉnh, câu trả lời stream", a
     .toBeLessThan(80)
   await expect(
     page.getByRole("button", { name: "Send a message" })
-  ).toBeEnabled({ timeout: 10000 })
+  ).toBeEnabled({ timeout: ANSWERED })
   await expect(vp.locator('[data-message-id="m10"]')).toContainText(
     "receive focus."
   )
@@ -79,6 +84,7 @@ test("message scroller: tin mới neo gần đỉnh, câu trả lời stream", a
 test("message scroller: gửi liên tiếp thì tin nào cũng neo đúng chỗ, đứng yên khi câu trả lời dài ra, nút về cuối không nháy", async ({
   page,
 }) => {
+  test.setTimeout(seconds(150))
   await page.goto(URL)
   await ready(page)
   const vp = page.getByRole("region", { name: "Checkout conversation" })
@@ -124,7 +130,7 @@ test("message scroller: gửi liên tiếp thì tin nào cũng neo đúng chỗ,
       })
       .toBe(64)
     expect(await drift(id)).toEqual([64])
-    await expect(send).toBeEnabled({ timeout: 10000 })
+    await expect(send).toBeEnabled({ timeout: ANSWERED })
   }
   expect(
     await page.evaluate(() => (window as unknown as { seen: string[] }).seen)

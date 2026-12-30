@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test"
 
+import { seconds } from "./hard-mode"
 import { ready } from "./hydrated"
 import { watchRenders } from "./renders"
 
@@ -8,9 +9,13 @@ import { watchRenders } from "./renders"
 
 const SLOT = "message-scroller-item"
 
+/** Câu trả lời mẫu chạy từng chữ khoảng 4 giây; máy CI đang bận kéo dài tới hơn 10 giây. Bài thử canh số lần vẽ lại, không canh tốc độ. */
+const ANSWERED = seconds(30)
+
 test("assistant-01: chữ đang chạy chỉ vẽ lại lượt cuối, gõ câu kế cũng vậy", async ({
   page,
 }) => {
+  test.setTimeout(seconds(120))
   const renders = await watchRenders(page, SLOT)
   await page.goto("/view/assistant-01")
   await ready(page)
@@ -22,13 +27,15 @@ test("assistant-01: chữ đang chạy chỉ vẽ lại lượt cuối, gõ câu
     await expect(rows).toHaveCount((i + 1) * 2)
     await expect(
       page.getByRole("status").getByText("Answer ready")
-    ).toBeAttached({ timeout: 10000 })
+    ).toBeAttached({ timeout: ANSWERED })
   }
   await prompt.fill("Explain design tokens")
   await renders.take()
   await prompt.press("Enter")
   await prompt.pressSequentially("And in code?")
-  await expect(page.getByText("Would you like")).toBeVisible({ timeout: 10000 })
+  await expect(page.getByText("Would you like")).toBeVisible({
+    timeout: ANSWERED,
+  })
   const commits = await renders.take()
   // Một lượt là hai hàng: câu hỏi, câu trả lời. Lần gửi thì lượt trước đó cũng vẽ lại (hết là lượt cuối).
   expect(commits.filter((rows) => rows > 0).length).toBeGreaterThan(20)
@@ -58,13 +65,14 @@ test("chat-01, chat-02: gõ trong ô soạn không vẽ lại hội thoại", as
 test("docs Message scroller, mẫu Chat: chữ đang chạy chỉ vẽ lại hàng của nó", async ({
   page,
 }) => {
+  test.setTimeout(seconds(120))
   const renders = await watchRenders(page, SLOT)
   /** Các lần vẽ từ lúc chữ đầu hiện ra tới lúc câu trả lời chạy hết. */
   const reply = async (first: string, last: string) => {
     const log = page.getByRole("log").first()
     await expect(log.getByText(first)).toBeVisible()
     await renders.take()
-    await expect(log.getByText(last)).toBeVisible({ timeout: 10000 })
+    await expect(log.getByText(last)).toBeVisible({ timeout: ANSWERED })
     const commits = await renders.take()
     expect(commits.filter((rows) => rows > 0).length).toBeGreaterThan(10)
     return commits
