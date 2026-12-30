@@ -69,6 +69,6 @@ HARD=closing pnpm test:a11y tests/button.spec.ts
 | `freeze` | Trang đứng hình 3 giây ngay khi khung nổi đầu tiên hiện ra |
 | `press` | Chuột giữ 90 ms, phím giữ 50 ms như người thật |
 | `slow` | Trang chạy chậm đi bốn lần (chỉ Chrome) |
-| `late` | Mỗi thao tác xong nghỉ thêm 0,7 giây: chữ "Đã chép", toast, phim mẫu 12 giây có thể đã hết trước lúc ca thử tới xem |
+| `late` | Mỗi thao tác xong nghỉ thêm 0,7 giây: chữ "Đã chép", toast, đồng hồ đếm vài giây có thể đã qua trước lúc ca thử tới xem |
 
 Cả bộ ca thử, trên trình duyệt nào, lặp mấy lần: workflow [Chạy tay](https://github.com/hoanghuilinh/healing-ui/actions/workflows/pages.yml).

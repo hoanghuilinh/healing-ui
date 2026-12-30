@@ -601,6 +601,8 @@ test("đang phát mà 3 giây không động tới thì thanh điều khiển �
   await page.clock.install()
   const own = await open(page, DOCS, SAMPLE)
   await endless(own)
+  // Đồng hồ của trang đứng yên, chỉ trôi khi bài thử cho trôi: máy chậm thêm nửa giây cũng không lệch.
+  await page.clock.pauseAt(Date.now() + 60_000)
   const bar = part(own, "actions-bar")
   const shown = async () => {
     await expect(bar).toHaveCSS("opacity", "1")
