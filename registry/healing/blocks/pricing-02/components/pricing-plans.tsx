@@ -36,7 +36,7 @@ const PLANS: Plan[] = [
     name: "Basic plan",
     description: "Our most popular plan for small teams.",
     price: { monthly: "10", annual: "8" },
-    intro: "Everything in our free plan plus....",
+    intro: "Everything in our free plan plus…",
     features: [
       "Access to basic features",
       "Basic reporting + analytics",
@@ -58,7 +58,7 @@ const PLANS: Plan[] = [
     price: { monthly: "20", annual: "16" },
     intro: (
       <>
-        Everything in our <span className="font-semibold">basic plan</span> plus....
+        Everything in our <span className="font-semibold">basic plan</span> plus…
       </>
     ),
     features: [
@@ -71,7 +71,7 @@ const PLANS: Plan[] = [
       "Audit log and data history",
       "Backup your account",
       "Personalized service",
-      "+ many more...",
+      "+ many more…",
     ],
     href: "#business",
   },

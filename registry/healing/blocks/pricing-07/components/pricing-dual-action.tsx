@@ -48,7 +48,7 @@ export const PLANS: Plan[] = [
     description: "Advanced features and reporting.",
     intro: (
       <>
-        Everything in <span className="font-semibold">Basic</span> plus….
+        Everything in <span className="font-semibold">Basic</span> plus…
       </>
     ),
     features: [
@@ -67,7 +67,7 @@ export const PLANS: Plan[] = [
     description: "Unlimited features.",
     intro: (
       <>
-        Everything in <span className="font-semibold">Business</span> plus….
+        Everything in <span className="font-semibold">Business</span> plus…
       </>
     ),
     features: [

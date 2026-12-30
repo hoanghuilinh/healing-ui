@@ -49,32 +49,35 @@ const SHARES = [
 
 function Donut() {
   return (
-    <svg viewBox="0 0 80 80" className="size-20 shrink-0" fill="none">
-      <g transform="rotate(-90 40 40)">
-        {/* Mỗi mảng bớt 0,6% để hở một khe 1,3 px. */}
-        {SHARES.map((share) => (
-          <circle
-            key={share.from}
-            cx="40"
-            cy="40"
-            r="35"
-            strokeWidth="9"
-            pathLength="100"
-            strokeDasharray={`${share.value - 0.6} 100`}
-            strokeDashoffset={-share.from - 0.3}
-            className={share.className}
-          />
-        ))}
-      </g>
+    <svg
+      viewBox="0 0 80 80"
+      className="size-20 shrink-0 -rotate-90"
+      fill="none"
+    >
+      {/* Mỗi mảng bớt 0,6% để hở một khe 1,3 px. */}
+      {SHARES.map((share) => (
+        <circle
+          key={share.from}
+          cx="40"
+          cy="40"
+          r="35"
+          strokeWidth="9"
+          pathLength="100"
+          strokeDasharray={`${share.value - 0.6} 100`}
+          strokeDashoffset={-share.from - 0.3}
+          className={share.className}
+        />
+      ))}
     </svg>
   )
 }
 
+/** Mũi tên tăng theo chiều của biểu đồ, số giữ thứ tự: cả hai không lật khi trang viết từ phải sang trái. */
 function Trend({ children }: { children: string }) {
   return (
     <span className="flex items-center gap-xs text-success-primary">
-      <ArrowTrendUpIcon className="size-4 shrink-0 text-fg-success-secondary rtl:-scale-x-100" />
-      {children}
+      <ArrowTrendUpIcon className="size-4 shrink-0 text-fg-success-secondary" />
+      <span dir="ltr">{children}</span>
     </span>
   )
 }

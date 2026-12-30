@@ -119,6 +119,7 @@ const KEEP: Record<string, string[]> = {
   "activity-gauge.tsx": ["-rotate-90"],
   "chart-card.tsx": ["-rotate-90"],
   "chart-mockup.tsx": ["-rotate-90"],
+  "reports-carousel.tsx": ["-rotate-90"],
   // Mũi tên của khung nổi là hình vuông xoay 45 độ, hai cạnh có viền không đổi theo hướng chữ.
   "popover.tsx": ["border-l", "border-r"],
   "tour.tsx": ["border-l", "border-r"],

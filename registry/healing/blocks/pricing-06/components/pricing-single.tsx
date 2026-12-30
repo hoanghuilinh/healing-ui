@@ -52,7 +52,7 @@ const PLAN: Plan = {
   description: "Our most popular plan for small teams.",
   price: "10",
   period: "per month",
-  intro: "Everything in our free plan plus....",
+  intro: "Everything in our free plan plus…",
   features: [
     "Access to basic features",
     "Basic reporting + analytics",

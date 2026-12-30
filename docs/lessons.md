@@ -138,6 +138,7 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 - **Chiều cao bằng nhau không nói gì về hình bên trong (30/12/2026).** Block khớp chiều cao từng pixel mà vẫn canh lề sai, đảo thứ tự nút, thiếu một thẻ, logo đặc đen, điện thoại bị ép dẹt. Thứ tự soát đáng tin: đặt ảnh cạnh ảnh, tìm từng dòng chữ của trang trong ảnh Figma, so lề và khe, sau cùng mới tới chiều cao.
 - **Thấy một lỗi thì quét cả 460 block tìm lỗi cùng loại, rồi giữ phép quét thành bài thử**: `block-shapes` (hình méo, logo tô đen, hai nửa lệch), `block-tablet` (dáng điện thoại ở máy tính bảng, thẻ giá lệch nút, logo rớt lẻ).
 - **Bề rộng Figma không vẽ thì phải tự mở ra nhìn**: 768 và 1024 px không có ảnh để so nên lỗi nằm im lâu nhất.
+- **Vẽ thêm hình minh hoạ thì chạy `rtl-mirror` ngay, trước khi đẩy (31/12/2026).** Bốn block đỏ chỉ vì chạy muộn; hai là lỗi mã (số bị đảo thứ tự, mũi tên tăng bị lật), hai là hình đứng nguyên có chủ ý mà bài thử chưa biết. Đọc quy tắc của bài thử rồi mới gọi là lỗi.
 - Bài thử chiều cao đỏ sau khi sửa giao diện: đối chiếu số mới với Figma rồi mới ghi vào bài thử. Một ca như vậy lộ ra lỗi thật (Chart card trên điện thoại cao hơn khung 32 px).
 - Ca chỉ đỏ trên CI, chạy lại hàng trăm lần không gặp: cho bài thử ghi nhật ký sự kiện cạnh ảnh (`tests/event-log.ts`), để lần đỏ sau có bằng chứng. Muốn lặp lại lần phát ĐẦU TIÊN của audio, video thì gọi `load()` trước mỗi vòng.
 - Bài thử chờ câu trả lời mẫu viết dần thì cho 30 giây: máy CI bận viết chậm hơn máy mình nhiều.
