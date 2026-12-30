@@ -21,6 +21,7 @@ Muốn đọc nhanh: trang [Changelog](https://healing-ui.vercel.app/docs/change
 - **Class bề rộng theo tên** (`w-md`, `min-w-md`, `max-w-md`, `basis-md`…) lấy token Width, đúng thang của Tailwind: md là 448 px. Trước đây chúng lấy token khoảng cách cùng tên, `max-w-md` chỉ rộng 8 px. `max-w-none`, `max-h-none` bỏ giới hạn thay vì bằng 0; `leading-none` là dòng cao bằng cỡ chữ thay vì bằng 0. Cài lại `@healing/tokens` là có.
 - `@healing/base` cài kèm `@base-ui/react`, `class-variance-authority`: dự án tạo từ khuôn của shadcn biên dịch được ngay sau lệnh init.
 - Dự án bật `declaration` trong `tsconfig.json` (xuất tệp khai báo kiểu) biên dịch được. Trước đây có ba chỗ báo lỗi.
+- **Video player**: kéo nhanh trên thanh tiến độ thì hình chạy theo sát con trỏ. Trước đây con trỏ cứ nhích là trình duyệt bỏ dở việc tua đang làm, nên lúc kéo hình thưa hẳn, trên Firefox gần như đứng yên.
 
 ## 29/12/2026
 

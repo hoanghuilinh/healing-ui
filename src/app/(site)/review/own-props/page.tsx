@@ -532,6 +532,7 @@ export default function OwnPropsPage() {
             "onPause",
             "onEnded",
             "onTimeUpdate",
+            "onSeeked",
             "onLoadedMetadata",
             "onDurationChange",
             "onVolumeChange",

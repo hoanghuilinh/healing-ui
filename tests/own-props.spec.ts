@@ -293,6 +293,7 @@ test("own props: Video player đổi trạng thái và gọi sự kiện của n
   })
   await expect(root.getByRole("button", { name: "Unmute" })).toBeVisible()
   await fire("ratechange")
+  await fire("seeked")
   await fire("play")
   await expect(root.getByRole("button", { name: "Pause" })).toHaveCount(1)
   await fire("emptied")
@@ -302,6 +303,7 @@ test("own props: Video player đổi trạng thái và gọi sự kiện của n
   for (const [event, times] of [
     ["onPlay", 2],
     ["onPause", 1],
+    ["onSeeked", 1],
   ] as const)
     expect(await called(page, `video.${event}`), event).toBe(times)
   expect(await called(page, "video.onVolumeChange")).toBeGreaterThan(0)

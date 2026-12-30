@@ -4,11 +4,12 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- `claude/monorepo`: cài được vào monorepo, dự án JavaScript, dự án dùng alias `#components/*`; class bề rộng theo tên (`max-w-md`) đúng thang của Tailwind; trang docs Monorepo, JavaScript.
-- `claude/steady-tests` (kế tiếp): bài thử không vấp khung nổi đang đóng dở; công cụ chạy cả bộ thử trong điều kiện khó.
+- `claude/monorepo` (#475): cài được vào monorepo, dự án JavaScript, dự án dùng alias `#components/*`; class bề rộng theo tên (`max-w-md`) đúng thang của Tailwind; trang docs Monorepo, JavaScript.
+- `claude/skill` (kế tiếp): skill cho trợ lý AI, bản Markdown từng nhóm block.
 
 ## Chuỗi đã xong
 
+- 30/12/2026: #474 bài thử không còn đỏ vì phần đang khép; tránh một lỗi của Chrome trên Linux làm trang đứng hẳn; công cụ chạy cả bộ thử trong điều kiện khó; Video player kéo nhanh thì hình chạy theo.
 - 30/12/2026: #473 trang Changelog trên website, RSS, dòng tin ở trang chủ; cột "Trên trang này" ở mọi trang docs; `CHANGELOG.md` không còn ghi chú nội bộ.
 - 29/12/2026: #472 mọi loại ô nhập dùng được với React Hook Form, TanStack Form, Formisch, Server Action; form nhập lại thì mọi ô về đầu; bốn trang docs Forms.
 - 29/12/2026: #471 đoạn văn, danh sách trong bài viết, mẫu email và component cách nhau đều; liên kết trong phần mô tả có gạch chân.

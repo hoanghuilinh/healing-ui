@@ -1,5 +1,6 @@
 // Bài test bấm, gõ, rê chuột ngay sau page.goto mà chưa chờ React nối xong (ready của tests/hydrated): máy chậm thì cú bấm rơi vào trang
-// chưa chạy và mất luôn, bài đỏ mà không ai làm sai gì (28/12/2026, docs/ui-rules.md B23). Bài chỉ đọc cỡ, màu, chữ thì không cần chờ.
+// chưa chạy và mất luôn, bài đỏ mà không ai làm sai gì (28/12/2026, docs/ui-rules.md B23). Tự sửa chữ, phần tử của trang (evaluate) cũng
+// vậy: lúc nối vào, React trả chúng về như cũ (30/12/2026). Bài chỉ đọc cỡ, màu, chữ thì không cần chờ.
 // Hàm trong tests/ tính theo việc nó làm: hàm mở trang mà không chờ là một lần mở trang, hàm bấm là một lần bấm.
 import { readdirSync, readFileSync } from "node:fs"
 import { join } from "node:path"
@@ -39,6 +40,50 @@ const STEPS: Record<string, Step> = {
       "wheel",
     ].map((name) => [name, "act"])
   ),
+}
+
+/** Hàm chạy trong trang. */
+const IN_PAGE = new Set(["evaluate", "evaluateAll", "evaluateHandle"])
+const WRITES = new Set([
+  "after",
+  "append",
+  "appendChild",
+  "before",
+  "innerHTML",
+  "innerText",
+  "insertAdjacentElement",
+  "insertAdjacentHTML",
+  "insertAdjacentText",
+  "insertBefore",
+  "outerHTML",
+  "prepend",
+  "remove",
+  "removeChild",
+  "replaceChild",
+  "replaceChildren",
+  "replaceWith",
+  "textContent",
+])
+
+/** Phần tử tạo ra để đo rồi bỏ đi ngay, hoặc bản chép của một phần trang: trang vẫn như cũ. */
+const SPARE = /\bcloneNode\(|\bcreateElement\([\s\S]*\.remove\(\)/
+
+/** Đoạn mã có đổi chữ, thêm hay bỏ phần tử của trang không. */
+function edits(node: ts.Node): boolean {
+  const target =
+    ts.isBinaryExpression(node) &&
+    node.operatorToken.kind >= ts.SyntaxKind.FirstAssignment &&
+    node.operatorToken.kind <= ts.SyntaxKind.LastAssignment
+      ? node.left
+      : ts.isCallExpression(node)
+        ? node.expression
+        : undefined
+  return (
+    (!!target &&
+      ts.isPropertyAccessExpression(target) &&
+      WRITES.has(target.name.text)) ||
+    !!ts.forEachChild(node, (child) => edits(child) || undefined)
+  )
 }
 
 const OWN_PAGE = /^test(\.(only|skip|fixme|fail|describe(\.\w+)?))?$/
@@ -139,6 +184,18 @@ export const check: Check = {
           const step = STEPS[expression.name.text]
           if (step && Object.hasOwn(STEPS, expression.name.text))
             visit(step, expression.name)
+          else if (IN_PAGE.has(expression.name.text)) {
+            const [run] = child.arguments
+            const at =
+              run && ts.isIdentifier(run) ? known.get(file)?.get(run.text) : run
+            if (
+              at &&
+              typeof at !== "string" &&
+              !SPARE.test(at.getText()) &&
+              edits(at)
+            )
+              visit("act", expression.name)
+          }
         } else if (ts.isIdentifier(expression)) {
           const { acts, ends } = workOf(file, expression.text)
           if (acts) visit("act", expression)

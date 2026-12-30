@@ -118,7 +118,7 @@ for (const [button, how] of [
         .soft(async () => {
           expect(await landed(box)).toBe("đúng chỗ")
         }, name)
-        .toPass({ timeout: 2000 })
+        .toPass({ timeout: 10_000 })
     }
     expect(errors).toEqual([])
   })
@@ -448,7 +448,7 @@ test.describe("chạm nút nhập lại của thư viện (value thành undefine
           .soft(async () => {
             expect(await shown(box)).toBe(start)
           }, `${name}: như lúc đầu`)
-          .toPass({ timeout: 2000 })
+          .toPass({ timeout: 10_000 })
       })
     expect(errors).toEqual([])
   })

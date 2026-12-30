@@ -71,6 +71,14 @@ const arrived = (own: Locator, seconds: number) =>
 
 const playing = (own: Locator) =>
   own.locator("video").evaluate((video: HTMLVideoElement) => !video.paused)
+/**
+ * Video mẫu chỉ dài 12 giây: máy chậm thì hết phim giữa bài thử, và hết phim thì thanh điều khiển hiện lại là đúng. Bài nào cần phim
+ * còn chạy thì cho phát lặp lại.
+ */
+const endless = (own: Locator) =>
+  own.locator("video").evaluate((video: HTMLVideoElement) => {
+    video.loop = true
+  })
 const muted = (own: Locator) =>
   own.locator("video").evaluate((video: HTMLVideoElement) => video.muted)
 const captions = (own: Locator) =>
@@ -300,6 +308,7 @@ test("không giành phím của trình duyệt, giữ phím không bật tắt l
       (window as unknown as { taken: boolean[] }).taken.at(-1)
     )
   const own = await open(page, CASES, "Hẹp")
+  await endless(own)
   await own.locator("video").click({ position: { x: 20, y: 20 } })
   await expect.poll(() => playing(own)).toBe(true)
   for (const key of ["Control+f", "Meta+m", "Shift+k", "Alt+ArrowLeft"]) {
@@ -442,8 +451,9 @@ test("nhấn và kéo trên thanh tiến độ: hình theo đúng con trỏ, ké
   await expect(part(own, "time")).toHaveText("00:03")
   await expect(part(own, "remaining")).toHaveText("-00:09")
 
+  // Đã tới nơi rồi mới thả: WebKit trên Linux mà bị bảo tua tiếp giữa chừng thì có lúc dừng ở chặng vừa đi qua.
   await page.mouse.move(seek.x(7.62), seek.y - 120, { steps: 6 })
-  await expect.poll(() => now(own)).toBeCloseTo(7.62, 1)
+  await arrived(own, 7.62)
   expect(await thumb(own)).toBeCloseTo(seek.x(7.62), 0)
   await expect(part(own, "preview-time")).toHaveText("00:0700:12")
   await page.mouse.up()
@@ -458,11 +468,83 @@ test("nhấn và kéo trên thanh tiến độ: hình theo đúng con trỏ, ké
   await arrived(own, 7.62)
 })
 
+/** Thẻ video tua chậm theo ý bài thử: ghi lại mọi giây được bảo tới, chỉ tới nơi khi gọi `finish`. */
+async function slowSeeks(own: Locator) {
+  await own.locator("video").evaluate((video: HTMLVideoElement) => {
+    let time = 0
+    let busy = false
+    const asked: number[] = []
+    Object.defineProperties(video, {
+      seeking: { get: () => busy },
+      currentTime: {
+        get: () => time,
+        set: (seconds: number) => {
+          asked.push(Math.floor(seconds))
+          time = seconds
+          busy = true
+        },
+      },
+    })
+    Object.assign(video, {
+      asked,
+      finish: () => {
+        busy = false
+        video.dispatchEvent(new Event("timeupdate"))
+        video.dispatchEvent(new Event("seeked"))
+      },
+    })
+  })
+  type Slow = HTMLVideoElement & { asked: number[]; finish: () => void }
+  const video = own.locator("video")
+  return {
+    asked: () => video.evaluate((video) => (video as Slow).asked),
+    finish: () => video.evaluate((video) => (video as Slow).finish()),
+  }
+}
+
+test("kéo nhanh hơn trình duyệt kịp tua: xong chặng này mới tới chỗ con trỏ đang đứng, thả ra thì tới thẳng chỗ thả", async ({
+  page,
+}) => {
+  await firefoxMouse(page)
+  const own = await open(page, DOCS, SAMPLE)
+  const seek = await track(own)
+  const { asked, finish } = await slowSeeks(own)
+  // Nhắm vào giữa từng giây: vị trí con trỏ có thể bị làm tròn tới điểm ảnh.
+  const point = (second: number) => seek.x(second + 0.5)
+
+  await page.mouse.move(point(2), seek.y)
+  await page.mouse.down()
+  for (const second of [4, 6, 8]) {
+    await page.mouse.move(point(second), seek.y)
+    await expect(part(own, "time")).toHaveText(`00:0${second}`)
+  }
+  // Chặng đầu chưa xong: núm và giờ đã theo con trỏ, hình thì chưa bị bảo tua thêm lần nào.
+  expect(await asked()).toEqual([2])
+  await finish()
+  expect(await asked()).toEqual([2, 8])
+  await expect(part(own, "time")).toHaveText("00:08")
+  // Xong hết rồi thì thôi, không tua lại chỗ cũ.
+  await finish()
+  expect(await asked()).toEqual([2, 8])
+
+  // Thả giữa chừng: tới thẳng chỗ thả, chặng còn chờ thì bỏ.
+  await page.mouse.move(point(5), seek.y)
+  await page.mouse.move(point(3), seek.y)
+  await expect(part(own, "time")).toHaveText("00:03")
+  expect(await asked()).toEqual([2, 8, 5])
+  await page.mouse.up()
+  await expect.poll(asked).toEqual([2, 8, 5, 3])
+  await finish()
+  await expect(part(own, "time")).toHaveText("00:03")
+  expect(await asked()).toEqual([2, 8, 5, 3])
+})
+
 test("giữ yên trên thanh tiến độ lúc đang phát: núm đứng ở con trỏ, thả ra thì phát từ chỗ đó", async ({
   page,
 }) => {
   await firefoxMouse(page)
   const own = await open(page, DOCS, SAMPLE)
+  await endless(own)
   await bigPlay(own).click()
   await expect.poll(() => now(own)).toBeGreaterThan(0)
   const seek = await track(own)
@@ -518,6 +600,7 @@ test("đang phát mà 3 giây không động tới thì thanh điều khiển �
 }) => {
   await page.clock.install()
   const own = await open(page, DOCS, SAMPLE)
+  await endless(own)
   const bar = part(own, "actions-bar")
   const shown = async () => {
     await expect(bar).toHaveCSS("opacity", "1")
@@ -571,11 +654,34 @@ test("đang phát mà 3 giây không động tới thì thanh điều khiển �
   await shown()
 })
 
+test("hết phim thì thanh điều khiển và nút phát hiện lại, bấm là phát từ đầu", async ({
+  page,
+}) => {
+  const own = await open(page, DOCS, SAMPLE)
+  const bar = part(own, "actions-bar")
+  await seekTo(own, 11)
+  await arrived(own, 11)
+  await own.locator("video").click({ position: { x: 60, y: 60 } })
+  await expect(part(own, "overlay")).toHaveCount(0)
+  // Rời khỏi khung cho thanh ẩn, rồi để phim chạy nốt.
+  await page.mouse.move(0, 0)
+  await expect(bigPlay(own)).toBeVisible()
+  await expect(bar).toHaveCSS("opacity", "1")
+  await expect(button(own, "Play").last()).toBeVisible()
+  await expect(part(own, "time")).toHaveText("00:12")
+  await expect(part(own, "remaining")).toHaveText("-00:00")
+
+  await bigPlay(own).click()
+  await expect(part(own, "overlay")).toHaveCount(0)
+  await expect.poll(() => now(own)).toBeLessThan(11)
+})
+
 test("không có thanh điều khiển: phát bằng phím thì khung nhận focus, viền focus ẩn khi đang xem", async ({
   page,
 }) => {
   await page.clock.install()
   const own = await open(page, CASES, "Không thanh")
+  await endless(own)
   await bigPlay(own).press("Enter")
   await expect.poll(() => playing(own)).toBe(true)
   await expect(own).toBeFocused()
@@ -593,6 +699,7 @@ test("toàn màn hình: thấy trọn hình, tooltip hiện được, F để th
   await page.clock.install()
   await page.setViewportSize({ width: 1000, height: 800 })
   const own = await open(page, CASES, "Lớn")
+  await endless(own)
   const video = own.locator("video")
   await expect(video).toHaveCSS("object-fit", "cover")
   await own.locator("video").click({ position: { x: 40, y: 40 } })
@@ -606,6 +713,8 @@ test("toàn màn hình: thấy trọn hình, tooltip hiện được, F để th
   await expect(own).not.toHaveCSS("cursor", "none")
   await page.clock.fastForward(3500)
   await expect(own).toHaveCSS("cursor", "none")
+  // Thanh đang ẩn thì nút không nhận con trỏ: động chuột cho thanh hiện ra đã, như người dùng.
+  await page.mouse.move(500, 400)
   // Ở toàn màn hình, thứ nằm ngoài khung không hiện: tooltip phải mở trong khung.
   await button(own, "Exit full screen").hover()
   await expect(own.locator("[data-slot=tooltip-content]")).toContainText(
@@ -1033,6 +1142,7 @@ test.describe("trên điện thoại", () => {
     async ({ page }) => {
       await page.clock.install()
       const own = await open(page, DOCS, SAMPLE)
+      await endless(own)
       const bar = part(own, "actions-bar")
       await bigPlay(own).tap()
       await expect.poll(() => playing(own)).toBe(true)
@@ -1070,6 +1180,7 @@ test.describe("trên điện thoại", () => {
   }) => {
     await page.clock.install()
     const own = await open(page, DOCS, SAMPLE)
+    await endless(own)
     const bar = part(own, "actions-bar")
     await bigPlay(own).tap()
     await expect.poll(() => playing(own)).toBe(true)

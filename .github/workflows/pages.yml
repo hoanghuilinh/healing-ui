@@ -1,22 +1,28 @@
-name: Chạy tay trên Safari, Firefox
+name: Chạy tay
 
 # Tab Actions, Run workflow.
 # - pages: tràn ngang, chữ giãn và dài thêm, viền focus, bản soi gương, lần vẽ đầu của từng trang (Firefox thêm tương phản cao).
 #   Chạy trước khi ra bản mới, sau khi nâng Base UI, Next, Tailwind hay sửa thứ mọi trang đều dùng; mỗi PR đã quét những thứ này trên Chrome.
 # - behavior: bộ test hành vi mà mỗi PR đã chạy một lần. Chạy lặp để tìm ca lúc đỏ lúc xanh; muốn lặp riêng một ca thì điền tên nó.
+# chromium chạy cả hai bộ trong một lượt. hard: cách làm khó của tests/hard-mode.ts, tìm ca chỉ đỏ khi máy chậm.
 on:
   workflow_dispatch:
     inputs:
       suite:
-        description: Bộ test
+        description: Bộ test (chromium luôn chạy cả hai)
         type: choice
         options: [pages, behavior]
         default: pages
       browser:
         description: Trình duyệt
         type: choice
-        options: ["webkit, firefox", webkit, firefox]
+        options: ["webkit, firefox", webkit, firefox, chromium]
         default: webkit, firefox
+      hard:
+        description: Làm khó (slow chỉ chạy với chromium)
+        type: choice
+        options: [none, closing, freeze, press, slow, late]
+        default: none
       repeat:
         description: Mỗi ca chạy mấy lần
         type: number
@@ -27,7 +33,7 @@ on:
         default: ""
 
 concurrency:
-  group: pages-${{ inputs.suite }}-${{ inputs.grep }}-${{ github.ref }}
+  group: pages-${{ inputs.suite }}-${{ inputs.browser }}-${{ inputs.hard }}-${{ inputs.grep }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -48,9 +54,10 @@ jobs:
           browser: ${{ matrix.browser }}
       - run: >-
           pnpm exec playwright test --trace off --workers=4
-          --project=${{ matrix.browser }}${{ inputs.suite == 'pages' && '-pages' || '' }}
+          --project=${{ matrix.browser == 'chromium' && 'behavior' || inputs.suite == 'pages' && format('{0}-pages', matrix.browser) || matrix.browser }}
           --repeat-each="$REPEAT" --grep="$GREP" --shard=${{ matrix.shard }}/4
         env:
+          HARD: ${{ inputs.hard != 'none' && inputs.hard || '' }}
           REPEAT: ${{ inputs.repeat }}
           GREP: ${{ inputs.grep }}
       - uses: actions/upload-artifact@v7
