@@ -5,6 +5,7 @@ Kinh nghiệm rút ra khi làm Healing UI (Figma sang code), để phiên sau kh
 ## Figma (Plugin API qua MCP `use_figma`)
 
 - **Đọc viền trước khi chép đệm (30/12/2026).** Khung có `strokesIncludedInLayout` tắt (phần lớn set) thì viền nằm trong đệm, mã phải trừ viền; bật thì viền cộng thêm (Kbd). Đường kẻ dọc rộng 0 trong bố cục Figma, còn trong mã chiếm 1 px. Lệch đều 1 hay 2 px ở component nhỏ gần như luôn là viền, đừng đổ cho font.
+- **Phóng to chỗ hai phần chạm nhau (30/12/2026).** Số đo và ảnh cỡ thật không cho thấy đường nối của Steps nằm trên vòng tròn của bước đang làm, cả ở Figma lẫn ở mã. Thứ gì có bóng, vòng focus, viền ngoài đứng cạnh thứ khác thì chụp ở tỉ lệ 8 rồi nhìn; phần nào khớp Figma mà vẫn xấu thì sửa cả hai bên.
 - **Một biến thể không nói thay cả set.** Đệm và khe đổi theo size, type, trạng thái: đọc đúng ô đang so. Ngưỡng 2,6 px đặt cho bề rộng chữ đã che lệch 1 đến 2 px ở Tag, Menubar, Tabs nhiều tuần; so khe thì dùng ngưỡng 0,7 px.
 - **Biến thể mobile trong các set block vẫn ở mode Breakpoint desktop**: style tên Display md nhưng nhìn thấy là 36 px. Lấy cỡ nhìn thấy, đừng dịch theo tên style.
 - **Sửa khung block hay sửa mã?** Component lồng trong khung block mang chỗ đè cũ thì bộ gốc đúng, sửa khung. Khung đứng lệch tâm đúng nửa một số tròn thường là sót lại của cỡ khung cũ. Khung desktop và mobile của cùng một type trái nhau thì theo các khung còn lại.

@@ -12,7 +12,7 @@ Muốn đọc nhanh: trang [Changelog](https://healing-ui.vercel.app/docs/change
   - **Choice card**: ô chọn đứng trước chữ thì ngang giữa dòng tiêu đề, đứng sau thì ngang mép trên; icon, ảnh cách chữ 12 px ở mọi cỡ. Thẻ xếp chồng: giá và mô tả gần nhau hơn, trên điện thoại nhãn đứng trên giá.
   - **Checkbox**, **Radio**, **Switch** cỡ `sm` trong Field: dòng mô tả nằm liền dưới nhãn, trước cách 2 px.
   - **Input group**: đoạn chữ gắn ở hai đầu ("https://") cách vạch ngăn đúng bằng chữ gõ vào. **Number input** kiểu mũi tên dọc: hai mũi tên quay vào vạch ngăn.
-  - **Progress**: phần trăm nằm dưới cách thanh 8 px, bong bóng cao 32 và cách thanh 8 px, chữ trong nửa vòng tròn đứng đúng chỗ. **Steps** kiểu `line`: trên điện thoại các bước cách nhau 20 px.
+  - **Progress**: phần trăm nằm dưới cách thanh 8 px, bong bóng cao 32 và cách thanh 8 px, chữ trong nửa vòng tròn đứng đúng chỗ. **Steps**: đường nối không còn cắt ngang vòng tròn của bước đang làm, hai bước cạnh nhau nối bằng một nét liền; kiểu `line` trên điện thoại các bước cách nhau 20 px.
   - **Tag input**: thẻ nằm dưới ô cách nhau 6 px ở mọi cỡ. **Sidebar**: các mục xếp liền nhau, thanh chỉ còn icon giữ 2 px. **Chart card** thấp đi 2 px, trên điện thoại phần biểu đồ thấp đi 32 px; chú thích xuống dòng thì hai hàng cách nhau 4 px.
   - **Toast** dạng thông báo: giờ đứng cuối dòng tiêu đề. **Navigation menu** kiểu `line`: mục có Badge kết thúc cách Badge 4 px. **Toolbar**: vạch ngăn chiếm 12 px.
 - **Drawer, Sidebar: nét kẻ ở mép là một lớp phủ** (`::after`), không chiếm chỗ của nội dung. Dự án đang bỏ nét đó bằng `border-0` thì đổi thành `after:hidden`.

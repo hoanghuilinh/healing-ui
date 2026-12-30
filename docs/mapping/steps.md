@@ -32,6 +32,7 @@
 - minimal-icons (không nối) và dòng "Step 3 of 4" là `connected={false}` kèm `progressLabel`.
 - inline từ 768 px: đường nối dài 144 như Figma khi đủ chỗ, khung hẹp thì mọi đường nối ngắn lại đều nhau, tối thiểu 16 (lưới cột `minmax(1rem, 1fr)`). minimal: đường nối cũng co được. Trước 22/12/2026 bốn bước làm trang cuộn ngang ở 768 và 1024.
 - Đường nối dọc của kiểu số trong Figma là nét đứt; code dùng nét liền cho mọi kiểu (ít biến thể, dễ đọc).
+- Vòng tròn quanh bước hiện tại nằm trên đường nối (`relative` ở ô tròn), không bị nửa sau của đường nối cắt ngang; Figma từng vẽ bị cắt, đã sửa ở CS-358 (30/12/2026). Đường nối chạm icon hoặc chạm nửa kia thì đầu phẳng (horizontal, minimal); đường nối đứng rời hai đầu thì đầu tròn (vertical, inline).
 
 ## Lên Stable (17/12/2026)
 

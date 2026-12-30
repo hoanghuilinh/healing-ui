@@ -393,6 +393,7 @@ Figma không có khung nào giữa 393 và 1440 px, nên ở 768 và 1024 px ph�
 - **Hàng logo**: giới hạn bề rộng của hàng để chia đều, sáu logo thành 3 + 3 (`tablet:max-w-[600px]`), mười hai logo thành bốn hàng ba rồi ba hàng bốn. Từ 1280 px trở lại như Figma (`min-[1280px]:max-w-[none]`).
 - **Thẻ cạnh nhau có nút hay đường kẻ ở giữa thẻ**: thẻ mượn hàng của lưới ngoài (`tablet:grid tablet:grid-rows-subgrid tablet:row-span-2 tablet:gap-0`, trên giấy `print:row-auto print:flex`), nhờ vậy mô tả một dòng và hai dòng vẫn thẳng nút. Thẻ nào bắt đầu ở hàng khác thì mọi thẻ phải có `row-start` rõ ràng, thiếu là lưới đẩy thẻ đó sang cột cuối.
 - **Hình trang trí nối hai cột** (mũi tên vẽ tay, thẻ nổi lấn sang cột chữ) chỉ hiện đủ từ 1280 px: `min-[1280px]:block`. Ở 1024 px chữ xuống dòng khác đi, mũi tên sẽ chạy qua chữ.
+- **Đầu trang ứng dụng**: ô tìm rộng 200 dưới 1280 px, từ 1280 px là 280 như Figma, nhờ vậy đường dẫn bốn cấp vẫn một dòng cạnh thanh bên.
 - Giấy A4 dọc rộng khoảng 794 px nên bản in dùng bố cục máy tính bảng: sửa `tablet:` thì xem lại cả bản in.
 - Trước khi coi một chỗ chồng nhau là lỗi, đọc ghi chú đầu tệp: tiêu đề của hero-05, hero-06 lấn sang ảnh 120 px là chủ ý của Figma.
 

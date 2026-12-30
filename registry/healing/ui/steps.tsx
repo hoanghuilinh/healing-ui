@@ -245,8 +245,9 @@ function StepIndicator({
                 md ? "inset-ring-2" : "inset-ring-[1.5px]"
               )),
         status === "complete" && "bg-brand-solid text-fg-on-brand-solid forced-highlight",
+        // relative: vòng quanh bước hiện tại nằm trên đường nối, không bị nửa sau của đường nối cắt ngang.
         status === "current" &&
-          "bg-brand-solid text-fg-on-brand-solid shadow-focus-ring forced-highlight",
+          "relative bg-brand-solid text-fg-on-brand-solid shadow-focus-ring forced-highlight",
         status === "error" && "bg-error-solid text-fg-white"
       )}
     >
@@ -405,7 +406,7 @@ function Step({
           <Connector
             done={status === "complete"}
             // Figma minimal-icons-connected: đường nối sát icon, rộng 50 (md 52), cả cụm canh giữa; khung hẹp thì ngắn lại.
-            className={cn("h-0.5 min-w-0", size === "md" ? "w-13" : "w-12.5")}
+            className={cn("h-0.5 min-w-0 rounded-none", size === "md" ? "w-13" : "w-12.5")}
           />
         )}
       </>
@@ -436,7 +437,8 @@ function Step({
           <Connector
             done={reached}
             className={cn(
-              "hidden h-0.5 flex-1 tablet:block",
+              // Đầu phẳng: hai nửa của hai bước cạnh nhau liền thành một đường.
+              "hidden h-0.5 flex-1 rounded-none tablet:block",
               first && "tablet:invisible"
             )}
           />
@@ -447,7 +449,7 @@ function Step({
           className={cn(
             "w-0.5 flex-1",
             last && (horizontal ? "hidden tablet:block tablet:invisible" : "hidden"),
-            horizontal && "tablet:h-0.5 tablet:w-auto",
+            horizontal && "tablet:h-0.5 tablet:w-auto tablet:rounded-none",
             horizontal && last && "tablet:invisible"
           )}
         />
