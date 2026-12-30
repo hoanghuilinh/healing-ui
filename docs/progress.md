@@ -4,11 +4,11 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- `claude/figma-tokens` (đang mở): icon trong component lấy đúng màu như Figma, icon của component nằm bên trong giữ màu và cỡ của nó; hàm `…Variants` đúng cả khi không gọi `cn`.
-- `claude/figma-blocks` (kế tiếp): so từng block với khung Figma của nó: khung màn hình mẫu, icon, chữ, token.
+- `claude/figma-blocks` (đang mở): so từng block với khung Figma của nó ở máy tính và điện thoại; đo đệm, khe của component tới từng pixel; Figma CS-356.
 
 ## Chuỗi đã xong
 
+- 30/12/2026: #478 icon của component đúng màu, đúng cỡ như Figma; icon của component nằm bên trong giữ màu và cỡ của nó; hàm `…Variants` đúng cả khi không gọi `cn`; Figma CS-355.
 - 30/12/2026: #477 trang docs Figma, ô tìm hiểu tên set trong Figma; tiêu đề đổi theo font tiêu đề.
 - 30/12/2026: #476 skill cho trợ lý AI (`npx skills add`), bản Markdown từng nhóm block; Field mỗi lúc một câu lỗi.
 - 30/12/2026: #475 cài được vào monorepo, dự án JavaScript, dự án dùng alias `#components/*`; class bề rộng theo tên (`max-w-md`) đúng thang của Tailwind và Figma; trang docs Monorepo, JavaScript; bài thử không còn phụ thuộc tốc độ máy.

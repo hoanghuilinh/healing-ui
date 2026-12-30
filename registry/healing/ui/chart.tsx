@@ -66,7 +66,7 @@ function ChartContainer({
           data-slot="chart-container"
           className={cn(
             // Chiều cao mặc định nằm trong biến nên một class h-… của nơi dùng thay được ở mọi bề rộng.
-            "h-(--chart-height) w-full min-w-0 text-xs [--chart-height:222px] @[480px]:[--chart-height:262px]",
+            "h-(--chart-height) w-full min-w-0 text-xs [--chart-height:var(--chart-height-small,222px)] @[480px]:[--chart-height:262px]",
             "[&_.recharts-cartesian-grid_line]:stroke-(--color-border-secondary)",
             "[&_.recharts-polar-grid_:is(line,path,circle)]:stroke-(--color-border-secondary)",
             // Chữ trục và nhãn của Recharts có hai màu xám mặc định ghi thẳng vào style (102 và 128): chỉ thay hai màu đó,

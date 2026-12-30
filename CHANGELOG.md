@@ -6,6 +6,24 @@ Muốn đọc nhanh: trang [Changelog](https://healing-ui.vercel.app/docs/change
 
 ## 30/12/2026
 
+- **Khoảng cách trong component đúng từng pixel như Figma**. Phần lớn chỗ lệch là 1 đến 2 px, vì trước đây viền cộng thêm vào đệm; nay viền nằm trong đệm. Cách dùng không đổi, tự đặt class đệm hay khoảng cách thì class đó vẫn thắng.
+  - **Tag**, thẻ trong ô của **Combobox**, **Menubar** hẹp lại 2 px. **Kbd** rộng thêm 2 px; ký hiệu và chữ của một phím viết liền nhau ("⌘K").
+  - **Tabs**: icon đứng đầu tab gần mép hơn chữ 2 px, ở cỡ `lg` cách chữ 8 px. Tab dọc kiểu `line` tính cả vạch vào đệm.
+  - **Choice card**: ô chọn đứng trước chữ thì ngang giữa dòng tiêu đề, đứng sau thì ngang mép trên; icon, ảnh cách chữ 12 px ở mọi cỡ. Thẻ xếp chồng: giá và mô tả gần nhau hơn, trên điện thoại nhãn đứng trên giá.
+  - **Checkbox**, **Radio**, **Switch** cỡ `sm` trong Field: dòng mô tả nằm liền dưới nhãn, trước cách 2 px.
+  - **Input group**: đoạn chữ gắn ở hai đầu ("https://") cách vạch ngăn đúng bằng chữ gõ vào. **Number input** kiểu mũi tên dọc: hai mũi tên quay vào vạch ngăn.
+  - **Progress**: phần trăm nằm dưới cách thanh 8 px, bong bóng cao 32 và cách thanh 8 px, chữ trong nửa vòng tròn đứng đúng chỗ. **Steps** kiểu `line`: trên điện thoại các bước cách nhau 20 px.
+  - **Tag input**: thẻ nằm dưới ô cách nhau 6 px ở mọi cỡ. **Sidebar**: các mục xếp liền nhau, thanh chỉ còn icon giữ 2 px. **Chart card** thấp đi 2 px, chú thích xuống dòng thì hai hàng cách nhau 4 px.
+  - **Toast** dạng thông báo: giờ đứng cuối dòng tiêu đề. **Navigation menu** kiểu `line`: mục có Badge kết thúc cách Badge 4 px. **Toolbar**: vạch ngăn chiếm 12 px.
+- **Drawer, Sidebar: nét kẻ ở mép là một lớp phủ** (`::after`), không chiếm chỗ của nội dung. Dự án đang bỏ nét đó bằng `border-0` thì đổi thành `after:hidden`.
+- **Badge group**: không có câu (để trống `children`) thì chỉ còn Badge, lề đều bốn phía; bỏ mũi tên (`showIcon={false}`) thì chữ cách mép cuối 12 px.
+- **Audio player**: tua tới cuối lúc đang dừng thì luôn đứng ở cuối, kể cả khi trình duyệt báo muộn lần phát trước đó.
+- **Block dựng lại đúng khung Figma của từng block**, cả khung máy tính lẫn khung điện thoại. Cài lại block thì mới có; mã bạn đã sửa không bị đụng tới nếu không ghi đè.
+  - Màn hình mẫu trong khung máy tính, laptop, điện thoại là hình vẽ SVG, nét ở mọi cỡ, đúng tỉ lệ. Khung điện thoại vẽ theo đường viền của bản thiết kế, không còn bị kéo méo ở vài block tính năng.
+  - Trên điện thoại: canh chữ, thứ tự ảnh và chữ, chỗ đứng của nút, cỡ tiêu đề theo khung điện thoại ở khoảng ba mươi block giới thiệu, đăng nhập, đăng ký. 14 trang 404 cư xử như nhau: nội dung ở giữa màn hình rộng, bắt đầu từ trên ở điện thoại, nút chính đứng trước.
+  - Nền, họa tiết, bóng, màu chữ, độ đậm, biểu đồ vòng, thẻ tín dụng mẫu, logo khách hàng đúng như bản thiết kế; ảnh trong bài viết có đường viền mờ.
+  - Nhiều block đổi sang đúng icon của bản thiết kế.
+  - Bổ sung phần còn thiếu: gói thứ ba của `pricing-11`, link "View store" của `contact-18`, hình minh hoạ riêng của `sign-up-12`, vạch trích dẫn của `content-09`.
 - **Icon có màu riêng, như trong Figma**: icon trong Button, Link xám, Chip, Tag, Button group, Select kiểu inline và compact, Sidebar, Navigation menu, Metric trend, File upload, Drawer, Alert dạng banner, Password input, mũi tên sắp xếp của Table thường nhạt hơn chữ một bậc; ở nút, link, mục điều hướng thì đậm lên khi trỏ vào. Trước đây icon trong nút phụ và link lấy luôn màu chữ. Cách dùng không đổi; icon tự mang class màu thì giữ màu đó.
 - **Icon đúng cỡ ở mọi size**: ô nhập cỡ `sm` (Input group, Password input, Date input) dùng icon 16 px, trước là 20; icon trong ô và trong dòng menu của Select, Combobox cỡ `xs`, `sm` 16 px, trước là 20; nút − + của Number input cỡ `sm` 20 px, trước là 16; nút xoá của Dropdown chip cỡ `md` 16 px, trước là 12.
 - **Input group**: khoảng giữa phần đầu và chữ gõ theo từng cỡ như Figma: sau chữ như "$" 6 px ở cỡ `xs`, `sm`; sau ô chọn 10 px ở `md`, 12 px ở `lg`. Trước đây 8 px ở mọi chỗ.

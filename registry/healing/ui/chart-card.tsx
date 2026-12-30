@@ -185,7 +185,8 @@ function ChartCard({
           ref={contentRef}
           data-slot="chart-card-content"
           tabIndex={-1}
-          className="flex min-h-[254px] flex-1 flex-col outline-none tablet:min-h-[294px]"
+          // Dưới 768 biểu đồ trong thẻ thấp hơn khi đứng riêng 32 px (Figma: vùng nội dung 222, từ 768 là 294).
+          className="flex min-h-[222px] flex-1 flex-col outline-none max-tablet:[--chart-height-small:190px] tablet:min-h-[294px]"
           style={{ minHeight: contentMinHeight }}
         >
           {/* Có sẵn từ đầu nên trình đọc màn hình đọc được lúc state đổi; biểu đồ nằm ngoài để không đọc cả bảng số. */}
@@ -196,7 +197,10 @@ function ChartCard({
             {state === "loading" && (
               <div className="flex flex-1 flex-col justify-end gap-md">
                 <span className="sr-only">{names.loading}</span>
-                <div aria-hidden className="flex h-47 items-end gap-md">
+                <div
+                  aria-hidden
+                  className="flex h-40 items-end gap-md tablet:h-[190px]"
+                >
                   {BARS.map((height, i) => (
                     <Skeleton
                       key={i}

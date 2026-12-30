@@ -19,9 +19,9 @@
 | `type` pill-color · badge-modern | VARIANT | `type?: "pill-color" \| "badge-modern"` | |
 | `color` gray · brand · error · warning · success | VARIANT | `color?: …` 5 giá trị | Mặc định `gray` |
 | `state` default · hover · focused | VARIANT | (CSS `:hover`, `:focus-visible`) | Không thành prop |
-| `message` | TEXT | `children` | |
+| `message` | TEXT | `children` | Để trống thì chỉ còn Badge, lề 4 px bốn phía, không mũi tên đứng lẻ (30/12/2026, dùng ở pricing-19) |
 | `label` (Badge lồng, đã expose) | TEXT | `label: ReactNode` | Bắt buộc |
-| `showIcon` | BOOLEAN | `showIcon?: boolean` | Mũi tên, mặc định `true` |
+| `showIcon` | BOOLEAN | `showIcon?: boolean` | Mũi tên, mặc định `true`. Tắt thì chữ đứng cuối cách mép 12 px thay vì 8; Figma sửa theo ở CS-356 |
 | (không có) | | `href` → thẻ `<a>`; không có `href` → `<button type="button">` | Description: "là liên kết hoặc nút" |
 
 ## Kích thước và màu (biến đã gắn)

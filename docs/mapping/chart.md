@@ -46,8 +46,8 @@ Recharts chỉ dùng ở area, line, bar, combo, donut, histogram, waterfall, bo
 | Bullet chart 17066:92 | `BulletChart` | role meter; `ranges` tối đa 3 vùng, ba bậc xám |
 | Delta bar 17066:125 | `DeltaBar` | `value` có dấu; trang trí (aria-hidden) khi không có `label` |
 | Tracker 17056:893 | `Tracker` | Khung hẹp hiện 30, 60, 90 ô gần nhất |
-| Chart card 17062:3959 | `ChartCard` | Card lg, dưới 768 như Card sm; đủ 5 state, vùng nội dung giữ chiều cao. Ô chọn kỳ không đủ chỗ cạnh tiêu đề thì xuống dòng riêng; trên điện thoại luôn ở dòng riêng (28/12/2026) |
-| Chart legend 17046:2652, Legend item 17045:2553 | `ChartLegendList` | Mục cao 24, cách 2; swatch square, line, dot, thêm dashed; `onToggle` thành button aria-pressed; showSlider là `scrollButtons` (biểu đồ dựng sẵn: `scrollLegend`) |
+| Chart card 17062:3959 | `ChartCard` | Card lg, dưới 768 như Card sm; đủ 5 state, vùng nội dung giữ chiều cao. Ô chọn kỳ không đủ chỗ cạnh tiêu đề thì xuống dòng riêng; trên điện thoại luôn ở dòng riêng (28/12/2026). Viền nằm trong đệm (khung Figma không tính viền), tiêu đề cách nội dung 20 ở mọi cỡ (30/12/2026) |
+| Chart legend 17046:2652, Legend item 17045:2553 | `ChartLegendList` | Mục cao 24, cách 2, xuống dòng thì hai hàng cách 4 (30/12/2026); swatch square, line, dot, thêm dashed; `onToggle` thành button aria-pressed; showSlider là `scrollButtons` (biểu đồ dựng sẵn: `scrollLegend`) |
 | Chart marker 8100:193259 | tooltip, cursor, activeDot | Vạch 1 border-primary; cột dùng nền bg-tertiary |
 
 ## Thuộc tính
@@ -62,7 +62,7 @@ Recharts chỉ dùng ở area, line, bar, combo, donut, histogram, waterfall, bo
 | showComparison | `comparison` | key, label; nét đứt 4 4 chart-neutral |
 | highlightSeries | `highlight` | Khoá chuỗi; chuỗi khác còn 30% |
 | showPattern | `pattern` | Sọc 45° ở chuỗi thứ hai, tư |
-| breakpoint desktop, mobile | theo bề rộng khung (480) | Cao 262 và 222 (vùng vẽ 240, 200); hẹp thì trục X chỉ đầu và cuối |
+| breakpoint desktop, mobile | theo bề rộng khung (480) | Cao 262 và 222 (vùng vẽ 240, 200), trong Chart card trên điện thoại 190 (biến `--chart-height-small`, 30/12/2026); hẹp thì trục X chỉ đầu và cuối |
 | (không có) | `label` | Bắt buộc: tên đọc của biểu đồ và tên của bảng số liệu ẩn |
 | (không có) | `locale`, `labels` | Cách viết số, ngày và mọi chữ có sẵn. Biểu đồ client theo LabelsProvider (nhóm `chart`); biểu đồ chạy được ở server thì truyền thẳng, bộ chữ tiếng Việt, tiếng Nhật ở `chart-labels` |
 

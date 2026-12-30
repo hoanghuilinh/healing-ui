@@ -26,6 +26,7 @@ So ảnh Audio waveform với code: cao 34, vạch đã phát fg-brand-primary_a
 
 - Đang dừng mà tua tới cuối thì đứng ở cuối. Firefox báo `ended` cả lúc đang dừng nên trước đây núm nhảy về đầu. Hỏi thẳng `paused` lúc tua: máy bận thì sự kiện `pause` tới sau cả cú tua.
 - Máy không có loa: Firefox báo lỗi rồi vẫn chạy tiếp, nút nay là nút dừng.
+- 30/12/2026: sự kiện `play` tới muộn, khi đã dừng, không còn được tính là đang phát (`onPlay` hỏi lại `paused`). Một ca trên Firefox của CI đỏ đúng một lần theo kiểu này; chạy lại 400 lượt ở CI và khoảng 1.800 lượt ở máy không gặp lại, nên nguyên nhân mới là suy đoán. Bài thử ghi nhật ký sự kiện cạnh ảnh khi đỏ (`tests/event-log.ts`).
 
 ## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
 
