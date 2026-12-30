@@ -21,7 +21,7 @@ on:
       hard:
         description: Làm khó (slow chỉ chạy với chromium)
         type: choice
-        options: [none, closing, freeze, press, slow]
+        options: [none, closing, freeze, press, slow, late]
         default: none
       repeat:
         description: Mỗi ca chạy mấy lần

@@ -2,7 +2,7 @@ import { defineConfig, devices } from "@playwright/test"
 import { hardMode } from "./tests/hard-mode"
 
 const PORT = 3100
-// HARD=closing, freeze, press, slow: kéo dài những lúc máy chậm hay làm bài thử đỏ (tests/hard-mode.ts). Mỗi ca được thêm thời gian.
+// HARD=closing, freeze, press, slow, late: kéo dài những lúc máy chậm hay làm bài thử đỏ (tests/hard-mode.ts). Mỗi ca được thêm thời gian.
 hardMode(process.env.HARD)
 const seconds = (n: number) => n * 1000 * (process.env.HARD ? 4 : 1)
 const specs = (...names: string[]) => names.map((name) => `**/${name}.spec.ts`)

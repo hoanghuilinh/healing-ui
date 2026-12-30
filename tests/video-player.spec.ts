@@ -71,6 +71,14 @@ const arrived = (own: Locator, seconds: number) =>
 
 const playing = (own: Locator) =>
   own.locator("video").evaluate((video: HTMLVideoElement) => !video.paused)
+/**
+ * Video mẫu chỉ dài 12 giây: máy chậm thì hết phim giữa bài thử, và hết phim thì thanh điều khiển hiện lại là đúng. Bài nào cần phim
+ * còn chạy thì cho phát lặp lại.
+ */
+const endless = (own: Locator) =>
+  own.locator("video").evaluate((video: HTMLVideoElement) => {
+    video.loop = true
+  })
 const muted = (own: Locator) =>
   own.locator("video").evaluate((video: HTMLVideoElement) => video.muted)
 const captions = (own: Locator) =>
@@ -300,6 +308,7 @@ test("không giành phím của trình duyệt, giữ phím không bật tắt l
       (window as unknown as { taken: boolean[] }).taken.at(-1)
     )
   const own = await open(page, CASES, "Hẹp")
+  await endless(own)
   await own.locator("video").click({ position: { x: 20, y: 20 } })
   await expect.poll(() => playing(own)).toBe(true)
   for (const key of ["Control+f", "Meta+m", "Shift+k", "Alt+ArrowLeft"]) {
@@ -535,6 +544,7 @@ test("giữ yên trên thanh tiến độ lúc đang phát: núm đứng ở con
 }) => {
   await firefoxMouse(page)
   const own = await open(page, DOCS, SAMPLE)
+  await endless(own)
   await bigPlay(own).click()
   await expect.poll(() => now(own)).toBeGreaterThan(0)
   const seek = await track(own)
@@ -590,6 +600,7 @@ test("đang phát mà 3 giây không động tới thì thanh điều khiển �
 }) => {
   await page.clock.install()
   const own = await open(page, DOCS, SAMPLE)
+  await endless(own)
   const bar = part(own, "actions-bar")
   const shown = async () => {
     await expect(bar).toHaveCSS("opacity", "1")
@@ -643,11 +654,34 @@ test("đang phát mà 3 giây không động tới thì thanh điều khiển �
   await shown()
 })
 
+test("hết phim thì thanh điều khiển và nút phát hiện lại, bấm là phát từ đầu", async ({
+  page,
+}) => {
+  const own = await open(page, DOCS, SAMPLE)
+  const bar = part(own, "actions-bar")
+  await seekTo(own, 11)
+  await arrived(own, 11)
+  await own.locator("video").click({ position: { x: 60, y: 60 } })
+  await expect(part(own, "overlay")).toHaveCount(0)
+  // Rời khỏi khung cho thanh ẩn, rồi để phim chạy nốt.
+  await page.mouse.move(0, 0)
+  await expect(bigPlay(own)).toBeVisible()
+  await expect(bar).toHaveCSS("opacity", "1")
+  await expect(button(own, "Play").last()).toBeVisible()
+  await expect(part(own, "time")).toHaveText("00:12")
+  await expect(part(own, "remaining")).toHaveText("-00:00")
+
+  await bigPlay(own).click()
+  await expect(part(own, "overlay")).toHaveCount(0)
+  await expect.poll(() => now(own)).toBeLessThan(11)
+})
+
 test("không có thanh điều khiển: phát bằng phím thì khung nhận focus, viền focus ẩn khi đang xem", async ({
   page,
 }) => {
   await page.clock.install()
   const own = await open(page, CASES, "Không thanh")
+  await endless(own)
   await bigPlay(own).press("Enter")
   await expect.poll(() => playing(own)).toBe(true)
   await expect(own).toBeFocused()
@@ -665,6 +699,7 @@ test("toàn màn hình: thấy trọn hình, tooltip hiện được, F để th
   await page.clock.install()
   await page.setViewportSize({ width: 1000, height: 800 })
   const own = await open(page, CASES, "Lớn")
+  await endless(own)
   const video = own.locator("video")
   await expect(video).toHaveCSS("object-fit", "cover")
   await own.locator("video").click({ position: { x: 40, y: 40 } })
@@ -678,6 +713,8 @@ test("toàn màn hình: thấy trọn hình, tooltip hiện được, F để th
   await expect(own).not.toHaveCSS("cursor", "none")
   await page.clock.fastForward(3500)
   await expect(own).toHaveCSS("cursor", "none")
+  // Thanh đang ẩn thì nút không nhận con trỏ: động chuột cho thanh hiện ra đã, như người dùng.
+  await page.mouse.move(500, 400)
   // Ở toàn màn hình, thứ nằm ngoài khung không hiện: tooltip phải mở trong khung.
   await button(own, "Exit full screen").hover()
   await expect(own.locator("[data-slot=tooltip-content]")).toContainText(
@@ -1105,6 +1142,7 @@ test.describe("trên điện thoại", () => {
     async ({ page }) => {
       await page.clock.install()
       const own = await open(page, DOCS, SAMPLE)
+      await endless(own)
       const bar = part(own, "actions-bar")
       await bigPlay(own).tap()
       await expect.poll(() => playing(own)).toBe(true)
@@ -1142,6 +1180,7 @@ test.describe("trên điện thoại", () => {
   }) => {
     await page.clock.install()
     const own = await open(page, DOCS, SAMPLE)
+    await endless(own)
     const bar = part(own, "actions-bar")
     await bigPlay(own).tap()
     await expect.poll(() => playing(own)).toBe(true)

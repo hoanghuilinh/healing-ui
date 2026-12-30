@@ -98,6 +98,15 @@ const EFFECTS: Record<string, (page: Page) => Promise<void>> = {
     const [usual] = await work()
     expect(slow / usual).toBeGreaterThan(2)
   },
+
+  late: async (page) => {
+    const { opener, popup } = await popover(page)
+    await opener.click()
+    await settled(popup)
+    const start = Date.now()
+    await page.keyboard.press("Tab")
+    expect(Date.now() - start).toBeGreaterThan(650)
+  },
 }
 
 const mode = process.env.HARD

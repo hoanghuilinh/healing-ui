@@ -3,6 +3,7 @@ import {
   firefox,
   webkit,
   type BrowserContext,
+  type LaunchOptions,
   type Page,
 } from "@playwright/test"
 
@@ -62,7 +63,14 @@ const MODES: Record<string, (context: BrowserContext) => unknown> = {
       const session = await context.newCDPSession(page)
       await session.send("Emulation.setCPUThrottlingRate", { rate: 4 })
     }),
+
+  /**
+   * Mỗi thao tác của bài thử (mở trang, bấm, gõ, động chuột) xong thì nghỉ thêm 0,7 giây: chữ "Đã chép", toast, phim mẫu 12 giây đã hết
+   * trước lúc bài thử tới xem. Bài đo tốc độ vuốt, kéo thì đỏ là đúng.
+   */
+  late: () => {},
 }
+const LAUNCH: Record<string, LaunchOptions> = { late: { slowMo: 700 } }
 
 const held = new Set<unknown>()
 
@@ -97,7 +105,7 @@ export function hardMode(name: string | undefined) {
   for (const type of [chromium, firefox, webkit]) {
     const launch = type.launch.bind(type)
     type.launch = async (options) => {
-      const browser = await launch(options)
+      const browser = await launch({ ...options, ...LAUNCH[name] })
       const open = browser.newContext.bind(browser)
       browser.newContext = async (options) => {
         const context = await open(options)
