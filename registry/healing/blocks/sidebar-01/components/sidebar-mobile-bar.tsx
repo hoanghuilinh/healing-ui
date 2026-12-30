@@ -38,8 +38,8 @@ export function SidebarMobileBar({
         accessibleLabel="Open menu"
         aria-expanded={openMobile}
         onClick={() => setOpenMobile(true)}
-        // Vùng chạm 44 quanh nút 36.
-        className="pointer-coarse:after:absolute pointer-coarse:after:-inset-xs"
+        // Icon đậm hơn nút thường (Figma .Nav menu button); vùng chạm 44 quanh nút 36.
+        className="pointer-coarse:after:absolute pointer-coarse:after:-inset-xs [&_[data-slot=button-icon]]:text-fg-secondary hover:[&_[data-slot=button-icon]]:text-fg-secondary-hover active:[&_[data-slot=button-icon]]:text-fg-secondary-hover"
       />
     </header>
   )

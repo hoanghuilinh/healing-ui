@@ -418,12 +418,12 @@ type SidebarMenuProps = React.ComponentProps<"ul"> & {
   surface?: SidebarSurface
 }
 
-/** Danh sách mục (ul), khe 2. */
+/** Danh sách mục (ul): các mục liền nhau, lúc thanh chỉ còn icon thì cách 2. */
 function SidebarMenu({ surface, className, ...props }: SidebarMenuProps) {
   const inherited = React.useContext(SurfaceContext)
   return (
     <SurfaceContext.Provider value={surface ?? inherited}>
-      <ul data-slot="sidebar-menu" className={cn("flex w-full list-none flex-col gap-xxs p-0", className)} {...props} />
+      <ul data-slot="sidebar-menu" className={cn("flex w-full list-none flex-col p-0 group-data-collapsed/sidebar:gap-xxs", className)} {...props} />
     </SurfaceContext.Provider>
   )
 }
@@ -644,7 +644,7 @@ function SidebarMenuSub({ className, ...props }: React.ComponentProps<"ul">) {
   return (
     <ul
       data-slot="sidebar-menu-sub"
-      className={cn("flex list-none flex-col p-0 pt-xxs group-data-collapsed/sidebar:hidden", className)}
+      className={cn("flex list-none flex-col p-0 pb-xs group-data-collapsed/sidebar:hidden", className)}
       {...props}
     />
   )

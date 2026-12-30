@@ -25,6 +25,41 @@ import { Rating } from "@/registry/healing/ui/rating"
 // split-app-mockup: form trái, iPhone có dashboard trên nền bg-secondary. split-arrow: form trái có mũi tên vẽ tay chỉ sang ảnh có
 // khung chữ trắng ở đáy. Ảnh là ô nền tối (bg-primary-solid); truyền `image` để thay bằng ảnh thật.
 
+// Lưới trắng trên ảnh của split-arrow (Figma Background pattern grid-check): ô 96, vài ô tô đặc, mờ dần theo elip từ giữa mép trên.
+const CHECKS: [column: number, row: number][] = [
+  [2, 1],
+  [8, 1],
+  [0, 2],
+  [6, 2],
+  [9, 3],
+  [3, 4],
+  [0, 5],
+  [6, 5],
+  [3, 7],
+  [9, 7],
+  [0, 8],
+  [6, 8],
+]
+const WHITE = "var(--color-white)"
+const CHECKED_GRID: React.CSSProperties = {
+  backgroundImage: [
+    `linear-gradient(to left, ${WHITE} 1px, transparent 1px)`,
+    `linear-gradient(to top, ${WHITE} 1px, transparent 1px)`,
+    ...CHECKS.map(() => `linear-gradient(${WHITE}, ${WHITE})`),
+  ].join(", "),
+  backgroundSize: "96px 96px",
+  backgroundPosition: [
+    "0 0",
+    "0 0",
+    ...CHECKS.map(([column, row]) => `${column * 96}px ${row * 96}px`),
+  ].join(", "),
+  backgroundRepeat: [
+    "repeat",
+    "repeat",
+    ...CHECKS.map(() => "no-repeat"),
+  ].join(", "),
+}
+
 export type SignUpShowcaseVariant =
   "quote-carousel" | "image-background" | "app-mockup" | "arrow"
 
@@ -434,7 +469,8 @@ export function SignUpShowcase({
         {photo}
         <div
           aria-hidden
-          className="absolute inset-0 [background-image:linear-gradient(var(--color-border-overlay)_1px,transparent_1px),linear-gradient(90deg,var(--color-border-overlay)_1px,transparent_1px)] [mask-image:radial-gradient(circle_at_50%_30%,black,transparent_70%)] [background-size:80px_80px] opacity-50 rtl:-scale-x-100"
+          style={CHECKED_GRID}
+          className="absolute inset-x-[calc(50%-480px)] top-0 h-[960px] [mask-image:radial-gradient(ellipse_52%_100%_at_50%_0%,black,transparent)] opacity-40 rtl:-scale-x-100"
         />
         <div
           data-theme="dark"

@@ -68,8 +68,8 @@ export function FeaturesIntegrationsSplit({
       className={cn("bg-primary py-8xl tablet:py-10xl", className)}
       {...props}
     >
-      <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-7xl px-2xl tablet:px-3xl desktop:flex-row desktop:items-center desktop:gap-10xl">
-        <div className="flex flex-1 flex-col gap-5xl">
+      <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-7xl px-2xl tablet:px-3xl desktop:grid desktop:grid-cols-2 desktop:items-center desktop:gap-10xl">
+        <div className="flex flex-col gap-5xl">
           <div className="flex flex-col gap-2xl tablet:gap-3xl">
             <div className="flex flex-col items-start gap-2xl tablet:gap-xl">
               <Badge
@@ -112,7 +112,7 @@ export function FeaturesIntegrationsSplit({
         </div>
         <ul
           aria-label="Integrations"
-          className="flex flex-1 flex-wrap content-center justify-center gap-2xl tablet:gap-5xl desktop:p-5xl"
+          className="flex flex-wrap content-center justify-center gap-2xl tablet:gap-5xl desktop:p-5xl"
         >
           {apps.map((app) => (
             <IntegrationTile key={app.name} {...app} />

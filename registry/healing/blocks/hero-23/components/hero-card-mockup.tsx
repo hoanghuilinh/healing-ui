@@ -332,16 +332,16 @@ function transform([, width, [a, c, tx, b, d, ty]]: CardPlacement) {
 
 // Bóng mờ dưới chồng thẻ (Figma Shadow: khung 316 x 190 neutral-900, mờ 32): 09 dưới cả chồng, 08 dưới thẻ trên cùng.
 const SHADOWS: Partial<
-  Record<string, { at: number; opacity: string; card: CardPlacement }>
+  Record<string, { at: number; look: string; card: CardPlacement }>
 > = {
   "09d": {
     at: 0,
-    opacity: "opacity-15",
+    look: "rounded-[17px] opacity-15 blur-[13.5px]",
     card: ["gray-dark", 375.345, [0.866, -0.866, 237, 0.5, 0.5, 272], ""],
   },
   "09m": {
     at: 0,
-    opacity: "opacity-15",
+    look: "rounded-[17px] opacity-15 blur-[13.5px]",
     card: [
       "gray-dark",
       258.74,
@@ -351,7 +351,7 @@ const SHADOWS: Partial<
   },
   "08d": {
     at: 24,
-    opacity: "opacity-25",
+    look: "rounded-3xl opacity-25 blur-[16px]",
     card: [
       "transparent",
       316,
@@ -361,7 +361,7 @@ const SHADOWS: Partial<
   },
   "08m": {
     at: 24,
-    opacity: "opacity-25",
+    look: "rounded-3xl opacity-25 blur-[16px]",
     card: [
       "transparent",
       147.388,
@@ -423,8 +423,8 @@ function CardStage({
             {shadow?.at === index ? (
               <span
                 className={cn(
-                  "absolute top-0 left-0 h-[190px] w-[316px] origin-[0_0] rounded-2xl bg-(--color-neutral-900) blur-[32px]",
-                  shadow.opacity
+                  "absolute top-0 left-0 h-[190px] w-[316px] origin-[0_0] bg-(--color-neutral-900)",
+                  shadow.look
                 )}
                 style={{ transform: transform(shadow.card) }}
               />

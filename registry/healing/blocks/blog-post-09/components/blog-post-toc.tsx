@@ -582,8 +582,8 @@ export function BlogPostToc({
       {...props}
     >
       <header className="pb-8xl desktop:pt-8xl desktop:pb-10xl">
-        <div className="mx-auto flex max-w-[1280px] flex-col-reverse gap-8xl desktop:flex-row desktop:items-center desktop:gap-5xl desktop:px-3xl">
-          <div className="flex flex-col gap-2xl px-2xl tablet:gap-4xl tablet:px-3xl desktop:flex-1 desktop:px-0 desktop:pe-5xl">
+        <div className="mx-auto flex max-w-[1280px] flex-col-reverse gap-8xl desktop:grid desktop:grid-cols-2 desktop:items-center desktop:gap-5xl desktop:px-3xl">
+          <div className="flex flex-col gap-2xl px-2xl tablet:gap-4xl tablet:px-3xl desktop:px-0 desktop:pe-5xl">
             <div className="flex flex-col gap-2xl">
               <BadgeGroup
                 href={categoryHref}
@@ -605,7 +605,7 @@ export function BlogPostToc({
           </div>
           <div
             aria-hidden="true"
-            className="h-[240px] bg-tertiary desktop:h-[640px] desktop:flex-1 desktop:print:h-[560px]"
+            className="h-[240px] bg-tertiary desktop:h-[640px] desktop:print:h-[560px]"
           />
         </div>
       </header>
