@@ -11,7 +11,7 @@ const LOOK: Record<
   { color: BadgeColor; icon: React.ReactNode }
 > = {
   Paid: { color: "success", icon: <CheckIcon /> },
-  Refunded: { color: "gray", icon: <UndoIcon /> },
+  Refunded: { color: "gray", icon: <UndoIcon className="rtl:-scale-x-100" /> },
   Cancelled: { color: "error", icon: <XmarkIcon /> },
 }
 

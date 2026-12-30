@@ -89,10 +89,17 @@ const CHANNELS: Channel[] = [
 const LINKEDIN =
   "M22.2234 0H1.77187C0.792187 0 0 0.773438 0 1.72969V22.2656C0 23.2219 0.792187 24 1.77187 24H22.2234C23.2031 24 24 23.2219 24 22.2703V1.72969C24 0.773438 23.2031 0 22.2234 0ZM7.12031 20.4516H3.55781V8.99531H7.12031V20.4516ZM5.33906 7.43438C4.19531 7.43438 3.27188 6.51094 3.27188 5.37187C3.27188 4.23281 4.19531 3.30937 5.33906 3.30937C6.47813 3.30937 7.40156 4.23281 7.40156 5.37187C7.40156 6.50625 6.47813 7.43438 5.33906 7.43438ZM20.4516 20.4516H16.8937V14.8828C16.8937 13.5562 16.8703 11.8453 15.0422 11.8453C13.1906 11.8453 12.9094 13.2937 12.9094 14.7891V20.4516H9.35625V8.99531H12.7687V10.5609H12.8156C13.2891 9.66094 14.4516 8.70938 16.1813 8.70938C19.7859 8.70938 20.4516 11.0813 20.4516 14.1656V20.4516V20.4516Z"
 
+const YOUTUBE =
+  "M22.75 4.83C23.12 5.21 23.39 5.67 23.52 6.19C24.02 8.07 24.02 12 24.02 12C24.02 12 24.02 15.93 23.52 17.81C23.39 18.33 23.12 18.79 22.75 19.17C22.37 19.54 21.91 19.81 21.4 19.95C19.52 20.45 12.02 20.45 12.02 20.45C12.02 20.45 4.52 20.45 2.65 19.95C2.14 19.81 1.67 19.54 1.3 19.17C0.93 18.79 0.66 18.33 0.53 17.81C0.02 15.93 0.02 12 0.02 12C0.02 12 0.02 8.07 0.53 6.19C0.66 5.67 0.93 5.21 1.3 4.83C1.67 4.46 2.14 4.19 2.65 4.05C4.52 3.55 12.02 3.55 12.02 3.55C12.02 3.55 19.52 3.55 21.4 4.05C21.91 4.19 22.37 4.46 22.75 4.83ZM15.84 12L9.57 8.43V15.57L15.84 12Z"
+
+// Hai logo mà SocialLogo chưa có, vẽ ngay tại đây.
+const DRAWN = { linkedin: LINKEDIN, youtube: YOUTUBE }
+
 const SOCIALS = [
   { social: "facebook", label: "Facebook" },
   { social: "x", label: "X" },
   { social: "linkedin", label: "LinkedIn" },
+  { social: "youtube", label: "YouTube" },
   { social: "dribbble", label: "Dribbble" },
 ] as const
 
@@ -188,14 +195,14 @@ export function ContactSidebarForm({
                 aria-label={s.label}
                 className="flex rounded-xs text-tertiary-on-brand outline-none focus-visible:shadow-focus-ring"
               >
-                {s.social === "linkedin" ? (
+                {s.social === "linkedin" || s.social === "youtube" ? (
                   <svg
                     viewBox="0 0 24 24"
                     aria-hidden="true"
                     className="size-6"
                     fill="currentColor"
                   >
-                    <path d={LINKEDIN} />
+                    <path fillRule="evenodd" d={DRAWN[s.social]} />
                   </svg>
                 ) : (
                   <SocialLogo

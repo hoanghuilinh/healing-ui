@@ -4,7 +4,7 @@ import { HOME_PATH } from "@/registry/healing/blocks/sidebar-01/components/nav-i
 import { cn } from "@/registry/healing/lib/utils"
 
 type BrandLinkProps = {
-  /** Chỉ còn dấu logo (Figma Logomark 24), tên vẫn được đọc: đầu trang điện thoại, cột icon. */
+  /** Chỉ còn dấu logo (Figma Logomark 24), tên vẫn được đọc: cột icon. */
   compact?: boolean
   className?: string
 }
@@ -27,7 +27,7 @@ export function BrandLink({ compact = false, className }: BrandLinkProps) {
       </span>
       <span
         className={cn(
-          "text-md font-semibold text-primary",
+          "text-md font-bold text-primary",
           compact && "sr-only"
         )}
       >

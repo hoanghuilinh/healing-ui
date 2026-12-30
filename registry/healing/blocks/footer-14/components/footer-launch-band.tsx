@@ -203,7 +203,7 @@ function FooterLogo({ brand }: { brand: boolean }) {
       </span>
       <span
         className={cn(
-          "text-lg font-semibold",
+          "text-lg font-bold",
           brand ? "text-primary-on-brand" : "text-primary"
         )}
       >

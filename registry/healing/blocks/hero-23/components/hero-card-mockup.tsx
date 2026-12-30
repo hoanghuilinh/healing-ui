@@ -220,6 +220,7 @@ const CONFIG: Record<HeroCardMockupType, Config> = {
     action: "email",
     pattern: "grid-dot",
     bg: "bg-primary",
+    box: "bg-secondary",
     height: ["", "h-[320px]"],
   },
 }
@@ -380,6 +381,16 @@ const ACCENTS: Partial<Record<string, string>> = {
   "07m": "top-[90px] left-[-237px] h-[358px] w-[640px] opacity-50",
 }
 
+// Góc thẻ ở cỡ gốc 316 theo từng khung (Figma đặt riêng); khung không có tên ở đây giữ 16.
+const RADIUS: Partial<Record<string, string>> = {
+  "01d": "rounded-5xl",
+  "02d": "rounded-4xl",
+  "03d": "rounded-5xl",
+  "05d": "rounded-5xl",
+  "06d": "rounded-5xl",
+  "08m": "rounded-md",
+}
+
 /**
  * Lớp thẻ của một breakpoint, đặt theo góc trên trái của khung Figma (rộng cố định, căn theo khung code). Khung ngoài theo chiều
  * trang, phần hình bên trong giữ chiều trái sang phải.
@@ -401,7 +412,7 @@ function CardStage({
         {accent ? (
           <div
             className={cn(
-              "absolute bg-[radial-gradient(closest-side,var(--color-white),transparent)]",
+              "absolute bg-radial-[closest-side] from-(--color-white)/90 to-transparent",
               layoutKey.startsWith("05") && "dark:opacity-10",
               accent
             )}
@@ -423,6 +434,7 @@ function CardStage({
               cardholder={card[3]}
               className={cn(
                 "absolute top-0 left-0 origin-[0_0]",
+                RADIUS[layoutKey],
                 lift && "shadow-xs"
               )}
               style={{ transform: transform(card) }}
@@ -464,8 +476,7 @@ function Media({ type }: { type: HeroCardMockupType }) {
         n === "08" || n === "10" || n === "09"
           ? "desktop:rounded-2xl"
           : undefined,
-        config.layout === "half" &&
-          "desktop:h-full desktop:bg-secondary desktop:print:border-y-0"
+        config.layout === "half" && "desktop:h-full desktop:print:border-y-0"
       )}
     >
       <div
@@ -620,7 +631,10 @@ export function HeroCardMockup({
         )}
         {...props}
       >
-        <BackgroundPattern pattern={config.pattern} />
+        <BackgroundPattern
+          pattern={config.pattern}
+          className={onBrand ? "opacity-20" : undefined}
+        />
         <div className="flex px-2xl tablet:px-3xl desktop:justify-end desktop:px-0 desktop:pt-[128px] desktop:pb-10xl">
           <div className="w-full min-w-0 desktop:w-[576px] desktop:px-3xl desktop:pe-[52px]">
             {text}
@@ -650,7 +664,10 @@ export function HeroCardMockup({
       )}
       {...props}
     >
-      <BackgroundPattern pattern={config.pattern} />
+      <BackgroundPattern
+        pattern={config.pattern}
+        className={onBrand ? "opacity-20" : undefined}
+      />
       <div
         className={cn(
           "mx-auto flex max-w-[1280px] flex-col gap-8xl desktop:px-3xl",

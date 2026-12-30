@@ -50,7 +50,7 @@ const CARDS: Card[] = [
     title: "Visit us",
     description: "Visit our office HQ.",
     action: (
-      <span className="desktop:whitespace-pre-line">
+      <span className="whitespace-pre-line">
         {"100 Smith Street\nCollingwood VIC 3066 AU"}
       </span>
     ),

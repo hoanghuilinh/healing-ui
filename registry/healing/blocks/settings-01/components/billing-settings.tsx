@@ -48,7 +48,7 @@ type Status = "paid" | "refunded" | "failed"
 
 const STATUS: Record<Status, { label: string; color: "success" | "gray" | "error"; icon: React.ReactNode }> = {
   paid: { label: "Paid", color: "success", icon: <CheckIcon /> },
-  refunded: { label: "Refunded", color: "gray", icon: <UndoIcon /> },
+  refunded: { label: "Refunded", color: "gray", icon: <UndoIcon className="rtl:-scale-x-100" /> },
   failed: { label: "Failed", color: "error", icon: <XmarkIcon /> },
 }
 

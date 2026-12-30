@@ -1,26 +1,31 @@
 import * as React from "react"
 import ArrowRightIcon from "@healing-icons/react/outline/arrow-right"
-import ChatBubbleIcon from "@healing-icons/react/outline/chat-bubble"
-import DatabaseIcon from "@healing-icons/react/outline/database"
-import FolderCloudIcon from "@healing-icons/react/outline/folder-cloud"
-import InboxIcon from "@healing-icons/react/outline/inbox"
-import NotebookIcon from "@healing-icons/react/outline/notebook"
-import CheckListIcon from "@healing-icons/react/outline/check-list"
+import ChatBubbleFillIcon from "@healing-icons/react/fill/chat-bubble"
+import DatabaseFillIcon from "@healing-icons/react/fill/database"
+import FolderCloudFillIcon from "@healing-icons/react/fill/folder-cloud"
+import InboxFillIcon from "@healing-icons/react/fill/inbox"
+import NotebookFillIcon from "@healing-icons/react/fill/notebook"
+import CheckListFillIcon from "@healing-icons/react/fill/check-list"
 
+import {
+  AppIcon,
+  type AppIconColor,
+} from "@/registry/healing/blocks/features-07/components/app-icon"
 import { cn } from "@/registry/healing/lib/utils"
 import { Badge } from "@/registry/healing/ui/badge"
 import { Link } from "@/registry/healing/ui/link"
 
 // Block features-09 (Figma Features section 1344:104, type integrations-icons-03): chữ đầu căn giữa rộng tối đa 768 (Badge
 // outline-pill brand lg, mobile md, cách 16 là tiêu đề, mô tả cách 20, mobile 16), cách 64 (mobile 48) là 6 mục căn giữa:
-// ô ứng dụng 64 (mobile 52) đệm 4 (mobile 2), cách 16 là tên, mô tả và Link md "View integration" cách 16. Desktop 3 cột
+// ô ứng dụng 64 (mobile 52) có icon ứng dụng 48, cách 16 là tên, mô tả và Link md "View integration" cách 16. Desktop 3 cột
 // cách 32, hàng cách 64; tablet 2 cột; mobile xếp dọc cách 40.
-// Nội dung mẫu không mang thương hiệu thật: Figma dùng logo công ty hư cấu, code dùng icon và tên chung.
+// Nội dung mẫu không mang thương hiệu thật: Figma dùng logo công ty hư cấu, code dùng icon và tên chung trên ô màu của Figma.
 // Figma chỉ có theme default.
 
 type Integration = {
   name: string
   icon: React.ReactNode
+  color: AppIconColor
   description: string
   href?: string
 }
@@ -28,37 +33,43 @@ type Integration = {
 const INTEGRATIONS: Integration[] = [
   {
     name: "Docs integration",
-    icon: <NotebookIcon />,
+    icon: <NotebookFillIcon />,
+    color: "violet",
     description:
       "Work faster and smarter by integrating directly with your docs, right in the app.",
   },
   {
     name: "Chat integration",
-    icon: <ChatBubbleIcon />,
+    icon: <ChatBubbleFillIcon />,
+    color: "green",
     description:
       "Work faster and smarter by integrating directly with your chat, right in the app.",
   },
   {
     name: "Drive integration",
-    icon: <FolderCloudIcon />,
+    icon: <FolderCloudFillIcon />,
+    color: "purple",
     description:
       "Work faster and smarter by integrating directly with your drive, right in the app.",
   },
   {
     name: "Help desk integration",
-    icon: <InboxIcon />,
+    icon: <InboxFillIcon />,
+    color: "indigo",
     description:
       "Work faster and smarter by integrating directly with your help desk, right in the app.",
   },
   {
     name: "Tracker integration",
-    icon: <CheckListIcon />,
+    icon: <CheckListFillIcon />,
+    color: "blue",
     description:
       "Work faster and smarter by integrating directly with your tracker, right in the app.",
   },
   {
     name: "Storage integration",
-    icon: <DatabaseIcon />,
+    icon: <DatabaseFillIcon />,
+    color: "blue",
     description:
       "Work faster and smarter by integrating directly with your storage, right in the app.",
   },
@@ -117,11 +128,9 @@ export function FeaturesIntegrationsList({
             >
               <span
                 aria-hidden="true"
-                className="flex size-[52px] rounded-md bg-primary p-xxs shadow-xs-skeuomorphic inset-ring inset-ring-(--color-border-primary) tablet:size-16 tablet:rounded-xl tablet:p-xs"
+                className="flex size-[52px] rounded-md bg-primary items-center justify-center shadow-xs-skeuomorphic inset-ring inset-ring-(--color-border-primary) tablet:size-16 tablet:rounded-xl"
               >
-                <span className="flex size-full items-center justify-center text-fg-secondary [&_svg]:size-6 tablet:[&_svg]:size-7">
-                  {item.icon}
-                </span>
+                <AppIcon color={item.color}>{item.icon}</AppIcon>
               </span>
               <div className="flex flex-col items-center gap-2xl">
                 <div className="flex flex-col gap-xs">

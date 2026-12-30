@@ -4,6 +4,7 @@ import * as React from "react"
 import CirclePlayIcon from "@healing-icons/react/outline/circle-play"
 import MediaPlayIcon from "@healing-icons/react/fill/media-play"
 
+import { LinePattern } from "@/registry/healing/blocks/hero-19/components/line-pattern"
 import { cn } from "@/registry/healing/lib/utils"
 import { Avatar, AvatarFallback } from "@/registry/healing/ui/avatar"
 import { AvatarGroup } from "@/registry/healing/ui/avatar-group"
@@ -19,13 +20,15 @@ import {
   FileUploadItem,
   FileUploadList,
 } from "@/registry/healing/ui/file-upload"
+import { FileTypeIcon } from "@/registry/healing/ui/file-type-icon"
 import { Input } from "@/registry/healing/ui/input"
 import { Rating } from "@/registry/healing/ui/rating"
 
 // Block hero-02 đến 06 (Figma Hero header section 1316:3622, type split-image-02 đến 06, phần Section; thanh điều hướng là
 // block navbar riêng). split-image-02: như hero-01 (hai nửa, chữ trong khung 576 sát mép giữa) có Badge group, hai nút, ảnh
 // nửa phải cắt chéo mép trái (lấn sang 40). split-image-03 đến 06: khung 1280 lề 20, đệm trên 64 dưới 96, chữ trái căn giữa dọc,
-// ảnh phải cao 640 cách 32: 03 ảnh 604 bo góc trên trái 160 có hàng đợi tệp (FileUploadItem) đè mép trái; 04 ô email và đánh giá;
+// ảnh phải cao 640 cách 32: 03 ảnh 604 bo góc trên trái 160 có hàng đợi tệp (FileUploadItem kính mờ, icon loại tệp) đè mép trái và
+// họa tiết đường kẻ ở góc trên phải; 04 ô email và đánh giá;
 // 05 nền lưới 96 mờ dần, tiêu đề rộng 768 đè lên ảnh 560 bo góc trên phải và dưới trái 64; 06 nền chấm, ô email, ảnh 560 có nút
 // phát video và mũi tên vẽ tay chỉ về ô email. Dưới 1024 xếp dọc: đệm 64, lề 16, chữ rồi ảnh cách 64 (cao 280, 05 và 06 cao 240).
 // Ảnh là ô nền bg-tertiary; thay bằng <img> khi có ảnh thật. Họa tiết đường kẻ góc ảnh của split-image-03 không vẽ.
@@ -170,7 +173,11 @@ function HandDrawnArrow({ className }: { className?: string }) {
   )
 }
 
-/** Hàng đợi tệp đè mép trái ảnh (split-image-03): hai FileUploadItem rộng 368 cách 12. */
+// Thẻ tệp đứng trên ảnh: nền kính trắng 90% (nền trang ở dark mode), viền mảnh, không bóng.
+const GLASS =
+  "bg-(--color-alpha-white-90) backdrop-blur-md after:inset-ring-(--color-border-secondary-alt)"
+
+/** Hàng đợi tệp đè mép trái ảnh (split-image-03): hai FileUploadItem rộng 368 cách 12, icon loại tệp 40. */
 function FileQueue() {
   const [files, setFiles] = React.useState(["one", "two"])
   const remove = (key: string) =>
@@ -179,7 +186,8 @@ function FileQueue() {
     <FileUploadList className="absolute -start-[72px] top-[396px] hidden w-[368px] gap-xl desktop:flex">
       {files.includes("one") ? (
         <FileUploadItem
-          className="bg-primary shadow-lg"
+          className={GLASS}
+          icon={<FileTypeIcon format="mp3" />}
           name="My Podcast - Episode 1.mp3"
           size="20 MB of 20 MB"
           status="complete"
@@ -188,7 +196,8 @@ function FileQueue() {
       ) : null}
       {files.includes("two") ? (
         <FileUploadItem
-          className="bg-primary shadow-lg"
+          className={GLASS}
+          icon={<FileTypeIcon format="mp3" />}
           name="My Podcast - Episode 2.mp3"
           size="16 MB of 20 MB"
           status="uploading"
@@ -355,7 +364,12 @@ export function HeroSplit({
               className="absolute inset-0 bg-overlay-veil"
             />
           ) : null}
-          {type === "split-image-03" ? <FileQueue /> : null}
+          {type === "split-image-03" ? (
+            <>
+              <LinePattern className="absolute start-[434px] -top-6xl hidden text-utility-neutral-500 opacity-30 desktop:block rtl:-scale-x-100" />
+              <FileQueue />
+            </>
+          ) : null}
           {type === "split-image-06" ? (
             <a
               href="#video"

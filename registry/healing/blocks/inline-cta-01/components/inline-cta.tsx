@@ -333,7 +333,7 @@ export function InlineCta({
       {type === "image" ? (
         <div
           aria-hidden
-          className="h-[200px] shrink-0 rounded-t-xl bg-tertiary outline-1 -outline-offset-1 outline-(--color-border-image) tablet:h-auto tablet:w-[239px] tablet:rounded-none tablet:rounded-s-xl"
+          className="h-[200px] shrink-0 rounded-t-xl bg-tertiary outline-1 -outline-offset-1 outline-(--color-border-image) outline-solid tablet:h-auto tablet:w-[239px] tablet:rounded-none tablet:rounded-s-xl"
         />
       ) : null}
       {inner}

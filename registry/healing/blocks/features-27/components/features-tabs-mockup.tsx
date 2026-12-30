@@ -135,7 +135,7 @@ function DefaultMedia({ variant }: { variant: Variant }) {
     )
   }
   return (
-    <div className="relative flex h-[416px] justify-center overflow-hidden pt-px desktop:h-[512px] desktop:pt-0 print:break-inside-avoid print:contain-size">
+    <div className="relative flex h-[416px] items-start justify-center overflow-hidden pt-px desktop:h-[512px] desktop:pt-0 print:break-inside-avoid print:contain-size">
       {variant === "phones" ? (
         <>
           <Phone className="hidden desktop:absolute desktop:start-1/2 desktop:top-[64px] desktop:ms-[-288px] desktop:block" />

@@ -1,59 +1,63 @@
 import * as React from "react"
-import BoltIcon from "@healing-icons/react/outline/bolt"
-import CalendarIcon from "@healing-icons/react/outline/calendar"
-import ChartBarIcon from "@healing-icons/react/outline/chart-bar"
-import ChatBubbleIcon from "@healing-icons/react/outline/chat-bubble"
-import ClipboardListIcon from "@healing-icons/react/outline/clipboard-list"
-import CodeIcon from "@healing-icons/react/outline/code"
-import CreditCardIcon from "@healing-icons/react/outline/credit-card"
-import DatabaseIcon from "@healing-icons/react/outline/database"
-import EnvelopeIcon from "@healing-icons/react/outline/envelope"
-import FolderCloudIcon from "@healing-icons/react/outline/folder-cloud"
-import InboxIcon from "@healing-icons/react/outline/inbox"
-import NotebookIcon from "@healing-icons/react/outline/notebook"
-import PenNibIcon from "@healing-icons/react/outline/pen-nib"
-import PhoneIcon from "@healing-icons/react/outline/phone"
-import CheckListIcon from "@healing-icons/react/outline/check-list"
-import VideoIcon from "@healing-icons/react/outline/video"
+import BoltFillIcon from "@healing-icons/react/fill/bolt"
+import CalendarFillIcon from "@healing-icons/react/fill/calendar"
+import ChartBarFillIcon from "@healing-icons/react/fill/chart-bar"
+import ChatBubbleFillIcon from "@healing-icons/react/fill/chat-bubble"
+import ClipboardListFillIcon from "@healing-icons/react/fill/clipboard-list"
+import CodeFillIcon from "@healing-icons/react/fill/code"
+import CreditCardFillIcon from "@healing-icons/react/fill/credit-card"
+import DatabaseFillIcon from "@healing-icons/react/fill/database"
+import EnvelopeFillIcon from "@healing-icons/react/fill/envelope"
+import FolderCloudFillIcon from "@healing-icons/react/fill/folder-cloud"
+import InboxFillIcon from "@healing-icons/react/fill/inbox"
+import NotebookFillIcon from "@healing-icons/react/fill/notebook"
+import PenNibFillIcon from "@healing-icons/react/fill/pen-nib"
+import PhoneFillIcon from "@healing-icons/react/fill/phone"
+import CheckListFillIcon from "@healing-icons/react/fill/check-list"
+import VideoFillIcon from "@healing-icons/react/fill/video"
 
+import {
+  AppIcon,
+  type AppIconColor,
+} from "@/registry/healing/blocks/features-07/components/app-icon"
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
 
 // Block features-08 (Figma Features section 1344:104, type integrations-icons-02): chữ đầu căn giữa rộng tối đa 768
 // (subheading brand, tiêu đề, mô tả), cách 64 (mobile 48) là 16 ô ứng dụng 88 (mobile 68) cách 32 (mobile 16) trong khung
 // 1024 (desktop 8 ô một hàng, mobile 4), cách 64 (mobile 48) là Button xl primary "All integrations" căn giữa.
-// Nội dung mẫu không mang thương hiệu thật: Figma dùng logo công ty hư cấu, code dùng icon và tên chung. Figma chỉ có theme default.
+// Nội dung mẫu không mang thương hiệu thật: Figma dùng logo công ty hư cấu, code dùng icon và tên chung trên ô màu
+// của Figma. Figma chỉ có theme default.
 
-type Integration = { name: string; icon: React.ReactNode }
+type Integration = {
+  name: string
+  icon: React.ReactNode
+  color: AppIconColor
+}
 
 const APPS: Integration[] = [
-  { name: "Docs", icon: <NotebookIcon /> },
-  { name: "Chat", icon: <ChatBubbleIcon /> },
-  { name: "Drive", icon: <FolderCloudIcon /> },
-  { name: "Help desk", icon: <InboxIcon /> },
-  { name: "Tracker", icon: <CheckListIcon /> },
-  { name: "Storage", icon: <DatabaseIcon /> },
-  { name: "Automation", icon: <BoltIcon /> },
-  { name: "Calendar", icon: <CalendarIcon /> },
-  { name: "Design", icon: <PenNibIcon /> },
-  { name: "Mail", icon: <EnvelopeIcon /> },
-  { name: "Meetings", icon: <VideoIcon /> },
-  { name: "Analytics", icon: <ChartBarIcon /> },
-  { name: "Code", icon: <CodeIcon /> },
-  { name: "Payments", icon: <CreditCardIcon /> },
-  { name: "Forms", icon: <ClipboardListIcon /> },
-  { name: "Calls", icon: <PhoneIcon /> },
+  { name: "Docs", icon: <NotebookFillIcon />, color: "violet" },
+  { name: "Chat", icon: <ChatBubbleFillIcon />, color: "green" },
+  { name: "Drive", icon: <FolderCloudFillIcon />, color: "purple" },
+  { name: "Help desk", icon: <InboxFillIcon />, color: "indigo" },
+  { name: "Tracker", icon: <CheckListFillIcon />, color: "blue" },
+  { name: "Storage", icon: <DatabaseFillIcon />, color: "blue" },
+  { name: "Automation", icon: <BoltFillIcon />, color: "pink" },
+  { name: "Calendar", icon: <CalendarFillIcon />, color: "black" },
+  { name: "Design", icon: <PenNibFillIcon />, color: "black" },
+  { name: "Mail", icon: <EnvelopeFillIcon />, color: "blue" },
+  { name: "Meetings", icon: <VideoFillIcon />, color: "blue" },
+  { name: "Analytics", icon: <ChartBarFillIcon />, color: "indigo" },
+  { name: "Code", icon: <CodeFillIcon />, color: "sky" },
+  { name: "Payments", icon: <CreditCardFillIcon />, color: "blue" },
+  { name: "Forms", icon: <ClipboardListFillIcon />, color: "blue" },
+  { name: "Calls", icon: <PhoneFillIcon />, color: "black" },
 ]
 
-function IntegrationGridTile({ name, icon }: Integration) {
+function IntegrationGridTile({ name, icon, color }: Integration) {
   return (
-    <li className="flex size-[68px] rounded-md bg-primary p-xxs shadow-xs-skeuomorphic inset-ring inset-ring-(--color-border-primary) tablet:size-[88px] tablet:rounded-xl tablet:p-xs print:break-inside-avoid">
-      <span
-        aria-hidden="true"
-        className="flex size-full items-center justify-center text-fg-secondary [&_svg]:size-8 tablet:[&_svg]:size-10"
-      >
-        {icon}
-      </span>
+    <li className="flex size-[68px] items-center justify-center rounded-md bg-primary shadow-xs inset-ring inset-ring-(--color-border-primary) *:size-[45px] tablet:size-[88px] tablet:rounded-xl tablet:*:size-14 print:break-inside-avoid">
+      <AppIcon color={color}>{icon}</AppIcon>
       <span className="sr-only">{name}</span>
     </li>
   )

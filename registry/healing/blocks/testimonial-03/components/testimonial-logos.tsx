@@ -1,8 +1,6 @@
 "use client"
 
 import * as React from "react"
-import ArrowLeftIcon from "@healing-icons/react/outline/arrow-left"
-import ArrowRightIcon from "@healing-icons/react/outline/arrow-right"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { Avatar, AvatarFallback } from "@/registry/healing/ui/avatar"
@@ -16,6 +14,24 @@ import { COMPANY_LOGOS, type CompanyLogo } from "./company-logos-testimonial-03"
 // (Figma .Testimonial carousel arrow type arrow) để xem lần lượt từng logo; logo đổi thì trình đọc màn hình đọc tên (aria-live).
 // Avatar dùng chữ viết tắt thay ảnh; logo là logo hư cấu (company-logos.ts), thay bằng logo thật khi dùng.
 // theme brand: nền bg-brand-section, chữ và logo on-brand.
+
+/** Mũi tên dài 34 x 14 trong ô 40 x 20 (Figma .Testimonial carousel arrow), chỉ về cuối dòng. */
+function LongArrow({ className }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden
+      viewBox="0 0 40 20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.667"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={cn("h-5 w-10", className)}
+    >
+      <path d="M3.2 10h33.6M30 3.2l6.8 6.8-6.8 6.8" />
+    </svg>
+  )
+}
 
 type TestimonialLogosProps = Omit<
   React.ComponentProps<"section">,
@@ -61,7 +77,7 @@ export function TestimonialLogos({
     setIndex((i) => (i + d + logos.length) % logos.length)
   const logoColor = brand ? "text-primary-on-brand" : "text-primary"
   const arrow = cn(
-    "flex h-5 w-10 items-center justify-center rounded-xs outline-none focus-visible:shadow-focus-ring [&_svg]:size-5",
+    "flex h-5 w-10 items-center justify-center rounded-xs outline-none focus-visible:shadow-focus-ring",
     brand
       ? "text-tertiary-on-brand hover:text-primary-on-brand"
       : "text-fg-quaternary hover:text-fg-quaternary-hover"
@@ -132,7 +148,7 @@ export function TestimonialLogos({
             className={arrow}
             onClick={() => step(-1)}
           >
-            <ArrowLeftIcon className="rtl:-scale-x-100" />
+            <LongArrow className="-scale-x-100 rtl:scale-x-100" />
           </button>
           <div aria-live="polite" className="flex">
             <Logo logo={logos[index]!} className={cn("h-8", logoColor)} />
@@ -143,7 +159,7 @@ export function TestimonialLogos({
             className={arrow}
             onClick={() => step(1)}
           >
-            <ArrowRightIcon className="rtl:-scale-x-100" />
+            <LongArrow className="rtl:-scale-x-100" />
           </button>
         </div>
       </div>

@@ -9,7 +9,7 @@ import { IconButton } from "@/registry/healing/ui/icon-button"
 import { useSidebar } from "@/registry/healing/ui/sidebar"
 
 type SidebarMobileBarProps = {
-  /** Mặc định là dấu logo, không có tên. */
+  /** Mặc định là logo kèm tên. */
   brand?: ReactNode
   className?: string
 }
@@ -17,7 +17,7 @@ type SidebarMobileBarProps = {
 // Đầu trang khi thanh bên là ngăn kéo (Figma Sidebar, breakpoint mobile, đang đóng): cao 56, logo và nút mở; hiện đúng ở những bề rộng
 // mà SidebarProvider dùng ngăn kéo.
 export function SidebarMobileBar({
-  brand = <BrandLink compact />,
+  brand = <BrandLink />,
   className,
 }: SidebarMobileBarProps) {
   const { openMobile, setOpenMobile, drawerBelow } = useSidebar()

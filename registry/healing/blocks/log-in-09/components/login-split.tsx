@@ -14,7 +14,11 @@ import {
   LoginForm,
   SignUpPrompt,
 } from "@/registry/healing/blocks/log-in-02/components/login-form"
-import { Avatar, AvatarBadge, AvatarFallback } from "@/registry/healing/ui/avatar"
+import {
+  Avatar,
+  AvatarBadge,
+  AvatarFallback,
+} from "@/registry/healing/ui/avatar"
 import { Rating } from "@/registry/healing/ui/rating"
 
 // Block log-in-09 đến 13 (Figma Log in page 1267:132397, type split-image, split-quote, split-quote-image-01, 02, 03).
@@ -49,7 +53,7 @@ function Logo({ className }: { className?: string }) {
       )}
     >
       <Logomark />
-      <span className="text-lg font-semibold text-primary">Healing UI</span>
+      <span className="text-xl font-bold text-primary">Healing UI</span>
     </a>
   )
 }

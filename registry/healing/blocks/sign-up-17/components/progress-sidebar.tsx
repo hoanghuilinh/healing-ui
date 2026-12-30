@@ -54,7 +54,7 @@ export function ProgressSidebar({
           <Logomark />
           <span
             className={cn(
-              "text-lg font-semibold",
+              "text-xl font-bold",
               onBrand ? "text-primary-on-brand" : "text-primary"
             )}
           >

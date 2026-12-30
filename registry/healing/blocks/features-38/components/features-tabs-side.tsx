@@ -18,7 +18,7 @@ import { ScreenMockup, ScreenPlain } from "./screen-mockup"
 // 4, cách 16 là Link md "Learn more". Link nằm ngoài tablist (tablist chỉ chứa tab theo ARIA), grid xếp nó ngay dưới tab.
 // variant "screen" (05): ô bg-tertiary 664 x 528 cắt, Modern screen mockup 640 ở (48, 51); mobile ô tràn ngang cao 276 đệm 24.
 // "screen-phone" (06): screen mockup 1024 ở (64, 0) và mockup điện thoại kiểu modern 293 x 592 ở (0, 104), tràn và bị
-// section cắt; mobile chỉ mockup điện thoại trong khung 360. "laptop" (07): laptop 959 x 560 tràn phải; mobile 407.
+// section cắt; mobile chỉ mockup điện thoại, khung chừa 360, máy chạy tới đáy section. "laptop" (07): laptop 959 x 560 tràn phải; mobile 407.
 // "screen-bleed" (08): screen mockup 1024 ở (0, 0) tràn phải; mobile 343. Prop media thay hình (tabs-mockup-09 đến 12 dùng
 // hai iPhone, thẻ ngân hàng). Figma chỉ có theme default.
 
@@ -84,7 +84,7 @@ function DefaultMedia({ variant }: { variant: Variant }) {
   }
   if (variant === "screen-phone") {
     return (
-      <div className="relative flex h-[360px] justify-center overflow-hidden pt-px desktop:block desktop:h-[512px] desktop:overflow-visible desktop:pt-0 print:break-inside-avoid print:contain-size">
+      <div className="relative flex h-[360px] items-start justify-center desktop:block desktop:h-[512px] print:break-inside-avoid print:contain-size">
         <ScreenMockup className="hidden desktop:absolute desktop:start-[64px] desktop:top-0 desktop:block desktop:w-[1024px] desktop:[--mockup-scale:0.8421]" />
         <PhoneScreenMockup className="desktop:absolute desktop:start-0 desktop:top-[104px]" />
       </div>

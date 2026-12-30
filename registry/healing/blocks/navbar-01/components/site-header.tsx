@@ -122,7 +122,7 @@ function Logo() {
       >
         <AsteriskIcon className="size-[18px]" />
       </span>
-      <span className="text-lg font-semibold text-primary">Healing UI</span>
+      <span className="text-lg font-bold text-primary">Healing UI</span>
     </a>
   )
 }

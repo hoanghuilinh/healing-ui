@@ -241,7 +241,7 @@ export function LoginSplitMedia({
             className="flex w-fit items-center gap-md rounded-xs outline-none focus-visible:shadow-focus-ring"
           >
             <Logomark />
-            <span className="hidden text-lg font-semibold text-primary desktop:inline">
+            <span className="hidden text-xl font-bold text-primary desktop:inline">
               Healing UI
             </span>
           </a>

@@ -46,7 +46,7 @@ function Logo() {
       className="absolute top-5xl start-5xl z-10 hidden items-center gap-md rounded-xs outline-none focus-visible:shadow-focus-ring desktop:flex desktop:print:top-0"
     >
       <Logomark />
-      <span className="text-lg font-semibold text-primary">Healing UI</span>
+      <span className="text-xl font-bold text-primary">Healing UI</span>
     </a>
   )
 }

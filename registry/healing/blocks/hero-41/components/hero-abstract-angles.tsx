@@ -99,8 +99,8 @@ export function HeroAbstractAngles({
                 id={headingId}
                 className="w-full text-display-lg font-semibold text-brand-primary desktop:text-display-xl"
               >
-                High-performing remote teams.{" "}
-                <br className="hidden desktop:inline" />
+                High-performing remote teams.
+                <br />
                 The future of work.
               </h1>
             </div>

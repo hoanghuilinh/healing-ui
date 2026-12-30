@@ -96,7 +96,7 @@ function BlogPostCard({ post }: { post: BlogPost }) {
     <article className="group/post relative flex w-full flex-col gap-2xl">
       <div
         aria-hidden="true"
-        className="aspect-[3/2] w-full shrink-0 rounded-2xl bg-tertiary outline-1 -outline-offset-1 outline-(--color-alpha-black-10)"
+        className="aspect-[3/2] w-full shrink-0 rounded-2xl bg-tertiary outline-1 -outline-offset-1 outline-(--color-alpha-black-10) outline-solid"
       />
       <div className="flex min-w-0 flex-1 flex-col gap-4xl">
         <div className="flex flex-col gap-md">

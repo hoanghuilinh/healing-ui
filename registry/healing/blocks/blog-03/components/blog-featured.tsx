@@ -143,7 +143,7 @@ const PAGES = 10
 function BlogPostCard({ post }: { post: BlogPost }) {
   return (
     <article className="group/post relative flex w-full flex-col gap-2xl print:break-inside-avoid">
-      <div aria-hidden="true" className="h-[240px] w-full rounded-2xl bg-tertiary outline-1 -outline-offset-1 outline-(--color-alpha-black-10) tablet:aspect-[3/2] tablet:h-auto" />
+      <div aria-hidden="true" className="h-[240px] w-full rounded-2xl bg-tertiary outline-1 -outline-offset-1 outline-solid outline-(--color-alpha-black-10) tablet:aspect-[3/2] tablet:h-auto" />
       <div className="flex flex-col gap-3xl">
         <div className="flex flex-col gap-md">
           <p className="text-sm font-semibold text-brand-secondary">{post.category}</p>
@@ -195,7 +195,7 @@ const FEATURED = {
 
 function FeaturedArticle({ post }: { post: typeof FEATURED }) {
   return (
-    <article className="group/post relative hidden aspect-[1240/734] rounded-2xl bg-overlay outline-1 -outline-offset-1 outline-(--color-alpha-black-10) tablet:block print:break-inside-avoid">
+    <article className="group/post relative hidden aspect-[1240/734] rounded-2xl bg-overlay outline-1 -outline-offset-1 outline-solid outline-(--color-alpha-black-10) tablet:block print:break-inside-avoid">
       {/* Lớp phủ trùm cả thẻ: link kéo dài (after) và viền focus ôm trọn thẻ, không chỉ phần chữ. */}
       <div className="absolute inset-0 flex flex-col justify-end">
         <div data-theme="dark" className="rounded-b-2xl bg-(image:--gradient-overlay-scrim) pt-12xl">

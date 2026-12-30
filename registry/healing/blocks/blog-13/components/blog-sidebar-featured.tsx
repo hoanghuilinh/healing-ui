@@ -190,7 +190,7 @@ function ReadTimeBadge({ post }: { post: BlogPost }) {
 function FeaturedCard({ post }: { post: BlogPost }) {
   return (
     <article className="group/post relative flex w-full gap-5xl">
-      <div aria-hidden="true" className="h-[334px] min-w-0 flex-1 bg-tertiary outline-1 -outline-offset-1 outline-(--color-alpha-black-10)" />
+      <div aria-hidden="true" className="h-[334px] min-w-0 flex-1 bg-tertiary outline-1 -outline-offset-1 outline-solid outline-(--color-alpha-black-10)" />
       <div className="flex w-[280px] shrink-0 flex-col gap-4xl">
         <div className="flex flex-col gap-2xl">
           <ReadTimeBadge post={post} />
@@ -216,7 +216,7 @@ function FeaturedCard({ post }: { post: BlogPost }) {
 function BlogPostCard({ post }: { post: BlogPost }) {
   return (
     <article className="group/post relative flex w-full flex-col gap-2xl">
-      <div aria-hidden="true" className="h-[240px] w-full bg-tertiary outline-1 -outline-offset-1 outline-(--color-alpha-black-10) tablet:aspect-[3/2] tablet:h-auto" />
+      <div aria-hidden="true" className="h-[240px] w-full bg-tertiary outline-1 -outline-offset-1 outline-solid outline-(--color-alpha-black-10) tablet:aspect-[3/2] tablet:h-auto" />
       <div className="flex flex-col gap-3xl">
         <div className="flex flex-col gap-xl">
           <ReadTimeBadge post={post} />
@@ -309,7 +309,7 @@ export function BlogSidebarFeatured({
               </InputGroup>
               <div className="flex flex-col gap-3xl">
                 <p className="text-sm font-semibold text-brand-secondary">Blog categories</p>
-                <TabsList type="pill-gray" size="lg" aria-label="Blog categories" className="data-[orientation=vertical]:w-full">
+                <TabsList type="pill-gray" size="lg" aria-label="Blog categories">
                   <TabsTrigger value={ALL}>View all</TabsTrigger>
                   {categories.map((c) => (
                     <TabsTrigger key={c} value={c}>

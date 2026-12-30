@@ -29,7 +29,7 @@ export function AppHeaderCentered() {
   return (
     <>
       {isMobile ? <VisitorDrawer /> : null}
-      <SidebarMobileBar brand={<BrandLink />} />
+      <SidebarMobileBar />
       <header className="bg-primary max-desktop:hidden">
         <HeaderRow className="grid grid-cols-[1fr_auto_1fr]">
           <BrandLink />

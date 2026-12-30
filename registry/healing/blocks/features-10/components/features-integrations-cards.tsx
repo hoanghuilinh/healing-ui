@@ -1,55 +1,71 @@
 import * as React from "react"
-import ChatBubbleIcon from "@healing-icons/react/outline/chat-bubble"
-import DatabaseIcon from "@healing-icons/react/outline/database"
-import FolderCloudIcon from "@healing-icons/react/outline/folder-cloud"
-import InboxIcon from "@healing-icons/react/outline/inbox"
-import NotebookIcon from "@healing-icons/react/outline/notebook"
-import CheckListIcon from "@healing-icons/react/outline/check-list"
+import ChatBubbleFillIcon from "@healing-icons/react/fill/chat-bubble"
+import DatabaseFillIcon from "@healing-icons/react/fill/database"
+import FolderCloudFillIcon from "@healing-icons/react/fill/folder-cloud"
+import InboxFillIcon from "@healing-icons/react/fill/inbox"
+import NotebookFillIcon from "@healing-icons/react/fill/notebook"
+import CheckListFillIcon from "@healing-icons/react/fill/check-list"
 
+import {
+  AppIcon,
+  type AppIconColor,
+} from "@/registry/healing/blocks/features-07/components/app-icon"
 import { cn } from "@/registry/healing/lib/utils"
 
 // Block features-10 (Figma Features section 1344:104, type integrations-icons-04): chữ đầu căn giữa như features-08
 // (subheading brand), cách 64 (mobile 48) là 6 thẻ nền bg-secondary bo 16, đệm 24, chữ căn giữa (tên, mô tả cách 4).
 // Ô ứng dụng 64 (mobile 52) nằm giữa mép trên thẻ (nhô lên một nửa); thẻ chừa 24 phía trên cho phần nhô.
 // Desktop 3 cột cách 32, hàng cách 64; tablet 2 cột; mobile xếp dọc cách 40.
-// Nội dung mẫu không mang thương hiệu thật: Figma dùng logo công ty hư cấu, code dùng icon và tên chung. Figma chỉ có theme default.
+// Nội dung mẫu không mang thương hiệu thật: Figma dùng logo công ty hư cấu, code dùng icon và tên chung trên ô màu
+// của Figma. Figma chỉ có theme default.
 
-type Integration = { name: string; icon: React.ReactNode; description: string }
+type Integration = {
+  name: string
+  icon: React.ReactNode
+  color: AppIconColor
+  description: string
+}
 
 const INTEGRATIONS: Integration[] = [
   {
     name: "Docs integration",
-    icon: <NotebookIcon />,
+    icon: <NotebookFillIcon />,
+    color: "violet",
     description:
       "Work faster and smarter by integrating directly with your docs, right in the app.",
   },
   {
     name: "Chat integration",
-    icon: <ChatBubbleIcon />,
+    icon: <ChatBubbleFillIcon />,
+    color: "green",
     description:
       "Work faster and smarter by integrating directly with your chat, right in the app.",
   },
   {
     name: "Drive integration",
-    icon: <FolderCloudIcon />,
+    icon: <FolderCloudFillIcon />,
+    color: "purple",
     description:
       "Work faster and smarter by integrating directly with your drive, right in the app.",
   },
   {
     name: "Help desk integration",
-    icon: <InboxIcon />,
+    icon: <InboxFillIcon />,
+    color: "indigo",
     description:
       "Work faster and smarter by integrating directly with your help desk, right in the app.",
   },
   {
     name: "Tracker integration",
-    icon: <CheckListIcon />,
+    icon: <CheckListFillIcon />,
+    color: "blue",
     description:
       "Work faster and smarter by integrating directly with your tracker, right in the app.",
   },
   {
     name: "Storage integration",
-    icon: <DatabaseIcon />,
+    icon: <DatabaseFillIcon />,
+    color: "blue",
     description:
       "Work faster and smarter by integrating directly with your storage, right in the app.",
   },
@@ -96,11 +112,9 @@ export function FeaturesIntegrationsCards({
               <div className="relative flex h-full flex-col gap-xs rounded-2xl bg-secondary px-4xl pt-[42px] pb-4xl text-center forced-edge tablet:pt-[52px] tablet:pb-5xl print:break-inside-avoid">
                 <span
                   aria-hidden="true"
-                  className="absolute top-0 left-1/2 flex size-[52px] -translate-x-1/2 -translate-y-1/2 rounded-md bg-primary p-xxs shadow-xs-skeuomorphic inset-ring inset-ring-(--color-border-primary) tablet:size-16 tablet:rounded-xl tablet:p-xs"
+                  className="absolute top-0 left-1/2 flex size-[52px] -translate-x-1/2 -translate-y-1/2 rounded-md bg-primary items-center justify-center shadow-xs-skeuomorphic inset-ring inset-ring-(--color-border-primary) tablet:size-16 tablet:rounded-xl"
                 >
-                  <span className="flex size-full items-center justify-center text-fg-secondary [&_svg]:size-6 tablet:[&_svg]:size-7">
-                    {item.icon}
-                  </span>
+                  <AppIcon color={item.color}>{item.icon}</AppIcon>
                 </span>
                 <h3 className="text-lg font-semibold text-primary">
                   {item.name}

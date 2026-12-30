@@ -56,7 +56,10 @@ export function HeroSimpleText({
       )}
       {...props}
     >
-      <BackgroundPattern pattern={onBrand ? "grid-dot" : "grid-md"} />
+      <BackgroundPattern
+        pattern={onBrand ? "grid-dot" : "grid-md"}
+        className={onBrand ? "opacity-20" : undefined}
+      />
       <div className="mx-auto flex max-w-[1280px] flex-col gap-8xl px-2xl tablet:px-3xl">
         <div className="flex flex-col gap-5xl desktop:gap-7xl">
           <div className="flex flex-col gap-2xl desktop:max-w-[1024px] desktop:gap-4xl">
@@ -67,14 +70,19 @@ export function HeroSimpleText({
                 onBrand ? "text-primary-on-brand" : "text-primary"
               )}
             >
-              We design digital{" "}
+              We design{" "}
               {onBrand ? (
-                <span className="relative inline-block">
-                  experiences
-                  <Underline />
-                </span>
+                <>
+                  digital{" "}
+                  <span className="relative inline-block">
+                    experiences
+                    <Underline />
+                  </span>
+                </>
               ) : (
-                "experiences"
+                <span className="underline decoration-[0.067em] underline-offset-[0.2em]">
+                  digital experiences
+                </span>
               )}{" "}
               that create more happy in the world
             </h1>

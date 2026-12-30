@@ -118,7 +118,7 @@ export function FaqCards({
               )}
             >
               <Accordion.Header render={<h3 />} className="flex">
-                <Accordion.Trigger className="group/faq-trigger flex flex-1 cursor-pointer items-start gap-md rounded-xs text-start tablet:gap-2xl outline-none focus-visible:shadow-focus-ring">
+                <Accordion.Trigger className="group/faq-trigger flex flex-1 cursor-pointer items-start gap-md rounded-xs text-start outline-none focus-visible:shadow-focus-ring tablet:gap-2xl">
                   <span
                     aria-hidden
                     className={cn(

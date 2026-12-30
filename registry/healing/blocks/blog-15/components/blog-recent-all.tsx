@@ -136,7 +136,7 @@ function BlogPostCard({ post, horizontal }: { post: BlogPost; horizontal?: boole
       <div
         aria-hidden="true"
         className={cn(
-          "h-[240px] w-full shrink-0 rounded-2xl bg-tertiary outline-1 -outline-offset-1 outline-(--color-alpha-black-10) tablet:aspect-[3/2] tablet:h-auto",
+          "h-[240px] w-full shrink-0 rounded-2xl bg-tertiary outline-1 -outline-offset-1 outline-solid outline-(--color-alpha-black-10) tablet:aspect-[3/2] tablet:h-auto",
           horizontal && "desktop:aspect-auto desktop:h-[213px] desktop:w-[min(320px,100%-240px)]"
         )}
       />

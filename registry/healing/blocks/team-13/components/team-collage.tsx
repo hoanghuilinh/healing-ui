@@ -121,12 +121,18 @@ function SocialIcon({ social }: { social: Social }) {
   return <SocialLogo social={social} variant="mono" className="size-5" />
 }
 
-function SocialLinks({ member }: { member: TeamMember }) {
+function SocialLinks({
+  member,
+  className,
+}: {
+  member: TeamMember
+  className?: string
+}) {
   if (!member.socials) return null
   return (
     <ul
       aria-label={`${member.name} social links`}
-      className="flex items-center gap-3xl"
+      className={cn("flex items-center gap-3xl", className)}
     >
       {(Object.keys(member.socials) as Social[]).map((s) => (
         <li key={s} className="flex">
@@ -246,7 +252,10 @@ export function TeamCollage({
                       </span>
                     </p>
                   </div>
-                  <SocialLinks member={m} />
+                  <SocialLinks
+                    member={m}
+                    className={m.large ? undefined : "desktop:hidden"}
+                  />
                 </div>
               </div>
             </li>

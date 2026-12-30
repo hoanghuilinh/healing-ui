@@ -9477,6 +9477,7 @@
       "type": "registry:block",
       "title": "Metrics: with actions",
       "description": "Tiêu đề và hai nút một hàng, 4 số liệu có mô tả bên dưới.",
+      "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -9586,6 +9587,7 @@
       "type": "registry:block",
       "title": "Metrics brand image cards",
       "description": "Section số liệu nền brand: tiêu đề, hai nút, ba thẻ kính sáng đè lên ảnh.",
+      "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -11462,6 +11464,10 @@
         {
           "path": "registry/healing/blocks/features-07/components/features-integrations-split.tsx",
           "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-07/components/app-icon.tsx",
+          "type": "registry:component"
         }
       ]
     },
@@ -11485,6 +11491,10 @@
         },
         {
           "path": "registry/healing/blocks/features-08/components/features-integrations-grid.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-07/components/app-icon.tsx",
           "type": "registry:component"
         }
       ]
@@ -11511,6 +11521,10 @@
         {
           "path": "registry/healing/blocks/features-09/components/features-integrations-list.tsx",
           "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-07/components/app-icon.tsx",
+          "type": "registry:component"
         }
       ]
     },
@@ -11530,6 +11544,10 @@
         },
         {
           "path": "registry/healing/blocks/features-10/components/features-integrations-cards.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/features-07/components/app-icon.tsx",
           "type": "registry:component"
         }
       ]
@@ -11701,6 +11719,10 @@
         },
         {
           "path": "registry/healing/blocks/features-16/components/desktop-dashboard.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-19/components/line-pattern.tsx",
           "type": "registry:component"
         }
       ]
@@ -12768,7 +12790,6 @@
       "type": "registry:block",
       "title": "Testimonial logos",
       "description": "Section trích dẫn căn giữa kèm dải logo khách hàng; mobile xem từng logo bằng nút mũi tên.",
-      "dependencies": ["@healing-icons/react"],
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
@@ -13533,7 +13554,8 @@
         "@healing/field",
         "@healing/file-upload",
         "@healing/input",
-        "@healing/rating"
+        "@healing/rating",
+        "@healing/file-type-icon"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-02",
       "files": [
@@ -13544,6 +13566,10 @@
         },
         {
           "path": "registry/healing/blocks/hero-02/components/hero-split.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-19/components/line-pattern.tsx",
           "type": "registry:component"
         }
       ]
@@ -13564,7 +13590,8 @@
         "@healing/field",
         "@healing/file-upload",
         "@healing/input",
-        "@healing/rating"
+        "@healing/rating",
+        "@healing/file-type-icon"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-03",
       "files": [
@@ -13575,6 +13602,10 @@
         },
         {
           "path": "registry/healing/blocks/hero-02/components/hero-split.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-19/components/line-pattern.tsx",
           "type": "registry:component"
         }
       ]
@@ -13595,7 +13626,8 @@
         "@healing/field",
         "@healing/file-upload",
         "@healing/input",
-        "@healing/rating"
+        "@healing/rating",
+        "@healing/file-type-icon"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-04",
       "files": [
@@ -13606,6 +13638,10 @@
         },
         {
           "path": "registry/healing/blocks/hero-02/components/hero-split.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-19/components/line-pattern.tsx",
           "type": "registry:component"
         }
       ]
@@ -13626,7 +13662,8 @@
         "@healing/field",
         "@healing/file-upload",
         "@healing/input",
-        "@healing/rating"
+        "@healing/rating",
+        "@healing/file-type-icon"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-05",
       "files": [
@@ -13637,6 +13674,10 @@
         },
         {
           "path": "registry/healing/blocks/hero-02/components/hero-split.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-19/components/line-pattern.tsx",
           "type": "registry:component"
         }
       ]
@@ -13657,7 +13698,8 @@
         "@healing/field",
         "@healing/file-upload",
         "@healing/input",
-        "@healing/rating"
+        "@healing/rating",
+        "@healing/file-type-icon"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/hero#hero-06",
       "files": [
@@ -13668,6 +13710,10 @@
         },
         {
           "path": "registry/healing/blocks/hero-02/components/hero-split.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/healing/blocks/hero-19/components/line-pattern.tsx",
           "type": "registry:component"
         }
       ]

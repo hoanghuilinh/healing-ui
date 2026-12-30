@@ -26,7 +26,7 @@ export function AppHeaderSimple() {
   return (
     <>
       {isMobile ? <SidebarSimple /> : null}
-      <SidebarMobileBar brand={<BrandLink />} />
+      <SidebarMobileBar />
       <header className="bg-primary max-desktop:hidden">
         <HeaderRow>
           <BrandLink className="shrink-0" />

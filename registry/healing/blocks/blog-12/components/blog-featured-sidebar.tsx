@@ -145,7 +145,7 @@ const PAGES = 10
 
 function FeaturedArticle({ post }: { post: BlogPost }) {
   return (
-    <article className="group/post relative hidden aspect-[1240/734] bg-overlay outline-1 -outline-offset-1 outline-(--color-alpha-black-10) tablet:block print:break-inside-avoid">
+    <article className="group/post relative hidden aspect-[1240/734] bg-overlay outline-1 -outline-offset-1 outline-solid outline-(--color-alpha-black-10) tablet:block print:break-inside-avoid">
       <div aria-hidden="true" className="absolute top-0 start-0 size-20 bg-(--color-bg-primary-solid)">
         <div className="size-full bg-primary [clip-path:polygon(0_0,100%_0,0_100%)] rtl:-scale-x-100" />
       </div>
@@ -220,7 +220,7 @@ function PostTitle({ post, rounded }: { post: BlogPost; rounded?: boolean }) {
 function FeaturedCard({ post }: { post: BlogPost }) {
   return (
     <article className="group/post relative flex w-full flex-col gap-2xl print:break-inside-avoid">
-      <div aria-hidden="true" className="h-[240px] w-full rounded-2xl bg-tertiary outline-1 -outline-offset-1 outline-(--color-alpha-black-10)" />
+      <div aria-hidden="true" className="h-[240px] w-full rounded-2xl bg-tertiary outline-1 -outline-offset-1 outline-solid outline-(--color-alpha-black-10)" />
       <div className="flex flex-col gap-3xl">
         <div className="flex flex-col gap-md">
           <p className="text-sm font-semibold text-brand-secondary">{post.category}</p>
@@ -236,7 +236,7 @@ function FeaturedCard({ post }: { post: BlogPost }) {
 function BlogPostCard({ post }: { post: BlogPost }) {
   return (
     <article className="group/post relative flex w-full flex-col gap-2xl">
-      <div aria-hidden="true" className="h-[240px] w-full bg-tertiary outline-1 -outline-offset-1 outline-(--color-alpha-black-10) tablet:aspect-[3/2] tablet:h-auto" />
+      <div aria-hidden="true" className="h-[240px] w-full bg-tertiary outline-1 -outline-offset-1 outline-solid outline-(--color-alpha-black-10) tablet:aspect-[3/2] tablet:h-auto" />
       <div className="flex flex-col gap-3xl">
         <div className="flex flex-col gap-xl">
           <p className="inline-flex h-7 w-fit max-w-full items-center gap-md rounded-lg bg-primary py-xs ps-xs pe-xl text-xs font-medium whitespace-nowrap text-secondary shadow-xs inset-ring inset-ring-(--color-border-primary) print:break-inside-avoid">
@@ -326,7 +326,7 @@ export function BlogFeaturedSidebar({
               </InputGroup>
               <div className="flex flex-col gap-3xl">
                 <p className="text-sm font-semibold text-brand-secondary">Blog categories</p>
-                <TabsList type="line" size="lg" aria-label="Blog categories" className="data-[orientation=vertical]:w-full">
+                <TabsList type="line" size="lg" aria-label="Blog categories">
                   <TabsTrigger value={ALL}>View all</TabsTrigger>
                   {categories.map((c) => (
                     <TabsTrigger key={c} value={c}>

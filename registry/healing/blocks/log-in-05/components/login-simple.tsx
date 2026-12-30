@@ -46,7 +46,7 @@ function Logo() {
       className="flex w-fit items-center gap-md rounded-xs outline-none focus-visible:shadow-focus-ring"
     >
       <Logomark />
-      <span className="text-lg font-semibold text-primary">Healing UI</span>
+      <span className="text-xl font-bold text-primary">Healing UI</span>
     </a>
   )
 }
@@ -86,7 +86,9 @@ function LoginIllustration({ className }: { className?: string }) {
         <circle cx="110.6" cy="57.6" r="22.4" fill={`url(#${id}-g2)`} />
       </g>
       <circle cx="77" cy="86" r="24" fill="var(--color-alpha-black-20)" />
-      <RectLoginIcon x="65" y="74" color="var(--color-white)" />
+      <g className="origin-center [transform-box:fill-box] rtl:-scale-x-100">
+        <RectLoginIcon x="65" y="74" color="var(--color-white)" />
+      </g>
       <defs>
         <filter
           id={`${id}-shadow`}
