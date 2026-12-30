@@ -2,9 +2,9 @@
 
 import * as React from "react"
 import ArrowDownIcon from "@healing-icons/react/outline/arrow-down"
-import ArrowRotateAnticlockwiseIcon from "@healing-icons/react/outline/arrow-rotate-anticlockwise"
 import CheckIcon from "@healing-icons/react/outline/check"
 import LayoutTopIcon from "@healing-icons/react/outline/layout-top"
+import UndoIcon from "@healing-icons/react/outline/undo"
 import UsersIcon from "@healing-icons/react/outline/users"
 import XmarkIcon from "@healing-icons/react/outline/xmark"
 
@@ -48,7 +48,7 @@ type Status = "paid" | "refunded" | "failed"
 
 const STATUS: Record<Status, { label: string; color: "success" | "gray" | "error"; icon: React.ReactNode }> = {
   paid: { label: "Paid", color: "success", icon: <CheckIcon /> },
-  refunded: { label: "Refunded", color: "gray", icon: <ArrowRotateAnticlockwiseIcon /> },
+  refunded: { label: "Refunded", color: "gray", icon: <UndoIcon /> },
   failed: { label: "Failed", color: "error", icon: <XmarkIcon /> },
 }
 

@@ -3,6 +3,7 @@
 import * as React from "react"
 import ArrowLeftIcon from "@healing-icons/react/outline/arrow-left"
 import ArrowRightIcon from "@healing-icons/react/outline/arrow-right"
+import ArrowUpRightIcon from "@healing-icons/react/outline/arrow-up-right"
 
 import { COMPANY_LOGOS } from "@/registry/healing/blocks/testimonial-16/components/company-logos-testimonial-16"
 import { smoothScroll } from "@/registry/healing/lib/media-query"
@@ -154,7 +155,7 @@ export function TestimonialCaseStudies({
                     aria-label={`Read case study: ${c.company}`}
                     className="self-start"
                     iconTrailing={
-                      <ArrowRightIcon className="rtl:-scale-x-100" />
+                      <ArrowUpRightIcon className="rtl:-scale-x-100" />
                     }
                   >
                     Read case study

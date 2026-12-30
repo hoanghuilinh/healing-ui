@@ -1,7 +1,7 @@
 "use client"
 
 import CookieIcon from "@healing-icons/react/outline/cookie"
-import Sparkle3Icon from "@healing-icons/react/outline/sparkle-3"
+import Sparkle2Icon from "@healing-icons/react/outline/sparkle-2"
 
 import { PromoBanner } from "@/registry/healing/blocks/promo-banner-01/components/promo-banner"
 import { Button } from "@/registry/healing/ui/button"
@@ -10,7 +10,7 @@ import { Button } from "@/registry/healing/ui/button"
 // chính sau; bấm nút nào cũng đóng khối). Khối hẹp: nút xếp dọc, rộng đầy.
 const NEWS = {
   type: "action",
-  icon: <Sparkle3Icon />,
+  icon: <Sparkle2Icon />,
   title: "We’ve just announced our Series A!",
   description:
     "Be the first to hear about new components, updates, and design resources.",

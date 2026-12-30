@@ -1,6 +1,6 @@
 import * as React from "react"
-import ChatBubbleSmileIcon from "@healing-icons/react/outline/chat-bubble-smile"
 import LocationIcon from "@healing-icons/react/outline/location"
+import MsgSmileIcon from "@healing-icons/react/outline/msg-smile"
 import MsgsIcon from "@healing-icons/react/outline/msgs"
 import PhoneIcon from "@healing-icons/react/outline/phone"
 
@@ -25,7 +25,7 @@ type Card = {
 
 const CARDS: Card[] = [
   {
-    icon: <ChatBubbleSmileIcon />,
+    icon: <MsgSmileIcon />,
     title: "Chat to sales",
     description: "Speak to our friendly team.",
     action: "sales@company.com",

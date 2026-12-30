@@ -61,8 +61,11 @@ export function CtaSplitImage({
                   key={i}
                   className="flex items-center gap-xl text-md text-tertiary tablet:text-lg"
                 >
-                  <span className="flex size-7 shrink-0 items-center justify-center">
-                    <CheckIcon className="size-5 text-fg-brand-primary" />
+                  <span
+                    aria-hidden
+                    className="flex size-7 shrink-0 items-center justify-center rounded-full bg-brand-primary text-(--color-check-icon-fg-brand)"
+                  >
+                    <CheckIcon className="size-4.5" />
                   </span>
                   {item}
                 </li>

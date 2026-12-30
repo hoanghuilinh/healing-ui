@@ -88,7 +88,7 @@ function LinksColumn({
       <h2
         className={cn(
           "text-sm font-semibold",
-          brand ? "text-quaternary-on-brand" : "text-quaternary"
+          brand ? "text-quaternary-on-brand" : "text-primary"
         )}
       >
         {column.title}

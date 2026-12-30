@@ -72,7 +72,9 @@ function QuotePanel() {
           <span className="text-md font-semibold text-primary">
             Pippa Wilkinson
           </span>
-          <span className="text-sm text-tertiary">Head of Design, Layers</span>
+          <span className="text-sm font-medium text-tertiary">
+            Head of Design, Layers
+          </span>
         </span>
       </figcaption>
       <Rating value={5} size="md" showValue={false} label="Rated 5 out of 5" />
@@ -120,8 +122,8 @@ function QuoteOverImage({ image }: { image?: React.ReactNode }) {
               <div className="flex flex-col gap-xl">
                 <p className="text-display-xs font-semibold">{t.name}</p>
                 <p className="flex flex-col gap-xxs pe-[156px]">
-                  <span className="text-lg">{t.role}</span>
-                  <span className="text-md">{t.team}</span>
+                  <span className="text-lg font-semibold">{t.role}</span>
+                  <span className="text-md font-medium">{t.team}</span>
                 </p>
               </div>
             </div>

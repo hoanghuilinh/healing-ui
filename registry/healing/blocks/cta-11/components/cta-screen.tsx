@@ -2,7 +2,7 @@ import * as React from "react"
 
 import { Button } from "@/registry/healing/ui/button"
 
-import CheckIcon from "@healing-icons/react/outline/check"
+import CircleCheckIcon from "@healing-icons/react/outline/circle-check"
 
 import { cn } from "@/registry/healing/lib/utils"
 
@@ -68,9 +68,10 @@ export function CtaScreen({
                   key={item}
                   className="flex items-center gap-xl text-md text-tertiary tablet:text-lg"
                 >
-                  <span className="flex size-7 shrink-0 items-center justify-center">
-                    <CheckIcon className="size-5 text-fg-brand-primary" />
-                  </span>
+                  <CircleCheckIcon
+                    aria-hidden
+                    className="size-7 shrink-0 text-(--color-check-icon-fg-brand)"
+                  />
                   {item}
                 </li>
               ))}

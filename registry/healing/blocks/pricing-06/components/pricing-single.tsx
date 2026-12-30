@@ -142,8 +142,8 @@ export function PricingSingle({
               >
                 {plan.features.map((feature) => (
                   <li key={feature} className="flex items-start gap-xl text-md text-tertiary">
-                    <span aria-hidden className="flex size-6 shrink-0 items-center justify-center rounded-full bg-success-secondary text-fg-success-primary">
-                      <CheckIcon className="size-3" />
+                    <span aria-hidden className="flex size-6 shrink-0 items-center justify-center rounded-full bg-success-secondary text-(--color-check-icon-fg-success)">
+                      <CheckIcon className="size-3.5" />
                     </span>
                     {feature}
                   </li>

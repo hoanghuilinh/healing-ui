@@ -1,8 +1,8 @@
 import * as React from "react"
 import BoltIcon from "@healing-icons/react/outline/bolt"
 import CheckIcon from "@healing-icons/react/outline/check"
-import CrownIcon from "@healing-icons/react/outline/crown"
-import LayersIcon from "@healing-icons/react/outline/layers"
+import Layers2Icon from "@healing-icons/react/outline/layers-2"
+import Layers3Icon from "@healing-icons/react/outline/layers-3"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
@@ -42,7 +42,7 @@ export const PLANS: Plan[] = [
     href: "#basic",
   },
   {
-    icon: <LayersIcon />,
+    icon: <Layers2Icon />,
     name: "Business plan",
     price: "$20/mth",
     note: "Billed annually.",
@@ -56,7 +56,7 @@ export const PLANS: Plan[] = [
     href: "#business",
   },
   {
-    icon: <CrownIcon />,
+    icon: <Layers3Icon />,
     name: "Enterprise plan",
     price: "$40/mth",
     note: "Billed annually.",
@@ -115,9 +115,9 @@ export function PricingIconCards({
               >
                 <span
                   aria-hidden
-                  className="flex size-6 shrink-0 items-center justify-center rounded-full bg-brand-primary text-fg-brand-primary"
+                  className="flex size-6 shrink-0 items-center justify-center rounded-full bg-brand-primary text-(--color-check-icon-fg-brand)"
                 >
-                  <CheckIcon className="size-4" />
+                  <CheckIcon className="size-3.5" />
                 </span>
                 {feature}
               </li>

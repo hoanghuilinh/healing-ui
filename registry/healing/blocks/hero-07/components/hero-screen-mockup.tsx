@@ -205,7 +205,7 @@ function CenterMedia({ type }: { type: HeroScreenMockupType }) {
     case "screen-mockup-03":
       return (
         <div className="flex justify-center">
-          <ScreenPlain className="w-[342px] [--mockup-scale:calc(342/1200)] desktop:w-[768px] desktop:[--mockup-scale:0.64]" />
+          <ScreenPlain className="before:shadow-xl" />
         </div>
       )
     case "screen-mockup-05":
@@ -263,7 +263,10 @@ function SplitMedia({ type }: { type: HeroScreenMockupType }) {
     case "screen-mockup-04":
       return (
         <div className="flex justify-center desktop:block">
-          <ScreenPlain className="w-[342px] [--mockup-scale:calc(342/1200)] desktop:w-[768px] desktop:[--mockup-scale:0.64]" />
+          <ScreenPlain
+            shadow={false}
+            className="desktop:aspect-[784/512] desktop:w-[784px] desktop:[--mockup-scale:calc(784/1200)]"
+          />
         </div>
       )
     default:

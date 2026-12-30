@@ -47,11 +47,14 @@ type SignUpSplitProps = React.ComponentProps<"main"> & {
   variant?: SignUpSplitVariant
   /** Ảnh thật cho split-image; mặc định là ô nền bg-tertiary. */
   image?: React.ReactNode
+  /** Nội dung nửa nền brand của split-carousel; mặc định là BrandCarousel của log-in-14. */
+  carousel?: React.ReactNode
 }
 
 export function SignUpSplit({
   variant = "image",
   image,
+  carousel = <BrandCarousel />,
   className,
   ...props
 }: SignUpSplitProps) {
@@ -121,7 +124,7 @@ export function SignUpSplit({
               href="mailto:help@company.com"
               className="flex items-center gap-md rounded-xs outline-none hover:text-secondary focus-visible:shadow-focus-ring"
             >
-              <EnvelopeIcon aria-hidden className="size-4" />
+              <EnvelopeIcon aria-hidden className="size-4 text-fg-quaternary" />
               help@company.com
             </a>
           </div>
@@ -159,7 +162,7 @@ export function SignUpSplit({
       {variant === "carousel" ? (
         <div className="hidden flex-1 py-2xl pe-2xl desktop:flex">
           <div className="flex flex-1 items-center rounded-[20px] bg-brand-section forced-edge">
-            <BrandCarousel />
+            {carousel}
           </div>
         </div>
       ) : null}

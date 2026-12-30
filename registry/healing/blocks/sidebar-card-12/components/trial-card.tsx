@@ -13,7 +13,7 @@ export function TrialCard() {
       dismissible={false}
       title="Free trial"
       aside={
-        <span className="ms-auto text-tertiary">
+        <span className="ms-auto text-quaternary">
           {TRIAL_DAYS - DAYS_USED} days left
         </span>
       }

@@ -3,7 +3,7 @@
 import * as React from "react"
 import DownloadIcon from "@healing-icons/react/outline/download"
 import PlusIcon from "@healing-icons/react/outline/plus"
-import TrashIcon from "@healing-icons/react/outline/trash"
+import Trash2Icon from "@healing-icons/react/outline/trash-2"
 
 import {
   SelectionAction,
@@ -303,7 +303,7 @@ export function InvoicesTable() {
           Export
         </SelectionAction>
         <SelectionAction
-          icon={<TrashIcon />}
+          icon={<Trash2Icon />}
           onClick={() => {
             deleteInvoices(selected)
             table.clearSelection()

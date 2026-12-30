@@ -1,9 +1,9 @@
 "use client"
 
 import * as React from "react"
-import FlagIcon from "@healing-icons/react/outline/flag"
+import Flag5Icon from "@healing-icons/react/outline/flag-5"
 import KeyIcon from "@healing-icons/react/outline/key"
-import SparkleIcon from "@healing-icons/react/outline/sparkle"
+import Sparkle2Icon from "@healing-icons/react/outline/sparkle-2"
 import UserIcon from "@healing-icons/react/outline/user"
 import UsersPlusIcon from "@healing-icons/react/outline/users-plus"
 
@@ -160,13 +160,13 @@ function SidebarSteps({ onBrand }: { onBrand: boolean }) {
       aria-label="Sign up steps"
     >
       <Step title="Title" description="Description" icon={<UserIcon />} />
-      <Step title="Title" description="Description" icon={<FlagIcon />} />
+      <Step title="Title" description="Description" icon={<Flag5Icon />} />
       <Step
         title="Choose a password"
         description="Choose a secure password"
         icon={<UserIcon />}
       />
-      <Step title="Title" description="Description" icon={<SparkleIcon />} />
+      <Step title="Title" description="Description" icon={<Sparkle2Icon />} />
     </Steps>
   )
 }
@@ -210,7 +210,7 @@ function BottomSteps({
           description="Description"
           icon={<UsersPlusIcon />}
         />
-        <Step title="Title" description="Description" icon={<SparkleIcon />} />
+        <Step title="Title" description="Description" icon={<Sparkle2Icon />} />
       </Steps>
     )
   }

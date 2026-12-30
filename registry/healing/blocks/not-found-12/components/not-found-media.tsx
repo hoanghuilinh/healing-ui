@@ -254,7 +254,7 @@ export function NotFoundMedia({
             <p className="text-md font-semibold text-brand-secondary">
               404 error
             </p>
-            <h1 className="text-display-md font-semibold text-primary tablet:text-display-xl">
+            <h1 className="text-display-lg font-semibold text-primary tablet:text-display-xl">
               {title ?? copy.title}
             </h1>
           </div>

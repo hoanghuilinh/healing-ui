@@ -498,7 +498,7 @@ function CardTwo({ id }: { id: string }) {
       />
       <div className="flex flex-col gap-5xl tablet:gap-4xl desktop:min-w-0 desktop:flex-1">
         <div className="flex items-center justify-end gap-2xl">
-          <span className="hidden text-md text-tertiary tablet:inline">
+          <span className="hidden text-md font-medium text-tertiary tablet:inline">
             Filter by location
           </span>
           <LocationSelect
@@ -572,7 +572,7 @@ function CardFour({ id }: { id: string }) {
           description={PHILOSOPHY}
         />
         <div className="flex items-center gap-2xl">
-          <span className="hidden text-md text-tertiary tablet:inline">
+          <span className="hidden text-md font-medium text-tertiary tablet:inline">
             Location:
           </span>
           <LocationSelect

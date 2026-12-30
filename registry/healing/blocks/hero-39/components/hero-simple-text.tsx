@@ -63,7 +63,7 @@ export function HeroSimpleText({
             <h1
               id={headingId}
               className={cn(
-                "text-display-lg font-semibold desktop:text-display-xl",
+                "text-display-lg font-medium desktop:text-display-xl",
                 onBrand ? "text-primary-on-brand" : "text-primary"
               )}
             >

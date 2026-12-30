@@ -190,7 +190,7 @@ function ReadTimeBadge({ post }: { post: BlogPost }) {
 function FeaturedCard({ post }: { post: BlogPost }) {
   return (
     <article className="group/post relative flex w-full gap-5xl">
-      <div aria-hidden="true" className="h-[334px] min-w-0 flex-1 bg-tertiary inset-ring inset-ring-(--color-border-secondary)" />
+      <div aria-hidden="true" className="h-[334px] min-w-0 flex-1 bg-tertiary outline-1 -outline-offset-1 outline-(--color-alpha-black-10)" />
       <div className="flex w-[280px] shrink-0 flex-col gap-4xl">
         <div className="flex flex-col gap-2xl">
           <ReadTimeBadge post={post} />
@@ -216,7 +216,7 @@ function FeaturedCard({ post }: { post: BlogPost }) {
 function BlogPostCard({ post }: { post: BlogPost }) {
   return (
     <article className="group/post relative flex w-full flex-col gap-2xl">
-      <div aria-hidden="true" className="h-[240px] w-full bg-tertiary inset-ring inset-ring-(--color-border-secondary) tablet:aspect-[3/2] tablet:h-auto" />
+      <div aria-hidden="true" className="h-[240px] w-full bg-tertiary outline-1 -outline-offset-1 outline-(--color-alpha-black-10) tablet:aspect-[3/2] tablet:h-auto" />
       <div className="flex flex-col gap-3xl">
         <div className="flex flex-col gap-xl">
           <ReadTimeBadge post={post} />

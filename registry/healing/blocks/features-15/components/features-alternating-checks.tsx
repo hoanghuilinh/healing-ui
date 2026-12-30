@@ -1,8 +1,8 @@
 import * as React from "react"
-import BoltIcon from "@healing-icons/react/outline/bolt"
-import ChartBarIcon from "@healing-icons/react/outline/chart-bar"
+import BoltSpeedIcon from "@healing-icons/react/outline/bolt-speed"
 import CircleCheckIcon from "@healing-icons/react/outline/circle-check"
-import InboxIcon from "@healing-icons/react/outline/inbox"
+import MsgsIcon from "@healing-icons/react/outline/msgs"
+import SquareChartLineIcon from "@healing-icons/react/outline/square-chart-line"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"
@@ -22,7 +22,7 @@ type Row = {
 
 const ROWS: Row[] = [
   {
-    icon: <InboxIcon />,
+    icon: <MsgsIcon />,
     title: "Share team inboxes",
     description:
       "Whether you have a team of 2 or 200, our shared team inboxes keep everyone on the same page and in the loop.",
@@ -33,7 +33,7 @@ const ROWS: Row[] = [
     ],
   },
   {
-    icon: <BoltIcon />,
+    icon: <BoltSpeedIcon />,
     title: "Deliver instant answers",
     description:
       "An all-in-one customer service platform that helps you balance everything your customers need to be happy.",
@@ -44,7 +44,7 @@ const ROWS: Row[] = [
     ],
   },
   {
-    icon: <ChartBarIcon />,
+    icon: <SquareChartLineIcon />,
     title: "Manage your team with reports",
     description:
       "Measure what matters with Healing UI’s easy-to-use reports. You can filter, export, and drilldown on the data in a couple clicks.",
@@ -115,7 +115,7 @@ export function FeaturesAlternatingChecks({
                   <li key={check} className="flex gap-xl">
                     <CircleCheckIcon
                       aria-hidden="true"
-                      className="size-7 shrink-0 text-fg-brand-primary"
+                      className="size-7 shrink-0 text-(--color-check-icon-fg-brand)"
                     />
                     <span className="pt-xxs text-md text-tertiary tablet:pt-0 tablet:text-lg">
                       {check}

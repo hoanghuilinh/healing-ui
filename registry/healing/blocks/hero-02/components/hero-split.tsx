@@ -141,7 +141,7 @@ function Reviews() {
             showValue={false}
             label="Rated 5 out of 5"
           />
-          <span className="text-md font-semibold text-primary">5.0</span>
+          <span className="text-md font-semibold text-secondary">5.0</span>
         </div>
         <p className="text-md font-medium text-tertiary">from 200+ reviews</p>
       </div>

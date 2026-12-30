@@ -111,7 +111,7 @@ const PAGES = 10
 function BlogPostCard({ post, featured = false }: { post: BlogPost; featured?: boolean }) {
   return (
     <article className="group/post relative flex w-full flex-col gap-2xl print:break-inside-avoid">
-      <div aria-hidden="true" className={cn("h-[240px] w-full rounded-2xl bg-tertiary tablet:h-auto", featured ? "tablet:aspect-[1240/827] desktop:print:max-h-[560px]" : "tablet:aspect-[3/2]")} />
+      <div aria-hidden="true" className={cn("h-[240px] w-full rounded-2xl bg-tertiary outline-1 -outline-offset-1 outline-(--color-alpha-black-10) tablet:h-auto", featured ? "tablet:aspect-[1240/827] desktop:print:max-h-[560px]" : "tablet:aspect-[3/2]")} />
       <div className="flex flex-col gap-4xl">
         <div className="flex flex-col gap-md">
           <p className="text-sm font-semibold text-brand-secondary">

@@ -1,8 +1,8 @@
 import * as React from "react"
 import BoltIcon from "@healing-icons/react/outline/bolt"
-import ChartBarIcon from "@healing-icons/react/outline/chart-bar"
-import ChatBubbleIcon from "@healing-icons/react/outline/chat-bubble"
-import InboxIcon from "@healing-icons/react/outline/inbox"
+import MsgSmileIcon from "@healing-icons/react/outline/msg-smile"
+import MsgsIcon from "@healing-icons/react/outline/msgs"
+import SquareChartLineIcon from "@healing-icons/react/outline/square-chart-line"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"
@@ -27,7 +27,7 @@ type Feature = {
 
 const FEATURES: Feature[] = [
   {
-    icon: <InboxIcon />,
+    icon: <MsgsIcon />,
     title: "Share team inboxes",
     description:
       "Whether you have a team of 2 or 200, our shared team inboxes keep everyone on the same page and in the loop.",
@@ -39,13 +39,13 @@ const FEATURES: Feature[] = [
       "An all-in-one customer service platform that helps you balance everything your customers need to be happy.",
   },
   {
-    icon: <ChartBarIcon />,
+    icon: <SquareChartLineIcon />,
     title: "Manage your team with reports",
     description:
       "Measure what matters with our easy-to-use reports. You can filter, export, and drilldown on the data in a couple clicks.",
   },
   {
-    icon: <ChatBubbleIcon />,
+    icon: <MsgSmileIcon />,
     title: "Connect with customers",
     description:
       "Solve a problem or close a sale in real-time with chat. If no one is available, customers are seamlessly routed to email without confusion.",
@@ -127,8 +127,9 @@ export function FeaturesDevicesGrid({
           </ul>
           <div className="relative -mx-2xl h-[360px] overflow-hidden tablet:-mx-3xl desktop:mx-0 desktop:h-[512px] desktop:flex-1 desktop:overflow-visible print:break-inside-avoid print:contain-size">
             <ScreenPlain
+              size="xl"
               screen={screen}
-              className="absolute start-8xl top-0 hidden w-[1024px] [--mockup-scale:0.8533] desktop:block"
+              className="absolute start-8xl top-0 hidden desktop:block"
             />
             <IphoneMockup className="absolute top-px left-1/2 w-[284px] -translate-x-1/2 desktop:start-0 desktop:top-8xl desktop:w-[314px] desktop:translate-x-0">
               {phoneScreen}

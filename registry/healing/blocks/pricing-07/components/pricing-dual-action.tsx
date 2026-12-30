@@ -165,7 +165,7 @@ export function PricingDualActionCards({
                 >
                   <CircleCheckIcon
                     aria-hidden
-                    className="size-6 shrink-0 text-fg-brand-primary"
+                    className="size-6 shrink-0 text-(--color-check-icon-fg-brand)"
                   />
                   {feature}
                 </li>

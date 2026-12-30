@@ -139,9 +139,9 @@ export function PricingCalloutCards({
               >
                 <span
                   aria-hidden
-                  className="flex size-6 shrink-0 items-center justify-center rounded-full bg-success-secondary text-fg-success-primary"
+                  className="flex size-6 shrink-0 items-center justify-center rounded-full bg-success-secondary text-(--color-check-icon-fg-success)"
                 >
-                  <CheckIcon className="size-3" />
+                  <CheckIcon className="size-3.5" />
                 </span>
                 {feature}
               </li>

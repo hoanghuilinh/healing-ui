@@ -7,9 +7,11 @@ import { MockupDesktopDashboard } from "./desktop-dashboard"
 // Khung màn hình (Figma "Modern screen mockup" 8268:120483): ở cỡ gốc 1216x816 là viền ngoài đệm 4 bo 32 (bg-primary, viền
 // border-secondary-alt, bóng đổ), lớp trong đệm 4 bo 28, khung ảnh 1200x800 bo 24 viền 2 utility-neutral-200. Mọi bản nhỏ hơn
 // trong Figma là bản thu nhỏ đều của cỡ gốc, nên code dựng ở cỡ gốc rồi thu nhỏ bằng transform: đặt bề rộng (w-...) cùng biến
-// --mockup-scale = bề rộng / 1216 cho từng breakpoint. ScreenPlain là "Screen mockup 3:2" (màn hình phẳng bo 10, có bóng), cỡ gốc
-// 1200x800. Chỉ là hình minh hoạ nên aria-hidden
-// và phần hình giữ chiều trái sang phải ở trang viết từ phải sang trái (dir); khung ngoài theo trang để đặt chỗ bằng start, end.
+// --mockup-scale = bề rộng / 1216 cho từng breakpoint.
+// ScreenPlain (Figma "Screen mockup 3:2" 1293:158480) là màn hình phẳng: chỉ nội dung thu nhỏ, còn viền máy (nằm ngoài khung),
+// bo góc và bóng có số riêng cho từng cỡ. Bóng đổ của một lớp hẹp hơn khung, nằm phía sau, nên hai bên chỉ thấy mờ.
+// Chỉ là hình minh hoạ nên aria-hidden và phần hình giữ chiều trái sang phải ở trang viết từ phải sang trái (dir); khung ngoài
+// theo trang để đặt chỗ bằng start, end.
 
 type MockupProps = React.ComponentProps<"div"> & {
   /** Nội dung màn hình ở cỡ 1200x800; mặc định là dashboard mẫu. */
@@ -45,26 +47,48 @@ export function ScreenMockup({
   )
 }
 
+const PLAIN = {
+  sm: "desktop:w-[480px] desktop:rounded-sm desktop:[--mockup-scale:0.4] desktop:before:inset-x-3xl",
+  md: "desktop:w-[640px] desktop:rounded-md desktop:[--mockup-scale:calc(640/1200)] desktop:before:inset-x-4xl",
+  lg: "desktop:w-[768px] desktop:rounded-lg desktop:[--mockup-scale:0.64] desktop:before:inset-x-[28px] desktop:before:shadow-3xl",
+  xl: "desktop:w-[1024px] desktop:rounded-xl desktop:[--mockup-bezel:6px] desktop:[--mockup-scale:calc(1024/1200)] desktop:before:inset-x-md desktop:before:shadow-3xl",
+  "2xl":
+    "desktop:w-[1216px] desktop:rounded-xl desktop:[--mockup-bezel:8px] desktop:[--mockup-scale:calc(1216/1200)] desktop:before:inset-x-md desktop:before:shadow-3xl",
+}
+
+type PlainProps = MockupProps & {
+  /** Cỡ ở màn từ 1024 px: rộng 480, 640, 768, 1024 hoặc 1216. Màn hẹp hơn thì luôn rộng 342. */
+  size?: keyof typeof PLAIN
+  /** Bóng đổ phía sau màn hình. */
+  shadow?: boolean
+}
+
 export function ScreenPlain({
+  size = "lg",
+  shadow = true,
   className,
   screen = <MockupDesktopDashboard />,
   ...props
-}: MockupProps) {
+}: PlainProps) {
   return (
     <div
       aria-hidden="true"
       data-slot="screen-mockup"
       className={cn(
-        "relative aspect-[3/2] w-[1200px] shrink-0 select-none [--mockup-scale:1] print:break-inside-avoid print:contain-size",
+        "relative isolate aspect-[3/2] w-[342px] shrink-0 rounded-xs select-none [--mockup-bezel-color:var(--color-screen-mockup-border)] [--mockup-bezel:4px] [--mockup-scale:calc(342/1200)] before:absolute before:inset-x-2xl before:inset-y-0 before:-z-1 before:shadow-2xl print:break-inside-avoid print:contain-size",
+        PLAIN[size],
+        !shadow && "before:hidden",
         className
       )}
       {...props}
     >
       <div
         dir="ltr"
-        className="absolute top-0 left-0 h-[800px] w-[1200px] origin-[0_0] scale-(--mockup-scale) overflow-hidden rounded-[16px] bg-primary shadow-3xl ring-1 ring-(--color-border-secondary)"
+        className="absolute inset-0 overflow-hidden rounded-[inherit] bg-primary outline-[length:var(--mockup-bezel)] outline-[color:var(--mockup-bezel-color)]"
       >
-        {screen}
+        <div className="absolute top-0 left-0 h-[800px] w-[1200px] origin-[0_0] scale-(--mockup-scale)">
+          {screen}
+        </div>
       </div>
     </div>
   )

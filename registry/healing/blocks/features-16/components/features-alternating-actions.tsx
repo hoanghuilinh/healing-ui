@@ -1,8 +1,8 @@
 import * as React from "react"
-import BoltIcon from "@healing-icons/react/outline/bolt"
-import ChartBarIcon from "@healing-icons/react/outline/chart-bar"
+import BoltSpeedIcon from "@healing-icons/react/outline/bolt-speed"
 import CirclePlayIcon from "@healing-icons/react/outline/circle-play"
-import InboxIcon from "@healing-icons/react/outline/inbox"
+import MsgsIcon from "@healing-icons/react/outline/msgs"
+import SquareChartLineIcon from "@healing-icons/react/outline/square-chart-line"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
@@ -51,19 +51,19 @@ const PATTERN = [
 
 const ROWS: Row[] = [
   {
-    icon: <InboxIcon />,
+    icon: <MsgsIcon />,
     title: "Share team inboxes",
     description:
       "Whether you have a team of 2 or 200, our shared team inboxes keep everyone on the same page and in the loop. Leverage automation to move fast, while always giving customers a human, helpful experience.",
   },
   {
-    icon: <BoltIcon />,
+    icon: <BoltSpeedIcon />,
     title: "Deliver instant answers",
     description:
       "Keep your customers in the loop by embedding help articles right on your website. With our help widget, they never have to leave the page to find an answer.",
   },
   {
-    icon: <ChartBarIcon />,
+    icon: <SquareChartLineIcon />,
     title: "Manage your team with reports",
     description:
       "Measure what matters with Healing UI’s easy-to-use reports. You can filter, export, and drilldown on the data in a couple clicks.",
@@ -156,7 +156,7 @@ export function FeaturesAlternatingActions({
                   PATTERN[i % PATTERN.length]
                 )}
               />
-              <ScreenPlain className="relative w-[342px] [--mockup-scale:0.285] desktop:w-[480px] desktop:[--mockup-scale:0.4]" />
+              <ScreenPlain size="sm" shadow={false} />
             </div>
           </div>
         ))}

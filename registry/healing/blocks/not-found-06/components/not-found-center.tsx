@@ -4,9 +4,9 @@ import * as React from "react"
 import ArrowLeftIcon from "@healing-icons/react/outline/arrow-left"
 import ArrowRightIcon from "@healing-icons/react/outline/arrow-right"
 import BookOpenIcon from "@healing-icons/react/outline/book-open"
-import ChatBubbleIcon from "@healing-icons/react/outline/chat-bubble"
-import CodeIcon from "@healing-icons/react/outline/code"
 import MagnifierIcon from "@healing-icons/react/outline/magnifier"
+import MsgsIcon from "@healing-icons/react/outline/msgs"
+import SquareCodeIcon from "@healing-icons/react/outline/square-code"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { Badge } from "@/registry/healing/ui/badge"
@@ -45,7 +45,7 @@ export type NotFoundResource = {
 
 const RESOURCES: NotFoundResource[] = [
   {
-    icon: <CodeIcon />,
+    icon: <SquareCodeIcon />,
     title: "Documentation",
     description: "Dive in to learn all about our product.",
     href: "#docs",
@@ -57,7 +57,7 @@ const RESOURCES: NotFoundResource[] = [
     href: "#blog",
   },
   {
-    icon: <ChatBubbleIcon />,
+    icon: <MsgsIcon />,
     title: "Chat to us",
     description: "Can’t find what you’re looking for?",
     href: "#support",
@@ -193,7 +193,7 @@ export function NotFoundCenter({
 }: NotFoundCenterProps) {
   const copy = COPY[variant]
   const heading = (
-    <h1 className="text-display-md font-semibold text-primary tablet:text-display-xl">
+    <h1 className="text-display-lg font-semibold text-primary tablet:text-display-xl">
       {title ?? copy.title}
     </h1>
   )

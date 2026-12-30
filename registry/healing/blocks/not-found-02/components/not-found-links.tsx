@@ -34,7 +34,7 @@ export function NotFoundLinks({
             <Badge type="modern" size="lg" color="brand" dot>
               404 error
             </Badge>
-            <h1 className="text-display-md font-semibold text-primary tablet:text-display-xl">Page not found</h1>
+            <h1 className="text-display-lg font-semibold text-primary tablet:text-display-xl">Page not found</h1>
           </div>
           <p className="text-lg text-tertiary tablet:text-xl">Sorry, the page you are looking for doesn’t exist.</p>
         </div>

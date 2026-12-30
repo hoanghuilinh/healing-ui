@@ -36,7 +36,9 @@ function Logomark() {
   )
 }
 
-const SLIDES = [
+type Slide = { title: string; description: string }
+
+const SLIDES: Slide[] = [
   {
     title: "Welcome to your new dashboard",
     description: "Sign in to explore changes we’ve made.",
@@ -66,29 +68,56 @@ const SLIDES = [
 const CHEVRON =
   "inline-flex size-9 shrink-0 items-center justify-center rounded-full text-fg-white outline-none hover:bg-overlay-ghost-hover focus-visible:shadow-focus-ring [&>svg]:size-5"
 
-/** split-carousel: biểu đồ 432 x 300 (thẻ Users over time và vòng Active users), tiêu đề on-brand, mũi tên 36 và 6 chấm (chấm đang chọn dài 16). */
-export function BrandCarousel() {
+/** Hình của split-carousel, 432 x 300: thẻ Users over time và vòng Active users. */
+function UsersMockup() {
+  return (
+    <div
+      aria-hidden
+      className="relative h-[300px] w-[432px] print:break-inside-avoid"
+    >
+      <LineChartCard className="w-[432px] ring-0 desktop:gap-0 desktop:p-3xl desktop:[&>div]:h-[200px] desktop:[&>p]:text-sm" />
+      <div className="absolute start-[280px] top-[108px] size-[192px] rounded-xl bg-(--color-alpha-white-90) p-2xl forced-edge backdrop-blur-md">
+        <ActivityGauge size="sm" className="size-full" />
+      </div>
+    </div>
+  )
+}
+
+/**
+ * Nửa trang nền brand: hình, tiêu đề on-brand, mũi tên 36 và các chấm (chấm đang chọn dài 16). size md (log-in-14): ba khối cách 48, tiêu
+ * đề Text xl. lg (sign-up-12): hình cách chữ 80, tiêu đề Display xs, chữ cách mũi tên 32.
+ */
+export function BrandCarousel({
+  slides = SLIDES,
+  media = <UsersMockup />,
+  size = "md",
+}: {
+  slides?: Slide[]
+  /** Hình trang trí phía trên chữ, dùng chung cho mọi slide. */
+  media?: React.ReactNode
+  size?: "md" | "lg"
+}) {
   const [index, setIndex] = React.useState(0)
-  const count = SLIDES.length
+  const count = slides.length
   const go = (i: number) => setIndex((i + count) % count)
   return (
     <div
       role="region"
       aria-roledescription="carousel"
       aria-label="Product highlights"
-      className="flex w-full flex-col items-center gap-7xl px-3xl"
+      className={cn(
+        "flex w-full flex-col items-center px-3xl",
+        size === "lg" ? "gap-5xl" : "gap-7xl"
+      )}
     >
+      {media}
       <div
-        aria-hidden
-        className="relative h-[300px] w-[432px] print:break-inside-avoid"
+        className={cn(
+          "grid w-full text-center",
+          size === "lg" ? "mt-7xl max-w-[456px]" : "max-w-[400px]"
+        )}
       >
-        <LineChartCard className="w-[432px] shadow-none desktop:gap-0 desktop:p-3xl desktop:[&>div]:h-[196px] desktop:[&>p]:text-sm" />
-        <div className="absolute start-[280px] top-[108px] size-[192px] rounded-xl bg-(--color-alpha-white-90) p-2xl shadow-lg forced-edge backdrop-blur-sm">
-          <ActivityGauge className="size-full" />
-        </div>
-      </div>
-      <div className="grid w-full max-w-[400px] text-center">
-        {SLIDES.map((s, i) => (
+        {slides.map((s, i) => (
           <div
             key={s.title}
             role="group"
@@ -100,10 +129,17 @@ export function BrandCarousel() {
             )}
             inert={i !== index}
           >
-            <p className="text-xl font-semibold text-primary-on-brand">
+            <p
+              className={cn(
+                "font-semibold text-primary-on-brand",
+                size === "lg" ? "text-display-xs" : "text-xl"
+              )}
+            >
               {s.title}
             </p>
-            <p className="text-md text-tertiary-on-brand">{s.description}</p>
+            <p className="text-md font-medium text-tertiary-on-brand">
+              {s.description}
+            </p>
           </div>
         ))}
       </div>
@@ -117,7 +153,7 @@ export function BrandCarousel() {
           <ChevronLeftIcon className="rtl:-scale-x-100" />
         </button>
         <div className="flex items-center gap-2xl">
-          {SLIDES.map((s, i) => (
+          {slides.map((s, i) => (
             <button
               key={s.title}
               type="button"
@@ -162,7 +198,9 @@ export function QuoteMockup() {
             <span className="text-lg font-semibold text-primary">
               Aliah Lane
             </span>
-            <span className="text-md text-tertiary">Founder, Layers.io</span>
+            <span className="text-md font-medium text-tertiary">
+              Founder, Layers.io
+            </span>
           </span>
           <Rating
             value={5}

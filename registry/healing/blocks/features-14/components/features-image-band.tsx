@@ -1,6 +1,6 @@
 import * as React from "react"
 import BoltIcon from "@healing-icons/react/outline/bolt"
-import InboxIcon from "@healing-icons/react/outline/inbox"
+import MsgsIcon from "@healing-icons/react/outline/msgs"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"
@@ -16,7 +16,7 @@ type Feature = { icon: React.ReactNode; title: string; description: string }
 
 const FEATURES: Feature[] = [
   {
-    icon: <InboxIcon />,
+    icon: <MsgsIcon />,
     title: "Share team inboxes",
     description:
       "Whether you have a team of 2 or 200, our shared team inboxes keep everyone on the same page and in the loop.",

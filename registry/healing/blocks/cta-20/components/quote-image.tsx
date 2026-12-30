@@ -122,7 +122,9 @@ export function QuoteImage({
                     <span className="text-lg font-semibold tablet:text-md">
                       {t.role}
                     </span>
-                    <span className="text-md tablet:text-sm">{t.team}</span>
+                    <span className="text-md tablet:text-sm tablet:font-medium">
+                      {t.team}
+                    </span>
                   </p>
                 </div>
               </div>

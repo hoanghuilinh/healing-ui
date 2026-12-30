@@ -3802,7 +3802,7 @@ for (const [name, label, desk, mob, brandMob] of [
 
 for (const [name, label, desk, mob] of [
   ["contact-17", "Our locations", 1058, 1010],
-  ["contact-18", "Visit our stores", 842, 942],
+  ["contact-18", "Visit our stores", 842, 1062],
 ] as const) {
   test(`block ${name}: cao khớp Figma ở desktop, tab cửa hàng theo APG đổi nhãn bản đồ`, async ({
     page,
@@ -3834,7 +3834,7 @@ for (const [name, label, desk, mob] of [
     await expect(tabs.first()).toHaveAttribute("aria-selected", "true")
     await page.setViewportSize({ width: 393, height: 900 })
     await page.reload()
-    // contact-17 mobile cao hơn 4 (Figma khung tiêu đề 34 thay vì 38); contact-18 thấp hơn 120 vì bỏ link trong tab (FB-106).
+    // contact-17 mobile cao hơn 4 (Figma khung tiêu đề 34 thay vì 38).
     expect(Math.round((await sec.boundingBox())!.height)).toBe(mob)
   })
 }

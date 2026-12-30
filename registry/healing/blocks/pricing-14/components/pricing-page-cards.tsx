@@ -136,8 +136,8 @@ function Features({
               className={cn(
                 "size-6 shrink-0",
                 check === "line-success"
-                  ? "text-fg-success-primary"
-                  : "text-fg-brand-primary"
+                  ? "text-(--color-check-icon-fg-success)"
+                  : "text-(--color-check-icon-fg-brand)"
               )}
             />
           )}

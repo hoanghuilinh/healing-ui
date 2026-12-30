@@ -9,7 +9,7 @@ import { Link } from "@/registry/healing/ui/link"
 
 import { LaptopMockup } from "./laptop-mockup"
 import { MockupDashboard } from "./mockup-dashboard"
-import { ScreenMockup } from "./screen-mockup"
+import { ScreenMockup, ScreenPlain } from "./screen-mockup"
 
 // Block features-31 đến 34 (Figma Features section 1344:104, type tabs-mockup-05 đến 08): chữ đầu căn trái như features-12,
 // cách 64 (mobile 48) là khối Tabs. Desktop hai cột cách 64: trái 512 là 3 tab dọc giữa theo chiều dọc, phải 664 là hình;
@@ -75,7 +75,10 @@ function DefaultMedia({ variant }: { variant: Variant }) {
   if (variant === "screen") {
     return (
       <div className="relative -mx-2xl flex h-[276px] justify-center overflow-hidden bg-tertiary py-4xl tablet:-mx-3xl desktop:mx-0 desktop:block desktop:h-[528px] desktop:py-0 print:break-inside-avoid">
-        <ScreenMockup className="w-[342px] [--mockup-scale:0.28125] desktop:absolute desktop:start-[48px] desktop:top-[51px] desktop:w-[640px] desktop:[--mockup-scale:0.5263]" />
+        <ScreenPlain
+          size="md"
+          className="desktop:absolute desktop:start-[48px] desktop:top-[51px]"
+        />
       </div>
     )
   }

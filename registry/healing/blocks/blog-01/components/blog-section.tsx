@@ -12,7 +12,7 @@ import { Button } from "@/registry/healing/ui/button"
 // Semibold màu brand cách tiêu đề 8; tiêu đề Text lg Semibold và mũi tên 20 cách 16; tóm tắt Text md cách 4; tác giả
 // (Avatar label group md: Avatar lg 40, tên Text sm Semibold, ngày Text sm) cách 20. Lưới 3 cột cách 32 (tablet 2 cột), mobile
 // 1 cột cách 48. Cả thẻ bấm được qua link ở tiêu đề (lớp after phủ thẻ), nên trong thẻ chỉ có một điểm dừng Tab.
-// Ảnh là ô nền bg-tertiary (ảnh mẫu của Figma không đưa vào registry); thay bằng <img> khi có ảnh thật.
+// Ảnh là ô nền bg-tertiary (ảnh mẫu của Figma không đưa vào registry); thay bằng <img> khi có ảnh thật, giữ nguyên class: viền mờ 1 px vẽ bằng outline nên vẫn hiện trên ảnh.
 
 type BlogPost = { category: string; title: string; excerpt: string; href: string; author: string; initials: string; date: string; dateTime: string }
 
@@ -52,7 +52,7 @@ const POSTS: BlogPost[] = [
 function BlogPostCard({ post }: { post: BlogPost }) {
   return (
     <article className="group/post relative flex w-full flex-col gap-2xl">
-      <div aria-hidden="true" className="h-[240px] w-full rounded-2xl bg-tertiary tablet:aspect-[3/2] tablet:h-auto" />
+      <div aria-hidden="true" className="h-[240px] w-full rounded-2xl bg-tertiary outline-1 -outline-offset-1 outline-(--color-alpha-black-10) tablet:aspect-[3/2] tablet:h-auto" />
       <div className="flex flex-col gap-3xl">
         <div className="flex flex-col gap-md">
           <p className="text-sm font-semibold text-brand-secondary">{post.category}</p>

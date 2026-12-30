@@ -1,8 +1,8 @@
 import * as React from "react"
 import ArrowRightIcon from "@healing-icons/react/outline/arrow-right"
 import BoltIcon from "@healing-icons/react/outline/bolt"
-import ChartBarIcon from "@healing-icons/react/outline/chart-bar"
-import InboxIcon from "@healing-icons/react/outline/inbox"
+import MsgsIcon from "@healing-icons/react/outline/msgs"
+import SquareChartLineIcon from "@healing-icons/react/outline/square-chart-line"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { Badge } from "@/registry/healing/ui/badge"
@@ -31,7 +31,7 @@ type Feature = {
 
 const FEATURES: Feature[] = [
   {
-    icon: <InboxIcon />,
+    icon: <MsgsIcon />,
     title: "Share team inboxes",
     description:
       "Whether you have a team of 2 or 200, our shared team inboxes keep everyone on the same page and in the loop.",
@@ -43,7 +43,7 @@ const FEATURES: Feature[] = [
       "An all-in-one customer service platform that helps you balance everything your customers need to be happy.",
   },
   {
-    icon: <ChartBarIcon />,
+    icon: <SquareChartLineIcon />,
     title: "Manage your team with reports",
     description:
       "Measure what matters with our easy-to-use reports. You can filter, export, and drilldown on the data in a couple clicks.",
@@ -80,7 +80,7 @@ function DefaultMedia({ variant }: { variant: FeaturesCenterMockupVariant }) {
         <MockupDashboard />
       </IphoneMockup>
       <div className="absolute top-0 left-1/2 hidden h-[558px] w-[1240px] -translate-x-1/2 desktop:block">
-        <ScreenPlain className="absolute start-[285px] top-0 w-[768px] [--mockup-scale:0.64]" />
+        <ScreenPlain className="absolute start-[285px] top-0" />
         <div className="absolute start-[165px] top-8xl h-[497px] w-[244px]">
           <IphoneMockup className="w-[314px] origin-[0_0] scale-[0.7771] desktop:w-[314px] rtl:origin-top-right">
             <MockupDashboard />

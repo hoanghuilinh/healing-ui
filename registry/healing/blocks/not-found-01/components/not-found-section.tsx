@@ -16,7 +16,7 @@ export function NotFoundSection({ homeHref = "/", className, ...props }: React.C
         <div className="flex flex-col gap-2xl tablet:gap-4xl">
           <div className="flex flex-col gap-xl">
             <p className="text-md font-semibold text-brand-secondary">404 error</p>
-            <h1 className="text-display-md font-semibold text-primary tablet:text-display-xl">We can’t find that page</h1>
+            <h1 className="text-display-lg font-semibold text-primary tablet:text-display-xl">We can’t find that page</h1>
           </div>
           <p className="text-lg text-tertiary tablet:text-xl">Sorry, the page you are looking for doesn’t exist or has been moved.</p>
         </div>

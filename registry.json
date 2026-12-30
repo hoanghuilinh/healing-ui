@@ -7245,6 +7245,10 @@
           "target": "app/signup/page.tsx"
         },
         {
+          "path": "registry/healing/blocks/sign-up-12/components/reports-carousel.tsx",
+          "type": "registry:component"
+        },
+        {
           "path": "registry/healing/blocks/sign-up-07/components/signup-split.tsx",
           "type": "registry:component"
         },
@@ -10235,7 +10239,11 @@
       "title": "Contact 18",
       "description": "Section liên hệ theo Figma Contact section (tabs-map-02): cột tab cửa hàng dọc và bản đồ.",
       "dependencies": ["@healing-icons/react"],
-      "registryDependencies": ["@healing/utils", "@healing/tokens"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/link"
+      ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/contact#contact-18",
       "files": [
         {

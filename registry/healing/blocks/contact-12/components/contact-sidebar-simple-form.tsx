@@ -121,7 +121,7 @@ export function ContactSidebarSimpleForm({
       >
         <div className="flex flex-col gap-5xl">
           <div className="flex flex-col gap-2xl">
-            <h2 className="text-display-xs font-semibold text-primary">
+            <h2 className="text-display-md font-semibold text-primary desktop:text-display-xs">
               {sidebarTitle}
             </h2>
             <p className="text-lg text-tertiary">{sidebarDescription}</p>

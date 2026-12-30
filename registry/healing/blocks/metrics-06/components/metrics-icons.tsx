@@ -1,6 +1,7 @@
 import * as React from "react"
 import BoltIcon from "@healing-icons/react/outline/bolt"
 import CircleChartLineIcon from "@healing-icons/react/outline/circle-chart-line"
+import CirclePlayIcon from "@healing-icons/react/outline/circle-play"
 import CloudDownloadIcon from "@healing-icons/react/outline/cloud-download"
 import Sparkle2Icon from "@healing-icons/react/outline/sparkle-2"
 
@@ -64,7 +65,12 @@ export function MetricsIcons({
           <Button size="xl" render={<a href="#get-started" />}>
             Get started
           </Button>
-          <Button size="xl" hierarchy="secondary" render={<a href="#demo" />}>
+          <Button
+            size="xl"
+            hierarchy="secondary"
+            iconLeading={<CirclePlayIcon />}
+            render={<a href="#demo" />}
+          >
             Demo
           </Button>
         </div>

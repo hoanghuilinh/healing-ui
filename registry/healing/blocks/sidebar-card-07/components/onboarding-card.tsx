@@ -36,7 +36,7 @@ export function OnboardingCard() {
         {STEPS.map((step) => (
           <li key={step.title} className="flex gap-sm">
             {step.done ? (
-              <CircleCheckIcon className="size-5 shrink-0 text-fg-brand-primary" />
+              <CircleCheckIcon className="size-5 shrink-0 text-(--color-check-icon-fg-brand)" />
             ) : (
               <CircleDashedIcon className="size-5 shrink-0 text-fg-quaternary" />
             )}

@@ -198,7 +198,7 @@ export function TestimonialMasonry({
                     <blockquote
                       className={cn(
                         "text-md",
-                        brand ? "text-primary-on-brand" : "text-primary"
+                        brand ? "text-tertiary-on-brand" : "text-tertiary"
                       )}
                     >
                       <p>{r.quote}</p>

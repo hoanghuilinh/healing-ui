@@ -303,7 +303,7 @@ function EmailCapture() {
   )
 }
 
-/** Ba dòng check (Figma Check item text lg, màu success): biểu tượng tròn 28 và chữ lg. */
+/** Ba dòng check (Figma Check item text lg, màu success): biểu tượng tròn 32 (mobile 28) và chữ lg. */
 function CheckItems({ className }: { className?: string }) {
   return (
     <ul
@@ -313,11 +313,11 @@ function CheckItems({ className }: { className?: string }) {
         <li key={check} className="flex gap-xl">
           <span
             aria-hidden="true"
-            className="flex size-7 shrink-0 items-center justify-center rounded-full bg-success-secondary text-fg-success-primary"
+            className="flex size-7 shrink-0 items-center justify-center rounded-full bg-success-secondary text-(--color-check-icon-fg-success) desktop:size-8"
           >
-            <CheckIcon className="size-4" />
+            <CheckIcon className="size-4.5" />
           </span>
-          <span className="text-lg text-tertiary">{check}</span>
+          <span className="text-lg text-tertiary desktop:pt-xxs">{check}</span>
         </li>
       ))}
     </ul>

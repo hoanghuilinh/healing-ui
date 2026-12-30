@@ -156,7 +156,7 @@ export function NotFoundSplit({
   const heading = (
     <h1
       className={cn(
-        "text-display-md font-semibold text-primary tablet:text-display-xl",
+        "text-display-lg font-semibold text-primary tablet:text-display-xl",
         variant === "search" && "desktop:max-w-[480px]"
       )}
     >

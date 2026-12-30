@@ -31,7 +31,7 @@ function Media({ type }: { type: HeroAbstractAnglesType }) {
   if (type === "abstract-angles-03") {
     return (
       <div className="flex justify-center desktop:h-[682px]">
-        <ScreenPlain className="w-[342px] [--mockup-scale:calc(342/1200)] desktop:w-[1024px] desktop:[--mockup-scale:calc(1024/1200)]" />
+        <ScreenPlain size="xl" className="before:shadow-xl" />
       </div>
     )
   }

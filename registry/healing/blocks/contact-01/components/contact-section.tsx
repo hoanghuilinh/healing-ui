@@ -1,6 +1,6 @@
 import * as React from "react"
 import EnvelopeIcon from "@healing-icons/react/outline/envelope"
-import MapPinIcon from "@healing-icons/react/outline/map-pin"
+import LocationIcon from "@healing-icons/react/outline/location"
 import PhoneIcon from "@healing-icons/react/outline/phone"
 
 import { cn } from "@/registry/healing/lib/utils"
@@ -18,7 +18,7 @@ type Channel = { icon: React.ReactNode; title: string; description: string; acti
 
 const CHANNELS: Channel[] = [
   { icon: <EnvelopeIcon />, title: "Email", description: "Our friendly team is here to help.", action: "hi@company.com", href: "mailto:hi@company.com" },
-  { icon: <MapPinIcon />, title: "Office", description: "Come say hello at our office HQ.", action: "100 Smith Street, Collingwood", href: "#office" },
+  { icon: <LocationIcon />, title: "Office", description: "Come say hello at our office HQ.", action: "100 Smith Street, Collingwood", href: "#office" },
   { icon: <PhoneIcon />, title: "Phone", description: "Mon-Fri from 8am to 5pm.", action: "+1 (555) 000-0000", href: "tel:+15550000000" },
 ]
 

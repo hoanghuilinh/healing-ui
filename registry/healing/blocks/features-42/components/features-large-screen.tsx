@@ -60,11 +60,8 @@ export function FeaturesLargeScreen({
             />
           </div>
         ) : (
-          <div className="flex h-[228px] justify-center desktop:h-[560px] print:break-inside-avoid">
-            <ScreenPlain
-              {...screenProps}
-              className="w-[342px] [--mockup-scale:0.285] desktop:w-[1216px] desktop:[--mockup-scale:1.01333] [&>div]:shadow-none"
-            />
+          <div className="flex h-[228px] items-start justify-center desktop:h-[560px] print:break-inside-avoid">
+            <ScreenPlain {...screenProps} size="2xl" shadow={false} />
           </div>
         )}
       </div>

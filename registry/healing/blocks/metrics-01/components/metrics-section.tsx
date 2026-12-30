@@ -1,6 +1,6 @@
 import * as React from "react"
 import ArrowRightIcon from "@healing-icons/react/outline/arrow-right"
-import BoltIcon from "@healing-icons/react/outline/bolt"
+import BoltSpeedIcon from "@healing-icons/react/outline/bolt-speed"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { FeaturedIcon } from "@/registry/healing/ui/featured-icon"
@@ -45,7 +45,7 @@ export function MetricsSection({
         <div className="flex max-w-[768px] flex-col gap-2xl tablet:gap-3xl">
           <div className="flex flex-col gap-2xl tablet:gap-4xl">
             <FeaturedIcon size="xl" color={brand ? "brand" : "gray"} type={brand ? "solid" : "modern"}>
-              <BoltIcon />
+              <BoltSpeedIcon />
             </FeaturedIcon>
             <h2 className={cn("text-display-md font-semibold", brand ? "text-primary-on-brand" : "text-primary")}>{title}</h2>
           </div>

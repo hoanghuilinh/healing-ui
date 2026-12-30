@@ -8,7 +8,7 @@ import { Badge } from "@/registry/healing/ui/badge"
 
 import { IphoneMockup } from "./iphone-mockup"
 import { MockupDashboard } from "./mockup-dashboard"
-import { ScreenMockup } from "./screen-mockup"
+import { ScreenPlain } from "./screen-mockup"
 
 // Block features-27 đến 30 (Figma Features section 1344:104, type tabs-mockup-01 đến 04): chữ đầu căn giữa có Badge
 // outline-pill brand lg (mobile md), cách 64 (mobile 48) là khối Tabs: hình ở trên, cách 80 (mobile 48) là 3 tab tính năng.
@@ -94,7 +94,7 @@ function DefaultMedia({ variant }: { variant: Variant }) {
   if (variant === "screen") {
     return (
       <div className="flex h-[228px] justify-center desktop:h-[512px] print:break-inside-avoid">
-        <ScreenMockup className="w-[342px] [--mockup-scale:0.28125] desktop:w-[768px] desktop:[--mockup-scale:0.6316]" />
+        <ScreenPlain />
       </div>
     )
   }

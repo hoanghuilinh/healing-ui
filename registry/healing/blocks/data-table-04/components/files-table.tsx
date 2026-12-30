@@ -4,7 +4,7 @@ import * as React from "react"
 import ArrowUpRightIcon from "@healing-icons/react/outline/arrow-up-right"
 import LinkIcon from "@healing-icons/react/outline/link"
 import PlusIcon from "@healing-icons/react/outline/plus"
-import TrashIcon from "@healing-icons/react/outline/trash"
+import Trash2Icon from "@healing-icons/react/outline/trash-2"
 
 import {
   SelectionAction,
@@ -279,7 +279,7 @@ export function FilesTable() {
               </MenuItem>
               <MenuSeparator />
               <MenuItem tone="danger" onClick={() => deleteFiles([file])}>
-                <TrashIcon aria-hidden />
+                <Trash2Icon aria-hidden />
                 Delete
               </MenuItem>
             </RowMenu>
@@ -318,7 +318,7 @@ export function FilesTable() {
           Copy links
         </SelectionAction>
         <SelectionAction
-          icon={<TrashIcon />}
+          icon={<Trash2Icon />}
           onClick={() => {
             deleteFiles(selected)
             table.clearSelection()

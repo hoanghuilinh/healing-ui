@@ -5,7 +5,7 @@ import ArchiveIcon from "@healing-icons/react/outline/archive"
 import DownloadIcon from "@healing-icons/react/outline/download"
 import FolderIcon from "@healing-icons/react/outline/folder"
 import ShareUpRightIcon from "@healing-icons/react/outline/share-up-right"
-import TrashIcon from "@healing-icons/react/outline/trash"
+import Trash2Icon from "@healing-icons/react/outline/trash-2"
 
 import {
   SelectionAction,
@@ -64,7 +64,7 @@ const ACTIONS = [
   },
   { label: "Move", icon: <FolderIcon />, done: "Moving" },
   { label: "Archive", icon: <ArchiveIcon />, done: "Archived", removes: true },
-  { label: "Delete", icon: <TrashIcon />, done: "Deleted", removes: true },
+  { label: "Delete", icon: <Trash2Icon />, done: "Deleted", removes: true },
 ]
 
 function plural(n: number) {

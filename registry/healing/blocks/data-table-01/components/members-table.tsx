@@ -2,9 +2,9 @@
 
 import * as React from "react"
 import DownloadIcon from "@healing-icons/react/outline/download"
-import PencilIcon from "@healing-icons/react/outline/pencil"
-import TrashIcon from "@healing-icons/react/outline/trash"
-import UserPlusIcon from "@healing-icons/react/outline/user-plus"
+import Pen2Icon from "@healing-icons/react/outline/pen-2"
+import PlusIcon from "@healing-icons/react/outline/plus"
+import Trash2Icon from "@healing-icons/react/outline/trash-2"
 
 import {
   SelectionAction,
@@ -228,7 +228,7 @@ export function MembersTable() {
             </Button>
             <Button
               size="sm"
-              iconLeading={<UserPlusIcon />}
+              iconLeading={<PlusIcon />}
               onClick={(event) => openDialog(event)}
             >
               Invite member
@@ -293,14 +293,14 @@ export function MembersTable() {
             <>
               <ButtonUtility
                 hierarchy="tertiary"
-                icon={<PencilIcon />}
+                icon={<Pen2Icon />}
                 accessibleLabel={`Edit ${member.name}`}
                 tooltip="Edit"
                 onClick={(event) => openDialog(event, member)}
               />
               <ButtonUtility
                 hierarchy="tertiary"
-                icon={<TrashIcon />}
+                icon={<Trash2Icon />}
                 accessibleLabel={`Remove ${member.name}`}
                 tooltip="Remove"
                 onClick={() => removeMembers([member])}
@@ -341,7 +341,7 @@ export function MembersTable() {
           Export
         </SelectionAction>
         <SelectionAction
-          icon={<TrashIcon />}
+          icon={<Trash2Icon />}
           onClick={() => {
             removeMembers(selected)
             table.clearSelection()

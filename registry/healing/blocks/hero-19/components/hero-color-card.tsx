@@ -106,9 +106,13 @@ function Charts({ split }: { split?: boolean }) {
   )
 }
 
-function Plain() {
+/** Màn hình nằm trên thẻ màu brand nên viền máy màu trắng mờ; bản nằm bên phải thẻ (split) không có bóng. */
+function Plain({ split }: { split?: boolean }) {
   return (
-    <ScreenPlain className="w-[342px] [--mockup-scale:calc(342/1200)] desktop:w-[768px] desktop:[--mockup-scale:0.64]" />
+    <ScreenPlain
+      shadow={!split}
+      className="[--mockup-bezel-color:var(--color-alpha-white-50)]"
+    />
   )
 }
 
@@ -211,7 +215,7 @@ export function HeroColorCard({
                   charts ? "top-[66px]" : "top-[64px]"
                 )}
               >
-                {charts ? <Charts split /> : <Plain />}
+                {charts ? <Charts split /> : <Plain split />}
               </div>
             </div>
           ) : null}

@@ -194,7 +194,7 @@ export function FooterAppRow({
             <h2
               className={cn(
                 "text-sm font-semibold",
-                brand ? "text-primary-on-brand" : "text-primary"
+                brand ? "text-primary-on-brand" : "text-brand-secondary"
               )}
             >
               Get the app

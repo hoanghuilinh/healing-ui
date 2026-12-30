@@ -3,9 +3,9 @@
 import * as React from "react"
 import ArrowUpRightIcon from "@healing-icons/react/outline/arrow-up-right"
 import DownloadIcon from "@healing-icons/react/outline/download"
-import PencilIcon from "@healing-icons/react/outline/pencil"
+import Pen2Icon from "@healing-icons/react/outline/pen-2"
 import PlusIcon from "@healing-icons/react/outline/plus"
-import TrashIcon from "@healing-icons/react/outline/trash"
+import Trash2Icon from "@healing-icons/react/outline/trash-2"
 
 import { DataTable } from "@/registry/healing/blocks/data-table-01/components/data-table"
 import { exportCsv } from "@/registry/healing/blocks/data-table-01/components/export-csv"
@@ -234,7 +234,7 @@ export function CompaniesTable() {
               Open
             </MenuItem>
             <MenuItem render={<a href={`#${company.id}-edit`} />}>
-              <PencilIcon aria-hidden />
+              <Pen2Icon aria-hidden />
               Edit
             </MenuItem>
             <MenuSeparator />
@@ -242,7 +242,7 @@ export function CompaniesTable() {
               tone="danger"
               onClick={() => remove([company.id], `${company.name} deleted`)}
             >
-              <TrashIcon aria-hidden />
+              <Trash2Icon aria-hidden />
               Delete
             </MenuItem>
           </RowMenu>

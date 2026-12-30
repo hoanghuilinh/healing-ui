@@ -1,35 +1,40 @@
 "use client"
 
 import * as React from "react"
+import ArrowRightIcon from "@healing-icons/react/outline/arrow-right"
 import MapPinIcon from "@healing-icons/react/outline/map-pin"
 
 import { cn } from "@/registry/healing/lib/utils"
+import { Link } from "@/registry/healing/ui/link"
 
 // Block contact-18 (Figma Contact section 1438:267698, type tabs-map-02): phần đầu căn trái, cột tab cửa hàng dọc và bản đồ.
 // Đệm trên dưới 96 (mobile 64), hai khối cách 64 (mobile 48), khung 1280 lề 20 (mobile 16). Desktop: cột tab rộng 320 cách bản đồ 64,
 // bản đồ cao 456; mobile tab trên, bản đồ cao 240 dưới. Tab (Feature tab horizontal): viền trái 4 (đang chọn border-brand, còn lại
 // border-tertiary), đệm 16 trên dưới, 24 bên trái; tên Text lg Semibold, địa chỉ Text md hai dòng cách 4.
-// Figma: cột tab co còn 133 nên chữ chồng lên nhau, và mỗi tab có link "View store" lồng trong tab; code giữ cột 320,
-// bỏ link trong tab (phần tử tương tác không được nằm trong tab). Tab theo mẫu APG; bản đồ là tabpanel đổi nhãn theo cửa hàng.
+// Dưới mỗi cửa hàng là Link md "View store" cách chữ 16. Link không được nằm trong tab nên tablist dùng display: contents trong một
+// grid, Link ở ngoài tablist và grid xếp ngay dưới tab của nó. Tab theo mẫu APG; bản đồ là tabpanel đổi nhãn theo cửa hàng.
 // Bản đồ: ô role="img" có nhãn. Figma chỉ có theme default.
 
-type Store = { city: string; street: string; locality: string }
+type Store = { city: string; street: string; locality: string; href?: string }
 
 const STORES: Store[] = [
   {
     city: "Melbourne",
     street: "100 Flinders Street",
     locality: "Melbourne VIC 3000 AU",
+    href: "#melbourne",
   },
   {
     city: "Sydney",
     street: "100 George Street",
     locality: "Sydney NSW 2000 AU",
+    href: "#sydney",
   },
   {
     city: "Byron Bay",
     street: "100 Jonson Street",
     locality: "Byron Bay NSW 2481 AU",
+    href: "#byron-bay",
   },
 ]
 
@@ -92,41 +97,60 @@ export function ContactStoreList({
           <p className="text-lg text-tertiary tablet:text-xl">{description}</p>
         </div>
         <div className="flex flex-col gap-7xl desktop:flex-row desktop:gap-8xl">
-          <div
-            role="tablist"
-            aria-label="Stores"
-            aria-orientation="vertical"
-            onKeyDown={onKeyDown}
-            className="flex flex-col desktop:w-[320px] desktop:shrink-0"
-          >
+          <div className="grid content-start desktop:w-[320px] desktop:shrink-0">
+            <div
+              role="tablist"
+              aria-label="Stores"
+              aria-orientation="vertical"
+              onKeyDown={onKeyDown}
+              className="contents"
+            >
+              {stores.map((s, i) => (
+                <button
+                  key={s.city}
+                  ref={(el) => {
+                    refs.current[i] = el
+                  }}
+                  type="button"
+                  role="tab"
+                  id={`${id}-tab-${i}`}
+                  aria-selected={i === active}
+                  aria-controls={`${id}-panel`}
+                  tabIndex={i === active ? 0 : -1}
+                  onClick={() => setActive(i)}
+                  style={{ gridRow: i * 2 + 1 }}
+                  className={cn(
+                    "flex cursor-pointer flex-col gap-xs border-s-4 ps-4xl pt-2xl text-start transition-colors outline-none focus-visible:shadow-focus-ring",
+                    i === active ? "border-brand" : "border-tertiary"
+                  )}
+                >
+                  <span className="text-lg font-semibold text-primary">
+                    {s.city}
+                  </span>
+                  <span className="text-md text-tertiary">
+                    <span className="block">{s.street}</span>
+                    <span className="block">{s.locality}</span>
+                  </span>
+                </button>
+              ))}
+            </div>
             {stores.map((s, i) => (
-              <button
+              <div
                 key={s.city}
-                ref={(el) => {
-                  refs.current[i] = el
-                }}
-                type="button"
-                role="tab"
-                id={`${id}-tab-${i}`}
-                aria-selected={i === active}
-                aria-controls={`${id}-panel`}
-                tabIndex={i === active ? 0 : -1}
-                onClick={() => setActive(i)}
+                style={{ gridRow: i * 2 + 2 }}
                 className={cn(
-                  "flex cursor-pointer flex-col gap-xs border-s-4 py-2xl ps-4xl text-start transition-colors outline-none focus-visible:shadow-focus-ring",
-                  i === active
-                    ? "border-brand"
-                    : "border-tertiary hover:border-primary"
+                  "border-s-4 py-2xl ps-4xl transition-colors",
+                  i === active ? "border-brand" : "border-tertiary"
                 )}
               >
-                <span className="text-lg font-semibold text-primary">
-                  {s.city}
-                </span>
-                <span className="text-md text-tertiary">
-                  <span className="block">{s.street}</span>
-                  <span className="block">{s.locality}</span>
-                </span>
-              </button>
+                <Link
+                  href={s.href ?? "#"}
+                  size="md"
+                  iconTrailing={<ArrowRightIcon className="rtl:-scale-x-100" />}
+                >
+                  View store<span className="sr-only"> in {s.city}</span>
+                </Link>
+              </div>
             ))}
           </div>
           <div

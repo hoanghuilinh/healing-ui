@@ -3,6 +3,7 @@
 import * as React from "react"
 import ArrowLeftIcon from "@healing-icons/react/outline/arrow-left"
 import ArrowRightIcon from "@healing-icons/react/outline/arrow-right"
+import ArrowUpRightIcon from "@healing-icons/react/outline/arrow-up-right"
 
 import { smoothScroll } from "@/registry/healing/lib/media-query"
 import { isRtl } from "@/registry/healing/lib/rtl"
@@ -13,7 +14,7 @@ import { SocialLogo } from "@/registry/healing/ui/social-button"
 // Block team-12 (Figma Team section 1497:249247, type image-glass-04): đầu trang chữ trái (tiêu đề Display md, mobile Display sm, mô tả Text xl,
 // mobile lg; không dòng phụ), bên phải hai nút xl "Read our principles", "We’re hiring!". Cách 64 (mobile 48) là dải thẻ cuộn ngang 384x512
 // (mobile 280x373) cách 32 (mobile 24), bắt đầu thẳng lề nội dung, tràn mép phải; dưới dải cách 32 hai nút mũi tên tròn 56 cách 32 (mobile 48
-// cách 16) cuộn một thẻ. Figma ẩn mũi tên chéo cạnh tên ở type này nên tên là liên kết không có icon. Thẻ focus được bằng Tab.
+// cách 16) cuộn một thẻ. Thẻ focus được bằng Tab.
 // Thẻ thành viên (Figma Team member image-glass-full-width): ảnh nền (ô bg-primary-solid, thay bằng ảnh thật), khung tên ở đáy: lớp chuyển tối,
 // đệm trên 96 (mobile 64), sát mép; thẻ nền đen 60% viền trong trắng 30% mờ nền 24, không bo, đệm 20, đáy 24, cách 16:
 // tên Text xl Semibold là liên kết có mũi tên chéo (Figma Heading and icon), chức danh Text md Semibold, giới thiệu Text md (mobile Text sm)
@@ -221,6 +222,10 @@ export function TeamGlassCarousel({
                         className="flex items-start justify-between gap-2xl rounded-xs outline-none focus-visible:shadow-focus-ring-inverse"
                       >
                         {m.name}
+                        <ArrowUpRightIcon
+                          aria-hidden="true"
+                          className="mt-xs size-6 shrink-0 tablet:mt-sm rtl:-scale-x-100"
+                        />
                       </a>
                     </h3>
                     <p className="flex flex-col gap-xxs">

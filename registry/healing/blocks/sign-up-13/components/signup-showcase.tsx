@@ -59,7 +59,7 @@ function Footer() {
         href="mailto:help@company.com"
         className="flex items-center gap-md rounded-xs outline-none hover:text-secondary focus-visible:shadow-focus-ring"
       >
-        <EnvelopeIcon aria-hidden className="size-4" />
+        <EnvelopeIcon aria-hidden className="size-4 text-fg-quaternary" />
         help@company.com
       </a>
     </div>
@@ -273,7 +273,7 @@ function QuoteCarousel() {
                 <span className="text-md font-semibold text-primary">
                   {q.name}
                 </span>
-                <span className="text-sm text-tertiary">{q.role}</span>
+                <span className="text-sm font-medium text-tertiary">{q.role}</span>
               </span>
             </figcaption>
           </figure>
@@ -380,7 +380,7 @@ export function SignUpShowcase({
               <p className="text-display-2xl font-semibold text-primary-on-brand">
                 Start turning your ideas into reality.
               </p>
-              <p className="text-xl text-tertiary-on-brand">
+              <p className="text-xl font-medium text-tertiary-on-brand">
                 Create a free account and get full access to all features for
                 30-days. No credit card needed. Trusted by over 4,000
                 professionals.
@@ -444,7 +444,7 @@ export function SignUpShowcase({
             <p className="text-display-xl font-semibold text-white">
               Start turning your ideas into reality.
             </p>
-            <p className="text-lg text-white">
+            <p className="text-lg font-medium text-white">
               Create a free account and get full access to all features for
               30-days. No credit card needed. Get started in 2 minutes.
             </p>

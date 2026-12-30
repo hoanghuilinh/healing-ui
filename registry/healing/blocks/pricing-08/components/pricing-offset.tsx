@@ -1,7 +1,7 @@
 import * as React from "react"
 import BoltIcon from "@healing-icons/react/outline/bolt"
 import CircleCheckIcon from "@healing-icons/react/outline/circle-check"
-import LayersIcon from "@healing-icons/react/outline/layers"
+import Layers2Icon from "@healing-icons/react/outline/layers-2"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { Button } from "@/registry/healing/ui/button"
@@ -38,7 +38,7 @@ const PLANS: Plan[] = [
     href: "#basic",
   },
   {
-    icon: <LayersIcon />,
+    icon: <Layers2Icon />,
     name: "Business plan",
     price: "$20/mth",
     note: "Billed annually.",
@@ -98,7 +98,7 @@ export function PricingOffsetCards({
               >
                 <CircleCheckIcon
                   aria-hidden
-                  className="size-6 shrink-0 text-fg-brand-primary"
+                  className="size-6 shrink-0 text-(--color-check-icon-fg-brand)"
                 />
                 {feature}
               </li>
