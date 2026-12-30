@@ -1885,7 +1885,10 @@ test("block blog-04: số đo Figma, thanh bên Tabs dọc lọc chủ đề, t�
   await page.setViewportSize({ width: 393, height: 852 })
   await page.goto("/view/blog-04")
   expect(await phoneHeight(root, root.getByRole("article"), 6, 8)).toBe(3546)
-  expect(Math.round((await tabs.boundingBox())!.width)).toBe(361)
+  // Khung điện thoại của Figma cũng để danh sách rộng bằng nhãn dài nhất.
+  expect(Math.round((await tabs.boundingBox())!.width)).toBe(
+    Math.round(tb.width)
+  )
 })
 
 test("block blog-05: số đo Figma, lưới đè nền xám, Badge group tĩnh, mobile đủ bài", async ({
