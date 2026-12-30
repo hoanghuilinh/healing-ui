@@ -71,4 +71,6 @@ HARD=closing pnpm test:a11y tests/button.spec.ts
 | `slow` | Trang chạy chậm đi bốn lần (chỉ Chrome) |
 | `late` | Mỗi thao tác xong nghỉ thêm 0,7 giây: chữ "Đã chép", toast, đồng hồ đếm vài giây có thể đã qua trước lúc ca thử tới xem |
 
+Trang tự đổi sau một lúc (dữ liệu tới trễ, dòng tự mất, cột đang trôi) thì mở trang qua `holdClock` của `tests/page-clock.ts`: giờ của trang đứng yên, chỉ trôi khi ca thử gọi `page.clock.runFor(ms)`. Phần đang khép thì giữ lại ở lúc đó cho tới khi thao tác xong, xem ca "phần nổi đang khép mà đi ngay sang nút khác" trong `tests/form-library.spec.ts`.
+
 Cả bộ ca thử, trên trình duyệt nào, lặp mấy lần: workflow [Chạy tay](https://github.com/hoanghuilinh/healing-ui/actions/workflows/pages.yml).
