@@ -91,7 +91,9 @@ export default function ChangelogPage() {
           <li>
             Ô nhập cỡ sm dùng icon 16 px, trước là 20:{" "}
             <A href="/docs/components/input-group#size">Input group</A>,
-            Password input, Date input.
+            Password input, Date input. Icon trong ô và trong menu của{" "}
+            <A href="/docs/components/select#sizes">Select</A>, Combobox cỡ xs,
+            sm cũng vậy.
           </li>
           <li>
             Badge, Kbd, Checkbox, nút đặt trong Tabs, Menu, Accordion, Input

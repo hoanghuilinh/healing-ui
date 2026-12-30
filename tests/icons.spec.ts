@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test"
+import { expect, test, type Locator, type Page } from "@playwright/test"
 
 import { token } from "./colors"
 import { ready } from "./hydrated"
@@ -259,6 +259,12 @@ const SIZES: [url: string, host: string, icon: string, sizes: Sizes][] = [
     { xs: 16, sm: 16, md: 16, lg: 20 },
   ],
   [
+    "/review/select",
+    `#leading ${slot("select-trigger")}`,
+    "[data-icon=user]",
+    FIELD,
+  ],
+  [
     "/review/inline-select",
     slot("select-trigger"),
     "[data-icon=plus]",
@@ -295,6 +301,77 @@ for (const url of new Set(SIZES.map(([at]) => at)))
             ]),
           `${host} ${icon}, size ${size}`
         ).toEqual([`${width}px`])
+  })
+
+// Không trang nào bày Select, Combobox có icon ở đủ mọi size: đặt một icon chưa có cỡ vào ô và vào dòng menu rồi đo.
+for (const name of ["select", "combobox"])
+  test(`${name}: icon trong ô và trong menu 16 px ở xs, sm, 20 px ở md, lg`, async ({
+    page,
+  }) => {
+    await page.goto(`/docs/components/${name}`)
+    await ready(page)
+    const value = name === "select" ? "select-value" : "combobox-trigger-value"
+    const width = (place: Locator) =>
+      place.evaluate((el) => {
+        el.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 18 18"></svg>')
+        const icon = el.lastElementChild!
+        const size = getComputedStyle(icon).width
+        icon.remove()
+        return size
+      })
+    for (const [size, px] of Object.entries(FIELD)) {
+      const box = page
+        .locator("section[aria-labelledby=sizes]")
+        .locator(`${slot(`${name}-trigger`)}[data-size=${size}]`)
+      expect(await width(box.locator(slot(value))), `ô ${size}`).toBe(`${px}px`)
+      await box.click()
+      const menu = page.locator(`${slot(`${name}-content`)}[data-size=${size}]`)
+      await settled(menu)
+      expect(
+        await width(menu.locator(slot(`${name}-item`)).first()),
+        `dòng menu ${size}`
+      ).toBe(`${px}px`)
+      await page.keyboard.press("Escape")
+      await expect(menu).toBeHidden()
+    }
+  })
+
+// .Dot của Figma: chấm 8 px nằm trong khung 10 px, nhờ vậy chữ đứng cách chấm thêm 1 px. Component cha tự thêm khung.
+for (const [url, host, opener] of [
+  ["/docs/components/select", slot("select-value")],
+  ["/docs/components/select", slot("select-item"), slot("select-trigger")],
+  ["/docs/components/combobox", slot("combobox-trigger-value")],
+  [
+    "/docs/components/combobox",
+    slot("combobox-item"),
+    slot("combobox-trigger"),
+  ],
+  ["/docs/components/button-group", slot("button-group-item-content")],
+  ["/docs/components/tag", `${slot("tag")} > :has(> ${slot("dot")})`],
+] as [string, string, string?][])
+  test(`chấm trước chữ có khung 1 px mỗi bên: ${host} (${url})`, async ({
+    page,
+  }) => {
+    await page.goto(url)
+    await ready(page)
+    if (opener) {
+      await page.locator(`main ${opener}`).first().click()
+      await settled(page.locator("[role=listbox]").first())
+    }
+    const width = await page
+      .locator(host)
+      .first()
+      .evaluate((el) => {
+        el.insertAdjacentHTML(
+          "beforeend",
+          '<span data-slot="dot" class="inline-flex shrink-0 before:block before:size-2"></span>'
+        )
+        const dot = el.lastElementChild!
+        const { width } = dot.getBoundingClientRect()
+        dot.remove()
+        return width
+      })
+    expect(width).toBe(10)
   })
 
 test("mũi tên giữa hai phím bấm lần lượt: 16 px, không lật ở trang viết từ phải sang trái", async ({

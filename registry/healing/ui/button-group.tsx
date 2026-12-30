@@ -125,7 +125,7 @@ function ButtonGroupItem({ className, pressed, iconOnly, children, ...props }: B
     >
       <span
         data-slot="button-group-item-content"
-        className="inline-flex min-w-0 items-center gap-sm has-data-[slot=dot]:gap-md"
+        className="inline-flex min-w-0 items-center gap-sm has-data-[slot=dot]:gap-md *:data-[slot=dot]:p-px"
       >
         <InlineText className={ONE_LINE} onPointerEnter={titleWhenCut}>{children}</InlineText>
       </span>

@@ -89,3 +89,7 @@ Khung nổi đang mở thì không in: class `print:hidden` đặt ở phần đ
 - Form nhận giá trị một lần. Trước đây trong Field có `name`, ô chữ cũng mang tên đó nên form nhận thêm nhãn đang hiện.
 - `ref`, `onBlur` đặt ở `ComboboxInput`, `ComboboxChipsInput` hoặc `ComboboxTrigger`, tuỳ phần nào người dùng bấm vào. Chưa chọn là `null`; `""` bị coi là đã chọn.
 - Quy tắc chung cho mọi ô nhập: `docs/ui-rules.md` mục B30.
+
+## Cỡ icon (30/12/2026, Claude tự duyệt theo A13)
+
+- Icon trong ô bấm (`ComboboxTrigger`) và icon trong dòng danh sách 16 px ở xs, sm, 20 px ở md, lg, như Select. Trước đây 20 px ở mọi cỡ. Bảng chung: ui-rules B31.

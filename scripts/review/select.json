@@ -105,12 +105,36 @@
   },
   {
    "id": "leading",
-   "label": "Icon, chấm trước giá trị (md)",
-   "note": "type icon-leading (icon 20), dot-leading (Dot md 10), cách chữ 8.",
+   "label": "Icon trước giá trị (xs, sm, md, lg), chấm (xs, md)",
+   "note": "Ô xs, sm: icon 16, chấm 8. Ô md, lg: icon 20, chấm 10. Icon fg-quaternary, cách chữ 8.",
    "variants": [
+    {
+     "size": "xs",
+     "type": "icon-leading",
+     "invalid": "false",
+     "state": "filled"
+    },
+    {
+     "size": "sm",
+     "type": "icon-leading",
+     "invalid": "false",
+     "state": "filled"
+    },
     {
      "size": "md",
      "type": "icon-leading",
+     "invalid": "false",
+     "state": "filled"
+    },
+    {
+     "size": "lg",
+     "type": "icon-leading",
+     "invalid": "false",
+     "state": "filled"
+    },
+    {
+     "size": "xs",
+     "type": "dot-leading",
      "invalid": "false",
      "state": "filled"
     },

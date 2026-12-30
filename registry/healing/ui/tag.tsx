@@ -106,7 +106,7 @@ function Tag({
         </span>
       ) : null}
       {dot != null ? (
-        <span aria-hidden className="flex shrink-0">
+        <span aria-hidden className="flex shrink-0 *:data-[slot=dot]:p-px">
           {dot}
         </span>
       ) : null}

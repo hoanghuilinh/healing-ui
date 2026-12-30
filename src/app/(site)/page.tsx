@@ -162,7 +162,8 @@ export default function HomePage() {
         aria-labelledby="hero"
         className="flex flex-col items-center gap-4xl"
       >
-        <div className="flex flex-col items-center gap-xl text-center">
+        {/* w-full: tên tin dài hơn màn hình thì kết thúc bằng "…", không đẩy cả cột ra ngoài. */}
+        <div className="flex w-full flex-col items-center gap-xl text-center">
           <BadgeGroup href="/docs/changelog" label="Mới" color="brand">
             {news.title}
           </BadgeGroup>

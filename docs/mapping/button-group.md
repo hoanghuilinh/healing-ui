@@ -20,7 +20,7 @@
 | icon (nhóm) | (không) | (ghép con) | false, leading, only, stepper là cách đặt con trong mục. |
 | Button group item | `Button` variant outline | `ButtonGroupItem` | Mục riêng: không viền, bóng, bo riêng như Figma. |
 | iconPosition only | `size="icon"` | `iconOnly` | Bắt buộc aria-label. |
-| iconPosition dot | (không) | `<Dot />` làm con | Khoảng cách tự lên 8. |
+| iconPosition dot | (không) | `<Dot size="md" />` làm con | Khoảng cách tự lên 8; chấm 8 px nằm trong khung 10 px như Figma, Button group tự thêm khung. |
 | current | (không) | `pressed` | aria-pressed; chỉ cho công cụ bật tắt. |
 | state | (CSS) | (CSS) | hover, focus-visible, disabled. |
 | mục chữ của stepper | `ButtonGroupText` | `ButtonGroupText` | |

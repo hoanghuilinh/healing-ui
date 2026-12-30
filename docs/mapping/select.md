@@ -112,3 +112,4 @@ Khung nổi đang mở thì không in: class `print:hidden` đặt ở phần đ
 Đọc lại Figma kèm các ô icon đang ẩn, sửa code cho khớp. Bảng chung: ui-rules B31.
 
 - Inline select: icon đầu cũng đậm lên `fg-quaternary_hover` khi trỏ vào, như mũi tên. Compact select chưa chọn gì: như vậy.
+- Cỡ: icon trước giá trị và icon trong dòng menu 16 px ở xs, sm, 20 px ở md, lg (Figma `type=icon-leading` và `.Select menu item`). Trước đây 20 px ở mọi cỡ, không ai thấy vì trang duyệt chỉ có icon ở md; nay hàng `leading` có đủ bốn cỡ. Chấm trước giá trị: `Dot size="sm"` ở xs, sm, `md` ở md, lg, do nơi dùng chọn; Select tự thêm khung 1 px mỗi bên (khung 8, 10 như `.Dot`), nên chữ đứng đúng chỗ của Figma.

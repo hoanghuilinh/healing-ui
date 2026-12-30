@@ -486,14 +486,14 @@ Cỡ icon theo size, đọc từ Figma. Ô nhập nhỏ hơn nút một bậc: c
 | Toggle, Toggle group | xs | sm, md, lg | |
 | Link | xs | sm, md | |
 | Input group, Password, Date input, Combobox, Time picker | xs, sm | md, lg | icon lỗi, trợ giúp luôn 16 |
-| Select | icon: xs, sm; mũi tên: xs, sm, md | icon: md, lg; mũi tên: lg | mũi tên của Select nằm trong Input group: xs, sm 12 |
+| Select; ô bấm và dòng danh sách của Combobox | icon trong ô, icon trong dòng menu: xs, sm; mũi tên: xs, sm, md | icon: md, lg; mũi tên: lg | mũi tên của Select nằm trong Input group: xs, sm 12 |
 | Inline select | sm | md | |
 | Number input | xs | sm, md, lg | mũi tên chồng dọc: 12, lg 14 |
 | Chip, Dropdown chip, Suggestion chip | 3xs, xs, sm | md | nút xoá: 12, md 16 |
 | Segmented control | xs, sm | md, lg | |
 | Tabs | sm, md | lg | |
 
-`tests/icons.spec.ts` đo bảng này trên trang có đủ mọi size. Trang duyệt của một component phải có hàng cho từng size: thiếu một size là lệch không ai thấy (Input group `sm` sai từ 14/12 tới 30/12/2026 vì vậy).
+`tests/icons.spec.ts` đo bảng này trên trang có đủ mọi size. Trang duyệt của một component phải có hàng cho từng size, và cho từng kiểu có icon ở mỗi size: thiếu một size là lệch không ai thấy (Input group `sm` sai từ 14/12 tới 30/12/2026 vì vậy; icon trước giá trị của Select chỉ được bày ở md nên xs, sm sai mà phép so mọi trang cũng không thấy).
 
 - **Luật của component chỉ áp cho icon của chính nó.** Viết `[&_svg]:size-5` ở nơi nhận nội dung tuỳ ý (tab, mục menu, ô nhập, nút) thì icon của Badge, Kbd, Checkbox nằm bên trong cũng bị phóng to, đổi màu. Cách viết:
   - cỡ: `[&_:where(svg:not(&_[data-slot]:not([data-slot=<phần riêng>],[data-slot=spinner],&)_svg))]:size-4`

@@ -230,7 +230,11 @@ function ComboboxTrigger({ className, children, render, onFocus, onBlur, ...prop
       <span
         data-slot="combobox-trigger-value"
         className={cn(
-          "min-w-0 flex-1 truncate font-medium has-[>:not(bdi)]:flex has-[>:not(bdi)]:items-center has-[>:not(bdi)]:gap-md [&_svg]:shrink-0 [&_:where(svg:not([class*='size-'],&_[data-slot]_svg))]:size-5",
+          "min-w-0 flex-1 truncate font-medium has-[>:not(bdi)]:flex has-[>:not(bdi)]:items-center has-[>:not(bdi)]:gap-md [&_svg]:shrink-0 *:data-[slot=dot]:p-px",
+          // Icon đứng trước giá trị: 16 (xs, sm), 20 (md, lg) như Select.
+          size === "xs" || size === "sm"
+            ? "[&_:where(svg:not([class*='size-'],&_[data-slot]_svg))]:size-4"
+            : "[&_:where(svg:not([class*='size-'],&_[data-slot]_svg))]:size-5",
           "group-data-placeholder/combobox-trigger:font-normal group-data-placeholder/combobox-trigger:text-placeholder"
         )}
         onPointerEnter={titleWhenCut}
@@ -606,12 +610,12 @@ function ComboboxList({ className, ...props }: ComboboxPrimitive.List.Props) {
   )
 }
 
-// Dòng menu (.Select menu item): ô xs, sm dùng dòng sm (36, Text sm); md dòng md (40, Text md); lg dòng lg (44).
+// Dòng menu (.Select menu item): ô xs, sm dùng dòng sm (36, Text sm, icon 16); md dòng md (40, Text md, icon 20); lg dòng lg (44, icon 20).
 const ITEM: Record<ComboboxSize, string> = {
-  xs: "min-h-9 p-md text-sm",
-  sm: "min-h-9 p-md text-sm",
-  md: "min-h-10 p-md text-md",
-  lg: "min-h-11 py-lg pe-lg ps-md text-md",
+  xs: "min-h-9 p-md text-sm [&_:where(svg:not([class*='size-'],&_[data-slot]:not([data-slot^=combobox-item],&)_svg))]:size-4",
+  sm: "min-h-9 p-md text-sm [&_:where(svg:not([class*='size-'],&_[data-slot]:not([data-slot^=combobox-item],&)_svg))]:size-4",
+  md: "min-h-10 p-md text-md [&_:where(svg:not([class*='size-'],&_[data-slot]:not([data-slot^=combobox-item],&)_svg))]:size-5",
+  lg: "min-h-11 py-lg pe-lg ps-md text-md [&_:where(svg:not([class*='size-'],&_[data-slot]:not([data-slot^=combobox-item],&)_svg))]:size-5",
 }
 
 type ComboboxItemProps = ComboboxPrimitive.Item.Props & {
@@ -638,7 +642,7 @@ function ComboboxItem({ className, children, description, indicator = "check", .
         // Khoá: chuột trỏ vào không sáng lên (trừ nền của mục đang chọn); mũi tên tới thì vẫn có nền, viền.
         "data-disabled:cursor-not-allowed data-disabled:opacity-50",
         checkbox ? "data-disabled:hover:bg-transparent" : "not-data-[selected]:data-disabled:hover:bg-transparent",
-        "[&_:where(svg:not([class*='size-'],&_[data-slot]:not([data-slot^=combobox-item],&)_svg))]:size-5 [&_svg]:shrink-0",
+        "[&_svg]:shrink-0 *:data-[slot=dot]:p-px",
         ITEM[size],
         className
       )}
