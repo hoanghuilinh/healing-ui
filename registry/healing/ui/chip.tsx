@@ -39,13 +39,14 @@ const OUTLINED = [
   "inset-ring inset-ring-(--color-border-secondary) text-secondary focus-visible:shadow-focus-ring-shadow-xs",
   "data-pressed:inset-ring-[1.5px] data-pressed:inset-ring-(--color-border-brand) data-pressed:bg-brand-primary-alt data-pressed:text-brand-secondary",
   "data-pressed:hover:bg-brand-secondary data-pressed:active:bg-brand-secondary",
-  "[&_[data-slot=chip-icon]]:text-fg-quaternary data-pressed:[&_[data-slot=chip-icon]]:text-fg-brand-primary",
+  "[&_[data-slot=chip-icon]]:text-fg-quaternary data-pressed:[&_[data-slot=chip-icon]]:text-fg-brand-secondary",
+  "[&_[data-slot=chip-check]]:text-fg-brand-primary hover:[&_[data-slot=chip-check]]:text-fg-brand-secondary-hover active:[&_[data-slot=chip-check]]:text-fg-brand-secondary-hover",
   "data-disabled:bg-disabled-subtle data-disabled:inset-ring-(--color-border-disabled-subtle) data-disabled:text-disabled",
   "data-disabled:hover:bg-disabled-subtle data-disabled:active:bg-disabled-subtle data-disabled:[&_[data-slot=chip-icon]]:text-fg-disabled",
   // Đã chọn mà khoá: Figma bỏ màu brand (nền, viền 1,5 và chữ disabled), giữ dấu check.
   "data-pressed:data-disabled:bg-disabled-subtle data-pressed:data-disabled:inset-ring-(--color-border-disabled-subtle) data-pressed:data-disabled:text-disabled",
   "data-pressed:data-disabled:hover:bg-disabled-subtle data-pressed:data-disabled:active:bg-disabled-subtle",
-  "data-pressed:data-disabled:[&_[data-slot=chip-icon]]:text-fg-disabled",
+  "data-pressed:data-disabled:[&_[data-slot=chip-icon]]:text-fg-disabled data-pressed:data-disabled:[&_[data-slot=chip-check]]:text-fg-disabled",
 ]
 
 const chipVariants = cva(
@@ -83,7 +84,7 @@ const chipVariants = cva(
           "data-disabled:bg-disabled-subtle data-disabled:inset-ring data-disabled:inset-ring-(--color-border-disabled-subtle) data-disabled:text-disabled data-disabled:shadow-none data-disabled:before:hidden",
           "data-pressed:data-disabled:bg-disabled-subtle data-pressed:data-disabled:inset-ring-[1.5px] data-pressed:data-disabled:inset-ring-(--color-border-disabled-subtle) data-pressed:data-disabled:text-disabled data-pressed:data-disabled:shadow-none",
           "data-disabled:hover:bg-disabled-subtle data-disabled:active:bg-disabled-subtle data-pressed:data-disabled:hover:bg-disabled-subtle data-pressed:data-disabled:active:bg-disabled-subtle",
-          "data-pressed:data-disabled:[&_[data-slot=chip-icon]]:text-fg-disabled",
+          "data-pressed:data-disabled:[&_[data-slot=chip-icon]]:text-fg-disabled data-pressed:data-disabled:[&_[data-slot=chip-check]]:text-fg-disabled",
           "data-disabled:[&_[data-slot=chip-icon]]:text-fg-disabled",
         ],
         overlay: [
@@ -148,7 +149,7 @@ function Chip({ className, size, type, icon, avatar, showCheck = true, count, ch
       ) : (
         <>
           {showCheck && (
-            <CheckIcon data-slot="chip-icon" aria-hidden="true" className="hidden group-data-pressed/chip:block" />
+            <CheckIcon data-slot="chip-check" aria-hidden="true" className="hidden group-data-pressed/chip:block" />
           )}
           {icon && (
             <span data-slot="chip-icon" aria-hidden="true" className="flex shrink-0">
@@ -418,7 +419,11 @@ function DropdownChip({
           accessibleLabel={clearLabel ?? labels.clear}
           onClick={onClear}
           disabled={disabled}
-          className={cn("shrink-0 rounded-full [&_svg]:size-3!", pad.clear)}
+          className={cn(
+            "shrink-0 rounded-full text-fg-brand-primary hover:text-fg-brand-secondary-hover active:text-fg-brand-secondary-hover data-disabled:text-fg-quaternary [&_svg]:size-3!",
+            "group-has-data-popup-open/chip:text-fg-brand-secondary-hover",
+            pad.clear
+          )}
         />
       )}
     </span>

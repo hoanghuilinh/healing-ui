@@ -453,7 +453,9 @@ const MENU_BUTTON = cn(
   "hover:text-secondary-hover focus-visible:relative focus-visible:z-10 focus-visible:shadow-focus-ring",
   "disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50",
   "data-active:font-semibold data-active:text-primary data-active:hover:text-primary data-active:forced-highlight",
-  "[&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-fg-quaternary hover:[&>svg]:text-fg-quaternary-hover data-active:[&>svg]:text-fg-secondary data-active:hover:[&>svg]:text-fg-secondary",
+  "[&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-fg-quaternary",
+  // Chỉ icon đầu dòng đổi màu khi trỏ vào, khi là trang đang xem; mũi tên cuối dòng giữ nguyên (Figma).
+  "hover:[&>svg:first-child]:text-fg-quaternary-hover data-active:[&>svg:first-child]:text-fg-secondary data-active:hover:[&>svg:first-child]:text-fg-secondary",
   // Nhãn (span của người dùng hoặc chữ trần) co lại có dấu ba chấm, kể cả khi còn huy hiệu, mũi tên đứng sau.
   "[&>span:not([data-slot])]:truncate",
   // Mũi tên cách huy hiệu 12 (Figma Content gap).

@@ -300,7 +300,10 @@ function FileUploadItem({
                 status === "error" ? "font-medium text-error-primary" : status === "complete" ? "font-medium text-success-primary" : "text-tertiary"
               )}
             >
-              <StatusIcon aria-hidden="true" />
+              <StatusIcon
+                aria-hidden="true"
+                className={status === "error" ? "text-fg-error-primary" : status === "complete" ? "text-fg-success-primary" : "text-fg-quaternary"}
+              />
               {/* Nhiều tệp cùng tải: lời báo lỗi đọc riêng một mình phải nói rõ tệp nào. */}
               {status === "error" && <span className="sr-only">{name}: </span>}
               <span suppressHydrationWarning className="min-w-0">{type === "fill" && status === "uploading" ? localePercent(value, locale) : text}</span>

@@ -74,6 +74,29 @@ export default function ChangelogPage() {
       </header>
 
       <Section
+        id="icon-color"
+        title="Icon có màu riêng, như trong Figma"
+        note={<Day of="2026-12-30" />}
+      >
+        <P>
+          Icon trong nút phụ, link xám, chip, thẻ, mục menu nhạt hơn chữ một bậc
+          và đậm lên khi trỏ vào, đúng như bản thiết kế. Trước đây icon lấy luôn
+          màu chữ. Cách dùng không đổi.
+        </P>
+        <Points>
+          <li>
+            Muốn icon màu khác thì đặt class màu ngay trên icon. Các kiểu nút:{" "}
+            <A href="/docs/components/button#hierarchy">Button</A>.
+          </li>
+          <li>
+            <C>buttonVariants</C> gắn thẳng lên thẻ <C>a</C> ra đúng màu đỏ của
+            tone danger, không cần gọi thêm <C>cn</C>:{" "}
+            <A href="/docs/components/button#link">Link có hình nút</A>.
+          </li>
+        </Points>
+      </Section>
+
+      <Section
         id="figma"
         title="Từ bản thiết kế Figma sang mã"
         note={<Day of="2026-12-30" />}

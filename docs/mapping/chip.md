@@ -7,7 +7,7 @@
 - Bo tròn (9999). Cao 24, 32, 36, 40 (3xs, xs, sm, md); đệm ngang 10, 12, 12, 16; khe 6, 4, 4, 6; chữ Text xs, sm, sm, md Medium; icon 16 (md 20).
 - gray: nền bg-secondary, viền 1 border-secondary, chữ text-secondary, icon fg-quaternary; hover bg-secondary_hover; active bg-tertiary.
 - white: như gray, nền bg-primary, hover bg-primary_hover.
-- Chọn (gray, white): nền bg-brand-primary_alt, viền 1,5 border-brand, chữ Semibold text-brand-secondary, icon fg-brand-primary, dấu check đầu chip; hover, active bg-brand-secondary.
+- Chọn (gray, white): nền bg-brand-primary_alt, viền 1,5 border-brand, chữ Semibold text-brand-secondary, icon fg-brand-secondary; dấu check đầu chip fg-brand-primary, hover, active fg-brand-secondary_hover (slot `chip-check`, sửa 30/12/2026); hover, active bg-brand-secondary.
 - solid chọn: nền bg-brand-solid (hover _hover), chữ text-on-brand-solid, viền gradient 2 + shadow-xs-skeuomorphic như Button primary.
 - overlay: kính bg-overlay-control, chữ trắng, blur 24; chọn đảo sang bg-overlay-control-light, chữ đen. overlay-light ngược lại. Focus: focus-ring-inverse.
 - disabled: nền bg-disabled_subtle, viền border-disabled_subtle, chữ text-disabled (overlay: mờ 50%).
@@ -46,7 +46,7 @@
 | Suggestion chip type gray · white, size, iconLeading | `SuggestionChip` type, size, icon | Base UI Button, không aria-pressed; hình như Chip chưa chọn |
 | Dropdown chip selected | `DropdownChip` value, count, selected | Viền brand 1,5, nền bg-brand-primary_alt; tiêu chí text-secondary Medium, giá trị Semibold text-brand-secondary |
 | state open | data-popup-open từ Menu | Nền bg-tertiary, mũi tên quay lên |
-| clearButton, showClear | `onClear`, `clearLabel` | Nút riêng cạnh nút mở (không lồng, không chồng); 24 px thay 16, 20 của Figma để đạt vùng bấm 24 (WCAG 2.5.8), icon 12 giữ như Figma |
+| clearButton, showClear | `onClear`, `clearLabel` | Nút riêng cạnh nút mở (không lồng, không chồng); 24 px thay 16, 20 của Figma để đạt vùng bấm 24 (WCAG 2.5.8), icon 12 giữ như Figma, màu fg-brand-primary, trỏ hoặc đang mở fg-brand-secondary_hover (sửa 30/12/2026) |
 | showCount | `count` | Badge strong brand sm |
 | leading avatar | (chưa) | Thêm khi cần |
 | Filter chip | `DropdownChip` | Trùng Dropdown chip (bảng mapping) |

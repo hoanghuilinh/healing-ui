@@ -35,7 +35,7 @@ Claude tự duyệt theo A13 (17/12/2026). Nguồn: Figma Sidebar (18273:24635),
 | Content | đệm ngang 16 (thu gọn 12); mục cách 2; vạch ngăn cách hai bên 8, lùi vào mỗi bên 4; nhóm có tên cách nhau 20 (ngăn kéo 12); cao ít nhất 160 |
 | Footer | đệm trên 12, ngang 16, dưới 20, khe 12; thu gọn đệm ngang 12, dưới 16; ngăn kéo dưới 16 |
 | Nút X của ngăn kéo | 36, cách mép trên 10, mép phải màn hình 12: đúng chỗ nút mở ở đầu trang điện thoại |
-| Nav item | cao 36 (sm 32), đệm 8, khe 8, bo radius-md; icon 20 fg-quaternary (hover fg-quaternary-hover); Text sm Medium text-secondary; hover bg-primary-hover, chữ text-secondary-hover; current bg-secondary (trỏ bg-secondary-hover), Semibold text-primary. Màu theo surface: mục 24/12/2026 bên dưới |
+| Nav item | cao 36 (sm 32), đệm 8, khe 8, bo radius-md; icon 20 fg-quaternary (hover fg-quaternary-hover); Text sm Medium text-secondary; hover bg-primary-hover, chữ text-secondary-hover; current bg-secondary (trỏ bg-secondary-hover), Semibold text-primary, icon đầu dòng fg-secondary, mũi tên cuối dòng giữ fg-quaternary (sửa 30/12/2026). Màu theo surface: mục 24/12/2026 bên dưới |
 | Nav sub item | đường dẫn 1 px border-secondary ở x 18 (giữa icon cha); current 2 px fg-brand-primary; nội dung từ x 28, đệm 8, chữ thẳng cột với nhãn cha (x 36) |
 | Nav section header | cao 28, đệm 8 / 8 / 4, Text xs Semibold text-tertiary |
 

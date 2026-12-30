@@ -57,3 +57,9 @@ Claude tự duyệt theo A13. Trang so Figma và code: vùng thả https://claud
 ## Trong form (29/12/2026, Claude tự duyệt theo A13)
 
 - Rời vùng thả trong Field không còn gây lỗi JavaScript, như Wheel picker. Form không giữ tệp: nhập lại thì nơi dùng tự bỏ tệp trong `onReset`.
+
+## Màu icon (30/12/2026, Claude tự duyệt theo A13)
+
+Đọc lại Figma kèm các ô icon đang ẩn, sửa code cho khớp. Bảng chung: ui-rules B31.
+
+- Icon trạng thái cạnh dung lượng: đang tải `fg-quaternary`, xong `fg-success-primary`, lỗi `fg-error-primary`. Icon của nút Thử lại theo Button.

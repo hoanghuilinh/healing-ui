@@ -1,5 +1,7 @@
 import { cva, type VariantProps } from "class-variance-authority"
 
+import { cn } from "@/registry/healing/lib/utils"
+
 // Style của Button, tách khỏi button.tsx (client) để trang server gọi được buttonVariants, ví dụ cho thẻ a có hình nút.
 // Figma: Button (3287:427074). Bảng ánh xạ: docs/mapping/button.md.
 // Viền vẽ bằng lớp ::before nằm trong nút (như stroke INSIDE của Figma) nên không đổi kích thước nút.
@@ -12,8 +14,15 @@ const RIM_GRADIENT =
 // Icon trên nền đậm mờ 0,6 (hover, active 0,7) ở mọi state, theo Figma. Tương phản cao: vẽ đủ nét.
 const SOLID_ICON =
   "[&_[data-slot=button-icon]]:opacity-60 hover:[&_[data-slot=button-icon]]:opacity-70 active:[&_[data-slot=button-icon]]:opacity-70 forced-colors:[&_[data-slot=button-icon]]:opacity-100!"
+// Nền nhạt: icon có màu fg-* riêng, nhạt hơn chữ một bậc; rê chuột, nhấn thì đậm lên. Icon tự mang class màu thì giữ màu của nó.
+const MUTED_ICON =
+  "[&_[data-slot=button-icon]]:text-fg-quaternary hover:[&_[data-slot=button-icon]]:text-fg-quaternary-hover active:[&_[data-slot=button-icon]]:text-fg-quaternary-hover"
+const BRAND_ICON =
+  "[&_[data-slot=button-icon]]:text-fg-brand-secondary hover:[&_[data-slot=button-icon]]:text-fg-brand-secondary-hover active:[&_[data-slot=button-icon]]:text-fg-brand-secondary-hover"
+const ERROR_ICON =
+  "[&_[data-slot=button-icon]]:text-fg-error-secondary hover:[&_[data-slot=button-icon]]:text-fg-error-primary active:[&_[data-slot=button-icon]]:text-fg-error-primary"
 
-const buttonVariants = cva(
+const variants = cva(
   [
     "relative isolate inline-flex shrink-0 cursor-pointer items-center justify-center font-semibold whitespace-nowrap select-none",
     "transition-[background-color,color,box-shadow,opacity] duration-100 outline-none motion-reduce:transition-none",
@@ -54,33 +63,40 @@ const buttonVariants = cva(
           "bg-primary text-secondary before:border before:border-primary",
           "hover:bg-primary-hover hover:text-secondary-hover active:bg-primary-pressed active:text-secondary-hover",
           "shadow-xs-skeuomorphic focus-visible:shadow-focus-ring-shadow-xs-skeuomorphic data-disabled:not-data-loading:not-focus-visible:shadow-xs",
+          MUTED_ICON,
         ],
         "secondary-brand": [
           "bg-brand-primary text-brand-secondary before:border before:border-brand-subtle",
           "hover:bg-brand-secondary hover:text-brand-secondary-hover active:bg-brand-primary-pressed active:text-brand-primary",
           "shadow-xs-skeuomorphic focus-visible:shadow-focus-ring-shadow-xs-skeuomorphic data-disabled:not-data-loading:not-focus-visible:shadow-xs",
+          BRAND_ICON,
         ],
         "secondary-subtle": [
           "bg-tertiary text-secondary hover:bg-tertiary-hover hover:text-secondary-hover",
           "focus-visible:shadow-focus-ring active:bg-tertiary-pressed active:text-secondary-hover",
+          MUTED_ICON,
         ],
         tertiary: [
           "bg-transparent text-tertiary hover:bg-primary-hover hover:text-tertiary-hover",
           "focus-visible:bg-primary focus-visible:shadow-focus-ring active:bg-primary-pressed active:text-tertiary-hover",
+          MUTED_ICON,
         ],
         "tertiary-brand": [
           "bg-transparent text-brand-secondary hover:bg-brand-primary hover:text-brand-secondary-hover",
           "focus-visible:bg-primary focus-visible:shadow-focus-ring active:bg-brand-secondary active:text-brand-secondary-hover",
+          BRAND_ICON,
         ],
         elevated: [
           "bg-primary text-secondary before:border before:border-secondary",
           "hover:bg-primary-hover hover:text-secondary-hover active:bg-primary-pressed active:text-secondary-hover",
           "shadow-md hover:shadow-lg focus-visible:shadow-focus-ring-shadow-sm active:shadow-md",
+          MUTED_ICON,
         ],
         glass: [
           "bg-alpha-white-80 text-secondary backdrop-blur-lg before:border before:border-image",
           "hover:bg-alpha-white-90 hover:text-secondary-hover active:bg-alpha-white-70 active:text-secondary-hover",
           "shadow-lg focus-visible:forced-focus-ring focus-visible:shadow-[var(--shadow-focus-ring),var(--shadow-lg)]",
+          MUTED_ICON,
         ],
         overlay: [
           "bg-overlay-control text-white backdrop-blur-lg hover:bg-overlay-control-hover active:bg-overlay-control-pressed",
@@ -136,20 +152,26 @@ const buttonVariants = cva(
       {
         hierarchy: "secondary",
         tone: "danger",
-        className:
+        className: [
           "text-error-primary before:border-error-subtle hover:bg-error-primary hover:text-error-primary-hover focus-visible:shadow-focus-ring-error-shadow-xs-skeuomorphic active:bg-error-secondary active:text-error-primary-hover",
+          ERROR_ICON,
+        ],
       },
       {
         hierarchy: "secondary-subtle",
         tone: "danger",
-        className:
+        className: [
           "bg-error-primary text-error-primary hover:bg-error-secondary hover:text-error-primary-hover focus-visible:shadow-focus-ring-error active:bg-error-primary-pressed active:text-error-primary-hover",
+          ERROR_ICON,
+        ],
       },
       {
         hierarchy: "tertiary",
         tone: "danger",
-        className:
+        className: [
           "text-error-primary hover:bg-error-primary hover:text-error-primary-hover focus-visible:shadow-focus-ring-error active:bg-error-secondary active:text-error-primary-hover",
+          ERROR_ICON,
+        ],
       },
     ],
     defaultVariants: {
@@ -160,7 +182,10 @@ const buttonVariants = cva(
   }
 )
 
-type ButtonVariantProps = VariantProps<typeof buttonVariants>
+type ButtonVariantProps = VariantProps<typeof variants>
+
+/** Class của nút, đã gộp bằng cn: gắn thẳng lên thẻ a thì màu của tone="danger" vẫn đè đúng màu của hierarchy. */
+const buttonVariants = (props?: Parameters<typeof variants>[0]) => cn(variants(props))
 
 type TactileTone = "default" | "neutral" | "success" | "danger"
 /** tone của hierarchy tactile → mode 4.6 Tactile (data-tactile-tone): brand, gray, green, red. */

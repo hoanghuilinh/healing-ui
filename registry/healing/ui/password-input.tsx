@@ -100,6 +100,8 @@ function PasswordInput({
           accessibleLabel={toggleLabel ?? labels.toggle}
           aria-pressed={visible}
           onClick={toggle}
+          // Con mắt đậm hơn icon của nút thường một bậc (Figma: fg-tertiary).
+          className="[&_[data-slot=button-icon]]:text-fg-tertiary hover:[&_[data-slot=button-icon]]:text-fg-tertiary-hover active:[&_[data-slot=button-icon]]:text-fg-tertiary-hover"
         />
       </InputGroupAddon>
     </InputGroup>

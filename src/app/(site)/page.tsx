@@ -184,7 +184,11 @@ export default function HomePage() {
             className={buttonVariants({ size: "xl" })}
           >
             <span className="px-xxs">Bắt đầu</span>
-            <ArrowRightIcon aria-hidden className="rtl:-scale-x-100" />
+            <ArrowRightIcon
+              data-slot="button-icon"
+              aria-hidden
+              className="rtl:-scale-x-100"
+            />
           </Link>
           <Link
             href="/docs/components"

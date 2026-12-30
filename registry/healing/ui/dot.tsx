@@ -6,7 +6,7 @@ import { cn } from "@/registry/healing/lib/utils"
 // Một Dot cho cả hai component Figma (docs/mapping/dot.md):
 // Dot công khai (17189:48207: size, color, showRing) và .Dot base (1046:12310: style solid, outline, highlighted).
 // Chấm vẽ trên ::before; khung (8, 10, 12 như .Dot) do component cha thêm bằng padding, ví dụ className="p-px".
-const dotVariants = cva(
+const variants = cva(
   "inline-flex shrink-0 before:block before:rounded-full before:content-['']",
   {
     variants: {
@@ -62,8 +62,12 @@ const dotVariants = cva(
   }
 )
 
+/** Class của chấm, đã gộp bằng cn: viền của ring thắng màu của variant. */
+const dotVariants = (props?: Parameters<typeof variants>[0]) =>
+  cn(variants(props))
+
 type DotProps = Omit<React.ComponentProps<"span">, "children" | "color"> &
-  VariantProps<typeof dotVariants>
+  VariantProps<typeof variants>
 
 /** Chấm trạng thái, trang trí (aria-hidden): luôn có chữ đi kèm, màu không mang nghĩa một mình. */
 function Dot({ className, size, color, variant, ring, ...props }: DotProps) {

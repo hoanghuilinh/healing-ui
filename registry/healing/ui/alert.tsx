@@ -207,6 +207,7 @@ function Alert({
                 onClick={onClose}
                 className={cn(
                   "absolute end-xs",
+                  variant === "light" && "text-fg-tertiary hover:text-fg-tertiary-hover active:text-fg-tertiary-hover",
                   size === "md" ? "top-xs tablet:top-1/2 tablet:-translate-y-1/2" : "top-1/2 -translate-y-1/2"
                 )}
               />

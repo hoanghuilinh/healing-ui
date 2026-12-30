@@ -41,3 +41,9 @@ Claude tự duyệt theo A13. Trang so Figma và code (4 hàng, 57 mẫu): https
 ## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
 
 Hàng thẻ cuộn ngang xuống dòng trên giấy, hiện đủ thẻ.
+
+## Màu icon (30/12/2026, Claude tự duyệt theo A13)
+
+Đọc lại Figma kèm các ô icon đang ẩn, sửa code cho khớp. Bảng chung: ui-rules B31.
+
+- invalid: nút X `fg-error-secondary` như icon cảnh báo, trỏ vào giữ nguyên.

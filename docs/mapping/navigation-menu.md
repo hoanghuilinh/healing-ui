@@ -30,7 +30,7 @@ Header navigation của Figma là cả thanh đầu trang (logo, mục, tìm ki�
 | Phần | app | website |
 |---|---|---|
 | Mục ngang | cao 32, đệm 10 / 8 (px-md py-sm), khe 4, bo radius-sm, Text sm Medium text-secondary; hover bg-primary-hover, chữ text-secondary-hover; active bg-secondary, Semibold | cao 28, đệm 6 / 4 (px-sm py-xs), khe 2, bo radius-md, Text sm Semibold text-secondary; hover chữ text-secondary-hover |
-| Icon | 20, fg-quaternary (active fg-quaternary-hover) | mũi tên 16, fg-quaternary |
+| Icon | 20, fg-quaternary (hover, active fg-quaternary-hover) | mũi tên 16, fg-quaternary |
 | Thẻ trong panel | rộng 320, đệm 12, khe 12, bo radius-md; hover bg-primary-hover; icon 20 fg-quaternary; tiêu đề Text sm Semibold text-primary; mô tả Text sm Regular text-tertiary, cách 4 | như app |
 
 ## Khác shadcn

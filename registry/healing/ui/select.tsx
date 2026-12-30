@@ -119,6 +119,7 @@ const INLINE_BASE = [
   "hover:[&_[data-slot=select-icon]]:text-fg-quaternary-hover data-popup-open:[&_[data-slot=select-icon]]:rotate-180",
   "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:hover-off data-disabled:[&_[data-slot=select-value]]:text-placeholder",
   "[&_[data-slot=select-value]]:flex-none [&_[data-slot=select-value]_svg]:text-fg-quaternary [&>svg]:shrink-0 [&>svg]:text-fg-quaternary",
+  "hover:[&_[data-slot=select-value]_svg]:text-fg-quaternary-hover hover:[&>svg]:text-fg-quaternary-hover",
 ]
 const INLINE_SIZE: Record<SelectSize, string> = {
   xs: "h-5 text-sm [&>svg]:me-xxs [&>svg:not([class*='size-'])]:size-4 [&_[data-slot=select-value]]:gap-xs [&_[data-slot=select-value]_svg:not([class*='size-'])]:size-4",
@@ -141,7 +142,7 @@ const COMPACT_BASE = [
   "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:hover-off data-disabled:hover:bg-primary",
   "hover:[&_[data-slot=select-icon]]:text-fg-quaternary-hover [&_[data-slot=select-icon]_svg]:size-5",
   "[&_[data-slot=select-value]]:flex-none [&_[data-slot=select-value]_svg:not([class*='size-'])]:size-5",
-  "[&>svg]:shrink-0 [&>svg]:text-fg-quaternary [&>svg:not([class*='size-'])]:size-5 not-data-placeholder:[&>svg]:text-fg-primary",
+  "[&>svg]:shrink-0 [&>svg]:text-fg-quaternary [&>svg:not([class*='size-'])]:size-5 data-placeholder:hover:[&>svg]:text-fg-quaternary-hover not-data-placeholder:[&>svg]:text-fg-primary",
   "data-popup-open:[&_[data-slot=select-icon]]:rotate-180",
 ]
 const COMPACT_SIZE: Record<SelectSize, string> = {

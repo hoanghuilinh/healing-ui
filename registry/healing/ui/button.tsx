@@ -18,6 +18,8 @@ const LABELS = { loading: "Loading..." }
 
 /** Chữ của nút: đệm 2 px mỗi bên (Figma: labelWrapper). */
 const LABEL = cn(ONE_LINE, "px-xxs")
+/** Ô icon: màu do buttonVariants đặt theo hierarchy, đổi màu cùng nhịp với chữ. */
+const ICON = "inline-flex transition-[color,opacity] duration-100 motion-reduce:transition-none"
 
 type ButtonSize = NonNullable<ButtonVariantProps["size"]>
 type ButtonHierarchy = NonNullable<ButtonVariantProps["hierarchy"]>
@@ -77,8 +79,13 @@ function Button({
       aria-busy={loading || undefined}
       aria-labelledby={loading ? labelId : ariaLabelledBy}
       data-tactile-tone={hierarchy === "tactile" ? TACTILE_TONE[tone ?? "default"] : undefined}
-      // Nhãn dài hơn khung thì nút dừng ở mép khung và chữ có dấu ba chấm.
-      className={cn(buttonVariants({ size, hierarchy, tone }), "max-w-full", className)}
+      // Nhãn dài hơn khung thì nút dừng ở mép khung và chữ có dấu ba chấm. Vòng quay khi loading theo màu chữ (Figma).
+      className={cn(
+        buttonVariants({ size, hierarchy, tone }),
+        loading && "[&_[data-slot=button-icon]]:text-current",
+        "max-w-full",
+        className
+      )}
       {...props}
     >
       {loading ? (
@@ -97,7 +104,7 @@ function Button({
           {iconLeading ? (
             <span
               data-slot="button-icon"
-              className="inline-flex"
+              className={ICON}
               aria-hidden="true"
             >
               {iconLeading}
@@ -107,7 +114,7 @@ function Button({
           {iconTrailing ? (
             <span
               data-slot="button-icon"
-              className="inline-flex"
+              className={ICON}
               aria-hidden="true"
             >
               {iconTrailing}

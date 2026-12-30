@@ -48,7 +48,7 @@ const TREND_ICON: Record<TrendType, Record<Direction, typeof ArrowUpIcon>> = {
   soft: { up: ArrowUpIcon, down: ArrowDownIcon, flat: ArrowRightIcon },
 }
 
-// Màu: chữ và icon theo hướng (arrow, trend, soft); outline chữ xám, icon màu secondary.
+// Màu chữ theo trend, riêng outline chữ xám. Icon có màu fg-* riêng, tươi hơn chữ; trên nền nhạt (soft) đậm hơn một bậc.
 const TREND_TEXT: Record<Trend, string> = {
   positive: "text-success-primary",
   negative: "text-error-primary",
@@ -57,7 +57,12 @@ const TREND_TEXT: Record<Trend, string> = {
 const TREND_FG: Record<Trend, string> = {
   positive: "text-fg-success-secondary",
   negative: "text-fg-error-secondary",
-  neutral: "text-fg-quaternary",
+  neutral: "text-fg-tertiary",
+}
+const SOFT_FG: Record<Trend, string> = {
+  positive: "text-fg-success-primary",
+  negative: "text-fg-error-primary",
+  neutral: "text-fg-tertiary",
 }
 const SOFT_BG: Record<Trend, string> = {
   positive: "bg-success-primary",
@@ -132,7 +137,7 @@ function MetricTrend({
           className={cn(
             boxed ? "size-3.5" : "size-4",
             "shrink-0",
-            !onBrand && (type === "outline" ? TREND_FG[trend] : undefined)
+            !onBrand && (type === "soft" ? SOFT_FG : TREND_FG)[trend]
           )}
         />
         <span className="sr-only">

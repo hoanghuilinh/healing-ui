@@ -106,3 +106,9 @@ Khung nổi đang mở thì không in: class `print:hidden` đặt ở phần đ
 
 - `ref`, `onBlur` đặt ở `SelectTrigger`. `onBlur` không còn chạy lúc danh sách mở ra.
 - Quy tắc chung cho mọi ô nhập: `docs/ui-rules.md` mục B30.
+
+## Màu icon (30/12/2026, Claude tự duyệt theo A13)
+
+Đọc lại Figma kèm các ô icon đang ẩn, sửa code cho khớp. Bảng chung: ui-rules B31.
+
+- Inline select: icon đầu cũng đậm lên `fg-quaternary_hover` khi trỏ vào, như mũi tên. Compact select chưa chọn gì: như vậy.

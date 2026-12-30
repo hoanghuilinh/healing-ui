@@ -40,3 +40,9 @@ Claude tự duyệt theo A13. Trang so Figma và code (5 mức độ mạnh): ht
 
 - Nhập lại thì mật khẩu đang hiện được che lại, báo qua `onVisibleChange(false)`.
 - `onBlur` là của ô chữ: sang nút hiện mật khẩu là đã rời ô.
+
+## Màu icon (30/12/2026, Claude tự duyệt theo A13)
+
+Đọc lại Figma kèm các ô icon đang ẩn, sửa code cho khớp. Bảng chung: ui-rules B31.
+
+- Con mắt `fg-tertiary`, đậm hơn icon của Icon button tertiary một bậc.

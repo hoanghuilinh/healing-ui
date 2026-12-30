@@ -48,3 +48,9 @@ Metric trend Stable: đã so cùng Metric (4 kiểu × 3 hướng) https://claud
 ## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
 
 - Là một khối, không bị chia đôi giữa hai tờ giấy (`print:break-inside-avoid`). Quy tắc chung: ui-rules B27.
+
+## Màu icon (30/12/2026, Claude tự duyệt theo A13)
+
+Đọc lại Figma kèm các ô icon đang ẩn, sửa code cho khớp. Bảng chung: ui-rules B31.
+
+- Metric trend: icon có màu riêng, tươi hơn chữ. arrow, trend, outline: `fg-success-secondary`, `fg-error-secondary`, `fg-tertiary`; soft: `fg-success-primary`, `fg-error-primary`, `fg-tertiary`. Trên nền đậm vẫn theo chữ.

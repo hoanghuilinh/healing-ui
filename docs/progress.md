@@ -4,11 +4,12 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- `claude/figma-docs` (đang mở): trang docs Figma, ô tìm hiểu tên set trong Figma; tiêu đề đổi theo font tiêu đề.
-- `claude/figma-tokens` (kế tiếp): so token từng block, từng component giữa Figma và mã.
+- `claude/figma-tokens` (đang mở): icon trong component lấy đúng màu như Figma; hàm `…Variants` đúng cả khi không gọi `cn`.
+- `claude/figma-blocks` (kế tiếp): so từng block với khung Figma của nó: khung màn hình mẫu, icon, chữ, token.
 
 ## Chuỗi đã xong
 
+- 30/12/2026: #477 trang docs Figma, ô tìm hiểu tên set trong Figma; tiêu đề đổi theo font tiêu đề.
 - 30/12/2026: #476 skill cho trợ lý AI (`npx skills add`), bản Markdown từng nhóm block; Field mỗi lúc một câu lỗi.
 - 30/12/2026: #475 cài được vào monorepo, dự án JavaScript, dự án dùng alias `#components/*`; class bề rộng theo tên (`max-w-md`) đúng thang của Tailwind và Figma; trang docs Monorepo, JavaScript; bài thử không còn phụ thuộc tốc độ máy.
 - 30/12/2026: #474 bài thử không còn đỏ vì phần đang khép; tránh một lỗi của Chrome trên Linux làm trang đứng hẳn; công cụ chạy cả bộ thử trong điều kiện khó; Video player kéo nhanh thì hình chạy theo.

@@ -154,3 +154,9 @@ Figma không thêm biến thể cho nấc: nấc nào cũng là Bottom sheet, h�
 - `modal={false}`: trang vẫn dùng được nên in cả trang, ngăn kéo ra sau cùng.
 - Ngăn kéo chỉ để điều hướng (Sidebar trên điện thoại, mục lục docs) hay để chọn (Date picker trên điện thoại) mang `print:hidden`: in ra trang phía sau.
 - `DrawerPanel` (nằm trong trang) in đúng phần đang thấy, nguyên một khối; thêm `print:h-auto` thì in hết. Trước đó phần chân có thể mất khi khung nằm ở mép tờ.
+
+## Màu icon (30/12/2026, Claude tự duyệt theo A13)
+
+Đọc lại Figma kèm các ô icon đang ẩn, sửa code cho khớp. Bảng chung: ui-rules B31.
+
+- `DrawerHeader icon` và `DrawerHeaderIcon`: `fg-tertiary`.

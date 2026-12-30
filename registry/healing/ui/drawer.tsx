@@ -618,7 +618,7 @@ function DrawerHeader({
       <span
         data-slot="drawer-header-icon"
         className={cn(
-          "flex shrink-0 text-fg-quaternary [&>svg]:size-6",
+          "flex shrink-0 text-fg-tertiary [&>svg]:size-6",
           type === "default" && "has-[>svg]:h-7 has-[>svg]:items-center"
         )}
       >
@@ -731,7 +731,7 @@ function DrawerHeaderIcon({ className, ...props }: React.ComponentProps<"span">)
     <span
       data-slot="drawer-header-icon-frame"
       className={cn(
-        "flex size-12 shrink-0 items-center justify-center rounded-full border border-secondary bg-primary text-fg-quaternary shadow-xs [&>svg]:size-6",
+        "flex size-12 shrink-0 items-center justify-center rounded-full border border-secondary bg-primary text-fg-tertiary shadow-xs [&>svg]:size-6",
         className
       )}
       {...props}

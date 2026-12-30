@@ -459,3 +459,23 @@ Tailwind bỏ khoảng cách mặc định của thẻ `p` và gạch chân củ
 - Field nằm trong Field (`FieldSide`, `FieldOwner`) đăng ký lệnh kiểm của nó với Field ngoài qua `addInner`, không thì nhập lại xong ô phụ còn đỏ.
 - Mỗi loại ô mới thêm vào bốn trang thử: `/review/form-library`, `/review/form-reset`, `/review/field-controls` và `/review/field-controls/required`. Test chạy qua mọi loại ô có trong trang.
 - Câu nào trong docs nói về một thư viện form thì phải chạy thử với thư viện thật trước. Mẫu mã được kiểm kiểu bằng tệp rút gọn trong `scripts/lib/docs/*.d.ts`; đổi mẫu thì kiểm lại với gói thật, ngoài repo.
+
+## B31. Màu icon trong component (30/12/2026, Claude tự duyệt theo A13)
+
+Icon không mặc nhiên lấy màu của chữ đứng cạnh. Figma gắn cho icon một biến `fg-*` riêng, thường nhạt hơn chữ một bậc, để mắt đọc chữ trước.
+
+| Vai trò | default | hover, active |
+|---|---|---|
+| Icon cạnh chữ thường (nút phụ, link xám, mục menu, chip) | `fg-quaternary` | `fg-quaternary_hover` |
+| Icon đứng một mình, cần thấy rõ (mắt mật khẩu, nút chỉ icon trong Button group, X của banner, icon đầu Drawer) | `fg-tertiary` | `fg-tertiary_hover` |
+| Icon của nút, link, chip màu brand | `fg-brand-secondary` | `fg-brand-secondary_hover` |
+| Dấu check, dấu X của thứ đang chọn | `fg-brand-primary` | `fg-brand-secondary_hover` |
+| Icon của việc phá huỷ trên nền nhạt | `fg-error-secondary` | `fg-error-primary` |
+| Icon trạng thái: có nền nhạt cùng màu, hoặc đứng cạnh chữ cùng màu | `fg-success-primary`, `fg-error-primary` | như default |
+| Icon trạng thái trên nền trang | `fg-success-secondary`, `fg-error-secondary` | như default |
+| Icon trên nền đậm | theo chữ, mờ 0,6 | mờ 0,7 |
+
+- Màu đặt ở ô bọc icon (`data-slot="…-icon"`), không đặt thẳng lên `svg`: icon mang class màu riêng thì màu đó thắng.
+- Vòng quay lúc tải theo màu chữ, vì nó thay cho chữ.
+- Hàm `…Variants` xuất ra ngoài phải đúng cả khi không gọi `cn`: nếu một giá trị đè màu của giá trị khác thì gộp sẵn trong hàm. Test `tests/variant-classes.spec.ts` thử mọi tổ hợp.
+- Đọc màu icon trong Figma thì đặt `figma.skipInvisibleInstanceChildren = false` trước: mặc định công cụ bỏ qua mọi thứ nằm trong instance đang ẩn, mà ô icon của phần lớn set ẩn sẵn.

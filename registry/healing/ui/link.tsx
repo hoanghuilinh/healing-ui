@@ -42,6 +42,9 @@ const linkVariants = cva(
         ],
         gray: [
           "text-tertiary hover:text-tertiary-hover",
+          // Icon nhạt hơn chữ một bậc (Figma fg-quaternary); link màu và link trắng thì icon cùng màu chữ.
+          "[&_[data-slot=link-icon]]:text-fg-quaternary hover:[&_[data-slot=link-icon]]:text-fg-quaternary-hover",
+          "aria-disabled:[&_[data-slot=link-icon]]:text-current disabled:[&_[data-slot=link-icon]]:text-current",
           "focus-visible:shadow-focus-ring-shadow-xs",
           "aria-disabled:text-disabled disabled:text-disabled",
         ],
@@ -52,6 +55,9 @@ const linkVariants = cva(
     defaultVariants: { size: "sm", hierarchy: "color" },
   }
 )
+
+/** Ô icon: đổi màu cùng nhịp với chữ. */
+const ICON = "inline-flex transition-colors duration-100 motion-reduce:transition-none"
 
 type LinkProps = Omit<useRender.ComponentProps<"a">, "type"> &
   VariantProps<typeof linkVariants> & {
@@ -100,14 +106,14 @@ function Link({
     children: (
       <>
         {iconLeading ? (
-          <span data-slot="link-icon" className="inline-flex" aria-hidden="true">
+          <span data-slot="link-icon" className={ICON} aria-hidden="true">
             {iconLeading}
           </span>
         ) : null}
         <InlineText>{children}</InlineText>
         {newTab && newTabLabel ? <span className="sr-only"> {newTabLabel}</span> : null}
         {iconTrailing ? (
-          <span data-slot="link-icon" className="inline-flex" aria-hidden="true">
+          <span data-slot="link-icon" className={ICON} aria-hidden="true">
             {iconTrailing}
           </span>
         ) : null}

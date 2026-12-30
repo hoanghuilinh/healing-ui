@@ -6,6 +6,8 @@ Muốn đọc nhanh: trang [Changelog](https://healing-ui.vercel.app/docs/change
 
 ## 30/12/2026
 
+- **Icon có màu riêng, như trong Figma**: icon trong Button, Link xám, Chip, Tag, Button group, Select kiểu inline và compact, Sidebar, Navigation menu, Metric trend, File upload, Drawer, Alert dạng banner, Password input thường nhạt hơn chữ một bậc, trỏ vào thì đậm lên. Trước đây icon trong nút phụ và link lấy luôn màu chữ. Cách dùng không đổi; icon tự mang class màu thì giữ màu đó.
+- **`buttonVariants` gắn thẳng lên thẻ `a`**: `tone="danger"` ra đúng màu đỏ. Trước đây phải gọi thêm `cn`, không thì nút ra màu xám. `avatarVariants`, `dotVariants` cũng trả về class đã gộp. Icon trong link đó nhận màu như trong Button khi có `data-slot="button-icon"`.
 - **Từ bản thiết kế Figma sang mã**: trang [Figma](https://healing-ui.vercel.app/docs/figma) chỉ cách đổi thuộc tính, biến, style, mode trong Figma thành prop, class, thuộc tính HTML, kèm một ví dụ đi từng lớp. Ô tìm của website hiểu cả tên trong Figma: gõ "Nav item" thì ra Sidebar.
 - **Font tiêu đề**: class `text-display-*` dùng `--font-family-display`, như style Display trong Figma. Trước đây chọn `data-font="fraunces"`, `data-font="bricolage-grotesque"` hay tự đặt font tiêu đề thì tiêu đề vẫn giữ font thân bài. Font mặc định không đổi gì; dự án chỉ đặt `--font-family-body` thì tiêu đề theo font đó như cũ. Muốn một chỗ cỡ display giữ font thân bài: thêm class `font-body`. Cài lại `@healing/tokens` là có. Cách đặt font riêng: [Theming](https://healing-ui.vercel.app/docs/theming#font).
 - **`data-font` đặt trên một khung**: chữ bên trong khung đổi font theo. Trước đây chỉ đặt trên cả trang mới có tác dụng.
