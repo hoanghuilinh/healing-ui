@@ -36,17 +36,17 @@ const SIZE: Record<CloseButtonSize, string> = {
 const VARIANT: Record<CloseButtonVariant, string> = {
   // Icon fg-quaternary, hover fg-quaternary_hover; nền như Button tertiary.
   base: cn(
-    buttonVariants({ hierarchy: "tertiary" }),
+    buttonVariants({ hierarchy: "tertiary", size: null }),
     "text-fg-quaternary hover:text-fg-quaternary-hover active:text-fg-quaternary-hover"
   ),
   // Trên nền đậm: trong suốt, icon trắng mờ 70%; hover nền overlay-ghost (không đổi theo giao diện), viền gradient overlay, icon rõ hẳn.
   "dark-background": cn(
-    buttonVariants({ hierarchy: "overlay-ghost" }),
+    buttonVariants({ hierarchy: "overlay-ghost", size: null }),
     "hover:bg-overlay-ghost-hover hover:backdrop-blur-none focus-visible:bg-overlay-ghost-hover focus-visible:backdrop-blur-none active:bg-overlay-ghost-hover active:backdrop-blur-none",
     "text-fg-white [&_svg]:opacity-70 hover:[&_svg]:opacity-100 focus-visible:[&_svg]:opacity-100 forced-colors:[&_svg]:opacity-100"
   ),
-  overlay: buttonVariants({ hierarchy: "overlay" }),
-  "overlay-light": buttonVariants({ hierarchy: "overlay-light" }),
+  overlay: buttonVariants({ hierarchy: "overlay", size: null }),
+  "overlay-light": buttonVariants({ hierarchy: "overlay-light", size: null }),
 }
 
 type CloseButtonProps = Omit<ButtonRootProps, "children"> & {

@@ -137,7 +137,7 @@ export default function InputGroupPage() {
       comparison={<ComparisonList current="input-group" items={COMPARE} />}
       examples={
         <>
-          <Section level={3} id="icon" title="Icon" note="Icon đầu hoặc cuối ô, màu fg-quaternary; 16 px ở xs, 20 px từ sm. Icon có cỡ riêng (size-*) hoặc nằm trong component khác thì giữ nguyên.">
+          <Section level={3} id="icon" title="Icon" note="Icon đầu hoặc cuối ô, màu fg-quaternary; 16 px ở xs, 20 px từ sm. Icon có class cỡ, class màu riêng hoặc nằm trong component khác (Badge, Kbd) thì giữ nguyên.">
             <div className="flex flex-col gap-xl">
               <Row>
                 <Label htmlFor="ic-email">Email</Label>

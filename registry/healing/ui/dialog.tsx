@@ -397,7 +397,7 @@ function DialogFooterLeading({ className, ...props }: React.ComponentProps<"div"
     <div
       data-slot="dialog-footer-leading"
       className={cn(
-        "flex items-center gap-sm text-sm text-primary max-tablet:order-last tablet:me-auto [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-fg-quaternary",
+        "flex items-center gap-sm text-sm text-primary max-tablet:order-last tablet:me-auto [&>svg]:size-5 [&>svg]:shrink-0 [&>:where(svg:not([class*='text-']))]:text-fg-quaternary",
         className
       )}
       {...props}

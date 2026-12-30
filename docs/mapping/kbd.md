@@ -33,3 +33,8 @@
 
 - Tổ hợp phím đọc từ trái sang phải ở mọi ngôn ngữ (⌘K, Ctrl+K), như khi đứng trong câu chữ thường. Bản shadcn đảo thứ tự phím theo trang. Chưa thấy hướng dẫn nào của Apple hay Material nói riêng về phím tắt.
 - `dir="ltr"` nằm ở lớp trong của `Kbd` và `KbdGroup`, để `ms-auto`, `ps-*` của nơi dùng vẫn theo trang.
+
+## Màu icon (30/12/2026, Claude tự duyệt theo A13)
+
+- Figma (`.Command shortcut` dual) đặt mũi tên 16 px, fg-quaternary giữa hai phím bấm lần lượt, cách 4. `KbdGroup` tự đặt cỡ, màu đó cho icon là con trực tiếp, ở cả hai size (Figma chỉ vẽ cỡ md). Trước đó trong Command menu là 20 px, đứng riêng là 24.
+- Mũi tên không lật ở trang viết từ phải sang trái: tổ hợp phím luôn đọc từ trái sang phải.

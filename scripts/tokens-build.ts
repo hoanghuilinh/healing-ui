@@ -818,6 +818,7 @@ function printFrame() {
 function hoverOff() {
   const pairs = [
     ["fg-quaternary-hover", "fg-quaternary"],
+    ["fg-tertiary-hover", "fg-tertiary"],
     ["border-control-hover", "border-control"],
     ["border-primary-hover", "border-primary"],
     ["border-error-hover", "border-error"],

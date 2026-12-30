@@ -27,20 +27,23 @@ const TRACK: Record<SegmentedControlType, string> = {
   "overlay-light": "bg-overlay-control-light border-overlay backdrop-blur-lg",
 }
 
-// Cao mục 26, 30, 34, 38 (thanh 32 đến 44 như Button, Input cùng size). Chữ sm (lg: md); icon 16 (xs, sm), 20 (md, lg).
+// Cao mục 26, 30, 34, 38 (thanh 32 đến 44 như Button, Input cùng size). Chữ sm (lg: md); icon 16 (xs, sm), 20 (md, lg); icon của component khác
+// nằm trong mục (Badge) giữ cỡ của nó.
 const ITEM_SIZE: Record<SegmentedControlSize, string> = {
-  xs: "h-6.5 px-sm text-sm before:w-17 data-[icon-only]:w-6.5 [&_svg]:size-4",
-  sm: "h-7.5 px-md text-sm before:w-16 data-[icon-only]:w-7.5 [&_svg]:size-4",
-  md: "h-8.5 px-lg text-sm before:w-15 data-[icon-only]:w-8.5 [&_svg]:size-5",
-  lg: "h-9.5 px-lg text-md before:w-15 data-[icon-only]:w-9.5 [&_svg]:size-5",
+  xs: "h-6.5 px-sm text-sm before:w-17 data-[icon-only]:w-6.5 [&_:where(svg:not(&_[data-slot]:not([data-slot=segmented-control-item-content],[data-slot=spinner],&)_svg))]:size-4",
+  sm: "h-7.5 px-md text-sm before:w-16 data-[icon-only]:w-7.5 [&_:where(svg:not(&_[data-slot]:not([data-slot=segmented-control-item-content],[data-slot=spinner],&)_svg))]:size-4",
+  md: "h-8.5 px-lg text-sm before:w-15 data-[icon-only]:w-8.5 [&_:where(svg:not(&_[data-slot]:not([data-slot=segmented-control-item-content],[data-slot=spinner],&)_svg))]:size-5",
+  lg: "h-9.5 px-lg text-md before:w-15 data-[icon-only]:w-9.5 [&_:where(svg:not(&_[data-slot]:not([data-slot=segmented-control-item-content],[data-slot=spinner],&)_svg))]:size-5",
 }
 
 const ITEM_TYPE: Record<SegmentedControlType, string> = {
   default: cn(
-    "text-quaternary [&_svg]:text-fg-quaternary hover:bg-primary-hover hover:text-secondary-hover",
+    "text-quaternary hover:bg-primary-hover hover:text-secondary-hover",
     "data-checked:bg-primary data-checked:text-secondary data-checked:shadow-sm data-checked:inset-ring data-checked:inset-ring-(--color-border-secondary)",
     // Biến thể data-checked không cộng độ ưu tiên nên màu khi trỏ vào mục đang chọn phải ghi riêng.
-    "data-checked:hover:bg-primary-hover data-checked:hover:text-secondary data-checked:[&_svg]:text-fg-secondary",
+    "data-checked:hover:bg-primary-hover data-checked:hover:text-secondary",
+    // Màu icon; icon có class màu riêng, icon của component khác giữ nguyên.
+    "[--segment-icon:var(--color-fg-quaternary)] data-checked:[--segment-icon:var(--color-fg-secondary)] [&_:where(svg:not([class*='text-'],&_[data-slot]:not([data-slot=segmented-control-item-content],[data-slot=spinner],&)_svg))]:text-(--segment-icon)",
     "focus-visible:shadow-focus-ring data-checked:focus-visible:shadow-focus-ring-shadow-sm",
     // text-disabled trùng màu với chữ của mục chưa chọn nên không báo được là khoá: mờ 50% như hai loại nằm trên ảnh.
     "data-disabled:opacity-50 data-disabled:hover:text-quaternary data-disabled:data-checked:hover:bg-primary data-disabled:data-checked:hover:text-secondary"

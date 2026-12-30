@@ -857,7 +857,7 @@ function DrawerFooterLeading({ className, ...props }: React.ComponentProps<"div"
     <div
       data-slot="drawer-footer-leading"
       className={cn(
-        "me-auto flex max-w-max min-w-0 flex-[1_1_10rem] items-center gap-sm self-center text-sm text-primary [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-fg-quaternary",
+        "me-auto flex max-w-max min-w-0 flex-[1_1_10rem] items-center gap-sm self-center text-sm text-primary [&>svg]:size-5 [&>svg]:shrink-0 [&>:where(svg:not([class*='text-']))]:text-fg-quaternary",
         className
       )}
       {...props}
@@ -1032,7 +1032,7 @@ function DrawerActionItem({
         <span
           className={cn(
             "flex items-center gap-md [&>svg]:size-5 [&>svg]:shrink-0",
-            tone === "danger" ? "[&>svg]:text-fg-error-primary" : "[&>svg]:text-fg-quaternary"
+            tone === "danger" ? "[&>:where(svg:not([class*='text-']))]:text-fg-error-primary" : "[&>:where(svg:not([class*='text-']))]:text-fg-quaternary"
           )}
         >
           <InlineText>{children}</InlineText>

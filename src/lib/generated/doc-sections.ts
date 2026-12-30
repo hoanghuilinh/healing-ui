@@ -2951,6 +2951,12 @@ export const DOC_SECTIONS: readonly DocSection[] = [
   {
     "page": "Card",
     "href": "/docs/components/card",
+    "id": "brand",
+    "title": "Trên nền brand"
+  },
+  {
+    "page": "Card",
+    "href": "/docs/components/card",
     "id": "interactive",
     "title": "Bấm được và đang chọn"
   },

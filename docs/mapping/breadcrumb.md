@@ -38,3 +38,8 @@ Claude tự duyệt theo A13. Trang so Figma và code 4 hàng (mỗi type, deskt
 ## Khi bị khoá (26/12/2026, Claude tự duyệt theo A13)
 
 - `BreadcrumbDropdown`, `BreadcrumbEllipsis` nhận `disabled`: mờ 50%, trỏ vào không đổi màu. Figma không vẽ trạng thái này: theo luật "disabled mờ 50% cả component" của Readme.
+
+## Màu icon (30/12/2026, Claude tự duyệt theo A13)
+
+- Icon 16 px, fg-quaternary, rê vào thì đậm lên một bậc; trang hiện tại fg-primary.
+- Icon của component khác đặt bên trong (Badge, Kbd, Checkbox, nút) giữ cỡ, màu của nó; icon có class màu riêng thì giữ màu đó (ui-rules B31).

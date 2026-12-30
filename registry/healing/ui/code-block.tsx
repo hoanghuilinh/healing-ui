@@ -585,7 +585,7 @@ function CodeBlock({
               id={`${id}-title`}
               data-slot="code-block-title"
               className={cn(
-                "min-w-0 flex-1 font-semibold wrap-anywhere text-secondary [&_svg]:me-sm [&_svg]:inline-block [&_svg]:size-4 [&_svg]:align-[-0.1875em]",
+                "min-w-0 flex-1 font-semibold wrap-anywhere text-secondary [&_:where(svg:not(&_[data-slot]:not([data-slot=spinner],&)_svg))]:me-sm [&_:where(svg:not(&_[data-slot]:not([data-slot=spinner],&)_svg))]:inline-block [&_:where(svg:not(&_[data-slot]:not([data-slot=spinner],&)_svg))]:size-4 [&_:where(svg:not(&_[data-slot]:not([data-slot=spinner],&)_svg))]:align-[-0.1875em]",
                 // Tên dài xuống dòng thì thẳng hàng với chữ, không nằm dưới icon (icon 16, cách chữ 6).
                 "has-[>svg:first-child]:ps-[1.375rem] [&>svg:first-child]:-ms-[1.375rem]",
                 small ? "text-xs" : "text-sm"

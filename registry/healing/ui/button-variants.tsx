@@ -22,6 +22,11 @@ const BRAND_ICON =
 const ERROR_ICON =
   "[&_[data-slot=button-icon]]:text-fg-error-secondary hover:[&_[data-slot=button-icon]]:text-fg-error-primary active:[&_[data-slot=button-icon]]:text-fg-error-primary"
 
+// Cỡ icon theo cỡ nút: icon đặt thẳng, trong khung icon (data-slot …-icon), trong thẻ riêng của nơi dùng, và Spinner. Icon của component khác
+// nằm trong nút (Badge, Kbd, Avatar) giữ cỡ của nó. Nhờ :where, className="[&_svg]:size-6" của nơi dùng luôn thắng.
+const ICON_16 = "[&_:where(svg:not(&_[data-slot]:not([data-slot$=-icon],[data-slot=spinner],&)_svg))]:size-4"
+const ICON_20 = "[&_:where(svg:not(&_[data-slot]:not([data-slot$=-icon],[data-slot=spinner],&)_svg))]:size-5"
+
 const variants = cva(
   [
     "relative isolate inline-flex shrink-0 cursor-pointer items-center justify-center font-semibold whitespace-nowrap select-none",
@@ -36,13 +41,12 @@ const variants = cva(
   {
     variants: {
       size: {
-        "2xs":
-          "h-(--control-height-2xs) gap-xs rounded-(--button-radius-sm) px-(--button-padding-x-2xs) py-(--button-padding-y-2xs) text-sm [&_svg]:size-4",
-        xs: "h-(--control-height-xs) gap-xs rounded-(--button-radius-md) px-(--button-padding-x-xs) py-(--button-padding-y-xs) text-sm [&_svg]:size-4",
-        sm: "h-(--control-height-sm) gap-xs rounded-(--button-radius-md) px-(--button-padding-x-sm) py-(--button-padding-y-sm) text-sm [&_svg]:size-5",
-        md: "h-(--control-height-md) gap-xs rounded-(--button-radius-lg) px-(--button-padding-x-md) py-(--button-padding-y-md) text-sm [&_svg]:size-5",
-        lg: "h-(--control-height-lg) gap-sm rounded-(--button-radius-xl) px-(--button-padding-x-lg) py-(--button-padding-y-lg) text-md [&_svg]:size-5",
-        xl: "h-(--control-height-xl) gap-sm rounded-(--button-radius-xl) px-(--button-padding-x-xl) py-(--button-padding-y-xl) text-md [&_svg]:size-5",
+        "2xs": ["h-(--control-height-2xs) gap-xs rounded-(--button-radius-sm) px-(--button-padding-x-2xs) py-(--button-padding-y-2xs) text-sm", ICON_16],
+        xs: ["h-(--control-height-xs) gap-xs rounded-(--button-radius-md) px-(--button-padding-x-xs) py-(--button-padding-y-xs) text-sm", ICON_16],
+        sm: ["h-(--control-height-sm) gap-xs rounded-(--button-radius-md) px-(--button-padding-x-sm) py-(--button-padding-y-sm) text-sm", ICON_20],
+        md: ["h-(--control-height-md) gap-xs rounded-(--button-radius-lg) px-(--button-padding-x-md) py-(--button-padding-y-md) text-sm", ICON_20],
+        lg: ["h-(--control-height-lg) gap-sm rounded-(--button-radius-xl) px-(--button-padding-x-lg) py-(--button-padding-y-lg) text-md", ICON_20],
+        xl: ["h-(--control-height-xl) gap-sm rounded-(--button-radius-xl) px-(--button-padding-x-xl) py-(--button-padding-y-xl) text-md", ICON_20],
       },
       hierarchy: {
         primary: [

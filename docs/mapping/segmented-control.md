@@ -44,3 +44,8 @@ Trang so Figma và code (3 type × 4 size): https://claude.ai/artifact/6qUbQoTxX
 ## Khi bị khoá (26/12/2026, Claude tự duyệt theo A13)
 
 - Mờ 50% ở cả ba type. Trước đó type default chỉ đổi chữ sang text-disabled, ở giao diện sáng trùng đúng màu chữ của mục chưa chọn nên nhìn không ra là khoá. Figma đã sửa theo (CS-348).
+
+## Màu icon (30/12/2026, Claude tự duyệt theo A13)
+
+- Icon fg-quaternary, rê vào thì đậm lên; mục đang chọn theo type.
+- Icon của component khác đặt bên trong (Badge, Kbd, Checkbox, nút) giữ cỡ, màu của nó; icon có class màu riêng thì giữ màu đó (ui-rules B31).

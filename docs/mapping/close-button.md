@@ -37,3 +37,7 @@ Nguồn: shadcn bản Base UI không có component riêng (Dialog, Sheet đặt 
 | 6 | Dùng trong lớp nổi | DialogClose render | | `<DialogClose render={<CloseButton />} />`; PopoverClose tự dùng CloseButton 3xs. |
 
 Bo góc (23/12/2026): token của nút (`--button-radius-*`, Figma `Button/radius-*`), nên mode ultra-rounded đổi được như Button.
+
+## Màu icon (30/12/2026, Claude tự duyệt theo A13)
+
+- Dấu X lấy cỡ từ Close button, không mang class cỡ của Button (`buttonVariants` gọi với `size: null`).

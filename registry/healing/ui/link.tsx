@@ -28,11 +28,11 @@ const linkVariants = cva(
   ],
   {
     variants: {
-      // Chữ Text xs, sm, md Semibold; icon 16, 20, 20; cách 4, 4, 6 px.
+      // Chữ Text xs, sm, md Semibold; icon 16, 20, 20; cách 4, 4, 6 px. Icon của component khác nằm trong link (Badge, Kbd) giữ cỡ của nó.
       size: {
-        xs: "gap-xs text-xs [&_svg]:size-4",
-        sm: "gap-xs text-sm [&_svg]:size-5",
-        md: "gap-sm text-md [&_svg]:size-5",
+        xs: "gap-xs text-xs [&_:where(svg:not(&_[data-slot]:not([data-slot=link-icon],[data-slot=spinner],&)_svg))]:size-4",
+        sm: "gap-xs text-sm [&_:where(svg:not(&_[data-slot]:not([data-slot=link-icon],[data-slot=spinner],&)_svg))]:size-5",
+        md: "gap-sm text-md [&_:where(svg:not(&_[data-slot]:not([data-slot=link-icon],[data-slot=spinner],&)_svg))]:size-5",
       },
       hierarchy: {
         color: [

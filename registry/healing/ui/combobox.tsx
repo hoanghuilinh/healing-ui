@@ -230,7 +230,7 @@ function ComboboxTrigger({ className, children, render, onFocus, onBlur, ...prop
       <span
         data-slot="combobox-trigger-value"
         className={cn(
-          "min-w-0 flex-1 truncate font-medium has-[>:not(bdi)]:flex has-[>:not(bdi)]:items-center has-[>:not(bdi)]:gap-md [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
+          "min-w-0 flex-1 truncate font-medium has-[>:not(bdi)]:flex has-[>:not(bdi)]:items-center has-[>:not(bdi)]:gap-md [&_svg]:shrink-0 [&_:where(svg:not([class*='size-'],&_[data-slot]_svg))]:size-5",
           "group-data-placeholder/combobox-trigger:font-normal group-data-placeholder/combobox-trigger:text-placeholder"
         )}
         onPointerEnter={titleWhenCut}
@@ -263,12 +263,12 @@ type ComboboxInputProps = Omit<ComboboxPrimitive.Input.Props, "size" | "classNam
   triggerLabel?: string
 }
 
-// Ô tìm đầu bảng (Figma Menu header): cao 44, 44, 44, 48 gồm vạch dưới; icon 16 (xs, sm) hoặc 20; không khung riêng.
+// Ô tìm đầu bảng (Figma Menu header): cao 44, 44, 44, 48 gồm vạch dưới; icon 16 (xs, sm) hoặc 20, icon trong Kbd giữ cỡ của nó; không khung riêng.
 const SEARCH: Record<ComboboxSize, string> = {
-  xs: "h-11 pe-md ps-xl text-sm [&_svg]:size-4",
-  sm: "h-11 pe-md ps-xl text-sm [&_svg]:size-4",
-  md: "h-11 px-xl text-md [&_svg]:size-5",
-  lg: "h-12 px-xl text-md [&_svg]:size-5",
+  xs: "h-11 pe-md ps-xl text-sm [&_:where(svg:not(&_[data-slot]:not([data-slot=spinner],&)_svg))]:size-4",
+  sm: "h-11 pe-md ps-xl text-sm [&_:where(svg:not(&_[data-slot]:not([data-slot=spinner],&)_svg))]:size-4",
+  md: "h-11 px-xl text-md [&_:where(svg:not(&_[data-slot]:not([data-slot=spinner],&)_svg))]:size-5",
+  lg: "h-12 px-xl text-md [&_:where(svg:not(&_[data-slot]:not([data-slot=spinner],&)_svg))]:size-5",
 }
 
 // Bảng có ô tìm là hộp thoại (role dialog): lấy tên theo ô bấm đang mở nó, trừ khi nơi dùng đã đặt tên.
@@ -638,7 +638,7 @@ function ComboboxItem({ className, children, description, indicator = "check", .
         // Khoá: chuột trỏ vào không sáng lên (trừ nền của mục đang chọn); mũi tên tới thì vẫn có nền, viền.
         "data-disabled:cursor-not-allowed data-disabled:opacity-50",
         checkbox ? "data-disabled:hover:bg-transparent" : "not-data-[selected]:data-disabled:hover:bg-transparent",
-        "[&_svg:not([class*='size-'])]:size-5 [&_svg]:shrink-0",
+        "[&_:where(svg:not([class*='size-'],&_[data-slot]:not([data-slot^=combobox-item],&)_svg))]:size-5 [&_svg]:shrink-0",
         ITEM[size],
         className
       )}

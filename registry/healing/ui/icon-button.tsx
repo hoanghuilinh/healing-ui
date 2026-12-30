@@ -113,6 +113,7 @@ function IconButton({
   const button = (
     <ButtonRoot
       data-slot="icon-button"
+      data-hierarchy={hierarchy ?? "primary"}
       type={type}
       aria-label={accessibleLabel}
       disabled={disabled || loading}

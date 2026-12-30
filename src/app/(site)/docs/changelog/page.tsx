@@ -79,14 +79,22 @@ export default function ChangelogPage() {
         note={<Day of="2026-12-30" />}
       >
         <P>
-          Icon trong nút phụ, link xám, chip, thẻ, mục menu nhạt hơn chữ một bậc
-          và đậm lên khi trỏ vào, đúng như bản thiết kế. Trước đây icon lấy luôn
-          màu chữ. Cách dùng không đổi.
+          Icon trong nút phụ, link xám, chip, thẻ, mục điều hướng nhạt hơn chữ
+          một bậc; ở nút, link, mục điều hướng thì đậm lên khi trỏ vào, đúng như
+          bản thiết kế. Trước đây icon lấy luôn màu chữ. Cách dùng không đổi.
         </P>
         <Points>
           <li>
             Muốn icon màu khác thì đặt class màu ngay trên icon. Các kiểu nút:{" "}
             <A href="/docs/components/button#hierarchy">Button</A>.
+          </li>
+          <li>
+            Badge, Kbd, Checkbox, nút đặt trong Tabs, Menu, Accordion, Input
+            group giữ nguyên cỡ và màu icon của chúng.
+          </li>
+          <li>
+            Thẻ nền brand: nút ⋮ có icon trắng, Badge và nút nền trắng giữ màu
+            riêng: <A href="/docs/components/card#brand">Trên nền brand</A>.
           </li>
           <li>
             <C>buttonVariants</C> gắn thẳng lên thẻ <C>a</C> ra đúng màu đỏ của

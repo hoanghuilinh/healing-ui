@@ -120,11 +120,11 @@ type KbdGroupProps = React.ComponentProps<"kbd"> & {
   size?: KbdSize
 }
 
-/** Tổ hợp phím: kbd bọc nhiều Kbd, cách 4 px (spacing-xs), luôn xếp từ trái sang phải như Ctrl+K viết trong câu. */
+/** Tổ hợp phím: kbd bọc nhiều Kbd, cách 4 px (spacing-xs), luôn xếp từ trái sang phải như Ctrl+K viết trong câu. Bấm lần lượt thì đặt icon mũi tên (16, fg-quaternary) giữa hai phím. */
 function KbdGroup({ className, size, ...props }: KbdGroupProps) {
   return (
     <KbdSizeContext.Provider value={size}>
-      <kbd data-slot="kbd-group" className={cn("inline-flex items-center gap-xs rtl:flex-row-reverse", className)} {...props} />
+      <kbd data-slot="kbd-group" className={cn("inline-flex items-center gap-xs rtl:flex-row-reverse [&>svg]:size-4 [&>svg]:shrink-0 [&>:where(svg:not([class*='text-']))]:text-fg-quaternary", className)} {...props} />
     </KbdSizeContext.Provider>
   )
 }

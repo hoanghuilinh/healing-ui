@@ -42,3 +42,8 @@ Trang so Figma và code 2 hàng (8 type, md, placeholder và có giá trị): ht
 
 - Số điện thoại, số thẻ, địa chỉ web, tên có @: cả khung đặt `dir="ltr"`, theo hướng dẫn của Wikimedia Codex (giữ mã vùng ở chỗ cũ, giữ nguyên cách viết địa chỉ). Không tự đoán theo nội dung: khung không biết phần đầu là mã vùng hay đơn vị tiền.
 - Ô rời kiểu tel, email, url, number có luật chung trong tokens (`typedNumbers`): chữ giữ thứ tự, đứng ở đầu dòng của trang.
+
+## Màu icon (30/12/2026, Claude tự duyệt theo A13)
+
+- Icon fg-quaternary, 16 px ở xs, 20 px từ sm. Icon có class cỡ riêng cũng giữ cỡ đó.
+- Icon của component khác đặt bên trong (Badge, Kbd, Checkbox, nút) giữ cỡ, màu của nó; icon có class màu riêng thì giữ màu đó (ui-rules B31).

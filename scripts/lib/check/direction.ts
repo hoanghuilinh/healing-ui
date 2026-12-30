@@ -264,7 +264,10 @@ export const check: Check = {
         }
         if (ts.isJsxOpeningLikeElement(node) && TURNS.test(node.tagName.getText())) {
           const outside = holder(node)
-          if (!/\brtl:/.test(classText(node)) && !(outside && /\brtl:/.test(classText(outside))))
+          // Tổ hợp phím xếp từ trái sang phải ở mọi ngôn ngữ, nên mũi tên giữa hai phím không lật.
+          if (outside?.tagName.getText() === "KbdGroup") {
+            if (/\brtl:/.test(classText(node))) say(node, `mũi tên trong KbdGroup không lật: ${node.tagName.getText()} (bỏ rtl:)`)
+          } else if (!/\brtl:/.test(classText(node)) && !(outside && /\brtl:/.test(classText(outside))))
             say(node, `icon chỉ hướng chưa lật: ${node.tagName.getText()} (thêm className="rtl:-scale-x-100")`)
         } else if (
           ts.isIdentifier(node) &&

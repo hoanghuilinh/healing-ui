@@ -12,7 +12,8 @@ import { cn } from "@/registry/healing/lib/utils"
 const markerVariants = cva(
   [
     "group/marker relative flex w-full min-h-4 items-center gap-md text-start text-sm text-tertiary",
-    "[&_svg:not([class*='size-'])]:size-4",
+    // Icon 16; icon có class cỡ riêng, icon của component khác (Link, Badge) giữ nguyên.
+    "[&_:where(svg:not([class*='size-'],&_[data-slot]:not([data-slot^=marker-],&)_svg))]:size-4",
     // Marker là link hoặc nút (render): gạch chân, đậm màu khi rê; vòng focus như Link.
     "[a]:underline [a]:underline-offset-3 [a]:hover:text-secondary [button]:cursor-pointer [button]:hover:text-secondary",
     "outline-none focus-visible:shadow-focus-ring [a]:rounded-xs [button]:rounded-xs",

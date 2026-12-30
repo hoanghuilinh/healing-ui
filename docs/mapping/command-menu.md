@@ -50,3 +50,8 @@ Claude tự duyệt theo A13. Trang so Figma và code (actions, command-only, em
 ## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
 
 Đang mở thì không in, trang phía sau vẫn in đủ: đây là ô tìm lệnh, không phải nội dung.
+
+## Màu icon (30/12/2026, Claude tự duyệt theo A13)
+
+- Icon của mục 20 px, fg-quaternary. Mũi tên giữa hai phím ở cuối dòng 16 px (`KbdGroup`), như Figma.
+- Icon của component khác đặt bên trong (Badge, Kbd, Checkbox, nút) giữ cỡ, màu của nó; icon có class màu riêng thì giữ màu đó (ui-rules B31).

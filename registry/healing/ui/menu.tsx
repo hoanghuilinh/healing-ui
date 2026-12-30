@@ -119,7 +119,7 @@ const ITEM_SIZE: Record<MenuSize, string> = {
   // Figma Mobile dropdown menu item: cao 44 (đệm dọc 12), mục không lề ngang (khung lo lề 16), icon 20; đang chạm nền bg-tertiary.
   // Nền chạm trải hết bề ngang khung (lùi -16, đệm 16) để vùng sáng không sát chữ.
   mobile:
-    "-mx-2xl min-h-11 rounded-none px-2xl py-xl [&_svg:not([class*='size-'])]:size-5 data-highlighted:bg-tertiary active:bg-tertiary data-disabled:hover:bg-transparent data-disabled:active:bg-transparent [&_[data-slot$=indicator]_svg]:size-5",
+    "-mx-2xl min-h-11 rounded-none px-2xl py-xl [&_:where(svg:not([class*='size-'],&_[data-slot]:not([data-slot^=menu-],&)_svg))]:size-5 data-highlighted:bg-tertiary active:bg-tertiary data-disabled:hover:bg-transparent data-disabled:active:bg-transparent [&_[data-slot$=indicator]_svg]:size-5",
 }
 
 const itemBase = [
@@ -133,8 +133,8 @@ const itemBase = [
   "focus-visible:inset-ring-2 focus-visible:inset-ring-(--color-focus-ring)",
   // Khoá: chuột trỏ, nhấn không đổi gì; mũi tên tới thì vẫn có nền, viền để biết đang đứng ở đâu.
   "data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:hover:bg-transparent data-disabled:hover:text-secondary data-disabled:active:bg-transparent",
-  // Phần đầu: icon 16 fg-quaternary.
-  "[&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 [&>svg:not([class*='text-'])]:text-fg-quaternary",
+  // Phần đầu: icon 16 fg-quaternary. Icon có class cỡ, màu riêng và icon của component khác (Avatar, Badge, Kbd) giữ nguyên.
+  "[&_svg]:shrink-0 [&_:where(svg:not([class*='size-'],&_[data-slot]:not([data-slot^=menu-],&)_svg))]:size-4 [&>svg:not([class*='text-'])]:text-fg-quaternary",
 ]
 
 type MenuItemProps = MenuPrimitive.Item.Props & {

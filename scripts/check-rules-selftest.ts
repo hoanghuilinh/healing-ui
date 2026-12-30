@@ -588,6 +588,39 @@ import { cn as fromAlias } from "@/registry/healing/lib/utils"
     expect: ['nhóm chữ "dots" phải trùng tên file: "dot"', "labels-vi.ts  [labels]  thiếu dot._selftest", "labels-ja.ts  [labels]  thiếu dot._selftest"],
   },
   {
+    name: "direction: mũi tên giữa hai phím của KbdGroup không lật",
+    file: "src/app/(site)/docs/components/_selftest.tsx",
+    content: `export const A = () => <KbdGroup><Kbd>G</Kbd><ArrowRightIcon aria-hidden /><Kbd>N</Kbd></KbdGroup>
+export const B = () => <KbdGroup><Kbd>G</Kbd><ArrowRightIcon className="rtl:-scale-x-100" /><Kbd>N</Kbd></KbdGroup>
+export const C = () => <Kbd><ArrowRightIcon /></Kbd>
+`,
+    expect: [
+      "_selftest.tsx:2  [direction]  mũi tên trong KbdGroup không lật: ArrowRightIcon",
+      "_selftest.tsx:3  [direction]  icon chỉ hướng chưa lật: ArrowRightIcon",
+    ],
+    reject: ["_selftest.tsx:1  [direction]"],
+  },
+  {
+    name: "icon-scope: luật tô, đặt cỡ icon chạm cả icon của component nằm bên trong",
+    file: "registry/healing/ui/_selftest.tsx",
+    content: `export const a = "flex [&_svg]:size-5"
+export const b = "hover:[&_svg:not([class*='text-'])]:text-fg-quaternary"
+export const c = "[&_:where(svg)]:size-4"
+export const d = "[&_:where(svg:not(&_[data-slot]:not([data-slot=spinner])_svg))]:size-4"
+export const e = "[:where(&)_:where(svg)]:text-fg-quaternary"
+export const f = "[&_:where(svg:not(&_[data-slot]:not([data-slot=spinner],&)_svg))]:size-4 [&_svg]:shrink-0"
+export const g = "[&>svg]:size-5 [&_[data-slot=x-icon]_svg]:size-4 [:where(&)_:where(svg)]:size-4"
+// [&_svg]:size-5 trong ghi chú thì không tính
+`,
+    expect: [
+      "_selftest.tsx:1,2  [icon-scope]  2 luật đặt thẳng lên mọi svg bên trong",
+      "_selftest.tsx:3  [icon-scope]  chưa chừa icon của component khác nằm bên trong",
+      "_selftest.tsx:4  [icon-scope]  thiếu & ở cuối danh sách phần riêng",
+      "_selftest.tsx:5  [icon-scope]  màu đặt lên icon của cả component khác nằm bên trong",
+    ],
+    reject: ["_selftest.tsx:6  [icon-scope]", "_selftest.tsx:7  [icon-scope]", "_selftest.tsx:8  [icon-scope]"],
+  },
+  {
     name: "icon-imports: nhập cả bộ (cả trong mã mẫu), tên không có thật, nhầm tên (tên kèm kiểu icon, import type thì được)",
     file: "src/components/_selftest.tsx",
     content: `import { CheckIcon } from "@healing-icons/react"

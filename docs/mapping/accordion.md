@@ -39,3 +39,8 @@ Panel chỉ cắt nội dung trong lúc trượt, bằng `clip-path: inset(-4px)
 ## Đoạn văn, liên kết trong ô chữ (29/12/2026, Claude tự duyệt theo A13)
 
 - `AccordionContent` nhận vài đoạn văn, danh sách: cách nhau một cỡ chữ (sm 14, md 16, lg 18 px). shadcn đặt 16 px cho thẻ `p`; ở đây theo cỡ chữ, cùng quy tắc với bài viết của Figma. Liên kết viết bằng thẻ `a` trần có gạch chân, như shadcn. Quy tắc chung: ui-rules B29.
+
+## Màu icon (30/12/2026, Claude tự duyệt theo A13)
+
+- Rê vào thì chỉ mũi tên đậm lên `fg-quaternary_hover`, icon đầu giữ nguyên, đúng cả 72 biến thể của Figma. Trước đó mũi tên không đổi màu.
+- Icon của component khác đặt bên trong (Badge, Kbd, Checkbox, nút) giữ cỡ, màu của nó; icon có class màu riêng thì giữ màu đó (ui-rules B31).

@@ -59,10 +59,10 @@ const chipVariants = cva(
   {
     variants: {
       size: {
-        "3xs": "h-6 max-w-40 gap-sm px-lg text-xs [&_svg]:size-4 has-data-[slot=chip-avatar]:ps-xs",
-        xs: "h-8 max-w-50 gap-xs px-xl text-sm [&_svg]:size-4 has-data-[slot=chip-avatar]:ps-sm",
-        sm: "h-9 max-w-50 gap-xs px-xl text-sm [&_svg]:size-4 has-data-[slot=chip-avatar]:ps-md",
-        md: "h-10 max-w-50 gap-sm px-2xl text-md [&_svg]:size-5 has-data-[slot=chip-avatar]:ps-md",
+        "3xs": "h-6 max-w-40 gap-sm px-lg text-xs [&_:where(svg:not([data-slot=avatar]_svg))]:size-4 has-data-[slot=chip-avatar]:ps-xs",
+        xs: "h-8 max-w-50 gap-xs px-xl text-sm [&_:where(svg:not([data-slot=avatar]_svg))]:size-4 has-data-[slot=chip-avatar]:ps-sm",
+        sm: "h-9 max-w-50 gap-xs px-xl text-sm [&_:where(svg:not([data-slot=avatar]_svg))]:size-4 has-data-[slot=chip-avatar]:ps-md",
+        md: "h-10 max-w-50 gap-sm px-2xl text-md [&_:where(svg:not([data-slot=avatar]_svg))]:size-5 has-data-[slot=chip-avatar]:ps-md",
       },
       type: {
         gray: [

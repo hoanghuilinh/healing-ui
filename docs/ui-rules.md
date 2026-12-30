@@ -466,7 +466,8 @@ Icon không mặc nhiên lấy màu của chữ đứng cạnh. Figma gắn cho 
 
 | Vai trò | default | hover, active |
 |---|---|---|
-| Icon cạnh chữ thường (nút phụ, link xám, mục menu, chip) | `fg-quaternary` | `fg-quaternary_hover` |
+| Icon cạnh chữ của nút phụ, link xám, mục điều hướng, ô chọn | `fg-quaternary` | `fg-quaternary_hover` |
+| Icon cạnh chữ của thứ để chọn hay để đọc (chip, mục menu, Tag, tệp đang tải) | `fg-quaternary` | như default |
 | Icon đứng một mình, cần thấy rõ (mắt mật khẩu, nút chỉ icon trong Button group, X của banner, icon đầu Drawer) | `fg-tertiary` | `fg-tertiary_hover` |
 | Icon của nút, link, chip màu brand | `fg-brand-secondary` | `fg-brand-secondary_hover` |
 | Dấu check, dấu X của thứ đang chọn | `fg-brand-primary` | `fg-brand-secondary_hover` |
@@ -475,7 +476,14 @@ Icon không mặc nhiên lấy màu của chữ đứng cạnh. Figma gắn cho 
 | Icon trạng thái trên nền trang | `fg-success-secondary`, `fg-error-secondary` | như default |
 | Icon trên nền đậm | theo chữ, mờ 0,6 | mờ 0,7 |
 
-- Màu đặt ở ô bọc icon (`data-slot="…-icon"`), không đặt thẳng lên `svg`: icon mang class màu riêng thì màu đó thắng.
+- **Luật của component chỉ áp cho icon của chính nó.** Viết `[&_svg]:size-5` ở nơi nhận nội dung tuỳ ý (tab, mục menu, ô nhập, nút) thì icon của Badge, Kbd, Checkbox nằm bên trong cũng bị phóng to, đổi màu. Cách viết:
+  - cỡ: `[&_:where(svg:not(&_[data-slot]:not([data-slot=<phần riêng>],[data-slot=spinner],&)_svg))]:size-4`
+  - màu: `[&_:where(svg:not([class*='text-'],&_[data-slot]:not([data-slot=spinner],&)_svg))]:text-fg-quaternary`
+  - Đọc là: mọi `svg`, trừ `svg` nằm trong một phần tử khác có `data-slot`. Phần riêng của component thì kể tên ra; `&` cuối danh sách là khung cùng kiểu nằm trong nhau.
+- `:where` giữ độ ưu tiên bằng một class, nên ba thứ này luôn thắng: cỡ icon của phần tử nhỏ (`[&_svg]:size-3` của Badge), class màu đặt ngay trên icon, `className="[&_svg]:size-6"` của nơi dùng.
+- Nhiều trạng thái thì đặt biến theo trạng thái ở gốc (`[--tab-icon:…]`), chỉ một luật dài đọc biến đó.
+- Nơi chỉ chứa đúng icon của nó (ô icon, nút X, dấu tích) vẫn viết `[&_svg]:size-4`. Module `icon-scope` của check:rules giữ danh sách những nơi đó, chỗ mới thì báo lỗi.
+- Component có ô bọc icon (`data-slot="…-icon"`) thì màu đặt ở ô bọc, không đặt lên `svg`.
 - Vòng quay lúc tải theo màu chữ, vì nó thay cho chữ.
 - Hàm `…Variants` xuất ra ngoài phải đúng cả khi không gọi `cn`: nếu một giá trị đè màu của giá trị khác thì gộp sẵn trong hàm. Test `tests/variant-classes.spec.ts` thử mọi tổ hợp.
 - Đọc màu icon trong Figma thì đặt `figma.skipInvisibleInstanceChildren = false` trước: mặc định công cụ bỏ qua mọi thứ nằm trong instance đang ẩn, mà ô icon của phần lớn set ẩn sẵn.

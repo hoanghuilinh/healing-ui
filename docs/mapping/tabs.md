@@ -76,3 +76,8 @@ Tab divider (TabsSeparator) Stable, Claude tự duyệt theo A13. Trang so 3 c�
 ## In ra giấy (29/12/2026, Claude tự duyệt theo A13)
 
 - Nội dung của tab ngang là `print:basis-auto`: Tabs là cột `flex` có con `flex-1`, thiếu lớp này thì ở mép tờ Chrome để phần đứng sau nằm đè lên dòng cuối. Tab đang ẩn không in, như trên màn hình.
+
+## Màu icon (30/12/2026, Claude tự duyệt theo A13)
+
+- Icon theo màu của kiểu tab, đậm lên khi rê, khi chọn.
+- Icon của component khác đặt bên trong (Badge, Kbd, Checkbox, nút) giữ cỡ, màu của nó; icon có class màu riêng thì giữ màu đó (ui-rules B31).

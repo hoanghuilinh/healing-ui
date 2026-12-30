@@ -40,7 +40,8 @@ const navigationMenuTriggerStyle = cva(
     "focus-visible:shadow-focus-ring",
     // Base UI khoá nút mở bằng aria-disabled (vẫn tới được bằng phím), không phải disabled của trình duyệt.
     "data-disabled:cursor-not-allowed data-disabled:opacity-50",
-    "[&_svg]:pointer-events-none [&_svg]:shrink-0",
+    // Màu icon là --nav-icon của từng kiểu. Icon có class màu riêng, icon của component khác (Badge, Avatar) giữ nguyên.
+    "[--nav-icon:var(--color-fg-quaternary)] [&_:where(svg:not([class*='text-'],&_[data-slot]:not([data-slot^=navigation-menu-],[data-slot=spinner],&)_svg))]:text-(--nav-icon) [&_svg]:pointer-events-none [&_svg]:shrink-0",
   ],
   {
     variants: {
@@ -50,20 +51,21 @@ const navigationMenuTriggerStyle = cva(
           "hover:bg-primary-hover hover:text-secondary-hover data-popup-open:bg-primary-hover",
           "data-active:forced-highlight data-active:bg-secondary data-active:font-semibold data-active:text-secondary-hover data-active:hover:bg-secondary-hover",
           "data-disabled:hover:bg-transparent data-disabled:hover:text-secondary",
-          "[&_[data-slot=navigation-menu-chevron]]:size-4 [&_svg]:size-5 [&_svg]:text-fg-quaternary hover:[&_svg]:text-fg-quaternary-hover data-disabled:hover:[&_svg]:text-fg-quaternary data-active:[&_svg]:text-fg-quaternary-hover",
+          "[&_:where(svg:not(&_[data-slot]:not([data-slot^=navigation-menu-],[data-slot=spinner],&)_svg))]:size-5 [&_[data-slot=navigation-menu-chevron]]:size-4",
+          "hover:[--nav-icon:var(--color-fg-quaternary-hover)] data-disabled:hover:[--nav-icon:var(--color-fg-quaternary)] data-active:[--nav-icon:var(--color-fg-quaternary-hover)]",
         ],
         website: [
           "h-7 gap-xxs rounded-md px-sm py-xs font-semibold text-secondary",
           "hover:text-secondary-hover data-popup-open:text-secondary-hover data-active:text-secondary-hover",
           "data-disabled:hover:text-secondary",
-          "[&_svg]:size-4 [&_svg]:text-fg-quaternary",
+          "[&_:where(svg:not(&_[data-slot]:not([data-slot^=navigation-menu-],[data-slot=spinner],&)_svg))]:size-4",
         ],
         line: [
           "h-9 gap-xs border-b-2 border-transparent px-xxs pt-xs pb-lg font-medium text-quaternary",
           "hover:border-primary hover:text-secondary data-popup-open:text-secondary",
           "data-active:border-(--color-fg-brand-primary) data-active:font-semibold data-active:text-brand-secondary data-active:hover:border-(--color-fg-brand-primary) data-active:hover:text-brand-secondary-hover",
           "data-disabled:hover:border-transparent data-disabled:hover:text-quaternary",
-          "[&_svg]:size-4 [&_svg]:text-fg-quaternary data-active:[&_svg]:text-fg-brand-secondary-hover",
+          "data-active:[--nav-icon:var(--color-fg-brand-secondary-hover)] [&_:where(svg:not(&_[data-slot]:not([data-slot^=navigation-menu-],[data-slot=spinner],&)_svg))]:size-4",
           // Tương phản cao: trình duyệt vẽ cả viền trong suốt, nên mục thường phải có gạch trùng màu nền.
           "forced-colors:not-data-active:not-hover:border-[Canvas]",
         ],
@@ -333,7 +335,8 @@ function NavigationMenuLink({
       className={cn(
         "flex w-80 max-w-full items-start gap-xl rounded-md p-xl text-sm text-primary transition-colors outline-none",
         "hover:bg-primary-hover focus-visible:shadow-focus-ring data-active:bg-primary-hover",
-        "[&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-fg-quaternary hover:[&>svg]:text-fg-quaternary-hover focus-visible:[&>svg]:text-fg-quaternary-hover data-active:[&>svg]:text-fg-quaternary-hover",
+        "[--nav-icon:var(--color-fg-quaternary)] [&>:where(svg:not([class*='text-']))]:text-(--nav-icon) [&>svg]:size-5 [&>svg]:shrink-0",
+        "hover:[--nav-icon:var(--color-fg-quaternary-hover)] focus-visible:[--nav-icon:var(--color-fg-quaternary-hover)] data-active:[--nav-icon:var(--color-fg-quaternary-hover)]",
         className
       )}
       {...props}
