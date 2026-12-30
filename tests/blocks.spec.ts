@@ -322,10 +322,9 @@ test("block log-in-01: số đo Figma, đổi tab Sign up, Log in", async ({
     "aria-selected",
     "true"
   )
-  await expect(page.locator("input[name=password]:visible")).toHaveAttribute(
-    "autocomplete",
-    "new-password"
-  )
+  await expect(
+    openPanel(page).locator("input[name=password]")
+  ).toHaveAttribute("autocomplete", "new-password")
   await page.getByRole("tab", { name: "Log in" }).click()
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "Log in to your account"
@@ -679,7 +678,7 @@ test("block settings-01: Cancel ở tab Profile bỏ ảnh vừa chọn, trả c
   await language.click()
   await clickItem(page.getByRole("option", { name: "English (UK)" }))
   await expect(language).toContainText("English (UK)")
-  await page.getByRole("button", { name: "Cancel" }).click()
+  await openPanel(page).getByRole("button", { name: "Cancel" }).click()
   await expect(photo).toHaveCount(0)
   await expect(first).toHaveValue("Olivia")
   await expect(language).toContainText("English (US)")
@@ -1788,12 +1787,14 @@ test("block blog-02: số đo Figma, tab lọc, tìm kiếm, sắp xếp, mobile
   await page.getByRole("searchbox", { name: "Search posts" }).fill("planning 101")
   await expect(root.getByRole("article")).toHaveCount(1)
   await page.getByRole("searchbox", { name: "Search posts" }).fill("zzz")
-  await expect(root.getByText("No posts match your search.")).toBeVisible()
+  await expect(
+    openPanel(root).getByText("No posts match your search.")
+  ).toBeVisible()
   await page.getByRole("searchbox", { name: "Search posts" }).fill("")
   await root.getByRole("combobox", { name: "Sort posts" }).click()
   await clickItem(page.getByRole("option", { name: "Oldest first" }))
   await expect(
-    root.getByRole("article").first().getByRole("heading")
+    openPanel(root).getByRole("article").first().getByRole("heading")
   ).toHaveText("Podcast: Creating a better CX Community")
   await root.getByRole("button", { name: "Page 2" }).click()
   await expect(root.getByRole("button", { name: "Page 2" })).toHaveAttribute(
@@ -4865,7 +4866,9 @@ test("block log-in-05 đến 08: cột 360 cao đúng Figma, thanh trên log-in-
   await expect(page.locator("header")).toBeVisible()
   await expect(sso).toBeVisible()
   await page.getByRole("tab", { name: "Sign up" }).click()
-  await expect(page.getByRole("button", { name: "Get started" })).toBeVisible()
+  await expect(
+    openPanel(page).getByRole("button", { name: "Get started" })
+  ).toBeVisible()
 })
 
 test("block log-in-09 đến 13: cột form đúng vị trí Figma, dưới 1024 chỉ còn form", async ({

@@ -486,11 +486,13 @@ test("block data-table-05: hoàn tác bằng phím và nút, nhân bản, xoá t
 
   // Xoá hết: bảng nhường chỗ cho trạng thái trống, focus về nút thêm.
   for (let left = 9; left >= 0; left--) {
-    await button(page, /^Actions for/)
-      .first()
-      .click()
-    await settled(page.getByRole("menu"))
-    await clickItem(page.getByRole("menuitem", { name: "Delete" }))
+    // Tìm menu theo tên: menu của hàng vừa xoá có thể còn đang đóng.
+    const actions = button(page, /^Actions for/).first()
+    const name = (await actions.getAttribute("aria-label"))!
+    await actions.click()
+    const menu = page.getByRole("menu", { name, exact: true })
+    await settled(menu)
+    await menu.getByRole("menuitem", { name: "Delete" }).click()
     await expect(count(page)).toHaveText(
       `${left} product${left === 1 ? "" : "s"}`
     )

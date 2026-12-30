@@ -189,7 +189,7 @@ const CASES: Case[] = [
     reject: ["_selftest.ts:5  [Test đòi hiện trọn"],
   },
   {
-    name: "test-ready: bấm khi trang chưa chắc đã chạy (cả qua hàm của tệp, hàm nhập vào; bài chỉ đọc, bài sau thì không tính)",
+    name: "test-ready: bấm, sửa chữ của trang khi trang chưa chắc đã chạy (cả qua hàm của tệp, hàm nhập vào; bài chỉ đọc, bài sau, phần tử đo tạm thì không tính)",
     file: "tests/_selftest.ts",
     content: [
       'import { test } from "@playwright/test"',
@@ -203,10 +203,19 @@ const CASES: Case[] = [
       'test("3", async ({ page }) => { await page.goto("/c"); await page.title() })',
       'test("4", async ({ page }) => { await page.locator("a").click() })',
       'test("5", async ({ page }) => { await page.reload(); await standOn(page.locator("a")) })',
+      'test("6", async ({ page }) => { await page.goto("/d"); await page.locator("a").evaluate((el) => { el.textContent = "b" }) })',
+      'test("7", async ({ page }) => { await enter(page); await page.locator("a").evaluate((el) => el.remove()) })',
+      'test("8", async ({ page }) => { await page.goto("/e"); await page.evaluate(() => { const el = document.createElement("i"); document.body.append(el); const width = el.offsetWidth; el.remove(); return width }) })',
       "",
     ].join("\n"),
-    expect: ["_selftest.ts:7  [test-ready]", "_selftest.ts:11  [test-ready]"],
-    reject: ["_selftest.ts:8  [test-ready]", "_selftest.ts:9  [test-ready]", "_selftest.ts:10  [test-ready]"],
+    expect: ["_selftest.ts:7  [test-ready]", "_selftest.ts:11  [test-ready]", "_selftest.ts:12  [test-ready]"],
+    reject: [
+      "_selftest.ts:8  [test-ready]",
+      "_selftest.ts:9  [test-ready]",
+      "_selftest.ts:10  [test-ready]",
+      "_selftest.ts:13  [test-ready]",
+      "_selftest.ts:14  [test-ready]",
+    ],
   },
   {
     name: "test-settled: bấm vào khung nổi vừa mở mà chưa chờ nó đứng yên (qua biến, viết thẳng; đóng rồi mở lại thì chờ lại; đọc cỡ, bấm nút ngoài khung thì không tính)",

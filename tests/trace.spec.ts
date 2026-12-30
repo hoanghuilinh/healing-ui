@@ -83,6 +83,7 @@ test("trace: còn chỗ thì chữ phụ hiện đủ; tiêu đề dài thì ch�
 
   // Tiêu đề dài: chữ phụ ngắn đứng nguyên, tiêu đề nhường chỗ.
   await page.goto("/docs/components/trace")
+  await ready(page)
   const line = page
     .locator("[data-slot=trace-line]")
     .filter({ has: about })
