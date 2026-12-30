@@ -4,6 +4,10 @@ Mọi thay đổi của component cài qua registry `@healing` (`npx shadcn@late
 
 Muốn đọc nhanh: trang [Changelog](https://healing-ui.vercel.app/docs/changelog) chỉ có những điều đáng chú ý, kèm link tới hướng dẫn.
 
+## 30/12/2026
+
+- **Video player**: kéo nhanh trên thanh tiến độ thì hình chạy theo sát con trỏ. Trước đây con trỏ cứ nhích là trình duyệt bỏ dở việc tua đang làm, nên lúc kéo hình thưa hẳn, trên Firefox gần như đứng yên.
+
 ## 29/12/2026
 
 - **Ô nhập trong form**: mọi loại ô dùng được với React Hook Form, TanStack Form, Formisch, như với form của Base UI và Server Action. Cách nối từng loại ô và form mẫu: nhóm trang [Forms](https://healing-ui.vercel.app/docs/forms).

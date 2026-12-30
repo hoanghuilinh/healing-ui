@@ -136,7 +136,7 @@ test("list: kéo chuột trong menu mở từ dòng thì dòng không trượt",
   const row = page.getByRole("list", { name: "Files" }).getByRole("listitem")
   await row.getByRole("button", { name: "Options" }).click()
   const item = page.getByRole("menuitem", { name: "Edit" })
-  await expect(item).toBeVisible()
+  await settled(item)
   const box = (await item.boundingBox())!
   await page.mouse.move(box.x + box.width - 8, box.y + box.height / 2)
   await page.mouse.down()

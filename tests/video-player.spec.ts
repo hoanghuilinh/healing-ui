@@ -442,8 +442,9 @@ test("nhấn và kéo trên thanh tiến độ: hình theo đúng con trỏ, ké
   await expect(part(own, "time")).toHaveText("00:03")
   await expect(part(own, "remaining")).toHaveText("-00:09")
 
+  // Đã tới nơi rồi mới thả: WebKit trên Linux mà bị bảo tua tiếp giữa chừng thì có lúc dừng ở chặng vừa đi qua.
   await page.mouse.move(seek.x(7.62), seek.y - 120, { steps: 6 })
-  await expect.poll(() => now(own)).toBeCloseTo(7.62, 1)
+  await arrived(own, 7.62)
   expect(await thumb(own)).toBeCloseTo(seek.x(7.62), 0)
   await expect(part(own, "preview-time")).toHaveText("00:0700:12")
   await page.mouse.up()
@@ -456,6 +457,77 @@ test("nhấn và kéo trên thanh tiến độ: hình theo đúng con trỏ, ké
   await page.mouse.move(seek.x(2.4), seek.y)
   await expect(part(own, "preview-time")).toHaveText("00:0200:12")
   await arrived(own, 7.62)
+})
+
+/** Thẻ video tua chậm theo ý bài thử: ghi lại mọi giây được bảo tới, chỉ tới nơi khi gọi `finish`. */
+async function slowSeeks(own: Locator) {
+  await own.locator("video").evaluate((video: HTMLVideoElement) => {
+    let time = 0
+    let busy = false
+    const asked: number[] = []
+    Object.defineProperties(video, {
+      seeking: { get: () => busy },
+      currentTime: {
+        get: () => time,
+        set: (seconds: number) => {
+          asked.push(Math.floor(seconds))
+          time = seconds
+          busy = true
+        },
+      },
+    })
+    Object.assign(video, {
+      asked,
+      finish: () => {
+        busy = false
+        video.dispatchEvent(new Event("timeupdate"))
+        video.dispatchEvent(new Event("seeked"))
+      },
+    })
+  })
+  type Slow = HTMLVideoElement & { asked: number[]; finish: () => void }
+  const video = own.locator("video")
+  return {
+    asked: () => video.evaluate((video) => (video as Slow).asked),
+    finish: () => video.evaluate((video) => (video as Slow).finish()),
+  }
+}
+
+test("kéo nhanh hơn trình duyệt kịp tua: xong chặng này mới tới chỗ con trỏ đang đứng, thả ra thì tới thẳng chỗ thả", async ({
+  page,
+}) => {
+  await firefoxMouse(page)
+  const own = await open(page, DOCS, SAMPLE)
+  const seek = await track(own)
+  const { asked, finish } = await slowSeeks(own)
+  // Nhắm vào giữa từng giây: vị trí con trỏ có thể bị làm tròn tới điểm ảnh.
+  const point = (second: number) => seek.x(second + 0.5)
+
+  await page.mouse.move(point(2), seek.y)
+  await page.mouse.down()
+  for (const second of [4, 6, 8]) {
+    await page.mouse.move(point(second), seek.y)
+    await expect(part(own, "time")).toHaveText(`00:0${second}`)
+  }
+  // Chặng đầu chưa xong: núm và giờ đã theo con trỏ, hình thì chưa bị bảo tua thêm lần nào.
+  expect(await asked()).toEqual([2])
+  await finish()
+  expect(await asked()).toEqual([2, 8])
+  await expect(part(own, "time")).toHaveText("00:08")
+  // Xong hết rồi thì thôi, không tua lại chỗ cũ.
+  await finish()
+  expect(await asked()).toEqual([2, 8])
+
+  // Thả giữa chừng: tới thẳng chỗ thả, chặng còn chờ thì bỏ.
+  await page.mouse.move(point(5), seek.y)
+  await page.mouse.move(point(3), seek.y)
+  await expect(part(own, "time")).toHaveText("00:03")
+  expect(await asked()).toEqual([2, 8, 5])
+  await page.mouse.up()
+  await expect.poll(asked).toEqual([2, 8, 5, 3])
+  await finish()
+  await expect(part(own, "time")).toHaveText("00:03")
+  expect(await asked()).toEqual([2, 8, 5, 3])
 })
 
 test("giữ yên trên thanh tiến độ lúc đang phát: núm đứng ở con trỏ, thả ra thì phát từ chỗ đó", async ({

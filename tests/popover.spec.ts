@@ -55,6 +55,7 @@ test("popover: arrow hiện và nằm trên mép khung theo side", async ({ page
   const dialog = page.getByRole("dialog")
   const arrow = dialog.locator("[data-slot=popover-arrow]")
   await expect(arrow).toHaveAttribute("data-side", "bottom")
+  await settled(dialog)
   const a = (await arrow.boundingBox())!
   const d = (await dialog.boundingBox())!
   expect(Math.abs(a.y + a.height / 2 - d.y)).toBeLessThanOrEqual(1)

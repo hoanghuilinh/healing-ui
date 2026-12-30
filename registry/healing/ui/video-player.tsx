@@ -422,6 +422,7 @@ function VideoPlayer({
   onPause,
   onEnded,
   onTimeUpdate,
+  onSeeked,
   onLoadedMetadata,
   onDurationChange,
   onVolumeChange,
@@ -439,6 +440,8 @@ function VideoPlayer({
   const sheetRef = React.useRef<HTMLTrackElement>(null)
   /** Giây đang giữ trên thanh tua, null khi không kéo. */
   const heldRef = React.useRef<number | null>(null)
+  /** Đang kéo mà chặng trước chưa tua xong: giây sẽ tới sau đó, null là không có. */
+  const nextRef = React.useRef<number | null>(null)
   /** Ngón tay chạm lúc thanh điều khiển đang ẩn: lần chạm này chỉ để gọi thanh hiện lại. */
   const callRef = React.useRef(false)
   const idleTimer = React.useRef<number | undefined>(undefined)
@@ -559,7 +562,10 @@ function VideoPlayer({
   function seek(seconds: number) {
     const v = videoRef.current
     if (!v) return
-    if (Math.abs(v.currentTime - seconds) > 0.01) v.currentTime = seconds
+    // Có chỗ mới thì trình duyệt bỏ dở chặng đang tua: kéo nhanh thì không hình nào kịp hiện. Nên còn kéo thì xong chặng này
+    // mới tới chỗ con trỏ đang đứng (onSeeked); thả ra thì tới thẳng.
+    nextRef.current = heldRef.current !== null && v.seeking ? seconds : null
+    if (nextRef.current === null && Math.abs(v.currentTime - seconds) > 0.01) v.currentTime = seconds
     setTime(seconds)
   }
 
@@ -683,6 +689,10 @@ function VideoPlayer({
           // Đang giữ thanh tua thì núm đứng ở con trỏ, dù video vẫn chạy.
           if (heldRef.current === null) setTime(e.currentTarget.currentTime)
           onTimeUpdate?.(e)
+        }}
+        onSeeked={(e) => {
+          if (nextRef.current !== null) seek(nextRef.current)
+          onSeeked?.(e)
         }}
         onLoadedMetadata={(e) => {
           setDuration(e.currentTarget.duration)
