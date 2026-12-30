@@ -21,9 +21,7 @@ export default function Page() {
   return (
     <main className="flex flex-col items-start gap-3xl p-5xl">
       <div className="flex flex-col gap-xs">
-        <h1 className="font-display text-display-xs font-semibold">
-          Việc hôm nay
-        </h1>
+        <h1 className="text-display-xs font-semibold">Việc hôm nay</h1>
         <p className="text-tertiary">Chưa có việc nào.</p>
       </div>
       <Button iconLeading={<PlusIcon />}>Thêm việc</Button>

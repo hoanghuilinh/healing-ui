@@ -81,6 +81,9 @@
   body {
     background-color: var(--color-bg-primary);
     color: var(--color-text-primary);
+  }
+  /* Khung con chọn bộ font riêng thì chữ bên trong đổi theo: font thừa kế từ trang là giá trị đã tính xong, không tự đổi. */
+  body, [data-font] {
     font-family: var(--font-family-body);
   }
   /*

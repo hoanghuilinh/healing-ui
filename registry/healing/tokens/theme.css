@@ -635,6 +635,68 @@
   --breakpoint-desktop: 1024px;
 }
 
+/* Cỡ display dùng font tiêu đề, như style Display của Figma. */
+@utility text-display-xs {
+  :where(&) {
+    font-family: var(--font-family-display);
+  }
+}
+@utility text-display-sm {
+  :where(&) {
+    font-family: var(--font-family-display);
+  }
+}
+@utility text-display-md {
+  :where(&) {
+    font-family: var(--font-family-display);
+  }
+}
+@utility text-display-lg {
+  :where(&) {
+    font-family: var(--font-family-display);
+  }
+}
+@utility text-display-xl {
+  :where(&) {
+    font-family: var(--font-family-display);
+  }
+}
+@utility text-display-2xl {
+  :where(&) {
+    font-family: var(--font-family-display);
+  }
+}
+@utility text-display-3xl {
+  :where(&) {
+    font-family: var(--font-family-display);
+  }
+}
+@utility text-display-4xl {
+  :where(&) {
+    font-family: var(--font-family-display);
+  }
+}
+@utility text-display-5xl {
+  :where(&) {
+    font-family: var(--font-family-display);
+  }
+}
+@utility text-display-6xl {
+  :where(&) {
+    font-family: var(--font-family-display);
+  }
+}
+@utility text-display-7xl {
+  :where(&) {
+    font-family: var(--font-family-display);
+  }
+}
+@utility text-display-8xl {
+  :where(&) {
+    font-family: var(--font-family-display);
+  }
+}
+
 /* Ô bị khoá hoặc chỉ đọc: trỏ vào không đổi màu. Dùng: data-disabled:hover-off. */
 @utility hover-off {
   --color-fg-quaternary-hover: var(--color-fg-quaternary);

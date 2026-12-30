@@ -288,6 +288,9 @@ files["dimension.css"] =
 // 6. Typography: data-font. Font weight quy đổi tên style sang số (FB-4).
 {
   const c = col("typography")
+  // Bộ font dùng chung một font cho tiêu đề và thân bài thì tiêu đề trỏ về thân bài: dự án chỉ đổi --font-family-body là đổi cả hai.
+  const sameFont = (t: Token, m: string) =>
+    t.codeSyntax === "--font-family-display" && t.modes[m] === bySyntax.get("--font-family-body")!.modes[m]
   files["typography.css"] =
     header(
       "6. Typography: data-font. Font weight là số; biến *-italic cần thêm font-style: italic"
@@ -297,7 +300,7 @@ files["dimension.css"] =
         const sel = `[data-font="${MODE_SLUG.typography[m]}"]`
         return block(
           i === 0 ? `:root, ${sel}` : sel,
-          tokensOf("typography").map((t) => decl(t, value(t, t.modes[m])))
+          tokensOf("typography").map((t) => decl(t, sameFont(t, m) ? "var(--font-family-body)" : value(t, t.modes[m])))
         )
       })
       .join("\n") +
@@ -673,10 +676,27 @@ files["theme.css"] =
     .join("\n") +
   "\n}\n\n" +
   `@theme {\n  --breakpoint-*: initial;\n  --breakpoint-tablet: ${bp("--breakpoint-tablet")};\n  --breakpoint-desktop: ${bp("--breakpoint-desktop")};\n}\n\n` +
+  displayFont() +
   hoverOff() +
   scrollGutter() +
   printFrame() +
   dimOnce()
+
+/**
+ * Style "Display …" của Figma dùng font-family-display, style "Text …" dùng font-family-body: bộ font Fraunces, Bricolage Grotesque chỉ
+ * đổi tiêu đề. Theme của Tailwind gắn được cỡ, cao dòng, giãn chữ vào text-*, không gắn được font, nên khai báo thêm @utility cùng tên.
+ * :where() không thêm độ nặng: font-mono, font-body viết cùng chỗ vẫn thắng, đứng trước hay sau cũng vậy.
+ */
+function displayFont() {
+  return (
+    `/* Cỡ display dùng font tiêu đề, như style Display của Figma. */\n` +
+    textNames
+      .filter((n) => n.startsWith("display-"))
+      .map((n) => `@utility text-${n} {\n  :where(&) {\n    font-family: var(--font-family-display);\n  }\n}\n`)
+      .join("") +
+    "\n"
+  )
+}
 
 /**
  * Khung bị khoá mờ 50%, nút, ô chọn bên trong cũng khoá nên tự mờ thêm lần nữa, còn 25%: nhạt hơn hẳn phần chung quanh, trong khi
@@ -869,6 +889,9 @@ function baseLayer() {
   body {
     background-color: var(--color-bg-primary);
     color: var(--color-text-primary);
+  }
+  /* Khung con chọn bộ font riêng thì chữ bên trong đổi theo: font thừa kế từ trang là giá trị đã tính xong, không tự đổi. */
+  body, [data-font] {
     font-family: var(--font-family-body);
   }
   /*
@@ -976,7 +999,7 @@ files["aliases.css"] =
   ) +
   `@theme inline {\n` +
   SHADCN.map(([s, h]) => `  --color-${s}: var(--color-${h});`).join("\n") +
-  `\n  --radius: var(--radius-lg);\n}\n\n` +
+  `\n  --radius: var(--radius-lg);\n  --font-heading: var(--font-family-display);\n}\n\n` +
   `/* globals.css của create-next-app và shadcn có sẵn --color-background: var(--background): cho hai biến đó trỏ về token Healing. */\n` +
   `:root, [data-theme], [data-brand], [data-neutral] {\n  --background: var(--color-bg-primary);\n  --foreground: var(--color-text-primary);\n}\n`
 

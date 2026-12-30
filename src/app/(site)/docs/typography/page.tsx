@@ -125,7 +125,7 @@ export default function TypographyPage() {
       <Group
         id="display"
         title="Display"
-        note="Tiêu đề lớn, trang marketing. Mẫu ở đậm semibold. Từ 36 px trở lên chữ khít lại (letter-spacing -2%, cỡ rất lớn tới -4%) như text style Figma; cỡ chữ và độ khít đổi theo breakpoint."
+        note="Tiêu đề lớn, trang marketing. Dùng font tiêu đề (--font-family-display), các cỡ còn lại dùng font thân bài. Mẫu ở đậm semibold. Từ 36 px trở lên chữ khít lại (letter-spacing -2%, cỡ rất lớn tới -4%) như text style Figma; cỡ chữ và độ khít đổi theo breakpoint."
         rows={DISPLAY}
       />
       <Group
