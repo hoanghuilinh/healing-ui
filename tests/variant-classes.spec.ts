@@ -19,9 +19,9 @@ type Config = { variants?: Record<string, Record<string, unknown>> }
 function exported() {
   const id = load.resolve("class-variance-authority")
   const real = load(id) as { cva: (base: unknown, config?: Config) => unknown }
-  const module = load.cache[id]!
+  const cached = load.cache[id]!
   let configs: Config[] = []
-  module.exports = {
+  cached.exports = {
     ...real,
     cva: (base: unknown, config: Config = {}) => {
       configs.push(config)
@@ -51,7 +51,7 @@ function exported() {
       if (/(Variants|Style)$/.test(name))
         found.push({ name, run: value as (props: Props) => string, combos })
   }
-  module.exports = real
+  cached.exports = real
   return found
 }
 

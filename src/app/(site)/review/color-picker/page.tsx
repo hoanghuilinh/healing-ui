@@ -18,8 +18,7 @@ export default function ColorPickerReview() {
             <ColorPicker variant="minimal" defaultValue={REVIEW_PICKER.value} aria-label="Màu" />
           ) : (
             <ColorPicker defaultValue={REVIEW_PICKER.value} swatches={REVIEW_PICKER.swatches} swatchesAction={
-                <Link size="xs" hierarchy="gray">
-                  <PlusIcon aria-hidden />
+                <Link size="xs" hierarchy="gray" iconLeading={<PlusIcon />}>
                   Add
                 </Link>
               } />

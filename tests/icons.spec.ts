@@ -2,6 +2,7 @@ import { expect, test, type Page } from "@playwright/test"
 
 import { token } from "./colors"
 import { ready } from "./hydrated"
+import { settled } from "./settled"
 
 // Icon có biến màu riêng, thường nhạt hơn chữ một bậc (docs/ui-rules.md B31). Màu đọc từ Figma, tính cả những ô icon đang ẩn.
 type Row = [host: string, icon: string, color: string, hover?: string]
@@ -125,6 +126,14 @@ const COLORS: Record<string, Row[]> = {
       "svg",
       "fg-quaternary-hover",
     ],
+  ],
+  // Mục trong khung mở của Navigation menu.
+  "/review/nav-menu-item": [
+    both(
+      "[data-review-row] [data-slot=navigation-menu-link]",
+      "svg",
+      "fg-quaternary"
+    ),
   ],
   "/review/button-group": [
     both("#icon-leading button", "svg", "fg-quaternary"),
@@ -262,7 +271,8 @@ const PARTS = {
   ],
 } as const
 
-const HOSTS: [url: string, slots: string[]][] = [
+// opener: nút mở khung nổi chứa các ô cần thử (mặc định: khung nằm sẵn trong trang).
+const HOSTS: [url: string, slots: string[], opener?: string][] = [
   ["/docs/components/accordion", ["accordion-trigger"]],
   ["/docs/components/breadcrumb", ["breadcrumb-link", "breadcrumb-page"]],
   ["/docs/components/button", ["button"]],
@@ -275,9 +285,12 @@ const HOSTS: [url: string, slots: string[]][] = [
   ["/docs/components/input-group", ["input-group", "input-group-addon"]],
   ["/docs/components/link", ["link"]],
   ["/docs/components/marker", ["marker"]],
+  ["/docs/components/menu", ["menu-item"], "[data-slot=menu-trigger]"],
   ["/docs/components/navigation-menu", ["navigation-menu-link"]],
+  ["/review/nav-menu-item", ["navigation-menu-link"]],
   ["/docs/components/segmented-control", ["segmented-control-item"]],
   ["/docs/components/select", ["select-value"]],
+  ["/docs/components/select", ["select-item"], "[data-slot=select-trigger]"],
   ["/docs/components/sidebar", ["sidebar-menu-button", "sidebar-rail-button"]],
   ["/docs/components/tabs", ["tabs-trigger"]],
   ["/review/header-nav-button", ["navigation-menu-trigger"]],
@@ -285,7 +298,11 @@ const HOSTS: [url: string, slots: string[]][] = [
 
 /** HTML của từng phần, lấy từ trang docs của nó (mọi trang dùng chung một tệp CSS). */
 async function parts(page: Page) {
-  const found: Record<string, string> = {}
+  const found: Record<string, string> = {
+    // Nhiều component đặt cỡ và màu ngay trên icon của nó, không qua luật của khung.
+    "Component tự đặt cỡ trên icon":
+      '<span data-slot="other"><svg class="size-3 text-fg-error-primary" viewBox="0 0 18 18"></svg></span>',
+  }
   for (const [name, [url, selector]] of Object.entries(PARTS)) {
     const html = await (await page.request.get(url)).text()
     found[name] = await page.evaluate(
@@ -329,7 +346,7 @@ const look = (page: Page, slots: string[], inside: Record<string, string>) =>
       for (const slot of slots) {
         const kinds = new Set<string>()
         for (const host of document.querySelectorAll(
-          `main [data-slot="${slot}"]`
+          `:is(main, [role=menu], [role=listbox], [data-slot=navigation-menu-popup]) [data-slot="${slot}"]`
         )) {
           const kind = `${host.parentElement!.className} > ${host.className}`
           // Ô giá trị chỉ dành cho trình đọc màn hình rộng 1 px, icon trong đó không ai thấy.
@@ -372,12 +389,16 @@ const look = (page: Page, slots: string[], inside: Record<string, string>) =>
     { slots, inside }
   )
 
-for (const [url, slots] of HOSTS)
-  test(`icon của component nằm bên trong giữ cỡ và màu: ${slots.join(", ")}`, async ({
+for (const [url, slots, opener] of HOSTS)
+  test(`icon của component nằm bên trong giữ cỡ và màu: ${slots.join(", ")} (${url})`, async ({
     page,
   }) => {
     await page.goto(url)
     await ready(page)
+    if (opener) {
+      await page.locator(`main ${opener}`).first().click()
+      await settled(page.locator("[role=menu], [role=listbox]").first())
+    }
     const { wrong, seen } = await look(page, slots, await parts(page))
     for (const slot of slots)
       expect(seen[slot], `không thấy ${slot} ở ${url}`).toBeGreaterThan(0)

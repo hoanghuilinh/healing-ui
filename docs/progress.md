@@ -4,7 +4,7 @@ Chỉ ghi chuỗi PR đang chạy (PR nào đã merge, PR nào đang mở, bư�
 
 ## Đang chạy
 
-- `claude/figma-tokens` (đang mở): icon trong component lấy đúng màu như Figma; hàm `…Variants` đúng cả khi không gọi `cn`.
+- `claude/figma-tokens` (đang mở): icon trong component lấy đúng màu như Figma, icon của component nằm bên trong giữ màu và cỡ của nó; hàm `…Variants` đúng cả khi không gọi `cn`.
 - `claude/figma-blocks` (kế tiếp): so từng block với khung Figma của nó: khung màn hình mẫu, icon, chữ, token.
 
 ## Chuỗi đã xong

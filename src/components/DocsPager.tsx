@@ -13,7 +13,7 @@ const PAGES = DOCS_NAV.flatMap(({ items }) =>
 )
 
 const ROW =
-  "inline-flex min-h-11 items-center gap-md rounded-sm font-semibold text-secondary outline-none hover:text-primary focus-visible:shadow-focus-ring [&_svg]:size-5 rtl:[&_svg]:-scale-x-100"
+  "inline-flex min-h-11 items-center gap-md rounded-sm font-semibold text-secondary outline-none hover:text-primary focus-visible:shadow-focus-ring [&_svg]:size-5 [&_svg]:text-fg-quaternary hover:[&_svg]:text-fg-quaternary-hover rtl:[&_svg]:-scale-x-100"
 
 /** Cuối trang docs: sang trang trước, trang kế theo đúng thứ tự mục lục. */
 export function DocsPager() {
