@@ -308,7 +308,11 @@ export function HeroIphone({
     <section
       aria-labelledby={headingId}
       data-slot="hero-iphone"
-      className={cn("relative isolate overflow-hidden bg-primary", className)}
+      className={cn(
+        "relative isolate overflow-hidden",
+        type === "iphone-mockup-02" ? "bg-secondary" : "bg-primary",
+        className
+      )}
       {...props}
     >
       <BackgroundPattern pattern={config.pattern} />

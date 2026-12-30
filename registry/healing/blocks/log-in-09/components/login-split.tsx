@@ -14,12 +14,12 @@ import {
   LoginForm,
   SignUpPrompt,
 } from "@/registry/healing/blocks/log-in-02/components/login-form"
-import { Avatar, AvatarFallback } from "@/registry/healing/ui/avatar"
+import { Avatar, AvatarBadge, AvatarFallback } from "@/registry/healing/ui/avatar"
 import { Rating } from "@/registry/healing/ui/rating"
 
 // Block log-in-09 đến 13 (Figma Log in page 1267:132397, type split-image, split-quote, split-quote-image-01, 02, 03).
 // Desktop (từ 1024): hai nửa 50/50 cao hết màn hình. Nửa form: cột 360 căn giữa (split-image chừa 96 chân trang), © Healing UI
-// góc dưới trái cách đáy 32; split-quote và split-quote-image-01, 02 có logo góc trên trái 32. Nửa còn lại: ảnh, trích dẫn hoặc ảnh
+// góc dưới trái cách đáy 32 (split-quote-image-03 không có); split-quote và split-quote-image-01, 02 có logo góc trên trái 32. Nửa còn lại: ảnh, trích dẫn hoặc ảnh
 // kèm thẻ trích dẫn. Dưới 1024: chỉ còn cột form (đệm trên 48, lề 16), như bản mobile của Figma.
 // Cột form: logomark 32 cách chữ 24, tiêu đề Welcome back (Display xs, mobile Text xl) cách mô tả 12 (mobile 8); form như log-in-02;
 // dòng Sign up cuối; các khối cách 32. split-image và split-quote-image-03 căn giữa, còn lại căn trái.
@@ -54,7 +54,7 @@ function Logo({ className }: { className?: string }) {
   )
 }
 
-/** Trích dẫn trên nền bg-secondary (split-quote): chữ Display sm Medium, ảnh đại diện 48, tên, chức danh, 5 sao. */
+/** Trích dẫn trên nền bg-secondary (split-quote): chữ Display sm Medium, ảnh đại diện 48 có chấm online (trang trí), tên, chức danh, 5 sao. */
 function QuotePanel() {
   return (
     <figure className="flex max-w-[512px] flex-col items-center gap-5xl text-center">
@@ -67,6 +67,7 @@ function QuotePanel() {
       <figcaption className="flex flex-col items-center gap-2xl">
         <Avatar size="xl" shape="rounded">
           <AvatarFallback>PW</AvatarFallback>
+          <AvatarBadge status="online" label="" />
         </Avatar>
         <span className="flex flex-col gap-xs">
           <span className="text-md font-semibold text-primary">
@@ -211,15 +212,16 @@ export function LoginSplit({
       )}
     >
       {column}
-      <p
-        className={cn(
-          "absolute bottom-5xl hidden text-sm text-tertiary desktop:block",
-          variant === "image" ? "start-3xl" : "start-5xl",
-          variant === "quote" && "desktop:hidden"
-        )}
-      >
-        © Healing UI 2077
-      </p>
+      {variant === "quote" || variant === "quote-image-03" ? null : (
+        <p
+          className={cn(
+            "absolute bottom-5xl hidden text-sm text-tertiary desktop:block",
+            variant === "image" ? "start-3xl" : "start-5xl"
+          )}
+        >
+          © Healing UI 2077
+        </p>
+      )}
     </div>
   )
 

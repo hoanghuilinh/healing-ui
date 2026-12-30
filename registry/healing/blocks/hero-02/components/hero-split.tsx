@@ -349,6 +349,12 @@ export function HeroSplit({
                 "rounded-se-[32px] rounded-es-[32px] desktop:rounded-se-[64px] desktop:rounded-es-[64px]"
             )}
           />
+          {type === "split-image-06" ? (
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-overlay-veil"
+            />
+          ) : null}
           {type === "split-image-03" ? <FileQueue /> : null}
           {type === "split-image-06" ? (
             <a

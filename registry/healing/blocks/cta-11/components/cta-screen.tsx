@@ -10,15 +10,15 @@ import { MockupDesktopDashboard } from "./desktop-dashboard"
 import { ScreenMockup } from "./screen-mockup"
 
 const ITEMS = [
-  "Latest releases and tips",
-  "Our favorite articles each week",
-  "Exclusive interviews with great people",
+  "30-day free trial",
+  "Personalized onboarding",
+  "Access to all features",
 ]
 
 // Block cta-11 (Figma CTA section 1365:198725, type screen-mockup-01; chỉ có theme default): đệm trên dưới 96
 // (mobile 64), khung 1280 lề 20 (mobile 16). Desktop: cột trái 588 (tiêu đề Display lg, 3 dòng có dấu kiểm Text lg cách 20 thụt 16,
 // hai nút xl (Learn more, Get started; mobile xếp dọc tràn rộng, nút chính lên trên) cách 48); cột phải cao 512 chứa khung màn hình 1024 tràn ra phải, bị cắt ở mép section. Mobile: tiêu đề Display sm, dòng
-// kiểm Text md cách 16 thụt 8 (Text lg như desktop thì dòng cuối xuống dòng ở 393); khung màn hình 343 giữa, dưới phần chữ cách 64.
+// kiểm Text md cách 16 thụt 8; khung màn hình 343 giữa, dưới phần chữ cách 64.
 
 type CtaScreenProps = React.ComponentProps<"section"> & {
   primaryAction?: React.ReactNode

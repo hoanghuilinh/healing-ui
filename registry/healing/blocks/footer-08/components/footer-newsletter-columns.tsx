@@ -14,7 +14,8 @@ import { Input } from "@/registry/healing/ui/input"
 // Desktop: logo, mô tả Text md text-tertiary rộng 320 và huy hiệu "Join 2,000+ companies" (pill nền bg-primary_alt viền
 // border-secondary_alt, 5 avatar 24, kẻ dọc, mũi tên) bên trái; bên phải 2 cột liên kết (144, cách 32) và khối "Stay up to
 // date" rộng 360 (Input lg và Button lg Subscribe cách 16). Mobile: logo, bản tin (nút tràn rộng), 2 cột liên kết.
-// Hàng dưới kẻ trên border-secondary, đệm trên 32: bản quyền và 3 liên kết pháp lý cách 12 (mobile liên kết trên, cách 16).
+// Tiêu đề cột text-primary, liên kết text-brand-secondary.
+// Hàng dưới kẻ trên border-secondary, đệm trên 32: bản quyền trái, 3 liên kết pháp lý cách 12 bên phải (mobile liên kết trên, cách 16).
 // theme brand: nền bg-brand-section, chữ on-brand, ẩn huy hiệu như Figma, kẻ border-brand-alt (vẽ bằng bóng inset như nét trong của Figma); ô nhập giữ nền trắng.
 
 type FooterColumn = { title: string; links: { label: string; href: string }[] }
@@ -54,7 +55,7 @@ const linkClass = (brand: boolean) =>
     "rounded-xs text-sm font-semibold transition-colors outline-none focus-visible:shadow-focus-ring motion-reduce:transition-none",
     brand
       ? "text-secondary-on-brand hover:text-primary-on-brand"
-      : "text-tertiary hover:text-tertiary-hover"
+      : "text-brand-secondary hover:text-brand-secondary-hover"
   )
 
 function LinksColumn({
@@ -240,7 +241,7 @@ export function FooterNewsletterColumns({
         </div>
         <div
           className={cn(
-            "flex flex-col gap-2xl pt-5xl desktop:flex-row desktop:items-center desktop:gap-5xl",
+            "flex flex-col gap-2xl pt-5xl desktop:flex-row desktop:items-center desktop:justify-between desktop:gap-5xl",
             brand
               ? "shadow-[inset_0_1px_0_var(--color-border-brand-alt)] forced-colors:border-t"
               : "shadow-[inset_0_1px_0_var(--color-border-secondary)] forced-colors:border-t"

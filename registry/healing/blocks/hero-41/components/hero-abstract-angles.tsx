@@ -50,7 +50,7 @@ function Media({ type }: { type: HeroAbstractAnglesType }) {
       src="/examples/sample-video.webm"
       poster="/examples/sample-video-poster.jpg"
       preload="metadata"
-      className="mx-auto max-w-[960px] max-tablet:rounded-md"
+      className="mx-auto max-w-[960px] max-tablet:rounded-md desktop:shadow-3xl"
     />
   )
 }

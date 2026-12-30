@@ -4,7 +4,7 @@ import { cn } from "@/registry/healing/lib/utils"
 
 // Block contact-05 (Figma Contact section 1438:267698, type simple-icons-04): danh sách địa điểm.
 // Đệm trên dưới 96 (mobile 64), khung 1280 lề 20 (mobile 16). Desktop hai cột cách 64: đầu rộng 360, lưới địa điểm
-// 2 cột rộng 320 cách ngang 64, cách dọc 32. Mobile xếp dọc: đầu và danh sách cách 48, địa điểm cách 24.
+// 2 cột rộng 320 cách ngang 64, cách dọc 32, căn giữa phần còn lại. Mobile xếp dọc: đầu và danh sách cách 48, địa điểm cách 24.
 // Đầu: subheading Text md Semibold (mobile sm) brand cách tiêu đề 12, tiêu đề Display md Semibold, mô tả Text xl (mobile lg)
 // cách 20 (mobile 16). Địa điểm (.Contact text không icon): tên Text lg Semibold, địa chỉ Text md hai dòng cách 4.
 // theme brand: nền bg-brand-section, chữ on-brand.
@@ -83,7 +83,7 @@ export function ContactLocations({
             {description}
           </p>
         </div>
-        <ul className="grid gap-4xl tablet:grid-cols-[repeat(2,minmax(0,320px))] tablet:gap-x-8xl tablet:gap-y-5xl">
+        <ul className="grid gap-4xl tablet:grid-cols-[repeat(2,minmax(0,320px))] tablet:gap-x-8xl tablet:gap-y-5xl desktop:flex-1 desktop:justify-center">
           {locations.map((location) => (
             <li key={location.city} className="flex flex-col gap-xs">
               <h3

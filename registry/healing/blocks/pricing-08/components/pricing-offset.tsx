@@ -22,7 +22,7 @@ export type Plan = {
   href: string
 }
 
-const PLANS: Plan[] = [
+export const PLANS: Plan[] = [
   {
     icon: <BoltIcon />,
     name: "Basic plan",

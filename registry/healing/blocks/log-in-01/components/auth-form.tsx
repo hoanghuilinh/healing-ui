@@ -249,6 +249,7 @@ export function AuthForm({
         </TabsContent>
       </Tabs>
 
+      {children}
       <p
         className={cn(
           "flex justify-center gap-xs text-sm text-tertiary",
@@ -263,7 +264,6 @@ export function AuthForm({
           {copy.switchAction}
         </Link>
       </p>
-      {children}
     </div>
   )
 }

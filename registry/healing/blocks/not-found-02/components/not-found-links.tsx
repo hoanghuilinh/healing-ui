@@ -38,7 +38,7 @@ export function NotFoundLinks({
           </div>
           <p className="text-lg text-tertiary tablet:text-xl">Sorry, the page you are looking for doesn’t exist.</p>
         </div>
-        <div className="flex flex-col gap-xl tablet:flex-row">
+        <div className="flex flex-col-reverse gap-xl tablet:flex-row">
           <Button size="xl" hierarchy="secondary" iconLeading={<ArrowLeftIcon className="rtl:-scale-x-100" aria-hidden />} onClick={() => window.history.back()}>
             Go back
           </Button>

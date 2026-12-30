@@ -112,7 +112,7 @@ export function FeaturesVideoBand({
           src={videoSrc}
           poster={poster}
           preload="metadata"
-          className="mx-auto max-w-[960px] max-tablet:rounded-md print:contain-size"
+          className="mx-auto max-w-[960px] max-tablet:rounded-md desktop:shadow-3xl print:contain-size"
         />
       </div>
     </section>

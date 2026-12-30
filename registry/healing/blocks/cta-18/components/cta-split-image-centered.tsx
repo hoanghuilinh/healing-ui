@@ -5,7 +5,7 @@ import { Button } from "@/registry/healing/ui/button"
 
 // Block cta-18 (Figma CTA section 1365:198705, type split-image-03; chỉ có theme default): phần trên nền bg-secondary đệm trên 96, dưới
 // 160 (mobile 64, 112): chữ căn giữa rộng 768 (dòng phụ Text md brand cách 12, tiêu đề Display md, mô tả Text xl cách 20), hai nút xl giữa cách 32. Phần dưới là ảnh
-// 1240x516 trong khung 1280 lề 20, kéo lên đè 96 vào nền xám, đệm dưới 96. Mobile: chữ căn trái, tiêu đề Display sm (bỏ "30-day"), mô tả
+// 1240x516 trong khung 1280 lề 20, kéo lên đè 96 vào nền xám, đệm dưới 96. Mobile: chữ cũng căn giữa, tiêu đề Display sm (bỏ "30-day"), mô tả
 // Text lg cách 16, nút xếp dọc tràn rộng (nút chính lên trên); ảnh 361x280 đè lên 64, đệm dưới 64. Ảnh là ô nền bg-tertiary để trang trí
 // (aria-hidden); thay bằng ảnh thật.
 
@@ -48,8 +48,8 @@ export function CtaSplitImageCentered({
       {...props}
     >
       <div className="bg-secondary pt-8xl pb-[112px] tablet:pt-10xl tablet:pb-[160px]">
-        <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-5xl px-2xl tablet:items-center tablet:px-3xl tablet:text-center">
-          <div className="flex flex-col gap-2xl tablet:w-full tablet:max-w-[768px] tablet:gap-3xl">
+        <div className="mx-auto flex w-full max-w-[1280px] flex-col items-center gap-5xl px-2xl text-center tablet:px-3xl">
+          <div className="flex w-full max-w-[768px] flex-col gap-2xl tablet:gap-3xl">
             <div className="flex flex-col gap-xl">
               <p className="text-sm font-semibold text-brand-secondary tablet:text-md">
                 {subheading}

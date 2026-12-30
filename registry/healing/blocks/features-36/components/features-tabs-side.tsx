@@ -55,7 +55,7 @@ function PhoneScreenMockup({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "h-[592px] w-[293px] shrink-0 rounded-[24px] bg-primary p-[3px] shadow-xl ring-1 ring-(--color-border-secondary-alt) print:break-inside-avoid",
+        "h-[592px] w-[293px] shrink-0 rounded-[24px] bg-primary p-[3px] shadow-lg ring-1 ring-(--color-border-secondary-alt) print:break-inside-avoid",
         className
       )}
     >

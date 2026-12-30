@@ -181,7 +181,7 @@ export function SiteHeader({
         className={cn(
           "mx-auto flex max-w-[1280px] items-center justify-between",
           floating
-            ? "h-10 ps-2xl pe-xl desktop:h-16 desktop:w-[calc(100%-2.5rem)] desktop:max-w-[1240px] desktop:gap-2xl desktop:rounded-[22px] desktop:border desktop:border-secondary desktop:bg-primary desktop:py-xl desktop:ps-2xl desktop:pe-xl desktop:shadow-xs"
+            ? "h-10 ps-2xl pe-xl desktop:h-16 desktop:w-[calc(100%-2.5rem)] desktop:max-w-[1240px] desktop:gap-2xl desktop:rounded-[22px] desktop:border desktop:border-secondary-alt desktop:bg-primary desktop:py-xl desktop:ps-2xl desktop:pe-xl desktop:shadow-xs"
             : "h-16 ps-2xl pe-xl desktop:h-[72px] desktop:gap-2xl desktop:px-3xl"
         )}
       >

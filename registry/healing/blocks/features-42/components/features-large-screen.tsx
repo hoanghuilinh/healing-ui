@@ -36,6 +36,9 @@ export function FeaturesLargeScreen({
     <section
       className={cn(
         "overflow-hidden bg-primary py-8xl tablet:py-10xl desktop:pb-0",
+        // Kiểu plain: nền xám nhạt từ mép trên tới khoảng giữa màn hình mẫu.
+        variant === "plain" &&
+          "relative isolate before:absolute before:inset-x-0 before:top-0 before:bottom-[228px] before:-z-1 before:bg-secondary tablet:before:bottom-[260px] desktop:before:bottom-[464px]",
         className
       )}
       {...props}

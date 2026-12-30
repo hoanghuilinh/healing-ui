@@ -29,7 +29,7 @@ type NewsletterScreenCardProps = React.ComponentProps<"section"> & {
 
 export function NewsletterScreenCard({
   title = "We’ll send you a nice letter once per week",
-  description = "No spam. Just the latest releases and tips, interesting articles, and exclusive interviews with great people.",
+  description = "No spam. Just the latest releases and tips, interesting articles, and exclusive interviews.",
   screen = <MockupDesktopDashboard />,
   className,
   ...props

@@ -26,7 +26,7 @@ import { HeaderSection } from "@/registry/healing/blocks/header-03/components/he
 // - simple-accent-line: ba thẻ badge liền nhau trong một khung (kẻ dọc giữa thẻ, viền border-secondary-alt, shadow-lg), vạch
 //   trên 8 border-brand.
 // - primary-dark-badge-group: Header section nền brand, Tabs pill-brand, đệm dưới 160 (mobile 128), thẻ đè 96 (mobile 64).
-//   Thẻ: Badge group badge-modern lg brand (thẻ giữa có câu "Most popular"), giá, kẻ ngang trên và dưới dòng tích line brand.
+//   Thẻ: Badge group badge-modern lg brand (thẻ giữa có câu "Most popular"), giá, kẻ ngang trên và dưới dòng tích line brand, chữ text-tertiary.
 
 export type PricingPageCardsType =
   | "gray-badge"
@@ -103,13 +103,15 @@ type CheckStyle = "line-success" | "line-brand" | "filled-brand"
 function Features({
   plan,
   check,
+  brandText = check !== "line-success",
   className,
 }: {
   plan: Plan
   check: CheckStyle
+  /** Chữ brand cho thẻ nền brand. */
+  brandText?: boolean
   className?: string
 }) {
-  const brandText = check !== "line-success"
   return (
     <ul
       aria-label={`${plan.name} features`}
@@ -306,6 +308,8 @@ function BadgeGroupCard({ plan, billing }: { plan: Plan; billing: Billing }) {
             label={plan.name}
             showIcon={false}
             render={<span />}
+            // Chỉ là nhãn, không bấm được: rê chuột không đổi nền.
+            className="hover:bg-primary"
           >
             {plan.popular ? "Most popular" : null}
           </BadgeGroup>
@@ -317,7 +321,7 @@ function BadgeGroupCard({ plan, billing }: { plan: Plan; billing: Billing }) {
       </div>
       <div className="flex flex-1 flex-col gap-5xl px-4xl tablet:px-5xl print:basis-auto">
         <hr className="border-secondary" />
-        <Features plan={plan} check="line-brand" />
+        <Features plan={plan} check="line-brand" brandText={false} />
         <hr className="border-secondary" />
       </div>
       <div className="p-4xl pb-5xl tablet:p-5xl">

@@ -71,6 +71,7 @@ export function SocialProofMasked({
                 const index = r * half + i
                 return (
                   <svg
+                    fill="none"
                     key={logo.name}
                     role="img"
                     aria-label={logo.name}

@@ -16,9 +16,9 @@ import { ScreenMockup, ScreenPlain } from "./screen-mockup"
 // Block hero-07 đến 14 (Figma Hero header section 1316:3622, type screen-mockup-01 đến 08, phần Section; thanh điều hướng là
 // block navbar riêng). Hai bố cục:
 // - Giữa (01, 03, 05, 07): chữ căn giữa (tiêu đề 1024, mô tả 768), hai nút, cách 64 là khung màn hình bên dưới. 01 khung bo
-//   1064 cắt ở 400; 03 màn hình phẳng 768 x 512; 05 và 07 có Badge group, khung 1216 cắt ở 496 và 560, không đệm dưới.
+//   1064 thấy 496, chạm mép dưới section; 03 màn hình phẳng 768 x 512; 05 và 07 có Badge group, khung 1216 cắt ở 496 và 560, không đệm dưới.
 // - Chia đôi (02, 04, 06, 08): chữ trái 588 (08: 604) căn giữa dọc, hình phải tràn ra mép phải: 02 laptop 1024, 04 màn hình
-//   phẳng 768, 06 laptop 1216, 08 khung bo 1024 cắt ở 512. 02 và 04 có dải logo "Trusted by 4,000+ companies" dưới chữ; ở mobile
+//   phẳng 768, 06 laptop 1216, 08 khung bo 1024 chạy tới mép dưới section (thấy 608). 02 và 04 có dải logo "Trusted by 4,000+ companies" dưới chữ; ở mobile
 //   dải logo thành một khối riêng căn giữa dưới hình (Figma Social proof section full-width).
 // Dưới 1024: chữ căn giữa, đệm 64, lề 16, hình 343 (màn hình phẳng 342, 05 là khung điện thoại 293 cắt ở 360).
 // Nền họa tiết (Background pattern) vẽ bằng CSS, mờ dần từ trên xuống: grid (ô 96 hoặc 80), grid-dot (chấm 3 cách 23),
@@ -33,6 +33,14 @@ export type HeroScreenMockupType =
   | "screen-mockup-06"
   | "screen-mockup-07"
   | "screen-mockup-08"
+
+/** Bốn kiểu có nền xám nhạt; bốn kiểu còn lại nền trắng. */
+const GREY: HeroScreenMockupType[] = [
+  "screen-mockup-01",
+  "screen-mockup-02",
+  "screen-mockup-03",
+  "screen-mockup-04",
+]
 
 const ANALYTICS = "Beautiful analytics to grow smarter"
 const BANKING = "Beautiful banking to grow smarter"
@@ -170,6 +178,7 @@ function Logos({ className }: { className?: string }) {
       {COMPANY_LOGOS.slice(0, 6).map((logo) => (
         <li key={logo.name} className="flex">
           <svg
+            fill="none"
             role="img"
             aria-label={logo.name}
             viewBox={logo.viewBox}
@@ -195,7 +204,7 @@ function CenterMedia({ type }: { type: HeroScreenMockupType }) {
       return (
         <div
           className={cn(
-            "flex h-[230px] justify-center desktop:h-[400px] print:break-inside-avoid",
+            "flex h-[230px] justify-center desktop:h-[496px] print:break-inside-avoid",
             CLIP_BOTTOM
           )}
         >
@@ -274,7 +283,8 @@ function SplitMedia({ type }: { type: HeroScreenMockupType }) {
         <div
           className={cn(
             "flex h-[230px] justify-center desktop:block desktop:h-[512px] print:break-inside-avoid",
-            CLIP_BOTTOM
+            CLIP_BOTTOM,
+            "desktop:[clip-path:none] desktop:rtl:[clip-path:none]"
           )}
         >
           <ScreenMockup className="w-[343px] [--mockup-scale:calc(343/1216)] desktop:w-[1024px] desktop:[--mockup-scale:calc(1024/1216)]" />
@@ -352,14 +362,15 @@ export function HeroScreenMockup({
     </div>
   )
 
+  const surface = GREY.includes(type) ? "bg-secondary" : "bg-primary"
+
   if (centered) {
-    const flushBottom =
-      type === "screen-mockup-05" || type === "screen-mockup-07"
+    const flushBottom = type !== "screen-mockup-03"
     return (
       <section
         aria-labelledby={headingId}
         data-slot="hero-screen-mockup"
-        className={cn("relative isolate overflow-hidden bg-primary", className)}
+        className={cn("relative isolate overflow-hidden", surface, className)}
         {...props}
       >
         <BackgroundPattern pattern={config.pattern} />
@@ -387,7 +398,7 @@ export function HeroScreenMockup({
     <section
       aria-labelledby={headingId}
       data-slot="hero-screen-mockup"
-      className={cn("relative isolate overflow-hidden bg-primary", className)}
+      className={cn("relative isolate overflow-hidden", surface, className)}
       {...props}
     >
       <BackgroundPattern pattern={config.pattern} />

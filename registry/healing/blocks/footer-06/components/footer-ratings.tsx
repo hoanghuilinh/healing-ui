@@ -289,12 +289,11 @@ export function FooterRatings({
         </nav>
       </div>
       <div
-        className={cn(
-          "",
+        className={
           brand
             ? "shadow-[inset_0_1px_0_var(--color-border-brand-alt)] forced-colors:border-t"
-            : "shadow-[inset_0_1px_0_var(--color-border-secondary)] forced-colors:border-t"
-        )}
+            : "bg-secondary-alt forced-colors:border-t"
+        }
       >
         <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-4xl px-2xl py-6xl tablet:px-3xl desktop:flex-row desktop:items-center desktop:justify-between desktop:py-7xl">
           <SocialLinks brand={brand} className="desktop:order-2" />

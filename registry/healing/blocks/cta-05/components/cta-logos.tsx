@@ -88,6 +88,7 @@ export function CtaLogos({
               className={cn("flex", index >= 6 && "hidden tablet:flex")}
             >
               <svg
+                fill="none"
                 role="img"
                 aria-label={logo.name}
                 viewBox={logo.viewBox}

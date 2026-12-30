@@ -73,9 +73,12 @@ export const PLANS: Plan[] = [
 
 export function PricingIconCards({
   plans = PLANS,
+  iconType = "soft",
   className,
 }: {
   plans?: Plan[]
+  /** Featured icon của thẻ: soft brand, hoặc modern gray. */
+  iconType?: "soft" | "modern"
   className?: string
 }) {
   return (
@@ -92,7 +95,11 @@ export function PricingIconCards({
         >
           <div className="flex flex-col items-center gap-md px-4xl pt-4xl text-center tablet:px-5xl tablet:pt-5xl">
             <div className="flex flex-col items-center gap-2xl">
-              <FeaturedIcon size="lg" color="brand" type="soft">
+              <FeaturedIcon
+                size="lg"
+                color={iconType === "soft" ? "brand" : "gray"}
+                type={iconType}
+              >
                 {plan.icon}
               </FeaturedIcon>
               <h3 className="text-xl font-semibold text-brand-secondary">

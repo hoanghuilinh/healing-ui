@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import Layers3Icon from "@healing-icons/react/outline/layers-3"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { Badge } from "@/registry/healing/ui/badge"
@@ -16,18 +17,22 @@ import {
   PLANS as DUAL_PLANS,
   PricingDualActionCards,
 } from "@/registry/healing/blocks/pricing-07/components/pricing-dual-action"
-import { PricingOffsetCards } from "@/registry/healing/blocks/pricing-08/components/pricing-offset"
+import {
+  PLANS as OFFSET_PLANS,
+  PricingOffsetCards,
+} from "@/registry/healing/blocks/pricing-08/components/pricing-offset"
 
 // Block pricing-09 đến 13 (Figma Pricing page header 1393:7528, type simple-icon, simple-call-out, simple-icon-offset,
 // simple-dual-action, abstract-angles): đầu trang bảng giá là Header section (tiêu đề h1 Display lg, đệm 96, mobile 64) rồi phần
 // thẻ (đệm dưới 96, mobile 64), khung 1280 lề 20 (mobile 16). Thẻ dùng lại của block Pricing section:
 // - simple-icon: Header section left, none; 3 thẻ icon (pricing-01).
 // - simple-call-out: left, none; 3 thẻ call-out có mũi tên "Most popular!" (pricing-05).
-// - simple-icon-offset: center, buttons; 3 thẻ icon-offset nền bg-secondary, icon nổi mép trên (pricing-08).
+// - simple-icon-offset: center, buttons; 3 thẻ icon-offset nền bg-secondary, icon nổi mép trên (pricing-08 thêm gói
+//   Enterprise; mobile các thẻ cách 40).
 // - simple-dual-action: center, tabs (Monthly, Annual đổi giá); 3 thẻ dual-action (pricing-07).
 // - abstract-angles: phần trên nền utility-brand-50-alt (Badge outline-pill lg brand cách tiêu đề 16, tiêu đề text-brand-primary,
 //   mô tả text-brand-secondary, Switch md đổi giá năm, tháng cách chữ 48, mobile 32), mép góc cạnh như hero-41 cao 96 (mobile 64);
-//   3 thẻ icon.
+//   3 thẻ icon, Featured icon modern gray.
 
 export type PricingPageHeaderType =
   | "simple-icon"
@@ -65,6 +70,25 @@ const dualPlans = (billing: Billing) =>
         ...plan,
         price: ANNUAL[plan.price] ?? plan.price,
       }))
+
+/** Thẻ icon-offset của trang bảng giá: hai gói của pricing-08 và gói Enterprise. */
+const OFFSET_PAGE_PLANS = [
+  ...OFFSET_PLANS,
+  {
+    icon: <Layers3Icon />,
+    name: "Enterprise plan",
+    price: "$40/mth",
+    note: "Billed annually.",
+    features: [
+      "Advanced custom fields",
+      "Audit log and data history",
+      "Unlimited individual users",
+      "Unlimited individual data",
+      "Personalized + priority service",
+    ],
+    href: "#enterprise",
+  },
+]
 
 const CONTAINER = "mx-auto w-full max-w-[1280px] px-2xl tablet:px-3xl"
 
@@ -123,7 +147,10 @@ function AbstractAngles({ className, ...props }: React.ComponentProps<"div">) {
         <AngledEdge className="desktop:h-24 desktop:*:top-8" />
       </section>
       <Cards className="relative">
-        <PricingIconCards plans={iconPlans(annual ? "annual" : "monthly")} />
+        <PricingIconCards
+          plans={iconPlans(annual ? "annual" : "monthly")}
+          iconType="modern"
+        />
       </Cards>
     </div>
   )
@@ -174,7 +201,10 @@ export function PricingPageHeader({
         ) : type === "simple-call-out" ? (
           <PricingCalloutCards salesHref="#sales" />
         ) : type === "simple-icon-offset" ? (
-          <PricingOffsetCards className="desktop:grid-cols-3" />
+          <PricingOffsetCards
+            plans={OFFSET_PAGE_PLANS}
+            className="gap-6xl tablet:gap-y-7xl desktop:grid-cols-3"
+          />
         ) : (
           <PricingDualActionCards plans={dualPlans(billing)} />
         )}

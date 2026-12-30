@@ -63,6 +63,7 @@ export function SocialProofDual({
               className={cn("flex", index >= 8 && "max-tablet:hidden")}
             >
               <svg
+                fill="none"
                 role="img"
                 aria-label={logo.name}
                 viewBox={logo.viewBox}

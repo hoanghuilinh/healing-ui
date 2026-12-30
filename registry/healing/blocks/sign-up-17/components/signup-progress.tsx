@@ -244,14 +244,23 @@ export function SignUpProgress({
               !brand && "desktop:mt-9xl desktop:pt-0"
             )}
           >
-            <PageDots count={6} current={3} style={brand ? "line" : "dot"} />
+            <PageDots
+              count={6}
+              current={brand ? 2 : 3}
+              style={brand ? "line" : "dot"}
+            />
           </div>
         </main>
       </div>
     )
   }
   return (
-    <main className="flex min-h-svh flex-col items-center bg-primary px-2xl pt-7xl pb-7xl tablet:px-5xl tablet:pt-10xl tablet:pb-8xl print:min-h-0">
+    <main
+      className={cn(
+        "flex min-h-svh flex-col items-center bg-primary px-2xl pt-7xl tablet:px-5xl tablet:pt-10xl tablet:pb-8xl print:min-h-0",
+        variant === "simple-02" ? "pb-4xl" : "pb-7xl"
+      )}
+    >
       <PasswordStep
         featured={false}
         rules={variant === "simple-03"}

@@ -8869,7 +8869,8 @@
         "@healing/utils",
         "@healing/tokens",
         "@healing/avatar",
-        "@healing/button"
+        "@healing/button",
+        "@healing/link"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/faq#faq-01",
       "files": [
@@ -18915,7 +18916,8 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/button"
+        "@healing/button",
+        "@healing/rating"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/content#content-06",
       "files": [
@@ -18938,7 +18940,8 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/button"
+        "@healing/button",
+        "@healing/rating"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/content#content-07",
       "files": [
@@ -18961,7 +18964,8 @@
       "registryDependencies": [
         "@healing/utils",
         "@healing/tokens",
-        "@healing/button"
+        "@healing/button",
+        "@healing/rating"
       ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/content#content-08",
       "files": [
@@ -20713,7 +20717,11 @@
       "title": "FAQ: cards",
       "description": "Section hỏi đáp dạng thẻ: icon bên trái, mục đang mở có nền; hai theme default và brand.",
       "dependencies": ["@base-ui/react", "@healing-icons/react"],
-      "registryDependencies": ["@healing/utils", "@healing/tokens"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/link"
+      ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/faq#faq-02",
       "files": [
         {
@@ -20733,7 +20741,11 @@
       "title": "FAQ: split",
       "description": "Section hỏi đáp hai cột: chữ bên trái, danh sách hỏi đáp bên phải; hai theme default và brand.",
       "dependencies": ["@base-ui/react", "@healing-icons/react"],
-      "registryDependencies": ["@healing/utils", "@healing/tokens"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/link"
+      ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/faq#faq-03",
       "files": [
         {
@@ -20753,7 +20765,11 @@
       "title": "FAQ: split cards",
       "description": "Section hỏi đáp hai cột: chữ bên trái, hỏi đáp dạng thẻ bên phải; hai theme default và brand.",
       "dependencies": ["@base-ui/react", "@healing-icons/react"],
-      "registryDependencies": ["@healing/utils", "@healing/tokens"],
+      "registryDependencies": [
+        "@healing/utils",
+        "@healing/tokens",
+        "@healing/link"
+      ],
       "docs": "Docs: https://healing-ui.vercel.app/blocks/faq#faq-04",
       "files": [
         {

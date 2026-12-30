@@ -6,12 +6,14 @@ import CircleMinusIcon from "@healing-icons/react/outline/circle-minus"
 import CirclePlusIcon from "@healing-icons/react/outline/circle-plus"
 
 import { cn } from "@/registry/healing/lib/utils"
+import { Link } from "@/registry/healing/ui/link"
 
 // Block faq-02 (Figma FAQ section 1360:3728, type accordion-02): đệm trên dưới 96 (mobile 64), hai khối cách 64 (mobile 48).
 // Đầu trang chữ giữa tối đa 768: Display md Semibold, mô tả Text xl (mobile lg) cách 20 (mobile 16).
 // Danh sách rộng 768, mục cách 16; mỗi mục là thẻ bo 16 đệm 24 (mobile 20), mục đang mở có nền bg-secondary (brand: bg-brand-section-subtle).
 // Mục (Figma FAQ item iconPosition=left): icon 24 bên trái (cộng khi đóng, trừ khi mở) cách câu hỏi 16; câu hỏi Text md Semibold, trả
-// lời Text md cách 4, link sm, thụt trái 40 theo icon. Dùng Base UI Accordion (nút có aria-expanded, panel gắn với nút) như faq-01.
+// lời Text md cách 4, link sm, thụt trái 40 theo icon. Mobile (iconPosition=right): icon sang phải, cách chữ 8.
+// Dùng Base UI Accordion (nút có aria-expanded, panel gắn với nút) như faq-01.
 // theme brand: nền bg-brand-section, chữ on-brand.
 
 type FaqEntry = { question: string; answer: React.ReactNode; href?: string }
@@ -116,11 +118,11 @@ export function FaqCards({
               )}
             >
               <Accordion.Header render={<h3 />} className="flex">
-                <Accordion.Trigger className="group/faq-trigger flex flex-1 cursor-pointer items-start gap-2xl rounded-xs text-start outline-none focus-visible:shadow-focus-ring">
+                <Accordion.Trigger className="group/faq-trigger flex flex-1 cursor-pointer items-start gap-md rounded-xs text-start tablet:gap-2xl outline-none focus-visible:shadow-focus-ring">
                   <span
                     aria-hidden
                     className={cn(
-                      "flex [&_svg]:size-6",
+                      "order-last flex tablet:order-none [&_svg]:size-6",
                       brand ? "text-tertiary-on-brand" : "text-fg-quaternary"
                     )}
                   >
@@ -138,8 +140,8 @@ export function FaqCards({
                 </Accordion.Trigger>
               </Accordion.Header>
               <Accordion.Panel className="flow-root h-(--accordion-panel-height) transition-[height,clip-path] [transition-behavior:normal,allow-discrete] duration-200 ease-[var(--easing-enter),step-end] data-ending-style:h-0 data-ending-style:ease-[var(--easing-enter),step-start] data-ending-style:[clip-path:inset(-4px)] data-starting-style:h-0 data-starting-style:[clip-path:inset(-4px)] motion-reduce:transition-none">
-                {/* Thụt trái theo icon (24 + 16) như Figma. */}
-                <div className="flex flex-col items-start gap-xs ps-6xl pt-xs">
+                {/* Thụt vào ở phía có icon như Figma: mobile bên phải 24 + 8, từ tablet bên trái 24 + 16. */}
+                <div className="flex flex-col items-start gap-xs pe-5xl pt-xs tablet:ps-6xl tablet:pe-0">
                   <p
                     className={cn(
                       "text-md",
@@ -149,21 +151,16 @@ export function FaqCards({
                     {item.answer}
                   </p>
                   {item.href && (
-                    <a
+                    <Link
                       href={item.href}
-                      className={cn(
-                        "rounded-xs text-sm font-semibold outline-none hover:underline focus-visible:shadow-focus-ring",
-                        brand
-                          ? "text-secondary-on-brand"
-                          : "text-brand-secondary"
-                      )}
+                      hierarchy={brand ? "white" : "color"}
                     >
                       Learn more
                       <span className="sr-only">
                         {" "}
                         about {item.question.replace(/\?$/, "").toLowerCase()}
                       </span>
-                    </a>
+                    </Link>
                   )}
                 </div>
               </Accordion.Panel>

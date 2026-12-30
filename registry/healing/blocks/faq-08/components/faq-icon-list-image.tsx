@@ -58,7 +58,19 @@ export function FaqIconListImage({
   theme = "default",
   subheading = "Support",
   title = "Frequently asked questions",
-  description = "Everything you need to know about the product and billing. Can’t find the answer you’re looking for? Please chat to our friendly team.",
+  description = (
+    <>
+      Everything you need to know about the product and billing. Can’t find the
+      answer you’re looking for? Please{" "}
+      <a
+        href="#contact"
+        className="rounded-xs box-decoration-clone underline underline-offset-2 outline-none focus-visible:shadow-focus-ring"
+      >
+        chat to our friendly team
+      </a>
+      .
+    </>
+  ),
   items = FAQS,
   className,
   ...props

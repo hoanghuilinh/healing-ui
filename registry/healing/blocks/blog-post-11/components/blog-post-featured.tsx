@@ -561,6 +561,7 @@ export function BlogPostFeatured({
                   type="pill-color"
                   color="brand"
                   size="md"
+                  showIcon={false}
                   label={category}
                 >
                   {readTime}

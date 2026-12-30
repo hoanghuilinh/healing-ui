@@ -166,9 +166,10 @@ export function FooterCenteredSubscribe({
               {sent ? "Thanks for subscribing." : ""}
             </p>
           </form>
+          {/* Đệm trên 12: dòng chữ ngang giữa ô nhập cao 44; câu báo hiện ra bên dưới ô không đẩy nó xuống. */}
           <p
             className={cn(
-              "text-sm",
+              "text-sm desktop:pt-xl",
               brand ? "text-quaternary-on-brand" : "text-quaternary"
             )}
           >

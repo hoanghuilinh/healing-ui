@@ -279,7 +279,7 @@ export function BlogTwoColumn({
 
   return (
     <div data-slot="blog-two-column" className={cn("bg-primary", className)} {...props}>
-      <header className="py-8xl tablet:py-10xl desktop:print:py-7xl">
+      <header className="bg-secondary py-8xl tablet:py-10xl desktop:print:py-7xl">
         <div className="mx-auto flex max-w-[1280px] flex-col gap-5xl px-2xl tablet:gap-7xl tablet:px-3xl">
           <div className="flex max-w-[768px] flex-col gap-2xl tablet:gap-4xl">
             <div className="flex flex-col gap-xl">

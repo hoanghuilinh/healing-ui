@@ -10,7 +10,7 @@ import { Link } from "@/registry/healing/ui/link"
 // Block contact-18 (Figma Contact section 1438:267698, type tabs-map-02): phần đầu căn trái, cột tab cửa hàng dọc và bản đồ.
 // Đệm trên dưới 96 (mobile 64), hai khối cách 64 (mobile 48), khung 1280 lề 20 (mobile 16). Desktop: cột tab rộng 320 cách bản đồ 64,
 // bản đồ cao 456; mobile tab trên, bản đồ cao 240 dưới. Tab (Feature tab horizontal): viền trái 4 (đang chọn border-brand, còn lại
-// border-tertiary), đệm 16 trên dưới, 24 bên trái; tên Text lg Semibold, địa chỉ Text md hai dòng cách 4.
+// border-tertiary), đệm 16 trên dưới, chữ cách mép trái 24 kể cả viền; tên Text lg Semibold, địa chỉ Text md hai dòng cách 4.
 // Dưới mỗi cửa hàng là Link md "View store" cách chữ 16. Link không được nằm trong tab nên tablist dùng display: contents trong một
 // grid, Link ở ngoài tablist và grid xếp ngay dưới tab của nó. Tab theo mẫu APG; bản đồ là tabpanel đổi nhãn theo cửa hàng.
 // Bản đồ: ô role="img" có nhãn. Figma chỉ có theme default.
@@ -120,7 +120,7 @@ export function ContactStoreList({
                   onClick={() => setActive(i)}
                   style={{ gridRow: i * 2 + 1 }}
                   className={cn(
-                    "flex cursor-pointer flex-col gap-xs border-s-4 ps-4xl pt-2xl text-start transition-colors outline-none focus-visible:shadow-focus-ring",
+                    "flex cursor-pointer flex-col gap-xs border-s-4 ps-3xl pt-2xl text-start transition-colors outline-none focus-visible:shadow-focus-ring",
                     i === active ? "border-brand" : "border-tertiary"
                   )}
                 >
@@ -139,7 +139,7 @@ export function ContactStoreList({
                 key={s.city}
                 style={{ gridRow: i * 2 + 2 }}
                 className={cn(
-                  "border-s-4 py-2xl ps-4xl transition-colors",
+                  "border-s-4 py-2xl ps-3xl transition-colors",
                   i === active ? "border-brand" : "border-tertiary"
                 )}
               >

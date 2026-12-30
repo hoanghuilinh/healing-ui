@@ -118,7 +118,7 @@ function Steps({
         // Figma icons-centered: khung bước rộng 1008 canh giữa (4 bước 252); đổi bằng className (ví dụ bỏ giới hạn rộng).
         layout === "horizontal" && "flex-col tablet:mx-auto tablet:max-w-252 tablet:flex-row",
         layout === "vertical" && "flex-col",
-        layout === "line" && "flex-col gap-2xl tablet:flex-row",
+        layout === "line" && "flex-col gap-3xl tablet:flex-row tablet:gap-2xl",
         // Figma align-left: hàng canh trái, đường nối 144. Khung hẹp hơn thì các đường nối cùng ngắn lại (tối thiểu 16),
         // tiêu đề giữ nguyên một dòng cho tới khi hết chỗ.
         layout === "inline" &&

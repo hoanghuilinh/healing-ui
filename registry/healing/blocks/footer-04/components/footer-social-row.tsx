@@ -6,7 +6,7 @@ import { SocialLogo } from "@/registry/healing/ui/social-button"
 
 // Block footer-04 (Figma Footer 1517:334473, type small-03): mạng xã hội trái, logo giữa, bản quyền phải.
 // Đệm trên dưới 48, khung 1280 lề 20 (mobile 16). Desktop ba khung: hai bên rộng 320, logo giữa. Mạng xã hội (Social icon
-// grayscale 20) cách 16, có tên truy cập "Healing UI on ...". Mobile: logo, cách 48 là mạng xã hội, cách 24 là bản quyền.
+// grayscale 20) cách 16, có tên truy cập "Healing UI on ...". Mobile canh giữa: logo, cách 48 là mạng xã hội, cách 24 là bản quyền.
 // theme brand: nền bg-brand-section, logo mạng xã hội và bản quyền text-quaternary-on-brand.
 
 // Logo LinkedIn chưa có trong social-logos.tsx nên vẽ tại đây.
@@ -108,16 +108,16 @@ export function FooterSocialRow({
       )}
       {...props}
     >
-      <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-7xl px-2xl tablet:px-3xl desktop:flex-row desktop:items-center desktop:justify-between">
+      <div className="mx-auto flex w-full max-w-[1280px] flex-col items-center gap-7xl px-2xl tablet:px-3xl desktop:flex-row desktop:justify-between">
         <div className="desktop:order-2">
           <FooterLogo brand={brand} />
         </div>
-        <div className="flex flex-col gap-4xl desktop:contents">
+        <div className="flex flex-col items-center gap-4xl desktop:contents">
           <SocialLinks
             brand={brand}
             className="desktop:order-1 desktop:w-[320px]"
           />
-          <div className="desktop:order-3 desktop:w-[320px] desktop:text-end">
+          <div className="text-center desktop:order-3 desktop:w-[320px] desktop:text-end">
             <p
               className={cn(
                 "text-sm",

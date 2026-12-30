@@ -13,7 +13,7 @@ import { ScreenPlain } from "./screen-mockup"
 // Block features-27 đến 30 (Figma Features section 1344:104, type tabs-mockup-01 đến 04): chữ đầu căn giữa có Badge
 // outline-pill brand lg (mobile md), cách 64 (mobile 48) là khối Tabs: hình ở trên, cách 80 (mobile 48) là 3 tab tính năng.
 // Tab (Figma "Feature tab"): vạch trên 4 (đang chọn border-brand, còn lại border-tertiary), đệm trên 24 (desktop thêm 16 hai
-// bên, chữ căn giữa), tên Text lg Semibold, mô tả Text md cách 4. Desktop 3 cột bằng nhau, mobile xếp dọc cách 40.
+// bên), chữ căn giữa ở mọi cỡ, tên Text lg Semibold, mô tả Text md cách 4. Desktop 3 cột bằng nhau, mobile xếp dọc cách 40.
 // variant "screen" (01): Modern screen mockup 768 x 512 (mobile 342 x 228). "phones" (02): khung 512 cắt dưới, hai iPhone
 // 314 so le. "phone" (03): một iPhone giữa. "notifications" (04): nền vòm bg-tertiary 512 x 640, iPhone lùi 80 cắt ở đáy vòm,
 // 4 thông báo kính mờ mờ dần đè bên trái (avatar là ô tròn giữ chỗ ảnh). Mobile 02 đến 04: khung 416 cắt, iPhone 284 giữa (04 thêm vòm 498 x 376 cách 80).
@@ -109,11 +109,7 @@ function DefaultMedia({ variant }: { variant: Variant }) {
           {NOTIFICATIONS.map((item, i) => (
             <li
               key={item.initials}
-              className={cn(
-                "flex gap-xl rounded-md bg-(--color-alpha-white-90) p-2xl ring-1 ring-(--color-alpha-white-100) backdrop-blur-sm ring-inset",
-                i === 2 && "opacity-75",
-                i === 3 && "opacity-50"
-              )}
+              className="flex gap-xl rounded-md bg-primary p-2xl ring-1 ring-(--color-alpha-white-100) ring-inset"
             >
               <span className="size-10 shrink-0 rounded-full bg-tertiary ring-1 ring-(--color-border-secondary) ring-inset" />
               <p className="text-sm text-secondary">
@@ -211,7 +207,7 @@ export function FeaturesTabsMockup({
               <Tabs.Tab
                 key={feature.title}
                 value={i}
-                className="flex cursor-pointer flex-col gap-xs border-t-4 border-tertiary pt-4xl text-start outline-none focus-visible:shadow-focus-ring desktop:px-2xl desktop:pt-[20px] desktop:text-center data-active:border-brand"
+                className="flex cursor-pointer flex-col gap-xs border-t-4 border-tertiary pt-4xl text-center outline-none focus-visible:shadow-focus-ring desktop:px-2xl desktop:pt-[20px] data-active:border-brand"
               >
                 <span className="text-lg font-semibold text-primary">
                   {feature.title}

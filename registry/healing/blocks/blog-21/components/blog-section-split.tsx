@@ -10,7 +10,7 @@ import { Button } from "@/registry/healing/ui/button"
 // Đệm trên dưới 96 (mobile 64), khung 1280 lề 20 (mobile 16). Desktop: cột trái rộng 400 (nhãn Text md Semibold brand cách tiêu
 // đề 12, tiêu đề Display md, mô tả Text lg cách 20, nút primary xl cách 32), cách cột phải 64; cột phải hai thẻ simple-02 cách 32.
 // Mobile và tablet: chữ ở trên, thẻ xếp dọc cách 48, nút rộng đầy xuống cuối (cách 48). Thẻ simple-02: ảnh 3:2 (mobile cao 240)
-// cách nội dung 16; nhãn Badge group (chủ đề, thời gian đọc) cách tiêu đề 12; tiêu đề Text lg Semibold và mũi tên, tóm tắt Text
+// cách nội dung 16; nhãn kiểu Badge group badge-modern (chủ đề, thời gian đọc) cách tiêu đề 12; tiêu đề Text lg Semibold và mũi tên, tóm tắt Text
 // md (desktop 3 dòng, mobile 2 dòng) cách 4; tác giả Avatar lg 40 cách 20. Ảnh là ô nền bg-tertiary.
 
 type BlogPost = {
@@ -52,12 +52,13 @@ const POSTS: BlogPost[] = [
 
 function ReadTimeBadge({ post }: { post: BlogPost }) {
   return (
-    <p className="inline-flex h-7 w-fit max-w-full items-center gap-md rounded-full bg-utility-brand-50 py-xs ps-xs pe-xl text-xs font-medium whitespace-nowrap text-utility-brand-700 inset-ring inset-ring-utility-brand-200 print:break-inside-avoid">
+    <p className="inline-flex h-7 w-fit max-w-full items-center gap-md rounded-lg bg-primary py-xs ps-xs pe-xl text-xs font-medium whitespace-nowrap text-secondary shadow-xs inset-ring inset-ring-(--color-border-primary) print:break-inside-avoid">
       <Badge
-        type="outline-pill"
+        type="modern"
         size="sm"
         color="brand"
-        className="min-w-0 shrink"
+        dot
+        className="min-w-0 shrink [&_[data-slot=badge-dot]]:before:ring-3 forced-colors:[&_[data-slot=badge-dot]]:before:ring-0"
       >
         {post.category}
       </Badge>

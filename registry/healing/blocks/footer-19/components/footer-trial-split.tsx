@@ -7,7 +7,7 @@ import { SocialLogo } from "@/registry/healing/ui/social-button"
 
 // Block footer-19 (Figma Footer 1517:334473, type large-10): đệm trên 64 dưới 48 (mobile 48, 48), ba khối cách 64 (mobile 48).
 // Khối trên: tiêu đề Display sm Semibold và mô tả Text xl (mobile md) cách 16 (mobile 8) bên trái, hai Button xl (Learn more
-// secondary, Get started primary) bên phải; đệm dưới 64 (mobile 32) và kẻ dưới; mobile nút tràn rộng xếp dọc dưới cách 32.
+// secondary, Get started primary) bên phải; đệm dưới 64 (mobile 32) và kẻ dưới; mobile nút tràn rộng xếp dọc dưới cách 32, nút chính trên.
 // Giữa: logo và mô tả cách 32 (mobile 24), rộng 320; 5 cột liên kết (mobile hàng 3 rồi hàng 2). Dưới: bản quyền và 5 mạng xã hội.
 // theme brand: nền bg-brand-section, chữ on-brand, kẻ border-brand-alt (vẽ bằng bóng inset như nét trong của Figma).
 
@@ -241,7 +241,7 @@ export function FooterTrialSplit({
               {description}
             </p>
           </div>
-          <div className="flex flex-col gap-xl desktop:shrink-0 desktop:flex-row">
+          <div className="flex flex-col-reverse gap-xl desktop:shrink-0 desktop:flex-row">
             <Button
               size="xl"
               hierarchy="secondary"

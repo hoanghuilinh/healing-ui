@@ -17,10 +17,10 @@ import { Link } from "@/registry/healing/ui/link"
 // "Create account" (mobile xếp dọc full rộng, primary lên trước); cách 64 (mobile 48).
 // Dải thẻ cuộn ngang: thẻ màu 384x504 (mobile 304x472) cách 32 (mobile 24), bắt đầu thẳng lề nội dung và tràn ra mép phải màn hình;
 // dưới dải, cách 32, hai nút mũi tên tròn 56 cách 32 (mobile 48 cách 16) cuộn một thẻ.
-// Thẻ: nền màu đậm (Figma bg-brand-solid, Green 700, Blue 600, Indigo 600), đệm 20 (mobile 24), nội dung dồn xuống đáy cách 24: khung kính
-// nền đen 10% (Figma trắng 30%: chữ trắng chỉ đạt 2,95 đến 3,58:1) viền trong trắng 30% mờ nền 24, đệm 32 và 24 (mobile 20 và 16), cách 24: tên công ty Display xs Semibold và trích dẫn
-// Text lg Medium cách 12, link "Read case study" md có mũi tên; dưới cùng logo công ty bản tối (Figma Company logo darkMode true), cao 48
-// (mobile 40). Chữ trắng (text-on-brand-solid). Thẻ đặt data-theme="light" để màu nền giữ như Figma cả khi trang ở chế độ tối.
+// Thẻ: nền màu đậm (Figma bg-brand-solid, Green 700, Blue 600, Indigo 600), đệm 20 (mobile 24): logo công ty bản tối (Figma Company logo darkMode
+// true) ở góc trên cách mép 32 (mobile 24), cao 48 (mobile 40); dưới đáy là khung kính
+// nền đen 10% (Figma trắng 30%: chữ trắng chỉ đạt 2,95 đến 3,58:1) viền trong trắng 30%, mờ nền 12, đệm 32 và 24 (mobile 20 và 16), cách 24: tên công ty Display xs Semibold và trích dẫn
+// Text lg Medium cách 12, link "Read case study" md có mũi tên. Chữ trắng (text-on-brand-solid). Thẻ đặt data-theme="light" để màu nền giữ như Figma cả khi trang ở chế độ tối.
 // Link: Figma dùng hierarchy gray nhưng chữ hiện trắng trên nền màu; code dùng hierarchy white để đủ tương phản.
 
 type CaseStudy = {
@@ -135,13 +135,25 @@ export function TestimonialCaseStudies({
                 data-theme="light"
                 data-slot="testimonial-case-study"
                 className={cn(
-                  "flex h-[472px] w-[304px] shrink-0 snap-start flex-col justify-end gap-4xl p-4xl text-on-brand-solid forced-edge tablet:h-[504px] tablet:w-[384px] tablet:p-3xl print:break-inside-avoid",
+                  "flex h-[472px] w-[304px] shrink-0 snap-start flex-col gap-4xl p-4xl text-on-brand-solid forced-edge tablet:h-[504px] tablet:w-[384px] tablet:p-3xl print:break-inside-avoid",
                   c.tone
                 )}
               >
-                <figure className="flex flex-col gap-4xl bg-alpha-black-10 px-2xl py-3xl ring-1 ring-alpha-white-30 backdrop-blur-xl ring-inset tablet:px-4xl tablet:py-5xl">
+                {logo && (
+                  <svg
+                    fill="none"
+                    role="img"
+                    aria-label={logo.name}
+                    viewBox={logo.viewBox}
+                    width={logo.width}
+                    height={48}
+                    className="h-10 w-auto self-start tablet:m-xl tablet:h-12"
+                    dangerouslySetInnerHTML={{ __html: logo.markup }}
+                  />
+                )}
+                <figure className="mt-auto flex flex-col gap-4xl bg-alpha-black-10 px-2xl py-3xl ring-1 ring-alpha-white-30 backdrop-blur-lg ring-inset tablet:px-4xl tablet:py-5xl">
                   <div className="flex flex-col gap-xl">
-                    <figcaption className="text-display-xs font-semibold">
+                    <figcaption className="text-display-sm font-semibold tablet:text-display-xs">
                       {c.company}
                     </figcaption>
                     <blockquote className="text-lg font-medium">
@@ -161,17 +173,6 @@ export function TestimonialCaseStudies({
                     Read case study
                   </Link>
                 </figure>
-                {logo && (
-                  <svg
-                    role="img"
-                    aria-label={logo.name}
-                    viewBox={logo.viewBox}
-                    width={logo.width}
-                    height={48}
-                    className="h-10 w-auto self-start tablet:h-12"
-                    dangerouslySetInnerHTML={{ __html: logo.markup }}
-                  />
-                )}
               </li>
             )
           })}

@@ -8,7 +8,7 @@ import { IphoneMockup } from "./iphone-mockup"
 import { MockupDashboard } from "./mockup-dashboard"
 
 // Block cta-07 (Figma CTA section 1365:198710, type iphone-mockup-01; chỉ có theme default): đệm trên dưới 96
-// (mobile chỉ trên 64), khung 1280 lề 20 (mobile 16). Desktop: hai cột 588 cách 64; trái là chữ rộng 448 (tiêu đề Display lg, mô tả
+// (mobile chỉ trên 64), khung 1280 lề 20 (mobile 16). Desktop: hai cột 588 cách 64; trái là chữ (tiêu đề Display lg, mô tả
 // Text xl cách 24) và hai nút xl (Learn more, Get started; mobile xếp dọc tràn rộng, nút chính lên trên) cách 48; phải là khung iPhone 314x640 giữa cột trên mảng nền bg-secondary, phần dưới máy bị cắt ở mép
 // section. Mobile: xếp dọc cách 64, tiêu đề Display sm, mô tả Text lg, hai nút xếp dọc; vùng máy cao 360, máy 284 rộng.
 //
@@ -51,7 +51,7 @@ export function CtaIphone({
     >
       <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-8xl px-2xl tablet:px-3xl desktop:flex-row desktop:items-center">
         <div className="flex flex-col gap-5xl desktop:w-[588px] desktop:gap-7xl">
-          <div className="flex flex-col gap-2xl desktop:w-[448px] desktop:gap-4xl">
+          <div className="flex flex-col gap-2xl desktop:gap-4xl">
             <h2 className="text-display-md font-semibold text-primary desktop:text-display-lg">
               {title}
             </h2>

@@ -13,7 +13,7 @@ import {
   LogInPrompt,
   SignUpForm,
 } from "@/registry/healing/blocks/sign-up-02/components/signup-form"
-import { Avatar, AvatarFallback } from "@/registry/healing/ui/avatar"
+import { Avatar, AvatarBadge, AvatarFallback } from "@/registry/healing/ui/avatar"
 import { AvatarGroup } from "@/registry/healing/ui/avatar-group"
 import { IconButton } from "@/registry/healing/ui/icon-button"
 import { Rating } from "@/registry/healing/ui/rating"
@@ -142,7 +142,7 @@ function Sparkles() {
   )
 }
 
-const PEOPLE = ["O", "P", "L", "D"]
+const PEOPLE = ["O", "P", "L", "D", "M"]
 
 /** Hàng đánh giá: nhóm ảnh đại diện 40 và 5 sao, 5.0, from 200+ reviews (cách 16). Nền luôn đậm nên sao ghim giao diện tối. */
 function Reviews({ tone }: { tone: "on-brand" | "white" }) {
@@ -268,6 +268,7 @@ function QuoteCarousel() {
             <figcaption className="flex flex-col items-center gap-2xl">
               <Avatar size="xl" shape="rounded">
                 <AvatarFallback>{q.initials}</AvatarFallback>
+                <AvatarBadge status="online" label="" />
               </Avatar>
               <span className="flex flex-col gap-xs">
                 <span className="text-md font-semibold text-primary">

@@ -1,6 +1,7 @@
 import * as React from "react"
 import ArrowRightIcon from "@healing-icons/react/outline/arrow-right"
 import AsteriskIcon from "@healing-icons/react/outline/asterisk"
+import CirclePlayIcon from "@healing-icons/react/outline/circle-play"
 
 import { cn } from "@/registry/healing/lib/utils"
 import { LaptopMockup } from "@/registry/healing/blocks/features-11/components/laptop-mockup"
@@ -20,7 +21,7 @@ import { VideoPlayer } from "@/registry/healing/ui/video-player"
 // hàng logo (logomark 24) và ba logo mạng xã hội 20 xám cách 16.
 // Block email-template-02, 06, 07, 09 (image-welcome, video-welcome-01, 02, 03): ảnh 528x320 là ô nền, video là Video player md
 // (bản xem trước; email thật thay bằng ảnh có nút phát dẫn tới trang video). Tiêu đề Display xs (24) Semibold, chữ Text lg cách 16.
-// Đầu center-aligned: logo giữa; left-aligned có link: "Log in" Text md Semibold và ba logo mạng xã hội cách 24, cùng hàng logo.
+// Đầu center-aligned: logo giữa; left-aligned có link: "Log in" Text md Semibold và ba logo mạng xã hội fg-primary cách 24, cùng hàng logo.
 // Chân center-aligned có actions: "Download the app" Text md Semibold, mô tả Text sm, hai nút tải app (như footer-07) cách 24, ba logo
 // mạng xã hội, chữ cam kết và bản quyền; center-aligned-divider: vạch trên, chữ, bốn link Text sm cách 16, bản quyền. Chữ giữa.
 // Block email-template-08, 10 (mockup-01, mockup-02): mockup-01 là khung laptop (features-11) 528 thu nhỏ 0.6875, cao 304 như Figma;
@@ -137,7 +138,7 @@ function EmailHeader({ variant }: { variant: HeaderVariant }) {
           >
             Log in
           </a>
-          <SocialLinks />
+          <SocialLinks className="text-fg-primary" />
         </div>
       </header>
     )
@@ -218,7 +219,9 @@ function EmailFooter({ variant }: { variant: FooterVariant }) {
         <p className="text-sm text-tertiary">
           Healing UI is committed to sustainable building. This email was sent
           with 200% carbon offset. {UNSUBSCRIBE}
-          <br />© 2026 Healing UI 100 Smith Street, Melbourne VIC 3000
+          <br />© 2026 Healing UI
+          <br />
+          100 Smith Street, Melbourne VIC 3000
         </p>
       </footer>
     )
@@ -236,7 +239,7 @@ function EmailFooter({ variant }: { variant: FooterVariant }) {
             <li key={label} className="flex">
               <a
                 href={`#${label.toLowerCase().replace(/\s+/g, "-")}`}
-                className="rounded-xs outline-none focus-visible:shadow-focus-ring"
+                className={LINK}
               >
                 {label}
               </a>
@@ -477,7 +480,11 @@ function Body({ type }: { type: EmailTemplateType }) {
           </p>
           <p>
             We’ve created a quick intro video to get you up and running as soon
-            as possible. If you have any questions, please get in touch.
+            as possible. If you have any questions,{" "}
+            <a href="#contact" className={LINK}>
+              please get in touch
+            </a>
+            .
           </p>
         </div>
         <Video />
@@ -488,17 +495,25 @@ function Body({ type }: { type: EmailTemplateType }) {
   if (type === "video-welcome-02") {
     return (
       <div className="flex flex-col items-center gap-5xl px-4xl py-5xl">
-        <div className="flex flex-col gap-2xl self-stretch">
+        <div className="flex flex-col gap-2xl self-stretch text-center">
           <h1 className="text-display-xs font-semibold text-primary">
             How to get up and running
           </h1>
           <p className="text-lg text-tertiary">
             We’ve created a quick intro video to get you up and running as soon
-            as possible. Don’t hesitate to get in touch.
+            as possible. Don’t hesitate to{" "}
+            <a href="#contact" className={LINK}>
+              get in touch
+            </a>
+            .
           </p>
         </div>
         <Video />
-        <Button size="md" render={<a href="#watch" />}>
+        <Button
+          size="md"
+          iconLeading={<CirclePlayIcon />}
+          render={<a href="#watch" />}
+        >
           Watch video
         </Button>
       </div>
@@ -508,7 +523,7 @@ function Body({ type }: { type: EmailTemplateType }) {
     return (
       <div className="flex flex-col items-center gap-7xl px-4xl py-5xl">
         <Video />
-        <div className="flex flex-col gap-2xl self-stretch">
+        <div className="flex flex-col gap-2xl self-stretch text-center">
           <h1 className="text-display-xs font-semibold text-primary">
             Welcome to Healing UI!
           </h1>
@@ -520,7 +535,12 @@ function Body({ type }: { type: EmailTemplateType }) {
           </p>
         </div>
         <div className="flex gap-xl">
-          <Button size="md" hierarchy="secondary" render={<a href="#watch" />}>
+          <Button
+            size="md"
+            hierarchy="secondary"
+            iconLeading={<CirclePlayIcon />}
+            render={<a href="#watch" />}
+          >
             Watch intro
           </Button>
           <Button size="md" render={<a href="#login" />}>

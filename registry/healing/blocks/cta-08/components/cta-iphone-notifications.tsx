@@ -8,7 +8,7 @@ import { IphoneMockup } from "./iphone-mockup"
 import { MockupDashboard } from "./mockup-dashboard"
 import { NotificationQueue } from "./notification-queue"
 
-// Block cta-08 (Figma CTA section 1365:198712, type iphone-mockup-02; chỉ có theme default): chữ và hai nút xl (Learn more, Get started; mobile xếp dọc tràn rộng, nút chính lên trên) như cta-07;
+// Block cta-08 (Figma CTA section 1365:198712, type iphone-mockup-02; chỉ có theme default): chữ và hai nút xl (Learn more, Get started; mobile xếp dọc tràn rộng, nút chính lên trên) như cta-07 nhưng chữ rộng 480;
 // cột phải là mảng bg-tertiary 588x560 (mobile tràn rộng 393x360, sát mép màn hình) chứa khung iPhone 314x640 cách trên 64 (mobile 284
 // rộng cách trên 24), phần dưới máy bị cắt ở mép mảng. Desktop có thêm 4 thông báo (320 rộng, cách 12) lấn ra trái mảng 80, mờ dần.
 // Hai nút hành động như các type screen-mockup.
@@ -50,7 +50,7 @@ export function CtaIphoneNotifications({
     >
       <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-8xl px-2xl tablet:px-3xl desktop:flex-row desktop:items-center">
         <div className="flex flex-col gap-5xl desktop:w-[588px] desktop:gap-7xl">
-          <div className="flex flex-col gap-2xl desktop:w-[448px] desktop:gap-4xl">
+          <div className="flex flex-col gap-2xl desktop:w-[480px] desktop:gap-4xl">
             <h2 className="text-display-md font-semibold text-primary desktop:text-display-lg">
               {title}
             </h2>

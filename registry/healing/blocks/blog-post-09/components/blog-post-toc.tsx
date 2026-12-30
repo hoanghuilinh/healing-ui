@@ -590,6 +590,7 @@ export function BlogPostToc({
                 type="badge-modern"
                 color="brand"
                 size="md"
+                showIcon={false}
                 label={category}
               >
                 {readTime}

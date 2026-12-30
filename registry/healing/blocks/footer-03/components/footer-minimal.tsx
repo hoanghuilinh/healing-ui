@@ -3,7 +3,7 @@ import AsteriskIcon from "@healing-icons/react/outline/asterisk"
 
 import { cn } from "@/registry/healing/lib/utils"
 
-// Block footer-03 (Figma Footer 1517:334473, type small-02): logo trái, bản quyền phải; mobile logo trên, bản quyền dưới cách 48.
+// Block footer-03 (Figma Footer 1517:334473, type small-02): logo trái, bản quyền phải; mobile xếp dọc, canh giữa, cách 48.
 // Đệm trên dưới 48, khung 1280 lề 20 (mobile 16). Bản quyền Text sm text-quaternary.
 // theme brand: nền bg-brand-section, bản quyền text-quaternary-on-brand.
 
@@ -54,7 +54,7 @@ export function FooterMinimal({
       )}
       {...props}
     >
-      <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-7xl px-2xl tablet:flex-row tablet:items-center tablet:justify-between tablet:px-3xl">
+      <div className="mx-auto flex w-full max-w-[1280px] flex-col items-center gap-7xl px-2xl text-center tablet:flex-row tablet:justify-between tablet:px-3xl tablet:text-start">
         <FooterLogo brand={brand} />
         <p
           className={cn(

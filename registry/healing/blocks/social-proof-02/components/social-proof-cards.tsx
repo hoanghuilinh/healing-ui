@@ -32,6 +32,7 @@ function LogoSvg({
 }) {
   return (
     <svg
+      fill="none"
       role="img"
       aria-label={logo.name}
       viewBox={logo.viewBox}

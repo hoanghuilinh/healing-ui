@@ -184,6 +184,7 @@ export function TestimonialMasonry({
                 >
                   <div className="flex flex-col items-start gap-xl">
                     <svg
+                      fill="none"
                       role="img"
                       aria-label={r.logo.name}
                       viewBox={r.logo.viewBox}

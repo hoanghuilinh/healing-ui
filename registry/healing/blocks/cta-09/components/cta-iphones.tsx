@@ -7,7 +7,7 @@ import { cn } from "@/registry/healing/lib/utils"
 import { IphoneMockup } from "./iphone-mockup"
 import { MockupDashboard } from "./mockup-dashboard"
 
-// Block cta-09 (Figma CTA section 1365:198714, type iphone-mockup-03; chỉ có theme default): chữ và hai nút xl (Learn more, Get started; mobile xếp dọc tràn rộng, nút chính lên trên) như cta-07;
+// Block cta-09 (Figma CTA section 1365:198714, type iphone-mockup-03; chỉ có theme default): chữ và hai nút xl (Learn more, Get started; mobile xếp dọc tràn rộng, nút chính lên trên) như cta-07 nhưng chữ rộng 480;
 // cột phải là mảng bg-tertiary 588x512 (mobile tràn rộng 393x360) chứa hai khung iPhone chồng lệch: sau ở (48, 112), trước ở (226, 48),
 // rộng 314 (mobile 268 ở (16, 56) và (109, 24)); phần thừa bị cắt ở mép mảng.
 // Hai nút hành động như các type screen-mockup.
@@ -52,7 +52,7 @@ export function CtaIphones({
     >
       <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-8xl px-2xl tablet:px-3xl desktop:flex-row desktop:items-center">
         <div className="flex flex-col gap-5xl desktop:w-[588px] desktop:gap-7xl">
-          <div className="flex flex-col gap-2xl desktop:w-[448px] desktop:gap-4xl">
+          <div className="flex flex-col gap-2xl desktop:w-[480px] desktop:gap-4xl">
             <h2 className="text-display-md font-semibold text-primary desktop:text-display-lg">
               {title}
             </h2>

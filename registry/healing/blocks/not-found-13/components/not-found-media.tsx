@@ -20,7 +20,7 @@ import { ScreenMockup } from "./screen-mockup"
 // variant illustration: hình mây có kính lúp (Figma Illustration style cloud, lg 480 x 349, mobile sm 152 x 118 nằm trên chữ cách
 // 32); hai nút Go back, Take me home. Cột chữ và cột hình mỗi bên 604 cách 32.
 // variant screen: cột chữ 512; Modern screen mockup 1024 x 687 lệch lên 45 và tràn ra mép phải màn hình (bị cắt); mobile màn hình
-// 343 x 230 dưới chữ cách 64; hai nút Go back, Go home.
+// 343 x 230 dưới chữ cách 64, chữ căn giữa cho tới desktop; hai nút Go back, Go home.
 // variant maintenance: hình nét chữ 404 (514 x 164, mobile 280 x 89 nằm trên chữ cách 32, nét fg-quaternary); ô tìm có nút primary.
 // Hình đều là SVG trang trí (aria-hidden), màu theo token nên đổi theo theme.
 
@@ -242,7 +242,12 @@ export function NotFoundMedia({
       )}
       {...props}
     >
-      <div className="flex flex-col gap-5xl tablet:gap-7xl">
+      <div
+        className={cn(
+          "flex flex-col gap-5xl tablet:gap-7xl",
+          screen && "max-desktop:items-center max-desktop:text-center"
+        )}
+      >
         {variant === "illustration" ? (
           <CloudIllustration className="w-[152px] desktop:hidden" />
         ) : null}

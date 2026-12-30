@@ -32,6 +32,7 @@ type TestimonialLogosProps = Omit<
 function Logo({ logo, className }: { logo: CompanyLogo; className?: string }) {
   return (
     <svg
+      fill="none"
       role="img"
       aria-label={logo.name}
       viewBox={logo.viewBox}

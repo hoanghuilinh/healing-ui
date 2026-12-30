@@ -63,6 +63,7 @@ export function SocialProofCard({
             {logos.map((logo) => (
               <li key={logo.name} className="flex">
                 <svg
+                  fill="none"
                   role="img"
                   aria-label={logo.name}
                   viewBox={logo.viewBox}

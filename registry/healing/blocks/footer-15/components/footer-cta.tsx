@@ -8,7 +8,7 @@ import { Button } from "@/registry/healing/ui/button"
 // Block footer-15 (Figma Footer 1517:334473, type large-13): đệm trên 64 dưới 48 (mobile 48, 48), hai khối cách 64 (mobile 48).
 // Khối kêu gọi căn giữa (mobile căn trái): logomark 32, cách 48 (mobile 32) là tiêu đề Display sm Semibold và mô tả Text xl
 // (mobile md) text-tertiary cách 16 (mobile 8), cách 48 (mobile 32) là hai Button xl cách 12: View demo (secondary, icon phát)
-// và Get started (primary); mobile hai nút tràn rộng xếp dọc.
+// và Get started (primary); mobile hai nút tràn rộng xếp dọc, nút chính trên.
 // Hàng dưới kẻ trên, đệm trên 32: bản quyền trái, 3 liên kết pháp lý phải (mobile liên kết trên, cách 16).
 // theme brand: nền bg-brand-section, chữ on-brand, kẻ border-brand-alt (vẽ bằng bóng inset như nét trong của Figma).
 
@@ -102,7 +102,7 @@ export function FooterCta({
               {description}
             </p>
           </div>
-          <div className="flex flex-col gap-xl desktop:flex-row">
+          <div className="flex flex-col-reverse gap-xl desktop:flex-row">
             <Button
               size="xl"
               hierarchy="secondary"

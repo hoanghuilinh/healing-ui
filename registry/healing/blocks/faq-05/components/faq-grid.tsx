@@ -8,7 +8,7 @@ import { Link } from "@/registry/healing/ui/link"
 // Đầu mục trái, rộng tối đa 768: h2 Display md Semibold, mô tả Text xl (mobile lg) cách 20 (mobile 16).
 // Lưới hỏi đáp luôn mở, không icon (Figma FAQ item open=true): 3 cột 392 cách 32, hàng cách 64 (tablet 2 cột; mobile một cột cách 40).
 // Mỗi mục: câu hỏi Text md Semibold, trả lời Text md cách 4, link "Learn more" sm. Thẻ liên hệ ngang: nền bg-secondary bo 16 đệm 32
-// (mobile 32 20); desktop chữ trái nút phải, mobile xếp dọc cách 24. theme brand: nền bg-brand-section, chữ on-brand, link white.
+// (mobile 32 20); desktop chữ trái, nút phải ngang tiêu đề; mobile xếp dọc cách 24. theme brand: nền bg-brand-section, chữ on-brand, link white.
 
 type FaqEntry = { question: string; answer: React.ReactNode; href?: string }
 
@@ -61,7 +61,19 @@ type FaqGridProps = React.ComponentProps<"section"> & {
 export function FaqGrid({
   theme = "default",
   title = "FAQs",
-  description = "Everything you need to know about the product and billing. Can’t find the answer you’re looking for? Please chat to our friendly team.",
+  description = (
+    <>
+      Everything you need to know about the product and billing. Can’t find the
+      answer you’re looking for? Please{" "}
+      <a
+        href="#contact"
+        className="rounded-xs box-decoration-clone underline underline-offset-2 outline-none focus-visible:shadow-focus-ring"
+      >
+        chat to our friendly team
+      </a>
+      .
+    </>
+  ),
   items = FAQS,
   className,
   ...props
@@ -140,7 +152,7 @@ export function FaqGrid({
 
         <div
           className={cn(
-            "flex flex-col gap-4xl rounded-2xl px-3xl py-5xl tablet:flex-row tablet:items-center tablet:justify-between tablet:gap-5xl tablet:px-5xl print:break-inside-avoid",
+            "flex flex-col gap-4xl rounded-2xl px-3xl py-5xl tablet:flex-row tablet:items-start tablet:justify-between tablet:gap-5xl tablet:px-5xl print:break-inside-avoid",
             brand ? "bg-brand-section-subtle" : "bg-secondary"
           )}
         >

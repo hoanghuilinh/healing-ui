@@ -47,6 +47,7 @@ export function SocialProofSection({
           {logos.map((logo) => (
             <li key={logo.name} className="flex">
               <svg
+                fill="none"
                 role="img"
                 aria-label={logo.name}
                 viewBox={`0 0 ${logo.width} 48`}
